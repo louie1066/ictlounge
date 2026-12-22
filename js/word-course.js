@@ -60,7 +60,14 @@
      "table" the Table button; "rows" insert and delete rows and columns; "width" column width and AutoFit Contents; "merge" Merge Cells and Split Cells;
      "design" Header Row, Shading and Borders. The Tab key moves from cell to cell. In a solution, a table is one line for each row, "| Monday | Swimming |",
      and lines such as "[Insert row below row 2]", "[Merge row 4, columns 2-6]" and "[Row 1: Bold, Dark Blue shading]" say what was done: see tableJob.
-   Line numbers do not count the cells of a table. */
+   Line numbers do not count the cells of a table.
+   Section 8 added: pages (part 1g has pages as data, pageTools() in part 4 the buttons). A page break is the character "\f" in a paragraph of its own. Paper, margins,
+   header, footer and page number are in "page" beside the paragraphs: {"size": "a4", "orient": "landscape", "margins": "narrow" or [top, bottom, left, right] in cm, "header": "...",
+     "header_align": "right", "footer": "...", "footer_align": "...", "number": "bottom center"}: see readSetup. A contents list is paragraphs with the styles toct, toc1 and toc2. Tools:
+     "setup" Size, Orientation and Margins; "break" Page Break; "header" Header and Footer; "number" Page Number; "contents" Table of Contents and Update Table; "print" the Print
+     box with the preview; "pdf" the choice PDF in Save As (needs "save"). With "page" or one of these tools, the paper is drawn page by page.
+     In a solution: "[Page break]" and "[Contents list]" are lines of the page. "[Page: A4, Landscape, Narrow margins]", "[Header: Our Club, Right]", "[Footer: ...]", "[Page number: Bottom of
+     Page, Center]", "[Print pages 2-3, 1 copy]" and "[Save as PDF club-plan in School]" say what was done. Line numbers do not count the contents list. */
 (function () {
   "use strict";
 
@@ -75,7 +82,7 @@
     return withPara(p.c ? withCell(q, p) : q, p.f);
   }
   function withCell(q, p) { if (p.c) { q.c = p.c; } return q; }   // q is in the same table cell as p
-  function startParas(doc) { var l = checkTables(((doc && doc.paras) || []).map(para)); return withStyles(l.length ? l : [para("")], doc && doc.styles); }
+  function startParas(doc) { var l = checkTables(((doc && doc.paras) || []).map(para)); return withStyles(l.length ? l : [para("")], doc && doc.page ? withSetup(doc.styles, doc.page) : doc && doc.styles); }
   function copy(paras) { return withStyles(paras.map(function (p) { return withPara(withCell(p.m ? { t: p.t, k: p.k, m: p.m } : { t: p.t, k: p.k }, p), p.f); }), paras.styles); }
   function textOf(paras) { return paras.map(function (p) { return p.t; }).join("\n"); }
   function looksOf(paras) { return JSON.stringify(paras.map(function (p) { return p.c ? [p.m || 0, p.f || 0, p.c] : p.f ? [p.m || 0, p.f] : p.m || 0; })) + (paras.styles ? JSON.stringify(paras.styles) : ""); }
@@ -262,7 +269,8 @@
   /* A style is a look (l) and a paragraph format (f) with a name. These are Word's own for a new document; the ones a learner has changed are kept in
      "styles" on the list of paragraphs. Giving a paragraph a style writes the style's formats into it, so drawing and checks need nothing new. */
   var STYLES = { normal: { name: "Normal", l: "", f: "" }, h1: { name: "Heading 1", l: "s:20 c:teal", f: "sb:18 sa:4" }, h2: { name: "Heading 2", l: "s:16 c:teal", f: "sb:8 sa:4" },
-    title: { name: "Title", l: "s:28", f: "ls:1 sa:4" }, caption: { name: "Caption", l: "i s:9 c:darkblue", f: "ls:1 sa:10" } };
+    title: { name: "Title", l: "s:28", f: "ls:1 sa:4" },
+    toct: { name: "TOC Heading", l: "s:20 c:teal", f: "sb:12 sa:4" }, toc1: { name: "TOC 1", l: "", f: "sa:6" }, toc2: { name: "TOC 2", l: "", f: "sa:6 in:1" }, caption: { name: "Caption", l: "i s:9 c:darkblue", f: "ls:1 sa:10" } };
   var LOOK0 = { base: "", b: false, i: false, u: false, f: "aptos", s: 12, c: "auto", h: "none", v: "" };
   function withStyles(list, styles) {   // styles: {h1: {l, f}}, or nothing
     var keep = {};
@@ -272,6 +280,7 @@
       d = { l: tidy(String(d.l || "")), f: changePara(String(d.f || ""), { st: "" }) };
       if (d.l !== STYLES[k].l || d.f !== STYLES[k].f) { keep[k] = d; }
     });
+    if (styles && styles.page) { var g = readSetup(styles.page); if (JSON.stringify(g) !== JSON.stringify(readSetup({}))) { keep.page = g; } }   // paper, margins, header and footer: part 1g
     if (Object.keys(keep).length) { list.styles = keep; } else { delete list.styles; }
     return list;
   }
@@ -318,7 +327,7 @@
     kite: ["Kite", 6, 8], bicycle: ["Bicycle", 9, 6], apple: ["Apple", 5, 5], sun: ["Sun", 5, 5] };
   var WRAPS = { line: "In Line with Text", left: "Square, picture on the left", right: "Square, picture on the right", top: "Top and Bottom" };
   function words(t) { return t.replace(/\ufffc/g, "").trim(); }   // the text of a paragraph without its pictures
-  function worded(paras) { return paras.filter(function (p) { return !p.c && words(p.t) !== ""; }); }   // table cells are not lines
+  function worded(paras) { return paras.filter(function (p) { return !p.c && !isToc(p) && words(p.t) !== ""; }); }   // table cells and the contents list are not lines
   function cm1(n) { return Math.round(n * 10) / 10; }
   function readPic(s) {   // -> {name, w, h, wrap, crop: [left, top, right, bottom], alt, deco} or null
     var x = String(s).split(";"), d = PICS[x[0]], c = (x[4] || "").split(",").map(Number), alt = "";
@@ -658,7 +667,7 @@
       else if (k === "borders") {   // all or none
         each(t.cells, function (x) { return v === "all" && x.bd.length < 4 ? "has a line missing at \u201c" + short(x.p.t || "an empty cell") + "\u201d" : v === "none" && x.bd.length ? "still has a line at \u201c" + short(x.p.t || "an empty cell") + "\u201d" : ""; });
       }
-      else if (k === "fits") { colNeeds(t, false).some(function (n, c) { if (n > t.w[c] + 0.06) { bad = "has a word that does not fit in column " + (c + 1); } return !!bad; }); }
+      else if (k === "fits") { colNeeds(t, false).some(function (n, c) { if (n > t.w[c] * textWidth(setupOf(paras)) / PAGE_CM + 0.06) { bad = "has a word that does not fit in column " + (c + 1); } return !!bad; }); }
       else if (k === "width") { Object.keys(v).some(function (c) { var w = Math.round(t.w[c - 1] * 10) / 10; if (!(w >= v[c][0] && w <= v[c][1])) { bad = t.w[c - 1] ? "has a column " + c + " that is " + w + " cm wide" : "has no column " + c; } return !!bad; }); }
       else if (k === "align") { Object.keys(v).some(function (c) { each(t.cells, function (x) { var al = readPara(x.p.f).al; return x.r && x.c === c - 1 && al !== v[c] ? "has \u201c" + short(x.p.t) + "\u201d " + ALIGN[al][1] : ""; }); return !!bad; }); }
       else if (k === "cell_align") { var one = readPara(grid(v[0] - 1, v[1] - 1).f).al; if (one !== v[2]) { bad = "has \u201c" + short(grid(v[0] - 1, v[1] - 1).t || "an empty cell") + "\u201d " + ALIGN[one][1]; } }
@@ -696,6 +705,129 @@
       else if (!f.unknown) { z.list.forEach(function (c) { c.want = changeLook(c.want || unpack(c.p)[0] || "", f); }); }   // the words are put in later: see parseSolution
     });
   }
+
+  /* ---------- 1g. Pages as data ---------- */
+
+  /* The paper of the whole document is in "page" in paras.styles, so Undo, copying and saved work need nothing new: {size, land (landscape), m: [top, bottom, left,
+     right] in cm, h: [header, align], f: [footer, align], n: "" or the place of the page number, such as "bottom center"}. Nothing there: A4, portrait, Normal margins. */
+  var BRK = "\f";
+  var PAPER = { a4: ["A4", 21, 29.7], a5: ["A5", 14.8, 21], letter: ["Letter", 21.6, 27.9] };
+  var MARGINS = { normal: ["Normal", 2.54, 2.54], narrow: ["Narrow", 1.27, 1.27], moderate: ["Moderate", 2.54, 1.91], wide: ["Wide", 2.54, 5.08] };   // top and bottom, left and right
+  var SPOTS = { left: "Left", center: "Center", right: "Right" };
+  function readSetup(x) {   // "page" of a lesson, or saved work -> the full settings
+    var named = MARGINS[x.margins] || (Array.isArray(x.margins) || Array.isArray(x.m) ? null : MARGINS.normal), m = named ? [named[1], named[1], named[2], named[2]] : (x.m || x.margins).map(Number);
+    var line = function (t, al) { return [String(t || "").replace(/[\n\f\u000b\ufffc]/g, " ").slice(0, 80), SPOTS[al] ? al : "left"]; }, h = x.h || [x.header, x.header_align], f = x.f || [x.footer, x.footer_align];
+    if (m.length !== 4 || m.some(function (v) { return !(v >= 0 && v <= 8); })) { m = [2.54, 2.54, 2.54, 2.54]; }
+    return { size: PAPER[x.size] ? x.size : "a4", land: x.land === true || x.orient === "landscape", m: m, h: line(h[0], h[1]), f: line(f[0], f[1]), n: /^(top|bottom) (left|center|right)$/.test(x.n || x.number || "") ? x.n || x.number : "" };
+  }
+  function withSetup(styles, g) { var o = {}; Object.keys(styles || {}).forEach(function (k) { o[k] = styles[k]; }); o.page = g; return o; }
+  function setupOf(paras) { return readSetup((paras.styles && paras.styles.page) || {}); }
+  function setPage(paras, fn) { var g = setupOf(paras); fn(g); return withStyles(paras, withSetup(paras.styles, g)); }   // fn changes the settings
+  function paperCm(g) { var p = PAPER[g.size]; return g.land ? { w: p[2], h: p[1] } : { w: p[1], h: p[2] }; }
+  function textWidth(g) { return Math.max(2, paperCm(g).w - g.m[2] - g.m[3]); }
+  function marginName(g) { return Object.keys(MARGINS).filter(function (k) { var x = MARGINS[k]; return g.m[0] === x[1] && g.m[1] === x[1] && g.m[2] === x[2] && g.m[3] === x[2]; })[0] || ""; }
+  function isToc(p) { return /(^| )st:toc/.test(p.f || ""); }
+  function isBrk(p) { return p.t.indexOf(BRK) >= 0; }
+
+  /* Which page each paragraph is on: {of: [page, counted from 0], n: how many pages}. Worked out from the letters (textCm), not from the screen, so that every browser and
+     every phone gives the same page numbers. Pages end between paragraphs or table rows, and a heading stays with the text under it. */
+  function pagesOf(paras) {
+    var g = setupOf(paras), room = Math.max(3, paperCm(g).h - g.m[0] - g.m[1]), wide = textWidth(g), blocks = [], of = [], page = 0, y = 0, after = 0, wait = false, list = tables(paras);
+    function tall(p, w) {   // the height of the lines of a paragraph, in cm
+      var o = readPara(p.f), looks = unpack(p), at = 0, h = 0, size = readLook(styleDef(paras, styleOf(p)).l).s || 12;
+      p.t.replace(/\f/g, "").split("\u000b").forEach(function (bit) {
+        var l = looks.slice(at, at + bit.length), most = l.reduce(function (m, x) { return Math.max(m, readLook(x).s || 12); }, 0) || size, pics = l.map(function (x) { return picIn(x); }).filter(Boolean);
+        var n = Math.max(1, Math.ceil(textCm(bit.replace(/\ufffc/g, ""), l) / Math.max(1, w - o.in * 1.27 - (o.li ? 0.8 * (o.lv + 1) : 0)) - 0.001));
+        h += pics.length && !words(bit) ? Math.max.apply(null, pics.map(function (x) { return x.h; })) : n * most * 1.22 * o.ls * 0.03528 + pics.reduce(function (m, x) { return m + (x.wrap === "top" ? x.h : x.wrap === "line" ? x.h / 2 : 0); }, 0);
+        at += bit.length + 1;
+      });
+      return h;
+    }
+    for (var i = 0; i < paras.length; i++) {
+      var p = paras[i], o = readPara(p.f), t = p.c ? list.filter(function (x) { return i >= x.at && i < x.at + x.n; })[0] : null;
+      if (t) {
+        var row = t.cells[i - t.at].r, h = 0, from = i;
+        for (; i < t.at + t.n && t.cells[i - t.at].r === row; i++) { var x = t.cells[i - t.at], sum = t.w.slice(x.c, x.c + x.cs).reduce(function (a, b) { return a + b; }, 0); h = Math.max(h, x.rs > 1 ? 0 : tall(x.p, sum * wide / PAGE_CM - 0.38) + 0.16); }
+        i--;
+        blocks.push({ from: from, to: i, h: h, sb: 0, sa: 0 });
+      } else { blocks.push({ from: i, to: i, h: isBrk(p) && !words(p.t) ? 0 : tall(p, wide), sb: o.sb * 0.03528, sa: o.sa * 0.03528, brk: isBrk(p), head: !!words(p.t) && /^h[12]$/.test(o.st) }); }
+    }
+    blocks.forEach(function (b, n) {
+      var need = b.brk && !b.h ? 0 : (y ? Math.max(after, b.sb) : 0) + b.h;
+      if (wait) { page++; y = 0; need = b.h; wait = false; }
+      else if (y && y + need > room + 0.01) {
+        page++; y = 0; need = b.h;
+        for (var k = n - 1; k > 0 && blocks[k].head && blocks[k].page === page - 1 && blocks[k - 1].page === page - 1; k--) { blocks[k].page = page; need += blocks[k].h + blocks[k].sa; }
+      }
+      b.page = page;
+      y += need;
+      after = b.sa;
+      if (b.brk) { wait = true; }
+    });
+    blocks.forEach(function (b) { for (var k = b.from; k <= b.to; k++) { of[k] = b.page; } });
+    return { of: of, n: page + 1 };
+  }
+
+  // The contents list: a heading, then a line for each Heading 1 and Heading 2: "Safety", a tab and the page number
+  function tocAt(paras) { var at = -1, n = 0; paras.forEach(function (p, i) { if (isToc(p) && (at < 0 || i === at + n)) { if (at < 0) { at = i; } n++; } }); return at < 0 ? null : { at: at, n: n }; }
+  function tocLine(level, t, page) { return para({ t: t + (page ? "\t" + page : ""), f: "st:toc" + level + " " + STYLES["toc" + level].f }); }
+  function tocHeads(paras) { var o = pagesOf(paras); return headings(paras).map(function (h) { return { i: h.i, level: h.level, t: h.t, page: o.of[h.i] + 1 }; }); }
+  function buildToc(paras, at, n) {   // a new list in place of n paragraphs. The page numbers are filled in when the list has its full length
+    var out = copy(paras), list = headings(out);
+    out.splice.apply(out, [at, n, para({ t: "Contents", look: STYLES.toct.l, f: "st:toct " + STYLES.toct.f })].concat(list.length ? list.map(function (h) { return tocLine(h.level, h.t, 1); }) : [tocLine(1, "No table of contents entries found.")]));
+    if (!out[at + 1 + Math.max(1, list.length)]) { out.push(para("")); }
+    tocHeads(out).forEach(function (h, k) { out[at + 1 + k].t = h.t + "\t" + h.page; });
+    return out;
+  }
+  function tocLines(paras) {   // the lines of the list: [{i, t, page}]
+    return paras.map(function (p, i) { var m = isToc(p) && styleOf(p) !== "toct" && /^([^]*)\t(\d+)\s*$/.exec(p.t); return m ? { i: i, t: m[1], page: Number(m[2]) } : null; }).filter(Boolean);
+  }
+  function tocNumbers(paras) {   // Update page numbers only: the words of the list stay as they are
+    var out = copy(paras), heads = tocHeads(out);
+    tocLines(out).forEach(function (l) { var h = heads.filter(function (x) { return loose(x.t) === loose(l.t); })[0]; if (h) { out[l.i].t = l.t + "\t" + h.page; } });
+    return out;
+  }
+  function badToc(paras) {   // what is wrong with the contents list, in words, or ""
+    var lines = tocLines(paras), heads = tocHeads(paras), has = function (list, t) { return list.some(function (x) { return loose(x.t) === loose(t); }); }, bad;
+    if (!tocAt(paras)) { return "is not on your page"; }
+    bad = heads.filter(function (h) { return !has(lines, h.t); })[0];
+    if (bad) { return "does not have \u201c" + short(bad.t) + "\u201d in it"; }
+    bad = lines.filter(function (l) { return !has(heads, l.t); })[0];
+    if (bad) { return "still says \u201c" + short(bad.t) + "\u201d, but no heading says that"; }
+    if (lines.length !== heads.length) { return "does not match your headings"; }
+    bad = lines.filter(function (l, k) { return loose(l.t) !== loose(heads[k].t) || l.page !== heads[k].page; })[0];
+    return bad ? "has the wrong page number or place for \u201c" + short(bad.t) + "\u201d" : "";
+  }
+  /* What is wrong with the pages, in words that follow "Your document", or "" (WORD_PAGE_KEYS in generate.py) */
+  function badPage(paras, is) {
+    var g = setupOf(paras), n = pagesOf(paras).n, bad = "", spot = function (v) { v = v.split(" "); return "at the " + v[0] + (v[1] === "center" ? ", in the center" : ", on the " + v[1]); };
+    Object.keys(is).some(function (k) {
+      var v = is[k], hf = k.charAt(0) === "h" ? g.h : g.f, name = k.split("_")[0];
+      if (k === "size" && g.size !== v) { bad = "has the page size " + PAPER[g.size][0]; }
+      else if (k === "orient" && (g.land ? "landscape" : "portrait") !== v) { bad = "is " + (g.land ? "landscape" : "portrait"); }
+      else if (k === "margins" && marginName(g) !== v) { bad = "has " + (marginName(g) ? MARGINS[marginName(g)][0] : "other") + " margins"; }
+      else if ((k === "header" || k === "footer") && loose(hf[0]) !== loose(v)) { bad = hf[0].trim() ? "has the " + k + " \u201c" + short(hf[0].trim()) + "\u201d" : "has no words in the " + k; }
+      else if ((k === "header_align" || k === "footer_align") && hf[1] !== v) { bad = "has the " + name + " " + ALIGN[hf[1]][1]; }
+      else if (k === "number" && !(v === true ? g.n : v === false ? !g.n : g.n === v || g.n.split(" ")[0] === v)) { bad = g.n ? "has the page number " + spot(g.n) : "has no page number"; }
+      else if (k === "pages" && n !== v) { bad = "has " + n + (n === 1 ? " page" : " pages"); }
+      return !!bad;
+    });
+    return bad;
+  }
+  function badBreak(paras, words) {   // is there a page break before the paragraph with these words?
+    var i = -1, k;
+    paras.some(function (p, n) { if (!p.c && !isToc(p) && loose(p.t) === loose(words)) { i = n; } return i >= 0; });
+    if (i < 0) { return "has no line that says \u201c" + words + "\u201d"; }
+    for (k = i - 1; k >= 0 && paras[k].t.trim() === "" && !isBrk(paras[k]); k--) { /* empty lines are for another check */ }
+    return k >= 0 && isBrk(paras[k]) ? "" : "has no page break before \u201c" + words + "\u201d";
+  }
+  function readPages(t, n) {   // "2-3" or "1, 3" -> [2, 3]. Nothing typed: all pages. null: not a range of these pages
+    var out = [];
+    if (!t.trim()) { for (var k = 1; k <= n; k++) { out.push(k); } return out; }
+    var ok = t.split(",").every(function (x) { var m = /^\s*(\d+)\s*(?:[-\u2013]\s*(\d+)\s*)?$/.exec(x), a = m && Number(m[1]), b = m && Number(m[2] || m[1]); if (!m || a < 1 || b > n || a > b) { return false; } for (; a <= b; a++) { if (out.indexOf(a) < 0) { out.push(a); } } return true; });
+    return ok ? out.sort(function (a, b) { return a - b; }) : null;
+  }
+  function pdfText(paras) { return textOf(paras) + JSON.stringify(setupOf(paras)); }   // to see if the document has changed since the PDF was made
 
   function badPara(p, is) {   // what is wrong with a paragraph, in words, or ""
     var o = readPara(p.f), out = [];
@@ -852,17 +984,19 @@
     var locks = function (l) { return l.filter(function (p) { return p.k; }).map(function (p) { return p.t; }).join("\n"); };
     if (locks(list) !== locks(start)) { return null; }
     var s = e.s && typeof e.s === "object" && e.s.name ? { name: String(e.s.name), folder: String(e.s.folder || ""), text: String(e.s.text || "") } : null;
-    return { paras: withStyles(checkTables(list), e.st), saved: s };
+    return { paras: withStyles(checkTables(list), e.st), saved: s, jobs: e.j && typeof e.j === "object" ? e.j : {} };
   }
   function startSaved(doc) {   // "save": {"saved": {"name", "folder"}}: the page starts as a file that is already saved
     var s = doc && doc.save && doc.save.saved;
     return s ? { name: s.name, folder: s.folder, text: textOf(startParas(doc)) } : null;
   }
-  function writeEdits(paras, saved, start, first) {   // first: what was saved at the start (startSaved)
-    if (same(paras, start) && JSON.stringify(saved || null) === JSON.stringify(first || null)) { return ""; }
+  function writeEdits(paras, saved, start, first, jobs) {   // first: what was saved at the start (startSaved). jobs: {print, pdf} (Section 8)
+    jobs = jobs && Object.keys(jobs).length ? jobs : null;
+    if (!jobs && same(paras, start) && JSON.stringify(saved || null) === JSON.stringify(first || null)) { return ""; }
     var e = { p: paras.map(function (p) { return p.c ? [p.t, p.k ? 1 : 0, p.m || 0, p.f || "", p.c] : p.f ? [p.t, p.k ? 1 : 0, p.m || 0, p.f] : p.m ? [p.t, p.k ? 1 : 0, p.m] : p.k ? [p.t, 1] : p.t; }) };
     if (saved) { e.s = saved; }
     if (paras.styles) { e.st = paras.styles; }
+    if (jobs) { e.j = jobs; }
     return JSON.stringify(e);
   }
 
@@ -903,7 +1037,7 @@
         ok = ("is" in c ? n === c.is : true) && ("min" in c ? n >= c.min : true) && ("max" in c ? n <= c.max : true);
         got = String(n);
       } else if (c.type === "no_blank_lines") {   // Enter pressed to make a gap. An empty last line is fine
-        var list = paras.filter(function (p) { return !p.c; });
+        var list = paras.filter(function (p) { return !p.c && !isBrk(p); });
         while (list.length > 1 && list[list.length - 1].t.trim() === "") { list.pop(); }
         var blanks = list.filter(function (p) { return p.t.trim() === ""; }).length;
         ok = blanks === 0;
@@ -982,6 +1116,28 @@
         var many = tables(paras).length;
         ok = many === c.is;
         got = String(many);
+      } else if (c.type === "page") {   // paper, margins, header, footer, page number and how many pages: see badPage
+        got = badPage(paras, c.is || {});
+        ok = !got;
+      } else if (c.type === "page_break") {   // a page break right before the line "before"
+        got = badBreak(paras, c.before);
+        ok = !got;
+      } else if (c.type === "page_breaks") {
+        var cuts = paras.filter(isBrk).length;
+        ok = cuts === c.is;
+        got = String(cuts);
+      } else if (c.type === "contents") {   // a contents list that matches the headings and their pages
+        got = badToc(paras);
+        if (!got && "after" in c && worded(paras.slice(0, tocAt(paras).at)).length !== c.after) { got = "is in another place"; }
+        ok = !got;
+      } else if (c.type === "printed") {   // the Print box was used for "pages" (a list), and "copies"
+        var pr = ex && ex.jobs && ex.jobs.print;
+        got = !pr ? "nothing yet" : "page" + (pr.pages.length === 1 ? " " : "s ") + pr.pages.join(", ") + (pr.copies > 1 ? ", " + pr.copies + " copies" : "");
+        ok = !!pr && (!c.pages || pr.pages.join() === c.pages.join()) && (!c.copies || pr.copies === c.copies);
+      } else if (c.type === "pdf") {   // Save As was used with the type PDF, and nothing has changed since
+        var pdf = ex && ex.jobs && ex.jobs.pdf;
+        if (!pdf) { got = "is not there yet"; } else if ("name" in c && nameKey(pdf.name) !== nameKey(c.name)) { got = "is called " + pdf.name + ".pdf"; }
+        else if ("folder" in c && loose(pdf.folder) !== loose(c.folder)) { got = "is in the folder " + pdf.folder; } else if (pdf.text !== pdfText(paras)) { got = "is older than your last changes"; } else { ok = true; }
       } else if (c.type === "fonts") {   // how many different fonts the page uses
         var used = [];
         partsOf(paras, {}).forEach(function (x) { lettersIn(x).forEach(function (y) { var n = formatOf(y.look).font; if (used.indexOf(n) < 0) { used.push(n); } }); });
@@ -1007,8 +1163,17 @@
   function parseSolution(lines, start) {   // -> {paras, save: {name, folder} or null, select: words or null}
     if (typeof lines === "string") { lines = lines.split("\n"); }
     var save = null, select = null, forms = [], shapes = [], styles = [], pics = [], jobs = [], grids = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
+    var setups = [], done = {};
     lines.forEach(function (l) {
-      var m = /^\[Save as (.+) in (.+)\]$/.exec(l);
+      var m = /^\[(Page|Header|Footer|Page number): ?([^]*?)\]$/.exec(l);
+      if (m) { setups.push(m); return; }
+      if (l === "[Page break]") { out.push({ t: BRK, k: false }); return; }
+      if (l === "[Contents list]") { out.push(para({ t: "Contents", f: "st:toct" })); return; }   // the list is made at the end, when all the headings are there
+      m = /^\[Print (?:page|pages) ([\d, -]+?)(?:, (\d+) cop(?:y|ies))?\]$/.exec(l);
+      if (m) { done.print = { pages: readPages(m[1], 99), copies: Number(m[2] || 1) }; return; }
+      m = /^\[Save as PDF (.+) in (.+)\]$/.exec(l);
+      if (m) { done.pdf = { name: m[1], folder: m[2] }; return; }
+      m = /^\[Save as (.+) in (.+)\]$/.exec(l);
       if (m) { save = { name: m[1], folder: m[2] }; return; }
       m = /^\[Select ([^]+)\]$/.exec(l);
       if (m) { select = m[1]; return; }
@@ -1055,6 +1220,15 @@
       out.splice.apply(out, [out.indexOf(g), 1].concat(tableParas(t)));
     });
     withStyles(out, start && start.styles);
+    setups.forEach(function (m) {
+      setPage(out, function (g) {
+        var w = m[2].split(/, */), al = w[w.length - 1].toLowerCase();
+        if (m[1] === "Page") { w.forEach(function (x) { x = x.toLowerCase(); var e = / margins$/.test(x) && MARGINS[x.replace(/ margins$/, "")]; if (PAPER[x]) { g.size = x; } else if (e) { g.m = [e[1], e[1], e[2], e[2]]; } else { g.land = x === "landscape"; } }); return; }
+        if (m[1] === "Page number") { g.n = w[0].toLowerCase().split(" ")[0] + " " + al; return; }
+        if (SPOTS[al] && w.length > 1) { w.pop(); } else { al = "left"; }
+        g[m[1].charAt(0).toLowerCase()] = [w.join(", "), al];
+      });
+    });
     styles.forEach(function (x) {
       if (x.change) {
         var old = styleDef(out, x.key), look = [], shape = [];
@@ -1089,7 +1263,10 @@
       else { readPicWords(x.t, at.pic).forEach(function (w) { var f = changePara(out[at.i].f, readParaWords(w)); delete out[at.i].f; withPara(out[at.i], f); }); }
       out = withStyles(reshape(out, at.pos, at.pos + 1, function (l) { return withPic(l, at.pic); }), out.styles);
     });
-    return { paras: out, save: save, select: select, forms: forms, shapes: shapes, styles: styles, missing: locked };
+    var toc = tocAt(out);
+    if (toc && lines.indexOf("[Contents list]") >= 0) { out = buildToc(out, toc.at, toc.n); }
+    if (done.pdf) { done.pdf.text = pdfText(out); }
+    return { paras: out, jobs: done, save: save, select: select, forms: forms, shapes: shapes, styles: styles, missing: locked };
   }
   function keyOf(list, name) { return Object.keys(list).filter(function (k) { return (typeof list[k] === "string" ? list[k] : list[k][0]).toLowerCase() === name; })[0]; }
   var STYLES_BY_NAME = { normal: "Normal", h1: "Heading 1", h2: "Heading 2", title: "Title", caption: "Caption" };
@@ -1157,7 +1334,7 @@
 
   // --- Reading the page: every browser keeps typed text a little differently, so positions are worked out from the text itself
   function isBreak(n) { return n.nodeType === 1 && n.nodeName === "BR"; }
-  function isPic(n) { return n.nodeType === 1 && n.hasAttribute("data-pic"); }
+  function isPic(n) { return n.nodeType === 1 && (n.hasAttribute("data-pic") || n.hasAttribute("data-brk")); }   // a picture or a page break: one character that cannot be typed in
   function lenOf(n) {
     if (n.nodeType === 3) { return n.data.replace(/[\u200b\ufeff]/g, "").length; }
     if (isPic(n)) { return 1; }
@@ -1168,7 +1345,7 @@
   }
   function readNode(n) {
     if (n.nodeType === 3) { return clean(n.data); }
-    if (isPic(n)) { return PIC; }
+    if (isPic(n)) { return n.hasAttribute("data-brk") ? BRK : PIC; }
     if (isBreak(n)) { return n.hasAttribute("data-lb") ? "\u000b" : ""; }
     var t = "";
     for (var c = n.firstChild; c; c = c.nextSibling) { t += readNode(c); }
@@ -1225,7 +1402,7 @@
   function buildPage(mount, o) {
     var cfg = o.doc || {}, kit = o.kit || {};
     var start = startParas(cfg);
-    var paras = copy(start), saved = null, undo = [], redo = [], sel = { a: 0, b: 0 }, marks = !!cfg.marks, lastKind = "", composing = false, before = null;
+    var paras = copy(start), saved = null, undo = [], redo = [], jobs = {}, sel = { a: 0, b: 0 }, marks = !!cfg.marks, lastKind = "", composing = false, before = null;
     var pend = null, copied = null, paintWait = false;   // pend: the look for the next typing, when a Font button is clicked with nothing selected
     var android = /Android/i.test(navigator.userAgent);
     var has = function (t) { return (cfg.tools || []).indexOf(t) >= 0; }, hits = [], hit = null, ignored = {}, spells = !!(cfg.spell || cfg.grammar);
@@ -1271,7 +1448,7 @@
     }
     if (has("text")) { ribbonButton("wd-rb-text", "Keep Text Only", "", "Paste, Keep Text Only (Ctrl + Shift + V)", function () { pasteButton(true); }); }
     if (has("find")) { ribbonButton("wd-rb-find", "Replace", "", "Find and Replace (Ctrl + H)", function () { if (composing) { finish(); } openFind(); }); }
-    var navBtn = null, fontBar = fontButtons(), boxDone = null, picTools = pictureTools(), tabTools = tableTools();   // boxDone: finishes an open Alt Text box when the learner clicks Submit
+    var navBtn = null, fontBar = fontButtons(), boxDone = null, picTools = pictureTools(), tabTools = tableTools(), pgTools = pageTools();   // boxDone: finishes an open Alt Text box when the learner clicks Submit
     if (spells) { ribbonButton("wd-rb-spell", "Check spelling", "", "Check spelling and grammar (F7)", function () { if (composing) { finish(); } spellNext(sel.a, true); }); }
 
     var saveBox = elx("div", "wd-savebox");
@@ -1291,16 +1468,17 @@
     page.setAttribute("autocapitalize", "off");
     page.setAttribute("translate", "no");
     page.setAttribute("data-gramm", "false");   // Grammarly would change the page
-    desk.appendChild(page);
+    desk.appendChild(pgTools.any ? pgTools.paper(page) : page);
     if (picTools.bar) { picTools.listen(); }
     if (tableAny) { tabTools.listen(); }
     var bar = elx("div", "wd-statusbar"), wordsEl = elx("span", null, "");
-    bar.appendChild(elx("span", null, "Page 1 of 1"));
+    var pageEl = elx("span", null, "Page 1 of 1");
+    bar.appendChild(pageEl);
     bar.appendChild(wordsEl);
     var navBox = elx("nav", "wd-nav"), main = has("nav") ? elx("div", "wd-main") : desk;   // the Navigation pane sits beside the page (above it on phones)
     if (has("nav")) { navBox.setAttribute("aria-label", "Navigation pane"); navBox.hidden = !cfg.navopen; main.appendChild(navBox); main.appendChild(desk); }
     if (picTools.bar) { desk.appendChild(picTools.frame); }
-    [titleBar, ribbon, picTools.bar, tabTools.bar, saveBox, toolBox, main, bar].filter(Boolean).forEach(function (x) { app.appendChild(x); });
+    [titleBar, ribbon, picTools.bar, tabTools.bar, pgTools.bar, saveBox, toolBox, pgTools.strip, main, bar].filter(Boolean).forEach(function (x) { app.appendChild(x); });
     if (web) { root.appendChild(web); }
     root.appendChild(app);
 
@@ -1350,9 +1528,13 @@
         }
         return cls ? out : bitHtml(bit);
       }).join('<br data-lb="">');
-      return h === "" || /[\u000b\ufffc]$/.test(t) ? h + "<br>" : h;
+      return h === "" || /[\u000b\ufffc\f]$/.test(t) ? h + "<br>" : h;
     }
-    function bitHtml(bit) { return picTools.bar ? wordHtml(bit).replace(/\ufffc/g, function () { var o = picQueue.shift(); return o ? picHtml(o) : ""; }) : wordHtml(bit); }
+    function tocHtml(t) {   // a line of the contents list: the tab is drawn as a row of dots
+      var k = t.lastIndexOf("\t");
+      return k < 0 ? lineHtml(t, null) : '<span class="wd-toc-t">' + escHtml(t.slice(0, k)) + '</span><span class="wd-toc-dots">\t</span><span>' + escHtml(t.slice(k + 1)) + "</span>";
+    }
+    function bitHtml(bit) { if (bit.indexOf(BRK) >= 0) { return bit.split(BRK).map(bitHtml).join('<span class="wd-brk" data-brk="" contenteditable="false"></span>'); } return picTools.bar ? wordHtml(bit).replace(/\ufffc/g, function () { var o = picQueue.shift(); return o ? picHtml(o) : ""; }) : wordHtml(bit); }
     function wordHtml(bit) { return marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
     function paint() {   // the classes for each paragraph: looks, spelling marks and found words. null where there are none
       var all = paras.map(function (p) { return p.m ? unpack(p).map(lookClass) : null; });
@@ -1374,6 +1556,7 @@
       fontBar.show();
       picTools.show();
       tabTools.show();
+      pgTools.show();
     }
     function showCount() {
       var n = countWords(paras), some = has("select") && sel.a !== sel.b ? countWords([{ t: spans(sel.a, sel.b).map(function (x) { return text().slice(x.a, x.b); }).join(" ") }]) : 0;
@@ -1384,7 +1567,7 @@
       var grid = tableStyles(paras);
       picQueue = pictures(paras).map(function (x) { return x.pic; });
       paras.forEach(function (p, i) {
-        var node = page.childNodes[i], want = lineHtml(p.t, cl[i]), cls = "wd-p" + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "");
+        var node = page.childNodes[i], want = isToc(p) && p.t.indexOf("\t") >= 0 ? tocHtml(p.t) : lineHtml(p.t, cl[i]), cls = "wd-p" + (isBrk(p) ? " wd-brkline" : "") + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "");
         if (!node || node.nodeName !== "P") {
           var fresh = elx("p");
           if (node) { page.replaceChild(fresh, node); } else { page.appendChild(fresh); }
@@ -1393,10 +1576,11 @@
         if (node.innerHTML !== want) { node.innerHTML = want; }
         if (node.className !== cls) { node.className = cls; }
         if ((node.getAttribute("data-mark") || "") !== list[i]) { if (list[i]) { node.setAttribute("data-mark", list[i]); } else { node.removeAttribute("data-mark"); } }
-        if ((node.getAttribute("style") || "") !== grid.css[i]) { if (grid.css[i]) { node.setAttribute("style", grid.css[i]); } else { node.removeAttribute("style"); } }
+        var css = grid.css[i] + pgTools.top(i);
+        if ((node.getAttribute("style") || "") !== css) { if (css) { node.setAttribute("style", css); } else { node.removeAttribute("style"); } }
       });
       page.classList.toggle("has-table", grid.any);
-      page.style.minWidth = grid.any ? grid.min : "";
+      page.style.minWidth = grid.any && !pgTools.any ? grid.min : "";   // on paper with pages, a table is as wide as the text
       while (page.childNodes.length > paras.length) { page.removeChild(page.lastChild); }
     }
     function drawTitle() {
@@ -1425,13 +1609,13 @@
       if (!s.rangeCount) { return; }
       var r = s.getRangeAt(0).getBoundingClientRect(), f = find(paras, sel.b);
       if (!r.height) { r = (page.childNodes[f.i] || page).getBoundingClientRect(); }
-      if (has("nav") && !root.closest(".hc-full")) {   // this page scrolls inside its own box
+      if ((has("nav") || pgTools.any) && !root.closest(".hc-full")) {   // this page scrolls inside its own box
         var dr = desk.getBoundingClientRect(), dd = r.bottom > dr.bottom - 12 ? r.bottom - dr.bottom + 36 : r.top < dr.top + 4 ? r.top - dr.top - 20 : 0;
         if (dd) { dd = -desk.scrollTop + (desk.scrollTop += dd, desk.scrollTop); r = { top: r.top - dd, bottom: r.bottom - dd }; }
       }
       var vv = window.visualViewport, low = vv ? vv.offsetTop + vv.height : window.innerHeight, high = (vv ? vv.offsetTop : 0) + 80;
       var d = r.bottom > low - 24 ? r.bottom - low + 48 : r.top < high ? r.top - high : 0;
-      if (d && root.closest(".hc-full")) { page.parentNode.scrollTop += d; } else if (d) { window.scrollBy({ top: d, behavior: "instant" }); }
+      if (d && root.closest(".hc-full")) { desk.scrollTop += d; } else if (d) { window.scrollBy({ top: d, behavior: "instant" }); }
     }
     function move(pos) { pend = null; sel = { a: pos, b: pos }; lastKind = ""; if (!focused()) { page.focus({ preventScroll: true }); } showSel(); follow(); }
 
@@ -1440,7 +1624,7 @@
       if (paras[paras.length - 1].c) { paras.push(para("")); }   // there is always a line under a table
       if (saved && isCloud(saved.folder)) { saved.text = text(); }   // AutoSave
       draw();
-      if (o.onChange) { o.onChange(writeEdits(paras, saved, start, startSaved(cfg))); }
+      if (o.onChange) { o.onChange(writeEdits(paras, saved, start, startSaved(cfg), jobs)); }
     }
     function change(a, b, put, kind, looks, fs) {
       var z = a === sel.a && b === sel.b ? block() : null;
@@ -1453,6 +1637,7 @@
         next[at0.i + 1] = withPara({ t: "", k: false }, styleDef(paras, "normal").f);
       }
       if (next) { withStyles(next, paras.styles); }
+      if (next && put.indexOf(BRK) >= 0) { next.forEach(function (p) { if (p.t === BRK) { delete p.f; delete p.m; } }); }   // a page break has no style of its own
       if (!next) {
         say("That text is part of the question, so it is locked. Type above it or below it: press Enter to start a new paragraph.", true);
         return false;
@@ -1477,6 +1662,7 @@
       var t = text(), a = sel.a, b = sel.b;
       if (a === b && how === "back" && paraBack()) { return; }
       if (a !== b && how === "back" && tabTools.backspace()) { return; }
+      if (pgTools.any && pgTools.erase(how)) { return; }
       if (a === b) {
         if (how === "back") { a = charBefore(t, b); } else if (how === "fwd") { b = charAfter(t, a); }
         else if (how === "wordback") { a = wordBefore(t, b); } else if (how === "wordfwd") { b = wordAfter(t, a); }
@@ -1580,6 +1766,7 @@
       textOnly = false;
       if (has("find") && k === "h" && e.ctrlKey && !e.altKey) { e.preventDefault(); openFind(); return; }   // Ctrl + H on a Mac too
       if (spells && k === "f7") { e.preventDefault(); spellNext(sel.a, true); return; }
+      if (has("break") && k === "enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); pgTools.addBreak(); return; }
       if (fontBar.key(e, k)) { e.preventDefault(); return; }
       if (/^arrow/.test(k) && tableAny && !e.ctrlKey && !e.altKey && !e.metaKey && tabTools.arrow(k.slice(5), e.shiftKey)) { e.preventDefault(); return; }
       if (tabKey && k === "tab" && !e.ctrlKey && !e.altKey && !e.metaKey && !leaving) { e.preventDefault(); tabPress(e.shiftKey); return; }
@@ -2602,6 +2789,404 @@
       return { bar: bars, show: show, listen: listen, next: next, backspace: backspace, enterAbove: enterAbove, arrow: arrow, pickRow: pickRow, closed: function () { if (open && B[open]) { B[open].setAttribute("aria-expanded", "false"); } open = ""; } };
     }
 
+    // --- Pages (Section 8). The paper is drawn behind the words ("sheets"), so the page stays one box to type in. The words of each new page are moved down to their own sheet
+    function pageTools() {
+      var none = { any: false, bar: null, strip: null, show: function () {}, top: function () { return ""; }, closed: function () {}, leave: function () {} };
+      if (!cfg.page && !["setup", "break", "header", "number", "contents", "print", "pdf"].some(has)) { return none; }
+      var B = {}, open = "", bar = elx("div", "wd-pgbars"), strip = elx("div", "wd-strip"), paper = elx("div", "wd-paper"), sheets = elx("div", "wd-sheets"), hfRow = group("Header & Footer"), hf = null, hfInput = elx("input", "wd-hf-input");
+      var tops = [], css = [], minis = [], view = null, GAP = 18, spot = [];   // tops: extra space above the first paragraph of a page. spot: {top, bottom, head, foot} of each sheet
+      sheets.setAttribute("aria-hidden", "true");
+      strip.setAttribute("role", "group");
+      strip.setAttribute("aria-label", "Your pages");
+      hfRow.hidden = true;
+      hfInput.type = "text";
+      hfInput.maxLength = 80;
+      hfInput.autocomplete = "off";
+      hfInput.spellcheck = false;
+      hfInput.hidden = true;
+      function group(name) {
+        var d = elx("div", "wd-ribbon wd-picbar");
+        d.setAttribute("role", "group");
+        d.setAttribute("aria-label", name);
+        d.appendChild(elx("span", "wd-picbar-name", name));
+        return d;
+      }
+      function add(row, name, label, title, fn) { B[name] = ribbonButton("wd-rb-" + name, label, "", title || label, fn); row.appendChild(B[name]); return B[name]; }
+      function pause() { if (composing) { finish(); } if (focused()) { readSel(); } }
+      function menu(row, name, label, title, items) {   // items(): the choices, in the box under the buttons
+        add(row, name, label, title, function (e) {
+          if (open === name && !toolBox.hidden) { shutTool(!touchy()); return; }
+          pause();
+          toolStart(title);
+          open = name;
+          B[name].setAttribute("aria-expanded", "true");
+          var box = elx("div", "wd-menu");
+          items().forEach(function (x) {
+            var b = elx("button", "wd-opt", x.label);
+            b.type = "button";
+            if ("on" in x) { b.setAttribute("aria-pressed", x.on ? "true" : "false"); }
+            b.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+            b.addEventListener("click", function () { shutTool(!touchy() && !x.stay); x.go(); });
+            box.appendChild(b);
+          });
+          toolBox.appendChild(box);
+          if (e.detail === 0) { box.firstChild.focus({ preventScroll: true }); }
+        }).classList.add("wd-rb-menu");
+        B[name].setAttribute("aria-expanded", "false");
+      }
+      function set(fn, done) {   // one step for Undo
+        var next = setPage(copy(paras), fn);
+        next.styled = true;
+        if (swapKeep(next)) { say(done); } else { say("It was like that already."); }
+        showSel();
+      }
+      function count() { var n = pagesOf(paras).n; return n === 1 ? " There is 1 page." : " There are " + n + " pages."; }
+
+      // Layout: Size, Orientation, Margins
+      if (has("setup")) {
+        var lay = group("Layout");
+        menu(lay, "margins", "Margins", "Margins", function () {
+          var now = marginName(setupOf(paras));
+          return Object.keys(MARGINS).map(function (k) { var x = MARGINS[k]; return { label: x[0], on: k === now, go: function () { set(function (g) { g.m = [x[1], x[1], x[2], x[2]]; }, "The margins are " + x[0] + ": " + x[1] + " cm at the top and bottom, " + x[2] + " cm on the left and right."); } }; })
+            .concat([{ label: "Custom Margins", on: !now, stay: true, go: custom }]);
+        });
+        menu(lay, "orient", "Orientation", "Orientation", function () {
+          return [false, true].map(function (l) { var w = l ? "Landscape" : "Portrait"; return { label: w, on: setupOf(paras).land === l, go: function () { set(function (g) { g.land = l; }, "The page is " + w.toLowerCase() + " now."); say("The page is " + w.toLowerCase() + " now." + count()); } }; });
+        });
+        menu(lay, "paper", "Size", "Size", function () {
+          return Object.keys(PAPER).map(function (k) { var x = PAPER[k]; return { label: x[0] + " (" + x[1] + " x " + x[2] + " cm)", on: setupOf(paras).size === k, go: function () { set(function (g) { g.size = k; }, "The page size is " + x[0] + " now."); } }; });
+        });
+        bar.appendChild(lay);
+      }
+      function custom() {   // Custom Margins: four numbers in cm
+        toolStart("Custom Margins");
+        var row = elx("p", "wd-savebox-buttons"), g = setupOf(paras), boxes = ["Top", "Bottom", "Left", "Right"].map(function (w, k) {
+          var l = elx("label", "wd-cmbox"), i = elx("input");
+          i.type = "number"; i.min = "0"; i.max = "8"; i.step = "0.1"; i.inputMode = "decimal"; i.value = String(g.m[k]);
+          l.appendChild(elx("span", null, w));
+          l.appendChild(i);
+          l.appendChild(elx("span", null, "cm"));
+          i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok.click(); } });
+          row.appendChild(l);
+          return i;
+        });
+        var ok = toolButton(row, "OK", true, function () {
+          var m = boxes.map(function (i) { return Math.round(Number(i.value) * 100) / 100; }), p = paperCm(setupOf(paras));
+          if (m.some(function (v, k) { return boxes[k].value === "" || !(v >= 0 && v <= 8); }) || p.w - m[2] - m[3] < 4 || p.h - m[0] - m[1] < 4) { say("Use numbers from 0 to 8, and leave at least 4 cm for the text.", true); return; }
+          shutTool(!touchy());
+          set(function (x) { x.m = m; }, "The margins have changed.");
+        });
+        toolButton(row, "Cancel", false, function () { shutTool(!touchy()); });
+        toolBox.appendChild(row);
+        boxes[0].focus({ preventScroll: true });
+        boxes[0].select();
+      }
+
+      // Insert: Page Break, Header, Footer, Page Number
+      var ins = group("Insert");
+      function addBreak() {
+        ready();
+        var f = find(paras, sel.a), p = paras[f.i], next = paras[f.i + 1], put;
+        if (p.c || isToc(p) || paras[find(paras, sel.b).i].c) { say("Click outside the " + (isToc(p) ? "contents list" : "table") + " first.", true); return; }
+        put = f.o === 0 ? BRK + "\n" : sel.a === sel.b && f.o === p.t.length && next && !next.c && words(next.t) ? "\n" + BRK : "\n" + BRK + "\n";
+        if (!edit(sel.a, sel.b, put, "", put.split("").map(function () { return ""; }), f.o === 0 ? [""] : null)) { return; }
+        if (put === "\n" + BRK) { move(sel.a + 1); draw(); }
+        say("The page ends here, and the text after the page break starts a new page." + count());
+      }
+      function erase(how) {   // Backspace and Delete take away a page break with its line
+        var f = find(paras, sel.a), p = paras[f.i], prev = paras[f.i - 1], next = paras[f.i + 1], from = sel.a, to = sel.b, whole = sel.b - sel.a === 1 && p.t === BRK;
+        if (sel.a === sel.b) {
+          if (/^(word)?back$/.test(how) && p.t === "" && prev && prev.t === BRK && next && !next.c) { edit(from, from + 1, "", how); return true; }   // an empty line at the top of a page goes first
+          if (/^(word)?back$/.test(how) && f.o === 0 && prev && prev.t === BRK) { from -= 2; }
+          else if (p.t === BRK && (how === "back" ? f.o === 1 : f.o === 0)) { from -= f.o; to = from + 2; }
+          else if (/fwd$/.test(how) && f.o === p.t.length && next && next.t === BRK) { to += 2; }
+          else { return false; }
+        } else if (whole) { to++; } else { return false; }
+        if (to > text().length) { to = text().length; }
+        if (edit(from, to, "", "")) { say("The page break is gone." + count()); }
+        return true;
+      }
+      if (has("break")) { add(ins, "break", "Page Break", "Page Break (Ctrl + Enter)", addBreak); }
+      if (has("header")) {
+        [["h", "header", "Header"], ["f", "footer", "Footer"]].forEach(function (x) {
+          menu(ins, x[1], x[2], x[2], function () {
+            return [{ label: "Edit " + x[2], stay: true, go: function () { edithf(x[0]); } }, { label: "Remove " + x[2], go: function () { leave(); set(function (g) { g[x[0]] = ["", "left"]; if (g.n && g.n.charAt(0) === (x[0] === "h" ? "t" : "b")) { g.n = ""; } }, "The " + x[1] + " is empty."); } }];
+          });
+        });
+      }
+      if (has("number")) {
+        menu(ins, "number", "Page Number", "Page Number", function () {
+          var now = setupOf(paras).n, out = [];
+          ["top", "bottom"].forEach(function (a) { Object.keys(SPOTS).forEach(function (b) { out.push({ label: (a === "top" ? "Top" : "Bottom") + " of Page, " + SPOTS[b], on: now === a + " " + b, go: function () { set(function (g) { g.n = a + " " + b; }, "Every page has its own number now, at the " + a + "."); } }); }); });
+          return out.concat([{ label: "Remove Page Numbers", go: function () { set(function (g) { g.n = ""; }, "The page numbers are gone."); } }]);
+        });
+      }
+      if (ins.children.length > 1) { bar.appendChild(ins); }
+
+      // Typing in a header or footer: a text box on the paper, as the words in the middle of the page become grey
+      ["left", "center", "right"].forEach(function (k) { add(hfRow, "hf" + k, "", ALIGN[k][0], function () { set(function (g) { g[hf.on][1] = k; }, "The " + (hf.on === "h" ? "header" : "footer") + " is " + ALIGN[k][1] + "."); hfInput.focus({ preventScroll: true }); }).innerHTML = lineIcon(ALIGN[k][3]); });
+      add(hfRow, "hfgo", "Go to Footer", "", function () { edithf(hf.on === "h" ? "f" : "h", hf.k); });
+      add(hfRow, "hfshut", "Close Header and Footer", "Close Header and Footer (Esc)", function () { leave(); if (!touchy()) { page.focus({ preventScroll: true }); showSel(); } say("You are back in the main text."); });
+      function edithf(on, k) {
+        pause();
+        shutTool(false);
+        hf = { on: on, k: k === undefined ? pagesOf(paras).of[find(paras, sel.a).i] : k, step: false };
+        hfRow.hidden = false;
+        hfInput.hidden = false;
+        hfInput.value = setupOf(paras)[on][0];
+        hfInput.setAttribute("aria-label", on === "h" ? "Header" : "Footer");
+        page.classList.add("is-dim");
+        show();
+        var s = spot[hf.k];
+        if (s) { desk.scrollTop = on === "h" ? s.top - 10 : s.bottom - desk.clientHeight + 40; }
+        hfInput.focus({ preventScroll: true });
+        hfInput.setSelectionRange(hfInput.value.length, hfInput.value.length);
+        var r = hfInput.getBoundingClientRect(), low = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        if (r.bottom > low - 20 || r.top < 90) { window.scrollBy({ top: r.top - low / 2, behavior: "instant" }); }
+        say("Type the " + (on === "h" ? "header" : "footer") + ". It shows on every page.");
+      }
+      function leave() { if (!hf) { return; } hf = null; hfRow.hidden = true; hfInput.hidden = true; page.classList.remove("is-dim"); show(); }
+      hfInput.addEventListener("input", function () {   // all the typing in one visit is one step for Undo
+        if (!hf) { return; }
+        var next = setPage(copy(paras), function (g) { g[hf.on][0] = hfInput.value; });
+        if (hf.step) { paras = next; changed(); return; }
+        next.styled = true;
+        if (swapKeep(next)) { hf.step = true; }
+      });
+      hfInput.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (e.key === "Escape") { B.hfshut.click(); } else { say("On our page, a header or footer has one line. Press Esc to go back to your text."); } }
+      });
+      var hear = [function () { page.addEventListener("focus", leave); }];   // the page is made after the buttons, so listening starts in paper()
+      hear.push(function () { page.addEventListener("dblclick", function (e) {
+        if (!has("header")) { return; }
+        var y = e.clientY - paper.getBoundingClientRect().top;
+        spot.some(function (s, k) { var on = y >= s.top && y < s.top + s.head ? "h" : y <= s.bottom && y > s.bottom - s.foot ? "f" : ""; if (on) { e.preventDefault(); edithf(on, k); } return !!on; });
+      }); });
+
+      // References: Table of Contents, Update Table
+      if (has("contents")) {
+        var refs = group("References");
+        add(refs, "toc", "Table of Contents", "Insert an automatic table of contents", function () {
+          ready();
+          if (tocAt(paras)) { say("There is a contents list already. Choose Update Table to change it.", true); return; }
+          var f = find(paras, sel.a), p = paras[f.i], empty = p.t === "" && !p.k && !p.c, at = p.c ? tableAt(paras, f.i).at : f.i + (f.o && !empty ? 1 : 0), next = buildToc(paras, at, empty ? 1 : 0), pos;
+          swapKeep(next);
+          pos = placeOfPara(paras, at);
+          move(pos);
+          draw();
+          say(headings(paras).length ? "Word made the list from your headings." : "The list is empty, because no text has the style Heading 1 or Heading 2 yet.");
+        });
+        add(refs, "tocup", "Update Table", "Update the table of contents", function () {
+          pause();
+          if (!tocAt(paras)) { say("There is no contents list yet. Click Table of Contents first.", true); return; }
+          toolStart("Update Table of Contents");
+          open = "tocup";
+          var row = elx("p", "wd-savebox-buttons"), picks = ["Update page numbers only", "Update entire table"].map(function (w, k) {
+            var l = elx("label", "wd-tick"), i = elx("input");
+            i.type = "radio";
+            i.name = "toc" + Math.random();
+            i.checked = !k;
+            i.addEventListener("change", function () { picks.forEach(function (x) { x.checked = x === i; }); });
+            l.appendChild(i);
+            l.appendChild(elx("span", null, w));
+            toolBox.appendChild(l);
+            return i;
+          });
+          toolButton(row, "OK", true, function () {
+            var all = picks[1].checked, t = tocAt(paras), next = all ? buildToc(paras, t.at, t.n) : tocNumbers(paras);
+            shutTool(false);
+            var did = swapKeep(next);
+            if (did) { sel = { a: placeOfPara(paras, t.at), b: placeOfPara(paras, t.at) }; draw(); }
+            if (!touchy()) { page.focus({ preventScroll: true }); showSel(); }
+            say(!did ? "Nothing in the list had to change." : all ? "The list matches your headings and pages again." : "The page numbers are right again. The words in the list did not change.");
+          });
+          toolButton(row, "Cancel", false, function () { shutTool(!touchy()); });
+          toolBox.appendChild(row);
+          picks[0].focus({ preventScroll: true });
+        });
+        bar.appendChild(refs);
+      }
+      hear.push(function () { page.addEventListener("click", function (e) {   // a click on a line of the list goes to its heading
+        var p = e.target.closest && e.target.closest(".wd-p"), i = p ? Array.prototype.indexOf.call(page.children, p) : -1, l;
+        if (i < 0 || !paras[i] || !isToc(paras[i]) || String(window.getSelection())) { return; }
+        l = tocLines(paras).filter(function (x) { return x.i === i; })[0];
+        var h = l && headings(paras).filter(function (x) { return loose(x.t) === loose(l.t); })[0];
+        if (h) { goTo(h); } else if (l) { say("No heading says \u201c" + short(l.t) + "\u201d now. Update the table.", true); }
+      }); });
+
+      // File: Print, with the preview. Practice only: nothing is printed
+      if (has("print")) {
+        var file = group("File");
+        add(file, "print", "Print", "Print and preview", function () {
+          if (open === "print" && !toolBox.hidden) { shutTool(!touchy()); return; }
+          pause();
+          toolStart("Print");
+          open = "print";
+          B.print.setAttribute("aria-expanded", "true");
+          var box = elx("div", "wd-print"), side = elx("div", "wd-print-side"), row = elx("p", "wd-savebox-buttons"), field = function (label, type, v) {
+            var l = elx("label", "wd-field"), i = elx("input");
+            i.type = type; i.value = v; i.autocomplete = "off";
+            l.appendChild(elx("span", null, label));
+            l.appendChild(i);
+            side.appendChild(l);
+            return i;
+          };
+          var copies = field("Copies", "number", "1"), range = field("Pages (empty: all pages)", "text", "");
+          copies.min = "1"; copies.max = "99"; copies.inputMode = "numeric";
+          range.placeholder = "such as 2-4";
+          range.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok.click(); } });
+          view = { k: 0, el: elx("div", "wd-print-view"), sheet: elx("div", "wd-print-sheet"), name: elx("span", "wd-print-name"), was: "" };
+          var nav = elx("p", "wd-print-nav"), back = elx("button", "wd-key", "\u25c0"), on = elx("button", "wd-key", "\u25b6");
+          back.type = on.type = "button";
+          back.setAttribute("aria-label", "Page before");
+          on.setAttribute("aria-label", "Next page");
+          back.addEventListener("click", function () { view.k--; preview(); });
+          on.addEventListener("click", function () { view.k++; preview(); });
+          view.back = back; view.on = on;
+          view.name.setAttribute("role", "status");
+          [back, view.name, on].forEach(function (x) { nav.appendChild(x); });
+          view.el.appendChild(view.sheet);
+          view.el.appendChild(nav);
+          var ok = toolButton(row, "Print", true, function () {
+            var n = pagesOf(paras).n, list = readPages(range.value, n), c = Math.round(Number(copies.value));
+            if (!list) { say("Type page numbers from 1 to " + n + ", such as " + (n > 2 ? "2-3" : "1") + ", or leave the box empty for all pages.", true); return; }
+            if (!(c >= 1 && c <= 99)) { say("Copies needs a number from 1 to 99.", true); return; }
+            jobs.print = { pages: list, copies: c };
+            shutTool(!touchy());
+            changed();
+            say("Practice only: nothing was printed. In Word, the printer would now print " + (list.length === 1 ? "page " : "pages ") + (list.length > 2 && list[list.length - 1] - list[0] === list.length - 1 ? list[0] + "-" + list[list.length - 1] : list.join(", ")) + (c > 1 ? ", " + c + " copies." : "."));
+          });
+          toolButton(row, "Close", false, function () { shutTool(!touchy()); });
+          side.appendChild(elx("p", "wd-print-note", "This is for practice. Nothing is printed."));
+          side.appendChild(row);
+          box.appendChild(side);
+          box.appendChild(view.el);
+          toolBox.appendChild(box);
+          preview();
+        });
+        B.print.setAttribute("aria-expanded", "false");
+        bar.appendChild(file);
+      }
+      function preview() {
+        var n = pagesOf(paras).n, g = setupOf(paras), p = paperCm(g), k = view.k = Math.max(0, Math.min(n - 1, view.k)), scale = Math.min(16, (view.el.clientWidth - 4) / p.w, 420 / p.h), h = miniHtml(k) + scale + JSON.stringify(g);
+        view.name.textContent = "Page " + (k + 1) + " of " + n;
+        view.back.disabled = k === 0;
+        view.on.disabled = k === n - 1;
+        if (view.was !== h) { view.was = h; view.sheet.textContent = ""; view.sheet.appendChild(mini(k, scale)); }
+      }
+
+      // A small picture of a page, in its true shape: for the row "Your pages" and the print preview
+      function miniHtml(k) {
+        var was = marks, of = pagesOf(paras).of, list = listMarks(paras), grid = tableStyles(paras), g = setupOf(paras), out = "";
+        marks = false;
+        paras.forEach(function (p, i) {
+          if (of[i] !== k || isBrk(p) && !words(p.t)) { return; }
+          picQueue = pictures([p]).map(function (x) { return x.pic; });
+          out += '<p class="wd-p' + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "") + '"' + (list[i] ? ' data-mark="' + list[i] + '"' : "") + (grid.css[i] ? ' style="' + grid.css[i] + '"' : "") + ">" + (isToc(p) && p.t.indexOf("\t") >= 0 ? tocHtml(p.t) : lineHtml(p.t, p.m ? unpack(p).map(lookClass) : null)) + "</p>";
+        });
+        marks = was;
+        return '<div class="wd-mini-hf" style="top:' + Math.min(1.25, g.m[0] / 2) + 'cm">' + hfHtml(g, "h", k) + '</div><div class="wd-mini-text wd-static-page' + (grid.any ? " has-table" : "") + '">' + out + '</div><div class="wd-mini-hf" style="bottom:' + Math.min(1.25, g.m[1] / 2) + 'cm">' + hfHtml(g, "f", k) + "</div>";
+      }
+      function hfHtml(g, on, k) {
+        var num = g.n.split(" "), mine = num[0] === (on === "h" ? "top" : "bottom");
+        return (g[on][0] ? '<div style="text-align:' + g[on][1] + '">' + escHtml(g[on][0]) + "</div>" : "") + (mine ? '<div style="text-align:' + num[1] + '">' + (k + 1) + "</div>" : "");
+      }
+      function mini(k, scale) {   // scale: pixels for each cm
+        var g = setupOf(paras), p = paperCm(g), box = elx("div", "wd-mini"), inner = elx("div", "wd-mini-in");
+        box.style.width = p.w * scale + "px";
+        box.style.height = p.h * scale + "px";
+        inner.style.cssText = "width:" + p.w + "cm;height:" + p.h + "cm;padding:" + [g.m[0], g.m[3], g.m[1], g.m[2]].join("cm ") + "cm;--wd-l:" + g.m[2] + "cm;--wd-r:" + g.m[3] + "cm;transform:scale(" + scale / 37.795 + ")";
+        inner.innerHTML = miniHtml(k);
+        inner.querySelectorAll("[contenteditable]").forEach(function (x) { x.removeAttribute("contenteditable"); });
+        box.appendChild(inner);
+        return box;
+      }
+      function drawStrip(n) {
+        var g = JSON.stringify(setupOf(paras));
+        for (var k = 0; k < n; k++) {
+          var h = miniHtml(k) + g;
+          if (minis[k] === h) { continue; }
+          minis[k] = h;
+          var b = elx("button", "wd-thumb");
+          b.type = "button";
+          b.setAttribute("aria-label", "Go to page " + (k + 1));
+          b.setAttribute("data-k", k);
+          b.appendChild(mini(k, 4.4));
+          b.appendChild(elx("span", null, String(k + 1)));
+          if (strip.children[k]) { strip.replaceChild(b, strip.children[k]); } else { strip.appendChild(b); }
+        }
+        while (strip.children.length > n) { strip.removeChild(strip.lastChild); }
+        minis.length = n;
+      }
+      strip.addEventListener("click", function (e) { var b = e.target.closest(".wd-thumb"), s = b && spot[Number(b.getAttribute("data-k"))]; if (s) { desk.scrollTo({ top: Math.max(0, s.top), behavior: "auto" }); say("Page " + (Number(b.getAttribute("data-k")) + 1) + " is showing."); } });
+
+      function place() {   // puts the sheets behind the words, and moves the first words of each page down to their own sheet
+        var w = paper.clientWidth;
+        if (!w || page.children.length !== paras.length) { return; }   // this step is not on the screen yet
+        var g = setupOf(paras), p = paperCm(g), cm = w / p.w, pg = pagesOf(paras), rows = function (on) { return (g[on][0] || hf && hf.on === on ? 1 : 0) + (g.n.charAt(0) === (on === "h" ? "t" : "b") ? 1 : 0); };
+        var head = Math.max(12, g.m[0] * cm, rows("h") ? 16 + 26 * rows("h") : 0), foot = Math.max(12, g.m[1] * cm, rows("f") ? 16 + 26 * rows("f") : 0), sides = [Math.max(8, g.m[2] * cm), Math.max(8, g.m[3] * cm)];
+        page.style.padding = head + "px " + sides[1] + "px " + foot + "px " + sides[0] + "px";
+        page.style.setProperty("--wd-tw", textWidth(g));
+        var box = page.getBoundingClientRect().top, first = [], last = [], tall = p.h * cm, y = 0, table = page.classList.contains("has-table");
+        pg.of.forEach(function (k, i) { if (first[k] === undefined) { first[k] = i; } last[k] = i; });
+        var size = first.map(function (i, k) { return page.children[last[k]].getBoundingClientRect().bottom - page.children[i].getBoundingClientRect().top; }), next = [];
+        var start0 = page.children[0].getBoundingClientRect().top - box;
+        spot = [];
+        size.forEach(function (h, k) {
+          var top = y, text = k ? y + head : start0, end = Math.max(top + tall, text + h + foot);
+          spot.push({ top: top, bottom: end, head: head, foot: foot });
+          if (k + 1 < size.length) { next[first[k + 1]] = Math.round((end + GAP + head - text - h - (table ? parseFloat(getComputedStyle(page.children[last[k]]).marginBottom) || 0 : 0)) * 10) / 10; }
+          y = end + GAP;
+        });
+        tops = next;
+        css = tableStyles(paras).css;
+        first.slice(1).concat(Array.prototype.map.call(page.children, function (n, i) { return n.style.marginTop && !tops[i] ? i : -1; }).filter(function (i) { return i >= 0; })).forEach(function (i) {
+          var want = css[i] + top(i), n = page.children[i];
+          if ((n.getAttribute("style") || "") !== want) { if (want) { n.setAttribute("style", want); } else { n.removeAttribute("style"); } }
+        });
+        page.style.minHeight = y - GAP + "px";
+        while (sheets.children.length < spot.length) { var d = elx("div", "wd-sheet"); d.appendChild(elx("div", "wd-hf wd-hf-h")); d.appendChild(elx("div", "wd-hf wd-hf-f")); sheets.appendChild(d); }
+        while (sheets.children.length > spot.length) { sheets.removeChild(sheets.lastChild); }
+        spot.forEach(function (s, k) {
+          var d = sheets.children[k];
+          d.style.top = s.top + "px";
+          d.style.height = s.bottom - s.top + "px";
+          ["h", "f"].forEach(function (on, n) {
+            var e = d.children[n], h = hfHtml(g, on, k);
+            if (hf && hf.on === on && hf.k === k) { h = '<div>\u00a0</div>' + (rows(on) > 1 ? hfHtml({ h: ["", ""], f: ["", ""], n: g.n }, on, k) : ""); }   // the text box is here
+            if (e.innerHTML !== h) { e.innerHTML = h; }
+            e.style.left = sides[0] + "px";
+            e.style.right = sides[1] + "px";
+          });
+        });
+        if (hf) {
+          hf.k = Math.min(hf.k, spot.length - 1);
+          var s = spot[hf.k];
+          hfInput.style.left = sides[0] + "px";
+          hfInput.style.width = w - sides[0] - sides[1] + "px";
+          hfInput.style.textAlign = g[hf.on][1];
+          hfInput.style.top = (hf.on === "h" ? s.top + 6 : s.bottom - 6 - 26 * rows("f") - 8) + "px";
+        }
+      }
+      function top(i) { return tops[i] ? (css[i] ? ";" : "") + "margin-top:" + tops[i] + "px" : ""; }
+      function show() {
+        var pg = pagesOf(paras), g = setupOf(paras), at = pg.of[find(paras, sel.a).i] || 0;
+        paper.style.maxWidth = paperCm(g).w * 1.334 + "rem";
+        pageEl.textContent = "Page " + (at + 1) + " of " + pg.n;
+        drawStrip(pg.n);
+        place();
+        Array.prototype.forEach.call(strip.children, function (b, k) { b.classList.toggle("is-here", k === at); });
+        if (hf) { ["left", "center", "right"].forEach(function (k) { B["hf" + k].setAttribute("aria-pressed", g[hf.on][1] === k ? "true" : "false"); }); B.hfgo.firstChild.textContent = hf.on === "h" ? "Go to Footer" : "Go to Header"; B.hfgo.setAttribute("aria-label", B.hfgo.textContent); B.hfgo.title = B.hfgo.textContent; if (hfInput.value !== g[hf.on][0]) { hfInput.value = g[hf.on][0]; } }
+        if (view && open === "print") { preview(); }
+      }
+      bar.appendChild(hfRow);
+      if (window.ResizeObserver) { new ResizeObserver(function () { place(); if (view && open === "print") { preview(); } }).observe(paper); }
+      app.classList.add("is-paged");
+      return { any: true, bar: bar, strip: strip, show: show, top: top, erase: erase, addBreak: addBreak, leave: leave,
+        paper: function (pageBox) { pageBox.classList.add("is-paged"); [sheets, pageBox, hfInput].forEach(function (x) { paper.appendChild(x); }); hear.forEach(function (fn) { fn(); }); return paper; },
+        closed: function () { open = ""; view = null; Object.keys(B).forEach(function (k) { if (B[k].hasAttribute("aria-expanded")) { B[k].setAttribute("aria-expanded", "false"); } }); } };
+    }
+
     function clearLook() { applyLook(function (l) { return changeLook(l, { clear: true }); }, "The text has its normal look again. A highlight stays: use No Color to remove it.", "The next words you type will have the normal look."); }
 
     function fontButtons() {
@@ -2804,6 +3389,7 @@
       if (fontBar.any) { fontBar.closed(); }
       if (picTools.bar) { picTools.closed(); }
       tabTools.closed();
+      pgTools.closed();
       boxDone = null;
       toolBox.hidden = true;
       toolBox.textContent = "";
@@ -2816,6 +3402,7 @@
       if (fontBar.any) { fontBar.closed(); }
       if (picTools.bar) { picTools.closed(); }
       tabTools.closed();
+      pgTools.closed();
       boxDone = null;
       toolBox.textContent = "";
       toolBox.hidden = false;
@@ -2999,7 +3586,12 @@
       name.value = saved ? saved.name : (cfg.save.name || "Document1");
       var wrap = elx("span", "wd-namewrap");
       wrap.appendChild(name);
-      wrap.appendChild(elx("span", "wd-ext", ".docx"));
+      var ext = elx("span", "wd-ext", ".docx"), kind = elx("select"), l3 = elx("label", "wd-field");
+      wrap.appendChild(ext);
+      [["docx", "Word Document (*.docx)"], ["pdf", "PDF (*.pdf)"]].forEach(function (x) { var op = elx("option", null, x[1]); op.value = x[0]; kind.appendChild(op); });
+      l3.appendChild(elx("span", null, "Save as type"));
+      l3.appendChild(kind);
+      kind.addEventListener("change", function () { ext.textContent = "." + kind.value; });
       l1.appendChild(wrap);
       var l2 = elx("label", "wd-field"), folder = elx("select");
       l2.appendChild(elx("span", null, "Folder"));
@@ -3012,11 +3604,19 @@
       ok.type = no.type = "button";
       row.appendChild(ok);
       row.appendChild(no);
-      [l1, l2, msg, row].forEach(function (x) { saveBox.appendChild(x); });
+      (has("pdf") ? [l1, l3, l2, msg, row] : [l1, l2, msg, row]).forEach(function (x) { saveBox.appendChild(x); });
       function close() { saveBox.hidden = true; page.focus({ preventScroll: true }); showSel(); }
       function go() {
         var n = bareName(name.value), bad = badName(n);
         if (bad) { msg.textContent = bad; name.focus(); return; }
+        if (kind.value === "pdf") {   // practice only: no file is made
+          n = n.replace(/\.pdf$/i, "").trim() || "Document1";
+          jobs.pdf = { name: n, folder: folder.value, text: pdfText(paras) };
+          close();
+          changed();
+          say("Practice only: no file was made. In Word, you would now have " + n + ".pdf in " + folder.value + ", and your .docx file would stay as it was.");
+          return;
+        }
         saved = { name: n, folder: folder.value, text: text() };
         close();
         changed();
@@ -3038,9 +3638,11 @@
       var e = readEdits(code, start);
       paras = e ? copy(e.paras) : copy(start);
       saved = e ? e.saved : startSaved(cfg);
+      jobs = e ? e.jobs : {};
+      pgTools.leave();
       undo = e ? [] : ((cfg.history || []).map(function (h) { return { p: startParas({ paras: h }), a: 0, b: 0 }; }));
       redo = [];
-      sel = { a: text().length, b: text().length };
+      sel = pgTools.any ? { a: 0, b: 0 } : { a: text().length, b: text().length };   // a document with pages opens on page 1
       lastKind = "";
       composing = false;
       saveBox.hidden = true;
@@ -3062,7 +3664,8 @@
     return {
       root: root, tools: tools, say: say, finish: function () { if (composing) { finish(); } if (boxDone) { boxDone(); } },
       paras: function () { return paras; }, saved: function () { return saved; },
-      edits: function () { return writeEdits(paras, saved, start, startSaved(cfg)); }, setEdits: setAll,
+      jobs: function () { return jobs; },
+      edits: function () { return writeEdits(paras, saved, start, startSaved(cfg), jobs); }, setEdits: setAll,
       apply: function (solution) {   // the help ladder's "Copy it into my editor"
         var s = parseSolution(solution, start);
         undo.push({ p: paras, a: sel.a, b: sel.b });
@@ -3070,6 +3673,8 @@
         paras = s.paras;
         if (s.save) { saved = { name: s.save.name, folder: s.save.folder, text: textOf(paras) }; }
         else if (saved) { saved.text = textOf(paras); }
+        jobs = s.jobs;
+        pgTools.leave();
         sel = { a: text().length, b: text().length };
         lastKind = "";
         shutTool(false);
@@ -3124,7 +3729,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       pg.finish();
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
-      var results = runChecks(task.checks || [], pg.paras(), { saved: pg.saved(), selected: pg.selected() });
+      var results = runChecks(task.checks || [], pg.paras(), { saved: pg.saved(), selected: pg.selected(), jobs: pg.jobs() });
       var passed = results.every(function (m) { return m.ok; });
       items.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -3215,7 +3820,8 @@
     readPara: readPara, changePara: changePara, listMarks: listMarks, STYLES: STYLES, giveStyle: giveStyle, changeStyle: changeStyle, styleOf: styleOf, headings: headings,
     PIC: PIC, PICS: PICS, readPic: readPic, writePic: writePic, pictures: pictures, addCaption: addCaption, isStretched: isStretched,
     tables: tables, newTable: newTable, putTable: putTable, tableParas: tableParas, blockIn: blockIn, insertRow: insertRow, insertCol: insertCol, deleteLines: deleteLines, mergeCells: mergeCells,
-    splitCell: splitCell, setBorders: setBorders, autoFit: autoFit, setWidth: setWidth, SHADES: SHADES };
+    splitCell: splitCell, setBorders: setBorders, autoFit: autoFit, setWidth: setWidth, SHADES: SHADES,
+    BRK: BRK, setupOf: setupOf, setPage: setPage, pagesOf: pagesOf, buildToc: buildToc, tocNumbers: tocNumbers, badToc: badToc, tocLines: tocLines, readPages: readPages, isToc: isToc };
   if (typeof window !== "undefined") { window.WordCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

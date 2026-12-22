@@ -6028,8 +6028,12 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 # style_look (the "style" itself, and all text that uses it, has the formats in "is") and heading_order (no Heading 2 without a Heading 1 above it).
 # Section 6: picture (the picture "name" is as in "is": see WORD_PIC_KEYS and badPicture in js/word-course.js), pictures (how many) and caption (Insert Caption was used under "name").
 # Section 7: table (the first table, or number "n", is as in "is": see WORD_TABLE_KEYS and badTable in js/word-course.js) and tables (how many: "is").
+# Section 8: page (paper, margins, header, footer, page number and "pages" are as in "is": see WORD_PAGE_KEYS and badPage), page_break (right before the line "before"), page_breaks (how many: "is"),
+# contents (the contents list matches the headings and their pages. "after": how many lines are above it), printed (the Print box was used for "pages", a list, and "copies") and pdf (Save As with the type PDF: "name", "folder").
 WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected",
-                    "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order", "picture", "pictures", "caption", "table", "tables"}
+                    "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order", "picture", "pictures", "caption", "table", "tables",
+                    "page", "page_break", "page_breaks", "contents", "printed", "pdf"}
+WORD_PAGE_KEYS = {"size", "orient", "margins", "header", "header_align", "footer", "footer_align", "number", "pages"}
 WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level", "style"}
 WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title", "Caption"}
 WORD_PIC_KEYS = {"wrap", "side", "stretched", "width_min", "width_max", "crop_left", "crop_top", "crop_right", "crop_bottom", "cropped", "alt", "decorative", "after", "align"}
@@ -6126,6 +6130,10 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a pictures check needs is, min or max")
                         if check["type"] == "table" and not (check.get("is") and set(check["is"]) <= WORD_TABLE_KEYS):
                             sys.exit(f"{where}: a table check needs \"is\" with some of {', '.join(sorted(WORD_TABLE_KEYS))}")
+                        if check["type"] == "page" and not (check.get("is") and set(check["is"]) <= WORD_PAGE_KEYS):
+                            sys.exit(f"{where}: a page check needs \"is\" with some of {', '.join(sorted(WORD_PAGE_KEYS))}")
+                        if check["type"] == "page_break" and not check.get("before") or check["type"] == "page_breaks" and "is" not in check:
+                            sys.exit(f"{where}: a page_break check needs \"before\", and page_breaks needs \"is\"")
                         if check["type"] == "fonts" and not check.get("max"):
                             sys.exit(f"{where}: a fonts check needs \"max\"")
                         continue
@@ -6734,9 +6742,24 @@ def pc_doc_static(doc, caption=""):
         if not isinstance(p, str) and p.get("c"):
             cls += " wd-cell" + (" is-dark" if p["c"].split(";")[1] in ("darkblue", "black") else "")
         style = f' style="{grid[0][k]}"' if grid else ""
+        if "st:toc" in f and "\t" in t:   # a line of the contents list: the tab is a row of dots
+            name, number = t.rsplit("\t", 1)
+            return f'<p class="wd-p{esc(cls)}"><span class="wd-toc-t">{esc(name)}</span><span class="wd-toc-dots">\t</span><span>{esc(number)}</span></p>'
         return f'<p class="wd-p{esc(cls)}"{mark}{style}>{(out + esc(t[at:])).replace(chr(10), "<br>") or "<br>"}</p>'
     paras = "".join(one(k, p) for k, p in enumerate(doc["paras"]))
     label = f' role="group" aria-label="{esc(caption)}"' if caption else ""
+    if doc.get("page") is not None or "\f" in [p if isinstance(p, str) else p["t"] for p in doc["paras"]]:   # Section 8: each page on its own sheet, with its header and footer
+        pages, g = [""], doc.get("page") or {}
+        for k, p in enumerate(doc["paras"]):
+            if (p if isinstance(p, str) else p["t"]) == "\f":
+                pages.append("")
+            else:
+                pages[-1] += one(k, p)
+        side = lambda on, n: "".join(f'<div style="text-align:{al}">{esc(str(t))}</div>' for t, al in ((g.get(on, ""), g.get(f"{on}_align", "left")), (n if g.get("number", "").startswith("top" if on == "header" else "bottom") else "", g.get("number", " left").split(" ")[1])) if t)
+        info = ", ".join(x for x in ({"a5": "A5", "letter": "Letter"}.get(g.get("size"), "A4"), "landscape" if g.get("orient") == "landscape" else "portrait", f'{g["margins"].capitalize()} margins' if isinstance(g.get("margins"), str) else "") if x) if g.get("size") or g.get("orient") or g.get("margins") else ""
+        return (f'<div class="wd-static"{label}>' + (f'<p class="wd-static-info">{esc(info)}</p>' if info else "") + "".join(
+            f'<div class="wd-static-page is-page{" is-land" if g.get("orient") == "landscape" else ""}{" has-table" if grid else ""}"><div class="wd-static-hf is-head">{side("header", n)}</div>{body}<div class="wd-static-hf is-foot">{side("footer", n)}</div></div>'
+            for n, body in enumerate(pages, 1)) + "</div>")
     return f'<div class="wd-static"{label}><div class="wd-static-page{" has-table" if grid else ""}"{f' style="min-width:{grid[1]}rem"' if grid else ""}>{paras}</div></div>'
 
 

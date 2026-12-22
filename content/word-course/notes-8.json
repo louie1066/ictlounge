@@ -1,0 +1,1205 @@
+{
+ "title": "Section 8 Notes: Pages and Printing",
+ "summary": "Detailed notes for Word Basic Section 8: set the page size, orientation and margins, add page breaks, headers, footers and page numbers, make an automatic contents list, check the print preview, print and save as PDF, with diagrams, pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "page-size-orientation-and-margins",
+   "lesson": "page-size-orientation-and-margins",
+   "title": "Page size, orientation and margins",
+   "intro": "<p>Set up the page <strong>before</strong> you type. If you change it later, all your lines and pages move.</p><ul><li><strong>A4</strong> is the usual paper in most countries. In the USA and Canada it is <strong>Letter</strong>.</li><li>Use <strong>portrait</strong> for letters, stories and reports.</li><li>Use <strong>landscape</strong> for wide tables and signs.</li></ul>",
+   "terms": [
+    {
+     "term": "Page size",
+     "say": "The size of the paper, such as A4 or Letter."
+    },
+    {
+     "term": "Portrait",
+     "say": "The page is taller than it is wide."
+    },
+    {
+     "term": "Landscape",
+     "say": "The page is wider than it is tall."
+    },
+    {
+     "term": "Margin",
+     "say": "The empty space between the edge of the paper and your text."
+    }
+   ],
+   "steps": [
+    "Click the <strong>Layout</strong> tab.",
+    "Click <strong>Size</strong> and choose the paper that is in your printer.",
+    "Click <strong>Orientation</strong> and choose Portrait or Landscape.",
+    "Click <strong>Margins</strong> and choose Normal, Narrow, Moderate or Wide."
+   ],
+   "word": {
+    "path": "Layout > Size, Orientation or Margins",
+    "note": "Word starts with <strong>Normal</strong> margins: 2.54 cm (1 inch) on every side. Click <strong>Custom Margins</strong> to type your own. Some printers cannot print close to the edge of the paper, so do not make them too small."
+   },
+   "images": [
+    {
+     "src": "word-course/page-size-and-orientation.svg",
+     "alt": "On the left, a tall A4 page, 21 cm wide and 29.7 cm tall, is portrait. On the right, the same paper turned on its side is landscape. A smaller A5 page is half as big",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/margins-around-the-text.svg",
+     "alt": "Three pages with the same text. Narrow margins of 1.27 cm leave a big box for the text. Normal margins are 2.54 cm. Wide margins, 5.08 cm at the sides, leave a thin box, so the lines are short and there are more of them",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A sign for a door",
+    "intro": "<p>Turn this page into a wide sign.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Quiet Room",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "Please do not talk here.",
+      "You can talk in the garden."
+     ],
+     "tools": [
+      "setup"
+     ]
+    },
+    "explain": [
+     "Click <strong>Orientation</strong> and choose <strong>Landscape</strong>.",
+     "Click <strong>Margins</strong> and choose <strong>Narrow</strong>.",
+     "Look at the small picture above the page. It shows the true shape of the paper."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making text smaller so that a wide table fits",
+     "why": "Small text is hard to read, and the page still has a lot of empty space below the table.",
+     "right": "Turn the page to landscape"
+    },
+    {
+     "wrong": "Making the margins nearly zero to save paper",
+     "why": "Many printers cannot print close to the edge, so some of your text may be missing.",
+     "right": "Choose Narrow, and look at the preview"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Turn the sign",
+     "task": "<p>Change this page to <strong>landscape</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Quiet Room",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Please do not talk here.",
+       "You can talk in the garden."
+      ],
+      "tools": [
+       "setup"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Quiet Room",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Please do not talk here.",
+       "You can talk in the garden."
+      ],
+      "page": {
+       "orient": "landscape"
+      }
+     },
+     "explain": "<p>Click Orientation, then Landscape.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A small booklet",
+     "task": "<p>This page will be part of a small booklet. Choose the size <strong>A5</strong> and <strong>Narrow</strong> margins.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Songs for the Bus",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Page one of our song book."
+      ],
+      "tools": [
+       "setup"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Songs for the Bus",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Page one of our song book."
+      ],
+      "page": {
+       "size": "a5",
+       "margins": "narrow"
+      }
+     },
+     "explain": "<p>Click Size, then A5. Next, click Margins, then Narrow.</p>"
+    }
+   ],
+   "remember": [
+    "Choose the page size, orientation and margins before you start typing.",
+    "Use portrait for most documents. Use landscape for wide tables and signs."
+   ]
+  },
+  {
+   "id": "page-breaks",
+   "lesson": "page-breaks",
+   "title": "Page breaks",
+   "intro": "<p>Word starts a new page by itself when a page is full. When you want a new page <strong>earlier</strong>, use a page break.</p><p>Do not press <kbd>Enter</kbd> again and again. The empty lines move when the text above them changes.</p>",
+   "terms": [
+    {
+     "term": "Page break",
+     "say": "A mark that ends the page and starts a new one."
+    },
+    {
+     "term": "Automatic page break",
+     "say": "A new page that Word starts by itself when the page is full."
+    }
+   ],
+   "steps": [
+    "Click at the start of the line that should go to the new page.",
+    "Click <strong>Insert</strong> &gt; <strong>Page Break</strong>, or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.",
+    "To see your page breaks, click <strong>¶</strong> on the Home tab.",
+    "To take one away, select it and press <kbd>Delete</kbd>."
+   ],
+   "word": {
+    "path": "Insert > Page Break",
+    "win": "Ctrl + Enter",
+    "note": "Click at the start of the line that should go to the new page first. Now you can see each page break. Select it and press <kbd>Delete</kbd>. An automatic page break cannot be deleted: it moves when your text gets longer or shorter."
+   },
+   "images": [
+    {
+     "src": "word-course/page-break-or-enter.svg",
+     "alt": "Three new lines are added to page 1. With a page break, part 2 stays at the top of page 2. With many empty lines made by Enter, part 2 moves down page 2. Ctrl and Enter together make a page break",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/two-kinds-of-page-break.svg",
+     "alt": "Left: page 1 is full, so Word starts page 2 by itself. This is an automatic page break. Right: page 1 is half empty, and you add a page break. It can be deleted",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One page for each place",
+    "intro": "<p>Lena is going away. Give the kitchen and the garden a page each.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "The Kitchen",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "Turn off the oven after use.",
+      {
+       "t": "The Garden",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "Water the roses in the evening."
+     ],
+     "tools": [
+      "break"
+     ]
+    },
+    "explain": [
+     "Click at the start of <strong>The Garden</strong>.",
+     "Click <strong>Page Break</strong>. The garden is on page 2.",
+     "Click <strong>¶</strong> to see the page break. Click it again to hide the marks."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing Enter until the text is on the next page",
+     "why": "If you add one line above, everything below it moves down.",
+     "right": "Press Ctrl + Enter once"
+    },
+    {
+     "wrong": "Clicking at the end of the heading first",
+     "why": "Then the heading stays on the old page, and only its text goes to the new one.",
+     "right": "Click at the start of the heading"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A new page",
+     "task": "<p>Start a new page at <strong>The Garden</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The Kitchen",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Turn off the oven after use.",
+       {
+        "t": "The Garden",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Water the roses in the evening."
+      ],
+      "tools": [
+       "break"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The Kitchen",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Turn off the oven after use.",
+       "\f",
+       {
+        "t": "The Garden",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Water the roses in the evening."
+      ]
+     },
+     "explain": "<p>Click at the start of The Garden. Then click Page Break.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "One page break too many",
+     "task": "<p>There are two page breaks here. Take away the one that splits <strong>The Garden</strong> from its text.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The Kitchen",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Turn off the oven after use.",
+       "\f",
+       {
+        "t": "The Garden",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "\f",
+       "Water the roses in the evening."
+      ],
+      "tools": [
+       "break"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The Kitchen",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Turn off the oven after use.",
+       "\f",
+       {
+        "t": "The Garden",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Water the roses in the evening."
+      ]
+     },
+     "explain": "<p>Click at the start of “Water the roses” and press Backspace. You can also click ¶, select the page break and press Delete.</p>"
+    }
+   ],
+   "remember": [
+    "To start a new page, press Ctrl + Enter. Do not press Enter again and again.",
+    "Text after a page break always starts on a new page, even if you add more text above it."
+   ]
+  },
+  {
+   "id": "headers-and-footers",
+   "lesson": "headers-and-footers",
+   "title": "Headers and footers",
+   "intro": "<p>A <strong>header</strong> is at the top of every page and a <strong>footer</strong> is at the bottom. Use them for things that every page needs, such as the title, your name or the date.</p>",
+   "terms": [
+    {
+     "term": "Header",
+     "say": "Text at the top of every page, such as the title. (It is not the same as the header row of a table.)"
+    },
+    {
+     "term": "Footer",
+     "say": "Text at the bottom of every page, such as your name."
+    },
+    {
+     "term": "Header & Footer tab",
+     "say": "A tab of tools for headers and footers. It shows only when you are working in one."
+    }
+   ],
+   "steps": [
+    "Click <strong>Insert</strong> &gt; <strong>Header</strong> &gt; <strong>Edit Header</strong>. For the bottom, choose <strong>Footer</strong>.",
+    "Type your text. The main text is grey while you do it.",
+    "Click <strong>Close Header and Footer</strong>, or press <kbd>Esc</kbd>.",
+    "To change it later, double-click the top or bottom of any page."
+   ],
+   "word": {
+    "path": "Insert > Header, or Footer",
+    "mouse": "Double-click the top or bottom of a page",
+    "note": "Word shows some ready-made designs. Choose <strong>Edit Header</strong> to type your own. To finish, click <strong>Close Header and Footer</strong> or press <kbd>Esc</kbd>. To put the text on the right, click in the header and use <strong>Home</strong> &gt; <strong>Align Right</strong>."
+   },
+   "images": [
+    {
+     "src": "word-course/header-and-footer.svg",
+     "alt": "A page with three parts. The header is at the top and says My Travel Diary. The main text is in the middle. The footer is at the bottom and says Rosa",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/one-header-every-page.svg",
+     "alt": "The words Party Guide are typed once in the header. Arrows go to three pages, and all of them have Party Guide at the top",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A small book about the sea",
+    "intro": "<p>Put the title of the book on both pages.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Crabs",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "Crabs have ten legs.",
+      "\f",
+      {
+       "t": "Starfish",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "Most starfish have five arms."
+     ],
+     "tools": [
+      "header"
+     ]
+    },
+    "explain": [
+     "Click <strong>Header</strong> &gt; <strong>Edit Header</strong> and type <strong>By the Sea</strong>.",
+     "Click <strong>Go to Footer</strong> and type your name.",
+     "Press <kbd>Esc</kbd>. Both pages have the title and your name."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the title as normal text at the top of each page",
+     "why": "It moves as soon as you add a line above it.",
+     "right": "Type it once in the header"
+    },
+    {
+     "wrong": "A header with a lot of text",
+     "why": "It is on every page, so it takes space and nobody reads it after page 1.",
+     "right": "Use a few words only"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The title on top",
+     "task": "<p>Type <strong>By the Sea</strong> in the header.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Crabs",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Crabs have ten legs.",
+       "\f",
+       {
+        "t": "Starfish",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Most starfish have five arms."
+      ],
+      "tools": [
+       "header"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Crabs",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Crabs have ten legs.",
+       "\f",
+       {
+        "t": "Starfish",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Most starfish have five arms."
+      ],
+      "page": {
+       "header": "By the Sea"
+      }
+     },
+     "explain": "<p>Click Header, then Edit Header, and type the title. Press Esc.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A name on the right",
+     "task": "<p>The header has a spelling mistake. Correct it to <strong>By the Sea</strong>. Then type <strong>Omar</strong> in the footer, on the <strong>right</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Crabs",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Crabs have ten legs.",
+       "\f",
+       {
+        "t": "Starfish",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Most starfish have five arms."
+      ],
+      "tools": [
+       "header"
+      ],
+      "page": {
+       "header": "By the See"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Crabs",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Crabs have ten legs.",
+       "\f",
+       {
+        "t": "Starfish",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Most starfish have five arms."
+      ],
+      "page": {
+       "header": "By the Sea",
+       "footer": "Omar",
+       "footer_align": "right"
+      }
+     },
+     "explain": "<p>Double-click the header and correct it. Click Go to Footer, type Omar and click the Align Right button in the same row.</p>"
+    }
+   ],
+   "remember": [
+    "Type a header or footer once, and Word shows it on every page.",
+    "Double-click the top or bottom of the page to change it. Press Esc to go back to your text."
+   ]
+  },
+  {
+   "id": "page-numbers",
+   "lesson": "page-numbers",
+   "title": "Page numbers",
+   "intro": "<p>A page number is a <strong>field</strong>: Word fills it in. So page 1 shows 1, page 2 shows 2, and the numbers are still correct when you add a page.</p>",
+   "terms": [
+    {
+     "term": "Page number",
+     "say": "A number that Word puts on each page and keeps correct for you."
+    },
+    {
+     "term": "Field",
+     "say": "A part of a document that Word fills in for you, such as a page number."
+    }
+   ],
+   "steps": [
+    "Click <strong>Insert</strong> &gt; <strong>Page Number</strong>.",
+    "Choose <strong>Top of Page</strong> or <strong>Bottom of Page</strong>.",
+    "Choose where it goes: on the left, in the center or on the right.",
+    "Press <kbd>Esc</kbd> to go back to your text."
+   ],
+   "word": {
+    "path": "Insert > Page Number > Bottom of Page",
+    "note": "Then choose where the number goes, such as <strong>Plain Number 2</strong> for the center. For no number on the title page, tick <strong>Different First Page</strong> on the Header &amp; Footer tab. Our practice page does not have it."
+   },
+   "images": [
+    {
+     "src": "word-course/a-page-number-is-a-field.svg",
+     "alt": "Three pages called Spring, Summer and Autumn. One page number field gives them the numbers 1, 2 and 3. If you type the number 1 in the footer, every page says 1",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/page-numbers-count-again.svg",
+     "alt": "Before: Breakfast is page 1 and Dinner is page 2. A new page called Lunch is added between them. After: Lunch is page 2 and Dinner is page 3",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three pages about the moon",
+    "intro": "<p>Number these pages.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "New Moon",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "We cannot see it.",
+      "\f",
+      {
+       "t": "Half Moon",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "We see half of the bright side.",
+      "\f",
+      {
+       "t": "Full Moon",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "The whole side that we see is bright."
+     ],
+     "tools": [
+      "number",
+      "break"
+     ]
+    },
+    "explain": [
+     "Click <strong>Page Number</strong> and choose <strong>Bottom of Page, Right</strong>.",
+     "Scroll down to see 1, 2 and 3.",
+     "Click at the start of <strong>Half Moon</strong> and press <kbd>Backspace</kbd>. Now there are two pages, and the numbers are 1 and 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing 1 in the footer",
+     "why": "The footer is the same on all pages, so every page says 1.",
+     "right": "Insert > Page Number"
+    },
+    {
+     "wrong": "Typing a number at the end of each page",
+     "why": "All your numbers are wrong as soon as you add or delete a page.",
+     "right": "Let Word count"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Number the pages",
+     "task": "<p>Put a page number at the <strong>bottom</strong> of the page, in the <strong>center</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "New Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We cannot see it.",
+       "\f",
+       {
+        "t": "Half Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We see half of the bright side.",
+       "\f",
+       {
+        "t": "Full Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The whole side that we see is bright."
+      ],
+      "tools": [
+       "number"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "New Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We cannot see it.",
+       "\f",
+       {
+        "t": "Half Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We see half of the bright side.",
+       "\f",
+       {
+        "t": "Full Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The whole side that we see is bright."
+      ],
+      "page": {
+       "number": "bottom center"
+      }
+     },
+     "explain": "<p>Click Page Number, then Bottom of Page, Center.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "To the top",
+     "task": "<p>The page number is at the bottom. Move it to the <strong>top</strong>, on the <strong>right</strong>, and type <strong>The Moon</strong> in the footer.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "New Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We cannot see it.",
+       "\f",
+       {
+        "t": "Half Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We see half of the bright side.",
+       "\f",
+       {
+        "t": "Full Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The whole side that we see is bright."
+      ],
+      "tools": [
+       "header",
+       "number"
+      ],
+      "page": {
+       "number": "bottom center"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "New Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We cannot see it.",
+       "\f",
+       {
+        "t": "Half Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We see half of the bright side.",
+       "\f",
+       {
+        "t": "Full Moon",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The whole side that we see is bright."
+      ],
+      "page": {
+       "number": "top right",
+       "footer": "The Moon"
+      }
+     },
+     "explain": "<p>Click Page Number and choose Top of Page, Right. Then click Footer, Edit Footer, and type The Moon.</p>"
+    }
+   ],
+   "remember": [
+    "Do not type page numbers by hand. Use Insert &gt; Page Number.",
+    "Word changes the numbers for you when you add or delete a page."
+   ]
+  },
+  {
+   "id": "an-automatic-contents-list",
+   "lesson": "an-automatic-contents-list",
+   "title": "An automatic contents list",
+   "intro": "<p>Word can read your <strong>headings</strong> and make a contents list with page numbers. In Word it is called a <strong>Table of Contents</strong>.</p><p>The list is a kind of photo of your headings. If you change the document, you have to take a new photo: click <strong>Update Table</strong>.</p>",
+   "terms": [
+    {
+     "term": "Contents list",
+     "say": "A list of the headings in a document and the page each one is on. Word calls it a Table of Contents."
+    },
+    {
+     "term": "References tab",
+     "say": "The tab that has the Table of Contents button."
+    },
+    {
+     "term": "Update Table",
+     "say": "Makes the contents list match the document again."
+    }
+   ],
+   "steps": [
+    "Give every part a heading style: <strong>Heading 1</strong> or <strong>Heading 2</strong>.",
+    "Click where the list should go, such as the empty line under the title.",
+    "Click <strong>References</strong> &gt; <strong>Table of Contents</strong> and choose an automatic one.",
+    "After any change, click <strong>Update Table</strong> &gt; <strong>Update entire table</strong> &gt; <strong>OK</strong>."
+   ],
+   "word": {
+    "path": "References > Table of Contents > Automatic Table 1",
+    "note": "In Word, hold <kbd>Ctrl</kbd> and click a line of the list to go to that heading. On our page, just click it. On a Mac, the names of the automatic styles are different, such as <strong>Classic</strong>. <strong>Update page numbers only</strong> does not look at the words. If a heading is new or has changed, choose <strong>Update entire table</strong>."
+   },
+   "images": [
+    {
+     "src": "word-course/contents-list-from-headings.svg",
+     "alt": "Three pages have the headings The Library, Science Rooms and The Hall. Arrows go from each heading to a line in the contents list, which shows its page number: 1, 2 and 3",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/update-the-contents-list.svg",
+     "alt": "The heading Trains was changed to Trains and Trams, and it moved from page 2 to page 3. The old list says Trains, page 2. Update page numbers only gives Trains, page 3. Update entire table gives Trains and Trams, page 3",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A guide to the park",
+    "intro": "<p>Make a contents list and keep it correct.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Our Park",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "",
+      {
+       "t": "Playground",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "It has swings and a long slide.",
+      "\f",
+      {
+       "t": "Lake",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "You can rent a small boat."
+     ],
+     "tools": [
+      "contents",
+      "style"
+     ]
+    },
+    "explain": [
+     "Click the empty line under the title. Click <strong>Table of Contents</strong>.",
+     "Change <strong>Lake</strong> to <strong>Boat Lake</strong>. The list still says Lake.",
+     "Click <strong>Update Table</strong>, choose <strong>Update entire table</strong> and click <strong>OK</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the list by hand",
+     "why": "It takes a long time, and the page numbers are soon wrong.",
+     "right": "References > Table of Contents"
+    },
+    {
+     "wrong": "Correcting a word in the list itself",
+     "why": "The next update brings the old word back.",
+     "right": "Correct the heading, then update the table"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Something is missing",
+     "task": "<p>The part <strong>Café</strong> is new, and it is not in the list. Update the list.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Contents",
+        "look": "s:20 c:teal",
+        "f": "st:toct sb:12 sa:4"
+       },
+       {
+        "t": "Playground\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Lake\t2",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Playground",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "It has swings and a long slide.",
+       "\f",
+       {
+        "t": "Lake",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "You can rent a small boat.",
+       {
+        "t": "Café",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "It sells soup and cake."
+      ],
+      "tools": [
+       "contents"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Contents",
+        "look": "s:20 c:teal",
+        "f": "st:toct sb:12 sa:4"
+       },
+       {
+        "t": "Playground\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Lake\t2",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Café\t2",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Playground",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "It has swings and a long slide.",
+       "\f",
+       {
+        "t": "Lake",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "You can rent a small boat.",
+       {
+        "t": "Café",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "It sells soup and cake."
+      ]
+     },
+     "explain": "<p>Click Update Table. Choose Update entire table and click OK. Update page numbers only would not add a new heading.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The wrong page",
+     "task": "<p>Lake is on page 2 now, but the list says page 1. The words are right. Correct only the <strong>page numbers</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Contents",
+        "look": "s:20 c:teal",
+        "f": "st:toct sb:12 sa:4"
+       },
+       {
+        "t": "Playground\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Lake\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Playground",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "It has swings and a long slide.",
+       "\f",
+       {
+        "t": "Lake",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "You can rent a small boat."
+      ],
+      "tools": [
+       "contents"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Contents",
+        "look": "s:20 c:teal",
+        "f": "st:toct sb:12 sa:4"
+       },
+       {
+        "t": "Playground\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Lake\t2",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Playground",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "It has swings and a long slide.",
+       "\f",
+       {
+        "t": "Lake",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "You can rent a small boat."
+      ]
+     },
+     "explain": "<p>Click Update Table. Update page numbers only is chosen already, so click OK.</p>"
+    }
+   ],
+   "remember": [
+    "Use heading styles first. Word makes the contents list from your headings.",
+    "The list does not change as you type. Choose Update Table, then Update entire table."
+   ]
+  },
+  {
+   "id": "print-preview-printing-and-pdf",
+   "lesson": "print-preview-printing-and-pdf",
+   "title": "Print preview, printing and PDF",
+   "intro": "<p>Look at every page in the <strong>print preview</strong> before you print. Look for:</p><ul><li>an empty page</li><li>one lonely line on the last page</li><li>a wide table that does not fit</li></ul><p>To share a document that nobody needs to change, save it as a <strong>PDF</strong>.</p>",
+   "terms": [
+    {
+     "term": "Print preview",
+     "say": "A picture of how your pages will look on paper."
+    },
+    {
+     "term": "Page range",
+     "say": "The pages you choose to print, such as 2-4."
+    },
+    {
+     "term": "PDF",
+     "say": "A kind of file that keeps its layout, so it looks the same on most devices."
+    }
+   ],
+   "steps": [
+    "Press <kbd>Ctrl</kbd> + <kbd>P</kbd>, or click <strong>File</strong> &gt; <strong>Print</strong>.",
+    "Look at each page with the arrows.",
+    "For only some pages, type them in the <strong>Pages</strong> box, such as <strong>2-4</strong>.",
+    "Choose the number of copies and click <strong>Print</strong>.",
+    "For a PDF, click <strong>File</strong> &gt; <strong>Save As</strong> and choose <strong>PDF</strong> in the list of file types."
+   ],
+   "word": {
+    "path": "File > Print",
+    "win": "Ctrl + P",
+    "note": "Use the arrows under the preview to see each page. For some of the pages, type them in the <strong>Pages</strong> box, such as <strong>2-4</strong> or <strong>1, 3</strong>. For a PDF: <strong>File</strong> &gt; <strong>Save As</strong>. Choose PDF in the list of file types. <strong>File</strong> &gt; <strong>Export</strong> &gt; <strong>Create PDF/XPS</strong> does the same job."
+   },
+   "images": [
+    {
+     "src": "word-course/print-preview.svg",
+     "alt": "The Print screen. On the left: 1 copy, pages 2-3 and the Print button. On the right: a picture of page 2 as it will look on paper, with arrows to go to the other pages",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/word-file-or-pdf.svg",
+     "alt": "Two files. menu.docx is for you: it is easy to change, but it can look different on another computer. menu.pdf is for other people: it keeps its layout and looks the same on most devices",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Print one page",
+    "intro": "<p>You need two copies of the page about snacks. This is practice, so nothing is really printed.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Film Evening",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "We start at 6:00.",
+      "\f",
+      {
+       "t": "Snacks",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "Popcorn and juice",
+      "\f",
+      {
+       "t": "Getting Home",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "The last bus is at 9:15."
+     ],
+     "tools": [
+      "print",
+      "pdf"
+     ],
+     "page": {
+      "number": "bottom center"
+     },
+     "save": {
+      "folders": [
+       "Documents",
+       "School"
+      ],
+      "name": "Document1"
+     }
+    },
+    "explain": [
+     "Click <strong>Print</strong> and find Snacks with the arrows. It is page 2.",
+     "Type <strong>2</strong> for the copies and <strong>2</strong> for the pages. Then click the green <strong>Print</strong> button.",
+     "Click <strong>Save As</strong>, choose <strong>PDF</strong> and click <strong>Save</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Printing 30 pages when you need only one",
+     "why": "It wastes paper and ink.",
+     "right": "Type the page number in the Pages box"
+    },
+    {
+     "wrong": "Deleting the .docx file after you make a PDF",
+     "why": "A PDF is made for reading. It is much harder to change.",
+     "right": "Keep both files"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Less empty space",
+     "task": "<p>These lines are very short, because the margins are huge. Change the margins to <strong>Normal</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Lost: a Grey Scarf",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "I lost it on Tuesday, on the bus or near the library. It is long and soft, and it has a small red star on one end."
+      ],
+      "tools": [
+       "setup",
+       "print"
+      ],
+      "page": {
+       "margins": [
+        2.54,
+        2.54,
+        7,
+        7
+       ]
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Lost: a Grey Scarf",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "I lost it on Tuesday, on the bus or near the library. It is long and soft, and it has a small red star on one end."
+      ],
+      "page": {
+       "margins": "normal"
+      }
+     },
+     "explain": "<p>Click Margins, then Normal. Click Print to see the new page.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two pages, not three",
+     "task": "<p>Snacks and Getting Home are short. Put them together on page 2, so that you print only <strong>two pages</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Film Evening",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We start at 6:00.",
+       "\f",
+       {
+        "t": "Snacks",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Popcorn and juice",
+       "\f",
+       {
+        "t": "Getting Home",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The last bus is at 9:15."
+      ],
+      "tools": [
+       "break",
+       "print"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Film Evening",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We start at 6:00.",
+       "\f",
+       {
+        "t": "Snacks",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Popcorn and juice",
+       {
+        "t": "Getting Home",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The last bus is at 9:15."
+      ]
+     },
+     "explain": "<p>Click at the start of Getting Home and press Backspace. The page break goes. Then click Print to check: there are 2 pages.</p>"
+    }
+   ],
+   "remember": [
+    "Look at the print preview before you print. It can save paper and ink.",
+    "Keep the .docx file so that you can make changes. Share a PDF when the layout must stay the same."
+   ]
+  }
+ ]
+}

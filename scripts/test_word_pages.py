@@ -3,8 +3,8 @@ Run: python3 generate.py, python3 -m http.server 8765 in build/, then python3 sc
 import asyncio, json
 from playwright.async_api import async_playwright
 KEY="computelounge-wordcourse-v1"; B="http://localhost:8765/word-course/"
-S={n:[l["id"] for l in json.load(open(f"content/word-course/section-{n}.json"))["lessons"]] for n in (1,2,3,4,5)}
-L=S[1]+S[2]+S[3]+S[4]+S[5]+["section-1-notes","section-2-notes","section-3-notes","section-4-notes","section-5-notes","index"]
+S={n:[l["id"] for l in json.load(open(f"content/word-course/section-{n}.json"))["lessons"]] for n in (1,2,3,4,5,6,7,8)}
+L=sum(S.values(),[])+[f"section-{n}-notes" for n in S]+["index"]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome"); bad=0; seen=0

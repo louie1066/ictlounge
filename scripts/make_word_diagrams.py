@@ -765,6 +765,118 @@ def section_7():
     write("title-above-the-table", "Two ways to give a table a title. A title in a merged top row can confuse a screen reader, because it counts the cells. A title on its own line above the table is better", p)
 
 
+def section_8():
+    left = lambda x, y, s, size=20, **kw: text(x, y, s, size=size, anchor="start", **kw)
+    bars = lambda x, y, w, n, gap=16, short=0.6: "".join(f'<rect x="{x}" y="{y + k * gap}" width="{w * (short if k == n - 1 else 1):.0f}" height="6" rx="3" fill="#94a3b8"/>' for k in range(n))   # lines of text
+    head = lambda x, y, w: f'<rect x="{x}" y="{y}" width="{w}" height="11" rx="3" fill="#0f4761"/>'
+    dots = lambda x1, x2, y: f'<path d="M{x1} {y}H{x2}" stroke="{LINE}" stroke-width="2.5" stroke-dasharray="2 5"/>'
+
+    # Course page picture
+    write("section-8-pages-and-printing", "Three pages of one document side by side. The first has the title My Club and a contents list. Every page has a header and its own number: 1, 2 and 3", [
+        *[x for k in range(3) for x in (page(22 + k * 148, 40, 138, 196), text(91 + k * 148, 62, "My Club", size=17, fill="#475569"), text(91 + k * 148, 226, str(k + 1), size=19, bold=True, fill=WD))],
+        left(36, 96, "Contents", 19, bold=True, fill="#0f4761"), *[y for k, t in enumerate(("Join", "Play", "Rules")) for y in (left(36, 124 + k * 26, t, 17), dots(84, 128, 121 + k * 26), left(134, 124 + k * 26, str(k + 1), 17))],
+        head(184, 84, 70), bars(184, 108, 110, 5), head(332, 84, 60), bars(332, 108, 110, 3),
+        box(60, 262, 360, 52, BLUE, rx=10), text(240, 296, "Page by page", size=24, bold=True)], h=340, w=480)
+
+    # 1. Size and orientation
+    write("page-size-and-orientation", "On the left, a tall A4 page, 21 cm wide and 29.7 cm tall, is portrait. On the right, the same paper turned on its side is landscape. A smaller A5 page is half as big", [
+        text(320, 36, "The same paper, two ways", size=26, bold=True), page(40, 60, 189, 267), head(64, 88, 90), bars(64, 116, 140, 9, 20), text(134, 354, "Portrait", size=23, bold=True, fill=WD), text(134, 380, "taller than it is wide", size=18),
+        page(268, 60, 267, 189), head(292, 88, 110), bars(292, 116, 218, 5, 20), text(401, 276, "Landscape", size=23, bold=True, fill=WD), text(401, 302, "wider than it is tall", size=18),
+        page(558, 114, 67, 95), text(592, 168, "A5", size=20, bold=True), text(592, 236, "half of", size=17), text(592, 257, "A4", size=17),
+        box(268, 326, 357, 62, GREY, rx=10, sw=2), text(446, 352, "A4 paper: 21 cm x 29.7 cm", size=20, bold=True), text(446, 377, "USA and Canada: Letter", size=18),
+        box(40, 408, 585, 54, BLUE, rx=10), text(332, 442, "Portrait for letters. Landscape for wide tables and signs.", size=20, bold=True)])
+
+    # 2. Margins
+    p = [text(320, 36, "Margins are the empty space", size=26, bold=True)]
+    for x, name, m in ((30, "Narrow", 12), (236, "Normal", 23), (442, "Wide", 46)):
+        t = 12 if name == "Narrow" else 23
+        p += [page(x, 58, 168, 238), f'<rect x="{x + m}" y="{58 + t}" width="{168 - 2 * m}" height="{238 - 2 * t}" fill="#dbeafe" stroke="{WD}" stroke-width="2" stroke-dasharray="6 4"/>', bars(x + m + 6, 58 + t + 12, 168 - 2 * m - 12, {"Narrow": 5, "Normal": 6, "Wide": 9}[name], 20), text(x + 84, 326, name, size=22, bold=True)]
+    p += [text(114, 352, "1.27 cm", size=18), text(320, 352, "2.54 cm", size=18), text(526, 352, "5.08 cm at the sides", size=18), box(40, 376, 560, 84, AMBER, rx=10), text(320, 410, "The text stays inside the blue box.", size=21, bold=True), text(320, 440, "Wide margins: short lines, and more of them", size=20)]
+    write("margins-around-the-text", "Three pages with the same text. Narrow margins of 1.27 cm leave a big box for the text. Normal margins are 2.54 cm. Wide margins, 5.08 cm at the sides, leave a thin box, so the lines are short and there are more of them", p)
+
+    # 3. Page break or Enter
+    p = [text(320, 36, "You add three lines to page 1", size=26, bold=True), text(166, 70, "With a page break", size=21, bold=True, fill=GREEN[1]), text(474, 70, "With lots of Enters", size=21, bold=True, fill=RED[1])]
+    for x, good in ((30, True), (338, False)):
+        p += [page(x, 84, 130, 184), head(x + 14, 102, 50), bars(x + 14, 124, 102, 2), "".join(f'<rect x="{x + 14}" y="{156 + k * 16}" width="102" height="6" rx="3" fill="#f59e0b"/>' for k in range(3)), page(x + 142, 84, 130, 184)]
+        p += [f'<path d="M{x + 12} 216H{x + 118}" stroke="{WD}" stroke-width="3" stroke-dasharray="4 4"/>', text(x + 65, 240, "Page Break", size=17, fill=WD), head(x + 156, 102, 70), bars(x + 156, 124, 102, 3)] if good else ["".join(left(x + 16, 214 + k * 17, "\u00b6", 17, fill="#b91c1c") for k in range(3)), "".join(left(x + 158, 116 + k * 20, "\u00b6", 17, fill="#b91c1c") for k in range(3)), head(x + 156, 168, 70), bars(x + 156, 190, 102, 3)]
+    p += [text(166, 298, "Part 2 stays at the top", size=20), text(474, 298, "Part 2 moves down", size=20), *key(196, 326, "Ctrl", 80), text(296, 358, "+", size=26, bold=True), *key(316, 326, "Enter", 100), text(306, 402, "starts a new page", size=20), box(40, 416, 560, 48, GREEN, rx=10), text(320, 447, "A page break keeps its place", size=21, bold=True)]
+    write("page-break-or-enter", "Three new lines are added to page 1. With a page break, part 2 stays at the top of page 2. With many empty lines made by Enter, part 2 moves down page 2. Ctrl and Enter together make a page break", p)
+
+    # 4. Two kinds
+    write("two-kinds-of-page-break", "Left: page 1 is full, so Word starts page 2 by itself. This is an automatic page break. Right: page 1 is half empty, and you add a page break. It can be deleted", [
+        text(320, 36, "Two kinds of page break", size=26, bold=True), text(166, 74, "Automatic", size=22, bold=True, fill=AMBER[1]), text(474, 74, "Yours", size=22, bold=True, fill=WD),
+        page(30, 88, 130, 184), bars(44, 106, 102, 10, 16, 1), page(172, 88, 130, 184), bars(186, 106, 102, 4), page(338, 88, 130, 184), bars(352, 106, 102, 3), f'<path d="M350 166H456" stroke="{WD}" stroke-width="3" stroke-dasharray="4 4"/>', text(403, 190, "Page Break", size=17, fill=WD), page(480, 88, 130, 184), bars(494, 106, 102, 4),
+        text(166, 304, "The page is full.", size=20), text(166, 332, "Word starts a new one.", size=20), text(474, 304, "You press Ctrl + Enter.", size=20), text(474, 332, "You can delete it.", size=20),
+        box(40, 360, 560, 100, BLUE, rx=10), text(320, 398, "Click \u00b6 on the Home tab to see your page breaks.", size=20, bold=True), text(320, 432, "Then you can select one and delete it.", size=20)])
+
+    # 5. Header and footer
+    write("header-and-footer", "A page with three parts. The header is at the top and says My Travel Diary. The main text is in the middle. The footer is at the bottom and says Rosa", [
+        text(320, 36, "The parts of a page", size=26, bold=True), page(60, 56, 290, 346), f'<rect x="78" y="68" width="254" height="40" rx="4" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="2" stroke-dasharray="6 4"/>', left(90, 95, "My Travel Diary", 20),
+        left(90, 150, "Day 1", 24, bold=True, fill="#0f4761"), bars(90, 172, 230, 8, 20), f'<rect x="78" y="350" width="254" height="40" rx="4" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="2" stroke-dasharray="6 4"/>', left(90, 377, "Rosa", 20),
+        left(420, 86, "Header", 24, bold=True, fill=AMBER[1]), left(420, 112, "every page", 19), arrow("M410 88H344", color=AMBER[1], width=4), left(420, 232, "Main text", 24, bold=True, fill=WD), left(420, 258, "different on", 19), left(420, 282, "each page", 19), arrow("M410 234H336", color=WD, width=4),
+        left(420, 368, "Footer", 24, bold=True, fill=GREEN[1]), left(420, 394, "every page", 19), arrow("M410 370H344", color=GREEN[1], width=4), box(40, 418, 560, 46, BLUE, rx=10), text(320, 448, "Double-click the top or bottom to open it", size=21, bold=True)])
+
+    # 6. Once
+    p = [text(320, 36, "Type it once", size=26, bold=True)]
+    for k in range(3):
+        x = 40 + k * 196
+        p += [page(x, 150, 168, 220), f'<rect x="{x + 12}" y="160" width="144" height="32" rx="4" fill="{AMBER[0]}"/>', text(x + 84, 183, "Party Guide", size=20, bold=True), head(x + 18, 212, 80), bars(x + 18, 236, 132, 5, 20), text(x + 84, 396, f"Page {k + 1}", size=19)]
+    p += [box(200, 56, 240, 48, AMBER, rx=10), text(320, 88, "Party Guide", size=22, bold=True), *[arrow(f"M320 104L{124 + k * 196} 146", color=AMBER[1], width=4) for k in range(3)], box(40, 412, 560, 50, GREEN, rx=10), text(320, 444, "Change it once, and it changes on every page", size=21, bold=True)]
+    write("one-header-every-page", "The words Party Guide are typed once in the header. Arrows go to three pages, and all of them have Party Guide at the top", p)
+
+    # 7. A field
+    p = [text(320, 36, "One field, a different number on each page", size=25, bold=True)]
+    for k, m in enumerate(("Spring", "Summer", "Autumn")):
+        x = 40 + k * 196
+        p += [page(x, 62, 168, 220), left(x + 18, 98, m, 22, bold=True, fill="#0f4761"), bars(x + 18, 116, 132, 5, 20), f'<circle cx="{x + 84}" cy="258" r="18" fill="{BLUE[0]}" stroke="{WD}" stroke-width="3"/>', text(x + 84, 265, str(k + 1), size=21, bold=True)]
+    p += [box(180, 316, 280, 48, BLUE, rx=10), text(320, 347, "Page number (a field)", size=21, bold=True), *[arrow(f"M{240 + k * 80} 316L{124 + k * 196} 284", color=WD, width=4) for k in range(3)], box(40, 386, 560, 76, GREY, rx=10, sw=2), text(320, 418, "If you type 1 in the footer, every page says 1.", size=20), text(320, 446, "A field counts for you.", size=20, bold=True)]
+    write("a-page-number-is-a-field", "Three pages called Spring, Summer and Autumn. One page number field gives them the numbers 1, 2 and 3. If you type the number 1 in the footer, every page says 1", p)
+
+    # 8. Counting again
+    p = [text(320, 36, "You add a page. Word counts again.", size=26, bold=True)]
+    for y, names, new in ((62, ("Breakfast", "Dinner"), None), (262, ("Breakfast", "Lunch", "Dinner"), 1)):
+        x0 = 320 - len(names) * 85
+        for k, m in enumerate(names):
+            x = x0 + k * 170
+            p += [page(x + 10, y, 150, 130), text(x + 85, y + 36, m, size=22, bold=True, fill="#0f4761"), bars(x + 28, y + 52, 114, 2), text(x + 85, y + 116, str(k + 1), size=24, bold=True, fill=GREEN[1] if new and k else WD)]
+            if new == k:
+                p.append(f'<rect x="{x + 4}" y="{y - 6}" width="162" height="142" rx="6" fill="none" stroke="{AMBER[1]}" stroke-width="4" stroke-dasharray="8 5"/>')
+    p += [arrow("M320 200V248", width=5), left(340, 232, "a new page", 20, fill=AMBER[1], bold=True), box(40, 414, 560, 48, GREEN, rx=10), text(320, 445, "Dinner was page 2. Now it is page 3.", size=21, bold=True)]
+    write("page-numbers-count-again", "Before: Breakfast is page 1 and Dinner is page 2. A new page called Lunch is added between them. After: Lunch is page 2 and Dinner is page 3", p)
+
+    # 9. From headings
+    p = [text(320, 36, "Word makes the list from your headings", size=25, bold=True), page(24, 66, 250, 250), left(46, 106, "Contents", 24, bold=True, fill="#0f4761")]
+    for k, (t, n) in enumerate((("The Library", 1), ("Science Rooms", 2), ("The Hall", 3))):
+        p += [left(46, 150 + k * 44, t, 20), dots(62 + len(t) * 10, 236, 146 + k * 44), left(242, 150 + k * 44, str(n), 20, bold=True), page(400, 62 + k * 92, 200, 80), left(414, 94 + k * 92, t, 20, bold=True, fill="#0f4761"), bars(414, 106 + k * 92, 160, 2), text(584, 134 + k * 92, str(n), size=19, bold=True), arrow(f"M394 {100 + k * 92}L282 {144 + k * 44}", color=WD, width=4)]
+    p += [box(40, 356, 560, 104, BLUE, rx=10), text(320, 390, "1. Give each part the style Heading 1 or Heading 2.", size=20), text(320, 418, "2. Click References, then Table of Contents.", size=20), text(320, 446, "Bold text is not a heading, so it is not in the list.", size=19, bold=True)]
+    write("contents-list-from-headings", "Three pages have the headings The Library, Science Rooms and The Hall. Arrows go from each heading to a line in the contents list, which shows its page number: 1, 2 and 3", p)
+
+    # 10. Update
+    p = [text(320, 36, "Trains is now Trains and Trams, on page 3", size=24, bold=True)]
+    for x, title, rows, col, note in ((20, "Before", (("Buses", 1), ("Trains", 2)), GREY, "the old words"), (226, "Numbers only", (("Buses", 1), ("Trains", 3)), AMBER, "only the numbers"), (432, "Entire table", (("Buses", 1), ("Trams...", 3)), GREEN, "words and numbers")):
+        if x == 432:
+            rows = (("Buses", 1), ("Trains and", ""), ("Trams", 3))
+        p += [box(x, 62, 188, 46, col, rx=8, sw=2), text(x + 94, 92, title, size=20, bold=True), page(x, 118, 188, 168), left(x + 16, 150, "Contents", 20, bold=True, fill="#0f4761")]
+        p += [z for k, (t, n) in enumerate(rows) for z in (left(x + 16, 184 + k * (34 if len(rows) == 2 else 28), t, 19), dots(x + 26 + len(t) * 10, x + 150, 180 + k * (34 if len(rows) == 2 else 28)) if n else "", left(x + 158, 184 + k * (34 if len(rows) == 2 else 28), str(n), 19, bold=True))]
+        p.append(text(x + 94, 312, note, size=18))
+    p += [box(40, 336, 560, 124, BLUE, rx=10), text(320, 370, "The list does not change by itself.", size=21, bold=True), text(320, 402, "Click Update Table. For new or changed headings,", size=20), text(320, 430, "choose Update entire table.", size=20)]
+    write("update-the-contents-list", "The heading Trains was changed to Trains and Trams, and it moved from page 2 to page 3. The old list says Trains, page 2. Update page numbers only gives Trains, page 3. Update entire table gives Trains and Trams, page 3", p)
+
+    # 11. Print preview
+    p = [text(320, 36, "Look before you print", size=26, bold=True), f'<rect x="24" y="56" width="592" height="318" rx="8" fill="#e2e8f0" stroke="{LINE}" stroke-width="2"/>', left(48, 98, "Print", 26, bold=True), left(48, 142, "Copies", 20), box(140, 118, 60, 34, PAPER, rx=4, sw=2), text(170, 142, "1", size=20),
+         left(48, 194, "Pages", 20), box(140, 170, 90, 34, PAPER, rx=4, sw=2), text(185, 194, "2-3", size=20), box(48, 230, 120, 46, GREEN, rx=8), text(108, 260, "Print", size=21, bold=True),
+         page(330, 74, 176, 248), text(418, 100, "Sports Day", size=18, fill="#475569"), head(350, 118, 90), bars(350, 142, 136, 6, 20), text(418, 310, "2", size=18, bold=True), text(418, 354, "\u25c0  Page 2 of 3  \u25b6", size=20, bold=True),
+         box(24, 390, 592, 74, AMBER, rx=10), text(320, 420, "Check every page with the arrows.", size=20, bold=True), text(320, 448, "2-3 prints pages 2 and 3. 1, 3 prints pages 1 and 3.", size=20)]
+    write("print-preview", "The Print screen. On the left: 1 copy, pages 2-3 and the Print button. On the right: a picture of page 2 as it will look on paper, with arrows to go to the other pages", p)
+
+    # 12. .docx or PDF
+    p = [text(320, 36, "Two files, two jobs", size=26, bold=True)]
+    for x, name, col, rows in ((30, "menu.docx", BLUE, ("For you", "Easy to change", "Can look different on", "another computer")), (330, "menu.pdf", RED, ("For other people", "Keeps its layout", "Looks the same on", "most devices"))):
+        p += [box(x, 58, 280, 306, col, rx=12), page(x + 85, 76, 110, 130), head(x + 99, 96, 60), bars(x + 99, 118, 82, 3), f'<rect x="{x + 85}" y="172" width="110" height="34" fill="{col[1]}"/>', text(x + 140, 196, "Word" if "docx" in name else "PDF", size=20, bold=True, fill="#ffffff"), text(x + 140, 238, name, size=22, bold=True), *[text(x + 140, 270 + k * 28, t, size=19, bold=k == 0) for k, t in enumerate(rows)]]
+    p += [box(40, 386, 560, 76, GREEN, rx=10), text(320, 418, "Keep the .docx file. Share the PDF.", size=22, bold=True), text(320, 446, "File, Save As, then choose PDF", size=20)]
+    write("word-file-or-pdf", "Two files. menu.docx is for you: it is easy to change, but it can look different on another computer. menu.pdf is for other people: it keeps its layout and looks the same on most devices", p)
+
+
 section_1()
 section_2()
 section_3()
@@ -772,6 +884,7 @@ section_4()
 section_5()
 section_6()
 section_7()
+section_8()
 
 if __name__ == "__main__":
     print(len(ALT), "diagrams written to", OUT)

@@ -11,7 +11,8 @@ from urllib.parse import unquote
 
 from docx import Document
 from docx.oxml.ns import qn
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
+from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_COLOR_INDEX, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement, parse_xml
 from docx.shared import Cm, Pt, RGBColor
 
@@ -362,6 +363,117 @@ def section_7():
                     add_formatted(d, p)
         d.paragraphs[-1].paragraph_format.space_before = Pt(8)   # a small gap under the table
         save(d, name)
+
+
+def field(p, code, shown):
+    """A Word field in paragraph p, such as PAGE: Word works it out again when the file is opened or printed."""
+    for kind in ("begin", None, "separate", "text", "end"):
+        r = p.add_run()
+        if kind is None:
+            element("w:instrText", r._r).text = f" {code} "
+        elif kind == "text":
+            r.text = shown
+        else:
+            element("w:fldChar", r._r, fldCharType=kind)
+
+
+def section_8():
+    """The Walking Club handbook from the project (scripts/make_word_section8.py), before and after: real paper settings, page breaks, header, page number and contents list."""
+    from make_word_section8 import lessons
+    step = next(s for s in lessons()[-1]["steps"] if s.get("project"))
+    js = 'const W=require("./js/word-course.js"),s=JSON.parse(require("fs").readFileSync(0)),a=W.startParas(s.doc);console.log(JSON.stringify([a,W.parseSolution(s.solution,a).paras].map(l=>({paras:l,g:W.setupOf(l)}))))'
+    pages = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(step), text=True, capture_output=True, check=True, cwd=OUT.parent.parent).stdout)
+    for name, title, pg in zip(("section-8-practice.docx", "section-8-model-answer.docx"), ("Walking Club Handbook (practice)", "Walking Club Handbook (model answer)"), pages):
+        d, g = new_document(title), pg["g"]
+        s = d.sections[0]
+        w, h = {"a4": (21, 29.7), "a5": (14.8, 21), "letter": (21.59, 27.94)}[g["size"]]
+        s.page_width, s.page_height = Cm(w), Cm(h)
+        s.top_margin, s.bottom_margin, s.left_margin, s.right_margin = (Cm(m) for m in g["m"])
+        set_style(d, "Title", "s:28", "ls:1 sa:4")
+        set_style(d, "Heading 1", "s:20 c:teal", "sb:18 sa:4")
+        set_style(d, "Heading 2", "s:16 c:teal", "sb:8 sa:4")
+        styles = {"": "Normal", "title": "Title", "h1": "Heading 1", "h2": "Heading 2"}
+        wide = Cm(w - g["m"][2] - g["m"][3])
+        heads = [p["t"] for p in pg["paras"] if "st:h1" in p.get("f", "") or "st:h2" in p.get("f", "")]
+        marks, was, num, toc = 0, "", 0, [p for p in pg["paras"] if "st:toc" in p.get("f", "")]
+        for p in pg["paras"]:
+            f = dict(x.partition(":")[::2] for x in p.get("f", "").split())
+            st = f.get("st", "")
+            if st.startswith("toc"):
+                if st == "toct":   # the heading of the list has its own style, so it is not in the list. The list itself is a TOC field, with links to the headings
+                    body = contents_control(d)
+                    q = d.add_paragraph("Contents", style=toc_style(d, "TOC Heading", wide))
+                    body.append(q._p)
+                    continue
+                k, (words, n) = toc.index(p), p["t"].rsplit("\t", 1)
+                q = d.add_paragraph(style=toc_style(d, "toc 1" if st == "toc1" else "toc 2", wide))
+                if k == 1:
+                    for kind in ("begin", None, "separate"):
+                        r = q.add_run()
+                        if kind:
+                            element("w:fldChar", r._r, fldCharType=kind)
+                        else:
+                            element("w:instrText", r._r).text = ' TOC \\o "1-3" \\h \\z \\u '
+                link = element("w:hyperlink", q._p, anchor=f"_Toc{1000 + heads.index(words)}", history=1)
+                for part in (words, "\t"):
+                    r = q.add_run(part)
+                    link.append(r._r)
+                at = len(q._p)
+                field(q, f"PAGEREF _Toc{1000 + heads.index(words)} \\h", n)
+                for r in list(q._p)[at:]:
+                    link.append(r)
+                if p is toc[-1]:
+                    element("w:fldChar", q.add_run()._r, fldCharType="end")
+                body.append(q._p)
+                continue
+            if p["t"] == "\f":
+                d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+                continue
+            if f.get("li") and f["li"] != was:
+                num = new_list(d, f["li"])
+            was = f.get("li", "")
+            q = d.add_paragraph(p["t"], style=styles[st])
+            if was:
+                format_paragraph(d, q, p["f"], num)
+            if st in ("h1", "h2") and toc:   # the place each line of the list links to
+                marks += 1
+                a = element("w:bookmarkStart", None, id=marks, name=f"_Toc{1000 + heads.index(p['t'])}")
+                q._p.pPr.addnext(a)
+                element("w:bookmarkEnd", q._p, id=marks)
+        if g["h"][0]:
+            s.header.paragraphs[0].text = g["h"][0]
+            s.header.paragraphs[0].alignment = {"left": WD_ALIGN_PARAGRAPH.LEFT, "center": WD_ALIGN_PARAGRAPH.CENTER, "right": WD_ALIGN_PARAGRAPH.RIGHT}[g["h"][1]]
+        if g["n"]:
+            q = (s.header if g["n"].startswith("top") else s.footer).paragraphs[0]
+            q.alignment = {"left": WD_ALIGN_PARAGRAPH.LEFT, "center": WD_ALIGN_PARAGRAPH.CENTER, "right": WD_ALIGN_PARAGRAPH.RIGHT}[g["n"].split()[1]]
+            field(q, "PAGE", "1")
+        save(d, name)
+
+
+def contents_control(d):
+    """The frame Word puts around an automatic contents list, so that Update Table shows when you click in it. Returns the part the paragraphs go in."""
+    sdt = element("w:sdt")
+    gal = element("w:docPartObj", element("w:sdtPr", sdt))
+    element("w:docPartGallery", gal, val="Table of Contents")
+    element("w:docPartUnique", gal)
+    d.element.body.insert(len(d.element.body) - 1, sdt)
+    return element("w:sdtContent", sdt)
+
+
+def toc_style(d, name, wide):
+    """Word's own styles for a contents list. python-docx has none of them in its blank document."""
+    if name in [s.name for s in d.styles]:
+        return d.styles[name]
+    s = d.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH, builtin=True)
+    s.base_style = d.styles["Normal"]
+    if name == "TOC Heading":
+        s.font.size, s.font.color.rgb = Pt(20), RGBColor.from_string(COLOURS["teal"])
+        s.paragraph_format.space_before, s.paragraph_format.space_after = Pt(12), Pt(4)
+    else:
+        s.paragraph_format.space_after = Pt(5)
+        s.paragraph_format.left_indent = Cm(0.42 if name == "toc 2" else 0)
+        s.paragraph_format.tab_stops.add_tab_stop(wide, WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+    return s
 
 
 if __name__ == "__main__":
