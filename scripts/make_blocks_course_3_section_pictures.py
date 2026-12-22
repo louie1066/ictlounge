@@ -99,4 +99,20 @@ p.circle(x0, cy, 32, ("#1f2937", "#0f2a44"), 3); p.poly([(x0 + 18, cy), (x0 - 11
 p.tick(x1, cy, 28)
 c.add(5, "section-5-power.svg", p)
 
+# 6 The Great Expedition
+p = Pic("A maze with walls of snowmen. Pip keeps the wall on the right and follows it all the way to the flag at the end")
+S, X, Y = 66, 9, 5
+MAZE = ("####...", "o..###.", "##...#.", ".###.#.", "...#.F#")
+board(p, X, Y, 7, 5, S)
+at = lambda k, r: (X + k * S + S / 2, Y + r * S + S / 2)
+for r, row in enumerate(MAZE):
+    for k, ch in enumerate(row):
+        if ch == "#":
+            snowman(*at(k, r))
+(ax, ay), (bx, by), (cx, cy), (fx, fy) = at(0, 1), at(2, 1), at(4, 2), at(5, 4)
+p.line(f"M{ax + 28} {ay}H{bx}V{cy}H{cx}V{fy}H{fx - 26}", stroke=BLUE[1])
+p.circle(ax, ay, 23, ("#1f2937", "#0f2a44"), 3); p.poly([(ax + 13, ay), (ax - 8, ay - 12), (ax - 8, ay + 12)], ("#facc15", "#facc15"), 1)
+p.path(f"M{fx - 12} {fy + 24}V{fy - 24}", "#92400e", sw=5); p.poly([(fx - 9, fy - 24), (fx + 22, fy - 12), (fx - 9, fy)], ("#d93636", "#7f1d1d"), 2)
+c.add(6, "section-6-expedition.svg", p)
+
 c.patch()
