@@ -1,0 +1,74 @@
+"""Writes the Excel Advanced practice files and model answers into files/excel-advanced/ (one pair per section).
+Run: python3 scripts/make_excel_advanced_practice.py [section number]   (needs openpyxl: pip install openpyxl; with a number, only that section is written)
+Each practice file has the same task as the section's exam task, so learners can try it in Excel itself. All data is original."""
+import sys
+from pathlib import Path
+from openpyxl import Workbook
+from openpyxl.comments import Comment
+from openpyxl.styles import Font, Protection
+from openpyxl.workbook.defined_name import DefinedName
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+OUT = Path(__file__).resolve().parent.parent / "files" / "excel-advanced"
+OUT.mkdir(parents=True, exist_ok=True)
+BOLD = Font(bold=True)
+NOTE = Font(italic=True, color="1F4E79")
+
+
+def put(ws, cells, bold):
+    """Cells as typed on the page: numbers become numbers and formulas stay formulas."""
+    for key, raw in cells.items():
+        try:
+            ws[key] = raw if raw.startswith("=") else int(raw) if raw.isdigit() else float(raw)
+        except ValueError:
+            ws[key] = raw
+        if key in bold:
+            ws[key].font = BOLD
+
+
+def section_1():
+    from make_excel_advanced_section1 import kayak
+    steps = ["Exam task: Kayak Hire",
+             "Part 1: the formulas",
+             "1. On the Prices sheet, type one formula in C2 that uses mixed references. Copy it to C2:E4.",
+             "2. Name the cell B6 on the Prices sheet as Club_discount.",
+             "3. In B7 on the Prices sheet, work out the price of a single kayak for 1 hour (C2) after the club discount.",
+             "4. On the Bookings sheet, in E4:E19, work out the club price: the full price after the club discount. Use the name.",
+             "5. In E20, add up the club prices.",
+             "Part 2: ready for the shop",
+             "6. On the Prices sheet, add a note to B6: Club members only (Review > Notes > New Note).",
+             "7. On the Bookings sheet, freeze rows 1 to 3 and column A (View > Freeze Panes).",
+             "8. On the Bookings sheet, unlock only the cells staff type in, B4:C19 (Format Cells > Protection).",
+             "9. Protect the Bookings sheet (Review > Protect Sheet). Do not use a password.",
+             "10. Save your work: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        info, book, prices = wb.active, wb.create_sheet("Bookings"), wb.create_sheet("Prices")
+        info.title = "Task"
+        b, p = kayak(answer)
+        put(book, b, ("A1", "A3", "B3", "C3", "D3", "E3", "A20"))
+        put(prices, p, ("A1", "B1", "C1", "D1", "E1"))
+        info.column_dimensions["A"].width = 112
+        for r, line in enumerate(["Model answer: compare it with your own work. The Bookings sheet has no password, so you can unprotect it to look at the formulas."] if answer else steps, 1):
+            info.cell(row=r, column=1, value=line).font = NOTE if answer or r not in (1, 2, 8) else BOLD
+        for ws, widths in ((book, (12, 12, 9, 12, 12)), (prices, (22, 11, 9, 9, 9))):
+            for c, w in zip("ABCDE", widths):
+                ws.column_dimensions[c].width = w
+        if answer:
+            wb.defined_names["Club_discount"] = DefinedName("Club_discount", attr_text="Prices!$B$6")
+            prices["B6"].comment = Comment("Club members only", "ComputeLounge")
+            book.freeze_panes = "B4"
+            for row in book["B4:C19"]:
+                for cell in row:
+                    cell.protection = Protection(locked=False)
+            book.protection.sheet = True
+        wb.calculation.fullCalcOnLoad = True   # Excel works out the formulas when the file opens
+        name = "section-1-model-answer.xlsx" if answer else "section-1-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
+if __name__ == "__main__":
+    want = sys.argv[1:] or ["1"]
+    for n in want:
+        globals()[f"section_{n}"]()
