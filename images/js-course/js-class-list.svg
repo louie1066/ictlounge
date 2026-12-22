@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Classes switch styles on and off. The CSS rule for .hot sets a red background and white text. box.classList.add("hot") turns a plain box into a red box. box.classList.remove("hot") turns the red box back into a plain box.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Classes switch styles on and off</text>
+  <rect x="135" y="60" width="370" height="128" rx="8" fill="#0b1220"/>
+  <text x="153" y="97.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">.hot</tspan><tspan fill="#e2e8f0"> {</tspan></text>
+  <text x="153" y="124.55" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">  background-color</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">#b91c1c</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="153" y="152.1" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">  color</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">white</tspan><tspan fill="#e2e8f0">; }</tspan></text>
+  <rect x="20" y="246" width="104" height="56" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="72.0" y="282.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Box</text>
+  <path d="M132 274H500" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="144" y="212" width="344" height="48" rx="10" fill="#0b1220"/>
+  <text y="242.65" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="179.2 190.6 202.0" fill="#f8fafc">box</tspan><tspan x="213.4" fill="#e2e8f0">.</tspan><tspan x="224.8 236.2 247.6 259.0 270.4 281.8 293.2 304.6 316.0" fill="#93c5fd">classList</tspan><tspan x="327.4" fill="#e2e8f0">.</tspan><tspan x="338.8 350.2 361.6" fill="#93c5fd">add</tspan><tspan x="373.0" fill="#e2e8f0">(</tspan><tspan x="384.4 395.8 407.2 418.6 430.0" fill="#86efac">"hot"</tspan><tspan x="441.4" fill="#e2e8f0">)</tspan></text>
+  <rect x="516" y="246" width="104" height="56" rx="8" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/>
+  <text x="568.0" y="282.0" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Box</text>
+  <rect x="20" y="356" width="104" height="56" rx="8" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/>
+  <text x="72.0" y="392.0" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Box</text>
+  <path d="M132 384H500" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="144" y="322" width="344" height="48" rx="10" fill="#0b1220"/>
+  <text y="352.65" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="162.1 173.5 184.9" fill="#f8fafc">box</tspan><tspan x="196.3" fill="#e2e8f0">.</tspan><tspan x="207.7 219.1 230.5 241.9 253.3 264.7 276.1 287.5 298.9" fill="#93c5fd">classList</tspan><tspan x="310.3" fill="#e2e8f0">.</tspan><tspan x="321.7 333.1 344.5 355.9 367.3 378.7" fill="#93c5fd">remove</tspan><tspan x="390.1" fill="#e2e8f0">(</tspan><tspan x="401.5 412.9 424.3 435.7 447.1" fill="#86efac">"hot"</tspan><tspan x="458.5" fill="#e2e8f0">)</tspan></text>
+  <rect x="516" y="356" width="104" height="56" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="568.0" y="392.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Box</text>
+  <text x="320" y="460" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">One class can change many styles at once.</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>toggle works like a light switch. At the start, the box has no class. After the first toggle, it has the class hot. After the second toggle, the class is gone again.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">toggle works like a light switch</text>
+  <rect x="120" y="62" width="400" height="56" rx="10" fill="#0b1220"/>
+  <text y="97.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="149.9 162.5 175.1" fill="#f8fafc">box</tspan><tspan x="187.7" fill="#e2e8f0">.</tspan><tspan x="200.3 212.9 225.5 238.1 250.7 263.3 275.9 288.5 301.1" fill="#93c5fd">classList</tspan><tspan x="313.7" fill="#e2e8f0">.</tspan><tspan x="326.3 338.9 351.5 364.1 376.7 389.3" fill="#93c5fd">toggle</tspan><tspan x="401.9" fill="#e2e8f0">(</tspan><tspan x="414.5 427.1 439.7 452.3 464.9" fill="#86efac">"hot"</tspan><tspan x="477.5" fill="#e2e8f0">)</tspan></text>
+  <text x="100" y="176" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Start</text>
+  <rect x="20" y="194" width="160" height="100" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="100.0" y="252.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Box</text>
+  <text x="100" y="330" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">no class</text>
+  <text x="320" y="176" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After toggle 1</text>
+  <rect x="240" y="194" width="160" height="100" rx="8" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/>
+  <text x="320.0" y="252.0" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Box</text>
+  <text x="320" y="330" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">class "hot"</text>
+  <path d="M186 244H232" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="540" y="176" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After toggle 2</text>
+  <rect x="460" y="194" width="160" height="100" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="540.0" y="252.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Box</text>
+  <text x="540" y="330" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">no class</text>
+  <path d="M406 244H452" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="320" y="396" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Missing? toggle adds it.</text>
+  <text x="320" y="430" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">There already? toggle removes it.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three selectors and what they find. "h1" has no sign in front and finds a tag: the h1 heading. "#hi" starts with a hash sign and finds an id: the paragraph with id hi. ".hot" starts with a dot and finds a class: the paragraph with class hot.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three kinds of selector</text>
+  <rect x="20" y="64" width="600" height="110" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="36" y="78" width="130" height="50" rx="10" fill="#0b1220"/>
+  <text y="111.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="71.0 86.0 101.0 116.0" fill="#86efac">"h1"</tspan></text>
+  <text x="36" y="158" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">no sign: a tag</text>
+  <path d="M176 103H212" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="222" y="78" width="384" height="50" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="414" y="110" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;h1&gt;Shop&lt;/h1&gt;</text>
+  <rect x="20" y="188" width="600" height="110" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="36" y="202" width="130" height="50" rx="10" fill="#0b1220"/>
+  <text y="235.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="63.5 78.5 93.5 108.5 123.5" fill="#86efac">"#hi"</tspan></text>
+  <text x="36" y="282" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve"># means an id</text>
+  <path d="M176 227H212" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="222" y="202" width="384" height="50" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="414" y="234" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;p id="hi"&gt;Hello!&lt;/p&gt;</text>
+  <rect x="20" y="312" width="600" height="110" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="36" y="326" width="130" height="50" rx="10" fill="#0b1220"/>
+  <text y="359.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="56.0 71.0 86.0 101.0 116.0 131.0" fill="#86efac">".hot"</tspan></text>
+  <text x="36" y="406" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">. means a class</text>
+  <path d="M176 351H212" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="222" y="326" width="384" height="50" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="414" y="358" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;p class="hot"&gt;Big sale&lt;/p&gt;</text>
+  <text x="320" y="460" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">querySelector uses the same selectors as CSS.</text>
+</svg>
