@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A program that says if snowman ahead, turn right, else forward. With a snowman Pip turns, and with a clear path Pip walks on</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="14" y="14" width="452" height="160" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="52" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700">If snowman ahead</text>
+  <rect x="60" y="66" width="210" height="40" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="96" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Turn right</text>
+  <text x="34" y="132" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">else</text>
+  <rect x="110" y="126" width="160" height="40" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="190" y="156" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Forward</text>
+  <rect x="14" y="190" width="62" height="62" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="76" y="190" width="62" height="62" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="138" y="190" width="62" height="62" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="200" y="190" width="62" height="62" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <circle cx="107.0" cy="221.0" r="21" fill="#1f2937" stroke="#0f2a44" stroke-width="3"/>
+  <polygon points="119.0,221.0 100.0,210.0 100.0,232.0" fill="#facc15" stroke="#facc15" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="169.0" cy="230.0" r="15" fill="#ffffff" stroke="#5b8fc9" stroke-width="3"/>
+  <circle cx="169.0" cy="208.0" r="10" fill="#ffffff" stroke="#5b8fc9" stroke-width="3"/>
+  <polygon points="169.0,207.0 178.0,210.0 169.0,212.0" fill="#f97316" stroke="#f97316" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="294" y="194" width="172" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="380" y="231" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Turn</text>
+  <rect x="14" y="264" width="62" height="62" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="76" y="264" width="62" height="62" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="138" y="264" width="62" height="62" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="200" y="264" width="62" height="62" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <circle cx="107.0" cy="295.0" r="21" fill="#1f2937" stroke="#0f2a44" stroke-width="3"/>
+  <polygon points="119.0,295.0 100.0,284.0 100.0,306.0" fill="#facc15" stroke="#facc15" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M133.0 295.0H223.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="294" y="268" width="172" height="54" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="380" y="305" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Walk</text>
+</svg>
