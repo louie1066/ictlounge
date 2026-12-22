@@ -68,7 +68,38 @@ def section_1():
         print("wrote", OUT / name)
 
 
+def section_2():
+    from make_excel_advanced_section2 import parcels, P_BOLD, LAST
+    steps = ["Exam task: Parcel Depot",
+             "A code such as LIS-0450-X holds the city (LIS), the weight in grams (0450) and the service (X for express, S for standard).",
+             "Part 1: split the codes",
+             f"1. On the Parcels sheet, in C4:C{LAST}, extract the city.",
+             f"2. In D4:D{LAST}, extract the weight as a real number.",
+             f"3. In E4:E{LAST}, extract the service.",
+             f"4. In D{LAST + 1}, add up the weights.",
+             "Part 2: names and labels",
+             f"5. In F4:F{LAST}, show each customer name without the extra spaces.",
+             f"6. In G4:G{LAST}, extract the first name from column F.",
+             f"7. In H4:H{LAST}, extract the surname from column F.",
+             f"8. In I4:I{LAST}, make a label like this: Silva, Ana (LIS).",
+             "9. Save your work: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        info, ws = wb.active, wb.create_sheet("Parcels")
+        info.title = "Task"
+        put(ws, parcels(answer, answer), P_BOLD)
+        info.column_dimensions["A"].width = 112
+        for r, line in enumerate(["Model answer: compare it with your own work. Your formulas can be different if they give the same results."] if answer else steps, 1):
+            info.cell(row=r, column=1, value=line).font = NOTE if answer or r not in (1, 3, 8) else BOLD
+        for c, w in zip("ABCDEFGHI", (15, 18, 8, 12, 10, 16, 13, 12, 22)):
+            ws.column_dimensions[c].width = w
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-2-model-answer.xlsx" if answer else "section-2-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
-    want = sys.argv[1:] or ["1"]
+    want = sys.argv[1:] or ["1", "2"]
     for n in want:
         globals()[f"section_{n}"]()

@@ -8,7 +8,6 @@ XC = Path(__file__).resolve().parent.parent / "content" / "excel-advanced"
 B, M = "../excel-course/", "../excel-igcse/"
 
 SOON = [
-    ("Working with Text", "Take text apart and join it with LEFT, RIGHT, MID, FIND and &, and turn text into numbers."),
     ("Dates and Times", "See how Excel stores dates, pull out the day, month and year, and work out hours worked."),
     ("Smarter Decisions and Errors", "Use IFS, MAXIFS, MINIFS and MAXA, and replace error codes with clear messages."),
     ("Advanced Lookups", "Find any value with MATCH and INDEX, look up in two directions, and turn a table round."),
@@ -21,9 +20,9 @@ COURSE = {
     "title": "Excel Advanced: Spreadsheets for A-Level IT",
     "page_title": "Excel Advanced: Free Course for A-Level IT",
     "intro": "Take your Excel skills to the next level. This course follows the spreadsheet topics in Cambridge International AS and A Level Information Technology (9626), and it is just as useful for adults who already know the basics. You practise in a spreadsheet right on the page, with instant checks. Each section ends with an exam-style task and a practice file to try in Microsoft Excel.",
-    "description": "A free advanced Excel course for A-Level IT (9626) students and adults. Practise mixed references, several sheets, freeze panes, notes and protection on the page, with instant checks and practice files.",
+    "description": "A free advanced Excel course for A-Level IT (9626) students and adults. Practise mixed references, several sheets, protection and text functions on the page, with instant checks and practice files.",
     "level": "A Level",
-    "teaches": "Microsoft Excel for Cambridge International AS and A Level IT: mixed references, formulas and names across sheets, freeze panes, comments and notes, cell, sheet and workbook protection, and designing a spreadsheet for its users",
+    "teaches": "Microsoft Excel for Cambridge International AS and A Level IT: mixed references, formulas and names across sheets, freeze panes, comments and notes, cell, sheet and workbook protection, designing a spreadsheet for its users, and text functions",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
     "before": "Best after Excel Intermediate. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. You can do every lesson on this page, even without Excel. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -60,7 +59,12 @@ COURSE = {
                      "alt": "A price grid filled by one formula, =$A2*B$1, with two sheet tabs called Orders and Prices under it and a padlock beside it"},
          "file": "section-1.json", "notes": "notes-1.json",
          "practice": {"file": "excel-advanced/section-1-practice.xlsx", "answer": "excel-advanced/section-1-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 2)],
+        {"number": 2, "title": "Working with Text", "summary": "Take text apart and join it with LEFT, RIGHT, MID, FIND and &, and turn text into numbers.",
+         "picture": {"src": "excel-advanced/section-2-working-with-text.svg", "width": 480, "height": 340,
+                     "alt": "The code LIS-0450-X split into three parts: LEFT gives LIS, MID gives 450 and RIGHT gives X. Under it is a formula that joins text"},
+         "file": "section-2.json", "notes": "notes-2.json",
+         "practice": {"file": "excel-advanced/section-2-practice.xlsx", "answer": "excel-advanced/section-2-model-answer.xlsx"}},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 3)],
 }
 
 

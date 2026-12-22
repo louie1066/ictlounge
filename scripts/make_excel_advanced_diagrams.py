@@ -130,5 +130,90 @@ def section_1():
     write("inputs-calculations-results.svg", svg("A sheet split into three labelled areas: inputs that the user types, calculations that hold the formulas, and results that show the answer. An arrow goes from each area to the next", parts))
 
 
+def chars(word, x, y, w=60, h=62, cols=None, size=32, nums=True):
+    """A word in boxes, one for each character, with its position under each box. cols: {position: colour pair}. A space shows as a grey box."""
+    out = []
+    for k, ch in enumerate(word, 1):
+        cx = x + (k - 1) * w
+        out.append(box(cx + 2, y, w - 4, h, (cols or {}).get(k, GREY_BOX if ch == " " else WHITE_BOX), rx=6, sw=2))
+        if ch != " ":
+            out.append(text(cx + w / 2, y + h / 2 + size * 0.36, ch, size=size, bold=True, mono=True))
+        if nums:
+            out.append(text(cx + w / 2, y + h + 24, str(k), size=19))
+    return out
+
+
+def paint(a, b, c):
+    return {k: c for k in range(a, b + 1)}
+
+
+def section_2():
+    # Course page picture: a code split into three cells
+    parts = [text(240, 40, "Take text apart", size=26, bold=True), *chars("LIS-0450-X", 30, 62, w=42, h=52, size=26, nums=False, cols=paint(1, 3, BLUE) | paint(5, 8, GREEN) | paint(10, 10, AMBER))]
+    for x, w, fx, got, c, x0 in ((20, 128, "LEFT", "LIS", BLUE, 93), (172, 148, "MID", "450", GREEN, 282), (344, 116, "RIGHT", "X", AMBER, 429)):
+        mid = x + w / 2
+        parts += [arrow(f"M{x0} 118L{mid} 156"), box(x, 162, w, 92, c, rx=10, sw=3), text(mid, 194, fx, size=20, bold=True, mono=True), text(mid, 236, got, size=32, bold=True, mono=True)]
+    parts += [box(20, 274, 440, 48, PURPLE, rx=10, sw=2), text(240, 306, '=A2&" "&B2', size=24, bold=True, mono=True)]
+    write("section-2-working-with-text.svg", svg("The code LIS-0450-X split into three parts: LEFT gives LIS, MID gives 450 and RIGHT gives X. Under it is the formula =A2&\" \"&B2, which joins text", parts, h=340, w=480))
+
+    # 1. Characters, LEFT and RIGHT
+    parts = [text(320, 40, "Every character counts", size=26, bold=True), *chars("OAK-17-N", 80, 66, cols=paint(1, 3, BLUE) | paint(8, 8, AMBER)),
+             arrow("M170 164V206"), arrow("M530 164V206"),
+             box(24, 212, 288, 120, BLUE), text(168, 256, "=LEFT(A2,3)", size=26, bold=True, mono=True), text(168, 304, "OAK", size=34, bold=True, mono=True),
+             box(328, 212, 288, 120, AMBER), text(472, 256, "=RIGHT(A2,1)", size=26, bold=True, mono=True), text(472, 304, "N", size=34, bold=True, mono=True),
+             text(168, 362, "3 from the start", size=21), text(472, 362, "1 from the end", size=21),
+             box(24, 388, 592, 66, GREY_BOX, sw=2), text(320, 429, "The two dashes are characters too, so there are 8.", size=21, bold=True)]
+    write("text-code-positions.svg", svg("The code OAK-17-N in eight numbered boxes, one for each character. LEFT with 3 takes OAK from the start, and RIGHT with 1 takes N from the end", parts))
+
+    # 2. MID
+    parts = [text(320, 40, "MID: where to start, how many", size=26, bold=True), *chars("MTB-27-RED", 20, 66, cols=paint(5, 6, GREEN)), arrow("M290 206V166"),
+             text(290, 232, "start at 5, take 2", size=21, bold=True),
+             text(320, 296, "=MID(A2,5,2)", size=42, bold=True, mono=True)]
+    for x, w, a, b, c in ((24, 184, "A2", "the text", GREY_BOX), (228, 184, "5", "where to start", AMBER), (432, 184, "2", "how many", GREEN)):
+        parts += [box(x, 326, w, 84, c, sw=2), text(x + w / 2, 360, a, size=26, bold=True, mono=True), text(x + w / 2, 394, b, size=21)]
+    parts += [text(320, 448, "Answer: 27", size=26, bold=True)]
+    write("mid-start-and-count.svg", svg("The bike code MTB-27-RED in ten numbered boxes. The formula =MID(A2,5,2) starts at box 5 and takes 2 characters, which are 2 and 7", parts))
+
+    # 3. FIND
+    parts = [text(320, 40, "FIND gives a position", size=26, bold=True), *chars("12 kg", 150, 64, w=68, h=64, cols={3: AMBER, 4: GREEN})]
+    for y, f, got, why, c in ((184, '=FIND(" ",A2)', "3", "the space is number 3", AMBER), (276, '=FIND("k",A2)', "4", "the small k is number 4", GREEN), (368, '=FIND("K",A2)', "#VALUE!", "there is no capital K", RED)):
+        parts += [box(24, y, 592, 80, c, sw=2), text(44, y + 50, f, size=25, bold=True, mono=True, anchor="start"), text(596, y + 34, got, size=25, bold=True, mono=True, anchor="end"), text(596, y + 64, why, size=20, anchor="end")]
+    write("find-gives-a-position.svg", svg("The text 12 kg in five numbered boxes. FIND of a space gives 3 and FIND of a small k gives 4. FIND of a capital K gives the error #VALUE! because capital and small letters are different", parts))
+
+    # 4. Split at the space
+    parts = [text(320, 40, "Split at the space", size=26, bold=True), *chars("Ana Silva", 50, 64, cols=paint(1, 3, BLUE) | {4: AMBER} | paint(5, 9, GREEN)),
+             text(320, 192, 'FIND(" ",A2) gives 4', size=24, bold=True, mono=True),
+             box(24, 214, 592, 108, BLUE, sw=3), text(320, 256, '=LEFT(A2,FIND(" ",A2)-1)', size=27, bold=True, mono=True), text(320, 300, "4 \u2212 1 = 3, so take 3 characters: Ana", size=22),
+             box(24, 344, 592, 108, GREEN, sw=3), text(320, 386, '=MID(A2,FIND(" ",A2)+1,50)', size=27, bold=True, mono=True), text(320, 430, "4 + 1 = 5, so start at character 5: Silva", size=22)]
+    write("split-at-the-space.svg", svg("The name Ana Silva in nine numbered boxes with the space at number 4. LEFT takes 4 minus 1, which is 3 characters: Ana. MID starts at 4 plus 1, which is 5: Silva", parts))
+
+    # 5. Join
+    parts = [text(320, 40, "Join the pieces with &", size=26, bold=True), text(320, 104, '=A2&" "&B2', size=46, bold=True, mono=True)]
+    for x, w, a, b, c in ((24, 180, "Ana", "from A2", BLUE), (230, 180, '" "', "a space in quotes", AMBER), (436, 180, "Silva", "from B2", GREEN)):
+        parts += [box(x, 144, w, 104, c), text(x + w / 2, 194, a, size=34, bold=True, mono=True), text(x + w / 2, 230, b, size=20), arrow(f"M{x + w / 2} 254L{320 + (x + w / 2 - 320) * 0.45} 300")]
+    parts += [box(150, 308, 340, 70, WHITE_BOX, sw=3), text(320, 354, "Ana Silva", size=36, bold=True, mono=True),
+              box(24, 398, 592, 58, GREY_BOX, sw=2), text(320, 434, "Without the space, you get AnaSilva.", size=22, bold=True)]
+    write("join-text-parts.svg", svg("The formula =A2&\" \"&B2 joins three parts: Ana from A2, a space in quotes, and Silva from B2. The result is Ana Silva", parts))
+
+    # 6. TRIM
+    parts = [text(320, 40, "TRIM removes the extra spaces", size=26, bold=True), text(26, 82, "Before: LEN gives 12", size=22, bold=True, anchor="start"),
+             *chars("  Mint  tea ", 20, 98, w=50, h=58, size=30, cols={1: RED, 2: RED, 8: RED, 12: RED}),
+             arrow("M320 194V236"), text(346, 222, "=TRIM(A2)", size=26, bold=True, mono=True, anchor="start"),
+             text(120, 266, "After: LEN gives 8", size=22, bold=True, anchor="start"), *chars("Mint tea", 120, 282, w=50, h=58, size=30, cols={5: GREEN}),
+             box(24, 392, 592, 62, GREY_BOX, sw=2), text(320, 431, "One space stays between the words.", size=22, bold=True)]
+    write("trim-extra-spaces.svg", svg("Before TRIM the text has two spaces at the start, two in the middle and one at the end, 12 characters in all. After TRIM it is Mint tea with one space in the middle, 8 characters", parts))
+
+    # 7. VALUE
+    parts = [text(320, 40, "From text to a real number", size=26, bold=True)]
+    for y, f, got, side, why, c in ((66, "A2", "JAM-0340", "left", "the code", GREY_BOX), (190, "=RIGHT(A2,4)", "0340", "left", "text: SUM leaves it out", RED), (314, "=VALUE(RIGHT(A2,4))", "340", "right", "a number: SUM can use it", GREEN)):
+        parts += [box(24, y, 592, 90, c, sw=2), text(44, y + 40, f, size=24, bold=True, mono=True, anchor="start"), text(44, y + 72, why, size=20, anchor="start"), box(396, y + 18, 200, 54, WHITE_BOX, rx=2, sw=2),
+                  text(408 if side == "left" else 584, y + 55, got, size=28, bold=True, mono=True, anchor="start" if side == "left" else "end")]
+        if y < 300:
+            parts.append(arrow(f"M320 {y + 94}V{y + 118}"))
+    parts += [text(320, 446, "Text sits on the left. Numbers sit on the right.", size=21, bold=True)]
+    write("text-to-number.svg", svg("The code JAM-0340 goes through RIGHT, which gives 0340 as text on the left of the cell. Then VALUE turns it into the number 340 on the right of the cell, and SUM can use it", parts))
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()

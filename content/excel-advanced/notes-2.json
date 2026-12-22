@@ -1,0 +1,1210 @@
+{
+ "title": "Section 2 Notes: Working with Text",
+ "summary": "Notes for Excel Advanced Section 2: LEFT, RIGHT, MID, FIND, joining text with &, LEN, TRIM and VALUE, with worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "left-and-right",
+   "lesson": "left-and-right",
+   "title": "LEFT and RIGHT",
+   "intro": "<p>Codes often hold several facts in one cell. LEFT and RIGHT take characters from the two ends.</p>",
+   "terms": [
+    {
+     "term": "Character",
+     "say": "One letter, digit, space or symbol.",
+     "eg": "TR-08 has 5 characters"
+    },
+    {
+     "term": "LEFT",
+     "say": "Takes characters from the start of the text.",
+     "eg": "=LEFT(A2,2)",
+     "mark": "LEFT"
+    },
+    {
+     "term": "RIGHT",
+     "say": "Takes characters from the end of the text.",
+     "eg": "=RIGHT(A2,1)",
+     "mark": "RIGHT"
+    }
+   ],
+   "steps": [
+    "Look at the code and find the part you need.",
+    "Is it at the start? Use LEFT. Is it at the end? Use RIGHT.",
+    "Count the characters in that part.",
+    "Type the cell, a comma and the number, then fill down."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/text-code-positions.svg",
+     "alt": "The code OAK-17-N in eight numbered boxes, one for each character. LEFT with 3 takes OAK from the start, and RIGHT with 1 takes N from the end",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Text",
+    "note": "This menu lists every text function. Choose one and Excel opens a box with a space for each part. You can also type the formula yourself, as on this page."
+   },
+   "example": {
+    "title": "Train codes",
+    "intro": "<p>The first 2 characters are the line. The last 3 are the number.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Train",
+      "B1": "Line",
+      "C1": "Number",
+      "A2": "NE-405",
+      "A3": "SW-118",
+      "B2": "=LEFT(A2,2)",
+      "B3": "=LEFT(A3,2)",
+      "C2": "=RIGHT(A2,3)",
+      "C3": "=RIGHT(A3,3)"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "=LEFT(A2,2) takes N and E.",
+     "=RIGHT(A2,3) takes 4, 0 and 5."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=RIGHT(A2,3) gives 504",
+     "why": "RIGHT counts from the end, but it does not turn the text round.",
+     "right": "It gives 405"
+    },
+    {
+     "wrong": "=LEFT(A2;2)",
+     "why": "Excel in English uses commas between the parts.",
+     "right": "=LEFT(A2,2)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Chess squares",
+     "task": "<p>A chess square has a letter and a digit. Show the letter in <strong>B2:B4</strong> and the digit in <strong>C2:C4</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Square",
+       "B1": "Letter",
+       "C1": "Digit",
+       "A2": "E4",
+       "A3": "B7",
+       "A4": "H1"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "C2",
+       "C3",
+       "C4"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Square",
+       "B1": "Letter",
+       "C1": "Digit",
+       "A2": "E4",
+       "A3": "B7",
+       "A4": "H1",
+       "B2": "=LEFT(A2)",
+       "B3": "=LEFT(A3)",
+       "B4": "=LEFT(A4)",
+       "C2": "=RIGHT(A2)",
+       "C3": "=RIGHT(A3)",
+       "C4": "=RIGHT(A4)"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>You need only one character each time, so you can leave out the number. =LEFT(A2,1) is right too.</p>"
+    }
+   ],
+   "remember": [
+    "Spaces, dashes and symbols all count as characters.",
+    "LEFT counts from the start. RIGHT counts from the end.",
+    "If you leave out the number, LEFT and RIGHT take one character."
+   ]
+  },
+  {
+   "id": "mid-take-the-middle",
+   "lesson": "mid-take-the-middle",
+   "title": "MID: take the middle",
+   "intro": "<p>MID reaches the part of a text that LEFT and RIGHT cannot.</p>",
+   "terms": [
+    {
+     "term": "MID",
+     "say": "Takes characters from inside the text.",
+     "eg": "=MID(A2,4,3)",
+     "mark": "MID"
+    },
+    {
+     "term": "Start position",
+     "say": "The number of the first character that MID takes.",
+     "eg": "=MID(A2,4,3)",
+     "mark": "4"
+    }
+   ],
+   "steps": [
+    "Count from the first character, which is number 1.",
+    "Write down where your part starts.",
+    "Count how many characters it has.",
+    "Type =MID(cell,start,how many).",
+    "To go to the end, use a big number such as 50."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/mid-start-and-count.svg",
+     "alt": "The bike code MTB-27-RED in ten numbered boxes. The formula =MID(A2,5,2) starts at box 5 and takes 2 characters, which are 2 and 7",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Text > MID",
+    "note": "The box calls the three parts <strong>Text</strong>, <strong>Start_num</strong> and <strong>Num_chars</strong>. They are in the same order as in the formula."
+   },
+   "example": {
+    "title": "Film codes",
+    "intro": "<p>The year starts at character 3.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Film code",
+      "B1": "Year",
+      "A2": "DR1994UK",
+      "A3": "CO2016FR",
+      "B2": "=MID(A2,3,4)",
+      "B3": "=MID(A3,3,4)"
+     },
+     "cols": 3,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "A": 124
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "D is 1 and R is 2, so the year starts at 3.",
+     "It has 4 digits."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=MID(A2,3)",
+     "why": "MID needs all three parts.",
+     "right": "=MID(A2,3,4)"
+    },
+    {
+     "wrong": "=MID(A2,0,2)",
+     "why": "There is no character 0, so you get #VALUE!.",
+     "right": "=MID(A2,1,2)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Month codes",
+     "task": "<p>Each invoice number has a month in the middle, such as <strong>INV-MAR-26</strong>. Show the month in <strong>B2:B4</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Invoice",
+       "B1": "Month",
+       "A2": "INV-MAR-26",
+       "A3": "INV-JUL-08",
+       "A4": "INV-DEC-15"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "widths": {
+       "A": 124
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Invoice",
+       "B1": "Month",
+       "A2": "INV-MAR-26",
+       "A3": "INV-JUL-08",
+       "A4": "INV-DEC-15",
+       "B2": "=MID(A2,5,3)",
+       "B3": "=MID(A3,5,3)",
+       "B4": "=MID(A4,5,3)"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 124
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>INV and the dash are characters 1 to 4, so the month starts at 5 and has 3 letters.</p>"
+    }
+   ],
+   "remember": [
+    "MID needs three things: the text, where to start and how many characters.",
+    "The first character is number 1, not 0."
+   ]
+  },
+  {
+   "id": "find-where-is-it",
+   "lesson": "find-where-is-it",
+   "title": "FIND: where is it?",
+   "intro": "<p>FIND counts for you. It tells you where a character is, and you can use that number in other formulas.</p>",
+   "terms": [
+    {
+     "term": "FIND",
+     "say": "Tells you the position of a character or word in the text.",
+     "eg": "=FIND(\"-\",A2)",
+     "mark": "FIND"
+    },
+    {
+     "term": "Case-sensitive",
+     "say": "Capital and small letters count as different.",
+     "eg": "“A” is not “a”"
+    }
+   ],
+   "steps": [
+    "Type =FIND( and the character you want, in quotes.",
+    "Type a comma and the cell to look in.",
+    "Press Enter. The answer is a number.",
+    "If you see #VALUE!, check the capital letters and the spaces."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/find-gives-a-position.svg",
+     "alt": "The text 12 kg in five numbered boxes. FIND of a space gives 3 and FIND of a small k gives 4. FIND of a capital K gives the error #VALUE! because capital and small letters are different",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Text > FIND",
+    "note": "Excel also has <strong>SEARCH</strong>. It works like FIND, but capital and small letters count as the same."
+   },
+   "example": {
+    "title": "Where is the full stop?",
+    "intro": "<p>Each file name has a full stop at a different place.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "File",
+      "B1": "Full stop at",
+      "A2": "map.png",
+      "A3": "holiday.jpg",
+      "B2": "=FIND(\".\",A2)",
+      "B3": "=FIND(\".\",A3)"
+     },
+     "cols": 3,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "A": 112,
+      "B": 96
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "map has 3 letters, so the full stop is number 4.",
+     "holiday has 7 letters, so it is number 8."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=FIND(@,A2)",
+     "why": "The character is text, so it needs quotes.",
+     "right": "=FIND(\"@\",A2)"
+    },
+    {
+     "wrong": "=FIND(A2,\"@\")",
+     "why": "The parts are the wrong way round.",
+     "right": "=FIND(\"@\",A2)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the colon",
+     "task": "<p>Show the position of the <strong>colon</strong> (:) in <strong>B2:B4</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Label",
+       "B1": "Colon at",
+       "A2": "Size: large",
+       "A3": "Colour: green",
+       "A4": "Age: 14"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "widths": {
+       "A": 124
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Label",
+       "B1": "Colon at",
+       "A2": "Size: large",
+       "A3": "Colour: green",
+       "A4": "Age: 14",
+       "B2": "=FIND(\":\",A2)",
+       "B3": "=FIND(\":\",A3)",
+       "B4": "=FIND(\":\",A4)"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 124
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>The answers are 5, 7 and 4. The spaces come after the colon, so they do not change the answer.</p>"
+    }
+   ],
+   "remember": [
+    "FIND gives a position, which is a number. It does not give the text.",
+    "FIND shows the first match only.",
+    "If the text is not there, FIND shows #VALUE!. Check your capital letters."
+   ]
+  },
+  {
+   "id": "split-text-at-a-space-or-dash",
+   "lesson": "split-text-at-a-space-or-dash",
+   "title": "Split text at a space or dash",
+   "intro": "<p>When every row has a different length, find the separator first. Then use its position inside LEFT or MID.</p>",
+   "terms": [
+    {
+     "term": "Separator",
+     "say": "A character that splits text into parts, such as a space or a dash.",
+     "eg": "the space in Ana Silva"
+    },
+    {
+     "term": "Function inside a function",
+     "say": "The inner function works first and gives its answer to the outer one.",
+     "eg": "=LEFT(A2,FIND(\" \",A2)-1)",
+     "mark": "FIND(\" \",A2)"
+    }
+   ],
+   "steps": [
+    "Find the character that splits the parts.",
+    "First part: LEFT, with FIND minus 1.",
+    "Second part: MID, starting at FIND plus 1, with a big number at the end.",
+    "Check a short row and a long row."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/split-at-the-space.svg",
+     "alt": "The name Ana Silva in nine numbered boxes with the space at number 4. LEFT takes 4 minus 1, which is 3 characters: Ana. MID starts at 4 plus 1, which is 5: Silva",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: look at every row",
+    "note": "Before you choose a function, look down the whole column. If each part always has the same number of characters, LEFT, RIGHT and MID are enough. If the length changes, you need FIND as well."
+   },
+   "example": {
+    "title": "Football scores",
+    "intro": "<p>Each score has a colon between the goals.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Score",
+      "B1": "Home",
+      "C1": "Away",
+      "A2": "3:1",
+      "A3": "12:10",
+      "B2": "=LEFT(A2,FIND(\":\",A2)-1)",
+      "B3": "=LEFT(A3,FIND(\":\",A3)-1)",
+      "C2": "=MID(A2,FIND(\":\",A2)+1,50)",
+      "C3": "=MID(A3,FIND(\":\",A3)+1,50)"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "In 12:10 the colon is character 3.",
+     "LEFT takes 3 − 1 = 2 characters: 12.",
+     "MID starts at 3 + 1 = 4: 10."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=LEFT(A2,FIND(\":\",A2))",
+     "why": "The colon is part of the answer.",
+     "right": "=LEFT(A2,FIND(\":\",A2)-1)"
+    },
+    {
+     "wrong": "=MID(A2,FIND(\":\",A2),50)",
+     "why": "The answer starts with the colon.",
+     "right": "=MID(A2,FIND(\":\",A2)+1,50)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Challenge",
+     "title": "Song and singer",
+     "task": "<p>Each line has a song, a slash and a singer. Show the song in <strong>B2:B4</strong> and the singer in <strong>C2:C4</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Track",
+       "B1": "Song",
+       "C1": "Singer",
+       "A2": "Blue Boat/Nia",
+       "A3": "Rain/Tomas",
+       "A4": "Long Road/Suki"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "widths": {
+       "A": 124,
+       "B": 100
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Track",
+       "B1": "Song",
+       "C1": "Singer",
+       "A2": "Blue Boat/Nia",
+       "A3": "Rain/Tomas",
+       "A4": "Long Road/Suki",
+       "B2": "=LEFT(A2,FIND(\"/\",A2)-1)",
+       "B3": "=LEFT(A3,FIND(\"/\",A3)-1)",
+       "B4": "=LEFT(A4,FIND(\"/\",A4)-1)",
+       "C2": "=MID(A2,FIND(\"/\",A2)+1,50)",
+       "C3": "=MID(A3,FIND(\"/\",A3)+1,50)",
+       "C4": "=MID(A4,FIND(\"/\",A4)+1,50)"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 124,
+       "B": 100
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Split at the slash, not at the space. Some songs have a space in the name.</p>"
+    }
+   ],
+   "remember": [
+    "To take the first word, find the space and subtract 1.",
+    "To take what comes after the space, start at the space plus 1.",
+    "Use FIND when the parts have different lengths."
+   ]
+  },
+  {
+   "id": "join-text-with-and",
+   "lesson": "join-text-with-and",
+   "title": "Join text with &",
+   "intro": "<p>The &amp; sign joins cells and your own words into one piece of text.</p>",
+   "terms": [
+    {
+     "term": "Concatenate",
+     "say": "To join pieces of text together. In Excel, use &amp;.",
+     "eg": "=A2&B2",
+     "mark": "&"
+    },
+    {
+     "term": "Text in quotes",
+     "say": "Words, spaces or symbols you add to a formula yourself.",
+     "eg": "=A2&\" \"&B2",
+     "mark": "\" \""
+    }
+   ],
+   "steps": [
+    "Write down the answer you want, such as Silva, Ana.",
+    "Mark which parts come from cells and which parts you type.",
+    "Put quotes round the parts you type, with the spaces inside.",
+    "Put &amp; between all the parts."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/join-text-parts.svg",
+     "alt": "The formula =A2&\" \"&B2 joins three parts: Ana from A2, a space in quotes, and Silva from B2. The result is Ana Silva",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Text > CONCAT",
+    "note": "The function <strong>CONCAT</strong> joins text too: <strong>=CONCAT(A2,\" \",B2)</strong>. Older files may use <strong>CONCATENATE</strong>. On this page, use <strong>&amp;</strong>, which works in every version of Excel."
+   },
+   "example": {
+    "title": "Bus signs",
+    "intro": "<p>The sign joins the words with a number and a place.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Bus",
+      "B1": "To",
+      "C1": "Sign",
+      "A2": "7",
+      "B2": "Harbour",
+      "A3": "21",
+      "B3": "Airport",
+      "C2": "=\"Bus \"&A2&\" to \"&B2",
+      "C3": "=\"Bus \"&A3&\" to \"&B3"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "C": 150
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "“Bus ” has a space at the end, and “ to ” has one on each side.",
+     "A2 and B2 have no quotes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=\"A2\"&\" \"&\"B2\"",
+     "why": "The quotes make Excel use the letters A2, not the cell.",
+     "right": "=A2&\" \"&B2"
+    },
+    {
+     "wrong": "=A2+B2",
+     "why": "The + sign adds numbers. With words it gives #VALUE!.",
+     "right": "=A2&B2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Surname first",
+     "task": "<p>In <strong>C2:C4</strong>, show each name with the surname first, such as <strong>Okoro, Ada</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "First name",
+       "B1": "Surname",
+       "C1": "List name",
+       "A2": "Ada",
+       "B2": "Okoro",
+       "A3": "Ben",
+       "B3": "Hill",
+       "A4": "Mei",
+       "B4": "Lin"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "widths": {
+       "A": 100,
+       "C": 124
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "First name",
+       "B1": "Surname",
+       "C1": "List name",
+       "A2": "Ada",
+       "B2": "Okoro",
+       "A3": "Ben",
+       "B3": "Hill",
+       "A4": "Mei",
+       "B4": "Lin",
+       "C2": "=B2&\", \"&A2",
+       "C3": "=B3&\", \"&A3",
+       "C4": "=B4&\", \"&A4"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 100,
+       "C": 124
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>=B2&amp;\", \"&amp;A2 joins the surname, a comma with a space, and the first name.</p>"
+    }
+   ],
+   "remember": [
+    "&amp; does not add a space. Add one yourself with \" \".",
+    "Put quotes round text you type, but not round cell references.",
+    "A joined number loses its format: $4.50 becomes 4.5."
+   ]
+  },
+  {
+   "id": "len-and-trim",
+   "lesson": "len-and-trim",
+   "title": "LEN and TRIM (extra)",
+   "intro": "<p>These two are not named in the syllabus, but they solve a common problem: spaces that you cannot see.</p>",
+   "terms": [
+    {
+     "term": "LEN",
+     "say": "Counts the characters in a cell, including spaces.",
+     "eg": "=LEN(A2)",
+     "mark": "LEN"
+    },
+    {
+     "term": "TRIM",
+     "say": "Removes extra spaces and leaves one space between words.",
+     "eg": "=TRIM(A2)",
+     "mark": "TRIM"
+    },
+    {
+     "term": "Extra space",
+     "say": "A space that should not be there. It is often hard to see.",
+     "eg": "“Red ” is not “Red”"
+    }
+   ],
+   "steps": [
+    "If two cells look the same but do not match, use LEN on both.",
+    "If one is longer, it probably has an extra space.",
+    "Use TRIM in a new column to clean the text.",
+    "Use the clean column in your lookups and formulas."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/trim-extra-spaces.svg",
+     "alt": "Before TRIM the text has two spaces at the start, two in the middle and one at the end, 12 characters in all. After TRIM it is Mint tea with one space in the middle, 8 characters",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Text > TRIM",
+    "note": "Text copied from a web page can hold a special kind of space that TRIM does not remove. If TRIM seems to do nothing, delete that space by hand."
+   },
+   "example": {
+    "title": "Clean the team names",
+    "intro": "<p>Column B counts the characters. Column C is clean.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Team",
+      "B1": "Characters",
+      "C1": "Clean",
+      "A2": "Reds ",
+      "A3": "  Sky  Blues",
+      "B2": "=LEN(A2)",
+      "B3": "=LEN(A3)",
+      "C2": "=TRIM(A2)",
+      "C3": "=TRIM(A3)"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "A": 108,
+      "B": 92,
+      "C": 100
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "Reds has 4 letters, so 5 means there is one extra space.",
+     "TRIM keeps one space between Sky and Blues."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "TRIM to join two words",
+     "why": "TRIM always leaves one space between words.",
+     "right": "Use & to join text"
+    },
+    {
+     "wrong": "Using LEN on a price to see how big it is",
+     "why": "LEN counts characters, not the size of the number.",
+     "right": "Compare the numbers with >"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Count the clean text",
+     "task": "<p>In <strong>B2:B4</strong>, use <strong>one</strong> formula to count the characters <strong>after</strong> the extra spaces are removed.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Typed",
+       "B1": "Characters",
+       "A2": "  Kite",
+       "A3": "Red  ball ",
+       "A4": "Toy   car"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "widths": {
+       "A": 108,
+       "B": 92
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Typed",
+       "B1": "Characters",
+       "A2": "  Kite",
+       "A3": "Red  ball ",
+       "A4": "Toy   car",
+       "B2": "=LEN(TRIM(A2))",
+       "B3": "=LEN(TRIM(A3))",
+       "B4": "=LEN(TRIM(A4))"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 108,
+       "B": 92
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>TRIM works first because it is inside. Then LEN counts 4, 8 and 7.</p>"
+    }
+   ],
+   "remember": [
+    "If a lookup cannot find a word you can see, check for extra spaces.",
+    "TRIM never removes the single spaces between words.",
+    "To remove the first 3 characters: =RIGHT(A2,LEN(A2)-3)."
+   ]
+  },
+  {
+   "id": "pull-a-number-out-of-text",
+   "lesson": "pull-a-number-out-of-text",
+   "title": "Pull a number out of text",
+   "intro": "<p>A text function always gives text. Before you can add the digits up, you must turn them into a number.</p>",
+   "terms": [
+    {
+     "term": "Text number",
+     "say": "Digits that Excel treats as text, so SUM leaves them out.",
+     "eg": "“0450”"
+    },
+    {
+     "term": "VALUE",
+     "say": "Turns digits stored as text into a real number.",
+     "eg": "=VALUE(\"0450\") gives 450",
+     "mark": "VALUE"
+    }
+   ],
+   "steps": [
+    "Take out the digits with LEFT, RIGHT or MID.",
+    "Leave out units such as kg, and any letters.",
+    "Put VALUE( ) round the formula.",
+    "Check that the answer moves to the right side of the cell.",
+    "Now use SUM, AVERAGE or any other calculation."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/text-to-number.svg",
+     "alt": "The code JAM-0340 goes through RIGHT, which gives 0340 as text on the left of the cell. Then VALUE turns it into the number 340 on the right of the cell, and SUM can use it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Text > VALUE",
+    "note": "Look at the cell for a clue. Excel puts text on the <strong>left</strong> of a cell and numbers on the <strong>right</strong>, unless someone has changed the alignment."
+   },
+   "example": {
+    "title": "Runs in minutes",
+    "intro": "<p>The digits come before the space.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Run",
+      "B1": "Minutes",
+      "A2": "28 min",
+      "A3": "9 min",
+      "A4": "Total",
+      "B2": "=VALUE(LEFT(A2,FIND(\" \",A2)-1))",
+      "B3": "=VALUE(LEFT(A3,FIND(\" \",A3)-1))",
+      "B4": "=SUM(B2:B3)"
+     },
+     "cols": 3,
+     "rows": 5,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "FIND gives 3 for 28 min, so LEFT takes 2 characters.",
+     "VALUE turns 28 into a number, so the total works."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=VALUE(A2) with 28 min",
+     "why": "VALUE cannot read the letters, so it shows #VALUE!.",
+     "right": "=VALUE(LEFT(A2,FIND(\" \",A2)-1))"
+    },
+    {
+     "wrong": "=SUM(RIGHT(A2:A4,3))",
+     "why": "SUM still gets text, not numbers.",
+     "right": "Use VALUE in each row, then SUM the column"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Challenge",
+     "title": "Plant heights",
+     "task": "<p>Each code ends with the height in centimetres, such as <strong>ROSE-045</strong>. Show the heights as numbers in <strong>B2:B4</strong>, and the average in <strong>B5</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Plant",
+       "B1": "Height",
+       "A2": "ROSE-045",
+       "A3": "FERN-120",
+       "A4": "LILY-075",
+       "A5": "Average"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "widths": {
+       "A": 124
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Plant",
+       "B1": "Height",
+       "A2": "ROSE-045",
+       "A3": "FERN-120",
+       "A4": "LILY-075",
+       "A5": "Average",
+       "B2": "=VALUE(RIGHT(A2,3))",
+       "B3": "=VALUE(RIGHT(A3,3))",
+       "B4": "=VALUE(RIGHT(A4,3))",
+       "B5": "=AVERAGE(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 124
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>The heights are 45, 120 and 75, and the average is 80. Without VALUE, AVERAGE shows #DIV/0! because there are no numbers.</p>"
+    }
+   ],
+   "remember": [
+    "LEFT, RIGHT and MID always give text, even when you see digits.",
+    "Use VALUE before you add up numbers taken from text.",
+    "Take out the digits first: VALUE(\"25 kg\") shows #VALUE!."
+   ]
+  }
+ ]
+}

@@ -8199,6 +8199,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-grip:hover::after { background: var(--xl-green); }
 .xl-cell { position: relative; overflow: hidden; white-space: nowrap; text-overflow: clip; color: var(--text); background: var(--surface); cursor: cell; }
 .xl-cell .xl-v { display: block; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.xl-cell.xl-sp .xl-v { white-space: pre; }   /* text with extra spaces (Excel Advanced, Section 2) */
 .xl-k-number .xl-v { text-align: right; font-variant-numeric: tabular-nums; }
 .xl-k-bool .xl-v, .xl-k-error .xl-v { text-align: center; }
 .xl-k-error { color: #dc2626; font-weight: 700; }
