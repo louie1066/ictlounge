@@ -6118,7 +6118,7 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # most "max" words) and spelling (none of "words" is left, unless it was ignored).
 # From Section 5: picture (the picture "pic" of slide "slide", with any of PPT_PIC_KEYS, see badPic in js/powerpoint-course.js) and pictures (how many, and the same keys for all of them).
 # From Section 6: shape (one of the objects "of" on slide "slide" is as asked, with any of PPT_SHAPE_KEYS, see badShape), shapes (how many objects "of", and the same keys for all of them), row (the
-# objects "of" are in a line, "how", with equal "gaps": "across" or "down") and group (the objects "of" are in one group, or "is": false in none). "of": {"kind", "words", "id", "pic"}, or a list of them.
+# objects "of" are in a line, "how", with equal "gaps": "across" or "down", and the words in "order") and group (the objects "of" are in one group, or "is": false in none). "of": {"kind", "words", "id", "pic"}, or a list of them.
 SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group"}
 PPT_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun",
             "octopus": "Octopus", "giraffe": "Giraffe", "penguin": "Penguin", "dog": "Dog", "owl": "Owl", "waves": "Waves", "sailboat": "Sailing boat"}   # as PICS in js/powerpoint-course.js. The first nine are in images/word-pics
@@ -6233,7 +6233,7 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
                     if course["lang"] in ("html", "md", "logo", "js", "sheet", "sql", "word", "slides") and not (check.get("label") and check.get("fail")):
                         sys.exit(f"{where}: each check needs a label and a fail message")
-                    if check["type"] in ("shape", "shapes", "row", "group") and course["lang"] == "slides" and not (check.get("slide") and check.get("of") is not None and set(check) - {"type", "label", "fail", "slide", "of", "is", "min", "max", "how", "gaps"} <= PPT_SHAPE_KEYS):
+                    if check["type"] in ("shape", "shapes", "row", "group") and course["lang"] == "slides" and not (check.get("slide") and check.get("of") is not None and set(check) - {"type", "label", "fail", "slide", "of", "is", "min", "max", "how", "gaps", "order"} <= PPT_SHAPE_KEYS):
                         sys.exit(f"{where}: a {check['type']} check needs \"slide\", \"of\" and some of {', '.join(sorted(PPT_SHAPE_KEYS))}")
                     if course["lang"] == "word":
                         if check["type"] == "text" and sum(k in check for k in ("is", "has", "lacks")) != 1:

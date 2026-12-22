@@ -1,0 +1,2777 @@
+{
+ "lessons": [
+  {
+   "id": "text-box-or-placeholder",
+   "title": "Text Box or Placeholder?",
+   "summary": "Add words anywhere on a slide with a text box, and find out when a placeholder is the better choice.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Words in any place",
+     "html": "<p>The boxes of a layout have a fixed place. But what if you want one small word next to a picture?</p><!--term--><p>Try it:</p><ol><li>Click <strong>Text Box</strong> and type <strong>Wheel</strong>.</li><li>Press <kbd>Esc</kbd>. Now the box is selected.</li><li>Drag it next to a wheel of the bicycle.</li></ol>",
+     "terms": [
+      {
+       "word": "Text box",
+       "say": "A box for words that you add to a slide yourself. You can put it anywhere."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Parts of a bicycle",
+        "pics": [
+         {
+          "pic": "bicycle",
+          "x": 9.5,
+          "y": 6.2,
+          "w": 15,
+          "h": 10.0,
+          "alt": "An orange bicycle with two wheels"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "textbox",
+       "place",
+       "size"
+      ]
+     },
+     "after": "<p>A text box has no colour and no line around it. People see only the words.</p>",
+     "powerpoint": {
+      "path": "Insert > Text Box",
+      "note": "After you click <strong>Text Box</strong>, drag on the slide to draw the box. Then type. On our practice slides, one click puts the box in the middle, and you drag it to its place."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Text Box",
+       "say": "Adds a box for words anywhere on the slide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Who chooses the place of a text box?",
+     "options": [
+      "You do",
+      "The layout",
+      "The theme",
+      "The audience"
+     ],
+     "answer": 0,
+     "explain": "You add the text box and you drag it to its place. A placeholder gets its place from the layout.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What is the difference?",
+     "html": "<p>Both boxes hold words, but they do not do the same job.</p><p>A <strong>placeholder</strong> belongs to the layout. PowerPoint knows that it is the title or the main text. A <strong>text box</strong> is only a box that you put there.</p><p>Try it: click <strong>Layout</strong> and choose <strong>Section Header</strong>. The placeholders jump to new places. Where is <strong>Free entry</strong>?</p>",
+     "image": {
+      "src": "powerpoint-course/text-box-or-placeholder.svg",
+      "alt": "Two slides. A placeholder comes from the layout, has its own place, and the theme and layout can change it. It is good for the title and the main text. A text box is one that you add yourself, in a place that you choose. It is good for a label or a short note",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our picnic",
+        "body": [
+         "Saturday at noon",
+         "By the big tree",
+         "Bring a cup and a plate"
+        ],
+        "pics": [
+         {
+          "shape": "text",
+          "x": 23,
+          "y": 15.5,
+          "w": 8,
+          "text": "Free entry",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "layout",
+       "textbox",
+       "place"
+      ]
+     },
+     "after": "<p>The text box did not move. If you use text boxes for everything, a new layout cannot help you.</p>",
+     "powerpoint": {
+      "path": "View > Outline View",
+      "note": "This view shows the titles and the text of your slides as a list. Words in a text box are not in it. That is one more reason to use placeholders for the main text. Click <strong>Normal</strong> to go back."
+     },
+     "cheat": [
+      {
+       "code": "Placeholder",
+       "say": "For the title and the main text"
+      },
+      {
+       "code": "Text box",
+       "say": "For small extras"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You give this slide the layout Two Content. What happens to the words Free entry?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our picnic",
+        "body": [
+         "Saturday at noon",
+         "By the big tree",
+         "Bring a cup and a plate"
+        ],
+        "pics": [
+         {
+          "shape": "text",
+          "x": 23,
+          "y": 15.5,
+          "w": 8,
+          "text": "Free entry",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "They stay in the same place",
+      "They go into the title",
+      "They move to the right box",
+      "They are deleted"
+     ],
+     "answer": 0,
+     "explain": "Free entry is in a text box. A layout changes only its own placeholders.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Label a picture",
+     "html": "<p>A text box is just right for a label.</p><!--term--><p>Use one or two words. Make them big enough: <strong>18 pt</strong> or more. Put the label close to the part that it names.</p><p>Try it: this label is far too long. Click the text box, click it again, and change the words to <strong>Lamp</strong>. Then move it closer to the top of the lighthouse.</p>",
+     "terms": [
+      {
+       "word": "Label",
+       "say": "A few words next to part of a picture or diagram that say what it is."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/label-a-picture.svg",
+      "alt": "A slide with a sailing boat. The label Sail is close to the sail and the label Water is close to the water. A label is short and close to the part that it names",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A lighthouse",
+        "pics": [
+         {
+          "pic": "lighthouse",
+          "x": 12.6,
+          "y": 5.4,
+          "w": 9,
+          "h": 12.0,
+          "alt": "A red and white lighthouse by the sea"
+         },
+         {
+          "shape": "text",
+          "x": 24,
+          "y": 6,
+          "w": 7,
+          "text": "The lamp is at the top",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "textbox",
+       "place",
+       "look"
+      ]
+     },
+     "after": "<p>Now people know the word, and they still look at the picture.</p>",
+     "cheat": [
+      {
+       "code": "A label",
+       "say": "One or two words, close to the part"
+      }
+     ],
+     "remember": [
+      "Use placeholders for the title and the main text.",
+      "Use a text box for small extras, such as a label on a picture."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about boxes.",
+     "code": [
+      "The title goes in",
+      "a [[placeholder]].",
+      "A label goes in",
+      "a [[text box]]."
+     ],
+     "extra": [
+      "thumbnail",
+      "theme"
+     ],
+     "explain": "Placeholders are for the main words. Text boxes are for small extras."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the title is not a title",
+     "html": "<p>On slide 2, somebody typed the title in a <strong>text box</strong>. The real title is empty, so PowerPoint and screen readers do not know what this slide is called.</p><ul><li>Delete the text box <strong>Our bus times</strong>.</li><li>Type <strong>Our bus times</strong> in the title placeholder.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Getting to School",
+        "subtitle": "By Omar"
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "The 14 comes at seven",
+         "The 22 comes at half past seven"
+        ],
+        "pics": [
+         {
+          "shape": "text",
+          "x": 2.8,
+          "y": 1.8,
+          "w": 14,
+          "text": "Our bus times",
+          "ts": 36
+         }
+        ]
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "textbox",
+       "place"
+      ]
+     },
+     "hint": "Click the words Our bus times once and press Delete. If the cursor is in the words, press Esc first. Then click “Click to add title” and type.",
+     "checks": [
+      {
+       "type": "shape",
+       "label": "The text box is gone",
+       "fail": "The text box {got}. Click it once and press Delete.",
+       "slide": 2,
+       "of": {
+        "kind": "text"
+       },
+       "gone": true
+      },
+      {
+       "type": "text",
+       "label": "Slide 2: the title says Our bus times",
+       "fail": "On slide 2, the title should say: Our bus times. It is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "Our bus times"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Getting to School",
+      "Subtitle: By Omar",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Our bus times",
+      "- The 14 comes at seven",
+      "- The 22 comes at half past seven",
+      "[Delete Text Box 1 from slide 2]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two labels",
+     "html": "<p>Label this boat for people who have never sailed.</p><ul><li>Add a text box with the word <strong>Sail</strong>.</li><li>Add a text box with the word <strong>Water</strong>.</li><li>Put both labels on the picture or close to it. They must not cover the title.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our boat",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 8.5,
+          "y": 5.4,
+          "w": 17,
+          "h": 11.33,
+          "alt": "A small boat with a white sail and an orange sail on the lake"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "textbox",
+       "place",
+       "look"
+      ]
+     },
+     "hint": "Click Text Box, type Sail and press Esc. Drag the label to the sail. Then do the same for Water.",
+     "checks": [
+      {
+       "type": "shape",
+       "label": "There is a label that says Sail, close to the picture",
+       "fail": "The label Sail {got}.",
+       "slide": 1,
+       "of": {
+        "words": "Sail"
+       },
+       "near": {
+        "pic": "sailboat"
+       },
+       "inside": true,
+       "clear": true
+      },
+      {
+       "type": "shape",
+       "label": "There is a label that says Water, close to the picture",
+       "fail": "The label Water {got}.",
+       "slide": 1,
+       "of": {
+        "words": "Water"
+       },
+       "near": {
+        "pic": "sailboat"
+       },
+       "inside": true,
+       "clear": true
+      },
+      {
+       "type": "shapes",
+       "label": "There are two text boxes, and their words are 18 pt or bigger",
+       "fail": "{got}. There should be two text boxes with words of 18 pt or more.",
+       "slide": 1,
+       "of": {
+        "kind": "text"
+       },
+       "is": 2,
+       "min_size": 18
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our boat",
+      "[Insert Text Box on slide 1: Sail]",
+      "[Move Text Box 1, slide 1: 5.5 cm left]",
+      "[Insert Text Box on slide 1: Water]",
+      "[Move Text Box 2, slide 1: 5 cm down]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insert-a-shape",
+   "title": "Insert a Shape and Type in It",
+   "summary": "Add rectangles, circles, arrows and stars, type words inside them, and keep circles round.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Add a shape",
+     "html": "<p>You do not need to be good at drawing. PowerPoint has shapes for you.</p><!--term--><p>Try it: click <strong>Shapes</strong>, then <strong>Star</strong>. Drag the star to a good place. Then add two more shapes that you like.</p>",
+     "terms": [
+      {
+       "word": "Shape",
+       "say": "A ready-made drawing, such as a rectangle, a circle or an arrow."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/eight-shapes.svg",
+      "alt": "Eight shapes and what they are good for: a rectangle and a rounded rectangle for boxes and steps, an oval for a circle, a triangle for a roof, a right arrow and a down arrow for what is next, a star for look here, and a speech bubble for what somebody says",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "My first shapes"
+       }
+      ],
+      "tools": [
+       "shape",
+       "size",
+       "place"
+      ]
+     },
+     "after": "<p>Every shape has handles, like a picture. You can move it, change its size, and delete it with the <kbd>Delete</kbd> key.</p>",
+     "powerpoint": {
+      "path": "Insert > Shapes",
+      "note": "Click a shape in the list, then <strong>drag on the slide</strong> to draw it. On our practice slides, one click puts the shape in the middle."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Shapes",
+       "say": "Adds a rectangle, circle, arrow or star"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to show that step 1 comes before step 2. Which shape do you put between them?",
+     "options": [
+      "An arrow",
+      "A star",
+      "A triangle",
+      "A speech bubble"
+     ],
+     "answer": 0,
+     "explain": "An arrow points from one thing to the next, so people know the order.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Type in a shape",
+     "html": "<p>A shape can hold words. You do not need a text box for that.</p><p>Try it: click the rectangle once and type <strong>Start here</strong>. Press <kbd>Esc</kbd>. Now drag the rectangle to the right side.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Shape Format tab",
+       "say": "A tab of tools for shapes and text boxes. It shows only when one of them is selected."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/words-inside-a-shape.svg",
+      "alt": "Two examples. When the word Start is typed in the shape, it moves with the shape. When the word is in a text box on top of the shape, the shape moves away and the word stays behind",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Fun run",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 4,
+          "y": 7.5,
+          "w": 8,
+          "h": 4
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "shape",
+       "size",
+       "place"
+      ]
+     },
+     "after": "<p>The words moved with the shape, because they are inside it.</p>",
+     "powerpoint": {
+      "mouse": "click the shape once, then type",
+      "win": "Esc (when you are ready)",
+      "mac": "Esc",
+      "note": "To change words that are already there, click in them. You can also right-click the shape and choose <strong>Edit Text</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Click a shape, then type",
+       "say": "Puts words inside the shape"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keep a circle round",
+     "html": "<p>A picture keeps its proportions when you drag a corner. A <strong>shape does not</strong>. A circle can turn into an egg.</p><p>Try it: drag a corner of the pizza. Then click <strong>Undo</strong>. Now hold down <kbd>Shift</kbd> and drag the corner again.</p>",
+     "image": {
+      "src": "powerpoint-course/shift-keeps-the-shape.svg",
+      "alt": "Without Shift, dragging a corner can turn a circle into an egg. With the Shift key down, the circle stays a circle",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A round pizza",
+        "pics": [
+         {
+          "shape": "oval",
+          "x": 13,
+          "y": 6.5,
+          "w": 6,
+          "h": 6,
+          "fill": "orange"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "shape",
+       "size",
+       "place"
+      ]
+     },
+     "after": "<p>On a phone, use the buttons <strong>Bigger</strong> and <strong>Smaller</strong>. They keep the circle round too.</p>",
+     "powerpoint": {
+      "mouse": "hold down <kbd>Shift</kbd> and drag a corner handle",
+      "note": "It also works while you draw a new shape: choose the <strong>Oval</strong>, hold down Shift and drag to draw a perfect circle."
+     },
+     "cheat": [
+      {
+       "code": "Shift + drag a corner",
+       "say": "Keeps a circle round and a square square"
+      }
+     ],
+     "remember": [
+      "To add a shape, choose Insert, then Shapes. To add words, click the shape and type.",
+      "Hold Shift while you drag a corner to keep a circle round and a square square."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The words are inside the star. You move the star to the left. What happens to the words?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Party time",
+        "pics": [
+         {
+          "shape": "star",
+          "x": 12,
+          "y": 5.5,
+          "w": 11,
+          "h": 11,
+          "text": "Friday",
+          "fill": "purple",
+          "ts": 24
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "They move with the star",
+      "They stay where they are",
+      "They go to the title",
+      "They get smaller"
+     ],
+     "answer": 0,
+     "explain": "Words that you type in a shape are part of it. They go where the shape goes.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps for a sign.",
+     "code": [
+      "1. Click [[Insert]], then Shapes.",
+      "2. Choose an [[arrow]].",
+      "3. Click it and [[type]]."
+     ],
+     "extra": [
+      "Design",
+      "crop"
+     ],
+     "explain": "First the shape, then the words. You do not need a text box."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: words on top of a shape",
+     "html": "<p>This sign has an arrow and a <strong>text box</strong> on top of it. If you move the arrow, the words stay behind.</p><ul><li>Delete the text box.</li><li>Type <strong>To the pool</strong> in the arrow itself.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Which way?",
+        "pics": [
+         {
+          "shape": "right",
+          "x": 6,
+          "y": 7,
+          "w": 13,
+          "h": 6
+         },
+         {
+          "shape": "text",
+          "x": 7.5,
+          "y": 9.4,
+          "w": 9,
+          "text": "To the pool",
+          "tc": "white",
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "shape",
+       "textbox",
+       "size",
+       "place"
+      ]
+     },
+     "hint": "Click the words once and press Delete. Then click the arrow and type To the pool.",
+     "checks": [
+      {
+       "type": "shape",
+       "label": "The text box is gone",
+       "fail": "The text box {got}.",
+       "slide": 1,
+       "of": {
+        "kind": "text"
+       },
+       "gone": true
+      },
+      {
+       "type": "shape",
+       "label": "The arrow says To the pool",
+       "fail": "The arrow {got}. It should say To the pool.",
+       "slide": 1,
+       "of": {
+        "kind": "right"
+       },
+       "words": "To the pool"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Which way?",
+      "[Delete Text Box 2 from slide 1]",
+      "[Words in Right Arrow 1, slide 1: To the pool]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sign for visitors",
+     "html": "<p>Visitors cannot find the library. Make a sign for them.</p><ul><li>Insert a <strong>Right Arrow</strong>.</li><li>Type <strong>Library</strong> in it.</li><li>Make it at least <strong>10 cm</strong> wide, so that people see it from far away.</li><li>It must stay on the slide and not cover the title.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome to our open day"
+       }
+      ],
+      "tools": [
+       "shape",
+       "size",
+       "place"
+      ]
+     },
+     "hint": "Click Shapes, then Right Arrow, and type Library. Press Esc. Type 12 in the Width box and 6 in the Height box.",
+     "checks": [
+      {
+       "type": "shape",
+       "label": "There is a right arrow that says Library",
+       "fail": "The arrow {got}. It should say Library.",
+       "slide": 1,
+       "of": {
+        "kind": "right"
+       },
+       "words": "Library"
+      },
+      {
+       "type": "shape",
+       "label": "The arrow is at least 10 cm wide, and its words fit",
+       "fail": "The arrow {got}. Make it at least 10 cm wide.",
+       "slide": 1,
+       "of": {
+        "kind": "right"
+       },
+       "min_w": 10,
+       "fits": true
+      },
+      {
+       "type": "shape",
+       "label": "It is on the slide, below the title",
+       "fail": "The arrow {got}.",
+       "slide": 1,
+       "of": {
+        "kind": "right"
+       },
+       "inside": true,
+       "clear": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Welcome to our open day",
+      "[Insert Right Arrow on slide 1: Library]",
+      "[Shape Right Arrow 1, slide 1: 12 cm wide, 6 cm high]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fill-and-outline",
+   "title": "Fill and Outline",
+   "summary": "Change the colour inside a shape and the line around it, and keep the words easy to read.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The colour inside",
+     "html": "<p>Every new shape has the same blue-green colour. You can change it.</p><!--term--><p>Try it: click the shape <strong>Orange juice</strong>. Click <strong>Shape Fill</strong> and choose <strong>Dark Red</strong>. Then give <strong>Apple juice</strong> the fill <strong>Dark Green</strong>.</p>",
+     "terms": [
+      {
+       "word": "Fill",
+       "say": "The colour inside a shape."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Juice bar",
+        "pics": [
+         {
+          "shape": "round",
+          "x": 5,
+          "y": 7,
+          "w": 10,
+          "h": 5,
+          "text": "Orange juice",
+          "ts": 24
+         },
+         {
+          "shape": "round",
+          "x": 18.5,
+          "y": 7,
+          "w": 10,
+          "h": 5,
+          "text": "Apple juice",
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "after": "<p>Colours can help people: here, each drink has its own colour. Two or three colours on a slide are enough.</p>",
+     "powerpoint": {
+      "path": "Shape Format > Shape Fill",
+      "note": "The list has the colours of your theme at the top, and more colours below. <strong>No Fill</strong> makes the inside see-through."
+     },
+     "cheat": [
+      {
+       "code": "Shape Fill",
+       "say": "Changes the colour inside a shape"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You choose No Fill for a shape. What do you see inside it?",
+     "options": [
+      "What is behind the shape",
+      "The colour black",
+      "A pattern of dots",
+      "Your last picture"
+     ],
+     "answer": 0,
+     "explain": "No Fill means that the inside is empty, so you look through it.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The line around it",
+     "html": "<p>The edge of a shape has its own colour and its own thickness.</p><!--term--><p>Try it: click the box. Click <strong>Shape Outline</strong> and choose <strong>Red</strong>. Click <strong>Shape Outline</strong> again and choose <strong>6 pt</strong>.</p>",
+     "terms": [
+      {
+       "word": "Outline",
+       "say": "The line around the edge of a shape."
+      },
+      {
+       "word": "Weight",
+       "say": "How thick an outline is."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/fill-outline-weight.svg",
+      "alt": "A circle with a yellow fill and a red outline. The fill is the inside and the outline is the edge. Below it, three boxes with an outline of 1 pt, 3 pt and 6 pt",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Do not touch",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 9,
+          "y": 7,
+          "w": 16,
+          "h": 6,
+          "text": "Wet paint",
+          "fill": "white",
+          "tc": "black",
+          "ts": 40
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "fill",
+       "outline"
+      ]
+     },
+     "after": "<p>A thick red line says: look here! For most shapes, a thin line or <strong>No Outline</strong> looks better.</p>",
+     "powerpoint": {
+      "path": "Shape Format > Shape Outline > Weight",
+      "note": "The colours and <strong>No Outline</strong> are in the same list."
+     },
+     "cheat": [
+      {
+       "code": "Shape Outline",
+       "say": "Changes the line around a shape"
+      },
+      {
+       "code": "Weight",
+       "say": "Makes the outline thicker or thinner"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Look at the words again",
+     "html": "<p>A new shape has <strong>white</strong> words. They stay white when you choose another fill. On a light colour, nobody can read them.</p><p>Try it: give this shape the fill <strong>Pale Yellow</strong>. Where are the words? Click <strong>Text</strong> and choose the Font Color <strong>Black</strong>.</p>",
+     "image": {
+      "src": "powerpoint-course/readable-words-in-shapes.svg",
+      "alt": "White words on yellow and black words on dark blue are hard to read. Black words on yellow and white words on dark blue are easy to read. Light fill, dark words. Dark fill, light words",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lost and found",
+        "pics": [
+         {
+          "shape": "round",
+          "x": 8,
+          "y": 6.5,
+          "w": 18,
+          "h": 7,
+          "text": "We found a blue hat",
+          "ts": 32
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "fill",
+       "outline",
+       "look"
+      ]
+     },
+     "after": "<p>Light fill: dark words. Dark fill: light words.</p>",
+     "powerpoint": {
+      "path": "Home > Font Color",
+      "note": "Click the edge of the shape first. Then the new colour goes to all of its words. On our practice slides, this is the <strong>Text</strong> button."
+     },
+     "cheat": [
+      {
+       "code": "Light fill, dark words",
+       "say": "Easy to read"
+      }
+     ],
+     "remember": [
+      "Shape Fill changes the inside of a shape. Shape Outline changes the edge.",
+      "Check that the words in the shape are still easy to read."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You give this shape No Fill. You do not change the words. Can people still read them?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our shop",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 10,
+          "y": 7,
+          "w": 14,
+          "h": 6,
+          "text": "Closed",
+          "ts": 40
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "No, white words on a white slide",
+      "Yes, the words turn black",
+      "Yes, the words get an outline",
+      "No, the words are deleted"
+     ],
+     "answer": 0,
+     "explain": "The words stay white. Without the fill, the white slide is behind them.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about shapes.",
+     "code": [
+      "[[Fill]] is the inside.",
+      "[[Outline]] is the edge.",
+      "[[Weight]] is how thick it is."
+     ],
+     "extra": [
+      "Layout",
+      "Theme"
+     ],
+     "explain": "All three are on the Shape Format tab. Weight is in the Shape Outline list."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: words that nobody can read",
+     "html": "<p>These words are white on yellow. Make them easy to read. You can change the <strong>fill</strong> or the <strong>colour of the words</strong>. Keep the words.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Open today",
+        "pics": [
+         {
+          "shape": "round",
+          "x": 8,
+          "y": 6.5,
+          "w": 18,
+          "h": 7,
+          "text": "Come in and look around",
+          "fill": "yellow",
+          "ts": 28
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "fill",
+       "outline",
+       "look"
+      ]
+     },
+     "hint": "Click the shape. Click Text, and choose Black under Font Color. Or click Shape Fill and choose a dark colour.",
+     "checks": [
+      {
+       "type": "shape",
+       "label": "The words are easy to read",
+       "fail": "The shape {got}. Use dark words on a light fill, or light words on a dark fill.",
+       "slide": 1,
+       "of": {
+        "kind": "round"
+       },
+       "contrast": 4.5
+      },
+      {
+       "type": "shape",
+       "label": "The words are still there",
+       "fail": "The shape {got}.",
+       "slide": 1,
+       "of": {
+        "kind": "round"
+       },
+       "words": "Come in and look around"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Open today",
+      "[Shape Rounded Rectangle 1, slide 1: Text Black]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a road sign",
+     "html": "<p>Many countries have a round speed sign with a red edge. Turn this circle into one.</p><ul><li>Fill: <strong>White</strong></li><li>Outline: <strong>Red</strong>, weight <strong>6 pt</strong></li><li>Words: a dark colour that people can read</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Slow down near the school",
+        "pics": [
+         {
+          "shape": "oval",
+          "x": 12.5,
+          "y": 6.5,
+          "w": 9,
+          "h": 9,
+          "text": "30",
+          "ts": 60,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "fill",
+       "outline",
+       "look"
+      ]
+     },
+     "hint": "Click the circle. Use Shape Fill once, Shape Outline two times (the colour and the weight), and Text for the colour of the 30.",
+     "checks": [
+      {
+       "type": "shape",
+       "label": "The fill is white",
+       "fail": "The circle {got}. It should have the fill White.",
+       "slide": 1,
+       "of": {
+        "kind": "oval"
+       },
+       "fill": "white"
+      },
+      {
+       "type": "shape",
+       "label": "The outline is red",
+       "fail": "The circle {got}. It should be Red.",
+       "slide": 1,
+       "of": {
+        "kind": "oval"
+       },
+       "line": "red"
+      },
+      {
+       "type": "shape",
+       "label": "The weight of the outline is 6 pt",
+       "fail": "The circle {got}. It should be 6 pt.",
+       "slide": 1,
+       "of": {
+        "kind": "oval"
+       },
+       "wt": {
+        "is": 6
+       }
+      },
+      {
+       "type": "shape",
+       "label": "The 30 is easy to read",
+       "fail": "The circle {got}.",
+       "slide": 1,
+       "of": {
+        "kind": "oval"
+       },
+       "contrast": 4.5,
+       "words": "30"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Slow down near the school",
+      "[Shape Oval 1, slide 1: Fill White, Outline Red, Weight 6 pt, Text Black]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "front-and-back",
+   "title": "Front and Back",
+   "summary": "Choose which object is in front, and find objects that are hidden behind others.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Like paper on a table",
+     "html": "<p>Put one sheet of paper on another. The top one covers the one below it. Objects on a slide work in the same way.</p><!--term--><p>Try it: the sun should go down <strong>behind</strong> the hill. Click the sun, then click <strong>Send to Back</strong>.</p>",
+     "terms": [
+      {
+       "word": "Overlap",
+       "say": "When one object covers part of another object."
+      },
+      {
+       "word": "Send to Back",
+       "say": "Puts an object behind all the others."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/front-and-back.svg",
+      "alt": "A sun and a green hill. After Send to Back the sun is behind the hill. After Bring to Front the sun is in front of the hill",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Sunset at the hill",
+        "pics": [
+         {
+          "shape": "tri",
+          "x": 6,
+          "y": 7.5,
+          "w": 18,
+          "h": 9.5,
+          "fill": "darkgreen"
+         },
+         {
+          "shape": "oval",
+          "x": 13,
+          "y": 5.2,
+          "w": 7,
+          "h": 7,
+          "fill": "orange"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "order"
+      ]
+     },
+     "after": "<p>Now it is a sunset. The sun did not change its place or its size, only its order.</p>",
+     "powerpoint": {
+      "mouse": "right-click the object, then choose <strong>Bring to Front</strong> or <strong>Send to Back</strong>",
+      "path": "Shape Format > Bring Forward > Bring to Front",
+      "note": "<strong>Bring Forward</strong> and <strong>Send Backward</strong> move an object only one step."
+     },
+     "cheat": [
+      {
+       "code": "Send to Back",
+       "say": "Puts an object behind all the others"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You add a circle, then a square, then a star, all in the same place. Which one is in front?",
+     "options": [
+      "The star",
+      "The circle",
+      "The square",
+      "The biggest one"
+     ],
+     "answer": 0,
+     "explain": "The newest object goes in front. The star came last.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "To the front",
+     "html": "<p>Sometimes a new shape covers something important. You can bring the important thing to the front, or send the new shape to the back. The result is often the same.</p><!--term--><p>Try it: the box covers half of the cat. Click the part of the cat that you see, then click <strong>Bring to Front</strong>.</p>",
+     "terms": [
+      {
+       "word": "Bring to Front",
+       "say": "Puts an object in front of all the others."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "This is Tilly",
+        "pics": [
+         {
+          "pic": "cat",
+          "x": 8,
+          "y": 6,
+          "w": 10,
+          "h": 10.0,
+          "alt": "A grey cat"
+         },
+         {
+          "shape": "rect",
+          "x": 14,
+          "y": 6.5,
+          "w": 13,
+          "h": 9,
+          "fill": "paleblue",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "order",
+       "place"
+      ]
+     },
+     "after": "<p>Now the box is a background for the cat.</p>",
+     "cheat": [
+      {
+       "code": "Bring to Front",
+       "say": "Puts an object in front of all the others"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Where is it?",
+     "html": "<p>A small object can disappear completely behind a big one. You cannot click what you cannot see. The <strong>Selection Pane</strong> helps.</p><!--term--><p>Try it: there is a star behind this box. Click <strong>Selection Pane</strong>. Click <strong>Star 1</strong> in the list, then <strong>Bring to Front</strong>.</p>",
+     "terms": [
+      {
+       "word": "Selection Pane",
+       "say": "A list of all the objects on a slide. Click a name to select that object."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/selection-pane.svg",
+      "alt": "A slide with a hill, a sun and a text box, and the Selection Pane beside it. The list has Text Box 3 at the top, then Oval 2, then Triangle 1. The top of the list is in front, and the bottom is at the back. A click on a name selects the object",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Find the star",
+        "pics": [
+         {
+          "shape": "star",
+          "x": 13.5,
+          "y": 8,
+          "w": 6,
+          "h": 6,
+          "fill": "yellow"
+         },
+         {
+          "shape": "rect",
+          "x": 9,
+          "y": 6,
+          "w": 15,
+          "h": 10,
+          "fill": "darkblue"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "order",
+       "pane"
+      ]
+     },
+     "after": "<p>The first name in the list is the object in front. The last name is at the back.</p>",
+     "powerpoint": {
+      "path": "Home > Select > Selection Pane",
+      "win": "Alt + F10",
+      "note": "The pane opens beside the slide. PowerPoint lists the placeholders too. Our practice slides list only the objects that you add."
+     },
+     "cheat": [
+      {
+       "code": "Selection Pane (Alt + F10)",
+       "say": "Lists every object, also a hidden one"
+      }
+     ],
+     "remember": [
+      "The newest object goes in front of the others.",
+      "Use Bring to Front or Send to Back to change the order."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You click the blue circle and choose Send to Back. What do you see?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Two shapes",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 9,
+          "y": 6.5,
+          "w": 12,
+          "h": 8,
+          "fill": "orange"
+         },
+         {
+          "shape": "oval",
+          "x": 16,
+          "y": 7.5,
+          "w": 8,
+          "h": 8,
+          "fill": "blue"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "The orange box covers a part of the circle",
+      "The circle covers a part of the orange box",
+      "The circle is gone from the slide",
+      "The circle is on the slide before this one"
+     ],
+     "answer": 0,
+     "explain": "The circle is now behind the box. They still overlap, but the box is in front.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about order.",
+     "code": [
+      "The newest object is",
+      "in [[front]].",
+      "The [[Selection Pane]]",
+      "shows all the objects."
+     ],
+     "extra": [
+      "Slide Sorter",
+      "back"
+     ],
+     "explain": "Use Bring to Front and Send to Back to change the order."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the hidden flower",
+     "html": "<p>Rosa wanted a pale background for her flower. But the box covers the flower <strong>and</strong> the words. Put the box behind both of them.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Rosa’s flowers",
+        "pics": [
+         {
+          "shape": "text",
+          "x": 11.3,
+          "y": 14.3,
+          "w": 12,
+          "text": "Open every day",
+          "ts": 28
+         },
+         {
+          "pic": "flower",
+          "x": 13,
+          "y": 5.5,
+          "w": 7,
+          "h": 8.4,
+          "alt": "A pink flower"
+         },
+         {
+          "shape": "rect",
+          "x": 9.5,
+          "y": 5.2,
+          "w": 15,
+          "h": 11.6,
+          "fill": "paleyellow",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "order",
+       "pane"
+      ]
+     },
+     "hint": "Click the pale box, then click Send to Back.",
+     "checks": [
+      {
+       "type": "shape",
+       "label": "The box is behind the flower",
+       "fail": "The box {got} of the flower.",
+       "slide": 1,
+       "of": {
+        "kind": "rect"
+       },
+       "behind": {
+        "pic": "flower"
+       }
+      },
+      {
+       "type": "shape",
+       "label": "The box is behind the words",
+       "fail": "The box {got} of the words.",
+       "slide": 1,
+       "of": {
+        "kind": "rect"
+       },
+       "behind": {
+        "kind": "text"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Rosa’s flowers",
+      "[Send Rectangle 2 to the back, slide 1]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a traffic light",
+     "html": "<p>This traffic light has three lights: red, orange and green. But you see only a black box.</p><ul><li>Put the black box at the back.</li><li>Then add a <strong>Star</strong> next to the traffic light. It must not touch the black box.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A traffic light",
+        "pics": [
+         {
+          "shape": "oval",
+          "x": 14.9,
+          "y": 5.5,
+          "w": 3.4,
+          "h": 3.4,
+          "fill": "red",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "x": 14.9,
+          "y": 9.3,
+          "w": 3.4,
+          "h": 3.4,
+          "fill": "orange",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "x": 14.9,
+          "y": 13.1,
+          "w": 3.4,
+          "h": 3.4,
+          "fill": "green",
+          "line": ""
+         },
+         {
+          "shape": "round",
+          "x": 13.9,
+          "y": 5,
+          "w": 5.4,
+          "h": 12,
+          "fill": "black",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "order",
+       "pane",
+       "shape",
+       "place",
+       "size"
+      ]
+     },
+     "hint": "Click the black box and choose Send to Back. Then click Shapes and Star, and drag the star to the side.",
+     "checks": [
+      {
+       "type": "shape",
+       "label": "All three lights are in front of the black box",
+       "fail": "The black box {got} of a light.",
+       "slide": 1,
+       "of": {
+        "kind": "round"
+       },
+       "behind": {
+        "kind": "oval"
+       }
+      },
+      {
+       "type": "shape",
+       "label": "There is a star that does not touch the traffic light",
+       "fail": "The star {got}.",
+       "slide": 1,
+       "of": {
+        "kind": "star"
+       },
+       "apart": true,
+       "inside": true,
+       "clear": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: A traffic light",
+      "[Send Rounded Rectangle 4 to the back, slide 1]",
+      "[Insert Star on slide 1]",
+      "[Shape Star 5, slide 1: 5 cm wide, 5 cm high, 24 cm from the left, 8 cm from the top]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "align-and-space-out",
+   "title": "Align and Space Out Shapes",
+   "summary": "Select more than one object, put objects in a straight line, and make the gaps between them equal.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One straight line",
+     "html": "<p>With two objects, smart guides are enough. With three or more, there is a faster way.</p><!--term--><p>First select <strong>all</strong> the objects:</p><ol><li>Click the first box.</li><li>Hold down <kbd>Shift</kbd> and click the other two.</li><li>Click <strong>Align</strong>, then <strong>Align Middle</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Align",
+       "say": "To line up objects by their edges or their middles."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/align-objects.svg",
+      "alt": "Three boxes at different heights are in one straight line after Align Middle. Six small pictures show Align Left, Center, Right, Top, Middle and Bottom",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three steps to a sandwich",
+        "pics": [
+         {
+          "shape": "round",
+          "x": 2.5,
+          "y": 6,
+          "w": 8,
+          "h": 5,
+          "text": "Cut the bread",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "x": 13,
+          "y": 8.5,
+          "w": 8,
+          "h": 5,
+          "text": "Add the cheese",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "x": 23.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Eat it",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "lineup",
+       "pane"
+      ]
+     },
+     "after": "<p>On a phone, open the <strong>Selection Pane</strong> and tap <strong>+</strong> beside each name.</p>",
+     "powerpoint": {
+      "path": "Shape Format > Align",
+      "mouse": "hold down Shift and click each object first",
+      "note": "For pictures, the same button is on the <strong>Picture Format</strong> tab. With only one object selected, PowerPoint lines it up with the slide."
+     },
+     "cheat": [
+      {
+       "code": "Shift + click",
+       "say": "Selects one more object"
+      },
+      {
+       "code": "Align",
+       "say": "Puts the selected objects in a line"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Three boxes stand side by side, at different heights. Which button puts them in one row?",
+     "options": [
+      "Align Middle",
+      "Align Left",
+      "Align Right",
+      "Align Center"
+     ],
+     "answer": 0,
+     "explain": "Align Middle moves the boxes up or down. Left, Center and Right would put them on top of each other.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Equal gaps",
+     "html": "<p>These three days are in a line, but the gaps are different. It looks like a day is missing.</p><!--term--><p>Try it: select all three boxes. Click <strong>Align</strong>, then <strong>Distribute Horizontally</strong>.</p>",
+     "terms": [
+      {
+       "word": "Distribute",
+       "say": "To make the gaps between objects equal."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/distribute-objects.svg",
+      "alt": "Three boxes with the words Mon, Tue and Wed. Before, there is a small gap and a big gap. After Distribute Horizontally, the gaps are equal. The first and the last box stay in their place. You need three or more objects",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our week",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 2.5,
+          "y": 8,
+          "w": 6,
+          "h": 5,
+          "text": "Monday",
+          "fill": "darkblue",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "x": 9.2,
+          "y": 8,
+          "w": 6,
+          "h": 5,
+          "text": "Tuesday",
+          "fill": "darkgreen",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "x": 25.4,
+          "y": 8,
+          "w": 6,
+          "h": 5,
+          "text": "Wednesday",
+          "fill": "purple",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "lineup",
+       "pane"
+      ]
+     },
+     "after": "<p>Only Tuesday moved. The first and the last box stay in their place, so put those two in a good place first.</p>",
+     "powerpoint": {
+      "path": "Shape Format > Align > Distribute Horizontally",
+      "note": "For objects one above the other, choose <strong>Distribute Vertically</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Distribute Horizontally",
+       "say": "Makes the gaps from left to right equal"
+      }
+     ],
+     "remember": [
+      "To select more than one object, hold Shift and click each one.",
+      "Align puts objects in a line. Distribute makes the gaps between them equal."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Only one object?",
+     "html": "<p>If you select only <strong>one</strong> object, it lines up with the slide.</p><p>Try it: click the star. Choose <strong>Align Center</strong>. Then choose <strong>Align Middle</strong>. Now it is in the exact middle of the slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "shape": "star",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "h": 7,
+          "fill": "orange"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "lineup"
+      ]
+     },
+     "after": "<p>Center is for left and right. Middle is for up and down.</p>",
+     "cheat": [
+      {
+       "code": "Align with one object",
+       "say": "Lines it up with the slide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You select all three boxes and click Distribute Horizontally. Which box moves?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A, B and C",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 2.5,
+          "y": 7.5,
+          "w": 6,
+          "h": 5,
+          "text": "A",
+          "ts": 32
+         },
+         {
+          "shape": "rect",
+          "x": 20,
+          "y": 7.5,
+          "w": 6,
+          "h": 5,
+          "text": "B",
+          "ts": 32,
+          "fill": "darkgreen"
+         },
+         {
+          "shape": "rect",
+          "x": 26.8,
+          "y": 7.5,
+          "w": 6,
+          "h": 5,
+          "text": "C",
+          "ts": 32,
+          "fill": "purple"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Only B",
+      "Only A",
+      "Only C",
+      "A and C"
+     ],
+     "answer": 0,
+     "explain": "A is the first and C is the last, so they stay. B moves until the gaps are equal.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Hold [[Shift]] and click",
+      "to select more objects.",
+      "[[Align]] makes a line.",
+      "[[Distribute]] makes gaps equal."
+     ],
+     "extra": [
+      "Esc",
+      "Crop"
+     ],
+     "explain": "First select, then align, then distribute."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: almost in a line",
+     "html": "<p>These three circles are <strong>almost</strong> in a row. That looks like a mistake. Put them in one straight row.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our team",
+        "pics": [
+         {
+          "shape": "oval",
+          "x": 2.5,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Ana",
+          "fill": "darkred",
+          "ts": 24
+         },
+         {
+          "shape": "oval",
+          "x": 13.4,
+          "y": 7.6,
+          "w": 7,
+          "h": 7,
+          "text": "Ben",
+          "fill": "darkblue",
+          "ts": 24
+         },
+         {
+          "shape": "oval",
+          "x": 24.3,
+          "y": 6.6,
+          "w": 7,
+          "h": 7,
+          "text": "Chen",
+          "fill": "darkgreen",
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "lineup",
+       "pane",
+       "place"
+      ]
+     },
+     "hint": "Select all three circles: click one, then hold down Shift and click the others. Click Align, then Align Middle.",
+     "checks": [
+      {
+       "type": "row",
+       "label": "The three circles are in one straight row",
+       "fail": "The circles {got}. Select all three, then use Align.",
+       "slide": 1,
+       "of": [
+        {
+         "kind": "oval"
+        }
+       ],
+       "min": 3,
+       "how": [
+        "top",
+        "middle",
+        "bottom"
+       ]
+      },
+      {
+       "type": "row",
+       "label": "They are still side by side: Ana, Ben, Chen",
+       "fail": "The circles {got}.",
+       "slide": 1,
+       "of": [
+        {
+         "kind": "oval"
+        }
+       ],
+       "min": 3,
+       "gaps": "across",
+       "order": [
+        "Ana",
+        "Ben",
+        "Chen"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our team",
+      "[Align Middle, slide 1: Oval 1 + Oval 2 + Oval 3]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: four sports",
+     "html": "<p>Make this slide tidy.</p><ul><li>Put the four boxes in one straight row.</li><li>Make the gaps between them equal.</li><li>Keep the order: Swimming, Tennis, Football, Dancing.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Four sports to try",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 2.5,
+          "y": 6,
+          "w": 6,
+          "h": 5,
+          "text": "Swimming",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "x": 9,
+          "y": 9.5,
+          "w": 6,
+          "h": 5,
+          "text": "Tennis",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "x": 18.4,
+          "y": 7,
+          "w": 6,
+          "h": 5,
+          "text": "Football",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "x": 25.4,
+          "y": 10.5,
+          "w": 6,
+          "h": 5,
+          "text": "Dancing",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "lineup",
+       "pane",
+       "place"
+      ]
+     },
+     "hint": "Select all four boxes. Click Align and Align Middle. Click Align again and choose Distribute Horizontally.",
+     "checks": [
+      {
+       "type": "row",
+       "label": "The four boxes are in one straight row",
+       "fail": "The boxes {got}.",
+       "slide": 1,
+       "of": [
+        {
+         "kind": "rect"
+        }
+       ],
+       "min": 4,
+       "how": [
+        "top",
+        "middle",
+        "bottom"
+       ]
+      },
+      {
+       "type": "row",
+       "label": "The gaps are equal, and the order is right",
+       "fail": "The boxes {got}. Use Distribute Horizontally.",
+       "slide": 1,
+       "of": [
+        {
+         "kind": "rect"
+        }
+       ],
+       "min": 4,
+       "gaps": "across",
+       "order": [
+        "Swimming",
+        "Tennis",
+        "Football",
+        "Dancing"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Four sports to try",
+      "[Align Middle, slide 1: Rectangle 1 + Rectangle 2 + Rectangle 3 + Rectangle 4]",
+      "[Distribute Horizontally, slide 1: Rectangle 1 + Rectangle 2 + Rectangle 3 + Rectangle 4]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group-shapes",
+   "title": "Group Shapes",
+   "summary": "Join a few objects into one, so that you can move, copy and resize them together.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Many objects, one group",
+     "html": "<p>This house has three shapes: a wall, a roof and a door. Move one of them, and the house falls apart.</p><!--term--><p>Try it:</p><ol><li>Click the roof. Hold down <kbd>Shift</kbd> and click the wall and the door. (On a phone, open the <strong>Selection Pane</strong> and tap <strong>+</strong> beside each name.)</li><li>Click <strong>Group</strong>, or press <kbd>Ctrl</kbd> + <kbd>G</kbd>.</li><li>Drag the house to the right side.</li></ol>",
+     "terms": [
+      {
+       "word": "Group",
+       "say": "To join objects so that they move and change size as one."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/group-and-ungroup.svg",
+      "alt": "A house made of a wall, a roof and a door has three frames. After Ctrl and G it is one group with one frame. You can move, copy and resize it as one. Ungroup, Ctrl and Shift and G, makes the objects separate again",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our new house",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 4.5,
+          "y": 10,
+          "w": 9,
+          "h": 6,
+          "fill": "paleyellow"
+         },
+         {
+          "shape": "tri",
+          "x": 3,
+          "y": 6,
+          "w": 12,
+          "h": 4,
+          "fill": "darkred"
+         },
+         {
+          "shape": "rect",
+          "x": 8,
+          "y": 12.5,
+          "w": 2,
+          "h": 3.5,
+          "fill": "teal"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "group",
+       "pane",
+       "place",
+       "size"
+      ]
+     },
+     "after": "<p>The whole house moved. Before, there were three frames. Now there is one.</p>",
+     "powerpoint": {
+      "path": "Shape Format > Group > Group",
+      "win": "Ctrl + G",
+      "mac": "Command + Option + G",
+      "note": "In some web browsers, Ctrl + G opens a search box. Click a shape on the slide first, or use the <strong>Group</strong> button."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + G",
+       "say": "Groups the selected objects"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do people group shapes?",
+     "options": [
+      "To move them together and keep them in place",
+      "To make the file smaller",
+      "To hide them in the slide show",
+      "To check the spelling"
+     ],
+     "answer": 0,
+     "explain": "In a group, every object keeps its place next to the others.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Apart again",
+     "html": "<p>Do you want to change only one part? Then split the group.</p><!--term--><p>Try it: click the house and click <strong>Ungroup</strong>. Click beside the house. Then click the door, press <kbd>Delete</kbd>, and look: the house is still there.</p>",
+     "terms": [
+      {
+       "word": "Ungroup",
+       "say": "To split a group into separate objects again."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "No door today",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 12.5,
+          "y": 10,
+          "w": 9,
+          "h": 6,
+          "fill": "paleyellow",
+          "grp": 1
+         },
+         {
+          "shape": "tri",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 4,
+          "fill": "darkred",
+          "grp": 1
+         },
+         {
+          "shape": "rect",
+          "x": 16,
+          "y": 12.5,
+          "w": 2,
+          "h": 3.5,
+          "fill": "teal",
+          "grp": 1
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "group",
+       "pane",
+       "place",
+       "fill"
+      ]
+     },
+     "after": "<p>When you are ready, select the parts and group them again.</p>",
+     "powerpoint": {
+      "path": "Shape Format > Group > Ungroup",
+      "win": "Ctrl + Shift + G",
+      "mac": "Command + Option + Shift + G",
+      "note": "You can also click one object in a group two times (not too fast) and change only that one, without Ungroup."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + Shift + G",
+       "say": "Splits a group"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What can be in a group?",
+     "html": "<p>Shapes, text boxes and pictures can be in the same group. That is useful for a picture with its labels.</p><p>A <strong>placeholder</strong> cannot be in a group. If one of the selected boxes is a title or a text placeholder, the Group button does not work.</p><p>Try it: group the tree and its label. Then make the group bigger with a corner handle or the button <strong>Bigger</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our garden",
+        "pics": [
+         {
+          "pic": "tree",
+          "x": 5,
+          "y": 6,
+          "w": 7,
+          "h": 8.17,
+          "alt": "A tree with red fruit"
+         },
+         {
+          "shape": "text",
+          "x": 12.6,
+          "y": 9,
+          "w": 5,
+          "text": "Apple tree",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "group",
+       "pane",
+       "size",
+       "place"
+      ]
+     },
+     "after": "<p>The label stays beside the tree. Its letters keep their size.</p>",
+     "cheat": [
+      {
+       "code": "Picture + label",
+       "say": "Group them, and the label stays in its place"
+      }
+     ],
+     "remember": [
+      "Select the objects, then press Ctrl + G to group them. Press Ctrl + Shift + G to ungroup them.",
+      "You cannot put a placeholder in a group."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "These three shapes are one group. You click the roof and press Delete. What happens?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A small house",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 12.5,
+          "y": 10,
+          "w": 9,
+          "h": 6,
+          "fill": "paleyellow",
+          "grp": 1
+         },
+         {
+          "shape": "tri",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 4,
+          "fill": "darkred",
+          "grp": 1
+         },
+         {
+          "shape": "rect",
+          "x": 16,
+          "y": 12.5,
+          "w": 2,
+          "h": 3.5,
+          "fill": "teal",
+          "grp": 1
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "The whole house is deleted",
+      "Only the roof is deleted",
+      "Only the door is left",
+      "Nothing happens"
+     ],
+     "answer": 0,
+     "explain": "One click selects the whole group, so Delete takes away everything. Undo brings it back.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about groups.",
+     "code": [
+      "Ctrl + G makes a [[group]].",
+      "A group moves as [[one]].",
+      "A [[placeholder]] cannot",
+      "be in a group."
+     ],
+     "extra": [
+      "picture",
+      "theme"
+     ],
+     "explain": "Shapes, text boxes and pictures can be grouped. Placeholders cannot."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the roof flew away",
+     "html": "<p>Somebody moved the bird house, but forgot the roof. Repair it.</p><ul><li>Put the roof <strong>on top of the wall</strong>, in the middle.</li><li><strong>Group</strong> the roof and the wall, so that it cannot happen again.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A house for the birds",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 7,
+          "y": 10,
+          "w": 9,
+          "h": 6,
+          "fill": "orange"
+         },
+         {
+          "shape": "tri",
+          "x": 18.5,
+          "y": 5.5,
+          "w": 12,
+          "h": 4,
+          "fill": "darkgreen"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "group",
+       "lineup",
+       "pane",
+       "place"
+      ]
+     },
+     "hint": "Drag the roof until it sits on the wall. A red line shows when the middles are in line. Then select both shapes and click Group.",
+     "checks": [
+      {
+       "type": "row",
+       "label": "The roof is above the middle of the wall",
+       "fail": "The roof and the wall {got}. Put the roof above the middle of the wall.",
+       "slide": 1,
+       "of": [
+        {
+         "kind": "tri"
+        },
+        {
+         "kind": "rect"
+        }
+       ],
+       "how": "center"
+      },
+      {
+       "type": "shape",
+       "label": "The roof sits on the wall",
+       "fail": "The roof {got} from the wall.",
+       "slide": 1,
+       "of": {
+        "kind": "tri"
+       },
+       "near": {
+        "kind": "rect"
+       }
+      },
+      {
+       "type": "group",
+       "label": "The roof and the wall are one group",
+       "fail": "The roof and the wall {got}.",
+       "slide": 1,
+       "of": [
+        {
+         "kind": "tri"
+        },
+        {
+         "kind": "rect"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: A house for the birds",
+      "[Shape Triangle 2, slide 1: 5.5 cm from the left, 6 cm from the top]",
+      "[Group, slide 1: Rectangle 1 + Triangle 2]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sign for the club",
+     "html": "<p>The sign of the bicycle club has three parts: a circle, a picture and the words <strong>Ride on!</strong></p><ul><li>Group the three parts.</li><li>Move the sign to the <strong>right side</strong> of the slide. Nothing may fall off the edge.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The bicycle club",
+        "pics": [
+         {
+          "shape": "oval",
+          "x": 2.6,
+          "y": 5.5,
+          "w": 11,
+          "h": 11,
+          "fill": "paleblue"
+         },
+         {
+          "pic": "bicycle",
+          "x": 4.1,
+          "y": 8,
+          "w": 8,
+          "h": 5.33,
+          "alt": "An orange bicycle"
+         },
+         {
+          "shape": "text",
+          "x": 5.8,
+          "y": 13.6,
+          "w": 4.8,
+          "text": "Ride on!",
+          "ts": 20,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "group",
+       "pane",
+       "place",
+       "lineup"
+      ]
+     },
+     "hint": "Select all three with Shift + click, or press Ctrl + A when one is selected. Click Group. Then drag the sign to the right.",
+     "checks": [
+      {
+       "type": "group",
+       "label": "The circle, the picture and the words are one group",
+       "fail": "The three parts {got}.",
+       "slide": 1,
+       "of": [
+        {
+         "kind": "oval"
+        },
+        {
+         "pic": "bicycle"
+        },
+        {
+         "kind": "text"
+        }
+       ]
+      },
+      {
+       "type": "shape",
+       "label": "The sign is on the right side of the slide",
+       "fail": "The sign {got}.",
+       "slide": 1,
+       "of": {
+        "kind": "oval"
+       },
+       "side": "right",
+       "inside": true,
+       "clear": true
+      },
+      {
+       "type": "shape",
+       "label": "The words are still on the circle",
+       "fail": "The text box {got}.",
+       "slide": 1,
+       "of": {
+        "kind": "text"
+       },
+       "on": {
+        "kind": "oval"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: The bicycle club",
+      "[Group, slide 1: Oval 1 + Bicycle + Text Box 2]",
+      "[Move Oval 1, slide 1: 17 cm right]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Section 6 Quiz and Project",
+   "summary": "Check what you know, then draw a clear diagram with shapes, here and in PowerPoint.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first six lessons of this section. Now you can:</p><ul><li>add a text box, and choose between it and a placeholder</li><li>insert a shape and type in it</li><li>change its fill and outline</li><li>put objects in front or at the back</li><li>align objects and make the gaps equal</li><li>group and ungroup</li></ul><p>This lesson has a short quiz and a project. You can open the cheat sheet at any time.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you type the title of a slide?",
+     "options": [
+      "In the title placeholder",
+      "In a text box at the top",
+      "In a rectangle with no fill",
+      "In a speech bubble"
+     ],
+     "answer": 0,
+     "explain": "PowerPoint and screen readers find the title in its placeholder. A text box only looks like a title.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you keep a circle round while you drag a corner?",
+     "options": [
+      "Hold down Shift",
+      "Hold down Esc",
+      "Press Delete",
+      "Press F5"
+     ],
+     "answer": 0,
+     "explain": "With Shift, the width and the height change together.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The newest object on a slide is at the back.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The newest object is in front. Use Send to Back to change that."
+    },
+    {
+     "type": "quiz",
+     "ask": "A shape has a pale yellow fill. Which colour is best for its words?",
+     "options": [
+      "Black",
+      "White",
+      "Yellow",
+      "Pale blue"
+     ],
+     "answer": 0,
+     "explain": "Light fill, dark words. The other colours are too close to pale yellow.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Three boxes are in a row, but one gap is bigger than the other. What do you use?",
+     "options": [
+      "Distribute Horizontally",
+      "Align Left",
+      "Bring to Front",
+      "Shape Outline"
+     ],
+     "answer": 0,
+     "explain": "Distribute makes the gaps equal. Align would only put the boxes in a line.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "How many objects do you need for Distribute?",
+     "options": [
+      "Three or more",
+      "Only one",
+      "Two",
+      "Ten or more"
+     ],
+     "answer": 0,
+     "explain": "With two objects there is only one gap, so there is nothing to make equal.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A text box and a picture can be in the same group.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Shapes, text boxes and pictures can all be grouped. Only placeholders cannot."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about diagrams.",
+     "code": [
+      "Type words [[in]] a shape.",
+      "[[Align]] the shapes.",
+      "[[Group]] them at the end."
+     ],
+     "extra": [
+      "Crop",
+      "behind"
+     ],
+     "explain": "A diagram is clear when the words are inside, the row is straight and nothing can move by accident."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: How a letter gets to you",
+     "html": "<p>Class 7 wants to show the way of a letter. The diagram on <strong>slide 2</strong> is not ready.</p><ol><li>Add a <strong>Rounded Rectangle</strong> after the last arrow and type <strong>Your home</strong> in it. Make it <strong>5 to 6.5 cm</strong> wide and about <strong>4 cm</strong> high.</li><li>Give <strong>Your home</strong> a different fill from the other boxes. The words must be easy to read.</li><li>Put all four boxes and all three arrows in one straight row (<strong>Align Middle</strong>).</li><li>Make all the gaps equal (<strong>Distribute Horizontally</strong>).</li><li><strong>Group</strong> the whole diagram.</li><li>Run the slide show from slide 1 to the last slide.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How a Letter Gets to You",
+        "subtitle": "By Class 7"
+       },
+       {
+        "layout": "only",
+        "title": "The way of a letter",
+        "pics": [
+         {
+          "shape": "round",
+          "x": 1.8,
+          "y": 6.5,
+          "w": 5.8,
+          "h": 3.8,
+          "text": "Post box",
+          "fill": "darkblue"
+         },
+         {
+          "shape": "right",
+          "x": 8,
+          "y": 8.6,
+          "w": 1.8,
+          "h": 1.5,
+          "fill": "orange",
+          "line": ""
+         },
+         {
+          "shape": "round",
+          "x": 10.2,
+          "y": 8.4,
+          "w": 5.8,
+          "h": 3.8,
+          "text": "Sorting centre",
+          "fill": "darkblue"
+         },
+         {
+          "shape": "right",
+          "x": 16.6,
+          "y": 7,
+          "w": 1.8,
+          "h": 1.5,
+          "fill": "orange",
+          "line": ""
+         },
+         {
+          "shape": "round",
+          "x": 18.6,
+          "y": 6.8,
+          "w": 5.8,
+          "h": 3.8,
+          "text": "Local delivery office",
+          "fill": "darkblue"
+         },
+         {
+          "shape": "right",
+          "x": 24.8,
+          "y": 9.4,
+          "w": 1.8,
+          "h": 1.5,
+          "fill": "orange",
+          "line": ""
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Why the address matters",
+        "body": [
+         "The town or postcode shows the area",
+         "The street and number show the door"
+        ]
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "draw",
+       "show"
+      ]
+     },
+     "hint": "Click Shapes, then Rounded Rectangle, and type Your home. Set the Width to 5.8 and the Height to 3.8, and drag it to the right end. Then click one shape, press Ctrl + A to select everything, and use Align two times and Group. Do the slide show last.",
+     "checks": [
+      {
+       "type": "shape",
+       "label": "There is a new box that says Your home",
+       "fail": "The box Your home {got}.",
+       "slide": 2,
+       "of": {
+        "words": "Your home"
+       },
+       "min_w": 5,
+       "max_w": 6.5,
+       "fits": true
+      },
+      {
+       "type": "shape",
+       "label": "It has a different fill from the other boxes, and its words are easy to read",
+       "fail": "The box Your home {got}. Choose another fill, and check the words.",
+       "slide": 2,
+       "of": {
+        "words": "Your home"
+       },
+       "fill": [
+        "teal",
+        "deep",
+        "white",
+        "paleyellow",
+        "paleblue",
+        "palegreen",
+        "grey",
+        "yellow",
+        "red",
+        "darkred",
+        "darkgreen",
+        "purple",
+        "black",
+        "orange",
+        "blue",
+        "green"
+       ],
+       "contrast": 4.5
+      },
+      {
+       "type": "row",
+       "label": "The boxes and arrows are in one straight row",
+       "fail": "The boxes and arrows {got}. Select them all, then use Align Middle.",
+       "slide": 2,
+       "of": [
+        {
+         "kind": "round"
+        },
+        {
+         "kind": "right"
+        }
+       ],
+       "min": 7,
+       "how": "middle"
+      },
+      {
+       "type": "row",
+       "label": "The gaps are equal, and the order is right",
+       "fail": "The boxes and arrows {got}.",
+       "slide": 2,
+       "of": [
+        {
+         "kind": "round"
+        },
+        {
+         "kind": "right"
+        }
+       ],
+       "min": 7,
+       "gaps": "across",
+       "order": [
+        "Post box",
+        "Sorting centre",
+        "Local delivery office",
+        "Your home"
+       ]
+      },
+      {
+       "type": "shapes",
+       "label": "The whole diagram is on the slide, below the title",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": [
+        {
+         "kind": "round"
+        },
+        {
+         "kind": "right"
+        }
+       ],
+       "min": 7,
+       "inside": true,
+       "clear": true
+      },
+      {
+       "type": "group",
+       "label": "The whole diagram is one group",
+       "fail": "The boxes and arrows {got}.",
+       "slide": 2,
+       "of": [
+        {
+         "kind": "round"
+        },
+        {
+         "kind": "right"
+        }
+       ]
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: How a Letter Gets to You",
+      "Subtitle: By Class 7",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: The way of a letter",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Why the address matters",
+      "- The town or postcode shows the area",
+      "- The street and number show the door",
+      "[Insert Rounded Rectangle on slide 2: Your home]",
+      "[Shape Rounded Rectangle 7, slide 2: 5.8 cm wide, 3.8 cm high, 26.6 cm from the left, 7 cm from the top, Fill Dark Green]",
+      "[Align Middle, slide 2: Rounded Rectangle 1 + Right Arrow 2 + Rounded Rectangle 3 + Right Arrow 4 + Rounded Rectangle 5 + Right Arrow 6 + Rounded Rectangle 7]",
+      "[Distribute Horizontally, slide 2: Rounded Rectangle 1 + Right Arrow 2 + Rounded Rectangle 3 + Right Arrow 4 + Rounded Rectangle 5 + Right Arrow 6 + Rounded Rectangle 7]",
+      "[Group, slide 2: Rounded Rectangle 1 + Right Arrow 2 + Rounded Rectangle 3 + Right Arrow 4 + Rounded Rectangle 5 + Right Arrow 6 + Rounded Rectangle 7]",
+      "[Run the slide show from slide 1]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "practice": true,
+     "html": "<p>Do the same kind of job in the real program. The practice file is a talk about a class library.</p><ol><li>Download the practice file and open it in PowerPoint. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li><strong>Slide 2:</strong> the title is in a text box. Delete the text box and type <strong>Our class library</strong> in the title placeholder.</li><li><strong>Slide 3:</strong> nobody can read the words in the sign. Change the fill or the colour of the words.</li><li><strong>Slide 4:</strong> a big box covers the picture and its label. Send it to the back.</li><li><strong>Slide 5:</strong> add a fourth box that says <strong>Bring it back</strong>, and an arrow before it. Then align everything, make the gaps equal, and group the diagram.</li><li>Press <kbd>F5</kbd> and look at every slide. Then save the file with a clear name.</li></ol>",
+     "after": "<p>Compare your slides with the model answer. Your colours and sizes can be different. What matters is that people can read every word, and that the diagram is straight and has equal gaps.</p>"
+    }
+   ]
+  }
+ ]
+}

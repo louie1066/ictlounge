@@ -56,7 +56,7 @@
    From Section 6, "pics" also holds shapes and text boxes, in one list from back to front: {"shape": "rect", "x", "y", "w", "h", "text": "Post box", "fill": "teal", "line": "deep", "wt": 1.5,
    "ts": 18, "tc": "", "b": true, "grp": 1}. shape: a key of SHAPES. fill and line: a key of PAINTS or "" for none. wt: outline in points. ts, tc, b: size, colour ("" is automatic) and bold of
    the words. grp: objects with the same number are a group. What is left out has its usual value. The layout's own boxes are always behind the objects (in PowerPoint they can move too).
-     "tools": "textbox", "shape", "fill", "outline", "look" (size, colour and bold of the words), "order", "align", "group", "pane" (Selection Pane), "size", "place". "draw" is all of these
+     "tools": "textbox", "shape", "fill", "outline", "look" (size, colour and bold of the words), "order", "lineup" (Align and Distribute), "group", "pane" (Selection Pane), "size", "place". "draw" is all of these
      "shapes": ["rect", "oval"]   the shapes to choose from (left out: all of them)
    Solution lines: "[Insert Rectangle on slide 1: Post box]" (it gets the next number: Rectangle 3), "[Words in Rectangle 3, slide 1: Post box]", "[Shape Rectangle 3, slide 1: 6 cm wide, 3 cm high,
      2 cm from the left, 7 cm from the top, Fill Yellow, No Outline, Outline Red, Weight 3 pt, Text Black, Text 24 pt, Bold]", "[Move Star 2, slide 1: 5 cm right, 2 cm down]" (its group moves too),
@@ -502,9 +502,10 @@
     return bad;
   }
   function badRow(l, at, c) {   // do these objects line up ("how": left, center, right, top, middle, bottom), and are the gaps equal ("gaps": "across" or "down")? c: a row check
-    var us = unitsOf(l, at).map(function (u) { return aroundOf(l, u); }), far = function (f) { var v = us.map(f); return Math.max.apply(null, v) - Math.min.apply(null, v) > 0.15; }, p = c.gaps === "down" ? "y" : "x", q = p === "y" ? "h" : "w", gaps;
+    var us = at.map(function (i) { return aroundOf(l, [i]); }), far = function (f) { var v = us.map(f); return Math.max.apply(null, v) - Math.min.apply(null, v) > 0.15; }, p = c.gaps === "down" ? "y" : "x", q = p === "y" ? "h" : "w", gaps;
     var F = { left: function (b) { return b.x; }, center: function (b) { return b.x + b.w / 2; }, right: function (b) { return b.x + b.w; }, top: function (b) { return b.y; }, middle: function (b) { return b.y + b.h / 2; }, bottom: function (b) { return b.y + b.h; } };
     if (c.how && [].concat(c.how).every(function (h) { return far(F[h]); })) { return "are not in a straight line yet"; }
+    if (c.order && at.filter(function (i) { return l[i].text; }).sort(function (a, b) { return l[a][p] - l[b][p]; }).map(function (i) { return endless(l[i].text.replace(/\n/g, " ")); }).join("|") !== c.order.map(endless).join("|")) { return "are not in the right order"; }   // the words, from left to right or from top to bottom
     if (!c.gaps) { return ""; }
     us.sort(function (a, b) { return a[p] - b[p]; });
     gaps = us.slice(1).map(function (b, i) { return b[p] - us[i][p] - us[i][q]; });
@@ -877,7 +878,7 @@
     var has = function (t) { return cfg.tools === "all" || (cfg.tools || ["new", "show"]).indexOf(t) >= 0; };
     var hasText = function (t) { return Array.isArray(cfg.tools) && (cfg.tools.indexOf(t) >= 0 || cfg.tools.indexOf("text") >= 0); };   // "all" is every slide tool. The text tools are asked for by name
     var hasTool = function (t) { return Array.isArray(cfg.tools) && (cfg.tools.indexOf(t) >= 0 || t !== "reset" && cfg.tools.indexOf("design") >= 0); };   // Section 4: asked for by name too
-    var PIC_SET = ["pic", "size", "place", "crop", "alt"], DRAW_SET = ["textbox", "shape", "fill", "outline", "look", "order", "align", "group", "pane", "size", "place"];
+    var PIC_SET = ["pic", "size", "place", "crop", "alt"], DRAW_SET = ["textbox", "shape", "fill", "outline", "look", "order", "lineup", "group", "pane", "size", "place"];
     var hasPic = function (t) { return Array.isArray(cfg.tools) && (cfg.tools.indexOf(t) >= 0 || cfg.tools.indexOf("picture") >= 0 && PIC_SET.indexOf(t) >= 0 || cfg.tools.indexOf("draw") >= 0 && DRAW_SET.indexOf(t) >= 0); }, P;   // Sections 5 and 6. P: the tools for pictures and shapes
     var textTools = ["font", "biu", "colour", "align", "line", "list"].filter(hasText), words = {};   // words: the spellings that are marked now
     var rich = textTools.length > 0 || !!cfg.spell || start.concat((cfg.history || []).reduce(function (l, h) { return l.concat(h.map(readSlide)); }, [])).some(function (s) { return Object.keys(s.fmt).length; });   // false: words only, as in Sections 1 and 2
@@ -1730,7 +1731,7 @@
       function arrangeButtons() {
         if (!on) { return; }
         if (hasPic("order")) { add("front", "ppt-pb-front", "Bring to Front", "Bring to Front", function () { order(true); }); add("back", "ppt-pb-back", "Send to Back", "Send to Back", function () { order(false); }); }
-        if (hasPic("align")) { menuButton("align", "Align", function () { return [["Align", ["Left", "Center", "Right", "Top", "Middle", "Bottom"].map(function (k) { return { label: "Align " + k, go: function () { lineUp(k); } }; })], ["Space out", ["Horizontally", "Vertically"].map(function (k) { return { label: "Distribute " + k, go: function () { spaceOut(k); } }; })]]; }); }
+        if (hasPic("lineup")) { menuButton("align", "Align", function () { return [["Align", ["Left", "Center", "Right", "Top", "Middle", "Bottom"].map(function (k) { return { label: "Align " + k, go: function () { lineUp(k); } }; })], ["Space out", ["Horizontally", "Vertically"].map(function (k) { return { label: "Distribute " + k, go: function () { spaceOut(k); } }; })]]; }); }
         if (hasPic("group")) { add("group", "ppt-pb-group", "Group", "Group (Ctrl + G)", function () { join(true); }); add("ungroup", "ppt-pb-ungroup", "Ungroup", "Ungroup (Ctrl + Shift + G)", function () { join(false); }); }
       }
       function order(front) { putAll(orderObjs(here().pics, chosen(), front), front ? "It is in front of the other objects now." : "It is behind the other objects now."); }
