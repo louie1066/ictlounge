@@ -1,0 +1,813 @@
+{
+ "title": "Section 5 notes: Functions",
+ "summary": "Step-by-step notes for Section 5: what a function is, making and calling functions, parameters, return, using a function many times, built-in functions and arrow functions.",
+ "concepts": [
+  {
+   "id": "what-is-a-function",
+   "lesson": "what-is-a-function",
+   "title": "What a function is",
+   "intro": "<p>A function is a block of code with a name. It does one job. You write it once, then call it by its name whenever you need it.</p>",
+   "terms": [
+    {
+     "term": "Function",
+     "say": "A named block of code that does one job."
+    },
+    {
+     "term": "Call",
+     "say": "To run a function by writing its name and round brackets."
+    }
+   ],
+   "steps": [
+    "Find the lines that do one job.",
+    "Put them in a function with a name.",
+    "Call the function where you need it.",
+    "Call it again to repeat the job."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-function-recipe.svg",
+     "alt": "A function is a named recipe. On the left, a recipe card called Pancakes has the steps mix, pour and flip. On the right, a function called greet has two console.log lines, Hello! and Welcome. Write it once, then use its name whenever you need it."
+    }
+   ],
+   "example": {
+    "title": "a doorbell",
+    "intro": "<p>Press Run. Then add another call at the end.</p>",
+    "code": [
+     "function ring() {",
+     "  console.log(\"Ding\");",
+     "  console.log(\"Dong\");",
+     "}",
+     "ring();",
+     "ring();"
+    ],
+    "explain": [
+     "ring is called twice, so four lines are shown.",
+     "The code inside ring is written only once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "function ring() {\n  console.log(\"Ding\");\n}",
+     "why": "The function is never called, so nothing is shown.",
+     "right": "function ring() {\n  console.log(\"Ding\");\n}\nring();"
+    },
+    {
+     "wrong": "Function ring() {",
+     "why": "<code>function</code> has a small f.",
+     "right": "function ring() {"
+    }
+   ],
+   "remember": [
+    "A function is like a recipe: write it once, then use it whenever you need it.",
+    "The code inside a function runs only when you call the function."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Wake it up",
+     "task": "<p>Call the function so that <code>Good morning</code> is shown.</p>",
+     "starter": [
+      "function wake() {",
+      "  console.log(\"Good morning\");",
+      "}"
+     ],
+     "solution": [
+      "function wake() {",
+      "  console.log(\"Good morning\");",
+      "}",
+      "wake();"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One line is enough.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Song",
+     "task": "<p>Use the function to show <code>Hey</code> before and after <code>Jump</code>.</p>",
+     "starter": [
+      "function hey() {",
+      "  console.log(\"Hey\");",
+      "}",
+      "console.log(\"Jump\");"
+     ],
+     "solution": [
+      "function hey() {",
+      "  console.log(\"Hey\");",
+      "}",
+      "hey();",
+      "console.log(\"Jump\");",
+      "hey();"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A call can go anywhere below the function.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Five claps",
+     "task": "<p>Use a loop to call the function 5 times.</p>",
+     "starter": [
+      "function clap() {",
+      "  console.log(\"Clap\");",
+      "}"
+     ],
+     "solution": [
+      "function clap() {",
+      "  console.log(\"Clap\");",
+      "}",
+      "for (let i = 1; i <= 5; i++) {",
+      "  clap();",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The call goes inside the loop.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "making-and-calling",
+   "lesson": "making-and-calling",
+   "title": "Making and calling a function",
+   "intro": "<p>Defining a function means writing its code. Calling it means running that code. JavaScript jumps to the function, runs the block, and then goes back to the next line.</p>",
+   "terms": [
+    {
+     "term": "Define",
+     "say": "To write the code of a function, so that it is ready to use."
+    },
+    {
+     "term": "Function name",
+     "say": "The word you use to call it. Start with an action word."
+    }
+   ],
+   "steps": [
+    "Write <code>function</code>.",
+    "Choose a name that starts with an action word.",
+    "Add <code>( )</code> and then <code>{</code>.",
+    "Write the code and close it with <code>}</code>.",
+    "Call it with its name and <code>( )</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-function-call.svg",
+     "alt": "What happens when you call a function. 1: JavaScript reads the function cheer but does not run it. 2: The line cheer(); calls it, so JavaScript jumps to the function. 3: The code in the curly brackets runs and shows Go team! 4: JavaScript goes back and carries on with the next line, which shows Done."
+    }
+   ],
+   "example": {
+    "title": "a weather report",
+    "intro": "<p>Press Run. Then change the message.</p>",
+    "code": [
+     "function showWeather() {",
+     "  console.log(\"Sunny\");",
+     "}",
+     "console.log(\"Today:\");",
+     "showWeather();"
+    ],
+    "explain": [
+     "The function comes first in the code.",
+     "Today: is shown first, because the call comes after it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "showWeather;",
+     "why": "There are no round brackets, so the function does not run.",
+     "right": "showWeather();"
+    },
+    {
+     "wrong": "function show weather() {",
+     "why": "A name cannot have a space. Use camelCase.",
+     "right": "function showWeather() {"
+    }
+   ],
+   "remember": [
+    "To make a function, write <code>function</code>, a name, <code>( )</code> and then <code>{ }</code>.",
+    "To call it, write its name with round brackets: <code>cheer();</code>",
+    "Without the round brackets, the function does not run."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix the call",
+     "task": "<p>Fix the last line so that <code>Beep</code> is shown.</p>",
+     "starter": [
+      "function beep() {",
+      "  console.log(\"Beep\");",
+      "}",
+      "beep;"
+     ],
+     "solution": [
+      "function beep() {",
+      "  console.log(\"Beep\");",
+      "}",
+      "beep();"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A call needs round brackets.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Show the menu",
+     "task": "<p>Define <code>showMenu</code> to show <code>1 Play</code> and <code>2 Quit</code>. Call it.</p>",
+     "starter": [
+      "// showMenu"
+     ],
+     "solution": [
+      "function showMenu() {",
+      "  console.log(\"1 Play\");",
+      "  console.log(\"2 Quit\");",
+      "}",
+      "showMenu();"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both lines go inside the function.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A function in a function",
+     "task": "<p>Define <code>star</code> to show <code>***</code>. Define <code>box</code> to call star, show <code>Hi</code>, then call star again. Call <code>box</code>.</p>",
+     "starter": [
+      "// star and box"
+     ],
+     "solution": [
+      "function star() {",
+      "  console.log(\"***\");",
+      "}",
+      "function box() {",
+      "  star();",
+      "  console.log(\"Hi\");",
+      "  star();",
+      "}",
+      "box();"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One function can call another.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "parameters",
+   "lesson": "parameters",
+   "title": "Parameters",
+   "intro": "<p>A parameter is a variable in the round brackets of a function. It receives the value that you send, which is called an argument. This lets one function work with many values.</p>",
+   "terms": [
+    {
+     "term": "Parameter",
+     "say": "A variable in the round brackets that receives a value."
+    },
+    {
+     "term": "Argument",
+     "say": "The value you send to a function when you call it."
+    }
+   ],
+   "steps": [
+    "Ask: what does the function need to know?",
+    "Put a name for it in the round brackets.",
+    "Use that name inside the function.",
+    "Send the value when you call it.",
+    "Use commas for two or more, in the same order."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-parameters.svg",
+     "alt": "Parameters and arguments. The call greet(\"Ada\"); sends the argument \"Ada\". The function greet(name) receives it in the parameter name. The console shows Hi, Ada! Send \"Sam\" and it shows Hi, Sam!"
+    }
+   ],
+   "example": {
+    "title": "a birthday card",
+    "intro": "<p>Press Run. Then change the name and the age.</p>",
+    "code": [
+     "function card(name, age) {",
+     "  console.log(`Dear ${name}`);",
+     "  console.log(`Age: ${age}`);",
+     "}",
+     "card(\"Lily\", 13);"
+    ],
+    "explain": [
+     "\"Lily\" goes to name.",
+     "13 goes to age."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "greet(Ada);",
+     "why": "Without quotes, JavaScript looks for a variable called Ada.",
+     "right": "greet(\"Ada\");"
+    },
+    {
+     "wrong": "function greet(\"name\") {",
+     "why": "A parameter is a variable name, so it has no quotes.",
+     "right": "function greet(name) {"
+    }
+   ],
+   "remember": [
+    "A parameter is the name in the function. An argument is the value you send.",
+    "Separate two or more parameters with commas.",
+    "Arguments must be in the same order as the parameters."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say it",
+     "task": "<p>Call <code>say</code> with the text <code>Hello</code>.</p>",
+     "starter": [
+      "function say(text) {",
+      "  console.log(text);",
+      "}"
+     ],
+     "solution": [
+      "function say(text) {",
+      "  console.log(text);",
+      "}",
+      "say(\"Hello\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A string argument needs quotes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add ten",
+     "task": "<p>Define <code>addTen(n)</code> to show <code>n + 10</code>. Call it with 5 and with 90.</p>",
+     "starter": [
+      "// addTen"
+     ],
+     "solution": [
+      "function addTen(n) {",
+      "  console.log(n + 10);",
+      "}",
+      "addTen(5);",
+      "addTen(90);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows 15 and 100.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Repeat a word",
+     "task": "<p>Define <code>repeat(word, times)</code> to show a word many times. Call it with <code>Echo</code> and 3.</p>",
+     "starter": [
+      "// repeat"
+     ],
+     "solution": [
+      "function repeat(word, times) {",
+      "  let i = 1;",
+      "  while (i <= times) {",
+      "    console.log(word);",
+      "    i++;",
+      "  }",
+      "}",
+      "repeat(\"Echo\", 3);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A parameter can be used in the test of a loop. A <code>for</code> loop works too.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "return-values",
+   "lesson": "return-values",
+   "title": "return",
+   "intro": "<p><code>return</code> sends an answer back to the line that called the function, and ends the function. The answer is the return value. Store it in a variable or use it straight away.</p>",
+   "terms": [
+    {
+     "term": "return",
+     "say": "Sends an answer back and ends the function."
+    },
+    {
+     "term": "Return value",
+     "say": "The answer that a function sends back."
+    }
+   ],
+   "steps": [
+    "Inputs: choose the parameters.",
+    "Process: work out the answer.",
+    "Output: send it back with <code>return</code>.",
+    "Store the answer when you call the function."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-return.svg",
+     "alt": "Input, process, output. The inputs 2 and 3 go into the function add(a, b). The process is a + b. The output, 5, comes back with return. The line let sum = add(2, 3); stores 5 in sum."
+    }
+   ],
+   "example": {
+    "title": "sharing sweets",
+    "intro": "<p>Press Run. Then change the 20 to 35.</p>",
+    "code": [
+     "function share(sweets, people) {",
+     "  return sweets / people;",
+     "}",
+     "let each = share(20, 5);",
+     "console.log(each);"
+    ],
+    "explain": [
+     "20 / 5 is 4.",
+     "each holds the return value."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "function add(a, b) {\n  a + b;\n}",
+     "why": "There is no return, so the function gives undefined.",
+     "right": "function add(a, b) {\n  return a + b;\n}"
+    },
+    {
+     "wrong": "return n;\nn = n * 2;",
+     "why": "The line after return never runs.",
+     "right": "n = n * 2;\nreturn n;"
+    }
+   ],
+   "remember": [
+    "<code>return</code> gives the answer back to your code. <code>console.log</code> only shows it.",
+    "Store the answer in a variable, or use it straight away.",
+    "Lines after <code>return</code> in the same block do not run."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the return",
+     "task": "<p>Fix the function so that <code>12</code> is shown.</p>",
+     "starter": [
+      "function times(a, b) {",
+      "  a * b;",
+      "}",
+      "console.log(times(3, 4));"
+     ],
+     "solution": [
+      "function times(a, b) {",
+      "  return a * b;",
+      "}",
+      "console.log(times(3, 4));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>return</code> sends the answer back.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Perimeter",
+     "task": "<p>Define <code>perimeter(w, h)</code> to return the distance around a rectangle. Show it for 5 and 3.</p>",
+     "starter": [
+      "// perimeter"
+     ],
+     "solution": [
+      "function perimeter(w, h) {",
+      "  return 2 * (w + h);",
+      "}",
+      "console.log(perimeter(5, 3));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two widths and two heights make 16.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Pass or fail",
+     "task": "<p>Define <code>result(mark)</code> to return <code>Pass</code> for 50 or more, or <code>Fail</code> if not. Show it for 50 and 49.</p>",
+     "starter": [
+      "// result"
+     ],
+     "solution": [
+      "function result(mark) {",
+      "  if (mark >= 50) {",
+      "    return \"Pass\";",
+      "  }",
+      "  return \"Fail\";",
+      "}",
+      "console.log(result(50));",
+      "console.log(result(49));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first <code>return</code> ends the function, so no <code>else</code> is needed.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "using-functions-many-times",
+   "lesson": "using-functions-many-times",
+   "title": "Using a function many times",
+   "intro": "<p>Reuse means calling the same function again with different arguments. A local variable is made inside a function and works only there.</p>",
+   "terms": [
+    {
+     "term": "Reuse",
+     "say": "To use the same code again without rewriting it."
+    },
+    {
+     "term": "Local variable",
+     "say": "A variable made inside a function. It only works there."
+    }
+   ],
+   "steps": [
+    "Look for code that is written more than once.",
+    "Move it into a function.",
+    "Turn the parts that change into parameters.",
+    "Send answers out with <code>return</code>, not with a local variable."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-function-reuse.svg",
+     "alt": "One function, many calls. The function area(w, h) returns w * h. area(2, 3) gives 6, area(4, 5) gives 20 and area(10, 2) gives 20. Fix the function once and every call is fixed."
+    }
+   ],
+   "example": {
+    "title": "minutes in some hours",
+    "intro": "<p>Press Run. Then make the loop go to 5.</p>",
+    "code": [
+     "function toMinutes(hours) {",
+     "  return hours * 60;",
+     "}",
+     "for (let h = 1; h <= 3; h++) {",
+     "  console.log(toMinutes(h));",
+     "}"
+    ],
+    "explain": [
+     "The function is called 3 times.",
+     "The console shows 60, 120 and 180."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "function f() {\n  let x = 5;\n}\nf();\nconsole.log(x);",
+     "why": "x is local, so it does not work outside f.",
+     "right": "function f() {\n  let x = 5;\n  return x;\n}\nconsole.log(f());"
+    },
+    {
+     "wrong": "console.log(3 * 7);\nconsole.log(5 * 7);",
+     "why": "The same sum is written twice. Use a function.",
+     "right": "function days(weeks) {\n  return weeks * 7;\n}\nconsole.log(days(3));\nconsole.log(days(5));"
+    }
+   ],
+   "remember": [
+    "Write the code once and call it many times with different arguments.",
+    "If you fix a mistake in the function, every call is fixed.",
+    "A variable made inside a function cannot be used outside it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three sizes",
+     "task": "<p>Use <code>area</code> to show the area of 2 by 2, 3 by 3 and 6 by 4.</p>",
+     "starter": [
+      "function area(w, h) {",
+      "  return w * h;",
+      "}"
+     ],
+     "solution": [
+      "function area(w, h) {",
+      "  return w * h;",
+      "}",
+      "console.log(area(2, 2));",
+      "console.log(area(3, 3));",
+      "console.log(area(6, 4));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows 4, 9 and 24.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Get it out",
+     "task": "<p>Fix the code so that it shows 30.</p>",
+     "starter": [
+      "function save(weeks) {",
+      "  let coins = weeks * 5;",
+      "}",
+      "save(6);",
+      "console.log(coins);"
+     ],
+     "solution": [
+      "function save(weeks) {",
+      "  let coins = weeks * 5;",
+      "  return coins;",
+      "}",
+      "console.log(save(6));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>coins</code> is local. <code>return</code> sends its value out.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Add two answers",
+     "task": "<p>Use <code>cost</code> twice to find the total price of 3 pens at 2 coins and 4 books at 5 coins. Show it.</p>",
+     "starter": [
+      "function cost(n, price) {",
+      "  return n * price;",
+      "}"
+     ],
+     "solution": [
+      "function cost(n, price) {",
+      "  return n * price;",
+      "}",
+      "let pens = cost(3, 2);",
+      "let books = cost(4, 5);",
+      "console.log(pens + books);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>6 + 20 is 26.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "built-in-functions",
+   "lesson": "built-in-functions",
+   "title": "Built-in functions",
+   "intro": "<p>JavaScript already has many functions that you can use. <code>Math</code> has helpers for numbers. Strings have helpers too, such as <code>.toUpperCase()</code>. <code>.length</code> is a property, not a function, so it has no round brackets.</p>",
+   "terms": [
+    {
+     "term": "Built-in function",
+     "say": "A function that JavaScript already has, ready to use."
+    },
+    {
+     "term": "Math.round()",
+     "say": "Rounds to the nearest whole number."
+    },
+    {
+     "term": ".toUpperCase()",
+     "say": "Gives a copy of a string in capital letters."
+    },
+    {
+     "term": ".length",
+     "say": "Tells you how many characters are in a string."
+    }
+   ],
+   "steps": [
+    "Numbers: write <code>Math.</code>, the name, and the value in <code>( )</code>.",
+    "Text: write the string, a dot and the name.",
+    "Add <code>( )</code> after <code>toUpperCase</code>.",
+    "Do not add <code>( )</code> after <code>length</code>.",
+    "Store the answer or show it."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-built-in.svg",
+     "alt": "Built-in tools. Math.round(3.7) gives 4, the nearest whole number. Math.floor(3.7) gives 3, always down. Math.max(4, 9) gives 9, the largest. \"cat\".toUpperCase() gives CAT. \"cat\".length gives 3 and has no round brackets."
+    }
+   ],
+   "example": {
+    "title": "a race result",
+    "intro": "<p>Press Run. Then change the times.</p>",
+    "code": [
+     "let who = \"Kim\";",
+     "let time = Math.min(12.8, 11.3);",
+     "console.log(who.toUpperCase());",
+     "console.log(time);",
+     "console.log(Math.round(time));"
+    ],
+    "explain": [
+     "Math.min gives the smaller time, 11.3.",
+     "11.3 is closer to 11 than to 12."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "let n = word.length();",
+     "why": "length is not a function.",
+     "right": "let n = word.length;"
+    },
+    {
+     "wrong": "word.toUpperCase();\nconsole.log(word);",
+     "why": "toUpperCase makes a copy. The variable does not change.",
+     "right": "word = word.toUpperCase();\nconsole.log(word);"
+    },
+    {
+     "wrong": "math.round(2.6)",
+     "why": "Math needs a capital M.",
+     "right": "Math.round(2.6)"
+    }
+   ],
+   "remember": [
+    "<code>Math.round</code> goes to the nearest whole number. <code>Math.floor</code> always goes down.",
+    "<code>.toUpperCase()</code> needs round brackets, but <code>.length</code> does not.",
+    "Spaces count in <code>.length</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Shout",
+     "task": "<p>Show the message in capital letters.</p>",
+     "starter": [
+      "let msg = \"stop\";"
+     ],
+     "solution": [
+      "let msg = \"stop\";",
+      "console.log(msg.toUpperCase());"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows STOP.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Password check",
+     "task": "<p>Show <code>Too short</code> if the password has fewer than 8 characters, or <code>OK</code> if not.</p>",
+     "starter": [
+      "let pass = \"sunny\";"
+     ],
+     "solution": [
+      "let pass = \"sunny\";",
+      "if (pass.length < 8) {",
+      "  console.log(\"Too short\");",
+      "} else {",
+      "  console.log(\"OK\");",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>sunny has 5 characters, so it is too short.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Average",
+     "task": "<p>Define <code>average(a, b)</code> to return the average of two numbers, rounded. Show it for 7 and 12.</p>",
+     "starter": [
+      "// average"
+     ],
+     "solution": [
+      "function average(a, b) {",
+      "  let mid = (a + b) / 2;",
+      "  return Math.round(mid);",
+      "}",
+      "console.log(average(7, 12));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>19 / 2 is 9.5. <code>Math.round</code> takes a positive number that ends in .5 up, so the answer is 10.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "arrow-functions",
+   "lesson": "arrow-functions",
+   "title": "Arrow functions",
+   "intro": "<p>An arrow function is a short way to write a small function. The parameters go before <code>=&gt;</code> and the answer goes after it. You only need to read them in this course.</p>",
+   "terms": [
+    {
+     "term": "Arrow function",
+     "say": "A short way to write a function, using <code>=&gt;</code>."
+    }
+   ],
+   "steps": [
+    "Find the name after <code>const</code>.",
+    "Find the parameters in the round brackets.",
+    "Read <code>=&gt;</code> as gives back.",
+    "Look after the arrow for the answer.",
+    "If there are curly brackets, look for <code>return</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-arrow-function.svg",
+     "alt": "Two ways to write the same function. The normal way is function double(n), with return n * 2; in curly brackets. The arrow way is const double = (n) => n * 2; on one line. Both give 8 for double(4). In the arrow version, n goes in and n * 2 comes out."
+    }
+   ],
+   "example": {
+    "title": "adding a tip",
+    "intro": "<p>Press Run. Then change the 2 to 5.</p>",
+    "code": [
+     "const tip = (bill) => bill + 2;",
+     "console.log(tip(18));",
+     "console.log(tip(40));"
+    ],
+    "explain": [
+     "bill goes in, and bill + 2 comes out.",
+     "The console shows 20 and 42."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "const half = (n) => { n / 2 };",
+     "why": "With curly brackets, you must write return.",
+     "right": "const half = (n) => n / 2;"
+    },
+    {
+     "wrong": "const half = (n) >= n / 2;",
+     "why": "&gt;= compares two values. The arrow is =&gt;.",
+     "right": "const half = (n) => n / 2;"
+    }
+   ],
+   "remember": [
+    "<code>(n) =&gt; n * 2</code> takes in <code>n</code> and gives back <code>n * 2</code>.",
+    "With no curly brackets, an arrow function returns its answer without the word <code>return</code>.",
+    "Use a normal function if you find it easier to read."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Read and run",
+     "task": "<p>What does this function do? Show its answer for 9.</p>",
+     "starter": [
+      "const less = (n) => n - 1;"
+     ],
+     "solution": [
+      "const less = (n) => n - 1;",
+      "console.log(less(9));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It takes 1 away, so the console shows 8.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Back to normal",
+     "task": "<p>Write this arrow function as a normal function. Show its answer for 6.</p>",
+     "starter": [
+      "const ten = (n) => n * 10;"
+     ],
+     "solution": [
+      "function ten(n) {",
+      "  return n * 10;",
+      "}",
+      "console.log(ten(6));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both versions give 60.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Make it short",
+     "task": "<p>Write this as an arrow function. Show its answer for 4 and 5.</p>",
+     "starter": [
+      "function add(a, b) {",
+      "  return a + b;",
+      "}"
+     ],
+     "solution": [
+      "const add = (a, b) => a + b;",
+      "console.log(add(4, 5));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The words <code>function</code> and <code>return</code> are not needed. The answer is 9.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

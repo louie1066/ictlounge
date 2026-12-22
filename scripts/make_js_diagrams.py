@@ -513,11 +513,103 @@ def section_4(alt):
     draw("js-endless-break.svg", alt["break"], parts)
 
 
+VIO = "#c4b5fd"    # words such as function, return and const
+
+
+def fn_line(name, params=""):
+    """function name(params) { as coloured pieces."""
+    return [("function ", VIO), (name, FN), ("(", PUN), *([(params, C_TEXT)] if params else []), (") {", PUN)]
+
+
+def section_5(alt):
+    end = [("}", PUN)]
+    parts = title("A function is a named recipe")
+    parts += [text(155, 82, "A recipe", size=22, bold=True, fill=AMBER[1]), text(465, 82, "A function", size=22, bold=True, fill=BLUE[1]),
+              box(20, 96, 270, 200, AMBER, rx=12), text(155, 134, "Pancakes", size=25, bold=True),
+              *[text(60, 178 + n * 38, t, size=22, anchor="start") for n, t in enumerate(["1. Mix", "2. Pour", "3. Flip"])],
+              *code_panel(310, 96, 310, 200, [fn_line("greet"), [("  ", PUN), *log([('"Hello!"', STR)])], [("  ", PUN), *log([('"Welcome."', STR)])], end], size=18, pad=16),
+              *card(20, 316, 270, 96, AMBER, "The name", ["Pancakes"]), *card(310, 316, 310, 96, BLUE, "The name", ["greet"]),
+              note(454, "Write it once. Use its name when you need it.")]
+    draw("js-function-recipe.svg", alt["recipe"], parts)
+
+    parts = title("What happens when you call a function")
+    parts += code_panel(20, 62, 330, 218, [fn_line("cheer"), [("  ", PUN), *log([('"Go team!"', STR)])], end, [], [("cheer", FN), ("();", PUN)], log([('"Done"', STR)])], size=19, pad=16)
+    parts += [arrow("M352 206H386V96H358", width=4), *console_box(410, 62, 210, [("Go team!", INK), ("Done", INK)], size=20)]
+    for n, (col, head, more) in enumerate([(BLUE, "1. Read", "Remember cheer,"), (AMBER, "2. Call", "cheer(); jumps"), (GREEN, "3. Run", "The code in { }"), (PURPLE, "4. Go back", "Carry on with")]):
+        x = 20 + (n % 2) * 310
+        y = 296 + (n // 2) * 84
+        tail = ["but do not run it", "to the function", "shows Go team!", "the next line"][n]
+        parts += [box(x, y, 290, 76, col, rx=12), text(x + 14, y + 45, head, size=20, bold=True, anchor="start", fill=col[1]),
+                  text(x + 128, y + 33, more, size=18, anchor="start"), text(x + 128, y + 58, tail, size=18, anchor="start")]
+    draw("js-function-call.svg", alt["call"], parts)
+
+    parts = title("Parameters and arguments")
+    line, cx = mono(320 - 6.5 * 18, 108, [("greet", FN), ("(", PUN), ('"Ada"', STR), (");", PUN)], 30)
+    line2, cy = mono(320 - 11 * 16.2, 262, fn_line("greet", "name"), 27)
+    parts += ['<rect x="150" y="66" width="340" height="66" rx="12" fill="#0b1220"/>', line, '<rect x="80" y="222" width="480" height="62" rx="12" fill="#0b1220"/>', line2,
+              arrow(f"M{cx(8):.0f} 136V176H{cy(16.5):.0f}V216", color=GREEN[1], width=5), text(500, 106, "argument", size=21, bold=True, anchor="start", fill=GREEN[1]),
+              text(320, 166, "the value goes in", size=19, anchor="end"), text(cy(16.5), 314, "parameter", size=21, bold=True, fill=BLUE[1]),
+              arrow("M200 290V332", width=4), *console_box(40, 338, 260, [("Hi, Ada!", INK)], size=21),
+              box(330, 338, 290, 90, GREEN, rx=12), text(475, 374, 'Send "Sam" and it', size=20), text(475, 404, "shows Hi, Sam!", size=20),
+              note(462, "One function, many values.")]
+    draw("js-parameters.svg", alt["params"], parts)
+
+    parts = title("Input, process, output")
+    parts += [text(90, 84, "Input", size=22, bold=True, fill=BLUE[1]), text(320, 84, "Process", size=22, bold=True, fill=AMBER[1]), text(550, 84, "Output", size=22, bold=True, fill=GREEN[1]),
+              box(40, 104, 100, 64, BLUE, rx=12), text(90, 146, "2", size=30, bold=True, mono=True), box(40, 192, 100, 64, BLUE, rx=12), text(90, 234, "3", size=30, bold=True, mono=True),
+              arrow("M144 136H202", width=5), arrow("M144 224H202", width=5),
+              box(212, 100, 216, 160, AMBER, rx=16), text(320, 148, "add(a, b)", size=25, bold=True, mono=True), text(320, 196, "2 + 3", size=26, bold=True, mono=True), text(320, 236, "a is 2, b is 3", size=19),
+              arrow("M432 180H490", width=5), text(462, 164, "return", size=18, bold=True), box(500, 146, 100, 68, GREEN, rx=12), text(550, 191, "5", size=32, bold=True, mono=True)]
+    panel(parts, 284, [[("return ", VIO), ("a + b", C_TEXT), (";", PUN)], [("let ", VIO), ("sum", C_TEXT), (" = ", PUN), ("add", FN), ("(", PUN), ("2", NUM), (", ", PUN), ("3", NUM), (");", PUN)]], 24)
+    parts += [note(420, "return sends the answer back."), note(452, "Now sum holds 5.", GREEN)]
+    draw("js-return.svg", alt["return"], parts)
+
+    parts = title("One function, many calls")
+    parts += code_panel(170, 60, 300, 118, [fn_line("area", "w, h"), [("  return ", VIO), ("w * h", C_TEXT), (";", PUN)], end], size=20, pad=14)
+    for n, (a, b) in enumerate([("area(2, 3)", "6"), ("area(4, 5)", "20"), ("area(10, 2)", "20")]):
+        x = 116 + n * 204
+        col = [BLUE, AMBER, PURPLE][n]
+        parts += [arrow(f"M{[230, 320, 410][n]} 182L{x} 224", width=4), box(x - 96, 232, 192, 60, col, rx=12), text(x, 270, a, size=22, bold=True, mono=True),
+                  arrow(f"M{x} 296V326", width=4), box(x - 50, 334, 100, 60, GREEN, rx=12), text(x, 374, b, size=28, bold=True, mono=True)]
+    parts.append(note(440, "Fix the function once and every call is fixed."))
+    draw("js-function-reuse.svg", alt["reuse"], parts)
+
+    parts = title("A local variable stays inside")
+    parts += [box(20, 60, 600, 200, GREEN, rx=14), text(40, 94, "Inside the function", size=22, bold=True, anchor="start", fill=GREEN[1]),
+              *code_panel(40, 108, 350, 138, [fn_line("bill", "price"), [("  let ", VIO), ("tax", C_TEXT), (" = ", PUN), ("2", NUM), (";", PUN)], [("  return ", VIO), ("price + tax", C_TEXT), (";", PUN)], end], size=20, pad=11),
+              text(505, 168, "tax works here", size=22, bold=True), text(505, 206, "✓", size=34, bold=True, fill=GREEN[1]),
+              box(20, 278, 600, 132, RED, rx=14), text(40, 312, "Outside the function", size=22, bold=True, anchor="start", fill=RED[1]),
+              *code_panel(40, 328, 270, 58, [log([("tax", C_TEXT)])], size=21, pad=16), text(470, 346, "ReferenceError:", size=21, bold=True, fill=RED[1]), text(470, 376, "tax is not defined", size=21),
+              note(450, "Use return to send a value out.")]
+    draw("js-local-variable.svg", alt["local"], parts)
+
+    parts = title("Built-in tools")
+    for n, (col, code, res, why) in enumerate([(BLUE, "Math.round(3.7)", "4", "the nearest"), (AMBER, "Math.floor(3.7)", "3", "always down"), (PURPLE, "Math.max(4, 9)", "9", "the largest"),
+                                               (GREEN, '"cat".toUpperCase()', "CAT", "capitals"), (("#f1f5f9", LINE), '"cat".length', "3", "no brackets")]):
+        y = 58 + n * 76
+        parts += [box(20, y, 300, 64, col, rx=12), text(170, y + 40, code, size=21, bold=True, mono=True), arrow(f"M326 {y + 32}H372", width=5),
+                  box(382, y, 86, 64, ("#ffffff", LINE), rx=12), text(425, y + 42, res, size=26, bold=True, mono=True), text(484, y + 40, why, size=20, bold=True, anchor="start", fill=col[1])]
+    parts.append(note(460, "JavaScript made these for you."))
+    draw("js-built-in.svg", alt["builtin"], parts)
+
+    parts = title("Two ways to write the same function")
+    parts += [text(320, 78, "Normal function", size=22, bold=True, fill=BLUE[1]), *code_panel(150, 90, 340, 124, [fn_line("double", "n"), [("  return ", VIO), ("n * 2", C_TEXT), (";", PUN)], end], size=21, pad=14),
+              text(320, 252, "Arrow function", size=22, bold=True, fill=GREEN[1])]
+    line, cx = mono(320 - 14 * 16.2, 304, [("const ", VIO), ("double", FN), (" = ", PUN), ("(n)", C_TEXT), (" => ", "#fcd34d"), ("n * 2", C_TEXT), (";", PUN)], 27)
+    parts += ['<rect x="60" y="264" width="520" height="60" rx="12" fill="#0b1220"/>', line]
+    for k, x, col, t in [(16, 210, BLUE, "n goes in"), (24, 460, AMBER, "n * 2 comes out")]:
+        parts += [arrow(f"M{x} 366L{cx(k):.0f} 332", color=col[1], width=4), box(x - 110, 370, 220, 48, col, rx=12), text(x, 401, t, size=21, bold=True)]
+    parts.append(note(454, "Both give 8 for double(4)."))
+    draw("js-arrow-function.svg", alt["arrow"], parts)
+
+
 if __name__ == "__main__":
     from make_js_section2 import ALT as ALT2   # noqa: E402
     from make_js_section3 import ALT as ALT3   # noqa: E402 (after Section 2: section 3 swaps in its own ALT)
     from make_js_section4 import ALT as ALT4   # noqa: E402
+    from make_js_section5 import ALT as ALT5   # noqa: E402
     section_1()
     section_2(ALT2)
     section_3(ALT3)
     section_4(ALT4)
+    section_5(ALT5)
