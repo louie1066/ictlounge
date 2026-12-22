@@ -208,8 +208,8 @@
       }
       return "";
     }
-    // Polar Expedition Section 6: the question can also be inside the magic move (turning puzzles only, so levels 1 and 2 stay the same).
-    if (usesIf(program) || usesCounter(program) || (face && usesMagic(program) && usesIf(routine))) {
+    // The question can also be inside the magic move (all levels).
+    if (usesIf(program) || usesCounter(program) || (usesMagic(program) && usesIf(routine))) {
       var stop = walk(program);
       if (stop) return { ok: false, reason: stop, steps: steps, failAt: steps.length - 1 };
     } else {
