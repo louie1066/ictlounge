@@ -116,4 +116,17 @@ p.line("M150 114L258 86"); p.line("M150 158L258 206")
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "Index: jump to the rows", 21, True)
 c.add(7, "section-7-views-indexes.svg", p)
 
+# 8 Final Project: Shop Detective 2
+p = Pic("A magnifying glass over a bar chart of three cities finds the tallest bar. Beside it, two case cards are ticked, Case 1 the empty orders and Case 2 the new shop")
+for k, (h, col) in enumerate(((110, BLUE), (160, GREEN), (90, BLUE))):
+    p.rect(30 + k * 58, 226 - h, 44, h, col)
+p.line("M20 230H210", arrow=False)
+p.circle(110, 92, 62, ("none", "#1d4ed8"), 5); p.path("M154 136L196 178", "#1d4ed8", sw=9)
+for k, (a, b, col) in enumerate((("Case 1", "empty orders", AMBER), ("Case 2", "a new shop", PURPLE))):
+    y = 30 + k * 108
+    p.rect(250, y, 210, 88, col); p.text(340, y + 38, a, 22, True); p.text(340, y + 68, b, 19)
+    p.tick(436, y + 26, 14)
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "Shop Detective 2: two cases", 21, True)
+c.add(8, "section-8-detective-2.svg", p)
+
 c.patch()
