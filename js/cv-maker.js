@@ -66,6 +66,45 @@
       }).catch(function () { note.textContent = "The fonts could not be loaded. Check your internet connection and reload the page."; });
     }
 
+    // ---------- step 1: magnifying glass (desktop, with a mouse) ----------
+    // Moving the mouse over a layout shows a round lens with the page about four times bigger. The pictures are SVG, so they stay sharp.
+    // The small magnifier button on each picture opens the whole page large (this also works with the keyboard).
+    var desk = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)"), ZOOM = 800, holder = $("[data-layouts]");   // ZOOM: page width inside the lens
+    var lens = make("div", { className: "cv-lens", hidden: true, "aria-hidden": "true" }), big = null; holder.append(lens);
+    $$(".cv-layout").forEach(function (card, i) {
+      var t = D.TEMPLATES[i], thumb = card.querySelector(".cv-thumb"), look = make("button", { type: "button", className: "cv-look", "aria-label": "See the " + t.name + " layout larger", title: "See it larger" });
+      look.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>';
+      card.append(look);
+      look.addEventListener("click", function (e) { e.preventDefault(); lens.hidden = true; showBig(i); });
+      thumb.addEventListener("pointerenter", function (e) {
+        var pic = thumb.querySelector("svg"); if (!desk.matches || e.pointerType !== "mouse" || !pic) { return; }
+        lens.textContent = ""; lens.append(pic.cloneNode(true)); lens.hidden = false; moveLens(e);
+      });
+      thumb.addEventListener("pointermove", moveLens);
+      thumb.addEventListener("pointerleave", function () { lens.hidden = true; });
+      function moveLens(e) {
+        if (lens.hidden) { return; }
+        var pic = thumb.querySelector("svg").getBoundingClientRect(), box2 = holder.getBoundingClientRect(), r = lens.offsetWidth / 2, k = ZOOM / pic.width;
+        lens.style.transform = "translate(" + (e.clientX - box2.left - r) + "px," + (e.clientY - box2.top - r) + "px)";
+        lens.firstChild.style.transform = "translate(" + (r - 3 - (e.clientX - pic.left) * k) + "px," + (r - 3 - (e.clientY - pic.top) * k) + "px)";   // 3: the lens border
+      }
+    });
+    function showBig(i) {
+      var t = D.TEMPLATES[i];
+      if (!big) {
+        big = make("dialog", { className: "cv-big", "aria-labelledby": "cv-big-name" });
+        big.append(make("div", { className: "cv-big-bar" }, [make("h2", { id: "cv-big-name" }), make("button", { type: "button", className: "quiz-button", textContent: "Use this layout" }), make("button", { type: "button", className: "quiz-button pdf-secondary", textContent: "Close" })]), make("div", { className: "cv-big-page", tabIndex: 0 }));
+        document.body.append(big);
+        big.addEventListener("click", function (e) { if (e.target === big) { big.close(); } });
+        big.querySelectorAll("button")[1].addEventListener("click", function () { big.close(); });
+      }
+      big.querySelector("h2").textContent = t.name;
+      big.querySelector("button").onclick = function () { pickIt("cv-layout", t.id); forget(); big.close(); };
+      var page = big.querySelector(".cv-big-page"), pic = $$(".cv-thumb")[i].querySelector("svg").cloneNode(true);
+      pic.removeAttribute("aria-hidden"); pic.setAttribute("role", "img"); pic.setAttribute("aria-label", "Example CV in the " + t.name + " layout: " + t.text);
+      page.textContent = ""; page.append(pic); big.showModal(); page.scrollTop = 0;
+    }
+
     // ---------- step 2: links and photo ----------
     function addLink(kind, url) {
       var n = ++uid, list = $("[data-links]");
