@@ -50,6 +50,26 @@ function drawingIsGood(c, label) {
       ok(!(near && over > 0.5), label + ": two signals lie on top of each other, " + a.l + " and " + b.l + " " + L.write(c));
     }
   }
+  // Curved wires: walk along each one, and check that it never goes behind a part
+  for (const w of m.wires) {
+    let x, y;
+    const near = (a, b) => { for (const p of c.parts) {
+      const px = m.x[p.id], wide = p.type === "in" ? 50 : p.type === "out" ? 48 : 74, py = 38 + p.row * 36;
+      if (a > px + 1 && a < px + wide - 1 && Math.abs(b - py) < 29) { return p.id; }
+    } return ""; };
+    const hits = [];
+    w.curve.replace(/([MHC])([-\d. ]+)/g, (q, k, r) => {
+      const a = r.trim().split(" ").map(Number);
+      if (k === "M") { [x, y] = a; return; }
+      for (let t = 0; t <= 1; t += 0.05) {
+        const u = 1 - t, X = k === "H" ? x + (a[0] - x) * t : u * u * u * x + 3 * u * u * t * a[0] + 3 * u * t * t * a[2] + t * t * t * a[4], Y = k === "H" ? y : u * u * u * y + 3 * u * u * t * a[1] + 3 * u * t * t * a[3] + t * t * t * a[5];
+        const h = near(X, Y); if (h) { hits.push(h); }
+      }
+      if (k === "H") { x = a[0]; } else { x = a[4]; y = a[5]; }
+    });
+    const end = c.parts.find(p => p.id === w.to);
+    ok(!hits.length && Math.abs(x - m.x[w.to]) < 0.2 && Math.abs(y - (38 + end.row * 36)) <= 12, label + ": a curved wire goes behind " + hits[0]);
+  }
   return m;
 }
 

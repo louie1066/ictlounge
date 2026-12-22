@@ -1,7 +1,7 @@
 /* Logic Gates courses (logic-course/ pages, built by generate.py from content/logic-course).
    A build board for logic circuits, used by the lesson player in js/py-course.js (window.LogicCourse). It must load before py-course.js
    and after js/logic-expression.js, which reads and writes expressions. The Logic Gate Simulator tool (js/logic-gates.js) is separate:
-   its gate shapes, colours and way of joining parts are copied here, and that file is not used or changed.
+   its gate shapes, colours, curved wires, 1s and 0s, zoom and reasons are copied here, and that file is not used or changed.
 
    How it works: a circuit is data, {parts, wires}. Taps, drags and keys change the data and the board is drawn again. Marking reads the
    data, never the drawing. Parts sit in columns (inputs, gates, outputs) and on rows, so there is always room between them for the wires.
@@ -11,7 +11,7 @@
    2. Working out values, and the circuit as an expression
    3. A circuit from an expression
    4. Marking: joined, output, gates, given
-   5. Where the wires go: right angles, with a dot at each join
+   5. Where the wires go: curved like the simulator, or ("wires": "square") right angles with a dot at each join, as in exam papers
    6. The board: drawing, tapping, dragging, keyboard, Undo
    7. Task editor (Submit, Reset, Full screen), with the same buttons as the other courses
 
@@ -19,6 +19,7 @@
      "logic": { "inputs": ["A", "B"], "outputs": ["X"], "gates": ["AND", "OR", "NOT"], "start": "A OR B", "answer": "A AND B" }
      "gates"   the gates on the buttons
      "start"   the circuit on the board at the beginning, as an expression. Leave it out for switches and a lamp with no gates
+     "wires"   "square" for right angles. Leave it out for curved wires
      "answer"  what the circuit must do. It is also the solution for the help ladder
    Checks: joined (no loose parts), output (every row is right), gates ("max": n), given (the circuit is exactly the answer; A AND B or
    B AND A). Each has "label", as in the other courses. */
@@ -159,6 +160,29 @@
     return p.type === "out" ? ins[0] : gateValue(p.type, ins[0], ins[1]);
   }
 
+  // Why a gate gives its output, in the simulator's words. a and b are { name, value }.
+  function reason(type, a, b) {
+    if (type === "NOT") { return "NOT gives the opposite of its input. The input is " + a.value + ", so the output is " + (1 - a.value) + "."; }
+    var ones = a.value + b.value, zero = a.value ? b : a, one = a.value ? a : b;
+    var both = ones === 2 ? "Both inputs are 1" : ones === 0 ? "Both inputs are 0" : "";
+    switch (type) {
+      case "AND": return both ? (ones ? both + ", so the output is 1." : both + ". AND needs both to be 1, so the output is 0.")
+        : "Only " + one.name + " is 1. AND needs both inputs to be 1, so the output is 0.";
+      case "OR": return ones === 0 ? both + ". OR needs at least one 1, so the output is 0." : (both || one.name + " is 1") + ". OR needs at least one 1, so the output is 1.";
+      case "XOR": return both ? both + ". XOR gives 1 only when the inputs are different, so the output is 0." : "The inputs are different, so XOR gives 1.";
+      case "NAND": return "NAND is the opposite of AND. " + (ones === 2 ? "Both inputs are 1, so AND would give 1. NAND flips it to 0."
+        : (both || zero.name + " is 0") + ", so AND would give 0. NAND flips it to 1.");
+      case "NOR": return "NOR is the opposite of OR. " + (ones === 0 ? "Both inputs are 0, so OR would give 0. NOR flips it to 1."
+        : (both || one.name + " is 1") + ", so OR would give 1. NOR flips it to 0.");
+    }
+    return "";
+  }
+  function shortReason(type, a, b) {   // a few words, for the popup when the mouse is over a gate
+    var ones = a + b, zeroMeans = ones < 2 ? "at least one input is 0" : "both inputs are 1", oneMeans = ones ? "at least one input is 1" : "both inputs are 0";
+    return gateValue(type, a, b) + ": " + (type === "NOT" ? "the input is " + a : type === "XOR" ? "the inputs are " + (a === b ? "the same" : "different")
+      : type === "AND" || type === "NAND" ? zeroMeans : oneMeans) + ".";
+  }
+
   function treeOf(c, id) {   // the tree js/logic-expression.js works with. "?" is a missing wire
     var p = find(c, id);
     if (p.type === "in") { return { input: id }; }
@@ -283,7 +307,8 @@
 
   /* The space between two columns is a channel. Every signal that has to change height in a channel gets its own upright line (a track)
      there, so two signals never lie on top of each other. A signal that goes past a column takes a free height between the parts.
-     Returns { w, h, x: {part id: left edge}, wires: [{ to, pin, d }], dots: [{ x, y, from }] }. */
+     Returns { w, h, x: {part id: left edge}, wires: [{ to, pin, d, curve }], dots: [{ x, y, from }] }. "d" is the right-angled line and "curve" the
+     curved one. A curved wire keeps the same free height past a column, so it never goes behind a gate. */
   function layout(c, room) {
     var last = Math.max.apply(null, c.parts.map(function (p) { return p.col; }));
     var h = Math.max.apply(null, [TOP + 4 * ROW].concat(c.parts.map(midY))) + TOP;
@@ -376,9 +401,10 @@
     var dots = [], wires = [];
     function num(n) { return Math.round(n * 10) / 10; }
     sources.forEach(function (s) {
-      var d = "M" + num(x[s.id] + widthOf(s)) + " " + midY(s);
+      var d = "M" + num(x[s.id] + widthOf(s)) + " " + midY(s), curve = d;
       nets[s.id].forEach(function (n) {
         var a = starts[n.ch] + cols[n.ch], gap = gaps[n.ch], total = tracks[n.ch], yl = n.yl;
+        function bend(y) { var b = gap * 0.55; return "C" + num(a + b) + " " + n.yl + " " + num(a + gap - b) + " " + y + " " + num(a + gap) + " " + y; }
         function at(t) { return num(a + gap * (t + 1) / (total + 1)); }
         if (n.track2 !== undefined) { d += "H" + at(n.track) + "V" + n.mid; yl = n.mid; }
         var tx = n.track === undefined ? null : at(n.track2 === undefined ? n.track : n.track2);
@@ -391,8 +417,9 @@
         }
         wiresFrom(c, s.id).forEach(function (w) {
           var p = find(c, w.to), y = pinY(p, w.pin);
-          if (p.col === n.ch + 1) { wires.push({ from: s.id, to: w.to, pin: w.pin, d: d + (tx === null ? "" : "V" + y) + "H" + num(x[p.id]) }); }
+          if (p.col === n.ch + 1) { wires.push({ from: s.id, to: w.to, pin: w.pin, d: d + (tx === null ? "" : "V" + y) + "H" + num(x[p.id]), curve: curve + bend(y) }); }
         });
+        if (n.pass !== null) { curve += bend(n.pass) + "H" + num(starts[n.ch + 1] + cols[n.ch + 1]); }
         if (n.pass !== null) { d += (tx === null ? "" : "V" + n.pass) + "H" + num(starts[n.ch + 1] + cols[n.ch + 1]); }
       });
     });
@@ -448,7 +475,7 @@
     var c = o.circuit, values = {}, undo = [];
     var picked = null;     // { part: id } or { to, pin } (a wire)
     var pending = null;    // the dot tapped first: { id, pin }. pin -1 is the dot on the right
-    var drag = null, rubber = null, red = null, big = false;
+    var drag = null, rubber = null, red = null, big = false, zoomed = 1, square = o.wires === "square", over = null;
     o.inputs.forEach(function (n) { values[n] = 0; });
 
     var root = elx("div", "lb");
@@ -475,7 +502,37 @@
     var board = svg("svg", { "class": "lg-board lb-board", role: "group", "aria-label": "Circuit board" }, frame);
     var swipe = elx("p", "lb-swipe", "\u2194 Swipe the board sideways to see all of it.");
     swipe.hidden = true;
-    [bar, tip, frame, swipe, edit].forEach(function (x) { root.appendChild(x); });
+    // Zoom, the 1s and 0s, and the reasons, as in the simulator
+    var ZOOMS = [0.5, 0.67, 0.8, 1, 1.25, 1.5, 2];
+    var zoomBox = elx("div", "lb-zoom");
+    zoomBox.setAttribute("role", "group");
+    zoomBox.setAttribute("aria-label", "Zoom");
+    function stepZoom(up) { var l = ZOOMS.filter(function (z) { return up ? z > zoomed + 0.01 : z < zoomed - 0.01; }); if (l.length) { zoomed = up ? l[0] : l[l.length - 1]; render(); } }
+    var outBtn = button("quiz-button pdf-secondary", "\u2212", function () { stepZoom(false); }), zoomText = elx("span", "lg-zoom-level"), inBtn = button("quiz-button pdf-secondary", "+", function () { stepZoom(true); });
+    outBtn.setAttribute("aria-label", "Zoom out");
+    inBtn.setAttribute("aria-label", "Zoom in");
+    zoomText.setAttribute("aria-live", "polite");
+    [outBtn, zoomText, inBtn, button("quiz-button pdf-secondary", "Fit", function () {   // all of the circuit in view
+      zoomed = Math.max(0.5, Math.min(1, frame.clientWidth / map.need));
+      render();
+      frame.scrollLeft = 0;
+    })].forEach(function (x) { zoomBox.appendChild(x); });
+    edit.appendChild(zoomBox);
+    var bits = elx("input"), bitsRow = elx("label", "lg-bits");
+    bits.type = "checkbox";
+    bits.checked = true;
+    bits.autocomplete = "off";
+    bits.addEventListener("change", function () { render(); });
+    bitsRow.appendChild(bits);
+    bitsRow.appendChild(DOC.createTextNode(" Show 1s and 0s"));
+    var why = elx("details", "nt-working lg-why lb-why"), whyBody = elx("div", "nt-working-body");
+    why.appendChild(elx("summary", null, "Click to see why each gate gives 1\u00a0or\u00a00"));
+    why.appendChild(whyBody);
+    why.addEventListener("toggle", showWhy);
+    var pop = elx("div", "lg-tip");
+    pop.hidden = true;
+    pop.setAttribute("aria-hidden", "true");   // the drop-down gives the same information to screen readers
+    [bar, tip, frame, swipe, edit, bitsRow, why, pop].forEach(function (x) { root.appendChild(x); });
     mount.appendChild(root);
 
     function say(text, isBad) { tip.textContent = text; tip.classList.toggle("is-bad", !!isBad); }
@@ -563,13 +620,16 @@
     function render() {
       var box = frame.clientWidth || 320, key = DOC.activeElement && board.contains(DOC.activeElement) ? DOC.activeElement.getAttribute("data-key") : null;
       map = layout(c, 0);
-      var zoom = big ? Math.max(1, Math.min(1.6, box / (map.need + 60), (frame.clientHeight - 4) / map.h)) : 1;
+      var zoom = big ? Math.max(1, Math.min(1.6, box / (map.need + 60), (frame.clientHeight - 4) / map.h)) * zoomed : zoomed;
       map = layout(c, Math.floor(box / zoom) - (big ? 1 : 0));
       map.zoom = zoom;
       board.setAttribute("viewBox", "0 0 " + map.w + " " + map.h);
       board.style.width = map.w * zoom + "px";
       board.style.height = map.h * zoom + "px";
       swipe.hidden = map.w * zoom <= box + 1;
+      zoomText.textContent = Math.round(zoomed * 100) + "%";
+      outBtn.disabled = zoomed <= ZOOMS[0];
+      inBtn.disabled = zoomed >= ZOOMS[ZOOMS.length - 1];
       while (board.firstChild) { board.removeChild(board.firstChild); }
       board.classList.toggle("lb-from", !!pending && pending.pin < 0);   // the dots that can finish the wire turn blue
       board.classList.toggle("lb-to", !!pending && pending.pin >= 0);
@@ -577,13 +637,16 @@
       var lines = svg("g", {}, board);
       map.wires.slice().sort(function (a, b) { return (valueOf(c, a.from, values) || 0) - (valueOf(c, b.from, values) || 0); }).forEach(function (w) {
         var on = valueOf(c, w.from, values) === 1, me = picked && picked.to === w.to && picked.pin === w.pin;
-        svg("path", { d: w.d, "class": "lg-wire lb-wire" + (on ? " lg-on" : "") + (me ? " lb-picked" : "") }, lines);
-        svg("path", { d: w.d, "class": "lg-wire-hit", "data-wire": w.to + "|" + w.pin }, lines);
+        svg("path", { d: square ? w.d : w.curve, "class": "lg-wire lb-wire" + (on ? " lg-on" : "") + (me ? " lb-picked" : "") }, lines);
+        svg("path", { d: square ? w.d : w.curve, "class": "lg-wire-hit", "data-wire": w.to + "|" + w.pin }, lines);
       });
-      map.dots.forEach(function (d) { svg("circle", { cx: d.x, cy: d.y, r: 4.5, "class": "lb-join" + (valueOf(c, d.from, values) === 1 ? " lg-on" : "") }, lines); });
+      (square ? map.dots : []).forEach(function (d) { svg("circle", { cx: d.x, cy: d.y, r: 4.5, "class": "lb-join" + (valueOf(c, d.from, values) === 1 ? " lg-on" : "") }, lines); });
       c.parts.forEach(drawPart);
       c.parts.forEach(drawDots);   // on top of every part, so a dot is never covered
+      if (bits.checked) { gatesOf(c).forEach(drawBits); }
       rubber = svg("path", { "class": "lb-rubber", d: "" }, board);
+      showWhy();
+      showPop();
       undoBtn.disabled = !undo.length;
       delBtn.disabled = !picked;
       if (key) { var again = board.querySelector('[data-key="' + key + '"]'); if (again) { again.focus({ preventScroll: true }); } }
@@ -613,16 +676,73 @@
       } else {
         svg("rect", { x: 0, y: 0, width: 74, height: 60, rx: 6, "class": mine ? "lg-select-box" : "lb-body" }, g);
         drawGate(g, p.type);
-        if (v !== null) {
-          var b = svg("g", { "class": "lg-bit" + (on ? " lg-on" : "") }, g);
-          svg("circle", { cx: 66, cy: 13, r: 8 }, b);
-          svg("text", { x: 66, y: 17 }, b, v);
-        }
         g.setAttribute("tabindex", "0");
         g.setAttribute("role", "button");
         g.setAttribute("aria-label", upper(gateName(c, p)) + ", output " + word + ". Arrow keys move it. Delete removes it.");
       }
     }
+    // The 1 or 0 at each input and at the output of a gate. Nothing where a wire is missing
+    function drawBits(p) {
+      function bit(x, y, v) {
+        if (v === null) { return; }
+        var b = svg("g", { "class": "lg-bit" + (v ? " lg-on" : ""), "aria-hidden": "true" }, board);
+        svg("circle", { cx: x, cy: y, r: 8 }, b);
+        svg("text", { x: x, y: y + 4 }, b, v);
+      }
+      inputsOf(p).forEach(function (i, pin) { bit(map.x[p.id], pinY(p, pin) + (pin ? 14 : -14), i.value); });
+      bit(map.x[p.id] + W.gate - 3, midY(p) - 15, valueOf(c, p.id, values));
+    }
+    function inputsOf(p) {   // { name, value } for each input. The value is null when it is not known yet
+      var l = [];
+      for (var k = 0; k < pinCount(p); k++) {
+        var w = wireInto(c, p.id, k);
+        l.push({ name: w ? expression(treeOf(c, w.from), true) : "", value: w ? valueOf(c, w.from, values) : null });
+      }
+      return l;
+    }
+
+    // One reason for each gate, in the order the signals reach them. Only worked out while the drop-down is open
+    function showWhy() {
+      if (!why.open) { return; }
+      whyBody.textContent = "";
+      var gates = gatesOf(c).sort(function (a, b) { return a.col - b.col || a.row - b.row; });
+      if (!gates.length) { whyBody.appendChild(elx("p", "nt-note", "Add a gate to see why its output is 1 or 0.")); return; }
+      whyBody.appendChild(elx("p", "nt-note", "Tap a switch and this list changes. Tap a gate on the board to highlight it here."));
+      var ol = elx("ol", "lg-why-list");
+      gates.forEach(function (g) {
+        var li = elx("li", picked && picked.part === g.id ? "lg-why-now" : null), ins = inputsOf(g), v = valueOf(c, g.id, values);
+        li.appendChild(elx("strong", null, upper(gateName(c, g))));
+        if (v === null) { li.appendChild(elx("p", null, "This gate needs a signal at every input. Join its wires first.")); ol.appendChild(li); return; }
+        li.appendChild(DOC.createTextNode(" "));
+        li.appendChild(elx("strong", "lg-why-value" + (v ? " lg-on" : ""), "Output " + v));
+        li.appendChild(elx("p", "nt-note", (ins.length > 1 ? "Inputs: " : "Input: ") + ins.map(function (i) { return i.name + " = " + i.value; }).join(", ")));
+        li.appendChild(elx("p", null, reason(g.type, ins[0], ins[1])));
+        ol.appendChild(li);
+      });
+      whyBody.appendChild(ol);
+    }
+
+    // The popup when the mouse is over a gate (never for touch)
+    function showPop() {
+      var g = over && find(c, over), at = g && board.querySelector('[data-part="' + over + '"] .lg-gate'), ins = g && inputsOf(g);
+      pop.hidden = !at || !!drag || valueOf(c, over, values) === null;
+      if (pop.hidden) { return; }
+      pop.textContent = shortReason(g.type, ins[0].value, ins[1] ? ins[1].value : 0);
+      var r = at.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, above = r.top - h - 14;
+      pop.style.left = Math.max(8, Math.min(DOC.documentElement.clientWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+      pop.style.top = (above > 8 ? above : r.bottom + 14) + "px";
+    }
+    function hidePop() { over = null; pop.hidden = true; }
+    board.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse" || drag) { return; }
+      var part = e.target.closest("[data-part]"), p = part && find(c, part.getAttribute("data-part"));
+      if (p && isGate(p)) { over = p.id; showPop(); } else { hidePop(); }
+    });
+    board.addEventListener("pointerleave", function () { if (!drag) { hidePop(); } });
+    frame.addEventListener("scroll", hidePop);
+    window.addEventListener("scroll", hidePop, { passive: true });
+    DOC.addEventListener("keydown", function (e) { if (e.key === "Escape") { hidePop(); } });
+
     // A dot is small, but the area that takes a tap is at least 24 pixels wide and high
     function drawDots(p) {
       for (var pin = p.type === "out" ? 0 : -1; pin < pinCount(p); pin++) {
@@ -667,6 +787,7 @@
       var dot = e.target.closest("[data-dot]"), part = e.target.closest("[data-part]"), wire = e.target.closest("[data-wire]"), at = place(e);
       drag = { x: at.x, y: at.y, id: e.pointerId, moved: false };
       if (dot) { drag.dot = dotOf(dot); } else if (part) { drag.part = find(c, part.getAttribute("data-part")); } else if (wire) { drag.wire = wire.getAttribute("data-wire").split("|"); } else { drag.empty = true; }
+      pop.hidden = true;
       if (dot || part) { board.setPointerCapture(e.pointerId); }   // elsewhere a finger scrolls the page or the board
     });
     // A finger that starts on a dot or a gate drags it. CSS touch-action is not enough inside an SVG: the browser would scroll and cancel the drag.
@@ -681,7 +802,7 @@
         if (!drag.moved) { drag.moved = true; pending = drag.dot; picked = null; say("Drop the wire on a blue dot."); render(); }
         var p = find(c, drag.dot.id), x = map.x[p.id] + (drag.dot.pin < 0 ? widthOf(p) : 0), y = pinY(p, drag.dot.pin), end = nearest(at, drag.dot), q = end && find(c, end.id);
         var tx = q ? map.x[q.id] + (end.pin < 0 ? widthOf(q) : 0) : at.x, ty = q ? pinY(q, end.pin) : at.y;
-        rubber.setAttribute("d", "M" + x + " " + y + "H" + (x + tx) / 2 + "V" + ty + "H" + tx);
+        rubber.setAttribute("d", "M" + x + " " + y + (square ? "H" + (x + tx) / 2 + "V" + ty + "H" + tx : "C" + (x + tx) / 2 + " " + y + " " + (x + tx) / 2 + " " + ty + " " + tx + " " + ty));
       } else if (drag.part && isGate(drag.part)) {
         if (!drag.moved) { before(); drag.moved = true; pending = null; picked = { part: drag.part.id }; }
         moveTo(drag.part, at);
@@ -787,12 +908,12 @@
     });
     var t = elx("table", "lesson-table tt-table"), head = elx("tr"), th = elx("thead"), tb = elx("tbody");
     t.setAttribute("aria-label", "Truth table for your circuit");
-    inputs.concat(outputs).forEach(function (n, k) { var h = elx("th", k < inputs.length ? "tt-in" : "tt-out", n); h.scope = "col"; head.appendChild(h); });
+    inputs.concat(outputs).forEach(function (n, k) { var h = elx("th", k < inputs.length ? "tt-in" : "tt-out" + (k === inputs.length ? " tt-first" : ""), n); h.scope = "col"; head.appendChild(h); });
     th.appendChild(head);
     rowsOf(inputs).forEach(function (v) {
       var tr = elx("tr");
       inputs.forEach(function (n) { tr.appendChild(elx("td", "tt-in", v[n])); });
-      outputs.forEach(function (o) { var x = valueOf(c, o, v); tr.appendChild(elx("td", "tt-out" + (x ? " tt-one" : ""), x)); });
+      outputs.forEach(function (o, k) { var x = valueOf(c, o, v); tr.appendChild(elx("td", "tt-out" + (k ? "" : " tt-first") + (x ? " tt-one" : ""), x)); });
       tb.appendChild(tr);
     });
     t.appendChild(th);
@@ -809,7 +930,7 @@
     function start() { return task.logic.start ? fromExpression(task.logic.start, L.inputs, L.outputs) : newCircuit(L.inputs, L.outputs); }
     function keep(text, now) { kit.progress.code[opts.taskId] = text; kit.saveProgress(!now); }
     var saved = opts.code ? read(opts.code, L.inputs, L.outputs) : null;
-    var bd = buildBoard(mount, { inputs: L.inputs, outputs: L.outputs, gates: L.gates, circuit: saved || start(), onChange: function (text) {
+    var bd = buildBoard(mount, { inputs: L.inputs, outputs: L.outputs, gates: L.gates, wires: task.logic.wires, circuit: saved || start(), onChange: function (text) {
       keep(text);
       undoReset.hidden = true;
       clear();
@@ -841,7 +962,10 @@
     });
     resetRow.appendChild(undoReset);
     resetRow.appendChild(resetBtn);
-    [tools, result, resetRow].forEach(function (x) { bd.root.appendChild(x); });
+    var after = bd.root.querySelector(".lg-bits");   // Submit stays close to the board
+    bd.root.insertBefore(tools, after);
+    bd.root.insertBefore(result, after);
+    bd.root.appendChild(resetRow);
     var items = box ? box.querySelectorAll("[data-pc-check]") : [];
 
     function clear() {   // old marks do not belong to a changed circuit
@@ -881,7 +1005,7 @@
       };
     }
 
-    // Full screen (tablets and larger), as in the other course editors
+    // Full screen, on phones too, as in the simulator
     var fullBox = box || bd.root;
     function setFull(on, ask) {
       fullBox.classList.toggle("hc-full", on);
@@ -902,7 +1026,7 @@
 
   var api = { colour: function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }, editor: makeEditor, buildBoard: buildBoard,
     newCircuit: newCircuit, addGate: addGate, join: join, removePart: removePart, settle: settle, read: read, write: write, valueOf: valueOf, treeOf: treeOf, expression: expression,
-    fromExpression: fromExpression, looseEnd: looseEnd, wrongRow: wrongRow, runChecks: runChecks, rowsOf: rowsOf, layout: layout, drawGate: drawGate };
+    fromExpression: fromExpression, looseEnd: looseEnd, wrongRow: wrongRow, runChecks: runChecks, rowsOf: rowsOf, reason: reason, shortReason: shortReason, layout: layout, drawGate: drawGate };
   window.LogicCourse = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());
