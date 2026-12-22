@@ -8935,6 +8935,10 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-block--if-zero:active { box-shadow: 0 2px 0 var(--bc-if-edge); }
 .bc-counter--power .bc-counter-label { min-width: 5.8rem; text-align: center; }     /* room for "Is it 0? Yes", so the box keeps its size */
 .bc-counter.is-yes { border-color: #15803d; box-shadow: 0 0 0 5px rgba(21, 128, 61, .45); }
+/* Section 6: the longer lines of real code fit on a phone (win card and certificate); on small laptops the
+   real code goes under the blocks, so its lines are not cut off. */
+@media (max-width: 420px) { [data-bc-course="blocks-course-3"] .bc-realcode { padding: 10px; font-size: .95rem; } }
+@media (min-width: 1024px) and (max-width: 1199px) { [data-bc-course="blocks-course-3"] .bc-reveal { grid-template-columns: minmax(0, 1fr); } }
 /* Section picture on a course page: right of the text, desktop only (like .pc-section-pic) */
 .bc-section-pic { display: none; }
 @media (min-width: 1024px) {

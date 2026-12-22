@@ -4368,7 +4368,7 @@ def bc_simulate(puzzle, program, routine=None):
             if why:
                 return why
         return ""
-    if bc_uses_if(program):
+    if bc_uses_if(program) or face and bc_uses_magic(program) and bc_uses_if(routine):     # Polar Expedition Section 6: the question can be inside the move
         why = walk(program)
         if why:
             return False, why
@@ -4482,11 +4482,17 @@ def bc_check_free_puzzle(puzzle, kind, where):
     A build puzzle has an "example" (presents and things) that its solution must solve, so the rules are still checked.
     Pip's Coding Quest: these may offer the magic block too (then the solution uses a "routine" at least twice).
     "reveal": the child's own path code shown as real code (same board as an earlier path puzzle, checked in
-    load_blocks_course); its solution and routine are the code shown when the child has no saved path code."""
+    load_blocks_course); its solution and routine are the code shown when the child has no saved path code.
+    Pip's Polar Expedition: with "facing" they use forward, turns, repeat and my move with a number, and "build" may also offer
+    repeat until snowman / edge and up to 10 snowmen (enough for a maze)."""
+    facing = bool(puzzle.get("facing"))
+    allowed = {"forward", "repeat", "magic-number", "repeat-number"} | set(BC_TURNS) if facing else set(BC_MOVES) | {"repeat", "magic"}
+    if facing and kind == "build":
+        allowed |= {"until-snowman", "until-edge"}
     if puzzle.get("presents") or puzzle.get("tree") or puzzle.get("things"):
         raise SystemExit(f"{where}: a {kind} puzzle starts with only Pip on the snow")
-    if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat", "magic"}:
-        raise SystemExit(f"{where}: a {kind} puzzle uses only arrows, repeat and the magic move")
+    if not set(puzzle["blocks"]) <= allowed:
+        raise SystemExit(f"{where}: a {kind} puzzle uses only {sorted(allowed)}")
     if kind == "reveal" and "start" in puzzle:
         raise SystemExit(f"{where}: a reveal step shows code, so it has no starter blocks")
     if kind in ("path", "reveal"):
@@ -4495,8 +4501,8 @@ def bc_check_free_puzzle(puzzle, kind, where):
     if not puzzle.get("solve"):
         raise SystemExit(f"{where}: missing \"solve\" (what to say when the grown-up's turn starts)")
     most, ex = puzzle.get("snowmen", 3), puzzle.get("example") or {}
-    if not 1 <= most <= 4:
-        raise SystemExit(f"{where}: \"snowmen\" is 1 to 4")
+    if not 1 <= most <= (10 if facing else 4):
+        raise SystemExit(f"{where}: \"snowmen\" is 1 to 4 (10 with \"facing\")")
     if len(ex.get("presents", [])) != 1 or any(t["type"] != "snowman" for t in ex.get("things", [])) or len(ex.get("things", [])) > most:
         raise SystemExit(f"{where}: the example has one present and up to {most} snowmen")
     bc_check_puzzle({**puzzle, "kind": "code", "presents": ex["presents"], "things": ex.get("things", [])}, where)
@@ -4529,7 +4535,7 @@ def bc_check_puzzle(puzzle, where, need_present=True):
             raise SystemExit(f"{where}: a map's \"facing\" is up, right, down or left")
         if "until-tree" in puzzle["blocks"] and not all(b.get("tree") for b in puzzle["boards"]):
             raise SystemExit(f"{where}: the until tree block needs a tree on every map")
-    elif any(b.startswith(("if-", "until-")) for b in puzzle.get("blocks", [])):
+    elif any(b.startswith(("if-", "until-")) for b in puzzle.get("blocks", [])) and "example" not in puzzle:     # (a build puzzle: the child makes the map)
         raise SystemExit(f"{where}: an if or repeat until puzzle needs \"boards\" (one program for 2 or 3 maps)")
     maps = bc_boards(puzzle)
     for n, board in enumerate(maps, 1):
@@ -4624,7 +4630,7 @@ def load_blocks_course(slug="blocks-course"):
             seen.add(puzzle.get("id"))
             bc_check_puzzle(puzzle, where)
             # a reveal step shows the code of an earlier free path puzzle, so it needs the same board
-            if puzzle.get("kind") == "reveal" and not any(q.get("kind") == "path" and all(q[k] == puzzle[k] for k in ("cols", "rows", "pip"))
+            if puzzle.get("kind") == "reveal" and not any(q.get("kind") == "path" and all(q.get(k) == puzzle.get(k) for k in ("cols", "rows", "pip", "facing"))
                                                           for q in data["puzzles"][:n - 1]):
                 raise SystemExit(f"{where}: a reveal step comes after a path puzzle with the same board")
         section["puzzles"], section["grownups"] = data["puzzles"], data["grownups"]

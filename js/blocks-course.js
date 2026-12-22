@@ -208,7 +208,8 @@
       }
       return "";
     }
-    if (usesIf(program) || usesCounter(program)) {
+    // Polar Expedition Section 6: the question can also be inside the magic move (turning puzzles only, so levels 1 and 2 stay the same).
+    if (usesIf(program) || usesCounter(program) || (face && usesMagic(program) && usesIf(routine))) {
       var stop = walk(program);
       if (stop) return { ok: false, reason: stop, steps: steps, failAt: steps.length - 1 };
     } else {
@@ -348,10 +349,13 @@
   }
   function realLines(program, routine) { return realRows(program, routine).map(function (r) { return r.text; }); }
   // The way Pip goes first: the reveal step asks the child to find the line that makes Pip go that way.
+  // Turning puzzles: the first turn, or forward when Pip never turns.
   function askOp(program, routine) {
-    var first = flatten(program, undefined, routine).filter(function (s) { return MOVES[s.op]; })[0];
+    var ran = flatten(program, undefined, routine).filter(function (s) { return MOVES[s.op] || TURNS[s.op] || s.op === "forward"; });
+    var first = ran.filter(function (s) { return TURNS[s.op]; })[0] || ran[0];
     return first ? first.op : "";
   }
+  function askSay(op) { return TURNS[op] ? CODE_WORD[op] : "go " + op; }      // "go up", "go forward", "turn left"
 
   var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor, usesMagic: usesMagic,
     usesIf: usesIf, usesCounter: usesCounter, givesNumber: givesNumber, boardOf: boardOf, simulateAll: simulateAll,
@@ -1707,6 +1711,7 @@
     var t = words(r.text.trim()).replace(/\s*\{$/, "");
     if (t === "}") return "This line ends the box.";
     if (t === "my move is") return "This line starts my magic move.";
+    if (t === "my move (number) is") return "This line starts my magic move. The move takes a number.";
     return "This line says " + t + ".";
   }
 
@@ -1720,7 +1725,7 @@
     SOUND.pick();
     // when that way is only inside the magic move, say where to look (the "my move" line runs the whole move)
     g.askInMove = !realRows(g.program, g.routine).some(function (r) { return r.op === g.ask && r.path.charAt(0) !== "m"; });
-    g.tell((g.askInMove ? "Look in my magic move. Tap" : "Now tap") + " the line of real code that makes Pip go " + g.ask + ".");
+    g.tell((g.askInMove ? "Look in my magic move. Tap" : "Now tap") + " the line of real code that makes Pip " + askSay(g.ask) + ".");
     return Promise.resolve();
   };
 
@@ -1743,8 +1748,8 @@
     SOUND.oops();
     line.classList.add("bc-wiggle");
     setTimeout(function () { line.classList.remove("bc-wiggle"); }, 900);
-    g.tell(r.op === "magic" ? "That line runs the whole magic move. Find the line inside the move that makes Pip go " + g.ask + "."
-      : "Not that one. " + lineSay(r) + " Find the line that makes Pip go " + g.ask + ".");
+    g.tell(r.op === "magic" ? "That line runs the whole magic move. Find the line inside the move that makes Pip " + askSay(g.ask) + "."
+      : "Not that one. " + lineSay(r) + " Find the line that makes Pip " + askSay(g.ask) + ".");
   };
 
   Game.prototype.pick = function (src) {
