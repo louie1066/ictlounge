@@ -8169,7 +8169,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   :root.nav-row-hidden .page-side.bc-side > .bc-side-sections { top: calc(var(--brand-h) + 6px); }
 }
 @media (max-width: 767.98px) { .bc-side-sections { display: none; } }
-@media (max-width: 1023.98px) { .course-card.bc-home { margin-bottom: 16px; } .page-side.bc-side { margin-top: 16px; padding-top: 0; border-top: 0; } }     /* one column: the same 16px gap before the side cards */
+@media (max-width: 1023.98px) { .course-card.bc-home { margin-bottom: 16px; } .lesson-layout > .page-side.bc-side { margin-top: 16px; padding-top: 0; border-top: 0; } }     /* one column: the same 16px gap before the side cards */
 /* The Pip landing card now sits inside .lesson (for the right-hand column), so keep its own look: no lesson h2 line or colour,
    the sticker grid without lesson bullets and indent, and the plain bullets in "For grown-ups". */
 .lesson .bc-home h2 { border-top: 0; padding-top: 0; margin-top: 0; color: var(--accent-cyan); }
