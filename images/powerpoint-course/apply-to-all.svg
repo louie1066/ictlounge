@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three slides. When you choose a background colour, only the open slide turns blue. After Apply to All, all three slides are blue</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">This slide, or all of them?</text>
+  <text x="162" y="80" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Choose a colour</text>
+  <text x="478" y="80" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Then Apply to All</text>
+  <rect x="66" y="96" width="192" height="108" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="84.18947368421053" y="132.37894736842105" font-size="22" text-anchor="start" fill="#1f1f1f" font-weight="700" xml:space="preserve">Slide 1</text>
+  <rect x="84.2" y="150.6" width="131.4" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="84.2" y="167.7" width="103.1" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="66" y="210" width="192" height="108" fill="#dbeafe" stroke="#475569" stroke-width="2.5"/>
+  <text x="84.18947368421053" y="246.37894736842105" font-size="22" text-anchor="start" fill="#1f1f1f" font-weight="700" xml:space="preserve">Slide 2</text>
+  <rect x="84.2" y="264.6" width="131.4" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="84.2" y="281.7" width="103.1" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="66" y="324" width="192" height="108" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="84.18947368421053" y="360.37894736842105" font-size="22" text-anchor="start" fill="#1f1f1f" font-weight="700" xml:space="preserve">Slide 3</text>
+  <rect x="84.2" y="378.6" width="131.4" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="84.2" y="395.7" width="103.1" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="382" y="96" width="192" height="108" fill="#dbeafe" stroke="#475569" stroke-width="2.5"/>
+  <text x="400.1894736842105" y="132.37894736842105" font-size="22" text-anchor="start" fill="#1f1f1f" font-weight="700" xml:space="preserve">Slide 1</text>
+  <rect x="400.2" y="150.6" width="131.4" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="400.2" y="167.7" width="103.1" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="382" y="210" width="192" height="108" fill="#dbeafe" stroke="#475569" stroke-width="2.5"/>
+  <text x="400.1894736842105" y="246.37894736842105" font-size="22" text-anchor="start" fill="#1f1f1f" font-weight="700" xml:space="preserve">Slide 2</text>
+  <rect x="400.2" y="264.6" width="131.4" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="400.2" y="281.7" width="103.1" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="382" y="324" width="192" height="108" fill="#dbeafe" stroke="#475569" stroke-width="2.5"/>
+  <text x="400.1894736842105" y="360.37894736842105" font-size="22" text-anchor="start" fill="#1f1f1f" font-weight="700" xml:space="preserve">Slide 3</text>
+  <rect x="400.2" y="378.6" width="131.4" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <rect x="400.2" y="395.7" width="103.1" height="7.1" rx="3" fill="#1f1f1f" opacity="0.75"/>
+  <path d="M276 256H364" fill="none" stroke="#b7472a" stroke-width="7" marker-end="url(#a)"/>
+  <text x="162" y="462" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Only one slide changes</text>
+  <text x="478" y="462" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Every slide changes</text>
+</svg>

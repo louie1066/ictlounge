@@ -3247,7 +3247,7 @@
           return { label: HIGHLIGHTS[k][0], hex: HIGHLIGHTS[k][1], is: function (f) { return f.highlight === (k === "none" ? "" : HIGHLIGHTS[k][0]); },
             go: function () { applyLook(function (l) { return changeLook(l, { h: k }); }, k === "none" ? "The highlight has gone." : "The highlight is " + HIGHLIGHTS[k][0] + ".", ""); } };
         }));
-        menuButton("colour", "wd-rb-colour", "A", "", "Font Color", Object.keys(COLOURS).filter(function (k) { return k === "white" ? has("design") : k !== "teal" || has("style"); }).map(function (k) {
+        menuButton("colour", "wd-rb-colour", "A", "", "Font Color", Object.keys(COLOURS).filter(function (k) { return k === "white" ? has("design") || has("white") : k !== "teal" || has("style"); }).map(function (k) {
           return { label: COLOURS[k][0], hex: COLOURS[k][1], is: function (f) { return f.colour === COLOURS[k][0]; },
             go: function () { applyLook(function (l) { return changeLook(l, { c: k }); }, "The font colour is " + COLOURS[k][0] + ".", "The next words you type will be " + COLOURS[k][0] + "."); } };
         }));

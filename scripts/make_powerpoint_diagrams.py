@@ -315,8 +315,129 @@ def section_3():
     write("what-the-checker-misses", "Three mistakes that the spelling checker can miss. A letter form Ana should say from. Meet hear at two should say here. It is to cold should say too. The wrong words are real words, so there may be no red line", p)
 
 
+def section_4():
+    TH = {"harbour": (("#ffffff", "#1f2937", "#0b4a7a", "#0b4a7a"), ("#dceefb", "#12263a", "#0b3b66", "#1d6fa5"), ("#0b3b66", "#ffffff", "#ffe08a", "#5bb5e8"), ("#12263a", "#ffffff", "#9bd3f7", "#5bb5e8")),   # background, text, title, edge: as in js/powerpoint-course.js
+          "meadow": (("#ffffff", "#1f2a1f", "#1f6b35", "#3f9b4f"),), "sunset": (("#ffffff", "#2b1b2e", "#9a3412", "#ea7a2f"), ("#fdebd8", "#3b1f14", "#8a2c0d", "#ea7a2f")), "plain": (("#ffffff", "#1f1f1f", "#1f1f1f", None),)}
+
+    def small(x, y, w, look, title, rows=2, size=18, back=None, ink=None):   # a small slide in a theme, with grey lines for the text
+        b, t, hd, edge = look
+        h, k = round(w * 9 / 16), w / 190
+        out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{back or b}" stroke="{LINE}" stroke-width="2.5"/>']
+        if edge:
+            place = {"harbour": (0, 0, 7 * k, h), "meadow": (0, h - 7 * k, w, 7 * k), "sunset": (0, 0, w, 7 * k)}[next(n for n, v in TH.items() if look in v)]
+            out.append(f'<rect x="{x + place[0]}" y="{y + place[1]:.1f}" width="{place[2]:.1f}" height="{place[3]:.1f}" fill="{edge}"/>')
+        out.append(text(x + 18 * k, y + max(36 * k, size + 6), title, size=size, anchor="start", bold=True, fill=ink or hd))
+        return out + [f'<rect x="{x + 18 * k:.1f}" y="{y + (54 + n * 17) * k:.1f}" width="{(130 - n * 28) * k:.1f}" height="{7 * k:.1f}" rx="3" fill="{ink or t}" opacity="0.75"/>' for n in range(rows)]
+
+    def tick(x, y, good, r=15):
+        return [f'<circle cx="{x}" cy="{y}" r="{r}" fill="{GREEN[1] if good else RED[1]}"/>', f'<path d="M{x - 7} {y}l5 6 9-12" fill="none" stroke="#ffffff" stroke-width="3.5"/>' if good else f'<path d="M{x - 6} {y - 6}l12 12m0-12l-12 12" stroke="#ffffff" stroke-width="3.5"/>']
+
+    def busy(x, y, w, h, op=1.0):   # a drawn picture: hills, a sun and flowers
+        return [f'<g opacity="{op}"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#7cc4f0"/><circle cx="{x + w * 0.8:.0f}" cy="{y + h * 0.24:.0f}" r="{h * 0.14:.0f}" fill="#f7b500"/>'
+                f'<path d="M{x} {y + h * 0.62:.0f}q{w * 0.25:.0f} -{h * 0.36:.0f} {w * 0.5:.0f} 0t{w * 0.5:.0f} -{h * 0.06:.0f}V{y + h}H{x}z" fill="#2f7d3b"/>'
+                + "".join(f'<circle cx="{x + w * (0.07 + 0.124 * k):.0f}" cy="{y + h * (0.88 if k % 2 else 0.74):.0f}" r="{h * 0.045:.0f}" fill="{("#e11d48", "#f7b500", "#ffffff")[k % 3]}"/>' for k in range(8)) + "</g>"]
+
+    A = TH["harbour"][0]
+    # Course page picture
+    write("section-4-themes-and-backgrounds", "A plain white slide, and an arrow to the same slide in three themes: blue, green and orange", [
+        text(240, 40, "One click, a new look", size=26, bold=True), *small(20, 112, 170, TH["plain"][0], "My talk"), arrow("M200 160H244", color=PP, width=5),
+        *small(262, 62, 150, TH["harbour"][2], "My talk", size=16), *small(286, 142, 150, TH["meadow"][0], "My talk", size=16), *small(310, 222, 150, TH["sunset"][1], "My talk", size=16), text(105, 246, "Design tab", size=22, bold=True), text(105, 276, "Themes", size=22)], h=340, w=480)
+
+    # 1. One theme, every slide
+    p = [text(320, 38, "One theme changes every slide", size=26, bold=True), text(120, 78, "Before", size=22, bold=True), text(520, 78, "After", size=22, bold=True)]
+    for n, t in enumerate(("Our zoo", "Lions", "Birds")):
+        p += small(26, 94 + n * 118, 188, TH["plain"][0], t, size=22) + small(426, 94 + n * 118, 188, TH["harbour"][2], t, size=22)
+    p += [arrow("M232 262H408", color=PP, width=7), box(238, 178, 164, 62, AMBER, rx=10), text(320, 217, "1 theme", size=24, bold=True), text(320, 304, "The look changes.", size=20), text(320, 332, "The words stay.", size=20)]
+    write("one-theme-every-slide", "Three plain white slides called Our zoo, Lions and Birds. One theme turns all three dark blue with yellow titles. The look changes and the words stay the same", p)
+
+    # 2. What is in a theme
+    serif = "font-family=\"Georgia, 'Times New Roman', serif\""
+    write("what-is-in-a-theme", "A slide with a dark blue title and a blue edge. Labels show the three parts of a theme: two fonts, one for titles and one for the rest, a set of colours, and a background", [
+        text(320, 38, "What is in a theme?", size=26, bold=True), f'<rect x="20" y="62" width="370" height="208" fill="{A[0]}" stroke="{LINE}" stroke-width="3"/>', f'<rect x="20" y="62" width="14" height="208" fill="{A[3]}"/>',
+        f'<text x="54" y="122" font-size="40" fill="{A[2]}" {serif}>Our zoo</text>', *[q for k, t in enumerate(("Lions sleep a lot", "Owls hunt at night")) for q in (f'<circle cx="60" cy="{162 + k * 40}" r="4" fill="{A[1]}"/>', text(74, 170 + k * 40, t, size=25, anchor="start", fill=A[1]))],
+        box(410, 62, 214, 98, BLUE, rx=10), text(517, 94, "Two fonts", size=22, bold=True), text(517, 122, "one for titles,", size=19), text(517, 146, "one for the rest", size=19),
+        box(410, 172, 214, 98, GREEN, rx=10), text(517, 204, "A background", size=22, bold=True), text(517, 232, "the colour behind", size=19), text(517, 256, "everything", size=19),
+        box(20, 292, 604, 168, AMBER, rx=10), text(322, 328, "A set of colours that look good together", size=22, bold=True),
+        *[f'<rect x="{48 + k * 94}" y="350" width="78" height="60" rx="6" fill="{c}" stroke="{LINE}" stroke-width="2"/>' for k, c in enumerate(("#0b4a7a", "#1d6fa5", "#5bb5e8", "#dceefb", "#ffe08a", "#12263a"))], text(322, 442, "the theme colours", size=20)])
+
+    # 3. The Design tab
+    p = [text(320, 38, "The Design tab", size=26, bold=True), f'<rect x="12" y="58" width="616" height="194" rx="8" fill="#f8fafc" stroke="{LINE}" stroke-width="3"/>', f'<path d="M12 98V66a8 8 0 0 1 8-8h600a8 8 0 0 1 8 8v32z" fill="#e2e8f0"/>']
+    for x, t in ((50, "File"), (122, "Home"), (202, "Insert"), (288, "Design"), (394, "Transitions"), (520, "Slide Show")):
+        p.append(text(x, 85, t, size=20, bold=t == "Design"))
+    p += [f'<path d="M252 95H324" stroke="{PP}" stroke-width="5"/>', *small(26, 118, 78, TH["plain"][0], "Aa", rows=0, size=20), *small(114, 118, 78, TH["harbour"][0], "Aa", rows=0, size=20), *small(202, 118, 78, TH["meadow"][0], "Aa", rows=0, size=20),
+          *[q for k, look in enumerate(TH["harbour"][1:]) for q in small(312 + k * 64, 124, 56, look, "Aa", rows=0, size=17)], f'<rect x="530" y="116" width="76" height="52" rx="5" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>', f'<path d="M548 146l18-20 14 14-16 16h-10zM542 160h52" fill="none" stroke="{PP}" stroke-width="3.5" stroke-linejoin="round"/>',
+          '<path d="M296 106V242M514 106V242" stroke="#cbd5e1" stroke-width="2"/>', text(153, 224, "Themes", size=21, bold=True), text(405, 224, "Variants", size=21, bold=True), text(570, 204, "Format", size=17, bold=True), text(570, 226, "Background", size=17, bold=True)]
+    for y, n, a, b in ((292, "1", "Themes:", "the look of every slide"), (350, "2", "Variants:", "other colours of the same theme"), (408, "3", "Format Background:", "the colour behind the text")):
+        p += [f'<circle cx="46" cy="{y}" r="19" fill="{PP}"/>', text(46, y + 7, n, size=20, bold=True, fill="#ffffff"), text(80, y + 8, a, size=22, anchor="start", bold=True), text({"1": 180, "2": 184, "3": 308}[n], y + 8, b, size=21, anchor="start")]
+    write("the-design-tab", "The Design tab of the ribbon has small pictures of themes on the left, variants in the middle and Format Background on the right. Themes change the look of every slide, variants are other colours of the same theme, and Format Background changes the colour behind the text", p)
+
+    # 4. Variants
+    p = [text(320, 38, "One theme, four variants", size=26, bold=True)]
+    for k, (look, n) in enumerate(zip(TH["harbour"], ("white", "pale blue", "blue", "navy"))):
+        x, y = 24 + (k % 2) * 306, 60 + (k // 2) * 194
+        p += small(x, y, 286, look, "Our zoo", size=32) + [text(x + 143, y + 183, f"Variant {k + 1}: {n}", size=20, bold=True)]
+    write("theme-variants", "The same slide in four variants of one theme. Variant 1 is white, variant 2 is pale blue, variant 3 is blue and variant 4 is navy. The blue edge and the fonts stay the same", p[:1] + p[1:] + [text(320, 466, "The fonts and the edge stay the same.", size=21)])
+
+    # 5. Light or dark?
+    p = [text(320, 38, "Light slides or dark slides?", size=26, bold=True)]
+    for x, wall, look, t, a, b, ink in ((16, "#fef3c7", TH["harbour"][1], "A bright room", "Light slides are often", "easier to see.", INK), (328, "#1e293b", TH["harbour"][3], "A dark hall", "Dark slides do not shine", "in people's eyes.", "#ffffff")):
+        p += [f'<rect x="{x}" y="60" width="296" height="290" rx="10" fill="{wall}" stroke="{LINE}" stroke-width="3"/>', text(x + 148, 94, t, size=23, bold=True, fill=ink), *small(x + 48, 112, 200, look, "Our zoo", size=24), *[q for k in range(4) for q in person(x + 52 + k * 64, 270, 0.7, "#64748b")],
+              text(x + 148, 384, a, size=20), text(x + 148, 410, b, size=20)]
+    p += [text(320, 456, "Try your slides in the real room.", size=22, bold=True)]
+    write("light-or-dark-slides", "Light slides are often easier to see in a bright room. Dark slides do not shine in people's eyes in a dark hall. Try your slides in the real room", p)
+
+    # 6. Apply to All
+    B, PB = TH["plain"][0], "#dbeafe"
+    p = [text(320, 38, "This slide, or all of them?", size=26, bold=True), text(162, 80, "Choose a colour", size=21, bold=True), text(478, 80, "Then Apply to All", size=21, bold=True)]
+    for x, blue in ((66, (1,)), (382, (0, 1, 2))):
+        for k in range(3):
+            p += small(x, 96 + k * 114, 192, B, f"Slide {k + 1}", size=22, back=PB if k in blue else None)
+    p += [arrow("M276 256H364", color=PP, width=7), text(162, 462, "Only one slide changes", size=20), text(478, 462, "Every slide changes", size=20)]
+    write("apply-to-all", "Three slides. When you choose a background colour, only the open slide turns blue. After Apply to All, all three slides are blue", p)
+
+    # 7. Text and background
+    p = [text(320, 38, "Can you read the text?", size=26, bold=True)]
+    for x, y, back, ink, t, good in ((16, 60, "#002060", "#1f1f1f", "Dark on dark", 0), (332, 60, "#002060", "#ffffff", "Light on dark", 1), (16, 254, "#fff6cc", "#ffffff", "Light on light", 0), (332, 254, "#fff6cc", "#1f1f1f", "Dark on light", 1)):
+        p += [f'<rect x="{x}" y="{y}" width="292" height="142" fill="{back}" stroke="{LINE}" stroke-width="3"/>', text(x + 146, y + 66, "Swim club", size=42, bold=True, fill=ink), text(x + 146, y + 108, "Every Monday", size=25, fill=ink), *tick(x + 66, y + 164, good), text(x + 90, y + 171, t, size=20, anchor="start", bold=True)]
+    p.append(text(320, 462, "A new background does not change the text colour.", size=21, bold=True))
+    write("text-on-a-background", "Four slides that say Swim club. Dark text on a dark background and light text on a light background are hard to read. Light on dark and dark on light are easy to read. A new background does not change the text colour", p)
+
+    # 8. A picture as the background
+    p = [text(320, 38, "A picture behind the text", size=26, bold=True)]
+    for x, t, op, good, a in ((16, "Transparency 0%", 1, 0, "The picture fights the text"), (332, "Transparency 80%", 0.2, 1, "The text is clear")):
+        p += [text(x + 146, 82, t, size=22, bold=True), f'<rect x="{x}" y="98" width="292" height="164" fill="#ffffff"/>', *busy(x, 98, 292, 164, op), f'<rect x="{x}" y="98" width="292" height="164" fill="none" stroke="{LINE}" stroke-width="3"/>', text(x + 20, 146, "In the hills", size=34, anchor="start", bold=True), text(x + 20, 192, "Bring good shoes", size=24, anchor="start"), text(x + 20, 232, "Bring some water", size=24, anchor="start"),
+              *tick(x + 16, 292, good, 14), text(x + 38, 299, a, size=19, anchor="start", bold=True)]
+    p += [box(40, 328, 560, 126, BLUE, rx=10), text(320, 362, "Transparency", size=22, bold=True), '<path d="M130 396H510" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>', f'<path d="M130 396H434" stroke="{PP}" stroke-width="8" stroke-linecap="round"/>', f'<circle cx="434" cy="396" r="14" fill="#ffffff" stroke="{PP}" stroke-width="5"/>', text(110, 440, "0%: strong colours", size=19, anchor="start"), text(530, 440, "100%: you cannot see it", size=19, anchor="end")]
+    write("background-picture-transparency", "The same slide with a picture of hills behind the text. With transparency 0% the picture is strong and the text is hard to read. With transparency 80% the picture is pale and the text is clear", p)
+
+    # 9. One look, or a mix
+    p = [text(320, 38, "One talk, one look", size=26, bold=True), text(162, 80, "A mix", size=22, bold=True, fill=RED[1]), text(478, 80, "The same look", size=22, bold=True, fill=GREEN[1])]
+    for k, (look, kw) in enumerate(((TH["sunset"][1], {}), (TH["plain"][0], {"back": "#ffff00", "ink": "#c00000"}), (TH["harbour"][3], {}))):
+        p += small(72, 96 + k * 112, 180, look, ("Welcome", "Our plan", "Thank you")[k], size=21, **kw) + small(388, 96 + k * 112, 180, TH["harbour"][1], ("Welcome", "Our plan", "Thank you")[k], size=21)
+    p += [text(162, 456, "It looks like three talks", size=20), text(478, 456, "It looks like one talk", size=20)]
+    write("one-talk-one-look", "On the left, three slides with three different looks seem to come from three talks. On the right, the same three slides have one theme and look like one talk", p)
+
+    # 10. Theme colours and standard colours
+    p = [text(320, 38, "Which colours change with the theme?", size=26, bold=True), box(16, 60, 296, 176, GREEN, rx=10), text(164, 94, "Theme Colors", size=23, bold=True), box(328, 60, 296, 176, AMBER, rx=10), text(476, 94, "Standard Colors", size=23, bold=True),
+         *[f'<rect x="{36 + k * 44}" y="112" width="36" height="36" fill="{c}" stroke="{LINE}" stroke-width="2"/>' for k, c in enumerate(("#ffffff", "#1f2937", "#0b4a7a", "#1d6fa5", "#5bb5e8", "#dceefb"))], *[f'<rect x="{348 + k * 44}" y="112" width="36" height="36" fill="{c}" stroke="{LINE}" stroke-width="2"/>' for k, c in enumerate(("#c00000", "#ff0000", "#ffc000", "#00b050", "#0070c0", "#7030a0"))],
+         text(164, 184, "change when you", size=20), text(164, 212, "choose a new theme", size=20), text(476, 184, "stay the same in", size=20), text(476, 212, "every theme", size=20)]
+    for x, look, t in ((40, TH["harbour"][0], "Blue theme"), (384, TH["sunset"][0], "Orange theme")):
+        p += [f'<rect x="{x}" y="258" width="216" height="122" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>', f'<rect x="{x}" y="258" width="216" height="8" fill="{look[3]}"/>', text(x + 18, 310, "Theme colour", size=25, anchor="start", bold=True, fill=look[2]), text(x + 18, 352, "Standard red", size=25, anchor="start", bold=True, fill="#c00000"), text(x + 108, 412, t, size=21, bold=True)]
+    p += [arrow("M272 318H368", color=PP, width=7), text(320, 456, "The words in standard red did not change.", size=21)]
+    write("theme-and-standard-colours", "Font Color shows theme colours and standard colours. Words in a theme colour go from blue to orange when the theme changes. Words in the standard colour red stay red", p)
+
+    # 11. Reset
+    p = [text(320, 38, "Reset: back to the look of the theme", size=26, bold=True), f'<rect x="16" y="66" width="270" height="172" fill="#ffffff" stroke="{RED[1]}" stroke-width="4"/>', f'<rect x="354" y="66" width="270" height="172" fill="#ffffff" stroke="{GREEN[1]}" stroke-width="4"/>', f'<rect x="354" y="66" width="10" height="172" fill="{A[3]}"/>', f'<rect x="16" y="66" width="10" height="172" fill="{A[3]}"/>',
+         '<text x="150" y="118" font-size="34" text-anchor="middle" fill="#7030a0" font-family="Impact, sans-serif">Our choir</text>', '<text x="44" y="164" font-size="19" fill="#00b050" font-family="Georgia, serif">We sing on Mondays</text>', '<text x="268" y="212" font-size="30" text-anchor="end" fill="#ff0000" font-family="Arial, sans-serif">Come along</text>',
+         text(382, 118, "Our choir", size=34, anchor="start", bold=True, fill=A[2]), *[q for k, t in enumerate(("We sing on Mondays", "Come along")) for q in (f'<circle cx="388" cy="{156 + k * 38}" r="4" fill="{A[1]}"/>', text(400, 164 + k * 38, t, size=22, anchor="start", fill=A[1]))], arrow("M296 152H342", color=PP, width=7),
+         text(151, 270, "Too many fonts and colours", size=20), text(489, 270, "The theme chooses", size=20), box(16, 296, 296, 160, GREEN, rx=10), text(164, 330, "Reset changes", size=22, bold=True), *[text(164, 362 + k * 28, t, size=20) for k, t in enumerate(("fonts, sizes and colours", "bold and alignment", "the place of the boxes"))],
+         box(328, 296, 296, 160, BLUE, rx=10), text(476, 330, "Reset does not change", size=22, bold=True), *[text(476, 362 + k * 28, t, size=20) for k, t in enumerate(("your words", "the theme", "the background"))]]
+    write("reset-a-slide", "A slide with three fonts and three colours becomes tidy after Reset. Reset changes fonts, sizes, colours, bold, alignment and the place of the boxes. It does not change your words, the theme or the background", p)
+
+
 section_1()
 section_2()
 section_3()
+section_4()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

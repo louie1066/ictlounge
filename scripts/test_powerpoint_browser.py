@@ -112,7 +112,23 @@ async def main():
                     if phone: await press(CUR + (".ppt-rb-in" if to else ".ppt-rb-out"))
                     else: await pg.keyboard.press("Tab" if to else "Shift+Tab")
                     await pg.wait_for_timeout(30)
+            pick = lambda k: press(CUR + f".ppt-gallery [data-pick='{k}']")
+            async def go(i):
+                if await pg.get_attribute(CUR + f".ppt-thumb >> nth={i}", "aria-current") is None: await press(CUR + f".ppt-thumb >> nth={i}")
             for l in extra:
+                m = re.match(r"\[(Theme|Fonts|Background of (?:slide (\d+)|all slides)|Reset slide (\d+))(?:: (.+?)(?:, variant (\d))?)?\]$", l)   # Section 4
+                if m:
+                    if m[1] == "Theme":
+                        await press(CUR + ".ppt-rb-theme"); await pick(m[4].lower())
+                        if m[5]: await press(CUR + ".ppt-rb-variant"); await pick(m[5])
+                    elif m[1] == "Fonts": await press(CUR + ".ppt-rb-fonts"); await pick(m[4].split()[0].lower())
+                    elif m[3]: await go(int(m[3]) - 1); await press(CUR + ".ppt-rb-reset")
+                    else:
+                        if m[2]: await go(int(m[2]) - 1)
+                        await press(CUR + ".ppt-rb-back"); await pick("none" if m[4] == "the theme" else m[4].lower().replace(" ", ""))
+                        if not m[2]: await pick("all")
+                        await pick("close")
+                    continue
                 m = re.match(r'\[Format slide (\d+), (title|subtitle|text)(?: line (\d+))?(?: "(.+)")?: (.+)\]$', l)
                 if m:
                     i, box = int(m[1]) - 1, {"text": "body"}.get(m[2], m[2])

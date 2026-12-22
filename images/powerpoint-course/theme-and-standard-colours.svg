@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Font Color shows theme colours and standard colours. Words in a theme colour go from blue to orange when the theme changes. Words in the standard colour red stay red</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which colours change with the theme?</text>
+  <rect x="16" y="60" width="296" height="176" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="164" y="94" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Theme Colors</text>
+  <rect x="328" y="60" width="296" height="176" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="476" y="94" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Standard Colors</text>
+  <rect x="36" y="112" width="36" height="36" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="80" y="112" width="36" height="36" fill="#1f2937" stroke="#475569" stroke-width="2"/>
+  <rect x="124" y="112" width="36" height="36" fill="#0b4a7a" stroke="#475569" stroke-width="2"/>
+  <rect x="168" y="112" width="36" height="36" fill="#1d6fa5" stroke="#475569" stroke-width="2"/>
+  <rect x="212" y="112" width="36" height="36" fill="#5bb5e8" stroke="#475569" stroke-width="2"/>
+  <rect x="256" y="112" width="36" height="36" fill="#dceefb" stroke="#475569" stroke-width="2"/>
+  <rect x="348" y="112" width="36" height="36" fill="#c00000" stroke="#475569" stroke-width="2"/>
+  <rect x="392" y="112" width="36" height="36" fill="#ff0000" stroke="#475569" stroke-width="2"/>
+  <rect x="436" y="112" width="36" height="36" fill="#ffc000" stroke="#475569" stroke-width="2"/>
+  <rect x="480" y="112" width="36" height="36" fill="#00b050" stroke="#475569" stroke-width="2"/>
+  <rect x="524" y="112" width="36" height="36" fill="#0070c0" stroke="#475569" stroke-width="2"/>
+  <rect x="568" y="112" width="36" height="36" fill="#7030a0" stroke="#475569" stroke-width="2"/>
+  <text x="164" y="184" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">change when you</text>
+  <text x="164" y="212" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">choose a new theme</text>
+  <text x="476" y="184" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">stay the same in</text>
+  <text x="476" y="212" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">every theme</text>
+  <rect x="40" y="258" width="216" height="122" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="40" y="258" width="216" height="8" fill="#0b4a7a"/>
+  <text x="58" y="310" font-size="25" text-anchor="start" fill="#0b4a7a" font-weight="700" xml:space="preserve">Theme colour</text>
+  <text x="58" y="352" font-size="25" text-anchor="start" fill="#c00000" font-weight="700" xml:space="preserve">Standard red</text>
+  <text x="148" y="412" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Blue theme</text>
+  <rect x="384" y="258" width="216" height="122" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="384" y="258" width="216" height="8" fill="#ea7a2f"/>
+  <text x="402" y="310" font-size="25" text-anchor="start" fill="#9a3412" font-weight="700" xml:space="preserve">Theme colour</text>
+  <text x="402" y="352" font-size="25" text-anchor="start" fill="#c00000" font-weight="700" xml:space="preserve">Standard red</text>
+  <text x="492" y="412" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Orange theme</text>
+  <path d="M272 318H368" fill="none" stroke="#b7472a" stroke-width="7" marker-end="url(#a)"/>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The words in standard red did not change.</text>
+</svg>
