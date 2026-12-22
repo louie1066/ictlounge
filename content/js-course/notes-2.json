@@ -1,0 +1,852 @@
+{
+ "title": "Section 2 notes: Variables",
+ "summary": "Step-by-step notes for Section 2: variables, let and const, naming and camelCase, joining text, template strings, maths with % and ++, typeof and Number().",
+ "concepts": [
+  {
+   "id": "what-is-a-variable",
+   "lesson": "what-is-a-variable",
+   "title": "What a variable is",
+   "intro": "<p>A variable is a named box that stores a value. <code>let</code> declares it (makes it), and <code>=</code> assigns it (puts a value in). Use the name, without quotes, to get the value back.</p>",
+   "terms": [
+    {
+     "term": "Variable",
+     "say": "A named box that stores a value."
+    },
+    {
+     "term": "Declare",
+     "say": "To make a new variable."
+    },
+    {
+     "term": "Assign",
+     "say": "To put a value into a variable with <code>=</code>."
+    }
+   ],
+   "steps": [
+    "Write <code>let</code>.",
+    "Write the name of the variable.",
+    "Write <code>=</code> and the value.",
+    "End with a semicolon.",
+    "Use the name to get the value."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-var-box.svg",
+     "alt": "A variable is a labelled box. The line let score = 10 makes a box with the name score on it and the value 10 inside. Use the name to get the value."
+    }
+   ],
+   "example": {
+    "title": "a name and a score",
+    "intro": "<p>Press Try it and Run. Then change the values.</p>",
+    "code": [
+     "let name = \"Robo\";",
+     "let score = 10;",
+     "console.log(name);",
+     "console.log(score);"
+    ],
+    "explain": [
+     "name holds a string.",
+     "score holds a number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "console.log(\"score\");",
+     "why": "Quotes make it text, so the word score is shown.",
+     "right": "console.log(score);"
+    },
+    {
+     "wrong": "10 = score;",
+     "why": "The name goes on the left of =.",
+     "right": "score = 10;"
+    }
+   ],
+   "remember": [
+    "A variable has a name and a value.",
+    "<code>=</code> puts the value on the right into the name on the left.",
+    "Use the name without quotes to get the value."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One box",
+     "task": "<p>Make a variable called <code>colour</code> holding <code>blue</code> and show it.</p>",
+     "starter": [
+      "// Make colour"
+     ],
+     "solution": [
+      "let colour = \"blue\";",
+      "console.log(colour);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The value is a string, so it needs quotes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two boxes",
+     "task": "<p>Make <code>animal</code> and <code>legs</code>, then show both.</p>",
+     "starter": [
+      "// animal and legs"
+     ],
+     "solution": [
+      "let animal = \"cat\";",
+      "let legs = 4;",
+      "console.log(animal);",
+      "console.log(legs);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A number needs no quotes.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Declare, then assign",
+     "task": "<p>Declare <code>city</code> first. Assign it on the next line, then show it.</p>",
+     "starter": [
+      "// Declare, assign, show"
+     ],
+     "solution": [
+      "let city;",
+      "city = \"Macau\";",
+      "console.log(city);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>let city;</code> makes an empty box.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "let-and-changing",
+   "lesson": "let-and-changing",
+   "title": "let and changing a value",
+   "intro": "<p><code>let</code> makes a variable that you can change. Giving it a new value is called reassigning: write the name, <code>=</code> and the new value, without <code>let</code>.</p>",
+   "terms": [
+    {
+     "term": "let",
+     "say": "The word that makes a variable you can change."
+    },
+    {
+     "term": "Reassign",
+     "say": "To give a variable a new value."
+    }
+   ],
+   "steps": [
+    "Make the variable once with <code>let</code>.",
+    "To change it, write the name, <code>=</code> and the new value.",
+    "Do not write <code>let</code> again.",
+    "Show it to check."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-let-change.svg",
+     "alt": "Changing a value. let lives = 3 makes the box, then lives = 2 puts 2 in it instead. let is written only once, and the new value replaces the old one."
+    }
+   ],
+   "example": {
+    "title": "losing a life",
+    "intro": "<p>Press Run and follow the value down the program.</p>",
+    "code": [
+     "let lives = 3;",
+     "console.log(lives);",
+     "lives = 2;",
+     "console.log(lives);"
+    ],
+    "explain": [
+     "The first line shows 3.",
+     "After reassigning, it shows 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "let lives = 3;\nlet lives = 2;",
+     "why": "A name can only be declared once.",
+     "right": "let lives = 3;\nlives = 2;"
+    },
+    {
+     "wrong": "console.log(lives);\nlet lives = 3;",
+     "why": "The variable is used before it is made.",
+     "right": "let lives = 3;\nconsole.log(lives);"
+    }
+   ],
+   "remember": [
+    "Write <code>let</code> once, when you make the variable.",
+    "To change the value, use the name and <code>=</code>.",
+    "The new value replaces the old one."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New score",
+     "task": "<p>Change <code>score</code> to 5, then show it.</p>",
+     "starter": [
+      "let score = 0;"
+     ],
+     "solution": [
+      "let score = 0;",
+      "score = 5;",
+      "console.log(score);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>No <code>let</code> on the second line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Weather",
+     "task": "<p>Show the weather, change it, then show it again.</p>",
+     "starter": [
+      "let sky = \"sunny\";"
+     ],
+     "solution": [
+      "let sky = \"sunny\";",
+      "console.log(sky);",
+      "sky = \"rainy\";",
+      "console.log(sky);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each console.log shows the value at that moment.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Add ten",
+     "task": "<p>Change <code>coins</code> to its old value plus 10, then show it.</p>",
+     "starter": [
+      "let coins = 15;"
+     ],
+     "solution": [
+      "let coins = 15;",
+      "coins = coins + 10;",
+      "console.log(coins);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The right side is worked out first: 15 + 10.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "const-values",
+   "lesson": "const-values",
+   "title": "const",
+   "intro": "<p><code>const</code> makes a variable that cannot be given a new value. If the code tries, it stops with a TypeError. A <code>const</code> needs its value straight away.</p>",
+   "terms": [
+    {
+     "term": "const",
+     "say": "Makes a variable that cannot be given a new value."
+    },
+    {
+     "term": "TypeError",
+     "say": "An error from doing something not allowed with a value."
+    }
+   ],
+   "steps": [
+    "Ask: will this value ever change?",
+    "If not, use <code>const</code>.",
+    "Give it a value on the same line.",
+    "If it must change, use <code>let</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-let-const.svg",
+     "alt": "let or const? A let variable can be changed: age goes from 12 to 13. A const cannot: giving DAYS a new value causes a TypeError. Use const unless the value must change."
+    }
+   ],
+   "example": {
+    "title": "a fixed number",
+    "intro": "<p>Press Run. Then add <code>DAYS = 8;</code> at the end and read the error.</p>",
+    "code": [
+     "const DAYS = 7;",
+     "let week = 1;",
+     "week = 2;",
+     "console.log(week * DAYS);"
+    ],
+    "explain": [
+     "DAYS never changes.",
+     "week changes, so it uses let."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "const DAYS = 7;\nDAYS = 8;",
+     "why": "A const cannot be given a new value.",
+     "right": "let days = 7;\ndays = 8;"
+    },
+    {
+     "wrong": "const DAYS;",
+     "why": "A const needs a value when it is made.",
+     "right": "const DAYS = 7;"
+    }
+   ],
+   "remember": [
+    "A <code>const</code> needs a value when you make it.",
+    "Giving a <code>const</code> a new value causes a TypeError.",
+    "Use <code>const</code> unless the value needs to change, then use <code>let</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Hours",
+     "task": "<p>Store 24 in a const called <code>HOURS</code> and show it.</p>",
+     "starter": [
+      "// HOURS"
+     ],
+     "solution": [
+      "const HOURS = 24;",
+      "console.log(HOURS);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A day always has 24 hours.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix it",
+     "task": "<p>Fix the code so it shows 2.</p>",
+     "starter": [
+      "const level = 1;",
+      "level = 2;",
+      "console.log(level);"
+     ],
+     "solution": [
+      "let level = 1;",
+      "level = 2;",
+      "console.log(level);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>level changes, so it needs <code>let</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Both kinds",
+     "task": "<p>Make a const <code>PRICE</code> of 3 and a let <code>count</code> of 1. Change count to 4 and show the cost.</p>",
+     "starter": [
+      "// PRICE and count"
+     ],
+     "solution": [
+      "const PRICE = 3;",
+      "let count = 1;",
+      "count = 4;",
+      "console.log(PRICE * count);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3 * 4 is 12.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "naming-variables",
+   "lesson": "naming-variables",
+   "title": "Naming rules and camelCase",
+   "intro": "<p>A variable name can use letters, digits, <code>_</code> and <code>$</code>. It cannot have spaces, start with a digit or be a keyword. For two words, use camelCase. JavaScript is case-sensitive.</p>",
+   "terms": [
+    {
+     "term": "Variable name",
+     "say": "The word you choose to label a variable."
+    },
+    {
+     "term": "Keyword",
+     "say": "A word JavaScript keeps for itself, such as <code>let</code>."
+    },
+    {
+     "term": "camelCase",
+     "say": "Joined words, with a capital for each word after the first."
+    },
+    {
+     "term": "Case-sensitive",
+     "say": "Capital and small letters count as different."
+    }
+   ],
+   "steps": [
+    "Pick words that say what is stored.",
+    "Start with a small letter.",
+    "Join extra words, each with a capital.",
+    "Spell it the same way every time."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-names.svg",
+     "alt": "Naming rules and camelCase. topScore joins top and Score, with a capital for the second word. age, topScore and player2 are allowed. 2player, top score and const are not. score and Score are different names."
+    }
+   ],
+   "example": {
+    "title": "clear names",
+    "intro": "<p>Press Run. Which names are camelCase?</p>",
+    "code": [
+     "let firstName = \"Ana\";",
+     "let player2Score = 40;",
+     "console.log(firstName);",
+     "console.log(player2Score);"
+    ],
+    "explain": [
+     "Both names use camelCase.",
+     "A digit is fine inside a name."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "let my score = 5;",
+     "why": "Names cannot have spaces.",
+     "right": "let myScore = 5;"
+    },
+    {
+     "wrong": "let 2nd = \"Bo\";",
+     "why": "A name cannot start with a digit.",
+     "right": "let second = \"Bo\";"
+    },
+    {
+     "wrong": "let topScore = 9;\nconsole.log(topscore);",
+     "why": "Capital letters matter.",
+     "right": "console.log(topScore);"
+    }
+   ],
+   "remember": [
+    "Names cannot have spaces or start with a number.",
+    "You cannot use a keyword as a name.",
+    "<code>score</code> and <code>Score</code> are two different names.",
+    "Choose names that say what is stored."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "camelCase",
+     "task": "<p>Store 13 in a variable for 'my age' and show it.</p>",
+     "starter": [
+      "// my age"
+     ],
+     "solution": [
+      "let myAge = 13;",
+      "console.log(myAge);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The A is a capital.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Better name",
+     "task": "<p>Rename <code>x</code> to a name that says what it stores.</p>",
+     "starter": [
+      "let x = 90;",
+      "console.log(x);"
+     ],
+     "solution": [
+      "let testScore = 90;",
+      "console.log(testScore);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change the name on both lines.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three bugs",
+     "task": "<p>Fix the names so both values are shown.</p>",
+     "starter": [
+      "let top score = 8;",
+      "let 1st = \"Al\";",
+      "console.log(topScore);",
+      "console.log(First);"
+     ],
+     "solution": [
+      "let topScore = 8;",
+      "let first = \"Al\";",
+      "console.log(topScore);",
+      "console.log(first);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>No spaces, no digit first, and the same capitals.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "joining-text",
+   "lesson": "joining-text",
+   "title": "Joining text with +",
+   "intro": "<p>With strings, <code>+</code> joins them end to end. This is called concatenation. It adds no spaces, so put them inside the quotes.</p>",
+   "terms": [
+    {
+     "term": "Concatenation",
+     "say": "Joining strings end to end with <code>+</code>."
+    }
+   ],
+   "steps": [
+    "Write the first piece of text in quotes.",
+    "Add <code>+</code>.",
+    "Add the variable or next string.",
+    "Put spaces inside the quotes."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-join.svg",
+     "alt": "Joining text with +. The string Hi and a space, plus the variable name holding Sam, shows Hi Sam in the console."
+    }
+   ],
+   "example": {
+    "title": "a greeting",
+    "intro": "<p>Press Run, then change the name.</p>",
+    "code": [
+     "let name = \"Sam\";",
+     "console.log(\"Hi \" + name);"
+    ],
+    "explain": [
+     "Two pieces are joined.",
+     "The space is inside \"Hi \"."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "console.log(\"Hi\" + name);",
+     "why": "There is no space, so the words stick together.",
+     "right": "console.log(\"Hi \" + name);"
+    },
+    {
+     "wrong": "console.log(\"name\");",
+     "why": "In quotes it is just the word name.",
+     "right": "console.log(name);"
+    }
+   ],
+   "remember": [
+    "<code>+</code> adds numbers but joins strings.",
+    "A string <code>+</code> a number makes a string.",
+    "Put spaces inside the quotes where you want them."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Join two",
+     "task": "<p>Join <code>Snow</code> and <code>ball</code>.</p>",
+     "starter": [
+      "// Snowball"
+     ],
+     "solution": [
+      "console.log(\"Snow\" + \"ball\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>No space is wanted here.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A sentence",
+     "task": "<p>Show <code>I love music</code> using the variable.</p>",
+     "starter": [
+      "let fun = \"music\";"
+     ],
+     "solution": [
+      "let fun = \"music\";",
+      "console.log(\"I love \" + fun);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Keep the space after love.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Number and text",
+     "task": "<p>Show <code>Room 12</code>.</p>",
+     "starter": [
+      "let room = 12;"
+     ],
+     "solution": [
+      "let room = 12;",
+      "console.log(\"Room \" + room);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A string + a number makes a string.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "template-strings",
+   "lesson": "template-strings",
+   "title": "Template strings",
+   "intro": "<p>A template string goes inside backticks. A <code>${ }</code> gap inside it is filled with the value of a variable or a sum.</p>",
+   "terms": [
+    {
+     "term": "Template string",
+     "say": "A string in backticks that can hold variables."
+    },
+    {
+     "term": "Backtick",
+     "say": "The <code>`</code> mark used around a template string."
+    },
+    {
+     "term": "Placeholder",
+     "say": "A <code>${ }</code> gap that is filled with a value."
+    }
+   ],
+   "steps": [
+    "Type a backtick at the start and the end.",
+    "Write the sentence.",
+    "Where a value goes, write <code>${ }</code>.",
+    "Put the variable or sum inside."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-template.svg",
+     "alt": "Template strings. A string in backticks holds the placeholder ${name}. name holds Sam, so the console shows Hi Sam! In normal quotes, the placeholder stays as plain text."
+    }
+   ],
+   "example": {
+    "title": "a score line",
+    "intro": "<p>Press Run, then change the values.</p>",
+    "code": [
+     "let who = \"Mia\";",
+     "let score = 8;",
+     "console.log(`${who} ${score}`);"
+    ],
+    "explain": [
+     "Both gaps are filled.",
+     "The space between is kept."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "console.log(\"Hi ${name}\");",
+     "why": "Normal quotes do not fill the gap.",
+     "right": "console.log(`Hi ${name}`);"
+    },
+    {
+     "wrong": "console.log(`Hi {name}`);",
+     "why": "The $ is missing.",
+     "right": "console.log(`Hi ${name}`);"
+    }
+   ],
+   "remember": [
+    "Use backticks, not quote marks.",
+    "Put a variable or a sum inside <code>${ }</code>.",
+    "In normal quotes, <code>${ }</code> is shown as plain text."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Hello",
+     "task": "<p>Show <code>Hello Zoe</code> with a template string.</p>",
+     "starter": [
+      "let who = \"Zoe\";"
+     ],
+     "solution": [
+      "let who = \"Zoe\";",
+      "console.log(`Hello ${who}`);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use backticks.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A sum inside",
+     "task": "<p>Show <code>Sum: 15</code> with the sum inside the gap.</p>",
+     "starter": [
+      "let a = 7;",
+      "let b = 8;"
+     ],
+     "solution": [
+      "let a = 7;",
+      "let b = 8;",
+      "console.log(`Sum: ${a + b}`);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A gap can hold a sum.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Rewrite",
+     "task": "<p>Change the joined line into a template string.</p>",
+     "starter": [
+      "let n = 3;",
+      "console.log(n + \" cats\");"
+     ],
+     "solution": [
+      "let n = 3;",
+      "console.log(`${n} cats`);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>No + is needed.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "maths-with-variables",
+   "lesson": "maths-with-variables",
+   "title": "Maths with variables, % and ++",
+   "intro": "<p>Variables can be used in sums. <code>%</code> gives the remainder, which is what is left after dividing. <code>++</code> adds 1 to a variable.</p>",
+   "terms": [
+    {
+     "term": "Remainder",
+     "say": "What is left over after dividing, found with <code>%</code>."
+    },
+    {
+     "term": "Increment",
+     "say": "To add 1 to a variable, using <code>++</code>."
+    }
+   ],
+   "steps": [
+    "Store the numbers in variables.",
+    "Do the sum using the names.",
+    "Use <code>%</code> to find what is left over.",
+    "Use <code>++</code> to count up by 1."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-remainder.svg",
+     "alt": "Remainder and ++. 17 sweets make 3 groups of 5 with 2 left over, so 17 % 5 is 2. 8 % 2 is 0, so 8 is even; 7 % 2 is 1, so 7 is odd. count++ adds 1 to count."
+    }
+   ],
+   "example": {
+    "title": "sharing",
+    "intro": "<p>Press Run. Change the number of friends.</p>",
+    "code": [
+     "let sweets = 17;",
+     "let friends = 5;",
+     "console.log(sweets % friends);"
+    ],
+    "explain": [
+     "Each friend gets 3.",
+     "2 sweets are left over."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "let half = 10 % 2;",
+     "why": "% is not divide. It gives the remainder, 0.",
+     "right": "let half = 10 / 2;"
+    },
+    {
+     "wrong": "const count = 0;\ncount++;",
+     "why": "++ changes the value, so use let.",
+     "right": "let count = 0;\ncount++;"
+    }
+   ],
+   "remember": [
+    "<code>17 % 5</code> is <code>2</code>.",
+    "<code>n % 2</code> is <code>0</code> when <code>n</code> is an even whole number.",
+    "<code>count++</code> adds 1 to <code>count</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Remainder",
+     "task": "<p>Show what is left when 25 is divided by 4.</p>",
+     "starter": [
+      "// 25 and 4"
+     ],
+     "solution": [
+      "console.log(25 % 4);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>4 goes in 6 times, with 1 left.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count up",
+     "task": "<p>Add 1 to <code>visits</code> twice and show it.</p>",
+     "starter": [
+      "let visits = 0;"
+     ],
+     "solution": [
+      "let visits = 0;",
+      "visits++;",
+      "visits++;",
+      "console.log(visits);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The answer is 2.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Weeks",
+     "task": "<p>Show the whole weeks and spare days in 30 days.</p>",
+     "starter": [
+      "let days = 30;"
+     ],
+     "solution": [
+      "let days = 30;",
+      "let spare = days % 7;",
+      "console.log(spare);",
+      "let full = days - spare;",
+      "console.log(full / 7);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2 days are spare, and 28 / 7 is 4 weeks.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "typeof-and-number",
+   "lesson": "typeof-and-number",
+   "title": "typeof and Number()",
+   "intro": "<p><code>typeof</code> tells you the type of a value: <code>string</code>, <code>number</code> or <code>boolean</code> (true or false). <code>Number()</code> changes text into a number. If it cannot, you get <code>NaN</code>, which means Not a Number.</p>",
+   "terms": [
+    {
+     "term": "typeof",
+     "say": "Tells you what type a value is."
+    },
+    {
+     "term": "Number()",
+     "say": "Changes a value, such as text, into a number."
+    },
+    {
+     "term": "NaN",
+     "say": "\"Not a Number\": the result when a number cannot be made."
+    }
+   ],
+   "steps": [
+    "Check the type with <code>typeof</code>.",
+    "If a number is stored as text, use <code>Number()</code>.",
+    "Then do the maths.",
+    "If you see <code>NaN</code>, check the text."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-typeof.svg",
+     "alt": "typeof and Number(). typeof \"5\" is string, typeof 5 is number and typeof true is boolean. Number(\"5\") gives the number 5, but Number(\"ten\") gives NaN."
+    }
+   ],
+   "example": {
+    "title": "join or add?",
+    "intro": "<p>Press Run and compare the two answers.</p>",
+    "code": [
+     "let age = \"12\";",
+     "console.log(typeof age);",
+     "console.log(age + 1);",
+     "console.log(Number(age) + 1);"
+    ],
+    "explain": [
+     "age is a string.",
+     "Joining gives 121.",
+     "Adding gives 13."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "console.log(\"4\" + 4);",
+     "why": "\"4\" is text, so it joins: 44.",
+     "right": "console.log(Number(\"4\") + 4);"
+    },
+    {
+     "wrong": "Number(\"four\")",
+     "why": "Number() cannot read words, so it gives NaN.",
+     "right": "Number(\"4\")"
+    }
+   ],
+   "remember": [
+    "<code>typeof</code> gives answers such as <code>\"string\"</code> or <code>\"number\"</code>.",
+    "Change text to a number before you do maths with it.",
+    "<code>Number(\"ten\")</code> gives <code>NaN</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which type?",
+     "task": "<p>Show the type of <code>\"cat\"</code> and of <code>9</code>.</p>",
+     "starter": [
+      "// Two types"
+     ],
+     "solution": [
+      "console.log(typeof \"cat\");",
+      "console.log(typeof 9);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>string, then number.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Double it",
+     "task": "<p>Double the number stored as text.</p>",
+     "starter": [
+      "let text = \"8\";"
+     ],
+     "solution": [
+      "let text = \"8\";",
+      "console.log(Number(text) * 2);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The answer is 16.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Check it",
+     "task": "<p>Change <code>price</code> to a number, then show its type and the price plus 1.</p>",
+     "starter": [
+      "let price = \"5\";"
+     ],
+     "solution": [
+      "let price = \"5\";",
+      "let n = Number(price);",
+      "console.log(typeof n);",
+      "console.log(n + 1);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>number, then 6.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

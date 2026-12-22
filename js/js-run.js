@@ -304,6 +304,8 @@
         say = "This " + chip(err.open) + " is not closed. Every " + chip(err.open) + " needs a " + chip(OPEN[err.open]) + ".";
       } else if (/missing \) after argument list|expected '\)'|expected an? '?\)'?/i.test(m)) {
         say = "A " + chip(")") + " is missing. Every " + chip("(") + " needs a matching " + chip(")") + ".";
+      } else if (/missing initializer|missing = in const/i.test(m)) {
+        say = "A " + chip("const") + " needs a value straight away, like " + chip("const DAYS = 7;") + ".";
       } else if (/has already been declared|redeclaration of/i.test(m)) {
         w = /'([^']+)'|(\w+)/.exec(m.replace(/^.*?(declared|of)\s*/i, "")) || /^Identifier '([^']+)'/.exec(m);
         say = "A name is made twice with let or const. Make a name once, then change it without let.";

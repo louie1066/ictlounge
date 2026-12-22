@@ -197,5 +197,125 @@ def section_1():
     write("js-error-message.svg", svg("Reading an error message. The console shows Uncaught ReferenceError: consol is not defined (line 2). ReferenceError is the type of error, consol is not defined says what is wrong, and line 2 says where. The steps: 1 read the line, 2 read the type, 3 fix the line, 4 run again. Fix the first error first, then run again", parts))
 
 
+def panel(parts, y, lines, size=22, h=None):
+    """A dark code panel across the middle. lines: lists of (text, colour)."""
+    parts += code_panel(40, y, 560, h or 24 + size * 1.6 * len(lines), lines, size=size, pad=18)
+
+
+def jar(x, y, name, value, col, w=170):
+    """A labelled box: the name on top, the value inside."""
+    return [text(x + w / 2, y, name, size=24, bold=True, mono=True),
+            box(x, y + 14, w, 100, col, rx=14), text(x + w / 2, y + 78, value, size=34, bold=True, mono=True)]
+
+
+def note(y, t, col=PURPLE):
+    return text(320, y, t, size=21, bold=True, fill=col[1])
+
+
+def card(x, y, w, h, col, title, lines, mono_title=False):
+    out = [box(x, y, w, h, col, rx=12), text(x + w / 2, y + 34, title, size=21, bold=True, fill=col[1], mono=mono_title)]
+    for n, t in enumerate(lines):
+        out.append(text(x + w / 2, y + 66 + n * 28, t, size=19))
+    return out
+
+
+def kw(word, name, value, colour=NUM, sign=" = "):
+    return [(word + " ", "#c4b5fd"), (name, C_TEXT), (sign, PUN), (value, colour), (";", PUN)]
+
+
+def title(t):
+    return [text(320, 40, t, size=26, bold=True)]
+
+
+def draw(name, alt, parts):
+    write(name, svg(alt, parts))
+
+
+def section_2(alt):
+    parts = title("A variable is a labelled box")
+    panel(parts, 66, [kw("let", "score", "10")], 26)
+    parts += [arrow("M320 138V172", width=5), *jar(235, 200, "score", "10", BLUE),
+              *card(20, 350, 290, 80, GREEN, "Name: score", ["the label on the box"]),
+              *card(330, 350, 290, 80, AMBER, "Value: 10", ["what is inside"]),
+              note(462, "Use the name to get the value.")]
+    draw("js-var-box.svg", alt["box"], parts)
+
+    parts = title("Changing a value")
+    panel(parts, 66, [kw("let", "lives", "3"), [("lives", C_TEXT), (" = ", PUN), ("2", NUM), (";", PUN)]], 24)
+    parts += [*jar(70, 224, "lives", "3", BLUE), arrow("M256 288H384", width=6), text(320, 270, "lives = 2;", size=19, bold=True, mono=True),
+              *jar(400, 224, "lives", "2", GREEN),
+              text(155, 374, "before", size=20), text(485, 374, "after", size=20),
+              note(420, "let is written once, when the box is made."),
+              note(452, "The new value replaces the old one.", GREEN)]
+    draw("js-let-change.svg", alt["change"], parts)
+
+    parts = title("let or const?")
+    parts += [box(20, 64, 290, 360, BLUE, rx=12), text(165, 102, "let", size=28, bold=True, mono=True, fill=BLUE[1]),
+              *code_panel(34, 118, 262, 92, [kw("let", "age", "12"), [("age", C_TEXT), (" = ", PUN), ("13", NUM), (";", PUN)]], size=21, pad=14),
+              text(165, 262, "Can be changed", size=22, bold=True), text(165, 300, "age is now 13", size=20),
+              text(165, 380, "Scores, lives, age", size=19),
+              box(330, 64, 290, 360, RED, rx=12), text(475, 102, "const", size=28, bold=True, mono=True, fill=RED[1]),
+              *code_panel(344, 118, 262, 92, [kw("const", "DAYS", "7"), [("DAYS", C_TEXT), (" = ", PUN), ("8", NUM), (";", PUN)]], size=21, pad=14),
+              text(475, 262, "Cannot be changed", size=22, bold=True), text(475, 300, "TypeError!", size=22, bold=True, fill=RED[1]),
+              text(475, 380, "Days in a week", size=19),
+              note(462, "Use const unless the value must change.")]
+    draw("js-let-const.svg", alt["const"], parts)
+
+    parts = title("Naming rules and camelCase")
+    panel(parts, 64, [kw("let", "topScore", "50")], 26)
+    parts += [text(320, 172, "top + Score = topScore", size=24, bold=True, mono=True),
+              text(320, 204, "the second word starts with a capital", size=19),
+              *card(20, 230, 290, 180, GREEN, "Allowed", ["age", "topScore", "player2"]),
+              *card(330, 230, 290, 180, RED, "Not allowed", ["2player (number first)", "top score (space)", "const (keyword)"]),
+              note(450, "score and Score are different names.")]
+    draw("js-names.svg", alt["names"], parts)
+
+    parts = title("Joining text with +")
+    panel(parts, 64, [kw("let", "name", '"Sam"', STR), [("console.log", FN), ("(", PUN), ('"Hi "', STR), (" + ", PUN), ("name", C_TEXT), (");", PUN)]], 24)
+    parts += [*card(40, 208, 220, 90, GREEN, '"Hi "', ["a string"], True), text(320, 264, "+", size=40, bold=True, mono=True),
+              *card(380, 208, 220, 90, BLUE, "name", ['holds "Sam"'], True),
+              arrow("M320 290V318", width=5), *console_box(200, 324, 240, [("Hi Sam", INK)], size=22),
+              note(462, "The space inside \"Hi \" keeps the words apart.")]
+    draw("js-join.svg", alt["join"], parts)
+
+    parts = title("Template strings")
+    panel(parts, 66, [[("`Hi ", STR), ("${name}", FN), ("!`", STR)]], 34, h=80)
+    parts += [*card(20, 176, 190, 120, GREEN, "Backtick `", ["at both ends"]),
+              *card(225, 176, 190, 120, BLUE, "${ }", ["a gap to fill"], True),
+              *card(430, 176, 190, 120, AMBER, "name", ['holds "Sam"'], True),
+              arrow("M320 300V332", width=5), *console_box(200, 340, 240, [("Hi Sam!", INK)], size=22),
+              note(462, "In normal quotes, ${ } stays as plain text.")]
+    draw("js-template.svg", alt["template"], parts)
+
+    parts = title("Remainder % and ++")
+    parts.append(text(320, 82, "17 % 5: share 17 sweets between 5", size=21, bold=True))
+    for g in range(3):
+        x = 40 + g * 150
+        parts.append(box(x, 98, 130, 56, BLUE, rx=10))
+        parts += [f'<circle cx="{x + 17 + k * 24}" cy="126" r="9" fill="{BLUE[1]}"/>' for k in range(5)]
+    parts.append(box(490, 98, 110, 56, RED, rx=10))
+    parts += [f'<circle cx="{521 + k * 48}" cy="126" r="9" fill="{RED[1]}"/>' for k in range(2)]
+    parts += [text(255, 182, "3 full groups", size=19), text(545, 182, "2 left", size=19, bold=True, fill=RED[1]),
+              text(320, 222, "17 % 5 = 2", size=30, bold=True, mono=True),
+              *card(20, 246, 290, 120, GREEN, "Even or odd?", ["8 % 2 = 0  even", "7 % 2 = 1  odd"]),
+              *card(330, 246, 290, 120, AMBER, "count++;", ["adds 1 to count", "4 becomes 5"], True),
+              note(420, "% gives what is left over after dividing.")]
+    draw("js-remainder.svg", alt["remainder"], parts)
+
+    parts = title("typeof and Number()")
+    for k, (v, a, col) in enumerate([('"5"', "string", GREEN), ("5", "number", BLUE), ("true", "boolean", AMBER)]):
+        x = 20 + k * 204
+        parts += [box(x, 64, 192, 110, col, rx=12), text(x + 96, 100, "typeof " + v, size=19, bold=True, mono=True),
+                  arrow(f"M{x + 96} 112V134", width=3), text(x + 96, 162, a, size=22, bold=True, fill=col[1])]
+    for y, a, b, col in [(204, '"5"', "5", GREEN), (300, '"ten"', "NaN", RED)]:
+        parts += [box(40, y, 130, 70, PURPLE, rx=12), text(105, y + 44, a, size=26, bold=True, mono=True),
+                  arrow(f"M178 {y + 35}H462", width=5), text(320, y + 24, "Number( )", size=20, bold=True, mono=True),
+                  box(470, y, 130, 70, col, rx=12), text(535, y + 44, b, size=26, bold=True, mono=True)]
+    parts.append(note(420, "Change text to a number before maths."))
+    draw("js-typeof.svg", alt["typeof"], parts)
+
+
 if __name__ == "__main__":
+    from make_js_section2 import ALT as ALT2   # noqa: E402
     section_1()
+    section_2(ALT2)
