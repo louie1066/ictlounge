@@ -8786,7 +8786,14 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-section-pic { display: none; }
 @media (min-width: 1024px) {
   .bc-section-text { flex: 1 1 auto; }
-  .bc-section-pic { flex: none; display: block; width: 20%; padding: 6px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; }
+  .bc-has-pic { display: grid; }
+  .bc-has-pic > * { grid-area: 1 / 1; }
+  .bc-has-pic > .bc-section-card { padding-right: calc(20% + 28px); }
+  .bc-section-pic { position: relative; justify-self: end; align-self: center; margin: 10px 16px 10px 0; display: block; width: 20%; padding: 6px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; }
   .bc-section-pic img { display: block; width: 100%; height: auto; }
   :root[data-theme="dark"] .bc-section-pic { background: #d9e2ec; }
 }
+/* Section pictures open in the picture viewer (js/main.js 2b). They are hidden on phones and tablets, so this is desktop only. */
+html.js .pc-section-pic img, html.js .bc-section-pic img { cursor: zoom-in; }
+html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.image-viewer.viewer-section .image-viewer-img { width: min(100%, 960px); }
