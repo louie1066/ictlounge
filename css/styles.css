@@ -5776,9 +5776,22 @@ html.js .share { display: block; }
 .lg-add-title { margin: 4px 0 6px; font-weight: 700; }
 .lg-palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .lg-palette .quiz-button { min-width: 4.2rem; }
-.lg-board { display: block; width: 100%; height: auto; margin: 4px 0 16px; border: 1px solid var(--border); border-radius: 6px;
+.lg-tools { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 8px 0; }
+.lg-tool-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lg-tool-group label { font-weight: 700; }
+.lg-tool-group .pdf-text { width: auto; }
+.lg-tools [data-zoom] { min-width: 44px; }
+.lg-zoom-level { min-width: 3.2rem; text-align: center; font-weight: 700; }
+/* The frame scrolls when the zoomed board is bigger than it. */
+.lg-frame { height: 300px; margin: 4px 0 16px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.lg-frame:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.lg-stage.lg--full { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; padding: 12px; background: var(--bg); overflow: auto; }
+.lg--full .lg-frame { flex: 1 1 0; height: auto; min-height: 220px; margin-bottom: 0; }
+.lg--full .lg-height { display: none; }
+.lg-no-scroll { overflow: hidden; }
+.lg-board { display: block; min-width: 100%; min-height: 100%; max-width: none;
   background-color: var(--surface); background-image: radial-gradient(circle, rgba(127, 127, 127, 0.25) 1px, transparent 1.2px);
-  background-size: 20px 20px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+  background-size: 20px 20px; touch-action: pan-x pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
 .lg-part { cursor: grab; touch-action: none; }
 .lg-part:focus { outline: none; }
 .lg-part:focus-visible .lg-switch { stroke: var(--accent-cyan, #06b6d4); stroke-width: 3; }
@@ -5813,11 +5826,30 @@ html.js .share { display: block; }
 :root[data-theme="dark"] .lg-wire { stroke: #64748b; }
 :root[data-theme="dark"] .lg-wire.lg-on { stroke: #4ade80; }
 :root[data-theme="dark"] .lg-wiring .lg-pin-in .lg-pin-dot, :root[data-theme="dark"] .lg-pending .lg-pin-dot { fill: #60a5fa; stroke: #60a5fa; }
+/* The 1s and 0s beside the gates and moving along the wires: white on dark grey (0) or dark green (1), in both themes. */
+.lg-bit { pointer-events: none; }
+.lg-bit circle { fill: #475569; stroke: var(--surface); stroke-width: 1; }
+.lg-bit.lg-on circle { fill: #15803d; }
+.lg-bit text { font: 700 11px Consolas, monospace; fill: #fff; text-anchor: middle; }
+.lg-why-list { margin: 8px 0 0; }
+.lg-why-list li { margin: 0 0 6px; padding: 6px 10px; border-left: 3px solid transparent; }
+.lg-why-list li p { margin: 2px 0; }
+.lg-why-list code { overflow-wrap: anywhere; }
+.lg-why-list .lg-why-now { border-left-color: #f59e0b; background: var(--current-row); }
+.lg-why-value { display: inline-block; padding: 0 8px; border-radius: 10px; background: #475569; color: #fff; white-space: nowrap; }
+.lg-why-value.lg-on { background: #15803d; }
+.lg-gate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 20px 28px; }
+.lg-gate-card h3 { margin: 8px 0 4px; }
+.lg-gate-card p { margin: 4px 0 8px; }
+.lg-gate-card .lesson-table { width: 100%; min-width: 0; }
+.lg-gate-card :is(th, td) { padding: 6px 8px; }
+.lg-gate-card :is(th, td):not(:last-child) { width: 1%; text-align: center; }
+.lg-gate-symbol { display: block; width: 111px; height: 75px; }
 .lg-expressions { margin: 0 0 8px; }
 .lg-expressions code { font-size: 1rem; }
 .lg-results .tt-table tr.lg-now td { outline: 2px solid #f59e0b; outline-offset: -2px; }
 .lg-results .tt-table tr.lg-now td.tt-in { background: #fef3c7; color: #1f2937; }
-@media print { .lg-palette, .lg-row .quiz-button { display: none; } }
+@media print { .lg-palette, .lg-tools, .lg-row .quiz-button { display: none; } }
 
 /* ---------- Header menu redesign (13 Dec 2026) ----------
    Tablet and up only (768px+). Phones keep the slide-in menu. This block comes last so it overrides the older chip and panel
