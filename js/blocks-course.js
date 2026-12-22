@@ -632,32 +632,67 @@
   }
 
   // ---------- Voice and sounds ----------
-  var voice = null;
+  // Pip speaks with a voice from the device or browser. Every English voice gets a score, so the most natural one is used:
+  // a natural child's voice, then other natural voices, then Google and downloaded voices, then the rest. British English wins a tie.
+  var voice = null, talking = 0, talkId = 0, VOICE_KEY = "computelounge-pip-voice";      // one choice for all the Pip courses, on this device
+  var CHILD = /\b(maisie|ana)\b/i, NATURAL = /natural|neural|premium|siri/i;
+  var ROBOT = /compact|espeak|eloquence|\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph)\b/i;
+  function voiceScore(v) {
+    var name = v.name + " " + v.voiceURI, lang = v.lang.replace("_", "-").toLowerCase();
+    return (NATURAL.test(name) ? (CHILD.test(name) ? 60 : 50) : /enhanced/i.test(name) ? 40 : /google/i.test(name) ? 35 : ROBOT.test(name) ? 0 : 20) +
+      (lang === "en-gb" ? 5 : /^en-(au|ie|nz)/.test(lang) ? 3 : lang === "en-us" ? 2 : 0);
+  }
+  function voiceList() {      // the English voices, best first
+    if (!("speechSynthesis" in window)) return [];
+    return window.speechSynthesis.getVoices().filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ""); })
+      .map(function (v, i) { return { v: v, i: i, s: voiceScore(v) }; })
+      .sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (x) { return x.v; });
+  }
+  function chosenVoice() { try { return localStorage.getItem(VOICE_KEY) || ""; } catch (e) { return ""; } }
   function pickVoice() {
-    if (!("speechSynthesis" in window)) return;
-    var list = window.speechSynthesis.getVoices();
-    var pref = ["en-GB", "en-AU", "en-US", "en"];
-    for (var p = 0; p < pref.length && !voice; p++) {
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].lang && list[i].lang.replace("_", "-").indexOf(pref[p]) === 0) { voice = list[i]; break; }
-      }
-    }
+    var list = voiceList(), mine = chosenVoice();
+    voice = list.filter(function (v) { return v.voiceURI === mine; })[0] || list[0] || null;
+    document.querySelectorAll("[data-bc-voice]").forEach(fillVoices);
+  }
+  // The "Pip's voice" list in the Grown-ups menu. Hidden when there is nothing to choose.
+  function fillVoices(select) {
+    var list = voiceList(), mine = chosenVoice();
+    select.innerHTML = "";
+    select.appendChild(new Option("Best voice on this device", ""));
+    list.forEach(function (v) { select.appendChild(new Option(v.name.replace(/^Microsoft /, "") + " (" + v.lang.replace("_", "-") + ")", v.voiceURI)); });
+    select.value = list.some(function (v) { return v.voiceURI === mine; }) ? mine : "";
+    select.closest(".bc-setting").hidden = list.length < 2;
   }
   if ("speechSynthesis" in window) {
     pickVoice();
-    window.speechSynthesis.onvoiceschanged = pickVoice;
+    window.speechSynthesis.onvoiceschanged = pickVoice;      // some browsers find their best voices a moment later
   }
+  function hush() { talkId++; talking = 0; try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ } }
+  // One sentence at a time: a short natural pause between them, and Chrome does not cut off long text.
   function speak(text) {
     if (!state.voice || !("speechSynthesis" in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(words(text));
-      if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "en-GB";
-      u.rate = 0.88;
-      u.pitch = 1.15;
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* no voice on this device */ }
+    hush();
+    var id = talkId, parts = words(text).match(/[^.!?]+[.!?]*["']?\s*/g) || [];
+    function say(from, v) {
+      parts.slice(from).forEach(function (part, k) {
+        var u = new SpeechSynthesisUtterance(part.trim()), natural = v && NATURAL.test(v.name + " " + v.voiceURI);
+        if (v) u.voice = v;
+        u.lang = v ? v.lang.replace("_", "-") : "en-GB";
+        u.rate = natural ? 0.95 : 0.9;
+        u.pitch = natural ? (CHILD.test(v.name) ? 1 : 1.08) : 1.12;      // a big pitch change makes a natural voice sound like a robot
+        u.onend = function () { if (id === talkId) talking = Math.max(0, talking - 1); };
+        u.onerror = function () {
+          if (id !== talkId) return;
+          var spare = v && !v.localService && voiceList().filter(function (x) { return x.localService; })[0];
+          if (!spare) { talking = 0; return; }
+          hush(); id = talkId; talking = parts.length - from - k;      // an online voice with no internet: go on with a voice on the device
+          say(from + k, spare);
+        };
+        window.speechSynthesis.speak(u);
+      });
+    }
+    talking = parts.length;
+    try { say(0, voice); } catch (e) { talking = 0; /* no voice on this device */ }
   }
 
   var audio = null;
@@ -1870,7 +1905,7 @@
     if (!g.running) return;
     g.runId++;
     g.sleepers.slice().forEach(function (wake) { wake(); });
-    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+    hush();
     g.pip.classList.remove("bc-oops", "bc-happy");
     g.counter.classList.remove("is-pop");
     g.light(null);
@@ -2052,7 +2087,7 @@
   Game.prototype.quiet = function () {
     this.runId++;
     this.sleepers.slice().forEach(function (wake) { wake(); });
-    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+    hush();
     this.light(null);
     this.look(null);
   };
@@ -2062,7 +2097,8 @@
   Game.prototype.read = function (msg) {
     var g = this;
     return new Promise(function (resolve) {
-      var t = setTimeout(done, 1000 + words(msg).length * 62);
+      var more = 40, t = setTimeout(check, 1000 + words(msg).length * 62);
+      function check() { if (talking && more--) t = setTimeout(check, 150); else done(); }      // still speaking: wait for the end (6 seconds at most)
       function done() { clearTimeout(t); var i = g.sleepers.indexOf(done); if (i >= 0) g.sleepers.splice(i, 1); resolve(); }
       g.sleepers.push(done);
     });
@@ -2193,7 +2229,7 @@
     g.root.style.minHeight = g.overlay.firstChild.offsetHeight + 72 + "px";      // a long list may be taller than the game (hideOverlay puts it back)
     g.overlay.querySelector(".bc-big-button").addEventListener("click", function () {
       SOUND.tap(); g.hideOverlay();
-      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+      hush();
       g.guideBtn.focus({ preventScroll: true });
     });
   };
@@ -2546,6 +2582,7 @@
     }
     body.innerHTML =
       row("Voice", "voice", [["true", "On"], ["false", "Off"]]) +
+      '<p class="bc-setting"><label><strong>Pip\'s voice</strong> <select data-bc-voice></select></label> <button type="button" class="quiz-button pdf-secondary" data-bc-voice-try>Hear Pip</button></p>' +
       row("Sounds", "sound", [["true", "On"], ["false", "Off"]]) +
       row("Grown-up peek (show Pip's code as words under the blocks)", "peek", [["true", "On"], ["false", "Off"]]) +
       row("Christmas extras (hat, presents, tree)", "xmas", [["auto", "December to mid January"], ["on", "Always"], ["off", "Never (fish and igloo)"]]) +
@@ -2556,11 +2593,21 @@
       '<p class="pc-status" role="status" aria-live="polite" data-bc-status></p>';
     var input = body.querySelector("[data-bc-load]"), status = body.querySelector("[data-bc-status]");
     body.querySelector("[data-bc-load-label]").setAttribute("for", input.id);
+    var voices = body.querySelector("[data-bc-voice]");
+    fillVoices(voices);
+    function hearPip() { speak("Hello! I am Pip the Penguin. Let's go and find the {gift}!"); }
+    body.querySelector("[data-bc-voice-try]").addEventListener("click", hearPip);
     body.addEventListener("change", function (e) {
       var t = e.target;
+      if (t === voices) {
+        try { if (t.value) localStorage.setItem(VOICE_KEY, t.value); else localStorage.removeItem(VOICE_KEY); } catch (err) { /* not saved */ }
+        var picked = voiceList().filter(function (v) { return v.voiceURI === t.value; })[0];
+        voice = picked || voiceList()[0] || null;
+        hearPip();
+      }
       if (t.type === "radio") {
         state[t.name] = t.name === "xmas" ? t.value : t.value === "true";
-        if (t.name === "voice" && !state.voice && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (t.name === "voice" && !state.voice) hush();
         save(); onChange();
       }
     });
