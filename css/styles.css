@@ -8803,6 +8803,42 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .wd-ribbon { gap: 4px; }
   .wd-rb { gap: 4px; padding: 2px 6px; font-size: 0.88rem; }
 }
+/* Pictures (Section 6): .wd-pic is the picture on the page (cropping hides what is outside it), .wd-picbar the Picture Format buttons, .wd-frame the
+   line and handles over the selected picture. Sizes are in cm of the page (--wd-cm), so the page looks the same on every screen. */
+.wd-desk { position: relative; }
+.wd-page, .wd-static-page { display: flow-root; }
+.wd-pic { position: relative; display: inline-block; box-sizing: border-box; max-width: 100%; width: calc(var(--w) * var(--wd-cm)); height: calc(var(--h) * var(--wd-cm)); overflow: hidden; vertical-align: baseline; line-height: 0; text-indent: 0; cursor: pointer; }
+.wd-pic::selection, .wd-pic img::selection { background: transparent; }
+.wd-pic img { position: absolute; max-width: none; margin: 0; border: 0; border-radius: 0; }
+.wd-pic-left { float: left; margin: 4px calc(0.32 * var(--wd-cm)) 4px 0; }
+.wd-pic-right { float: right; margin: 4px 0 4px calc(0.32 * var(--wd-cm)); }
+.wd-pic-top { display: block; clear: both; margin: 4px 0 6px; }
+.wd-sa-10 { --wd-sa: 0.625rem; }
+.wd-picbar { align-items: center; background: var(--surface); }
+.wd-picbar[hidden], .wd-frame[hidden] { display: none; }
+.wd-picbar-name { padding: 0 6px; font-weight: 700; font-size: 0.92rem; color: var(--title); border-bottom: 3px solid var(--wd-blue); }
+.wd-cmbox { display: inline-flex; align-items: center; gap: 5px; font-size: 0.92rem; }
+.wd-cmbox input { width: 4.4rem; min-height: 40px; box-sizing: border-box; padding: 2px 6px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; }
+.wd-cmbox input:focus-visible, .wd-altfield textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.wd-altfield { display: flex; margin-right: 0; max-width: 34rem; }
+.wd-altfield textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; resize: vertical; }
+.wd-altfield textarea:disabled { opacity: 0.5; }
+.wd-toolbox .wd-tick + .wd-savebox-buttons { margin-top: 6px; }
+.wd-menu-pics .wd-opt { flex-direction: column; gap: 4px; width: 6.6rem; padding: 6px; font-size: 0.92rem; }
+.wd-menu-pics img { width: 100%; height: 58px; object-fit: contain; }
+.wd-frame { position: absolute; z-index: 2; box-sizing: border-box; outline: 1.5px solid #5f6b7a; touch-action: pan-x pan-y; cursor: default; }
+.wd-ghost, .wd-win { display: none; }
+.wd-frame.is-crop .wd-ghost { display: block; position: absolute; max-width: none; opacity: 0.32; background: #ffffff; outline: 1px dashed #5f6b7a; pointer-events: none; }
+.wd-frame.is-crop .wd-win { display: block; position: absolute; inset: 0; overflow: hidden; background: #ffffff; }
+.wd-win img { position: absolute; max-width: none; }
+.wd-h { position: absolute; display: none; width: 30px; height: 30px; margin: -15px 0 0 -15px; touch-action: none; }
+.is-size .wd-h, .is-crop .wd-h { display: block; }
+.wd-h::before { content: ""; position: absolute; left: 8px; top: 8px; width: 14px; height: 14px; box-sizing: border-box; background: #ffffff; border: 2px solid #3f4a59; border-radius: 50%; }
+.wd-h-nw { left: 0; top: 0; cursor: nwse-resize; } .wd-h-n { left: 50%; top: 0; cursor: ns-resize; } .wd-h-ne { left: 100%; top: 0; cursor: nesw-resize; } .wd-h-e { left: 100%; top: 50%; cursor: ew-resize; }
+.wd-h-se { left: 100%; top: 100%; cursor: nwse-resize; } .wd-h-s { left: 50%; top: 100%; cursor: ns-resize; } .wd-h-sw { left: 0; top: 100%; cursor: nesw-resize; } .wd-h-w { left: 0; top: 50%; cursor: ew-resize; }
+.is-crop .wd-h::before { border: 0; border-radius: 0; background: #111111; box-shadow: 0 0 0 1.5px #ffffff; }
+.is-crop .wd-h-n::before, .is-crop .wd-h-s::before { left: 3px; width: 24px; top: 12px; height: 6px; }
+.is-crop .wd-h-e::before, .is-crop .wd-h-w::before { top: 3px; height: 24px; left: 12px; width: 6px; }
 .hc-full.wd-full .wd-desk, .hc-full.wd-full .wd-nav { max-height: calc(100dvh - 17rem); }
 .hc-full.wd-full .wd-page { min-height: 24rem; font-size: 1.2rem; }
 @media print { .wd-ribbon, .wd-keys, .wd-keynote, .wd-tools, .wd-status { display: none; } }

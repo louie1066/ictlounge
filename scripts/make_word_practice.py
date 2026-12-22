@@ -2,15 +2,17 @@
 Give the section number, so files of older sections are not written again. Needs python-docx.
 Every file uses real Word features (the Normal style and its spacing), not empty lines or rows of spaces."""
 import datetime
+import io
 import json
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 from docx import Document
 from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
 from docx.shared import Cm, Pt, RGBColor
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "word-course"
@@ -198,6 +200,8 @@ def set_style(d, name, look, f):
         k, _, v = w.partition(":")
         if k == "b":
             s.font.bold = True
+        elif k == "i":
+            s.font.italic = True
         elif k == "s":
             s.font.size = Pt(int(v))
         elif k == "c":
@@ -235,6 +239,73 @@ def section_5():
                 assert [look for _, look in p["m"]] == [looks[p["style"]]], p   # the look comes from the style only, with nothing added by hand
                 d.add_paragraph(p["t"], style=p["style"])
         save(d, name)
+
+
+def picture_file(name):
+    """One of our pictures (scripts/make_word_pics.py) as a PNG, 100 pixels for each cm. Needs rsvg-convert."""
+    from make_word_pics import OUT as PICS, SIZES
+    return subprocess.run(["rsvg-convert", "-w", str(SIZES[name][0] * 100), str(PICS / f"{name}.svg")], capture_output=True, check=True).stdout
+
+
+def add_picture(d, p, look, number):
+    """A real Word picture from its look in js/word-course.js ("p:kite;4;5.3;right;0,0,0,0;alt"): size, crop, alt text and Wrap Text."""
+    name, w, h, wrap, crop, alt = look[2:].split(";")
+    w, h, sides = Cm(float(w)), Cm(float(h)), [float(x) for x in crop.split(",")]
+    shape = p.add_run().add_picture(io.BytesIO(picture_file(name)), w, h)
+    line = shape._inline
+    for side in "TBLR":
+        line.set("dist" + side, "0")
+    line.docPr.set("name", f"Picture {number}")
+    line.docPr.set("id", str(number))
+    if alt:
+        line.docPr.set("descr", unquote(alt))
+    if any(sides):
+        fill = line.find(".//" + qn("pic:blipFill"))
+        src = OxmlElement("a:srcRect")
+        for k, v in zip("ltrb", sides):
+            if v:
+                src.set(k, str(round(v * 1000)))
+        fill.find(qn("a:blip")).addnext(src)
+    if wrap != "line":   # python-docx makes only pictures In Line with Text, so the same picture goes in an anchor
+        ns = ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
+        gap = 0 if wrap == "top" else 114300
+        a = parse_xml(f'<wp:anchor{ns} distT="0" distB="0" distL="{gap}" distR="{gap}" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>'
+                      f'<wp:positionH relativeFrom="margin"><wp:align>{"right" if wrap == "right" else "left"}</wp:align></wp:positionH><wp:positionV relativeFrom="paragraph"><wp:posOffset>0</wp:posOffset></wp:positionV>'
+                      f'<wp:extent cx="{w}" cy="{h}"/><wp:effectExtent l="0" t="0" r="0" b="0"/>' + ("<wp:wrapTopAndBottom/>" if wrap == "top" else '<wp:wrapSquare wrapText="bothSides"/>') + "</wp:anchor>")
+        for tag in ("wp:docPr", "wp:cNvGraphicFramePr", "a:graphic"):
+            a.append(line.find(qn(tag)))
+        line.getparent().replace(line, a)
+
+
+def section_6():
+    """The kite story from the project (scripts/make_word_section6.py), before and after, with real pictures and a real caption."""
+    from make_word_section6 import lessons
+    step = next(s for s in lessons()[-1]["steps"] if s.get("project"))
+    for name, title, paras in zip(("section-6-practice.docx", "section-6-model-answer.docx"), ("Kite day story (practice)", "Kite day story (model answer)"), solved(step)):
+        d, number = new_document(title), 0
+        set_style(d, "Heading 1", "s:20 c:teal", "sb:18 sa:4")
+        set_style(d, "Caption", "i s:9 c:darkblue", "ls:1 sa:10")
+        for para in paras:
+            style = next((w[3:] for w in para.get("f", "").split() if w.startswith("st:")), "")
+            p, at = d.add_paragraph(style={"": "Normal", "h1": "Heading 1", "caption": "Caption"}[style]), 0
+            for n, look in para.get("m") or [[len(para["t"]), ""]]:
+                bit = para["t"][at:at + n]
+                at += n
+                if look.startswith("p:"):
+                    number += 1
+                    add_picture(d, p, look, number)
+                elif style == "caption":   # the number is a field, so Word can count again
+                    word, num, rest = bit.split(" ", 2)
+                    p.add_run(word + " ")
+                    f = element("w:fldSimple", p._p, instr=" SEQ Figure \\* ARABIC ")
+                    element("w:t", element("w:r", f)).text = num
+                    p.add_run(" " + rest)
+                else:
+                    assert style or not look, para
+                    p.add_run(bit)
+        save(d, name)
+    (OUT / "kite-picture.png").write_bytes(picture_file("kite"))
+    print("wrote kite-picture.png")
 
 
 if __name__ == "__main__":
