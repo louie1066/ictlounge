@@ -337,6 +337,16 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .series-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .series-body p { margin-top: 10px; max-width: 60ch; }
 .series-body .lx-btn { margin-top: 20px; }
+/* Series cards: one per row on phones, two per row from 768px; picture on top, buttons lined up. */
+.series-grid { display: grid; gap: 32px; }
+.series-grid .series, .series-grid .series-body { display: flex; flex-direction: column; }
+.series-grid .series { gap: 0; margin-bottom: 0; align-items: stretch; }
+.series-grid .series-body { flex: 1; align-items: flex-start; }
+.series-grid .series-body h2 { margin-top: 6px; font-size: 1.5rem; }
+.series-grid .series-body p:last-of-type { margin-bottom: 20px; }
+.series-grid .series-pic { display: block; margin-bottom: 14px; }
+.series-grid .series-body .lx-btn { margin-top: auto; }
+@media (min-width: 768px) { .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
 
 /* Phones: buttons fill the row, so stacked buttons share one width. */
 @media (max-width: 389px) { .bits-out dt { font-size: 0.72rem; } .bits-out > div + div { padding-left: 8px; } }
