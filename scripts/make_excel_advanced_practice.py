@@ -267,7 +267,142 @@ def section_6():
         print("wrote", OUT / name)
 
 
+
+def add_pivot(ws, cache, heads, rows, at, row, value, col=None, page=None, fmt=None):
+    """A real Excel pivot table on ws, with its cells filled in too, so that it also shows in programs that do not work pivot tables out. The four fields are
+    column numbers of the list (0 is the first). value: (field, "sum" or "average"). page: (field, item). Returns the size (rows, columns) of the table."""
+    from openpyxl.pivot.table import DataField, FieldItem, Location, PageField, PivotField, PivotTableStyle, RowColField, RowColItem, TableDefinition, Index
+    vf, how = value
+    items = lambda f: sorted({r[f] for r in rows})
+    use = [r for r in rows if not page or r[page[0]] == page[1]]
+    ri, ci = items(row), items(col) if col is not None else []
+    name = ("Sum of " if how == "sum" else "Average of ") + heads[vf]
+    work = lambda part: (sum(part) if how == "sum" else sum(part) / len(part)) if part else None
+    r0, head = at, 2 if ci else 1
+    grid = [[name, "Column Labels"], ["Row Labels", *ci, "Grand Total"]] if ci else [["Row Labels", name]]
+    for x in ri + [None]:
+        line = [x or "Grand Total"]
+        for y in ci + [None]:
+            line.append(work([r[vf] for r in use if x in (None, r[row]) and (y is None or r[col] == y)]))
+        grid.append(line)
+    for dy, line in enumerate(grid):
+        for dx, v in enumerate(line):
+            c = ws.cell(row=r0 + dy, column=1 + dx, value=v)
+            c.font = BOLD if dy < head or dy == len(grid) - 1 else Font()
+            if fmt and dy >= head and dx:
+                c.number_format = "0.00"
+    if page:
+        ws.cell(row=1, column=1, value=heads[page[0]])
+        ws.cell(row=1, column=2, value=page[1])
+    pf = []
+    for f in range(len(heads)):
+        if f in (row, col) or page and f == page[0]:
+            pf.append(PivotField(axis="axisRow" if f == row else "axisCol" if f == col else "axisPage", showAll=False, items=[FieldItem(x=k) for k in range(len(items(f)))] + [FieldItem(t="default")]))
+        else:
+            pf.append(PivotField(dataField=f == vf or None, showAll=False))
+    line_items = lambda n: [RowColItem(x=[Index(v=k)]) for k in range(n)] + [RowColItem(t="grand", x=[Index(v=0)])]
+    width = len(grid[-1])
+    p = TableDefinition(name=f"PivotTable{len(ws.parent.worksheets)}", cacheId=1, dataCaption="Values", updatedVersion=6, minRefreshableVersion=3, createdVersion=6, useAutoFormatting=True, itemPrintTitles=True, indent=0, outline=True,
+                        outlineData=True, multipleFieldFilters=False, applyWidthHeightFormats=True, chartFormat=1 if ci else 0,
+                        location=Location(ref=f"A{r0}:{chr(64 + width)}{r0 + len(grid) - 1}", firstHeaderRow=1, firstDataRow=head, firstDataCol=1, **({"rowPageCount": 1, "colPageCount": 1} if page else {})),
+                        pivotFields=pf, rowFields=[RowColField(x=row)], rowItems=line_items(len(ri)), colFields=[RowColField(x=col)] if ci else [], colItems=line_items(len(ci)) if ci else [RowColItem()],
+                        pageFields=[PageField(fld=page[0], item=items(page[0]).index(page[1]), hier=-1)] if page else [],
+                        dataFields=[DataField(name=name, fld=vf, baseField=0, baseItem=0, **({"subtotal": "average"} if how == "average" else {}), **({"numFmtId": 2} if fmt else {}))],
+                        pivotTableStyleInfo=PivotTableStyle(name="PivotStyleLight16", showRowHeaders=True, showColHeaders=True, showRowStripes=False, showColStripes=False, showLastColumn=True))
+    p.cache = cache
+    ws.add_pivot(p)
+    ws.column_dimensions["A"].width = 16
+    for k in range(2, width + 1):
+        ws.column_dimensions[chr(64 + k)].width = 16
+    return len(grid), width
+
+
+def pivot_cache(sheet, ref, heads, rows):
+    """The copy of the list that Excel keeps for its pivot tables. Excel reads the list again when the file opens."""
+    from openpyxl.pivot.cache import CacheDefinition, CacheField, CacheSource, SharedItems, WorksheetSource
+    from openpyxl.pivot.fields import Index, Number, Text
+    from openpyxl.pivot.record import Record, RecordList
+    fields, sets = [], []
+    for f, h in enumerate(heads):
+        vals = [r[f] for r in rows]
+        if isinstance(vals[0], (int, float)):
+            sets.append(None)
+            fields.append(CacheField(name=h, numFmtId=0, sharedItems=SharedItems(containsSemiMixedTypes=False, containsString=False, containsNumber=True, containsInteger=True, minValue=min(vals), maxValue=max(vals))))
+        else:
+            sets.append(sorted(set(vals)))
+            fields.append(CacheField(name=h, numFmtId=0, sharedItems=SharedItems(_fields=[Text(v=v) for v in sets[-1]], count=len(sets[-1]))))
+    cache = CacheDefinition(refreshOnLoad=True, refreshedBy="ComputeLounge", createdVersion=6, refreshedVersion=6, minRefreshableVersion=3, recordCount=len(rows),
+                            cacheSource=CacheSource(type="worksheet", worksheetSource=WorksheetSource(ref=ref, sheet=sheet)), cacheFields=fields, id="rId1")
+    cache.records = RecordList(r=[Record(_fields=[Number(v=v) if sets[f] is None else Index(v=sets[f].index(v)) for f, v in enumerate(r)]) for r in rows])
+    return cache
+
+
+def section_7():
+    from openpyxl.chart import BarChart, Reference
+    from openpyxl.chart.pivot import PivotSource
+    from openpyxl.worksheet.filters import AutoFilter, FilterColumn, Filters
+    from make_excel_advanced_section7 import CAMP, CAMP_HEAD, CAMPS, CAMP_TITLE, NC, avg, below, camp, subs, table
+    last, best = NC + 3, max(CAMPS, key=lambda c: avg(camp(5, camp=c)))
+    steps = ["Exam task: Holiday Camp Bookings",
+             "Each row of the list is one booking. The fees are in dollars. The Filter, Subtotals and Bookings sheets hold the same list.",
+             "Part 1: totals in the list",
+             f"1. On the Filter sheet, in B1, use SUBTOTAL to add up the fees in F5:F{last}.",
+             f"2. In B2, use SUBTOTAL to count the booking numbers in A5:A{last}. They are text.",
+             "3. Filter the list to show only the Art camp.",
+             "4. On the Subtotals sheet, sort the list by Camp, from A to Z.",
+             "5. Add subtotals that show the total Fee for each Camp (Data > Outline > Subtotal).",
+             "6. Show only the subtotals and the grand total (outline level 2).",
+             "Part 2: pivot tables",
+             "7. Make a pivot table of the list on the Bookings sheet, on a new worksheet. Put Camp in Rows and Week in Columns, and show the total Fee.",
+             "8. Put Age in Filters and show only Junior.",
+             f"9. Make a column pivot chart with the title: {CAMP_TITLE}",
+             "10. Make another pivot table on a new worksheet. Show the average Fee for each Camp, with two decimal places. Use every booking.",
+             "11. On the Bookings sheet, in H2, type the name of the camp with the highest average.",
+             "12. Save your work: Ctrl + S (Mac: Command + S)."]
+    heads = [f"{c}1" for c in "ABCDEFH"]
+    for answer in (False, True):
+        wb = Workbook()
+        info, flt, sub, book = wb.active, wb.create_sheet("Filter"), wb.create_sheet("Subtotals"), wb.create_sheet("Bookings")
+        info.title = "Task"
+        put(flt, below({"A1": "Fees paid", "A2": "Bookings"} | ({"B1": f"=SUBTOTAL(9,F5:F{last})", "B2": f"=SUBTOTAL(3,A5:A{last})"} if answer else {}), CAMP_HEAD, CAMP), ["A1", "A2"] + [f"{c}4" for c in "ABCDEF"])
+        put(book, table(CAMP_HEAD, CAMP) | {"H1": "Highest"} | ({"H2": best} if answer else {}), heads)
+        if answer:
+            cells, _, tot = subs(CAMP_HEAD, sorted(CAMP, key=lambda r: r[2]), 2, [5])
+            put(sub, cells, heads + [f"C{n}" for n in tot])
+            flt.auto_filter = AutoFilter(ref=f"A4:F{last}", filterColumn=[FilterColumn(colId=2, filters=Filters(filter=["Art"]))])
+            for n, r in enumerate(CAMP, 5):
+                flt.row_dimensions[n].hidden = r[2] != "Art"
+            for n in range(2, tot[-1]):   # each booking is at outline level 2, and each subtotal at level 1
+                sub.row_dimensions[n].outlineLevel = 1 if n in tot else 2
+                sub.row_dimensions[n].hidden = n not in tot
+                sub.row_dimensions[n].collapsed = n in tot
+            rows = [[*r[:4], int(r[4]), int(r[5])] for r in CAMP]
+            cache = pivot_cache("Bookings", f"A1:F{NC}", CAMP_HEAD, rows)
+            one, two_ = wb.create_sheet("Camps and weeks"), wb.create_sheet("Average fee")
+            high, wide = add_pivot(one, cache, CAMP_HEAD, rows, 3, 2, (5, "sum"), 1, (3, "Junior"))
+            add_pivot(two_, cache, CAMP_HEAD, rows, 3, 2, (5, "average"), fmt=True)
+            ch = BarChart()
+            ch.title, ch.height, ch.width = CAMP_TITLE, 8, 15
+            ch.add_data(Reference(one, min_col=2, max_col=wide - 1, min_row=4, max_row=1 + high), titles_from_data=True)
+            ch.set_categories(Reference(one, min_col=1, min_row=5, max_row=1 + high))
+            ch.x_axis.delete = ch.y_axis.delete = False
+            ch.pivotSource = PivotSource(name=f"[section-7-model-answer.xlsx]Camps and weeks!{one._pivots[0].name}", fmtId=0)
+            one.add_chart(ch, f"A{high + 5}")
+        else:
+            put(sub, table(CAMP_HEAD, CAMP), heads)
+        info.column_dimensions["A"].width = 130
+        for r, line in enumerate(["Model answer: compare it with your own work. The pivot tables and the pivot chart are on the last two sheets."] if answer else steps, 1):
+            info.cell(row=r, column=1, value=line).font = NOTE if answer or r not in (1, 3, 10) else BOLD
+        for ws in (flt, sub, book):
+            for c, w in zip("ABCDEFGH", (13, 10, 15, 10, 10, 9, 4, 12)):
+                ws.column_dimensions[c].width = w
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-7-model-answer.xlsx" if answer else "section-7-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
-    want = sys.argv[1:] or ["1", "2", "3", "4", "5", "6"]
+    want = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7"]
     for n in want:
         globals()[f"section_{n}"]()

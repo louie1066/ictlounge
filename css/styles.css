@@ -8479,6 +8479,53 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-ol-btn { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1rem; }
 .xl-ol-btn:hover, .xl-ol-num:hover { background: var(--xl-head-sel); }
 .xl-ol-btn:focus-visible, .xl-ol-num:focus-visible { outline: 3px solid var(--focus); outline-offset: -1px; }
+/* Pivot tables and pivot charts (Excel Advanced, Section 7): js/excel-pivot.js. The fields pane is beside the table from 768px, and under it on a phone */
+.pv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 14px; margin: 14px 0 8px; padding: 10px; border: 1px solid var(--xl-grid); border-top: 4px solid var(--xl-green); border-radius: 6px; }
+.pv[hidden], .pv-chart[hidden] { display: none; }
+.pv .pv-title { grid-column: 1 / -1; margin: 0 0 8px; font-weight: 700; color: var(--title); }
+.pv-main { min-width: 0; }
+.pv-side { min-width: 0; margin-top: 12px; padding: 10px; border: 1px solid var(--xl-grid); border-radius: 6px; background: var(--table-head); color: var(--text); }
+.pv-side .pv-side-title { margin: 0; font-weight: 700; }
+.pv-side .pv-side-note { margin: 0 0 6px; font-size: 0.88rem; }
+@media (min-width: 768px) { .pv { grid-template: auto auto 1fr / minmax(0, 1fr) 15.5rem; } .pv-side { grid-area: 2 / 2 / span 2; align-self: start; margin-top: 0; } }
+.lesson .lesson-card table.pv-grid, table.pv-grid { table-layout: auto; min-width: 0; }
+.pv-grid .xl-cell { overflow: visible; padding: 0 8px; cursor: default; }
+.pv-grid .pv-t { display: inline-block; }
+.pv-grid .pv-r { text-align: right; }
+.pv-grid .pv-head { font-weight: 700; background: #ddebf7; border-bottom-color: #9bc2e6; }
+.pv-grid .pv-total { font-weight: 700; background: #ddebf7; border-top: 1px solid #9bc2e6; }
+.pv-grid .pv-b { font-weight: 700; }
+.pv-grid td[data-say] { cursor: cell; }
+.pv-grid td.is-sel, .pv-grid td[data-say]:focus { outline: 2px solid var(--xl-green); outline-offset: -2px; box-shadow: none; }
+.pv-empty { margin: 0; padding: 18px 14px; color: var(--text); }
+.pv-fbtn { box-sizing: border-box; min-width: 0; min-height: 0; width: 24px; height: 24px; margin: 0 0 0 6px; padding: 0; font: inherit; font-size: 0.85rem; line-height: 1; vertical-align: middle; color: #1f1f1f; background: #fff; border: 1px solid #7f7f7f; border-radius: 3px; cursor: pointer; }
+.pv-fbtn.is-on { color: #fff; background: #107c41; border-color: #107c41; }
+.pv ul.pv-fields, .pv .pv-area ul, .pv ul.pv-menu, .lesson .lesson-card .pv ul { list-style: none; margin: 0; padding: 0; }
+.lesson .lesson-card .pv li { margin: 0; padding: 0; }
+.lesson .lesson-card .pv li::before { content: none; }
+.pv-fields li { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.pv-fields li[draggable="true"], .pv-area li[draggable="true"] { cursor: grab; }
+.pv-fields label { display: flex; flex: 1 1 auto; align-items: center; gap: 8px; min-height: 34px; cursor: pointer; }
+.pv-fields input { width: 18px; height: 18px; margin: 0; accent-color: var(--xl-green); }
+.pv-more { width: 34px; height: 30px; min-width: 0; min-height: 0; padding: 0; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; cursor: pointer; }
+.pv-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.pv-area { min-height: 66px; padding: 4px 5px 6px; border: 1px solid var(--xl-grid); border-radius: 4px; background: var(--surface); }
+.pv-area.is-over { outline: 2px dashed var(--xl-green); outline-offset: -2px; }
+.pv-area .pv-area-title { margin: 0 0 3px; font-size: 0.85rem; font-weight: 700; }
+.lesson .lesson-card .pv .pv-area li + li { margin-top: 4px; }
+.pv-chip { display: inline-block; box-sizing: border-box; max-width: 100%; min-height: 30px; padding: 3px 7px; font: inherit; font-size: 0.86rem; text-align: left; overflow-wrap: anywhere; color: var(--text); background: var(--table-head); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.pv-area .pv-chip { width: 100%; }
+button.pv-chip { cursor: pointer; }
+.pv-more:hover, button.pv-chip:hover { border-color: var(--xl-green); }
+.pv-more:focus-visible, .pv-fbtn:focus-visible, .pv-chip:focus-visible, .pv-menu-item:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.pv ul.pv-menu { flex: 1 1 100%; margin: 3px 0 6px; border: 2px solid var(--xl-green); border-radius: 4px; background: var(--surface); }
+.pv-menu-item { display: block; width: 100%; min-height: 34px; padding: 4px 8px; font: inherit; font-size: 0.9rem; text-align: left; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--xl-grid); cursor: pointer; }
+.pv-menu li:last-child .pv-menu-item { border-bottom: 0; }
+.pv-menu-item:hover { background: var(--xl-head-sel); }
+.pv-chart { box-sizing: border-box; width: 100%; min-width: 0; max-width: 520px; margin-top: 12px; }
+.pv-chartbar, .pv-chartfields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 8px; margin: 0 0 8px; }
+.pv-chartfields { align-items: center; font-size: 0.88rem; }
+@media (max-width: 767.98px) { .pv { padding: 8px; } .pv-more { width: 44px; height: 38px; } .pv-fields label, .pv-menu-item, .pv-chip { min-height: 40px; } .pv-fbtn { width: 30px; height: 30px; } }
 /* Data tools (Excel Advanced, Section 6): the text file above the sheet, the two wizards, Remove Duplicates and Replace */
 .xl-txtfile { margin: 0 0 8px; padding: 8px 10px; border: 1px solid var(--xl-grid, var(--border)); border-radius: 6px; background: var(--surface); }
 .xl-txtfile p { margin: 0 0 4px; }

@@ -1329,6 +1329,3062 @@
      ]
     }
    ]
+  },
+  {
+   "id": "your-first-pivot-table",
+   "title": "Your First Pivot Table",
+   "summary": "Turn a long list into a short table of totals, without any formulas.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From a list to a table",
+     "html": "<p>A juice bar wrote down every sale. How many of each drink did it sell?</p><!--term--><!--term--><!--term--><ol><li>Click <strong>A2</strong>, then <strong>PivotTable</strong>. Click <strong>OK</strong>.</li><li>Tick <strong>Drink</strong> in the PivotTable Fields list.</li><li>Tick <strong>Sold</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Pivot table",
+       "say": "A table that summarises a long list without any formulas.",
+       "eg": "Insert > PivotTable"
+      },
+      {
+       "word": "Source data",
+       "say": "The list that a pivot table gets its numbers from.",
+       "eg": "Table/Range: A1:C8",
+       "mark": "A1:C8"
+      },
+      {
+       "word": "PivotTable Fields",
+       "say": "The list of your column headings. Tick or drag them to build the table.",
+       "eg": "☑ Drink  ☑ Sold"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/list-to-pivot-table.svg",
+      "alt": "A list of seven sales goes through an arrow and becomes a pivot table. It has one row for each drink: Berry 18, Lime 15 and Mango 34, and a grand total of 67",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Drink",
+       "B1": "Size",
+       "C1": "Sold",
+       "A2": "Mango",
+       "B2": "Small",
+       "C2": "12",
+       "A3": "Berry",
+       "B3": "Large",
+       "C3": "8",
+       "A4": "Mango",
+       "B4": "Large",
+       "C4": "15",
+       "A5": "Lime",
+       "B5": "Small",
+       "C5": "6",
+       "A6": "Berry",
+       "B6": "Small",
+       "C6": "10",
+       "A7": "Lime",
+       "B7": "Large",
+       "C7": "9",
+       "A8": "Mango",
+       "B8": "Small",
+       "C8": "7"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 68
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "excel": {
+      "path": "Insert > PivotTable",
+      "win": "Alt, N, V, T",
+      "note": "Choose <strong>New Worksheet</strong> to put the pivot table on its own sheet. The <strong>PivotTable Fields</strong> list opens on the right when you click the pivot table."
+     },
+     "after": "<p>The pivot table has one row for each drink: Berry <strong>18</strong>, Lime <strong>15</strong> and Mango <strong>34</strong>. You did not sort the list or type a formula. Tick <strong>Size</strong> too and see what happens.</p>",
+     "cheat": [
+      {
+       "code": "Insert > PivotTable",
+       "say": "Summarise a list without formulas"
+      }
+     ],
+     "remember": [
+      "Text fields go to Rows and number fields go to Values when you tick them."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Is the list ready?",
+     "html": "<p>Excel uses the headings as field names, so every column needs one.</p><ol><li>Click <strong>A2</strong>, then <strong>PivotTable</strong> and <strong>OK</strong>. Read the message.</li><li>Click <strong>Cancel</strong>. Type <strong>Player</strong> in <strong>B1</strong>.</li><li>Try again. Tick <strong>Game</strong> and <strong>Hours</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Game",
+       "C1": "Hours",
+       "A2": "Lego",
+       "B2": "Ana",
+       "C2": "4",
+       "A3": "Chess",
+       "B3": "Tom",
+       "C3": "3",
+       "A4": "Lego",
+       "B4": "Ana",
+       "C4": "6",
+       "A5": "Cards",
+       "B5": "Eli",
+       "C5": "2",
+       "A6": "Chess",
+       "B6": "Ana",
+       "C6": "5"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "C1"
+      ],
+      "target": [
+       "B1"
+      ]
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: look at the list first",
+      "note": "Check the headings, and look for empty rows, before you click PivotTable. Then check that the <strong>Table/Range</strong> covers the whole list."
+     },
+     "after": "<p>Now it works. An empty row is a problem too. When you click one cell, Excel looks for the edge of the list, and it stops at an empty row.</p>",
+     "remember": [
+      "Every column needs a heading, and the list must have no empty rows or columns."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which list is ready for a pivot table?",
+     "options": [
+      "Every column has a heading, and there are no empty rows",
+      "There is an empty row between the months",
+      "Two columns have no heading",
+      "There is an empty column in the middle"
+     ],
+     "answer": 0,
+     "explain": "Excel needs a name for every field, and the list must be in one block.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Look, but do not type",
+     "html": "<p>This pivot table adds up the steps that two friends walked.</p><!--term--><ol><li>Click <strong>Zara</strong>'s total in the pivot table. Look at the message under it.</li><li>On a computer, type <strong>9</strong> on the keyboard. What does the page say?</li><li>Untick <strong>Person</strong> and tick <strong>Day</strong>. Look at the list above. Did it change?</li></ol>",
+     "terms": [
+      {
+       "word": "Values area",
+       "say": "The place for the numbers to add up, count or average.",
+       "eg": "Values: Sum of Sold",
+       "mark": "Sum of Sold"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Person",
+       "C1": "Steps",
+       "A2": "Mon",
+       "B2": "Zara",
+       "C2": "6200",
+       "A3": "Mon",
+       "B3": "Theo",
+       "C3": "4100",
+       "A4": "Tue",
+       "B4": "Zara",
+       "C4": "7500",
+       "A5": "Tue",
+       "B5": "Theo",
+       "C5": "5300",
+       "A6": "Wed",
+       "B6": "Zara",
+       "C6": "3900",
+       "A7": "Wed",
+       "B7": "Theo",
+       "C7": "8000"
+      },
+      "cols": 4,
+      "rows": 8,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 80,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Person"
+        ],
+        "values": [
+         "Sum of Steps"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Double-click a total. Excel opens a new sheet with the rows behind it.",
+      "note": "This is a quick way to check where a number comes from. Your list does not change."
+     },
+     "after": "<p>The totals come from the list, so Excel does not let you change them. And when you build a new table, the list stays the same.</p>",
+     "remember": [
+      "A pivot table does not change your source data.",
+      "You cannot type over the totals in a pivot table. Change the source data instead."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A list has 40 rows and 5 different cities. You tick City and Sales. How many rows does the pivot table have under its headings, with the grand total?",
+     "options": [
+      "6",
+      "5",
+      "40",
+      "41"
+     ],
+     "answer": 0,
+     "explain": "Each different city gets one row, and then there is the grand total: 5 + 1 = 6.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Put the steps in order to show the total miles for each driver.",
+     "code": [
+      "1. Click a cell in the [[list]]",
+      "2. Choose Insert > [[PivotTable]]",
+      "3. Tick [[Driver]]: it goes to Rows",
+      "4. Tick [[Miles]]: it goes to Values"
+     ],
+     "extra": [
+      "SUBTOTAL",
+      "chart"
+     ],
+     "explain": "Driver holds text, so it goes to Rows. Miles holds numbers, so it goes to Values. You do not need to sort first."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the skate shop",
+     "html": "<p>Make a pivot table that shows the total <strong>Paid</strong> for each <strong>Item</strong>. Do not use any other fields.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Colour",
+       "C1": "Sold",
+       "D1": "Paid",
+       "A2": "Board",
+       "B2": "Red",
+       "C2": "3",
+       "D2": "90",
+       "A3": "Helmet",
+       "B3": "Black",
+       "C3": "5",
+       "D3": "100",
+       "A4": "Pads",
+       "B4": "Black",
+       "C4": "4",
+       "D4": "60",
+       "A5": "Board",
+       "B5": "Blue",
+       "C5": "2",
+       "D5": "60",
+       "A6": "Helmet",
+       "B6": "Red",
+       "C6": "1",
+       "D6": "20",
+       "A7": "Board",
+       "B7": "Black",
+       "C7": "4",
+       "D7": "120",
+       "A8": "Pads",
+       "B8": "Blue",
+       "C8": "2",
+       "D8": "30",
+       "A9": "Wheels",
+       "B9": "Red",
+       "C9": "6",
+       "D9": "48"
+      },
+      "cols": 5,
+      "rows": 10,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 76,
+       "C": 60,
+       "D": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "hint": "Click a cell in the list, then PivotTable and OK. Tick only Item and Paid.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Item is in Rows, and nothing is in Columns or Filters",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Item"
+        ],
+        "cols": [],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Sum of Paid",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Paid"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The total for Board is right",
+       "fail": "{got}.",
+       "at": {
+        "Item": "Board"
+       },
+       "val": "Sum of Paid",
+       "is": 270
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:D9",
+      "Pivot rows: Item",
+      "Pivot values: Sum of Paid"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong question",
+     "html": "<p>A sports club asked: <strong>How many hours did each coach work?</strong> This pivot table answers a different question. Change the fields so that it shows the total <strong>Hours</strong> for each <strong>Coach</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Coach",
+       "B1": "Class",
+       "C1": "Hours",
+       "D1": "Pay",
+       "A2": "Ravi",
+       "B2": "Judo",
+       "C2": "2",
+       "D2": "30",
+       "A3": "Mina",
+       "B3": "Yoga",
+       "C3": "1",
+       "D3": "12",
+       "A4": "Ravi",
+       "B4": "Judo",
+       "C4": "3",
+       "D4": "45",
+       "A5": "Otto",
+       "B5": "Yoga",
+       "C5": "2",
+       "D5": "24",
+       "A6": "Mina",
+       "B6": "Judo",
+       "C6": "2",
+       "D6": "30",
+       "A7": "Otto",
+       "B7": "Boxing",
+       "C7": "4",
+       "D7": "72",
+       "A8": "Mina",
+       "B8": "Boxing",
+       "C8": "1",
+       "D8": "18"
+      },
+      "cols": 5,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 76,
+       "C": 68,
+       "D": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D8",
+        "rows": [
+         "Class"
+        ],
+        "values": [
+         "Sum of Pay"
+        ]
+       }
+      }
+     },
+     "hint": "Untick Class and Pay. Then tick Coach and Hours.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Coach is the only field in Rows",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Coach"
+        ],
+        "cols": [],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows only the Sum of Hours",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Hours"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The hours for Otto are right",
+       "fail": "{got}.",
+       "at": {
+        "Coach": "Otto"
+       },
+       "val": "Sum of Hours",
+       "is": 6
+      }
+     ],
+     "solution": [
+      "Pivot rows: Coach",
+      "Pivot values: Sum of Hours"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pivot-table-rows-and-columns",
+   "title": "Rows and Columns",
+   "summary": "Compare two things at once, and turn the table round in seconds.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One field down, one field across",
+     "html": "<p>A library counts its loans. The pivot table shows each type of book. Now add the days.</p><!--term--><!--term--><ol><li>Click the arrow beside <strong>Day</strong> in the PivotTable Fields list.</li><li>Choose <strong>Add to Columns</strong>. With a mouse, you can also drag Day to the Columns box.</li></ol>",
+     "terms": [
+      {
+       "word": "Rows area",
+       "say": "Each different value in this field gets its own row.",
+       "eg": "Rows: Type",
+       "mark": "Type"
+      },
+      {
+       "word": "Columns area",
+       "say": "Each different value in this field gets its own column.",
+       "eg": "Columns: Day",
+       "mark": "Day"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/pivot-table-areas.svg",
+      "alt": "The four areas of the PivotTable Fields list beside a pivot table. The Rows field goes down the side, the Columns field goes across the top, the Values are the numbers in the middle and the Filters field is above the table",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Type",
+       "B1": "Day",
+       "C1": "Loans",
+       "A2": "Comics",
+       "B2": "Mon",
+       "C2": "14",
+       "A3": "Comics",
+       "B3": "Tue",
+       "C3": "9",
+       "A4": "Novels",
+       "B4": "Mon",
+       "C4": "11",
+       "A5": "Novels",
+       "B5": "Tue",
+       "C5": "16",
+       "A6": "Guides",
+       "B6": "Mon",
+       "C6": "4",
+       "A7": "Guides",
+       "B7": "Tue",
+       "C7": "6",
+       "A8": "Comics",
+       "B8": "Wed",
+       "C8": "12",
+       "A9": "Novels",
+       "B9": "Wed",
+       "C9": "8"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 68
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Type"
+        ],
+        "values": [
+         "Sum of Loans"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Drag a field from one box to another at the bottom of the PivotTable Fields list.",
+      "note": "To see each number as a part of the whole, right-click a total and choose <strong>Show Values As > % of Grand Total</strong>."
+     },
+     "after": "<p>Find Novels and go across to Tue: <strong>16</strong>. The cell for Guides on Wed is empty, because the list has no row for it.</p>",
+     "cheat": [
+      {
+       "code": "Rows: Type, Columns: Day",
+       "say": "Types go down and days go across"
+      }
+     ],
+     "remember": [
+      "Put the field with the most different values in Rows, so the table is not too wide."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Turn the table round",
+     "html": "<p>This is the same table. Swap the two fields.</p><!--term--><ol><li>In the <strong>Columns</strong> box, click <strong>Day</strong> and choose <strong>Move to Rows</strong>.</li><li>In the <strong>Rows</strong> box, click <strong>Type</strong> and choose <strong>Move to Columns</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Pivot",
+       "say": "To swap or move the fields to see the data in a new way.",
+       "eg": "Rows ↔ Columns"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Type",
+       "B1": "Day",
+       "C1": "Loans",
+       "A2": "Comics",
+       "B2": "Mon",
+       "C2": "14",
+       "A3": "Comics",
+       "B3": "Tue",
+       "C3": "9",
+       "A4": "Novels",
+       "B4": "Mon",
+       "C4": "11",
+       "A5": "Novels",
+       "B5": "Tue",
+       "C5": "16",
+       "A6": "Guides",
+       "B6": "Mon",
+       "C6": "4",
+       "A7": "Guides",
+       "B7": "Tue",
+       "C7": "6",
+       "A8": "Comics",
+       "B8": "Wed",
+       "C8": "12",
+       "A9": "Novels",
+       "B9": "Wed",
+       "C9": "8"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 68
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Type"
+        ],
+        "cols": [
+         "Day"
+        ],
+        "values": [
+         "Sum of Loans"
+        ]
+       }
+      }
+     },
+     "after": "<p>The days go down now and the types go across. Every number is the same as before, and so is the grand total: <strong>80</strong>. This quick turn is why it is called a <strong>pivot</strong> table.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A list has 30 different shops and 4 seasons. Where do you put the fields to get a table that is easy to read?",
+     "options": [
+      "Shop in Rows, Season in Columns",
+      "Season in Rows, Shop in Columns",
+      "Both in Values",
+      "Both in Columns"
+     ],
+     "answer": 0,
+     "explain": "30 columns do not fit on a screen. 30 rows and 4 columns do.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Groups inside groups",
+     "html": "<p>A wildlife park counts the meals for its animals.</p><ol><li>Tick <strong>Animal</strong>. It goes under <strong>Zone</strong> in the Rows box.</li><li>In the Rows box, click <strong>Animal</strong> and choose <strong>Move Up</strong>. What a strange table! Click <strong>Undo</strong>.</li><li>Untick <strong>Zone</strong>, then tick it again.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Zone",
+       "B1": "Animal",
+       "C1": "Meals",
+       "A2": "Forest",
+       "B2": "Deer",
+       "C2": "5",
+       "A3": "Lake",
+       "B3": "Otter",
+       "C3": "6",
+       "A4": "Forest",
+       "B4": "Fox",
+       "C4": "4",
+       "A5": "Lake",
+       "B5": "Duck",
+       "C5": "10",
+       "A6": "Forest",
+       "B6": "Deer",
+       "C6": "3",
+       "A7": "Forest",
+       "B7": "Owl",
+       "C7": "3"
+      },
+      "cols": 4,
+      "rows": 8,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 68
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Zone"
+        ],
+        "values": [
+         "Sum of Meals"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Right-click a date in the pivot table and choose <strong>Group</strong>. Then choose Months, Quarters or Years.",
+      "note": "This turns a long list of dates into a few groups."
+     },
+     "after": "<p>With Zone at the top, each zone has a total in bold, and its animals are under it. The order in the Rows box matters: when you tick Zone again, it goes to the <strong>bottom</strong> of the box.</p>",
+     "remember": [
+      "Two fields in Rows make groups inside groups. The top field is the outer group.",
+      "To take a field out, untick it. Your data stays safe."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Rows holds Country and then City. What do you see in the pivot table?",
+     "options": [
+      "Each country, with its cities under it",
+      "Each city, with its countries under it",
+      "Countries down the side and cities across the top",
+      "Only the countries"
+     ],
+     "answer": 0,
+     "explain": "The field at the top of the Rows box is the outer group.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "You want one row for each month, one column for each shop, and the total sales in the middle.",
+     "code": [
+      "Rows: [[Month]]",
+      "Columns: [[Shop]]",
+      "Values: Sum of [[Sales]]"
+     ],
+     "extra": [
+      "Total",
+      "Filters"
+     ],
+     "explain": "Rows go down, columns go across, and the numbers go in Values."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the recycling week",
+     "html": "<p>Three classes collected things to recycle. Make a pivot table with one row for each <strong>Class</strong> and one column for each <strong>Material</strong>. It should show the total <strong>Kilos</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Class",
+       "B1": "Material",
+       "C1": "Kilos",
+       "A2": "7A",
+       "B2": "Paper",
+       "C2": "12",
+       "A3": "7B",
+       "B3": "Glass",
+       "C3": "9",
+       "A4": "7A",
+       "B4": "Glass",
+       "C4": "5",
+       "A5": "7C",
+       "B5": "Paper",
+       "C5": "14",
+       "A6": "7B",
+       "B6": "Paper",
+       "C6": "8",
+       "A7": "7C",
+       "B7": "Cans",
+       "C7": "3",
+       "A8": "7A",
+       "B8": "Cans",
+       "C8": "4",
+       "A9": "7C",
+       "B9": "Glass",
+       "C9": "6"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 84,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "hint": "Tick Class and Kilos. For Material, click its arrow and choose Add to Columns.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Class is in Rows and Material is in Columns",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Class"
+        ],
+        "cols": [
+         "Material"
+        ],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Sum of Kilos",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Kilos"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The number for class 7C and Paper is right",
+       "fail": "{got}.",
+       "at": {
+        "Class": "7C",
+        "Material": "Paper"
+       },
+       "val": "Sum of Kilos",
+       "is": 14
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:C9",
+      "Pivot rows: Class",
+      "Pivot columns: Material",
+      "Pivot values: Sum of Kilos"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too wide",
+     "html": "<p>This pivot table of bus tickets is so wide that nobody can read it on a phone. Turn it round, so that the <strong>towns</strong> go down and the <strong>tickets</strong> go across.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Ticket",
+       "C1": "Sold",
+       "A2": "Ely",
+       "B2": "Adult",
+       "C2": "9",
+       "A3": "York",
+       "B3": "Adult",
+       "C3": "14",
+       "A4": "Bath",
+       "B4": "Child",
+       "C4": "6",
+       "A5": "Ely",
+       "B5": "Child",
+       "C5": "3",
+       "A6": "Hove",
+       "B6": "Adult",
+       "C6": "11",
+       "A7": "Wells",
+       "B7": "Child",
+       "C7": "5",
+       "A8": "Ripon",
+       "B8": "Adult",
+       "C8": "7",
+       "A9": "York",
+       "B9": "Child",
+       "C9": "8",
+       "A10": "Truro",
+       "B10": "Adult",
+       "C10": "4"
+      },
+      "cols": 4,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 72,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C10",
+        "rows": [
+         "Ticket"
+        ],
+        "cols": [
+         "Town"
+        ],
+        "values": [
+         "Sum of Sold"
+        ]
+       }
+      }
+     },
+     "hint": "Move Town to Rows first. Then move Ticket to Columns.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Only Town is in Rows and only Ticket is in Columns",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Town"
+        ],
+        "cols": [
+         "Ticket"
+        ],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values still shows the Sum of Sold",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Sold"
+       ]
+      }
+     ],
+     "solution": [
+      "Pivot columns: none",
+      "Pivot rows: Town",
+      "Pivot columns: Ticket"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filter-calculate-and-refresh",
+   "title": "Filter, Calculate and Refresh",
+   "summary": "Show one part of the data, change Sum to Average, and keep the numbers up to date.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One filter for the whole table",
+     "html": "<p>Two year groups voted for a school trip. The zoo has the most votes. But what does Year 8 want?</p><!--term--><ol><li>Click the arrow beside <strong>Year</strong> and choose <strong>Add to Filters</strong>.</li><li>Click the arrow beside <strong>(All)</strong>, above the pivot table.</li><li>Take away the tick from <strong>Year 7</strong>, then click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Filters area",
+       "say": "A field here gives one filter for the whole pivot table.",
+       "eg": "Filters: Year",
+       "mark": "Year"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Trip",
+       "B1": "Year",
+       "C1": "Votes",
+       "A2": "Zoo",
+       "B2": "Year 7",
+       "C2": "18",
+       "A3": "Farm",
+       "B3": "Year 7",
+       "C3": "9",
+       "A4": "Museum",
+       "B4": "Year 7",
+       "C4": "5",
+       "A5": "Zoo",
+       "B5": "Year 8",
+       "C5": "7",
+       "A6": "Farm",
+       "B6": "Year 8",
+       "C6": "11",
+       "A7": "Museum",
+       "B7": "Year 8",
+       "C7": "16"
+      },
+      "cols": 4,
+      "rows": 8,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Trip"
+        ],
+        "values": [
+         "Sum of Votes"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "PivotTable Analyze > Filter > Insert Slicer",
+      "note": "A <strong>slicer</strong> is a box with one button for each item. It does the same job as a filter, and everyone can see what is chosen."
+     },
+     "after": "<p>Now the museum wins with <strong>16</strong> votes. The grand total changed from 66 to <strong>34</strong>, because it counts only Year 8.</p>",
+     "cheat": [
+      {
+       "code": "Filters: Year",
+       "say": "One filter above the whole pivot table"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Not only totals",
+     "html": "<p>Which paper plane flies further? A total is not fair, because Dart had more flights. Use an average.</p><!--term--><ol><li>In the <strong>Values</strong> box, click <strong>Sum of Metres</strong>.</li><li>Choose <strong>Value Field Settings</strong>.</li><li>Choose <strong>Average</strong>, then click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Value Field Settings",
+       "say": "The box where you change Sum to Count, Average, Max or Min.",
+       "eg": "Average of Metres",
+       "mark": "Average"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/average-of-all-records.svg",
+      "alt": "Five flights: Dart 12, 18 and 15, Glider 20 and 24. The average for Dart is 15 and for Glider 22. All five flights together have an average of 17.8, which is the grand total. The average of 15 and 22 is 18.5, and it is wrong",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Plane",
+       "B1": "Pilot",
+       "C1": "Metres",
+       "A2": "Dart",
+       "B2": "Ali",
+       "C2": "12",
+       "A3": "Dart",
+       "B3": "Bea",
+       "C3": "18",
+       "A4": "Dart",
+       "B4": "Cem",
+       "C4": "15",
+       "A5": "Glider",
+       "B5": "Ali",
+       "C5": "20",
+       "A6": "Glider",
+       "B6": "Bea",
+       "C6": "24"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C6",
+        "rows": [
+         "Plane"
+        ],
+        "values": [
+         "Sum of Metres"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Right-click a number in the pivot table and choose <strong>Value Field Settings</strong>.",
+      "note": "Click <strong>Number Format</strong> in this box to choose the decimal places or a currency. The format stays when you move the fields."
+     },
+     "after": "<p>Glider flies further: <strong>22</strong> metres, and Dart flies <strong>15</strong>. The grand total is <strong>17.8</strong>. Excel added all five flights and divided by 5.</p>",
+     "remember": [
+      "The grand total of an average uses all the records. It is not the average of the averages."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why does it say Count?",
+     "html": "<p>This pivot table should add up the kilometres, but it says <strong>Count of Km</strong>. One cell in the list is text.</p><ol><li>Find the text in column C. Change it to <strong>9</strong>.</li><li>Click <strong>Refresh</strong>.</li><li>Open <strong>Value Field Settings</strong> and choose <strong>Sum</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Walker",
+       "B1": "Team",
+       "C1": "Km",
+       "A2": "Uma",
+       "B2": "Red",
+       "C2": "7",
+       "A3": "Jon",
+       "B3": "Blue",
+       "C3": "8",
+       "A4": "Lia",
+       "B4": "Red",
+       "C4": "9 km",
+       "A5": "Max",
+       "B5": "Blue",
+       "C5": "5",
+       "A6": "Noa",
+       "B6": "Red",
+       "C6": "6"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 68,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C6",
+        "rows": [
+         "Team"
+        ],
+        "values": [
+         "Count of Km"
+        ]
+       }
+      }
+     },
+     "after": "<p>Red walked <strong>22</strong> km and Blue walked <strong>13</strong> km. The cell with <strong>9 km</strong> looks like a number, but Excel cannot add it up. When a column has text in it, Excel chooses Count.</p>",
+     "remember": [
+      "If you see Count when you want Sum, look for text in the number column."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Team A has the scores 10, 10 and 10. Team B has one score: 20. A pivot table shows the average for each team. What is in the grand total?",
+     "options": [
+      "12.5",
+      "15",
+      "50",
+      "20"
+     ],
+     "answer": 0,
+     "explain": "All four scores add up to 50, and 50 / 4 = 12.5. The average of 10 and 20 is 15, but Excel does not use that.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "When the list changes",
+     "html": "<p>A pivot table keeps a copy of the list. Here you tell it when to look again.</p><!--term--><ol><li>Change <strong>C2</strong> to <strong>15</strong>. The pivot table still shows 12 for Fern. Click <strong>Refresh</strong>.</li><li>Add a new row: <strong>Cactus</strong> in A6, <strong>Ivo</strong> in B6 and <strong>10</strong> in C6. Click <strong>Refresh</strong>. Nothing happens!</li><li>Click <strong>Change Data Source</strong>. Type <strong>A1:C6</strong> and click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Refresh",
+       "say": "Updates the pivot table after the source data changes.",
+       "eg": "PivotTable Analyze > Refresh"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Plant",
+       "B1": "Seller",
+       "C1": "Sold",
+       "A2": "Fern",
+       "B2": "Ivo",
+       "C2": "5",
+       "A3": "Cactus",
+       "B3": "Nia",
+       "C3": "8",
+       "A4": "Fern",
+       "B4": "Nia",
+       "C4": "7",
+       "A5": "Mint",
+       "B5": "Ivo",
+       "C5": "4"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 68,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Plant"
+        ],
+        "values": [
+         "Sum of Sold"
+        ]
+       }
+      },
+      "target": [
+       "C2",
+       "A6",
+       "B6",
+       "C6"
+      ]
+     },
+     "excel": {
+      "path": "PivotTable Analyze > Data > Refresh",
+      "win": "Alt + F5",
+      "note": "Some versions have an <strong>Auto Refresh</strong> button here. When it is on, you do not need to press Refresh. If your list is an <strong>Excel table</strong> (Ctrl + T), new rows are included when you refresh."
+     },
+     "after": "<p>Fern shows <strong>22</strong> after the first Refresh. Cactus changes from 8 to <strong>18</strong> only when the data source goes down to row 6.</p>",
+     "cheat": [
+      {
+       "code": "PivotTable Analyze > Refresh",
+       "say": "Read the list again"
+      },
+      {
+       "code": "Change Data Source",
+       "say": "Include new rows under the list"
+      }
+     ],
+     "remember": [
+      "If the numbers look old, choose Refresh. Newer versions of Excel can refresh by themselves.",
+      "New rows under the list are not included until you change the data source."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You typed three new rows under your list and clicked Refresh. They are not in the pivot table. What do you do?",
+     "options": [
+      "Change the data source",
+      "Click Refresh again",
+      "Sort the list",
+      "Type the numbers in the pivot table"
+     ],
+     "answer": 0,
+     "explain": "The pivot table still reads the old range. The new range must include the three rows.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Match each job with the right tool.",
+     "code": [
+      "Show only one country: [[Filters]]",
+      "Show the average, not the total: [[Value Field Settings]]",
+      "A number in the list has changed: [[Refresh]]",
+      "There are new rows under the list: [[Change Data Source]]"
+     ],
+     "extra": [
+      "Subtotal"
+     ],
+     "explain": "Filters choose which records count. Value Field Settings choose the calculation. Refresh and Change Data Source bring in new data."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the chess club",
+     "html": "<p>How long is a game on a <strong>Friday</strong>? Make a pivot table that shows the <strong>average</strong> number of <strong>Minutes</strong> for each <strong>Level</strong>. Put <strong>Night</strong> in Filters and show only Friday.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Game",
+       "B1": "Night",
+       "C1": "Level",
+       "D1": "Minutes",
+       "A2": "G1",
+       "B2": "Friday",
+       "C2": "Easy",
+       "D2": "12",
+       "A3": "G2",
+       "B3": "Friday",
+       "C3": "Hard",
+       "D3": "40",
+       "A4": "G3",
+       "B4": "Monday",
+       "C4": "Easy",
+       "D4": "30",
+       "A5": "G4",
+       "B5": "Friday",
+       "C5": "Easy",
+       "D5": "18",
+       "A6": "G5",
+       "B6": "Monday",
+       "C6": "Hard",
+       "D6": "22",
+       "A7": "G6",
+       "B7": "Friday",
+       "C7": "Hard",
+       "D7": "31",
+       "A8": "G7",
+       "B8": "Friday",
+       "C8": "Easy",
+       "D8": "15",
+       "A9": "G8",
+       "B9": "Monday",
+       "C9": "Easy",
+       "D9": "26"
+      },
+      "cols": 5,
+      "rows": 10,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 76,
+       "C": 64,
+       "D": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "hint": "Tick Level and Minutes. Add Night to Filters and use the arrow beside (All). Then change Sum to Average in Value Field Settings.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Level is in Rows and Night is in Filters",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Level"
+        ],
+        "cols": [],
+        "flt": [
+         "Night"
+        ]
+       }
+      },
+      {
+       "type": "pivot_shows",
+       "cell": "A1",
+       "label": "The filter shows only Friday",
+       "fail": "{got}.",
+       "field": "Night",
+       "is": [
+        "Friday"
+       ]
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Average of Minutes",
+       "fail": "{got}.",
+       "is": [
+        "Average of Minutes"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The average for Easy is right",
+       "fail": "{got}.",
+       "at": {
+        "Level": "Easy"
+       },
+       "val": "Average of Minutes",
+       "is": 15
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:D9",
+      "Pivot rows: Level",
+      "Pivot values: Average of Minutes",
+      "Pivot filters: Night",
+      "Show only Night: Friday"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: where is Thursday?",
+     "html": "<p>A café added its sales for <strong>Thursday</strong> to the list, but the pivot table does not show them. Make the pivot table use the whole list.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Day",
+       "C1": "Sales",
+       "A2": "Tea",
+       "B2": "Mon",
+       "C2": "20",
+       "A3": "Cake",
+       "B3": "Mon",
+       "C3": "35",
+       "A4": "Tea",
+       "B4": "Tue",
+       "C4": "25",
+       "A5": "Cake",
+       "B5": "Tue",
+       "C5": "30",
+       "A6": "Tea",
+       "B6": "Wed",
+       "C6": "15",
+       "A7": "Cake",
+       "B7": "Wed",
+       "C7": "40",
+       "A8": "Tea",
+       "B8": "Thu",
+       "C8": "30",
+       "A9": "Cake",
+       "B9": "Thu",
+       "C9": "45"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 60,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Day"
+        ],
+        "cols": [
+         "Item"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "hint": "Refresh is not enough. Click Change Data Source and include row 9.",
+     "checks": [
+      {
+       "type": "pivot_source",
+       "cell": "A1",
+       "label": "The data source is the whole list",
+       "fail": "{got}.",
+       "is": "A1:C9"
+      },
+      {
+       "type": "pivot_fresh",
+       "cell": "A1",
+       "label": "The pivot table matches the list",
+       "fail": "{got}."
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The grand total includes Thursday",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Sales",
+       "is": 240
+      }
+     ],
+     "solution": [
+      "Pivot source A1:C9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pivot-charts",
+   "title": "Pivot Charts",
+   "summary": "Draw a pivot table, and change the picture by moving the fields.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A chart that follows the table",
+     "html": "<p>The pivot table shows the goals of three teams. Draw it.</p><!--term--><!--term--><ol><li>Click <strong>PivotChart</strong>.</li><li>Click <strong>+ Elements</strong>. Change the chart title to <strong>Goals by team</strong>, then click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Pivot chart",
+       "say": "A chart that is linked to a pivot table.",
+       "eg": "PivotTable Analyze > PivotChart"
+      },
+      {
+       "word": "Axis (Categories)",
+       "say": "The field along the bottom of the chart. It is the Rows field.",
+       "eg": "Rows: Team",
+       "mark": "Team"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Team",
+       "B1": "Month",
+       "C1": "Goals",
+       "A2": "Owls",
+       "B2": "May",
+       "C2": "6",
+       "A3": "Foxes",
+       "B3": "May",
+       "C3": "4",
+       "A4": "Owls",
+       "B4": "Jun",
+       "C4": "3",
+       "A5": "Foxes",
+       "B5": "Jun",
+       "C5": "8",
+       "A6": "Hawks",
+       "B6": "May",
+       "C6": "5",
+       "A7": "Hawks",
+       "B7": "Jun",
+       "C7": "2"
+      },
+      "cols": 4,
+      "rows": 8,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 68,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Team"
+        ],
+        "values": [
+         "Sum of Goals"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "PivotTable Analyze > Tools > PivotChart",
+      "note": "Click a cell in the pivot table first. Choose the type of chart, then click <strong>OK</strong>."
+     },
+     "after": "<p>Each row of the pivot table is one column in the chart. The grand total is not in the chart, because it would make the other columns look very small.</p>",
+     "cheat": [
+      {
+       "code": "PivotTable Analyze > PivotChart",
+       "say": "Draw the pivot table"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Colours come from Columns",
+     "html": "<p>Now compare the two months.</p><!--term--><ol><li>Add <strong>Month</strong> to <strong>Columns</strong>. Each month gets a colour.</li><li>Swap the fields: move <strong>Month</strong> to Rows, then move <strong>Team</strong> to Columns.</li></ol>",
+     "terms": [
+      {
+       "word": "Legend (Series)",
+       "say": "The field that gives each colour. It is the Columns field.",
+       "eg": "Columns: Month",
+       "mark": "Month"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/pivot-chart-swap.svg",
+      "alt": "The same goals in two pivot charts. With Team in Rows and Month in Columns, the teams are along the axis and the months are the colours. With the fields swapped, the months are along the axis and the teams are the colours",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Team",
+       "B1": "Month",
+       "C1": "Goals",
+       "A2": "Owls",
+       "B2": "May",
+       "C2": "6",
+       "A3": "Foxes",
+       "B3": "May",
+       "C3": "4",
+       "A4": "Owls",
+       "B4": "Jun",
+       "C4": "3",
+       "A5": "Foxes",
+       "B5": "Jun",
+       "C5": "8",
+       "A6": "Hawks",
+       "B6": "May",
+       "C6": "5",
+       "A7": "Hawks",
+       "B7": "Jun",
+       "C7": "2"
+      },
+      "cols": 4,
+      "rows": 8,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 68,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Team"
+        ],
+        "values": [
+         "Sum of Goals"
+        ],
+        "chart": {
+         "type": "column"
+        }
+       }
+      }
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: finish the chart",
+      "note": "A chart needs a clear title. If it has axes, add a title to each axis too, unless the task says something else."
+     },
+     "after": "<p>The first chart helps you to compare the <strong>months</strong> of one team. The second chart helps you to compare the <strong>teams</strong> in one month. Choose the one that answers your question.</p>",
+     "remember": [
+      "To swap the axis and the legend, swap the Rows and Columns fields."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the days along the bottom of a pivot chart and one colour for each shop. Where do the fields go?",
+     "options": [
+      "Day in Rows, Shop in Columns",
+      "Shop in Rows, Day in Columns",
+      "Day in Values, Shop in Rows",
+      "Day in Filters, Shop in Columns"
+     ],
+     "answer": 0,
+     "explain": "The Rows field is along the axis. The Columns field gives the colours.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Filter the picture",
+     "html": "<p>A pivot chart has its own filter buttons.</p><ol><li>Click the <strong>Team</strong> button above the chart. Take away the tick from <strong>Hawks</strong> and click <strong>OK</strong>.</li><li>Look at the pivot table. Hawks is not there now.</li><li>Try the types in <strong>Change Chart Type</strong>. Can you make a scatter chart?</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Team",
+       "B1": "Month",
+       "C1": "Goals",
+       "A2": "Owls",
+       "B2": "May",
+       "C2": "6",
+       "A3": "Foxes",
+       "B3": "May",
+       "C3": "4",
+       "A4": "Owls",
+       "B4": "Jun",
+       "C4": "3",
+       "A5": "Foxes",
+       "B5": "Jun",
+       "C5": "8",
+       "A6": "Hawks",
+       "B6": "May",
+       "C6": "5",
+       "A7": "Hawks",
+       "B7": "Jun",
+       "C7": "2"
+      },
+      "cols": 4,
+      "rows": 8,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 68,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Team"
+        ],
+        "cols": [
+         "Month"
+        ],
+        "values": [
+         "Sum of Goals"
+        ],
+        "chart": {
+         "type": "column",
+         "title": "Goals by team and month"
+        }
+       }
+      }
+     },
+     "after": "<p>The chart and the table are two views of the same data, so a filter works on both. In a pie chart, only the first month shows, because a pie can show one series only.</p>",
+     "remember": [
+      "Filter the pivot chart and the pivot table changes too. It also works the other way.",
+      "A pivot chart cannot be a scatter, stock or bubble chart."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A pivot chart shows sales for four cities. In the pivot table, you filter out one city. What happens to the chart?",
+     "options": [
+      "It shows three cities",
+      "It still shows four cities",
+      "It disappears",
+      "It turns into a pie chart"
+     ],
+     "answer": 0,
+     "explain": "The chart is linked to the pivot table. When one changes, the other changes too.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Where does each part of a pivot chart come from?",
+     "code": [
+      "Along the bottom: the [[Rows]] field",
+      "The colours: the [[Columns]] field",
+      "The height of the bars: the [[Values]]"
+     ],
+     "extra": [
+      "Filters",
+      "Title"
+     ],
+     "explain": "Move a field in the list and the chart changes at once."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the beach clean",
+     "html": "<p>Volunteers cleaned three beaches.</p><ol><li>Make a pivot table with <strong>Beach</strong> in Rows, <strong>Rubbish</strong> in Columns and the total <strong>Items</strong> in Values.</li><li>Draw a <strong>column</strong> chart of it.</li><li>Give the chart the title <strong>Rubbish on each beach</strong>. Add the axis titles <strong>Beach</strong> and <strong>Items</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Beach",
+       "B1": "Rubbish",
+       "C1": "Items",
+       "A2": "North",
+       "B2": "Bottles",
+       "C2": "24",
+       "A3": "South",
+       "B3": "Bottles",
+       "C3": "31",
+       "A4": "North",
+       "B4": "Bags",
+       "C4": "12",
+       "A5": "South",
+       "B5": "Bags",
+       "C5": "9",
+       "A6": "East",
+       "B6": "Bottles",
+       "C6": "18",
+       "A7": "East",
+       "B7": "Bags",
+       "C7": "20",
+       "A8": "North",
+       "B8": "Bottles",
+       "C8": "10"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "hint": "Build the pivot table first, then click PivotChart. The three titles are in + Elements.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Beach is in Rows and Rubbish is in Columns",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Beach"
+        ],
+        "cols": [
+         "Rubbish"
+        ]
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Sum of Items",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Items"
+       ]
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "There is a column chart with the title Rubbish on each beach",
+       "fail": "{got}.",
+       "kind": "column",
+       "title": "Rubbish on each beach"
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "The axis titles are Beach and Items",
+       "fail": "{got}.",
+       "x": "Beach",
+       "y": "Items"
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:C8",
+      "Pivot rows: Beach",
+      "Pivot columns: Rubbish",
+      "Pivot values: Sum of Items",
+      "Pivot chart: Column",
+      "Pivot chart title: Rubbish on each beach",
+      "Pivot chart horizontal axis title: Beach",
+      "Pivot chart vertical axis title: Items"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the rain chart",
+     "html": "<p>This chart should show how the rain changes from <strong>month to month</strong>, with one line for each <strong>Town</strong>. Now the towns are along the bottom. Swap the fields, and change the chart to a <strong>line</strong> chart.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Month",
+       "C1": "Rain",
+       "A2": "Dry Bay",
+       "B2": "Jan",
+       "C2": "3",
+       "A3": "Wet Hill",
+       "B3": "Jan",
+       "C3": "54",
+       "A4": "Dry Bay",
+       "B4": "Feb",
+       "C4": "2",
+       "A5": "Wet Hill",
+       "B5": "Feb",
+       "C5": "41",
+       "A6": "Dry Bay",
+       "B6": "Mar",
+       "C6": "4",
+       "A7": "Wet Hill",
+       "B7": "Mar",
+       "C7": "48",
+       "A8": "Dry Bay",
+       "B8": "Apr",
+       "C8": "1",
+       "A9": "Wet Hill",
+       "B9": "Apr",
+       "C9": "45"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 68,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Town"
+        ],
+        "cols": [
+         "Month"
+        ],
+        "values": [
+         "Sum of Rain"
+        ],
+        "chart": {
+         "type": "column",
+         "title": "Rain in two towns (mm)"
+        }
+       }
+      }
+     },
+     "hint": "Move Month to Rows, then move Town to Columns. Then use Change Chart Type.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Only Month is in Rows and only Town is in Columns",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Month"
+        ],
+        "cols": [
+         "Town"
+        ],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "The pivot chart is a line chart with a title",
+       "fail": "{got}.",
+       "kind": "line",
+       "title": true
+      }
+     ],
+     "solution": [
+      "Pivot columns: none",
+      "Pivot rows: Month",
+      "Pivot columns: Town",
+      "Pivot chart: Line"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "summarising-data-exam-task",
+   "title": "Quiz and Exam Task: Holiday Camp Bookings",
+   "summary": "Check the whole section with a quiz, then summarise the bookings of a holiday camp in four ways.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 in a nutshell",
+     "html": "<ul><li><strong>SUBTOTAL</strong> works out a total, average or count for the rows that a filter shows.</li><li><strong>Data &gt; Subtotal</strong> adds a total under each group. Sort first.</li><li><strong>Groups</strong> open and close the details. Level 2 shows the subtotals.</li><li>A <strong>pivot table</strong> makes a new, short table. Rows go down, Columns go across, and Values are the numbers.</li><li><strong>Refresh</strong> after the list changes. Change the data source for new rows.</li><li>A <strong>pivot chart</strong> changes when the pivot table changes.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A list is filtered. Which formula counts the names in A5:A40 that show?",
+     "options": [
+      "=SUBTOTAL(3,A5:A40)",
+      "=SUBTOTAL(2,A5:A40)",
+      "=COUNTA(A5:A40)",
+      "=SUBTOTAL(9,A5:A40)"
+     ],
+     "answer": 0,
+     "explain": "3 is COUNTA, which counts text. 2 counts only numbers, and COUNTA on its own counts the hidden rows too.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You add subtotals at each change in Region, but North has three subtotals. Why?",
+     "options": [
+      "The list is not sorted by Region",
+      "The list has a filter",
+      "The wrong function is chosen",
+      "North has three towns"
+     ],
+     "answer": 0,
+     "explain": "Excel adds a subtotal each time the value changes. Sort first, so that all the North rows are together.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job needs a pivot table and not Data > Subtotal?",
+     "options": [
+      "Show the types down the side and the months across the top",
+      "Show a total under each group in the list",
+      "Hide the details of each group",
+      "Add a grand total under the list"
+     ],
+     "answer": 0,
+     "explain": "Subtotals only go down the list. A pivot table can compare two fields, one down and one across.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Values shows Count of Price, but you want the total. What do you look for first?",
+     "options": [
+      "Text in the Price column",
+      "An empty Rows area",
+      "A filter on Price",
+      "A chart that is in the way"
+     ],
+     "answer": 0,
+     "explain": "Excel chooses Count when the column has text in it. Fix the text, refresh, then change Count to Sum.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you put the months along the bottom of a pivot chart?",
+     "options": [
+      "Put Month in Rows",
+      "Put Month in Columns",
+      "Put Month in Values",
+      "Put Month in the title"
+     ],
+     "answer": 0,
+     "explain": "The Rows field is along the axis. The Columns field gives the colours.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 1a: one camp",
+     "html": "<p><strong>Holiday Camp Bookings.</strong> Each row is one booking. The fees are in dollars.</p><ol><li>In <strong>B1</strong>, use SUBTOTAL to add up the fees in F5:F28.</li><li>In <strong>B2</strong>, use SUBTOTAL to count the booking numbers in A5:A28. They are text.</li><li>Filter the list to show only the <strong>Art</strong> camp.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Fees paid",
+       "A2": "Bookings",
+       "A4": "Booking",
+       "B4": "Week",
+       "C4": "Camp",
+       "D4": "Age",
+       "E4": "Children",
+       "F4": "Fee",
+       "A5": "HC101",
+       "B5": "Week 1",
+       "C5": "Sport",
+       "D5": "Junior",
+       "E5": "2",
+       "F5": "110",
+       "A6": "HC102",
+       "B6": "Week 1",
+       "C6": "Art",
+       "D6": "Infant",
+       "E6": "1",
+       "F6": "60",
+       "A7": "HC103",
+       "B7": "Week 1",
+       "C7": "Coding",
+       "D7": "Senior",
+       "E7": "1",
+       "F7": "80",
+       "A8": "HC104",
+       "B8": "Week 1",
+       "C8": "Drama",
+       "D8": "Junior",
+       "E8": "3",
+       "F8": "195",
+       "A9": "HC105",
+       "B9": "Week 1",
+       "C9": "Art",
+       "D9": "Junior",
+       "E9": "2",
+       "F9": "120",
+       "A10": "HC106",
+       "B10": "Week 1",
+       "C10": "Sport",
+       "D10": "Senior",
+       "E10": "1",
+       "F10": "55",
+       "A11": "HC107",
+       "B11": "Week 1",
+       "C11": "Coding",
+       "D11": "Junior",
+       "E11": "2",
+       "F11": "160",
+       "A12": "HC108",
+       "B12": "Week 1",
+       "C12": "Drama",
+       "D12": "Infant",
+       "E12": "1",
+       "F12": "65",
+       "A13": "HC109",
+       "B13": "Week 2",
+       "C13": "Art",
+       "D13": "Junior",
+       "E13": "3",
+       "F13": "180",
+       "A14": "HC110",
+       "B14": "Week 2",
+       "C14": "Sport",
+       "D14": "Infant",
+       "E14": "2",
+       "F14": "110",
+       "A15": "HC111",
+       "B15": "Week 2",
+       "C15": "Coding",
+       "D15": "Junior",
+       "E15": "1",
+       "F15": "80",
+       "A16": "HC112",
+       "B16": "Week 2",
+       "C16": "Drama",
+       "D16": "Senior",
+       "E16": "2",
+       "F16": "130",
+       "A17": "HC113",
+       "B17": "Week 2",
+       "C17": "Sport",
+       "D17": "Junior",
+       "E17": "4",
+       "F17": "220",
+       "A18": "HC114",
+       "B18": "Week 2",
+       "C18": "Art",
+       "D18": "Senior",
+       "E18": "1",
+       "F18": "60",
+       "A19": "HC115",
+       "B19": "Week 2",
+       "C19": "Coding",
+       "D19": "Senior",
+       "E19": "2",
+       "F19": "160",
+       "A20": "HC116",
+       "B20": "Week 2",
+       "C20": "Drama",
+       "D20": "Junior",
+       "E20": "1",
+       "F20": "65",
+       "A21": "HC117",
+       "B21": "Week 3",
+       "C21": "Coding",
+       "D21": "Junior",
+       "E21": "3",
+       "F21": "240",
+       "A22": "HC118",
+       "B22": "Week 3",
+       "C22": "Art",
+       "D22": "Infant",
+       "E22": "2",
+       "F22": "120",
+       "A23": "HC119",
+       "B23": "Week 3",
+       "C23": "Sport",
+       "D23": "Junior",
+       "E23": "1",
+       "F23": "55",
+       "A24": "HC120",
+       "B24": "Week 3",
+       "C24": "Drama",
+       "D24": "Junior",
+       "E24": "2",
+       "F24": "130",
+       "A25": "HC121",
+       "B25": "Week 3",
+       "C25": "Sport",
+       "D25": "Senior",
+       "E25": "3",
+       "F25": "165",
+       "A26": "HC122",
+       "B26": "Week 3",
+       "C26": "Art",
+       "D26": "Junior",
+       "E26": "1",
+       "F26": "60",
+       "A27": "HC123",
+       "B27": "Week 3",
+       "C27": "Coding",
+       "D27": "Infant",
+       "E27": "1",
+       "F27": "80",
+       "A28": "HC124",
+       "B28": "Week 3",
+       "C28": "Drama",
+       "D28": "Senior",
+       "E28": "1",
+       "F28": "65"
+      },
+      "cols": 7,
+      "rows": 29,
+      "widths": {
+       "A": 84,
+       "B": 104,
+       "C": 104,
+       "D": 72,
+       "E": 80,
+       "F": 64
+      },
+      "bold": [
+       "A4",
+       "B4",
+       "C4",
+       "D4",
+       "E4",
+       "F4"
+      ],
+      "sort": true,
+      "target": [
+       "B1",
+       "B2"
+      ]
+     },
+     "hint": "Use 9 for the total and 3 to count text. Click a cell in the list before you click Filter.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "B1",
+       "label": "B1 uses SUBTOTAL",
+       "fail": "B1 should use SUBTOTAL. It shows {got}.",
+       "name": "SUBTOTAL"
+      },
+      {
+       "type": "value",
+       "cell": "B1",
+       "label": "B1 shows 600",
+       "fail": "B1 should show 600. It shows {got}.",
+       "formula": true,
+       "is": 600
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses SUBTOTAL",
+       "fail": "B2 should use SUBTOTAL. It shows {got}.",
+       "name": "SUBTOTAL"
+      },
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 6",
+       "fail": "B2 should show 6. It shows {got}.",
+       "formula": true,
+       "is": 6
+      },
+      {
+       "type": "filtered",
+       "cell": "A4:F28",
+       "label": "The list shows only the Art camp",
+       "fail": "{got}.",
+       "where": {
+        "col": "C",
+        "in": [
+         "Art"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "B1: =SUBTOTAL(9,F5:F28)",
+      "B2: =SUBTOTAL(3,A5:A28)",
+      "Filter A4:F28 by C: Art"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 1b: a total for each camp",
+     "html": "<ol><li>Sort the list by <strong>Camp</strong>, from A to Z.</li><li>Add subtotals that show the total <strong>Fee</strong> for each <strong>Camp</strong>.</li><li>Show only the subtotals and the grand total: outline <strong>level 2</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Booking",
+       "B1": "Week",
+       "C1": "Camp",
+       "D1": "Age",
+       "E1": "Children",
+       "F1": "Fee",
+       "A2": "HC101",
+       "B2": "Week 1",
+       "C2": "Sport",
+       "D2": "Junior",
+       "E2": "2",
+       "F2": "110",
+       "A3": "HC102",
+       "B3": "Week 1",
+       "C3": "Art",
+       "D3": "Infant",
+       "E3": "1",
+       "F3": "60",
+       "A4": "HC103",
+       "B4": "Week 1",
+       "C4": "Coding",
+       "D4": "Senior",
+       "E4": "1",
+       "F4": "80",
+       "A5": "HC104",
+       "B5": "Week 1",
+       "C5": "Drama",
+       "D5": "Junior",
+       "E5": "3",
+       "F5": "195",
+       "A6": "HC105",
+       "B6": "Week 1",
+       "C6": "Art",
+       "D6": "Junior",
+       "E6": "2",
+       "F6": "120",
+       "A7": "HC106",
+       "B7": "Week 1",
+       "C7": "Sport",
+       "D7": "Senior",
+       "E7": "1",
+       "F7": "55",
+       "A8": "HC107",
+       "B8": "Week 1",
+       "C8": "Coding",
+       "D8": "Junior",
+       "E8": "2",
+       "F8": "160",
+       "A9": "HC108",
+       "B9": "Week 1",
+       "C9": "Drama",
+       "D9": "Infant",
+       "E9": "1",
+       "F9": "65",
+       "A10": "HC109",
+       "B10": "Week 2",
+       "C10": "Art",
+       "D10": "Junior",
+       "E10": "3",
+       "F10": "180",
+       "A11": "HC110",
+       "B11": "Week 2",
+       "C11": "Sport",
+       "D11": "Infant",
+       "E11": "2",
+       "F11": "110",
+       "A12": "HC111",
+       "B12": "Week 2",
+       "C12": "Coding",
+       "D12": "Junior",
+       "E12": "1",
+       "F12": "80",
+       "A13": "HC112",
+       "B13": "Week 2",
+       "C13": "Drama",
+       "D13": "Senior",
+       "E13": "2",
+       "F13": "130",
+       "A14": "HC113",
+       "B14": "Week 2",
+       "C14": "Sport",
+       "D14": "Junior",
+       "E14": "4",
+       "F14": "220",
+       "A15": "HC114",
+       "B15": "Week 2",
+       "C15": "Art",
+       "D15": "Senior",
+       "E15": "1",
+       "F15": "60",
+       "A16": "HC115",
+       "B16": "Week 2",
+       "C16": "Coding",
+       "D16": "Senior",
+       "E16": "2",
+       "F16": "160",
+       "A17": "HC116",
+       "B17": "Week 2",
+       "C17": "Drama",
+       "D17": "Junior",
+       "E17": "1",
+       "F17": "65",
+       "A18": "HC117",
+       "B18": "Week 3",
+       "C18": "Coding",
+       "D18": "Junior",
+       "E18": "3",
+       "F18": "240",
+       "A19": "HC118",
+       "B19": "Week 3",
+       "C19": "Art",
+       "D19": "Infant",
+       "E19": "2",
+       "F19": "120",
+       "A20": "HC119",
+       "B20": "Week 3",
+       "C20": "Sport",
+       "D20": "Junior",
+       "E20": "1",
+       "F20": "55",
+       "A21": "HC120",
+       "B21": "Week 3",
+       "C21": "Drama",
+       "D21": "Junior",
+       "E21": "2",
+       "F21": "130",
+       "A22": "HC121",
+       "B22": "Week 3",
+       "C22": "Sport",
+       "D22": "Senior",
+       "E22": "3",
+       "F22": "165",
+       "A23": "HC122",
+       "B23": "Week 3",
+       "C23": "Art",
+       "D23": "Junior",
+       "E23": "1",
+       "F23": "60",
+       "A24": "HC123",
+       "B24": "Week 3",
+       "C24": "Coding",
+       "D24": "Infant",
+       "E24": "1",
+       "F24": "80",
+       "A25": "HC124",
+       "B25": "Week 3",
+       "C25": "Drama",
+       "D25": "Senior",
+       "E25": "1",
+       "F25": "65"
+      },
+      "cols": 7,
+      "rows": 32,
+      "adv": [
+       "outline",
+       "subt"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 104,
+       "C": 104,
+       "D": 72,
+       "E": 80,
+       "F": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "sort": true
+     },
+     "hint": "At each change in: Camp. Add subtotal to: Fee only. Then click 2 at the top left of the sheet.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "C8:F8",
+       "label": "Row 8 shows the total fee for Art",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Art Total",
+         "",
+         "",
+         600
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C15:F15",
+       "label": "Row 15 shows the total fee for Coding",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Coding Total",
+         "",
+         "",
+         800
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C22:F22",
+       "label": "Row 22 shows the total fee for Drama",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Drama Total",
+         "",
+         "",
+         650
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C29:F29",
+       "label": "Row 29 shows the total fee for Sport",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Sport Total",
+         "",
+         "",
+         715
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C30:F30",
+       "label": "Row 30 shows the grand total",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Grand Total",
+         "",
+         "",
+         2765
+        ]
+       ]
+      },
+      {
+       "type": "rows_shown",
+       "cell": "A1",
+       "label": "Only the heading, the subtotals and the grand total show",
+       "fail": "{got}.",
+       "is": [
+        1,
+        8,
+        15,
+        22,
+        29,
+        30
+       ]
+      }
+     ],
+     "solution": [
+      "Sort A2:F25 by C: A to Z",
+      "Subtotal A1:F25 at each change in C: Sum of F",
+      "Show level 2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 2a: camps and weeks",
+     "html": "<ol><li>Make a pivot table of the whole list. Put <strong>Camp</strong> in Rows and <strong>Week</strong> in Columns, and show the total <strong>Fee</strong>.</li><li>Put <strong>Age</strong> in Filters and show only <strong>Junior</strong>.</li><li>Make a <strong>column</strong> pivot chart with the title <strong>Junior fees by camp and week</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Booking",
+       "B1": "Week",
+       "C1": "Camp",
+       "D1": "Age",
+       "E1": "Children",
+       "F1": "Fee",
+       "A2": "HC101",
+       "B2": "Week 1",
+       "C2": "Sport",
+       "D2": "Junior",
+       "E2": "2",
+       "F2": "110",
+       "A3": "HC102",
+       "B3": "Week 1",
+       "C3": "Art",
+       "D3": "Infant",
+       "E3": "1",
+       "F3": "60",
+       "A4": "HC103",
+       "B4": "Week 1",
+       "C4": "Coding",
+       "D4": "Senior",
+       "E4": "1",
+       "F4": "80",
+       "A5": "HC104",
+       "B5": "Week 1",
+       "C5": "Drama",
+       "D5": "Junior",
+       "E5": "3",
+       "F5": "195",
+       "A6": "HC105",
+       "B6": "Week 1",
+       "C6": "Art",
+       "D6": "Junior",
+       "E6": "2",
+       "F6": "120",
+       "A7": "HC106",
+       "B7": "Week 1",
+       "C7": "Sport",
+       "D7": "Senior",
+       "E7": "1",
+       "F7": "55",
+       "A8": "HC107",
+       "B8": "Week 1",
+       "C8": "Coding",
+       "D8": "Junior",
+       "E8": "2",
+       "F8": "160",
+       "A9": "HC108",
+       "B9": "Week 1",
+       "C9": "Drama",
+       "D9": "Infant",
+       "E9": "1",
+       "F9": "65",
+       "A10": "HC109",
+       "B10": "Week 2",
+       "C10": "Art",
+       "D10": "Junior",
+       "E10": "3",
+       "F10": "180",
+       "A11": "HC110",
+       "B11": "Week 2",
+       "C11": "Sport",
+       "D11": "Infant",
+       "E11": "2",
+       "F11": "110",
+       "A12": "HC111",
+       "B12": "Week 2",
+       "C12": "Coding",
+       "D12": "Junior",
+       "E12": "1",
+       "F12": "80",
+       "A13": "HC112",
+       "B13": "Week 2",
+       "C13": "Drama",
+       "D13": "Senior",
+       "E13": "2",
+       "F13": "130",
+       "A14": "HC113",
+       "B14": "Week 2",
+       "C14": "Sport",
+       "D14": "Junior",
+       "E14": "4",
+       "F14": "220",
+       "A15": "HC114",
+       "B15": "Week 2",
+       "C15": "Art",
+       "D15": "Senior",
+       "E15": "1",
+       "F15": "60",
+       "A16": "HC115",
+       "B16": "Week 2",
+       "C16": "Coding",
+       "D16": "Senior",
+       "E16": "2",
+       "F16": "160",
+       "A17": "HC116",
+       "B17": "Week 2",
+       "C17": "Drama",
+       "D17": "Junior",
+       "E17": "1",
+       "F17": "65",
+       "A18": "HC117",
+       "B18": "Week 3",
+       "C18": "Coding",
+       "D18": "Junior",
+       "E18": "3",
+       "F18": "240",
+       "A19": "HC118",
+       "B19": "Week 3",
+       "C19": "Art",
+       "D19": "Infant",
+       "E19": "2",
+       "F19": "120",
+       "A20": "HC119",
+       "B20": "Week 3",
+       "C20": "Sport",
+       "D20": "Junior",
+       "E20": "1",
+       "F20": "55",
+       "A21": "HC120",
+       "B21": "Week 3",
+       "C21": "Drama",
+       "D21": "Junior",
+       "E21": "2",
+       "F21": "130",
+       "A22": "HC121",
+       "B22": "Week 3",
+       "C22": "Sport",
+       "D22": "Senior",
+       "E22": "3",
+       "F22": "165",
+       "A23": "HC122",
+       "B23": "Week 3",
+       "C23": "Art",
+       "D23": "Junior",
+       "E23": "1",
+       "F23": "60",
+       "A24": "HC123",
+       "B24": "Week 3",
+       "C24": "Coding",
+       "D24": "Infant",
+       "E24": "1",
+       "F24": "80",
+       "A25": "HC124",
+       "B25": "Week 3",
+       "C25": "Drama",
+       "D25": "Senior",
+       "E25": "1",
+       "F25": "65"
+      },
+      "cols": 7,
+      "rows": 26,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 104,
+       "C": 104,
+       "D": 72,
+       "E": 80,
+       "F": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1"
+      ]
+     },
+     "hint": "Tick Camp and Fee. Use the arrows beside Week and Age. The filter is beside (All), above the pivot table. The title is in + Elements.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Camp is in Rows, Week is in Columns and Age is in Filters",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Camp"
+        ],
+        "cols": [
+         "Week"
+        ],
+        "flt": [
+         "Age"
+        ]
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Sum of Fee",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Fee"
+       ]
+      },
+      {
+       "type": "pivot_shows",
+       "cell": "A1",
+       "label": "The filter shows only Junior",
+       "fail": "{got}.",
+       "field": "Age",
+       "is": [
+        "Junior"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The grand total is right",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Fee",
+       "is": 1615
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "There is a column chart with the right title",
+       "fail": "{got}.",
+       "kind": "column",
+       "title": "Junior fees by camp and week"
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:F25",
+      "Pivot rows: Camp",
+      "Pivot columns: Week",
+      "Pivot values: Sum of Fee",
+      "Pivot filters: Age",
+      "Show only Age: Junior",
+      "Pivot chart: Column",
+      "Pivot chart title: Junior fees by camp and week"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 2b: the average booking",
+     "html": "<ol><li>Make a pivot table that shows the <strong>average Fee</strong> for each <strong>Camp</strong>. Use every booking.</li><li>Show the averages with two decimal places.</li><li>Which camp has the highest average? Type its name in <strong>H2</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Booking",
+       "B1": "Week",
+       "C1": "Camp",
+       "D1": "Age",
+       "E1": "Children",
+       "F1": "Fee",
+       "A2": "HC101",
+       "B2": "Week 1",
+       "C2": "Sport",
+       "D2": "Junior",
+       "E2": "2",
+       "F2": "110",
+       "A3": "HC102",
+       "B3": "Week 1",
+       "C3": "Art",
+       "D3": "Infant",
+       "E3": "1",
+       "F3": "60",
+       "A4": "HC103",
+       "B4": "Week 1",
+       "C4": "Coding",
+       "D4": "Senior",
+       "E4": "1",
+       "F4": "80",
+       "A5": "HC104",
+       "B5": "Week 1",
+       "C5": "Drama",
+       "D5": "Junior",
+       "E5": "3",
+       "F5": "195",
+       "A6": "HC105",
+       "B6": "Week 1",
+       "C6": "Art",
+       "D6": "Junior",
+       "E6": "2",
+       "F6": "120",
+       "A7": "HC106",
+       "B7": "Week 1",
+       "C7": "Sport",
+       "D7": "Senior",
+       "E7": "1",
+       "F7": "55",
+       "A8": "HC107",
+       "B8": "Week 1",
+       "C8": "Coding",
+       "D8": "Junior",
+       "E8": "2",
+       "F8": "160",
+       "A9": "HC108",
+       "B9": "Week 1",
+       "C9": "Drama",
+       "D9": "Infant",
+       "E9": "1",
+       "F9": "65",
+       "A10": "HC109",
+       "B10": "Week 2",
+       "C10": "Art",
+       "D10": "Junior",
+       "E10": "3",
+       "F10": "180",
+       "A11": "HC110",
+       "B11": "Week 2",
+       "C11": "Sport",
+       "D11": "Infant",
+       "E11": "2",
+       "F11": "110",
+       "A12": "HC111",
+       "B12": "Week 2",
+       "C12": "Coding",
+       "D12": "Junior",
+       "E12": "1",
+       "F12": "80",
+       "A13": "HC112",
+       "B13": "Week 2",
+       "C13": "Drama",
+       "D13": "Senior",
+       "E13": "2",
+       "F13": "130",
+       "A14": "HC113",
+       "B14": "Week 2",
+       "C14": "Sport",
+       "D14": "Junior",
+       "E14": "4",
+       "F14": "220",
+       "A15": "HC114",
+       "B15": "Week 2",
+       "C15": "Art",
+       "D15": "Senior",
+       "E15": "1",
+       "F15": "60",
+       "A16": "HC115",
+       "B16": "Week 2",
+       "C16": "Coding",
+       "D16": "Senior",
+       "E16": "2",
+       "F16": "160",
+       "A17": "HC116",
+       "B17": "Week 2",
+       "C17": "Drama",
+       "D17": "Junior",
+       "E17": "1",
+       "F17": "65",
+       "A18": "HC117",
+       "B18": "Week 3",
+       "C18": "Coding",
+       "D18": "Junior",
+       "E18": "3",
+       "F18": "240",
+       "A19": "HC118",
+       "B19": "Week 3",
+       "C19": "Art",
+       "D19": "Infant",
+       "E19": "2",
+       "F19": "120",
+       "A20": "HC119",
+       "B20": "Week 3",
+       "C20": "Sport",
+       "D20": "Junior",
+       "E20": "1",
+       "F20": "55",
+       "A21": "HC120",
+       "B21": "Week 3",
+       "C21": "Drama",
+       "D21": "Junior",
+       "E21": "2",
+       "F21": "130",
+       "A22": "HC121",
+       "B22": "Week 3",
+       "C22": "Sport",
+       "D22": "Senior",
+       "E22": "3",
+       "F22": "165",
+       "A23": "HC122",
+       "B23": "Week 3",
+       "C23": "Art",
+       "D23": "Junior",
+       "E23": "1",
+       "F23": "60",
+       "A24": "HC123",
+       "B24": "Week 3",
+       "C24": "Coding",
+       "D24": "Infant",
+       "E24": "1",
+       "F24": "80",
+       "A25": "HC124",
+       "B25": "Week 3",
+       "C25": "Drama",
+       "D25": "Senior",
+       "E25": "1",
+       "F25": "65",
+       "H1": "Highest"
+      },
+      "cols": 8,
+      "rows": 26,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 104,
+       "C": 104,
+       "D": 72,
+       "E": 80,
+       "F": 64,
+       "G": 40,
+       "H": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "H1"
+      ],
+      "target": [
+       "H2"
+      ]
+     },
+     "hint": "Click a cell in the list, not in column H. Open Value Field Settings to choose Average and the number format.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Only Camp is in Rows, and Columns is empty",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Camp"
+        ],
+        "cols": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Average of Fee",
+       "fail": "{got}.",
+       "is": [
+        "Average of Fee"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The grand total uses every booking",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Average of Fee",
+       "is": 115.20833333333333
+      },
+      {
+       "type": "pivot_format",
+       "cell": "A1",
+       "label": "The averages show two decimal places",
+       "fail": "{got}.",
+       "is": "number"
+      },
+      {
+       "type": "text",
+       "cell": "H2",
+       "label": "H2 holds the camp with the highest average",
+       "fail": "Look for the biggest average in the pivot table.",
+       "is": "Coding"
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:F25",
+      "Pivot rows: Camp",
+      "Pivot values: Average of Fee",
+      "Pivot number format: 2 decimals",
+      "H2: Coding"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": true,
+     "html": "<ol><li>Download the <strong>practice file</strong> below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do both parts of the exam task again in Excel.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>), then compare with the model answer.</li></ol>"
+    }
+   ]
   }
  ]
 }

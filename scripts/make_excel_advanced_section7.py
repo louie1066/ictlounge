@@ -1,11 +1,13 @@
 """Builds content/excel-advanced/section-7.json (Excel Advanced, Section 7 Summarising Data). Run: python3 scripts/make_excel_advanced_section7.py
-Diagrams: scripts/make_excel_advanced_diagrams.py 7. Test the tasks with: node scripts/test_excel_tasks.js excel-advanced
-PR 7a (this file so far): lessons 1 to 3 (SUBTOTAL, subtotals, groups). PR 7b adds lessons 4 to 8 (pivot tables, pivot charts, exam task), notes and practice files.
+Diagrams: scripts/make_excel_advanced_diagrams.py 7 7b. Notes: scripts/make_excel_advanced_notes7.py. Practice files: scripts/make_excel_advanced_practice.py 7. Test the tasks with: node scripts/test_excel_tasks.js excel-advanced
+Lessons 1 to 3: SUBTOTAL, subtotals and groups. Lessons 4 to 8: pivot tables, pivot charts (js/excel-pivot.js) and the exam task.
 
-Syllabus: Cambridge International AS & A Level IT (9626), 8.1 (SUBTOTAL) and 8.3 (subtotals and groups). All data and tasks are original. The key word cards (T)
+Syllabus: Cambridge International AS & A Level IT (9626), 8.1 (SUBTOTAL), 8.3 (subtotals, groups, pivot tables and pivot charts) and 17. All data and tasks are original. The key word cards (T)
 and Remember sentences (REM) are as Mark approved them on 22 Dec 2026 (claude/excel-advanced-section7-proposal.md): do not reword them.
 Microsoft support pages: SUBTOTAL always leaves out rows that a filter hides, 101 to 111 also leave out rows hidden by hand, and other subtotals in the range are
-ignored; the Subtotal box works on an ordinary range, not on an Excel table; grand totals come from the detail rows; an outline has up to eight levels."""
+ignored; the Subtotal box works on an ordinary range, not on an Excel table; grand totals come from the detail rows; an outline has up to eight levels.
+A pivot table's average grand total uses every record; to swap the axis and legend of a pivot chart, pivot the row and column labels; a refresh of an ordinary
+range does not reach new rows under it, but an Excel table grows by itself; a pivot chart cannot be a scatter, stock or bubble chart. Checked 22 Dec 2026."""
 import json
 import sys
 from pathlib import Path
@@ -26,6 +28,19 @@ T = {
     "Group": ("Rows or columns that you can open and close together.", "Data > Outline > Group", None),
     "Outline": ("The lines and buttons at the edge of the sheet that open and close groups.", "1 2 3 + \u2212", None),
     "Outline level": ("How much detail shows. Level 1 shows the least.", "1: only the grand total", None),
+    "Pivot table": ("A table that summarises a long list without any formulas.", "Insert > PivotTable", None),
+    "Source data": ("The list that a pivot table gets its numbers from.", "Table/Range: A1:C8", "A1:C8"),
+    "PivotTable Fields": ("The list of your column headings. Tick or drag them to build the table.", "\u2611 Drink  \u2611 Sold", None),
+    "Values area": ("The place for the numbers to add up, count or average.", "Values: Sum of Sold", "Sum of Sold"),
+    "Rows area": ("Each different value in this field gets its own row.", "Rows: Type", "Type"),
+    "Columns area": ("Each different value in this field gets its own column.", "Columns: Day", "Day"),
+    "Pivot": ("To swap or move the fields to see the data in a new way.", "Rows \u2194 Columns", None),
+    "Filters area": ("A field here gives one filter for the whole pivot table.", "Filters: Year", "Year"),
+    "Value Field Settings": ("The box where you change Sum to Count, Average, Max or Min.", "Average of Metres", "Average"),
+    "Refresh": ("Updates the pivot table after the source data changes.", "PivotTable Analyze > Refresh", None),
+    "Pivot chart": ("A chart that is linked to a pivot table.", "PivotTable Analyze > PivotChart", None),
+    "Axis (Categories)": ("The field along the bottom of the chart. It is the Rows field.", "Rows: Team", "Team"),
+    "Legend (Series)": ("The field that gives each colour. It is the Columns field.", "Columns: Month", "Month"),
 }
 
 
@@ -44,7 +59,21 @@ REM = [None,
        "To take the subtotals away, open the Subtotal box again and choose Remove All.",
        "Click 1, 2 or 3 to choose how much detail to show.",
        "Closing a group hides its rows. It does not delete them.",
-       "Do not include the total row when you select the rows to group."]
+       "Do not include the total row when you select the rows to group.",
+       "Every column needs a heading, and the list must have no empty rows or columns.",
+       "Text fields go to Rows and number fields go to Values when you tick them.",
+       "A pivot table does not change your source data.",
+       "You cannot type over the totals in a pivot table. Change the source data instead.",
+       "Put the field with the most different values in Rows, so the table is not too wide.",
+       "Two fields in Rows make groups inside groups. The top field is the outer group.",
+       "To take a field out, untick it. Your data stays safe.",
+       "If you see Count when you want Sum, look for text in the number column.",
+       "The grand total of an average uses all the records. It is not the average of the averages.",
+       "If the numbers look old, choose Refresh. Newer versions of Excel can refresh by themselves.",
+       "New rows under the list are not included until you change the data source.",
+       "Filter the pivot chart and the pivot table changes too. It also works the other way.",
+       "To swap the axis and the legend, swap the Rows and Columns fields.",
+       "A pivot chart cannot be a scatter, stock or bubble chart."]
 
 
 def rem(*n):
@@ -59,6 +88,17 @@ MORE_BOX = {"path": "Data > Outline > Subtotal", "note": "Untick <strong>Replace
 GROUP_BOX = {"path": "Data > Outline > Group", "win": "Shift + Alt + Right Arrow", "mac": "Command + Shift + K", "note": "If you did not select whole rows, Excel asks: <strong>Rows</strong> or <strong>Columns</strong>? You can group columns in the same way."}
 EXAM_SORT = {"exam": True, "title": "Exam tip: sort first", "note": "If the task asks for a total <strong>for each</strong> team, town or type, sort by that column before you open the Subtotal box."}
 EXAM_LEVEL = {"exam": True, "title": "Exam tip: show only the totals", "note": "If the task says to show only the subtotals and the grand total, click <strong>2</strong> before you print or take a screenshot."}
+
+PIVOT_BOX = {"path": "Insert > PivotTable", "win": "Alt, N, V, T", "note": "Choose <strong>New Worksheet</strong> to put the pivot table on its own sheet. The <strong>PivotTable Fields</strong> list opens on the right when you click the pivot table."}
+HEAD_BOX = {"exam": True, "title": "Exam tip: look at the list first", "note": "Check the headings, and look for empty rows, before you click PivotTable. Then check that the <strong>Table/Range</strong> covers the whole list."}
+GONE_BOX = {"mouse": "Double-click a total. Excel opens a new sheet with the rows behind it.", "note": "This is a quick way to check where a number comes from. Your list does not change."}
+WIDE_BOX = {"mouse": "Drag a field from one box to another at the bottom of the PivotTable Fields list.", "note": "To see each number as a part of the whole, right-click a total and choose <strong>Show Values As > % of Grand Total</strong>."}
+DATE_BOX = {"mouse": "Right-click a date in the pivot table and choose <strong>Group</strong>. Then choose Months, Quarters or Years.", "note": "This turns a long list of dates into a few groups."}
+SLICE_BOX = {"path": "PivotTable Analyze > Filter > Insert Slicer", "note": "A <strong>slicer</strong> is a box with one button for each item. It does the same job as a filter, and everyone can see what is chosen."}
+VALUE_BOX = {"mouse": "Right-click a number in the pivot table and choose <strong>Value Field Settings</strong>.", "note": "Click <strong>Number Format</strong> in this box to choose the decimal places or a currency. The format stays when you move the fields."}
+FRESH_BOX = {"path": "PivotTable Analyze > Data > Refresh", "win": "Alt + F5", "note": "Some versions have an <strong>Auto Refresh</strong> button here. When it is on, you do not need to press Refresh. If your list is an <strong>Excel table</strong> (Ctrl + T), new rows are included when you refresh."}
+CHART_BOX = {"path": "PivotTable Analyze > Tools > PivotChart", "note": "Click a cell in the pivot table first. Choose the type of chart, then click <strong>OK</strong>."}
+EXAM_CHART = {"exam": True, "title": "Exam tip: finish the chart", "note": "A chart needs a clear title. If it has axes, add a title to each axis too, unless the task says something else."}
 
 
 # ---------- Sheets ----------
@@ -106,6 +146,47 @@ def shows(rows, label):
 
 def tot(cells, rows, label):
     return fix(chk("values", cells, label, "{got}.", is_=rows))
+
+
+def pivot(cells, cols, rows, widths, state=None, adv=(), **kw):
+    """A list with the PivotTable buttons. state: the pivot table it starts with (see js/excel-pivot.js)."""
+    return data(cells, cols, rows, ["pivot", *adv], widths, **({"state": {"pivot": state}} if state else {}), **kw)
+
+
+def pc(what, label, **kw):
+    """A pivot check (js/excel-pivot.js): what is fields, values, shows, cell, source, format, fresh or chart."""
+    return fix({"type": f"pivot_{what}", "cell": "A1", "label": label, "fail": "{got}."} | kw)
+
+
+def fields(label, **areas):
+    return pc("fields", label, is_=areas)
+
+
+def pcell(at, val, n, label):
+    return pc("cell", label, at=at, val=val, is_=n)
+
+
+# The exam task: made-up bookings for a holiday camp
+PRICE = {"Art": 60, "Coding": 80, "Drama": 65, "Sport": 55}
+CAMP_ROWS = [("Week 1", "Sport", "Junior", 2), ("Week 1", "Art", "Infant", 1), ("Week 1", "Coding", "Senior", 1), ("Week 1", "Drama", "Junior", 3), ("Week 1", "Art", "Junior", 2), ("Week 1", "Sport", "Senior", 1),
+             ("Week 1", "Coding", "Junior", 2), ("Week 1", "Drama", "Infant", 1), ("Week 2", "Art", "Junior", 3), ("Week 2", "Sport", "Infant", 2), ("Week 2", "Coding", "Junior", 1), ("Week 2", "Drama", "Senior", 2),
+             ("Week 2", "Sport", "Junior", 4), ("Week 2", "Art", "Senior", 1), ("Week 2", "Coding", "Senior", 2), ("Week 2", "Drama", "Junior", 1), ("Week 3", "Coding", "Junior", 3), ("Week 3", "Art", "Infant", 2),
+             ("Week 3", "Sport", "Junior", 1), ("Week 3", "Drama", "Junior", 2), ("Week 3", "Sport", "Senior", 3), ("Week 3", "Art", "Junior", 1), ("Week 3", "Coding", "Infant", 1), ("Week 3", "Drama", "Senior", 1)]
+CAMP_HEAD = ["Booking", "Week", "Camp", "Age", "Children", "Fee"]
+CAMP = [[f"HC{101 + k}", w, c, a, str(n), str(n * PRICE[c])] for k, (w, c, a, n) in enumerate(CAMP_ROWS)]
+CAMPS, NC = sorted(PRICE), len(CAMP) + 1
+CAMP_W = {"A": 84, "B": 104, "C": 104, "D": 72, "E": 80, "F": 64}
+CAMP_TITLE = "Junior fees by camp and week"
+
+
+def camp(col, **only):
+    """The numbers in column col (4 Children, 5 Fee) for the bookings that match, such as camp(5, camp="Art")."""
+    at = {"week": 1, "camp": 2, "age": 3}
+    return [int(r[col]) for r in CAMP if all(r[at[k]] == v for k, v in only.items())]
+
+
+def avg(n):
+    return sum(n) / len(n)
 
 
 def lessons():
@@ -278,6 +359,294 @@ def lessons():
              "hint": "The total rows should not be in a group. Click A5, then Ungroup. Do the same for A8.",
              "checks": [groups(["2:4", "6:7"], "The months are in two groups, and the total rows are in none"), shows([1, 5, 8, 9], "Only the heading and the totals show")],
              "solution": ["Ungroup rows 5:5", "Ungroup rows 8:8", "Show level 1"]},
+        ]})
+
+    # ---------- Lesson 4: the first pivot table ----------
+    juice = [["Mango", "Small", "12"], ["Berry", "Large", "8"], ["Mango", "Large", "15"], ["Lime", "Small", "6"], ["Berry", "Small", "10"], ["Lime", "Large", "9"], ["Mango", "Small", "7"]]
+    parts = [["Lego", "", "4"], ["Chess", "Tom", "3"], ["Lego", "Ana", "6"], ["Cards", "Eli", "2"], ["Chess", "Ana", "5"]]
+    steps_ = [["Mon", "Zara", "6200"], ["Mon", "Theo", "4100"], ["Tue", "Zara", "7500"], ["Tue", "Theo", "5300"], ["Wed", "Zara", "3900"], ["Wed", "Theo", "8000"]]
+    skate = [["Board", "Red", "3", "90"], ["Helmet", "Black", "5", "100"], ["Pads", "Black", "4", "60"], ["Board", "Blue", "2", "60"], ["Helmet", "Red", "1", "20"], ["Board", "Black", "4", "120"], ["Pads", "Blue", "2", "30"], ["Wheels", "Red", "6", "48"]]
+    coach = [["Ravi", "Judo", "2", "30"], ["Mina", "Yoga", "1", "12"], ["Ravi", "Judo", "3", "45"], ["Otto", "Yoga", "2", "24"], ["Mina", "Judo", "2", "30"], ["Otto", "Boxing", "4", "72"], ["Mina", "Boxing", "1", "18"]]
+    by_ = lambda rows, k, col: sum(int(r[col]) for r in rows if r[0] == k)
+    out.append({
+        "id": "your-first-pivot-table", "title": "Your First Pivot Table",
+        "summary": "Turn a long list into a short table of totals, without any formulas.",
+        "steps": [
+            {"type": "learn", "title": "From a list to a table",
+             "html": "<p>A juice bar wrote down every sale. How many of each drink did it sell?</p><!--term--><!--term--><!--term-->"
+                     "<ol><li>Click <strong>A2</strong>, then <strong>PivotTable</strong>. Click <strong>OK</strong>.</li><li>Tick <strong>Drink</strong> in the PivotTable Fields list.</li><li>Tick <strong>Sold</strong>.</li></ol>",
+             "terms": [term("Pivot table"), term("Source data"), term("PivotTable Fields")],
+             "image": img("list-to-pivot-table", "A list of seven sales goes through an arrow and becomes a pivot table. It has one row for each drink: Berry 18, Lime 15 and Mango 34, and a grand total of 67"),
+             "sheet": pivot(table(["Drink", "Size", "Sold"], juice), 4, 9, {"A": 84, "B": 76, "C": 68}),
+             "excel": PIVOT_BOX,
+             "after": "<p>The pivot table has one row for each drink: Berry <strong>18</strong>, Lime <strong>15</strong> and Mango <strong>34</strong>. You did not sort the list or type a formula. Tick <strong>Size</strong> too and see what happens.</p>",
+             "cheat": [{"code": "Insert > PivotTable", "say": "Summarise a list without formulas"}],
+             "remember": rem(12)},
+            {"type": "learn", "title": "Is the list ready?",
+             "html": "<p>Excel uses the headings as field names, so every column needs one.</p>"
+                     "<ol><li>Click <strong>A2</strong>, then <strong>PivotTable</strong> and <strong>OK</strong>. Read the message.</li><li>Click <strong>Cancel</strong>. Type <strong>Player</strong> in <strong>B1</strong>.</li><li>Try again. Tick <strong>Game</strong> and <strong>Hours</strong>.</li></ol>",
+             "sheet": pivot(table(["Game", "", "Hours"], [[g, n or "Ana", h] for g, n, h in parts]), 4, 7, {"A": 76, "B": 76, "C": 72}, target=["B1"]),
+             "excel": HEAD_BOX,
+             "after": "<p>Now it works. An empty row is a problem too. When you click one cell, Excel looks for the edge of the list, and it stops at an empty row.</p>",
+             "remember": rem(11)},
+            {"type": "quiz", "ask": "Which list is ready for a pivot table?",
+             "options": ["Every column has a heading, and there are no empty rows", "There is an empty row between the months", "Two columns have no heading", "There is an empty column in the middle"], "answer": 0, "explain": "Excel needs a name for every field, and the list must be in one block."},
+            {"type": "learn", "title": "Look, but do not type",
+             "html": "<p>This pivot table adds up the steps that two friends walked.</p><!--term-->"
+                     "<ol><li>Click <strong>Zara</strong>'s total in the pivot table. Look at the message under it.</li><li>On a computer, type <strong>9</strong> on the keyboard. What does the page say?</li><li>Untick <strong>Person</strong> and tick <strong>Day</strong>. Look at the list above. Did it change?</li></ol>",
+             "terms": [term("Values area")],
+             "sheet": pivot(table(["Day", "Person", "Steps"], steps_), 4, 8, {"A": 64, "B": 80, "C": 72}, {"from": "A1:C7", "rows": ["Person"], "values": ["Sum of Steps"]}),
+             "excel": GONE_BOX,
+             "after": "<p>The totals come from the list, so Excel does not let you change them. And when you build a new table, the list stays the same.</p>",
+             "remember": rem(13, 14)},
+            {"type": "quiz", "title": "Predict the result", "ask": "A list has 40 rows and 5 different cities. You tick City and Sales. How many rows does the pivot table have under its headings, with the grand total?",
+             "options": ["6", "5", "40", "41"], "answer": 0, "explain": "Each different city gets one row, and then there is the grand total: 5 + 1 = 6."},
+            {"type": "fill", "ask": "Put the steps in order to show the total miles for each driver.",
+             "code": ["1. Click a cell in the [[list]]", "2. Choose Insert > [[PivotTable]]", "3. Tick [[Driver]]: it goes to Rows", "4. Tick [[Miles]]: it goes to Values"], "extra": ["SUBTOTAL", "chart"],
+             "explain": "Driver holds text, so it goes to Rows. Miles holds numbers, so it goes to Values. You do not need to sort first."},
+            {"type": "code", "title": "Your turn: the skate shop",
+             "html": "<p>Make a pivot table that shows the total <strong>Paid</strong> for each <strong>Item</strong>. Do not use any other fields.</p>",
+             "sheet": pivot(table(["Item", "Colour", "Sold", "Paid"], skate), 5, 10, {"A": 80, "B": 76, "C": 60, "D": 64}),
+             "hint": "Click a cell in the list, then PivotTable and OK. Tick only Item and Paid.",
+             "checks": [fields("Item is in Rows, and nothing is in Columns or Filters", rows=["Item"], cols=[], flt=[]), pc("values", "Values shows the Sum of Paid", is_=["Sum of Paid"]),
+                        pcell({"Item": "Board"}, "Sum of Paid", by_(skate, "Board", 3), "The total for Board is right")],
+             "solution": ["Pivot table from A1:D9", "Pivot rows: Item", "Pivot values: Sum of Paid"]},
+            {"type": "code", "title": "Find the mistake: the wrong question",
+             "html": "<p>A sports club asked: <strong>How many hours did each coach work?</strong> This pivot table answers a different question. Change the fields so that it shows the total <strong>Hours</strong> for each <strong>Coach</strong>.</p>",
+             "sheet": pivot(table(["Coach", "Class", "Hours", "Pay"], coach), 5, 9, {"A": 72, "B": 76, "C": 68, "D": 60}, {"from": "A1:D8", "rows": ["Class"], "values": ["Sum of Pay"]}),
+             "hint": "Untick Class and Pay. Then tick Coach and Hours.",
+             "checks": [fields("Coach is the only field in Rows", rows=["Coach"], cols=[], flt=[]), pc("values", "Values shows only the Sum of Hours", is_=["Sum of Hours"]), pcell({"Coach": "Otto"}, "Sum of Hours", by_(coach, "Otto", 2), "The hours for Otto are right")],
+             "solution": ["Pivot rows: Coach", "Pivot values: Sum of Hours"]},
+        ]})
+
+    # ---------- Lesson 5: rows and columns ----------
+    loans = [["Comics", "Mon", "14"], ["Comics", "Tue", "9"], ["Novels", "Mon", "11"], ["Novels", "Tue", "16"], ["Guides", "Mon", "4"], ["Guides", "Tue", "6"], ["Comics", "Wed", "12"], ["Novels", "Wed", "8"]]
+    zoo = [["Forest", "Deer", "5"], ["Lake", "Otter", "6"], ["Forest", "Fox", "4"], ["Lake", "Duck", "10"], ["Forest", "Deer", "3"], ["Forest", "Owl", "3"]]
+    waste = [["7A", "Paper", "12"], ["7B", "Glass", "9"], ["7A", "Glass", "5"], ["7C", "Paper", "14"], ["7B", "Paper", "8"], ["7C", "Cans", "3"], ["7A", "Cans", "4"], ["7C", "Glass", "6"]]
+    bus = [["Ely", "Adult", "9"], ["York", "Adult", "14"], ["Bath", "Child", "6"], ["Ely", "Child", "3"], ["Hove", "Adult", "11"], ["Wells", "Child", "5"], ["Ripon", "Adult", "7"], ["York", "Child", "8"], ["Truro", "Adult", "4"]]
+    out.append({
+        "id": "pivot-table-rows-and-columns", "title": "Rows and Columns",
+        "summary": "Compare two things at once, and turn the table round in seconds.",
+        "steps": [
+            {"type": "learn", "title": "One field down, one field across",
+             "html": "<p>A library counts its loans. The pivot table shows each type of book. Now add the days.</p><!--term--><!--term-->"
+                     "<ol><li>Click the arrow beside <strong>Day</strong> in the PivotTable Fields list.</li><li>Choose <strong>Add to Columns</strong>. With a mouse, you can also drag Day to the Columns box.</li></ol>",
+             "terms": [term("Rows area"), term("Columns area")],
+             "image": img("pivot-table-areas", "The four areas of the PivotTable Fields list beside a pivot table. The Rows field goes down the side, the Columns field goes across the top, the Values are the numbers in the middle and the Filters field is above the table"),
+             "sheet": pivot(table(["Type", "Day", "Loans"], loans), 4, 10, {"A": 80, "B": 60, "C": 68}, {"from": "A1:C9", "rows": ["Type"], "values": ["Sum of Loans"]}),
+             "excel": WIDE_BOX,
+             "after": "<p>Find Novels and go across to Tue: <strong>16</strong>. The cell for Guides on Wed is empty, because the list has no row for it.</p>",
+             "cheat": [{"code": "Rows: Type, Columns: Day", "say": "Types go down and days go across"}],
+             "remember": rem(15)},
+            {"type": "learn", "title": "Turn the table round",
+             "html": "<p>This is the same table. Swap the two fields.</p><!--term-->"
+                     "<ol><li>In the <strong>Columns</strong> box, click <strong>Day</strong> and choose <strong>Move to Rows</strong>.</li><li>In the <strong>Rows</strong> box, click <strong>Type</strong> and choose <strong>Move to Columns</strong>.</li></ol>",
+             "terms": [term("Pivot")],
+             "sheet": pivot(table(["Type", "Day", "Loans"], loans), 4, 10, {"A": 80, "B": 60, "C": 68}, {"from": "A1:C9", "rows": ["Type"], "cols": ["Day"], "values": ["Sum of Loans"]}),
+             "after": "<p>The days go down now and the types go across. Every number is the same as before, and so is the grand total: <strong>80</strong>. This quick turn is why it is called a <strong>pivot</strong> table.</p>"},
+            {"type": "quiz", "ask": "A list has 30 different shops and 4 seasons. Where do you put the fields to get a table that is easy to read?",
+             "options": ["Shop in Rows, Season in Columns", "Season in Rows, Shop in Columns", "Both in Values", "Both in Columns"], "answer": 0, "explain": "30 columns do not fit on a screen. 30 rows and 4 columns do."},
+            {"type": "learn", "title": "Groups inside groups",
+             "html": "<p>A wildlife park counts the meals for its animals.</p>"
+                     "<ol><li>Tick <strong>Animal</strong>. It goes under <strong>Zone</strong> in the Rows box.</li><li>In the Rows box, click <strong>Animal</strong> and choose <strong>Move Up</strong>. What a strange table! Click <strong>Undo</strong>.</li><li>Untick <strong>Zone</strong>, then tick it again.</li></ol>",
+             "sheet": pivot(table(["Zone", "Animal", "Meals"], zoo), 4, 8, {"A": 76, "B": 76, "C": 68}, {"from": "A1:C7", "rows": ["Zone"], "values": ["Sum of Meals"]}),
+             "excel": DATE_BOX,
+             "after": "<p>With Zone at the top, each zone has a total in bold, and its animals are under it. The order in the Rows box matters: when you tick Zone again, it goes to the <strong>bottom</strong> of the box.</p>",
+             "remember": rem(16, 17)},
+            {"type": "quiz", "title": "Predict the result", "ask": "Rows holds Country and then City. What do you see in the pivot table?",
+             "options": ["Each country, with its cities under it", "Each city, with its countries under it", "Countries down the side and cities across the top", "Only the countries"], "answer": 0, "explain": "The field at the top of the Rows box is the outer group."},
+            {"type": "fill", "ask": "You want one row for each month, one column for each shop, and the total sales in the middle.",
+             "code": ["Rows: [[Month]]", "Columns: [[Shop]]", "Values: Sum of [[Sales]]"], "extra": ["Total", "Filters"],
+             "explain": "Rows go down, columns go across, and the numbers go in Values."},
+            {"type": "code", "title": "Your turn: the recycling week",
+             "html": "<p>Three classes collected things to recycle. Make a pivot table with one row for each <strong>Class</strong> and one column for each <strong>Material</strong>. It should show the total <strong>Kilos</strong>.</p>",
+             "sheet": pivot(table(["Class", "Material", "Kilos"], waste), 4, 10, {"A": 68, "B": 84, "C": 64}),
+             "hint": "Tick Class and Kilos. For Material, click its arrow and choose Add to Columns.",
+             "checks": [fields("Class is in Rows and Material is in Columns", rows=["Class"], cols=["Material"], flt=[]), pc("values", "Values shows the Sum of Kilos", is_=["Sum of Kilos"]), pcell({"Class": "7C", "Material": "Paper"}, "Sum of Kilos", 14, "The number for class 7C and Paper is right")],
+             "solution": ["Pivot table from A1:C9", "Pivot rows: Class", "Pivot columns: Material", "Pivot values: Sum of Kilos"]},
+            {"type": "code", "title": "Find the mistake: too wide",
+             "html": "<p>This pivot table of bus tickets is so wide that nobody can read it on a phone. Turn it round, so that the <strong>towns</strong> go down and the <strong>tickets</strong> go across.</p>",
+             "sheet": pivot(table(["Town", "Ticket", "Sold"], bus), 4, 11, {"A": 72, "B": 72, "C": 60}, {"from": "A1:C10", "rows": ["Ticket"], "cols": ["Town"], "values": ["Sum of Sold"]}),
+             "hint": "Move Town to Rows first. Then move Ticket to Columns.",
+             "checks": [fields("Only Town is in Rows and only Ticket is in Columns", rows=["Town"], cols=["Ticket"], flt=[]), pc("values", "Values still shows the Sum of Sold", is_=["Sum of Sold"])],
+             "solution": ["Pivot columns: none", "Pivot rows: Town", "Pivot columns: Ticket"]},
+        ]})
+
+    # ---------- Lesson 6: filter, calculate, refresh ----------
+    votes = [["Zoo", "Year 7", "18"], ["Farm", "Year 7", "9"], ["Museum", "Year 7", "5"], ["Zoo", "Year 8", "7"], ["Farm", "Year 8", "11"], ["Museum", "Year 8", "16"]]
+    plane = [["Dart", "Ali", "12"], ["Dart", "Bea", "18"], ["Dart", "Cem", "15"], ["Glider", "Ali", "20"], ["Glider", "Bea", "24"]]
+    walk = [["Uma", "Red", "7"], ["Jon", "Blue", "8"], ["Lia", "Red", "9 km"], ["Max", "Blue", "5"], ["Noa", "Red", "6"]]
+    plant = [["Fern", "Ivo", "5"], ["Cactus", "Nia", "8"], ["Fern", "Nia", "7"], ["Mint", "Ivo", "4"]]
+    chess = [["G1", "Friday", "Easy", "12"], ["G2", "Friday", "Hard", "40"], ["G3", "Monday", "Easy", "30"], ["G4", "Friday", "Easy", "18"], ["G5", "Monday", "Hard", "22"], ["G6", "Friday", "Hard", "31"], ["G7", "Friday", "Easy", "15"], ["G8", "Monday", "Easy", "26"]]
+    till = [["Tea", "Mon", "20"], ["Cake", "Mon", "35"], ["Tea", "Tue", "25"], ["Cake", "Tue", "30"], ["Tea", "Wed", "15"], ["Cake", "Wed", "40"], ["Tea", "Thu", "30"], ["Cake", "Thu", "45"]]
+    out.append({
+        "id": "filter-calculate-and-refresh", "title": "Filter, Calculate and Refresh",
+        "summary": "Show one part of the data, change Sum to Average, and keep the numbers up to date.",
+        "steps": [
+            {"type": "learn", "title": "One filter for the whole table",
+             "html": "<p>Two year groups voted for a school trip. The zoo has the most votes. But what does Year 8 want?</p><!--term-->"
+                     "<ol><li>Click the arrow beside <strong>Year</strong> and choose <strong>Add to Filters</strong>.</li><li>Click the arrow beside <strong>(All)</strong>, above the pivot table.</li><li>Take away the tick from <strong>Year 7</strong>, then click <strong>OK</strong>.</li></ol>",
+             "terms": [term("Filters area")],
+             "sheet": pivot(table(["Trip", "Year", "Votes"], votes), 4, 8, {"A": 80, "B": 72, "C": 64}, {"from": "A1:C7", "rows": ["Trip"], "values": ["Sum of Votes"]}),
+             "excel": SLICE_BOX,
+             "after": "<p>Now the museum wins with <strong>16</strong> votes. The grand total changed from 66 to <strong>34</strong>, because it counts only Year 8.</p>",
+             "cheat": [{"code": "Filters: Year", "say": "One filter above the whole pivot table"}]},
+            {"type": "learn", "title": "Not only totals",
+             "html": "<p>Which paper plane flies further? A total is not fair, because Dart had more flights. Use an average.</p><!--term-->"
+                     "<ol><li>In the <strong>Values</strong> box, click <strong>Sum of Metres</strong>.</li><li>Choose <strong>Value Field Settings</strong>.</li><li>Choose <strong>Average</strong>, then click <strong>OK</strong>.</li></ol>",
+             "terms": [term("Value Field Settings")],
+             "image": img("average-of-all-records", "Five flights: Dart 12, 18 and 15, Glider 20 and 24. The average for Dart is 15 and for Glider 22. All five flights together have an average of 17.8, which is the grand total. The average of 15 and 22 is 18.5, and it is wrong"),
+             "sheet": pivot(table(["Plane", "Pilot", "Metres"], plane), 4, 7, {"A": 76, "B": 64, "C": 76}, {"from": "A1:C6", "rows": ["Plane"], "values": ["Sum of Metres"]}),
+             "excel": VALUE_BOX,
+             "after": "<p>Glider flies further: <strong>22</strong> metres, and Dart flies <strong>15</strong>. The grand total is <strong>17.8</strong>. Excel added all five flights and divided by 5.</p>",
+             "remember": rem(19)},
+            {"type": "learn", "title": "Why does it say Count?",
+             "html": "<p>This pivot table should add up the kilometres, but it says <strong>Count of Km</strong>. One cell in the list is text.</p>"
+                     "<ol><li>Find the text in column C. Change it to <strong>9</strong>.</li><li>Click <strong>Refresh</strong>.</li><li>Open <strong>Value Field Settings</strong> and choose <strong>Sum</strong>.</li></ol>",
+             "sheet": pivot(table(["Walker", "Team", "Km"], walk), 4, 7, {"A": 76, "B": 68, "C": 64}, {"from": "A1:C6", "rows": ["Team"], "values": ["Count of Km"]}),
+             "after": "<p>Red walked <strong>22</strong> km and Blue walked <strong>13</strong> km. The cell with <strong>9 km</strong> looks like a number, but Excel cannot add it up. When a column has text in it, Excel chooses Count.</p>",
+             "remember": rem(18)},
+            {"type": "quiz", "title": "Predict the result", "ask": "Team A has the scores 10, 10 and 10. Team B has one score: 20. A pivot table shows the average for each team. What is in the grand total?",
+             "options": ["12.5", "15", "50", "20"], "answer": 0, "explain": "All four scores add up to 50, and 50 / 4 = 12.5. The average of 10 and 20 is 15, but Excel does not use that."},
+            {"type": "learn", "title": "When the list changes",
+             "html": "<p>A pivot table keeps a copy of the list. Here you tell it when to look again.</p><!--term-->"
+                     "<ol><li>Change <strong>C2</strong> to <strong>15</strong>. The pivot table still shows 12 for Fern. Click <strong>Refresh</strong>.</li><li>Add a new row: <strong>Cactus</strong> in A6, <strong>Ivo</strong> in B6 and <strong>10</strong> in C6. Click <strong>Refresh</strong>. Nothing happens!</li><li>Click <strong>Change Data Source</strong>. Type <strong>A1:C6</strong> and click <strong>OK</strong>.</li></ol>",
+             "terms": [term("Refresh")],
+             "sheet": pivot(table(["Plant", "Seller", "Sold"], plant), 4, 7, {"A": 76, "B": 68, "C": 60}, {"from": "A1:C5", "rows": ["Plant"], "values": ["Sum of Sold"]}, target=["C2", "A6", "B6", "C6"]),
+             "excel": FRESH_BOX,
+             "after": "<p>Fern shows <strong>22</strong> after the first Refresh. Cactus changes from 8 to <strong>18</strong> only when the data source goes down to row 6.</p>",
+             "cheat": [{"code": "PivotTable Analyze > Refresh", "say": "Read the list again"}, {"code": "Change Data Source", "say": "Include new rows under the list"}],
+             "remember": rem(20, 21)},
+            {"type": "quiz", "ask": "You typed three new rows under your list and clicked Refresh. They are not in the pivot table. What do you do?",
+             "options": ["Change the data source", "Click Refresh again", "Sort the list", "Type the numbers in the pivot table"], "answer": 0, "explain": "The pivot table still reads the old range. The new range must include the three rows."},
+            {"type": "fill", "ask": "Match each job with the right tool.",
+             "code": ["Show only one country: [[Filters]]", "Show the average, not the total: [[Value Field Settings]]", "A number in the list has changed: [[Refresh]]", "There are new rows under the list: [[Change Data Source]]"], "extra": ["Subtotal"],
+             "explain": "Filters choose which records count. Value Field Settings choose the calculation. Refresh and Change Data Source bring in new data."},
+            {"type": "code", "title": "Your turn: the chess club",
+             "html": "<p>How long is a game on a <strong>Friday</strong>? Make a pivot table that shows the <strong>average</strong> number of <strong>Minutes</strong> for each <strong>Level</strong>. Put <strong>Night</strong> in Filters and show only Friday.</p>",
+             "sheet": pivot(table(["Game", "Night", "Level", "Minutes"], chess), 5, 10, {"A": 64, "B": 76, "C": 64, "D": 76}),
+             "hint": "Tick Level and Minutes. Add Night to Filters and use the arrow beside (All). Then change Sum to Average in Value Field Settings.",
+             "checks": [fields("Level is in Rows and Night is in Filters", rows=["Level"], cols=[], flt=["Night"]), pc("shows", "The filter shows only Friday", field="Night", is_=["Friday"]), pc("values", "Values shows the Average of Minutes", is_=["Average of Minutes"]),
+                        pcell({"Level": "Easy"}, "Average of Minutes", 15, "The average for Easy is right")],
+             "solution": ["Pivot table from A1:D9", "Pivot rows: Level", "Pivot values: Average of Minutes", "Pivot filters: Night", "Show only Night: Friday"]},
+            {"type": "code", "title": "Find the mistake: where is Thursday?",
+             "html": "<p>A café added its sales for <strong>Thursday</strong> to the list, but the pivot table does not show them. Make the pivot table use the whole list.</p>",
+             "sheet": pivot(table(["Item", "Day", "Sales"], till), 4, 10, {"A": 68, "B": 60, "C": 64}, {"from": "A1:C7", "rows": ["Day"], "cols": ["Item"], "values": ["Sum of Sales"]}),
+             "hint": "Refresh is not enough. Click Change Data Source and include row 9.",
+             "checks": [pc("source", "The data source is the whole list", is_="A1:C9"), pc("fresh", "The pivot table matches the list"), pcell({}, "Sum of Sales", sum(int(r[2]) for r in till), "The grand total includes Thursday")],
+             "solution": ["Pivot source A1:C9"]},
+        ]})
+
+    # ---------- Lesson 7: pivot charts ----------
+    goals = [["Owls", "May", "6"], ["Foxes", "May", "4"], ["Owls", "Jun", "3"], ["Foxes", "Jun", "8"], ["Hawks", "May", "5"], ["Hawks", "Jun", "2"]]
+    gw = {"A": 72, "B": 68, "C": 64}
+    beach = [["North", "Bottles", "24"], ["South", "Bottles", "31"], ["North", "Bags", "12"], ["South", "Bags", "9"], ["East", "Bottles", "18"], ["East", "Bags", "20"], ["North", "Bottles", "10"]]
+    rain = [["Lima", "Jan", "3"], ["Oslo", "Jan", "54"], ["Lima", "Feb", "2"], ["Oslo", "Feb", "41"], ["Lima", "Mar", "4"], ["Oslo", "Mar", "48"], ["Lima", "Apr", "1"], ["Oslo", "Apr", "45"]]
+    rain = [[{"Lima": "Dry Bay", "Oslo": "Wet Hill"}[a], b, c] for a, b, c in rain]
+    out.append({
+        "id": "pivot-charts", "title": "Pivot Charts",
+        "summary": "Draw a pivot table, and change the picture by moving the fields.",
+        "steps": [
+            {"type": "learn", "title": "A chart that follows the table",
+             "html": "<p>The pivot table shows the goals of three teams. Draw it.</p><!--term--><!--term-->"
+                     "<ol><li>Click <strong>PivotChart</strong>.</li><li>Click <strong>+ Elements</strong>. Change the chart title to <strong>Goals by team</strong>, then click <strong>OK</strong>.</li></ol>",
+             "terms": [term("Pivot chart"), term("Axis (Categories)")],
+             "sheet": pivot(table(["Team", "Month", "Goals"], goals), 4, 8, gw, {"from": "A1:C7", "rows": ["Team"], "values": ["Sum of Goals"]}),
+             "excel": CHART_BOX,
+             "after": "<p>Each row of the pivot table is one column in the chart. The grand total is not in the chart, because it would make the other columns look very small.</p>",
+             "cheat": [{"code": "PivotTable Analyze > PivotChart", "say": "Draw the pivot table"}]},
+            {"type": "learn", "title": "Colours come from Columns",
+             "html": "<p>Now compare the two months.</p><!--term-->"
+                     "<ol><li>Add <strong>Month</strong> to <strong>Columns</strong>. Each month gets a colour.</li><li>Swap the fields: move <strong>Month</strong> to Rows, then move <strong>Team</strong> to Columns.</li></ol>",
+             "terms": [term("Legend (Series)")],
+             "image": img("pivot-chart-swap", "The same goals in two pivot charts. With Team in Rows and Month in Columns, the teams are along the axis and the months are the colours. With the fields swapped, the months are along the axis and the teams are the colours"),
+             "sheet": pivot(table(["Team", "Month", "Goals"], goals), 4, 8, gw, {"from": "A1:C7", "rows": ["Team"], "values": ["Sum of Goals"], "chart": {"type": "column"}}),
+             "excel": EXAM_CHART,
+             "after": "<p>The first chart helps you to compare the <strong>months</strong> of one team. The second chart helps you to compare the <strong>teams</strong> in one month. Choose the one that answers your question.</p>",
+             "remember": rem(23)},
+            {"type": "quiz", "ask": "You want the days along the bottom of a pivot chart and one colour for each shop. Where do the fields go?",
+             "options": ["Day in Rows, Shop in Columns", "Shop in Rows, Day in Columns", "Day in Values, Shop in Rows", "Day in Filters, Shop in Columns"], "answer": 0, "explain": "The Rows field is along the axis. The Columns field gives the colours."},
+            {"type": "learn", "title": "Filter the picture",
+             "html": "<p>A pivot chart has its own filter buttons.</p>"
+                     "<ol><li>Click the <strong>Team</strong> button above the chart. Take away the tick from <strong>Hawks</strong> and click <strong>OK</strong>.</li><li>Look at the pivot table. Hawks is not there now.</li><li>Try the types in <strong>Change Chart Type</strong>. Can you make a scatter chart?</li></ol>",
+             "sheet": pivot(table(["Team", "Month", "Goals"], goals), 4, 8, gw, {"from": "A1:C7", "rows": ["Team"], "cols": ["Month"], "values": ["Sum of Goals"], "chart": {"type": "column", "title": "Goals by team and month"}}),
+             "after": "<p>The chart and the table are two views of the same data, so a filter works on both. In a pie chart, only the first month shows, because a pie can show one series only.</p>",
+             "remember": rem(22, 24)},
+            {"type": "quiz", "title": "Predict the result", "ask": "A pivot chart shows sales for four cities. In the pivot table, you filter out one city. What happens to the chart?",
+             "options": ["It shows three cities", "It still shows four cities", "It disappears", "It turns into a pie chart"], "answer": 0, "explain": "The chart is linked to the pivot table. When one changes, the other changes too."},
+            {"type": "fill", "ask": "Where does each part of a pivot chart come from?",
+             "code": ["Along the bottom: the [[Rows]] field", "The colours: the [[Columns]] field", "The height of the bars: the [[Values]]"], "extra": ["Filters", "Title"],
+             "explain": "Move a field in the list and the chart changes at once."},
+            {"type": "code", "title": "Your turn: the beach clean",
+             "html": "<p>Volunteers cleaned three beaches.</p><ol><li>Make a pivot table with <strong>Beach</strong> in Rows, <strong>Rubbish</strong> in Columns and the total <strong>Items</strong> in Values.</li><li>Draw a <strong>column</strong> chart of it.</li><li>Give the chart the title <strong>Rubbish on each beach</strong>. Add the axis titles <strong>Beach</strong> and <strong>Items</strong>.</li></ol>",
+             "sheet": pivot(table(["Beach", "Rubbish", "Items"], beach), 4, 9, {"A": 72, "B": 80, "C": 64}),
+             "hint": "Build the pivot table first, then click PivotChart. The three titles are in + Elements.",
+             "checks": [fields("Beach is in Rows and Rubbish is in Columns", rows=["Beach"], cols=["Rubbish"]), pc("values", "Values shows the Sum of Items", is_=["Sum of Items"]),
+                        pc("chart", "There is a column chart with the title Rubbish on each beach", kind="column", title="Rubbish on each beach"), pc("chart", "The axis titles are Beach and Items", x="Beach", y="Items")],
+             "solution": ["Pivot table from A1:C8", "Pivot rows: Beach", "Pivot columns: Rubbish", "Pivot values: Sum of Items", "Pivot chart: Column", "Pivot chart title: Rubbish on each beach", "Pivot chart horizontal axis title: Beach", "Pivot chart vertical axis title: Items"]},
+            {"type": "code", "title": "Find the mistake: the rain chart",
+             "html": "<p>This chart should show how the rain changes from <strong>month to month</strong>, with one line for each <strong>Town</strong>. Now the towns are along the bottom. Swap the fields, and change the chart to a <strong>line</strong> chart.</p>",
+             "sheet": pivot(table(["Town", "Month", "Rain"], rain), 4, 10, {"A": 80, "B": 68, "C": 60}, {"from": "A1:C9", "rows": ["Town"], "cols": ["Month"], "values": ["Sum of Rain"], "chart": {"type": "column", "title": "Rain in two towns (mm)"}}),
+             "hint": "Move Month to Rows, then move Town to Columns. Then use Change Chart Type.",
+             "checks": [fields("Only Month is in Rows and only Town is in Columns", rows=["Month"], cols=["Town"], flt=[]), pc("chart", "The pivot chart is a line chart with a title", kind="line", title=True)],
+             "solution": ["Pivot columns: none", "Pivot rows: Month", "Pivot columns: Town", "Pivot chart: Line"]},
+        ]})
+
+    # ---------- Lesson 8: quiz and exam task ----------
+    art, juniors = camp(5, camp="Art"), camp(5, age="Junior")
+    best = max(CAMPS, key=lambda c: avg(camp(5, camp=c)))
+    top = {"A1": "Fees paid", "A2": "Bookings"}
+    ec, _, et = subs(CAMP_HEAD, sorted(CAMP, key=lambda r: r[2]), 2, [5])
+    grand = sum(camp(5))
+    out.append({
+        "id": "summarising-data-exam-task", "title": "Quiz and Exam Task: Holiday Camp Bookings",
+        "summary": "Check the whole section with a quiz, then summarise the bookings of a holiday camp in four ways.",
+        "steps": [
+            {"type": "learn", "title": "Section 7 in a nutshell",
+             "html": "<ul><li><strong>SUBTOTAL</strong> works out a total, average or count for the rows that a filter shows.</li><li><strong>Data > Subtotal</strong> adds a total under each group. Sort first.</li><li><strong>Groups</strong> open and close the details. Level 2 shows the subtotals.</li>"
+                     "<li>A <strong>pivot table</strong> makes a new, short table. Rows go down, Columns go across, and Values are the numbers.</li><li><strong>Refresh</strong> after the list changes. Change the data source for new rows.</li><li>A <strong>pivot chart</strong> changes when the pivot table changes.</li></ul>".replace("Data > Subtotal", "Data &gt; Subtotal")},
+            {"type": "quiz", "ask": "A list is filtered. Which formula counts the names in A5:A40 that show?",
+             "options": ["=SUBTOTAL(3,A5:A40)", "=SUBTOTAL(2,A5:A40)", "=COUNTA(A5:A40)", "=SUBTOTAL(9,A5:A40)"], "answer": 0, "explain": "3 is COUNTA, which counts text. 2 counts only numbers, and COUNTA on its own counts the hidden rows too."},
+            {"type": "quiz", "ask": "You add subtotals at each change in Region, but North has three subtotals. Why?",
+             "options": ["The list is not sorted by Region", "The list has a filter", "The wrong function is chosen", "North has three towns"], "answer": 0, "explain": "Excel adds a subtotal each time the value changes. Sort first, so that all the North rows are together."},
+            {"type": "quiz", "ask": "Which job needs a pivot table and not Data > Subtotal?",
+             "options": ["Show the types down the side and the months across the top", "Show a total under each group in the list", "Hide the details of each group", "Add a grand total under the list"], "answer": 0, "explain": "Subtotals only go down the list. A pivot table can compare two fields, one down and one across."},
+            {"type": "quiz", "ask": "Values shows Count of Price, but you want the total. What do you look for first?",
+             "options": ["Text in the Price column", "An empty Rows area", "A filter on Price", "A chart that is in the way"], "answer": 0, "explain": "Excel chooses Count when the column has text in it. Fix the text, refresh, then change Count to Sum."},
+            {"type": "quiz", "ask": "How do you put the months along the bottom of a pivot chart?",
+             "options": ["Put Month in Rows", "Put Month in Columns", "Put Month in Values", "Put Month in the title"], "answer": 0, "explain": "The Rows field is along the axis. The Columns field gives the colours."},
+            {"type": "code", "title": "Exam task, part 1a: one camp",
+             "html": "<p><strong>Holiday Camp Bookings.</strong> Each row is one booking. The fees are in dollars.</p>"
+                     f"<ol><li>In <strong>B1</strong>, use SUBTOTAL to add up the fees in F5:F{NC + 3}.</li><li>In <strong>B2</strong>, use SUBTOTAL to count the booking numbers in A5:A{NC + 3}. They are text.</li><li>Filter the list to show only the <strong>Art</strong> camp.</li></ol>",
+             "sheet": data(below(top, CAMP_HEAD, CAMP), 7, NC + 4, [], CAMP_W, head=4, sort=True, target=["B1", "B2"]),
+             "hint": "Use 9 for the total and 3 to count text. Click a cell in the list before you click Filter.",
+             "checks": [fn("B1", "SUBTOTAL"), val("B1", sum(art), True), fn("B2", "SUBTOTAL"), val("B2", len(art), True), chk("filtered", f"A4:F{NC + 3}", "The list shows only the Art camp", "{got}.", where={"col": "C", "in": ["Art"]})],
+             "solution": [f"B1: =SUBTOTAL(9,F5:F{NC + 3})", f"B2: =SUBTOTAL(3,A5:A{NC + 3})", f"Filter A4:F{NC + 3} by C: Art"]},
+            {"type": "code", "title": "Exam task, part 1b: a total for each camp",
+             "html": "<ol><li>Sort the list by <strong>Camp</strong>, from A to Z.</li><li>Add subtotals that show the total <strong>Fee</strong> for each <strong>Camp</strong>.</li><li>Show only the subtotals and the grand total: outline <strong>level 2</strong>.</li></ol>",
+             "sheet": data(table(CAMP_HEAD, CAMP), 7, NC + 7, ["outline", "subt"], CAMP_W, sort=True),
+             "hint": "At each change in: Camp. Add subtotal to: Fee only. Then click 2 at the top left of the sheet.",
+             "checks": [tot(f"C{et[k]}:F{et[k]}", [[f"{c} Total", "", "", sum(camp(5, camp=c))]], f"Row {et[k]} shows the total fee for {c}") for k, c in enumerate(CAMPS)]
+                       + [tot(f"C{et[4]}:F{et[4]}", [["Grand Total", "", "", grand]], f"Row {et[4]} shows the grand total"), shows([1, *et], "Only the heading, the subtotals and the grand total show")],
+             "solution": [f"Sort A2:F{NC} by C: A to Z", f"Subtotal A1:F{NC} at each change in C: Sum of F", "Show level 2"]},
+            {"type": "code", "title": "Exam task, part 2a: camps and weeks",
+             "html": "<ol><li>Make a pivot table of the whole list. Put <strong>Camp</strong> in Rows and <strong>Week</strong> in Columns, and show the total <strong>Fee</strong>.</li><li>Put <strong>Age</strong> in Filters and show only <strong>Junior</strong>.</li>"
+                     f"<li>Make a <strong>column</strong> pivot chart with the title <strong>{CAMP_TITLE}</strong>.</li></ol>",
+             "sheet": pivot(table(CAMP_HEAD, CAMP), 7, NC + 1, CAMP_W),
+             "hint": "Tick Camp and Fee. Use the arrows beside Week and Age. The filter is beside (All), above the pivot table. The title is in + Elements.",
+             "checks": [fields("Camp is in Rows, Week is in Columns and Age is in Filters", rows=["Camp"], cols=["Week"], flt=["Age"]), pc("values", "Values shows the Sum of Fee", is_=["Sum of Fee"]), pc("shows", "The filter shows only Junior", field="Age", is_=["Junior"]),
+                        pcell({}, "Sum of Fee", sum(juniors), "The grand total is right"), pc("chart", "There is a column chart with the right title", kind="column", title=CAMP_TITLE)],
+             "solution": [f"Pivot table from A1:F{NC}", "Pivot rows: Camp", "Pivot columns: Week", "Pivot values: Sum of Fee", "Pivot filters: Age", "Show only Age: Junior", "Pivot chart: Column", f"Pivot chart title: {CAMP_TITLE}"]},
+            {"type": "code", "title": "Exam task, part 2b: the average booking",
+             "html": "<ol><li>Make a pivot table that shows the <strong>average Fee</strong> for each <strong>Camp</strong>. Use every booking.</li><li>Show the averages with two decimal places.</li><li>Which camp has the highest average? Type its name in <strong>H2</strong>.</li></ol>",
+             "sheet": pivot(table(CAMP_HEAD, CAMP) | {"H1": "Highest"}, 8, NC + 1, CAMP_W | {"G": 40, "H": 80}, target=["H2"], bold=["A1", "B1", "C1", "D1", "E1", "F1", "H1"]),
+             "hint": "Click a cell in the list, not in column H. Open Value Field Settings to choose Average and the number format.",
+             "checks": [fields("Only Camp is in Rows, and Columns is empty", rows=["Camp"], cols=[]), pc("values", "Values shows the Average of Fee", is_=["Average of Fee"]), pcell({}, "Average of Fee", avg(camp(5)), "The grand total uses every booking"),
+                        pc("format", "The averages show two decimal places", is_="number"), fix(chk("text", "H2", "H2 holds the camp with the highest average", "Look for the biggest average in the pivot table.", is_=best))],
+             "solution": [f"Pivot table from A1:F{NC}", "Pivot rows: Camp", "Pivot values: Average of Fee", "Pivot number format: 2 decimals", f"H2: {best}"]},
+            {"type": "learn", "title": "Try it in Excel", "practice": True,
+             "html": "<ol><li>Download the <strong>practice file</strong> below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do both parts of the exam task again in Excel.</li>"
+                     "<li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>), then compare with the model answer.</li></ol>"},
         ]})
     return out
 

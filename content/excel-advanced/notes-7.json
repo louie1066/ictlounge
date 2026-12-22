@@ -1,0 +1,1851 @@
+{
+ "title": "Section 7 Notes: Summarising Data",
+ "summary": "Notes for Excel Advanced Section 7: SUBTOTAL, subtotals and groups, then pivot tables, filters, averages, Refresh and pivot charts.",
+ "concepts": [
+  {
+   "id": "the-subtotal-function",
+   "lesson": "the-subtotal-function",
+   "title": "The SUBTOTAL function",
+   "intro": "<p>SUBTOTAL does the same jobs as SUM, AVERAGE and COUNT, but it follows the filter.</p>",
+   "terms": [
+    {
+     "term": "SUBTOTAL",
+     "say": "Works out a total, average or count for the rows that a filter shows.",
+     "eg": "=SUBTOTAL(9,C5:C12)",
+     "mark": "SUBTOTAL"
+    },
+    {
+     "term": "Function number",
+     "say": "The first number in SUBTOTAL. It picks the calculation, such as 9 for SUM.",
+     "eg": "=SUBTOTAL(9,C5:C12)",
+     "mark": "9"
+    },
+    {
+     "term": "Hidden row",
+     "say": "A row that you hide yourself with Hide Rows, not with a filter.",
+     "eg": "=SUBTOTAL(109,B5:B9)",
+     "mark": "109"
+    }
+   ],
+   "steps": [
+    "Put the formula above the list, so that a filter never hides it.",
+    "Choose the function number: 9 for a total, 1 for an average, 3 to count text.",
+    "Type the range of the column.",
+    "Filter the list and watch the answer change."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/sum-or-subtotal.svg",
+     "alt": "The same filtered list added up in two ways. SUM still adds the hidden rows and gives 40. SUBTOTAL adds only the rows that show and gives 25",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "win": "Alt + =",
+    "mac": "Command + Shift + T",
+    "note": "If a filter is on, <strong>AutoSum</strong> writes a SUBTOTAL formula for you, not SUM."
+   },
+   "example": {
+    "title": "Second-hand books",
+    "intro": "<p>Filter column B to show only <strong>Used</strong>. Watch B1 and B2.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "SUM",
+      "B1": "=SUM(C5:C8)",
+      "A2": "SUBTOTAL",
+      "B2": "=SUBTOTAL(9,C5:C8)",
+      "A4": "Book",
+      "B4": "Type",
+      "C4": "Price",
+      "A5": "Atlas",
+      "B5": "Used",
+      "C5": "6",
+      "A6": "Comic",
+      "B6": "New",
+      "C6": "4",
+      "A7": "Diary",
+      "B7": "Used",
+      "C7": "3",
+      "A8": "Novel",
+      "B8": "Used",
+      "C8": "9"
+     },
+     "cols": 4,
+     "rows": 9,
+     "widths": {
+      "A": 92,
+      "B": 84,
+      "C": 68
+     },
+     "bold": [
+      "A4",
+      "B4",
+      "C4"
+     ],
+     "sort": true,
+     "filter": {
+      "box": "A4:C8"
+     }
+    },
+    "explain": [
+     "SUM stays at 22, because it adds the hidden row too.",
+     "SUBTOTAL changes to 18: 6 + 3 + 9."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=SUBTOTAL(C5:C8)",
+     "why": "The function number is missing.",
+     "right": "=SUBTOTAL(9,C5:C8)"
+    },
+    {
+     "wrong": "=SUBTOTAL(2,A5:A8) to count names",
+     "why": "2 counts only numbers, so it shows 0.",
+     "right": "=SUBTOTAL(3,A5:A8)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The swimmers",
+     "task": "<p>In <strong>B1</strong>, work out the average number of laps for the rows that show. Then filter the list to show only the <strong>Blue</strong> team.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Average",
+       "A4": "Name",
+       "B4": "Team",
+       "C4": "Laps",
+       "A5": "Ana",
+       "B5": "Blue",
+       "C5": "12",
+       "A6": "Raj",
+       "B6": "Green",
+       "C6": "15",
+       "A7": "Eve",
+       "B7": "Blue",
+       "C7": "18",
+       "A8": "Tom",
+       "B8": "Green",
+       "C8": "9"
+      },
+      "cols": 4,
+      "rows": 9,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "bold": [
+       "A4",
+       "B4",
+       "C4"
+      ],
+      "sort": true,
+      "target": [
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Average",
+       "A4": "Name",
+       "B4": "Team",
+       "C4": "Laps",
+       "A5": "Ana",
+       "B5": "Blue",
+       "C5": "12",
+       "A6": "Raj",
+       "B6": "Green",
+       "C6": "15",
+       "A7": "Eve",
+       "B7": "Blue",
+       "C7": "18",
+       "A8": "Tom",
+       "B8": "Green",
+       "C8": "9",
+       "B1": "=SUBTOTAL(1,C5:C8)"
+      },
+      "cols": 4,
+      "rows": 9,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "bold": [
+       "A4",
+       "B4",
+       "C4"
+      ],
+      "sort": true,
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      },
+      "filter": {
+       "box": "A4:C8",
+       "crit": {
+        "B": {
+         "vals": [
+          "blue"
+         ]
+        }
+       }
+      }
+     },
+     "explain": "<p>1 is AVERAGE. With the filter on, B1 shows <strong>15</strong>, the average of 12 and 18.</p>"
+    }
+   ],
+   "remember": [
+    "SUM adds every row. SUBTOTAL leaves out the rows that a filter hides.",
+    "9 is SUM, 1 is AVERAGE, 2 is COUNT, 3 is COUNTA, 4 is MAX and 5 is MIN.",
+    "Use 109 instead of 9 to leave out rows that you hid yourself too.",
+    "SUBTOTAL ignores other SUBTOTAL answers in its range, so nothing is counted twice."
+   ]
+  },
+  {
+   "id": "add-subtotals-to-a-list",
+   "lesson": "add-subtotals-to-a-list",
+   "title": "Add subtotals to a list",
+   "intro": "<p>The Subtotal box adds a total under each group. It works only when the list is sorted by the group.</p>",
+   "terms": [
+    {
+     "term": "Subtotal",
+     "say": "The total for one group in a list.",
+     "eg": "Books Total"
+    },
+    {
+     "term": "Grand total",
+     "say": "The total for the whole list.",
+     "eg": "Grand Total"
+    },
+    {
+     "term": "At each change in",
+     "say": "The column that Excel watches. When its value changes, Excel adds a subtotal.",
+     "eg": "At each change in: Stall",
+     "mark": "Stall"
+    }
+   ],
+   "steps": [
+    "Sort the list by the group column.",
+    "Click a cell in the list and open Data > Outline > Subtotal.",
+    "Choose the group column in At each change in.",
+    "Choose the function, and tick the columns to total."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/sort-before-subtotal.svg",
+     "alt": "The same list with subtotals in two ways. Not sorted, Books gets two subtotals, 35 and 50. Sorted first, Books gets one subtotal, 85",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Outline > Subtotal",
+    "note": "If the button is grey, your list is an <strong>Excel table</strong>. Choose <strong>Table Design > Convert to Range</strong> first."
+   },
+   "example": {
+    "title": "Pies at a weekend market",
+    "intro": "<p>Sort by <strong>Pie</strong>. Then add the total <strong>Sold</strong> for each pie.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pie",
+      "B1": "Day",
+      "C1": "Sold",
+      "A2": "Apple",
+      "B2": "Sat",
+      "C2": "7",
+      "A3": "Cherry",
+      "B3": "Sat",
+      "C3": "5",
+      "A4": "Apple",
+      "B4": "Sun",
+      "C4": "9",
+      "A5": "Cherry",
+      "B5": "Sun",
+      "C5": "4",
+      "A6": "Plum",
+      "B6": "Sun",
+      "C6": "6"
+     },
+     "cols": 4,
+     "rows": 11,
+     "adv": [
+      "outline",
+      "subt"
+     ],
+     "widths": {
+      "A": 108,
+      "B": 60,
+      "C": 64
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "sort": true
+    },
+    "explain": [
+     "Apple has 16, Cherry has 9 and Plum has 6.",
+     "The grand total is 31."
+    ],
+    "excel": {
+     "exam": true,
+     "title": "Exam tip: sort first",
+     "note": "If the task asks for a total <strong>for each</strong> team, town or type, sort by that column before you open the Subtotal box."
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "Subtotals on a list that is not sorted",
+     "why": "The same pie can get two or three subtotals.",
+     "right": "Sort by the group column first"
+    },
+    {
+     "wrong": "Typing the totals in new rows",
+     "why": "The totals do not change when the data changes.",
+     "right": "Let the Subtotal box write the formulas"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The average pie",
+     "task": "<p>Show the <strong>average</strong> number sold for each <strong>Day</strong>. The days must be in order from A to Z.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pie",
+       "B1": "Day",
+       "C1": "Sold",
+       "A2": "Apple",
+       "B2": "Sat",
+       "C2": "7",
+       "A3": "Cherry",
+       "B3": "Sat",
+       "C3": "5",
+       "A4": "Apple",
+       "B4": "Sun",
+       "C4": "9",
+       "A5": "Cherry",
+       "B5": "Sun",
+       "C5": "4",
+       "A6": "Plum",
+       "B6": "Sun",
+       "C6": "6"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "outline",
+       "subt"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 108,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pie",
+       "B1": "Day",
+       "C1": "Sold",
+       "A2": "Apple",
+       "B2": "Sat",
+       "C2": "7",
+       "A3": "Cherry",
+       "B3": "Sat",
+       "C3": "5",
+       "A5": "Apple",
+       "B5": "Sun",
+       "C5": "9",
+       "A6": "Cherry",
+       "B6": "Sun",
+       "C6": "4",
+       "A7": "Plum",
+       "B7": "Sun",
+       "C7": "6",
+       "B4": "Sat Average",
+       "C4": "=SUBTOTAL(1,C2:C3)",
+       "B8": "Sun Average",
+       "C8": "=SUBTOTAL(1,C5:C7)",
+       "B9": "Grand Average",
+       "C9": "=SUBTOTAL(1,C2:C7)"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "outline",
+       "subt"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 108,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": true,
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "groups": {
+        "2:2": 2,
+        "3:3": 2,
+        "4:4": 1,
+        "5:5": 2,
+        "6:6": 2,
+        "7:7": 2,
+        "8:8": 1
+       },
+       "shut": {},
+       "wprot": false
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "B4": {
+        "b": true
+       },
+       "B8": {
+        "b": true
+       },
+       "B9": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Sort by Day first. At each change in: Day. Use function: Average.</p>"
+    }
+   ],
+   "remember": [
+    "Sort by the group column first, or the same group can get more than one subtotal.",
+    "Excel writes the SUBTOTAL formulas for you.",
+    "To take the subtotals away, open the Subtotal box again and choose Remove All."
+   ]
+  },
+  {
+   "id": "groups-and-outlines",
+   "lesson": "groups-and-outlines",
+   "title": "Groups and outlines",
+   "intro": "<p>Groups hide the details, so that a reader sees the totals first.</p>",
+   "terms": [
+    {
+     "term": "Group",
+     "say": "Rows or columns that you can open and close together.",
+     "eg": "Data > Outline > Group"
+    },
+    {
+     "term": "Outline",
+     "say": "The lines and buttons at the edge of the sheet that open and close groups.",
+     "eg": "1 2 3 + −"
+    },
+    {
+     "term": "Outline level",
+     "say": "How much detail shows. Level 1 shows the least.",
+     "eg": "1: only the grand total"
+    }
+   ],
+   "steps": [
+    "Select the detail rows, but not the total row.",
+    "Choose Data > Outline > Group.",
+    "Click the − button to close a group and the + button to open it.",
+    "Click 1, 2 or 3 to change every group at once."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/outline-levels.svg",
+     "alt": "The same list at three outline levels. Level 1 shows only the grand total, 265. Level 2 also shows the total for each stall. Level 3 shows every row",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Outline > Group",
+    "win": "Shift + Alt + Right Arrow",
+    "mac": "Command + Shift + K",
+    "note": "If you did not select whole rows, Excel asks: <strong>Rows</strong> or <strong>Columns</strong>? You can group columns in the same way."
+   },
+   "example": {
+    "title": "New things for two rooms",
+    "intro": "<p>Click <strong>1</strong>, <strong>2</strong> and <strong>3</strong> at the top left of the sheet.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Room",
+      "B1": "Item",
+      "C1": "Cost",
+      "A2": "Hall",
+      "B2": "Lamp",
+      "C2": "40",
+      "A3": "Hall",
+      "B3": "Rug",
+      "C3": "60",
+      "A4": "Hall Total",
+      "C4": "=SUBTOTAL(9,C2:C3)",
+      "A5": "Study",
+      "B5": "Desk",
+      "C5": "90",
+      "A6": "Study Total",
+      "C6": "=SUBTOTAL(9,C5:C5)",
+      "A7": "Grand Total",
+      "C7": "=SUBTOTAL(9,C2:C5)"
+     },
+     "cols": 4,
+     "rows": 8,
+     "adv": [
+      "outline",
+      "subt"
+     ],
+     "widths": {
+      "A": 104,
+      "B": 68,
+      "C": 64
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "A4",
+      "A6",
+      "A7"
+     ],
+     "sort": true,
+     "state": {
+      "groups": {
+       "2:3": 2,
+       "5:5": 2,
+       "2:6": 1
+      }
+     }
+    },
+    "explain": [
+     "Level 2 shows Hall Total (100), Study Total (90) and the grand total (190).",
+     "The totals stay the same when the rows are hidden."
+    ],
+    "excel": {
+     "exam": true,
+     "title": "Exam tip: show only the totals",
+     "note": "If the task says to show only the subtotals and the grand total, click <strong>2</strong> before you print or take a screenshot."
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "Grouping the total row with the details",
+     "why": "The total disappears when you close the group.",
+     "right": "Group only the rows above the total"
+    },
+    {
+     "wrong": "Deleting rows to make a list shorter",
+     "why": "The data is gone and the totals change.",
+     "right": "Group the rows and close the group"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A packed lunch",
+     "task": "<p>Group the rows with the food, then close the group. Only the heading and the total should show.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Food",
+       "B1": "Cost",
+       "A2": "Bread",
+       "B2": "2",
+       "A3": "Cheese",
+       "B3": "3",
+       "A4": "Fruit",
+       "B4": "1",
+       "A5": "Total",
+       "B5": "=SUM(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 7,
+      "adv": [
+       "outline"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Food",
+       "B1": "Cost",
+       "A2": "Bread",
+       "B2": "2",
+       "A3": "Cheese",
+       "B3": "3",
+       "A4": "Fruit",
+       "B4": "1",
+       "A5": "Total",
+       "B5": "=SUM(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 7,
+      "adv": [
+       "outline"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A5"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "groups": {
+        "2:2": 1,
+        "3:3": 1,
+        "4:4": 1
+       },
+       "shut": {
+        "1:4": true
+       },
+       "wprot": false
+      }
+     },
+     "explain": "<p>Select A2:A4 and click Group. The total row stays out of the group. Then click 1, or the − button.</p>"
+    }
+   ],
+   "remember": [
+    "Click 1, 2 or 3 to choose how much detail to show.",
+    "Closing a group hides its rows. It does not delete them.",
+    "Do not include the total row when you select the rows to group."
+   ]
+  },
+  {
+   "id": "your-first-pivot-table",
+   "lesson": "your-first-pivot-table",
+   "title": "Your first pivot table",
+   "intro": "<p>A pivot table answers questions such as: how much for each one? It makes a new table, and your list stays as it is.</p>",
+   "terms": [
+    {
+     "term": "Pivot table",
+     "say": "A table that summarises a long list without any formulas.",
+     "eg": "Insert > PivotTable"
+    },
+    {
+     "term": "Source data",
+     "say": "The list that a pivot table gets its numbers from.",
+     "eg": "Table/Range: A1:C8",
+     "mark": "A1:C8"
+    },
+    {
+     "term": "PivotTable Fields",
+     "say": "The list of your column headings. Tick or drag them to build the table.",
+     "eg": "☑ Drink  ☑ Sold"
+    },
+    {
+     "term": "Values area",
+     "say": "The place for the numbers to add up, count or average.",
+     "eg": "Values: Sum of Sold",
+     "mark": "Sum of Sold"
+    }
+   ],
+   "steps": [
+    "Check the list: a heading on every column, and no empty rows.",
+    "Click a cell in the list and choose Insert > PivotTable.",
+    "Check the range and click OK.",
+    "Tick the field for the groups.",
+    "Tick the field with the numbers."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/list-to-pivot-table.svg",
+     "alt": "A list of seven sales goes through an arrow and becomes a pivot table. It has one row for each drink: Berry 18, Lime 15 and Mango 34, and a grand total of 67",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > PivotTable",
+    "win": "Alt, N, V, T",
+    "note": "Choose <strong>New Worksheet</strong> to put the pivot table on its own sheet. The <strong>PivotTable Fields</strong> list opens on the right when you click the pivot table."
+   },
+   "example": {
+    "title": "The toy shop",
+    "intro": "<p>Make a pivot table with the total <strong>Sold</strong> for each <strong>Toy</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Toy",
+      "B1": "Place",
+      "C1": "Sold",
+      "A2": "Kite",
+      "B2": "Shop",
+      "C2": "8",
+      "A3": "Kite",
+      "B3": "Web",
+      "C3": "3",
+      "A4": "Yo-yo",
+      "B4": "Shop",
+      "C4": "6",
+      "A5": "Yo-yo",
+      "B5": "Web",
+      "C5": "11",
+      "A6": "Puzzle",
+      "B6": "Web",
+      "C6": "5"
+     },
+     "cols": 4,
+     "rows": 7,
+     "adv": [
+      "pivot"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 68,
+      "C": 60
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "Kite has 11, Puzzle has 5 and Yo-yo has 17.",
+     "The names are in order from A to Z, even though the list is not sorted."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A list with an empty heading",
+     "why": "Excel says that the field name is not valid.",
+     "right": "Type a heading for every column"
+    },
+    {
+     "wrong": "Typing a new number over a total",
+     "why": "Excel does not let you change it.",
+     "right": "Change the list, then refresh"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Shop or web?",
+     "task": "<p>Make a pivot table that shows the total <strong>Sold</strong> for each <strong>Place</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Toy",
+       "B1": "Place",
+       "C1": "Sold",
+       "A2": "Kite",
+       "B2": "Shop",
+       "C2": "8",
+       "A3": "Kite",
+       "B3": "Web",
+       "C3": "3",
+       "A4": "Yo-yo",
+       "B4": "Shop",
+       "C4": "6",
+       "A5": "Yo-yo",
+       "B5": "Web",
+       "C5": "11",
+       "A6": "Puzzle",
+       "B6": "Web",
+       "C6": "5"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 68,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Toy",
+       "B1": "Place",
+       "C1": "Sold",
+       "A2": "Kite",
+       "B2": "Shop",
+       "C2": "8",
+       "A3": "Kite",
+       "B3": "Web",
+       "C3": "3",
+       "A4": "Yo-yo",
+       "B4": "Shop",
+       "C4": "6",
+       "A5": "Yo-yo",
+       "B5": "Web",
+       "C5": "11",
+       "A6": "Puzzle",
+       "B6": "Web",
+       "C6": "5"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 68,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "pivot": {
+        "src": "A1:C6",
+        "data": [
+         [
+          "Toy",
+          "Place",
+          "Sold"
+         ],
+         [
+          "Kite",
+          "Shop",
+          8
+         ],
+         [
+          "Kite",
+          "Web",
+          3
+         ],
+         [
+          "Yo-yo",
+          "Shop",
+          6
+         ],
+         [
+          "Yo-yo",
+          "Web",
+          11
+         ],
+         [
+          "Puzzle",
+          "Web",
+          5
+         ]
+        ],
+        "rows": [
+         "Place"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Sold",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {},
+        "ch": null
+       },
+       "wprot": false
+      }
+     },
+     "explain": "<p>Tick Place and Sold. The shop sold 14 toys and the website sold 19.</p>"
+    }
+   ],
+   "remember": [
+    "Every column needs a heading, and the list must have no empty rows or columns.",
+    "Text fields go to Rows and number fields go to Values when you tick them.",
+    "A pivot table does not change your source data.",
+    "You cannot type over the totals in a pivot table. Change the source data instead."
+   ]
+  },
+  {
+   "id": "pivot-table-rows-and-columns",
+   "lesson": "pivot-table-rows-and-columns",
+   "title": "Rows and columns",
+   "intro": "<p>With a field in Rows and a field in Columns, you can compare two things at once.</p>",
+   "terms": [
+    {
+     "term": "Rows area",
+     "say": "Each different value in this field gets its own row.",
+     "eg": "Rows: Type",
+     "mark": "Type"
+    },
+    {
+     "term": "Columns area",
+     "say": "Each different value in this field gets its own column.",
+     "eg": "Columns: Day",
+     "mark": "Day"
+    },
+    {
+     "term": "Pivot",
+     "say": "To swap or move the fields to see the data in a new way.",
+     "eg": "Rows ↔ Columns"
+    }
+   ],
+   "steps": [
+    "Put the field with the most different values in Rows.",
+    "Put the other field in Columns.",
+    "Put the numbers in Values.",
+    "Is the table hard to read? Swap the two fields."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/pivot-table-areas.svg",
+     "alt": "The four areas of the PivotTable Fields list beside a pivot table. The Rows field goes down the side, the Columns field goes across the top, the Values are the numbers in the middle and the Filters field is above the table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Drag a field from one box to another at the bottom of the PivotTable Fields list.",
+    "note": "To see each number as a part of the whole, right-click a total and choose <strong>Show Values As > % of Grand Total</strong>."
+   },
+   "example": {
+    "title": "Toys and places",
+    "intro": "<p>Add <strong>Place</strong> to Columns. Then try it in Rows, under Toy.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Toy",
+      "B1": "Place",
+      "C1": "Sold",
+      "A2": "Kite",
+      "B2": "Shop",
+      "C2": "8",
+      "A3": "Kite",
+      "B3": "Web",
+      "C3": "3",
+      "A4": "Yo-yo",
+      "B4": "Shop",
+      "C4": "6",
+      "A5": "Yo-yo",
+      "B5": "Web",
+      "C5": "11",
+      "A6": "Puzzle",
+      "B6": "Web",
+      "C6": "5"
+     },
+     "cols": 4,
+     "rows": 7,
+     "adv": [
+      "pivot"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 68,
+      "C": 60
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:C6",
+       "rows": [
+        "Toy"
+       ],
+       "values": [
+        "Sum of Sold"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "In Columns, Shop and Web are beside each other, so they are easy to compare.",
+     "In Rows, each toy has its places under it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "20 cities in Columns",
+     "why": "The table is too wide for the screen.",
+     "right": "Cities in Rows"
+    },
+    {
+     "wrong": "Animal above Zone in Rows",
+     "why": "Each animal becomes a group with one zone in it.",
+     "right": "Zone first, then Animal"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The taxi drivers",
+     "task": "<p>Make a pivot table with one row for each <strong>Driver</strong>, one column for each <strong>Trip</strong>, and the total <strong>Fare</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12",
+       "A6": "Ben",
+       "B6": "City",
+       "C6": "8"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12",
+       "A6": "Ben",
+       "B6": "City",
+       "C6": "8"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "pivot": {
+        "src": "A1:C6",
+        "data": [
+         [
+          "Driver",
+          "Trip",
+          "Fare"
+         ],
+         [
+          "Ben",
+          "City",
+          10
+         ],
+         [
+          "Ben",
+          "Airport",
+          42
+         ],
+         [
+          "Sia",
+          "City",
+          14
+         ],
+         [
+          "Sia",
+          "City",
+          12
+         ],
+         [
+          "Ben",
+          "City",
+          8
+         ]
+        ],
+        "rows": [
+         "Driver"
+        ],
+        "cols": [
+         "Trip"
+        ],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Fare",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {},
+        "ch": null
+       },
+       "wprot": false
+      }
+     },
+     "explain": "<p>Sia has an empty cell under Airport, because she has no airport trips in the list.</p>"
+    }
+   ],
+   "remember": [
+    "Put the field with the most different values in Rows, so the table is not too wide.",
+    "Two fields in Rows make groups inside groups. The top field is the outer group.",
+    "To take a field out, untick it. Your data stays safe."
+   ]
+  },
+  {
+   "id": "filter-calculate-and-refresh",
+   "lesson": "filter-calculate-and-refresh",
+   "title": "Filter, calculate and refresh",
+   "intro": "<p>Choose which records count, choose the calculation, and make sure that the numbers are up to date.</p>",
+   "terms": [
+    {
+     "term": "Filters area",
+     "say": "A field here gives one filter for the whole pivot table.",
+     "eg": "Filters: Year",
+     "mark": "Year"
+    },
+    {
+     "term": "Value Field Settings",
+     "say": "The box where you change Sum to Count, Average, Max or Min.",
+     "eg": "Average of Metres",
+     "mark": "Average"
+    },
+    {
+     "term": "Refresh",
+     "say": "Updates the pivot table after the source data changes.",
+     "eg": "PivotTable Analyze > Refresh"
+    }
+   ],
+   "steps": [
+    "Put a field in Filters and choose the items to show.",
+    "Open Value Field Settings to choose Average, Count, Max or Min.",
+    "Refresh after the list changes.",
+    "Use Change Data Source when there are new rows under the list."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/average-of-all-records.svg",
+     "alt": "Five flights: Dart 12, 18 and 15, Glider 20 and 24. The average for Dart is 15 and for Glider 22. All five flights together have an average of 17.8, which is the grand total. The average of 15 and 22 is 18.5, and it is wrong",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Right-click a number in the pivot table and choose <strong>Value Field Settings</strong>.",
+    "note": "Click <strong>Number Format</strong> in this box to choose the decimal places or a currency. The format stays when you move the fields."
+   },
+   "example": {
+    "title": "Taxi fares",
+    "intro": "<p>Change <strong>Sum of Fare</strong> to <strong>Average</strong>. Then put <strong>Trip</strong> in Filters and show only <strong>City</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Driver",
+      "B1": "Trip",
+      "C1": "Fare",
+      "A2": "Ben",
+      "B2": "City",
+      "C2": "10",
+      "A3": "Ben",
+      "B3": "Airport",
+      "C3": "42",
+      "A4": "Sia",
+      "B4": "City",
+      "C4": "14",
+      "A5": "Sia",
+      "B5": "City",
+      "C5": "12",
+      "A6": "Ben",
+      "B6": "City",
+      "C6": "8"
+     },
+     "cols": 4,
+     "rows": 7,
+     "adv": [
+      "pivot"
+     ],
+     "widths": {
+      "A": 72,
+      "B": 80,
+      "C": 60
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:C6",
+       "rows": [
+        "Driver"
+       ],
+       "values": [
+        "Sum of Fare"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Ben's average is 20 with the airport trip and 9 without it.",
+     "With the filter on, the grand total is 11: the average of four city trips."
+    ],
+    "excel": {
+     "path": "PivotTable Analyze > Data > Refresh",
+     "win": "Alt + F5",
+     "note": "Some versions have an <strong>Auto Refresh</strong> button here. When it is on, you do not need to press Refresh. If your list is an <strong>Excel table</strong> (Ctrl + T), new rows are included when you refresh."
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "Count of Fare when you want a total",
+     "why": "There is text in the Fare column.",
+     "right": "Fix the text, refresh, then choose Sum"
+    },
+    {
+     "wrong": "Clicking Refresh for new rows under the list",
+     "why": "The pivot table still reads the old range.",
+     "right": "Change Data Source"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "One more trip",
+     "task": "<p>There is a new trip in row 6, but the pivot table does not show it. Make the pivot table use the whole list.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12",
+       "A6": "Ben",
+       "B6": "City",
+       "C6": "8"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "values": [
+         "Sum of Fare"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12",
+       "A6": "Ben",
+       "B6": "City",
+       "C6": "8"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "pivot": {
+        "src": "A1:C6",
+        "data": [
+         [
+          "Driver",
+          "Trip",
+          "Fare"
+         ],
+         [
+          "Ben",
+          "City",
+          10
+         ],
+         [
+          "Ben",
+          "Airport",
+          42
+         ],
+         [
+          "Sia",
+          "City",
+          14
+         ],
+         [
+          "Sia",
+          "City",
+          12
+         ],
+         [
+          "Ben",
+          "City",
+          8
+         ]
+        ],
+        "rows": [
+         "Driver"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Fare",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {},
+        "ch": null
+       },
+       "wprot": false
+      },
+      "dv": [],
+      "named": {}
+     },
+     "explain": "<p>Click Change Data Source and type A1:C6. Ben's total changes from 52 to 60.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The longest city trip",
+     "task": "<p>Show the <strong>highest</strong> fare for each driver, for <strong>City</strong> trips only.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12",
+       "A6": "Ben",
+       "B6": "City",
+       "C6": "8"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12",
+       "A6": "Ben",
+       "B6": "City",
+       "C6": "8"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "pivot": {
+        "src": "A1:C6",
+        "data": [
+         [
+          "Driver",
+          "Trip",
+          "Fare"
+         ],
+         [
+          "Ben",
+          "City",
+          10
+         ],
+         [
+          "Ben",
+          "Airport",
+          42
+         ],
+         [
+          "Sia",
+          "City",
+          14
+         ],
+         [
+          "Sia",
+          "City",
+          12
+         ],
+         [
+          "Ben",
+          "City",
+          8
+         ]
+        ],
+        "rows": [
+         "Driver"
+        ],
+        "cols": [],
+        "flt": [
+         "Trip"
+        ],
+        "vals": [
+         {
+          "f": "Fare",
+          "fn": "Max",
+          "nf": "general"
+         }
+        ],
+        "hide": {
+         "Trip": [
+          "airport"
+         ]
+        },
+        "ch": null
+       },
+       "wprot": false
+      }
+     },
+     "explain": "<p>Max finds the highest number. Ben's highest city fare is 10 and Sia's is 14. The grand total is 14, because it is the highest of them all.</p>"
+    }
+   ],
+   "remember": [
+    "If you see Count when you want Sum, look for text in the number column.",
+    "The grand total of an average uses all the records. It is not the average of the averages.",
+    "If the numbers look old, choose Refresh. Newer versions of Excel can refresh by themselves.",
+    "New rows under the list are not included until you change the data source."
+   ]
+  },
+  {
+   "id": "pivot-charts",
+   "lesson": "pivot-charts",
+   "title": "Pivot charts",
+   "intro": "<p>A pivot chart draws the pivot table. Move a field and the picture changes.</p>",
+   "terms": [
+    {
+     "term": "Pivot chart",
+     "say": "A chart that is linked to a pivot table.",
+     "eg": "PivotTable Analyze > PivotChart"
+    },
+    {
+     "term": "Axis (Categories)",
+     "say": "The field along the bottom of the chart. It is the Rows field.",
+     "eg": "Rows: Team",
+     "mark": "Team"
+    },
+    {
+     "term": "Legend (Series)",
+     "say": "The field that gives each colour. It is the Columns field.",
+     "eg": "Columns: Month",
+     "mark": "Month"
+    }
+   ],
+   "steps": [
+    "Build the pivot table first.",
+    "Click a cell in it and choose PivotChart.",
+    "Choose the chart type.",
+    "Add a chart title and axis titles.",
+    "Swap Rows and Columns if the chart does not answer your question."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/pivot-chart-swap.svg",
+     "alt": "The same goals in two pivot charts. With Team in Rows and Month in Columns, the teams are along the axis and the months are the colours. With the fields swapped, the months are along the axis and the teams are the colours",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "PivotTable Analyze > Tools > PivotChart",
+    "note": "Click a cell in the pivot table first. Choose the type of chart, then click <strong>OK</strong>."
+   },
+   "example": {
+    "title": "The long jump",
+    "intro": "<p>Swap <strong>Name</strong> and <strong>Try</strong>. Which chart shows who won each try?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Try",
+      "C1": "Metres",
+      "A2": "Kim",
+      "B2": "Try 1",
+      "C2": "3",
+      "A3": "Kim",
+      "B3": "Try 2",
+      "C3": "4",
+      "A4": "Leo",
+      "B4": "Try 1",
+      "C4": "5",
+      "A5": "Leo",
+      "B5": "Try 2",
+      "C5": "2"
+     },
+     "cols": 4,
+     "rows": 6,
+     "adv": [
+      "pivot"
+     ],
+     "widths": {
+      "A": 68,
+      "B": 64,
+      "C": 72
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:C5",
+       "rows": [
+        "Name"
+       ],
+       "cols": [
+        "Try"
+       ],
+       "values": [
+        "Sum of Metres"
+       ],
+       "chart": {
+        "type": "column",
+        "title": "Long jump results"
+       }
+      }
+     }
+    },
+    "explain": [
+     "With Try in Rows, the two people are beside each other for each try.",
+     "Leo won the first try and Kim won the second."
+    ],
+    "excel": {
+     "exam": true,
+     "title": "Exam tip: finish the chart",
+     "note": "A chart needs a clear title. If it has axes, add a title to each axis too, unless the task says something else."
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "Looking for the grand total in the chart",
+     "why": "A pivot chart does not draw totals.",
+     "right": "Read the total in the pivot table"
+    },
+    {
+     "wrong": "Choosing a scatter chart",
+     "why": "Excel cannot make one from a pivot table.",
+     "right": "Choose a column, bar, line or pie chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The jump chart",
+     "task": "<p>Make a pivot table with <strong>Try</strong> in Rows, <strong>Name</strong> in Columns and <strong>Metres</strong> in Values. Draw a <strong>bar</strong> chart with the title <strong>Who jumped further?</strong></p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Try",
+       "C1": "Metres",
+       "A2": "Kim",
+       "B2": "Try 1",
+       "C2": "3",
+       "A3": "Kim",
+       "B3": "Try 2",
+       "C3": "4",
+       "A4": "Leo",
+       "B4": "Try 1",
+       "C4": "5",
+       "A5": "Leo",
+       "B5": "Try 2",
+       "C5": "2"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 64,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Try",
+       "C1": "Metres",
+       "A2": "Kim",
+       "B2": "Try 1",
+       "C2": "3",
+       "A3": "Kim",
+       "B3": "Try 2",
+       "C3": "4",
+       "A4": "Leo",
+       "B4": "Try 1",
+       "C4": "5",
+       "A5": "Leo",
+       "B5": "Try 2",
+       "C5": "2"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 64,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "pivot": {
+        "src": "A1:C5",
+        "data": [
+         [
+          "Name",
+          "Try",
+          "Metres"
+         ],
+         [
+          "Kim",
+          "Try 1",
+          3
+         ],
+         [
+          "Kim",
+          "Try 2",
+          4
+         ],
+         [
+          "Leo",
+          "Try 1",
+          5
+         ],
+         [
+          "Leo",
+          "Try 2",
+          2
+         ]
+        ],
+        "rows": [
+         "Try"
+        ],
+        "cols": [
+         "Name"
+        ],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Metres",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {},
+        "ch": {
+         "type": "bar",
+         "title": "Who jumped further?",
+         "x": null,
+         "y": null,
+         "legend": true,
+         "labels": false,
+         "typed": true
+        }
+       },
+       "wprot": false
+      }
+     },
+     "explain": "<p>Build the table, click PivotChart, change the type to Bar, then type the title in + Elements.</p>"
+    }
+   ],
+   "remember": [
+    "Filter the pivot chart and the pivot table changes too. It also works the other way.",
+    "To swap the axis and the legend, swap the Rows and Columns fields.",
+    "A pivot chart cannot be a scatter, stock or bubble chart."
+   ]
+  }
+ ]
+}
