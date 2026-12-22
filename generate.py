@@ -2488,10 +2488,10 @@ def story_card(href, image, alt, title, meta, text, root="", kind="card", level=
             + (f'<p class="story-meta">{esc(meta)}</p>' if meta else "") + f'<p class="story-text">{esc(text)}</p></div></article>')
 
 
-def landing_band(crumb, title, intro, image="", alt="", caption="", root="../", extra=""):
+def landing_band(crumb, title, intro, image="", alt="", caption="", root="../", extra="", whole=False):
     """The top of a section landing page: a full-width slate band with the breadcrumb, title and introduction, and the section's photo
-    cut to the slant of the logo bars. `intro`, `caption` and `extra` are our own HTML."""
-    figure = (f'<figure class="lx-hero-pic"><img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" fetchpriority="high">'
+    cut to the slant of the logo bars. whole=True is for a product photo on a white background: it is shown complete, not cropped. `intro`, `caption` and `extra` are our own HTML."""
+    figure = (f'<figure class="lx-hero-pic{" lx-hero-pic--whole" if whole else ""}"><img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" fetchpriority="high">'
               f'<figcaption>{caption}</figcaption></figure>') if image else ""
     return (f'<section class="lx-band lx-hero{"" if image else " lx-hero--plain"}"><div class="lx-in lx-hero-grid"><div class="lx-hero-text"><p class="breadcrumb lesson-crumb">{crumb}</p>'
             f'<h1>{esc(title)}</h1><p class="lx-lead">{intro}</p>{extra}</div>{figure}</div></section>')
@@ -3309,6 +3309,7 @@ NEWS_SECTIONS = {
         "intro": "A short weekly summary of the main gaming stories, written in plain English. Each week covers PC, console and mobile games, new releases and delays, gaming hardware, the games industry, esports, and retro and indie news. Every story is checked against its source, the stories that reach the most players come first, and each one links to the original report so you can read more. A new page is added every week.",
         "search": "A short weekly summary of the main gaming stories, with a link to the original source for each one.",
         "image": "images/gaming/section-gaming-mega-drive-white.webp",
+        "image_whole": True,   # white background: show the whole console
         "image_alt": "A black Sega Mega Drive games console with its controller, on a white background",
         "image_caption": 'Photo: Evan-Amos, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
@@ -3524,7 +3525,7 @@ def news_index_content(items, key="news"):
             + (story_grid(cards, NEWS_INDEX_LATEST, "Show more weeks", "Show fewer weeks") if cards else "") + '</div></section>'
             '<section class="lx-sec lx-sec--paper" aria-labelledby="news-archive"><div class="lx-in"><h2 id="news-archive">News archive</h2>'
             f'{news_weeks_list(items)}</div></section>')
-    return (f'<div class="lx">{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"])}'
+    return (f'<div class="lx">{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"], whole=section.get("image_whole", False))}'
             f'{tabs}{body}{landing_foot(crumb)}</div>')
 
 
@@ -3568,6 +3569,7 @@ BLOG_CATEGORIES = {
             "New articles are added every week, so this collection will keep growing.",
         ],
         "image": "images/blog/computing-history-zx-spectrum.webp",
+        "image_whole": True,   # white background: show the whole computer
         "image_alt": "A black ZX Spectrum home computer with its rubber keyboard and a rainbow stripe, photographed on a white background",
         "image_caption": 'Photo: Bill Bertram, <a href="https://creativecommons.org/licenses/by-sa/2.5" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:ZXSpectrum48k.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
@@ -4595,7 +4597,7 @@ def blog_category_content(key):
             foot_links.append(("next", "Next", first["title"], f'{first["id"]}.html'))
     about = "".join(f"<p>{esc(text)}</p>" for text in category.get("body", []))
     return (
-        f'<div class="lx">{landing_band(crumb, category["label"], esc(category["intro"]), category["image"], category["image_alt"], category["image_caption"], "../../")}'
+        f'<div class="lx">{landing_band(crumb, category["label"], esc(category["intro"]), category["image"], category["image_alt"], category["image_caption"], "../../", whole=category.get("image_whole", False))}'
         f'{blog_tabs(key, "../")}'
         f'<section class="lx-sec" aria-labelledby="cat-articles"><div class="lx-in"><h2 id="cat-articles">Articles</h2>{listing}{link}</div></section>'
         f'<section class="lx-sec lx-sec--paper" aria-labelledby="cat-about"><div class="lx-in about-cols"><h2 id="cat-about">About these articles</h2><div>{about}</div></div></section>'
