@@ -8301,6 +8301,8 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   color: var(--title); background: var(--bg); border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 5px; }
 .xl-files { margin: 14px 0; }
 .xl-files-buttons { margin: 8px 0 0; }
+.xl-files-name { margin: 0; }
+.pc-section-head .xl-files-name { margin-top: 12px; }
 .pc-section-head .xl-files { margin: 8px 0 0; }
 .xl-device-note { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 4px; padding: 6px 12px; font-size: 0.95rem; color: var(--text);
   background: var(--panel-blue-bg); border-left: 4px solid var(--panel-blue-border); border-radius: 0 6px 6px 0; }
