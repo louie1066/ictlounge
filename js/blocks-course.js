@@ -11,6 +11,11 @@
 
   // ---------- Rules (no page needed: node can load this file to test puzzles) ----------
   var MOVES = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  // Pip's Polar Expedition: a puzzle with "facing" ("up", "right", "down" or "left") is a turning puzzle. Pip has a front:
+  // "forward" goes one square the way Pip faces, "turn-left" and "turn-right" turn Pip a quarter turn on the spot.
+  var CLOCK = ["up", "right", "down", "left"];
+  var TURNS = { "turn-left": 3, "turn-right": 1 };
+  function turned(face, op) { return CLOCK[(CLOCK.indexOf(face) + TURNS[op]) % 4]; }
 
   // Puzzle JSON writes a repeat as {"repeat": 3, "do": [...]}; the game uses {op: "repeat", n: 3, body: [...]}.
   // Pip's Coding Quest Section 4: {"if": "right", "see": "snowman", "do": [...]} becomes {op: "if", dir, see, body}.
@@ -79,7 +84,7 @@
 
   // Runs a program without drawing anything. Returns {ok, reason, steps, failAt}: steps are the squares Pip visits.
   function simulate(puzzle, program, routine) {
-    var x = puzzle.pip[0], y = puzzle.pip[1];
+    var x = puzzle.pip[0], y = puzzle.pip[1], face = puzzle.facing;
     var presents = {}, blocked = {}, total = 0, got = 0;
     (puzzle.presents || []).forEach(function (p) { presents[key(p[0], p[1])] = true; total++; });
     (puzzle.things || []).forEach(function (t) {
@@ -92,8 +97,11 @@
     function doStep(s) {
       var step = { op: s.op, path: s.path, outer: s.outer, call: s.call, x: x, y: y, pick: false };
       if (s.op === "count") { counter++; step.count = counter; }
-      else if (MOVES[s.op]) {
-        var nx = x + MOVES[s.op][0], ny = y + MOVES[s.op][1];
+      else if (TURNS[s.op]) { face = turned(face, s.op); step.face = face; }
+      else if (MOVES[s.op] || s.op === "forward") {
+        var way = s.op === "forward" ? face : s.op;
+        if (face) step.face = face;                // turning puzzles only: which way Pip looks on this step
+        var nx = x + MOVES[way][0], ny = y + MOVES[way][1];
         if (nx < 0 || ny < 0 || nx >= puzzle.cols || ny >= puzzle.rows) {
           step.fail = "edge"; step.tx = nx; step.ty = ny; steps.push(step);
           return "edge";
@@ -227,7 +235,8 @@
   }
 
   // Blocks written as real code words. codeWords: one line (Grown-up peek). codeLines: one block per line (the reveal).
-  var CODE_WORD = { gift: "pick up", ring: "ring bell", lights: "lights on", snow: "make it snow", magic: "my move", count: "counter = counter + 1" };
+  var CODE_WORD = { gift: "pick up", ring: "ring bell", lights: "lights on", snow: "make it snow", magic: "my move", count: "counter = counter + 1",
+    "turn-left": "turn left", "turn-right": "turn right" };
   // Section 4: where an if block looks, and the question Pip asks ("Is there a snowman to the right?").
   var WAY = { right: "to the right", left: "to the left", up: "above", down: "below" };
   var SEE_WORD = { snowman: "snowman", gift: "{gift}" };
@@ -318,12 +327,14 @@
   }
 
   // ---------- Pictures (SVG drawn in code) ----------
-  function pipSVG() {
+  // face (turning puzzles): "up" shows Pip's back, "left" and "right" a side view; "down" or nothing is the front view.
+  function pipSVG(face) {
     var hat = xmasOn()
       ? '<g class="bc-pip-hat"><path d="M30 30 Q52 -6 74 26 Z" fill="#d93636"/><circle cx="74" cy="22" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>' +
         '<rect x="26" y="26" width="52" height="10" rx="5" fill="#fff" stroke="#111" stroke-width="1.6"/></g>'
       : '<g class="bc-pip-hat"><path d="M32 32 Q52 6 72 32 Z" fill="#2f7fd8"/><circle cx="52" cy="10" r="6" fill="#fff" stroke="#111" stroke-width="1.6"/>' +
         '<rect x="29" y="29" width="46" height="8" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/></g>';
+    if (face && face !== "down") return pipTurned(face, hat);
     return '<svg class="bc-pip-svg" viewBox="0 0 104 110" aria-hidden="true" focusable="false">' +
       '<ellipse cx="52" cy="104" rx="30" ry="5" fill="rgba(0,40,80,.15)"/>' +
       '<g class="bc-pip-body">' +
@@ -339,6 +350,29 @@
       '<path d="M30 84 Q52 92 74 84 L74 90 Q52 98 30 90 Z" fill="#2e9e4f"/><rect x="62" y="86" width="8" height="14" rx="3" fill="#2e9e4f"/>' +
       '<ellipse cx="40" cy="101" rx="9" ry="4" fill="#f59e0b"/><ellipse cx="64" cy="101" rx="9" ry="4" fill="#f59e0b"/>' +
       hat + '</g></svg>';
+  }
+
+  // Pip from behind, or from the side (drawn looking right; left is the same picture flipped).
+  function pipTurned(face, hat) {
+    var back = face === "up";
+    return '<svg class="bc-pip-svg" viewBox="0 0 104 110" aria-hidden="true" focusable="false">' +
+      '<ellipse cx="52" cy="104" rx="30" ry="5" fill="rgba(0,40,80,.15)"/>' +
+      '<g' + (face === "left" ? ' transform="translate(104 0) scale(-1 1)"' : '') + '><g class="bc-pip-body">' +
+      (back
+        ? '<ellipse cx="40" cy="101" rx="9" ry="4" fill="#f59e0b"/><ellipse cx="64" cy="101" rx="9" ry="4" fill="#f59e0b"/>' +
+          '<path class="bc-pip-wing bc-pip-wing--l" d="M22 58 Q6 70 12 86 Q22 78 26 68 Z" fill="#1f2937"/>' +
+          '<path class="bc-pip-wing bc-pip-wing--r" d="M82 58 Q98 70 92 86 Q82 78 78 68 Z" fill="#1f2937"/>' +
+          '<ellipse cx="52" cy="66" rx="32" ry="36" fill="#1f2937"/><path d="M44 97 L52 107 L60 97 Z" fill="#1f2937"/>' +
+          '<path d="M24 56 Q52 68 80 56 L81 64 Q52 76 23 64 Z" fill="#2e9e4f"/><rect x="38" y="66" width="9" height="20" rx="3" fill="#2e9e4f"/>'
+        : '<path d="M30 92 L14 102 L36 100 Z" fill="#1f2937"/>' +
+          '<ellipse cx="50" cy="66" rx="28" ry="36" fill="#1f2937"/>' +
+          '<ellipse cx="65" cy="76" rx="13" ry="23" fill="#fff"/><ellipse cx="65" cy="51" rx="13" ry="13" fill="#fff"/>' +
+          '<circle cx="66" cy="48" r="5" fill="#1f2937"/><circle cx="67.6" cy="46.4" r="1.6" fill="#fff"/>' +
+          '<circle cx="61" cy="59" r="4" fill="#f7a8b8" opacity=".8"/><path d="M76 49 L95 55 L76 61 Z" fill="#f59e0b"/>' +
+          '<path d="M25 62 Q52 74 78 64 L78 71 Q52 82 24 70 Z" fill="#2e9e4f"/>' +
+          '<path class="bc-pip-wing" d="M40 70 Q28 84 36 96 Q50 88 50 72 Z" fill="#374151"/>' +
+          '<ellipse cx="50" cy="101" rx="11" ry="4" fill="#f59e0b"/><ellipse cx="66" cy="101" rx="11" ry="4" fill="#f59e0b"/>') +
+      hat + '</g></g></svg>';
   }
 
   var ART = {
@@ -388,7 +422,19 @@
       '<circle cx="32" cy="40" r="7" fill="#d93636"/><circle cx="47" cy="40" r="7" fill="#d93636"/><circle cx="68" cy="40" r="7" fill="#d93636"/>' +
       '<circle cx="32" cy="60" r="7" fill="#2f7fd8"/><circle cx="54" cy="60" r="7" fill="#2f7fd8"/><circle cx="69" cy="60" r="7" fill="#2f7fd8"/>',
     sleigh: '<path d="M18 46 H70 Q78 46 78 56 Q78 66 66 66 H26 Q18 66 18 56Z" fill="#d93636"/><path d="M14 74 H80 Q90 74 88 64" stroke="#b45309" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-      '<path d="M30 66 V74 M64 66 V74" stroke="#b45309" stroke-width="5"/><rect x="28" y="32" width="18" height="16" rx="2" fill="#2b8a45"/><rect x="50" y="36" width="14" height="12" rx="2" fill="#fbbf24"/>'
+      '<path d="M30 66 V74 M64 66 V74" stroke="#b45309" stroke-width="5"/><rect x="28" y="32" width="18" height="16" rx="2" fill="#2b8a45"/><rect x="50" y="36" width="14" height="12" rx="2" fill="#fbbf24"/>',
+    // Pip's Polar Expedition: turn arrow (Which Way, Pip?), finish flag, forked path, number dial, snow power, mountain.
+    turn: '<path d="M32 82 V52 Q32 34 50 34 H62" stroke="#0f766e" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M58 16 L84 34 L58 52Z" fill="#0f766e"/>',
+    flag: '<rect x="26" y="16" width="7" height="68" rx="3" fill="#92400e"/><path d="M33 20 H78 V52 H33Z" fill="#fff" stroke="#1f2937" stroke-width="3"/>' +
+      '<path d="M33 20 H48 V36 H33Z M63 20 H78 V36 H63Z M48 36 H63 V52 H48Z" fill="#1f2937"/>',
+    fork: '<path d="M50 86 V58 L26 30 M50 58 L74 30" stroke="#2f7fd8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+      '<path d="M14 36 L18 14 L38 24Z" fill="#2b8a45"/><path d="M86 36 L82 14 L62 24Z" fill="#d93636"/>',
+    dial: '<circle cx="50" cy="52" r="32" fill="#fff" stroke="#be185d" stroke-width="7"/><path d="M50 52 L66 34" stroke="#1f2937" stroke-width="7" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="52" r="6" fill="#1f2937"/><g fill="#be185d"><circle cx="50" cy="28" r="4"/><circle cx="26" cy="52" r="4"/><circle cx="74" cy="52" r="4"/><circle cx="33" cy="35" r="4"/></g>',
+    power: '<rect x="20" y="30" width="54" height="40" rx="7" fill="#fff" stroke="#6d28d9" stroke-width="6"/><rect x="76" y="42" width="8" height="16" rx="3" fill="#6d28d9"/>' +
+      '<path d="M50 32 L34 54 H46 L42 69 L60 46 H48Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>',
+    mountain: '<path d="M10 80 L40 28 L58 58 L66 46 L90 80Z" fill="#5b8fc9"/><path d="M40 28 L51 47 L43 44 L37 50 L30 45Z" fill="#fff"/>' +
+      '<rect x="38.5" y="10" width="4" height="20" rx="2" fill="#92400e"/><path d="M42 10 L58 16 L42 22Z" fill="#d93636"/>'
   };
   function stickerSVG(name) {
     return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#fff8e1" stroke="#f59e0b" stroke-width="3"/>' +
@@ -433,17 +479,28 @@
     '<path d="M37 21 L46 13 H51 V47 H44 V24 L37 29Z"/>';
   BLOCK_ICON["repeat-counter"] = '<g transform="scale(.78)">' + BLOCK_ICON.repeat + '</g>' +
     '<g transform="translate(29 29) scale(.52)"><rect x="-2" y="-2" width="64" height="64" rx="12" fill="#6d28d9" stroke="#fff" stroke-width="4"/>' + abacus("#fff") + '</g>';
+  // Pip's Polar Expedition Section 1: forward has the same arrowheads as the one that shows the way Pip faces; turns are quarter-turn arrows.
+  BLOCK_ICON.forward = '<path d="M13 31 L30 14 L47 31 M13 49 L30 32 L47 49" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  BLOCK_ICON["turn-right"] = '<path d="M16 52 V34 Q16 21 29 21 H36" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" fill="none"/><path d="M34 6 L54 21 L34 36Z"/>';
+  BLOCK_ICON["turn-left"] = '<path d="M44 52 V34 Q44 21 31 21 H24" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" fill="none"/><path d="M26 6 L6 21 L26 36Z"/>';
+  var WAY_MARK = '<span class="bc-way" aria-hidden="true"><svg viewBox="0 0 40 26" focusable="false"><path d="M20 3 L37 23 H3Z"/></svg></span>';
   var TAP_ICON = '<svg class="bc-tap-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="9" fill="currentColor"/>' +
     '<circle cx="30" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/></svg>';
   var BLOCK_NAME = { up: "Up", down: "Down", left: "Left", right: "Right", gift: "Pick up", repeat: "Repeat",
     jump: "Jump", dance: "Dance", sing: "Sing", ring: "Ring the bell", lights: "Lights on", snow: "Make it snow", magic: "Magic move",
-    "if-snowman": "If snowman", "if-gift": "If {gift}", count: "Add one", "repeat-counter": "Repeat counter" };
+    "if-snowman": "If snowman", "if-gift": "If {gift}", count: "Add one", "repeat-counter": "Repeat counter",
+    forward: "Forward", "turn-left": "Turn left", "turn-right": "Turn right" };
   // Section 6 free path: Pip's footprints (two little three-toed feet), turned to the way Pip walked.
   var FOOT = '<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="#5b8fc9">' +
     '<path d="M17 46 L11 33 L17 36 L19 27 L22 36 L28 33 L23 46Z"/><path d="M37 33 L31 20 L37 23 L39 14 L42 23 L48 20 L43 33Z"/></g></svg>';
   var SRC_NAME = { pip: "Pip", bell: "the bell", tree: "the {home}", snowman: "the snowman" };
   function blockIcon(op) {
     return '<svg class="bc-block-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="currentColor">' + BLOCK_ICON[op] + '</g></svg>';
+  }
+
+  // A course with "words" (Pip's Polar Expedition) writes the block's name under its picture.
+  function blockFace(op, withWords) {
+    return blockIcon(op) + (withWords ? '<span class="bc-block-word">' + words(BLOCK_NAME[op]) + '</span>' : "");
   }
 
   // ---------- Voice and sounds ----------
@@ -493,6 +550,7 @@
   }
   var SOUND = {
     tap: function () { tone(880, 0, 0.06, "triangle", 0.08); },
+    turn: function () { tone(440, 0, 0.08, "sine", 0.1); tone(587, 0.06, 0.08, "sine", 0.08); },
     step: function () { tone(523, 0, 0.09, "triangle", 0.1); tone(659, 0.05, 0.08, "triangle", 0.07); },
     pick: function () { tone(1047, 0, 0.12, "sine", 0.12); tone(1319, 0.08, 0.15, "sine", 0.1); },
     oops: function () { tone(220, 0, 0.18, "square", 0.05); tone(165, 0.15, 0.25, "square", 0.05); },
@@ -570,6 +628,7 @@
     this.hintLevel = 0;      // 0 none, 1 first block, 2 the whole plan
     this.shown = false;      // the child tapped "Show me the answer": that puzzle gives 1 star
     if (data.help) root.classList.add("bc-app--help");
+    if (data.words) root.classList.add("bc-app--words");
     this.build();
   }
 
@@ -885,7 +944,10 @@
         t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.fire(src); } });
       });
     }
-    g.pip = el("button", "bc-pip", pipSVG());
+    g.pip = el("button", "bc-pip", pipSVG(p.facing) + (p.facing ? WAY_MARK : ""));     // turning puzzles: an arrowhead shows the way Pip faces
+    g.angle = CLOCK.indexOf(p.facing) * 90;
+    g.face = p.facing;
+    if (p.facing) g.pip.style.setProperty("--turn", g.angle + "deg");
     g.pip.type = "button";
     g.pip.setAttribute("aria-label", "Pip the Penguin");
     g.srcEl.pip = g.pip;
@@ -901,7 +963,7 @@
   Game.prototype.describe = function () {
     var p = this.puzzle();
     var at = function (a) { return "row " + (a[1] + 1) + ", square " + (a[0] + 1); };
-    var parts = [(p.boards ? "Map " + (this.map + 1) + " of " + p.boards.length + ". " : "") + "A snowy grid " + p.cols + " squares wide and " + p.rows + " squares high. Pip is at " + at(p.pip) + "."];
+    var parts = [(p.boards ? "Map " + (this.map + 1) + " of " + p.boards.length + ". " : "") + "A snowy grid " + p.cols + " squares wide and " + p.rows + " squares high. Pip is at " + at(p.pip) + (p.facing ? ", facing " + p.facing : "") + "."];
     (p.presents || []).forEach(function (a) { parts.push(words("A {gift} is at ") + at(a) + "."); });
     if (p.tree) parts.push(words("The {home} is at ") + at(p.tree) + ".");
     (p.things || []).forEach(function (t) { parts.push("A " + (t.type === "ice" ? "hole in the ice" : t.type) + " is at " + at(t.at) + "."); });
@@ -953,9 +1015,19 @@
     cell.appendChild(ring);
   };
 
+  // Turning puzzles: show Pip looking this way (the picture changes and the arrowhead swings round the short way).
+  Game.prototype.turnPip = function (face) {
+    var g = this;
+    if (!face || face === g.face) return;
+    g.face = face;
+    g.angle += ((CLOCK.indexOf(face) * 90 - g.angle) % 360 + 540) % 360 - 180;
+    g.pip.style.setProperty("--turn", g.angle + "deg");
+    g.pip.querySelector(".bc-pip-svg").outerHTML = pipSVG(face);
+  };
+
   Game.prototype.placePip = function (at, instant) {
     var g = this;
-    if (instant) g.pip.classList.add("bc-no-move");
+    if (instant) { g.pip.classList.add("bc-no-move"); g.turnPip(g.puzzle().facing); }
     g.pip.style.setProperty("--x", at[0]);
     g.pip.style.setProperty("--y", at[1]);
     if (instant) { void g.pip.offsetWidth; g.pip.classList.remove("bc-no-move"); }
@@ -1072,7 +1144,7 @@
     var g = this, p = g.puzzle();
     g.palette.innerHTML = "";
     p.blocks.forEach(function (op) {
-      var b = el("button", "bc-block bc-block--" + op, blockIcon(op));
+      var b = el("button", "bc-block bc-block--" + op, blockFace(op, g.data.words));
       b.type = "button";
       b.setAttribute("aria-label", words(op === "count" ? BLOCK_NAME[op] : "Add " + BLOCK_NAME[op]));     // "Add one", not "Add Add one"
       b.addEventListener("click", function () { g.add(op); });
@@ -1263,7 +1335,7 @@
           var head = el("div", "bc-loop-head");
           var byCounter = b.n === "counter";       // Section 5: repeat as many times as the counter says
           var rm = el("button", "bc-block bc-block--" + (isIf ? "if" : byCounter ? "repeat-counter" : "repeat") + " bc-block--placed",
-            blockIcon(isIf ? "if-" + b.see : byCounter ? "repeat-counter" : "repeat"));
+            blockFace(isIf ? "if-" + b.see : byCounter ? "repeat-counter" : "repeat", g.data.words));
           rm.type = "button";
           rm.setAttribute("aria-label", isIf ? "Take away the if block" : byCounter ? "Take away the repeat counter block" : "Take away the repeat block");
           rm.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
@@ -1315,7 +1387,7 @@
           box.appendChild(head); box.appendChild(body);
           into.appendChild(box);
         } else {
-          var btn = el("button", "bc-block bc-block--" + b.op + " bc-block--placed", blockIcon(b.op));
+          var btn = el("button", "bc-block bc-block--" + b.op + " bc-block--placed", blockFace(b.op, g.data.words));
           btn.type = "button";
           btn.dataset.path = path;
           btn.setAttribute("aria-label", BLOCK_NAME[b.op] + ". Tap to take it away.");
@@ -1768,14 +1840,15 @@
           g.look(step);
           return g.pause(700).then(function () { g.look(null); });
         }
+        if (TURNS[step.op]) { g.turnPip(step.face); SOUND.turn(); return g.pause(600); }     // turn on the spot
         if (step.fail === "edge" || step.fail === "bump") {
           g.pip.style.setProperty("--x", step.x + (step.tx - step.x) * 0.3);
           g.pip.style.setProperty("--y", step.y + (step.ty - step.y) * 0.3);
           return g.pause(260);
         }
-        if (MOVES[step.op]) {
+        if (MOVES[step.op] || step.op === "forward") {
           if (g.path) {                            // free path: Pip leaves footprints in the snow behind it
-            var foot = el("span", "bc-foot bc-foot--" + step.op, FOOT);
+            var foot = el("span", "bc-foot bc-foot--" + (step.face || step.op), FOOT);
             g.cells[key(from[0], from[1])].appendChild(foot);
             from = [step.x, step.y];
           }

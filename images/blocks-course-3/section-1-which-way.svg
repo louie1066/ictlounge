@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A path across a snowy grid: forward two squares, turn left on the spot, then forward two squares up to a fish</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="14" y="38" width="66" height="66" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="80" y="38" width="66" height="66" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="146" y="38" width="66" height="66" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="212" y="38" width="66" height="66" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="14" y="104" width="66" height="66" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="80" y="104" width="66" height="66" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="146" y="104" width="66" height="66" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="212" y="104" width="66" height="66" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="14" y="170" width="66" height="66" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="80" y="170" width="66" height="66" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="146" y="170" width="66" height="66" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="212" y="170" width="66" height="66" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="14" y="236" width="66" height="66" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="80" y="236" width="66" height="66" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="146" y="236" width="66" height="66" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="212" y="236" width="66" height="66" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <path d="M73.0 269.0H153.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M179.0 241.0V171.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <circle cx="47.0" cy="269.0" r="22" fill="#1f2937" stroke="#0f2a44" stroke-width="3"/>
+  <polygon points="59.0,269.0 40.0,258.0 40.0,280.0" fill="#facc15" stroke="#facc15" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="179.0" cy="269.0" r="22" fill="#1f2937" stroke="#0f2a44" stroke-width="3"/>
+  <polygon points="179.0,257.0 168.0,276.0 190.0,276.0" fill="#facc15" stroke="#facc15" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M153.0 137.0Q173.0 115.0 191.0 137.0Q173.0 159.0 153.0 137.0Z" fill="#f97316" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M189.0 137.0L206.0 124.0V150.0Z" fill="#fb923c" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="164.0" cy="134.0" r="2.5" fill="#1f2937" stroke="#1f2937" stroke-width="1"/>
+  <rect x="294" y="52" width="176" height="66" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="382" y="95" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Forward 2</text>
+  <rect x="294" y="138" width="176" height="66" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="382" y="181" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Turn left</text>
+  <rect x="294" y="224" width="176" height="66" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="382" y="267" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Forward 2</text>
+</svg>

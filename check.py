@@ -55,7 +55,7 @@ def main():
             G.load_pycourse(folder)
         except SystemExit as e:
             errors.append(f"{folder}: {e}")
-    for folder in ("blocks-course", "blocks-course-2"):   # Code with Pip and Pip's Coding Quest: every solution works, no starter does
+    for folder in ("blocks-course", "blocks-course-2", "blocks-course-3"):   # Code with Pip, Pip's Coding Quest and Pip's Polar Expedition: every solution works, no starter does
         try:
             G.load_blocks_course(folder)
         except SystemExit as e:
