@@ -30,6 +30,9 @@
 <li data-way="usb" hidden><p><strong>E-reader with a USB cable:</strong> plug it in and wait for it to appear on your computer. Then press the button and choose a folder on the e-reader (<em>documents</em> on a Kindle, the main folder on a Kobo).</p><button type="button" class="quiz-button pdf-secondary" data-usb>Save to my e-reader</button></li>
 <li data-way="usbhelp" hidden><p><strong>E-reader with a USB cable:</strong> press Download, plug in your e-reader, then copy the file from your Downloads folder onto it (into <em>documents</em> on a Kindle, or the main folder on a Kobo).</p></li>
 <li data-way="kindle" hidden><p><strong>Kindle without a cable:</strong> this saves the book and opens Amazon’s Send to Kindle page. Sign in there and add the file from your Downloads folder.</p><a class="quiz-button pdf-secondary" data-kindle href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener noreferrer">Download and open Send to Kindle</a></li>
+<li data-way="email" hidden><p><strong>Email to my Kindle:</strong> this saves the book and opens a new email addressed to your Kindle. <strong>Attach the saved file yourself</strong>, then press send in your email app.</p>
+<div class="eb-mail"><label for="eb-mail">Your Send to Kindle email address</label><input type="email" id="eb-mail" class="pdf-text" name="kindle-email" autocomplete="on" placeholder="name@kindle.com" data-mail><button type="button" class="quiz-button pdf-secondary" data-email>Email to my Kindle</button></div>
+<p>First, add the address you send from to Amazon’s approved list: <em>Manage Your Content and Devices</em>, then <em>Preferences</em>, then <em>Personal Document Settings</em>. Your Kindle’s address is shown there too. Amazon takes up to 50 MB per email, and your email app may allow less.</p></li>
 <li data-way="nokindle" hidden><p><strong>Kindle without a cable:</strong> Amazon’s Send to Kindle page does not take this format. Convert the book to EPUB to use it.</p></li>
 </ul>
 <p class="pdf-status" data-sent role="status" aria-live="polite"></p>
@@ -63,7 +66,7 @@
 <p>Some books from online shops and libraries are locked with <strong>DRM</strong> (digital rights management), which stops them being copied. This tool does not open or unlock them.</p>
 
 <h2>Your book stays on your device</h2>
-<aside class="callout callout-blue"><p>Your book is opened and converted inside your own browser. It is never sent to Compute Lounge. If you use Share or Send to Kindle, the app or website you choose gets the copy you give it.</p></aside>
+<aside class="callout callout-blue"><p>Your book is opened and converted inside your own browser. It is never sent to Compute Lounge. If you use Share, Send to Kindle or email, the app or website you choose gets the copy you give it. Your Kindle address is not sent to Compute Lounge or saved by this page.</p></aside>
 
 <h2>Good to know</h2>
 <ul>
