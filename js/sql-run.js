@@ -224,7 +224,8 @@
       if (word === "-") { return { line: line, html: "A comment starts with two dashes, " + code("--") + ". One dash is a minus sign, so SQL got stuck at it." }; }
       if (/^[A-Za-z_]\w*$/.test(word) && /\bAS\s+\w+\s*$/i.test(pre)) { return { line: line, html: "An alias is one word, but SQL got stuck at " + code(word) + ". Join the words with an underscore, like " + code("game_name") + "." }; }
       if (/^FROM$/i.test(word) && /\bLIMIT\b/i.test(pre)) { return { line: lineOfWord(sql, "LIMIT") || line, html: code("LIMIT") + " must come after " + code("FROM") + ". It is the last line of the query." }; }
-      var late;   // GROUP BY, WHERE and HAVING written after a clause that must come later
+      var late;   // JOIN, GROUP BY, WHERE and HAVING written after a clause that must come later
+      if (/^(INNER|LEFT|JOIN)$/i.test(word) && (late = /\b(WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT)\b/i.exec(pre.slice(at)))) { return { line: line, html: "Finish the join first. " + code("JOIN") + " and " + code("ON") + " must come before " + code(late[1].toUpperCase()) + "." }; }
       if (/^GROUP$/i.test(word) && (late = /\b(HAVING|ORDER\s+BY|LIMIT)\b/i.exec(pre.slice(at)))) { return { line: line, html: code("GROUP BY") + " must come before " + code(late[1].toUpperCase()) + ". Move the GROUP BY line up." }; }
       if (/^WHERE$/i.test(word) && (late = /\b(GROUP\s+BY|HAVING|ORDER\s+BY)\b/i.exec(pre.slice(at)))) { return { line: line, html: code("WHERE") + " must come before " + code(late[1].toUpperCase()) + "." + (/^ORDER/i.test(late[1]) ? "" : " It filters rows before they are grouped. To filter groups, use " + code("HAVING") + ".") }; }
       if (/^HAVING$/i.test(word) && (late = /\b(ORDER\s+BY|LIMIT)\b/i.exec(pre.slice(at)))) { return { line: line, html: code("HAVING") + " must come before " + code(late[1].toUpperCase()) + ". It goes straight after GROUP BY." }; }

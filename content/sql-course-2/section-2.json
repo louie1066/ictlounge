@@ -424,7 +424,8 @@
      "type": "fill",
      "ask": "Complete the query with the short names.",
      "code": [
-      "SELECT [[g]].title, [[i]].quantity",
+      "SELECT [[g]].title,",
+      "  [[i]].quantity",
       "FROM order_items [[AS]] i",
       "INNER JOIN games AS g",
       "ON i.game_id = g.game_id;"
