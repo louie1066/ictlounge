@@ -3303,6 +3303,472 @@
    ]
   },
   {
+   "id": "colour-a-whole-row",
+   "title": "Colour a Whole Row",
+   "summary": "Practise row rules: select the right cells, put the $ in the right place and keep the limit in a cell.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One cell decides for the row",
+     "html": "<p>In a wide table, a coloured row is easier to read than one coloured cell. This shop wants to see every item with <strong>fewer than 5</strong> left.</p><ol><li>Select <strong>A2:D9</strong>, all the data but not the headings.</li><li>Click <strong>New Rule…</strong> above the sheet.</li><li>Type <strong>=$D2&lt;5</strong> and click <strong>OK</strong>.</li></ol>",
+     "image": {
+      "src": "excel-advanced/whole-row-rule.svg",
+      "alt": "The rule =$D2<5 on A2:D4. In row 3 every cell checks D3, which holds 4, so the whole row is red. The dollar sign locks column D and the row number is free to change",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Shelf",
+       "C1": "Price",
+       "D1": "Left",
+       "A2": "Pens",
+       "B2": "A1",
+       "C2": "2",
+       "D2": "24",
+       "A3": "Glue",
+       "B3": "A2",
+       "C3": "3",
+       "D3": "4",
+       "A4": "Paper",
+       "B4": "B1",
+       "C4": "6",
+       "D4": "11",
+       "A5": "Rulers",
+       "B5": "B2",
+       "C5": "1",
+       "D5": "2",
+       "A6": "Tape",
+       "B6": "B3",
+       "C6": "2",
+       "D6": "9",
+       "A7": "Paint",
+       "B7": "C1",
+       "C7": "8",
+       "D7": "0",
+       "A8": "Chalk",
+       "B8": "C2",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Clips",
+       "B9": "C3",
+       "C9": "1",
+       "D9": "5"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 62,
+       "C": 62,
+       "D": 62
+      },
+      "target": [],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "after": "<p>The rows for Glue, Rulers and Paint turn red. Clips has exactly 5, so it stays white.</p>",
+     "excel": {
+      "path": "Home > Conditional Formatting > New Rule > Use a formula to determine which cells to format",
+      "note": "Type the formula, click <strong>Format</strong>, choose a colour on the <strong>Fill</strong> tab, then click <strong>OK</strong>. On a Mac, first choose <strong>Classic</strong> in the <strong>Style</strong> box. If you click a cell while you type the rule, Excel adds two $ signs. Take away the ones you do not need."
+     },
+     "cheat": [
+      {
+       "code": "=$D2<5",
+       "say": "A rule for A2:D9: colour the row when D is below 5"
+      }
+     ],
+     "remember": [
+      "To colour a whole row, select all the columns first."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Without the dollar sign",
+     "html": "<p>This rule is <strong>=D2&lt;5</strong>. In column A it checks D, but in column B it checks <strong>E</strong>, and in column C it checks <strong>F</strong>. Those cells are empty, and Excel counts empty as 0, so the wrong cells turn red.</p><ol><li>Open <strong>Clear Rules…</strong> and choose <strong>From Entire Sheet</strong>.</li><li>Select <strong>A2:D9</strong> and make the rule <strong>=$D2&lt;5</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Shelf",
+       "C1": "Price",
+       "D1": "Left",
+       "A2": "Pens",
+       "B2": "A1",
+       "C2": "2",
+       "D2": "24",
+       "A3": "Glue",
+       "B3": "A2",
+       "C3": "3",
+       "D3": "4",
+       "A4": "Paper",
+       "B4": "B1",
+       "C4": "6",
+       "D4": "11",
+       "A5": "Rulers",
+       "B5": "B2",
+       "C5": "1",
+       "D5": "2",
+       "A6": "Tape",
+       "B6": "B3",
+       "C6": "2",
+       "D6": "9",
+       "A7": "Paint",
+       "B7": "C1",
+       "C7": "8",
+       "D7": "0",
+       "A8": "Chalk",
+       "B8": "C2",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Clips",
+       "B9": "C3",
+       "C9": "1",
+       "D9": "5"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 62,
+       "C": 62,
+       "D": 62
+      },
+      "target": [],
+      "cf": [
+       {
+        "range": "A2:D9",
+        "op": "formula",
+        "v": "=D2<5",
+        "style": "red"
+       }
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "after": "<p>Now every cell in a row looks at column D. The row number has no dollar sign, so it can still change from row to row.</p>",
+     "remember": [
+      "Put $ before the column letter only: $D2, not $D$2."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The rule on A2:D9 is =$D$2<5, and D2 holds 24. Which rows are coloured?",
+     "options": [
+      "None",
+      "Every row",
+      "Only row 2",
+      "The rows with less than 5 in D"
+     ],
+     "answer": 0,
+     "explain": "With both dollar signs, every cell checks D2. It holds 24, so the rule is FALSE everywhere.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Keep the limit in a cell",
+     "html": "<p>Put the limit in a cell, so that people can change it without opening the rule. Here the limit is in <strong>B8</strong>.</p><ol><li>Select <strong>A2:C6</strong> and make a <strong>yellow</strong> rule: <strong>=$C2&gt;$B$8</strong>.</li><li>Change <strong>B8</strong> to <strong>40</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Runner",
+       "B1": "Class",
+       "C1": "Minutes",
+       "A2": "Abel",
+       "B2": "7A",
+       "C2": "31",
+       "A3": "Bibi",
+       "B3": "7C",
+       "C3": "48",
+       "A4": "Cleo",
+       "B4": "7A",
+       "C4": "36",
+       "A5": "Dario",
+       "B5": "7B",
+       "C5": "42",
+       "A6": "Edda",
+       "B6": "7C",
+       "C6": "29",
+       "A8": "Limit",
+       "B8": "35"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 66,
+       "C": 84,
+       "D": 60
+      },
+      "open": [
+       "B8"
+      ],
+      "target": [
+       "B8"
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "after": "<p>With 35, three rows are yellow. With 40, only Bibi and Dario are. The limit needs both dollar signs, because it is always in the same cell.</p>",
+     "cheat": [
+      {
+       "code": "=$C2>$B$8",
+       "say": "A row rule with its limit in B8"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You select A2:F30. The limit is in cell H1. Which rule colours each row where column F is above the limit?",
+     "options": [
+      "=$F2>$H$1",
+      "=$F2>H1",
+      "=$F$2>$H$1",
+      "=F2>$H1"
+     ],
+     "answer": 0,
+     "explain": "Column F needs $ before the letter only. The limit stays in one cell, so it needs both dollar signs.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "You select A2:E50. Column E holds a mark. Complete the rules.",
+     "code": [
+      "Colour the row when the mark is below 40: =[[$E2]]<40",
+      "Colour the row when the mark is below the limit in H1: =$E2<[[$H$1]]"
+     ],
+     "extra": [
+      "$E$2",
+      "E2",
+      "H1"
+     ],
+     "explain": "Lock only the column for the mark. Lock the column and the row for a limit that stays in one cell."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: water use",
+     "html": "<p>Make one <strong>yellow</strong> rule for <strong>A2:C7</strong>. It should colour the <strong>whole row</strong> of each flat that used <strong>more litres than the limit in B9</strong>. The rule must still work when the limit changes.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Flat",
+       "B1": "People",
+       "C1": "Litres",
+       "A2": "1A",
+       "B2": "2",
+       "C2": "240",
+       "A3": "1B",
+       "B3": "4",
+       "C3": "510",
+       "A4": "2A",
+       "B4": "1",
+       "C4": "300",
+       "A5": "2B",
+       "B5": "3",
+       "C5": "325",
+       "A6": "3A",
+       "B6": "5",
+       "C6": "610",
+       "A7": "3B",
+       "B7": "2",
+       "C7": "190",
+       "A9": "Limit",
+       "B9": "300"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A9"
+      ],
+      "widths": {
+       "A": 66,
+       "B": 76,
+       "C": 76,
+       "D": 60
+      },
+      "target": [
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "A7",
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "hint": "Compare $C2 with $B$9. Do not type 300 in the rule.",
+     "checks": [
+      {
+       "type": "cond_format",
+       "cell": "A2:C7",
+       "label": "A2:C7 has a yellow rule that colours the rows above the limit, and only those",
+       "fail": "Look again: {got}.",
+       "rule": "formula",
+       "value": "=$C2>$B$9",
+       "try": [
+        {
+         "B9": "550"
+        },
+        {
+         "C2": "420"
+        }
+       ],
+       "style": "yellow"
+      }
+     ],
+     "solution": [
+      "Highlight A2:C7: formula =$C2>$B$9 (yellow)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too much red",
+     "html": "<p>Only the rows with <strong>more than 3</strong> days absent should be <strong>red</strong>. The rule is <strong>=C$2&gt;3</strong>, and its dollar sign is in the wrong place.</p><ol><li>Clear the old rule (<strong>Clear Rules…</strong>).</li><li>Make the right <strong>red</strong> rule for <strong>A2:C7</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Days",
+       "A2": "Finn",
+       "B2": "8A",
+       "C2": "4",
+       "A3": "Gwen",
+       "B3": "8B",
+       "C3": "1",
+       "A4": "Hari",
+       "B4": "8A",
+       "C4": "6",
+       "A5": "Isla",
+       "B5": "8C",
+       "C5": "3",
+       "A6": "Juan",
+       "B6": "8B",
+       "C6": "0",
+       "A7": "Kate",
+       "B7": "8C",
+       "C7": "5"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 66,
+       "C": 66,
+       "D": 60
+      },
+      "target": [
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "A7",
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ],
+      "cf": [
+       {
+        "range": "A2:C7",
+        "op": "formula",
+        "v": "=C$2>3",
+        "style": "red"
+       }
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "hint": "The dollar sign must lock the column, not the row.",
+     "checks": [
+      {
+       "type": "cond_format",
+       "cell": "A2:C7",
+       "label": "A2:C7 has one red rule that colours the rows with more than 3 days, and only those",
+       "fail": "Look again: {got}.",
+       "rule": "formula",
+       "value": "=$C2>3",
+       "try": [
+        {
+         "C3": "7"
+        },
+        {
+         "C2": "2"
+        }
+       ],
+       "style": "red",
+       "only": true
+      }
+     ],
+     "solution": [
+      "Clear rules A2:C7",
+      "Highlight A2:C7: formula =$C2>3 (red)"
+     ]
+    }
+   ]
+  },
+  {
    "id": "smarter-decisions-exam-task",
    "title": "Quiz and Exam Task: Kart Race Night",
    "summary": "Check the whole section with a quiz, then work out averages, awards and best results for a kart race.",
@@ -3323,7 +3789,7 @@
      ],
      "answer": 0,
      "explain": "12 passes no test and there is no TRUE pair at the end, so IFS shows #N/A.",
-     "pos": 0
+     "pos": 2
     },
     {
      "type": "quiz",
@@ -3336,7 +3802,7 @@
      ],
      "answer": 0,
      "explain": "The prices come first, then the range to test and the condition. Excel has no MINIF.",
-     "pos": 1
+     "pos": 0
     },
     {
      "type": "quiz",
@@ -3349,7 +3815,7 @@
      ],
      "answer": 0,
      "explain": "TRUE counts as 1 and FALSE as 0, so the largest value is 1.",
-     "pos": 2
+     "pos": 3
     },
     {
      "type": "quiz",
@@ -3362,7 +3828,7 @@
      ],
      "answer": 0,
      "explain": "IFERROR shows its message for the error. ISERROR takes only one part, and the last formula has its answers the wrong way round.",
-     "pos": 0
+     "pos": 2
     },
     {
      "type": "quiz",

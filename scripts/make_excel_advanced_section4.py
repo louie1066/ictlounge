@@ -69,7 +69,9 @@ REM = [None,
        "IFERROR changes only the errors. IF with ISERROR lets you choose the other answer too.",
        "A formula rule starts with = and gives TRUE or FALSE. It does not need IF.",
        "Write the rule for the top-left cell. Excel adjusts it for the other cells.",
-       "To colour the whole row, put $ before the column letter only: =$D2=\"Late\"."]
+       "To colour the whole row, put $ before the column letter only: =$D2=\"Late\".",
+       "To colour a whole row, select all the columns first.",
+       "Put $ before the column letter only: $D2, not $D$2."]
 
 
 def rem(*n):
@@ -522,7 +524,58 @@ def lessons():
              "solution": ["Clear rules A2:C6", 'Highlight A2:C6: formula =$C2="No" (red)']},
         ]})
 
-    # ---------- Lesson 8: quiz and exam task ----------
+    # ---------- Lesson 8: more about whole rows (added after PR #849; uses the Row rule card of lesson 7) ----------
+    stock = table(["Item", "Shelf", "Price", "Left"], [["Pens", "A1", "2", "24"], ["Glue", "A2", "3", "4"], ["Paper", "B1", "6", "11"], ["Rulers", "B2", "1", "2"], ["Tape", "B3", "2", "9"], ["Paint", "C1", "8", "0"], ["Chalk", "C2", "2", "15"], ["Clips", "C3", "1", "5"]])
+    sw = {"A": 76, "B": 62, "C": 62, "D": 62}
+    out.append({
+        "id": "colour-a-whole-row", "title": "Colour a Whole Row",
+        "summary": "Practise row rules: select the right cells, put the $ in the right place and keep the limit in a cell.",
+        "steps": [
+            {"type": "learn", "title": "One cell decides for the row",
+             "html": "<p>In a wide table, a coloured row is easier to read than one coloured cell. This shop wants to see every item with <strong>fewer than 5</strong> left.</p>"
+                     "<ol><li>Select <strong>A2:D9</strong>, all the data but not the headings.</li><li>Click <strong>New Rule\u2026</strong> above the sheet.</li><li>Type <strong>=$D2&lt;5</strong> and click <strong>OK</strong>.</li></ol>",
+             "image": img("whole-row-rule", "The rule =$D2<5 on A2:D4. In row 3 every cell checks D3, which holds 4, so the whole row is red. The dollar sign locks column D and the row number is free to change"),
+             "sheet": sheet(stock, 4, 10, bold=H[:4], widths=sw, target=[], **RULES),
+             "after": "<p>The rows for Glue, Rulers and Paint turn red. Clips has exactly 5, so it stays white.</p>",
+             "excel": RULE_BOX,
+             "cheat": [{"code": "=$D2<5", "say": "A rule for A2:D9: colour the row when D is below 5"}],
+             "remember": rem(21)},
+            {"type": "learn", "title": "Without the dollar sign",
+             "html": "<p>This rule is <strong>=D2&lt;5</strong>. In column A it checks D, but in column B it checks <strong>E</strong>, and in column C it checks <strong>F</strong>. Those cells are empty, and Excel counts empty as 0, so the wrong cells turn red.</p>"
+                     "<ol><li>Open <strong>Clear Rules\u2026</strong> and choose <strong>From Entire Sheet</strong>.</li><li>Select <strong>A2:D9</strong> and make the rule <strong>=$D2&lt;5</strong>.</li></ol>",
+             "sheet": sheet(stock, 4, 10, bold=H[:4], widths=sw, target=[], cf=[{"range": "A2:D9", "op": "formula", "v": "=D2<5", "style": "red"}], **RULES),
+             "after": "<p>Now every cell in a row looks at column D. The row number has no dollar sign, so it can still change from row to row.</p>",
+             "remember": rem(22)},
+            {"type": "quiz", "title": "Predict the result", "ask": "The rule on A2:D9 is =$D$2<5, and D2 holds 24. Which rows are coloured?",
+             "options": ["None", "Every row", "Only row 2", "The rows with less than 5 in D"], "answer": 0, "explain": "With both dollar signs, every cell checks D2. It holds 24, so the rule is FALSE everywhere."},
+            {"type": "learn", "title": "Keep the limit in a cell",
+             "html": "<p>Put the limit in a cell, so that people can change it without opening the rule. Here the limit is in <strong>B8</strong>.</p>"
+                     "<ol><li>Select <strong>A2:C6</strong> and make a <strong>yellow</strong> rule: <strong>=$C2&gt;$B$8</strong>.</li><li>Change <strong>B8</strong> to <strong>40</strong>.</li></ol>",
+             "sheet": sheet(table(["Runner", "Class", "Minutes"], [["Abel", "7A", "31"], ["Bibi", "7C", "48"], ["Cleo", "7A", "36"], ["Dario", "7B", "42"], ["Edda", "7C", "29"]]) | {"A8": "Limit", "B8": "35"}, 4, 9, bold=H[:3] + ["A8"], widths={"A": 76, "B": 66, "C": 84, "D": 60}, open=["B8"], target=["B8"], **RULES),
+             "after": "<p>With 35, three rows are yellow. With 40, only Bibi and Dario are. The limit needs both dollar signs, because it is always in the same cell.</p>",
+             "cheat": [{"code": "=$C2>$B$8", "say": "A row rule with its limit in B8"}]},
+            {"type": "quiz", "ask": "You select A2:F30. The limit is in cell H1. Which rule colours each row where column F is above the limit?",
+             "options": ["=$F2>$H$1", "=$F2>H1", "=$F$2>$H$1", "=F2>$H1"], "answer": 0, "explain": "Column F needs $ before the letter only. The limit stays in one cell, so it needs both dollar signs."},
+            {"type": "fill", "ask": "You select A2:E50. Column E holds a mark. Complete the rules.",
+             "code": ["Colour the row when the mark is below 40: =[[$E2]]<40", "Colour the row when the mark is below the limit in H1: =$E2<[[$H$1]]"], "extra": ["$E$2", "E2", "H1"],
+             "explain": "Lock only the column for the mark. Lock the column and the row for a limit that stays in one cell."},
+            {"type": "code", "title": "Your turn: water use",
+             "html": "<p>Make one <strong>yellow</strong> rule for <strong>A2:C7</strong>. It should colour the <strong>whole row</strong> of each flat that used <strong>more litres than the limit in B9</strong>. The rule must still work when the limit changes.</p>",
+             "sheet": sheet(table(["Flat", "People", "Litres"], [["1A", "2", "240"], ["1B", "4", "510"], ["2A", "1", "300"], ["2B", "3", "325"], ["3A", "5", "610"], ["3B", "2", "190"]]) | {"A9": "Limit", "B9": "300"}, 4, 10, bold=H[:3] + ["A9"], widths={"A": 66, "B": 76, "C": 76, "D": 60}, target=[k for c in "ABC" for k in col(c, 2, 7)], **RULES),
+             "hint": "Compare $C2 with $B$9. Do not type 300 in the rule.",
+             "checks": [rule("A2:C7", "=$C2>$B$9", "A2:C7 has a yellow rule that colours the rows above the limit, and only those", [{"B9": "550"}, {"C2": "420"}], style="yellow")],
+             "solution": ["Highlight A2:C7: formula =$C2>$B$9 (yellow)"]},
+            {"type": "code", "title": "Find the mistake: too much red",
+             "html": "<p>Only the rows with <strong>more than 3</strong> days absent should be <strong>red</strong>. The rule is <strong>=C$2&gt;3</strong>, and its dollar sign is in the wrong place.</p>"
+                     "<ol><li>Clear the old rule (<strong>Clear Rules\u2026</strong>).</li><li>Make the right <strong>red</strong> rule for <strong>A2:C7</strong>.</li></ol>",
+             "sheet": sheet(table(["Name", "Class", "Days"], [["Finn", "8A", "4"], ["Gwen", "8B", "1"], ["Hari", "8A", "6"], ["Isla", "8C", "3"], ["Juan", "8B", "0"], ["Kate", "8C", "5"]]), 4, 8, bold=H[:3], widths={"A": 76, "B": 66, "C": 66, "D": 60}, target=[k for c in "ABC" for k in col(c, 2, 7)],
+                            cf=[{"range": "A2:C7", "op": "formula", "v": "=C$2>3", "style": "red"}], **RULES),
+             "hint": "The dollar sign must lock the column, not the row.",
+             "checks": [rule("A2:C7", "=$C2>3", "A2:C7 has one red rule that colours the rows with more than 3 days, and only those", [{"C3": "7"}, {"C2": "2"}], style="red", only=True)],
+             "solution": ["Clear rules A2:C7", "Highlight A2:C7: formula =$C2>3 (red)"]},
+        ]})
+
+    # ---------- Lesson 9: quiz and exam task ----------
     p1 = karts(small=False)
     out.append({
         "id": "smarter-decisions-exam-task", "title": "Quiz and Exam Task: Kart Race Night",

@@ -1407,6 +1407,232 @@
     "Write the rule for the top-left cell. Excel adjusts it for the other cells.",
     "To colour the whole row, put $ before the column letter only: =$D2=\"Late\"."
    ]
+  },
+  {
+   "id": "colour-a-whole-row",
+   "lesson": "colour-a-whole-row",
+   "title": "Colour a whole row",
+   "intro": "<p>One cell can decide the colour of its whole row. You need one dollar sign, before the column letter.</p>",
+   "terms": [
+    {
+     "term": "Row rule",
+     "say": "A formula rule that colours the whole row.",
+     "eg": "=$D2=\"Late\"",
+     "mark": "$D"
+    }
+   ],
+   "steps": [
+    "Select every column of the data, without the headings.",
+    "Find the column that decides the colour.",
+    "Write the test with $ before that letter, such as =$D2&lt;5.",
+    "For a limit in one cell, use both dollar signs, such as $B$8.",
+    "Change one value and check that its row changes."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/whole-row-rule.svg",
+     "alt": "The rule =$D2<5 on A2:D4. In row 3 every cell checks D3, which holds 4, so the whole row is red. The dollar sign locks column D and the row number is free to change",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Conditional Formatting > Manage Rules",
+    "note": "Here you can read, change and delete rules. This page has no Manage Rules box, so clear a wrong rule and make a new one."
+   },
+   "example": {
+    "title": "Savings goal",
+    "intro": "<p>The goal is in B6. The rows of the people who have reached it are green.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Saved",
+      "A2": "Ali",
+      "B2": "80",
+      "A3": "Bea",
+      "B3": "45",
+      "A4": "Cal",
+      "B4": "60",
+      "A6": "Goal",
+      "B6": "60"
+     },
+     "cols": 3,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4",
+      "rules"
+     ],
+     "widths": {
+      "A": 100,
+      "B": 100
+     },
+     "cond": true,
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     },
+     "cf": [
+      {
+       "range": "A2:B4",
+       "op": "formula",
+       "v": "=$B2>=$B$6",
+       "style": "green"
+      }
+     ]
+    },
+    "explain": [
+     "The rule on A2:B4 is =$B2&gt;=$B$6.",
+     "Cal has exactly 60, and &gt;= includes 60."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=$B2>=$B6",
+     "why": "The goal moves down with each row, to empty cells.",
+     "right": "=$B2>=$B$6"
+    },
+    {
+     "wrong": "Selecting only column B",
+     "why": "The rule can colour only the cells you selected.",
+     "right": "Select A2:B4"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Challenge",
+     "title": "Hot and dry days",
+     "task": "<p>Colour the whole row <strong>red</strong> when the temperature is <strong>more than 30</strong> and the rain is <strong>0</strong>. Use one rule for <strong>A2:C6</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Degrees",
+       "C1": "Rain",
+       "A2": "Mon",
+       "B2": "32",
+       "C2": "0",
+       "A3": "Tue",
+       "B3": "33",
+       "C3": "4",
+       "A4": "Wed",
+       "B4": "28",
+       "C4": "0",
+       "A5": "Thu",
+       "B5": "31",
+       "C5": "0",
+       "A6": "Fri",
+       "B6": "30",
+       "C6": "0"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "rules"
+      ],
+      "target": [
+       "A2",
+       "B2",
+       "C2",
+       "A3",
+       "B3",
+       "C3",
+       "A4",
+       "B4",
+       "C4",
+       "A5",
+       "B5",
+       "C5",
+       "A6",
+       "B6",
+       "C6"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100
+      },
+      "cond": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Degrees",
+       "C1": "Rain",
+       "A2": "Mon",
+       "B2": "32",
+       "C2": "0",
+       "A3": "Tue",
+       "B3": "33",
+       "C3": "4",
+       "A4": "Wed",
+       "B4": "28",
+       "C4": "0",
+       "A5": "Thu",
+       "B5": "31",
+       "C5": "0",
+       "A6": "Fri",
+       "B6": "30",
+       "C6": "0"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "rules"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100
+      },
+      "cond": true,
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      },
+      "cf": [
+       {
+        "range": "A2:C6",
+        "op": "formula",
+        "v": "=AND($B2>30,$C2=0)",
+        "style": "red"
+       }
+      ]
+     },
+     "explain": "<p>The rule is <strong>=AND($B2&gt;30,$C2=0)</strong>. Monday and Thursday pass both tests.</p>"
+    }
+   ],
+   "remember": [
+    "To colour a whole row, select all the columns first.",
+    "Put $ before the column letter only: $D2, not $D$2."
+   ]
   }
  ]
 }
