@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../css/styles.css"></head>
+<body><main style="padding:12px"><h1>Typing prototype</h1><div id="m"></div><div style="height:900px"></div></main><script src="../js/word-course.js"></script>
+<script>var q=new URLSearchParams(location.search);var d=JSON.parse(q.get("d")||'{"paras":["Hello world"]}');window.pg=WordCourse.buildPage(document.getElementById("m"),{doc:d,onChange:function(c){window.last=c;}});
+window.T=function(){return pg.paras().map(function(p){return p.t}).join("|");};window.M=function(){return JSON.stringify(pg.paras().map(function(p){return p.m||0}));};
+window.D=function(){return Array.from(document.querySelector(".wd-page").children).map(function(p){return p.textContent}).join("|");};</script></body></html>
