@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two examples. With Find whole words only ticked, a search for art finds art and leaves party alone. With Match case ticked, a search for May finds May with a capital letter and leaves may alone</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Find the right words only</text>
+  <rect x="20" y="62" width="600" height="186" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="44" y="102" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Find:</text>
+  <text x="104" y="102" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">art</text>
+  <rect x="330" y="80" width="28" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M335 94l7 8 12-16" fill="none" stroke="#15803d" stroke-width="4"/>
+  <text x="370" y="102" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Find whole words only</text>
+  <rect x="60" y="134" width="220" height="90" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="170" y="172" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">art</text>
+  <text x="170" y="208" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">found</text>
+  <rect x="360" y="134" width="220" height="90" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="470" y="172" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">party</text>
+  <text x="470" y="208" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">left alone</text>
+  <rect x="20" y="266" width="600" height="186" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="44" y="306" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Find:</text>
+  <text x="104" y="306" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">May</text>
+  <rect x="330" y="284" width="28" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M335 298l7 8 12-16" fill="none" stroke="#15803d" stroke-width="4"/>
+  <text x="370" y="306" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Match case</text>
+  <rect x="60" y="338" width="220" height="90" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="170" y="376" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">May</text>
+  <text x="170" y="412" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">found</text>
+  <rect x="360" y="338" width="220" height="90" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="470" y="376" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">may</text>
+  <text x="470" y="412" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">left alone</text>
+</svg>

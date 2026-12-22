@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A page with the marks showing. A dot is a space, the paragraph sign is the end of a paragraph and an arrow is a tab. The marks show an empty line that is not needed and two spaces between two words</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What the marks mean</text>
+  <rect x="30" y="66" width="580" height="218" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="56" y="120" font-size="28" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#1e293b" xml:space="preserve" textLength="136">Lost dog</text>
+  <circle cx="132.5" cy="113" r="3.2" fill="#185abd"/>
+  <text x="206" y="120" font-size="28" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">¶</text>
+  <text x="70" y="168" font-size="28" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">¶</text>
+  <text x="56" y="216" font-size="28" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#1e293b" xml:space="preserve" textLength="374">He has  one brown ear.</text>
+  <circle cx="98.5" cy="209" r="3.2" fill="#185abd"/>
+  <circle cx="166.5" cy="209" r="3.2" fill="#185abd"/>
+  <circle cx="183.5" cy="209" r="3.2" fill="#185abd"/>
+  <circle cx="251.5" cy="209" r="3.2" fill="#185abd"/>
+  <circle cx="353.5" cy="209" r="3.2" fill="#185abd"/>
+  <text x="444" y="216" font-size="28" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">¶</text>
+  <text x="56" y="264" font-size="28" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#1e293b" xml:space="preserve" textLength="153">Call Ana.</text>
+  <circle cx="132.5" cy="257" r="3.2" fill="#185abd"/>
+  <text x="223" y="264" font-size="28" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">¶</text>
+  <rect x="155" y="188" width="40" height="38" rx="6" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="50" y="140" width="38" height="38" rx="6" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <text x="480" y="172" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">extra empty line</text>
+  <path d="M390 164H96" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a)"/>
+  <text x="524" y="256" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">two spaces</text>
+  <path d="M464 250C380 250 260 252 186 230" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="86" cy="330" r="6" fill="#185abd"/>
+  <text x="120" y="338" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">a space</text>
+  <text x="86" y="384" font-size="32" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">¶</text>
+  <text x="120" y="382" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">the end of a paragraph</text>
+  <text x="66" y="426" font-size="32" text-anchor="start" fill="#185abd" font-weight="700" xml:space="preserve">→</text>
+  <text x="120" y="426" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">a tab</text>
+  <rect x="396" y="316" width="210" height="110" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="501" y="362" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The marks</text>
+  <text x="501" y="394" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">do not print</text>
+</svg>

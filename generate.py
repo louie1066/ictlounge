@@ -5816,8 +5816,9 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 # Word Basic tasks (js/word-course.js, runChecks): text (the page, or paragraph number "para" without counting empty ones, "is", "has" or "lacks"
 # the words; capitals, extra spaces and curly quotes do not matter unless "exact": true), paragraphs and words (how many: "is", "min", "max"),
 # no_blank_lines (no empty paragraphs between text), no_space_padding (no rows of spaces used to move text) and saved (Save was used: "name" or
-# "has" for the file name, "folder", and nothing changed since).
-WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved"}
+# "has" for the file name, "folder", and nothing changed since). Section 2: no_extra_spaces (no double spaces), plain_look (no text with a look
+# of its own, such as pasted web text) and selected ("is": the words that must be selected).
+WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected"}
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
 # this order, or any order with "order": false; capitals ignored), row_count ("is", "min", "max"), uses (the code uses "word", such
@@ -6421,7 +6422,10 @@ def pc_sheet_solution(sheet):
 
 def pc_doc_static(doc, caption=""):
     """A Word Basic page as plain HTML: one <p> for each paragraph. Used for "Predict" questions, solutions, and examples when scripts are off."""
-    paras = "".join(f'<p class="wd-p">{esc(p if isinstance(p, str) else p["t"]) or "<br>"}</p>' for p in doc["paras"])
+    def one(p):   # a paragraph with a "look" (js/word-course.js LOOKS) keeps it here
+        t = esc(p if isinstance(p, str) else p["t"]) or "<br>"
+        return f'<p class="wd-p"><span class="wd-look wd-look-{esc(p["look"])}">{t}</span></p>' if isinstance(p, dict) and p.get("look") else f'<p class="wd-p">{t}</p>'
+    paras = "".join(one(p) for p in doc["paras"])
     label = f' role="group" aria-label="{esc(caption)}"' if caption else ""
     return f'<div class="wd-static"{label}><div class="wd-static-page">{paras}</div></div>'
 

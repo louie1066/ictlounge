@@ -48,6 +48,18 @@ def section_1():
         save(d, name)
 
 
+def section_2():
+    """The trip letter from the project (scripts/make_word_section2.py), before and after."""
+    from make_word_section2 import lessons
+    step = next(s for s in lessons()[-1]["steps"] if s.get("project"))
+    for name, title, paras in (("section-2-practice.docx", "Trip letter (practice)", step["doc"]["paras"]),
+                               ("section-2-model-answer.docx", "Trip letter (model answer)", step["solution"])):
+        d = new_document(title)
+        for t in paras:
+            d.add_paragraph(t)
+        save(d, name)
+
+
 if __name__ == "__main__":
     for num in sys.argv[1:] or ["1"]:
         globals()[f"section_{num}"]()

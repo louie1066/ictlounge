@@ -14,7 +14,8 @@ for (const les of file(process.argv[2]).lessons) les.steps.forEach((st, i) => {
   if (sol.missing.length) say("the solution loses locked text", sol.missing, where);
   if (sol.save && !st.doc.save.folders.includes(sol.save.folder)) say("the folder is not in the list", where);
   const saved = sol.save ? { name: sol.save.name, folder: sol.save.folder, text: W.textOf(sol.paras) } : null;
-  W.runChecks(st.checks, sol.paras, { saved }).forEach((c, k) => { if (!c.ok) say("the solution fails:", where, st.checks[k].label, "->", c.message); });
+  if (sol.select && !W.textOf(sol.paras).includes(sol.select)) say("the words to select are not on the page", where);
+  W.runChecks(st.checks, sol.paras, { saved, selected: sol.select || "" }).forEach((c, k) => { if (!c.ok) say("the solution fails:", where, st.checks[k].label, "->", c.message); });
   if (st.doc.history && !st.doc.history.some(h => h.join("\n") !== W.textOf(start))) say("history has no other version", where);
   first.forEach((c, k) => { if (!c.ok && /\{got\}/.test(c.message)) say("{got} not filled", where, k); });
   console.log(`${first.filter(c => !c.ok).length}/${first.length} checks fail at the start - ${where}`);

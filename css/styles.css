@@ -8679,6 +8679,26 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .wd-page.has-marks .wd-sp::before { content: "\00b7"; position: absolute; left: 0; right: 0; text-align: center; color: #185abd; font-weight: 700; }
 .wd-page.has-marks .wd-p::after { content: "\00b6"; color: #185abd; font-weight: 700; }
 .wd-page.has-marks .wd-p.is-empty::after { position: absolute; left: 0; top: 0; }
+.wd-page.has-marks .wd-tab { position: relative; }
+.wd-page.has-marks .wd-tab::before { content: "\2192"; position: absolute; left: 0; color: #185abd; font-weight: 700; }
+/* Section 2: text with its own look, found words, spelling marks, the web page box, Find and Replace */
+.wd-look-web { padding: 1px 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.3em; color: #1d4ed8; background: #fef9c3; }
+.wd-look-poster { font-family: Impact, "Arial Narrow", sans-serif; font-size: 1.35em; color: #b91c1c; }
+.wd-look-note { font-family: "Segoe Print", "Bradley Hand", cursive; color: #15803d; }
+.wd-err { text-decoration: underline wavy #d11a1a; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
+.wd-err-g { text-decoration: underline double #185abd; }
+.wd-hit { background: #fff3a3; }
+.wd-hit.is-now { background: #ffc94d; outline: 2px solid #8a5a00; }
+.wd-web { margin: 0 0 14px; border: 1px solid var(--wd-line); border-radius: 8px; overflow: hidden; background: #ffffff; }
+.lesson .wd-web-bar, .wd-web-bar { margin: 0; padding: 6px 12px; max-width: none; font-size: 0.9rem; font-weight: 700; color: var(--text); background: var(--table-head); border-bottom: 1px solid var(--wd-line); }
+.lesson .wd-web-text, .wd-web-text { margin: 12px 14px; max-width: none; font-size: 1.08rem; line-height: 1.5; }
+.wd-web .quiz-button { margin: 0 14px 14px; }
+.wd-ticks { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 6px; }
+.wd-tick { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; }
+.wd-tick input { width: 20px; height: 20px; margin: 0; }
+.wd-tool-msg { margin: 0 0 8px; min-height: 1.5em; font-weight: 700; color: var(--title); }
+.wd-slip { margin: 0 0 8px; }
+.wd-toolbox .quiz-button { margin: 0; }
 .wd-statusbar { display: flex; gap: 20px; padding: 5px 12px; font-size: 0.86rem; color: var(--text); background: var(--table-head); border-top: 1px solid var(--wd-line); }
 .wd-savebox { padding: 10px 12px; border-bottom: 1px solid var(--wd-line); background: var(--surface); }
 .wd-savebox-title { margin: 0 0 6px; font-weight: 700; color: var(--title); }
@@ -8693,7 +8713,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .wd-savebox-msg:empty { display: none; }
 .wd-savebox-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .wd-keys { display: none; gap: 6px; margin: 8px 0 0; }
-@media (pointer: coarse) { .wd-keys { display: flex; } .wd-key { flex: 1 1 auto; min-height: 44px; } }
+@media (pointer: coarse) { .wd-keys { display: flex; flex-wrap: wrap; } .wd-key { flex: 1 1 auto; min-height: 44px; } }
 .wd-keynote { margin: 8px 0 0; font-size: 0.92rem; color: var(--text-muted); }
 .wd-tools { margin-top: 14px; }
 .wd-example { margin: 14px 0; }

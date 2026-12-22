@@ -1,0 +1,805 @@
+{
+ "title": "Section 2 Notes: Selecting and Editing",
+ "summary": "Detailed notes for Word Basic Section 2: selecting text, cut, copy and paste, Keep Text Only, Show/Hide marks, Find and Replace, and checking spelling and grammar, with diagrams, pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "selecting-text",
+   "lesson": "selecting-text",
+   "title": "Selecting text",
+   "intro": "<p>Selecting tells Word which text you want to change. Selected text has a coloured background. The next thing you do, such as typing or pressing <kbd>Delete</kbd>, changes only that text.</p>",
+   "terms": [
+    {
+     "term": "Select",
+     "say": "To mark text so that the next thing you do changes only that text."
+    }
+   ],
+   "steps": [
+    "For one word, double-click it.",
+    "For one line, click in the space to the left of it.",
+    "For one paragraph, click three times in it.",
+    "For any other part, hold the mouse button down and drag.",
+    "For everything, press <kbd>Ctrl</kbd> + <kbd>A</kbd>.",
+    "To stop selecting, click once anywhere on the page."
+   ],
+   "word": {
+    "path": "Home > Select > Select All",
+    "win": "Ctrl + A",
+    "mac": "Command + A",
+    "mouse": "double-click a word, click to the left of a line, or click three times in a paragraph.",
+    "note": "With the keyboard, hold <kbd>Shift</kbd> and press the arrow keys to select a little at a time. In Word on a tablet, tap a word twice to select it."
+   },
+   "images": [
+    {
+     "src": "word-course/ways-to-select.svg",
+     "alt": "Three ways to select with the mouse. Double-click a word to select one word. Click to the left of a line to select that line. Click three times in a paragraph to select all of it. Selected text is shown in blue",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Replace a word in one go",
+    "intro": "<p>Change <strong>small</strong> to <strong>huge</strong> without pressing Backspace.</p>",
+    "doc": {
+     "paras": [
+      "A small dog ran across the field."
+     ],
+     "tools": [
+      "select"
+     ]
+    },
+    "explain": [
+     "Double-click the word small. The status bar shows that 1 word is selected.",
+     "Type <strong>huge</strong>. It takes the place of the selected word."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing a letter while the whole page is selected",
+     "why": "That letter replaces everything on the page.",
+     "right": "Press Ctrl + Z straight away to get the page back"
+    },
+    {
+     "wrong": "Pressing Backspace 30 times to remove a sentence",
+     "why": "It is slow, and it is easy to go too far.",
+     "right": "Select the sentence, then press Delete once"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One word less",
+     "task": "<p>Select the word <strong>very</strong> and delete it.</p>",
+     "starter": {
+      "paras": [
+       "It was a very windy day."
+      ],
+      "tools": [
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "It was a windy day."
+      ]
+     },
+     "explain": "<p>Double-click very and press Delete. If two spaces are left together, remove one of them.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Remove a paragraph",
+     "task": "<p>The shop has sold all its hats. Remove the paragraph about hats.</p>",
+     "starter": {
+      "paras": [
+       "We have new gloves in four colours.",
+       "Our hats are half price this week.",
+       "Come and see us on Station Road."
+      ],
+      "tools": [
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "We have new gloves in four colours.",
+       "Come and see us on Station Road."
+      ]
+     },
+     "explain": "<p>Click three times in the paragraph about hats and press Delete. The paragraph mark goes too, so no empty line is left.</p>"
+    }
+   ],
+   "remember": [
+    "Select the text first, then choose what to do with it.",
+    "Press Ctrl + A to select everything."
+   ]
+  },
+  {
+   "id": "cut-copy-and-paste",
+   "lesson": "cut-copy-and-paste",
+   "title": "Cut, copy and paste",
+   "intro": "<p>Cut and Copy both put the selected text on the clipboard. The difference is what happens on the page: <strong>Cut</strong> takes the text away and <strong>Copy</strong> leaves it there.</p><p><strong>Paste</strong> puts the text at the cursor. You can paste the same text as many times as you like.</p>",
+   "terms": [
+    {
+     "term": "Cut",
+     "say": "Takes the selected text off the page, ready to paste somewhere else."
+    },
+    {
+     "term": "Copy",
+     "say": "Makes a second copy of the selected text and leaves the first where it is."
+    },
+    {
+     "term": "Paste",
+     "say": "Puts the text you cut or copied at the cursor."
+    },
+    {
+     "term": "Clipboard",
+     "say": "The place where your computer keeps text you cut or copy."
+    }
+   ],
+   "steps": [
+    "Select the text.",
+    "Press <kbd>Ctrl</kbd> + <kbd>X</kbd> to move it, or <kbd>Ctrl</kbd> + <kbd>C</kbd> to repeat it.",
+    "Click where the text should go.",
+    "Press <kbd>Ctrl</kbd> + <kbd>V</kbd>."
+   ],
+   "word": {
+    "path": "Home > Cut, Copy or Paste",
+    "win": "Ctrl + X (cut), Ctrl + C (copy), Ctrl + V (paste)",
+    "mac": "Command + X (cut), Command + C (copy), Command + V (paste)",
+    "note": "These keys work in most other programs too."
+   },
+   "images": [
+    {
+     "src": "word-course/cut-or-copy.svg",
+     "alt": "Two lists that start with Shoes and then Socks. Cutting Shoes and pasting it below Socks gives Socks, Shoes. Copying Shoes and pasting it below Socks gives Shoes, Socks, Shoes",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/the-clipboard.svg",
+     "alt": "Text is selected on one page and copied to the clipboard. From the clipboard it is pasted on another page. You can paste the same text many times, until you copy or cut something else",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Move a line to the top",
+    "intro": "<p>The title is at the bottom of this page. Move it to the top.</p>",
+    "doc": {
+     "paras": [
+      "Two eggs",
+      "One cup of milk",
+      "Things to buy"
+     ],
+     "tools": [
+      "select",
+      "clip"
+     ]
+    },
+    "explain": [
+     "Click three times in <strong>Things to buy</strong> and click <strong>Cut</strong>.",
+     "Click just before the T in Two.",
+     "Click <strong>Paste</strong>. The title is now the first line."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Cutting two things, one after the other, before you paste",
+     "why": "The second cut takes the place of the first one, so Paste gives you only the last thing.",
+     "right": "Cut and paste the first thing, then cut and paste the second"
+    },
+    {
+     "wrong": "Pasting without looking at the cursor",
+     "why": "The text can land in the middle of a word.",
+     "right": "Click in the right place first, then paste"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Move a word",
+     "task": "<p>Move the word <strong>slowly</strong> to the end of the sentence, before the full stop.</p>",
+     "starter": {
+      "paras": [
+       "The tortoise slowly walked home."
+      ],
+      "tools": [
+       "select",
+       "clip"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The tortoise walked home slowly."
+      ]
+     },
+     "explain": "<p>Double-click slowly and cut it. Click just before the full stop and paste. Check there is one space before the word.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Copy the address",
+     "task": "<p>Copy the address and paste it as a new line at the end.</p>",
+     "starter": {
+      "paras": [
+       "5 Hill Road",
+       "Please send the books to:"
+      ],
+      "tools": [
+       "select",
+       "clip"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "5 Hill Road",
+       "Please send the books to:",
+       "5 Hill Road"
+      ]
+     },
+     "explain": "<p>Use Copy, not Cut. Click at the end of the last line, press Enter, then paste.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Put the day in order",
+     "task": "<p>Put these lines in the order they happen, from morning to night.</p>",
+     "starter": {
+      "paras": [
+       "I eat lunch with my friends.",
+       "I go to bed at nine.",
+       "I wake up at seven."
+      ],
+      "tools": [
+       "select",
+       "clip"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "I wake up at seven.",
+       "I eat lunch with my friends.",
+       "I go to bed at nine."
+      ]
+     },
+     "explain": "<p>Cut the line about waking up and paste it before the line about lunch. One move is enough.</p>"
+    }
+   ],
+   "remember": [
+    "Cut moves text. Copy repeats it.",
+    "Press Ctrl + X to cut, Ctrl + C to copy and Ctrl + V to paste."
+   ]
+  },
+  {
+   "id": "paste-text-only",
+   "lesson": "paste-text-only",
+   "title": "Paste text only",
+   "intro": "<p>Text from a website or another document has its own formatting. A normal paste often brings it along, and then your page has many different looks.</p><p>With <strong>Keep Text Only</strong> you get the words and nothing else.</p>",
+   "terms": [
+    {
+     "term": "Formatting",
+     "say": "How text looks, such as its font, size and colour."
+    },
+    {
+     "term": "Keep Text Only",
+     "say": "A paste option that brings in the words but not their old look."
+    }
+   ],
+   "steps": [
+    "Copy the text from the website.",
+    "Click where it should go in your document.",
+    "Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>.",
+    "Write down where the words came from."
+   ],
+   "word": {
+    "win": "Ctrl + Shift + V",
+    "mac": "Command + Shift + V",
+    "mouse": "after a normal paste, click the small <strong>Paste Options</strong> button beside the text and choose <strong>Keep Text Only</strong>.",
+    "note": "On this page, use the <strong>Keep Text Only</strong> button if the keys do nothing in your browser."
+   },
+   "images": [
+    {
+     "src": "word-course/paste-or-text-only.svg",
+     "alt": "Blue text on a yellow background is copied from a web page. Pasted the normal way, it keeps its old look and does not match the notes. With Keep Text Only, the words match the rest of the notes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try both ways",
+    "intro": "<p>Copy the text from the web page. Paste it the normal way and look at it. Click <strong>Undo</strong>, then use <strong>Keep Text Only</strong>.</p>",
+    "doc": {
+     "paras": [
+      "My notes about spiders",
+      ""
+     ],
+     "tools": [
+      "select",
+      "clip",
+      "text"
+     ],
+     "web": {
+      "title": "Web page: Spider facts",
+      "t": "Spiders have eight legs."
+     }
+    },
+    "explain": [
+     "The normal paste keeps the blue text and the yellow background.",
+     "Keep Text Only gives the new line the same look as your heading.",
+     "The words are the same both times."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A report with five different fonts",
+     "why": "Each piece kept the look of the website it came from.",
+     "right": "Paste every piece with Keep Text Only"
+    },
+    {
+     "wrong": "Copying a whole page and handing it in",
+     "why": "Those are not your words, even if they look the same as yours.",
+     "right": "Write it in your own words and say where the facts came from"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A matching line",
+     "task": "<p>Add the text from the web page as the second line, so it matches the heading.</p>",
+     "starter": {
+      "paras": [
+       "Facts about snails",
+       ""
+      ],
+      "tools": [
+       "select",
+       "clip",
+       "text"
+      ],
+      "web": {
+       "title": "Web page: Garden animals",
+       "t": "Snails move very slowly."
+      }
+     },
+     "solution": {
+      "paras": [
+       "Facts about snails",
+       "Snails move very slowly."
+      ]
+     },
+     "explain": "<p>Click Copy this text. Click on the empty second line and click Keep Text Only.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Finish the sentence",
+     "task": "<p>Use the text from the web page to finish the sentence. The whole sentence should have the same look.</p>",
+     "starter": {
+      "paras": [
+       "The guide says that "
+      ],
+      "tools": [
+       "select",
+       "clip",
+       "text"
+      ],
+      "web": {
+       "title": "Web page: City guide",
+       "t": "the old bridge is open all year."
+      }
+     },
+     "solution": {
+      "paras": [
+       "The guide says that the old bridge is open all year."
+      ]
+     },
+     "explain": "<p>Click at the end of the line, after the space, and use Keep Text Only.</p>"
+    }
+   ],
+   "remember": [
+    "Press Ctrl + Shift + V to paste the words without their old look."
+   ]
+  },
+  {
+   "id": "show-hide-marks",
+   "lesson": "show-hide-marks",
+   "title": "Show/Hide marks",
+   "intro": "<p>The <strong>¶</strong> button shows what the space bar, <kbd>Tab</kbd> and <kbd>Enter</kbd> left on the page. Use it when a gap looks strange.</p><ul><li>A <strong>dot</strong> in the middle of the line is a space.</li><li>A <strong>¶</strong> is the end of a paragraph.</li><li>An <strong>arrow</strong> is a tab.</li></ul>",
+   "terms": [
+    {
+     "term": "Show/Hide (¶)",
+     "say": "The button that shows or hides marks for spaces, tabs and paragraphs."
+    },
+    {
+     "term": "Paragraph mark (¶)",
+     "say": "The sign that shows where a paragraph ends."
+    }
+   ],
+   "steps": [
+    "Click <strong>¶</strong> to show the marks.",
+    "Look for two or more dots together. Leave only one between words.",
+    "Look for a ¶ on a line by itself. Click there and press <kbd>Backspace</kbd>.",
+    "Click <strong>¶</strong> again to hide the marks."
+   ],
+   "word": {
+    "path": "Home > Show/Hide ¶",
+    "win": "Ctrl + Shift + 8",
+    "note": "The button is in the Paragraph group. Click it again to hide the marks."
+   },
+   "images": [
+    {
+     "src": "word-course/marks-on-a-page.svg",
+     "alt": "A page with the marks showing. A dot is a space, the paragraph sign is the end of a paragraph and an arrow is a tab. The marks show an empty line that is not needed and two spaces between two words",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Find three hidden problems",
+    "intro": "<p>The marks are showing. This page has two places with extra spaces and one empty line. Can you find them?</p>",
+    "doc": {
+     "paras": [
+      "Swimming  lessons",
+      "",
+      "Lessons start   on Monday."
+     ],
+     "marks": true,
+     "tools": [
+      "select"
+     ]
+    },
+    "explain": [
+     "There are two dots in <strong>Swimming lessons</strong>.",
+     "The second line has only a ¶, so it is empty.",
+     "There are three dots before <strong>on</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pushing a heading to the middle with the space bar",
+     "why": "It moves out of place when the words or the font change.",
+     "right": "Use the Center button, which you will meet in Section 4"
+    },
+    {
+     "wrong": "Thinking the marks will be on the printed page",
+     "why": "They show only on the screen.",
+     "right": "Leave them on while you work if they help you"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One space each",
+     "task": "<p>Leave only one space between the words.</p>",
+     "starter": {
+      "paras": [
+       "Our  cat   likes  fish."
+      ],
+      "marks": true,
+      "tools": [
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Our cat likes fish."
+      ]
+     },
+     "explain": "<p>Click after the extra dots and press Backspace until one dot is left in each place.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "No empty lines",
+     "task": "<p>Remove the empty lines and the spaces in front of the heading.</p>",
+     "starter": {
+      "paras": [
+       "     Book sale",
+       "",
+       "All books cost one coin.",
+       "",
+       "Open until noon."
+      ],
+      "tools": [
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Book sale",
+       "All books cost one coin.",
+       "Open until noon."
+      ]
+     },
+     "explain": "<p>Show the marks. Remove the dots before Book sale, then click on each empty line and press Backspace.</p>"
+    }
+   ],
+   "remember": [
+    "A dot is a space and ¶ is the end of a paragraph.",
+    "The marks do not print."
+   ]
+  },
+  {
+   "id": "find-and-replace",
+   "lesson": "find-and-replace",
+   "title": "Find and Replace",
+   "intro": "<p>Use Find and Replace when the same word must change in many places, such as a name, a day or a word you always spell wrong.</p><p>Word matches letters, not meaning. Two boxes help you find only the words you want.</p>",
+   "terms": [
+    {
+     "term": "Find and Replace",
+     "say": "Looks for a word and changes it to another."
+    },
+    {
+     "term": "Replace All",
+     "say": "Changes every match in one go."
+    },
+    {
+     "term": "Match case",
+     "say": "Finds only words with the same capital and small letters."
+    },
+    {
+     "term": "Find whole words only",
+     "say": "Finds \"art\" but not the \"art\" inside \"party\"."
+    }
+   ],
+   "steps": [
+    "Press <kbd>Ctrl</kbd> + <kbd>H</kbd>.",
+    "Type the old word in <strong>Find what</strong>.",
+    "Type the new word in <strong>Replace with</strong>.",
+    "If you need them, click <strong>More</strong> and tick <strong>Match case</strong> or <strong>Find whole words only</strong>.",
+    "Click <strong>Find Next</strong> to look at a match and <strong>Replace</strong> to change it, or click <strong>Replace All</strong>.",
+    "Read the page again. If it went wrong, press <kbd>Ctrl</kbd> + <kbd>Z</kbd>."
+   ],
+   "word": {
+    "path": "Home > Replace",
+    "win": "Ctrl + H",
+    "mac": "Control + H",
+    "note": "<kbd>Ctrl</kbd> + <kbd>F</kbd> only finds words. It does not change them."
+   },
+   "images": [
+    {
+     "src": "word-course/find-and-replace.svg",
+     "alt": "The Find and Replace box with Tuesday in Find what and Friday in Replace with, and the buttons Find Next, Replace and Replace All. Below it, both places that said Tuesday now say Friday",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/whole-words-and-match-case.svg",
+     "alt": "Two examples. With Find whole words only ticked, a search for art finds art and leaves party alone. With Match case ticked, a search for May finds May with a capital letter and leaves may alone",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Change he, but not the",
+    "intro": "<p>Open <strong>Replace</strong>, type <strong>he</strong> and look at the number of matches. Then tick <strong>Find whole words only</strong>.</p>",
+    "doc": {
+     "paras": [
+      "Then he went to the kitchen, where he made tea."
+     ],
+     "tools": [
+      "select",
+      "find"
+     ]
+    },
+    "explain": [
+     "Without the box ticked there are 6 matches, because he is also inside Then, the, kitchen and where.",
+     "With the box ticked there are only 2.",
+     "Now you can change he to <strong>she</strong> safely."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using Replace All without looking first",
+     "why": "Short words are often inside longer words, so party can turn into pmusicy.",
+     "right": "Click Find Next a few times first, or tick Find whole words only"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A new name",
+     "task": "<p>Change <strong>Rex</strong> to <strong>Milo</strong> everywhere.</p>",
+     "starter": {
+      "paras": [
+       "Rex is two years old.",
+       "Every day Rex and I run in the park.",
+       "Rex sleeps on my bed."
+      ],
+      "tools": [
+       "select",
+       "find"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Milo is two years old.",
+       "Every day Milo and I run in the park.",
+       "Milo sleeps on my bed."
+      ]
+     },
+     "explain": "<p>Open Replace, type Rex and Milo, then click Replace All. It makes 3 changes.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the whole word",
+     "task": "<p>Change <strong>car</strong> to <strong>van</strong>, but leave the other words alone.</p>",
+     "starter": {
+      "paras": [
+       "The car was full of carrots.",
+       "Take care when you park the car."
+      ],
+      "tools": [
+       "select",
+       "find"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The van was full of carrots.",
+       "Take care when you park the van."
+      ]
+     },
+     "explain": "<p>Tick Find whole words only, so carrots and care do not change.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One, but not the other",
+     "task": "<p>Change <strong>ten</strong> to <strong>nine</strong> in the first line only.</p>",
+     "starter": {
+      "paras": [
+       "The shop opens at ten.",
+       "It has ten kinds of cheese."
+      ],
+      "tools": [
+       "select",
+       "find"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The shop opens at nine.",
+       "It has ten kinds of cheese."
+      ]
+     },
+     "explain": "<p>Do not use Replace All here. Click Find Next to go to the first match, click Replace once, then click Close.</p>"
+    }
+   ],
+   "remember": [
+    "Press Ctrl + H to open Find and Replace.",
+    "Check each match before you use Replace All."
+   ]
+  },
+  {
+   "id": "spelling-and-grammar",
+   "lesson": "spelling-and-grammar",
+   "title": "Spelling and grammar",
+   "intro": "<p>Word puts a red wavy line under a word that is not in its dictionary, and a blue double line where the grammar may be wrong.</p><p>The lines are a help, not a promise. Some mistakes have no line, and some lines are under words that are right, such as names.</p>",
+   "terms": [
+    {
+     "term": "Spelling mark",
+     "say": "A wavy red line under a word that Word thinks is spelled wrong."
+    }
+   ],
+   "steps": [
+    "Look for lines under your words.",
+    "Right-click the word and choose the right spelling.",
+    "If the word is right, such as a name, choose <strong>Ignore</strong>.",
+    "Then read your work slowly from start to end. Look for real words in the wrong place."
+   ],
+   "word": {
+    "path": "Home > Editor",
+    "win": "F7",
+    "mac": "Option + Command + L",
+    "mouse": "right-click a word with a red line and choose the right spelling.",
+    "note": "If a name is spelled right but has a red line, choose <strong>Ignore</strong> or add it to the dictionary."
+   },
+   "images": [
+    {
+     "src": "word-course/spelling-marks.svg",
+     "alt": "The word jaket has a wavy red line under it. Right-click the word to see suggestions such as jacket, and pick the right one. A blue double line, as under the words dogs is, means check the grammar",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/what-the-checker-misses.svg",
+     "alt": "Three mistakes a spelling checker can miss: a letter form Ana should say from, swim in the see should say sea, and it is to hot should say too. All the wrong words are real words",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One marked, one missed",
+    "intro": "<p>Fix the marked word. Then find the mistake with no line.</p>",
+    "doc": {
+     "paras": [
+      "My freind gave me a book. I will read it tonite.",
+      "It is about a night who fights a dragon."
+     ],
+     "tools": [
+      "select"
+     ],
+     "spell": {
+      "freind": [
+       "friend"
+      ],
+      "tonite": [
+       "tonight"
+      ]
+     }
+    },
+    "explain": [
+     "<strong>freind</strong> and <strong>tonite</strong> are marked, so they are easy to find.",
+     "<strong>night</strong> should be <strong>knight</strong>. Night is a real word, so it has no line here."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No red lines, so the letter is perfect",
+     "why": "The checker can miss words such as form, to and their when they are in the wrong place.",
+     "right": "Read the letter yourself, or ask a friend to read it"
+    },
+    {
+     "wrong": "Clicking the first suggestion every time",
+     "why": "Word guesses, and the first guess can be the wrong word.",
+     "right": "Read all the suggestions before you choose"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two red lines",
+     "task": "<p>Fix the two marked words.</p>",
+     "starter": {
+      "paras": [
+       "The libary is closed tommorow."
+      ],
+      "tools": [
+       "select"
+      ],
+      "spell": {
+       "libary": [
+        "library"
+       ],
+       "tommorow": [
+        "tomorrow",
+        "tomorrows"
+       ]
+      }
+     },
+     "solution": {
+      "paras": [
+       "The library is closed tomorrow."
+      ]
+     },
+     "explain": "<p>Click Check spelling, or right-click each word, and choose the right spelling.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "No lines to help you",
+     "task": "<p>Each line has one real word in the wrong place. Fix them.</p>",
+     "starter": {
+      "paras": [
+       "I have too cats and a dog.",
+       "Can you here the rain?"
+      ],
+      "tools": [
+       "select"
+      ],
+      "spell": {
+       "raine": [
+        "rain"
+       ]
+      }
+     },
+     "solution": {
+      "paras": [
+       "I have two cats and a dog.",
+       "Can you hear the rain?"
+      ]
+     },
+     "explain": "<p>Too means also or very, so the number needs <strong>two</strong>. You listen with your ears, and <strong>hear</strong> has the word ear in it.</p>"
+    }
+   ],
+   "remember": [
+    "The checker can miss a real word used in the wrong place, such as \"form\" for \"from\".",
+    "Always read your work yourself."
+   ]
+  }
+ ]
+}
