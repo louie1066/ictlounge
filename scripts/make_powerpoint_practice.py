@@ -16,8 +16,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 W, H = 12192000, 6858000   # 13.333 x 7.5 in
 # The places of the boxes in the usual blank presentation, in EMU: left, top, width, height
 PLACE = {"title": (838200, 365125, 10515600, 1325563), "body": (838200, 1825625, 10515600, 4351338),
+         "left": (838200, 1825625, 5181600, 4351338), "right": (6172200, 1825625, 5181600, 4351338),
+         "header": (831850, 1709738, 10515600, 2852737), "under": (831850, 4589463, 10515600, 1500187),
          "first": (1524000, 1122363, 9144000, 2387600), "subtitle": (1524000, 3602038, 9144000, 1655762)}
-TITLE, CONTENT = 0, 1      # Title Slide, and Title and Content
+TITLE, CONTENT, SECTION, TWO, ONLY = 0, 1, 2, 3, 5      # Title Slide, Title and Content, Section Header, Two Content, Title Only
 
 
 def put(shape, name):
@@ -53,6 +55,20 @@ def new_deck(title):
             if black:
                 etree.SubElement(p, qn("a:buNone"))
             etree.SubElement(p, qn("a:defRPr"), sz=size)
+    for n, places in ((SECTION, {0: "header", 1: "under"}), (TWO, {0: "title", 1: "left", 2: "right"}), (ONLY, {0: "title"})):   # used from Section 2 on
+        for s in d.slide_layouts[n].placeholders:
+            if s.placeholder_format.idx in places:
+                put(s, places[s.placeholder_format.idx])
+                if n == SECTION:
+                    anchor(s, "b" if s.placeholder_format.idx == 0 else "t")
+                    p = s.text_frame._txBody.find(qn("a:lstStyle")).find(qn("a:lvl1pPr"))
+                    p.find(qn("a:defRPr")).attrib.update({"sz": "6000", "b": "0", "cap": "none"} if s.placeholder_format.idx == 0 else {"sz": "2400"})
+                    if s.placeholder_format.idx == 0:
+                        p.set("algn", "l")
+                elif s.placeholder_format.idx:   # the usual sizes of the text, from the master
+                    lst = s.text_frame._txBody.find(qn("a:lstStyle"))
+                    for c in list(lst):
+                        lst.remove(c)
     styles = m._element.find(qn("p:txStyles"))
     t = styles.find(qn("p:titleStyle")).find(qn("a:lvl1pPr"))
     t.set("algn", "l")
@@ -72,10 +88,10 @@ def new_deck(title):
     return d
 
 
-def add(d, layout, title, lines):
+def add(d, layout, title, lines, right=()):
     """One slide. An empty box stays a real empty placeholder ("Click to add title")."""
     s = d.slides.add_slide(d.slide_layouts[layout])
-    for box, words in ((s.placeholders[0], [title]), (s.placeholders[1], lines)):
+    for box, words in ((s.placeholders[0], [title]), (s.placeholders[1], lines)) + (((s.placeholders[2], right),) if layout == TWO else ()):
         if any(words):
             box.text_frame.text = "\n".join(words)
             for para in box.text_frame.paragraphs:
@@ -106,6 +122,22 @@ def section_1():
     for s in now:
         add(d, TITLE if s["first"] else CONTENT, s["title"], s["lines"])
     save(d, "section-1-model-answer.pptx")
+
+
+def section_2():
+    """A mixed-up talk about starting a book club, before and after (the last step of scripts/make_powerpoint_section2.py lists the jobs)."""
+    first = (TITLE, "Start a Book Club", ["By Priya"])
+    about = (CONTENT, "What this talk is about", ["Why we want a book club", "How to join"])
+    why = (CONTENT, "Why read together?", ["You find new books", "You can talk about the story"])
+    kinds = (CONTENT, "Paper books or e-books?", ["Paper books need no battery", "You can lend them to a friend"])
+    meet = (CONTENT, "Our first meeting", ["Thursday at four", "In the library"])
+    end = (CONTENT, "Remember", ["Bring one book you love", "Everyone can join"])
+    for name, title, slides in (("section-2-practice.pptx", "Start a book club (practice)", (why, first, end, meet, about, why, kinds)),
+                                ("section-2-model-answer.pptx", "Start a book club (model answer)", (first, about, why, (TWO, *kinds[1:], ["You can carry a hundred at once", "You can make the text bigger"]), meet, end))):
+        d = new_deck(title)
+        for s in slides:
+            add(d, *s)
+        save(d, name)
 
 
 def save(d, name):

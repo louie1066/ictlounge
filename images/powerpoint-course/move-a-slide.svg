@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Before: slide 1 is Eat, slide 2 is Mix and slide 3 is Bake. An arrow shows Eat being dragged down to a line under Bake. After: slide 1 is Mix, slide 2 is Bake and slide 3 is Eat</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Move a slide</text>
+  <text x="130" y="80" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="510" y="80" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <rect x="50" y="94" width="160" height="90" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="5"/>
+  <text x="130.0" y="148.33333333333334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Eat</text>
+  <text x="34" y="118" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="50" y="198" width="160" height="90" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="130.0" y="252.33333333333334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Mix</text>
+  <text x="34" y="222" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="50" y="302" width="160" height="90" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="130.0" y="356.3333333333333" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Bake</text>
+  <text x="34" y="326" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="430" y="94" width="160" height="90" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="510.0" y="148.33333333333334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Mix</text>
+  <text x="414" y="118" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="430" y="198" width="160" height="90" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="510.0" y="252.33333333333334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Bake</text>
+  <text x="414" y="222" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="430" y="302" width="160" height="90" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="5"/>
+  <text x="510.0" y="356.3333333333333" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Eat</text>
+  <text x="414" y="326" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <path d="M50 396H210" stroke="#b7472a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M222 140C274 190 274 360 224 392" fill="none" stroke="#b7472a" stroke-width="5" marker-end="url(#a)"/>
+  <text x="320" y="252" font-size="22" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">Drag</text>
+  <text x="320" y="280" font-size="22" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">down</text>
+  <rect x="40" y="422" width="560" height="48" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="453" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The line shows where the slide will go</text>
+</svg>

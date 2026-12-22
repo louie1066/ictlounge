@@ -135,6 +135,86 @@ def section_1():
         text(475, 386, "PowerPoint saves it", size=24, bold=True), text(475, 418, "every few seconds", size=20)])
 
 
+def section_2():
+    LAY = {"Title Slide": [(12.5, 16.4, 75, 34.8), (12.5, 54, 75, 22)], "Title and Content": [(6.9, 6, 86.2, 19), (6.9, 29, 86.2, 61)], "Two Content": [(6.9, 6, 86.2, 19), (6.9, 29, 41, 61), (52, 29, 41, 61)],
+           "Section Header": [(6.9, 25, 86.2, 40), (6.9, 69, 86.2, 21)], "Title Only": [(6.9, 6, 86.2, 19)]}
+
+    def layout(x, y, w, name, col=LINE, sw=3):   # a slide with the boxes of a layout
+        h = w * 9 / 16
+        return [slide(x, y, w, col, sw)] + [f'<rect x="{x + a * w / 100:.1f}" y="{y + b * h / 100:.1f}" width="{c * w / 100:.1f}" height="{d * h / 100:.1f}" fill="{"#fbd5ca" if k == 0 else "#dbeafe"}" stroke="#64748b" stroke-width="1.5"/>' for k, (a, b, c, d) in enumerate(LAY[name])]
+
+    def named(x, y, w, s, col=LINE, sw=3, size=24, n=None):   # a slide with one word on it, and its number
+        return [slide(x, y, w, col, sw), text(x + w / 2, y + w * 9 / 32 + size / 3, s, size=size, bold=True)] + ([text(x - 16, y + 24, str(n), size=20, bold=True)] if n else [])
+
+    # Course page picture
+    write("section-2-working-with-slides", "Six slides in rows, like Slide Sorter. An arrow shows slide 5 moving to a place between slides 1 and 2", [
+        f'<rect x="16" y="20" width="448" height="300" rx="10" fill="#e2e8f0" stroke="{LINE}" stroke-width="3"/>', text(240, 58, "Slide Sorter", size=26, bold=True),
+        *layout(52, 88, 110, "Title Slide"), *layout(196, 88, 110, "Two Content"), *layout(340, 88, 110, "Title and Content"), *layout(52, 214, 110, "Section Header"), *layout(196, 214, 110, "Title and Content", PP, 5), *layout(340, 214, 110, "Title Only"),
+        *[text(x, y, n, size=19, bold=True) for x, y, n in ((38, 108, "1"), (184, 108, "2"), (328, 108, "3"), (38, 234, "4"), (184, 234, "5"), (328, 234, "6"))],
+        f'<path d="M173 82V158" stroke="{PP}" stroke-width="6" stroke-linecap="round"/>', arrow("M222 210C214 186 196 180 180 168", color=PP, width=5), text(240, 304, "Drag to move a slide", size=19)], h=340, w=480)
+
+    # 1. The five layouts
+    p = [text(320, 38, "Slide layouts", size=26, bold=True)]
+    for x, y, n in ((22, 62, "Title Slide"), (230, 62, "Title and Content"), (438, 62, "Two Content"), (126, 222, "Section Header"), (334, 222, "Title Only")):
+        p += layout(x, y, 180, n) + [text(x + 90, y + 128, n, size=20, bold=True)]
+    p += ['<rect x="70" y="386" width="30" height="22" fill="#fbd5ca" stroke="#64748b" stroke-width="1.5"/>', text(112, 404, "a box for the title", size=20, anchor="start"), '<rect x="334" y="386" width="30" height="22" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/>', text(376, 404, "a box for words or a picture", size=20, anchor="start"),
+          text(320, 448, "A layout decides where the boxes go", size=22, bold=True)]
+    write("slide-layouts", "Five slide layouts. Title Slide has a title in the middle with a small box under it. Title and Content has a title and one big box. Two Content has a title and two boxes side by side. Section Header has a large title low on the slide with a small box under it. Title Only has just a title", p)
+
+    # 2. Change a layout
+    pts = lambda x, y, l: [text(x, y + k * 28, "\u2022 " + s, size=19, anchor="start") for k, s in enumerate(l)]
+    write("change-the-layout", "Before: a slide called Cats or dogs? has the layout Title and Content, with two points about cats in one big box. After: the layout is Two Content. The points about cats are in the left box, and the right box is empty and says Click to add text", [
+        text(320, 38, "Change the layout", size=26, bold=True), text(154, 78, "Title and Content", size=21, bold=True), text(486, 78, "Two Content", size=21, bold=True),
+        slide(14, 94, 280), slide(346, 94, 280, PP, 4), dashed(24, 104, 260, 40), text(34, 132, "Cats or dogs?", size=22, anchor="start", bold=True), dashed(24, 152, 260, 90), *pts(34, 180, ["Quiet cats", "Clean cats"]),
+        dashed(356, 104, 260, 40), text(366, 132, "Cats or dogs?", size=22, anchor="start", bold=True), dashed(356, 152, 126, 90), dashed(490, 152, 126, 90),
+        text(362, 180, "\u2022 Quiet cats", size=18, anchor="start"), text(362, 206, "\u2022 Clean cats", size=18, anchor="start"), text(498, 180, "\u2022 Click to add", size=17, anchor="start", fill="#64748b"), text(511, 202, "text", size=17, anchor="start", fill="#64748b"),
+        arrow("M302 172H338", color=PP), box(60, 286, 520, 60, AMBER, rx=10), text(320, 324, "Home  >  Layout  >  Two Content", size=24, bold=True), box(60, 370, 520, 84, GREEN, rx=10), text(320, 404, "Your words stay on the slide.", size=22, bold=True), text(320, 436, "Now there is a box for dogs too.", size=20)])
+
+    # 3. A box that stays
+    write("a-box-that-stays", "A Two Content slide about tea and juice is changed to Title Only. Title Only has no boxes under the title, but both boxes with words are still on the slide", [
+        text(320, 38, "A layout with fewer boxes", size=26, bold=True), text(154, 78, "Two Content", size=21, bold=True), text(486, 78, "Title Only", size=21, bold=True), slide(14, 94, 280), slide(346, 94, 280, PP, 4),
+        *[q for x in (0, 332) for q in (dashed(24 + x, 104, 260, 40), text(34 + x, 132, "Tea or juice?", size=22, anchor="start", bold=True), dashed(24 + x, 152, 126, 90), text(32 + x, 184, "\u2022 Hot", size=20, anchor="start"), dashed(158 + x, 152, 126, 90), text(166 + x, 184, "\u2022 Cold", size=20, anchor="start"))],
+        arrow("M302 172H338", color=PP), box(40, 286, 560, 100, GREEN, rx=10), text(320, 326, "Boxes with words stay, so nothing is lost.", size=22, bold=True), text(320, 360, "Boxes with no words go away.", size=21), text(320, 434, "Do not need the words? Delete them first.", size=21)])
+
+    # 4. Duplicate and delete
+    p = [text(320, 38, "Duplicate and delete", size=26, bold=True)]
+    for x, t in ((40, "At the start"), (250, "Duplicate slide 2"), (460, "Delete slide 2")):
+        p.append(text(x + 75, 82, t, size=19, bold=True))
+    for x, l in ((40, ["Title", "Monday", "The end"]), (250, ["Title", "Monday", "Monday", "The end"]), (460, ["Title", "The end"])):
+        for k, s in enumerate(l):
+            new = x == 250 and k == 2
+            p += named(x, 98 + k * 92, 140, s, PP if new or x == 40 and k == 1 else LINE, 5 if new or x == 40 and k == 1 else 3, 22, k + 1)
+    p += [text(218, 344, "copy", size=18, fill=PP, bold=True), arrow("M190 236H228", color=PP), text(530, 312, "The end moves", size=20), text(530, 338, "up to slide 2", size=20)]
+    write("duplicate-and-delete", "A talk has three slides: Title, Monday and The end. After Duplicate on slide 2, a copy of Monday is slide 3 and The end is slide 4. After Delete on slide 2 of the first talk, only Title and The end are left, and The end is slide 2", p)
+
+    # 5. Move a slide
+    p = [text(320, 38, "Move a slide", size=26, bold=True), text(130, 80, "Before", size=21, bold=True), text(510, 80, "After", size=21, bold=True)]
+    for x, l in ((50, ["Eat", "Mix", "Bake"]), (430, ["Mix", "Bake", "Eat"])):
+        for k, s in enumerate(l):
+            p += named(x, 94 + k * 104, 160, s, PP if s == "Eat" else LINE, 5 if s == "Eat" else 3, 28, k + 1)
+    p += [f'<path d="M50 396H210" stroke="{PP}" stroke-width="7" stroke-linecap="round"/>', arrow("M222 140C274 190 274 360 224 392", color=PP, width=5), text(320, 252, "Drag", size=22, bold=True, fill=PP), text(320, 280, "down", size=22, bold=True, fill=PP),
+          box(40, 422, 560, 48, GREEN, rx=10), text(320, 453, "The line shows where the slide will go", size=21, bold=True)]
+    write("move-a-slide", "Before: slide 1 is Eat, slide 2 is Mix and slide 3 is Bake. An arrow shows Eat being dragged down to a line under Bake. After: slide 1 is Mix, slide 2 is Bake and slide 3 is Eat", p)
+
+    # 6. The two views
+    p = [text(320, 38, "Two views of the same slides", size=26, bold=True), text(162, 80, "Normal view", size=22, bold=True), text(478, 80, "Slide Sorter", size=22, bold=True)]
+    for x in (16, 332):
+        p += [f'<rect x="{x}" y="94" width="292" height="216" rx="6" fill="#e2e8f0" stroke="{LINE}" stroke-width="3"/>', f'<path d="M{x + 1} 118V100a5 5 0 0 1 5-5h280a5 5 0 0 1 5 5v18z" fill="{PP}"/>']
+    p += [slide(28, 130 + k * 42, 56, PP if k == 0 else LINE, 4 if k == 0 else 2) for k in range(4)] + [slide(100, 142, 194), text(197, 206, "My Trip", size=30, bold=True)]
+    p += [slide(346 + (k % 3) * 92, 134 + (k // 3) * 84, 80, PP if k == 0 else LINE, 4 if k == 0 else 2) for k in range(6)] + [text(386, 162, "My Trip", size=17, bold=True)]
+    p += [box(16, 330, 292, 124, BLUE, rx=10), text(162, 366, "One big slide", size=22, bold=True), text(162, 400, "Type and make", size=21), text(162, 428, "changes here", size=21), box(332, 330, 292, 124, GREEN, rx=10), text(478, 366, "All your slides", size=22, bold=True), text(478, 400, "Check the order and", size=21), text(478, 428, "move slides here", size=21)]
+    write("normal-view-and-slide-sorter", "Two views of the same presentation. Normal view shows thumbnails on the left and one big slide, for typing and changing things. Slide Sorter shows all the slides as small pictures in rows, for checking the order and moving slides", p)
+
+    # 7. Start, middle, end
+    p = [text(320, 38, "Every talk has three parts", size=26, bold=True)]
+    for x, w, t, col, d1, d2 in ((14, 180, "Start", BLUE, "Say what the", "talk is about"), (206, 228, "Middle", AMBER, "One idea on", "each slide"), (446, 180, "End", GREEN, "Remind people of", "the main points")):
+        p += [box(x, 62, w, 306, col, rx=12), text(x + w / 2, 98, t, size=25, bold=True), text(x + w / 2, 320, d1, size=20), text(x + w / 2, 346, d2, size=20)]
+    p += named(34, 160, 140, "Our pond", size=22) + named(216, 122, 100, "Frogs", size=20) + named(324, 122, 100, "Ducks", size=20) + named(270, 208, 100, "Fish", size=20) + named(466, 160, 140, "Help us!", size=22)
+    p += [text(104, 404, "Introduction", size=22, bold=True, fill=BLUE[1]), text(536, 404, "Conclusion", size=22, bold=True, fill=GREEN[1]), text(320, 450, "Write your plan before you make the slides", size=21, bold=True)]
+    write("start-middle-end", "The three parts of a talk about a pond. The start, or introduction, is one slide that says what the talk is about. The middle has one slide each for frogs, ducks and fish. The end, or conclusion, is a slide that says Help us and reminds people of the main points", p)
+
+
 section_1()
+section_2()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

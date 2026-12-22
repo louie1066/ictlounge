@@ -46,17 +46,46 @@ async def main():
             for l in st["solution"]:
                 if l.startswith("Slide "): want.append({})
                 elif l.startswith("["): extra.append(l)
-                elif l.startswith("- "): want[-1].setdefault("body", []).append(l[2:])
+                elif l == "Right box:": want[-1]["body2"] = []
+                elif l.startswith("- "): want[-1].setdefault("body2" if "body2" in want[-1] else "body", []).append(l[2:])
+                elif l.startswith("Text: "): want[-1]["body"] = [l[6:]]
                 else: k, v = l.split(": ", 1); want[-1][k.lower()] = [v]
-            have = [{k: v if isinstance(v, list) else [v] for k, v in s.items() if k in ("title", "subtitle", "body")} for s in st["deck"]["slides"]]
+            have = [{k: v if isinstance(v, list) else [v] for k, v in s.items() if k in ("title", "subtitle", "body", "body2", "layout")} for s in st["deck"]["slides"]]
             locks = [s.get("lock", []) for s in st["deck"]["slides"]]
             press = pg.tap if phone else pg.click
+            thumb, tools = (lambda i: CUR + f".ppt-thumb >> nth={i}"), st["deck"].get("tools", ["new", "show"])
+            title = lambda x: (x.get("title") or [""])[0]
+            async def menu(i, word, cls):   # the right-click menu, or the button on a phone
+                if phone: await press(thumb(i)); await press(CUR + cls)
+                else: await pg.click(thumb(i), button="right"); await pg.click(CUR + f".ppt-menu >> text={word}")
+            for i in range(len(have) - 1, -1, -1):   # delete a slide that is there too often
+                if len(have) > len(want) and sum(title(h) == title(have[i]) for h in have) > sum(title(w) == title(have[i]) for w in want): await menu(i, "Delete Slide", ".ppt-rb-del"); have.pop(i); locks.pop(i)
+            if len(have) < len(want) and tools != "all" and "new" not in tools:   # duplicate the slide before the new one
+                i = next(i for i, w in enumerate(want) if title(w) not in [title(h) for h in have]); await menu(i - 1, "Duplicate Slide", ".ppt-rb-copy"); have.insert(i, dict(have[i - 1])); locks.insert(i, [])
+            if len(have) == len(want):
+                for i, w in enumerate(want):   # move: drag in Slide Sorter or Normal view, or the Move up button
+                    j = next((j for j in range(i, len(have)) if title(have[j]) == title(w)), i)
+                    if j == i: continue
+                    if phone:
+                        await press(thumb(j))
+                        for _ in range(j - i): await press(CUR + ".ppt-rb-up")
+                    else:
+                        if "sorter" in tools or tools == "all": await press(CUR + ".ppt-rb-sorter")
+                        await pg.locator(thumb(i)).scroll_into_view_if_needed(); await pg.locator(thumb(j)).scroll_into_view_if_needed()
+                        a, z = await pg.locator(thumb(j)).bounding_box(), await pg.locator(thumb(i)).bounding_box()
+                        await pg.mouse.move(a["x"] + 60, a["y"] + 40); await pg.mouse.down(); await pg.mouse.move(z["x"] + 12, z["y"] + 12, steps=6); await pg.mouse.up(); await pg.wait_for_timeout(30)
+                        if "sorter" in tools or tools == "all": await press(CUR + ".ppt-rb-normal")
+                    have.insert(i, have.pop(j)); locks.insert(i, locks.pop(j))
             while len(have) < len(want):   # a new slide goes in front of the first starting slide that is later in the solution
                 at = next((i for i in range(1, len(want)) if i >= len(have) or have[i]["title"] != want[i]["title"] and any(have[i]["title"] == w["title"] for w in want[i + 1:])), len(have))
                 await press(CUR + f".ppt-thumb >> nth={at - 1}")
                 await press(CUR + ".ppt-rb-new")
-                have.insert(at, {"title": [""], "body": []}); locks.insert(at, [])
+                have.insert(at, {"title": [""], "body": [], "layout": ["content"]}); locks.insert(at, [])
             for i, w in enumerate(want):
+                lay = {"Two Content": "two", "Section Header": "section", "Title Only": "only", "Title and Content": "content"}.get(w.pop("layout", [""])[0])
+                if lay and [lay] != have[i]["layout"]:
+                    await press(thumb(i)); await press(CUR + ".ppt-rb-layout"); await press(CUR + f".ppt-gallery [data-lay={lay}]")
+                    if "subtitle" in have[i]: have[i]["body"] = have[i].pop("subtitle")[0].split("\n")
                 for box, lines in w.items():
                     if [x for x in have[i].get(box, []) if x] == lines: continue
                     if await pg.get_attribute(CUR + f".ppt-thumb >> nth={i}", "aria-current") is None: await press(CUR + f".ppt-thumb >> nth={i}")
@@ -119,7 +148,7 @@ async def main():
                             await pg.wait_for_timeout(60)
                         over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .ppt-app').forEach(x=>{m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
                         ok(over <= 1, f"too wide: {les} step {k + 1} at {w} {theme}", over)
-                        full = await pg.evaluate("()=>Array.from(document.querySelectorAll('.ppt-slide')).filter(s=>s.offsetWidth&&!s.closest('.ppt-thumb')).flatMap(s=>Array.from(s.children)).filter(b=>{const t=b.querySelector('.ppt-text,.wd-page');return t&&t.scrollHeight>b.clientHeight+3}).map(b=>b.textContent.slice(0,40))")
+                        full = await pg.evaluate("()=>Array.from(document.querySelectorAll('.ppt-slide')).filter(s=>s.offsetWidth&&!s.closest('.ppt-thumb,.ppt-lay')).flatMap(s=>Array.from(s.children)).filter(b=>{const t=b.querySelector('.ppt-text,.wd-page');return t&&t.scrollHeight>b.clientHeight+3}).map(b=>b.textContent.slice(0,40))")
                         ok(not full, f"too much text in a box: {les} step {k + 1} at {w}", full)
                     ok(not pg.errs, f"script errors: {les} at {w}", pg.errs)
                     await pg.context.close()
