@@ -815,7 +815,7 @@ def python_drawer_group(root, nav_active):
 SKILLS_CARDS = {
     "excel-course": ("Excel Basic", "Spreadsheets for beginners",
                      "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"),
-    "excel-igcse": ("Excel for IGCSE ICT", "Exam-style spreadsheets (Unit 20)",
+    "excel-igcse": ("Excel Intermediate (for IGCSE ICT)", "Exam-style spreadsheets (Unit 20)",
                     "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16M14 11.5l2 2 3.5-4"),
 }
 SKILLS_GROUPS = [
@@ -1177,6 +1177,10 @@ def render_page(template, *, root, title, description, nav_active, content, path
         "{{year}}": str(date.today().year),
         "{{content}}": content,  # last, so nothing inside the content gets replaced
     }
+    if 'class="lx' in content:   # the home page and the landing pages have their own stylesheet and heading font
+        template = template.replace('<link rel="stylesheet" href="{{root}}css/styles.css">',
+                                    '<link rel="preload" href="{{root}}css/fonts/lounge-display.woff2" as="font" type="font/woff2" crossorigin>\n'
+                                    '  <link rel="stylesheet" href="{{root}}css/styles.css">\n  <link rel="stylesheet" href="{{root}}css/landing.css">')
     page = ASSET_LINK.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', template)
     for placeholder, value in replacements.items():
         page = page.replace(placeholder, value)
@@ -1203,11 +1207,12 @@ PRINT_BUTTON = ('<button type="button" class="print-btn">'
                 '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" '
                 'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Print this guide</button>')
 
-# Solid block arrows for the Previous and Next guide boxes. Decorative: the link text says the same thing.
-ARROW_LEFT = ('<svg class="guide-nav-arrow" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" focusable="false">'
-              '<path d="M14 2 2 16l12 14v-8h16v-12H14z" fill="currentColor"/></svg>')
-ARROW_RIGHT = ('<svg class="guide-nav-arrow" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" focusable="false">'
-               '<path d="M18 2l12 14-12 14v-8H2v-12h16z" fill="currentColor"/></svg>')
+# Line arrows for the Previous and Next buttons. The head and the stem are separate, so the stem can stretch on hover
+# (css/styles.css, "Previous and Next buttons"). Decorative: the link text says the same thing.
+ARROW_LEFT = ('<svg class="guide-nav-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+              '<path class="arrow-stem" d="M20 12H5"/><path class="arrow-head" d="M11 5.5 4.5 12l6.5 6.5"/></svg>')
+ARROW_RIGHT = ('<svg class="guide-nav-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+               '<path class="arrow-stem" d="M4 12h15"/><path class="arrow-head" d="M13 5.5l6.5 6.5-6.5 6.5"/></svg>')
 
 
 def guide_content(guide, guides=()):
@@ -2242,87 +2247,10 @@ def home_carousel(root=""):
     )
 
 
-# ---------- Home page (v400, 15 Dec 2026): full rebuild with every site section and descriptive text ----------
-# 24 x 24 stroke icons for the section tiles (drawn by .home-ico, same style as the Tools menu icons).
-HOME_ICONS = {
-    "igcse-ict": "M3 4h18v12H3zM8 20h8M12 16v4",
-    "igcse-cs": "M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14",
-    "ks3-ict": "M4 19V9l8-5 8 5v10M9 19v-6h6v6",
-    "python-course": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
-    "python-course-2": "M3 5h18v14H3zM7 10l3 2-3 2M12 15h5",
-    "html-course": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
-    "css-course": "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h4M14.5 15.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0",
-    "html-course-2": "M4 4h16v16H4zM4 9h16M9 9v11M12.5 13h4M12.5 16.5h4",
-    "js-course": "M4 4h16v16H4zM10 9v6.5a2 2 0 0 1-4 0M17.5 9.5a2 2 0 0 0-3.5 1c0 2.5 4 1.5 4 4a2 2 0 0 1-3.8 1",
-    "logo-course": "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5",
-    "logo-course-2": "M4 5h7v5H4zM13 14h7v5h-7zM7.5 10v6.5H13M16.5 14V8.5H11",
-    "blocks-course": "M3 6h8v5H3zM13 6h8v5h-8zM3 13h8v5H3zM14 15.5h6M17 12.5v6",
-    "blocks-course-2": "M3 4h8v5H3zM6 9v3h9M15 9h6v6h-6zM6 12v4h3M9 15h6v5H9z",
-    "excel-course": "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16",
-    "excel-igcse": "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16M14 11.5l2 2 3.5-4",
-    "sql-course": "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
-    "sql-course-2": "M4 5c0-1.1 2.7-2 6-2s6 .9 6 2-2.7 2-6 2-6-.9-6-2zM4 5v11c0 1.1 2.7 2 6 2M16 5v5M4 10.5c0 1.1 2.7 2 6 2M14 14h7v7h-7zM14 17.5h7",
-    "revision": "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
-    "tools": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
-    "news": "M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3",
-    "gaming": "M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.5-1-3.5-2h-5C8.5 16 7.5 17 6 17a4 4 0 0 1 0-8zM8 11v4M6 13h4M16 12h.01M18 14h.01",
-    "blog": "M4 5h16M4 10h16M4 15h10M4 20h7",
-    "student": "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5",
-    "teacher": "M3 4h18v11H3zM8 20l4-5 4 5M7 8h6M7 11h9",
-    "parent": "M8 7a3 3 0 1 0 0-.01M17 9a2.5 2.5 0 1 0 0-.01M3 20c0-3 2.5-5.5 5-5.5s5 2.5 5 5.5M13.5 20c.3-2.5 1.7-4 3.5-4s3.2 1.5 3.5 4",
-    "check": "M5 12l4 4 10-10",
-    "arrow": "M5 12h14M13 6l6 6-6 6",
-}
-
-
-def home_ico(name, cls="home-ico"):
-    return (f'<svg class="{cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">'
-            f'<path d="{HOME_ICONS[name]}"/></svg>')
-
-
-def home_tile(href, icon, label, title, text, feature=False):
-    """One section tile: icon, title, small count label, two sentences and an arrow."""
-    return (f'<a class="home-tile{" home-tile--feature" if feature else ""}" href="{href}">'
-            f'<span class="home-tile-icon">{home_ico(icon)}</span>'
-            f'<h3 class="home-tile-title">{esc(title)}</h3>'
-            f'<span class="home-tile-label">{esc(label)}</span>'
-            f'<p class="home-tile-text">{esc(text)}</p>'
-            f'<span class="home-tile-more">Explore{home_ico("arrow", "home-ico home-ico--sm")}</span></a>')
-
-
+# ---------- Home page and landing pages (22 Dec 2026): css/landing.css ----------
 def plural(n, word):
     return f"{n} {word}{'' if n == 1 else 's'}"
 
-
-# The hero picture, drawn in code: a laptop with Python code on the screen, a turtle drawing and binary digits.
-HOME_HERO_ART = (
-    '<svg class="home-hero-art" viewBox="0 0 420 320" aria-hidden="true" focusable="false">'
-    '<defs><linearGradient id="hh-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a2e"/>'
-    '<stop offset="1" stop-color="#11263f"/></linearGradient>'
-    '<linearGradient id="hh-glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/>'
-    '<stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>'
-    '<circle cx="300" cy="80" r="70" fill="url(#hh-glow)" opacity="0.18"/>'
-    '<rect x="40" y="40" width="300" height="190" rx="12" fill="#1e3a52" stroke="#7dd3fc" stroke-opacity="0.35"/>'
-    '<rect x="54" y="54" width="272" height="162" rx="6" fill="url(#hh-screen)"/>'
-    '<circle cx="68" cy="66" r="3.5" fill="#f87171"/><circle cx="80" cy="66" r="3.5" fill="#fbbf24"/><circle cx="92" cy="66" r="3.5" fill="#4ade80"/>'
-    '<g font-family="Consolas, Menlo, monospace" font-size="13">'
-    '<text x="68" y="96" fill="#c084fc">import</text><text x="122" y="96" fill="#e2e8f0">turtle</text>'
-    '<text x="68" y="118" fill="#c084fc">for</text><text x="96" y="118" fill="#e2e8f0">side</text>'
-    '<text x="134" y="118" fill="#c084fc">in</text><text x="155" y="118" fill="#7dd3fc">range</text>'
-    '<text x="196" y="118" fill="#e2e8f0">(5):</text>'
-    '<text x="88" y="140" fill="#e2e8f0">turtle.</text><text x="144" y="140" fill="#5eead4">forward</text><text x="204" y="140" fill="#fbbf24">(60)</text>'
-    '<text x="88" y="162" fill="#e2e8f0">turtle.</text><text x="144" y="162" fill="#5eead4">right</text><text x="186" y="162" fill="#fbbf24">(144)</text>'
-    '<text x="68" y="190" fill="#64748b"># draws a star</text></g>'
-    '<path d="M248 120 L304 140 L258 104 L280 160 L290 100 Z" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>'
-    '<path d="M20 248h340l-24 22H44z" fill="#1e3a52" stroke="#7dd3fc" stroke-opacity="0.35"/>'
-    '<g font-family="Consolas, Menlo, monospace" font-size="15" fill="#5eead4" opacity="0.55">'
-    '<text x="352" y="170">1</text><text x="368" y="196">0</text><text x="350" y="222">1</text>'
-    '<text x="376" y="136">1</text><text x="384" y="248">0</text></g>'
-    '<rect x="300" y="250" width="100" height="56" rx="10" fill="#0f3b3a" stroke="#5eead4" stroke-opacity="0.6"/>'
-    '<g fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round"><path d="M314 268h22M314 278h40M314 288h30"/></g>'
-    '<circle cx="380" cy="278" r="9" fill="none" stroke="#fbbf24" stroke-width="2"/>'
-    '<path d="M376 278l3 3 5-6" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>'
-    '</svg>')
 
 # Questions and answers at the foot of the home page (plain text, so they also read well to search engines).
 HOME_FAQ = (
@@ -2341,174 +2269,266 @@ HOME_FAQ = (
 )
 
 
+# Short lines for the course list on the home page (one sentence each).
+HOME_COURSE_LINES = {
+    "blocks-course": "Tap picture blocks to guide Pip the Penguin. Every instruction is spoken. Ages 4 to 5.",
+    "blocks-course-2": "Bigger snowy maps with repeats, choices and counting. Ages 6 to 7.",
+    "logo-course": "Type simple commands, watch the turtle draw, and build up to stars and spirals.",
+    "logo-course-2": "Algorithms, flowcharts, decisions and loops, for ages 10 to 14 and adults.",
+    "html-course": "Build your own web pages from the first tag, with a live preview.",
+    "css-course": "The HTML is ready for you. Add the colours, fonts, boxes and layout.",
+    "html-course-2": "Tables, forms, page layout and a whole website that works on a phone.",
+    "js-course": "Learn to program in the console, then make web pages react to clicks.",
+    "sql-course": "Ask a database real questions, from 40 games up to 100,000 orders.",
+    "sql-course-2": "Group rows and join tables to answer bigger questions on 100,000 orders.",
+    "python-course": "Start from nothing and learn by drawing with the Python turtle. Ages 12 and up.",
+    "python-course-2": "Real projects, with Cambridge pseudocode beside every program.",
+    "excel-course": "Never used a spreadsheet? Practise on the page, with instant checks.",
+    "excel-igcse": "Models, lookups and CSV files, with tasks in the style of the exam.",
+}
+# The eight bars on the home page: the colours of the bars in the logo, spread over eight steps.
+HOME_BIT_COLOURS = ("#ff4d4d", "#ff7b00", "#ffb000", "#ffe600", "#9bef2f", "#00f566", "#00f5b4", "#00f0ff")
+HOME_BIT_START = 67   # the byte shown first: 67 is the character C, for Compute Lounge
+
+
+def home_bits():
+    """The working byte in the home page hero. Each bar is a switch (js/home-bits.js); the numbers below follow the bars.
+    Without JavaScript it shows the starting byte."""
+    bars = ""
+    for k, colour in enumerate(HOME_BIT_COLOURS):
+        worth = 128 >> k
+        on = bool(HOME_BIT_START & worth)
+        bars += (f'<button type="button" class="bit" data-worth="{worth}" aria-pressed="{str(on).lower()}" aria-label="Bit worth {worth}" '
+                 f'style="--bit:{colour};--k:{k}"><span class="bit-slot"><span class="bit-bar"></span></span>'
+                 f'<span class="bit-digit" aria-hidden="true">{int(on)}</span><span class="bit-worth" aria-hidden="true">{worth}</span></button>')
+    return ('<div class="bits" data-bits>'
+            '<p class="bits-lead">Tap the bars. Each one is a bit, and eight bits make a byte.</p>'
+            f'<div class="bits-row" role="group" aria-label="Eight bits you can switch on and off">{bars}</div>'
+            '<dl class="bits-out" aria-live="polite">'
+            f'<div><dt>Denary</dt><dd data-bits-den>{HOME_BIT_START}</dd></div>'
+            f'<div><dt>Hexadecimal</dt><dd data-bits-hex>{HOME_BIT_START:02X}</dd></div>'
+            f'<div><dt>Character</dt><dd data-bits-chr>{chr(HOME_BIT_START)}</dd></div></dl>'
+            '<p class="bits-more"><a href="lessons/binary-and-denary.html">See how binary works</a></p></div>'
+            f'<script src="js/home-bits.js?v={asset_version()}" defer></script>')
+
+
+def home_photo_tile(href, slide, title, label, text, cls=""):
+    """One school course on the home page: a photo from HOME_SLIDES under a slate shade, with the text on top of it."""
+    file, width, height, alt, _, position = HOME_SLIDES[slide]
+    small = file.replace(".webp", "-800.webp")
+    return (f'<a class="photo-tile{" " + cls if cls else ""}" href="{href}">'
+            f'<img src="{home_image_url(small)}" srcset="{home_image_url(small)} 800w, {home_image_url(file)} 1600w" '
+            f'sizes="(max-width: 767px) 100vw, 720px" width="{width}" height="{height}" alt="{esc(alt)}" loading="lazy" decoding="async" '
+            f'style="object-position:{position}">'
+            f'<span class="photo-tile-body"><span class="photo-tile-title" role="heading" aria-level="3">{esc(title)}</span>'
+            f'<span class="photo-tile-label">{esc(label)}</span><span class="photo-tile-text">{esc(text)}</span></span></a>')
+
+
+def home_course_list(lesson_counts):
+    """The coding and spreadsheet courses as four lists, in the same groups and order as the header menus."""
+    groups = [(heading, [(key, label, icon) for key, label, _, icon in items]) for heading, items in course_groups()]
+    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2)) if course]
+    groups += [("Computer Skills", office)] if office else []
+    out = []   # one block per heading; the third column holds Programming with Computer Skills under it, so the columns end level
+    for heading, items in groups:
+        rows = "".join(
+            f'<li><a class="course-row" href="{key}/index.html">'
+            f'<svg class="lx-ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
+            f'<span class="course-row-name">{esc(label)}</span><span class="course-row-count">{esc(lesson_counts[key])}</span>'
+            f'<span class="course-row-text">{esc(HOME_COURSE_LINES.get(key, ""))}</span></a></li>' for key, label, icon in items)
+        out.append(f'<div class="course-group"><h3>{esc(heading)}</h3><ul>{rows}</ul></div>')
+    return f'<div class="course-groups">{"".join(out[:2])}<div class="course-col">{"".join(out[2:])}</div></div>'
+
+
 def home_content(lessons=(), news=()):
-    """Home page (v400): hero with live numbers, picture carousel, every site section as a tile, who the site is for,
-    how lessons are made, popular tools, the latest news and blog articles, about, questions and a closing call to action.
-    The numbers are counted from the site data on every build, so they stay correct as lessons are added."""
+    """Home page (22 Dec 2026): a hero with a working byte, the school courses as photo tiles, every other course as a list,
+    popular tools, the newest news and articles, who the site is for, how lessons are made, about, questions and a last call to action.
+    Styles: css/landing.css. The numbers are counted from the site data on every build."""
     built = [i for i in lessons if i.get("migrated") and not i.get("is_test") and not i.get("is_summary")]
     by_course = {key: sum(1 for i in built if i["course_key"] == key) for key in CATEGORIES}
     tests = sum(1 for i in lessons if i.get("migrated") and i.get("is_test"))
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
-    py1 = sum(len(s.get("lessons", [])) for s in PYCOURSE.get("sections", []))
-    py2 = sum(len(s.get("lessons", [])) for s in PYCOURSE2.get("sections", []))
-    web1 = sum(len(s.get("lessons", [])) for s in HTMLCOURSE.get("sections", []))
-    web2 = sum(len(s.get("lessons", [])) for s in HTMLCOURSE2.get("sections", []))
-    css1 = sum(len(s.get("lessons", [])) for s in CSSCOURSE.get("sections", []))
-    js1 = sum(len(s.get("lessons", [])) for s in JSCOURSE.get("sections", []))
-    xl1 = sum(len(s.get("lessons", [])) for s in EXCELCOURSE.get("sections", []))
-    xl2 = sum(len(s.get("lessons", [])) for s in EXCELCOURSE2.get("sections", []))
-    sql1 = sum(len(s.get("lessons", [])) for s in SQLCOURSE.get("sections", []))
-    sql2 = sum(len(s.get("lessons", [])) for s in SQLCOURSE2.get("sections", []))
-    logo1 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE.get("sections", []))
-    logo2 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE2.get("sections", []))
+    stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
+               "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "logo-course": LOGOCOURSE,
+               "logo-course-2": LOGOCOURSE2, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2}
+    puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2}
+    count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
+    labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
+    labels.update({key: plural(sum(len(s["puzzles"]) for s in course["sections"]), "puzzle") for key, course in puzzles.items() if course})
+    lesson_total = len(built) + sum(count.values())
+    course_total = len(CATEGORIES) + len(labels)
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
-    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2 + xl1 + xl2 + sql1 + sql2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
-             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2) + bool(EXCELCOURSE) + bool(EXCELCOURSE2) + bool(SQLCOURSE) + bool(SQLCOURSE2), "courses")]
-    stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
-
     hero = (
-        '<section class="home-hero" aria-labelledby="home-title"><div class="home-hero-text"><p class="home-eyebrow">Free computing resources for secondary students and teachers</p><h1 id="home-title">Learn ICT, Computer Science and Python, one clear lesson at a time</h1><p class="home-hero-lead">Hi, and welcome. Compute Lounge is where I keep my IGCSE ICT and Computer Science lessons, plus some Key Stage 3 work and two Python courses. Every unit has diagrams, a short summary and a quick test.</p><div class="home-cta"><a class="home-btn home-btn--primary" href="igcse-ict/index.html">Start IGCSE ICT</a><a class="home-btn" href="igcse-cs/index.html">Start Computer Science</a><a class="home-btn home-btn--ghost" href="python-course/index.html">Learn Python</a></div>'
-        f'<ul class="home-stats" aria-label="What the site holds">{stat_html}</ul>'
-        f'</div>{HOME_HERO_ART}</section>')
+        '<section class="lx-band home-hero" aria-labelledby="home-title"><div class="lx-in home-hero-grid"><div>'
+        '<h1 id="home-title">Learn ICT, Computer Science and coding, one clear lesson at a time</h1>'
+        '<p class="lx-lead">Free lessons for Cambridge IGCSE ICT and Computer Science, written by a teacher, plus coding courses for ages 4 to adult. '
+        'Every unit has diagrams, a short summary and a quick test.</p>'
+        '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">Start IGCSE ICT</a>'
+        '<a class="lx-btn" href="igcse-cs/index.html">Start Computer Science</a></div>'
+        f'<p class="home-count"><strong>{lesson_total}</strong> lessons, <strong>{course_total}</strong> courses, <strong>{tool_count}</strong> tools '
+        f'and <strong>{tests}</strong> unit tests. All free, with no account.</p></div>{home_bits()}</div></section>')
 
-    courses = ([
-        home_tile("igcse-ict/index.html", "igcse-ict", course_label(by_course["igcse-ict"]), "IGCSE ICT",
-                  "All ten theory units of the Cambridge 0417 syllabus, from types of computers right through to networks and online safety. Each unit finishes with a summary page and two sets of questions.", feature=True),
-        home_tile("igcse-cs/index.html", "igcse-cs", course_label(by_course["igcse-cs"]), "IGCSE Computer Science",
-                  "Starts with binary and hexadecimal, then moves on to how computers store text, sound and pictures. There are interactive tables along the way, so you can see the numbers change as you click.", feature=True),
-        home_tile("ks3-ict/index.html", "ks3-ict", course_label(by_course["ks3-ict"]), "Key Stage 3 ICT",
-                  "Years 7 to 9 projects like spreadsheet modelling, web design and databases. They are a good warm-up for IGCSE and most of the skills carry straight over.", feature=True),
-        home_tile("python-course/index.html", "python-course", plural(py1, "lesson") if py1 else "Coming soon", "Python Basic",
-                  "For anyone starting from nothing, aged 12 and up. You learn by drawing with the Python turtle, and each lesson ends with a quick quiz and a small coding task."),
-        home_tile("python-course-2/index.html", "python-course-2", plural(py2, "lesson") if py2 else "Coming soon", "Python Intermediate",
-                  "For students working towards IGCSE Computer Science. Each program sits next to the Cambridge pseudocode, so you can see how the two match up."),
-    ] + ([home_tile("blocks-course/index.html", "blocks-course", plural(sum(len(s["puzzles"]) for s in BLOCKSCOURSE["sections"]), "puzzle"), "Code with Pip",
-                    "A first taste of coding for children aged 4 and 5, played with a grown-up. Tap picture blocks to guide Pip the Penguin through the snow, with spoken instructions, so no reading is needed.")]
-         if BLOCKSCOURSE else []) + ([home_tile("blocks-course-2/index.html", "blocks-course-2", plural(sum(len(s["puzzles"]) for s in BLOCKSCOURSE2["sections"]), "puzzle"), "Pip's Coding Quest",
-                    "The next step after Code with Pip, for children aged 6 and 7. Bigger snowy maps, repeats inside repeats, moves of your own, choices and counting, with every instruction spoken.")]
-         if BLOCKSCOURSE2 else []) + ([home_tile("logo-course/index.html", "logo-course", plural(logo1, "lesson"), "Logo Basic",
-                    "A first coding course for all ages, from young children to adults. Type simple commands, watch the turtle draw, and build up to stars, spirals and patterns.")]
-         if LOGOCOURSE else []) + ([home_tile("logo-course-2/index.html", "logo-course-2", plural(logo2, "lesson"), "Logo Intermediate",
-                    "The next step after Logo Basic, for ages 10 to 14 and adults. Plan with algorithms and flowcharts, then use decisions, loops, lists and functions to make pictures, charts and small games.")]
-         if LOGOCOURSE2 else []) + ([home_tile("html-course/index.html", "html-course", plural(web1, "lesson"), "HTML Basic",
-                    "Build your own web pages from the first tag. You type HTML in the editor and see your page change as you go, with quick quizzes and small tasks in every lesson.")]
-         if HTMLCOURSE else []) + ([home_tile("css-course/index.html", "css-course", plural(css1, "lesson"), "CSS Basic",
-                    "The gentle next step after HTML Basic. The HTML is already written, so you only write CSS: colours, fonts, boxes, backgrounds, hover effects and simple layouts, and see the page change every time.")]
-         if CSSCOURSE else []) + ([home_tile("html-course-2/index.html", "html-course-2", plural(web2, "lesson"), "HTML and CSS Advanced",
-                    "The next step after HTML Basic. Lists, CSS style rules, tables, page layout, forms, sound and video, then a website of several pages that works on a phone.")]
-         if HTMLCOURSE2 else []) + ([home_tile("js-course/index.html", "js-course", plural(js1, "lesson"), "JavaScript Basic",
-                    "Your first real programming, right in the browser. Learn variables, decisions, loops, functions and lists in the console, then make web pages react to clicks and typing.")]
-         if JSCOURSE else []) + ([home_tile("sql-course/index.html", "sql-course", plural(sql1, "lesson"), "SQL Basic",
-                    "Learn to ask a database questions. Type real SQL in the browser, see the result table at once, and search a games shop's data, from 40 games to 100,000 orders.")]
-         if SQLCOURSE else []) + ([home_tile("sql-course-2/index.html", "sql-course-2", plural(sql2, "lesson"), "SQL Intermediate",
-                    "The next step after SQL Basic. Group rows to get totals for each month or genre, join tables together, and answer bigger questions on 100,000 orders.")]
-         if SQLCOURSE2 else []) + ([home_tile("excel-course/index.html", "excel-course", plural(xl1, "lesson"), "Excel Basic",
-                    "Never used a spreadsheet? Start here. Practise in a spreadsheet right on the page, with instant checks, then try each section in Excel with a practice file.")]
-         if EXCELCOURSE else []) + ([home_tile("excel-igcse/index.html", "excel-igcse", plural(xl2, "lesson"), "Excel for IGCSE ICT",
-                    "Spreadsheets the exam way. Practise models, insert and delete, CSV files and more in a spreadsheet on the page, with exam tips and tasks in the style of the IGCSE ICT paper.")]
-         if EXCELCOURSE2 else []))
-    more = ([
-        home_tile("tools/index.html", "tools", plural(tool_count, "tool"), "Free online tools",
-                  "Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.",
-                  feature=True),
-        home_tile("igcse-ict/index.html", "revision", f"{plural(tests, 'test')} · {plural(summaries, 'summary')}".replace("summarys", "summaries"),
-                  "Revision and unit tests",
-                  "Each IGCSE ICT unit has a one-page summary with the key words you need, plus two sets of multiple choice questions. You see your score straight away, and any question you miss takes you back to the right spot.",
-                  feature=True),
-        home_tile("news/index.html", "news", "New every week", "Tech News",
-                  "The week's main tech stories, explained without the jargon. Every story links to the original report if you want more."),
-        home_tile("gaming/index.html", "gaming", "New every week", "Gaming News",
-                  "A weekly look at new games, consoles and the business behind them, written so anyone can follow it."),
-        home_tile("blog/index.html", "blog", plural(len(BLOG["posts"]), "article"), "Blog",
-                  "Longer stories about how computers and video games got to where they are, from early machines to modern consoles."),
-    ] + ([home_tile(f"{GAME_VAULT_DIR}/index.html", "gaming", plural(len(GAMES), "game"), GAME_VAULT_NAME,
-                    "Classic open source games that you can play right here in the page. Each one comes with its story, how to win and who made it.")]
-         if GAMES else []))
-
-    # v501: tiles grouped by purpose and ordered for a first-time visitor (see home_group).
-    def home_group(tiles, titles):
-        out = []
-        for t in titles:
-            out += [x for x in tiles if f'<h3 class="home-tile-title">{esc(t)}</h3>' in x]
-        return "".join(out)
-    lessons_tiles = home_group(courses + more, ["Key Stage 3 ICT", "IGCSE ICT", "IGCSE Computer Science", "Revision and unit tests"])
-    coding_tiles = home_group(courses, ["Code with Pip", "Pip's Coding Quest", "Logo Basic", "Logo Intermediate", "HTML Basic",
-                                        "HTML and CSS Advanced", "Python Basic", "Python Intermediate"])
-    explore_tiles = home_group(more, ["Tech News", "Gaming News", "Blog", GAME_VAULT_NAME])
-
-    audiences = (
-        ("student", "For students",
-         "Go at your own pace. Each lesson is split into short sections with clear headings and key words. When you finish, try the unit test. It shows you exactly which bits to go over again.",
-         ("Lessons follow the syllabus order", "Instant feedback on every test", "Works on phones, tablets and laptops")),
-        ("teacher", "For teachers",
-         "Show a lesson on the projector, set a unit test as homework, or let the Past Paper Question Builder pull out the questions that match a topic, then print them as one paper. It saves a fair bit of prep time.",
-         ("Ready-made lessons and tests", "Name Picker for classroom questions", "Booklet and PDF tools for printing")),
-        ("parent", "For parents and self-learners",
-         "Maybe you are helping a child with homework, or you want to learn to code yourself. The Python courses assume no prior knowledge. Each new idea gets a picture and a small task before you move on.",
-         ("No account or sign-up needed", "Plain English, key terms explained", "Python runs in the browser")),
-    )
-    audience_html = "".join(
-        f'<article class="home-aud"><span class="home-aud-icon">{home_ico(icon)}</span>'
-        f'<h3>{esc(title)}</h3><p>{esc(text)}</p><ul class="home-checks">'
-        + "".join(f'<li>{home_ico("check", "home-ico home-ico--check")}{esc(p)}</li>' for p in points)
-        + '</ul></article>' for icon, title, text, points in audiences)
-
-    steps = (
-        ("Built around the syllabus", "I start from the Cambridge syllabus, so the lessons cover what the exam asks for. If a topic is not on the syllabus, it is not in the lesson."),
-        ("Written in plain English", "Short sentences and everyday words where I can manage them. Key terms get a quick explanation the first time they show up."),
-        ("Explained with pictures", "Most topics have a labelled diagram drawn for the site. Seeing how a network or a circuit fits together makes it far easier to remember."),
-        ("Checked and updated", "Numbers, dates and product details get checked against current sources. When technology changes, I go back and update the page."),
-    )
-    step_html = "".join(f'<li class="home-step"><span class="home-step-num">{n}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>'
-                        for n, (t, d) in enumerate(steps, 1))
+    school = (
+        home_photo_tile("igcse-ict/index.html", 1, "IGCSE ICT", course_label(by_course["igcse-ict"]),
+                        "All ten theory units of the Cambridge 0417 syllabus, from types of computers right through to networks and online safety.", "photo-tile--wide")
+        + home_photo_tile("igcse-cs/index.html", 2, "IGCSE Computer Science", course_label(by_course["igcse-cs"]),
+                          "Binary and hexadecimal, then how computers store text, sound and pictures, with interactive tables to click.")
+        + home_photo_tile("ks3-ict/index.html", 0, "Key Stage 3 ICT", course_label(by_course["ks3-ict"]),
+                          "Years 7 to 9 projects such as spreadsheet modelling, web design and databases.")
+        + home_photo_tile("igcse-ict/index.html", 3, "Revision and unit tests", f"{plural(tests, 'test')}, {summaries} summaries",
+                          "A one-page summary and two sets of questions for each IGCSE ICT unit. You see your score straight away.", "photo-tile--wide"))
 
     by_id = {t["id"]: t for t in TOOLS}
     popular = [by_id[i] for i in ("python-editor", "number-base-converter", "merge-pdf", "logic-gate-simulator",
                                   "truth-table", "name-picker", "html-css-js-editor", "colour-converter") if i in by_id]
     tool_html = "".join(
-        f'<a class="home-tool" href="tools/{t["id"]}.html">'
-        + (f'<svg class="home-ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="{TOOL_ICONS[t["id"]]}"/></svg>' if t["id"] in TOOL_ICONS else "")
+        f'<a class="tool-link" href="tools/{t["id"]}.html">'
+        + (f'<svg class="lx-ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="{TOOL_ICONS[t["id"]]}"/></svg>' if t["id"] in TOOL_ICONS else "")
         + f'<span>{esc(t["title"])}</span></a>' for t in popular)
 
-    faq_html = "".join(f'<details class="home-faq-item"><summary><span>{esc(q)}</span><span class="unit-toggle" aria-hidden="true"></span></summary><p>{esc(a)}</p></details>' for q, a in HOME_FAQ)
+    audiences = (
+        ("For students",
+         "Go at your own pace. Each lesson is split into short sections with clear headings and key words. When you finish, try the unit test. It shows you exactly which bits to go over again.",
+         ("Lessons follow the syllabus order", "Instant feedback on every test", "Works on phones, tablets and laptops")),
+        ("For teachers",
+         "Show a lesson on the projector, set a unit test as homework, or let the Past Paper Question Builder pull out the questions that match a topic, then print them as one paper.",
+         ("Ready-made lessons and tests", "Name Picker for classroom questions", "Booklet and PDF tools for printing")),
+        ("For parents and self-learners",
+         "Maybe you are helping a child with homework, or you want to learn to code yourself. The beginner courses assume no prior knowledge, and each new idea gets a picture and a small task.",
+         ("No account or sign-up needed", "Plain English, key terms explained", "Code runs in the browser")),
+    )
+    audience_html = "".join(
+        f'<div class="aud"><h3>{esc(title)}</h3><p>{esc(text)}</p><ul>' + "".join(f'<li>{esc(p)}</li>' for p in points) + '</ul></div>'
+        for title, text, points in audiences)
+    method = (
+        ("Built around the syllabus", "I start from the Cambridge syllabus, so the lessons cover what the exam asks for. If a topic is not on the syllabus, it is not in the lesson."),
+        ("Written in plain English", "Short sentences and everyday words where I can manage them. Key terms get a quick explanation the first time they show up."),
+        ("Explained with pictures", "Most topics have a labelled diagram drawn for the site. Seeing how a network or a circuit fits together makes it far easier to remember."),
+        ("Checked and updated", "Numbers, dates and product details get checked against current sources. When technology changes, I go back and update the page."),
+    )
+    method_html = "".join(f'<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in method)
+    faq_html = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in HOME_FAQ)
 
     return (
-        '<div class="home">'
-        f'{hero}'
-        f'<section class="home-section" aria-labelledby="home-lessons"><div class="home-head"><h2 class="home-kicker">Lessons</h2><h3 id="home-lessons">School lessons: Key Stage 3 to IGCSE</h3><p>Most students start with Key Stage 3 and then move on to IGCSE ICT or Computer Science. Every course is split into units, and every unit into short lessons you can get through in one sitting. Each IGCSE unit has a summary page and tests.</p></div>'
-        f'<div class="home-tiles">{lessons_tiles}</div></section>'
-        f'<section class="home-section" aria-labelledby="home-coding"><div class="home-head"><h2 class="home-kicker">Coding courses</h2><h3 id="home-coding">Learn to code, step by step</h3><p>Pick the course that suits your age and goal. Picture blocks and Logo are the gentlest start, HTML builds web pages, and Python leads towards IGCSE Computer Science. Every course runs in your browser.</p></div>'
-        f'<div class="home-tiles home-tiles--four">{coding_tiles}</div></section>'
-        f'<section class="home-section" aria-labelledby="home-tools"><div class="home-head home-head--row"><div><h2 class="home-kicker">Tools</h2><h3 id="home-tools">Free online tools</h3><p>Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.</p></div>'
-        f'<a class="home-link" href="tools/index.html">See all {tool_count} tools{home_ico("arrow", "home-ico home-ico--sm")}</a></div>'
-        f'<div class="home-toolrow">{tool_html}</div></section>'
-        f'<section class="home-section" aria-labelledby="home-more"><div class="home-head"><h2 class="home-kicker">News, blog and games</h2><h3 id="home-more">Read and play</h3><p>Weekly tech and gaming news, longer stories about how computers and video games began, and classic open source games you can play in the page.</p></div>'
-        f'<div class="home-tiles home-tiles--four">{explore_tiles}</div></section>'
-        f'<section class="home-section home-latest" aria-labelledby="home-latest"><div class="home-head"><h2 class="home-kicker">Latest</h2><h3 id="home-latest">New on Compute Lounge</h3></div>'
-        f'<div class="home-latest-grid"><div>{home_news(news)}</div><div>{home_blog()}</div></div></section>'
-        f'<section class="home-section home-band" aria-labelledby="home-who"><div class="home-head"><h2 class="home-kicker">Who it is for</h2><h3 id="home-who">Built for the classroom, useful at home</h3></div>'
-        f'<div class="home-auds">{audience_html}</div></section><section class="home-section" aria-labelledby="home-how"><div class="home-head"><h2 class="home-kicker">Our approach</h2><h3 id="home-how">How every lesson is made</h3><p>Good revision notes should be accurate, easy to read and focused on the exam. Here is roughly how I make each page.</p></div>'
-        f'<ol class="home-steps">{step_html}</ol></section>'
-        f'<section class="home-section home-about" aria-labelledby="home-about"><div class="home-about-text"><h2 class="home-kicker">About</h2><h3 id="home-about">Written by a teacher, for the classroom</h3><p>Compute Lounge started as ICT Lounge, a teaching site that plenty of students and teachers used over the years. I have rebuilt it from the ground up. The lessons now follow the current Cambridge syllabuses, and there are new courses, tests and tools too. I still teach these topics, so the lessons get tried out in real lessons before they go online.</p><p>What I want is simple: resources that help people understand computing rather than just cram for it. New lessons, news pages and tools keep appearing. If you spot a mistake or have an idea for something useful, I would like to hear about it.</p><p class="home-about-links"><a href="about.html">About Compute Lounge</a><a href="contact.html">Contact us</a><a href="licence.html">Licence</a><a href="privacy.html">Privacy policy</a></p></div><div class="home-faq"><h3 class="home-faq-title">Common questions</h3>'
-        f'{faq_html}</div></section><section class="home-final" aria-labelledby="home-final"><h2 id="home-final">Ready to start learning?</h2><p>Pick a course and open the first lesson. Take it slowly and see how far you get.</p><div class="home-cta home-cta--center"><a class="home-btn home-btn--primary" href="igcse-ict/index.html">IGCSE ICT</a><a class="home-btn" href="igcse-cs/index.html">IGCSE Computer Science</a><a class="home-btn" href="python-course/index.html">Python Course</a></div></section></div>'
+        f'<div class="lx lx-home">{hero}'
+        '<section class="lx-sec" aria-labelledby="home-lessons"><div class="lx-in"><div class="lx-head"><h2 id="home-lessons">School lessons, Key Stage 3 to IGCSE</h2>'
+        '<p>Every course is split into units, and every unit into short lessons you can get through in one sitting.</p></div>'
+        f'<div class="photo-tiles">{school}</div></div></section>'
+        '<section class="lx-sec lx-sec--paper" aria-labelledby="home-coding"><div class="lx-in"><div class="lx-head"><h2 id="home-coding">Learn to code, step by step</h2>'
+        '<p>Picture blocks and Logo are the gentlest start, HTML builds web pages, and Python leads towards IGCSE Computer Science. Every course runs in your browser.</p></div>'
+        f'{home_course_list(labels)}</div></section>'
+        '<section class="lx-sec lx-sec--tint" aria-labelledby="home-tools"><div class="lx-in home-tools"><div class="lx-head"><h2 id="home-tools">Free online tools</h2>'
+        '<p>Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.</p>'
+        f'<a class="lx-btn lx-btn--solid" href="tools/index.html">See all {tool_count} tools</a></div><div class="tool-links">{tool_html}</div></div></section>'
+        '<section class="lx-sec lx-sec--paper" aria-labelledby="home-latest"><div class="lx-in"><div class="lx-head"><h2 id="home-latest">New on Compute Lounge</h2>'
+        '<p>Weekly tech and gaming news, and longer stories about how computers and video games began.</p></div>'
+        f'{home_latest(news)}</div></section>'
+        '<section class="lx-sec" aria-labelledby="home-who"><div class="lx-in"><div class="lx-head"><h2 id="home-who">Built for the classroom, useful at home</h2></div>'
+        f'<div class="auds">{audience_html}</div></div></section>'
+        '<section class="lx-sec lx-sec--paper" aria-labelledby="home-about"><div class="lx-in home-about"><div class="home-about-text"><h2 id="home-about">Written by a teacher, for the classroom</h2>'
+        '<p>Compute Lounge started as ICT Lounge, a teaching site that plenty of students and teachers used over the years. I have rebuilt it from the ground up. The lessons now follow the current Cambridge syllabuses, and there are new courses, tests and tools too. I still teach these topics, so the lessons get tried out in real lessons before they go online.</p>'
+        '<p>What I want is simple: resources that help people understand computing rather than just cram for it. If you spot a mistake or have an idea for something useful, I would like to hear about it.</p>'
+        '<p class="home-about-links"><a class="lx-text" href="about.html">About Compute Lounge</a><a class="lx-text" href="contact.html">Contact us</a></p></div>'
+        f'<div class="method">{method_html}</div></div></section>'
+        f'<section class="lx-sec" aria-labelledby="home-faq"><div class="lx-in home-faq"><h2 id="home-faq">Common questions</h2><div>{faq_html}</div></div></section>'
+        '<section class="lx-band home-final" aria-labelledby="home-final"><div class="lx-in"><h2 id="home-final">Pick a course and open the first lesson</h2>'
+        '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">IGCSE ICT</a><a class="lx-btn" href="igcse-cs/index.html">IGCSE Computer Science</a>'
+        '<a class="lx-btn" href="python-course/index.html">Python Basic</a></div></div></section></div>'
     )
 
 
-def home_news(news):
-    """Home page: one card for each news section that has a page, showing its newest week."""
-    cards = []
+def home_latest(news):
+    """Home page: the newest article of the Blog as the lead story, then the newest week of each news section and the newest
+    article of the other blog categories, then a link to each section."""
+    posts = BLOG["posts"]
+    side = []
     for key, items in news:
-        if not items:
-            continue
-        latest = items[0]
-        cards.append(
-            f'<a class="card card-link" href="{key}/index.html">'
-            f'<div class="card-head"><div><p class="card-label">Latest: {esc(long_date(latest["date"]))}</p>'
-            f'<h3 class="card-title">{NEWS_SECTIONS[key]["label"]}</h3></div></div>'
-            f'<p class="card-text">{esc(latest["summary"])}</p></a>')
-    return f'<h3 class="home-sub">News</h3><div class="grid">{"".join(cards)}</div>' if cards else ""
+        if items:
+            image, alt = news_photo(items[0]) or (NEWS_SECTIONS[key]["image"], NEWS_SECTIONS[key]["image_alt"])
+            side.append(story_card(f'{key}/{items[0]["id"]}.html', image, alt, items[0]["title"], "", items[0]["summary"], kind="row"))
+    seen = {posts[0]["category"]} if posts else set()
+    for p in posts[1:]:
+        if p["category"] not in seen:
+            seen.add(p["category"])
+            side.append(story_card(blog_url(p), p["image"], p["image_alt"], p["title"], blog_label(p), p["summary"], kind="row"))
+    lead = story_card(blog_url(posts[0]), posts[0]["image"], posts[0]["image_alt"], posts[0]["title"], blog_label(posts[0]), posts[0]["summary"], kind="lead") if posts else ""
+    links = [(f"{key}/index.html", NEWS_SECTIONS[key]["label"], "Every week") for key, items in news if items]
+    for key, category in BLOG_CATEGORIES.items():
+        n = sum(1 for p in posts if p["category"] == key)
+        if n:
+            landing = key == VGA_LANDING["category"]
+            links.append((vga_landing_url("") if landing else f"blog/{key}/index.html", VGA_LANDING["label"] if landing else category["label"], plural(n, "article")))
+    links += [(timeline_url(tl), tl["title"], plural(len(tl["entries"]), "development")) for tl in live_timelines()]
+    links += [(f"{GAME_VAULT_DIR}/index.html", GAME_VAULT_NAME, plural(len(GAMES), "game") + " to play")] if GAMES else []
+    rows = "".join(f'<a class="section-link" href="{href}"><span>{esc(name)}</span><small>{esc(note)}</small></a>' for href, name, note in links)
+    return f'<div class="stories stories--home">{lead}<div class="stories-side">{"".join(side)}</div></div><div class="section-links">{rows}</div>'
+
+
+def news_photo(item):
+    """(image path from the site root, alt text) of the first photo on a weekly news page, or None if it only has drawings."""
+    m = re.search(r'<img[^>]*src="\{\{root\}\}(images/[^"]+\.webp)"[^>]*>', item["body"])
+    if not m:
+        return None
+    alt = re.search(r'alt="([^"]*)"', m.group(0))
+    return m.group(1), html.unescape(alt.group(1)) if alt else ""
+
+
+def blog_label(post):
+    category = BLOG_CATEGORIES[post["category"]]["label"]
+    return f'{category}, {post["minutes"]} min read'
+
+
+def story_card(href, image, alt, title, meta, text, root="", kind="card", level=3, day=None):
+    """One news week or article: photo, title, one line of details, summary. The whole card is the link.
+    kind: "card" (grid), "lead" (large, photo beside the text) or "row" (small photo on the left).
+    A week with no photo shows its date on a slate tile instead (day)."""
+    picture = (f'<img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async">' if image else
+               f'<span class="story-day" aria-hidden="true"><b>{day.day}</b>{day.strftime("%B")}</span>')
+    return (f'<article class="story story--{kind}"><div class="story-pic">{picture}</div><div class="story-body">'
+            f'<h{level} class="story-title"><a href="{href}">{esc(title)}</a></h{level}>'
+            + (f'<p class="story-meta">{esc(meta)}</p>' if meta else "") + f'<p class="story-text">{esc(text)}</p></div></article>')
+
+
+def landing_band(crumb, title, intro, image="", alt="", caption="", root="../", extra=""):
+    """The top of a section landing page: a full-width slate band with the breadcrumb, title and introduction, and the section's photo
+    cut to the slant of the logo bars. `intro`, `caption` and `extra` are our own HTML."""
+    figure = (f'<figure class="lx-hero-pic"><img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" fetchpriority="high">'
+              f'<figcaption>{caption}</figcaption></figure>') if image else ""
+    return (f'<section class="lx-band lx-hero{"" if image else " lx-hero--plain"}"><div class="lx-in lx-hero-grid"><div class="lx-hero-text"><p class="breadcrumb lesson-crumb">{crumb}</p>'
+            f'<h1>{esc(title)}</h1><p class="lx-lead">{intro}</p>{extra}</div>{figure}</div></section>')
+
+
+def landing_foot(crumb, pager=""):
+    return f'<div class="lx-foot"><div class="lx-in">{pager}<p class="breadcrumb breadcrumb--bottom">{crumb}</p></div></div>'
+
+
+def landing_tabs(items, label):
+    """The row of section links under the band: (href, name, count, is current)."""
+    rows = "".join(f'<a class="lx-tab" href="{href}"{" aria-current=" + chr(34) + "page" + chr(34) if here else ""}>{esc(name)}'
+                   + (f' <span class="lx-tab-n">{n}</span>' if n else "") + '</a>' for href, name, n, here in items)
+    return f'<nav class="lx-tabs" aria-label="{label}"><div class="lx-in">{rows}</div></nav>'
+
+
+def blog_tabs(current=None, prefix=""):
+    """Tabs for the Blog pages: all articles, each category and each timeline, with the number of pages in each."""
+    items = [(f"{prefix}index.html", "All articles", len(BLOG["posts"]), current is None)]
+    for key, category in BLOG_CATEGORIES.items():
+        landing = key == VGA_LANDING["category"]
+        items.append((f'{prefix}{VGA_LANDING["slug"] if landing else key}/index.html', VGA_LANDING["label"] if landing else category["label"],
+                      sum(1 for p in BLOG["posts"] if p["category"] == key), current in ((key, VGA_LANDING["slug"]) if landing else (key,))))
+    items += [(f'{prefix}{tl["slug"]}/index.html', tl["title"], len(tl["entries"]), current == tl["slug"]) for tl in live_timelines()]
+    return landing_tabs(items, "Blog sections")
+
+
+def story_grid(cards, visible, more, less):
+    """A grid of story cards. Cards after `visible` sit under a "Show more" fold, which works without JavaScript."""
+    out = f'<div class="stories stories--grid">{"".join(cards[:visible])}</div>'
+    if len(cards) > visible:
+        out += (f'<details class="lx-more"><summary><span class="lx-more-open">{more}</span><span class="lx-more-close">{less}</span></summary>'
+                f'<div class="stories stories--grid">{"".join(cards[visible:])}</div></details>')
+    return out
 
 
 def with_breadcrumbs(title, body):
@@ -3292,8 +3312,8 @@ NEWS_SECTIONS = {
         "description": "A short weekly summary of the main gaming stories, written in plain English, with a link to the original report for every story.",
         "intro": "A short weekly summary of the main gaming stories, written in plain English. Each week covers PC, console and mobile games, new releases and delays, gaming hardware, the games industry, esports, and retro and indie news. Every story is checked against its source, the stories that reach the most players come first, and each one links to the original report so you can read more. A new page is added every week.",
         "search": "A short weekly summary of the main gaming stories, with a link to the original source for each one.",
-        "image": "images/gaming/section-gaming-mega-drive.webp",
-        "image_alt": "A black Sega Mega Drive games console with its controller, on a plain light background",
+        "image": "images/gaming/section-gaming-mega-drive-white.webp",
+        "image_alt": "A black Sega Mega Drive games console with its controller, on a white background",
         "image_caption": 'Photo: Evan-Amos, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
 }
@@ -3361,7 +3381,7 @@ def news_story_titles(body):
     return [(f"story-{n}", re.search(r"<h2>(.*?)</h2>", story, re.S).group(1)) for n, story in enumerate(NEWS_STORY.findall(body), 1)]
 
 
-def news_side(items, current=None, stories=(), label="Tech News", index=False):
+def news_side(items, current=None, stories=(), label="Tech News"):
     """The right-hand column of a weekly page: two separate cards.
     1. "News archive" (first): a link to every weekly page, newest first, grouped under month headings. The newest
        NEWS_VISIBLE weeks show; the rest sit under "Show more weeks", grouped by year (one <details> per year),
@@ -3409,11 +3429,10 @@ def news_side(items, current=None, stories=(), label="Tech News", index=False):
         week_card = ('<div class="unit-box news-week-box">\n'
                      '<h2 class="unit-box-title" id="news-week-title">This week\'s stories</h2>\n'
                      f'<ul class="unit-list news-stories">{links}</ul>\n</div>\n')
-    # On a section home page the archive is the only card, so it is the sticky one and the "All ..." link is not needed.
-    back = "" if index else f'<p class="unit-back"><a href="index.html">All {label}</a></p>\n'
+    back = f'<p class="unit-back"><a href="index.html">All {label}</a></p>\n'
     return (
         f'<aside class="lesson-side" aria-label="{label} menus">\n'
-        f'<div class="unit-box news-box{" news-box--sticky" if index else ""}">\n'
+        f'<div class="unit-box news-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">News archive</h2>\n'
         f'{by_month(shown)}\n{more}\n'
         f'{back}'
@@ -3462,44 +3481,55 @@ def news_page_content(item, items, key="news"):
     )
 
 
+def news_weeks_list(items):
+    """Every week as a date link, newest first, under its month. Weeks after the newest NEWS_VISIBLE sit under one fold per year."""
+    def months(chunk):
+        out = []
+        for item in chunk:
+            name = item["date"].strftime("%B %Y")
+            if not out or out[-1][0] != name:
+                out.append((name, []))
+            out[-1][1].append(f'<a href="{item["id"]}.html" aria-label="{esc(item["title"])}">{item["date"].day}</a>')
+        return "".join(f'<div class="week-month"><h3>{name}</h3><p>{"".join(links)}</p></div>' for name, links in out)
+
+    older, years = items[NEWS_VISIBLE:], []
+    for item in older:
+        if not years or years[-1][0] != item["date"].year:
+            years.append((item["date"].year, []))
+        years[-1][1].append(item)
+    return (f'<div class="week-months">{months(items[:NEWS_VISIBLE])}</div>'
+            + "".join(f'<details class="lx-more"><summary>Earlier weeks in {year}</summary><div class="week-months">{months(chunk)}</div></details>' for year, chunk in years))
+
+
 def news_index_content(items, key="news"):
-    """The home page of a news section, in the same two-column layout as a weekly page: left cards (heading and picture,
-    then the latest weeks with their summaries), and the News archive as the sticky right card."""
+    """The landing page of a news section: the band, the newest week with its headlines, the earlier weeks as cards,
+    then every week by date (News archive)."""
     section = NEWS_SECTIONS[key]
     label = section["label"]
     crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{label}</span>'
-    figure = (f'<figure class="lesson-figure"><img src="../{section["image"]}" alt="{esc(section["image_alt"])}" '
-              f'width="400" height="300"><figcaption>{section["image_caption"]}</figcaption></figure>')   # caption is our own HTML: credit links allowed
-    desktop = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--desktop"', 1)
-    phone = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--phone is-wide"', 1)
-    if items:
-        def entry(item):
-            return (f'<article class="news-item"><h2><a href="{item["id"]}.html">{esc(item["title"])}</a></h2>'
-                    f'<p class="news-date">{esc(long_date(item["start"]))} to {esc(long_date(item["end"]))}</p>'
-                    f'<p>{esc(item["summary"])}</p></article>')
-        listing = "".join(entry(item) for item in items[:NEWS_INDEX_LATEST])
-        if len(items) > NEWS_INDEX_LATEST:
-            listing += ('<details class="news-more"><summary><span class="news-more-open">Show more weeks</span>'
-                        '<span class="news-more-close">Show fewer weeks</span></summary>'
-                        + "".join(entry(item) for item in items[NEWS_INDEX_LATEST:]) + '</details>')
+    tabs = landing_tabs([(f"../{k}/index.html", NEWS_SECTIONS[k]["label"], 0, k == key) for k in NEWS_SECTIONS if k in LIVE_SECTIONS], "News sections")
+    if not items:
+        body = '<section class="lx-sec"><div class="lx-in"><p class="lx-note">The first weekly summary is coming soon.</p></div></section>'
     else:
-        listing = '<p class="lead">The first weekly summary is coming soon.</p>'
-    return (
-        '<div class="lesson-layout">\n'
-        '<article class="lesson">\n'
-        '<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
-        f'<div class="figure-group">\n{desktop}\n</div>\n'
-        f'<h1>{label}</h1>\n'
-        f'<p class="lead no-clamp">{section["intro"]}</p>\n'
-        f'<div class="figure-group">\n{phone}\n</div>\n'
-        '</section>\n'
-        f'<section class="lesson-card news-list"><h2 class="news-list-title">Latest articles</h2>{listing}</section>\n'
-        '</article>\n'
-        f'{news_side(items, None, (), label, index=True)}'
-        '</div>\n'
-        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
-    )
+        first = items[0]
+        image, alt = news_photo(first) or (section["image"], section["image_alt"])
+        headlines = "".join(f'<li><a href="{first["id"]}.html#{anchor}">{title}</a></li>' for anchor, title in news_story_titles(first["body"]))
+        cards = []
+        for item in items[1:]:
+            photo = news_photo(item) or ("", "")
+            cards.append(story_card(f'{item["id"]}.html', photo[0], photo[1], item["title"],
+                                    f'{long_date(item["start"])} to {long_date(item["end"])}', item["summary"], "../", day=item["date"]))
+        body = (
+            '<section class="lx-sec" aria-labelledby="news-latest"><div class="lx-in"><h2 id="news-latest">Latest articles</h2>'
+            f'<article class="week-lead"><a class="week-lead-pic" href="{first["id"]}.html" tabindex="-1" aria-hidden="true"><img src="../{image}" alt="{esc(alt)}" width="1200" height="900"></a>'
+            f'<div class="week-lead-body"><h3 class="story-title"><a href="{first["id"]}.html">{esc(first["title"])}</a></h3>'
+            f'<p class="story-meta">{esc(long_date(first["start"]))} to {esc(long_date(first["end"]))}</p>'
+            f'<ul class="headlines">{headlines}</ul></div></article>'
+            + (story_grid(cards, NEWS_INDEX_LATEST, "Show more weeks", "Show fewer weeks") if cards else "") + '</div></section>'
+            '<section class="lx-sec lx-sec--paper" aria-labelledby="news-archive"><div class="lx-in"><h2 id="news-archive">News archive</h2>'
+            f'{news_weeks_list(items)}</div></section>')
+    return (f'<div class="lx">{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"])}'
+            f'{tabs}{body}{landing_foot(crumb)}</div>')
 
 
 def news_json_ld(item, key="news"):
@@ -3531,6 +3561,7 @@ BLOG_INTRO_SHORT = "Articles on computing history and gaming history, with sourc
 # Add a category here (and a folder under content/blog/) to give the Blog menu another entry.
 BLOG_CATEGORIES = {
     "computing-history": {
+        "timeline": "computing-history-timeline",   # linked under the articles once it has entries
         "label": "Computing History",
         "description": "How computers, networks and software developed, told as clear stories with their sources.",
         "menu_blurb": "How computers, networks and software developed",   # header menu card (2 lines at most)
@@ -3554,7 +3585,7 @@ BLOG_CATEGORIES = {
             "Each article is written for a general audience, with no background needed. Technical terms are explained as they appear, and every article lists its sources, so you can check the facts and read further.",
             "New articles are added every week, so this collection will keep growing.",
         ],
-        "timeline": "gaming-history-timeline",   # linked at the top of the category page once it has entries
+        "timeline": "gaming-history-timeline",   # linked under the articles once it has entries
         "image": "images/blog/gaming-history-arcade-cabinets.webp",
         "image_alt": "Several upright arcade cabinets in a row against a yellow wall, including a Pong cabinet on the left, with a Rush'n Attack cabinet beside it",
         "image_caption": 'Photo: Rob Boudon, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Four_Arcade_Games.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
@@ -3598,7 +3629,8 @@ VGA_CONSOLES = [("biggest-master-system-games", "Sega Master System"), ("best-se
                 ("best-selling-nes-games", "Nintendo NES"), ("best-selling-snes-games", "Super Nintendo"),
                 ("best-selling-game-boy-games", "Game Boy"), ("best-selling-nintendo-64-games", "Nintendo 64"),
                 ("best-selling-playstation-1-games", "PlayStation 1"),
-                ("best-selling-playstation-2-games", "PlayStation 2")]
+                ("best-selling-playstation-2-games", "PlayStation 2"),
+                ("best-selling-gamecube-games", "GameCube")]
 # Card photo used instead of the article's own top picture (file, alt text). Mark, 21 Dec 2026.
 VGA_CARD_IMAGES = {
     "best-selling-mega-drive-games": ("images/blog/vga-card-mega-drive.webp",
@@ -3615,33 +3647,21 @@ def vga_crumb_mid(key):
     return f'<a href="../{VGA_LANDING["slug"]}/index.html">{VGA_LANDING["label"]}</a> / ' if key == VGA_LANDING["category"] else ""
 
 
-def vga_card(href, image, alt, title, label=""):
-    """One card in the home page tile style (same classes as the home page tiles): a small photo on the left, then the title,
-    a one-line label and an "Explore" link (no description, Mark 21 Dec 2026). Used on the Top 10 Bestselling Games page and the landing page,
-    which both sit at blog/<folder>/ so the image path starts ../../ (Mark, 21 Dec 2026)."""
-    return (f'<a class="home-tile vga-card" href="{href}">'
-            f'<img class="vga-card-img" src="../../{image}" alt="{esc(alt)}" width="100" height="75" loading="lazy">'
-            f'<div class="vga-card-body"><h3 class="home-tile-title">{esc(title)}</h3>'
-            + (f'<span class="home-tile-label">{esc(label)}</span>' if label else "") +
-            f'<span class="home-tile-more">Explore{home_ico("arrow", "home-ico home-ico--sm")}</span></div></a>')
-
-
-def vga_console_cards(posts):
-    """One card per console on the Top 10 Bestselling Games page, in the VGA_CONSOLES order."""
+def vga_console_cards(posts, prefix="", root="../../"):
+    """One card per console, in the VGA_CONSOLES order: a photo and the console's name (no description, Mark 21 Dec 2026).
+    Used on the Top 10 Bestselling Games page and on the Video Game Articles page above it."""
     by_id = {p["id"]: p for p in posts}
     order = [(i, n) for i, n in VGA_CONSOLES if i in by_id] + [(p["id"], p["title"]) for p in posts if p["id"] not in dict(VGA_CONSOLES)]
     cards = []
     for pid, name in order:
-        p = by_id[pid]
-        image, alt = VGA_CARD_IMAGES.get(pid, (p["image"], p["image_alt"]))
-        cards.append(vga_card(f"{pid}.html", image, alt, name))
-    return f'<div class="course-card--tiles"><div class="vga-cards">{"".join(cards)}</div></div>'
+        image, alt = VGA_CARD_IMAGES.get(pid, (by_id[pid]["image"], by_id[pid]["image_alt"]))
+        cards.append(f'<a class="console" href="{prefix}{pid}.html"><img src="{root}{image}" alt="{esc(alt)}" width="400" height="300" loading="lazy" decoding="async">'
+                     f'<span class="console-name" role="heading" aria-level="3">{esc(name)}</span></a>')
+    return f'<div class="consoles">{"".join(cards)}</div>'
 
 
-def blog_foot(crumb, links=()):
-    """The bottom card of a blog category or landing page: optional previous / next buttons, then the breadcrumb.
-    The breadcrumb under the layout is hidden from 1024px up (css/styles.css), so this card is the only one visible on desktop
-    (Mark, 21 Dec 2026). `links` holds (rel, label, title, href) tuples."""
+def landing_pager(links):
+    """Previous / next buttons at the foot of a landing page. `links` holds (rel, label, title, href) tuples."""
     buttons = []
     for rel, label, title, href in links:
         text = f'<span class="guide-nav-text"><span class="guide-nav-label">{label}</span><span class="guide-nav-title">{esc(title)}</span></span>'
@@ -3649,33 +3669,24 @@ def blog_foot(crumb, links=()):
             buttons.append(f'<a class="guide-nav-link guide-nav-prev" href="{href}" rel="prev">{ARROW_LEFT}{text}</a>')
         else:
             buttons.append(f'<a class="guide-nav-link guide-nav-next" href="{href}" rel="next">{text}{ARROW_RIGHT}</a>')
-    pager = f'<nav class="guide-nav" aria-label="Previous and next pages">{"".join(buttons)}</nav>\n' if buttons else ""
-    return f'<section class="lesson-card lesson-foot">\n{pager}<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
+    return f'<nav class="guide-nav" aria-label="Previous and next pages">{"".join(buttons)}</nav>\n' if buttons else ""
 
 
 def vga_landing_content():
     posts = [p for p in BLOG["posts"] if p["category"] == VGA_LANDING["category"]]
     category = BLOG_CATEGORIES[VGA_LANDING["category"]]
     crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{VGA_LANDING["label"]}</span>'
-    picture = (f'<figure class="lesson-figure lesson-figure--third"><img src="../../{VGA_LANDING["image"]}" alt="{esc(VGA_LANDING["image_alt"])}" '
-               f'width="{VGA_LANDING["image_size"][0]}" height="{VGA_LANDING["image_size"][1]}"><figcaption>{VGA_LANDING["image_caption"]}</figcaption></figure>\n')
-    card = ('<div class="course-card--tiles"><div class="vga-cards">'
-            + vga_card(f'../{VGA_LANDING["category"]}/index.html', category["image"], category["image_alt"], category["label"],
-                       f'{len(posts)} article{"" if len(posts) == 1 else "s"}')
-            + '</div></div>')
+    top10 = f'../{VGA_LANDING["category"]}/'
+    about = "".join(f"<p>{esc(text)}</p>" for text in VGA_LANDING["body"])
     return (
-        '<div class="lesson-layout">\n<article class="lesson">\n'
-        '<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(VGA_LANDING["label"])}</h1>\n'
-        f'<p class="lead no-clamp blog-lead">{esc(VGA_LANDING["intro"])}</p>\n{picture}'
-        + "".join(f'<p class="blog-category-text">{esc(text)}</p>\n' for text in VGA_LANDING["body"])
-        + '</section>\n'
-        f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{card}</section>\n'
-        + blog_foot(crumb) +
-        '</article>\n'
-        f'{blog_categories_card(VGA_LANDING["slug"], "../")}'
-        '</div>\n'
-        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+        f'<div class="lx">{landing_band(crumb, VGA_LANDING["label"], esc(VGA_LANDING["intro"]), VGA_LANDING["image"], VGA_LANDING["image_alt"], VGA_LANDING["image_caption"], "../../")}'
+        f'{blog_tabs(VGA_LANDING["slug"], "../")}'
+        '<section class="lx-sec" aria-labelledby="vga-series"><div class="lx-in"><div class="series">'
+        f'<a class="series-pic" href="{top10}index.html" tabindex="-1" aria-hidden="true"><img src="../../{category["image"]}" alt="" width="720" height="540"></a>'
+        f'<div class="series-body"><h2 id="vga-series"><a href="{top10}index.html">{esc(category["label"])}</a></h2>'
+        f'<p class="story-meta">{plural(len(posts), "article")}</p>{about}'
+        f'<a class="lx-btn lx-btn--solid" href="{top10}index.html">See every console</a></div></div>'
+        f'{vga_console_cards(posts, top10)}</div></section>{landing_foot(crumb)}</div>'
     )
 
 
@@ -4512,108 +4523,87 @@ def bc_section_text(section):
     return "<p>" + "</p><p>".join(esc(p) for p in parts) + "</p>"
 
 
-def home_blog():
-    """Home page: one card for each blog category, showing its newest article (or Coming soon)."""
-    cards = []
-    for key, category in BLOG_CATEGORIES.items():
-        posts = [p for p in BLOG["posts"] if p["category"] == key]
-        label = f'Latest: {long_date(posts[0]["published"])}' if posts else "Coming soon"
-        text = posts[0]["title"] if posts else category["description"]
-        landing = key == VGA_LANDING["category"]   # this category shows as the Video Game Articles page (Mark, 21 Dec 2026)
-        cards.append(
-            f'<a class="card card-link" href="{vga_landing_url("") if landing else f"blog/{key}/index.html"}">'
-            f'<div class="card-head"><div><p class="card-label">{esc(label)}</p>'
-            f'<h3 class="card-title">{esc(VGA_LANDING["label"] if landing else category["label"])}</h3></div></div>'
-            f'<p class="card-text">{esc(text)}</p></a>')
-    return f'<h3 class="home-sub">Blog</h3><div class="grid">{"".join(cards)}</div>' if BLOG["posts"] else ""
-
-
-def blog_entry(post, href):
-    label = BLOG_CATEGORIES[post["category"]]["label"]
-    return (f'<article class="news-item"><h2><a href="{href}">{esc(post["title"])}</a></h2>'
-            f'<p class="news-date">{esc(label)} &middot; {esc(long_date(post["published"]))} &middot; {post["minutes"]} min read</p>'
-            f'<p>{esc(post["summary"])}</p></article>')
-
-
-def blog_categories_card(current=None, prefix="", box_only=False):
-    """The sticky right-hand card on the Blog pages that list articles: every category, with its article count."""
+def blog_categories_card(prefix=""):
+    """The Blog categories card at the top of the right-hand column on the timeline pages: every category, with its article count."""
     rows = []
     for key, category in BLOG_CATEGORIES.items():
         count = sum(1 for p in BLOG["posts"] if p["category"] == key)
         landing = key == VGA_LANDING["category"]   # shown as Video Game Articles, linking to its landing page
-        name = VGA_LANDING["label"] if landing else category["label"]
-        label = f'{esc(name)} ({count})' if count else f'{esc(name)} (soon)'
-        if key == current or (landing and current == VGA_LANDING["slug"]):
-            rows.append(f'<li><span class="unit-current" aria-current="page">{label}</span></li>')
-        else:
-            rows.append(f'<li><a href="{prefix}{VGA_LANDING["slug"] if landing else key}/index.html">{label}</a></li>')
-    back = "" if prefix == "" else f'<p class="unit-back"><a href="{prefix}index.html">All Blog</a></p>\n'
-    if box_only:   # the timeline pages put this card above their own sticky card: it scrolls away, so it is not sticky
-        return ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="blog-box-title">Blog categories</h2>\n'
-                f'<ul class="unit-list">{"".join(rows)}</ul>\n{back}</div>\n')
-    return ('<aside class="lesson-side" aria-label="Blog menu">\n'
-            '<div class="unit-box news-box news-box--sticky">\n'
-            '<h2 class="unit-box-title" id="unit-box-title">Blog categories</h2>\n'
-            f'<ul class="unit-list">{"".join(rows)}</ul>\n{back}</div>\n</aside>\n')
+        label = f'{esc(VGA_LANDING["label"] if landing else category["label"])} ({count or "soon"})'
+        rows.append(f'<li><a href="{prefix}{VGA_LANDING["slug"] if landing else key}/index.html">{label}</a></li>')
+    return ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="blog-box-title">Blog categories</h2>\n'
+            f'<ul class="unit-list">{"".join(rows)}</ul>\n<p class="unit-back"><a href="{prefix}index.html">All Blog</a></p>\n</div>\n')
 
 
 def blog_index_content():
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Blog</span>'
-    categories = "".join(
-        f'<article class="news-item"><h2><a href="{VGA_LANDING["slug"] + "/index.html" if key == VGA_LANDING["category"] else key + "/index.html"}">{esc(VGA_LANDING["label"] if key == VGA_LANDING["category"] else c["label"])}</a></h2>'
-        f'<p class="news-date">{sum(1 for p in BLOG["posts"] if p["category"] == key) or "No"} article'
-        f'{"" if sum(1 for p in BLOG["posts"] if p["category"] == key) == 1 else "s"} so far</p>'
-        f'<p>{esc(VGA_LANDING["description"] if key == VGA_LANDING["category"] else c["description"])}</p></article>' for key, c in BLOG_CATEGORIES.items())
+    sections = []   # (href, image, alt, name, count, text) for each category and timeline
+    for key, category in BLOG_CATEGORIES.items():
+        page = VGA_LANDING if key == VGA_LANDING["category"] else category
+        n = sum(1 for p in BLOG["posts"] if p["category"] == key)
+        sections.append((f'{page.get("slug", key)}/index.html', page["image"], page["image_alt"], page["label"], plural(n, "article") if n else "Coming soon", page["description"]))
     for tl in live_timelines():
-        n = len(tl["entries"])
-        categories += (f'<article class="news-item"><h2><a href="{tl["slug"]}/index.html">{tl["title"]}</a></h2>'
-                       f'<p class="news-date">{n} development{"" if n == 1 else "s"} so far</p><p>{esc(tl["summary"])}</p></article>')
-    latest = "".join(blog_entry(p, blog_url(p).removeprefix("blog/")) for p in BLOG["posts"])
+        pic = timeline_picture(tl)
+        sections.append((f'{tl["slug"]}/index.html', pic["image"], pic["image_alt"], tl["title"], plural(len(tl["entries"]), "development"), tl["summary"]))
+    categories = "".join(
+        f'<a class="shelf" href="{href}"><img src="../{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async">'
+        f'<span class="shelf-name" role="heading" aria-level="3">{esc(name)}</span><span class="story-meta">{esc(n)}</span><span class="shelf-text">{esc(text)}</span></a>'
+        for href, image, alt, name, n, text in sections)
+    hero = next((p for p in BLOG["posts"] if p["id"] == BLOG_HERO["post"]), BLOG["posts"][0])
+    caption = f'Pictured: {BLOG_HERO["caption"]}, from <a href="{blog_url(hero).removeprefix("blog/")}">{esc(hero["title"])}</a>'
     return (
-        '<div class="lesson-layout">\n<article class="lesson">\n'
-        '<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>Blog</h1>\n<p class="lead no-clamp blog-lead">{BLOG_INTRO}</p>\n</section>\n'
-        f'<section class="lesson-card news-list" id="categories"><h2 class="news-list-title">Categories</h2>{categories}</section>\n'
-        f'<section class="lesson-card news-list"><h2 class="news-list-title">Latest articles</h2>{latest}</section>\n'
-        '</article>\n'
-        f'{blog_categories_card()}'
-        '</div>\n'
-        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+        f'<div class="lx">{landing_band(crumb, "Blog", BLOG_INTRO, BLOG_HERO["image"], BLOG_HERO["alt"], caption)}'
+        f'{blog_tabs()}'
+        f'<section class="lx-sec lx-sec--paper" id="categories" aria-labelledby="blog-cats"><div class="lx-in"><h2 id="blog-cats">Categories</h2><div class="shelves">{categories}</div></div></section>'
+        f'<section class="lx-sec" aria-labelledby="blog-latest"><div class="lx-in"><h2 id="blog-latest">Latest articles</h2>{blog_stories(BLOG["posts"], "../", lambda p: blog_url(p).removeprefix("blog/"))}</div></section>'
+        f'{landing_foot(crumb)}</div>'
     )
+
+
+# The photo at the top of the Blog page: from one of our own articles, which carries the full credit and licence.
+BLOG_HERO = {"post": "the-bbc-micro-and-the-zx-spectrum", "image": "images/blog/bbc-spectrum-keys.webp",
+             "alt": "The keyboard of a BBC Micro home computer, with black keys and a row of red function keys along the top",
+             "caption": "a BBC Micro"}
+BLOG_VISIBLE = 9   # article cards shown under the lead article before the "Show more articles" fold
+
+
+def blog_stories(posts, root, href, meta=None):
+    """The newest article large, then the others as cards."""
+    meta = meta or blog_label
+    card = lambda p, kind: story_card(href(p), p["image"], p["image_alt"], p["title"], meta(p), p["summary"], root, kind)
+    return card(posts[0], "lead") + (story_grid([card(p, "card") for p in posts[1:]], BLOG_VISIBLE, "Show more articles", "Show fewer articles") if posts[1:] else "")
 
 
 def blog_category_content(key):
     category = BLOG_CATEGORIES[key]
     crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / {vga_crumb_mid(key)}<span aria-current="page">{esc(category["label"])}</span>'
     posts = [p for p in BLOG["posts"] if p["category"] == key]
-    listing = (vga_console_cards(posts) if key == VGA_LANDING["category"] else "".join(blog_entry(p, f'{p["id"]}.html') for p in posts)
-               or '<p class="lead">The first article in this category is coming soon.</p>')
-    picture = ""
+    top10 = key == VGA_LANDING["category"]
+    if not posts:
+        listing = '<p class="lx-note">The first article in this category is coming soon.</p>'
+    elif top10:
+        listing = vga_console_cards(posts)
+    else:
+        listing = blog_stories(posts, "../../", lambda p: f'{p["id"]}.html', lambda p: f'{long_date(p["published"])}, {p["minutes"]} min read')
     timeline = next((tl for tl in live_timelines() if tl["slug"] == category.get("timeline")), None)
-    link = (f'<p class="tl-more blog-timeline-link"><a href="../{timeline["slug"]}/index.html">See the {timeline["title"]}</a>: '
-            f'{esc(timeline["menu_blurb"].lower())}.</p>\n') if timeline else ""
-    if category.get("image"):   # optional picture for the category page (set in BLOG_CATEGORIES)
-        picture = (f'<figure class="lesson-figure{" lesson-figure--third" if category.get("image_third") else ""}"><img src="../../{category["image"]}" alt="{esc(category["image_alt"])}" '
-                   f'width="{category.get("image_size", (1200, 900))[0]}" height="{category.get("image_size", (1200, 900))[1]}"><figcaption>{category["image_caption"]}</figcaption></figure>\n')   # caption is our own HTML
+    link = ""
+    if timeline:
+        pic = timeline_picture(timeline)
+        link = (f'<a class="timeline-link" href="../{timeline["slug"]}/index.html"><img src="../../{pic["image"]}" alt="{esc(pic["image_alt"])}" width="1200" height="900" loading="lazy" decoding="async">'
+                f'<span><span class="timeline-link-name">See the {esc(timeline["title"])}</span><span>{esc(timeline["menu_blurb"])}, with {plural(len(timeline["entries"]), "short page")} to read.</span></span></a>')
     foot_links = []
-    if key == VGA_LANDING["category"]:   # Top 10 Bestselling Games: previous = the Video Game Articles page above it, next = the first console article
+    if top10:   # previous = the Video Game Articles page above it, next = the first console article
         foot_links.append(("prev", "Previous", VGA_LANDING["label"], vga_landing_url("../../")))
         first = next((p for i, _ in VGA_CONSOLES for p in posts if p["id"] == i), None)
         if first:
             foot_links.append(("next", "Next", first["title"], f'{first["id"]}.html'))
+    about = "".join(f"<p>{esc(text)}</p>" for text in category.get("body", []))
     return (
-        '<div class="lesson-layout">\n<article class="lesson">\n'
-        '<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(category["label"])}</h1>\n'
-        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n{link}{picture}'   # after the intro, so phones show the intro first; desktop floats it beside the body text
-        + "".join(f'<p class="blog-category-text">{esc(text)}</p>\n' for text in category.get("body", []))
-        + '</section>\n'
-        f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{listing}</section>\n'
-        + blog_foot(crumb, foot_links) +
-        '</article>\n'
-        f'{blog_categories_card(None if key == VGA_LANDING["category"] else key, "../")}'
-        '</div>\n'
-        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+        f'<div class="lx">{landing_band(crumb, category["label"], esc(category["intro"]), category["image"], category["image_alt"], category["image_caption"], "../../")}'
+        f'{blog_tabs(key, "../")}'
+        f'<section class="lx-sec" aria-labelledby="cat-articles"><div class="lx-in"><h2 id="cat-articles">Articles</h2>{listing}{link}</div></section>'
+        f'<section class="lx-sec lx-sec--paper" aria-labelledby="cat-about"><div class="lx-in about-cols"><h2 id="cat-about">About these articles</h2><div>{about}</div></div></section>'
+        f'{landing_foot(crumb, landing_pager(foot_links))}</div>'
     )
 
 
@@ -4916,12 +4906,14 @@ TIMELINES = [
                  "and built computers, with one short page for each."),
      "menu_blurb": "Major developments in computing, oldest first",
      "page_title": "From the Ishango Bone to Today",          # added after the title in the intro page's <title>
+     "picture": "antikythera-mechanism",                      # the entry whose photo stands for the whole timeline
      "aria_label": "Timeline of computing developments"},     # read out for the scrollable timeline
     {"slug": "gaming-history-timeline", "title": "Gaming History Timeline",
      "summary": ("From a 1947 patent for a screen-based shooting game to today's consoles and phones: the major moments "
                  "in video games, with one short page for each."),
      "menu_blurb": "Major moments in video games, oldest first",
      "page_title": "From the First Screen Games to Today",
+     "picture": "pac-man",
      "aria_label": "Timeline of video game history"},
 ]
 for _tl in TIMELINES:   # filled by main() through load_timeline()
@@ -4984,6 +4976,11 @@ def timeline_url(tl, entry=None):
     return f"blog/{tl['slug']}/" + (f'{entry["id"]}.html' if entry else "index.html")
 
 
+def timeline_picture(tl):
+    """The entry whose photo is used for the timeline on landing pages ("picture" in TIMELINES, or the first entry)."""
+    return next((e for e in tl["entries"] if e["id"] == tl.get("picture")), tl["entries"][0])
+
+
 def timeline_graphic(tl, prefix=""):
     """The scrollable timeline: one point per entry, oldest on the left, cards alternating above and below the line
     (one side on phones), with a band per era underneath. js/timeline.js adds the arrow buttons, era jumps and dragging.
@@ -5028,7 +5025,7 @@ def timeline_side(tl, current=None):
         for e in tl["entries"])
     back = '<p class="unit-back"><a href="index.html">See the whole timeline</a></p>\n' if current else ""
     return ('<aside class="lesson-side" aria-label="Blog and timeline menu">\n'
-            f'{blog_categories_card(prefix="../", box_only=True)}'
+            f'{blog_categories_card("../")}'
             '<div class="unit-box news-box news-box--sticky tl-side-box">\n'
             f'<h2 class="unit-box-title" id="unit-box-title">{tl["title"]}</h2>\n'
             f'<ol class="unit-list tl-side">{rows}</ol>\n{back}</div>\n</aside>\n')
@@ -5052,11 +5049,13 @@ def timeline_index_content(tl):
     crumb = (f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / '
              f'<span aria-current="page">{tl["title"]}</span>')
     paragraphs = "".join(f'<p>{text}</p>\n' for text in tl["intro"])   # our own HTML from timeline.json
+    pic = timeline_picture(tl)
+    band = landing_band(crumb, tl["title"], esc(tl["summary"]), pic["image"], pic["image_alt"],
+                        f'Pictured: <a href="{pic["id"]}.html">{esc(pic["title"])}</a>, {esc(pic["date_label"])}', "../../")
     return (
+        f'<div class="lx lx-top">{band}{blog_tabs(tl["slug"], "../")}</div>\n'
         '<div class="lesson-layout">\n<article class="lesson">\n'
-        '<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{tl["title"]}</h1>\n'
-        f'<p class="lead no-clamp blog-lead">{esc(tl["summary"])}</p>\n{paragraphs}</section>\n'
+        f'<section class="lesson-card lesson-head">\n{paragraphs}</section>\n'
         f'<section class="lesson-card tl-card-wrap"><h2 class="news-list-title">The timeline</h2>\n{timeline_graphic(tl)}</section>\n'
         f'{timeline_index_foot(tl, crumb)}'
         '</article>\n'
@@ -5578,10 +5577,16 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # the cells in "refers", such as B2:B9) and uses_name (the formula in "cell" uses the name "name"). A sheet with "names": true shows Define Name,
 # Name Manager and Undo and lets the Name Box name cells, "named": {"Sold": "B2:B9"} starts with names, and solution lines like
 # "Name B2:B9 as Sold" or "Delete name Sold" make them.
+# Section 7: a sheet with "sort" and "custom": true has Text Filters, two tests joined by And or Or, and Add Level in the Sort box ("Filter A1:E9 by D:
+# between 10 and 20", "Filter A1:E9 by B: begins with K", "Sort A2:E9 by B: A to Z, then by D: Largest to Smallest"); a sorted check takes "then":
+# [{"by", "order"}] and a filtered check's "where" takes "join", "op2" and "value2", or a list of tests that must all pass. "valid": true adds the Data
+# Tools group, "dv" starts with rules, lines like "Validate C2:C7: whole number between 1 and 8" and "Error alert C2:C7 (stop): ..." make them, and
+# validation checks them ("is": {"type": "list", "items": [...]} or {"type": "whole", "op": "between", "a": 1, "b": 8}, with "style" and "msg": true).
 SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type",
-                     "named_range", "uses_name"}
+                     "named_range", "uses_name", "validation", "page", "layout", "readable", "printed"}
+SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
-SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
+SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border", "symbol"}
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
 # this order, or any order with "order": false; capitals ignored), row_count ("is", "min", "max"), uses (the code uses "word", such
@@ -5674,7 +5679,7 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
-                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
+                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
                                if check["type"] in ("sorted", "filtered") else r"[A-Z]{1,2}[1-9]\d?")
                     if check["type"] == "chart":
                         kinds = [check["kind"]] if isinstance(check.get("kind"), str) else check.get("kind", [])
@@ -5684,17 +5689,24 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a chart check's title, x and y are true or text; legend and labels are true or false")
                         if not (step.get("sheet") or {}).get("charts"):
                             sys.exit(f"{where}: a chart check needs a sheet with \"charts\": true")
+                    elif course["lang"] == "sheet" and check["type"] in ("page", "layout", "readable", "printed"):
+                        if not (step.get("sheet") or {}).get("page") or (check["type"] in ("page", "layout") and not check.get("is")) or (check["type"] == "printed" and check.get("mode") not in ("values", "formulas", "selection")):
+                            sys.exit(f"{where}: a {check['type']} check needs a sheet with \"page\": true, \"is\" (page, layout) or \"mode\" (printed)")
                     elif course["lang"] == "sheet" and not re.fullmatch(cell_re, str(check.get("cell", ""))):
                         sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters; a format check can take a range such as A1:D1)")
                     if check["type"] == "cond_format" and not (check.get("rule") in ("gt", "lt", "eq") and isinstance(check.get("value"), (int, float, str)) and str(check.get("value")) != ""
                                                                 and check.get("style", "red") in ("red", "yellow", "green") and (step.get("sheet") or {}).get("cond")):
                         sys.exit(f"{where}: a cond_format check needs \"rule\" (gt, lt or eq), a \"value\", \"style\" red, yellow or green if given, and a sheet with \"cond\": true")
+                    if check["type"] == "validation" and not ((step.get("sheet") or {}).get("valid") and isinstance(check.get("is"), dict) and
+                                                              (check["is"].get("type") == "list" and check["is"].get("items") or check["is"].get("type") in ("whole", "decimal") and check["is"].get("op") and "a" in check["is"])):
+                        sys.exit(f"{where}: a validation check needs a sheet with \"valid\": true and \"is\" with type list and items, or type whole or decimal with op, a and b")
                     if check["type"] == "format" and not (isinstance(check.get("is"), dict) and check["is"] and set(check["is"]) <= SHEET_FORMAT_KEYS):
                         sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(SHEET_FORMAT_KEYS))}")
                     if check["type"] == "sorted" and not (re.fullmatch(r"[A-Z]", str(check.get("by", ""))) and check.get("order") in ("asc", "desc")):
                         sys.exit(f"{where}: a sorted check needs \"by\" (a column letter) and \"order\" (\"asc\" or \"desc\")")
-                    if check["type"] == "filtered" and "where" in check and not (check["where"] == "all" or isinstance(check["where"], dict) and re.fullmatch(r"[A-Z]", str(check["where"].get("col", "")))
-                                                                               and (isinstance(check["where"].get("in"), list) or check["where"].get("op") in ("=", "<>", ">", ">=", "<", "<=") and isinstance(check["where"].get("value"), (int, float)))):
+                    if check["type"] == "filtered" and "where" in check and check["where"] != "all" and not all(
+                            isinstance(w, dict) and re.fullmatch(r"[A-Z]", str(w.get("col", ""))) and (isinstance(w.get("in"), list) or w.get("op") in SHEET_FILTER_OPS and isinstance(w.get("value"), (int, float, str)))
+                            for w in (check["where"] if isinstance(check["where"], list) else [check["where"]])):
                         sys.exit(f"{where}: a filtered check's \"where\" is \"all\", {{\"col\", \"in\": [values]}} or {{\"col\", \"op\", \"value\"}}")
                     if check["type"] in ("sorted", "filtered") and not (step.get("sheet") or {}).get("sort"):
                         sys.exit(f"{where}: a {check['type']} check needs a sheet with \"sort\": true")
@@ -6140,8 +6152,8 @@ def pc_sheet(sheet):
 def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
-    if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf"):
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "insdel": False, "names": False, "csv": ""})
+    if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf") or sheet.get("dv") or sheet.get("setup"):
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "valid": False, "insdel": False, "names": False, "page": bool(sheet.get("setup")), "csv": ""})
     return pc_sheet_table(sheet, "Solution")
 
 

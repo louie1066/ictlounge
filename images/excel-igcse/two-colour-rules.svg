@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A column of stock numbers. 6 and 3 are red because they are less than 10. 34 is green because it is more than 30. 10 and 30 have no colour</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two rules on the same cells</text>
+  <rect x="80" y="74" width="140" height="60" rx="0" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="150" y="113" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <rect x="80" y="134" width="140" height="60" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="150" y="173" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <rect x="80" y="194" width="140" height="60" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="150" y="233" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">34</text>
+  <rect x="80" y="254" width="140" height="60" rx="0" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="150" y="293" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="80" y="314" width="140" height="60" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="150" y="353" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">30</text>
+  <rect x="280" y="86" width="320" height="90" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="440.0" y="122.66666666666667" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Less than 10</text>
+  <text x="440.0" y="154.66666666666669" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">red</text>
+  <rect x="280" y="200" width="320" height="90" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="440.0" y="236.66666666666666" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Greater than 30</text>
+  <text x="440.0" y="268.66666666666663" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">green</text>
+  <rect x="280" y="314" width="320" height="90" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="440.0" y="350.6666666666667" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10 and 30</text>
+  <text x="440.0" y="382.6666666666667" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">no colour</text>
+</svg>

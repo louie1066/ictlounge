@@ -1,0 +1,3563 @@
+{
+ "lessons": [
+  {
+   "id": "filter-by-text",
+   "title": "Filter by Text",
+   "summary": "Ask a table a question with a text filter, and show more than one value at a time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask the table a question",
+     "html": "<p>To <strong>interrogate</strong> data means to ask it questions, such as \"Who booked a kayak?\"</p><p>A <strong>filter</strong> answers by hiding the rows you do not need.</p><!--term--><p>This table holds the bookings of a boat hire club. Each heading has a filter arrow <strong>▾</strong>.</p><p>Try it:</p><ol><li>Click the arrow in <strong>B1</strong>.</li><li>Untick <strong>(Select All)</strong>.</li><li>Tick <strong>Kayak</strong> and click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Filter",
+       "say": "Shows only the rows you ask for and hides the rest. Nothing is deleted.",
+       "eg": "Type = Kayak"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/filter-hides-rows.svg",
+      "alt": "Five bookings before and after a filter for Kayak. The two canoe rows, 3 and 5, are hidden, and the row numbers 1, 2, 4 and 6 are left",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Data > Sort & Filter > Filter",
+      "win": "Ctrl + Shift + L",
+      "mac": "Command + Shift + F",
+      "note": "Click a cell in the table first. Arrows appear in the header row. Click an arrow, untick <strong>(Select All)</strong>, tick the values you want and click <strong>OK</strong>. The bar at the bottom of Excel says how many records were found."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Three rows show: Sam, Sofia and Nadia. The row numbers jump from 2 to 4, because row 3 is hidden.</p><p>To see every row again, click <strong>Clear</strong>.</p>",
+     "cheat": [
+      {
+       "code": "Data > Filter",
+       "say": "Puts a filter arrow in each heading"
+      }
+     ],
+     "remember": [
+      "A filter hides rows. It does not delete them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You filter the Type column to show only Canoe. What happens to the kayak rows?",
+     "options": [
+      "They are hidden",
+      "They are deleted",
+      "They move to the bottom",
+      "They turn grey"
+     ],
+     "answer": 0,
+     "explain": "A filter only hides rows. Clear the filter and they come back.",
+     "title": "Predict the result",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "More than one value",
+     "html": "<p>You can tick <strong>two or more</strong> values. A row shows if it has any one of them.</p><p>Try it: show the <strong>canoes</strong> and the <strong>paddleboards</strong>. Tick both, then click OK.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Six of the nine records show. Only the kayak rows are hidden.</p>",
+     "cheat": [
+      {
+       "code": "Tick two boxes",
+       "say": "Shows rows with either value"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about filters.",
+     "code": [
+      "A filter [[hides]] the rows you do not need.",
+      "Click [[Clear]] to see every row again.",
+      "Tick two values to show rows with [[either]] of them."
+     ],
+     "extra": [
+      "deletes",
+      "Sort"
+     ],
+     "explain": "Hidden rows are still in the table, so Clear can bring them back."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: kayaks and canoes",
+     "html": "<p>The club wants to see every booking for a <strong>kayak</strong> or a <strong>canoe</strong>.</p><p>Filter the <strong>Type</strong> column.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "hint": "Click the arrow in B1. Untick Paddleboard and leave the other two ticked.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:D10",
+       "label": "Only the kayak and canoe rows show",
+       "fail": "The wrong rows show: {got}.",
+       "where": {
+        "col": "B",
+        "in": [
+         "Kayak",
+         "Canoe"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Filter A1:D10 by B: Kayak, Canoe"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: count the rows",
+      "note": "After a filter, look at how many records were found. Then check two rows by eye against the question."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a filter left on",
+     "html": "<p>You want every booking with <strong>1</strong> in the <strong>People</strong> column. There should be three, but only one shows.</p><p>An old filter is still on in the Type column. Clear it, and keep the filter on People.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {
+        "B": {
+         "vals": [
+          "kayak"
+         ]
+        },
+        "C": {
+         "vals": [
+          "1"
+         ]
+        }
+       }
+      },
+      "open": [],
+      "target": []
+     },
+     "hint": "A funnel on an arrow means a filter is on. Open the arrow in B1 and click Clear Filter From “Type”.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:D10",
+       "label": "Every booking for 1 person shows",
+       "fail": "The wrong rows show: {got}.",
+       "where": {
+        "col": "C",
+        "in": [
+         "1"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "No filter",
+      "Filter A1:D10 by C: 1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filter-by-number",
+   "title": "Filter by Number",
+   "summary": "Use number filters to find values that are greater than, between two numbers, or not equal to a number.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Between two numbers",
+     "html": "<p>Which bookings cost from 10 to 20? That needs <strong>two tests</strong>: 10 or more, <strong>and</strong> 20 or less.</p><p>A <strong>custom filter</strong> joins two tests.</p><!--term--><p>Try it:</p><ol><li>Click the arrow in <strong>D1</strong>.</li><li>Under Number Filters, choose <strong>between</strong>.</li><li>Type <strong>10</strong> in the first box and <strong>20</strong> in the second. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Custom filter",
+       "say": "Joins two tests on one column with And or Or.",
+       "eg": ">=10 And <=20",
+       "mark": "And"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/filter-between.svg",
+      "alt": "A number line from 5 to 30 with the prices of nine bookings. The part from 10 to 20 is shaded, and the prices 10 and 20 on the edges are included",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Filter arrow > Number Filters > Between",
+      "note": "Excel opens the <strong>Custom AutoFilter</strong> box, with two tests and a choice of <strong>And</strong> or <strong>Or</strong>. For a column of words, the menu says <strong>Text Filters</strong>."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Six rows show. Kim paid exactly 10 and Omar paid exactly 20, and both are in the answer.</p>",
+     "cheat": [
+      {
+       "code": ">=10 And <=20",
+       "say": "Between 10 and 20, with both ends"
+      }
+     ],
+     "remember": [
+      "Between includes both end numbers."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Prices are 9, 10, 16, 20 and 24. How many show with a filter for between 10 and 20?",
+     "options": [
+      "3",
+      "1",
+      "2",
+      "5"
+     ],
+     "answer": 0,
+     "explain": "10, 16 and 20 show. Between includes both end numbers.",
+     "title": "Predict the result",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Pick the right test",
+     "html": "<p>Read the question slowly. Small words change the test.</p><table class=\"lesson-table\"><thead><tr><th>The question says</th><th>Use</th></tr></thead><tbody><tr><td>more than 20</td><td>greater than 20</td></tr><tr><td>20 or more, at least 20</td><td>greater than or equal to 20</td></tr><tr><td>under 20, less than 20</td><td>less than 20</td></tr><tr><td>20 or less, up to 20</td><td>less than or equal to 20</td></tr><tr><td>not 20</td><td>does not equal 20</td></tr></tbody></table><p>Try it: filter <strong>Price</strong> for <strong>greater than 20</strong>. Then change it to <strong>greater than or equal to 20</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>The first filter shows two rows. The second shows three, because Omar paid exactly 20.</p>",
+     "cheat": [
+      {
+       "code": ">=20",
+       "say": "20 or more: 20 is included"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Match the words to the test.",
+     "code": [
+      "at least 5 means [[>=]] 5",
+      "fewer than 5 means [[<]] 5",
+      "not 5 means [[<>]] 5"
+     ],
+     "extra": [
+      ">",
+      "<="
+     ],
+     "explain": "At least 5 includes 5. Fewer than 5 does not."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: mid-price bookings",
+     "html": "<p>Show the bookings with a <strong>Price</strong> from <strong>15 to 24</strong>. Include both 15 and 24.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "hint": "Click the arrow in D1, choose between, then type 15 and 24.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:D10",
+       "label": "Only prices from 15 to 24 show",
+       "fail": "The wrong rows show: {got}.",
+       "where": {
+        "col": "D",
+        "op": ">=",
+        "value": 15,
+        "join": "and",
+        "op2": "<=",
+        "value2": 24
+       }
+      }
+     ],
+     "solution": [
+      "Filter A1:D10 by D: between 15 and 24"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: more than, or at least?",
+      "note": "<strong>More than 20</strong> means &gt;20. <strong>20 or more</strong> and <strong>at least 20</strong> mean &gt;=20."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: not two people",
+     "html": "<p>Show every booking that is <strong>not</strong> for <strong>2</strong> people. Use one test on the <strong>People</strong> column.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "hint": "Click the arrow in C1 and choose does not equal. Type 2 beside it.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:D10",
+       "label": "No booking for 2 people shows",
+       "fail": "The wrong rows show: {got}.",
+       "where": {
+        "col": "C",
+        "op": "<>",
+        "value": 2
+       }
+      }
+     ],
+     "solution": [
+      "Filter A1:D10 by C: does not equal 2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a booking is missing",
+     "html": "<p>The club wants bookings that cost <strong>20 or more</strong>. Omar paid 20, but he is not in the list.</p><p>Fix the filter on <strong>Price</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {
+        "D": {
+         "op": ">",
+         "v": 20
+        }
+       }
+      },
+      "open": [],
+      "target": []
+     },
+     "hint": "The filter says greater than 20. It should be greater than or equal to 20.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:D10",
+       "label": "Every booking of 20 or more shows",
+       "fail": "The wrong rows show: {got}.",
+       "where": {
+        "col": "D",
+        "op": ">=",
+        "value": 20
+       }
+      }
+     ],
+     "solution": [
+      "Filter A1:D10 by D: greater than or equal to 20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "and-or-not-in-filters",
+   "title": "AND, OR and NOT in Filters",
+   "summary": "Combine tests: filter two columns for AND, use Or in a custom filter, and use does not equal for NOT.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "AND: two columns",
+     "html": "<p>Which <strong>kayak</strong> bookings cost <strong>15 or less</strong>? A row must pass both tests.</p><p>Set a filter on one column, then set another filter on the next column.</p><p>Try it: filter <strong>Type</strong> for Kayak. Then filter <strong>Price</strong> for less than or equal to 15.</p>",
+     "image": {
+      "src": "excel-igcse/filter-and-or.svg",
+      "alt": "Two overlapping circles, Kayak and 15 or less. With AND only the overlap in the middle is coloured, so a row must pass both tests. With OR both whole circles are coloured, so one test is enough",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Two rows show: Sofia and Nadia. Sam has a kayak, but he paid 18.</p>",
+     "cheat": [
+      {
+       "code": "Type = Kayak, Price <= 15",
+       "say": "Two columns filtered: a row must pass both"
+      }
+     ],
+     "remember": [
+      "Filters on two columns work like AND: a row must pass both."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "OR: one of two tests",
+     "html": "<p>Which bookings were very cheap <strong>or</strong> very expensive? Look for a price <strong>less than 10</strong> or <strong>greater than 25</strong>.</p><p>Try it: open the arrow in <strong>D1</strong>. Set the first test, choose <strong>Or</strong>, then set the second test.</p>",
+     "excel": {
+      "path": "Filter arrow > Number Filters > Between",
+      "note": "Excel opens the <strong>Custom AutoFilter</strong> box, with two tests and a choice of <strong>And</strong> or <strong>Or</strong>. For a column of words, the menu says <strong>Text Filters</strong>."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Two rows show: Sofia (9) and Lena (28). With <strong>And</strong> no row would show, because no price is under 10 and over 25 at the same time.</p>",
+     "cheat": [
+      {
+       "code": "<10 Or >25",
+       "say": "A row shows if it passes either test"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A filter on Price has the tests <10 And >25. How many rows show?",
+     "options": [
+      "None",
+      "All of them",
+      "Two",
+      "One"
+     ],
+     "answer": 0,
+     "explain": "No number is less than 10 and greater than 25 at the same time.",
+     "title": "Predict the result",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "NOT: leave one out",
+     "html": "<p>To show everything <strong>but</strong> the canoes, use <strong>does not equal</strong>.</p><p>Try it: open the arrow in <strong>B1</strong>. Under Text Filters, choose <strong>does not equal</strong> and type <strong>Canoe</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Six rows show. Capital letters do not matter in a filter, so <strong>canoe</strong> works too.</p>",
+     "cheat": [
+      {
+       "code": "<>Canoe",
+       "say": "NOT: every type but Canoe"
+      }
+     ],
+     "remember": [
+      "For NOT, use \"does not equal\" (&lt;&gt;)."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Pick AND, OR or NOT for each question.",
+     "code": [
+      "Kayaks that cost under 15: [[AND]]",
+      "Prices under 10, and prices over 25: [[OR]]",
+      "Every type but Canoe: [[NOT]]"
+     ],
+     "extra": [
+      "IF",
+      "SUM"
+     ],
+     "explain": "The word \"and\" in a question can still mean OR. Ask if one row could pass both tests."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: canoes for a small group",
+     "html": "<p>Show the bookings where <strong>Type</strong> is <strong>Canoe</strong> and <strong>People</strong> is <strong>less than 4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "hint": "Set two filters: tick Canoe in B1, then use less than 4 in C1.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:D10",
+       "label": "Only canoes for fewer than 4 people show",
+       "fail": "The wrong rows show: {got}.",
+       "where": [
+        {
+         "col": "B",
+         "in": [
+          "Canoe"
+         ]
+        },
+        {
+         "col": "C",
+         "op": "<",
+         "value": 4
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Filter A1:D10 by B: Canoe",
+      "Filter A1:D10 by C: less than 4"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: And or Or?",
+     "html": "<p>The club wants the bookings for <strong>1</strong> person and the bookings for <strong>4</strong> people. No rows show.</p><p>Fix the filter on <strong>People</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {
+        "C": {
+         "op": "=",
+         "v": 1,
+         "join": "and",
+         "op2": "=",
+         "v2": 4
+        }
+       }
+      },
+      "open": [],
+      "target": []
+     },
+     "hint": "One booking cannot be for 1 person and for 4 people. Change And to Or.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:D10",
+       "label": "The bookings for 1 person and for 4 people show",
+       "fail": "The wrong rows show: {got}.",
+       "where": {
+        "col": "C",
+        "in": [
+         "1",
+         "4"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Filter A1:D10 by C: equals 1 or equals 4"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: “and” can mean Or",
+      "note": "“Show the kayaks and the canoes” needs <strong>Or</strong>. One booking cannot be both a kayak and a canoe."
+     }
+    }
+   ]
+  },
+  {
+   "id": "wildcards",
+   "title": "Wildcards",
+   "summary": "Use * and ? to find text when you only know part of it, in a filter and in COUNTIF.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The star *",
+     "html": "<p>Sometimes you know only part of a word. A <strong>wildcard</strong> stands for the part you do not know.</p><!--term--><p>The star <strong>*</strong> means <strong>any number</strong> of characters, even none.</p><p>Try it: open the arrow in <strong>A1</strong>. Choose <strong>equals</strong> and type <strong>S*</strong>.</p>",
+     "terms": [
+      {
+       "word": "Wildcard",
+       "say": "A symbol that stands for letters you do not know: * for any number, ? for exactly one.",
+       "eg": "S* finds Sam and Sofia",
+       "mark": "S*"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/wildcards-star-and-question-mark.svg",
+      "alt": "S star finds Sam and Sofia. Star a finds names that end in a, such as Priya, Sofia and Ana. Three question marks find names with exactly three letters, such as Sam, Leo, Ana and Kim",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Filter arrow > Text Filters > Equals",
+      "note": "Type the wildcard in the box, such as <strong>S*</strong>. <strong>Begins With</strong>, <strong>Ends With</strong> and <strong>Contains</strong> are in the same menu and need no wildcard."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Sam and Sofia show. Now try <strong>*a</strong> to find the names that end in a.</p>",
+     "cheat": [
+      {
+       "code": "S*",
+       "say": "Starts with S"
+      },
+      {
+       "code": "*a",
+       "say": "Ends with a"
+      },
+      {
+       "code": "*di*",
+       "say": "Has di anywhere"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The question mark ?",
+     "html": "<p>The question mark <strong>?</strong> means <strong>exactly one</strong> character.</p><p>So <strong>???</strong> finds names with exactly three letters.</p><p>Try it: filter <strong>Member</strong> with <strong>equals</strong> and <strong>???</strong></p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Sam, Leo, Ana and Kim show. A wildcard does not work on a column of numbers, such as Price.</p>",
+     "cheat": [
+      {
+       "code": "???",
+       "say": "Exactly three characters"
+      }
+     ],
+     "remember": [
+      "Use * for any number of characters and ? for exactly one. Wildcards work on text, not on numbers."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The names are Lena, Leo, Lee and Alex. Which names does Le? find?",
+     "options": [
+      "Leo and Lee",
+      "Lena, Leo and Lee",
+      "Lena only",
+      "All four names"
+     ],
+     "answer": 0,
+     "explain": "Le? needs Le and then exactly one more letter.",
+     "title": "Predict the result",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Wildcards in COUNTIF",
+     "html": "<p>Wildcards also work in the criteria of <strong>COUNTIF</strong> and <strong>SUMIF</strong>. Put them in quote marks.</p><p>D12 counts the types that start with K.</p><p>Try it: change <strong>\"K*\"</strong> in <strong>D12</strong> to <strong>\"P*\"</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28",
+       "A12": "Count",
+       "D12": "=COUNTIF(B2:B10,\"K*\")"
+      },
+      "cols": 4,
+      "rows": 12,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "open": [
+       "D12"
+      ],
+      "target": [
+       "D12"
+      ]
+     },
+     "after": "<p>There are three kayaks and three paddleboards, so D12 shows 3 both times.</p>",
+     "cheat": [
+      {
+       "code": "=COUNTIF(B2:B10,\"K*\")",
+       "say": "Count the cells that start with K"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the criteria.",
+     "code": [
+      "Starts with B: [[B*]]",
+      "Ends with B: [[*B]]",
+      "B and one more character: [[B?]]"
+     ],
+     "extra": [
+      "?B",
+      "*B*"
+     ],
+     "explain": "The wildcard goes where the letters are missing."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: names that end in a",
+     "html": "<p>Use a wildcard to show only the members with a name that <strong>ends in a</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "filter": {
+       "box": "A1:D10",
+       "crit": {}
+      },
+      "open": [],
+      "target": []
+     },
+     "hint": "Open the arrow in A1, choose equals and type *a. You can also use ends with and type a.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:D10",
+       "label": "Only names that end in a show",
+       "fail": "The wrong rows show: {got}.",
+       "where": {
+        "col": "A",
+        "op": "ends",
+        "value": "a"
+       }
+      }
+     ],
+     "solution": [
+      "Filter A1:D10 by A: equals *a"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: where does the * go?",
+      "note": "Starts with K is <strong>K*</strong>. Ends with K is <strong>*K</strong>. K anywhere is <strong>*K*</strong>."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: count with a wildcard",
+     "html": "<p>In <strong>D12</strong>, use COUNTIF to count the members with a name that <strong>starts with L</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28",
+       "A12": "Count"
+      },
+      "cols": 4,
+      "rows": 12,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "open": [
+       "D12"
+      ],
+      "target": [
+       "D12"
+      ]
+     },
+     "hint": "The range is A2:A10 and the criteria are \"L*\".",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D12",
+       "label": "D12 shows 2",
+       "fail": "D12 should show 2. It shows {got}.",
+       "formula": true,
+       "is": 2
+      },
+      {
+       "type": "uses_function",
+       "cell": "D12",
+       "label": "D12 uses COUNTIF",
+       "fail": "D12 should use COUNTIF, such as =COUNTIF(A2:A10,\"K*\"). It has {got}.",
+       "name": "COUNTIF"
+      }
+     ],
+     "solution": [
+      "D12: =COUNTIF(A2:A10,\"L*\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong wildcard",
+     "html": "<p><strong>D12</strong> should count the names that start with <strong>S</strong>. It shows 0, but Sam and Sofia are in the list.</p><p>Fix the formula in <strong>D12</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28",
+       "A12": "Count",
+       "D12": "=COUNTIF(A2:A10,\"S?\")"
+      },
+      "cols": 4,
+      "rows": 12,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "open": [
+       "D12"
+      ],
+      "target": [
+       "D12"
+      ]
+     },
+     "hint": "S? only finds names with two letters. Use S*.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D12",
+       "label": "D12 shows 2",
+       "fail": "D12 should show 2. It shows {got}.",
+       "formula": true,
+       "is": 2
+      },
+      {
+       "type": "uses_function",
+       "cell": "D12",
+       "label": "D12 uses COUNTIF",
+       "fail": "D12 should use COUNTIF, such as =COUNTIF(A2:A10,\"K*\"). It has {got}.",
+       "name": "COUNTIF"
+      }
+     ],
+     "solution": [
+      "D12: =COUNTIF(A2:A10,\"S*\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sort-on-two-levels",
+   "title": "Sort on Two Levels",
+   "summary": "Sort a table by one column, then add a level to put equal rows in order by a second column.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why two levels?",
+     "html": "<p>Sort the bookings by Type and the three canoes come together. But which canoe comes first?</p><p>A second <strong>sort level</strong> decides that.</p><!--term--><p>Try it:</p><ol><li>Click a cell in the table, then click <strong>Sort</strong>.</li><li>In Sort by, choose <strong>Type</strong>, A to Z.</li><li>Click <strong>Add Level</strong>. In Then by, choose <strong>Price</strong>, Smallest to Largest.</li><li>Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Sort level",
+       "say": "One step in a sort. Level 2 only puts rows in order when level 1 is the same.",
+       "eg": "Sort by Type, then by Price"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/two-level-sort.svg",
+      "alt": "A table sorted by Type from A to Z, then by Price from smallest to largest. The canoes are together with prices 16, 24 and 28, then the kayaks with 9, 15 and 18",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Data > Sort & Filter > Sort",
+      "note": "Choose the first column in <strong>Sort by</strong>, click <strong>Add Level</strong>, then choose the second column in <strong>Then by</strong>."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Inside each type, the prices go up: 16, 24, 28, then 9, 15, 18, then 10, 12, 20.</p>",
+     "cheat": [
+      {
+       "code": "Sort by Type, then by Price",
+       "say": "Price only decides when Type is the same"
+      }
+     ],
+     "remember": [
+      "Sort by the main column first, then add a level for the next column."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Rows are sorted by Type (A to Z), then by Price (Largest to Smallest). Which row is at the top?",
+     "options": [
+      "Canoe, 28",
+      "Paddleboard, 20",
+      "Canoe, 16",
+      "Kayak, 28"
+     ],
+     "answer": 0,
+     "explain": "Type decides first, so a canoe is at the top. Then the largest canoe price comes first.",
+     "title": "Predict the result",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps of a two-level sort.",
+     "code": [
+      "Click a cell in the table, then click [[Sort]].",
+      "Choose the main column in [[Sort by]].",
+      "Click [[Add Level]].",
+      "Choose the second column in [[Then by]]."
+     ],
+     "extra": [
+      "Filter",
+      "Clear"
+     ],
+     "explain": "The main column is always the first level."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: biggest groups first",
+     "html": "<p>Sort the bookings by <strong>People</strong>, <strong>largest to smallest</strong>. Where the number is the same, sort by <strong>Member</strong>, <strong>A to Z</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "D2": "18",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "D3": "24",
+       "A4": "Sofia",
+       "B4": "Kayak",
+       "C4": "1",
+       "D4": "9",
+       "A5": "Leo",
+       "B5": "Paddleboard",
+       "C5": "1",
+       "D5": "12",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Omar",
+       "B7": "Paddleboard",
+       "C7": "2",
+       "D7": "20",
+       "A8": "Nadia",
+       "B8": "Kayak",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Kim",
+       "B9": "Paddleboard",
+       "C9": "1",
+       "D9": "10",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "open": [],
+      "target": []
+     },
+     "hint": "People is the first level. Click Add Level and choose Member.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:D10",
+       "by": "C",
+       "order": "desc",
+       "then": [
+        {
+         "by": "A",
+         "order": "asc"
+        }
+       ],
+       "label": "The rows are in order by People, then by Member",
+       "fail": "Not in the right order yet: {got}."
+      }
+     ],
+     "solution": [
+      "Sort A2:D10 by C: Largest to Smallest, then by A: A to Z"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: keep the rows together",
+      "note": "Click one cell in the table, or select every column of it, before you sort. Never sort one column on its own."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the levels are the wrong way round",
+     "html": "<p>This table should be in order by <strong>Type</strong> (A to Z), then by <strong>Price</strong> (largest to smallest). Someone sorted it by Price first, so the types are mixed up.</p><p>Sort it again.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "D1": "Price",
+       "A2": "Sofia",
+       "B2": "Kayak",
+       "C2": "1",
+       "D2": "9",
+       "A3": "Kim",
+       "B3": "Paddleboard",
+       "C3": "1",
+       "D3": "10",
+       "A4": "Leo",
+       "B4": "Paddleboard",
+       "C4": "1",
+       "D4": "12",
+       "A5": "Nadia",
+       "B5": "Kayak",
+       "C5": "2",
+       "D5": "15",
+       "A6": "Ana",
+       "B6": "Canoe",
+       "C6": "2",
+       "D6": "16",
+       "A7": "Sam",
+       "B7": "Kayak",
+       "C7": "2",
+       "D7": "18",
+       "A8": "Omar",
+       "B8": "Paddleboard",
+       "C8": "2",
+       "D8": "20",
+       "A9": "Priya",
+       "B9": "Canoe",
+       "C9": "3",
+       "D9": "24",
+       "A10": "Lena",
+       "B10": "Canoe",
+       "C10": "4",
+       "D10": "28"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 124,
+       "C": 96,
+       "D": 84
+      },
+      "sort": true,
+      "custom": true,
+      "open": [],
+      "target": []
+     },
+     "hint": "Sort by Type first. Then add a level for Price, Largest to Smallest.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:D10",
+       "by": "B",
+       "order": "asc",
+       "then": [
+        {
+         "by": "D",
+         "order": "desc"
+        }
+       ],
+       "label": "The rows are in order by Type, then by Price",
+       "fail": "Not in the right order yet: {got}."
+      }
+     ],
+     "solution": [
+      "Sort A2:D10 by B: A to Z, then by D: Largest to Smallest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drop-down-lists",
+   "title": "Data Validation: Drop-down Lists",
+   "summary": "Stop spelling mistakes with a data validation rule that lets people pick from a list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Check data as it goes in",
+     "html": "<p>One person types Kayak, another types <strong>Kyak</strong>. A filter for Kayak then misses a row.</p><p><strong>Data validation</strong> checks each entry before it goes into the cell.</p><!--term--><p>One kind of rule is a <strong>drop-down list</strong>.</p><!--term--><p>Try it: click <strong>B4</strong>, then its arrow <strong>▾</strong>, and pick a type. Next, type <strong>Kyak</strong> in <strong>B5</strong> and press Enter.</p>",
+     "terms": [
+      {
+       "word": "Data validation",
+       "say": "A rule that checks data as you type it into a cell.",
+       "eg": "whole number, 1 to 8"
+      },
+      {
+       "word": "Drop-down list",
+       "say": "A validation rule that lets you pick from a set list.",
+       "eg": "Kayak, Canoe, Paddleboard"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/validation-gate.svg",
+      "alt": "Data validation drawn as a gate. Kayak is on the list, so it goes into the cell. Kyak is not on the list, so it is stopped and an error alert shows",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "A4": "Leo",
+       "C4": "1",
+       "A5": "Kim",
+       "C5": "1"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 130,
+       "C": 96
+      },
+      "valid": false,
+      "dv": [
+       {
+        "range": "B2:B6",
+        "type": "list",
+        "source": "Kayak, Canoe, Paddleboard",
+        "title": "Type",
+        "msg": "Pick a type from the list"
+       }
+      ],
+      "open": [
+       "B4",
+       "B5"
+      ],
+      "target": [
+       "B4",
+       "B5"
+      ]
+     },
+     "after": "<p><strong>Kyak</strong> is not on the list, so Excel stops it. Click <strong>Cancel</strong> to leave the cell empty, or <strong>Retry</strong> to type again.</p>",
+     "cheat": [
+      {
+       "code": "Allow: List",
+       "say": "Pick from a set list of choices"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Make the list",
+     "html": "<p>Now make the rule yourself.</p><ol><li>Select <strong>B2:B6</strong>. (Drag, or type B2:B6 in the Name Box and press Enter.)</li><li>Click <strong>Data Validation</strong>.</li><li>In Allow, choose <strong>List</strong>.</li><li>In Source, type <strong>Kayak, Canoe, Paddleboard</strong></li><li>Click <strong>OK</strong>. Then click <strong>B2</strong> and pick from its arrow.</li></ol>",
+     "excel": {
+      "path": "Data > Data Tools > Data Validation",
+      "note": "On the <strong>Settings</strong> tab, set <strong>Allow</strong> to <strong>List</strong>. Type the choices in <strong>Source</strong>, with a comma between them, or select cells that hold them."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "A2": "Sam",
+       "A3": "Priya",
+       "A4": "Leo",
+       "A5": "Kim",
+       "A6": "Lena"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 130,
+       "C": 96
+      },
+      "valid": true,
+      "dv": [],
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Each cell from B2 to B6 now has the same list.</p>",
+     "cheat": [
+      {
+       "code": "Source: Kayak, Canoe",
+       "say": "Put a comma between the choices"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "B2 has the list Kayak, Canoe, Paddleboard with a Stop alert. Someone types Raft. What happens?",
+     "options": [
+      "Excel shows an error alert",
+      "Raft joins the list",
+      "The cell shows #N/A",
+      "Excel changes it to Kayak"
+     ],
+     "answer": 0,
+     "explain": "Raft is not on the list, so it breaks the rule.",
+     "title": "Predict the result",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What the rule does not check",
+     "html": "<p>Here <strong>B3</strong> already held a mistake <strong>before</strong> the rule was made. The rule did not notice.</p><p>Pasted data is not checked either.</p><p>Try it: click <strong>Circle Invalid Data</strong>. Then pick the right type in <strong>B3</strong>.</p>",
+     "excel": {
+      "path": "Data > Data Tools > Data Validation > Circle Invalid Data",
+      "note": "Use the small arrow beside <strong>Data Validation</strong>. <strong>Clear Validation Circles</strong> takes the rings away."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "A3": "Sofia",
+       "B3": "Kyak",
+       "C3": "1",
+       "A4": "Leo",
+       "B4": "Paddleboard",
+       "C4": "1",
+       "A5": "Ana",
+       "B5": "Canoe",
+       "C5": "2"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 130,
+       "C": 96
+      },
+      "valid": true,
+      "dv": [
+       {
+        "range": "B2:B6",
+        "type": "list",
+        "source": "Kayak, Canoe, Paddleboard",
+        "title": "Type",
+        "msg": "Pick a type from the list"
+       }
+      ],
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "B3"
+      ]
+     },
+     "after": "<p>The red ring goes when the data is right.</p>",
+     "cheat": [
+      {
+       "code": "Circle Invalid Data",
+       "say": "Puts a ring round data that breaks a rule"
+      }
+     ],
+     "remember": [
+      "Validation checks data you type. It does not stop wrong data that is pasted in or already there."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Data validation checks data as you [[type]] it.",
+      "In Allow, choose [[List]] for a drop-down list.",
+      "Put a [[comma]] between the choices."
+     ],
+     "extra": [
+      "print",
+      "full stop"
+     ],
+     "explain": "The choices go in the Source box."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: paid or not?",
+     "html": "<p>The form needs a <strong>Paid</strong> column. Give <strong>C2:C6</strong> a drop-down list with two choices: <strong>Yes</strong> and <strong>No</strong>.</p><p>Then choose <strong>Yes</strong> for Sam in <strong>C2</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "Paid",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "A4": "Leo",
+       "B4": "Paddleboard",
+       "A5": "Kim",
+       "B5": "Paddleboard",
+       "A6": "Lena",
+       "B6": "Canoe"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 130,
+       "C": 96
+      },
+      "valid": true,
+      "dv": [],
+      "open": [],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ]
+     },
+     "hint": "Select C2:C6, click Data Validation, choose List and type Yes, No in Source.",
+     "checks": [
+      {
+       "type": "validation",
+       "cell": "C2:C6",
+       "is": {
+        "type": "list",
+        "items": [
+         "Yes",
+         "No"
+        ]
+       },
+       "label": "C2:C6 has a list with Yes and No",
+       "fail": "Check the rule on C2:C6: {got}."
+      },
+      {
+       "type": "text",
+       "cell": "C2",
+       "label": "C2 says Yes",
+       "fail": "C2 should say Yes. It has {got}.",
+       "is": "Yes"
+      }
+     ],
+     "solution": [
+      "Validate C2:C6: list Yes, No",
+      "C2: Yes"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a word in the list is wrong",
+     "html": "<p>Kim booked a <strong>Paddleboard</strong>, but nobody can pick it. The list says <strong>Paddelboard</strong>.</p><ol><li>Fix the list on <strong>B2:B6</strong>.</li><li>Pick <strong>Paddleboard</strong> in <strong>B5</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "C2": "2",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "A4": "Ana",
+       "B4": "Canoe",
+       "C4": "2",
+       "A5": "Kim",
+       "C5": "1"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 130,
+       "C": 96
+      },
+      "valid": true,
+      "dv": [
+       {
+        "range": "B2:B6",
+        "type": "list",
+        "source": "Kayak, Canoe, Paddelboard",
+        "title": "Type",
+        "msg": "Pick a type from the list"
+       }
+      ],
+      "open": [
+       "B5"
+      ],
+      "target": [
+       "B5"
+      ]
+     },
+     "hint": "Select B2:B6, click Data Validation and correct the word in Source.",
+     "checks": [
+      {
+       "type": "validation",
+       "cell": "B2:B6",
+       "is": {
+        "type": "list",
+        "items": [
+         "Kayak",
+         "Canoe",
+         "Paddleboard"
+        ]
+       },
+       "label": "The list on B2:B6 has the right three words",
+       "fail": "Check the rule on B2:B6: {got}."
+      },
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "B5 says Paddleboard",
+       "fail": "B5 should say Paddleboard. It has {got}.",
+       "is": "Paddleboard"
+      }
+     ],
+     "solution": [
+      "Validate B2:B6: list Kayak, Canoe, Paddleboard",
+      "B5: Paddleboard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "validation-rules-and-test-plans",
+   "title": "Validation Rules and Test Plans",
+   "summary": "Allow only whole numbers between two limits, write an error alert, and test the rule with normal, extreme and abnormal data.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Whole numbers with limits",
+     "html": "<p>A boat can carry from <strong>1 to 8</strong> people. A rule can refuse any other number.</p><p>When data breaks the rule, an <strong>error alert</strong> shows. You write its message.</p><!--term--><p>Try it: type <strong>12</strong> in <strong>C2</strong> and press Enter. Then try <strong>2.5</strong>, and then <strong>4</strong>.</p>",
+     "terms": [
+      {
+       "word": "Error alert",
+       "say": "The message Excel shows when data breaks the rule.",
+       "eg": "“Enter a whole number from 1 to 8”"
+      }
+     ],
+     "excel": {
+      "path": "Data > Data Tools > Data Validation",
+      "note": "Set the rule on the <strong>Settings</strong> tab. Choose the <strong>Style</strong> and type your message on the <strong>Error Alert</strong> tab."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "A4": "Leo",
+       "B4": "Canoe"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 130,
+       "C": 96
+      },
+      "valid": false,
+      "dv": [
+       {
+        "range": "C2:C6",
+        "type": "whole",
+        "op": "between",
+        "a": 1,
+        "b": 8,
+        "title": "People",
+        "msg": "Enter a whole number from 1 to 8"
+       }
+      ],
+      "open": [
+       "C2"
+      ],
+      "target": [
+       "C2"
+      ]
+     },
+     "after": "<p>12 is too big and 2.5 is not a whole number. A good message says what <strong>is</strong> allowed.</p>",
+     "cheat": [
+      {
+       "code": "Whole number, between, 1, 8",
+       "say": "Allows 1, 2, 3 and so on up to 8"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three styles of alert",
+     "html": "<table class=\"lesson-table\"><thead><tr><th>Style</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Stop</strong></td><td>Keeps the wrong data out</td></tr><tr><td><strong>Warning</strong></td><td>Asks if you are sure, then lets you choose</td></tr><tr><td><strong>Information</strong></td><td>Only tells you</td></tr></tbody></table><p>Try it: C2 has a Stop alert, C3 a Warning and C4 an Information alert. Type <strong>12</strong> in each one.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Style",
+       "C1": "People",
+       "A2": "Stop",
+       "A3": "Warning",
+       "A4": "Information"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 130,
+       "B": 60,
+       "C": 96
+      },
+      "valid": false,
+      "dv": [
+       {
+        "range": "C2",
+        "type": "whole",
+        "op": "between",
+        "a": 1,
+        "b": 8,
+        "title": "People",
+        "msg": "Enter a whole number from 1 to 8"
+       },
+       {
+        "range": "C3",
+        "type": "whole",
+        "op": "between",
+        "a": 1,
+        "b": 8,
+        "title": "People",
+        "msg": "Enter a whole number from 1 to 8",
+        "style": "warning"
+       },
+       {
+        "range": "C4",
+        "type": "whole",
+        "op": "between",
+        "a": 1,
+        "b": 8,
+        "title": "People",
+        "msg": "Enter a whole number from 1 to 8",
+        "style": "information"
+       }
+      ],
+      "open": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ]
+     },
+     "after": "<p>Only the Stop alert keeps 12 out every time.</p>",
+     "cheat": [
+      {
+       "code": "Style: Stop",
+       "say": "Wrong data cannot go in"
+      }
+     ],
+     "remember": [
+      "Use the Stop style to block wrong data. Warning and Information still let it in."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A cell allows whole numbers from 1 to 8, with a Warning alert. Someone types 12 and clicks Yes. What is in the cell?",
+     "options": [
+      "12",
+      "8",
+      "Nothing",
+      "#VALUE!"
+     ],
+     "answer": 0,
+     "explain": "A Warning lets the person keep the entry. Only Stop blocks it.",
+     "title": "Predict the result",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write the rule",
+     "html": "<p>Give <strong>C2:C6</strong> a rule: a <strong>whole number between 1 and 8</strong>. Use the <strong>Stop</strong> style and type a helpful error message.</p><p>Then test it: type <strong>8</strong> in <strong>C2</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "A4": "Leo",
+       "B4": "Canoe",
+       "A5": "Kim",
+       "B5": "Paddleboard",
+       "A6": "Lena",
+       "B6": "Canoe"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 130,
+       "C": 96
+      },
+      "valid": true,
+      "dv": [],
+      "open": [],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ]
+     },
+     "hint": "Select C2:C6 and click Data Validation. Choose Whole number and between, type 1 and 8, then type a message such as Enter a whole number from 1 to 8.",
+     "checks": [
+      {
+       "type": "validation",
+       "cell": "C2:C6",
+       "is": {
+        "type": "whole",
+        "op": "between",
+        "a": 1,
+        "b": 8,
+        "style": "stop",
+        "msg": true
+       },
+       "label": "C2:C6 takes whole numbers from 1 to 8, with a Stop alert and a message",
+       "fail": "Check the rule on C2:C6: {got}."
+      },
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "C2 holds 8",
+       "fail": "C2 should hold 8. It shows {got}.",
+       "is": 8
+      }
+     ],
+     "solution": [
+      "Validate C2:C6: whole number between 1 and 8",
+      "Error alert C2:C6 (stop): Enter a whole number from 1 to 8",
+      "C2: 8"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Plan your tests",
+     "html": "<p>How do you know a rule works? You <strong>test</strong> it, and you plan the tests first.</p><!--term--><p>Use three types of test data. The limits here are 1 to 8.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Test plan",
+       "say": "A table of tests: the data to enter, what should happen and what did happen.",
+       "eg": "Enter 9: should be rejected"
+      },
+      {
+       "word": "Normal data",
+       "say": "Sensible data inside the limits. It should be accepted.",
+       "eg": "5 (limits 1 to 8)",
+       "mark": "5"
+      },
+      {
+       "word": "Extreme data",
+       "say": "Data right on the edge of the limits. It should be accepted.",
+       "eg": "1 and 8"
+      },
+      {
+       "word": "Abnormal data",
+       "say": "Data that breaks the rule. It should be rejected.",
+       "eg": "9, -2 or “five”"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/test-data-number-line.svg",
+      "alt": "A number line from minus 2 to 10 for a rule of 1 to 8. The numbers 2 to 7 are normal, 1 and 8 are extreme, and 0, 9 and beyond are abnormal",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Normal: 5",
+       "say": "Inside the limits: accepted"
+      },
+      {
+       "code": "Extreme: 1, 8",
+       "say": "On the limits: accepted"
+      },
+      {
+       "code": "Abnormal: 9, five",
+       "say": "Breaks the rule: rejected"
+      }
+     ],
+     "remember": [
+      "Extreme data is on the limit and is accepted. One step past the limit is abnormal.",
+      "Write the expected result before you do the test."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "A rule allows whole numbers from 10 to 50. Name the type of test data.",
+     "code": [
+      "30 is [[normal]] data.",
+      "50 is [[extreme]] data.",
+      "51 is [[abnormal]] data."
+     ],
+     "extra": [
+      "live",
+      "sorted"
+     ],
+     "explain": "50 is on the limit, so it is accepted. 51 is one step past it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fill in the test plan",
+     "html": "<p><strong>B1</strong> has the rule: whole numbers from 1 to 8. The first test is done for you.</p><ol><li>For the data <strong>8</strong>, <strong>9</strong> and <strong>-2</strong>, choose the <strong>Type of data</strong>.</li><li>Choose the <strong>Expected</strong> result: Accept or Reject.</li><li>Do each test: type the data in <strong>B1</strong>. Then choose the <strong>Actual</strong> result.</li></ol><p>Each cell with a dotted border has a drop-down list. You can also type the word.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "People:",
+       "A3": "Data",
+       "B3": "Type of data",
+       "C3": "Expected",
+       "D3": "Actual",
+       "A4": "5",
+       "B4": "Normal",
+       "C4": "Accept",
+       "D4": "Accept",
+       "A5": "8",
+       "A6": "9",
+       "A7": "-2"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "C3",
+       "D3"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 124,
+       "C": 96,
+       "D": 92
+      },
+      "open": [
+       "B1"
+      ],
+      "target": [
+       "B5",
+       "C5",
+       "D5",
+       "B6",
+       "C6",
+       "D6",
+       "B7",
+       "C7",
+       "D7"
+      ],
+      "dv": [
+       {
+        "range": "B1",
+        "type": "whole",
+        "op": "between",
+        "a": 1,
+        "b": 8,
+        "title": "People",
+        "msg": "Enter a whole number from 1 to 8"
+       },
+       {
+        "range": "B4:B7",
+        "type": "list",
+        "source": "Normal, Extreme, Abnormal"
+       },
+       {
+        "range": "C4:D7",
+        "type": "list",
+        "source": "Accept, Reject"
+       }
+      ]
+     },
+     "hint": "8 is on the limit, so it is extreme and accepted. 9 and -2 break the rule, so they are abnormal and rejected.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "The type of data in B5 is right",
+       "fail": "Check the type of data in B5. It has {got}.",
+       "is": "Extreme"
+      },
+      {
+       "type": "text",
+       "cell": "C5",
+       "label": "The expected result in C5 is right",
+       "fail": "Check the expected result in C5. It has {got}.",
+       "is": "Accept"
+      },
+      {
+       "type": "text",
+       "cell": "D5",
+       "label": "The actual result in D5 is right",
+       "fail": "Check the actual result in D5. It has {got}.",
+       "is": "Accept"
+      },
+      {
+       "type": "text",
+       "cell": "B6",
+       "label": "The type of data in B6 is right",
+       "fail": "Check the type of data in B6. It has {got}.",
+       "is": "Abnormal"
+      },
+      {
+       "type": "text",
+       "cell": "C6",
+       "label": "The expected result in C6 is right",
+       "fail": "Check the expected result in C6. It has {got}.",
+       "is": "Reject"
+      },
+      {
+       "type": "text",
+       "cell": "D6",
+       "label": "The actual result in D6 is right",
+       "fail": "Check the actual result in D6. It has {got}.",
+       "is": "Reject"
+      },
+      {
+       "type": "text",
+       "cell": "B7",
+       "label": "The type of data in B7 is right",
+       "fail": "Check the type of data in B7. It has {got}.",
+       "is": "Abnormal"
+      },
+      {
+       "type": "text",
+       "cell": "C7",
+       "label": "The expected result in C7 is right",
+       "fail": "Check the expected result in C7. It has {got}.",
+       "is": "Reject"
+      },
+      {
+       "type": "text",
+       "cell": "D7",
+       "label": "The actual result in D7 is right",
+       "fail": "Check the actual result in D7. It has {got}.",
+       "is": "Reject"
+      }
+     ],
+     "solution": [
+      "B5: Extreme",
+      "C5: Accept",
+      "D5: Accept",
+      "B6: Abnormal",
+      "C6: Reject",
+      "D6: Reject",
+      "B7: Abnormal",
+      "C7: Reject",
+      "D7: Reject"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: pick the edge numbers",
+      "note": "For limits of 1 to 8, the extreme data is <strong>1</strong> and <strong>8</strong>. Give the exact number, not “a big number”."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: extreme data is refused",
+     "html": "<p>A test with <strong>1</strong> should be accepted, but the rule on <strong>C2:C6</strong> refuses it. Try it in C2.</p><ol><li>Fix the rule, so it allows whole numbers from <strong>1 to 8</strong>.</li><li>Type <strong>1</strong> in <strong>C2</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Type",
+       "C1": "People",
+       "A2": "Sam",
+       "B2": "Kayak",
+       "A3": "Priya",
+       "B3": "Canoe",
+       "C3": "3",
+       "A4": "Leo",
+       "B4": "Canoe",
+       "C4": "2"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 130,
+       "C": 96
+      },
+      "valid": true,
+      "dv": [
+       {
+        "range": "C2:C6",
+        "type": "whole",
+        "op": "between",
+        "a": 2,
+        "b": 8,
+        "title": "People",
+        "msg": "Enter a whole number from 1 to 8"
+       }
+      ],
+      "open": [
+       "C2"
+      ],
+      "target": [
+       "C2"
+      ]
+     },
+     "hint": "The Minimum is 2. Select C2:C6, click Data Validation and change it to 1.",
+     "checks": [
+      {
+       "type": "validation",
+       "cell": "C2:C6",
+       "is": {
+        "type": "whole",
+        "op": "between",
+        "a": 1,
+        "b": 8
+       },
+       "label": "C2:C6 allows whole numbers from 1 to 8",
+       "fail": "Check the rule on C2:C6: {got}."
+      },
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "C2 holds 1",
+       "fail": "C2 should hold 1. It shows {got}.",
+       "is": 1
+      }
+     ],
+     "solution": [
+      "Validate C2:C6: whole number between 1 and 8",
+      "Error alert C2:C6 (stop): Enter a whole number from 1 to 8",
+      "C2: 1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-exam-task",
+   "title": "Quiz and Exam Task: Harbour Hire",
+   "summary": "Check what you know about filters, sorting and validation, then try two exam-style tasks.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which filter shows prices from 5 to 10, with 5 and 10 included?",
+     "options": [
+      ">=5 And <=10",
+      ">5 And <10",
+      ">=5 Or <=10",
+      "<5 And >10"
+     ],
+     "answer": 0,
+     "explain": "Both ends are included, so use >= and <=. A price must pass both tests, so use And.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which text does the filter B*t find?",
+     "options": [
+      "Boat",
+      "Tab",
+      "Boats",
+      "Coat"
+     ],
+     "answer": 0,
+     "explain": "The word must start with B and end with t.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You sort by Area, then by Cost. When does Cost decide the order?",
+     "options": [
+      "When two rows have the same Area",
+      "When the Cost is larger",
+      "Only for the first row",
+      "Before Area does"
+     ],
+     "answer": 0,
+     "explain": "The second level only decides between rows that are equal in the first level.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A rule accepts whole numbers from 10 to 99. Which number is extreme data?",
+     "options": [
+      "99",
+      "100",
+      "50",
+      "9.5"
+     ],
+     "answer": 0,
+     "explain": "99 is on the limit, so it is extreme and accepted. 100 is one step past it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You add a validation rule to a column that already has a wrong value. What happens to that value?",
+     "options": [
+      "It stays in the cell",
+      "It is deleted",
+      "It turns red",
+      "It becomes 0"
+     ],
+     "answer": 0,
+     "explain": "Validation checks what you type next. Use Circle Invalid Data to find old mistakes.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Read task 1 first",
+     "html": "<p>Harbour Hire keeps a list of its boat hires: a reference, the boat, the area, the hours and the cost.</p><p>Do these steps in order:</p><ol><li><strong>E13:</strong> count the hires with a reference that starts with <strong>K</strong>. Use COUNTIF and a wildcard.</li><li><strong>E14:</strong> count the hires that cost <strong>30 or more</strong>.</li><li><strong>Sort</strong> the table by <strong>Area</strong> (A to Z), then by <strong>Cost</strong> (largest to smallest).</li><li><strong>Filter</strong> the table to show only the hires with a cost from <strong>18 to 40</strong> that are <strong>not</strong> in the <strong>Bay</strong> area.</li></ol>",
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: more than, or at least?",
+      "note": "<strong>More than 20</strong> means &gt;20. <strong>20 or more</strong> and <strong>at least 20</strong> mean &gt;=20."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Exam task 1: search the hire list",
+     "html": "<p>Do the four steps above. The table is A1:E11.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Ref",
+       "B1": "Boat",
+       "C1": "Area",
+       "D1": "Hours",
+       "E1": "Cost",
+       "A2": "K01",
+       "B2": "Kayak",
+       "C2": "Lake",
+       "D2": "2",
+       "E2": "18",
+       "A3": "C01",
+       "B3": "Canoe",
+       "C3": "River",
+       "D3": "3",
+       "E3": "33",
+       "A4": "K02",
+       "B4": "Kayak",
+       "C4": "River",
+       "D4": "1",
+       "E4": "9",
+       "A5": "P01",
+       "B5": "Paddleboard",
+       "C5": "Lake",
+       "D5": "2",
+       "E5": "20",
+       "A6": "S01",
+       "B6": "Sailboat",
+       "C6": "Bay",
+       "D6": "3",
+       "E6": "60",
+       "A7": "C02",
+       "B7": "Canoe",
+       "C7": "Lake",
+       "D7": "4",
+       "E7": "44",
+       "A8": "K03",
+       "B8": "Kayak",
+       "C8": "Bay",
+       "D8": "2",
+       "E8": "18",
+       "A9": "S02",
+       "B9": "Sailboat",
+       "C9": "Lake",
+       "D9": "2",
+       "E9": "40",
+       "A10": "P02",
+       "B10": "Paddleboard",
+       "C10": "River",
+       "D10": "3",
+       "E10": "30",
+       "A11": "C03",
+       "B11": "Canoe",
+       "C11": "Bay",
+       "D11": "1",
+       "E11": "11",
+       "A13": "K hires",
+       "A14": "30 or more"
+      },
+      "cols": 5,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 118,
+       "C": 82,
+       "D": 84,
+       "E": 78
+      },
+      "sort": true,
+      "custom": true,
+      "open": [
+       "E13",
+       "E14"
+      ],
+      "target": [
+       "E13",
+       "E14"
+      ]
+     },
+     "hint": "E13 is =COUNTIF(A2:A11,\"K*\"). For the filter, use between 18 and 40 on Cost, and does not equal Bay on Area.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "E13",
+       "label": "E13 shows 3",
+       "fail": "E13 should show 3. It shows {got}.",
+       "formula": true,
+       "is": 3
+      },
+      {
+       "type": "value",
+       "cell": "E14",
+       "label": "E14 shows 5",
+       "fail": "E14 should show 5. It shows {got}.",
+       "formula": true,
+       "is": 5
+      },
+      {
+       "type": "uses_function",
+       "cell": "E13",
+       "label": "E13 uses COUNTIF",
+       "fail": "E13 should use COUNTIF, such as =COUNTIF(A2:A10,\"K*\"). It has {got}.",
+       "name": "COUNTIF"
+      },
+      {
+       "type": "sorted",
+       "cell": "A2:E11",
+       "by": "C",
+       "order": "asc",
+       "then": [
+        {
+         "by": "E",
+         "order": "desc"
+        }
+       ],
+       "label": "The table is in order by Area, then by Cost",
+       "fail": "Not in the right order yet: {got}."
+      },
+      {
+       "type": "filtered",
+       "cell": "A1:E11",
+       "label": "Only hires from 18 to 40 that are not in the Bay area show",
+       "fail": "The wrong rows show: {got}.",
+       "where": [
+        {
+         "col": "E",
+         "op": ">=",
+         "value": 18,
+         "join": "and",
+         "op2": "<=",
+         "value2": 40
+        },
+        {
+         "col": "C",
+         "op": "<>",
+         "value": "Bay"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "E13: =COUNTIF(A2:A11,\"K*\")",
+      "E14: =COUNTIF(E2:E11,\">=30\")",
+      "Sort A2:E11 by C: A to Z, then by E: Largest to Smallest",
+      "Filter A1:E11 by E: between 18 and 40",
+      "Filter A1:E11 by C: does not equal Bay"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: count the rows",
+      "note": "After a filter, look at how many records were found. Then check two rows by eye against the question."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Exam task 2: a booking form that checks itself",
+     "html": "<ol><li>Give <strong>B2:B6</strong> a drop-down list: <strong>Kayak, Canoe, Sailboat</strong>.</li><li>Give <strong>C2:C6</strong> a rule: whole numbers from <strong>1 to 6</strong>, with a <strong>Stop</strong> alert and your own message.</li><li>Mia wants a <strong>Canoe</strong> for <strong>6</strong> people. Fill in <strong>B2</strong> and <strong>C2</strong>.</li><li>In <strong>B9:B11</strong>, type the type of test data for the People rule: Normal, Extreme or Abnormal.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Boat",
+       "C1": "People",
+       "A2": "Mia",
+       "A8": "Data",
+       "B8": "Type of data",
+       "A9": "4",
+       "A10": "6",
+       "A11": "7"
+      },
+      "cols": 3,
+      "rows": 11,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8",
+       "B8"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 130,
+       "C": 96
+      },
+      "valid": true,
+      "open": [],
+      "target": [
+       "B2",
+       "C2",
+       "B9",
+       "B10",
+       "B11"
+      ]
+     },
+     "hint": "Select B2:B6 first and use Data Validation with List. 6 is on the limit and 7 is one step past it.",
+     "checks": [
+      {
+       "type": "validation",
+       "cell": "B2:B6",
+       "is": {
+        "type": "list",
+        "items": [
+         "Kayak",
+         "Canoe",
+         "Sailboat"
+        ]
+       },
+       "label": "B2:B6 has a list of the three boats",
+       "fail": "Check the rule on B2:B6: {got}."
+      },
+      {
+       "type": "validation",
+       "cell": "C2:C6",
+       "is": {
+        "type": "whole",
+        "op": "between",
+        "a": 1,
+        "b": 6,
+        "style": "stop",
+        "msg": true
+       },
+       "label": "C2:C6 takes whole numbers from 1 to 6, with a Stop alert and a message",
+       "fail": "Check the rule on C2:C6: {got}."
+      },
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "B2 says Canoe",
+       "fail": "B2 should say Canoe. It has {got}.",
+       "is": "Canoe"
+      },
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "C2 holds 6",
+       "fail": "C2 should hold 6. It shows {got}.",
+       "is": 6
+      },
+      {
+       "type": "text",
+       "cell": "B9",
+       "label": "The type of data in B9 is right",
+       "fail": "Check the type of data in B9. It has {got}.",
+       "is": "Normal"
+      },
+      {
+       "type": "text",
+       "cell": "B10",
+       "label": "The type of data in B10 is right",
+       "fail": "Check the type of data in B10. It has {got}.",
+       "is": "Extreme"
+      },
+      {
+       "type": "text",
+       "cell": "B11",
+       "label": "The type of data in B11 is right",
+       "fail": "Check the type of data in B11. It has {got}.",
+       "is": "Abnormal"
+      }
+     ],
+     "solution": [
+      "Validate B2:B6: list Kayak, Canoe, Sailboat",
+      "Validate C2:C6: whole number between 1 and 6",
+      "Error alert C2:C6 (stop): Enter a whole number from 1 to 6",
+      "B2: Canoe",
+      "C2: 6",
+      "B9: Normal",
+      "B10: Extreme",
+      "B11: Abnormal"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: pick the edge numbers",
+      "note": "For limits of 1 to 8, the extreme data is <strong>1</strong> and <strong>8</strong>. Give the exact number, not “a big number”."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "practice": true,
+     "html": "<p>Open Excel and try both exam tasks in the real program.</p><ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do task 1 on the <strong>Hires</strong> sheet and task 2 on the <strong>Form</strong> sheet.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save when you finish (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>).</li></ol><p>The practice file has the data and the steps. Then open the model answer to compare.</p>",
+     "remember": [
+      "Filters on two columns work like AND: a row must pass both.",
+      "Between includes both end numbers.",
+      "Sort by the main column first, then add a level for the next column.",
+      "Extreme data is on the limit and is accepted. One step past the limit is abnormal."
+     ]
+    }
+   ]
+  }
+ ]
+}

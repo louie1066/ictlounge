@@ -1832,135 +1832,135 @@ html.js .print-btn {
   }
 }
 
-/* ---------- Previous and Next guide ----------
-   A teal-tinted box with a solid block arrow. The tint is mixed from the page's own teal and surface colours,
-   so it stays soft in light mode and deep in dark mode. */
+/* ---------- Previous and Next buttons ----------
+   Two compact buttons side by side at every width (Mark, 22 Dec 2026). Resting: the card colour with a thin accent outline.
+   Mouse over, keyboard focus or a press on a touch screen: the accent colour sweeps across from the arrow, the text turns
+   to the opposite colour and the arrow stretches in its own direction. Accent = --accent-cyan: slate blue in light mode, teal in dark mode. */
 
 .guide-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
   margin: 28px 0 8px;
 }
 
 .guide-nav-link {
-  display: flex;
+  --nav-fill: var(--accent-cyan);
+  --nav-on: #ffffff;                /* text on the filled button: 7.3:1 in light mode */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 10px;
   align-items: center;
-  gap: 14px;
-  flex: 1 1 15rem;
-  padding: 12px 16px;
-  border: 2px solid var(--accent-cyan);
-  background: var(--surface);                                   /* fallback for old browsers */
-  background: color-mix(in srgb, var(--accent-cyan) 14%, var(--surface));
+  align-content: start;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 55%, var(--surface));
+  border-radius: 4px;
+  background: var(--surface);
   color: var(--text);
   text-decoration: none;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* v277: a little stronger than v276; still lighter than the header */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
+:root:not([data-theme="light"]) .guide-nav-link { --nav-on: #0b2728; }
+
+/* The colour that sweeps across. It starts at the arrow's side. */
+.guide-nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--nav-fill);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.guide-nav-next::before { transform-origin: right; }
 
 .guide-nav-next {
-  justify-content: space-between;
+  grid-column: 2;                   /* a lone Next button keeps its place on the right */
+  grid-template-columns: minmax(0, 1fr) 20px;
   text-align: right;
 }
 
-/* Desktop: two equal columns, so a lone Previous or Next box keeps the same size as a pair. */
-@media (min-width: 1024px) {
-  .guide-nav {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .guide-nav-link {
-    flex: none;
-  }
-  .guide-nav-next:only-child {
-    grid-column: 2;
-  }
-}
-
-/* The text fills the box and hugs the arrow, so "Next guide" and the title line up on the right. */
-.guide-nav-next .guide-nav-text {
-  flex: 1 1 auto;
-  align-items: flex-end;
-  text-align: right;
-}
-
-.guide-nav-link:hover,
-.guide-nav-link:focus-visible {
-  background: color-mix(in srgb, var(--accent-cyan) 26%, var(--surface));
-}
-
-/* v276: the shadow disappears on hover and while pressed (mouse or touch), so the button looks pushed down. */
-.guide-nav-link:hover,
-.guide-nav-link:active {
-  box-shadow: none;
-}
+/* Phones: the arrow and the label share the first line, and the title has the full width under them. */
+.guide-nav-text { display: contents; }
+.guide-nav-title { grid-column: 1 / -1; grid-row: 2; }
+.guide-nav-arrow, .guide-nav-label { grid-row: 1; }
 
 .guide-nav-arrow {
-  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
   color: var(--accent-cyan);
+  transition: color 0.18s ease;
 }
+.arrow-stem, .arrow-head { transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.guide-nav-prev .arrow-stem { transform-origin: 20px 12px; }
+.guide-nav-next .arrow-stem { transform-origin: 4px 12px; }
 
-.guide-nav-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.guide-nav-label {
-  color: var(--text);   /* full text colour: the muted grey is too faint on the tinted box in dark mode */
-  opacity: 0.85;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
+.guide-nav-label { font-size: 0.85rem; line-height: 1.35; color: var(--text-muted); transition: color 0.18s ease; }
 .guide-nav-title {
+  margin-top: 4px;
+  font-size: 0.95rem;
   font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;             /* three lines at most, so a long title cannot make the buttons tall */
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: break-word;
 }
 
-/* Desktop and larger: bigger arrows (40px instead of 30px). */
-@media (min-width: 1024px) {
-  .guide-nav-arrow {
-    width: 40px;
-    height: 40px;
-  }
+.guide-nav-link:active,
+.guide-nav-link:focus-visible { color: var(--nav-on); border-color: var(--nav-fill); }
+.guide-nav-link:active::before,
+.guide-nav-link:focus-visible::before { transform: none; }
+.guide-nav-link:is(:active, :focus-visible) :is(.guide-nav-label, .guide-nav-arrow) { color: inherit; }
+.guide-nav-link:active::before { transition-duration: 0.12s; }   /* a press answers at once */
+.guide-nav-link:active { transform: scale(0.985); }
+.guide-nav-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@media (hover: hover) {
+  .guide-nav-link:hover { color: var(--nav-on); border-color: var(--nav-fill); }
+  .guide-nav-link:hover::before { transform: none; }
+  .guide-nav-link:hover :is(.guide-nav-label, .guide-nav-arrow) { color: inherit; }
 }
 
-/* Desktop and larger, with a mouse: when the pointer enters the box, the arrow bounces twice and finishes
-   pushed a little way in its own direction (left for Previous, right for Next). It stays there while the
-   pointer is over the box and slides back when the pointer leaves. Not used for visitors who ask for less motion. */
-@keyframes arrow-bounce-left {
-  0%   { transform: translateX(0); }
-  25%  { transform: translateX(-8px); }
-  50%  { transform: translateX(-2px); }
-  75%  { transform: translateX(-8px); }
-  100% { transform: translateX(-8px); }
+/* Tablet and up: the arrow sits beside both lines, and each button is only as wide as its text needs. */
+@media (min-width: 768px) {
+  .guide-nav { gap: 16px; }
+  .guide-nav-link { justify-self: start; column-gap: 14px; min-width: 200px; max-width: 100%; padding: 9px 16px 10px; }
+  .guide-nav-next { justify-self: end; }
+  .guide-nav-arrow { grid-row: 1 / span 2; }
+  .guide-nav-prev :is(.guide-nav-label, .guide-nav-title) { grid-column: 2; }
+  .guide-nav-next :is(.guide-nav-label, .guide-nav-title) { grid-column: 1; }
+  .guide-nav-next .guide-nav-arrow { grid-column: 2; }
+  .guide-nav-title { margin-top: 0; }
 }
 
-@keyframes arrow-bounce-right {
-  0%   { transform: translateX(0); }
-  25%  { transform: translateX(8px); }
-  50%  { transform: translateX(2px); }
-  75%  { transform: translateX(8px); }
-  100% { transform: translateX(8px); }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-nav-prev:is(:active, :focus-visible) .arrow-stem,
+  .guide-nav-next:is(:active, :focus-visible) .arrow-stem { transform: scaleX(1.35); }
+  .guide-nav-prev:is(:active, :focus-visible) .arrow-head { transform: translateX(-5px); }
+  .guide-nav-next:is(:active, :focus-visible) .arrow-head { transform: translateX(5px); }
 }
-
-@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .guide-nav-arrow {
-    transition: transform 0.25s ease;
-  }
-
-  /* The resting position on hover is the end of the bounce, so the arrow stays pushed out while hovered
-     and the transition above slides it back smoothly when the pointer leaves. */
-  .guide-nav-prev:hover .guide-nav-arrow {
-    transform: translateX(-8px);
-    animation: arrow-bounce-left 0.9s ease-in-out;
-  }
-
-  .guide-nav-next:hover .guide-nav-arrow {
-    transform: translateX(8px);
-    animation: arrow-bounce-right 0.9s ease-in-out;
-  }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .guide-nav-link:hover .arrow-stem { transform: scaleX(1.35); }
+  .guide-nav-prev:hover .arrow-head { transform: translateX(-5px); }
+  .guide-nav-next:hover .arrow-head { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-nav-link, .guide-nav-link::before { transition: none; }
+  .guide-nav-link:active { transform: none; }
 }
 
 @media print {
@@ -2562,16 +2562,6 @@ ol li::marker { color: #EF5D15; }
   margin-top: 28px;
 }
 .topic-title { margin-top: 16px; font-size: 1.1em; }
-
-/* Previous and next lesson buttons: the arrow moves towards its direction on hover or focus. */
-@media (prefers-reduced-motion: no-preference) {
-  .guide-nav-arrow { transition: transform 0.2s ease; }
-  /* v277: hover rests at the end of the arrow animation (8px), so the arrow finishes on its edge and does not jump back. */
-  .guide-nav-prev:hover .guide-nav-arrow { transform: translateX(-8px); }
-  .guide-nav-next:hover .guide-nav-arrow { transform: translateX(8px); }
-  .guide-nav-prev:focus-visible .guide-nav-arrow { transform: translateX(-4px); }
-  .guide-nav-next:focus-visible .guide-nav-arrow { transform: translateX(4px); }
-}
 
 /* Header panels: a course's sections in two columns, with the section names as labels. */
 @media (min-width: 768px) {
@@ -6764,306 +6754,6 @@ body.ppf-viewing { overflow: hidden; }
 .ppf-step, .ppf-results { scroll-margin-top: 110px; }
 .ppf-downloads { scroll-margin: 140px 0 120px; }
 
-/* ---------- v400: home page rebuild (generate.py home_content). Every rule is scoped to .home, so no other page changes. ---------- */
-.home {
-  --home-radius: 14px;
-  --home-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
-  --home-accent: #0f766e;          /* teal: kicker text, icons and links (5.4:1 on white) */
-  --home-tint: #e6f4f2;            /* icon squares */
-  --home-gold: #f59e0b;
-}
-:root:not([data-theme="light"]) .home {
-  --home-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-  --home-accent: #5eead4;
-  --home-tint: #12302f;
-}
-.home h2, .home h3 { font-family: inherit; letter-spacing: 0; }
-
-/* Hero: dark band in both themes, text on the left, drawn laptop on the right (desktop). */
-.home-hero {
-  position: relative;
-  display: grid;
-  gap: 24px;
-  align-items: center;
-  padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px);
-  border-radius: var(--home-radius);
-  color: #e2e8f0;
-  background:
-    radial-gradient(ellipse at 85% 10%, rgba(94, 234, 212, 0.18), transparent 55%),
-    radial-gradient(ellipse at 10% 100%, rgba(245, 158, 11, 0.12), transparent 50%),
-    linear-gradient(135deg, #0b2233 0%, #0f3b3a 55%, #14554a 100%);
-  overflow: hidden;
-  box-shadow: var(--home-shadow);
-}
-.home-hero::before {  /* faint grid, like squared paper */
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(90deg, transparent, #000 40%, #000);
-  pointer-events: none;
-}
-.home-hero-text { position: relative; }
-.home-eyebrow {
-  display: inline-block;
-  margin: 0 0 14px;
-  padding: 4px 12px;
-  border: 1px solid rgba(94, 234, 212, 0.45);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #99f6e4;
-  background: rgba(94, 234, 212, 0.08);
-}
-.home-hero h1 {
-  margin: 0 0 16px;
-  font-family: inherit;
-  font-size: clamp(1.75rem, 4.2vw, 2.85rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  font-weight: 800;
-  color: #ffffff;
-  max-width: 20ch;
-}
-.home-hero-lead { margin: 0 0 24px; max-width: 60ch; font-size: 1.05rem; line-height: 1.65; color: #cbd5e1; }
-.home-hero-art { position: relative; width: 100%; max-width: 420px; justify-self: center; display: none; }
-
-/* Buttons */
-.home-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.home-cta--center { justify-content: center; }
-.home-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  text-decoration: none;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-.home-btn:hover, .home-btn:focus-visible { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
-.home-btn--primary { color: #1f1300; background: #fbbf24; border-color: #fbbf24; box-shadow: 0 6px 18px rgba(251, 191, 36, 0.3); }
-.home-btn--primary:hover, .home-btn--primary:focus-visible { background: #fcd34d; }
-.home-btn--ghost { border-style: dashed; }
-
-/* Live numbers under the buttons */
-.home-stats {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 28px 0 0;
-  padding: 20px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-.home-stats li { display: flex; flex-direction: column; }
-.home-stat-num { font-size: 1.75rem; font-weight: 800; line-height: 1.1; color: #ffffff; }
-.home-stat-label { font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
-
-.home .carousel { margin-top: 20px; border-radius: var(--home-radius); box-shadow: var(--home-shadow); }
-
-/* Sections and their headings */
-.home-section { margin-top: clamp(40px, 6vw, 64px); }
-.home-head { max-width: 72ch; margin-bottom: 20px; }
-.home-head h3 { margin: 0 0 8px; font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.25; font-weight: 800; color: var(--title); }
-.home-head p:not(.home-kicker) { margin: 0; color: var(--text-muted); font-size: 1rem; line-height: 1.65; }
-.home-head--row { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.home-kicker { margin: 0 0 6px; font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.25; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--home-accent); }
-
-.home-ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.home-ico--sm { width: 18px; height: 18px; }
-.home-ico--check { width: 18px; height: 18px; color: var(--home-accent); stroke-width: 2.5; }
-
-/* Section tiles: one column on phones, two on tablets, 2 large + 3 small on desktop */
-.home-tiles { display: grid; gap: 16px; grid-template-columns: 1fr; }
-.home-tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: var(--home-radius);
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  box-shadow: var(--home-shadow);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.home-tile:hover, .home-tile:focus-visible {
-  transform: translateY(-3px);
-  border-color: var(--home-accent);
-  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08), 0 16px 32px rgba(15, 23, 42, 0.12);
-}
-.home-tile-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 14px;
-  border-radius: 12px;
-  color: var(--home-accent);
-  background: var(--home-tint);
-}
-.home-tile-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
-.home-tile-title { margin: 4px 0 4px; font-size: 1.2rem; font-weight: 800; color: var(--accent-yellow); }  /* v506: title first, in the amber accent (light and dark) */
-.home-tile-text { margin: 0 0 16px; font-size: 0.95rem; line-height: 1.6; color: var(--text); flex: 1; }
-.home-tile-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.9rem; color: var(--home-accent); }
-.home-tile:hover .home-tile-more .home-ico { transform: translateX(4px); }
-.home-tile-more .home-ico { transition: transform 0.18s ease; }
-.home-tile--feature { background: linear-gradient(160deg, var(--surface) 55%, var(--home-tint) 140%); }
-.home-tile--feature .home-tile-title { font-size: 1.4rem; }
-
-/* Who it is for: a soft band */
-.home-band {
-  padding: clamp(24px, 4vw, 40px);
-  border-radius: var(--home-radius);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--home-shadow);
-}
-.home-auds { display: grid; gap: 24px; grid-template-columns: 1fr; }
-.home-aud h3 { margin: 12px 0 6px; font-size: 1.15rem; font-weight: 800; color: var(--title); }
-.home-aud p { margin: 0 0 12px; line-height: 1.65; }
-.home-aud-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #1f1300; background: #fbbf24; }
-.home-checks { list-style: none; margin: 0; padding: 0; }
-.home-checks li { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.95rem; }
-
-/* How lessons are made: numbered steps */
-.home-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; counter-reset: none; }
-.home-step { padding: 20px; border-radius: var(--home-radius); border: 1px solid var(--border); background: var(--surface); }
-.home-step-num {
-  display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 10px;
-  border-radius: 50%; font-weight: 800; color: #ffffff; background: var(--home-accent);
-}
-:root:not([data-theme="light"]) .home-step-num { color: #0b2233; }
-.home-step h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; color: var(--title); }
-.home-step p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
-
-/* Popular tools: pill links */
-.home-toolrow { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-tool {
-  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px;
-  border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
-  color: var(--title); font-weight: 700; font-size: 0.92rem; text-decoration: none; line-height: 1.3;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-.home-tool .home-ico { color: var(--home-accent); }
-.home-tool:hover, .home-tool:focus-visible { border-color: var(--home-accent); transform: translateY(-2px); }
-.home-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--home-accent); text-decoration: none; }
-.home-link:hover { text-decoration: underline; }
-
-/* Latest news and blog (existing cards, given the tile look) */
-.home-sub { margin: 20px 0 10px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
-.home-latest .card-link { border-radius: var(--home-radius); box-shadow: var(--home-shadow); background: var(--surface); }
-
-/* About and questions */
-.home-about { display: grid; gap: 32px; grid-template-columns: 1fr; }
-.home-about-text h3 { margin: 0 0 12px; font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 800; color: var(--title); }
-.home-about-text p { line-height: 1.7; }
-.home .home-about-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.home .home-about-links a { color: var(--home-accent); font-weight: 700; text-decoration: none; }
-.home .home-about-links a:hover { text-decoration: underline; color: var(--home-accent); }
-.home-faq-title { margin: 0 0 12px; font-size: 1.2rem; font-weight: 800; color: var(--title); }
-.home-faq-item { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-bottom: 10px; }
-.home-faq-item summary {
-  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  padding: 14px 16px; font-weight: 700; color: var(--title);
-}
-.home-faq-item summary::-webkit-details-marker { display: none; }
-.home-faq-item summary .unit-toggle { color: var(--home-accent); }
-.home-faq-item[open] .unit-toggle::before { transform: translate(-50%, -50%) rotate(45deg); }
-.home-faq-item[open] .unit-toggle::after { transform: translate(-50%, -50%) rotate(135deg); }
-.home-faq-item p { margin: 0; padding: 0 16px 16px; line-height: 1.65; }
-
-/* Closing call to action */
-.home-final {
-  margin-top: clamp(40px, 6vw, 64px);
-  padding: clamp(28px, 5vw, 48px) 24px;
-  text-align: center;
-  border-radius: var(--home-radius);
-  color: #e2e8f0;
-  background: linear-gradient(135deg, #0b2233 0%, #0f3b3a 60%, #14554a 100%);
-  box-shadow: var(--home-shadow);
-}
-.home-final h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: #ffffff; }
-.home-final p { margin: 0 0 20px; color: #cbd5e1; }
-
-/* Tablet */
-@media (min-width: 768px) {
-  .home-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-tiles > .home-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .home-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-toolrow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-/* Desktop */
-@media (min-width: 1024px) {
-  .home-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  .home-hero-art { display: block; }
-  .home-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .home-tiles > .home-tile { grid-column: span 2; }
-  .home-tiles > .home-tile--feature { grid-column: span 3; }
-  .home-tiles > .home-tile:last-child:nth-child(odd) { grid-column: span 2; }
-  .home-auds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .home-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .home-about { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-tile, .home-btn, .home-tool, .home-tile-more .home-ico { transition: none; }
-  .home-tile:hover, .home-btn:hover, .home-tool:hover { transform: none; }
-}
-.home-latest-grid { display: grid; gap: 8px 24px; grid-template-columns: 1fr; }
-.home-latest-grid .home-sub { margin-top: 4px; }
-@media (min-width: 768px) { .home-latest-grid .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .home-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* v401: home hero on phones (under 768px): lighter padding, one-column buttons of equal width, plain eyebrow text. */
-.home-hero { padding: 22px 18px; }
-.home-eyebrow {
-  display: block;
-  padding: 0;
-  margin: 0 0 10px;
-  border: 0;
-  background: none;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.home-hero h1 { font-size: 1.6rem; max-width: none; margin-bottom: 12px; }
-.home-hero-lead { font-size: 0.98rem; line-height: 1.55; margin-bottom: 18px; }
-.home-cta { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.home-cta .home-btn { width: 100%; justify-content: center; }
-.home-cta--center { display: flex; flex-wrap: wrap; justify-content: center; }
-.home-cta--center .home-btn { width: auto; }
-.home-stats { margin-top: 20px; padding-top: 16px; }
-.home-stat-num { font-size: 1.5rem; }
-@media (min-width: 768px) {
-  .home-hero { padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px); }
-  .home-eyebrow {
-    display: inline-block;
-    padding: 4px 12px;
-    margin: 0 0 14px;
-    border: 1px solid rgba(94, 234, 212, 0.45);
-    border-radius: 999px;
-    background: rgba(94, 234, 212, 0.08);
-    font-size: 0.8rem;
-    letter-spacing: normal;
-    text-transform: none;
-  }
-  .home-hero h1 { font-size: clamp(1.75rem, 4.2vw, 2.85rem); max-width: 20ch; margin-bottom: 16px; }
-  .home-hero-lead { font-size: 1.05rem; line-height: 1.65; margin-bottom: 24px; }
-  .home-cta { display: flex; flex-wrap: wrap; }
-  .home-cta .home-btn { width: auto; }
-  .home-stats { margin-top: 28px; padding-top: 20px; }
-  .home-stat-num { font-size: 1.75rem; }
-}
-
 /* ---------- Group Maker (Tools, Teacher tools). Names, file upload, groups count, 4 second reveal and the group cards ---------- */
 .gm { display: grid; gap: 16px; }
 .gm[hidden] { display: none; }
@@ -8354,17 +8044,6 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .course-card--tiles .card-head { gap: 10px; }
 }
 
-/* ---------- v501 (19 Dec 2026): home page sections grouped by purpose ---------- */
-/* .home-tiles--four holds 4 or 8 tiles (coding courses, news/blog/games): 2 columns from tablet, 4 from 1200px, so no row is left half empty. */
-@media (min-width: 1024px) {
-  .home-tiles.home-tiles--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-tiles.home-tiles--four > .home-tile,
-  .home-tiles.home-tiles--four > .home-tile:last-child:nth-child(odd) { grid-column: auto; }
-}
-@media (min-width: 1200px) {
-  .home-tiles.home-tiles--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
 /* JavaScript Basic (js/html-course.js with js/js-run.js, .hc-js): the Console panel. Console mode (.hc-js-console) shows it where the
    preview would be, as tall as the code box on laptops; page mode (.hc-js-page) shows a smaller one under the preview.
    Errors are red, warnings amber and the editor's own notes grey. The Stop button shows only while code is running. */
@@ -8404,7 +8083,6 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 /* v508 (20 Dec 2026): one card style for the landing and home cards (home tiles, KS3 / IGCSE ICT / IGCSE CS unit cards, Tools cards):
    the title sits at the top of the card, above the label, and uses the theme's blue-teal accent (--accent-cyan: blue on white in
    light mode, teal on dark in dark mode). Amber was too faint on white. */
-.home-tile .home-tile-title,
 .course-card--tiles .unit-text .card-title,
 .course-card--tiles .card-static .card-title,
 .course-card--tiles .card-link .card-title { color: var(--accent-cyan); }
@@ -8667,9 +8345,24 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 :root:not([data-theme="light"]) .xl-panel-msg { color: #fca5a5; }
 .xl-panel-msg:empty { display: none; }
 .xl-panel-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+/* Excel for IGCSE ICT Section 7: Custom Filter (two tests with And / Or), Add Level, Data Validation, error alerts, drop-down lists and rings */
+.xl-panel-field[hidden], .xl-panel-set[hidden] { display: none; }
+.xl-cu .xl-panel-row { align-items: center; margin: 0 0 4px; }
+.xl-cu .xl-rsel { flex: 0 1 13.5rem; max-width: none; min-height: 36px; }
+.xl-cu .xl-fm-num { flex: 0 1 9rem; min-width: 5rem; }
+.xl-cu-join { display: flex; gap: 18px; }
+.xl-sort-then { padding-top: 8px; border-top: 1px solid var(--xl-grid); }
+.xl-dvbox .xl-rsel, .xl-dv-in { min-height: 36px; }
+.xl-dv-in { width: 100%; padding: 2px 6px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-dv-a, .xl-dv-b { width: 6rem; }
+.xl-dv-wide { flex: 1 1 16rem; }
+.xl-dvarrow { position: absolute; top: 3px; right: 3px; bottom: 3px; display: inline-flex; align-items: center; justify-content: center; min-width: 20px; font-size: 0.8rem; line-height: 1;
+  color: #1f1f1f; background: #f3f3f3; border: 1px solid #b4b4b4; border-radius: 3px; cursor: pointer; }
+.xl-cell.is-circled::after { content: ""; position: absolute; inset: 1px; border: 2px solid #d00000; border-radius: 50%; pointer-events: none; }
+.xl-cell.is-circled .xl-v { padding: 0 8px; }
 @media (max-width: 767.98px) {
   .xl-panel-buttons .quiz-button { flex: 1 1 8rem; }
-  .xl-farrow { min-width: 26px; }
+  .xl-farrow, .xl-dvarrow { min-width: 26px; }
   .xl-cell.has-farrow { padding-right: 32px; }
 }
 /* Excel Basic charts (js/excel-course.js, part 4d): the chart under the grid, white like a chart in Excel, in both themes */
@@ -8823,25 +8516,6 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .hc-dbreset[hidden] { display: none; }
 @media (max-width: 767.98px) { .py.pc-editor.hc-sql > .hc-schema { order: 5; } }   /* phones and tablets: the Tables panel under the buttons, before the Result */
 
-/* ---------- Video Game Articles: console cards (Mark, 21 Dec 2026) ----------
-   Home page tile look (.home-tile) with a small photo on the left. One column on phones, two from 768px. */
-.vga-cards { display: grid; gap: 12px; grid-template-columns: 1fr; grid-auto-rows: 1fr; margin-top: 12px; }   /* grid-auto-rows: 1fr makes every card the same height */
-.vga-card { flex-direction: row; align-items: center; gap: 12px; padding: 8px 12px; }
-/* Hover and keyboard focus: soft lavender pastel (light) or deep muted violet (dark). Text contrast stays above 4.5:1 in both modes. */
-.vga-card { transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; }
-.vga-card:hover, .vga-card:focus-visible { background-color: #f3eeff; border-color: #b9a7f5; }
-:root:not([data-theme="light"]) .vga-card:hover,
-:root:not([data-theme="light"]) .vga-card:focus-visible { background-color: #2b2744; border-color: #8b7bd8; }
-@media (prefers-reduced-motion: reduce) { .vga-card { transition: none; } }
-.vga-card-img { flex: none; width: 80px; height: 60px; object-fit: cover; border-radius: 10px; background: var(--home-tint); }
-.vga-card-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.vga-card .home-tile-title { margin-top: 0; font-size: 1.1rem; }
-@media (min-width: 768px) {
-  .vga-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vga-card-img { width: 100px; height: 75px; }
-}
-
-
 /* v314 (2026-12-21): unit booklet card (generate.py booklet_card, js/booklet-preview.js). A viewer for the free preview
    pages (a row of pages that scrolls and snaps, so it works without JavaScript), then white "locked" pages, the price and
    buy buttons, and a free zip download under a dividing line. Pages stay white in dark mode because they are paper. */
@@ -8928,3 +8602,22 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-nm-refers { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; white-space: nowrap; }
 .xl-nm-del { min-height: 36px; padding: 2px 10px; }
 .xl-nm-del:hover { border-color: #c00000; }
+
+/* Coding courses: "If you know Python" tip box */
+.pc-python { border: 1px solid var(--border); border-left: 4px solid var(--accent-cyan); border-radius: 8px; padding: 8px 12px; overflow-wrap: anywhere; }
+
+/* Excel for IGCSE ICT Section 8: page setup buttons and Print Preview */
+.xl-rb-pg { white-space: nowrap; }
+.xl-rs-pg .xl-rsel { min-height: 36px; }
+.xl-preview { margin: 0 0 8px; padding: 10px 12px; border: 2px solid var(--xl-green); border-radius: 6px; background: var(--surface); }
+.xl-preview[hidden] { display: none; }
+.xl-preview-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+.xl-preview-bar .quiz-button { margin: 0; }
+.xl-preview-info { margin: 0 0 8px; font-size: 0.95rem; }
+.xl-preview-pages { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-height: 560px; overflow: auto; padding: 10px; background: var(--table-head); border-radius: 6px; }
+.xl-preview-page { margin: 0; flex: 0 1 340px; max-width: 100%; text-align: center; font-size: 0.85rem; }
+.xl-preview-pages.is-landscape .xl-preview-page { flex-basis: 480px; }
+.xl-preview-pages.is-zoomed { justify-content: flex-start; flex-wrap: nowrap; flex-direction: column; }
+.xl-preview-pages.is-zoomed .xl-preview-page { flex: 0 0 auto; width: 794px; max-width: none; }
+.xl-preview-pages.is-zoomed.is-landscape .xl-preview-page { width: 1123px; }
+.xl-page { display: block; width: 100%; height: auto; border: 1px solid #888; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }

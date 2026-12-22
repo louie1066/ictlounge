@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The parts of text-shadow: 4px right, 4px down, 3px blur and the colour gray. A shadow with no blur has a sharp edge and a shadow with blur has a soft edge</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of text-shadow</text>
+  <rect x="20" y="62" width="600" height="58" rx="8" fill="#0b1220"/>
+  <text x="34" y="100.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">text-shadow</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">4px 4px 3px gray</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <rect x="20" y="138" width="141" height="86" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="90" y="176" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4px</text>
+  <text x="90" y="208" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">right</text>
+  <rect x="173" y="138" width="141" height="86" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="243" y="176" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4px</text>
+  <text x="243" y="208" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">down</text>
+  <rect x="326" y="138" width="141" height="86" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="396" y="176" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3px</text>
+  <text x="396" y="208" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">blur</text>
+  <rect x="479" y="138" width="141" height="86" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="549" y="176" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">gray</text>
+  <text x="549" y="208" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">colour</text>
+  <rect x="20" y="248" width="290" height="140" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="338" font-size="70" font-family="Arial, Helvetica, sans-serif" fill="#1e293b" text-anchor="middle" style="text-shadow: 3px 3px 0px #94a3b8" font-weight="bold">Wow!</text>
+  <text x="165" y="420" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no blur</text>
+  <rect x="330" y="248" width="290" height="140" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="338" font-size="70" font-family="Arial, Helvetica, sans-serif" fill="#1e293b" text-anchor="middle" style="text-shadow: 3px 3px 5px #94a3b8" font-weight="bold">Wow!</text>
+  <text x="475" y="420" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5px blur</text>
+  <text x="320" y="462" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">A minus number goes left or up.</text>
+</svg>

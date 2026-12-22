@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two overlapping circles, Kayak and 15 or less. With AND only the overlap in the middle is coloured, so a row must pass both tests. With OR both whole circles are coloured, so one test is enough</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">And, or Or?</text>
+  <clipPath id="v24"><circle cx="122" cy="214" r="78"/></clipPath>
+  <circle cx="122" cy="214" r="78" fill="#ffffff"/>
+  <circle cx="206" cy="214" r="78" fill="#ffffff"/>
+  <circle cx="206" cy="214" r="78" fill="#15803d" fill-opacity="0.35" clip-path="url(#v24)"/>
+  <circle cx="122" cy="214" r="78" fill="none" stroke="#15803d" stroke-width="4"/>
+  <circle cx="206" cy="214" r="78" fill="none" stroke="#15803d" stroke-width="4"/>
+  <text x="164" y="114" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND: both tests</text>
+  <text x="92" y="221" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Kayak</text>
+  <text x="238" y="221" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">15 or</text>
+  <text x="238" y="243" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">less</text>
+  <text x="164" y="322" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Only the middle</text>
+  <clipPath id="v336"><circle cx="434" cy="214" r="78"/></clipPath>
+  <circle cx="434" cy="214" r="78" fill="#dcfce7"/>
+  <circle cx="518" cy="214" r="78" fill="#dcfce7"/>
+  <circle cx="434" cy="214" r="78" fill="none" stroke="#15803d" stroke-width="4"/>
+  <circle cx="518" cy="214" r="78" fill="none" stroke="#15803d" stroke-width="4"/>
+  <text x="476" y="114" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR: one is enough</text>
+  <text x="404" y="221" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Kayak</text>
+  <text x="550" y="221" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">15 or</text>
+  <text x="550" y="243" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">less</text>
+  <text x="476" y="322" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Both circles</text>
+  <rect x="24" y="352" width="286" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="167.0" y="394.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two columns filtered</text>
+  <text x="167.0" y="424.0" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">work like AND</text>
+  <rect x="330" y="352" width="286" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="473.0" y="394.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Or in one custom</text>
+  <text x="473.0" y="424.0" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">filter gives OR</text>
+</svg>
