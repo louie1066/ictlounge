@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Join, then group, then sort. Three order lines are joined to their games: Racing 2 copies, Puzzle 1 copy, Racing 2 copies. GROUP BY g.genre puts them in groups. SUM gives Racing 4 and Puzzle 1.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Join, then group, then sort</text>
+  <rect x="16" y="100" width="248" height="176" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="101" width="246" height="43" fill="#f1f5f9"/>
+  <text x="24" y="129.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">item</text>
+  <text x="88" y="129.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <text x="184" y="129.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">copies</text>
+  <text x="24" y="173.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="82" y="146" width="92" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="88" y="173.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="184" y="173.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="24" y="217.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="82" y="190" width="92" height="40" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="88" y="217.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Puzzle</text>
+  <text x="184" y="217.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="24" y="261.92" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="82" y="234" width="92" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="88" y="261.92" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="184" y="261.92" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <path d="M80 100V276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M176 100V276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 144H264" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 188H264" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 232H264" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="140" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Joined rows</text>
+  <path d="M272 188H308" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="386" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Groups</text>
+  <rect x="316" y="100" width="140" height="92" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="386" y="134" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Racing</text>
+  <text x="386" y="168" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">2 + 2 = 4</text>
+  <rect x="316" y="206" width="140" height="70" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="386" y="234" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Puzzle</text>
+  <text x="386" y="262" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M462 188H484" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="558" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Sorted</text>
+  <rect x="490" y="122" width="142" height="132" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="491" y="123" width="140" height="43" fill="#f1f5f9"/>
+  <text x="498" y="151.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <text x="582" y="151.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">sold</text>
+  <rect x="492" y="168" width="80" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="498" y="195.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="582" y="195.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="492" y="212" width="80" height="40" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="498" y="239.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Puzzle</text>
+  <text x="582" y="239.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M574 122V254" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M490 166H632" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M490 210H632" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="90" y="296" width="460" height="104" rx="10" fill="#0b1220"/>
+  <text x="112" y="328" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INNER JOIN </text>
+  <text x="244.0" y="328" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games </text>
+  <text x="316.0" y="328" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AS </text>
+  <text x="352.0" y="328" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">g </text>
+  <text x="376.0" y="328" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ON </text>
+  <text x="412.0" y="328" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">...</text>
+  <text x="112" y="358" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">GROUP BY </text>
+  <text x="220.0" y="358" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">g.genre</text>
+  <text x="112" y="388" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ORDER BY </text>
+  <text x="220.0" y="388" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">sold </text>
+  <text x="280.0" y="388" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DESC</text>
+  <text x="328.0" y="388" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <rect x="16" y="416" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GROUP BY works on the joined rows.</text>
+</svg>

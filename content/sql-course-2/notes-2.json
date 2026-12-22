@@ -1,0 +1,630 @@
+{
+ "title": "Section 2 notes: Joining Two Tables",
+ "summary": "Step-by-step notes for Section 2: INNER JOIN, short table names, WHERE and ORDER BY after a join, the forgotten ON, and JOIN with GROUP BY, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "inner-join",
+   "lesson": "inner-join",
+   "title": "INNER JOIN in full",
+   "intro": "<p><strong>INNER JOIN</strong> puts rows from two tables side by side. It keeps only the rows that match in both. Each match makes one <strong>joined row</strong>. A row with no partner is an <strong>unmatched row</strong>, and it is left out with no warning.</p>",
+   "terms": [
+    {
+     "term": "INNER JOIN",
+     "say": "Keeps only the rows that match in both tables."
+    },
+    {
+     "term": "Joined row",
+     "say": "One result row made from two matching rows."
+    },
+    {
+     "term": "Unmatched row",
+     "say": "A row with no partner in the other table."
+    }
+   ],
+   "steps": [
+    "Find the two tables that hold the columns you need.",
+    "Write FROM and the first table, then INNER JOIN and the second table.",
+    "Write ON, and match the foreign key with the primary key it points to.",
+    "In SELECT, write the table name, a dot and the column."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-inner-join.svg",
+     "alt": "How INNER JOIN works. Order 3 has customer_id 1. In the customers table, customer_id 1 is Quinn Taylor. The two rows match, so INNER JOIN makes one joined row: order 3, Quinn, Taylor."
+    },
+    {
+     "src": "sql-course-2/sql2-unmatched.svg",
+     "alt": "Rows with no match are left out. Vera has customer_id 16 and order 1 has customer_id 16, so they match. Jack has customer_id 13 and no order has that number. The result shows Vera with order 1. Jack is not in the result, and there is no warning."
+    }
+   ],
+   "example": {
+    "title": "orders with names",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add <code>customers.city</code> to SELECT.</p>",
+    "code": [
+     "SELECT orders.order_id,",
+     "  customers.last_name",
+     "FROM orders",
+     "INNER JOIN customers",
+     "ON orders.customer_id",
+     "  = customers.customer_id;"
+    ],
+    "explain": [
+     "60 orders, so 60 rows.",
+     "Jack Rossi is not in the result, because he has no orders."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM orders\nINNER JOIN customers\nWHERE city = 'Seaview';",
+     "why": "There is no ON line, so every order is paired with every customer in Seaview.",
+     "right": "FROM orders\nINNER JOIN customers\nON orders.customer_id\n  = customers.customer_id\nWHERE city = 'Seaview';"
+    },
+    {
+     "wrong": "Every customer is in the result",
+     "why": "INNER JOIN leaves out customers with no orders.",
+     "right": "Only customers with orders are in the result."
+    }
+   ],
+   "remember": [
+    "INNER JOIN keeps only the rows that match in both tables.",
+    "JOIN and INNER JOIN mean the same thing.",
+    "A row with no match is left out, and SQL does not warn you."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Titles and quantities",
+     "task": "<p>Show the title and quantity for every order line. Join order_items to games.</p>",
+     "starter": [
+      "-- Titles and quantities"
+     ],
+     "solution": [
+      "SELECT games.title,",
+      "  order_items.quantity",
+      "FROM order_items",
+      "INNER JOIN games",
+      "ON order_items.game_id",
+      "  = games.game_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>150 rows, one for each order line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Dates and names",
+     "task": "<p>Show the order_date, first_name and last_name for every order.</p>",
+     "starter": [
+      "-- Dates and names"
+     ],
+     "solution": [
+      "SELECT orders.order_date,",
+      "  customers.first_name,",
+      "  customers.last_name",
+      "FROM orders",
+      "INNER JOIN customers",
+      "ON orders.customer_id",
+      "  = customers.customer_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>60 rows, one for each order.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the join",
+     "task": "<p>This query stops with an error. Fix it so it shows the order_id and city for every order.</p>",
+     "starter": [
+      "SELECT orders.order_id,",
+      "  customers.city",
+      "FROM orders",
+      "INNER JOIN games",
+      "ON orders.customer_id",
+      "  = customers.customer_id;"
+     ],
+     "solution": [
+      "SELECT orders.order_id,",
+      "  customers.city",
+      "FROM orders",
+      "INNER JOIN customers",
+      "ON orders.customer_id",
+      "  = customers.customer_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The city is in customers, so that is the table to join.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "table-aliases",
+   "lesson": "table-aliases",
+   "title": "Short table names",
+   "intro": "<p>A <strong>table alias</strong> is a short name for a table, such as <code>o</code> for orders. It saves typing and makes a join easier to read. A column name found in both tables is an <strong>ambiguous column</strong>. Put the alias in front of it, so SQL knows which one you mean.</p>",
+   "terms": [
+    {
+     "term": "Table alias",
+     "say": "A short name for a table, used in one query."
+    },
+    {
+     "term": "Ambiguous column",
+     "say": "A column name found in both tables, so SQL cannot tell which one you mean."
+    }
+   ],
+   "steps": [
+    "Write AS and a short name after each table: <code>FROM orders AS o</code>.",
+    "Use the short name in SELECT, ON, WHERE and ORDER BY.",
+    "Do not use the full table name in front of a column any more.",
+    "If SQL says a column is ambiguous, add the short name in front of it."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-table-alias.svg",
+     "alt": "Short table names. FROM orders AS o gives the orders table the short name o. INNER JOIN customers AS c gives customers the short name c. After that, write o.order_id and c.first_name. Writing orders.order_id in the same query is an error."
+    }
+   ],
+   "example": {
+    "title": "a join with short names",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take out <code>i.</code> before order_id. It still works, because only order_items has that column.</p>",
+    "code": [
+     "SELECT i.order_id, g.title",
+     "FROM order_items AS i",
+     "INNER JOIN games AS g",
+     "ON i.game_id = g.game_id;"
+    ],
+    "explain": [
+     "i means order_items, and g means games.",
+     "game_id is in both tables, so it needs the short name in the ON line."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT games.title\nFROM games AS g;",
+     "why": "The table is now called g in this query, so games.title is an error.",
+     "right": "SELECT g.title\nFROM games AS g;"
+    },
+    {
+     "wrong": "SELECT customer_id\nFROM orders AS o\nINNER JOIN customers AS c\nON o.customer_id\n  = c.customer_id;",
+     "why": "Both tables have a customer_id, so SQL stops and asks which one you mean.",
+     "right": "SELECT c.customer_id\nFROM orders AS o\nINNER JOIN customers AS c\nON o.customer_id\n  = c.customer_id;"
+    }
+   ],
+   "remember": [
+    "<code>orders AS o</code> lets you write <code>o.order_date</code>.",
+    "Once a table has an alias, use the alias everywhere in that query.",
+    "If both tables have the column, write the alias in front of it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Title and genre",
+     "task": "<p>Show the order_id, title and genre for every order line. Use the short names i and g.</p>",
+     "starter": [
+      "-- Title and genre"
+     ],
+     "solution": [
+      "SELECT i.order_id, g.title,",
+      "  g.genre",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>150 rows.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Emails for orders",
+     "task": "<p>Show the order_id and the customer's email for every order. Use the short names o and c.</p>",
+     "starter": [
+      "-- Emails for orders"
+     ],
+     "solution": [
+      "SELECT o.order_id, c.email",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>60 rows.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Which game_id?",
+     "task": "<p>This query stops with an error. Fix it so it shows the game_id and title for every order line.</p>",
+     "starter": [
+      "SELECT game_id, g.title",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;"
+     ],
+     "solution": [
+      "SELECT g.game_id, g.title",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>game_id is in both tables, so it is ambiguous.</li><li>i.game_id works too, because the two numbers match.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "join-where-order-by",
+   "lesson": "join-where-order-by",
+   "title": "JOIN with WHERE and ORDER BY",
+   "intro": "<p>The test after ON is the <strong>join condition</strong>: it links the tables. The test after WHERE is a <strong>row filter</strong>: it chooses which joined rows to keep. You can filter and sort by columns from either table.</p>",
+   "terms": [
+    {
+     "term": "Join condition",
+     "say": "The test after ON that links the two tables."
+    },
+    {
+     "term": "Row filter",
+     "say": "A test after WHERE that chooses which joined rows to keep."
+    }
+   ],
+   "steps": [
+    "Write the join first: FROM, INNER JOIN and ON.",
+    "Add WHERE, with a test on a column from either table.",
+    "Add AND if you need a second test.",
+    "Finish with ORDER BY, and LIMIT if you want only the first few rows."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-on-where.svg",
+     "alt": "ON links, WHERE chooses. 60 orders and 25 customers go in. ON o.customer_id = c.customer_id links them and gives 60 joined rows. WHERE c.city = 'Oakport' keeps 19 of those rows."
+    }
+   ],
+   "example": {
+    "title": "the games in order 22",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 22 to another order from 1 to 60.</p>",
+    "code": [
+     "SELECT g.title, g.price",
+     "FROM order_items AS i",
+     "INNER JOIN games AS g",
+     "ON i.game_id = g.game_id",
+     "WHERE i.order_id = 22",
+     "ORDER BY g.price DESC;"
+    ],
+    "explain": [
+     "WHERE uses a column from order_items.",
+     "ORDER BY uses a column from games."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM orders AS o\nWHERE c.city = 'Oakport'\nINNER JOIN customers AS c",
+     "why": "WHERE comes before the join is finished. This is an error.",
+     "right": "FROM orders AS o\nINNER JOIN customers AS c\nON o.customer_id\n  = c.customer_id\nWHERE c.city = 'Oakport'"
+    },
+    {
+     "wrong": "ON c.city = 'Oakport'",
+     "why": "This does not link the tables. Every order is paired with every Oakport customer.",
+     "right": "ON o.customer_id\n  = c.customer_id\nWHERE c.city = 'Oakport'"
+    }
+   ],
+   "remember": [
+    "ON links the tables. WHERE chooses the rows.",
+    "The order is FROM, INNER JOIN, ON, WHERE, ORDER BY.",
+    "You can filter and sort by columns from either table."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Lakeside orders",
+     "task": "<p>Show the order_id and order_date for every order from Lakeside.</p>",
+     "starter": [
+      "-- Lakeside orders"
+     ],
+     "solution": [
+      "SELECT o.order_id,",
+      "  o.order_date",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.city = 'Lakeside';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3 rows.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Phone games, by title",
+     "task": "<p>Show the title and quantity for every order line that is for a Phone game. Sort by title.</p>",
+     "starter": [
+      "-- Phone games, by title"
+     ],
+     "solution": [
+      "SELECT g.title, i.quantity",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "WHERE g.platform = 'Phone'",
+      "ORDER BY g.title;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>49 rows.</li><li>The platform is in games.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Move a line",
+     "task": "<p>This query stops with an error. Fix it so it shows the Hughes orders, newest first.</p>",
+     "starter": [
+      "SELECT o.order_date,",
+      "  c.first_name",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "ORDER BY o.order_date DESC",
+      "WHERE c.last_name",
+      "  = 'Hughes';"
+     ],
+     "solution": [
+      "SELECT o.order_date,",
+      "  c.first_name",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.last_name",
+      "  = 'Hughes'",
+      "ORDER BY o.order_date DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>WHERE goes before ORDER BY.</li><li>Three customers have the last name Hughes: Iris, Omar and Ben.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "the-forgotten-on",
+   "lesson": "the-forgotten-on",
+   "title": "The forgotten ON",
+   "intro": "<p>With no ON line, every row in one table is paired with every row in the other. This is a <strong>cross join</strong>, and it can make a huge result. An ON line with the <strong>wrong key</strong> is a problem too, because the matches mean nothing. SQLite gives no error for either mistake, so do a <strong>row check</strong>.</p>",
+   "terms": [
+    {
+     "term": "Cross join",
+     "say": "Every row in one table paired with every row in the other."
+    },
+    {
+     "term": "Wrong key",
+     "say": "An ON line that compares two columns that do not belong together."
+    },
+    {
+     "term": "Row check",
+     "say": "Comparing the number of rows you get with the number you expect."
+    }
+   ],
+   "steps": [
+    "Ask what one row of the result should be, such as one order.",
+    "Find out how many of those there are.",
+    "Count the joined rows with <code>COUNT(*)</code>.",
+    "Far too many rows? Look for a missing ON. Any other wrong number? Check the two columns in the ON line."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-cross-join.svg",
+     "alt": "The forgotten ON. With no ON, each of the 60 orders is paired with all 25 customers, which makes 1,500 rows. With ON, each order is paired with its own customer, which makes 60 rows."
+    }
+   ],
+   "example": {
+    "title": "a row check",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take out the ON line (put a semicolon after <code>g</code>) and run it again.</p>",
+    "code": [
+     "SELECT COUNT(*)",
+     "FROM order_items AS i",
+     "INNER JOIN games AS g",
+     "ON i.game_id = g.game_id;"
+    ],
+    "explain": [
+     "150 order lines, so 150 joined rows. The join is good.",
+     "With no ON line you get 6,000, which is 150 x 40."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM orders AS o\nINNER JOIN customers AS c;",
+     "why": "No ON line, so you get 60 x 25 = 1,500 rows.",
+     "right": "FROM orders AS o\nINNER JOIN customers AS c\nON o.customer_id\n  = c.customer_id;"
+    },
+    {
+     "wrong": "ON o.order_id\n  = c.customer_id",
+     "why": "This matches order 1 with customer 1, and order 2 with customer 2. Those customers did not place those orders.",
+     "right": "ON o.customer_id\n  = c.customer_id"
+    }
+   ],
+   "remember": [
+    "With no ON, every row is paired with every row.",
+    "SQLite gives no error, so check the number of rows.",
+    "Joining orders to customers should give one row for each order.",
+    "ON must compare the foreign key with the primary key it points to."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the orders",
+     "task": "<p>This query should give 60, but it gives 1,500. Add the missing line.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c;"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>ON o.customer_id = c.customer_id links each order to its own customer.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Who placed order 1?",
+     "task": "<p>This query says Quinn placed order 1. That is wrong. Fix the ON line.</p>",
+     "starter": [
+      "SELECT o.order_id,",
+      "  c.first_name",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.order_id",
+      "  = c.customer_id",
+      "WHERE o.order_id = 1;"
+     ],
+     "solution": [
+      "SELECT o.order_id,",
+      "  c.first_name",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE o.order_id = 1;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Match the two customer_id columns.</li><li>Vera placed order 1.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Dates for order lines",
+     "task": "<p>Show the item_id and the order_date for every order line. Join orders to order_items. How many rows should there be?</p>",
+     "starter": [
+      "-- Dates for order lines"
+     ],
+     "solution": [
+      "SELECT i.item_id,",
+      "  o.order_date",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>150 rows, one for each order line.</li><li>order_id is the primary key of orders and a foreign key in order_items.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "join-group-by",
+   "lesson": "join-group-by",
+   "title": "JOIN with GROUP BY",
+   "db": "shop-large",
+   "intro": "<p>Join two tables first, then group the joined rows. Each group is a <strong>joined group</strong>. Always <strong>group by the key</strong> as well as the name. If you group people by name alone, you can fall into the <strong>same-name trap</strong>: different people counted as one. This part uses the big data set.</p>",
+   "terms": [
+    {
+     "term": "Joined group",
+     "say": "A group made from joined rows."
+    },
+    {
+     "term": "Group by the key",
+     "say": "Put the primary key in GROUP BY, so each person or game has its own group."
+    },
+    {
+     "term": "Same-name trap",
+     "say": "Different people with the same name counted as one."
+    }
+   ],
+   "steps": [
+    "Write the join: FROM, INNER JOIN and ON.",
+    "Add WHERE if you want only some of the rows.",
+    "Write GROUP BY with the primary key, then the name or title.",
+    "Add HAVING, ORDER BY and LIMIT if you need them."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-join-group.svg",
+     "alt": "Join, then group, then sort. Three order lines are joined to their games: Racing 2 copies, Puzzle 1 copy, Racing 2 copies. GROUP BY g.genre puts them in groups. SUM gives Racing 4 and Puzzle 1."
+    },
+    {
+     "src": "sql-course-2/sql2-same-name.svg",
+     "alt": "The same-name trap. Grouping by first name and last name gives one row, Omar Lopez, with 187 orders. But 35 different customers have that name. Grouping by customer_id as well gives each customer a row of their own, and the most any customer has is 18 orders."
+    }
+   ],
+   "example": {
+    "title": "the 5 best-selling games",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add <code>WHERE g.platform = 'Phone'</code> after the ON line.</p>",
+    "code": [
+     "SELECT g.title,",
+     "  SUM(i.quantity) AS sold",
+     "FROM order_items AS i",
+     "INNER JOIN games AS g",
+     "ON i.game_id = g.game_id",
+     "GROUP BY g.game_id, g.title",
+     "ORDER BY sold DESC",
+     "LIMIT 5;"
+    ],
+    "explain": [
+     "The quantity comes from order_items, and the title comes from games.",
+     "Silver Run is first, with 403 copies."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "GROUP BY c.first_name,\n  c.last_name",
+     "why": "35 customers are called Omar Lopez. This puts their orders in one group.",
+     "right": "GROUP BY c.customer_id,\n  c.first_name,\n  c.last_name"
+    },
+    {
+     "wrong": "A customer with no orders shows as 0",
+     "why": "INNER JOIN leaves that customer out, so there is no row at all.",
+     "right": "The customer is missing from the result."
+    }
+   ],
+   "remember": [
+    "Join first, then group, then sort.",
+    "Group by the key as well as the name, because names can repeat.",
+    "INNER JOIN leaves out customers with no orders, so they never show as 0."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Order lines by genre",
+     "task": "<p>Show each genre and how many order lines it has.</p>",
+     "starter": [
+      "-- Order lines by genre"
+     ],
+     "solution": [
+      "SELECT g.genre, COUNT(*)",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "GROUP BY g.genre;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>7 rows.</li><li>Racing has the most: 42,169.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Cities in 2026",
+     "task": "<p>Show each city and its number of orders in 2026, biggest first.</p>",
+     "starter": [
+      "-- Cities in 2026"
+     ],
+     "solution": [
+      "SELECT c.city,",
+      "  COUNT(*) AS total",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE o.order_date",
+      "  LIKE '2026%'",
+      "GROUP BY c.city",
+      "ORDER BY total DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>9 rows: 8 cities, and one row for customers with no city.</li><li>2026 is a part year, because the orders stop in November.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Swap two lines",
+     "task": "<p>This query stops with an error. Fix it so it shows the games with 380 or more copies sold.</p>",
+     "starter": [
+      "SELECT g.title,",
+      "  SUM(i.quantity) AS sold",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "HAVING SUM(i.quantity) >= 380",
+      "GROUP BY g.game_id, g.title;"
+     ],
+     "solution": [
+      "SELECT g.title,",
+      "  SUM(i.quantity) AS sold",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "GROUP BY g.game_id, g.title",
+      "HAVING SUM(i.quantity) >= 380;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>HAVING goes after GROUP BY.</li><li>4 games.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
