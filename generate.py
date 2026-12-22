@@ -739,6 +739,8 @@ PYTHON_CARDS = [
      "M4 4h16v16H4zM10 9v6.5a2 2 0 0 1-4 0M17.5 9.5a2 2 0 0 0-3.5 1c0 2.5 4 1.5 4 4a2 2 0 0 1-3.8 1"),
     ("sql-course", "SQL Basic", "Ask questions of data",
      "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"),
+    ("sql-course-2", "SQL Intermediate", "Group rows and join tables",
+     "M4 5c0-1.1 2.7-2 6-2s6 .9 6 2-2.7 2-6 2-6-.9-6-2zM4 5v11c0 1.1 2.7 2 6 2M16 5v5M4 10.5c0 1.1 2.7 2 6 2M14 14h7v7h-7zM14 17.5h7"),
     ("python-course", "Python Basic", "Learn Python by drawing with the turtle",
      "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"),
     ("python-course-2", "Python Intermediate", "Real projects and Cambridge pseudocode",
@@ -747,7 +749,7 @@ PYTHON_CARDS = [
 
 
 def python_courses():
-    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "logo-course": LOGOCOURSE,
+    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "logo-course": LOGOCOURSE,
              "logo-course-2": LOGOCOURSE2, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
@@ -756,7 +758,7 @@ def python_courses():
 # Each heading has sub-headings (like the PDF Tools groups in the Tools menu), shown on the right of the desktop panel.
 COURSE_SUBGROUPS = [
     ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2")), ("Logo", ("logo-course", "logo-course-2"))]),
-    ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("JavaScript", ("js-course",)), ("Databases", ("sql-course",))]),
+    ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("JavaScript", ("js-course",)), ("Databases", ("sql-course", "sql-course-2"))]),
     ("Programming", [("Python", ("python-course", "python-course-2"))]),
 ]
 COURSE_GROUPS = [(heading, tuple(k for _, keys in subs for k in keys)) for heading, subs in COURSE_SUBGROUPS]
@@ -2259,6 +2261,7 @@ HOME_ICONS = {
     "excel-course": "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16",
     "excel-igcse": "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16M14 11.5l2 2 3.5-4",
     "sql-course": "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+    "sql-course-2": "M4 5c0-1.1 2.7-2 6-2s6 .9 6 2-2.7 2-6 2-6-.9-6-2zM4 5v11c0 1.1 2.7 2 6 2M16 5v5M4 10.5c0 1.1 2.7 2 6 2M14 14h7v7h-7zM14 17.5h7",
     "revision": "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
     "tools": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
     "news": "M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3",
@@ -2355,13 +2358,14 @@ def home_content(lessons=(), news=()):
     xl1 = sum(len(s.get("lessons", [])) for s in EXCELCOURSE.get("sections", []))
     xl2 = sum(len(s.get("lessons", [])) for s in EXCELCOURSE2.get("sections", []))
     sql1 = sum(len(s.get("lessons", [])) for s in SQLCOURSE.get("sections", []))
+    sql2 = sum(len(s.get("lessons", [])) for s in SQLCOURSE2.get("sections", []))
     logo1 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE.get("sections", []))
     logo2 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE2.get("sections", []))
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
-    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2 + xl1 + xl2 + sql1, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
-             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2) + bool(EXCELCOURSE) + bool(EXCELCOURSE2) + bool(SQLCOURSE), "courses")]
+    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2 + xl1 + xl2 + sql1 + sql2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
+             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2) + bool(EXCELCOURSE) + bool(EXCELCOURSE2) + bool(SQLCOURSE) + bool(SQLCOURSE2), "courses")]
     stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
 
     hero = (
@@ -2398,7 +2402,9 @@ def home_content(lessons=(), news=()):
                     "Your first real programming, right in the browser. Learn variables, decisions, loops, functions and lists in the console, then make web pages react to clicks and typing.")]
          if JSCOURSE else []) + ([home_tile("sql-course/index.html", "sql-course", plural(sql1, "lesson"), "SQL Basic",
                     "Learn to ask a database questions. Type real SQL in the browser, see the result table at once, and search a games shop's data, from 40 games to 100,000 orders.")]
-         if SQLCOURSE else []) + ([home_tile("excel-course/index.html", "excel-course", plural(xl1, "lesson"), "Excel Basic",
+         if SQLCOURSE else []) + ([home_tile("sql-course-2/index.html", "sql-course-2", plural(sql2, "lesson"), "SQL Intermediate",
+                    "The next step after SQL Basic. Group rows to get totals for each month or genre, join tables together, and answer bigger questions on 100,000 orders.")]
+         if SQLCOURSE2 else []) + ([home_tile("excel-course/index.html", "excel-course", plural(xl1, "lesson"), "Excel Basic",
                     "Never used a spreadsheet? Start here. Practise in a spreadsheet right on the page, with instant checks, then try each section in Excel with a practice file.")]
          if EXCELCOURSE else []) + ([home_tile("excel-igcse/index.html", "excel-igcse", plural(xl2, "lesson"), "Excel for IGCSE ICT",
                     "Spreadsheets the exam way. Practise models, insert and delete, CSV files and more in a spreadsheet on the page, with exam tips and tasks in the style of the IGCSE ICT paper.")]
@@ -2545,6 +2551,7 @@ FOOTER_EXPLORE = [
     ("HTML and CSS Advanced", "html-course-2/index.html"),
     ("JavaScript Basic", "js-course/index.html"),
     ("SQL Basic", "sql-course/index.html"),
+    ("SQL Intermediate", "sql-course-2/index.html"),
     ("Python Basic", "python-course/index.html"),
     ("Python Intermediate", "python-course-2/index.html"),
     ("Excel Basic", "excel-course/index.html"),
@@ -2768,7 +2775,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "sql-course": "SQL Basic, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -5480,7 +5487,11 @@ EXCELCOURSE2 = {}
 # database in files/sql-course (made by scripts/make_shop_db.py). A step's "db" picks the file (default shop-small). Code steps
 # have "starter", "solution" and SQL_CHECK_TYPES checks; Submit runs the learner's query and the solution on fresh copies and compares.
 SQLCOURSE = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, SQLCOURSE, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2]
+# SQL Intermediate "Group and Join Your Data" (/sql-course-2/): the same editor, engine and shop files as SQL Basic. Two more database
+# names (SQL_DBS): "shop-small-fk" is shop-small with foreign keys switched on, and "shop-visits" is one table of 1,000,000 rows (250,000
+# on phones) that js/sql-worker.js makes on the page, for indexes.
+SQLCOURSE2 = {}
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, SQLCOURSE, SQLCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -5500,6 +5511,8 @@ PC_COURSE_SETUP = {
                       "app": "computelounge-logo-course-2", "script_course": "logo-course-2", "lang": "logo"},
     "sql-course": {"nav": "sql-course", "crumb": "SQL Basic", "store": "computelounge-sqlcourse-v1",
                    "app": "computelounge-sql-course", "script_course": "sql-course", "lang": "sql"},
+    "sql-course-2": {"nav": "sql-course-2", "crumb": "SQL Intermediate", "store": "computelounge-sqlcourse2-v1",
+                     "app": "computelounge-sql-course-2", "script_course": "sql-course-2", "lang": "sql"},
     "excel-course": {"nav": "excel-course", "crumb": "Excel Basic", "store": "computelounge-excelcourse-v1",
                      "app": "computelounge-excel-course", "script_course": "excel-course", "lang": "sheet"},
     "excel-igcse": {"nav": "excel-igcse", "crumb": "Excel for IGCSE ICT", "store": "computelounge-excelcourse2-v1",
@@ -5573,9 +5586,10 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
 # this order, or any order with "order": false; capitals ignored), row_count ("is", "min", "max"), uses (the code uses "word", such
 # as WHERE, ORDER BY, LIKE or *, or one of "any"; "min"; comments and quoted text left out), runs (no error), table_state (after
-# the code, the hidden "query" gives the same rows as after the solution) and schema_has ("table" exists, with "columns" if given).
-SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "schema_has"}
-SQL_DBS = {"shop-small", "shop-large"}   # files/sql-course/shop-small.db, and shop-large.db.gz (the big data set, read only)
+# the code, the hidden "query" gives the same rows as after the solution), schema_has ("table" exists, with "columns" if given),
+# view_has ("view" exists, with "columns" if given) and index_has (any index on "table" that starts with "columns", in that order).
+SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "schema_has", "view_has", "index_has"}
+SQL_DBS = {"shop-small", "shop-large", "shop-small-fk", "shop-visits"}   # files/sql-course/shop-small.db, and shop-large.db.gz (the big data set, read only)
 PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is written: every editor in it starts from that file
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query"}
@@ -5641,6 +5655,10 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a table_state check needs a hidden \"query\" (such as SELECT * FROM games)")
                         if check["type"] == "schema_has" and not check.get("table"):
                             sys.exit(f"{where}: a schema_has check needs \"table\"")
+                        if check["type"] == "view_has" and not check.get("view"):
+                            sys.exit(f"{where}: a view_has check needs \"view\"")
+                        if check["type"] == "index_has" and not (check.get("table") and check.get("columns")):
+                            sys.exit(f"{where}: an index_has check needs \"table\" and \"columns\"")
                     if course["lang"] == "js":
                         if check["type"] == "uses" and not (check.get("word") or check.get("any")):
                             sys.exit(f"{where}: a \"uses\" check needs a word (such as let or for) or any: [words]")
@@ -6789,7 +6807,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('sql-course', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -6841,6 +6859,7 @@ def main():
     CSSCOURSE.update(load_pycourse("css-course"))
     JSCOURSE.update(load_pycourse("js-course"))
     SQLCOURSE.update(load_pycourse("sql-course"))
+    SQLCOURSE2.update(load_pycourse("sql-course-2"))
     EXCELCOURSE.update(load_pycourse("excel-course"))
     EXCELCOURSE2.update(load_pycourse("excel-igcse"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
