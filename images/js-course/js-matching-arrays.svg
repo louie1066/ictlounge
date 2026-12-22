@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three arrays that go together. Index 0: asks[0] is Capital of Japan?, opts[0] holds Kyoto, Tokyo and Osaka, and right[0] is Tokyo. Index 1: asks[1] is How many legs has a spider?, opts[1] holds 6, 10 and 8, and right[1] is 8.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Matching arrays: same index</text>
+  <rect x="20" y="62" width="600" height="168" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="34" y="116" width="58" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="63" y="156" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="110" y="104" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">asks[0]</text>
+  <rect x="244" y="76" width="358" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="423" y="104" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Capital of Japan?</text>
+  <text x="110" y="152" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">opts[0]</text>
+  <rect x="244" y="124" width="114" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="301" y="152" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Kyoto</text>
+  <rect x="366" y="124" width="114" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="423" y="152" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Tokyo</text>
+  <rect x="488" y="124" width="114" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="545" y="152" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Osaka</text>
+  <text x="110" y="200" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">right[0]</text>
+  <rect x="244" y="172" width="358" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="423" y="200" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tokyo</text>
+  <rect x="20" y="244" width="600" height="168" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="34" y="298" width="58" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="63" y="338" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="110" y="286" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">asks[1]</text>
+  <rect x="244" y="258" width="358" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="423" y="286" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">How many legs has a spider?</text>
+  <text x="110" y="334" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">opts[1]</text>
+  <rect x="244" y="306" width="114" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="301" y="334" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">6</text>
+  <rect x="366" y="306" width="114" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="423" y="334" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">10</text>
+  <rect x="488" y="306" width="114" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="545" y="334" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">8</text>
+  <text x="110" y="382" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">right[1]</text>
+  <rect x="244" y="354" width="358" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="423" y="382" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Question 0 needs answers 0 and right answer 0.</text>
+</svg>

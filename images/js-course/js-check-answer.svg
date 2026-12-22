@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Checking an answer. The player clicks a button. Is the text on the button equal to right[q]? If yes, add 1 to the score and show Correct! If no, show the right answer.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Checking an answer</text>
+  <rect x="150" y="60" width="340" height="62" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="99" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The player clicks a button</text>
+  <path d="M320 126V150" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="80" y="156" width="480" height="116" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="190" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is this the right answer?</text>
+  <rect x="130" y="204" width="380" height="52" rx="10" fill="#0b1220"/>
+  <text y="238.4" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="197.6 212.0 226.4 240.8" fill="#f8fafc">text</tspan><tspan x="255.2 269.6 284.0 298.4 312.8" fill="#e2e8f0"> === </tspan><tspan x="327.2 341.6 356.0 370.4 384.8 399.2 413.6 428.0" fill="#93c5fd">right[q]</tspan></text>
+  <path d="M170 276V318" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <text x="190" y="306" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <path d="M470 276V318" fill="none" stroke="#b91c1c" stroke-width="5" marker-end="url(#a)"/>
+  <text x="490" y="306" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="20" y="326" width="290" height="94" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="364" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">score++</text>
+  <text x="165" y="400" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Correct!</text>
+  <rect x="330" y="326" width="290" height="94" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="364" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No point</text>
+  <text x="475" y="400" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">No, it is Tokyo.</text>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Then turn the answer buttons off.</text>
+</svg>

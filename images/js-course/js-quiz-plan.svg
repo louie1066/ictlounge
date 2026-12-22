@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The plan of the quiz game. The question view shows the score, a question, three answer buttons and a Next button. After the last question, the game changes to the end view, which shows the final score and a Play again button. Play again goes back to the question view.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The plan: two views</text>
+  <rect x="20" y="64" width="280" height="320" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="160" y="98" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Question view</text>
+  <text x="160" y="134" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Score: 1</text>
+  <text x="160" y="168" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Capital of Japan?</text>
+  <rect x="60" y="184" width="200" height="38" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="160.0" y="210.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kyoto</text>
+  <rect x="60" y="230" width="200" height="38" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="160.0" y="256.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tokyo</text>
+  <rect x="60" y="276" width="200" height="38" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="160.0" y="302.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Osaka</text>
+  <rect x="100" y="332" width="120" height="40" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="160.0" y="359.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Next</text>
+  <rect x="396" y="64" width="224" height="320" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="508" y="98" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">End view</text>
+  <text x="508" y="180" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">You got</text>
+  <text x="508" y="214" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 out of 3.</text>
+  <rect x="424" y="270" width="168" height="48" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="508.0" y="301.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Play again</text>
+  <path d="M306 180H390" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="348" y="130" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">after</text>
+  <text x="348" y="153" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the last</text>
+  <path d="M390 300H306" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="348" y="332" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">play</text>
+  <text x="348" y="354" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">again</text>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Only one view is on the page at a time.</text>
+</svg>
