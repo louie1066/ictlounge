@@ -3138,9 +3138,10 @@
           if (k + 1 < size.length) { next[first[k + 1]] = Math.round((end + GAP + head - text - h - (table ? parseFloat(getComputedStyle(page.children[last[k]]).marginBottom) || 0 : 0)) * 10) / 10; }
           y = end + GAP;
         });
+        tables(paras).forEach(function (t) { t.cells.forEach(function (x, k) { if (k && next[t.at + k] === undefined && t.cells[k - 1].r === x.r) { next[t.at + k] = next[t.at + k - 1]; } }); });   // a table row on a new page: all its cells move down
         tops = next;
         css = tableStyles(paras).css;
-        first.slice(1).concat(Array.prototype.map.call(page.children, function (n, i) { return n.style.marginTop && !tops[i] ? i : -1; }).filter(function (i) { return i >= 0; })).forEach(function (i) {
+        Object.keys(next).map(Number).concat(Array.prototype.map.call(page.children, function (n, i) { return n.style.marginTop && !tops[i] ? i : -1; }).filter(function (i) { return i >= 0; })).forEach(function (i) {
           var want = css[i] + top(i), n = page.children[i];
           if ((n.getAttribute("style") || "") !== want) { if (want) { n.setAttribute("style", want); } else { n.removeAttribute("style"); } }
         });
