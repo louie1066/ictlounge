@@ -3,7 +3,7 @@
    Tap a switch to change it between 0 and 1; wires carrying 1 turn green and lamps light up. The truth table and the
    expression for each output update as the circuit changes. A circuit can also be drawn from an expression.
    Mouse and touch both work: drag a part to move it, tap a pin and then another pin to join them with a wire.
-   The 1s and 0s leaving each gate are shown beside it and can move along the wires. The board can be zoomed, made taller
+   The 1s and 0s going into and out of each gate are shown beside its pins. The board can be zoomed, made taller
    or shown full screen, and a drop-down explains why each gate gives 1 or 0. */
 (function () {
   "use strict";
@@ -249,7 +249,6 @@
         var g = svg("g", { "data-wire": w.id }, board);
         svg("path", { d: d, "class": "lg-wire-hit" }, g);
         svg("path", { d: d, "class": "lg-wire" + (on ? " lg-on" : "") + (isSelected("wire", w.id) ? " lg-selected" : "") }, g);
-        if (bitsChoice.value === "move") { moveBits(g, d, on ? 1 : 0); }
       });
 
       items.forEach(function (it) {
@@ -288,16 +287,6 @@
       return b;
     }
 
-    // 1s or 0s travelling along a wire, one about every 90 pixels. Their times count from when the page opened, so they
-    // carry on smoothly when the board is drawn again.
-    function moveBits(g, path, value) {
-      var length = g.lastChild.getTotalLength(), time = length / 45, count = Math.max(1, Math.round(length / 90));
-      for (var k = 0; k < count; k++) {
-        svg("animateMotion", { path: path, dur: time.toFixed(2) + "s", begin: (-k * time / count).toFixed(2) + "s", repeatCount: "indefinite" },
-          drawBit(g, 0, 0, value));
-      }
-    }
-
     function drawSwitch(g, it) {
       svg("rect", { x: 1, y: 1, width: 56, height: 34, rx: 6, "class": "lg-switch" + (it.value ? " lg-on" : "") }, g);
       var t = svg("text", { x: 15, y: 23, "class": "lg-name" }, g); t.textContent = it.name;
@@ -325,7 +314,14 @@
       if (sh.bubble) { svg("circle", { cx: sh.bubble, cy: 25, r: 4, "class": "lg-gate" }, g); }
       var t = svg("text", { x: it.type === "NOT" ? 28 : 33, y: 29, "class": "lg-gate-label" }, g);
       t.textContent = it.type;
-      if (bitsChoice.value !== "off") { drawBit(g, 73, 9, value); }
+      if (bitsChoice.checked) {
+        // Beside each pin: the first input above its line, the second below, the output above.
+        inPins(it).forEach(function (p, i) {
+          var w = wireInto(it.id, i);
+          drawBit(g, -2, i ? p[1] + 13 : p[1] - 13, w ? valueOf(w.from, null, {}) : 0);
+        });
+        drawBit(g, 73, 9, value);
+      }
       g.setAttribute("aria-label", it.type + " gate, output " + value);
     }
 
@@ -742,8 +738,6 @@
     }
     if (window.ResizeObserver) { new ResizeObserver(widthChanged).observe(frame); } else { window.addEventListener("resize", widthChanged); }
 
-    // Visitors who ask their device for less movement start with still numbers.
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { bitsChoice.value = "still"; }
 
     buildFromBox();   // start with the example already in the box
   }

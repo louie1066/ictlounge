@@ -5778,8 +5778,8 @@ html.js .share { display: block; }
 .lg-palette .quiz-button { min-width: 4.2rem; }
 .lg-tools { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 8px 0; }
 .lg-tool-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.lg-tool-group label { font-weight: 700; }
-.lg-tool-group .pdf-text { width: auto; }
+.lg-bits { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.lg-bits input { width: 20px; height: 20px; margin: 0; }
 .lg-tools [data-zoom] { min-width: 44px; }
 .lg-zoom-level { min-width: 3.2rem; text-align: center; font-weight: 700; }
 /* The frame scrolls when the zoomed board is bigger than it. */
@@ -5826,7 +5826,7 @@ html.js .share { display: block; }
 :root[data-theme="dark"] .lg-wire { stroke: #64748b; }
 :root[data-theme="dark"] .lg-wire.lg-on { stroke: #4ade80; }
 :root[data-theme="dark"] .lg-wiring .lg-pin-in .lg-pin-dot, :root[data-theme="dark"] .lg-pending .lg-pin-dot { fill: #60a5fa; stroke: #60a5fa; }
-/* The 1s and 0s beside the gates and moving along the wires: white on dark grey (0) or dark green (1), in both themes. */
+/* The 1s and 0s beside the gates: white on dark grey (0) or dark green (1), in both themes. */
 .lg-bit { pointer-events: none; }
 .lg-bit circle { fill: #475569; stroke: var(--surface); stroke-width: 1; }
 .lg-bit.lg-on circle { fill: #15803d; }
