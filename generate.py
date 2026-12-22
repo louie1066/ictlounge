@@ -4660,7 +4660,7 @@ def blog_index_content(page_no=1):
         pic = timeline_picture(tl)
         sections.append((f'{tl["slug"]}/index.html', pic["image"], pic["image_alt"], tl["title"], plural(len(tl["entries"]), "development"), tl["summary"]))
     categories = "".join(
-        f'<a class="shelf" href="{href}"><img src="../{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async">'
+        f'<a class="shelf" href="{href}"><span class="story-pic"><img src="../{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async"></span>'
         f'<span class="shelf-name" role="heading" aria-level="3">{esc(name)}</span><span class="story-meta">{esc(n)}</span><span class="shelf-text">{esc(text)}</span></a>'
         for href, image, alt, name, n, text in ((h, i, a, m, c, SHELF_TEXT.get(h.split("/")[0], t)) for h, i, a, m, c, t in sections))
     hero = next((p for p in BLOG["posts"] if p["id"] == BLOG_HERO["post"]), BLOG["posts"][0])
