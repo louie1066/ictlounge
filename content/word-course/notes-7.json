@@ -1,0 +1,1963 @@
+{
+ "title": "Section 7 Notes: Tables",
+ "summary": "Detailed notes for Word Basic Section 7: decide when a table helps, insert one, move with Tab, add and delete rows and columns, set a header row, borders, shading, widths and alignment, and merge cells, with diagrams, pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "when-a-table-helps",
+   "lesson": "when-a-table-helps",
+   "title": "When a table helps",
+   "intro": "<p>Use a table when several things have the <strong>same kinds of facts</strong>. Each thing gets a row, and each kind of fact gets a column.</p><p>Do not use a table for a story or a letter. For steps or rules, use a list.</p>",
+   "terms": [
+    {
+     "term": "Table",
+     "say": "Facts set out in rows and columns, so that they are easy to find."
+    },
+    {
+     "term": "Row",
+     "say": "A line of boxes that goes across a table."
+    },
+    {
+     "term": "Column",
+     "say": "A line of boxes that goes down a table."
+    },
+    {
+     "term": "Cell",
+     "say": "One box in a table."
+    }
+   ],
+   "steps": [
+    "Ask: does each thing have the same kinds of facts?",
+    "Give each thing its own <strong>row</strong>.",
+    "Give each kind of fact its own <strong>column</strong>.",
+    "To read a table, find the row and go across to the right column."
+   ],
+   "word": {
+    "mouse": "Click in any cell to see the tabs Table Design and Table Layout",
+    "note": "To select a whole table, click the small box with four arrows at its top left corner."
+   },
+   "images": [
+    {
+     "src": "word-course/when-a-table-helps.svg",
+     "alt": "The same facts twice. As sentences, the days and rooms of three clubs are long to search. In a table with the columns Club, Day and Room, they are quick to search",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/parts-of-a-table.svg",
+     "alt": "A table with 4 rows and 3 columns. An arrow points to a row, which goes across. An arrow points to a column, which goes down. An arrow points to one cell, which is one box",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Who does what?",
+    "intro": "<p>Find out who feeds the fish. Then change the day to <strong>Thursday</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Job",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+      },
+      {
+       "t": "Who",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Day",
+       "f": "ls:1 sa:0",
+       "c": "0,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Water the plants",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Ivo",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Monday",
+       "f": "ls:1 sa:0",
+       "c": "1,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Feed the fish",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Sana",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Friday",
+       "f": "ls:1 sa:0",
+       "c": "2,2,1,1;none;tlbr"
+      },
+      ""
+     ]
+    },
+    "explain": [
+     "Look down the first column to <strong>Feed the fish</strong>.",
+     "Go across to the column <strong>Who</strong>. It is Sana.",
+     "Click in the cell <strong>Friday</strong> and type over it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using rows of spaces to make columns",
+     "why": "The columns move as soon as you change a word or the font.",
+     "right": "Use a table"
+    },
+    {
+     "wrong": "Putting two facts in one cell",
+     "why": "Nobody can compare “3 kg, blue” with “red, 2 kg”.",
+     "right": "Make a column for the weight and a column for the colour"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One missing fact",
+     "task": "<p>Sana has a new job: she waters the plants on <strong>Tuesday</strong>. Fill in the empty cells.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Job",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Who",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water the plants",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Feed the fish",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Sana",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Job",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Who",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water the plants",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Sana",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tuesday",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Feed the fish",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Sana",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Find the row Water the plants. Type Sana under Who and Tuesday under Day.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "From sentences to a table",
+     "task": "<p>Put these facts in the table: The small tent sleeps 2 people and weighs 3 kg. The big tent sleeps 6 people and weighs 9 kg.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Tent",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "People",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Weight",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Small",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Big",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Tent",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "People",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Weight",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Small",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3 kg",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Big",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "9 kg",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Each tent has a row. The number of people goes under People, and the weight goes under Weight.</p>"
+    }
+   ],
+   "remember": [
+    "Use a table when each thing has the same kinds of facts, such as a day, a time and a place."
+   ]
+  },
+  {
+   "id": "insert-a-table",
+   "lesson": "insert-a-table",
+   "title": "Insert a table and move with Tab",
+   "intro": "<p>A new table goes where the cursor is. Word asks for the number of <strong>columns first</strong>, then the number of rows.</p><p>It does not matter if you choose too few rows. <kbd>Tab</kbd> in the last cell makes a new one.</p>",
+   "terms": [
+    {
+     "term": "Table grid",
+     "say": "The small squares under Insert &gt; Table. Point at them to choose how many columns and rows you want."
+    },
+    {
+     "term": "Tab key",
+     "say": "The key that moves the cursor to the next cell."
+    }
+   ],
+   "steps": [
+    "Click the empty line where you want the table.",
+    "Click <strong>Insert</strong> &gt; <strong>Table</strong>.",
+    "Point at the squares until you see the right size, such as <strong>3x4 Table</strong>. Then click.",
+    "Type in the first cell and press <kbd>Tab</kbd>.",
+    "In the last cell, press <kbd>Tab</kbd> for a new row."
+   ],
+   "word": {
+    "path": "Insert > Table",
+    "note": "Point at the squares and click. For a bigger table, click <strong>Insert Table</strong> under the squares and type the numbers. On our page, a new table can have up to 6 columns and 8 rows.",
+    "win": "Tab (next cell), Shift + Tab (the cell before)"
+   },
+   "images": [
+    {
+     "src": "word-course/insert-a-table-grid.svg",
+     "alt": "The small squares under Insert, Table. The pointer is on the square three across and four down, and Word says 3x4 Table. The new table has 3 columns and 4 rows",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/tab-between-cells.svg",
+     "alt": "A table with the cells numbered 1 to 9. The Tab key goes from cell to cell in that order, along each row and then to the next row. In the last cell, Tab makes a new row. Shift and Tab together go back to the cell before",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A small table for two films",
+    "intro": "<p>Make a table with 2 columns and 3 rows on the empty line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Film Night",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "",
+      "Bring your own popcorn."
+     ],
+     "tools": [
+      "table"
+     ]
+    },
+    "explain": [
+     "Click the empty line. Click <strong>Table</strong> and choose <strong>2x3</strong>.",
+     "Type <strong>Film</strong>, press <kbd>Tab</kbd> and type <strong>Time</strong>.",
+     "Fill in two films. Then press <kbd>Tab</kbd> in the last cell to make room for one more."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing Enter to go to the next cell",
+     "why": "Enter starts a new line inside the same cell, and the row gets taller.",
+     "right": "Press Tab"
+    },
+    {
+     "wrong": "Mixing up columns and rows",
+     "why": "2x5 Table is a tall table: 2 columns and 5 rows.",
+     "right": "Read the size as columns, then rows"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more row",
+     "task": "<p>Add a row for <strong>Rosa</strong>. Her birthday is on <strong>12 August</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Name",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Birthday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Ivo",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3 May",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "table"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Name",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Birthday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Ivo",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3 May",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Rosa",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12 August",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Click after 3 May, in the last cell. Press Tab, type Rosa, press Tab and type 12 August.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A table of drinks",
+     "task": "<p>Insert a table with 2 columns and 3 rows on the empty line. Type <strong>Drink</strong> and <strong>Price</strong> in the top row. Add tea for 1.20 and milk for 0.90.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Drinks",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "",
+       "Please bring your own cup."
+      ],
+      "tools": [
+       "table"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drinks",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tea",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1.20",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Milk",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "0.90",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       "Please bring your own cup."
+      ]
+     },
+     "explain": "<p>Click the empty line, click Table and choose 2x3. Type each word and press Tab after it.</p>"
+    }
+   ],
+   "remember": [
+    "Press Tab to go to the next cell and Shift + Tab to go back.",
+    "Press Tab in the last cell to add a new row."
+   ]
+  },
+  {
+   "id": "add-and-delete-rows-and-columns",
+   "lesson": "add-and-delete-rows-and-columns",
+   "title": "Add and delete rows and columns",
+   "intro": "<p>The <strong>Table Layout</strong> tab changes the size of a table. All its tools start from the cell with the cursor, so click in the right row or column first.</p>",
+   "terms": [
+    {
+     "term": "Table Layout tab",
+     "say": "A tab of tools for rows, columns and cells. It shows only when the cursor is in a table."
+    },
+    {
+     "term": "Insert Below",
+     "say": "Adds an empty row under the row you are in."
+    }
+   ],
+   "steps": [
+    "Click in the row or column beside the place for the new one.",
+    "On the <strong>Table Layout</strong> tab, click <strong>Insert Above</strong>, <strong>Insert Below</strong>, <strong>Insert Left</strong> or <strong>Insert Right</strong>.",
+    "To take a row away, click in it. Then click <strong>Delete</strong> &gt; <strong>Delete Rows</strong>.",
+    "To empty cells, select them and press the <kbd>Delete</kbd> key."
+   ],
+   "word": {
+    "path": "Table Layout > Insert Above, Insert Below, Insert Left or Insert Right",
+    "note": "You can also move the pointer to the edge of the table, between two rows or two columns, and click the small plus sign. The <strong>Delete</strong> button is on the same tab. Choose <strong>Delete Columns</strong>, <strong>Delete Rows</strong> or <strong>Delete Table</strong>. You can also select the whole table and press <kbd>Backspace</kbd>."
+   },
+   "images": [
+    {
+     "src": "word-course/insert-rows-and-columns.svg",
+     "alt": "The cursor is in the middle cell of a table. Insert Above and Insert Below add a row. Insert Left and Insert Right add a column. All four start from the cell with the cursor",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/delete-key-or-delete-rows.svg",
+     "alt": "Two copies of a table of teams. With the Delete key, the words in the row go, but an empty row stays. With Delete Rows, the whole row goes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The school band",
+    "intro": "<p>Rosa has joined the band, and Mia has left.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Name",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;8,8"
+      },
+      {
+       "t": "Plays",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Tomas",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Drums",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Mia",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Guitar",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Idris",
+       "f": "ls:1 sa:0",
+       "c": "3,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Piano",
+       "f": "ls:1 sa:0",
+       "c": "3,1,1,1;none;tlbr"
+      },
+      ""
+     ],
+     "tools": [
+      "rows"
+     ]
+    },
+    "explain": [
+     "Click <strong>Idris</strong> and click <strong>Insert Below</strong>. Type <strong>Rosa</strong>, press <kbd>Tab</kbd> and type <strong>Violin</strong>.",
+     "Click <strong>Mia</strong>. Click <strong>Delete</strong> &gt; <strong>Delete Rows</strong>.",
+     "Click <strong>Plays</strong> and click <strong>Insert Right</strong>. Now there is room for a phone number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing the Delete key to remove a row",
+     "why": "The words go, but an empty row stays in the table.",
+     "right": "Table Layout > Delete > Delete Rows"
+    },
+    {
+     "wrong": "Leaving empty rows to make space",
+     "why": "The reader thinks that something is missing. A screen reader reads the empty cells too.",
+     "right": "Delete the empty rows"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Take one away",
+     "task": "<p><strong>Tomas</strong> has left the band. Delete his row.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Name",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Plays",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tomas",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Drums",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Mia",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Guitar",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Idris",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Piano",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Name",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Plays",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Mia",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Guitar",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Idris",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Piano",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Click Tomas. Click Delete, then Delete Rows.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "In the right place",
+     "task": "<p>Add <strong>Lena</strong>, who plays the <strong>flute</strong>, between Tomas and Mia.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Name",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Plays",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tomas",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Drums",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Mia",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Guitar",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Idris",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Piano",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Name",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Plays",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tomas",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Drums",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Lena",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Flute",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Mia",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Guitar",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Idris",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Piano",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Click Tomas and click Insert Below, or click Mia and click Insert Above. Then type Lena, press Tab and type Flute.</p>"
+    }
+   ],
+   "remember": [
+    "Click in the table first, then use the Table Layout tab.",
+    "The Delete key empties the cells you select. It does not take the row away."
+   ]
+  },
+  {
+   "id": "header-row-borders-and-shading",
+   "lesson": "header-row-borders-and-shading",
+   "title": "Header row, borders and shading",
+   "intro": "<p>The top row should say what is in each column. Do three things with it:</p><ul><li>Switch on <strong>Header Row</strong>, for Word and for screen readers.</li><li>Make it <strong>bold</strong>.</li><li>Give it <strong>shading</strong> with good contrast.</li></ul>",
+   "terms": [
+    {
+     "term": "Header row",
+     "say": "The top row of a table. It says what is in each column."
+    },
+    {
+     "term": "Table Design tab",
+     "say": "A tab of tools that change how a table looks."
+    },
+    {
+     "term": "Border",
+     "say": "A line around a cell or a table."
+    },
+    {
+     "term": "Shading",
+     "say": "A colour that fills the background of a cell."
+    }
+   ],
+   "steps": [
+    "Click in the table. On the <strong>Table Design</strong> tab, tick <strong>Header Row</strong>.",
+    "Select the top row and make it bold.",
+    "Click <strong>Shading</strong> and choose a light colour.",
+    "To change the lines, select the table and click <strong>Borders</strong>."
+   ],
+   "word": {
+    "path": "Table Design > Header Row",
+    "note": "In a new table, Header Row usually has a tick already. A long table can go on to a second page. To show the top row there too, click in it and choose <strong>Table Layout</strong> &gt; <strong>Repeat Header Rows</strong>. <strong>Shading</strong> and <strong>Borders</strong> are on the Table Design tab too."
+   },
+   "images": [
+    {
+     "src": "word-course/a-header-row.svg",
+     "alt": "The same table about trees twice. Without a header row, nobody knows what the numbers mean. With the header row Tree, Height in metres and Age, it is clear",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/shading-and-contrast.svg",
+     "alt": "Three tables with a shaded top row. Black text on blue is hard to read. Dark text on light shading and white text on dark shading are easy to read",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A top row that stands out",
+    "intro": "<p>Make the top row of this table easy to see.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Walk",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;0;5.3,5.3,5.3"
+      },
+      {
+       "t": "Length (km)",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Time",
+       "f": "ls:1 sa:0",
+       "c": "0,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Lake",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "4",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "1 hour",
+       "f": "ls:1 sa:0",
+       "c": "1,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Forest",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "9",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "3 hours",
+       "f": "ls:1 sa:0",
+       "c": "2,2,1,1;none;tlbr"
+      },
+      ""
+     ],
+     "tools": [
+      "design",
+      "biu",
+      "colour"
+     ]
+    },
+    "explain": [
+     "Click in the table and click <strong>Header Row</strong>.",
+     "Click <strong>Select</strong> &gt; <strong>Select Row</strong>, then click <strong>B</strong>.",
+     "Click <strong>Shading</strong> and choose <strong>Light Yellow</strong>. Then try <strong>Dark Blue</strong>: Word shows normal text in white on it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Black text on strong blue shading",
+     "why": "The contrast is weak, so many people cannot read it.",
+     "right": "Choose light shading, or make the text white"
+    },
+    {
+     "wrong": "Units in every cell, such as 4 km, 9 km",
+     "why": "It is a lot to read, and the numbers do not line up.",
+     "right": "Put the unit in the header row: Length (km)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Too dark",
+     "task": "<p>The top row is hard to read. Change its shading to <strong>Light Green</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Walk",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;blue;tlbr;1;5.3,5.3,5.3",
+        "look": "b"
+       },
+       {
+        "t": "Length (km)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;blue;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;blue;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Lake",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "4",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1 hour",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Forest",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3 hours",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "design"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Walk",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;lightgreen;tlbr;1;5.3,5.3,5.3",
+        "look": "b"
+       },
+       {
+        "t": "Length (km)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;lightgreen;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;lightgreen;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Lake",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "4",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1 hour",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Forest",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3 hours",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Select the top row. Click Shading, then Light Green.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Lines for a list of walks",
+     "task": "<p>This table has no lines, and its top row is plain. Give it <strong>All Borders</strong>. Make the top row bold, with <strong>Light Blue</strong> shading.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Walk",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Length (km)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;"
+       },
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;"
+       },
+       {
+        "t": "Lake",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;"
+       },
+       {
+        "t": "4",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;"
+       },
+       {
+        "t": "1 hour",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;"
+       },
+       {
+        "t": "Forest",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;"
+       },
+       {
+        "t": "9",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;"
+       },
+       {
+        "t": "3 hours",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;"
+       },
+       ""
+      ],
+      "tools": [
+       "design",
+       "biu"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Walk",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;lightblue;tlbr;1;5.3,5.3,5.3",
+        "look": "b"
+       },
+       {
+        "t": "Length (km)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;lightblue;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;lightblue;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Lake",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "4",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1 hour",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Forest",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3 hours",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Click Select, then Select Table. Click Borders, then All Borders. Next, select only the top row. Click B, then Shading and Light Blue.</p>"
+    }
+   ],
+   "remember": [
+    "Give every table a header row.",
+    "Use dark text on light shading, or white text on dark shading."
+   ]
+  },
+  {
+   "id": "column-width-and-alignment",
+   "lesson": "column-width-and-alignment",
+   "title": "Column width and text alignment",
+   "intro": "<p>Two small changes make a table much easier to read: columns that <strong>fit their words</strong>, and numbers that <strong>line up on the right</strong>.</p>",
+   "terms": [
+    {
+     "term": "Column width",
+     "say": "How wide a column is."
+    },
+    {
+     "term": "AutoFit Contents",
+     "say": "Makes each column wide enough for the words in it."
+    },
+    {
+     "term": "Cell alignment",
+     "say": "Where the text sits in a cell, such as on the left or in the center."
+    }
+   ],
+   "steps": [
+    "Click in the table.",
+    "Click <strong>AutoFit</strong> &gt; <strong>AutoFit Contents</strong>. You can also drag the line between two columns.",
+    "Select the cells with numbers.",
+    "Click <strong>Align Right</strong>, or press <kbd>Ctrl</kbd> + <kbd>R</kbd>."
+   ],
+   "word": {
+    "path": "Table Layout > AutoFit > AutoFit Contents",
+    "mouse": "Drag the line between two columns",
+    "note": "For an exact width, use the <strong>Width</strong> box on the same tab.",
+    "win": "Ctrl + R, for numbers"
+   },
+   "images": [
+    {
+     "src": "word-course/make-a-column-wider.svg",
+     "alt": "A table with narrow columns, where the words Subject, Geography and Mathematics break in two. In the second table the column is wide enough. You can drag the line between two columns, type a width, or use AutoFit Contents",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/words-left-numbers-right.svg",
+     "alt": "The same table of towns twice. With the numbers on the left, they are hard to compare. With the numbers on the right, their ends line up, and you can see at once that Lowmere has the most people",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Which one is the highest?",
+    "intro": "<p>Make this table easy to compare. (These mountains are not real.)</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Mountain",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;1.8,9",
+       "look": "b"
+      },
+      {
+       "t": "Height (m)",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr",
+       "look": "b"
+      },
+      {
+       "t": "Hill Top",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "640",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Grey Peak",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "2,310",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Old Man",
+       "f": "ls:1 sa:0",
+       "c": "3,0,1,1;none;tlbr"
+      },
+      {
+       "t": "1,075",
+       "f": "ls:1 sa:0",
+       "c": "3,1,1,1;none;tlbr"
+      },
+      ""
+     ],
+     "tools": [
+      "width",
+      "align"
+     ]
+    },
+    "explain": [
+     "Click in the table and click <strong>AutoFit Contents</strong>.",
+     "Drag from <strong>640</strong> down to <strong>1,075</strong>.",
+     "Click <strong>Align Right</strong>. The longest number is now easy to find."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making the text smaller so that it fits",
+     "why": "Small text is hard to read, and it does not match the rest of the page.",
+     "right": "Make the column wider"
+    },
+    {
+     "wrong": "Moving numbers with the space bar",
+     "why": "They never line up exactly.",
+     "right": "Select them and click Align Right"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A wider column",
+     "task": "<p>Make the first column <strong>4 cm</strong> wide.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Mountain",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;1.8,5",
+        "look": "b"
+       },
+       {
+        "t": "Height (m)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Hill Top",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "640",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Grey Peak",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2,310",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Old Man",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1,075",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "width"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Mountain",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4,5",
+        "look": "b"
+       },
+       {
+        "t": "Height (m)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Hill Top",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "640",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Grey Peak",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2,310",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Old Man",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1,075",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Click Mountain, type 4 in the Width box and press Enter.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Line them up",
+     "task": "<p>Move the three numbers to the <strong>right</strong>. Leave the top row on the left.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Mountain",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4,4",
+        "look": "b"
+       },
+       {
+        "t": "Height (m)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Hill Top",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "640",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Grey Peak",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2,310",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Old Man",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1,075",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "align",
+       "width"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Mountain",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4,4",
+        "look": "b"
+       },
+       {
+        "t": "Height (m)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Hill Top",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "640",
+        "f": "al:right ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Grey Peak",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2,310",
+        "f": "al:right ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Old Man",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1,075",
+        "f": "al:right ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Drag from 640 to 1,075. Then click Align Right.</p>"
+    }
+   ],
+   "remember": [
+    "Make a column wide enough for its longest word.",
+    "Put words on the left and line up numbers on the right."
+   ]
+  },
+  {
+   "id": "merge-and-split-cells",
+   "lesson": "merge-and-split-cells",
+   "title": "Merge cells, and when not to",
+   "intro": "<p><strong>Merge Cells</strong> makes one big cell. It is useful when one thing is the same for a whole row, such as lunch on every day.</p><p>But merged cells can confuse a screen reader, and they make a table harder to change. So merge only when you really need to.</p>",
+   "terms": [
+    {
+     "term": "Merge Cells",
+     "say": "Joins two or more cells to make one bigger cell."
+    },
+    {
+     "term": "Split Cells",
+     "say": "Divides one cell into smaller cells."
+    }
+   ],
+   "steps": [
+    "Select two or more cells that are next to each other.",
+    "On the <strong>Table Layout</strong> tab, click <strong>Merge Cells</strong>.",
+    "To go back, click in the big cell and click <strong>Split Cells</strong>. In Word, type how many columns and rows you want.",
+    "Put the title of the table on a line above it."
+   ],
+   "word": {
+    "path": "Table Layout > Merge Cells",
+    "mouse": "Right-click the selected cells, then click Merge Cells",
+    "note": "If you cannot see Merge Cells, check that you selected more than one cell. Word asks how many columns and rows you want. It can split any cell. On our page, Split Cells only takes a merged cell apart again."
+   },
+   "images": [
+    {
+     "src": "word-course/merge-and-split-cells.svg",
+     "alt": "A plan for three days. The word Lunch is in the first of three cells. Merge Cells makes one big cell for Lunch across the three days. Split Cells makes three cells again",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/title-above-the-table.svg",
+     "alt": "Two ways to give a table a title. A title in a merged top row can confuse a screen reader, because it counts the cells. A title on its own line above the table is better",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The hall is closed",
+    "intro": "<p>The hall is closed at 12:00 on both days.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Time",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+      },
+      {
+       "t": "Saturday",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Sunday",
+       "f": "ls:1 sa:0",
+       "c": "0,2,1,1;none;tlbr"
+      },
+      {
+       "t": "10:00",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Judo",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Dance",
+       "f": "ls:1 sa:0",
+       "c": "1,2,1,1;none;tlbr"
+      },
+      {
+       "t": "12:00",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Closed",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "",
+       "f": "ls:1 sa:0",
+       "c": "2,2,1,1;none;tlbr"
+      },
+      {
+       "t": "14:00",
+       "f": "ls:1 sa:0",
+       "c": "3,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Chess",
+       "f": "ls:1 sa:0",
+       "c": "3,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Judo",
+       "f": "ls:1 sa:0",
+       "c": "3,2,1,1;none;tlbr"
+      },
+      ""
+     ],
+     "tools": [
+      "merge",
+      "align"
+     ]
+    },
+    "explain": [
+     "Drag from <strong>Closed</strong> to the empty cell beside it.",
+     "Click <strong>Merge Cells</strong>, then <strong>Center</strong>.",
+     "Without a merged cell, you could type <strong>Closed</strong> two times. That is a good choice too, and it is easier for a screen reader."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A title in a merged top row",
+     "why": "Then the top row does not say what is in each column.",
+     "right": "Put the title above the table"
+    },
+    {
+     "wrong": "Merging cells that have different facts",
+     "why": "The reader cannot tell which fact belongs to which row.",
+     "right": "One fact in each cell"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One word for two days",
+     "task": "<p>Merge the cell <strong>Closed</strong> with the empty cell beside it, and put the word in the centre.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Judo",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Dance",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Closed",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "14:00",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Chess",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Judo",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "merge",
+       "align"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Judo",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Dance",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Closed",
+        "f": "al:center ls:1 sa:0",
+        "c": "2,1,1,2;none;tlbr"
+       },
+       {
+        "t": "14:00",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Chess",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Judo",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Drag from Closed to the empty cell. Click Merge Cells, then Center.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "No merged cells",
+     "task": "<p>Make this table easy for a screen reader. Split the merged cell, and type <strong>Closed</strong> under Sunday too.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Judo",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Dance",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Closed",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,2;none;tlbr"
+       },
+       {
+        "t": "14:00",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Chess",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Judo",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "merge",
+       "align"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Judo",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Dance",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Closed",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closed",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "14:00",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Chess",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Judo",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<p>Click Closed and click Split Cells. Then click the empty cell under Sunday and type Closed.</p>"
+    }
+   ],
+   "remember": [
+    "Merge cells only when you really need to. Merged cells can confuse a screen reader.",
+    "Put the title above the table, not in a merged row."
+   ]
+  }
+ ]
+}

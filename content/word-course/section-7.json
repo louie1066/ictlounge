@@ -1,0 +1,3627 @@
+{
+ "lessons": [
+  {
+   "id": "when-a-table-helps",
+   "title": "When a Table Helps",
+   "summary": "See what a table is, name its parts, and decide when to use one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Facts in a grid",
+     "html": "<p>Some facts are hard to read in sentences. A <strong>table</strong> puts them in a grid.</p><!--term--><p>Try it: read the sentence, then look at the table. When does the art club meet?</p>",
+     "terms": [
+      {
+       "word": "Table",
+       "say": "Facts set out in rows and columns, so that they are easy to find."
+      }
+     ],
+     "image": {
+      "src": "word-course/when-a-table-helps.svg",
+      "alt": "The same facts twice. As sentences, the days and rooms of three clubs are long to search. In a table with the columns Club, Day and Room, they are quick to search",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Chess is on Monday in Room 4, art is on Tuesday in Room 12, and drama is on Friday in the hall.",
+       {
+        "t": "Club",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Chess",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "4",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Art",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tuesday",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "12",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Drama",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Hall",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "after": "<p>Art is on Tuesday. In the table, you go to <strong>Art</strong> and look across. You do not have to read about the other clubs.</p>",
+     "word": {
+      "mouse": "Click in any cell to see the tabs Table Design and Table Layout",
+      "note": "To select a whole table, click the small box with four arrows at its top left corner."
+     },
+     "cheat": [
+      {
+       "code": "Table",
+       "say": "Facts in rows and columns"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is best in a table?",
+     "options": [
+      "The price and size of five tents",
+      "A letter to your aunt",
+      "A story about a storm",
+      "The rules of a club, one by one"
+     ],
+     "answer": 0,
+     "explain": "Every tent has the same kinds of facts: a price and a size. A letter and a story need paragraphs, and rules need a list.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Rows, columns and cells",
+     "html": "<p>A table has three parts with their own names.</p><!--term--><!--term--><!--term--><p>Try it: click the cell with the age of the <strong>parrot</strong>. Change <strong>12</strong> to <strong>13</strong>.</p>",
+     "terms": [
+      {
+       "word": "Row",
+       "say": "A line of boxes that goes across a table."
+      },
+      {
+       "word": "Column",
+       "say": "A line of boxes that goes down a table."
+      },
+      {
+       "word": "Cell",
+       "say": "One box in a table."
+      }
+     ],
+     "image": {
+      "src": "word-course/parts-of-a-table.svg",
+      "alt": "A table with 4 rows and 3 columns. An arrow points to a row, which goes across. An arrow points to a column, which goes down. An arrow points to one cell, which is one box",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Pet",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Age",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Food",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Rabbit",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Hay",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Parrot",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Seeds",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cat",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "7",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Fish",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "after": "<p>Only one cell changed. The number is in the row <strong>Parrot</strong> and in the column <strong>Age</strong>, so everyone knows what it means.</p>",
+     "word": {
+      "mouse": "Click in any cell to see the tabs Table Design and Table Layout",
+      "note": "To select a whole table, click the small box with four arrows at its top left corner."
+     },
+     "cheat": [
+      {
+       "code": "Row",
+       "say": "Goes across"
+      },
+      {
+       "code": "Column",
+       "say": "Goes down"
+      },
+      {
+       "code": "Cell",
+       "say": "One box"
+      }
+     ],
+     "remember": [
+      "Use a table when each thing has the same kinds of facts, such as a day, a time and a place."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You look in the row Museum and the column First bus. What do you find?",
+     "doc": {
+      "paras": [
+       {
+        "t": "Stop",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "First bus",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Next bus",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Park",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9:10",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "9:40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Museum",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9:25",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "9:55",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       }
+      ]
+     },
+     "options": [
+      "9:25",
+      "9:10",
+      "9:55",
+      "9:40"
+     ],
+     "answer": 0,
+     "explain": "Go to Museum and look across. Stop under First bus. That cell says 9:25.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A [[row]] goes across.",
+      "A [[column]] goes down.",
+      "One box is a [[cell]]."
+     ],
+     "extra": [
+      "page",
+      "ribbon"
+     ],
+     "explain": "You need these three words for nearly every table tool in Word."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: times lined up with spaces",
+     "html": "<p>Somebody used rows of spaces to make columns, and they do not line up. The empty table is the right place for these times.</p><ol><li>Type the facts about <strong>Park</strong> and <strong>Museum</strong> in the table.</li><li>Delete the two lines with spaces.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Bus Times",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Park        9:10      9:40",
+       "Museum     9:25       9:55",
+       {
+        "t": "Stop",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "First bus",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Next bus",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "select"
+      ]
+     },
+     "hint": "Click the empty cell under Stop and type Park. Press Tab to go to the next cell. At the end, select the two lines with spaces and press Delete.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The right words are in the right cells",
+       "fail": "Your table {got}. Read the line with spaces again, then type the word or time in that cell.",
+       "is": {
+        "cells": [
+         [
+          "Stop",
+          "First bus",
+          "Next bus"
+         ],
+         [
+          "Park",
+          "9:10",
+          "9:40"
+         ],
+         [
+          "Museum",
+          "9:25",
+          "9:55"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "no_space_padding",
+       "label": "The lines with rows of spaces are gone",
+       "fail": "{got} line(s) still have rows of spaces. Select them and press Delete."
+      },
+      {
+       "type": "text",
+       "label": "The heading is still there",
+       "fail": "The first line should say Bus Times. It says {got}.",
+       "para": 1,
+       "is": "Bus Times"
+      }
+     ],
+     "solution": [
+      "Bus Times",
+      "| Stop | First bus | Next bus |",
+      "| Park | 9:10 | 9:40 |",
+      "| Museum | 9:25 | 9:55 |",
+      ""
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three pets",
+     "html": "<p>Put these facts in the table:</p><ul><li>Pepper is 2 years old and eats seeds.</li><li>Biscuit is 9 years old and eats meat.</li><li>Olive is 4 years old and eats hay.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Our Pets",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Name",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Age",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Food",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Pepper",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Biscuit",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Olive",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "hint": "Find the row Pepper and the column Age, and type 2. Press Tab and type seeds. Then do the next row.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "Each fact is in the right cell",
+       "fail": "Your table {got}. Look at the row and the column of that cell.",
+       "is": {
+        "cells": [
+         [
+          "Name",
+          "Age",
+          "Food"
+         ],
+         [
+          "Pepper",
+          "2",
+          "seeds"
+         ],
+         [
+          "Biscuit",
+          "9",
+          "meat"
+         ],
+         [
+          "Olive",
+          "4",
+          "hay"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Our Pets",
+      "| Name | Age | Food |",
+      "| Pepper | 2 | Seeds |",
+      "| Biscuit | 9 | Meat |",
+      "| Olive | 4 | Hay |",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insert-a-table",
+   "title": "Insert a Table and Move With Tab",
+   "summary": "Put a new table on the page and fill it in with the keyboard.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Insert a table",
+     "html": "<p>To make a table, you say how many columns and rows it has.</p><!--term--><ol><li>Click the empty line under <strong>My Films</strong>.</li><li>Click <strong>Table</strong>.</li><li>Point at the squares until you see <strong>2x3 Table</strong>, then click. On a phone, type the two numbers.</li></ol>",
+     "terms": [
+      {
+       "word": "Table grid",
+       "say": "The small squares under Insert &gt; Table. Point at them to choose how many columns and rows you want."
+      }
+     ],
+     "image": {
+      "src": "word-course/insert-a-table-grid.svg",
+      "alt": "The small squares under Insert, Table. The pointer is on the square three across and four down, and Word says 3x4 Table. The new table has 3 columns and 4 rows",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "My Films",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "",
+       "Ask me about any of them!"
+      ],
+      "tools": [
+       "table"
+      ]
+     },
+     "after": "<p>The table has 2 columns and 3 rows. Word says the columns first. The cursor is in the first cell, ready for you to type.</p>",
+     "word": {
+      "path": "Insert > Table",
+      "note": "Point at the squares and click. For a bigger table, click <strong>Insert Table</strong> under the squares and type the numbers. On our page, a new table can have up to 6 columns and 8 rows."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Table",
+       "say": "Puts a table at the cursor"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You choose 4x2 Table. What do you get?",
+     "options": [
+      "4 columns and 2 rows",
+      "4 rows and 2 columns",
+      "4 tables with 2 cells",
+      "2 tables with 4 cells"
+     ],
+     "answer": 0,
+     "explain": "The number of columns comes first, then the number of rows.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Tab from cell to cell",
+     "html": "<p>You do not need the mouse to fill in a table.</p><!--term--><p>Try it: click after <strong>Name</strong> and press <kbd>Tab</kbd>. Type <strong>Birthday</strong>. Go on with <kbd>Tab</kbd> until you are in the last cell. Then press <kbd>Tab</kbd> once more. On a phone, use the Tab button under the page.</p>",
+     "terms": [
+      {
+       "word": "Tab key",
+       "say": "The key that moves the cursor to the next cell."
+      }
+     ],
+     "image": {
+      "src": "word-course/tab-between-cells.svg",
+      "alt": "A table with the cells numbered 1 to 9. The Tab key goes from cell to cell in that order, along each row and then to the next row. In the last cell, Tab makes a new row. Shift and Tab together go back to the cell before",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Name",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Ivo",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3 May",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Sana",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9 July",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "after": "<p>After the last cell, <kbd>Tab</kbd> made a new row. So you can start with a small table and let it grow.</p>",
+     "word": {
+      "win": "Tab (next cell), Shift + Tab (the cell before)",
+      "note": "To put a tab space inside a cell, press <kbd>Ctrl</kbd> + <kbd>Tab</kbd>."
+     },
+     "cheat": [
+      {
+       "code": "Tab",
+       "say": "Next cell. In the last cell: a new row"
+      },
+      {
+       "code": "Shift + Tab",
+       "say": "The cell before"
+      }
+     ],
+     "remember": [
+      "Press Tab to go to the next cell and Shift + Tab to go back.",
+      "Press Tab in the last cell to add a new row."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The cursor is in the cell 1, at the bottom right. You press Tab. What happens?",
+     "doc": {
+      "paras": [
+       {
+        "t": "Item",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "How many",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Apples",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemons",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Bread",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       }
+      ]
+     },
+     "options": [
+      "A new empty row comes at the bottom",
+      "The cursor goes back to Item",
+      "The cursor leaves the table",
+      "A new column comes on the right"
+     ],
+     "answer": 0,
+     "explain": "It is the last cell of the table. There, Tab makes a new row, and you can go on typing.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Click [[Insert]], then Table.",
+      "2. Point at the [[squares]].",
+      "3. Type, then press [[Tab]]."
+     ],
+     "extra": [
+      "Enter",
+      "Home"
+     ],
+     "explain": "Tab moves on. Enter only starts a new line inside the same cell."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: words in the wrong cells",
+     "html": "<p>This shopping table is mixed up. The left column should have only things to buy, and the right column only numbers.</p><p>We need <strong>6 apples</strong>, <strong>3 lemons</strong> and <strong>1 bread</strong>. Correct the table.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Shopping",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Item",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "How many",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Apples",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemons",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Bread 1",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "hint": "Press Tab to go to a cell. Its words are selected, so you can type over them at once.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The right words are in the right cells",
+       "fail": "Your table {got}. Click that cell and correct it.",
+       "is": {
+        "cells": [
+         [
+          "Item",
+          "How many"
+         ],
+         [
+          "Apples",
+          "6"
+         ],
+         [
+          "Lemons",
+          "3"
+         ],
+         [
+          "Bread",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "The table still has 4 rows and 2 columns",
+       "fail": "Your table {got}. Click Undo, or Reset page.",
+       "is": {
+        "rows": 4,
+        "cols": 2
+       }
+      }
+     ],
+     "solution": [
+      "Shopping",
+      "| Item | How many |",
+      "| Apples | 6 |",
+      "| Lemons | 3 |",
+      "| Bread | 1 |",
+      ""
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who brings what?",
+     "html": "<p>Make a table for a picnic, on the empty line under <strong>Picnic</strong>.</p><ol><li>Insert a table with <strong>3 columns</strong> and <strong>4 rows</strong>.</li><li>Type <strong>Name</strong>, <strong>Food</strong> and <strong>Drink</strong> in the top row.</li><li>Fill in the other rows:<ul><li>Omar: rice salad, lemonade</li><li>Lena: fruit, water</li><li>Jun: sandwiches, apple juice</li></ul></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Picnic",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "",
+       "We meet at the lake at noon."
+      ],
+      "tools": [
+       "table"
+      ]
+     },
+     "hint": "Click the empty line. Click Table and choose 3x4. Type Name, press Tab, type Food, press Tab, and so on.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The table has 3 columns and 4 rows",
+       "fail": "Your table {got}. Undo and try again, or press Tab in the last cell to add a row.",
+       "is": {
+        "cols": 3,
+        "rows": 4
+       }
+      },
+      {
+       "type": "table",
+       "label": "Every cell has the right words",
+       "fail": "Your table {got}. Click that cell and correct it.",
+       "is": {
+        "cells": [
+         [
+          "Name",
+          "Food",
+          "Drink"
+         ],
+         [
+          "Omar",
+          "Rice salad",
+          "Lemonade"
+         ],
+         [
+          "Lena",
+          "Fruit",
+          "Water"
+         ],
+         [
+          "Jun",
+          "Sandwiches",
+          "Apple juice"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "The table is under the heading",
+       "fail": "Your table {got}. Click the empty line under Picnic before you insert it.",
+       "is": {
+        "after": 1
+       }
+      }
+     ],
+     "solution": [
+      "Picnic",
+      "| Name | Food | Drink |",
+      "| Omar | Rice salad | Lemonade |",
+      "| Lena | Fruit | Water |",
+      "| Jun | Sandwiches | Apple juice |",
+      "We meet at the lake at noon."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "add-and-delete-rows-and-columns",
+   "title": "Add and Delete Rows and Columns",
+   "summary": "Change the size of a table after you have made it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Add a row or a column",
+     "html": "<p>Click in the table, and Word shows two more tabs. This one has the tools you need now.</p><!--term--><!--term--><p>Try it: click <strong>Tuesday</strong> and click <strong>Insert Below</strong>. Type <strong>Wednesday</strong>. Then try <strong>Insert Right</strong>.</p>",
+     "terms": [
+      {
+       "word": "Table Layout tab",
+       "say": "A tab of tools for rows, columns and cells. It shows only when the cursor is in a table."
+      },
+      {
+       "word": "Insert Below",
+       "say": "Adds an empty row under the row you are in."
+      }
+     ],
+     "image": {
+      "src": "word-course/insert-rows-and-columns.svg",
+      "alt": "The cursor is in the middle cell of a table. Insert Above and Insert Below add a row. Insert Left and Insert Right add a column. All four start from the cell with the cursor",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Job",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Water the plants",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tuesday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Wash the car",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Thursday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Clean the fish tank",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows"
+      ]
+     },
+     "after": "<p>The new row went under the row with the cursor. The new column went to the right of it. The other columns became narrower to make room.</p>",
+     "word": {
+      "path": "Table Layout > Insert Above, Insert Below, Insert Left or Insert Right",
+      "note": "You can also move the pointer to the edge of the table, between two rows or two columns, and click the small plus sign."
+     },
+     "cheat": [
+      {
+       "code": "Insert Above / Below",
+       "say": "Adds a row"
+      },
+      {
+       "code": "Insert Left / Right",
+       "say": "Adds a column"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your list goes from A to Z. You need a new row between Ben and Dina. What do you do?",
+     "options": [
+      "Click Ben and choose Insert Below",
+      "Click Ben and choose Insert Above",
+      "Click Dina and choose Insert Below",
+      "Press Tab in the last cell"
+     ],
+     "answer": 0,
+     "explain": "Insert Below puts the row right under Ben, so it is above Dina. Tab in the last cell adds a row only at the bottom.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Delete the words, or the row?",
+     "html": "<p>The <kbd>Delete</kbd> key and <strong>Delete Rows</strong> do different jobs.</p><ol><li>Click <strong>Owls</strong>. Click <strong>Select</strong>, then <strong>Select Row</strong>.</li><li>Press <kbd>Delete</kbd>. What is left?</li><li>Now click <strong>Delete</strong> on the Table Layout row, then <strong>Delete Rows</strong>.</li></ol>",
+     "image": {
+      "src": "word-course/delete-key-or-delete-rows.svg",
+      "alt": "Two copies of a table of teams. With the Delete key, the words in the row go, but an empty row stays. With Delete Rows, the whole row goes",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Team",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Goals",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Foxes",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Owls",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Bears",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows"
+      ]
+     },
+     "after": "<p>First, only the words went, and an empty row stayed. <strong>Delete Rows</strong> took the row away too.</p>",
+     "word": {
+      "path": "Table Layout > Delete",
+      "note": "Choose <strong>Delete Columns</strong>, <strong>Delete Rows</strong> or <strong>Delete Table</strong>. You can also select the whole table and press <kbd>Backspace</kbd>."
+     },
+     "cheat": [
+      {
+       "code": "Delete key",
+       "say": "Empties the selected cells"
+      },
+      {
+       "code": "Table Layout > Delete",
+       "say": "Takes away rows, columns or the table"
+      }
+     ],
+     "remember": [
+      "Click in the table first, then use the Table Layout tab.",
+      "The Delete key empties the cells you select. It does not take the row away."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You select the row Bears and press the Delete key. How many rows does the table have now?",
+     "doc": {
+      "paras": [
+       {
+        "t": "Team",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Goals",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Foxes",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Bears",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Owls",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       }
+      ]
+     },
+     "options": [
+      "4 rows, and one is empty",
+      "3 rows",
+      "3 rows, and one is empty",
+      "No rows, because the table is gone"
+     ],
+     "answer": 0,
+     "explain": "The Delete key takes only the words. The row stays, so there are still 4 rows.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Which tool do you need?",
+     "code": [
+      "A new row under this one:",
+      "[[Insert Below]]",
+      "Take a whole column away:",
+      "[[Delete Columns]]",
+      "Only empty the cells:",
+      "[[Delete key]]"
+     ],
+     "extra": [
+      "Insert Left"
+     ],
+     "explain": "Click in the right row or column first. The tools start from there."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: an extra team",
+     "html": "<p>Two things are wrong with this table of football results: it has an <strong>empty row</strong>, and the <strong>Foxes</strong> are in it twice.</p><p>Delete the two rows that should not be there.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Results",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Team",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Goals",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Foxes",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Bears",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Foxes",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Owls",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows"
+      ]
+     },
+     "hint": "Click in the empty row. Click Delete, then Delete Rows. Do the same with the second row for the Foxes.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "There are no empty rows",
+       "fail": "Your table {got}. Click in the empty row, then click Delete and Delete Rows.",
+       "is": {
+        "full": true
+       }
+      },
+      {
+       "type": "table",
+       "label": "The table has 4 rows",
+       "fail": "Your table {got}. It should have the header row and three teams.",
+       "is": {
+        "rows": 4
+       }
+      },
+      {
+       "type": "table",
+       "label": "Each team is there once",
+       "fail": "Your table {got}. Click Undo if you deleted the wrong row.",
+       "is": {
+        "cells": [
+         [
+          "Team",
+          "Goals"
+         ],
+         [
+          "Foxes",
+          "3"
+         ],
+         [
+          "Bears",
+          "2"
+         ],
+         [
+          "Owls",
+          "1"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Results",
+      "| Team | Goals |",
+      "| Foxes | 3 |",
+      "| Bears | 2 |",
+      "| Owls | 1 |",
+      "",
+      "[Delete row 3]",
+      "[Delete row 4]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a reading log",
+     "html": "<p>Bring this reading log up to date.</p><ol><li>Delete the row for <strong>The Glass Garden</strong>.</li><li>Add a row at the end: <strong>Seven Small Boats</strong>, <strong>96</strong> pages.</li><li>Add a column on the right with the heading <strong>Stars</strong>. Give Owl Street <strong>4</strong>, Night Train North <strong>5</strong> and Seven Small Boats <strong>3</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "My Reading Log",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Book",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Pages",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Owl Street",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "142",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "The Glass Garden",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "210",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Night Train North",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "188",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows"
+      ]
+     },
+     "hint": "Click The Glass Garden, click Delete, then Delete Rows. Click Night Train North and click Insert Below. Then click Pages and click Insert Right.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The Glass Garden is gone",
+       "fail": "Your table {got}. Click in that row, then click Delete and Delete Rows.",
+       "is": {
+        "lacks": [
+         "The Glass Garden"
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "The table has 4 rows and 3 columns",
+       "fail": "Your table {got}. Check that there is one new row and one new column, and no empty ones.",
+       "is": {
+        "rows": 4,
+        "cols": 3
+       }
+      },
+      {
+       "type": "table",
+       "label": "The right words are in the right cells",
+       "fail": "Your table {got}. Click that cell and correct it.",
+       "is": {
+        "cells": [
+         [
+          "Book",
+          "Pages",
+          "Stars"
+         ],
+         [
+          "Owl Street",
+          "142",
+          "4"
+         ],
+         [
+          "Night Train North",
+          "188",
+          "5"
+         ],
+         [
+          "Seven Small Boats",
+          "96",
+          "3"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "My Reading Log",
+      "| Book | Pages | Stars |",
+      "| Owl Street | 142 | 4 |",
+      "| Night Train North | 188 | 5 |",
+      "| Seven Small Boats | 96 | 3 |",
+      "",
+      "[Delete row 3]",
+      "[Insert row below row 3]",
+      "[Insert column right of column 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "header-row-borders-and-shading",
+   "title": "Header Row, Borders and Shading",
+   "summary": "Tell the reader what each column means, and make the table easy to read.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Give the columns names",
+     "html": "<p>Without names, the reader has to guess what the numbers mean. The top row gives each column its name.</p><!--term--><!--term--><ol><li>Click in the table. On the <strong>Table Design</strong> row, switch on <strong>Header Row</strong>.</li><li>Select the top row: drag from the first cell to the last one, or click <strong>Select</strong> &gt; <strong>Select Row</strong>.</li><li>Click <strong>B</strong> for bold.</li></ol>",
+     "terms": [
+      {
+       "word": "Header row",
+       "say": "The top row of a table. It says what is in each column."
+      },
+      {
+       "word": "Table Design tab",
+       "say": "A tab of tools that change how a table looks."
+      }
+     ],
+     "image": {
+      "src": "word-course/a-header-row.svg",
+      "alt": "The same table about trees twice. Without a header row, nobody knows what the numbers mean. With the header row Tree, Height in metres and Age, it is clear",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Tree",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;5.3,5.3,5.3"
+       },
+       {
+        "t": "Height (m)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Age",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Oak",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "150",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Birch",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "60",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "design",
+       "biu"
+      ]
+     },
+     "after": "<p><strong>Header Row</strong> did not change how this plain table looks. It tells Word which row is the header, and a screen reader can use that. The bold text is for the people who can see the table.</p>",
+     "word": {
+      "path": "Table Design > Header Row",
+      "note": "In a new table, Header Row usually has a tick already. A long table can go on to a second page. To show the top row there too, click in it and choose <strong>Table Layout</strong> &gt; <strong>Repeat Header Rows</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Table Design > Header Row",
+       "say": "Makes the top row the header"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does a table need a header row?",
+     "options": [
+      "It says what is in each column",
+      "It makes the table wider",
+      "It counts the rows",
+      "It stops other people changing it"
+     ],
+     "answer": 0,
+     "explain": "Without it, a number such as 20 could mean metres, years or money.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Lines and colours",
+     "html": "<p>A new table has lines around every cell. You can change them, and you can put a colour behind the words.</p><!--term--><!--term--><ol><li>Select the top row. Click <strong>Shading</strong> and choose <strong>Light Blue</strong>.</li><li>Try <strong>Blue</strong>. Can you still read the words?</li><li>Click <strong>Select</strong> &gt; <strong>Select Table</strong>. Click <strong>Borders</strong> and try <strong>No Border</strong>, then <strong>All Borders</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Border",
+       "say": "A line around a cell or a table."
+      },
+      {
+       "word": "Shading",
+       "say": "A colour that fills the background of a cell."
+      }
+     ],
+     "image": {
+      "src": "word-course/shading-and-contrast.svg",
+      "alt": "Three tables with a shaded top row. Black text on blue is hard to read. Dark text on light shading and white text on dark shading are easy to read",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Snack",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8",
+        "look": "b"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Soup",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3.00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Toast",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1.50",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Fruit",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "design",
+       "colour"
+      ]
+     },
+     "after": "<p>Black on <strong>Blue</strong> is hard to read. <strong>Light Blue</strong> is fine. On our page, a table with no borders has dotted lines, so that you can still see the cells. They do not print.</p>",
+     "word": {
+      "path": "Table Design > Shading, or Borders",
+      "note": "Click the small arrow beside each button. <strong>No Color</strong> takes the shading away, and <strong>No Border</strong> takes the lines away. Word also has ready-made looks called <strong>Table Styles</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Table Design > Shading",
+       "say": "Colours the background of cells"
+      },
+      {
+       "code": "Table Design > Borders",
+       "say": "Adds or takes away lines"
+      }
+     ],
+     "remember": [
+      "Give every table a header row.",
+      "Use dark text on light shading, or white text on dark shading."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The whole table is selected. You choose Borders, then No Border. What happens to the words?",
+     "doc": {
+      "paras": [
+       {
+        "t": "Snack",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;lightblue;tlbr;1;8,8",
+        "look": "b"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;lightblue;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Soup",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3.00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Toast",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1.50",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Fruit",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       }
+      ]
+     },
+     "options": [
+      "They stay in the same places",
+      "They become one paragraph",
+      "They disappear",
+      "They move to a new page"
+     ],
+     "answer": 0,
+     "explain": "Only the lines go. The words are still in cells, in the same rows and columns.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The [[header]] row names the",
+      "columns. [[Shading]] is a colour",
+      "behind the words. A [[border]]",
+      "is a line around a cell."
+     ],
+     "extra": [
+      "highlight",
+      "cursor"
+     ],
+     "explain": "All three are on the Table Design tab."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a top row nobody can read",
+     "html": "<p>The top row of this price table has black text on <strong>Blue</strong> shading, and Header Row is switched off.</p><ul><li>Make the top row easy to read: choose light shading, or make the text <strong>White</strong>.</li><li>Switch on <strong>Header Row</strong>.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Snack Bar",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Snack",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;blue;tlbr;0;8,8",
+        "look": "b"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;blue;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Soup",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3.00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Toast",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1.50",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Fruit",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "design",
+       "colour"
+      ]
+     },
+     "hint": "Select the top row. Click Shading and choose Light Blue. Then click Header Row.",
+     "checks": [
+      {
+       "type": "contrast",
+       "label": "Every word is easy to read",
+       "fail": "This word is hard to read: {got}. Choose lighter shading, or white text."
+      },
+      {
+       "type": "table",
+       "label": "Header Row is on",
+       "fail": "Your table {got}. Click in the table, then click Header Row.",
+       "is": {
+        "head": true
+       }
+      },
+      {
+       "type": "table",
+       "label": "The words have not changed",
+       "fail": "Your table {got}. Click that cell and correct it.",
+       "is": {
+        "cells": [
+         [
+          "Snack",
+          "Price"
+         ],
+         [
+          "Soup",
+          "3.00"
+         ],
+         [
+          "Toast",
+          "1.50"
+         ],
+         [
+          "Fruit",
+          "1.00"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Snack Bar",
+      "| Snack | Price |",
+      "| Soup | 3.00 |",
+      "| Toast | 1.50 |",
+      "| Fruit | 1.00 |",
+      "",
+      "[Row 1: Light Blue shading]",
+      "[Header Row on]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: swimming pool prices",
+     "html": "<p>This table has no lines, and its top row looks like all the others. Make it easy to read.</p><ol><li>Switch on <strong>Header Row</strong>.</li><li>Make the top row <strong>bold</strong> and give it <strong>shading</strong>. Choose a colour that is easy to read.</li><li>Give the whole table <strong>All Borders</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Pool Prices",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Ticket",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;;0;5.3,5.3,5.3"
+       },
+       {
+        "t": "Weekday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;"
+       },
+       {
+        "t": "Weekend",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;"
+       },
+       {
+        "t": "Child",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;"
+       },
+       {
+        "t": "2.50",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;"
+       },
+       {
+        "t": "3.00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;"
+       },
+       {
+        "t": "Adult",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;"
+       },
+       {
+        "t": "5.00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;"
+       },
+       {
+        "t": "6.00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;"
+       },
+       {
+        "t": "Family",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;"
+       },
+       {
+        "t": "12.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;"
+       },
+       {
+        "t": "14.00",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;"
+       },
+       ""
+      ],
+      "tools": [
+       "design",
+       "biu",
+       "colour"
+      ]
+     },
+     "hint": "Select the top row with Select, then Select Row. Click B, then Shading. Next click Select, then Select Table, then Borders and All Borders.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "Header Row is on",
+       "fail": "Your table {got}. Click in the table, then click Header Row.",
+       "is": {
+        "head": true
+       }
+      },
+      {
+       "type": "table",
+       "label": "The top row is bold",
+       "fail": "Your table {got}. Select the top row, then click B.",
+       "is": {
+        "head_look": {
+         "bold": true
+        }
+       }
+      },
+      {
+       "type": "table",
+       "label": "The top row has shading",
+       "fail": "Your table {got}. Select the top row, then click Shading.",
+       "is": {
+        "head_shaded": true
+       }
+      },
+      {
+       "type": "table",
+       "label": "Only the top row has shading",
+       "fail": "Your table {got}. Select the other rows and choose No Color.",
+       "is": {
+        "body_shaded": false
+       }
+      },
+      {
+       "type": "contrast",
+       "label": "Every word is easy to read",
+       "fail": "This word is hard to read: {got}. Choose lighter shading, or white text."
+      },
+      {
+       "type": "table",
+       "label": "Every cell has lines around it",
+       "fail": "Your table {got}. Select the whole table, then click Borders and All Borders.",
+       "is": {
+        "borders": "all"
+       }
+      }
+     ],
+     "solution": [
+      "Pool Prices",
+      "| Ticket | Weekday | Weekend |",
+      "| Child | 2.50 | 3.00 |",
+      "| Adult | 5.00 | 6.00 |",
+      "| Family | 12.00 | 14.00 |",
+      "",
+      "[Header Row on]",
+      "[Row 1: Bold, Light Green shading]",
+      "[Table: All Borders]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "column-width-and-alignment",
+   "title": "Column Width and Text Alignment",
+   "summary": "Give every word enough room, and line up numbers so that they are easy to compare.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Wide enough for the words",
+     "html": "<p>In a new table, all the columns have the same width. That is often wrong for your words.</p><!--term--><!--term--><p>Try it: click in the first column. Type <strong>5</strong> in the <strong>Width</strong> box and press <kbd>Enter</kbd>. Then click <strong>AutoFit Contents</strong>. With a mouse, you can also drag the line between two columns.</p>",
+     "terms": [
+      {
+       "word": "Column width",
+       "say": "How wide a column is."
+      },
+      {
+       "word": "AutoFit Contents",
+       "say": "Makes each column wide enough for the words in it."
+      }
+     ],
+     "image": {
+      "src": "word-course/make-a-column-wider.svg",
+      "alt": "A table with narrow columns, where the words Subject, Geography and Mathematics break in two. In the second table the column is wide enough. You can drag the line between two columns, type a width, or use AutoFit Contents",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Subject",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;1.6,7,7.4",
+        "look": "b"
+       },
+       {
+        "t": "Teacher",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Mathematics",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Ms Silva",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "7",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Geography",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Mr Okoro",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "12",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Photography",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Mr Lind",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "width"
+      ]
+     },
+     "after": "<p>Now every subject is on one line, and the column for the room is small, because it needs only a little space.</p>",
+     "word": {
+      "path": "Table Layout > AutoFit > AutoFit Contents",
+      "mouse": "Drag the line between two columns",
+      "note": "For an exact width, use the <strong>Width</strong> box on the same tab."
+     },
+     "cheat": [
+      {
+       "code": "AutoFit Contents",
+       "say": "Makes each column fit its words"
+      },
+      {
+       "code": "Width",
+       "say": "Sets an exact width in cm"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The word Photography breaks in two in its cell. What is the best way to correct it?",
+     "options": [
+      "Make the column wider",
+      "Press Enter in the middle of the word",
+      "Use a very small font size",
+      "Delete some of the letters"
+     ],
+     "answer": 0,
+     "explain": "The column is too narrow for the word. Drag its line, type a bigger width, or click AutoFit Contents.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Words left, numbers right",
+     "html": "<p>The align buttons you know from Section 4 work in cells too.</p><!--term--><p>Try it: click <strong>950</strong> and drag down to <strong>3,075</strong>, so that the three numbers are selected. Then click <strong>Align Right</strong>.</p>",
+     "terms": [
+      {
+       "word": "Cell alignment",
+       "say": "Where the text sits in a cell, such as on the left or in the center."
+      }
+     ],
+     "image": {
+      "src": "word-course/words-left-numbers-right.svg",
+      "alt": "The same table of towns twice. With the numbers on the left, they are hard to compare. With the numbers on the right, their ends line up, and you can see at once that Lowmere has the most people",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Town",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5,4",
+        "look": "b"
+       },
+       {
+        "t": "People",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Ashby",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "950",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Lowmere",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12,400",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Port Hale",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3,075",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "align",
+       "width"
+      ]
+     },
+     "after": "<p>Now the ones are under the ones and the tens are under the tens. You can see which number is the biggest without reading them all.</p>",
+     "word": {
+      "path": "Home > Align Right",
+      "win": "Ctrl + R",
+      "mac": "Command + R",
+      "note": "<strong>Table Layout</strong> has nine small alignment buttons too. They can also move text to the top, middle or bottom of a tall cell."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + R",
+       "say": "Moves the text in selected cells to the right"
+      }
+     ],
+     "remember": [
+      "Make a column wide enough for its longest word.",
+      "Put words on the left and line up numbers on the right."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You select the four numbers and click Align Right. What changes?",
+     "doc": {
+      "paras": [
+       {
+        "t": "Planet",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4,5",
+        "look": "b"
+       },
+       {
+        "t": "Width (km)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Mercury",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "4,879",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Earth",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12,756",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Mars",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6,792",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Jupiter",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "142,984",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       }
+      ]
+     },
+     "options": [
+      "The numbers move to the right side of their cells",
+      "The column moves to the right",
+      "The whole table moves to the right",
+      "The numbers get smaller"
+     ],
+     "answer": 0,
+     "explain": "Alignment moves the text inside each cell. The cells and the table stay where they are.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Put words on the [[left]].",
+      "Line up numbers on the [[right]].",
+      "[[AutoFit]] Contents makes each",
+      "column fit its words."
+     ],
+     "extra": [
+      "top",
+      "Merge"
+     ],
+     "explain": "Numbers on the right are easy to compare, because their ends line up."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: broken words",
+     "html": "<p>The first column is so narrow that the subjects break in two. The last column is much too wide.</p><p>Correct the widths, so that every word fits on one line in its cell. The <strong>Room</strong> column should be <strong>4 cm</strong> wide or less.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Lessons",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Subject",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;1.8,1.7,12.5",
+        "look": "b"
+       },
+       {
+        "t": "Teacher",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Mathematics",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Ms Silva",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "7",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Geography",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Mr Okoro",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "12",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Photography",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Mr Lind",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "width"
+      ]
+     },
+     "hint": "Click in the table and click AutoFit Contents. You can also click in a column and type a number in the Width box.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "Every word fits in its column",
+       "fail": "Your table {got}. Make that column wider, or click AutoFit Contents.",
+       "is": {
+        "fits": true
+       }
+      },
+      {
+       "type": "table",
+       "label": "The Room column is 4 cm wide or less",
+       "fail": "Your table {got}. Click in that column and type a smaller number in the Width box.",
+       "is": {
+        "width": {
+         "3": [
+          1,
+          4
+         ]
+        }
+       }
+      },
+      {
+       "type": "table",
+       "label": "The words have not changed",
+       "fail": "Your table {got}. Click that cell and correct it.",
+       "is": {
+        "cells": [
+         [
+          "Subject",
+          "Teacher",
+          "Room"
+         ],
+         [
+          "Mathematics",
+          "Ms Silva",
+          "7"
+         ],
+         [
+          "Geography",
+          "Mr Okoro",
+          "12"
+         ],
+         [
+          "Photography",
+          "Mr Lind",
+          "3"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Lessons",
+      "| Subject | Teacher | Room |",
+      "| Mathematics | Ms Silva | 7 |",
+      "| Geography | Mr Okoro | 12 |",
+      "| Photography | Mr Lind | 3 |",
+      "",
+      "[Table: AutoFit Contents]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: planet facts",
+     "html": "<p>Help the reader to compare these planets.</p><ol><li>Make the first column wide enough for its words.</li><li>Select the four numbers and move them to the <strong>right</strong>.</li><li>Leave the names of the planets on the left.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Planets",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Planet",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;1.4,6",
+        "look": "b"
+       },
+       {
+        "t": "Width (km)",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Mercury",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "4,879",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Earth",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12,756",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Mars",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6,792",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Jupiter",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "142,984",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       "The numbers are the widths of the planets at the middle."
+      ],
+      "tools": [
+       "align",
+       "width"
+      ]
+     },
+     "hint": "Click Mercury and type 3 in the Width box. Then drag from 4,879 to 142,984 and click Align Right.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "Every word fits in its column",
+       "fail": "Your table {got}. Make that column wider, or click AutoFit Contents.",
+       "is": {
+        "fits": true
+       }
+      },
+      {
+       "type": "table",
+       "label": "The numbers are on the right",
+       "fail": "Your table {got}. Select the four numbers, then click Align Right.",
+       "is": {
+        "align": {
+         "2": "right"
+        }
+       }
+      },
+      {
+       "type": "table",
+       "label": "The names are on the left",
+       "fail": "Your table {got}. Select the names, then click Align Left.",
+       "is": {
+        "align": {
+         "1": "left"
+        }
+       }
+      },
+      {
+       "type": "table",
+       "label": "The words have not changed",
+       "fail": "Your table {got}. Click that cell and correct it.",
+       "is": {
+        "cells": [
+         [
+          "Planet",
+          "Width (km)"
+         ],
+         [
+          "Mercury",
+          "4,879"
+         ],
+         [
+          "Earth",
+          "12,756"
+         ],
+         [
+          "Mars",
+          "6,792"
+         ],
+         [
+          "Jupiter",
+          "142,984"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Planets",
+      "| Planet | Width (km) |",
+      "| Mercury | 4,879 |",
+      "| Earth | 12,756 |",
+      "| Mars | 6,792 |",
+      "| Jupiter | 142,984 |",
+      "The numbers are the widths of the planets at the middle.",
+      "[Column 1: 3 cm wide]",
+      "[Cell row 2, column 2: Align Right]",
+      "[Cell row 3, column 2: Align Right]",
+      "[Cell row 4, column 2: Align Right]",
+      "[Cell row 5, column 2: Align Right]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "merge-and-split-cells",
+   "title": "Merge Cells, and When Not To",
+   "summary": "Join cells for something that is the same across a row, and know when it causes trouble.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One big cell",
+     "html": "<p>Lunch is at the same time every day. You can say it once, in one big cell.</p><!--term--><!--term--><ol><li>Click <strong>Lunch</strong> and drag to the end of that row, so that three cells are selected.</li><li>Click <strong>Merge Cells</strong>.</li><li>Now click <strong>Split Cells</strong>.</li></ol><p>On a phone, tap <strong>Lunch</strong>. Then tap <strong>Select</strong> and <strong>Add the cell on the right</strong>, two times.</p>",
+     "terms": [
+      {
+       "word": "Merge Cells",
+       "say": "Joins two or more cells to make one bigger cell."
+      },
+      {
+       "word": "Split Cells",
+       "say": "Divides one cell into smaller cells."
+      }
+     ],
+     "image": {
+      "src": "word-course/merge-and-split-cells.svg",
+      "alt": "A plan for three days. The word Lunch is in the first of three cells. Merge Cells makes one big cell for Lunch across the three days. Split Cells makes three cells again",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4,4,4,4"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tuesday",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Wednesday",
+        "f": "ls:1 sa:0",
+        "c": "0,3,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Painting",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Football",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cooking",
+        "f": "ls:1 sa:0",
+        "c": "1,3,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lunch",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,3,1,1;none;tlbr"
+       },
+       {
+        "t": "13:00",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Swimming",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Music",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Games",
+        "f": "ls:1 sa:0",
+        "c": "3,3,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "merge",
+       "align"
+      ]
+     },
+     "after": "<p>Three cells became one, and then three again. The word <strong>Lunch</strong> stayed in the first cell.</p>",
+     "word": {
+      "path": "Table Layout > Merge Cells",
+      "mouse": "Right-click the selected cells, then click Merge Cells",
+      "note": "If you cannot see Merge Cells, check that you selected more than one cell."
+     },
+     "cheat": [
+      {
+       "code": "Table Layout > Merge Cells",
+       "say": "Makes one cell from the selected cells"
+      },
+      {
+       "code": "Table Layout > Split Cells",
+       "say": "Makes smaller cells from one cell"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Merge Cells does not work. The cursor is in one cell. What did you forget?",
+     "options": [
+      "To select two or more cells",
+      "To save the document",
+      "To switch on Header Row",
+      "To delete the borders"
+     ],
+     "answer": 0,
+     "explain": "One cell cannot be merged with nothing. Drag across the cells first, so that they are all selected.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "When not to merge",
+     "html": "<p>A merged cell can look good, but it causes trouble:</p><ul><li>A <strong>screen reader</strong> counts the cells. After a merged cell, it can lose its place.</li><li>It is harder to add or delete a column later.</li></ul><p>This table has its title in a merged row. Try it: click at the start of <strong>Club Times</strong> and press <kbd>Enter</kbd>. Type the title on the new line above the table. Then click in the merged row and choose <strong>Delete</strong> &gt; <strong>Delete Rows</strong>.</p>",
+     "image": {
+      "src": "word-course/title-above-the-table.svg",
+      "alt": "Two ways to give a table a title. A title in a merged top row can confuse a screen reader, because it counts the cells. A title on its own line above the table is better",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Club Times",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,2;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Club",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Chess",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "4:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Art",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "5:30",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "merge",
+       "rows"
+      ]
+     },
+     "after": "<p>Now the title is above the table, and the top row is a real header row: <strong>Club</strong> and <strong>Time</strong>.</p>",
+     "word": {
+      "path": "Table Layout > Split Cells",
+      "note": "Word asks how many columns and rows you want. It can split any cell. On our page, Split Cells only takes a merged cell apart again."
+     },
+     "cheat": [
+      {
+       "code": "Title above the table",
+       "say": "Better than a merged top row"
+      }
+     ],
+     "remember": [
+      "Merge cells only when you really need to. Merged cells can confuse a screen reader.",
+      "Put the title above the table, not in a merged row."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You select Lunch and the two empty cells beside it, and click Merge Cells. How many cells does that row have now?",
+     "doc": {
+      "paras": [
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4,4,4,4"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tuesday",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Wednesday",
+        "f": "ls:1 sa:0",
+        "c": "0,3,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Painting",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Football",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cooking",
+        "f": "ls:1 sa:0",
+        "c": "1,3,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lunch",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,3,1,1;none;tlbr"
+       },
+       {
+        "t": "13:00",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Swimming",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Music",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Games",
+        "f": "ls:1 sa:0",
+        "c": "3,3,1,1;none;tlbr"
+       }
+      ]
+     },
+     "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "The row had 4 cells. Three of them became one, and 12:00 still has its own cell. So there are 2.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "The best place for the title of a table is a merged cell in the top row.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Put the title on its own line above the table. Then the top row can be a real header row."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "[[Merge]] Cells joins cells.",
+      "[[Split]] Cells divides a cell.",
+      "Put the title [[above]] the table."
+     ],
+     "extra": [
+      "Delete",
+      "inside"
+     ],
+     "explain": "Merge only when it really helps the reader."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two plants in one cell",
+     "html": "<p>Somebody merged the cells for <strong>Cactus</strong> and <strong>Mint</strong>. Now it is hard to see which row belongs to which plant.</p><ul><li>Split the merged cell.</li><li>Leave <strong>Cactus</strong> in the first cell, and type <strong>Mint</strong> in the cell under it.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Watering Plan",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Plant",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3",
+        "look": "b"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Fern",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Yes",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Yes",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cactus\nMint",
+        "f": "ls:1 sa:0",
+        "c": "2,0,2,1;none;tlbr"
+       },
+       {
+        "t": "No",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Yes",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Yes",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Yes",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "merge"
+      ]
+     },
+     "hint": "Click Cactus and click Split Cells. Delete the word Mint from the first cell. Then click the empty cell below it and type Mint.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "No cells are merged",
+       "fail": "Your table {got}. Click in that cell, then click Split Cells.",
+       "is": {
+        "merged": []
+       }
+      },
+      {
+       "type": "table",
+       "label": "Each plant has its own row",
+       "fail": "Your table {got}. Click that cell and correct it.",
+       "is": {
+        "cells": [
+         [
+          "Plant",
+          "Monday",
+          "Friday"
+         ],
+         [
+          "Fern",
+          "Yes",
+          "Yes"
+         ],
+         [
+          "Cactus",
+          "No",
+          "Yes"
+         ],
+         [
+          "Mint",
+          "Yes",
+          "Yes"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Watering Plan",
+      "| Plant | Monday | Friday |",
+      "| Fern | Yes | Yes |",
+      "| Cactus | No | Yes |",
+      "| Mint | Yes | Yes |",
+      "",
+      "[Split row 3, column 1]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a holiday club plan",
+     "html": "<p>Lunch is at 12:00 on all three days.</p><ol><li>Merge the three cells for <strong>lunch</strong>, under Monday, Tuesday and Wednesday.</li><li>Put the word <strong>Lunch</strong> in the <strong>centre</strong> of the big cell.</li><li>Do not merge any other cells.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Holiday Club",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4,4,4,4",
+        "look": "b"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Tuesday",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "Wednesday",
+        "f": "ls:1 sa:0",
+        "c": "0,3,1,1;none;tlbr",
+        "look": "b"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Painting",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Football",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cooking",
+        "f": "ls:1 sa:0",
+        "c": "1,3,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lunch",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "2,3,1,1;none;tlbr"
+       },
+       {
+        "t": "13:00",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Swimming",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Music",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Games",
+        "f": "ls:1 sa:0",
+        "c": "3,3,1,1;none;tlbr"
+       },
+       "Bring a towel on Monday."
+      ],
+      "tools": [
+       "merge",
+       "align"
+      ]
+     },
+     "hint": "Drag from Lunch to the last cell in that row. Click Merge Cells. The cursor is in the big cell, so click Center.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "Only the three lunch cells are merged",
+       "fail": "Your table {got}. Merge the cells under Monday, Tuesday and Wednesday in the row 12:00, and no others.",
+       "is": {
+        "merged": [
+         [
+          3,
+          2,
+          1,
+          3
+         ]
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "Lunch is still there, and so are the other words",
+       "fail": "Your table {got}. Click Undo to bring words back.",
+       "is": {
+        "has": [
+         "Time",
+         "Monday",
+         "Tuesday",
+         "Wednesday",
+         "10:00",
+         "Painting",
+         "Football",
+         "Cooking",
+         "12:00",
+         "Lunch",
+         "13:00",
+         "Swimming",
+         "Music",
+         "Games"
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "Lunch is in the centre",
+       "fail": "Your table {got}. Click Lunch, then click Center.",
+       "is": {
+        "cell_align": [
+         3,
+         2,
+         "center"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Holiday Club",
+      "| Time | Monday | Tuesday | Wednesday |",
+      "| 10:00 | Painting | Football | Cooking |",
+      "| 12:00 | Lunch |",
+      "| 13:00 | Swimming | Music | Games |",
+      "Bring a towel on Monday.",
+      "[Merge row 3, columns 2-4]",
+      "[Cell row 3, column 2: Center]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Quiz and Project: Weekly Timetable",
+   "summary": "Check what you know about tables, then finish a timetable for a week at school.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 in a nutshell",
+     "html": "<ul><li>A table has <strong>rows</strong>, <strong>columns</strong> and <strong>cells</strong>.</li><li><strong>Insert</strong> &gt; <strong>Table</strong> makes one. <kbd>Tab</kbd> goes to the next cell.</li><li><strong>Table Layout</strong> adds and deletes rows and columns, sets widths and merges cells.</li><li><strong>Table Design</strong> has Header Row, Shading and Borders.</li><li>Words go on the left, numbers on the right.</li><li>Merge only when you really need to, and put the title above the table.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to show the day, time and room of six clubs. What is the best way?",
+     "options": [
+      "A table",
+      "One long paragraph",
+      "A numbered list",
+      "Six headings"
+     ],
+     "answer": 0,
+     "explain": "Each club has the same kinds of facts: a day, a time and a room. That is a job for a table.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The Table Layout tab is missing. What do you do?",
+     "options": [
+      "Click in the table",
+      "Save the document",
+      "Click the View tab",
+      "Insert a picture"
+     ],
+     "answer": 0,
+     "explain": "The table tabs show only when the cursor is in a table.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in the last cell of a table and need one more row. What is the quickest way?",
+     "options": [
+      "Press Tab",
+      "Press Enter",
+      "Press Shift + Tab",
+      "Insert a new table"
+     ],
+     "answer": 0,
+     "explain": "In the last cell, Tab makes a new row. Enter only starts a new line in the same cell.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You select a row and press the Delete key. The words go, but the row stays.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. To take the row away too, choose Table Layout, Delete, Delete Rows."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which top row is the easiest to read?",
+     "options": [
+      "Black text on light blue",
+      "Black text on dark red",
+      "Yellow text on white",
+      "Grey text on light grey"
+     ],
+     "answer": 0,
+     "explain": "Dark text on light shading has strong contrast. The other three have weak contrast.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Long words break in two in a narrow column. Which tool makes every column fit its words?",
+     "options": [
+      "AutoFit Contents",
+      "Merge Cells",
+      "Header Row",
+      "Insert Right"
+     ],
+     "answer": 0,
+     "explain": "AutoFit Contents looks at the words in each column and sets the width for you.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The [[header]] row says what is in",
+      "each column. [[Shading]] makes it",
+      "stand out. [[Tab]] takes you to",
+      "the next cell."
+     ],
+     "extra": [
+      "Crop",
+      "Enter"
+     ],
+     "explain": "A clear top row helps everyone, including people who use a screen reader."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Weekly timetable",
+     "html": "<p>Amira started a timetable for her school week. Finish it for her.</p><ol><li>The breakfast club has ended. <strong>Delete</strong> the row for <strong>8:00</strong>.</li><li>Add a row at the end for <strong>12:00</strong>. Type <strong>Lunch</strong> under each of the five days. Do not merge the cells.</li><li>Switch on <strong>Header Row</strong>.</li><li>Make the top row <strong>bold</strong> and give it <strong>shading</strong> that is easy to read.</li><li>Make every column wide enough for its words. <strong>AutoFit Contents</strong> can do it for you.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Amira’s Week",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;6,2,2,2,2,2"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tuesday",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Wednesday",
+        "f": "ls:1 sa:0",
+        "c": "0,3,1,1;none;tlbr"
+       },
+       {
+        "t": "Thursday",
+        "f": "ls:1 sa:0",
+        "c": "0,4,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "0,5,1,1;none;tlbr"
+       },
+       {
+        "t": "8:00",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Breakfast club",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Breakfast club",
+        "f": "ls:1 sa:0",
+        "c": "1,3,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,4,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "1,5,1,1;none;tlbr"
+       },
+       {
+        "t": "9:00",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Maths",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "English",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Science",
+        "f": "ls:1 sa:0",
+        "c": "2,3,1,1;none;tlbr"
+       },
+       {
+        "t": "Maths",
+        "f": "ls:1 sa:0",
+        "c": "2,4,1,1;none;tlbr"
+       },
+       {
+        "t": "History",
+        "f": "ls:1 sa:0",
+        "c": "2,5,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Art",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Maths",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "English",
+        "f": "ls:1 sa:0",
+        "c": "3,3,1,1;none;tlbr"
+       },
+       {
+        "t": "Science",
+        "f": "ls:1 sa:0",
+        "c": "3,4,1,1;none;tlbr"
+       },
+       {
+        "t": "Music",
+        "f": "ls:1 sa:0",
+        "c": "3,5,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "English",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Sport",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Maths",
+        "f": "ls:1 sa:0",
+        "c": "4,3,1,1;none;tlbr"
+       },
+       {
+        "t": "English",
+        "f": "ls:1 sa:0",
+        "c": "4,4,1,1;none;tlbr"
+       },
+       {
+        "t": "Science",
+        "f": "ls:1 sa:0",
+        "c": "4,5,1,1;none;tlbr"
+       },
+       "I practise the piano every evening."
+      ],
+      "tools": [
+       "biu",
+       "colour",
+       "rows",
+       "width",
+       "design"
+      ]
+     },
+     "hint": "Click 8:00, click Delete, then Delete Rows. Click the last cell and press Tab for a new row. For the top row, click Time, then Select and Select Row. Use AutoFit Contents last, because bold text is wider.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The row for 8:00 is gone",
+       "fail": "Your table {got}. Click in that row, then click Delete and Delete Rows.",
+       "is": {
+        "lacks": [
+         "8:00",
+         "Breakfast club"
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "There is a row for 12:00 with Lunch on every day",
+       "fail": "Your table {got}. Press Tab in the last cell to add a row, then fill it in.",
+       "is": {
+        "cells": [
+         [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+         ],
+         [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+         ],
+         [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+         ],
+         [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+         ],
+         [
+          "12:00",
+          "Lunch",
+          "Lunch",
+          "Lunch",
+          "Lunch",
+          "Lunch"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "The table has 5 rows and 6 columns",
+       "fail": "Your table {got}. There should be a header row and four times.",
+       "is": {
+        "rows": 5,
+        "cols": 6
+       }
+      },
+      {
+       "type": "table",
+       "label": "The other lessons have not changed",
+       "fail": "Your table {got}. Click Undo to bring words back.",
+       "is": {
+        "cells": [
+         [
+          "Time",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+         ],
+         [
+          "9:00",
+          "Maths",
+          "English",
+          "Science",
+          "Maths",
+          "History"
+         ],
+         [
+          "10:00",
+          "Art",
+          "Maths",
+          "English",
+          "Science",
+          "Music"
+         ],
+         [
+          "11:00",
+          "English",
+          "Sport",
+          "Maths",
+          "English",
+          "Science"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "No cells are merged",
+       "fail": "Your table {got}. Click in the merged cell and undo the merge.",
+       "is": {
+        "merged": []
+       }
+      },
+      {
+       "type": "table",
+       "label": "Header Row is on",
+       "fail": "Your table {got}. Click in the table, then click Header Row.",
+       "is": {
+        "head": true
+       }
+      },
+      {
+       "type": "table",
+       "label": "The top row is bold",
+       "fail": "Your table {got}. Select the top row, then click B.",
+       "is": {
+        "head_look": {
+         "bold": true
+        }
+       }
+      },
+      {
+       "type": "table",
+       "label": "The top row has shading",
+       "fail": "Your table {got}. Select the top row, then click Shading.",
+       "is": {
+        "head_shaded": true
+       }
+      },
+      {
+       "type": "contrast",
+       "label": "Every word is easy to read",
+       "fail": "This word is hard to read: {got}. Choose lighter shading, or white text."
+      },
+      {
+       "type": "table",
+       "label": "Every word fits in its column",
+       "fail": "Your table {got}. Click AutoFit Contents, or make that column wider.",
+       "is": {
+        "fits": true
+       }
+      },
+      {
+       "type": "no_blank_lines",
+       "label": "There are no empty lines between the paragraphs",
+       "fail": "Your page has {got} empty line(s). Click on the empty line and press Backspace."
+      }
+     ],
+     "solution": [
+      "Amira’s Week",
+      "| Time | Monday | Tuesday | Wednesday | Thursday | Friday |",
+      "| 9:00 | Maths | English | Science | Maths | History |",
+      "| 10:00 | Art | Maths | English | Science | Music |",
+      "| 11:00 | English | Sport | Maths | English | Science |",
+      "| 12:00 | Lunch | Lunch | Lunch | Lunch | Lunch |",
+      "I practise the piano every evening.",
+      "[Delete row 2]",
+      "[Insert row below row 4]",
+      "[Header Row on]",
+      "[Row 1: Bold, Light Blue shading]",
+      "[Column 1: 2 cm wide]",
+      "[Column 2: 2.6 cm wide]",
+      "[Column 3: 2.6 cm wide]",
+      "[Column 4: 3.2 cm wide]",
+      "[Column 5: 2.8 cm wide]",
+      "[Column 6: 2.6 cm wide]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Word",
+     "practice": true,
+     "html": "<p>Open Word and finish the same timetable in the real program. The practice file starts like the page above.</p><ol><li>Download the practice file and open it in Word. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Click in the row for 8:00. Click <strong>Table Layout</strong> &gt; <strong>Delete</strong> &gt; <strong>Delete Rows</strong>.</li><li>Click in the last cell and press <kbd>Tab</kbd>. Fill in the row for 12:00.</li><li>On the <strong>Table Design</strong> tab, tick <strong>Header Row</strong>.</li><li>Select the top row. Make it bold and choose <strong>Table Design</strong> &gt; <strong>Shading</strong>.</li><li>Click <strong>Table Layout</strong> &gt; <strong>AutoFit</strong> &gt; <strong>AutoFit Contents</strong>.</li><li>Save the file as <strong>amiras-week</strong>.</li></ol><p>Then open the model answer to compare. Next, make a timetable for your own week, with your own lessons, clubs or jobs.</p>"
+    }
+   ]
+  }
+ ]
+}

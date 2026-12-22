@@ -8853,8 +8853,30 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .is-crop .wd-h::before { border: 0; border-radius: 0; background: #111111; box-shadow: 0 0 0 1.5px #ffffff; }
 .is-crop .wd-h-n::before, .is-crop .wd-h-s::before { left: 3px; width: 24px; top: 12px; height: 6px; }
 .is-crop .wd-h-e::before, .is-crop .wd-h-w::before { top: 3px; height: 24px; left: 12px; width: 6px; }
+/* Tables (Section 7): each cell is a paragraph on a grid of 160 columns, 1 mm each (tableStyles() in js/word-course.js). --wd-gridline: the faint lines of a
+   table without borders, only on pages to type on */
+.wd-page.has-table, .wd-static-page.has-table { display: grid; grid-template-columns: repeat(160, minmax(0, 1fr)); align-content: start; }
+.has-table > .wd-p { grid-column: 1 / -1; min-width: 0; }
+.wd-page { --wd-gridline: #b4bcc8; } .wd-static-page { --wd-gridline: transparent; }
+.lesson .wd-page .wd-p.wd-cell, .lesson .wd-static-page .wd-p.wd-cell, .wd-page .wd-p.wd-cell, .wd-static-page .wd-p.wd-cell { box-sizing: border-box; margin: 0 -1px -1px 0; padding: 3px max(3px, calc(0.19 * var(--wd-cm))); border-width: 1px; }
+.wd-static { overflow-x: auto; }
+.wd-cell.is-dark, .wd-cell.is-dark .wd-c-auto { color: #ffffff; }
+.wd-c-white { color: #ffffff; }
+.has-table > .wd-cell + .wd-p:not(.wd-cell) { margin-top: 0.6rem; }
+.wd-page.has-block .wd-cell::selection, .wd-page.has-block .wd-cell ::selection { background: transparent; }
+.wd-page .wd-cell.is-picked { box-shadow: inset 0 0 0 100vmax rgba(24, 90, 189, 0.28); }
+.wd-page.has-marks .wd-p.wd-cell::after { content: "\00a4"; }
+.wd-page.has-marks .wd-p.wd-cell.is-empty::after { left: 4px; top: 3px; }
+.wd-tabbars[hidden], .wd-colrule[hidden] { display: none; }
+.wd-colrule { position: absolute; z-index: 2; width: 0; border-left: 2px dashed #185abd; pointer-events: none; }
+.wd-tgrid { display: inline-grid; grid-template-columns: repeat(6, 26px); gap: 3px; margin: 0 0 8px; cursor: pointer; }
+.wd-tsq { height: 22px; box-sizing: border-box; background: #ffffff; border: 1px solid #64748b; }
+.wd-tsq.is-on { background: #ffd9a8; border-color: #b45309; }
+.lesson .wd-tgrid-name, .wd-tgrid-name { margin: 0 0 6px; font-size: 0.94rem; color: var(--text); }
+@media (pointer: coarse) { .wd-tgrid, .wd-tgrid-name { display: none; } }
 .hc-full.wd-full .wd-desk, .hc-full.wd-full .wd-nav { max-height: calc(100dvh - 17rem); }
 .hc-full.wd-full .wd-page { min-height: 24rem; font-size: 1.2rem; }
+.hc-full.wd-full .wd-page.has-table { max-width: 47.2rem; }   /* the text is 1.2 times as big, so the columns are too */
 @media print { .wd-ribbon, .wd-keys, .wd-keynote, .wd-tools, .wd-status { display: none; } }
 
 /* ---------- Pip's Polar Expedition (/blocks-course-3/): Pip can turn, and blocks show their name (js/blocks-course.js) ----------

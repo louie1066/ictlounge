@@ -6027,12 +6027,15 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 # paragraph (paragraph "para", "paras": [first, last] or the whole page has the paragraph formats in "is": see WORD_PARA_KEYS; "tabs" counts tab characters). Section 5: the paragraph key "style" (such as "Heading 1"),
 # style_look (the "style" itself, and all text that uses it, has the formats in "is") and heading_order (no Heading 2 without a Heading 1 above it).
 # Section 6: picture (the picture "name" is as in "is": see WORD_PIC_KEYS and badPicture in js/word-course.js), pictures (how many) and caption (Insert Caption was used under "name").
+# Section 7: table (the first table, or number "n", is as in "is": see WORD_TABLE_KEYS and badTable in js/word-course.js) and tables (how many: "is").
 WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected",
-                    "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order", "picture", "pictures", "caption"}
+                    "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order", "picture", "pictures", "caption", "table", "tables"}
 WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level", "style"}
 WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title", "Caption"}
 WORD_PIC_KEYS = {"wrap", "side", "stretched", "width_min", "width_max", "crop_left", "crop_top", "crop_right", "crop_bottom", "cropped", "alt", "decorative", "after", "align"}
 WORD_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "boat": "Sailing boat", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun"}   # as PICS in js/word-course.js
+WORD_TABLE_KEYS = {"rows", "cols", "head", "cells", "has", "lacks", "full", "head_look", "head_shaded", "body_shaded", "borders", "fits", "width", "align", "cell_align", "merged", "after"}
+WORD_SHADES = {"lightgrey": "#d9d9d9", "lightblue": "#d6e6f5", "lightgreen": "#e2f0d9", "lightyellow": "#fff2cc", "lightorange": "#fbe4d5", "green": "#00b050", "blue": "#0070c0", "darkblue": "#002060", "black": "#000000"}   # as SHADES in js/word-course.js
 WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "size_max", "colour", "highlight", "script"}   # names and colours as on the buttons
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
@@ -6121,6 +6124,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a {check['type']} check needs a \"name\" from {', '.join(sorted(WORD_PICS))}, and \"is\" with some of {', '.join(sorted(WORD_PIC_KEYS))}")
                         if check["type"] == "pictures" and not any(k in check for k in ("is", "min", "max")):
                             sys.exit(f"{where}: a pictures check needs is, min or max")
+                        if check["type"] == "table" and not (check.get("is") and set(check["is"]) <= WORD_TABLE_KEYS):
+                            sys.exit(f"{where}: a table check needs \"is\" with some of {', '.join(sorted(WORD_TABLE_KEYS))}")
                         if check["type"] == "fonts" and not check.get("max"):
                             sys.exit(f"{where}: a fonts check needs \"max\"")
                         continue
@@ -6678,9 +6683,38 @@ def word_pic(look):
             f'style="width:{100 / a:.4g}%;height:{100 / b:.4g}%;left:{-left / a:.4g}%;top:{-top / b:.4g}%"></span>')
 
 
+def word_table_css(paras):
+    """For a page with tables: the style of each paragraph and the least width of the page in rem. The same as tableStyles() in js/word-course.js.
+    A cell is a paragraph with "c": "row,column,rows,columns;shading;sides with a line", and for the first cell ";header row;column widths"."""
+    if not any(isinstance(p, dict) and p.get("c") for p in paras):
+        return None
+    css, row, need, rows, at, left = [], 1, 0, 0, 1, []
+    for p in paras:
+        if isinstance(p, str) or not p.get("c"):
+            row, rows = row + rows, 0
+            css.append(f"grid-row:{row}")
+            row += 1
+            continue
+        place, shade, lines, *more = p["c"].split(";")
+        r, c, rs, cs = (int(x) for x in place.split(","))
+        if more:   # the first cell of a table
+            row, rows = row + rows, 0
+            widths = [float(x) for x in more[1].split(",")]
+            left = [round(sum(widths[:k]) * 10) for k in range(len(widths) + 1)]
+        rows = max(rows, r + rs)
+        side = [x in lines for x in "trbl"]
+        css.append(f"grid-area:{row + r}/{left[c] + 1}/{row + r + rs}/{min(160, left[c + cs]) + 1};border-style:{' '.join('solid' if x else 'dotted' for x in side)};"
+                   f"border-color:{' '.join('#1f1f1f' if x else 'var(--wd-gridline)' for x in side)}" + ("" if shade == "none" else f";background-color:{WORD_SHADES[shade]}"))
+        if cs == 1:
+            wide = lambda w: sum(0.27 if re.match(r"[iljI.,:;'|!]", ch) else 0.34 if ch in "ftr()-" else 0.87 if ch in "mwMW" else 0.7 if "A" <= ch <= "Z" else 0.56 for ch in w) * 0.476 + 0.42
+            need = max(need, min(1, max(wide(w) for w in re.split(r"[ \n]", p["t"])) / widths[c]))
+    return css, round(36 * need + 2.9, 1)
+
+
 def pc_doc_static(doc, caption=""):
     """A Word Basic page as plain HTML: one <p> for each paragraph. Used for "Predict" questions, solutions, and examples when scripts are off."""
     marks = word_list_marks(doc["paras"])
+    grid = word_table_css(doc["paras"])
 
     def one(k, p):   # a paragraph with a "look", or an "m" list of looks (js/word-course.js), keeps them here
         t = p if isinstance(p, str) else p["t"]
@@ -6697,10 +6731,13 @@ def pc_doc_static(doc, caption=""):
         f = "" if isinstance(p, str) else p.get("f", "")   # the paragraph's own format: see "f" in js/word-course.js
         cls = "".join(" wd-" + w.replace(":", "-").replace(".", "-") for w in f.split()) + (" wd-tight" if marks[k] and "".join(marks[k + 1:k + 2]) else "")
         mark = f' data-mark="{marks[k]}"' if marks[k] else ""
-        return f'<p class="wd-p{esc(cls)}"{mark}>{out + esc(t[at:]) or "<br>"}</p>'
+        if not isinstance(p, str) and p.get("c"):
+            cls += " wd-cell" + (" is-dark" if p["c"].split(";")[1] in ("darkblue", "black") else "")
+        style = f' style="{grid[0][k]}"' if grid else ""
+        return f'<p class="wd-p{esc(cls)}"{mark}{style}>{(out + esc(t[at:])).replace(chr(10), "<br>") or "<br>"}</p>'
     paras = "".join(one(k, p) for k, p in enumerate(doc["paras"]))
     label = f' role="group" aria-label="{esc(caption)}"' if caption else ""
-    return f'<div class="wd-static"{label}><div class="wd-static-page">{paras}</div></div>'
+    return f'<div class="wd-static"{label}><div class="wd-static-page{" has-table" if grid else ""}"{f' style="min-width:{grid[1]}rem"' if grid else ""}>{paras}</div></div>'
 
 
 def pc_doc(doc):
