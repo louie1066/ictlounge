@@ -596,6 +596,53 @@ def nav_chip(href, label, active):
     return f'<a class="nav-chip" href="{href}"{current}>{esc(label)}</a>'
 
 
+# Tooltips for the header menu buttons and the rows down the left of each menu panel (Mark, 22 Dec 2026).
+# Keyed by the words on the link. A new menu or row needs a line here, or it has no tooltip.
+HEADER_TIPS = {
+    "Courses": "School lessons for KS3, IGCSE ICT and IGCSE Computer Science",
+    "Coding Courses": "Step by step coding courses, from block coding to Python",
+    "Computer Skills": "Spreadsheet courses now, with other Office courses coming soon",
+    "News": "Weekly technology and gaming news",
+    "Blog": "Articles on computing history, gaming history and best-selling games",
+    "Tools": "Free online tools for PDFs, numbers, code, images, video and colour",
+    "Game Vault": "Open source games you can play in your browser",
+    "KS3": "KS3 ICT lessons for younger secondary students",
+    "IGCSE ICT": "IGCSE ICT lessons, unit by unit",
+    "IGCSE Computer Science": "IGCSE Computer Science lessons, unit by unit",
+    "Starter Coding": "First steps in coding: block coding and Logo",
+    "Web Coding": "Build web pages with HTML, CSS and JavaScript",
+    "Programming": "Learn to program with Python",
+    "Spreadsheets": "Excel courses from beginner to advanced",
+    "Word Processing": "Word courses, coming soon",
+    "Presentations": "PowerPoint courses, coming soon",
+    "Databases": "Access courses, coming soon",
+    "All Blog Posts": "Every blog article, grouped by category",
+    "Computer and Gaming History": "Stories of the computers, companies and games that made history",
+    "Historical Timelines": "Computing and gaming history, shown in date order",
+    "Video Game Articles": "Top 10 best-selling games and other game articles",
+    "PDF Tools": "Merge, split, edit, compress, convert and protect PDF files",
+    "Number conversion": "Number bases, two's complement, text to binary and file sizes",
+    "Coding tools": "Editors for HTML, CSS, JavaScript and Python",
+    "Image tools": "Convert images and make QR codes",
+    "Video tools": "Convert video files",
+    "Colour tools": "Convert colours and find accessible colour combinations",
+    "Teacher tools": "Name picker, group maker and past paper question builder",
+    "Codes and ciphers": "Caesar cipher, Morse code and Base64",
+    "Logic tools": "Truth table generator and logic gate simulator",
+}
+HEADER_TIP_LINK = re.compile(r'<(a|button) (class="(?:nav-chip nav-group-btn|nav-split-tab)[^"]*"[^>]*)>(.*?)</\1>', re.S)
+
+
+def header_tips(nav_html):
+    """Adds a title (tooltip) to each menu button and left-hand row that has a line in HEADER_TIPS."""
+    def add(match):
+        tag, attrs, inner = match.groups()
+        label = " ".join(html.unescape(re.sub(r"<svg.*?</svg>|<[^>]+>", " ", inner, flags=re.S)).split())
+        tip = HEADER_TIPS.get(label)
+        return f'<{tag} {attrs} title="{esc(tip)}">{inner}</{tag}>' if tip else match.group(0)
+    return HEADER_TIP_LINK.sub(add, nav_html)
+
+
 def drawer_link(href, label, active, extra=""):
     """One link in the phone slide-in menu. extra adds a class, e.g. " drawer-sub" for a link inside a group."""
     current = ' aria-current="page"' if active else ""
@@ -1204,7 +1251,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
         "{{title}}": esc(search_title(title)),
         "{{description}}": esc(description),
         "{{head_extra}}": head,
-        "{{nav}}": "\n      ".join(nav),
+        "{{nav}}": header_tips("\n      ".join(nav)),
         "{{year}}": str(date.today().year),
         "{{content}}": content,  # last, so nothing inside the content gets replaced
     }

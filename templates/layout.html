@@ -18,7 +18,7 @@
   <header class="site-header">
     <div class="brand-row">
       <div class="brand-left">
-        <a class="brand" href="{{root}}index.html">
+        <a class="brand" href="{{root}}index.html" title="ComputeLounge home page">
           <!-- Full logo from tablet width up. The header is dark in both themes, so the light-text logo is used. -->
           <img class="brand-logo brand-logo--full" src="{{root}}images/brand/computelounge-logo-header-v6.svg" alt="ComputeLounge home page" width="440" height="110">
           <!-- Phones only: the CL mark with the colour bars, the height of the header buttons. -->
@@ -27,7 +27,7 @@
       </div>
       <!-- Right side, left to right: colour theme, search, then (phones only) the menu button. -->
       <div class="header-tools">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch colour theme">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch colour theme" title="Switch between light and dark mode">
           <!-- Two drawn icons; the CSS shows the one for the mode the button will switch to. -->
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="4.5"/>
@@ -42,11 +42,11 @@
             <label class="visually-hidden" for="site-search-input">Search site</label>
             <input id="site-search-input" type="search" placeholder="Search site" autocomplete="off">
           </div>
-          <button id="searchToggle" class="icon-btn" type="button" aria-label="Search site" aria-expanded="false" aria-controls="site-search">
+          <button id="searchToggle" class="icon-btn" type="button" aria-label="Search site" title="Search lessons, tools and articles" aria-expanded="false" aria-controls="site-search">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" title="Open or close the menu" aria-expanded="false" aria-controls="site-drawer">
           <svg class="bars" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><line class="bar bar-top" x1="4" y1="6" x2="20" y2="6"/><line class="bar bar-mid" x1="4" y1="12" x2="20" y2="12"/><line class="bar bar-bot" x1="4" y1="18" x2="20" y2="18"/></svg>
         </button>
       </div>
@@ -55,7 +55,7 @@
       {{nav}}
       <!-- Tablet and up: main.js moves any chips that do not fit into this dropdown. -->
       <div class="nav-more" id="nav-more" hidden>
-        <button id="navMoreBtn" class="nav-chip nav-more-btn" type="button" aria-expanded="false" aria-controls="nav-more-panel">
+        <button id="navMoreBtn" class="nav-chip nav-more-btn" type="button" title="Show the other menus" aria-expanded="false" aria-controls="nav-more-panel">
           <span>More</span>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
