@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A small staff tree. Ada is at the top, Bea and Cal are below her, and Dot and Edie are below Cal</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <path d="M240 64V88H130V112" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M240 64V88H350V112" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M350 156V180H280V204" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M350 156V180H420V204" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="188" y="20" width="104" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="50" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Ada</text>
+  <rect x="78" y="112" width="104" height="44" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="130" y="142" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Bea</text>
+  <rect x="298" y="112" width="104" height="44" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="350" y="142" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Cal</text>
+  <rect x="228" y="204" width="104" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="280" y="234" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Dot</text>
+  <rect x="368" y="204" width="104" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="420" y="234" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Edie</text>
+  <text x="110" y="232" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">manager_id</text>
+  <text x="110" y="256" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">= staff_id</text>
+  <rect x="14" y="276" width="452" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="240" y="308" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">One table, joined to itself</text>
+</svg>

@@ -201,7 +201,7 @@
     var out = [], re = /\b(?:FROM|JOIN)\s+([A-Za-z_]\w*)(?:\s+(AS\s+)?([A-Za-z_]\w*))?/gi, text = blank(sql), m;
     while ((m = re.exec(text))) {
       var known = tables.filter(function (t) { return t.toLowerCase() === m[1].toLowerCase(); })[0];
-      if (known) { out.push({ table: known, as: m[3] && (m[2] || !KW_SET[m[3].toUpperCase()]) ? m[3] : known }); }
+      if (known) { out.push({ table: known, at: m.index, as: m[3] && (m[2] || !KW_SET[m[3].toUpperCase()]) ? m[3] : known }); }
       if (m[3]) { re.lastIndex = m.index + m[0].length - m[3].length; }   // the word after the table can be the next JOIN
     }
     return out;
@@ -308,7 +308,7 @@
     }
     return out;
   }
-  // A recursive step with nothing to stop it ("none": no WHERE, LIMIT or ON in its second SELECT) or a rule that may be wrong ("rule").
+  // A recursive step with nothing to stop it ("none": no WHERE, LIMIT or ON in its second SELECT) or a rule that may be wrong ("rule"), or only a join ("join", as in a staff tree).
   // { name, kind, at } or null if no step is recursive
   function endless(sql) {
     var s = stepsIn(sql).filter(function (x) { return x.recursive; })[0];
@@ -316,12 +316,13 @@
     var second = s.body.search(/\bUNION\b/i);
     if (second === -1) { second = 0; }
     var select = s.body.slice(second).search(/\bSELECT\b/i);
-    return { name: s.name, kind: /\b(WHERE|LIMIT|ON)\b/i.test(s.body.slice(second)) ? "rule" : "none", at: s.at + second + Math.max(0, select) };
+    return { name: s.name, kind: /\b(WHERE|LIMIT)\b/i.test(s.body.slice(second)) ? "rule" : /\bON\b/i.test(s.body.slice(second)) ? "join" : "none", at: s.at + second + Math.max(0, select) };
   }
   function endlessHelp(sql) {
     var e = endless(sql);
     if (!e) { return null; }
     return { line: lineAt(sql, e.at), html: "The step " + code(e.name) + " never stops. " + (e.kind === "none" ? "It has no stopping rule. Add a " + code("WHERE") + " line to its second SELECT, like " + code("WHERE n < 10") + "."
+      : e.kind === "join" ? "Check the " + code("ON") + " line in its second SELECT. Each round must find new rows, not the same rows again."
       : "Check two things in its second SELECT: it must change the value, like " + code("n + 1") + ", and the test in WHERE must become false in the end.") };
   }
 
@@ -453,6 +454,8 @@
       if (word === "-") { return { line: line, html: "A comment starts with two dashes, " + code("--") + ". One dash is a minus sign, so SQL got stuck at it." }; }
       var side = /^(AS|ON)$/i.test(word) && /\b(LEFT|INNER)\s+(?!JOIN\b|OUTER\b)\w+\s+(?:\w+\s+)?(?:AS|ON)\b/i.exec(blank(sql).slice(at));   // LEFT orders, or a misspelt JOIN
       if (side) { return { line: lineAt(sql, at + side.index), html: code(side[1].toUpperCase()) + " must be followed by " + code("JOIN") + ". Write " + code(side[1].toUpperCase() + " JOIN") + ", then the table name." }; }
+      var joinWord = /^[A-Za-z]+$/.test(word) && new RegExp("\\b" + word + "\\s+JOIN\\b", "i").test(blank(sql).slice(at)) && closest(word.toUpperCase(), ["INNER", "LEFT", "CROSS"]);   // CROS JOIN
+      if (joinWord && !KW_SET[word.toUpperCase()]) { return { line: line, html: "Is " + code(word) + " a spelling mistake? Did you mean " + code(joinWord + " JOIN") + "?" }; }
       if (/^[A-Za-z_]\w*$/.test(word) && /\bAS\s+\w+\s*$/i.test(pre)) { return { line: line, html: "An alias is one word, but SQL got stuck at " + code(word) + ". Join the words with an underscore, like " + code("game_name") + "." }; }
       if (/^FROM$/i.test(word) && /\bLIMIT\b/i.test(pre)) { return { line: lineOfWord(sql, "LIMIT") || line, html: code("LIMIT") + " must come after " + code("FROM") + ". It is the last line of the query." }; }
       var late;   // JOIN, GROUP BY, WHERE and HAVING written after a clause that must come later
@@ -601,7 +604,15 @@
       return { line: stmtLine, html: "You gave " + m[3] + " values, but the " + code(m[1]) + " table has " + m[2] + " columns. Give one value for each column." };
     }
     if (/ambiguous column name: (\w+)/i.test(msg)) {
-      var amb = /ambiguous column name: (\w+)/i.exec(msg)[1];
+      var amb = /ambiguous column name: (?:\w+\.)?(\w+)/i.exec(msg)[1];
+      // A self join: the same table twice, so the two copies need two short names
+      var ambUses = namesInQuery(sql.slice(at), tables), twin = ambUses.filter(function (u, i) { return ambUses.some(function (v, k) { return k < i && v.table === u.table && !/\bSELECT\b|;/i.test(blank(sql.slice(at)).slice(v.at, u.at)); }); })[0];
+      if (twin && (schema && schema.tables || []).some(function (t) { return t.name === twin.table && t.columns.some(function (c) { return c.name === amb; }); })) {
+        var first = ambUses.filter(function (u) { return u.table === twin.table; })[0];
+        return { line: lineOfWord(sql, amb, at) || stmtLine, html: first.as === twin.as || first.as === first.table || twin.as === twin.table
+          ? "This query uses the " + code(twin.table) + " table twice. Give each copy its own short name, like " + code(twin.table + " AS a") + " and " + code(twin.table + " AS b") + ", and put the short name in front of every column."
+          : "Both copies of " + code(twin.table) + " have a column called " + code(amb) + ". Put a short name in front, like " + code(first.as + "." + amb) + " or " + code(twin.as + "." + amb) + "." };
+      }
       var ambTable = "games";
       (schema && schema.tables || []).some(function (t) {
         var has = t.columns.some(function (c) { return c.name === amb; });
@@ -692,7 +703,7 @@
        tables and views: { name: [columns] }, indexes: [{ table, columns }] (for schema_has, view_has and index_has) }. Returns [{ ok, message }] in the order of checks. */
   function mark(checks, sql, mine, goal) {
     var tooBig = mine.error && (mine.error.kind === "rows" || /out of memory/i.test(mine.error.message));
-    var failed = tooBig ? "Your query makes far too many rows, so it was stopped. " + (endless(sql) ? "A recursive query needs a stopping rule, such as WHERE n < 10." : "Look for a join with no ON line, or a test that is missing.")
+    var failed = tooBig ? "Your query makes far too many rows, so it was stopped. " + (endless(sql) ? (endless(sql).kind === "join" ? "Check the ON line of the recursive query: it finds the same rows again and again." : "A recursive query needs a stopping rule, such as WHERE n < 10.") : "Look for a join with no ON line, or a test that is missing.")
       : mine.error ? "Your code stopped with an error, so this could not be checked. Read the yellow box under your code." : "";
     return checks.map(function (c) {
       var ok = false, message = c.fail, got = mine.last, want = goal.last;
