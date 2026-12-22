@@ -3583,7 +3583,7 @@ def news_index_content(items, key="news", year=None):
             + (story_grid(cards, NEWS_INDEX_LATEST, "Show more weeks", "Show fewer weeks") if cards else "") + year_links + '</div></section>')
     others = [(f"../{k}/index.html", NEWS_SECTIONS[k]["label"]) for k in NEWS_SECTIONS if k in LIVE_SECTIONS and k != key]
     return landing_page(crumb, f'{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"], whole=section.get("image_whole", False))}'
-                        f'{tabs}', body, news_side(items, None, (), label, index=True, others=others))
+                        f'{tabs}', body, news_side(items, None, (), label, index=True, others=others), "" if year else landing_pager(NEWS_PAGERS.get(key, ())))
 
 
 def news_json_ld(item, key="news"):
@@ -3715,6 +3715,17 @@ def vga_console_cards(posts, prefix="", root="../../"):
         cards.append(f'<a class="console" href="{prefix}{pid}.html"><img src="{root}{image}" alt="{esc(alt)}" width="400" height="300" loading="lazy" decoding="async">'
                      f'<span class="console-name" role="heading" aria-level="3">{esc(name)}</span></a>')
     return f'<div class="consoles">{"".join(cards)}</div>'
+
+
+# Previous / Next on the section landing pages, in header menu order: (rel, label, title, href from that page).
+NEWS_PAGERS = {
+    "news": [("prev", "Previous", "Home", "../index.html"), ("next", "Next", "Gaming News", "../gaming/index.html")],
+    "gaming": [("prev", "Previous", "Tech News", "../news/index.html"), ("next", "Next", "Blog", "../blog/index.html")],
+}
+HISTORY_PAGERS = {
+    "computing-history": [("prev", "Previous", "Blog", "../index.html"), ("next", "Next", "Gaming History", "../gaming-history/index.html")],
+    "gaming-history": [("prev", "Previous", "Computing History", "../computing-history/index.html"), ("next", "Next", "Video Game Articles", "../video-games/index.html")],
+}
 
 
 def landing_pager(links):
@@ -4674,7 +4685,7 @@ def blog_category_content(key, page=1):
         pic = timeline_picture(timeline)
         link = (f'<a class="timeline-link" href="../{timeline["slug"]}/index.html"><img src="../../{pic["image"]}" alt="{esc(pic["image_alt"])}" width="1200" height="900" loading="lazy" decoding="async">'
                 f'<span><span class="timeline-link-name">See the {esc(timeline["title"])}</span><span>{esc(timeline["menu_blurb"])}, with {plural(len(timeline["entries"]), "short page")} to read.</span></span></a>')
-    foot_links = []
+    foot_links = list(HISTORY_PAGERS.get(key, ()))
     if top10:   # previous = the Video Game Articles page above it, next = the first console article
         foot_links.append(("prev", "Previous", VGA_LANDING["label"], vga_landing_url("../../")))
         first = next((p for i, _ in VGA_CONSOLES for p in posts if p["id"] == i), None)
