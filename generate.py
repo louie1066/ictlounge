@@ -3827,21 +3827,20 @@ def vga_series_card(key):
     category = BLOG_CATEGORIES[key]
     n = sum(1 for p in BLOG["posts"] if p["category"] == key)
     count = f"A series of {plural(n, 'article')}" if n else "A series, first article coming soon"
-    text = f"<p>{esc(category['description'])}</p>"
     if key == VGA_LANDING["category"]:
         count += ", one for each console"
-        text = "".join(f"<p>{esc(t)}</p>" for t in VGA_LANDING["body"])
     href = f"../{key}/index.html"
     return ('<div class="series">'
             f'<a class="series-pic" href="{href}" tabindex="-1" aria-hidden="true"><img src="../../{category["image"]}" alt="" width="720" height="540"></a>'
             f'<div class="series-body"><p class="story-meta"><span class="cat cat--top10">Article series</span></p><h2 id="series-{key}"><a href="{href}">{esc(category["label"])}</a></h2>'
-            f'<p class="story-meta">{count}</p>{text}'
+            f'<p class="story-meta">{count}</p><p>{esc(category["description"])}</p>'
             f'<a class="lx-btn lx-btn--solid" href="{href}">{"See the whole series" if n else "See the series"}</a></div></div>')
 
 
 def vga_landing_content():
     crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{VGA_LANDING["label"]}</span>'
-    cards = "".join(f'<section class="lx-sec" aria-labelledby="series-{key}"><div class="lx-in">{vga_series_card(key)}</div></section>' for key in VGA_SERIES)
+    cards = ('<section class="lx-sec" aria-label="Article series"><div class="lx-in"><div class="series-grid">'
+             f'{"".join(vga_series_card(key) for key in VGA_SERIES)}</div></div></section>')
     return landing_page(
         crumb, f'{landing_band(crumb, VGA_LANDING["label"], esc(VGA_LANDING["intro"]), VGA_LANDING["image"], VGA_LANDING["image_alt"], VGA_LANDING["image_caption"], "../../")}'
         f'{blog_tabs(VGA_LANDING["slug"], "../")}',
