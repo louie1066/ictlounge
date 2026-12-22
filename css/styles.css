@@ -9039,6 +9039,29 @@ button.pv-chip { cursor: pointer; }
 :is(.ppt-box-body, .ppt-box-body2) .ppt-line:not(.is-empty)::before, :is(.ppt-ed-body, .ppt-ed-body2) .wd-p:not(.is-empty)::before { content: "\2022"; position: absolute; left: 0; }
 .ppt-box-body.ppt-in-section .ppt-line { margin: 0; padding-left: 0; } .ppt-box-body.ppt-in-section .ppt-line:not(.is-empty)::before, .ppt-ed.is-plain .wd-p:not(.is-empty)::before { content: none; }
 .ppt-prompt { color: #595959; }
+/* PowerPoint Basic Section 3: text formats. A slide is 960 pt wide, so 40 pt is 40 / 9.6 cqw. In a text box (a Word page) each size is drawn by its stand-in: STAND_IN in js/powerpoint-course.js */
+.ppt-s-10, .ppt-ed .wd-s-8 { font-size: 1.042cqw; } .ppt-s-12, .ppt-ed .wd-s-9 { font-size: 1.25cqw; } .ppt-s-14, .ppt-ed .wd-s-10 { font-size: 1.458cqw; }
+.ppt-s-16, .ppt-ed .wd-s-11 { font-size: 1.667cqw; } .ppt-s-18, .ppt-ed .wd-s-14 { font-size: 1.875cqw; } .ppt-s-20, .ppt-ed .wd-s-16 { font-size: 2.083cqw; }
+.ppt-s-24, .ppt-ed .wd-s-18 { font-size: 2.5cqw; } .ppt-s-28, .ppt-ed .wd-s-20 { font-size: 2.917cqw; } .ppt-s-32, .ppt-ed .wd-s-22 { font-size: 3.333cqw; }
+.ppt-s-36, .ppt-ed .wd-s-24 { font-size: 3.75cqw; } .ppt-s-40, .ppt-ed .wd-s-26 { font-size: 4.167cqw; } .ppt-s-44, .ppt-ed .wd-s-28 { font-size: 4.583cqw; }
+.ppt-s-48, .ppt-ed .wd-s-36 { font-size: 5cqw; } .ppt-s-54, .ppt-ed .wd-s-48 { font-size: 5.625cqw; } .ppt-s-60, .ppt-ed .wd-s-72 { font-size: 6.25cqw; }
+.ppt-ls-1-5, .ppt-ed .wd-ls-1-5 { --ppt-ls: 1.68; } .ppt-ls-2, .ppt-ed .wd-ls-2 { --ppt-ls: 2.24; } .ppt-ls-2-5, .ppt-ed .wd-ls-2-5 { --ppt-ls: 2.8; } .ppt-ls-3, .ppt-ed .wd-ls-3 { --ppt-ls: 3.36; }
+.ppt-line, .lesson .ppt-ed .wd-page .wd-p, .ppt-ed .wd-page .wd-p { line-height: var(--ppt-ls, inherit); }
+.ppt-box .ppt-line.ppt-lv-1, .lesson .ppt-ed.is-rich .wd-page .wd-p.wd-lv-1, .ppt-ed.is-rich .wd-page .wd-p.wd-lv-1 { margin-left: 3.75cqw; font-size: 2.5cqw; }
+.ppt-box .ppt-line.ppt-lv-2, .lesson .ppt-ed.is-rich .wd-page .wd-p.wd-lv-2, .ppt-ed.is-rich .wd-page .wd-p.wd-lv-2 { margin-left: 7.5cqw; font-size: 2.083cqw; }
+.ppt-box .ppt-line.ppt-plain, .lesson .ppt-ed.is-rich .wd-page .wd-p:not(.wd-li-bullet), .ppt-ed.is-rich .wd-page .wd-p:not(.wd-li-bullet) { padding-left: 0; }
+.ppt-box .ppt-line.ppt-plain:not(.is-empty)::before, .ppt-ed.is-rich .wd-page .wd-p:not(.wd-li-bullet, .is-empty)::before { content: none; }
+.ppt-ed.is-rich .wd-p[data-mark]::before { right: auto; font-weight: 400; }
+.ppt-ed.is-rich .wd-p.is-empty[data-mark]::before { content: none; }
+.ppt-line.wd-al-left, .ppt-ed.is-rich .wd-p:not([class*="wd-al-"]) { text-align: left; }
+.ppt-ed .wd-toolbox { display: none; }
+.ppt-ed .wd-page { container-type: normal; }   /* 1cqw is 1% of the slide, not of the text box */
+.ppt-panel .ppt-ed .wd-page [class*="wd-s-"] { font-size: 1em; }   /* the typing box on phones has one size. The slide above it shows the real one */
+.lesson .ppt-panel .ppt-ed.is-rich .wd-page .wd-p.wd-lv-1, .ppt-panel .ppt-ed.is-rich .wd-page .wd-p.wd-lv-1 { margin-left: 1.5rem; font-size: 1em; }
+.lesson .ppt-panel .ppt-ed.is-rich .wd-page .wd-p.wd-lv-2, .ppt-panel .ppt-ed.is-rich .wd-page .wd-p.wd-lv-2 { margin-left: 3rem; font-size: 1em; }
+.lesson .ppt-panel .ppt-ed .wd-page .wd-p { line-height: inherit; }
+.ppt-textrow .ppt-rb-font { min-width: 9.6rem; } .ppt-textrow .ppt-rb-size { min-width: 4.4rem; }
+.ppt-textrow .ppt-rb-bigger span { font-size: 1.12em; } .ppt-textrow .ppt-rb-smaller span { font-size: 0.86em; }
 /* The slide that is open: each box has an outline, as in PowerPoint */
 .ppt-slide.is-live { outline: 0; box-shadow: 0 0 0 1px #9aa3af, 0 2px 8px rgba(0, 0, 0, 0.2); }
 .ppt-slide.is-live:focus-visible { box-shadow: 0 0 0 3px var(--focus); }

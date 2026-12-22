@@ -1,0 +1,2255 @@
+{
+ "lessons": [
+  {
+   "id": "bullets-and-sub-bullets",
+   "title": "Bullets and Sub-bullets",
+   "summary": "Write points that are easy to follow, and add a detail under a point with the Tab key.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One line, one point",
+     "html": "<p>You know this already: in a Title and Content slide, every line starts with a dot. Each line is a <strong>bullet point</strong>. Press <kbd>Enter</kbd> and the next one begins.</p><!--term--><p>Bullets show people where each point starts. They work best with a few words, not with whole sentences.</p><p>Try it: click after <strong>Clean its home</strong>, press <kbd>Enter</kbd> and add a point of your own. Then click the <strong>Bullets</strong> button twice and watch the dot.</p>",
+     "terms": [
+      {
+       "word": "Bullet point",
+       "say": "A short line of text with a small mark, such as a dot, in front of it."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Looking after a rabbit",
+        "body": [
+         "Give it hay",
+         "Clean its home"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ]
+     },
+     "after": "<p>Pressed <kbd>Enter</kbd> once too often? Press <kbd>Backspace</kbd> until the cursor is back at the end of your last point.</p>",
+     "powerpoint": {
+      "path": "Home > Bullets",
+      "note": "The points in a Title and Content slide have bullets already. Click <strong>Bullets</strong> to turn them off or on for the lines you select."
+     },
+     "cheat": [
+      {
+       "code": "Enter",
+       "say": "Starts the next bullet point"
+      },
+      {
+       "code": "Home > Bullets",
+       "say": "Turns the dots on or off"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You are at the end of a bullet point and you press Enter. What happens?",
+     "options": [
+      "A new bullet point starts",
+      "A new slide starts",
+      "The text gets bigger",
+      "The slide show starts"
+     ],
+     "answer": 0,
+     "explain": "Enter starts the next point. For a new slide, you press Ctrl + M.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A point under a point",
+     "html": "<p>Sometimes a point needs a detail. Put the detail under it, a little to the right. This is a <strong>sub-bullet</strong>.</p><!--term--><p>PowerPoint calls the steps to the right <strong>levels</strong>.</p><!--term--><p>Try it: click just before the <strong>N</strong> of <strong>Need long walks</strong> and press <kbd>Tab</kbd>. Do the same with <strong>Sleep a lot</strong>. Then press <kbd>Shift</kbd> + <kbd>Tab</kbd> to move one back.</p><p>On a phone or tablet, use the two buttons with a small arrow and lines.</p>",
+     "terms": [
+      {
+       "word": "Sub-bullet",
+       "say": "A point that belongs to the point above it. It is moved in to the right."
+      },
+      {
+       "word": "List level",
+       "say": "How far in a point sits. Main points are level 1 and sub-bullets are level 2."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/list-levels.svg",
+      "alt": "A slide called Pets with two main points, Dogs and Cats. Dogs has two sub-bullets, Need long walks and Like to play. Cats has one sub-bullet, Sleep a lot. Main points are level 1 and sub-bullets are level 2. Tab moves a point in and Shift and Tab moves it back",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Pets",
+        "body": [
+         "Dogs",
+         "Need long walks",
+         "Cats",
+         "Sleep a lot"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ]
+     },
+     "after": "<p>A sub-bullet is smaller than a main point, so people see at once which is which. Two levels are enough for most slides.</p>",
+     "powerpoint": {
+      "path": "Home > Increase List Level",
+      "win": "Tab",
+      "note": "Put the cursor at the <strong>start</strong> of the point before you press <kbd>Tab</kbd>. In the middle of a line, <kbd>Tab</kbd> makes a gap in the text. To move the point back, press <kbd>Shift</kbd> + <kbd>Tab</kbd> or click <strong>Decrease List Level</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Tab",
+       "say": "At the start of a point: makes it a sub-bullet"
+      },
+      {
+       "code": "Shift + Tab",
+       "say": "Moves the point back to the left"
+      }
+     ],
+     "remember": [
+      "Click at the start of a point and press Tab to make it a sub-bullet. Press Shift + Tab to move it back.",
+      "Use a sub-bullet only to add a detail to the point above it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You click just before the word Carrots and press Tab. What does the slide show?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our shopping list",
+        "body": [
+         "Vegetables",
+         "Carrots",
+         "Bread"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Carrots is under Vegetables, further to the right",
+      "Carrots moves to a new slide",
+      "Carrots is now the title",
+      "Carrots and Bread change places"
+     ],
+     "answer": 0,
+     "explain": "Carrots becomes a sub-bullet of Vegetables. Bread is still a main point.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about levels.",
+     "code": [
+      "[[Tab]] makes a sub-bullet.",
+      "[[Shift + Tab]] moves the",
+      "point back."
+     ],
+     "extra": [
+      "Enter",
+      "Ctrl + M"
+     ],
+     "explain": "Tab moves a point in and Shift + Tab moves it out again. The cursor must be at the start of the point."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a main point in the wrong place",
+     "html": "<p>This slide has two main points: <strong>Things to wear</strong> and <strong>Things to eat</strong>. One of them looks like a detail, because it is a sub-bullet.</p><p>Move it back so that it is a main point again.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "A day at the pool",
+        "body": [
+         "Things to wear",
+         {
+          "t": "Swimming cap",
+          "f": "lv:1"
+         },
+         {
+          "t": "Goggles",
+          "f": "lv:1"
+         },
+         {
+          "t": "Things to eat",
+          "f": "lv:1"
+         },
+         {
+          "t": "A banana",
+          "f": "lv:1"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ]
+     },
+     "hint": "Click just before the T of Things to eat, then press Shift + Tab. You can also use the button Decrease List Level.",
+     "checks": [
+      {
+       "type": "levels",
+       "label": "Things to eat is a main point, and the other levels are the same",
+       "fail": "The levels are not right yet. {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": [
+        1,
+        2,
+        2,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "text",
+       "label": "The fourth line is still Things to eat",
+       "fail": "The fourth line should be: Things to eat. It is {got}.",
+       "slide": 1,
+       "box": "body",
+       "line": 4,
+       "is": "Things to eat"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: A day at the pool",
+      "- Things to wear",
+      "-- Swimming cap",
+      "-- Goggles",
+      "- Things to eat",
+      "-- A banana"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sort the lunch",
+     "html": "<p>Every line on this slide is a main point, so nobody can see what belongs together.</p><ul><li>Make <strong>An apple</strong> a sub-bullet of Fruit.</li><li>Make <strong>A carrot</strong> a sub-bullet of Vegetables.</li><li>Add one more sub-bullet under A carrot: <strong>Some cucumber</strong></li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "What is in my lunch box?",
+        "body": [
+         "Fruit",
+         "An apple",
+         "Vegetables",
+         "A carrot"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ]
+     },
+     "hint": "Click at the start of An apple and press Tab. When A carrot is a sub-bullet, click at its end and press Enter. The new line is a sub-bullet too.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "There are five lines",
+       "fail": "There should be five lines under the title. There are {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": 5
+      },
+      {
+       "type": "text",
+       "label": "The last line is Some cucumber",
+       "fail": "The fifth line should be: Some cucumber. It is {got}.",
+       "slide": 1,
+       "box": "body",
+       "line": 5,
+       "is": "Some cucumber"
+      },
+      {
+       "type": "levels",
+       "label": "Fruit and Vegetables are main points, and the food is under them",
+       "fail": "The levels are not right yet. {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": [
+        1,
+        2,
+        1,
+        2,
+        2
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: What is in my lunch box?",
+      "- Fruit",
+      "-- An apple",
+      "- Vegetables",
+      "-- A carrot",
+      "-- Some cucumber"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "font-size-and-bold",
+   "title": "Font, Size and Bold",
+   "summary": "Choose a font, make text bigger or smaller, and use bold for the words that matter most.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Choose a font",
+     "html": "<p>Letters come in many designs. Each design is a <strong>font</strong>.</p><!--term--><p>First tell PowerPoint which text to change. Drag across the words to <strong>select</strong> them, or press <kbd>Ctrl</kbd> + <kbd>A</kbd> to select everything in the box.</p><p>Try it: select the title, click the first button in the text row and pick <strong>Georgia</strong>. Then try three other fonts.</p>",
+     "terms": [
+      {
+       "word": "Font",
+       "say": "The design of the letters, such as Arial or Times New Roman."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/font-size-and-bold.svg",
+      "alt": "The word Hello in two fonts, in three sizes and in normal and bold letters. 18 points is small, 28 points is a main point and 44 points is a title",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "School Music Night",
+        "body": [
+         "Songs from ten countries",
+         "Free entry"
+        ]
+       }
+      ],
+      "tools": [
+       "font"
+      ]
+     },
+     "after": "<p>One font, or two at most, is enough for a whole talk. With more, your slides look untidy.</p>",
+     "powerpoint": {
+      "path": "Home > Font (the box with the font name)",
+      "note": "To change all the text in a box, click in the box and press <kbd>Ctrl</kbd> + <kbd>A</kbd> first."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + A",
+       "say": "Selects all the text in the box"
+      },
+      {
+       "code": "Home > Font",
+       "say": "Changes the design of the letters"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to change the font of the title. What do you do first?",
+     "options": [
+      "Select the title",
+      "Save the file",
+      "Add a new slide",
+      "Press Enter"
+     ],
+     "answer": 0,
+     "explain": "PowerPoint changes the text that you select. If nothing is selected, it does not know which words you mean.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Bigger or smaller",
+     "html": "<p>The <strong>font size</strong> is a number. It is measured in points, or <strong>pt</strong>.</p><!--term--><!--term--><p>On these practice slides a title is <strong>44 pt</strong> and a main point is <strong>28 pt</strong>. A title should always be bigger than the rest, so that people read it first.</p><p>Try it: select <strong>Free entry</strong> and choose <strong>40</strong> from the size list. Then use the two buttons with a big and a small <strong>A</strong>.</p>",
+     "terms": [
+      {
+       "word": "Font size",
+       "say": "How big the letters are."
+      },
+      {
+       "word": "pt",
+       "say": "Short for point, the unit for font size. A bigger number means bigger letters."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "School Music Night",
+        "body": [
+         "Songs from ten countries",
+         "Free entry"
+        ]
+       }
+      ],
+      "tools": [
+       "font"
+      ]
+     },
+     "powerpoint": {
+      "path": "Home > Font Size (the box with a number)",
+      "win": "Ctrl + Shift + >",
+      "note": "The keys <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>&gt;</kbd> make the text bigger, one step at a time. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>&lt;</kbd> makes it smaller."
+     },
+     "cheat": [
+      {
+       "code": "Home > Font Size",
+       "say": "Chooses how big the letters are"
+      },
+      {
+       "code": "Ctrl + Shift + >",
+       "say": "Makes the selected text one step bigger"
+      },
+      {
+       "code": "Ctrl + Shift + <",
+       "say": "Makes the selected text one step smaller"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Bold for the words that matter",
+     "html": "<p><strong>Bold</strong> letters are thicker, so the eye goes to them first.</p><!--term--><p>Try it: select the word <strong>free</strong> and press <kbd>Ctrl</kbd> + <kbd>B</kbd>. Press the keys again to turn it off.</p>",
+     "terms": [
+      {
+       "word": "Bold",
+       "say": "Makes text thicker and darker so that it stands out."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Come to the show",
+        "body": [
+         "It is free for pupils",
+         "Doors open at six"
+        ]
+       }
+      ],
+      "tools": [
+       "font",
+       "biu"
+      ]
+     },
+     "after": "<p>Use bold for one or two words. If everything is bold, nothing stands out. Do not use underline for this: on a screen, underlined words look like a link.</p>",
+     "powerpoint": {
+      "path": "Home > Bold (the B button)",
+      "win": "Ctrl + B",
+      "mac": "Command + B",
+      "note": "Press the same keys again to turn Bold off."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + B",
+       "say": "Turns bold on or off for the selected text"
+      }
+     ],
+     "remember": [
+      "Select the text first, then change its font, size or bold.",
+      "Make the title bigger than the rest of the text."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You select only the word Friday and press Ctrl + B. What changes?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Sports day",
+        "body": [
+         "We start on Friday",
+         "Bring some water"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Only the word Friday is bold",
+      "Every word on the slide is bold",
+      "The whole first point is bold",
+      "Friday becomes a sub-bullet"
+     ],
+     "answer": 0,
+     "explain": "Bold changes the text you select, and nothing else.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about how text looks.",
+     "code": [
+      "Ctrl + [[B]] makes text bold.",
+      "Font size is measured in",
+      "[[pt]]."
+     ],
+     "extra": [
+      "D",
+      "cm"
+     ],
+     "explain": "B is for bold. Font size is measured in points, and pt is short for point."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a title that hides",
+     "html": "<p>On this slide the points are bigger than the title, so people read the title last.</p><ul><li>Make the title <strong>44 pt</strong>.</li><li>Make both points <strong>28 pt</strong>.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": {
+         "t": "Our bike club",
+         "look": "s:20"
+        },
+        "body": [
+         {
+          "t": "We meet on Saturdays",
+          "look": "s:48"
+         },
+         {
+          "t": "We ride to the lake",
+          "look": "s:48"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "font"
+      ]
+     },
+     "hint": "Click in the title, press Ctrl + A and choose 44 from the size list. Then click in the box under it, press Ctrl + A and choose 28.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "The title is 44 pt",
+       "fail": "All of the title should be 44 pt. Some of it is {got}.",
+       "slide": 1,
+       "box": "title",
+       "size": 44
+      },
+      {
+       "type": "format",
+       "label": "Both points are 28 pt",
+       "fail": "Both points should be 28 pt. Some of the text is {got}.",
+       "slide": 1,
+       "box": "body",
+       "size": 28
+      },
+      {
+       "type": "text",
+       "label": "The words of the title are still there",
+       "fail": "The title should still say: Our bike club. It is {got}.",
+       "slide": 1,
+       "box": "title",
+       "is": "Our bike club"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Our bike club",
+      "- We meet on Saturdays",
+      "- We ride to the lake",
+      "[Format slide 1, title: 44 pt]",
+      "[Format slide 1, text: 28 pt]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a slide that people notice",
+     "html": "<p>Make this slide stand out.</p><ul><li>Give the title the size <strong>54</strong> and make it <strong>bold</strong>.</li><li>In the points, make only the words <strong>free cake</strong> bold.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our library is ten!",
+        "body": [
+         "Come on Tuesday",
+         "Games and free cake"
+        ]
+       }
+      ],
+      "tools": [
+       "font",
+       "biu"
+      ]
+     },
+     "hint": "To select two words, drag across them, or double-click free, hold Shift and press the right arrow key until cake is selected too.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "The title is bold and 54 pt",
+       "fail": "All of the title should be bold and 54 pt. Some of it is {got}.",
+       "slide": 1,
+       "box": "title",
+       "bold": true,
+       "size": 54
+      },
+      {
+       "type": "format",
+       "label": "The words free cake are bold",
+       "fail": "The words free cake should be bold. They are {got}.",
+       "slide": 1,
+       "box": "body",
+       "words": "free cake",
+       "bold": true
+      },
+      {
+       "type": "format",
+       "label": "Games and is not bold",
+       "fail": "Only free cake should be bold. The words before it are {got}.",
+       "slide": 1,
+       "box": "body",
+       "words": "Games and",
+       "bold": false
+      },
+      {
+       "type": "format",
+       "label": "Come on Tuesday is not bold",
+       "fail": "The first point should not be bold. It is {got}.",
+       "slide": 1,
+       "box": "body",
+       "line": 1,
+       "bold": false
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Our library is ten!",
+      "- Come on Tuesday",
+      "- Games and free cake",
+      "[Format slide 1, title: Bold, 54 pt]",
+      "[Format slide 1, text \"free cake\": Bold]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "text-colour-alignment-and-line-spacing",
+   "title": "Text Colour, Alignment and Line Spacing",
+   "summary": "Colour a title, line text up in its box, and give your points some space.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Give the title a colour",
+     "html": "<p>Black text on every slide is easy to read, but it can look dull. A dark colour for the title makes a slide more friendly.</p><!--term--><p>Try it: select the title and choose <strong>Dark Blue</strong>. Then try <strong>Yellow</strong>. Can you still read it?</p>",
+     "terms": [
+      {
+       "word": "Font colour",
+       "say": "The colour of the letters."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our recycling plan",
+        "body": [
+         "Paper goes in the blue box",
+         "Urgent: we need more boxes"
+        ]
+       }
+      ],
+      "tools": [
+       "colour"
+      ]
+     },
+     "after": "<p>Look at the second point. The word <strong>Urgent</strong> says that it is important. If you only made it red, some people would miss it, because not everyone can see the difference between red and other colours.</p>",
+     "powerpoint": {
+      "path": "Home > Font Color (the arrow beside the letter A)",
+      "note": "PowerPoint shows rows of colours. The dark ones are the easiest to read on a white slide."
+     },
+     "cheat": [
+      {
+       "code": "Home > Font Color",
+       "say": "Changes the colour of the letters"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A speaker says: The points in red are the most important. Why is that a problem?",
+     "options": [
+      "Some people cannot tell red from other colours",
+      "Red text uses more memory",
+      "PowerPoint has no red",
+      "Red text is always small"
+     ],
+     "answer": 0,
+     "explain": "Use a word as well, such as Important, or make the text bold. Then everyone can see it.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Left, center or right",
+     "html": "<p><strong>Alignment</strong> is about where the text sits in its box.</p><!--term--><p>Lists are easiest to read on the left, because every line starts in the same place. A short title can go in the center.</p><p>Try it: click in the title and press <kbd>Ctrl</kbd> + <kbd>E</kbd>. Then press <kbd>Ctrl</kbd> + <kbd>R</kbd> and <kbd>Ctrl</kbd> + <kbd>L</kbd>.</p>",
+     "terms": [
+      {
+       "word": "Alignment",
+       "say": "Where text lines up in its box: left, center or right."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/text-alignment.svg",
+      "alt": "Three boxes with the words Our club meets here on Friday. Left, Ctrl and L, is for lists and most text. Center, Ctrl and E, is for titles and short text. Right, Ctrl and R, is used now and then, such as for a date",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Meet our team",
+        "body": [
+         "Ana runs the shop",
+         "Leo paints the signs"
+        ]
+       }
+      ],
+      "tools": [
+       "align"
+      ]
+     },
+     "after": "<p>You do not have to select the whole line. Alignment works on the line the cursor is in.</p>",
+     "powerpoint": {
+      "path": "Home > Center (or Align Left, Align Right)",
+      "win": "Ctrl + E",
+      "note": "<kbd>Ctrl</kbd> + <kbd>L</kbd> lines text up on the left, and <kbd>Ctrl</kbd> + <kbd>R</kbd> on the right."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + L",
+       "say": "Lines text up on the left"
+      },
+      {
+       "code": "Ctrl + E",
+       "say": "Puts text in the center"
+      },
+      {
+       "code": "Ctrl + R",
+       "say": "Lines text up on the right"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Space between the lines",
+     "html": "<p>Short points that sit close together can look like one block. More <strong>line spacing</strong> pulls them apart.</p><!--term--><p>Try it: click in the box with the points and press <kbd>Ctrl</kbd> + <kbd>A</kbd>. Then choose <strong>1.5</strong> from the line spacing list.</p>",
+     "terms": [
+      {
+       "word": "Line spacing",
+       "say": "How far apart the lines of text are."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/line-spacing-slides.svg",
+      "alt": "The same four points with line spacing 1.0, 1.5 and 2.0. The bigger the number, the more space there is between the lines",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Wash your hands",
+        "body": [
+         "Use warm water",
+         "Use soap",
+         "Count to twenty",
+         "Dry them well"
+        ]
+       }
+      ],
+      "tools": [
+       "line"
+      ]
+     },
+     "after": "<p>More space also fills an empty slide in a good way. You do not need extra words, or empty lines made with <kbd>Enter</kbd>.</p>",
+     "powerpoint": {
+      "path": "Home > Line Spacing",
+      "note": "Select all the points first, so that every line gets the same spacing."
+     },
+     "cheat": [
+      {
+       "code": "Home > Line Spacing",
+       "say": "Moves lines closer together or further apart"
+      }
+     ],
+     "remember": [
+      "Line up lists on the left. Center only short text, such as a title.",
+      "Do not use colour as the only way to show that something is important."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The cursor is in the title. You press Ctrl + E. What happens?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Goodbye!",
+        "body": [
+         "Thank you for coming"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "The title moves to the center of its box",
+      "All the text on the slide moves to the center",
+      "The title is deleted",
+      "The show ends"
+     ],
+     "answer": 0,
+     "explain": "Only the line with the cursor moves. The point under it stays on the left.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about alignment.",
+     "code": [
+      "Ctrl + [[L]] is for left.",
+      "Ctrl + [[E]] is for center."
+     ],
+     "extra": [
+      "C",
+      "M"
+     ],
+     "explain": "Ctrl + C is Copy and Ctrl + M is New Slide, so the key for center is E."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a list that wobbles",
+     "html": "<p>Someone put this list in the center. Every line starts in a different place, so it is hard to follow.</p><p>Line up <strong>all four</strong> points on the left. Leave the title in the center.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": {
+         "t": "How to plant a tree",
+         "f": "al:center"
+        },
+        "body": [
+         {
+          "t": "Dig a deep hole",
+          "f": "al:center"
+         },
+         {
+          "t": "Put the tree in",
+          "f": "al:center"
+         },
+         {
+          "t": "Fill the hole with soil",
+          "f": "al:center"
+         },
+         {
+          "t": "Water it every week",
+          "f": "al:center"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "align"
+      ]
+     },
+     "hint": "Click in the box with the points and press Ctrl + A to select them all. Then press Ctrl + L.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "All four points are on the left",
+       "fail": "Every point should be on the left. At least one is {got}.",
+       "slide": 1,
+       "box": "body",
+       "align": "left"
+      },
+      {
+       "type": "format",
+       "label": "The title is still in the center",
+       "fail": "The title should stay in the center. It is {got}.",
+       "slide": 1,
+       "box": "title",
+       "align": "center"
+      },
+      {
+       "type": "lines",
+       "label": "There are still four points",
+       "fail": "There should be four points. There are {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": 4
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: How to plant a tree",
+      "- Dig a deep hole",
+      "- Put the tree in",
+      "- Fill the hole with soil",
+      "- Water it every week",
+      "[Format slide 1, text: Align Left]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a tidy slide",
+     "html": "<p>Make this slide look good.</p><ol><li>Title: <strong>Dark Blue</strong>, in the <strong>center</strong></li><li>Points: line spacing <strong>1.5</strong>, on the left</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Three ways to save water",
+        "body": [
+         "Take short showers",
+         "Turn off the tap",
+         "Fix a tap that drips"
+        ]
+       }
+      ],
+      "tools": [
+       "colour",
+       "align",
+       "line"
+      ]
+     },
+     "hint": "Select the whole title before you choose the colour. For the points, press Ctrl + A in their box before you choose 1.5.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "The title is Dark Blue",
+       "fail": "All of the title should be Dark Blue. Some of it is {got}.",
+       "slide": 1,
+       "box": "title",
+       "colour": "Dark Blue"
+      },
+      {
+       "type": "format",
+       "label": "The title is in the center",
+       "fail": "The title should be in the center. It is {got}.",
+       "slide": 1,
+       "box": "title",
+       "align": "center"
+      },
+      {
+       "type": "format",
+       "label": "The points have line spacing 1.5",
+       "fail": "Every point should have line spacing 1.5. At least one has {got}.",
+       "slide": 1,
+       "box": "body",
+       "spacing": {
+        "is": 1.5
+       }
+      },
+      {
+       "type": "format",
+       "label": "The points are on the left",
+       "fail": "The points should be on the left. At least one is {got}.",
+       "slide": 1,
+       "box": "body",
+       "align": "left"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Three ways to save water",
+      "- Take short showers",
+      "- Turn off the tap",
+      "- Fix a tap that drips",
+      "[Format slide 1, title: Dark Blue, Center]",
+      "[Format slide 1, text: 1.5 lines]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fewer-words",
+   "title": "Fewer Words",
+   "summary": "Turn a long paragraph into a few short points, and say the rest yourself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A wall of text",
+     "html": "<p>Look at slide 1. What did you do? You started to read. Your audience does the same, and while they read, they do not listen to you.</p><!--term--><p>Now look at slide 2. It takes two seconds to read, and then all eyes are on you.</p><p>Try it: run the slide show and see how each slide feels.</p>",
+     "terms": [
+      {
+       "word": "Wall of text",
+       "say": "A slide with so many words that people read it and stop listening to you."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/wall-of-text.svg",
+      "alt": "The same slide twice. The first is a wall of text with one long sentence about bringing paints and brushes and wearing an old shirt. The second has three short points: Bring paints, Bring brushes, Wear an old shirt",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Art club",
+        "body": [
+         {
+          "t": "If you are going to join our art club then please remember that you will need to bring your own paints and also some brushes, and it is a good idea to wear an old shirt because paint can be very messy.",
+          "f": "li:none"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Art club",
+        "body": [
+         "Bring paints",
+         "Bring brushes",
+         "Wear an old shirt"
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "after": "<p>The slides are there to help people follow you. They are not a script for you to read out.</p>",
+     "cheat": [
+      {
+       "code": "Wall of text",
+       "say": "Too many words on one slide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A slide has eighty words on it. What does the audience do?",
+     "options": [
+      "They read, and stop listening to you",
+      "They listen better",
+      "They remember every word",
+      "They look at you, not at the slide"
+     ],
+     "answer": 0,
+     "explain": "People cannot read one thing and listen to another thing well at the same time.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Three steps to short points",
+     "html": "<ol><li>Find the <strong>key words</strong>.</li><li>Write <strong>one short point</strong> for each idea.</li><li>Say everything else <strong>out loud</strong>.</li></ol><!--term--><p>You can often leave out words such as <strong>you need to</strong>, <strong>please remember that</strong> and <strong>it is a good idea to</strong>.</p><p>Try it: change the long sentence on this slide into two short points.</p>",
+     "terms": [
+      {
+       "word": "Key word",
+       "say": "A word that carries the main meaning. Keep the key words and cut the rest."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/from-a-paragraph-to-points.svg",
+      "alt": "Three steps. Step 1: find the key words in a sentence. In the sentence You need to feed the fish every morning, and you must clean the tank once a week, the key words are feed the fish, every morning, clean the tank and once a week. Step 2: make one point for each idea. Step 3: say the rest out loud",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our class fish",
+        "body": [
+         "You need to feed the fish every morning, and you must clean the tank once a week."
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ]
+     },
+     "after": "<p>If a box is too full, our practice slides say <strong>Too much text</strong>. PowerPoint may make the letters smaller so that they fit. That does not fix the problem: now people have to read a lot of <strong>tiny</strong> words. Cut words, or use two slides.</p>",
+     "powerpoint": {
+      "mouse": "click <strong>Notes</strong> at the bottom of the window, then type there what you want to say.",
+      "note": "The notes help you while you speak. Your audience does not see them on the slides."
+     },
+     "cheat": [
+      {
+       "code": "Key words",
+       "say": "Keep these and cut the rest"
+      },
+      {
+       "code": "Notes pane",
+       "say": "A place for the things you want to say"
+      }
+     ],
+     "remember": [
+      "Put short points on the slide and say the rest out loud.",
+      "Try to keep to five short points or fewer on a slide."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Choose the best point",
+     "ask": "Which short point can take the place of this sentence?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "At the museum",
+        "body": [
+         {
+          "t": "Please make sure that you do not touch any of the paintings while you are walking around the museum.",
+          "f": "li:none"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Do not touch the paintings",
+      "Paintings",
+      "Please make sure that you do not",
+      "The museum has many paintings to look at"
+     ],
+     "answer": 0,
+     "explain": "It keeps the key words and the meaning. One word alone is too short, because nobody knows what to do.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about using fewer words.",
+     "code": [
+      "Keep the [[key words]].",
+      "Say the rest [[out loud]]."
+     ],
+     "extra": [
+      "long sentences",
+      "in tiny letters"
+     ],
+     "explain": "The slide has the main points. You explain them."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one point is too long",
+     "html": "<p>Two of these points are short. One is much too long.</p><p>Change the long one to <strong>six words or fewer</strong>. Keep the meaning, and keep the word <strong>arm</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Safe cycling",
+        "body": [
+         "Wear a helmet",
+         "When you want to turn left or right you should hold out your arm first so that the drivers behind you know",
+         "Use lights at night"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ]
+     },
+     "hint": "What should the rider do before a turn? Write only that, such as: Hold out your arm to turn.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "There are still three points",
+       "fail": "There should be three points. There are {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": 3
+      },
+      {
+       "type": "few_words",
+       "label": "The second point has six words or fewer",
+       "fail": "The second point should have six words or fewer. It has {got}.",
+       "slide": 1,
+       "box": "body",
+       "line": 2,
+       "max": 6
+      },
+      {
+       "type": "text",
+       "label": "The second point has the word arm",
+       "fail": "The second point should have the word arm in it. It is {got}.",
+       "slide": 1,
+       "box": "body",
+       "line": 2,
+       "has": "arm"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Safe cycling",
+      "- Wear a helmet",
+      "- Hold out your arm to turn",
+      "- Use lights at night"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: grow a sunflower",
+     "html": "<p>Turn this wall of text into <strong>three short points</strong>.</p><ul><li>Use <strong>18 words or fewer</strong> in all.</li><li>Keep these three key words: <strong>soil</strong>, <strong>water</strong> and <strong>light</strong>.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Grow a sunflower",
+        "body": [
+         "To grow a sunflower you first need to push the seeds into some soil, and after that you have to give them water every day, and you should also put the pot in a place that gets a lot of light."
+        ],
+        "lock": [
+         "title"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ]
+     },
+     "hint": "Click in the box, press Ctrl + A and type the first point. Press Enter for the next one. Say what to do with the seeds, the water and the pot.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "There are three points",
+       "fail": "There should be three points. There are {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": 3
+      },
+      {
+       "type": "few_words",
+       "label": "The points have 18 words or fewer in all",
+       "fail": "Use 18 words or fewer. Now there are {got}.",
+       "slide": 1,
+       "box": "body",
+       "max": 18
+      },
+      {
+       "type": "text",
+       "label": "The word soil is there",
+       "fail": "One of the points should have the word soil. The box says {got}.",
+       "slide": 1,
+       "box": "body",
+       "has": "soil"
+      },
+      {
+       "type": "text",
+       "label": "The word water is there",
+       "fail": "One of the points should have the word water. The box says {got}.",
+       "slide": 1,
+       "box": "body",
+       "has": "water"
+      },
+      {
+       "type": "text",
+       "label": "The word light is there",
+       "fail": "One of the points should have the word light. The box says {got}.",
+       "slide": 1,
+       "box": "body",
+       "has": "light"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Grow a sunflower",
+      "- Push the seeds into the soil",
+      "- Water them every day",
+      "- Put the pot in the light"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "text-people-can-read",
+   "title": "Text People Can Read from the Back",
+   "summary": "Make text big and clear enough for the last row: size, contrast and a plain font.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Think of the last row",
+     "html": "<p>You sit close to your screen. Your audience does not. Text that looks fine to you can be too small for the people at the back.</p><ul><li>Do not go below <strong>18 pt</strong>. Microsoft gives this advice too.</li><li>For main points, <strong>24 pt or bigger</strong> is better.</li></ul><p>Try it: the last point on this slide is 12 pt. Move back from your screen. Can you read it? Make it <strong>28 pt</strong>.</p>",
+     "image": {
+      "src": "powerpoint-course/read-from-the-back.svg",
+      "alt": "An audience looks at a slide. The title is 44 points and the main point is 28 points, and both are easy to read. 18 points is the smallest size to use. A line of 10 points is too small to read",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The school trip",
+        "body": [
+         "We leave at eight",
+         "Lunch is at the farm",
+         {
+          "t": "Bring a coat, because it can rain",
+          "look": "s:12"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "font"
+      ]
+     },
+     "after": "<p>If big text does not fit, do not make it smaller. Use fewer words or make a second slide.</p>",
+     "powerpoint": {
+      "path": "Slide Show > From Beginning",
+      "win": "F5",
+      "note": "Then walk to the back of the room. If you cannot read a slide from there, your audience cannot read it either."
+     },
+     "cheat": [
+      {
+       "code": "18 pt",
+       "say": "The smallest size for text on a slide"
+      },
+      {
+       "code": "24 pt or bigger",
+       "say": "A good size for main points"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the smallest font size you should use on a slide?",
+     "options": [
+      "18 pt",
+      "8 pt",
+      "12 pt",
+      "44 pt"
+     ],
+     "answer": 0,
+     "explain": "Text smaller than 18 pt is hard to read from the back. 44 pt is a good size for a title.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Strong contrast",
+     "html": "<p>Big text can still be hard to read. Pale grey letters on a white slide almost disappear, and a projector in a bright room makes it worse. The problem is weak <strong>contrast</strong>.</p><!--term--><p>Try it: look at the four lines here. Give the two weak ones a dark colour.</p>",
+     "terms": [
+      {
+       "word": "Contrast",
+       "say": "How different the text colour is from the colour behind it."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/strong-and-weak-contrast.svg",
+      "alt": "Four slides that say Join us. Dark blue words on white and white words on dark blue are easy to read. Pale grey words on white and dark blue words on dark blue are hard to read",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Which can you read?",
+        "body": [
+         {
+          "t": "Dark Blue on white",
+          "look": "c:darkblue"
+         },
+         {
+          "t": "Yellow on white",
+          "look": "c:yellow"
+         },
+         {
+          "t": "Dark Red on white",
+          "look": "c:darkred"
+         },
+         {
+          "t": "Light Grey on white",
+          "look": "c:lightgrey"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "colour"
+      ]
+     },
+     "after": "<p>Light text on a dark background works well too. You will make dark backgrounds in Section 4.</p>",
+     "cheat": [
+      {
+       "code": "Contrast",
+       "say": "Dark text on light, or light text on dark"
+      }
+     ],
+     "remember": [
+      "Do not use text smaller than 18 pt. For main points, 24 pt or bigger is better.",
+      "Use dark text on a light background, or light text on a dark one."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Plain letters",
+     "html": "<p>Some fonts have small lines at the ends of the letters. Others do not. On a slide, the plain ones are easier to read.</p><!--term--><p>Try it: select the title and change it from <strong>Times New Roman</strong> to <strong>Arial</strong>. Look at the ends of the letters.</p>",
+     "terms": [
+      {
+       "word": "Sans serif font",
+       "say": "A font with no small lines at the ends of its letters, such as Arial."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/sans-serif-fonts.svg",
+      "alt": "A large letter T in a sans serif font has plain ends. A large letter T in a serif font has small lines at its ends, marked with circles. Sans serif fonts such as Arial are a good choice for slides",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": {
+         "t": "Tall trees in the forest",
+         "look": "f:times"
+        },
+        "body": [
+         "Oak",
+         "Pine"
+        ]
+       }
+      ],
+      "tools": [
+       "font"
+      ]
+     },
+     "after": "<p>Aptos, Arial, Calibri and Verdana are sans serif fonts. Fonts that look like handwriting are fun for one word on a poster, but not for a list.</p>",
+     "powerpoint": {
+      "path": "Home > Font (the box with the font name)",
+      "note": "To change all the text in a box, click in the box and press <kbd>Ctrl</kbd> + <kbd>A</kbd> first."
+     },
+     "cheat": [
+      {
+       "code": "Sans serif",
+       "say": "Plain letters, such as Arial, Aptos and Verdana"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "This slide is shown in a room with a lot of sun. What will happen?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": {
+         "t": "Summer fair",
+         "look": "c:lightgrey"
+        },
+        "body": [
+         {
+          "t": "Saturday at noon",
+          "look": "c:yellow"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "People will find it hard to read",
+      "It will be easy to read, because the letters are big",
+      "The colours will get darker",
+      "Only the title will be hard to read"
+     ],
+     "answer": 0,
+     "explain": "The letters are big, but the contrast is weak. Both the grey and the yellow are too pale for a white slide.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about clear text.",
+     "code": [
+      "Nothing under [[18]] pt.",
+      "On a white slide, use",
+      "[[dark]] text."
+     ],
+     "extra": [
+      "8",
+      "pale"
+     ],
+     "explain": "Big letters and strong contrast help everyone, at the front and at the back."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: small and pale",
+     "html": "<p>Nobody at the back can read these points. They have two problems: the size and the colour.</p><ul><li>Make both points <strong>24 pt or bigger</strong>.</li><li>Give them a <strong>dark</strong> colour, or choose <strong>Automatic</strong>.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Fire drill",
+        "body": [
+         {
+          "t": "Leave your bag",
+          "look": "s:12 c:lightgrey"
+         },
+         {
+          "t": "Walk to the field",
+          "look": "s:12 c:lightgrey"
+         }
+        ],
+        "lock": [
+         "title"
+        ]
+       }
+      ],
+      "tools": [
+       "font",
+       "colour"
+      ]
+     },
+     "hint": "Click in the box with the points and press Ctrl + A. Choose a size, then choose a colour. Dark Blue, Dark Red and Purple are dark enough.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "Both points are 24 pt or bigger",
+       "fail": "Both points should be 24 pt or bigger. Some of the text is {got}.",
+       "slide": 1,
+       "box": "body",
+       "size": {
+        "min": 24
+       }
+      },
+      {
+       "type": "contrast",
+       "label": "The text has strong contrast",
+       "fail": "The contrast is still too weak: {got}.",
+       "slide": 1,
+       "min": 4.5
+      },
+      {
+       "type": "lines",
+       "label": "There are still two points",
+       "fail": "There should be two points. There are {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": 2
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Fire drill",
+      "- Leave your bag",
+      "- Walk to the field",
+      "[Format slide 1, text: 28 pt, Dark Blue]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready for the last row",
+     "html": "<p>Check both slides and fix what people cannot read.</p><ol><li>No text on any slide is smaller than <strong>18 pt</strong>.</li><li>All the text has strong contrast.</li><li>The title of slide 2 is in a sans serif font, such as <strong>Arial</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": {
+         "t": "Bird Watching",
+         "look": "c:orange"
+        },
+        "subtitle": {
+         "t": "By Yuki",
+         "look": "s:14"
+        }
+       },
+       {
+        "layout": "content",
+        "title": {
+         "t": "What you need",
+         "look": "f:times"
+        },
+        "body": [
+         "Good shoes",
+         {
+          "t": "A small notebook",
+          "look": "s:16"
+         },
+         {
+          "t": "A lot of time",
+          "look": "c:lightgreen"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "font",
+       "colour"
+      ]
+     },
+     "hint": "Slide 1 has two problems and slide 2 has three. Click in a line and look at the size and colour buttons. They show what that line has.",
+     "checks": [
+      {
+       "type": "min_size",
+       "label": "All the text is 18 pt or bigger",
+       "fail": "Some text is still too small: {got}.",
+       "min": 18
+      },
+      {
+       "type": "contrast",
+       "label": "All the text has strong contrast",
+       "fail": "Some text is still too pale: {got}.",
+       "min": 4.5
+      },
+      {
+       "type": "format",
+       "label": "The title of slide 2 is in a sans serif font",
+       "fail": "The title of slide 2 should be in Aptos, Arial, Calibri or Verdana. It is in {got}.",
+       "slide": 2,
+       "box": "title",
+       "font": [
+        "Aptos",
+        "Arial",
+        "Calibri",
+        "Verdana"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Bird Watching",
+      "Subtitle: By Yuki",
+      "Slide 2",
+      "Title: What you need",
+      "- Good shoes",
+      "- A small notebook",
+      "- A lot of time",
+      "[Format slide 1, title: Dark Blue]",
+      "[Format slide 1, subtitle: 24 pt]",
+      "[Format slide 2, title: Arial]",
+      "[Format slide 2, text line 2: 28 pt]",
+      "[Format slide 2, text line 3: Dark Red]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check-your-spelling",
+   "title": "Spelling: What the Checker Misses",
+   "summary": "Fix the words with red lines, tell PowerPoint that a name is right, and find the mistakes it does not see.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Red lines",
+     "html": "<p>A spelling mistake on a big screen is easy to see, for everyone. PowerPoint helps you: it puts a <strong>spelling mark</strong> under words it does not know.</p><!--term--><p>Try it: press <kbd>F7</kbd> or click <strong>Spelling</strong>. Choose the right spelling for each word. You can also right-click a word with a red line.</p>",
+     "terms": [
+      {
+       "word": "Spelling mark",
+       "say": "A wavy red line under a word that PowerPoint thinks is spelled wrong."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/spelling-marks-on-a-slide.svg",
+      "alt": "A slide with the point Bring a freind. The word freind has a wavy red line under it. A menu beside it offers friend, Add to Dictionary and Ignore All",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Film night",
+        "body": [
+         "Friday at six",
+         "Bring a freind"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "A warm blankit",
+         "Something to drink"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ],
+      "spell": {
+       "freind": [
+        "friend",
+        "fiend"
+       ],
+       "blankit": [
+        "blanket"
+       ]
+      }
+     },
+     "after": "<p>Our practice slides know only a few words, so they do not find every mistake. In PowerPoint, the checker looks at every word.</p>",
+     "powerpoint": {
+      "path": "Review > Spelling",
+      "win": "F7",
+      "mouse": "right-click the word with the red line, then click the right spelling.",
+      "note": "Is it a name, and is it right? Click <strong>Ignore All</strong>. To stop the red line in other presentations too, click <strong>Add to Dictionary</strong>."
+     },
+     "cheat": [
+      {
+       "code": "F7",
+       "say": "Checks the spelling on all your slides"
+      },
+      {
+       "code": "Right-click a red line",
+       "say": "Shows the right spelling"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your friend is called Zofia. Her name is right, but it has a red line. What do you do?",
+     "options": [
+      "Click Ignore All",
+      "Change her name",
+      "Delete the slide",
+      "Make the name smaller"
+     ],
+     "answer": 0,
+     "explain": "The checker does not know every name. Ignore All takes the red line away and leaves the name as it is.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Mistakes with no red line",
+     "html": "<p>The checker looks at each word: is it a real word? <strong>Form</strong> is a real word. So <strong>a letter form Ana</strong> may have no red line, but it is wrong.</p><p>Only you can find these mistakes. <strong>Proofread</strong> every slide.</p><!--term--><ul><li>Read it out loud.</li><li>Read the last point first, then go up.</li><li>Ask a friend to read it too.</li></ul><p>Try it: press <kbd>F7</kbd> or click <strong>Spelling</strong> on this slide. Then find and fix the three mistakes yourself.</p>",
+     "terms": [
+      {
+       "word": "Proofread",
+       "say": "Read your work slowly to find mistakes."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/what-the-checker-misses.svg",
+      "alt": "Three mistakes that the spelling checker can miss. A letter form Ana should say from. Meet hear at two should say here. It is to cold should say too. The wrong words are real words, so there may be no red line",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Letters from abroad",
+        "body": [
+         "We got a letter form Ana",
+         "She lives hear",
+         "It is to cold there"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ],
+      "spell": {}
+     },
+     "after": "<p>The right words are <strong>from</strong>, <strong>here</strong> and <strong>too</strong>.</p>",
+     "cheat": [
+      {
+       "code": "Proofread",
+       "say": "Read slowly, out loud, before you present"
+      }
+     ],
+     "remember": [
+      "Press F7 to check the spelling.",
+      "The checker can miss a real word in the wrong place, such as \"form\" for \"from\". Read every slide yourself."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You press F7. Does the checker put a red line under the wrong word?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The school bus",
+        "body": [
+         "It leaves form the gate"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "No, because form is a real word",
+      "Yes, under form",
+      "Yes, under gate",
+      "No, because slides have no spelling checker"
+     ],
+     "answer": 0,
+     "explain": "It should say from. The checker sees a real word, so you have to find this mistake yourself.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about checking your slides.",
+     "code": [
+      "Press [[F7]] to check spelling.",
+      "Then [[read]] every slide",
+      "yourself."
+     ],
+     "extra": [
+      "F5",
+      "print"
+     ],
+     "explain": "F5 starts the slide show. F7 checks the spelling, and then your own eyes do the rest."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: no red lines here",
+     "html": "<p>The spelling check found nothing on this slide. But <strong>two</strong> words are wrong. They sound like the right words.</p><p>Find them and fix them.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The winter fair",
+        "body": [
+         "Their are games for everyone",
+         "You can by hot soup",
+         "Bring your family"
+        ],
+        "lock": [
+         "title"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ],
+      "spell": {}
+     },
+     "hint": "Read each point out loud. Which word means a place, or that something exists? Which word means to pay for something?",
+     "checks": [
+      {
+       "type": "text",
+       "label": "The first point is right",
+       "fail": "The first point still has a mistake. It is {got}.",
+       "slide": 1,
+       "box": "body",
+       "line": 1,
+       "is": [
+        "There are games for everyone",
+        "There're games for everyone"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "The second point is right",
+       "fail": "The second point still has a mistake. It is {got}.",
+       "slide": 1,
+       "box": "body",
+       "line": 2,
+       "is": "You can buy hot soup"
+      },
+      {
+       "type": "text",
+       "label": "The third point is the same",
+       "fail": "The third point was right. It should say: Bring your family. It is {got}.",
+       "slide": 1,
+       "box": "body",
+       "line": 3,
+       "is": "Bring your family"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: The winter fair",
+      "- There are games for everyone",
+      "- You can buy hot soup",
+      "- Bring your family"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check a whole talk",
+     "html": "<p>Get these two slides ready.</p><ol><li>Press <kbd>F7</kbd> or click <strong>Spelling</strong>. Fix the two words that are spelled wrong.</li><li><strong>Zofia</strong> is a name and it is right. Choose <strong>Ignore All</strong> for it.</li><li>Now read the slides. One more word is wrong, and it has no red line. Fix it.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "My Best Freind",
+        "subtitle": "By Zofia"
+       },
+       {
+        "layout": "content",
+        "title": "Why I like her",
+        "body": [
+         "She is allways kind",
+         "She makes me laugh",
+         "We walk home form school"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ],
+      "spell": {
+       "freind": [
+        "friend",
+        "fiend"
+       ],
+       "zofia": [
+        "sofa"
+       ],
+       "allways": [
+        "always",
+        "hallways"
+       ]
+      }
+     },
+     "hint": "Look at the last point on slide 2. Where do they walk from?",
+     "checks": [
+      {
+       "type": "spelling",
+       "label": "There are no red lines left",
+       "fail": "There is still a red line. It is under {got}.",
+       "words": [
+        "freind",
+        "zofia",
+        "allways"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "Slide 1: the title says My Best Friend",
+       "fail": "On slide 1, the title should say: My Best Friend. It is {got}.",
+       "slide": 1,
+       "box": "title",
+       "is": "My Best Friend"
+      },
+      {
+       "type": "text",
+       "label": "The name is still Zofia",
+       "fail": "On slide 1, the subtitle should say: By Zofia. It is {got}.",
+       "slide": 1,
+       "box": "subtitle",
+       "is": "By Zofia"
+      },
+      {
+       "type": "text",
+       "label": "She is always kind",
+       "fail": "The first point on slide 2 should be: She is always kind. It is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 1,
+       "is": "She is always kind"
+      },
+      {
+       "type": "text",
+       "label": "The last point has no mistake",
+       "fail": "The last point still has a mistake. It is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 3,
+       "is": "We walk home from school"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: My Best Friend",
+      "Subtitle: By Zofia",
+      "Slide 2",
+      "Title: Why I like her",
+      "- She is always kind",
+      "- She makes me laugh",
+      "- We walk home from school",
+      "[Ignore Zofia]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Check what you know, then fix a talk with a wall of text, here and in PowerPoint.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first six lessons of this section. Now you can:</p><ul><li>use bullets and sub-bullets</li><li>change the font, size and colour of text</li><li>line text up and give it space</li><li>turn a paragraph into short points</li><li>make text that people can read from the back</li><li>check your spelling, and find what the checker misses</li></ul><p>This lesson has a short quiz and a project. You can open the cheat sheet at any time.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which keys turn a sub-bullet back into a main point?",
+     "options": [
+      "Shift + Tab",
+      "Ctrl + E",
+      "Enter",
+      "Ctrl + B"
+     ],
+     "answer": 0,
+     "explain": "Shift + Tab moves the point back to the left. The cursor must be at the start of the point.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A title should be bigger than the points under it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. People read the biggest text first, and the title tells them what the slide is about."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your points do not fit in the box. What is the best thing to do?",
+     "options": [
+      "Cut words, or use a second slide",
+      "Make the text 10 pt",
+      "Take out the title",
+      "Use pale letters"
+     ],
+     "answer": 0,
+     "explain": "Small text only moves the problem to your audience. Fewer words help everyone.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which text is the easiest to read on a white slide?",
+     "options": [
+      "Dark blue, 28 pt",
+      "Yellow, 40 pt",
+      "Black, 10 pt",
+      "Light grey, 18 pt"
+     ],
+     "answer": 0,
+     "explain": "It is big enough and dark enough. Each of the other three is too small or too pale.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "If there are no red lines, there are no spelling mistakes.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A real word in the wrong place, such as form for from, may have no red line."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where should a list of points line up?",
+     "options": [
+      "On the left",
+      "In the center",
+      "On the right",
+      "It does not matter"
+     ],
+     "answer": 0,
+     "explain": "On the left, every line starts in the same place, so the eye finds the next point quickly.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a good point for a slide?",
+     "options": [
+      "Turn off the lights",
+      "Lights",
+      "You should really try to remember to turn off the lights",
+      "It is a fact that lights use energy when they are on"
+     ],
+     "answer": 0,
+     "explain": "It is short and it says what to do. You can explain the rest when you speak.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about text on slides.",
+     "code": [
+      "Put [[short]] points on the",
+      "slide. Say the rest.",
+      "[[F7]] checks the spelling."
+     ],
+     "extra": [
+      "long",
+      "F5"
+     ],
+     "explain": "Short points let people listen to you. F5 is the key for the slide show."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Fix the wall of text",
+     "html": "<p>This talk tells a class how to get ready for camp. The ideas are good, but the text is not. Your jobs:</p><ol><li><strong>Slide 2:</strong> turn the wall of text into <strong>three short points</strong>, with 15 words or fewer in all. Keep the words <strong>sleeping bag</strong>, <strong>torch</strong> and <strong>water</strong>.</li><li><strong>Slide 3:</strong> make <strong>Walk to the lake</strong> and <strong>Sing by the fire</strong> sub-bullets.</li><li><strong>Slide 4:</strong> make the points <strong>24 pt or bigger</strong> and give them a <strong>dark</strong> colour.</li><li>Check the spelling of the whole talk. One word has a red line, and one more wrong word has <strong>no</strong> red line. Fix both.</li><li>Run the slide show from slide 1 to the last slide.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Getting Ready for Camp",
+        "subtitle": "By Class 8",
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "Please remember that every camper has to bring a warm sleeping bag, and also a torch that works, and it is very important that you do not forget a bottle of water."
+        ],
+        "lock": [
+         "title"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What we will do",
+        "body": [
+         "In the morning",
+         "Walk to the lake",
+         "In the evening",
+         "Sing by the fire"
+        ],
+        "lock": [
+         "title"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Remember",
+        "body": [
+         {
+          "t": "Bring the form form your parents",
+          "look": "s:14 c:lightgrey"
+         },
+         {
+          "t": "Come tomorow at eight",
+          "look": "s:14 c:lightgrey"
+         }
+        ],
+        "lock": [
+         "title"
+        ]
+       }
+      ],
+      "tools": [
+       "text",
+       "show"
+      ],
+      "spell": {
+       "tomorow": [
+        "tomorrow"
+       ]
+      }
+     },
+     "hint": "Do one slide at a time. On slide 2, press Ctrl + A and type the first new point. On slide 4, read each point out loud: which word is there twice?",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "Slide 2 has three points",
+       "fail": "Slide 2 should have three points. It has {got}.",
+       "slide": 2,
+       "box": "body",
+       "is": 3
+      },
+      {
+       "type": "few_words",
+       "label": "Slide 2 has 15 words or fewer under the title",
+       "fail": "Use 15 words or fewer on slide 2. Now there are {got}.",
+       "slide": 2,
+       "box": "body",
+       "max": 15
+      },
+      {
+       "type": "text",
+       "label": "Slide 2 still says sleeping bag",
+       "fail": "One of the points on slide 2 should have: sleeping bag. The box says {got}.",
+       "slide": 2,
+       "box": "body",
+       "has": "sleeping bag"
+      },
+      {
+       "type": "text",
+       "label": "Slide 2 still says torch",
+       "fail": "One of the points on slide 2 should have: torch. The box says {got}.",
+       "slide": 2,
+       "box": "body",
+       "has": "torch"
+      },
+      {
+       "type": "text",
+       "label": "Slide 2 still says water",
+       "fail": "One of the points on slide 2 should have: water. The box says {got}.",
+       "slide": 2,
+       "box": "body",
+       "has": "water"
+      },
+      {
+       "type": "levels",
+       "label": "Slide 3 has two main points, each with a sub-bullet",
+       "fail": "The levels on slide 3 are not right yet. {got}.",
+       "slide": 3,
+       "box": "body",
+       "is": [
+        1,
+        2,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "format",
+       "label": "The points on slide 4 are 24 pt or bigger",
+       "fail": "The points on slide 4 should be 24 pt or bigger. Some of the text is {got}.",
+       "slide": 4,
+       "box": "body",
+       "size": {
+        "min": 24
+       }
+      },
+      {
+       "type": "contrast",
+       "label": "All the text has strong contrast",
+       "fail": "Some text is still too pale: {got}.",
+       "min": 4.5
+      },
+      {
+       "type": "text",
+       "label": "The first point on slide 4 is right",
+       "fail": "The first point on slide 4 still has a mistake. It is {got}.",
+       "slide": 4,
+       "box": "body",
+       "line": 1,
+       "is": "Bring the form from your parents"
+      },
+      {
+       "type": "text",
+       "label": "The second point on slide 4 is right",
+       "fail": "The second point on slide 4 should be: Come tomorrow at eight. It is {got}.",
+       "slide": 4,
+       "box": "body",
+       "line": 2,
+       "is": "Come tomorrow at eight"
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Getting Ready for Camp",
+      "Subtitle: By Class 8",
+      "Slide 2",
+      "Title: What to bring",
+      "- A warm sleeping bag",
+      "- A torch that works",
+      "- A bottle of water",
+      "Slide 3",
+      "Title: What we will do",
+      "- In the morning",
+      "-- Walk to the lake",
+      "- In the evening",
+      "-- Sing by the fire",
+      "Slide 4",
+      "Title: Remember",
+      "- Bring the form from your parents",
+      "- Come tomorrow at eight",
+      "[Format slide 4, text: 28 pt, Dark Blue]",
+      "[Run the slide show from slide 1]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "practice": true,
+     "html": "<p>Do the same kind of job in the real program. The practice file is a talk about baking bread. It has the same kinds of problems.</p><ol><li>Download the practice file and open it in PowerPoint. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li><strong>Slide 2:</strong> turn the wall of text into three short points.</li><li><strong>Slide 3:</strong> make the two details sub-bullets with <kbd>Tab</kbd>.</li><li><strong>Slide 4:</strong> the points are in the center. Line them up on the left and choose line spacing <strong>1.5</strong>.</li><li><strong>Slide 5:</strong> make the points 28 pt and give them a dark colour.</li><li>Press <kbd>F7</kbd> to check the spelling. Then read every slide: one wrong word has no red line.</li><li>Press <kbd>F5</kbd> and go through the whole show. Then save the file with a clear name.</li></ol>",
+     "after": "<p>Compare your slides with the model answer. Your short points can be different, if they are short and clear.</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -8,6 +8,8 @@ from pathlib import Path
 
 from lxml import etree
 from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.text import PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
@@ -76,6 +78,9 @@ def new_deck(title):
     body = styles.find(qn("p:bodyStyle"))
     for n, size in enumerate(("2800", "2400", "2000", "1800", "1800"), 1):
         body.find(qn(f"a:lvl{n}pPr")).find(qn("a:defRPr")).set("sz", size)
+        lvl = body.find(qn(f"a:lvl{n}pPr"))   # a dot at every level, and the usual indents
+        lvl.attrib.update({"marL": str(228600 + 457200 * (n - 1)), "indent": "-228600"})
+        lvl.find(qn("a:buChar")).set("char", "\u2022")
     for part in m.part.rels.values():   # the theme's fonts
         if part.reltype.endswith("/theme"):
             x = etree.fromstring(part.target_part.blob)
@@ -137,6 +142,31 @@ def section_2():
         d = new_deck(title)
         for s in slides:
             add(d, *s)
+        save(d, name)
+
+
+def section_3():
+    """A talk about baking bread, before and after (the last step of scripts/make_powerpoint_section3.py lists the jobs). The formats are real ones, set on the text."""
+    pale, dark = RGBColor(0xBF, 0xBF, 0xBF), RGBColor(0x00, 0x20, 0x60)
+    wall = ("To bake a loaf of bread you first have to mix some flour, water, salt and yeast in a big bowl, and after that you need to press and fold the dough "
+            "with your hands for ten minutes, and then it is important that you leave it in a warm place for an hour.")
+    for name, title, done in (("section-3-practice.pptx", "Bake your own bread (practice)", False), ("section-3-model-answer.pptx", "Bake your own bread (model answer)", True)):
+        d = new_deck(title)
+        add(d, TITLE, "Bake Your Own Bread", ["By Marta"])
+        add(d, CONTENT, "How to make the dough", ["Mix flour, water, salt and yeast", "Press and fold it for ten minutes", "Leave it warm for an hour"] if done else [wall])
+        s = add(d, CONTENT, "What you need", ["For the dough", "Flour, water, salt and yeast", "For the kitchen", "A big bowl and a baking tray"])
+        for k in (1, 3) if done else ():
+            s.placeholders[1].text_frame.paragraphs[k].level = 1
+        s = add(d, CONTENT, "In the oven", ["Heat the oven first", "Put the dough on a tray", "Bake it until it is brown", "Let it cool"])
+        for p in s.placeholders[1].text_frame.paragraphs:
+            if done:
+                p.line_spacing = 1.5
+            else:
+                p.alignment = PP_ALIGN.CENTER
+        s = add(d, CONTENT, "Remember", ["Always wear oven gloves" if done else "Allways wear oven gloves", f"Eat it warm, straight {'from' if done else 'form'} the oven", "Share it with a friend"])   # form: a wrong word with no red line
+        for p in s.placeholders[1].text_frame.paragraphs:
+            for r in p.runs:
+                r.font.size, r.font.color.rgb = (Pt(28), dark) if done else (Pt(12), pale)
         save(d, name)
 
 
