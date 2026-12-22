@@ -9,7 +9,8 @@ from pathlib import Path
 
 from docx import Document
 from docx.oxml.ns import qn
-from docx.enum.text import WD_COLOR_INDEX
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
+from docx.oxml import OxmlElement
 from docx.shared import Cm, Pt, RGBColor
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "word-course"
@@ -97,6 +98,62 @@ def add_formatted(d, para):
                 setattr(r.font, "superscript" if k == "sup" else "subscript", True)
             else:
                 raise ValueError(w)
+    return p
+
+
+def element(tag, parent=None, **attrs):
+    e = OxmlElement(tag)
+    for k, v in attrs.items():
+        e.set(qn("w:" + k), str(v))
+    if parent is not None:
+        parent.append(e)
+    return e
+
+
+def new_list(d, kind):
+    """A real Word list with three levels (bullets, or 1. a. i. as Word's Numbering button makes them). Returns its number for numPr."""
+    root = d.part.numbering_part.element
+    n = max([int(x.get(qn("w:numId"))) for x in root.findall(qn("w:num"))] + [int(x.get(qn("w:abstractNumId"))) for x in root.findall(qn("w:abstractNum"))]) + 1
+    a = element("w:abstractNum", abstractNumId=n)
+    element("w:multiLevelType", a, val="hybridMultilevel")
+    for k in range(3):
+        lvl = element("w:lvl", a, ilvl=k)
+        element("w:start", lvl, val=1)
+        element("w:numFmt", lvl, val="bullet" if kind == "bullet" else ("decimal", "lowerLetter", "lowerRoman")[k])
+        element("w:lvlText", lvl, val="\u2022\u25e6\u25aa"[k] if kind == "bullet" else f"%{k + 1}.")
+        element("w:lvlJc", lvl, val="left")
+        element("w:ind", element("w:pPr", lvl), left=720 * (k + 1), hanging=360)
+    nums = root.findall(qn("w:num"))
+    nums[0].addprevious(a) if nums else root.append(a)
+    element("w:abstractNumId", element("w:num", root, numId=n), val=n)
+    return n
+
+
+def format_paragraph(d, p, f, num):
+    """Real Word paragraph formats, from "f" in js/word-course.js ("al:center sa:12 li:number lv:1"). num: the list this paragraph is in."""
+    pf, level = p.paragraph_format, 0
+    for w in f.split():
+        k, _, v = w.partition(":")
+        if k == "al":
+            pf.alignment = {"center": WD_ALIGN_PARAGRAPH.CENTER, "right": WD_ALIGN_PARAGRAPH.RIGHT, "justify": WD_ALIGN_PARAGRAPH.JUSTIFY}[v]
+        elif k == "ls":
+            pf.line_spacing = float(v)
+        elif k in ("sb", "sa"):
+            setattr(pf, "space_before" if k == "sb" else "space_after", Pt(int(v)))
+        elif k == "in":
+            pf.left_indent = Cm(1.27 * int(v))
+        elif k == "first":
+            pf.first_line_indent = Cm(1.27)
+        elif k == "ts":
+            pf.tab_stops.add_tab_stop(Cm(int(v)))
+        elif k == "lv":
+            level = int(v)
+        elif k != "li":
+            raise ValueError(w)
+    if num:
+        p.style = d.styles["List Paragraph"]   # no gap between items: this style has "Don't add space between paragraphs of the same style"
+        np = p._p.get_or_add_pPr().get_or_add_numPr()
+        np.get_or_add_ilvl().val, np.get_or_add_numId().val = level, num
 
 
 def section_3():
@@ -107,6 +164,21 @@ def section_3():
         d = new_document(title)
         for p in paras:
             add_formatted(d, p)
+        save(d, name)
+
+
+def section_4():
+    """The recipe card from the project (scripts/make_word_section4.py), before and after."""
+    from make_word_section4 import lessons
+    step = next(s for s in lessons()[-1]["steps"] if s.get("project"))
+    for name, title, paras in zip(("section-4-practice.docx", "section-4-model-answer.docx"), ("Recipe card (practice)", "Recipe card (model answer)"), solved(step)):
+        d, num, was = new_document(title), 0, ""
+        for p in paras:
+            f = p.get("f", "")
+            kind = next((w[3:] for w in f.split() if w.startswith("li:")), "")
+            num = (num if kind == was else new_list(d, kind)) if kind else 0
+            was = kind
+            format_paragraph(d, add_formatted(d, p), f, num)
         save(d, name)
 
 

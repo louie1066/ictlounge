@@ -5885,9 +5885,11 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 # "has" for the file name, "folder", and nothing changed since). Section 2: no_extra_spaces (no double spaces), plain_look (no text with a look
 # of its own, such as pasted web text) and selected ("is": the words that must be selected). Section 3: format (the "words" (first place, or "every":
 # true, "part" for a piece of them such as the 2 in H2O), paragraph "para" or the whole page has the formats in "is": see WORD_FORMAT_KEYS), only (nothing outside "words", a list, has the format
-# "key"), contrast (all text has at least 4.5 to 1 against the colour behind it) and fonts (no more than "max" different fonts).
+# "key"), contrast (all text has at least 4.5 to 1 against the colour behind it) and fonts (no more than "max" different fonts). Section 4:
+# paragraph (paragraph "para", "paras": [first, last] or the whole page has the paragraph formats in "is": see WORD_PARA_KEYS; "tabs" counts tab characters).
 WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected",
-                    "format", "only", "contrast", "fonts"}
+                    "format", "only", "contrast", "fonts", "paragraph"}
+WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level"}
 WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "size_max", "colour", "highlight", "script"}   # names and colours as on the buttons
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
@@ -5966,6 +5968,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a saved check needs a doc with \"save\"")
                         if check["type"] == "format" and not (check.get("is") and set(check["is"]) <= WORD_FORMAT_KEYS):
                             sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(WORD_FORMAT_KEYS))}")
+                        if check["type"] == "paragraph" and not (check.get("is") and set(check["is"]) <= WORD_PARA_KEYS):
+                            sys.exit(f"{where}: a paragraph check needs \"is\" with some of {', '.join(sorted(WORD_PARA_KEYS))}")
                         if check["type"] == "only" and check.get("key") not in WORD_FORMAT_KEYS:
                             sys.exit(f"{where}: an \"only\" check needs a \"key\" from {', '.join(sorted(WORD_FORMAT_KEYS))}")
                         if check["type"] == "fonts" and not check.get("max"):
@@ -6496,9 +6500,30 @@ def pc_sheet_solution(sheet):
     return pc_sheet_table(sheet, "Solution")
 
 
+def word_list_marks(paras):
+    """The bullet or number in front of each paragraph, or "": the same as listMarks() in js/word-course.js."""
+    n, out = [0, 0, 0], []
+    for p in paras:
+        f = ("" if isinstance(p, str) else p.get("f", "")).split()
+        lv = next((int(x[3:]) for x in f if x.startswith("lv:")), 0)
+        if not any(x.startswith("li:") for x in f):
+            n = [0, 0, 0]
+            out.append("")
+            continue
+        n[lv + 1:] = [0] * (2 - lv)
+        if "li:bullet" in f:
+            out.append("\u2022\u25e6\u25aa"[lv])
+            continue
+        n[lv] += 1
+        out.append((str(n[0]), chr(96 + min(n[1], 26)), ("", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x")[min(n[2], 10)])[lv] + ".")
+    return out
+
+
 def pc_doc_static(doc, caption=""):
     """A Word Basic page as plain HTML: one <p> for each paragraph. Used for "Predict" questions, solutions, and examples when scripts are off."""
-    def one(p):   # a paragraph with a "look", or an "m" list of looks (js/word-course.js), keeps them here
+    marks = word_list_marks(doc["paras"])
+
+    def one(k, p):   # a paragraph with a "look", or an "m" list of looks (js/word-course.js), keeps them here
         t = p if isinstance(p, str) else p["t"]
         looks = [] if isinstance(p, str) else [[len(t), p["look"]]] if p.get("look") else p.get("m") or []
         out, at = "", 0
@@ -6506,8 +6531,11 @@ def pc_doc_static(doc, caption=""):
             cls = " ".join(f"wd-look wd-look-{w}" if w in ("web", "poster", "note") else "wd-" + w.replace(":", "-") for w in look.split())
             out += f'<span class="{esc(cls)}">{esc(t[at:at + n])}</span>' if cls else esc(t[at:at + n])
             at += n
-        return f'<p class="wd-p">{out + esc(t[at:]) or "<br>"}</p>'
-    paras = "".join(one(p) for p in doc["paras"])
+        f = "" if isinstance(p, str) else p.get("f", "")   # the paragraph's own format: see "f" in js/word-course.js
+        cls = "".join(" wd-" + w.replace(":", "-").replace(".", "-") for w in f.split()) + (" wd-tight" if marks[k] and "".join(marks[k + 1:k + 2]) else "")
+        mark = f' data-mark="{marks[k]}"' if marks[k] else ""
+        return f'<p class="wd-p{esc(cls)}"{mark}>{out + esc(t[at:]) or "<br>"}</p>'
+    paras = "".join(one(k, p) for k, p in enumerate(doc["paras"]))
     label = f' role="group" aria-label="{esc(caption)}"' if caption else ""
     return f'<div class="wd-static"{label}><div class="wd-static-page">{paras}</div></div>'
 

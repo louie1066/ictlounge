@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two pages that look the same. The first has empty lines between the paragraphs, each with its own paragraph mark. The second has no empty lines: the gap is space after. Empty lines are hard to change later</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Same look, different page</text>
+  <text x="166" y="84" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Empty lines</text>
+  <text x="478" y="84" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Space after</text>
+  <rect x="24" y="98" width="284" height="220" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="336" y="98" width="284" height="220" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="44" y="140" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Doors open at six.</text>
+  <text x="44" y="214" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Tickets are free.</text>
+  <text x="44" y="288" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">See you there!</text>
+  <text x="356" y="140" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Doors open at six.</text>
+  <text x="356" y="214" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Tickets are free.</text>
+  <text x="356" y="288" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">See you there!</text>
+  <text x="232" y="140" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">¶</text>
+  <text x="44" y="177" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">¶</text>
+  <text x="212" y="214" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">¶</text>
+  <text x="44" y="251" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">¶</text>
+  <text x="198" y="288" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">¶</text>
+  <text x="544" y="140" font-size="22" text-anchor="start" fill="#185abd" font-weight="700" xml:space="preserve">¶</text>
+  <text x="524" y="214" font-size="22" text-anchor="start" fill="#185abd" font-weight="700" xml:space="preserve">¶</text>
+  <text x="510" y="288" font-size="22" text-anchor="start" fill="#185abd" font-weight="700" xml:space="preserve">¶</text>
+  <path d="M590 151V191M583 159L590 150L597 159M583 183L590 192L597 183" fill="none" stroke="#15803d" stroke-width="3"/>
+  <path d="M590 225V265M583 233L590 224L597 233M583 257L590 266L597 257" fill="none" stroke="#15803d" stroke-width="3"/>
+  <text x="166" y="352" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Press Enter many times</text>
+  <text x="478" y="352" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Set it once for all</text>
+  <rect x="40" y="374" width="560" height="86" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="408" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every ¶ is one press of Enter.</text>
+  <text x="320" y="440" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Empty lines are hard to change later.</text>
+</svg>

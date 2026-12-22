@@ -321,9 +321,124 @@ def section_3():
     write("serif-and-sans-serif", "The word Till in two fonts. In a serif font, such as Times New Roman, the letters have small lines at their ends. In a sans serif font, such as Arial, the ends are plain. Sans means without", p)
 
 
+def section_4():
+    bar = lambda x, y, w, col="#94a3b8", h=12: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{col}"/>'
+    dash = lambda x, y1, y2, col=WD: f'<path d="M{x} {y1}V{y2}" stroke="{col}" stroke-width="2" stroke-dasharray="7 6"/>'
+    dot = lambda x, y, r=6: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{INK}"/>'
+    left = lambda x, y, s, size=22, **kw: text(x, y, s, size=size, anchor="start", **kw)
+    updown = lambda x, y1, y2, col=WD: f'<path d="M{x} {y1 + 3}V{y2 - 3}M{x - 7} {y1 + 11}L{x} {y1 + 2}L{x + 7} {y1 + 11}M{x - 7} {y2 - 11}L{x} {y2 - 2}L{x + 7} {y2 - 11}" fill="none" stroke="{col}" stroke-width="3"/>'
+
+    # Course page picture
+    write("section-4-paragraphs-and-lists", "A page with a centred title, a bulleted list and a numbered list, beside buttons for centre, bullets and numbering", [
+        page(30, 24, 306, 292), text(183, 70, "Pancakes", size=34, bold=True), *[x for k, w in enumerate(("flour", "eggs", "milk")) for x in (dot(64, 105 + k * 32), left(84, 113 + k * 32, w, 25))],
+        *[left(54, 222 + k * 34, w, 25) for k, w in enumerate(("1. Mix it all.", "2. Heat the pan.", "3. Pour and flip."))],
+        *[f'<rect x="360" y="{y}" width="90" height="74" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>' for y in (30, 130, 230)],
+        *[bar(405 - w / 2, 46 + k * 13, w, INK, 6) for k, w in enumerate((60, 36, 60, 36))], *[x for k in range(3) for x in (dot(380, 149 + k * 18, 5), bar(394, 146 + k * 18, 42, INK, 6))],
+        *[x for k in range(3) for x in (text(381, 254 + k * 18, str(k + 1), size=17, bold=True), bar(394, 245 + k * 18, 42, INK, 6))]], h=340, w=480)
+
+    # 1. Four ways to align
+    p = [text(320, 40, "Four ways to line up text", size=26, bold=True)]
+    W = (210, 150, 190, 110)
+    for k, (name, keys) in enumerate((("Align left", "Ctrl + L"), ("Center", "Ctrl + E"), ("Align right", "Ctrl + R"), ("Justify", "Ctrl + J"))):
+        x, y = 24 + (k % 2) * 306, 60 + (k // 2) * 206
+        p += [page(x, y, 286, 134), dash(x + 32, y + 12, y + 122), dash(x + 254, y + 12, y + 122)]
+        for j, w in enumerate(W if k < 3 else (222, 222, 222, 110)):
+            p.append(bar(x + 32 + (0, (222 - w) / 2, 222 - w, 0)[k], y + 22 + j * 26, w))
+        p += [left(x + 6, y + 164, name, 23, bold=True), text(x + 280, y + 164, keys, size=20, anchor="end", fill=WD, bold=True)]
+    p.append(text(320, 462, "The dotted lines are the sides of the text area.", size=19))
+    write("four-ways-to-align", "The same paragraph lined up in four ways. Align left makes the left side straight, Center puts each line in the middle, Align right makes the right side straight, and Justify makes both sides straight. The keys are Ctrl with L, E, R and J", p)
+
+    # 2. What justify does to the gaps
+    p = [text(320, 40, "Where do the extra spaces come from?", size=25, bold=True), text(166, 84, "Align left", size=22, bold=True), text(478, 84, "Justify", size=22, bold=True), page(24, 98, 284, 200), page(336, 98, 284, 200)]
+    rows = ((58, 40, 70), (76, 62), (44, 82, 36), (64, 50))
+    for k, ws in enumerate(rows):
+        x = 44
+        for w in ws:
+            p.append(bar(x, 122 + k * 42, w, "#475569", 18))
+            x += w + 14
+        x, gap = 356, 14 if k == 3 else (244 - sum(ws)) / (len(ws) - 1)
+        for j, w in enumerate(ws):
+            p.append(bar(x, 122 + k * 42, w, "#475569", 18))
+            if j < len(ws) - 1 and k < 3:
+                p.append(bar(x + w + 3, 122 + k * 42, gap - 6, "#fcd34d", 18))
+            x += w + gap
+    p += [text(166, 330, "All gaps are the same.", size=20), text(478, 330, "Yellow gaps are wider.", size=20), box(40, 354, 560, 100, BLUE, rx=10), text(320, 394, "Justify makes the gaps wider,", size=22, bold=True), text(320, 426, "so every full line reaches both sides.", size=21)]
+    write("how-justify-works", "Two paragraphs drawn as blocks. With Align left, the gaps between words are the same and the right side is uneven. With Justify, Word makes the gaps wider so that every full line reaches both sides. The last line stays short", p)
+
+    # 3. Line spacing
+    p = [text(320, 40, "Line spacing", size=26, bold=True)]
+    for x, name, gap, use in ((20, "1.0", 27, "close together"), (224, "1.5", 40, "easy to read"), (428, "2.0", 54, "room for notes")):
+        p += [page(x, 62, 192, 256), *[left(x + 22, 104 + k * gap, w, 22) for k, w in enumerate(("The boat left", "the harbour", "before the", "sun was up."))], text(x + 96, 352, name, size=28, bold=True, fill=WD), text(x + 96, 382, use, size=20)]
+    p += [box(40, 404, 560, 56, GREEN, rx=10), text(320, 440, "A bigger number means more space.", size=22, bold=True)]
+    write("line-spacing", "The same four lines of text with line spacing 1.0, 1.5 and 2.0. At 1.0 the lines are close together, 1.5 is easy to read, and 2.0 leaves room for notes. A bigger number means more space", p)
+
+    # 4. Space before and after
+    p = [text(320, 40, "The gap above and the gap below", size=26, bold=True), page(24, 60, 400, 330)]
+    p += [left(48, 100, "The bus stops at the gate.", 23), f'<rect x="40" y="112" width="368" height="62" fill="{BLUE[0]}"/>', left(48, 204, "Lunch", 29, bold=True), f'<rect x="40" y="214" width="368" height="30" fill="{GREEN[0]}"/>',
+          left(48, 270, "Bring your own food.", 23), left(48, 302, "There is no shop near", 23), left(48, 334, "the lake.", 23), updown(380, 112, 174, BLUE[1]), updown(380, 214, 244, GREEN[1]),
+          box(444, 112, 176, 66, BLUE, rx=8, sw=2), text(532, 140, "Space before", size=21, bold=True), text(532, 166, "18 pt", size=20), box(444, 198, 176, 66, GREEN, rx=8, sw=2), text(532, 226, "Space after", size=21, bold=True), text(532, 252, "6 pt", size=20),
+          text(320, 426, "A heading sits closer to the text it belongs to.", size=22, bold=True), text(320, 456, "Set the gap once. No empty lines are needed.", size=20)]
+    write("space-before-and-after", "The heading Lunch with a big gap above it, called space before, 18 points, and a small gap below it, called space after, 6 points. The heading sits closer to the text it belongs to", p)
+
+    # 5. Blank lines or space after
+    mark = lambda x, y: text(x, y, "\u00b6", size=22, fill="#b91c1c", bold=True, anchor="start")
+    p = [text(320, 40, "Same look, different page", size=26, bold=True), text(166, 84, "Empty lines", size=22, bold=True, fill=RED[1]), text(478, 84, "Space after", size=22, bold=True, fill=GREEN[1]), page(24, 98, 284, 220), page(336, 98, 284, 220)]
+    for x in (24, 336):
+        p += [left(x + 20, 140, "Doors open at six.", 23), left(x + 20, 214, "Tickets are free.", 23), left(x + 20, 288, "See you there!", 23)]
+    p += [mark(232, 140), mark(44, 177), mark(212, 214), mark(44, 251), mark(198, 288), *[text(x, y, "\u00b6", size=22, fill=WD, bold=True, anchor="start") for x, y in ((544, 140), (524, 214), (510, 288))], updown(590, 148, 194, GREEN[1]), updown(590, 222, 268, GREEN[1]),
+          text(166, 352, "Press Enter many times", size=20), text(478, 352, "Set it once for all", size=20), box(40, 374, 560, 86, AMBER, rx=10), text(320, 408, "Every \u00b6 is one press of Enter.", size=22, bold=True), text(320, 440, "Empty lines are hard to change later.", size=21)]
+    write("empty-lines-or-space-after", "Two pages that look the same. The first has empty lines between the paragraphs, each with its own paragraph mark. The second has no empty lines: the gap is space after. Empty lines are hard to change later", p)
+
+    # 6. Indents
+    p = [text(320, 40, "Two kinds of indent", size=26, bold=True), text(166, 84, "Indent", size=23, bold=True, fill=BLUE[1]), text(478, 84, "First line indent", size=23, bold=True, fill=GREEN[1]), page(24, 100, 284, 210), page(336, 100, 284, 210), dash(46, 112, 298), dash(358, 112, 298)]
+    p += [bar(46, 124, 240), bar(46, 148, 190), *[bar(92, 184 + k * 24, w, BLUE[1]) for k, w in enumerate((194, 194, 120))], bar(46, 268, 240), arrow("M50 214H86", color=BLUE[1], width=3),
+          bar(404, 124, 194, GREEN[1]), bar(358, 148, 240), bar(358, 172, 170), bar(404, 212, 194, GREEN[1]), bar(358, 236, 240), bar(358, 260, 120), arrow("M362 130H398", color=GREEN[1], width=3), arrow("M362 218H398", color=GREEN[1], width=3),
+          text(166, 344, "All the lines move in.", size=20), text(166, 370, "Good for a quote.", size=20), text(478, 344, "Only the first line moves in.", size=20), text(478, 370, "Used in story books.", size=20),
+          box(40, 394, 560, 64, AMBER, rx=10), text(320, 433, "Never push text along with rows of spaces", size=21, bold=True)]
+    write("indent-and-first-line-indent", "With an indent, all the lines of a paragraph move in from the side of the page, which is good for a quote. With a first line indent, only the first line of each paragraph moves in, as in story books", p)
+
+    # 7. Tab stops
+    p = [text(320, 40, "One press of Tab, one straight column", size=25, bold=True), page(24, 62, 592, 230), f'<rect x="26" y="64" width="588" height="46" fill="#e2e8f0"/>']
+    for k in range(0, 13, 2):
+        p += [f'<path d="M{50 + k * 42} 86V98" stroke="#475569" stroke-width="2"/>', text(50 + k * 42, 82, str(k), size=17)]
+    p += [f'<path d="M386 90V108H400" fill="none" stroke="{RED[1]}" stroke-width="5"/>', dash(386, 112, 284, RED[1])]
+    for k, (a, w, b) in enumerate((("Mia", 86, "scissors"), ("Hassan", 128, "coloured paper"), ("Li", 66, "glue"))):
+        y = 152 + k * 52
+        p += [left(50, y, a, 25), arrow(f"M{w + 16} {y - 8}H374", color=WD, width=3), left(394, y, b, 25)]
+    p += [box(40, 312, 260, 140, BLUE, rx=10), text(170, 350, "Tab key", size=22, bold=True), text(170, 384, "The text jumps to", size=20), text(170, 412, "the next tab stop.", size=20), box(340, 312, 260, 140, RED, rx=10), text(470, 350, "Tab stop at 8 cm", size=22, bold=True), text(470, 384, "Move the stop and the", size=20), text(470, 412, "whole column moves.", size=20)]
+    write("tab-stops", "Three names on the left and three things on the right. One press of Tab after each name makes the next word jump to the tab stop at 8 cm, so the second column is straight. Move the tab stop and the whole column moves", p)
+
+    # 8. Bulleted list
+    p = [text(320, 40, "A list is easier to read", size=26, bold=True), text(166, 84, "In a sentence", size=22, bold=True, fill=AMBER[1]), text(478, 84, "In a bulleted list", size=22, bold=True, fill=GREEN[1]), page(24, 98, 284, 216), page(336, 98, 284, 216),
+         *lines(44, 140, ["For the beach clean,", "bring gloves, a hat,", "strong shoes, a bag", "and some water."], size=23, gap=42), left(356, 140, "For the beach clean, bring:", 21)]
+    for k, w in enumerate(("gloves", "a hat", "strong shoes", "a bag", "some water")):
+        p += [dot(380, 165 + k * 31), left(400, 173 + k * 31, w, 23)]
+    p += [box(40, 336, 560, 118, BLUE, rx=10), text(320, 372, "Type * and a space to start a list.", size=22, bold=True), text(320, 404, "Press Enter for the next item.", size=21), text(320, 434, "Press Enter twice to end the list.", size=21)]
+    write("sentence-or-bulleted-list", "The same five things in a long sentence and in a bulleted list. The list is easier to read. Type a star and a space to start a list, press Enter for the next item, and press Enter twice to end the list", p)
+
+    # 9. Numbered list counts by itself
+    p = [text(320, 40, "Word counts for you", size=26, bold=True), text(150, 84, "Before", size=22, bold=True), text(490, 84, "After", size=22, bold=True), page(24, 98, 252, 200), page(364, 98, 252, 200)]
+    for x, rows in ((24, ("Dig a hole.", "Eat a biscuit.", "Add the seed.", "Water it.")), (364, ("Dig a hole.", "Add the seed.", "Water it."))):
+        for k, w in enumerate(rows):
+            p += [left(x + 20, 140 + k * 42, f"{k + 1}.", 23, bold=True, fill=WD), left(x + 54, 140 + k * 42, w, 23)]
+    p += [f'<path d="M40 174H236" stroke="{RED[1]}" stroke-width="4"/>', arrow("M286 198H354", color=WD), text(320, 180, "delete", size=19), box(40, 322, 270, 132, RED, rx=10), text(175, 360, "Typed by hand", size=22, bold=True), text(175, 394, "You must change every", size=20), text(175, 422, "number yourself.", size=20),
+          box(330, 322, 270, 132, GREEN, rx=10), text(465, 360, "Numbering button", size=22, bold=True), text(465, 394, "The numbers change", size=20), text(465, 422, "by themselves.", size=20)]
+    write("numbered-list-counts", "A numbered list with four steps. Step 2 is deleted, and steps 3 and 4 become 2 and 3 by themselves. If you type the numbers by hand, you must change every number yourself", p)
+
+    # 10. Sub-lists
+    p = [text(320, 40, "A list inside a list", size=26, bold=True), page(24, 62, 350, 300)]
+    for k, (x, n, w) in enumerate(((44, "1.", "Pack your bag."), (92, "a.", "Put in a towel."), (92, "b.", "Add a snack."), (44, "2.", "Lock the door."), (44, "3.", "Walk to the pool."))):
+        p += [left(x, 108 + k * 54, n, 25, bold=True, fill=WD if x < 60 else GREEN[1]), left(x + 36, 108 + k * 54, w, 25)]
+    p += [arrow("M46 154H84", color=GREEN[1], width=3), arrow("M46 208H84", color=GREEN[1], width=3), box(394, 76, 226, 122, GREEN, rx=10), *key(410, 92, "Tab", w=80, h=44), left(504, 122, "moves in", 21, bold=True), text(507, 180, "starts a sub-list", size=20),
+          box(394, 222, 226, 134, BLUE, rx=10), *key(404, 238, "Shift", w=78, h=44), text(494, 268, "+", size=22, bold=True), *key(506, 238, "Tab", w=70, h=44), text(507, 318, "moves back out", size=21, bold=True), text(507, 344, "to the main list", size=19),
+          box(40, 386, 560, 72, AMBER, rx=10), text(320, 416, "First put the cursor at the start of the item,", size=21), text(320, 444, "in front of its first letter.", size=21, bold=True)]
+    write("sub-lists", "A numbered list with a sub-list. Under step 1, Pack your bag, are items a and b, moved in to the right. Tab at the start of an item moves it in, and Shift and Tab moves it back out to the main list", p)
+
+
 section_1()
 section_2()
 section_3()
+section_4()
 
 if __name__ == "__main__":
     print(len(ALT), "diagrams written to", OUT)

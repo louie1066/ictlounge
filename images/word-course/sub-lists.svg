@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A numbered list with a sub-list. Under step 1, Pack your bag, are items a and b, moved in to the right. Tab at the start of an item moves it in, and Shift and Tab moves it back out to the main list</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A list inside a list</text>
+  <rect x="24" y="62" width="350" height="300" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="44" y="108" font-size="25" text-anchor="start" fill="#185abd" font-weight="700" xml:space="preserve">1.</text>
+  <text x="80" y="108" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Pack your bag.</text>
+  <text x="92" y="162" font-size="25" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">a.</text>
+  <text x="128" y="162" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Put in a towel.</text>
+  <text x="92" y="216" font-size="25" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">b.</text>
+  <text x="128" y="216" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Add a snack.</text>
+  <text x="44" y="270" font-size="25" text-anchor="start" fill="#185abd" font-weight="700" xml:space="preserve">2.</text>
+  <text x="80" y="270" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Lock the door.</text>
+  <text x="44" y="324" font-size="25" text-anchor="start" fill="#185abd" font-weight="700" xml:space="preserve">3.</text>
+  <text x="80" y="324" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Walk to the pool.</text>
+  <path d="M46 154H84" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M46 208H84" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="394" y="76" width="226" height="122" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="410" y="96" width="80" height="44" rx="8" fill="#475569"/>
+  <rect x="410" y="92" width="80" height="44" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="450.0" y="121.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tab</text>
+  <text x="504" y="122" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">moves in</text>
+  <text x="507" y="180" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">starts a sub-list</text>
+  <rect x="394" y="222" width="226" height="134" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="404" y="242" width="78" height="44" rx="8" fill="#475569"/>
+  <rect x="404" y="238" width="78" height="44" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="443.0" y="267.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shift</text>
+  <text x="494" y="268" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <rect x="506" y="242" width="70" height="44" rx="8" fill="#475569"/>
+  <rect x="506" y="238" width="70" height="44" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="541.0" y="267.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tab</text>
+  <text x="507" y="318" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">moves back out</text>
+  <text x="507" y="344" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">to the main list</text>
+  <rect x="40" y="386" width="560" height="72" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="416" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">First put the cursor at the start of the item,</text>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">in front of its first letter.</text>
+</svg>
