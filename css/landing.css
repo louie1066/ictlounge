@@ -204,11 +204,15 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .cat--computing { background: #0f766e; }
 .cat--gaming { background: #6d28d9; }
 .cat--top10 { background: #a34708; }
+.cat--computing-tl { background: #1d4ed8; }
+.cat--gaming-tl { background: #be185d; }
 .shelf-name .cat { padding: 2px 8px; border-radius: 3px; font-size: 0.95rem; line-height: 1.7; color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 :root:not([data-theme="light"]) :is(.story-meta, .shelf-name) .cat { color: #0b2728; }
 :root:not([data-theme="light"]) .cat--computing { background: #5eead4; }
 :root:not([data-theme="light"]) .cat--gaming { background: #c4b5fd; }
 :root:not([data-theme="light"]) .cat--top10 { background: #fbbf24; }
+:root:not([data-theme="light"]) .cat--computing-tl { background: #93c5fd; }
+:root:not([data-theme="light"]) .cat--gaming-tl { background: #f9a8d4; }
 .lx .stories--grid .story-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 6px; min-height: 4.5em; font-size: 0.86rem; line-height: 1.5; }
 /* A dividing line between rows of cards: drawn above every card except those in the first row. */
 .stories--grid > .story:nth-child(n+2)::before { content: ""; position: absolute; top: -23px; left: 0; right: 0; border-top: 1px solid var(--lx-line); }

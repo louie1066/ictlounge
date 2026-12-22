@@ -2541,7 +2541,9 @@ def home_latest(news):
     lead = story_card(blog_url(posts[0]), posts[0]["image"], posts[0]["image_alt"], posts[0]["title"], blog_label(posts[0]), posts[0]["summary"], kind="lead") if posts else ""
     links = [(f"{key}/index.html", NEWS_SECTIONS[key]["label"], "Every week") for key, items in news if items]
     for key, category in BLOG_CATEGORIES.items():
-        n = sum(1 for p in posts if p["category"] == key)
+        if key == "highest-grossing-games":
+            continue
+        n = landing_count(key)
         if n:
             landing = key == VGA_LANDING["category"]
             links.append((vga_landing_url("") if landing else f"blog/{key}/index.html", VGA_LANDING["label"] if landing else category["label"], plural(n, "article")))
@@ -2560,9 +2562,19 @@ def news_photo(item):
     return m.group(1), html.unescape(alt.group(1)) if alt else ""
 
 
+def parent_label(key):
+    """The landing page an article belongs to: both game series count as Video Game Articles (Mark, 22 Dec 2026)."""
+    return VGA_LANDING["label"] if key in VGA_SERIES else BLOG_CATEGORIES[key]["label"]
+
+
+def landing_count(key):
+    """Articles under one landing page (Video Game Articles counts every series)."""
+    keys = VGA_SERIES if key == VGA_LANDING["category"] else (key,)
+    return sum(1 for p in BLOG["posts"] if p["category"] in keys)
+
+
 def blog_label(post):
-    category = BLOG_CATEGORIES[post["category"]]["label"]
-    return f'{category}, {post["minutes"]} min read'
+    return f'{parent_label(post["category"])}, {post["minutes"]} min read'
 
 
 def keep_hyphens(text):
@@ -2572,7 +2584,7 @@ def keep_hyphens(text):
 
 # Grid cards: the category (or date) and the reading time on a line each, with a colour for each blog category.
 CARD_META = re.compile(r"^(.*), (\d+ min read)$")
-CARD_CATEGORY_CLASS = {"Computing History": "cat cat--computing", "Gaming History": "cat cat--gaming", "Top 10 Bestselling Games": "cat cat--top10"}
+CARD_CATEGORY_CLASS = {"Computing History": "cat cat--computing", "Gaming History": "cat cat--gaming", "Video Game Articles": "cat cat--top10"}
 
 
 def card_meta(meta):
@@ -2594,7 +2606,7 @@ def story_card(href, image, alt, title, meta, text, root="", kind="card", level=
     if kind == "card":   # two lines in the grid: the long endings go, the full title stays as a tooltip
         short = re.sub(r" of All Time$| \(US Sales\)$| in the USA$", "", title)
         tip = f' title="{esc(title)}"'
-    details = (card_meta(meta) if kind == "card" else f'<p class="story-meta">{esc(meta)}</p>') if meta else ""
+    details = card_meta(meta) if meta else ""
     return (f'<article class="story story--{kind}"><div class="story-pic">{picture}</div><div class="story-body">'
             f'<h{level} class="story-title"><a href="{href}"{tip}>{keep_hyphens(esc(short))}</a></h{level}>'
             + details + f'<p class="story-text">{esc(text)}</p></div></article>')
@@ -2630,9 +2642,11 @@ def blog_tabs(current=None, prefix=""):
     """Tabs for the Blog pages: all articles, each category and each timeline, with the number of pages in each."""
     items = [(f"{prefix}index.html", "All articles", len(BLOG["posts"]), current is None)]
     for key, category in BLOG_CATEGORIES.items():
+        if key == "highest-grossing-games":
+            continue
         landing = key == VGA_LANDING["category"]
         items.append((f'{prefix}{VGA_LANDING["slug"] if landing else key}/index.html', VGA_LANDING["label"] if landing else category["label"],
-                      sum(1 for p in BLOG["posts"] if p["category"] == key), current in ((key, VGA_LANDING["slug"]) if landing else (key,))))
+                      landing_count(key), current in ((*VGA_SERIES, VGA_LANDING["slug"]) if landing else (key,))))
     items += [(f'{prefix}{tl["slug"]}/index.html', tl["title"], len(tl["entries"]), current == tl["slug"]) for tl in live_timelines()]
     return landing_tabs(items, "Blog sections")
 
@@ -2921,7 +2935,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
                                   unit=VGA_LANDING["label"] if key == VGA_LANDING["category"] else category["label"]))
         for post in BLOG["posts"]:
             records.append(record("Blog", "blog", post["title"], f"blog/{post['category']}/{post['id']}.html", post["summary"],
-                                  unit=BLOG_CATEGORIES[post["category"]]["label"], keywords=post.get("keywords", ""),
+                                  unit=parent_label(post["category"]), keywords=post.get("keywords", ""),
                                   body=post["body"]))
     for tl in live_timelines():
         records.append(record("Blog", "blog", tl["title"], timeline_url(tl), tl["summary"], unit=tl["title"]))
@@ -4816,10 +4830,14 @@ def blog_categories_card(prefix="", current="", sticky=False):
     links = []
     for key, category in BLOG_CATEGORIES.items():
         landing = key == VGA_LANDING["category"]   # shown as Video Game Articles, linking to its landing page
+        if key == "highest-grossing-games":
+            continue
         links.append((VGA_LANDING["slug"] if landing else key, VGA_LANDING["label"] if landing else category["label"],
-                      sum(1 for p in BLOG["posts"] if p["category"] == key)))
-        if landing and current in (key, VGA_LANDING["slug"]):   # its Top 10 page has a row of its own
-            links.append((key, category["label"], links[-1][2]))
+                      landing_count(key)))
+        if landing:   # the series you are in has a row of its own, under Video Game Articles
+            shown = VGA_SERIES if current == VGA_LANDING["slug"] else (current,) if current in VGA_SERIES else ()
+            links += [(k, BLOG_CATEGORIES[k]["label"], sum(1 for p in BLOG["posts"] if p["category"] == k))
+                      for k in shown if current != VGA_LANDING["slug"] or k == key]
     links += [(tl["slug"], tl["title"], len(tl["entries"])) for tl in live_timelines()]
     for folder, name, count in links:
         label = f'{esc(name)} ({count or "soon"})'
@@ -4837,8 +4855,12 @@ def blog_side(current="", prefix=""):
 
 # Short texts for the cards under "Categories" on the Blog page, so that each fits three lines.
 # Blog page category names use the same colours as the tags on the article cards.
-SHELF_CLASS = {"Computing History": "cat--computing", "Computing History Timeline": "cat--computing",
-               "Gaming History": "cat--gaming", "Gaming History Timeline": "cat--gaming",
+def category_tag(name):
+    """The coloured landing page name on an article or timeline page."""
+    return f'<span class="cat {SHELF_CLASS[name]}">{esc(name)}</span>'
+
+SHELF_CLASS = {"Computing History": "cat--computing", "Computing History Timeline": "cat--computing-tl",
+               "Gaming History": "cat--gaming", "Gaming History Timeline": "cat--gaming-tl",
                "Video Game Articles": "cat--top10"}
 SHELF_TEXT = {
     "computing-history": "How computers, networks and software developed, with sources for each story.",
@@ -4905,8 +4927,10 @@ def blog_index_content(page_no=1):
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Blog</span>'
     sections = []   # (href, image, alt, name, count, text) for each category and timeline
     for key, category in BLOG_CATEGORIES.items():
+        if key == "highest-grossing-games":
+            continue
         page = VGA_LANDING if key == VGA_LANDING["category"] else category
-        n = sum(1 for p in BLOG["posts"] if p["category"] == key)
+        n = landing_count(key)
         sections.append((f'{page.get("slug", key)}/index.html', page["image"], page["image_alt"], page["label"], plural(n, "article") if n else "Coming soon", page["description"]))
     for tl in live_timelines():
         pic = timeline_picture(tl)
@@ -5238,7 +5262,7 @@ def blog_post_content(post):
         '<header class="lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(post["title"])}</h1>\n'
         f'<p class="lead no-clamp">{esc(post["summary"])}</p>\n'
-        f'<p class="blog-meta">{esc(category["label"])} &middot; Published {esc(long_date(post["published"]))}{updated} &middot; <strong class="blog-read">{post["minutes"]} min read</strong></p>\n'
+        f'<p class="blog-meta">{category_tag(parent_label(post["category"]))} Published {esc(long_date(post["published"]))}{updated} &middot; <strong class="blog-read">{post["minutes"]} min read</strong></p>\n'
         '<p class="view-count" data-view-count hidden></p>\n</header>\n'
         f'<div class="blog-body{" blog-body--mag" if magazine else ""}">\n{intro_html}\n</div>\n'
         f'</section>\n'
@@ -5479,7 +5503,7 @@ def timeline_entry_content(tl, entry):
         f'<section class="lesson-card blog-article tl-entry" style="--tl-h:{era["hue"]}">\n'
         '<header class="lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
-        f'<p class="tl-entry-meta"><span class="tl-entry-date">{esc(entry["date_label"])}</span>'
+        f'<p class="tl-entry-meta">{category_tag(tl["title"])}<span class="tl-entry-date">{esc(entry["date_label"])}</span>'
         f'<span class="tl-entry-era">{esc(era["label"])}</span><span class="tl-entry-pos">{pos + 1} of {len(entries)}</span></p>\n'
         f'<h1>{esc(entry["title"])}</h1>\n</header>\n'
         f'<div class="tl-entry-grid">\n<div class="tl-entry-text">\n{text.strip()}\n{more}<p class="tl-back"><a href="index.html">Back to the {tl["title"]}</a></p>\n</div>\n{figure}\n</div>\n'
