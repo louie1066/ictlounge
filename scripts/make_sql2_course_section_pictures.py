@@ -68,4 +68,21 @@ for k, (price, band, col) in enumerate((("7.99", "Budget", GREEN), ("19.99", "St
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "Queries inside queries", 21, True)
 c.add(4, "section-4-subqueries.svg", p)
 
+# 5 Safe Changes
+p = Pic("A CHECK rule of 1 to 5 lets in a row with 4 stars and refuses a row with 9 stars. Below, BEGIN leads to a change, and an arrow marked ROLLBACK goes back to BEGIN")
+for k, (v, end, col) in enumerate((("4 stars", "goes in", GREEN), ("9 stars", "refused", RED))):
+    y = 22 + k * 58
+    p.rect(20, y, 120, 42, WHITE); p.text(80, y + 28, v, 20, True)
+    p.line(f"M150 {y + 21}H172")
+    p.rect(330, y, 130, 42, col); p.text(395, y + 28, end, 20, True)
+    p.line(f"M298 {y + 21}H320")
+p.rect(182, 16, 108, 112, BLUE); p.text(236, 66, "CHECK", 21, True); p.text(236, 94, "1 to 5", 20)
+p.rect(40, 156, 120, 42, GREEN); p.text(100, 184, "BEGIN", 20, True)
+p.line("M170 177H308")
+p.rect(320, 156, 120, 42, AMBER); p.text(380, 184, "change", 20, True)
+p.line("M380 208V236H100V212")
+p.text(240, 260, "ROLLBACK", 20, True)
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "Safe changes: rules and undo", 21, True)
+c.add(5, "section-5-safe-changes.svg", p)
+
 c.patch()

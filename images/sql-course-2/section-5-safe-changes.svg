@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A CHECK rule of 1 to 5 lets in a row with 4 stars and refuses a row with 9 stars. Below, BEGIN leads to a change, and an arrow marked ROLLBACK goes back to BEGIN</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="22" width="120" height="42" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="80" y="50" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">4 stars</text>
+  <path d="M150 43H172" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="330" y="22" width="130" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="395" y="50" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">goes in</text>
+  <path d="M298 43H320" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="20" y="80" width="120" height="42" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="80" y="108" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">9 stars</text>
+  <path d="M150 101H172" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="330" y="80" width="130" height="42" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="395" y="108" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">refused</text>
+  <path d="M298 101H320" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="182" y="16" width="108" height="112" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="236" y="66" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">CHECK</text>
+  <text x="236" y="94" font-size="20" text-anchor="middle" fill="#1e293b">1 to 5</text>
+  <rect x="40" y="156" width="120" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="100" y="184" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">BEGIN</text>
+  <path d="M170 177H308" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="320" y="156" width="120" height="42" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="380" y="184" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">change</text>
+  <path d="M380 208V236H100V212" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="240" y="260" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">ROLLBACK</text>
+  <rect x="14" y="276" width="452" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="240" y="308" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Safe changes: rules and undo</text>
+</svg>

@@ -6038,9 +6038,10 @@ WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
 # this order, or any order with "order": false; capitals ignored), row_count ("is", "min", "max"), uses (the code uses "word", such
 # as WHERE, ORDER BY, LIKE or *, or one of "any"; "min"; comments and quoted text left out), runs (no error), table_state (after
-# the code, the hidden "query" gives the same rows as after the solution), schema_has ("table" exists, with "columns" if given),
+# the code, the hidden "query" gives the same rows as after the solution), refuses (the learner's table refuses every statement in
+# "refuse" with a constraint error and accepts every one in "allow"; each is undone), schema_has ("table" exists, with "columns" if given),
 # view_has ("view" exists, with "columns" if given) and index_has (any index on "table" that starts with "columns", in that order).
-SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "schema_has", "view_has", "index_has"}
+SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "refuses", "schema_has", "view_has", "index_has"}
 SQL_DBS = {"shop-small", "shop-large", "shop-small-fk", "shop-visits"}   # files/sql-course/shop-small.db, and shop-large.db.gz (the big data set, read only)
 PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is written: every editor in it starts from that file
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES}
@@ -6133,6 +6134,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a row_count check needs is, min or max")
                         if check["type"] == "table_state" and not check.get("query"):
                             sys.exit(f"{where}: a table_state check needs a hidden \"query\" (such as SELECT * FROM games)")
+                        if check["type"] == "refuses" and not (check.get("refuse") and check.get("allow")):
+                            sys.exit(f"{where}: a refuses check needs \"refuse\" and \"allow\": lists of statements")
                         if check["type"] == "schema_has" and not check.get("table"):
                             sys.exit(f"{where}: a schema_has check needs \"table\"")
                         if check["type"] == "view_has" and not check.get("view"):

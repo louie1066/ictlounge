@@ -5,7 +5,7 @@
    1. Reading SQL: blank out comments and quoted text, find the keywords, colour the code
    2. Help: turn an SQLite error into one plain sentence (with "did you mean"), and spot common mistakes by reading the code
    3. Marking (runs in the worker, where the data is): the check types result_equals, columns_are, row_count, uses, runs,
-      table_state, schema_has, view_has and index_has
+      table_state, refuses, schema_has, view_has and index_has
    4. The page side: one worker for the page, Run / Reset / Schema / Mark requests, a time limit and Stop
       (the page ends the worker with terminate(): a slow query cannot block that)
    5. The page side: the big data set (shop-large, Sections 3, 4, 5 and 9). Downloaded once in pieces (a progress bar), kept in the
@@ -117,6 +117,30 @@
     return d[a.length][b.length];
   }
   // The closest name in a list (at most 2 letters different, or 3 for long names), or ""
+  // Mistakes in the rules of a CREATE TABLE (CHECK, UNIQUE, REFERENCES, ON DELETE) and in BEGIN, COMMIT and ROLLBACK. stmt: the
+  // statement that failed, with comments and quoted text blanked out; word: where SQL got stuck. Returns { at, html } or null.
+  function ruleHelp(stmt, word) {
+    var g, w = word.toUpperCase();
+    if ((g = /^\s*(BEGIN|COMMIT|ROLLBACK)\s+(\w+)/i.exec(stmt)) && g[2].toUpperCase() === w) { return { at: g.index + g[0].search(/\S/), html: "Put a semicolon after " + code(g[1].toUpperCase()) + ": " + code(g[1].toUpperCase() + ";") }; }
+    if (/^\s*ROLL\s+BACK\b/i.test(stmt)) { return { at: stmt.search(/\S/), html: code("ROLLBACK") + " is one word." }; }
+    if (/^\s*START\s+TRANSACTION\b/i.test(stmt)) { return { at: stmt.search(/\S/), html: "In SQLite, start a transaction with " + code("BEGIN;") }; }
+    if (!/^\s*CREATE\s+TABLE\b/i.test(stmt)) { return null; }
+    if ((g = /\bCHECK\s+([^\s(]\w*)/i.exec(stmt)) && g[1].toUpperCase() === w) { return { at: g.index, html: "The test after " + code("CHECK") + " goes in round brackets, like " + code("CHECK (stars <= 5)") + "." }; }
+    if ((g = /\b(SETNULL|SET_NULL)\b/i.exec(stmt))) { return { at: g.index, html: code("SET NULL") + " is two words, with a space." }; }
+    if ((g = /\bON\s+DELETE\b(?:(?!,)[\s\S])*?\bREFERENCES\b/i.exec(stmt))) { return { at: g.index, html: code("ON DELETE") + " goes after " + code("REFERENCES") + ", not before it." }; }
+    if ((g = /,\s*(ON\s+DELETE|REFERENCES|CHECK\s*\([^)]*\)\s*,?\s*REFERENCES)\b/i.exec(stmt)) && (w === "ON" || w === "REFERENCES")) { return { at: g.index, html: "Take out the comma before " + code(w === "ON" ? "ON DELETE" : "REFERENCES") + ". It is part of the same column." }; }
+    if (w === "DELETE" && (g = /\bREFERENCES\s+\w+\s*(?:\([^)]*\))?\s*DELETE\b/i.exec(stmt))) { return { at: g.index + g[0].search(/DELETE$/i), html: "Write " + code("ON DELETE") + ", with the word " + code("ON") + " first." }; }
+    if (word === "(" && (g = /[^\s,(]\s+UNIQUE\s*\(/i.exec(stmt))) { return { at: g.index + g[0].search(/UNIQUE/i), html: "Put a comma before " + code("UNIQUE") + ". A rule on two columns goes on its own, after the last column." }; }
+    if ((g = /\b(UNIQUE|CHECK)\b/i.exec(stmt)) && g[1].toUpperCase() === w && /\(\s*$/.test(stmt.slice(0, g.index))) { return { at: g.index, html: "Write the columns first. A rule that starts with " + code(w) + " goes after the last column." }; }
+    // A misspelt CHECK or REFERENCES: SQLite reads it as part of the column type and gets stuck at the word after the bracket
+    var typo = /\b(\w+)(?:\s+(\w+))?\s*\(\s*(\w+)/g, guess = function (x) { return x && !KW_SET[x.toUpperCase()] ? closest(x.toUpperCase(), ["CHECK", "REFERENCES"]) : ""; };
+    while ((g = typo.exec(stmt))) {
+      if (g[3].toUpperCase() !== w) { continue; }
+      var bad = guess(g[2]) ? g[2] : g[1], near = guess(bad);
+      if (near) { return { at: g.index + g[0].indexOf(bad), html: "Is " + code(bad) + " a spelling mistake? Did you mean " + code(near) + "?" }; }
+    }
+    return null;
+  }
   function closest(word, list) {
     var best = "", score = 99;
     list.forEach(function (k) {
@@ -259,7 +283,7 @@
       var word = m[1], kw = /^[A-Za-z]+$/.test(word) && !KW_SET[word.toUpperCase()] ? closest(word.toUpperCase(), KEYWORDS) : "";
       var line = lineOfWord(sql, word, at) || stmtLine;
       var pre = blank(sql).slice(0, lineOfIndex(sql, word, at));
-      var pattern = patternHelp(blank(sql).slice(at), word);
+      var pattern = ruleHelp(blank(sql).slice(at), word) || patternHelp(blank(sql).slice(at), word);
       if (pattern) { return { line: lineAt(sql, at + pattern.at), html: pattern.html }; }
       // SQLite names only the word it got stuck at. If that word is also in the SELECT line, the first one is the wrong place to look,
       // so mistakes after GROUP or BY are found by their own pattern
@@ -323,14 +347,25 @@
       return { line: lineOfWord(sql, tok.slice(0, 1), at) || stmtLine, html: smart ? "Curly quote marks do not work in SQL. Use the straight quote " + code("'") + " (the key next to Enter)."
         : "SQL does not understand " + code(tok) + ". Check for a quote mark that is not closed, or a symbol that should not be there." };
     }
+    var doing = (/^\s*(\w+)/.exec(blank(sql).slice(at)) || ["", ""])[1].toUpperCase();   // the statement that failed: DELETE, UPDATE...
+    if ((m = /UNIQUE constraint failed: ([\w.]+(?:, [\w.]+)+)/i.exec(msg))) {
+      return { line: stmtLine, html: "Another row already has the same values in " + m[1].split(", ").map(code).join(" and ") + ". This table allows each pair only once." };
+    }
     if ((m = /UNIQUE constraint failed: ([\w.]+)/i.exec(msg))) {
       return { line: stmtLine, html: "The value in " + code(m[1]) + " is already used in another row, and that column must be different in every row." };
+    }
+    if (doing === "DELETE" && (m = /NOT NULL constraint failed: ([\w.]+)/i.exec(msg))) {
+      return { line: stmtLine, html: code("ON DELETE SET NULL") + " tries to empty " + code(m[1]) + ", but that column is " + code("NOT NULL") + ". Take NOT NULL off the foreign key column." };
+    }
+    if ((m = /foreign key mismatch - "?(\w+)"? referencing "?(\w+)/i.exec(msg))) {
+      return { line: stmtLine, html: "The foreign key in " + code(m[1]) + " must point to the primary key of " + code(m[2]) + ". Check the column name after " + code("REFERENCES") + "." };
     }
     if ((m = /NOT NULL constraint failed: ([\w.]+)/i.exec(msg))) {
       return { line: stmtLine, html: "The column " + code(m[1]) + " must have a value. Give it one." };
     }
     if (/FOREIGN KEY constraint failed/i.test(msg)) {
-      return { line: stmtLine, html: /\b(DELETE|DROP)\b/i.test(blank(sql).slice(at, at + 40)) ? "Rows in another table still point to this one, so it cannot be removed. Deal with those rows first."
+      return { line: stmtLine, html: doing === "UPDATE" ? "A foreign key would point to a row that does not exist. Check the new number, and check that no other rows use the old one."
+        : doing === "DELETE" || doing === "DROP" ? "Rows in another table still point to this one, so it cannot be removed. Deal with those rows first."
         : "A foreign key points to a row that does not exist. Use a number that is in the other table." };
     }
     if ((m = /CHECK constraint failed: (.+)$/i.exec(msg))) {
@@ -470,7 +505,7 @@
   function colsWord(n) { return n === 1 ? "1 column" : n + " columns"; }
 
   /* Marks a task. mine and goal are runs of the learner's code and of the solution, each on a fresh copy of the database:
-     { error, last: { columns, rows } (every row of the last result table, or null), after: { query: rows } (table_state queries),
+     { error, last: { columns, rows } (every row of the last result table, or null), after: { query: rows } (table_state queries), tries: { statement: error or "" } (refuses),
        tables and views: { name: [columns] }, indexes: [{ table, columns }] (for schema_has, view_has and index_has) }. Returns [{ ok, message }] in the order of checks. */
   function mark(checks, sql, mine, goal) {
     var failed = mine.error ? "Your code stopped with an error, so this could not be checked. Read the yellow box under your code." : "";
@@ -514,6 +549,10 @@
         case "table_state":
           var a = mine.after && mine.after[c.query], b = goal.after && goal.after[c.query];
           ok = !!a && !!b && a.error === undefined && sameRows(a.rows, b.rows, !!c.order);
+          break;
+        case "refuses":   // the learner's table must refuse each "refuse" statement because of a rule, and accept each "allow" one
+          var said = mine.tries || {};
+          ok = (c.refuse || []).every(function (q) { return /constraint failed/i.test(said[q] || ""); }) && (c.allow || []).every(function (q) { return said[q] === ""; });
           break;
         case "schema_has":
           var cols = mine.tables && mine.tables[String(c.table).toLowerCase()];

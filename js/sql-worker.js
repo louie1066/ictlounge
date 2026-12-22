@@ -151,10 +151,19 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
   }
   function quote(text) { return "'" + String(text).replace(/'/g, "''") + "'"; }
 
+  // Runs one statement and undoes it. Returns the error message, or "" if SQL accepted it
+  function tryOne(db, sql) {
+    var said = "";
+    db.exec("SAVEPOINT try_one");
+    try { db.exec(sql); } catch (e) { said = String(e && e.message || e); }
+    db.exec("ROLLBACK TO try_one; RELEASE try_one");
+    return said;
+  }
+
   // A whole run for marking, on a fresh copy: the last result table (every row), the table_state queries and the tables
   function markRun(name, sql, checks) {
     return (isShared(name) ? shared[name] : fresh(name)).then(function (db) {
-      var r = runAll(db, sql, 0), out = { error: r.error, last: r.sets.length ? r.sets[r.sets.length - 1] : null, after: {}, tables: {}, views: {}, indexes: [] };
+      var r = runAll(db, sql, 0), out = { error: r.error, last: r.sets.length ? r.sets[r.sets.length - 1] : null, after: {}, tries: {}, tables: {}, views: {}, indexes: [] };
       if (!r.error) {
         checks.forEach(function (c) {
           if (c.type === "table_state" && !(c.query in out.after)) {
@@ -163,6 +172,9 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
               out.after[c.query] = { rows: q[0] ? q[0].values : [] };
             } catch (e) { out.after[c.query] = { rows: [], error: String(e.message || e) }; }
           }
+        });
+        checks.forEach(function (c) {   // rules on a table: try each row, note what SQL said, then take it out again
+          if (c.type === "refuses") { (c.refuse || []).concat(c.allow || []).forEach(function (q) { out.tries[q] = tryOne(db, q); }); }
         });
         var sch = schemaOf(db, isShared(name) ? name : "");
         var lower = function (c) { return String(c.name || c).toLowerCase(); };

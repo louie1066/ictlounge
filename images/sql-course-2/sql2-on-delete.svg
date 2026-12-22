@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three choices for ON DELETE. Team 1 has two players, Ada and Ben, and someone deletes team 1. With RESTRICT, the delete is refused: the team and both players stay. With CASCADE, the team is deleted and so are Ada and Ben. With SET NULL, the team is deleted, and Ada and Ben stay with an empty team_id.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Team 1 is deleted. What about its players?</text>
+  <rect x="12" y="62" width="200" height="332" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="112" y="98" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RESTRICT</text>
+  <text x="112" y="132" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Team 1 stays</text>
+  <rect x="24" y="152" width="176" height="126" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="25" y="153" width="174" height="41" fill="#f1f5f9"/>
+  <text x="32" y="180.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="108" y="180.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">team_id</text>
+  <text x="32" y="222.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <text x="108" y="222.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="32" y="264.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Ben</text>
+  <text x="108" y="264.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M100 152V278" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 194H200" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 236H200" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="112" y="330" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The delete</text>
+  <text x="112" y="358" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">is refused.</text>
+  <rect x="220" y="62" width="200" height="332" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320" y="98" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">CASCADE</text>
+  <text x="320" y="132" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Team 1 is gone</text>
+  <rect x="232" y="152" width="176" height="126" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="233" y="153" width="174" height="41" fill="#f1f5f9"/>
+  <text x="240" y="180.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="316" y="180.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">team_id</text>
+  <text x="240" y="222.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="316" y="222.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="240" y="264.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="316" y="264.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <path d="M308 152V278" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M232 194H408" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M232 236H408" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="330" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The players</text>
+  <text x="320" y="358" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">are deleted too.</text>
+  <rect x="250" y="218" width="140" height="38" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+  <text x="320" y="244" font-size="19" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no rows left</text>
+  <rect x="428" y="62" width="200" height="332" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="528" y="98" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SET NULL</text>
+  <text x="528" y="132" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Team 1 is gone</text>
+  <rect x="440" y="152" width="176" height="126" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="441" y="153" width="174" height="41" fill="#f1f5f9"/>
+  <text x="448" y="180.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="524" y="180.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">team_id</text>
+  <text x="448" y="222.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <rect x="518" y="196" width="96" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="524" y="222.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">NULL</text>
+  <text x="448" y="264.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Ben</text>
+  <rect x="518" y="238" width="96" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="524" y="264.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">NULL</text>
+  <path d="M516 152V278" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M440 194H616" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M440 236H616" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="528" y="330" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The players stay,</text>
+  <text x="528" y="358" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">with no team.</text>
+  <rect x="12" y="412" width="616" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You choose when you make the table.</text>
+</svg>
