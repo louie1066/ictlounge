@@ -2494,23 +2494,22 @@ def story_card(href, image, alt, title, meta, text, root="", kind="card", level=
 
 
 def landing_band(crumb, title, intro, image="", alt="", caption="", root="../", extra="", whole=False):
-    """The top of a section landing page: a full-width slate band with the breadcrumb, title and introduction, and the section's photo
-    cut to the slant of the logo bars. whole=True is for a product photo on a white background: it is shown complete, not cropped. `intro`, `caption` and `extra` are our own HTML."""
+    """The first white card of a section landing page: the breadcrumb, title and introduction, with the section's photo on the right.
+    whole=True is for a product photo on a white background: it is shown complete, not cropped. `intro`, `caption` and `extra`
+    (more paragraphs under the introduction) are our own HTML."""
     figure = (f'<figure class="lx-hero-pic{" lx-hero-pic--whole" if whole else ""}"><img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" fetchpriority="high">'
               f'<figcaption>{caption}</figcaption></figure>') if image else ""
-    return (f'<section class="lx-band lx-hero{"" if image else " lx-hero--plain"}"><div class="lx-in lx-hero-grid"><div class="lx-hero-text"><p class="breadcrumb lesson-crumb">{crumb}</p>'
-            f'<h1>{esc(title)}</h1><p class="lx-lead">{intro}</p>{extra}</div>{figure}</div></section>')
+    return (f'<section class="lx-sec lx-hero"><div class="lx-hero-text"><p class="breadcrumb lesson-crumb">{crumb}</p>'
+            f'<h1>{esc(title)}</h1><p class="lx-lead">{intro}</p>{extra}</div>{figure}</section>')
 
 
-def landing_foot(crumb, pager=""):
-    return f'<div class="lx-foot"><div class="lx-in">{pager}<p class="breadcrumb breadcrumb--bottom">{crumb}</p></div></div>'
-
-
-def landing_page(top, sections, side, foot, side_class=""):
-    """A whole landing page: the band and tabs, then the sections on the left with the sticky side card on the right (desktop),
-    then the foot. Same two columns as a lesson page (.lesson-layout)."""
-    return (f'<div class="lx lx-top">{top}</div>\n<div class="lesson-layout{side_class}">\n<div class="lx lx-main">{sections}</div>\n{side}</div>\n'
-            f'<div class="lx">{foot}</div>')
+def landing_page(crumb, top, sections, side, pager="", side_class=""):
+    """A whole landing page in white cards, the same two columns as a lesson page: the title card, the tabs (phones and tablets),
+    one card per section and the bottom card on the left, the sticky side card on the right (desktop).
+    The bottom breadcrumb is in the bottom card on desktop and under the page on phones, as on lesson pages."""
+    return (f'<div class="lesson-layout{side_class}">\n<div class="lx lx-main">{top}{sections}'
+            f'<div class="lx-foot{"" if pager else " lx-foot--crumb"}">{pager}<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p></div></div>\n{side}</div>\n'
+            f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>')
 
 
 def landing_tabs(items, label):
@@ -3495,7 +3494,7 @@ def news_page_content(item, items, key="news"):
 
 
 def news_index_content(items, key="news"):
-    """The landing page of a news section: the band, the newest week with its headlines, the earlier weeks as cards.
+    """The landing page of a news section: the title card, the newest week with its headlines, the earlier weeks as cards.
     The side card lists every week by date (News archive)."""
     section = NEWS_SECTIONS[key]
     label = section["label"]
@@ -3520,8 +3519,8 @@ def news_index_content(items, key="news"):
             f'<ul class="headlines">{headlines}</ul></div></article>'
             + (story_grid(cards, NEWS_INDEX_LATEST, "Show more weeks", "Show fewer weeks") if cards else "") + '</div></section>')
     others = [(f"../{k}/index.html", NEWS_SECTIONS[k]["label"]) for k in NEWS_SECTIONS if k in LIVE_SECTIONS and k != key]
-    return landing_page(f'{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"], whole=section.get("image_whole", False))}'
-                        f'{tabs}', body, news_side(items, None, (), label, index=True, others=others), landing_foot(crumb))
+    return landing_page(crumb, f'{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"], whole=section.get("image_whole", False))}'
+                        f'{tabs}', body, news_side(items, None, (), label, index=True, others=others))
 
 
 def news_json_ld(item, key="news"):
@@ -3672,7 +3671,7 @@ def vga_landing_content():
     top10 = f'../{VGA_LANDING["category"]}/'
     about = "".join(f"<p>{esc(text)}</p>" for text in VGA_LANDING["body"])
     return landing_page(
-        f'{landing_band(crumb, VGA_LANDING["label"], esc(VGA_LANDING["intro"]), VGA_LANDING["image"], VGA_LANDING["image_alt"], VGA_LANDING["image_caption"], "../../")}'
+        crumb, f'{landing_band(crumb, VGA_LANDING["label"], esc(VGA_LANDING["intro"]), VGA_LANDING["image"], VGA_LANDING["image_alt"], VGA_LANDING["image_caption"], "../../")}'
         f'{blog_tabs(VGA_LANDING["slug"], "../")}',
         '<section class="lx-sec" aria-labelledby="vga-series"><div class="lx-in"><div class="series">'
         f'<a class="series-pic" href="{top10}index.html" tabindex="-1" aria-hidden="true"><img src="../../{category["image"]}" alt="" width="720" height="540"></a>'
@@ -3680,7 +3679,7 @@ def vga_landing_content():
         f'<p class="story-meta">{plural(len(posts), "article")}</p>{about}'
         f'<a class="lx-btn lx-btn--solid" href="{top10}index.html">See every console</a></div></div>'
         f'{vga_console_cards(posts, top10)}</div></section>',
-        blog_side(VGA_LANDING["slug"], "../"), landing_foot(crumb), " lx-layout--blog"
+        blog_side(VGA_LANDING["slug"], "../"), side_class=" lx-layout--blog"
     )
 
 
@@ -4560,11 +4559,11 @@ def blog_index_content():
     hero = next((p for p in BLOG["posts"] if p["id"] == BLOG_HERO["post"]), BLOG["posts"][0])
     caption = f'Pictured: {BLOG_HERO["caption"]}, from <a href="{blog_url(hero).removeprefix("blog/")}">{esc(hero["title"])}</a>'
     return landing_page(
-        f'{landing_band(crumb, "Blog", BLOG_INTRO, BLOG_HERO["image"], BLOG_HERO["alt"], caption)}'
+        crumb, f'{landing_band(crumb, "Blog", BLOG_INTRO, BLOG_HERO["image"], BLOG_HERO["alt"], caption)}'
         f'{blog_tabs()}',
         f'<section class="lx-sec lx-sec--paper" id="categories" aria-labelledby="blog-cats"><div class="lx-in"><h2 id="blog-cats">Categories</h2><div class="shelves">{categories}</div></div></section>'
         f'<section class="lx-sec" aria-labelledby="blog-latest"><div class="lx-in"><h2 id="blog-latest">Latest articles</h2>{blog_stories(BLOG["posts"], "../", lambda p: blog_url(p).removeprefix("blog/"))}</div></section>',
-        blog_side(), landing_foot(crumb), " lx-layout--blog"
+        blog_side(), side_class=" lx-layout--blog"
     )
 
 
@@ -4607,11 +4606,11 @@ def blog_category_content(key):
             foot_links.append(("next", "Next", first["title"], f'{first["id"]}.html'))
     about = "".join(f"<p>{esc(text)}</p>" for text in category.get("body", []))
     return landing_page(
-        f'{landing_band(crumb, category["label"], esc(category["intro"]), category["image"], category["image_alt"], category["image_caption"], "../../", whole=category.get("image_whole", False))}'
+        crumb, f'{landing_band(crumb, category["label"], esc(category["intro"]), category["image"], category["image_alt"], category["image_caption"], "../../", whole=category.get("image_whole", False))}'
         f'{blog_tabs(key, "../")}',
         f'<section class="lx-sec" aria-labelledby="cat-articles"><div class="lx-in"><h2 id="cat-articles">Articles</h2>{listing}{link}</div></section>'
         f'<section class="lx-sec lx-sec--paper" aria-labelledby="cat-about"><div class="lx-in about-cols"><h2 id="cat-about">About these articles</h2><div>{about}</div></div></section>',
-        blog_side(key, "../"), landing_foot(crumb, landing_pager(foot_links)), " lx-layout--blog"
+        blog_side(key, "../"), landing_pager(foot_links), " lx-layout--blog"
     )
 
 
@@ -5059,11 +5058,10 @@ def timeline_index_content(tl):
     paragraphs = "".join(f'<p>{text}</p>\n' for text in tl["intro"])   # our own HTML from timeline.json
     pic = timeline_picture(tl)
     band = landing_band(crumb, tl["title"], esc(tl["summary"]), pic["image"], pic["image_alt"],
-                        f'Pictured: <a href="{pic["id"]}.html">{esc(pic["title"])}</a>, {esc(pic["date_label"])}', "../../")
+                        f'Pictured: <a href="{pic["id"]}.html">{esc(pic["title"])}</a>, {esc(pic["date_label"])}', "../../", extra=paragraphs)
     return (
-        f'<div class="lx lx-top">{band}{blog_tabs(tl["slug"], "../")}</div>\n'
         '<div class="lesson-layout">\n<article class="lesson">\n'
-        f'<section class="lesson-card lesson-head">\n{paragraphs}</section>\n'
+        f'<div class="lx lx-main">{band}{blog_tabs(tl["slug"], "../")}</div>\n'
         f'<section class="lesson-card tl-card-wrap"><h2 class="news-list-title">The timeline</h2>\n{timeline_graphic(tl)}</section>\n'
         f'{timeline_index_foot(tl, crumb)}'
         '</article>\n'
