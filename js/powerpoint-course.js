@@ -316,8 +316,8 @@
           });
         });
         ok = !got;
-      } else if (c.type === "few_words") {   // no more than "max" words in a box
-        n = (s.text[c.box] || "").split(/\s+/).filter(function (w) { return /[^\W_]/.test(w); }).length;
+      } else if (c.type === "few_words") {   // no more than "max" words in a box, or in line "line" of it
+        n = (c.line ? linesOf(s.text[c.box] || "")[c.line - 1] || "" : s.text[c.box] || "").split(/\s+/).filter(function (w) { return /[^\W_]/.test(w); }).length;
         ok = n > 0 && n <= c.max;
         got = String(n);
       } else if (c.type === "spelling") {   // none of "words" is left, unless the learner chose Ignore All for it
@@ -380,7 +380,7 @@
       else if ((m = /^\[Go to slide (\d+)\]$/.exec(l))) { at = Number(m[1]) - 1; }
       else if ((m = /^\[Run the slide show from slide (\d+)\]$/.exec(l))) { shows.push(Number(m[1])); at = raw.length - 1; }
       else if ((m = /^\[Save as (.+) in (.+)\]$/.exec(l))) { save = { name: m[1], folder: m[2] }; }
-      else if ((m = /^\[Ignore (.+)\]$/.exec(l))) { ignored.push(m[1]); }
+      else if ((m = /^\[Ignore (.+)\]$/.exec(l))) { ignored.push(m[1].toLowerCase()); }   // the words in "spell" have small letters
       else if ((m = /^\[Format slide (\d+), (title|subtitle|text|right|everything)(?: lines? (\d+)(?:-(\d+))?)?(?: "(.+)")?: (.+)\]$/.exec(l))) { jobs.push(m); }
       else if (l.trim()) { throw new Error("A solution line that is not understood: " + l); }
     });

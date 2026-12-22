@@ -1,6 +1,6 @@
 """PowerPoint Basic: does every task of the built sections by hand in Chrome (mouse and keyboard at 1280, taps at 390), tests the help ladder, saved work, Reset and
-full screen, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_powerpoint_browser.py [folder for pictures]"""
-import asyncio, functools, http.server, json, sys, threading
+full screen, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_powerpoint_browser.py [folder for pictures] [section numbers]"""
+import asyncio, functools, http.server, json, re, sys, threading
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -12,8 +12,9 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/", "computelounge-powerpointcourse-v1", ".pc-step.is-current "
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 course = json.loads((ROOT / "content/powerpoint-course/course.json").read_text(encoding="utf-8"))
-LESSONS = [les for s in course["sections"] if s.get("file") for les in json.loads((ROOT / "content/powerpoint-course" / s["file"]).read_text(encoding="utf-8"))["lessons"]]
-PAGES = [les["id"] for les in LESSONS] + [f"section-{s['number']}-notes" for s in course["sections"] if s.get("notes")] + ["index"]
+ONLY = [int(x) for x in sys.argv[2:]]   # section numbers, to test only these
+LESSONS = [les for s in course["sections"] if s.get("file") and (not ONLY or s["number"] in ONLY) for les in json.loads((ROOT / "content/powerpoint-course" / s["file"]).read_text(encoding="utf-8"))["lessons"]]
+PAGES = [les["id"] for les in LESSONS] + [f"section-{s['number']}-notes" for s in course["sections"] if s.get("notes") and (not ONLY or s["number"] in ONLY)] + ["index"]
 PHONE = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
 bad = n = 0
 def ok(good, label, extra=""):
@@ -41,16 +42,23 @@ async def main():
             await pg.click(CUR + ".pc-submit")
             await pg.wait_for_timeout(200)
             return await pg.locator(CUR + ".pc-result.is-pass").count() == 1
+        async def select(pg, line, words, start):   # selects words (or a line, or puts the cursor at its start) in the box that has the focus
+            await pg.evaluate("""([line, words, start]) => { const page = document.activeElement.closest('.wd-page'), ps = Array.from(page.children), p = line === null ? ps.find(x => x.textContent.includes(words)) : ps[line];
+              const w = document.createTreeWalker(p, 4), at = n => { let t, last = p, k = n; w.currentNode = p; while ((t = w.nextNode())) { last = t; if (k <= t.data.length) return [t, k]; k -= t.data.length; } return [last, last.length || 0]; };
+              const a = words ? p.textContent.indexOf(words) : 0, z = start ? 0 : a + (words || p.textContent).length; getSelection().setBaseAndExtent(...at(a), ...at(z)); }""", [line, words, start])
+            await pg.wait_for_timeout(30)
         async def by_hand(pg, st, phone):   # does what the solution says with clicks and keys
-            want, extra = [], []
+            want, extra, levels = [], [], {}   # levels: for each slide, 0 for a main point and 1 for a sub-bullet
             for l in st["solution"]:
                 if l.startswith("Slide "): want.append({})
                 elif l.startswith("["): extra.append(l)
                 elif l == "Right box:": want[-1]["body2"] = []
-                elif l.startswith("- "): want[-1].setdefault("body2" if "body2" in want[-1] else "body", []).append(l[2:])
+                elif l.startswith("- ") or l.startswith("-- "):
+                    want[-1].setdefault("body2" if "body2" in want[-1] else "body", []).append(l.split(" ", 1)[1]); levels.setdefault(len(want) - 1, []).append(l.index(" ") - 1)
                 elif l.startswith("Text: "): want[-1]["body"] = [l[6:]]
                 else: k, v = l.split(": ", 1); want[-1][k.lower()] = [v]
-            have = [{k: v if isinstance(v, list) else [v] for k, v in s.items() if k in ("title", "subtitle", "body", "body2", "layout")} for s in st["deck"]["slides"]]
+            plain = lambda v: [x["t"] if isinstance(x, dict) else x for x in (v if isinstance(v, list) else [v])]
+            have = [{k: plain(v) for k, v in s.items() if k in ("title", "subtitle", "body", "body2", "layout")} for s in st["deck"]["slides"]]
             locks = [s.get("lock", []) for s in st["deck"]["slides"]]
             press = pg.tap if phone else pg.click
             thumb, tools = (lambda i: CUR + f".ppt-thumb >> nth={i}"), st["deck"].get("tools", ["new", "show"])
@@ -94,7 +102,37 @@ async def main():
                     for k, line in enumerate(lines):
                         if k: await pg.keyboard.press("Enter")
                         await pg.keyboard.type(line)
+            for i, lv in levels.items():   # Section 3: Tab and Shift + Tab, or the buttons on a phone
+                if "list" not in tools and "text" not in tools: break
+                if await pg.get_attribute(CUR + f".ppt-thumb >> nth={i}", "aria-current") is None: await press(CUR + f".ppt-thumb >> nth={i}")
+                for k, to in enumerate(lv):
+                    now = lambda: pg.evaluate("([c,i,k])=>{const l=document.querySelectorAll(c+' .ppt-thumb')[i].querySelectorAll('.ppt-box-body .ppt-line')[k];return l.classList.contains('ppt-lv-1')?1:0}", [CUR.strip(), i, k])
+                    if await now() == to: continue
+                    await press(CUR + ".ppt-slide.is-live .ppt-box-body"); await select(pg, k, None, True)
+                    if phone: await press(CUR + (".ppt-rb-in" if to else ".ppt-rb-out"))
+                    else: await pg.keyboard.press("Tab" if to else "Shift+Tab")
+                    await pg.wait_for_timeout(30)
             for l in extra:
+                m = re.match(r'\[Format slide (\d+), (title|subtitle|text)(?: line (\d+))?(?: "(.+)")?: (.+)\]$', l)
+                if m:
+                    i, box = int(m[1]) - 1, {"text": "body"}.get(m[2], m[2])
+                    if await pg.get_attribute(CUR + f".ppt-thumb >> nth={i}", "aria-current") is None: await press(CUR + f".ppt-thumb >> nth={i}")
+                    await press(CUR + f".ppt-slide.is-live .ppt-box-{box}")
+                    if m[3] or m[4]: await select(pg, int(m[3]) - 1 if m[3] else None, m[4], False)
+                    elif phone: await press(CUR + ".ppt-rb-all")
+                    else: await pg.keyboard.press("Control+a")
+                    for w in m[5].split(", "):
+                        if w == "Bold": await press(CUR + ".ppt-textrow > .wd-rb-bold"); continue
+                        if w in ("Center", "Align Left"): await press(CUR + (".ppt-rb-center" if w == "Center" else ".ppt-rb-left")); continue
+                        cls, label = (".ppt-rb-size", w[:-3]) if w.endswith(" pt") else (".ppt-rb-line", w[:-6]) if w.endswith(" lines") else (".ppt-rb-font", w) if w in ("Arial", "Georgia") else (".ppt-rb-colour", w)
+                        await press(CUR + cls); await press(CUR + f".ppt-textbox .wd-opt >> text=/^{re.escape(label)}$/")
+                    continue
+                if l.startswith("[Ignore"):
+                    await press(CUR + ".ppt-rb-spell")
+                    for _ in range(9):
+                        if await pg.inner_text(CUR + ".ppt-textbox strong") == l[8:-1]: await press(CUR + ".ppt-textbox >> text='Ignore All'"); break
+                        await press(CUR + ".wd-fix >> nth=0")
+                    continue
                 if l.startswith("[Go"): await press(CUR + f".ppt-thumb >> nth={int(l[:-1].split()[-1]) - 1}")
                 elif l.startswith("[Run"):
                     if phone: await press(CUR + ".ppt-rb-show")
@@ -124,18 +162,19 @@ async def main():
                     await pg2.click(CUR + "[data-help=copy]"); ok(await submit(pg2), tid + ": the copied solution passes"); ok(not pg2.errs, tid + ": ladder errors", pg2.errs)
                     await pg.context.close(); await pg2.context.close()
         # saved work after loading the page again, Reset, Undo reset, F5 outside the slide, full screen with a show in it
-        les, i = LESSONS[0], 5
-        pg = await page(1280, "light", les["id"], i)
-        title = CUR + ".ppt-slide.is-live .ppt-box-title"
-        await pg.click(title); await pg.keyboard.press("End"); await pg.keyboard.type(" now"); await pg.wait_for_timeout(1200); await pg.reload(); await pg.wait_for_timeout(300)
-        ok("dogs now" in await pg.inner_text(title), "work is back after a reload")
-        await pg.click(CUR + ".pc-reset-row button >> nth=1"); ok("now" not in await pg.inner_text(title), "Reset slides"); await pg.click(CUR + ".pc-reset-row button >> nth=0"); ok("dogs now" in await pg.inner_text(title), "Undo reset")
-        i = next(k for k, s in enumerate(LESSONS[4]["steps"]) if s["type"] == "code")
-        pg = await page(1280, "light", LESSONS[4]["id"], i)
-        await pg.click(CUR + ".hc-fullbtn"); await pg.wait_for_timeout(400); r = await pg.locator(CUR + ".ppt-slide.is-live").bounding_box(); ok(r["width"] > 700 and r["y"] + r["height"] < 900, "full screen: the whole slide fits", r)
-        if SHOTS: await pg.screenshot(path=SHOTS / "full.png")
-        await pg.click(CUR + ".ppt-rb-show"); await pg.wait_for_timeout(300); ok(await pg.is_visible(".ppt-show"), "a show inside full screen"); await pg.click(".ppt-show-stop"); await pg.wait_for_timeout(300); ok(await pg.locator(".ppt-full").count() == 1, "full screen stays after the show")
-        await pg.context.close()
+        if not ONLY or 1 in ONLY:
+            les, i = LESSONS[0], 5
+            pg = await page(1280, "light", les["id"], i)
+            title = CUR + ".ppt-slide.is-live .ppt-box-title"
+            await pg.click(title); await pg.keyboard.press("End"); await pg.keyboard.type(" now"); await pg.wait_for_timeout(1200); await pg.reload(); await pg.wait_for_timeout(300)
+            ok("dogs now" in await pg.inner_text(title), "work is back after a reload")
+            await pg.click(CUR + ".pc-reset-row button >> nth=1"); ok("now" not in await pg.inner_text(title), "Reset slides"); await pg.click(CUR + ".pc-reset-row button >> nth=0"); ok("dogs now" in await pg.inner_text(title), "Undo reset")
+            i = next(k for k, s in enumerate(LESSONS[4]["steps"]) if s["type"] == "code")
+            pg = await page(1280, "light", LESSONS[4]["id"], i)
+            await pg.click(CUR + ".hc-fullbtn"); await pg.wait_for_timeout(400); r = await pg.locator(CUR + ".ppt-slide.is-live").bounding_box(); ok(r["width"] > 700 and r["y"] + r["height"] < 900, "full screen: the whole slide fits", r)
+            if SHOTS: await pg.screenshot(path=SHOTS / "full.png")
+            await pg.click(CUR + ".ppt-rb-show"); await pg.wait_for_timeout(300); ok(await pg.is_visible(".ppt-show"), "a show inside full screen"); await pg.click(".ppt-show-stop"); await pg.wait_for_timeout(300); ok(await pg.locator(".ppt-full").count() == 1, "full screen stays after the show")
+            await pg.context.close()
         # every screen, four widths, light and dark
         for theme in ("light", "dark"):
             for w in (390, 768, 1024, 1280):

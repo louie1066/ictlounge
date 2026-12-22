@@ -214,7 +214,109 @@ def section_2():
     write("start-middle-end", "The three parts of a talk about a pond. The start, or introduction, is one slide that says what the talk is about. The middle has one slide each for frogs, ducks and fish. The end, or conclusion, is a slide that says Help us and reminds people of the main points", p)
 
 
+def section_3():
+    def lines(x, y, rows, size=22, gap=32, dx=30):   # (level, words) as bullet points
+        return [q for k, (lv, t) in enumerate(rows) for q in (f'<circle cx="{x + lv * dx + 5}" cy="{y + k * gap - size * 0.32:.1f}" r="{3.6 - lv * 0.6:.1f}" fill="{INK}"/>', text(x + lv * dx + 17, y + k * gap, t, size=size - lv * 2, anchor="start"))]
+
+    def para(x, y, rows, size=17, gap=21):
+        return [text(x, y + k * gap, t, size=size, anchor="start") for k, t in enumerate(rows)]
+
+    def wave(x, y, w, col="#d11a1a"):   # a wavy red line
+        return f'<path d="M{x} {y}' + "".join(f'q4 {-6 if k % 2 == 0 else 6} 8 0' for k in range(round(w / 8))) + f'" fill="none" stroke="{col}" stroke-width="2.5"/>'
+
+    # Course page picture
+    write("section-3-text-on-slides", "A slide with a crossed-out wall of small text, and an arrow to a slide with a large title and three short points", [
+        text(240, 40, "Less text, bigger text", size=26, bold=True), slide(16, 86, 190), *bars(30, 108, [160, 154, 162, 150, 158, 146], 13, 5), f'<path d="M24 94L198 186M198 94L24 186" stroke="{RED[1]}" stroke-width="5" stroke-linecap="round"/>',
+        arrow("M214 140H244", color=PP, width=5), slide(252, 74, 214, PP, 5), text(268, 108, "Camp", size=28, anchor="start", bold=True), *lines(268, 136, [(0, "Bring a torch"), (0, "Wear boots"), (0, "Have fun")], size=19, gap=23),
+        *[q for x, t, col in ((16, "Size", BLUE), (170, "Colour", GREEN), (324, "Bullets", AMBER)) for q in (box(x, 234, 142, 52, col, rx=10), text(x + 71, 268, t, size=22, bold=True))]], h=340, w=480)
+
+    # 1. List levels
+    write("list-levels", "A slide called Pets with two main points, Dogs and Cats. Dogs has two sub-bullets, Need long walks and Like to play. Cats has one sub-bullet, Sleep a lot. Main points are level 1 and sub-bullets are level 2. Tab moves a point in and Shift and Tab moves it back", [
+        text(320, 38, "Points and sub-bullets", size=26, bold=True), f'<rect x="16" y="60" width="390" height="262" rx="3" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>', text(36, 104, "Pets", size=34, anchor="start", bold=True),
+        *lines(36, 144, [(0, "Dogs"), (1, "Need long walks"), (1, "Like to play"), (0, "Cats"), (1, "Sleep a lot")], size=26, gap=38, dx=40),
+        *[q for y, x, t, col in ((136, 130, "Level 1", BLUE), (174, 300, "Level 2", GREEN), (212, 250, "Level 2", GREEN), (250, 130, "Level 1", BLUE), (288, 236, "Level 2", GREEN)) for q in (f'<path d="M{x} {y}H452" stroke="{col[1]}" stroke-width="2" stroke-dasharray="3 5"/>', box(456, y - 17, 150, 34, col, rx=8, sw=2), text(531, y + 7, t, size=20, bold=True))],
+        *key(40, 352, "Tab", w=150, h=46), text(210, 382, "moves the point in", size=21, anchor="start"), *key(40, 412, "Shift + Tab", w=150, h=46), text(210, 442, "moves it back", size=21, anchor="start")])
+
+    # 2. Font, size and bold
+    write("font-size-and-bold", "The word Hello in two fonts, in three sizes and in normal and bold letters. 18 points is small, 28 points is a main point and 44 points is a title", [
+        text(320, 38, "Font, size and bold", size=26, bold=True),
+        box(16, 60, 608, 116, BLUE, rx=10), text(36, 96, "Font", size=22, anchor="start", bold=True), text(36, 126, "the design", size=19, anchor="start"), text(36, 150, "of the letters", size=19, anchor="start"), text(300, 134, "Hello", size=48), f'<text x="500" y="134" font-size="50" text-anchor="middle" fill="{INK}" font-family="Georgia, \'Times New Roman\', serif">Hello</text>',
+        box(16, 190, 608, 140, GREEN, rx=10), text(36, 226, "Font size", size=22, anchor="start", bold=True), text(36, 256, "how big", size=19, anchor="start"), text(36, 280, "they are", size=19, anchor="start"),
+        text(236, 274, "Hello", size=22), text(368, 274, "Hello", size=36), text(526, 274, "Hello", size=58), text(236, 312, "18 pt", size=19), text(368, 312, "28 pt", size=19), text(526, 312, "44 pt", size=19),
+        box(16, 344, 608, 116, AMBER, rx=10), text(36, 380, "Bold", size=22, anchor="start", bold=True), text(36, 410, "thicker and", size=19, anchor="start"), text(36, 434, "darker", size=19, anchor="start"), text(300, 418, "Hello", size=48), text(500, 418, "Hello", size=48, bold=True)])
+
+    # 3. Alignment
+    p = [text(320, 38, "Where the text lines up", size=26, bold=True)]
+    for x, t, k, an, tx, use1, use2 in ((14, "Left", "L", "start", 14, "Lists and", "most text"), (222, "Center", "E", "middle", 98, "Titles and", "short text"), (430, "Right", "R", "end", 182, "Now and then,", "such as a date")):
+        p += [text(x + 98, 82, t, size=23, bold=True), f'<rect x="{x}" y="96" width="196" height="132" rx="3" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>', *[text(x + tx, 134 + n * 34, w, size=22, anchor=an) for n, w in enumerate(("Our club", "meets here", "on Friday"))]]
+        p += key(x + 28, 248, "Ctrl + " + k, w=140, h=48) + [text(x + 98, 334, use1, size=20), text(x + 98, 360, use2, size=20)]
+    p += [box(40, 394, 560, 60, GREEN, rx=10), text(320, 432, "Do not press the space bar to move text", size=22, bold=True)]
+    write("text-alignment", "Three boxes with the words Our club meets here on Friday. Left, Ctrl and L, is for lists and most text. Center, Ctrl and E, is for titles and short text. Right, Ctrl and R, is used now and then, such as for a date", p)
+
+    # 4. Line spacing
+    p = [text(320, 38, "Line spacing", size=26, bold=True)]
+    for x, t, gap in ((14, "1.0", 28), (222, "1.5", 42), (430, "2.0", 56)):
+        p += [text(x + 98, 82, t, size=24, bold=True), f'<rect x="{x}" y="96" width="196" height="240" rx="3" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>', *lines(x + 14, 134, [(0, "Wash it"), (0, "Peel it"), (0, "Cut it"), (0, "Eat it")], size=24, gap=gap)]
+    p += [text(112, 372, "close together", size=20), text(320, 372, "easy to read", size=20), text(528, 372, "far apart", size=20), box(40, 398, 560, 56, GREEN, rx=10), text(320, 434, "A little more space helps a short list", size=22, bold=True)]
+    write("line-spacing-slides", "The same four points with line spacing 1.0, 1.5 and 2.0. The bigger the number, the more space there is between the lines", p)
+
+    # 5. A wall of text
+    wall = ["If you are coming to the club on", "Friday then please remember that", "you will need to bring your own", "paints and also some brushes, and", "it is a good idea to wear an old", "shirt because paint is messy."]
+    write("wall-of-text", "The same slide twice. The first is a wall of text with one long sentence about bringing paints and brushes and wearing an old shirt. The second has three short points: Bring paints, Bring brushes, Wear an old shirt", [
+        text(320, 38, "A wall of text, or short points?", size=26, bold=True), text(162, 80, "A wall of text", size=21, bold=True, fill=RED[1]), text(478, 80, "Short points", size=21, bold=True, fill=GREEN[1]),
+        f'<rect x="12" y="94" width="300" height="196" rx="3" fill="#ffffff" stroke="{RED[1]}" stroke-width="4"/>', text(26, 132, "Art club", size=26, anchor="start", bold=True), *para(26, 162, wall),
+        f'<rect x="328" y="94" width="300" height="196" rx="3" fill="#ffffff" stroke="{GREEN[1]}" stroke-width="4"/>', text(344, 132, "Art club", size=30, anchor="start", bold=True), *lines(344, 176, [(0, "Bring paints"), (0, "Bring brushes"), (0, "Wear an old shirt")], size=25, gap=40),
+        box(12, 312, 300, 132, RED, rx=10), text(162, 350, "People read it", size=22, bold=True), text(162, 382, "and stop listening", size=21), text(162, 412, "to you.", size=21), box(328, 312, 300, 132, GREEN, rx=10), text(478, 350, "People look once", size=22, bold=True), text(478, 382, "and then listen", size=21), text(478, 412, "to you.", size=21)])
+
+    # 6. From a paragraph to points
+    write("from-a-paragraph-to-points", "Three steps. Step 1: find the key words in a sentence. In the sentence You need to feed the fish every morning, and you must clean the tank once a week, the key words are feed the fish, every morning, clean the tank and once a week. Step 2: make one point for each idea. Step 3: say the rest out loud", [
+        text(320, 38, "From a paragraph to points", size=26, bold=True),
+        box(16, 58, 608, 150, BLUE, rx=10), text(36, 92, "1. Find the key words", size=22, anchor="start", bold=True),
+        *[q for x, y, w, t in ((156, 108, 128, "feed the fish"), (292, 108, 148, "every morning,"), (166, 152, 146, "clean the tank"), (320, 152, 124, "once a week.")) for q in (f'<rect x="{x}" y="{y}" width="{w}" height="32" fill="#fde68a"/>', text(x + w / 2, y + 24, t, size=20, bold=True))],
+        text(36, 132, "You need to", size=20, anchor="start"), text(36, 176, "and you must", size=20, anchor="start"),
+        box(16, 222, 608, 116, GREEN, rx=10), text(36, 256, "2. One point for each idea", size=22, anchor="start", bold=True), *lines(48, 292, [(0, "Feed the fish every morning"), (0, "Clean the tank once a week")], size=22, gap=32),
+        box(16, 352, 608, 106, AMBER, rx=10), text(36, 388, "3. Say the rest out loud", size=22, anchor="start", bold=True), text(36, 424, "Why every morning? You explain that.", size=21, anchor="start")])
+
+    # 7. Can they read it from the back?
+    p = [text(320, 38, "Can they read it from the back?", size=26, bold=True), slide(150, 58, 340, PP, 4)]
+    for y, n, t, s in ((112, "44 pt", "Title", 44), (160, "28 pt", "Main point", 28), (194, "18 pt", "The smallest", 18), (220, "10 pt", "Too small to read", 9)):
+        p += [text(172, y, t, size=s, anchor="start", bold=s == 44), text(500, y, n, size=20, anchor="start", bold=True, fill=RED[1] if s < 12 else INK)]
+    p += [*[q for k in range(6) for q in person(105 + k * 86, 300, 0.7)], *[q for k in range(7) for q in person(62 + k * 86, 356, 0.8)], box(20, 418, 290, 48, GREEN, rx=10), text(165, 450, "24 pt or bigger is good", size=21, bold=True), box(330, 418, 290, 48, RED, rx=10), text(475, 450, "Never under 18 pt", size=21, bold=True)]
+    write("read-from-the-back", "An audience looks at a slide. The title is 44 points and the main point is 28 points, and both are easy to read. 18 points is the smallest size to use. A line of 10 points is too small to read", p)
+
+    # 8. Contrast
+    p = [text(320, 38, "Strong and weak contrast", size=26, bold=True)]
+    for x, y, back, ink, t, good in ((16, 60, "#ffffff", "#002060", "Dark on light", 1), (332, 60, "#0f172a", "#ffffff", "Light on dark", 1), (16, 262, "#ffffff", "#bfbfbf", "Pale on light", 0), (332, 262, "#1e3a5f", "#4b6a8f", "Dark on dark", 0)):
+        col = GREEN[1] if good else RED[1]
+        p += [f'<rect x="{x}" y="{y}" width="292" height="150" rx="3" fill="{back}" stroke="{LINE}" stroke-width="3"/>', text(x + 146, y + 68, "Join us!", size=44, bold=True, fill=ink), text(x + 146, y + 110, t, size=24, fill=ink),
+              f'<circle cx="{x + 86}" cy="{y + 172}" r="13" fill="{col}"/>', f'<path d="M{x + 80} {y + 172}l5 5 8-10" fill="none" stroke="#ffffff" stroke-width="3"/>' if good else f'<path d="M{x + 81} {y + 167}l10 10m0-10l-10 10" stroke="#ffffff" stroke-width="3"/>', text(x + 108, y + 179, "Easy to read" if good else "Hard to read", size=20, anchor="start", bold=True, fill=col)]
+    write("strong-and-weak-contrast", "Four slides that say Join us. Dark blue words on white and white words on dark blue are easy to read. Pale grey words on white and dark blue words on dark blue are hard to read", p)
+
+    # 9. Serif and sans serif
+    serif = "font-family=\"Georgia, 'Times New Roman', serif\""
+    write("sans-serif-fonts", "A large letter T in a sans serif font has plain ends. A large letter T in a serif font has small lines at its ends, marked with circles. Sans serif fonts such as Arial are a good choice for slides", [
+        text(320, 38, "Sans serif or serif?", size=26, bold=True), box(16, 60, 296, 320, GREEN, rx=12), text(164, 98, "Sans serif", size=24, bold=True), text(164, 270, "T", size=190), text(164, 316, "plain ends", size=21), text(164, 354, "such as Arial", size=21),
+        box(328, 60, 296, 320, BLUE, rx=12), text(476, 98, "Serif", size=24, bold=True), f'<text x="476" y="270" font-size="190" text-anchor="middle" fill="{INK}" {serif}>T</text>', text(476, 316, "small lines at the ends", size=21), text(476, 354, "such as Times New Roman", size=20),
+        *[f'<circle cx="{x}" cy="{y}" r="20" fill="none" stroke="{RED[1]}" stroke-width="4"/>' for x, y in ((420, 148), (532, 148), (476, 266))],
+        box(40, 402, 560, 56, GREEN, rx=10), text(320, 438, "Plain letters are easier to read on a slide", size=22, bold=True)])
+
+    # 10. Spelling marks
+    write("spelling-marks-on-a-slide", "A slide with the point Bring a freind. The word freind has a wavy red line under it. A menu beside it offers friend, Add to Dictionary and Ignore All", [
+        text(320, 38, "Fix a word with a red line", size=26, bold=True), f'<rect x="16" y="60" width="350" height="230" rx="3" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>', text(36, 108, "Film night", size=34, anchor="start", bold=True), *lines(36, 160, [(0, "Friday at six"), (0, "Bring a freind")], size=26, gap=46), wave(142, 214, 72),
+        arrow("M226 204C300 204 330 180 384 164", color=PP), f'<rect x="392" y="84" width="232" height="182" rx="6" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>', '<rect x="396" y="90" width="224" height="50" fill="#fde2d8"/>', text(412, 124, "friend", size=24, anchor="start", bold=True), text(412, 176, "Add to Dictionary", size=21, anchor="start"), text(412, 224, "Ignore All", size=21, anchor="start"), '<path d="M396 142H620M396 192H620" stroke="#cbd5e1" stroke-width="2"/>',
+        *[q for n, y, t in ((1, 330, "Right-click the word with the red line."), (2, 380, "Click the right spelling."), (3, 430, "Is it a name? Click Ignore All.")) for q in (f'<circle cx="46" cy="{y}" r="18" fill="{PP}"/>', text(46, y + 7, str(n), size=20, bold=True, fill="#ffffff"), text(78, y + 7, t, size=22, anchor="start"))]])
+
+    # 11. What the checker misses
+    p = [text(320, 38, "Real words in the wrong place", size=26, bold=True), text(180, 80, "On the slide", size=21, bold=True), text(500, 80, "It should be", size=21, bold=True)]
+    for k, (a, bad, c, good) in enumerate((("A letter ", "form", " Ana", "from"), ("Meet ", "hear", " at two", "here"), ("It is ", "to", " cold", "too"))):
+        y = 96 + k * 92
+        p += [box(16, y, 356, 74, PAPER, rx=8), f'<text x="36" y="{y + 47}" font-size="27" fill="{INK}" xml:space="preserve">{a}<tspan font-weight="700" fill="{RED[1]}">{bad}</tspan>{c}</text>', arrow(f"M380 {y + 37}H418", color=LINE), box(426, y, 198, 74, GREEN, rx=8), text(525, y + 48, good, size=28, bold=True)]
+    p += [box(16, 384, 608, 76, AMBER, rx=10), text(320, 416, "These words may have no red line.", size=22, bold=True), text(320, 446, "Read every slide yourself.", size=21)]
+    write("what-the-checker-misses", "Three mistakes that the spelling checker can miss. A letter form Ana should say from. Meet hear at two should say here. It is to cold should say too. The wrong words are real words, so there may be no red line", p)
+
+
 section_1()
 section_2()
+section_3()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)
