@@ -14,6 +14,7 @@ from make_sql2_section4 import ALT4  # noqa: E402
 from make_sql2_section5 import ALT5  # noqa: E402
 from make_sql2_section6 import ALT6  # noqa: E402
 from make_sql2_section7 import ALT7  # noqa: E402
+from make_sql2_section8 import ALT8  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-2"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -672,6 +673,74 @@ def section_7():
     write("sql2-speed-project.svg", ALT7["project"], parts + note("Easier reports and faster searches."))
 
 
+def section_8():
+    """Section 8 Final Project: Shop Detective 2. Numbers are real values from shop-large.db.gz (FACTS in make_sql2_section8.py)."""
+    def note(t):
+        return [box(16, 412, 608, 54, AMBER, rx=10), text(320, 446, t, size=20, bold=True)]
+
+    def label(x, y, t, col, size=20):
+        return text(x, y, t, size=size, bold=True, mono=True, fill=col[1])
+
+    # 1. step query, then the bigger query
+    write("sql2-case-plan.svg", ALT8["plan"], [
+        text(320, 38, "Small steps to a big answer", size=26, bold=True),
+        text(130, 78, "The table", size=21, bold=True), label(130, 104, "order_items", BLUE),
+        *grid(16, 116, ["order_id", "quantity"], [["1", "3"], ["2", "1"], ["3", "1"], ["4", "3"], ["4", "1"]], [118, 110], size=19, rh=38, hl={(r, c): PURPLE for r in (3, 4) for c in (0, 1)}),
+        arrow("M250 230H284"),
+        text(398, 78, "Step 1", size=21, bold=True), text(398, 104, "add up each order", size=18),
+        *grid(292, 116, ["order_id", "copies"], [["1", "3"], ["2", "1"], ["3", "1"], ["4", "4"], ["...", "..."]], [116, 96], size=19, rh=38, hl={(r, 1): GRN2 for r in range(4)} | {(3, 0): PURPLE}),
+        arrow("M510 230H540"),
+        text(582, 78, "Step 2", size=21, bold=True), text(582, 104, "average", size=18), box(546, 192, 78, 76, GRN2, rx=10), text(585, 238, "AVG", size=22, bold=True),
+        text(130, 376, "one row =", size=18), text(130, 400, "one order line", size=18, bold=True), text(398, 376, "one row =", size=18), text(398, 400, "one order", size=18, bold=True),
+        text(576, 376, "one row =", size=18), text(576, 400, "the shop", size=18, bold=True),
+        *note("Test step 1 on its own, then use it in FROM.")])
+
+    # 2. cross-check
+    write("sql2-cross-check.svg", ALT8["cross"], [
+        text(320, 38, "Find it in two ways", size=26, bold=True),
+        box(16, 62, 294, 256, BLUE, rx=12), text(163, 98, "Way 1", size=23, bold=True, fill=BLUE[1]), text(163, 140, "LEFT JOIN", size=20, bold=True, mono=True), text(163, 170, "and IS NULL", size=20, bold=True, mono=True),
+        text(163, 214, "count the empty orders", size=19), text(163, 288, "35", size=46, bold=True),
+        box(330, 62, 294, 256, PURPLE, rx=12), text(477, 98, "Way 2", size=23, bold=True, fill=PURPLE[1]), text(477, 140, "100,000 orders", size=20), text(477, 172, "- 99,965 with lines", size=20),
+        f'<path d="M380 188H574" stroke="{LINE}" stroke-width="3"/>', text(477, 288, "35", size=46, bold=True),
+        box(170, 336, 300, 54, GRN2, rx=10), text(320, 371, "They agree", size=23, bold=True),
+        *note("Two ways, one answer: you can trust it.")])
+
+    # 3. the empty orders, one table at a time
+    parts = [text(320, 38, "Add one table at a time", size=26, bold=True)]
+    for k, (t, how, n, what, col) in enumerate((("orders", "start here", "100,000", "all the orders", BLUE), ("order_items", "LEFT JOIN, IS NULL", "35", "the empty orders", PURPLE), ("customers", "INNER JOIN", "35", "with a name and a city", GRN2))):
+        y = 60 + k * 116
+        parts += [box(16, y, 330, 88, col, rx=12), label(181, y + 38, t, col, 23), text(181, y + 68, how, size=19, bold=True),
+                  arrow(f"M354 {y + 44}H392"), text(508, y + 40, n + " rows", size=24, bold=True), text(508, y + 68, what, size=19)]
+        if k:
+            parts.append(arrow(f"M181 {y - 25}V{y - 6}"))
+    write("sql2-empty-orders.svg", ALT8["empty"], parts + note("After each join, check the number of rows."))
+
+    # 4. total or average
+    parts = [text(320, 38, "Is it a fair comparison?", size=26, bold=True)]
+    for y, head, rows, top in ((58, "Total money", (("Brookfield", "1,022,928", 300), ("Stonehaven", "999,758", 293)), 0), (236, "Money for each customer", (("Brookfield", "409.66", 296), ("Stonehaven", "415.70", 300)), 1)):
+        parts += [text(320, y + 24, head, size=22, bold=True)]
+        for r, (city, val, w) in enumerate(rows):
+            yy = y + 38 + r * 56
+            col = GRN2 if r == top else BLUE
+            parts += [text(16, yy + 31, city, size=20, bold=True, anchor="start"), box(152, yy, w, 46, col, rx=6), text(152 + w / 2, yy + 31, val, size=21, bold=True)]
+        parts.append(text(548, y + 38 + top * 56 + 31, "ahead", size=20, bold=True, fill=GRN2[1]))
+    parts += [text(320, 222, "2,497 customers in Brookfield, 2,405 in Stonehaven", size=19)]
+    write("sql2-fair-comparison.svg", ALT8["fair"], parts + note("Different sizes? Compare averages, not totals."))
+
+    # 5. the recipe database
+    def table(x, name, cols, col, w=186):
+        out = [box(x, 96, w, 50, col, rx=8), text(x + w / 2, 128, name, size=20, bold=True, mono=True, fill=col[1]), box(x, 146, w, 34 + len(cols) * 34, ("#ffffff", LINE), rx=6, sw=2)]
+        return out + [text(x + w / 2, 180 + r * 38, c, size=18, mono=True, bold=c.endswith("_id")) for r, c in enumerate(cols)]
+    foot = lambda x, d: [f'<path d="M{x - d * 32} 200H{x}M{x - d * 16} 200L{x} 186M{x - d * 16} 200L{x} 214" fill="none" stroke="{LINE}" stroke-width="3"/>']   # noqa: E731
+    write("sql2-own-database.svg", ALT8["own"], [
+        text(320, 38, "Plan before you build", size=26, bold=True), text(320, 72, "many recipes, many ingredients", size=19),
+        *table(10, "recipes", ["recipe_id", "name"], BLUE, 170), *table(216, "recipe_items", ["recipe_id", "ingredient_id", "grams"], GRN2, 208), *table(460, "ingredients", ["ingredient_id", "name"], PURPLE, 170),
+        *foot(216, 1), *foot(424, -1),
+        text(95, 316, "parent table", size=19, bold=True, fill=BLUE[1]), text(320, 316, "link table", size=19, bold=True, fill=GRN2[1]), text(545, 316, "parent table", size=19, bold=True, fill=PURPLE[1]),
+        box(100, 340, 440, 48, GRN2, rx=8), text(320, 371, "key: recipe_id + ingredient_id", size=20, bold=True, mono=True),
+        *note("Build and fill the parents first.")])
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -680,3 +749,4 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_7()
+    section_8()

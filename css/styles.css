@@ -8570,6 +8570,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .hc-sqldata-bar { display: block; width: 100%; height: 14px; accent-color: var(--help-border); }
 .pc-dbnote { margin: 12px 0; padding: 8px 12px; border-left: 4px solid var(--help-border); border-radius: 6px; background: var(--surface); }   /* SQL Basic: "this section uses the big data set" */
 .hc-dbreset[hidden] { display: none; }
+@media (max-width: 767.98px) { .pc-editor--task .pc-toolbar .hc-dbreset { grid-column: span 2; white-space: nowrap; } }   /* phones: two columns wide, so the words fit */
 @media (max-width: 767.98px) { .py.pc-editor.hc-sql > .hc-schema { order: 5; } }   /* phones and tablets: the Tables panel under the buttons, before the Result */
 
 /* v314 (2026-12-21): unit booklet card (generate.py booklet_card, js/booklet-preview.js). A viewer for the free preview
