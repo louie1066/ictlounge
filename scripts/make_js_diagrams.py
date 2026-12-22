@@ -315,7 +315,102 @@ def section_2(alt):
     draw("js-typeof.svg", alt["typeof"], parts)
 
 
+def diamond(cx, cy, w, h, lines, size=20):
+    """A decision shape with the question inside."""
+    out = [f'<path d="M{cx} {cy - h / 2}L{cx + w / 2} {cy}L{cx} {cy + h / 2}L{cx - w / 2} {cy}Z" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="3"/>']
+    y0 = cy + size * 0.35 - (len(lines) - 1) * size * 0.6
+    return out + [text(cx, y0 + n * size * 1.2, t, size=size, bold=True, mono=True) for n, t in enumerate(lines)]
+
+
+def tf(x, y, value):
+    """A true or false label."""
+    return text(x, y, "true" if value else "false", size=20, bold=True, mono=True, fill=(GREEN if value else RED)[1])
+
+
+def section_3(alt):
+    parts = title("Comparisons give true or false")
+    rows = [("===", "equal", "5 === 5", 1), ("!==", "not equal", "5 !== 8", 1), (">", "greater than", "7 > 9", 0),
+            ("<", "less than", "3 < 9", 1), (">=", "greater or equal", "7 >= 7", 1), ("<=", "less or equal", "8 <= 7", 0)]
+    for k, (sym, name, eg, val) in enumerate(rows):
+        x, y = 20 + (k % 3) * 204, 62 + (k // 3) * 158
+        parts += [box(x, y, 192, 146, BLUE, rx=10), text(x + 96, y + 42, sym, size=32, bold=True, mono=True, fill=BLUE[1]),
+                  text(x + 96, y + 72, name, size=19), text(x + 96, y + 104, eg, size=20, mono=True), tf(x + 96, y + 132, val)]
+    parts += [box(20, 380, 600, 82, AMBER, rx=12), text(320, 414, '5 === "5" is false', size=23, bold=True, mono=True),
+              text(320, 446, "A number is not the same as a string.", size=20)]
+    draw("js-compare.svg", alt["compare"], parts)
+
+    parts = title("How if works")
+    parts += [*diamond(320, 132, 260, 124, ["age > 12 ?"], 23),
+              arrow("M190 132H130V226", width=4), text(158, 120, "true", size=20, bold=True, mono=True, fill=GREEN[1]),
+              arrow("M450 132H510V226", width=4), text(484, 120, "false", size=20, bold=True, mono=True, fill=RED[1]),
+              *card(20, 234, 250, 104, GREEN, "Run the block", ["{ the code in here }"]),
+              *card(385, 234, 235, 104, RED, "Skip the block", ["do nothing"]),
+              arrow("M145 338V392H206", width=4), arrow("M502 338V392H434", width=4),
+              box(214, 366, 212, 52, BLUE, rx=12), text(320, 399, "Next line", size=21, bold=True),
+              note(456, "The block runs only when the condition is true.")]
+    draw("js-if-flow.svg", alt["if"], parts)
+
+    parts = title("if ... else: two paths")
+    parts += [*diamond(320, 132, 280, 124, ["age > 12 ?"], 23),
+              arrow("M180 132H130V226", width=4), text(152, 120, "true", size=20, bold=True, mono=True, fill=GREEN[1]),
+              arrow("M460 132H510V226", width=4), text(492, 120, "false", size=20, bold=True, mono=True, fill=RED[1]),
+              *card(20, 234, 280, 130, GREEN, "if block", ["shows: Over 12"]),
+              *card(340, 234, 280, 130, RED, "else block", ["shows: 12 or under"]),
+              arrow("M160 364V400H206", width=4), arrow("M480 364V400H434", width=4),
+              box(214, 376, 212, 48, BLUE, rx=12), text(320, 407, "Next line", size=21, bold=True),
+              note(460, "Only one of the two blocks runs.")]
+    draw("js-if-else.svg", alt["else"], parts)
+
+    parts = title("Taking 1 away with --")
+    panel(parts, 66, [[("lives", C_TEXT), ("--", FN), (";", PUN)]], 28, h=72)
+    parts += [*jar(70, 194, "lives", "3", BLUE), arrow("M256 258H384", width=6), text(316, 234, "lives--;", size=19, bold=True, mono=True),
+              *jar(400, 194, "lives", "2", RED), text(155, 342, "before", size=20), text(485, 342, "after", size=20),
+              *card(20, 364, 290, 86, GREEN, "++", ["adds 1"], True), *card(330, 364, 290, 86, RED, "--", ["takes 1 away"], True)]
+    draw("js-decrement.svg", alt["minus"], parts)
+
+    parts = title("An else if chain: mark is 65")
+    for y, q, val, out, col in [(66, "mark >= 80 ?", 0, "Top", ("#f1f5f9", LINE)), (184, "mark >= 50 ?", 1, "Pass", GREEN)]:
+        parts += [box(20, y, 290, 74, AMBER, rx=12), text(165, y + 46, q, size=24, bold=True, mono=True),
+                  arrow(f"M314 {y + 37}H440", width=4), text(372, y + 24, "true", size=20, bold=True, mono=True, fill=GREEN[1] if val else LINE),
+                  box(448, y, 172, 74, col, rx=12), text(534, y + 46, out, size=24, bold=True)]
+    parts += [arrow("M165 142V178", width=4), text(180, 168, "false", size=20, bold=True, mono=True, fill=RED[1], anchor="start"),
+              arrow("M165 260V296", width=4), text(180, 286, "false", size=20, bold=True, mono=True, fill=LINE, anchor="start"),
+              box(20, 302, 290, 74, ("#f1f5f9", LINE), rx=12), text(165, 348, "else", size=24, bold=True, mono=True),
+              arrow("M314 339H440", width=4), box(448, 302, 172, 74, ("#f1f5f9", LINE), rx=12), text(534, 348, "Try again", size=24, bold=True),
+              note(420, "65 passes the second test, so Pass is shown.", GREEN), note(452, "JavaScript stops at the first true condition.")]
+    draw("js-else-if.svg", alt["chain"], parts)
+
+    parts = title("And, or, not")
+    for x, sym, name, say, res in [(20, "&&", "and", "both must be true", [1, 0, 0, 0]), (330, "||", "or", "at least one is true", [1, 1, 1, 0])]:
+        parts += [box(x, 60, 290, 262, BLUE if x < 100 else PURPLE, rx=12), text(x + 145, 98, f"{sym}  {name}", size=26, bold=True, mono=True),
+                  text(x + 145, 126, say, size=19)]
+        for n, ((a, b), v) in enumerate(zip([(1, 1), (1, 0), (0, 1), (0, 0)], res)):
+            y = 166 + n * 42
+            parts += [tf(x + 48, y, a), text(x + 102, y, sym, size=20, bold=True, mono=True), tf(x + 156, y, b), text(x + 202, y, "=", size=20, bold=True), tf(x + 246, y, v)]
+    parts += [box(20, 336, 600, 78, AMBER, rx=12), text(90, 384, "! not", size=26, bold=True, mono=True),
+              text(230, 383, "!true =", size=20, bold=True, mono=True), tf(310, 383, 0),
+              text(450, 383, "!false =", size=20, bold=True, mono=True), tf(534, 383, 1),
+              note(452, "! turns true and false around.")]
+    draw("js-and-or-not.svg", alt["logic"], parts)
+
+    parts = title("Making a dice roll")
+    steps = [(BLUE, "Math.random()", "0.62", "0 to just under 1"), (PURPLE, "* 6", "3.72", "0 to just under 6"),
+             (AMBER, "Math.floor()", "3", "0, 1, 2, 3, 4 or 5"), (GREEN, "+ 1", "4", "1, 2, 3, 4, 5 or 6")]
+    for k, (col, what, val, say) in enumerate(steps):
+        y = 60 + k * 90
+        parts += [box(20, y, 210, 66, col, rx=12), text(125, y + 41, what, size=21, bold=True, mono=True),
+                  text(300, y + 43, val, size=28, bold=True, mono=True, fill=col[1]), text(368, y + 41, say, size=20, anchor="start")]
+        if k:
+            parts.append(arrow(f"M125 {y - 24}V{y - 4}", width=4))
+    parts.append(f'<rect x="552" y="332" width="66" height="66" rx="12" fill="#ffffff" stroke="{GREEN[1]}" stroke-width="4"/>')
+    parts += [f'<circle cx="{x}" cy="{y}" r="6" fill="{INK}"/>' for x in (571, 599) for y in (351, 379)]
+    parts.append(note(446, "Math.floor() rounds down. + 1 starts the dice at 1."))
+    draw("js-dice.svg", alt["dice"], parts)
+
+
 if __name__ == "__main__":
     from make_js_section2 import ALT as ALT2   # noqa: E402
+    from make_js_section3 import ALT as ALT3   # noqa: E402 (after Section 2: section 3 swaps in its own ALT)
     section_1()
     section_2(ALT2)
+    section_3(ALT3)
