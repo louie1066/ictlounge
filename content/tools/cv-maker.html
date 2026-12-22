@@ -1,0 +1,157 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool cv" data-tool="cv" hidden>
+<ol class="cv-steps" aria-label="Steps">
+<li><button type="button" data-go="0"><span>1</span> Design</button></li>
+<li><button type="button" data-go="1"><span>2</span> About you</button></li>
+<li><button type="button" data-go="2"><span>3</span> Experience</button></li>
+<li><button type="button" data-go="3"><span>4</span> Skills</button></li>
+<li><button type="button" data-go="4"><span>5</span> Preview</button></li>
+</ol>
+<div class="cv-tools">
+<button type="button" class="pdf-small" data-example>Fill in an example</button>
+<button type="button" class="pdf-small" data-open>Open saved details</button>
+<button type="button" class="pdf-small" data-save>Save my details</button>
+<button type="button" class="pdf-small" data-clear>Clear everything</button>
+<input type="file" accept=".json,application/json" hidden data-open-input>
+</div>
+<p class="pdf-status cv-note" data-note role="status" aria-live="polite"></p>
+
+<section class="cv-step" data-step aria-labelledby="cv-h0">
+<h2 id="cv-h0" tabindex="-1">Choose a design</h2>
+<fieldset class="cv-set"><legend>Layout</legend>
+<div class="cv-layouts" data-layouts></div>
+<p class="cv-help">Layouts marked “Easy to scan” use one column. Choose one of these if you will upload your CV to a job website, because its software may read columns in the wrong order.</p>
+</fieldset>
+<div class="cv-row">
+<fieldset class="cv-set"><legend>How many pages?</legend><div class="cv-choice" data-pages>
+<label><input type="radio" name="cv-pages" value="1"><span>1 page</span></label>
+<label><input type="radio" name="cv-pages" value="2" checked><span>2 pages (usual)</span></label>
+<label><input type="radio" name="cv-pages" value="3"><span>3 pages</span></label></div>
+<p class="cv-help">Two pages is the usual limit. One is enough for a first job.</p></fieldset>
+<fieldset class="cv-set"><legend>Icons beside your contact details?</legend><div class="cv-choice" data-icons>
+<label><input type="radio" name="cv-icons" value="yes" checked><span>Yes, show icons</span></label>
+<label><input type="radio" name="cv-icons" value="no"><span>No icons</span></label></div></fieldset>
+<fieldset class="cv-set"><legend>Colour</legend><div class="cv-colours" data-colours></div></fieldset>
+<fieldset class="cv-set"><legend>What comes first?</legend><div class="cv-choice" data-first>
+<label><input type="radio" name="cv-first" value="work" checked><span>Work experience</span></label>
+<label><input type="radio" name="cv-first" value="education"><span>Education</span></label></div>
+<p class="cv-help">Choose Education if you are a student or have not had many jobs.</p></fieldset>
+<div class="cv-set"><label for="cv-font">Font</label><select id="cv-font" class="pdf-text" data-font><option value="clean">Clean (like Calibri)</option><option value="plain">Plain (like Arial)</option><option value="serif">Traditional (like Times)</option></select></div>
+</div>
+</section>
+
+<section class="cv-step" data-step aria-labelledby="cv-h1" hidden>
+<h2 id="cv-h1" tabindex="-1">About you</h2>
+<div class="cv-fields">
+<div><label for="cv-name">Full name</label><input type="text" id="cv-name" class="pdf-text" data-f="name" maxlength="80" autocomplete="name"></div>
+<div><label for="cv-role">Job title, or the job you want</label><input type="text" id="cv-role" class="pdf-text" data-f="role" maxlength="90" autocomplete="organization-title" placeholder="IT Support Technician"></div>
+<div><label for="cv-email">Email</label><input type="email" id="cv-email" class="pdf-text" data-f="email" maxlength="120" autocomplete="email"></div>
+<div><label for="cv-phone">Phone number</label><input type="tel" id="cv-phone" class="pdf-text" data-f="phone" maxlength="40" autocomplete="tel"></div>
+<div><label for="cv-place">Town or city, and country</label><input type="text" id="cv-place" class="pdf-text" data-f="place" maxlength="90" placeholder="Leeds, UK"></div>
+</div>
+<p class="cv-help">Leave out your full address, date of birth, age, nationality and marital status. Employers in many countries do not need them.</p>
+<h3>Website and social media links</h3>
+<div data-links></div>
+<button type="button" class="pdf-small" data-add-link>Add a link</button>
+<h3>Photo (optional)</h3>
+<p class="cv-help">In the UK, Ireland, the USA and Canada, most employers do not expect a photo. In some other countries it is normal. Only use a photo that you have permission to use.</p>
+<div class="pdf-drop" data-drop><p><strong>Drag a photo here</strong> or</p><button type="button" class="quiz-button" data-pick>Choose a photo</button><input type="file" accept="image/*" hidden data-input></div>
+<div class="cv-photo" data-photo hidden>
+<canvas width="240" height="240" data-crop role="img" aria-label="Your photo as it will be cropped"></canvas>
+<div class="cv-photo-set">
+<label for="cv-zoom">Zoom</label><input type="range" id="cv-zoom" min="1" max="4" step="0.02" value="1" data-zoom>
+<label for="cv-px">Move left or right</label><input type="range" id="cv-px" min="0" max="1" step="0.01" value="0.5" data-px>
+<label for="cv-py">Move up or down</label><input type="range" id="cv-py" min="0" max="1" step="0.01" value="0.5" data-py>
+<button type="button" class="pdf-small" data-photo-off>Remove photo</button>
+</div>
+</div>
+<p class="pdf-status" data-photo-status role="status" aria-live="polite"></p>
+<h3><label for="cv-profile">Profile</label></h3>
+<p class="cv-help" id="cv-profile-help">Two to four sentences: who you are, what you are good at and the job you want. Change it for each job.</p>
+<textarea id="cv-profile" class="pdf-text cv-area" data-f="profile" rows="5" maxlength="1500" aria-describedby="cv-profile-help"></textarea>
+<p class="cv-help" data-words></p>
+</section>
+
+<section class="cv-step" data-step aria-labelledby="cv-h2" hidden>
+<h2 id="cv-h2" tabindex="-1">Experience and education</h2>
+<p class="cv-help">Put the newest first. Leave out anything you do not need: empty boxes do not appear on your CV.</p>
+<div data-list="jobs"></div>
+<div data-list="schools"></div>
+<div data-list="projects"></div>
+<div data-list="volunteer"></div>
+</section>
+
+<section class="cv-step" data-step aria-labelledby="cv-h3" hidden>
+<h2 id="cv-h3" tabindex="-1">Skills and extras</h2>
+<p class="cv-help">Write each item on a new line. Use the same words as the job advert when they are true for you.</p>
+<div class="cv-fields">
+<div><label for="cv-skills">Skills</label><textarea id="cv-skills" class="pdf-text cv-area" data-f="skills" rows="7" maxlength="1500" placeholder="Microsoft Excel&#10;Teamwork&#10;Python"></textarea></div>
+<div><label for="cv-languages">Languages</label><textarea id="cv-languages" class="pdf-text cv-area" data-f="languages" rows="7" maxlength="600" placeholder="English (first language)&#10;French (basic)"></textarea></div>
+<div><label for="cv-certificates">Certificates and training</label><textarea id="cv-certificates" class="pdf-text cv-area" data-f="certificates" rows="4" maxlength="1200" placeholder="First Aid at Work, 2026"></textarea></div>
+<div><label for="cv-awards">Awards</label><textarea id="cv-awards" class="pdf-text cv-area" data-f="awards" rows="4" maxlength="1200"></textarea></div>
+<div><label for="cv-interests">Interests</label><textarea id="cv-interests" class="pdf-text cv-area" data-f="interests" rows="4" maxlength="800"></textarea></div>
+<div><label for="cv-references">References</label><textarea id="cv-references" class="pdf-text cv-area" data-f="references" rows="4" maxlength="800"></textarea><p class="cv-help">Usually left empty. Employers ask for them later.</p></div>
+</div>
+</section>
+
+<section class="cv-step" data-step aria-labelledby="cv-h4" hidden>
+<h2 id="cv-h4" tabindex="-1">Preview your CV</h2>
+<div class="cv-quick">
+<div><label for="cv-q-layout">Layout</label><select id="cv-q-layout" class="pdf-text" data-q-layout></select></div>
+<div><label for="cv-q-pages">Pages</label><select id="cv-q-pages" class="pdf-text" data-q-pages><option value="1">1 page</option><option value="2">2 pages</option><option value="3">3 pages</option></select></div>
+</div>
+<p class="cv-fit" data-fit role="status" aria-live="polite"></p>
+<ul class="cv-checks" data-checks></ul>
+<div class="cv-preview" data-preview></div>
+<h3>Download</h3>
+<div class="cv-quick cv-quick--one"><div><label for="cv-format">File type</label><select id="cv-format" class="pdf-text" data-format><option value="pdf">PDF (best for sending)</option><option value="docx">Word (.docx, can be edited)</option><option value="txt">Plain text (.txt)</option><option value="png">Picture (PNG)</option><option value="jpg">Picture (JPG)</option></select></div></div>
+<p class="cv-help" data-format-help></p>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--load" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="tray" d="M62 82h76M62 82v-12M138 82v-12"/><g class="pg pg-drop"><rect x="90" y="0" width="20" height="26" rx="2"/><path d="M94 8h12M94 13h12M94 18h8"/></g></svg><svg class="pdf-anim pdf-anim--cv" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><rect class="eb-cover" x="8" y="12" width="68" height="66" rx="5"/><path class="eb-cover" d="M16 21h52v10H16zM16 40h52v10H16zM16 59h52v10H16z"/><path class="eb-text" d="M21 26h26M21 45h34M21 64h20"/><g class="eb-fly pg"><rect x="66" y="32" width="20" height="26" rx="2"/><path d="M70 40h12M70 45h12M70 50h8"/></g><rect class="eb-device" x="138" y="6" width="56" height="78" rx="4"/><circle class="eb-dot" cx="154" cy="21" r="7"/><path class="cv-title" d="M167 18h18M167 25h12"/><g><path class="eb-line" d="M147 40h24M147 48h24M147 56h16"/><path class="eb-line" d="M163 40h22M163 48h20"/><path class="eb-line" d="M147 66h24M147 74h20"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<div class="quiz-buttons" data-make-row><button type="button" class="quiz-button" data-make>Create my CV</button></div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<div class="eb-done" data-done hidden><h3>Your CV is ready</h3><p data-made></p><p><a class="quiz-button" data-download href="#">Download</a></p><p class="cv-help">To change this CV later, press <strong>Save my details</strong> at the top and keep that file too.</p></div>
+</section>
+
+<div class="quiz-buttons cv-nav">
+<button type="button" class="quiz-button pdf-secondary" data-back>Back</button>
+<button type="button" class="quiz-button" data-next>Next</button>
+</div>
+</div>
+
+<h2>How to make a CV</h2>
+<ol>
+<li>Pick a <strong>layout</strong>, a colour, the number of pages, and whether you want icons.</li>
+<li>Type your <strong>details</strong>. Add a photo if you want one.</li>
+<li>Look at the <strong>preview</strong>. Go back and change anything you like.</li>
+<li>Choose a <strong>file type</strong> and press <strong>Create my CV</strong>.</li>
+</ol>
+
+<h2>What employers look for</h2>
+<ul>
+<li><strong>Easy to read:</strong> recruiters often spend only a few seconds on a first look. Use clear headings and short bullet points.</li>
+<li><strong>Newest first:</strong> start with your latest job or course and work backwards.</li>
+<li><strong>Results, not just duties:</strong> “Cut repair time from three days to one” says more than “Repaired laptops”. Use numbers when you can.</li>
+<li><strong>Made for the job:</strong> many employers use an <strong>applicant tracking system</strong> (ATS), which is software that reads and sorts CVs. Use the same key words as the advert, as long as they are true.</li>
+<li><strong>No mistakes:</strong> ask someone else to check your spelling before you send it.</li>
+</ul>
+
+<h2>Which file type should I choose?</h2>
+<div class="table-wrap"><table class="lesson-table">
+<thead><tr><th scope="col">File type</th><th scope="col">Best for</th></tr></thead>
+<tbody>
+<tr><td>PDF</td><td>Email and most job websites. It looks the same on every device.</td></tr>
+<tr><td>Word (.docx)</td><td>Changing your CV later, or when the employer asks for Word. It also opens in Google Docs and LibreOffice, but lines may move a little.</td></tr>
+<tr><td>Plain text (.txt)</td><td>Pasting into the boxes of an online form. It has no design or photo.</td></tr>
+<tr><td>Picture (PNG or JPG)</td><td>Showing your CV online. Do not send a picture to a job website, because its software may not be able to read it.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Your details stay on your device</h2>
+<aside class="callout callout-blue"><p>Your CV and photo are made inside your own browser. They are never sent to Compute Lounge, and this page does not remember them. Closing the page removes everything, so press <strong>Save my details</strong> if you want to finish later. The saved file holds your personal details and photo, so do not leave it on a shared computer.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>If your CV is slightly too long, the tool makes the text a little smaller to fit. Nothing is ever cut off.</li>
+<li>In a PDF, words in Chinese, Arabic and some other alphabets are saved as pictures. They look right but cannot be copied or read by job websites. Choose Word to keep them as text.</li>
+<li>The page size is A4.</li>
+</ul>

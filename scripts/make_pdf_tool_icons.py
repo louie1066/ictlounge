@@ -515,6 +515,28 @@ def _(i):
     ])
 
 
+@tool("cv-maker")                     # a CV: a small photo, a name, and lines of text with a green tick
+def _(i):
+    art(i, [
+        "................",
+        "..WWWWWWWWWWWW..",
+        "..WBBBBWWWWWWW..",
+        "..WBAABWKKKKKW..",
+        "..WBAABWWWWWWW..",
+        "..WBKKBWGGGGWW..",
+        "..WWWWWWWWWWWW..",
+        "..WGGGGGGGGGGW..",
+        "..WWWWWWWWWWWW..",
+        "..WGGGGGGGGGWW..",
+        "..WWWWWWWWWWNW..",
+        "..WGGGGGWWWNNW..",
+        "..WWWWWWNWNNWW..",
+        "..WGGGGWNNNWWW..",
+        "..WWWWWWWNWWWW..",
+        "................",
+    ])
+
+
 @tool("qr-code-generator")            # a small QR code: three finder squares and a scatter of data squares
 def _(i):
     art(i, [
