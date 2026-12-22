@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One staff table, used as two copies. Copy e holds the workers and copy m holds the managers. Dot has manager_id 2 in copy e. An arrow goes from that 2 to staff_id 2 in copy m, which is Cal. So the result row is Dot, Cal.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One table, used twice</text>
+  <text x="156" y="78" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">staff AS e (workers)</text>
+  <text x="484" y="78" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">staff AS m (managers)</text>
+  <rect x="16" y="92" width="280" height="210" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="93" width="278" height="41" fill="#f1f5f9"/>
+  <text x="24" y="120.56" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="144" y="120.56" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">manager_id</text>
+  <text x="24" y="162.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Cal</text>
+  <text x="144" y="162.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="24" y="204.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Bea</text>
+  <text x="144" y="204.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="24" y="246.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Edie</text>
+  <text x="144" y="246.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="18" y="262" width="116" height="38" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="24" y="288.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dot</text>
+  <rect x="138" y="262" width="156" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="144" y="288.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <path d="M136 92V302" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 134H296" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 176H296" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 218H296" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 260H296" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="364" y="92" width="250" height="210" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="365" y="93" width="248" height="41" fill="#f1f5f9"/>
+  <text x="372" y="120.56" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">staff_id</text>
+  <text x="502" y="120.56" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="372" y="162.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="502" y="162.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <rect x="366" y="178" width="126" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="372" y="204.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="496" y="178" width="116" height="38" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="502" y="204.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Cal</text>
+  <text x="372" y="246.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="502" y="246.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Bea</text>
+  <text x="372" y="288.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="502" y="288.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Edie</text>
+  <path d="M494 92V302" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M364 134H614" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M364 176H614" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M364 218H614" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M364 260H614" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M298 281L360 200" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="340" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Result</text>
+  <rect x="180" y="352" width="140" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="250" y="382" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Dot</text>
+  <rect x="320" y="352" width="140" height="46" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="390" y="382" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Cal</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The worker's manager_id is the manager's staff_id.</text>
+</svg>

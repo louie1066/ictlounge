@@ -1,6 +1,6 @@
 """Draws the SVG diagrams for SQL Advanced into images/sql-course-3/. Run: python3 scripts/make_sql3_diagrams.py
 Same look and helpers as SQL Intermediate (scripts/make_sql2_diagrams.py): 640 x 480, text 17px or larger, new file names only.
-The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py). Add a function for each new section."""
+The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py). Add a function for each new section."""
 import sys
 from pathlib import Path
 
@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_sql_diagrams import (LINE, BLUE, PURPLE, AMBER, RED, svg, text, box, arrow,  # noqa: E402
                                grid, panel, code_lines, KW, NAME, STR, NUM, PUN, GRN2)
 from make_sql3_section1 import ALT1  # noqa: E402
+from make_sql3_section2 import ALT2  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-3"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -105,5 +106,96 @@ def section_1():
     write("sql3-which-tool.svg", ALT1["tools"], parts + note("Build one step, test it, then add the next."))
 
 
+def people(places, w=84, h=42, size=20):
+    """Name boxes of the staff tree. places: {name: (centre x, top y, colour)}"""
+    return [p for n, (x, y, col) in places.items() for p in (box(x - w / 2, y, w, h, col, rx=8), text(x, y + h * 0.68, n, size=size, bold=True))]
+
+
+def section_2():
+    """Section 2 Tables That Join Themselves. Real rows of the staff table in files/sql-course/shop-extra.db."""
+    white = ("#ffffff", LINE)
+    # 1. a self join
+    write("sql3-self-join.svg", ALT2["self"], [
+        text(320, 38, "One table, used twice", size=26, bold=True),
+        text(156, 78, "staff AS e (workers)", size=20, bold=True, fill=BLUE[1]), text(484, 78, "staff AS m (managers)", size=20, bold=True, fill=PURPLE[1]),
+        *grid(16, 92, ["name", "manager_id"], [["Cal", "1"], ["Bea", "1"], ["Edie", "2"], ["Dot", "2"]], [120, 160], size=20, rh=42, hl={(3, 0): BLUE, (3, 1): AMBER}),
+        *grid(364, 92, ["staff_id", "name"], [["1", "Ada"], ["2", "Cal"], ["3", "Bea"], ["4", "Edie"]], [130, 120], size=20, rh=42, hl={(1, 0): AMBER, (1, 1): PURPLE}),
+        arrow("M298 281L360 200"),
+        text(320, 340, "Result", size=20, bold=True),
+        box(180, 352, 140, 46, BLUE, rx=8), text(250, 382, "Dot", size=22, bold=True), box(320, 352, 140, 46, PURPLE, rx=8), text(390, 382, "Cal", size=22, bold=True),
+        *note("The worker's manager_id is the manager's staff_id.")])
+
+    # 2. inner or left
+    write("sql3-left-self-join.svg", ALT2["left"], [
+        text(320, 38, "Where is Ada?", size=26, bold=True),
+        text(163, 80, "INNER JOIN", size=22, bold=True, fill=RED[1]), text(477, 80, "LEFT JOIN", size=22, bold=True, fill=GRN2[1]),
+        *grid(33, 96, ["worker", "manager"], [["Cal", "Ada"], ["Bea", "Ada"], ["...", "..."]], [130, 130], size=21, rh=46),
+        *grid(347, 96, ["worker", "manager"], [["Ada", "NULL"], ["Cal", "Ada"], ["Bea", "Ada"], ["...", "..."]], [130, 130], size=21, rh=46, hl={(0, 0): AMBER, (0, 1): AMBER}),
+        text(163, 318, "13 people", size=22, bold=True), text(163, 346, "Ada is missing", size=20),
+        text(477, 362, "14 people", size=22, bold=True), text(477, 390, "Ada has no manager", size=20),
+        *note("LEFT JOIN keeps every worker, even the boss.")])
+
+    # 3. the tree
+    L1, L2, L3, L4, L5 = 58, 128, 198, 268, 338
+    at = {"Ada": (300, L1, AMBER), "Bea": (150, L2, BLUE), "Cal": (450, L2, BLUE), "Gus": (96, L3, GRN2), "Lou": (206, L3, GRN2), "Dot": (350, L3, GRN2), "Edie": (512, L3, GRN2),
+          "Joe": (58, L4, PURPLE), "Kit": (152, L4, PURPLE), "Ivy": (350, L4, PURPLE), "Fay": (462, L4, PURPLE), "Hal": (562, L4, PURPLE), "Nell": (58, L5, white), "Moe": (462, L5, white)}
+    boss = {"Bea": "Ada", "Cal": "Ada", "Gus": "Bea", "Lou": "Bea", "Dot": "Cal", "Edie": "Cal", "Joe": "Gus", "Kit": "Gus", "Ivy": "Dot", "Fay": "Edie", "Hal": "Edie", "Nell": "Joe", "Moe": "Fay"}
+    lines = [f'<path d="M{at[b][0]} {at[b][1] + 42}V{at[b][1] + 56}H{at[n][0]}V{at[n][1]}" fill="none" stroke="{LINE}" stroke-width="3"/>' for n, b in boss.items()]
+    write("sql3-staff-tree.svg", ALT2["tree"], [text(320, 38, "The shop's staff tree", size=26, bold=True), *lines, *people(at), *note("Everyone has one manager, except Ada.")])
+
+    # 4. walking down
+    parts = [text(320, 38, "Walk down from Cal", size=26, bold=True)]
+    for k, (head, names, col) in enumerate((("Starting row", ["Cal"], AMBER), ("Round 1", ["Edie", "Dot"], BLUE), ("Round 2", ["Fay", "Hal", "Ivy"], GRN2), ("Round 3", ["Moe"], PURPLE), ("Round 4", [], ("#f1f5f9", LINE)))):
+        y = 56 + k * 70
+        parts += [box(16, y, 608, 54, col, rx=10), text(34, y + 34, head, size=21, bold=True, anchor="start")]
+        parts += people({n: (250 + j * 104, y + 7, white) for j, n in enumerate(names)}, h=40) if names else [text(208, y + 34, "nobody new, so stop", size=21, bold=True, anchor="start")]
+        if k < 4:
+            parts.append(arrow(f"M590 {y + 38}V{y + 68}"))
+    write("sql3-walk-down.svg", ALT2["walk"], parts + note("7 people: Cal and everyone below him."))
+
+    # 5. levels and paths
+    parts = [text(320, 38, "One step down: + 1 level, + 1 name", size=26, bold=True)]
+    for k, (n, path, col) in enumerate((("Ada", "Ada", AMBER), ("Cal", "Ada > Cal", BLUE), ("Dot", "Ada > Cal > Dot", GRN2), ("Ivy", "Ada > Cal > Dot > Ivy", PURPLE))):
+        y = 96 + k * 78
+        parts += [box(30 + k * 26, y, 90, 50, col, rx=8), text(75 + k * 26, y + 34, n, size=22, bold=True), text(252, y + 34, str(k + 1), size=24, bold=True), box(300, y, 324, 50, white, rx=8), text(316, y + 33, path, size=20, bold=True, anchor="start")]
+        if k < 3:
+            parts.append(arrow(f"M{88 + k * 26} {y + 52}V{y + 76}"))
+    write("sql3-levels-paths.svg", ALT2["path"], parts + [text(252, 82, "level", size=20, bold=True, mono=True), text(316, 82, "path", size=20, bold=True, mono=True, anchor="start"), *note("ORDER BY path keeps each team together.")])
+
+    # 6. the grid of genres and platforms
+    names = list(GRID)
+    write("sql3-grid.svg", ALT2["grid"], [
+        text(320, 38, "Every pair, and the gaps", size=26, bold=True),
+        *grid(16, 60, ["genre", "Console", "Handheld", "PC", "Phone"], [[n, *GRID[n]] for n in names], [150, 116, 122, 104, 116], size=20, rh=41, hl={(r, c + 1): AMBER for r, n in enumerate(names) for c in range(4) if GRID[n][c] == 0}),
+        *note("7 x 4 = 28 pairs. 9 of them have no game.")])
+
+    # 7. each pair once
+    three = ["Edie", "Dot", "Gus"]
+    parts = [text(320, 38, "Three ways to pair 3 people", size=26, bold=True)]
+    for x, head, n, keep, col in ((16, "no test", 9, lambda a, b: True, RED), (222, "a <> b", 6, lambda a, b: a != b, AMBER), (428, "a < b", 3, lambda a, b: a < b, GRN2)):
+        parts += [box(x, 58, 196, 338, col, rx=12), text(x + 98, 92, head, size=23, bold=True, mono=True, fill=col[1]), text(x + 98, 122, f"{n} pairs", size=21, bold=True)]
+        parts += [text(x + 98, 152 + 27 * k, f"{three[a]} + {three[b]}", size=19) for k, (a, b) in enumerate([(a, b) for a in range(3) for b in range(3) if keep(a, b)])]
+    write("sql3-pairs.svg", ALT2["pairs"], parts + note("a.staff_id < b.staff_id gives each pair once."))
+
+    # 8. which tool
+    parts = [text(320, 38, "One level, every level, every pair", size=26, bold=True)]
+    for k, (need, eg, tool, col) in enumerate((("One level", "a person and their manager", "self join", BLUE), ("Every level", "the whole tree", "WITH RECURSIVE", GRN2), ("Every pair", "a grid of genres and platforms", "CROSS JOIN", PURPLE))):
+        y = 60 + k * 114
+        parts += [box(16, y, 608, 98, col, rx=12), text(34, y + 42, need, size=23, bold=True, anchor="start", fill=col[1]), text(34, y + 74, eg, size=19, anchor="start"),
+                  panel(356, y + 22, 250, 54), text(481, y + 57, tool, size=22, bold=True, mono=True, fill=KW)]
+    write("sql3-tree-tools.svg", ALT2["tools"], parts + note("Ask how many levels you need first."))
+
+
+# Games for each genre on Console, Handheld, PC and Phone, read from the file
+def _grid():
+    import sqlite3
+    db = sqlite3.connect(Path(__file__).resolve().parent.parent / "files" / "sql-course" / "shop-extra.db")
+    return {g: tuple(db.execute("SELECT COUNT(*) FROM games WHERE genre = ? AND platform = ?", (g, p)).fetchone()[0] for p in ("Console", "Handheld", "PC", "Phone"))
+            for (g,) in db.execute("SELECT DISTINCT genre FROM games ORDER BY genre")}
+
+
+GRID = _grid()
+
 if __name__ == "__main__":
     section_1()
+    section_2()

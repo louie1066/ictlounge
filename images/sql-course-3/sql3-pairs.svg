@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three ways to pair Dot, Edie and Gus. With no test there are 9 pairs, and people are paired with themselves. With the test not equal there are 6 pairs, but Dot with Edie comes back as Edie with Dot. With the test less than there are 3 pairs, each one once.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three ways to pair 3 people</text>
+  <rect x="16" y="58" width="196" height="338" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="114" y="92" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">no test</text>
+  <text x="114" y="122" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9 pairs</text>
+  <text x="114" y="152" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Edie + Edie</text>
+  <text x="114" y="179" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Edie + Dot</text>
+  <text x="114" y="206" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Edie + Gus</text>
+  <text x="114" y="233" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Dot + Edie</text>
+  <text x="114" y="260" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Dot + Dot</text>
+  <text x="114" y="287" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Dot + Gus</text>
+  <text x="114" y="314" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Gus + Edie</text>
+  <text x="114" y="341" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Gus + Dot</text>
+  <text x="114" y="368" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Gus + Gus</text>
+  <rect x="222" y="58" width="196" height="338" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="92" font-size="23" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a &lt;&gt; b</text>
+  <text x="320" y="122" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6 pairs</text>
+  <text x="320" y="152" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Edie + Dot</text>
+  <text x="320" y="179" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Edie + Gus</text>
+  <text x="320" y="206" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Dot + Edie</text>
+  <text x="320" y="233" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Dot + Gus</text>
+  <text x="320" y="260" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Gus + Edie</text>
+  <text x="320" y="287" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Gus + Dot</text>
+  <rect x="428" y="58" width="196" height="338" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="526" y="92" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a &lt; b</text>
+  <text x="526" y="122" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 pairs</text>
+  <text x="526" y="152" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Edie + Dot</text>
+  <text x="526" y="179" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Edie + Gus</text>
+  <text x="526" y="206" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Dot + Gus</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a.staff_id &lt; b.staff_id gives each pair once.</text>
+</svg>

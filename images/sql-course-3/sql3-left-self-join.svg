@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>INNER JOIN or LEFT JOIN. With INNER JOIN, the result has 13 people and Ada is missing, because her manager_id is NULL. With LEFT JOIN, the result has all 14 people, and Ada has NULL in the manager column.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where is Ada?</text>
+  <text x="163" y="80" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">INNER JOIN</text>
+  <text x="477" y="80" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">LEFT JOIN</text>
+  <rect x="33" y="96" width="260" height="184" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="34" y="97" width="258" height="45" fill="#f1f5f9"/>
+  <text x="41" y="127.28" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">worker</text>
+  <text x="171" y="127.28" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">manager</text>
+  <text x="41" y="173.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Cal</text>
+  <text x="171" y="173.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <text x="41" y="219.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Bea</text>
+  <text x="171" y="219.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <text x="41" y="265.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <text x="171" y="265.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <path d="M163 96V280" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M33 142H293" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M33 188H293" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M33 234H293" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="347" y="96" width="260" height="230" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="348" y="97" width="258" height="45" fill="#f1f5f9"/>
+  <text x="355" y="127.28" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">worker</text>
+  <text x="485" y="127.28" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">manager</text>
+  <rect x="349" y="144" width="126" height="42" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="355" y="173.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <rect x="479" y="144" width="126" height="42" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="485" y="173.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">NULL</text>
+  <text x="355" y="219.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Cal</text>
+  <text x="485" y="219.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <text x="355" y="265.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Bea</text>
+  <text x="485" y="265.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <text x="355" y="311.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <text x="485" y="311.28" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <path d="M477 96V326" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M347 142H607" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M347 188H607" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M347 234H607" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M347 280H607" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="163" y="318" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">13 people</text>
+  <text x="163" y="346" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ada is missing</text>
+  <text x="477" y="362" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">14 people</text>
+  <text x="477" y="390" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ada has no manager</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">LEFT JOIN keeps every worker, even the boss.</text>
+</svg>

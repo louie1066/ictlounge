@@ -1,0 +1,748 @@
+{
+ "title": "Section 2 notes: Tables That Join Themselves",
+ "summary": "Step-by-step notes for Section 2: self joins, keeping the boss with LEFT JOIN, walking a staff tree, levels and paths, and CROSS JOIN, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "self-join",
+   "lesson": "self-join",
+   "title": "Self joins",
+   "intro": "<p>A <strong>self join</strong> joins a table to itself. You need one when a row points to another row in the same table. In the <code>staff</code> table, <code>manager_id</code> holds the <code>staff_id</code> of that person's manager.</p>",
+   "terms": [
+    {
+     "term": "Self join",
+     "say": "Joins a table to itself, to link two rows in the same table."
+    },
+    {
+     "term": "Two aliases",
+     "say": "Two short names for one table, so SQL knows which copy you mean."
+    },
+    {
+     "term": "Self-referencing key",
+     "say": "A foreign key that points to a row in its own table."
+    }
+   ],
+   "steps": [
+    "Write the table after FROM, with a short name, such as staff AS e.",
+    "Join the same table again, with another short name, such as staff AS m.",
+    "In ON, match the manager_id of the worker to the staff_id of the manager.",
+    "Put a short name before every column in SELECT and WHERE."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-self-join.svg",
+     "alt": "One staff table, used as two copies. Copy e holds the workers and copy m holds the managers. Dot has manager_id 2 in copy e. An arrow goes from that 2 to staff_id 2 in copy m, which is Cal. So the result row is Dot, Cal."
+    }
+   ],
+   "example": {
+    "title": "workers and managers in different jobs",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change Shop to Online.</p>",
+    "code": [
+     "SELECT e.name, e.job,",
+     "  m.name, m.job",
+     "FROM staff AS e",
+     "INNER JOIN staff AS m",
+     "ON e.manager_id = m.staff_id",
+     "WHERE e.team = 'Shop';"
+    ],
+    "explain": [
+     "The first two columns come from the worker's copy.",
+     "The last two come from the manager's copy.",
+     "Cal is in the Shop team, and his manager is Ada."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM staff\nINNER JOIN staff",
+     "why": "Both copies have the same name, so SQL cannot tell them apart.",
+     "right": "FROM staff AS e\nINNER JOIN staff AS m"
+    },
+    {
+     "wrong": "ON m.manager_id = e.staff_id",
+     "why": "This is the wrong way round. It puts each boss in the worker column.",
+     "right": "ON e.manager_id = m.staff_id"
+    }
+   ],
+   "remember": [
+    "Give the table two short names, such as e for employee and m for manager.",
+    "Match the manager_id of one copy to the staff_id of the other.",
+    "Put a short name before every column, because both copies have the same columns."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Who works for Gus?",
+     "task": "<p>Change this query, so that it shows the people who work for <strong>Gus</strong>.</p>",
+     "starter": [
+      "SELECT e.name",
+      "FROM staff AS e",
+      "INNER JOIN staff AS m",
+      "ON e.manager_id = m.staff_id",
+      "WHERE m.name = 'Cal';"
+     ],
+     "solution": [
+      "SELECT e.name",
+      "FROM staff AS e",
+      "INNER JOIN staff AS m",
+      "ON e.manager_id = m.staff_id",
+      "WHERE m.name = 'Gus';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the name in the WHERE line changes.</li><li>The test uses m, the manager's copy.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "No short names",
+     "task": "<p>This query should show each worker and their manager. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT name, name",
+      "FROM staff",
+      "INNER JOIN staff",
+      "ON manager_id = staff_id;"
+     ],
+     "solution": [
+      "SELECT e.name, m.name",
+      "FROM staff AS e",
+      "INNER JOIN staff AS m",
+      "ON e.manager_id = m.staff_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Give each copy a short name after AS.</li><li>Then put e or m before every column.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The same start year",
+     "task": "<p>Show each <strong>worker</strong> and their <strong>manager</strong>, if both started in the <strong>same year</strong>.</p>",
+     "starter": [
+      "-- The same start year"
+     ],
+     "solution": [
+      "-- The same start year",
+      "SELECT e.name AS worker,",
+      "  m.name AS manager",
+      "FROM staff AS e",
+      "INNER JOIN staff AS m",
+      "ON e.manager_id = m.staff_id",
+      "WHERE strftime('%Y',",
+      "    e.started)",
+      "  = strftime('%Y', m.started);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>strftime('%Y', ...) takes the year from a date.</li><li>The answer has 2 rows, for Cal and Dot.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "left-self-join",
+   "lesson": "left-self-join",
+   "title": "LEFT self joins",
+   "intro": "<p>The boss has no manager, so an INNER self join leaves the boss out. A <strong>LEFT self join</strong> keeps everyone. It can also find the people who look after nobody.</p>",
+   "terms": [
+    {
+     "term": "LEFT self join",
+     "say": "Keeps every row, even one with no partner in the table."
+    },
+    {
+     "term": "Top row",
+     "say": "The row with nobody above it."
+    }
+   ],
+   "steps": [
+    "Decide which copy must keep all its rows.",
+    "Put that copy straight after FROM.",
+    "Write LEFT JOIN and the other copy.",
+    "Use COALESCE to show words in place of NULL.",
+    "Check that the number of rows is right."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-left-self-join.svg",
+     "alt": "INNER JOIN or LEFT JOIN. With INNER JOIN, the result has 13 people and Ada is missing, because her manager_id is NULL. With LEFT JOIN, the result has all 14 people, and Ada has NULL in the manager column."
+    }
+   ],
+   "example": {
+    "title": "find the boss",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT e.name, e.job",
+     "FROM staff AS e",
+     "LEFT JOIN staff AS m",
+     "ON e.manager_id = m.staff_id",
+     "WHERE m.staff_id IS NULL;"
+    ],
+    "explain": [
+     "LEFT JOIN keeps Ada, with NULL in the manager's columns.",
+     "The WHERE line keeps only the row with no match."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM staff AS e\nINNER JOIN staff AS m",
+     "why": "The boss has no match, so INNER JOIN leaves her out.",
+     "right": "FROM staff AS e\nLEFT JOIN staff AS m"
+    },
+    {
+     "wrong": "COUNT(*) AS total",
+     "why": "This counts the manager's own row, so someone with no team shows 1.",
+     "right": "COUNT(e.staff_id) AS total"
+    }
+   ],
+   "remember": [
+    "An INNER self join leaves out the boss, because the boss has no manager.",
+    "Use LEFT JOIN to keep everyone.",
+    "Use COALESCE to show words in place of NULL."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A dash for the boss",
+     "task": "<p>Change this query, so that Ada's manager shows as <code>-</code> and not as <code>No manager</code>.</p>",
+     "starter": [
+      "SELECT e.name,",
+      "  COALESCE(m.name,",
+      "    'No manager')",
+      "FROM staff AS e",
+      "LEFT JOIN staff AS m",
+      "ON e.manager_id = m.staff_id;"
+     ],
+     "solution": [
+      "SELECT e.name,",
+      "  COALESCE(m.name, '-')",
+      "FROM staff AS e",
+      "LEFT JOIN staff AS m",
+      "ON e.manager_id = m.staff_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change only the words in quotes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Somebody has 0",
+     "task": "<p>This query should count the people each person looks after. Moe looks after nobody, but he shows 1. Fix it.</p>",
+     "starter": [
+      "SELECT m.name, COUNT(*)",
+      "FROM staff AS m",
+      "LEFT JOIN staff AS e",
+      "ON e.manager_id = m.staff_id",
+      "GROUP BY m.staff_id, m.name;"
+     ],
+     "solution": [
+      "SELECT m.name,",
+      "  COUNT(e.staff_id)",
+      "FROM staff AS m",
+      "LEFT JOIN staff AS e",
+      "ON e.manager_id = m.staff_id",
+      "GROUP BY m.staff_id, m.name;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>COUNT(*) counts every row, even one with no worker in it.</li><li>COUNT(e.staff_id) does not count NULL.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Free to help",
+     "task": "<p>Show the <strong>name</strong> and <strong>hours</strong> of the people in the <strong>Shop</strong> team who look after nobody. Put the most hours first.</p>",
+     "starter": [
+      "-- Free to help"
+     ],
+     "solution": [
+      "-- Free to help",
+      "SELECT m.name, m.hours",
+      "FROM staff AS m",
+      "LEFT JOIN staff AS e",
+      "ON e.manager_id = m.staff_id",
+      "WHERE e.staff_id IS NULL",
+      "AND m.team = 'Shop'",
+      "ORDER BY m.hours DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put the manager's copy on the left, and look for no worker.</li><li>3 people: Ivy, Hal and Moe.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "walk-a-staff-tree",
+   "lesson": "walk-a-staff-tree",
+   "title": "Walking a tree",
+   "intro": "<p>In a <strong>tree</strong>, each row has one row above it, up to the top. A recursive query can <strong>walk down</strong> from one person to everyone below, or <strong>walk up</strong> to the boss. You do not need to know how many levels there are.</p>",
+   "terms": [
+    {
+     "term": "Tree",
+     "say": "Data where each row has one row above it, up to the top."
+    },
+    {
+     "term": "Walk down",
+     "say": "Start with one person, then find the people below, again and again."
+    },
+    {
+     "term": "Walk up",
+     "say": "Start with one person, then find each manager above."
+    }
+   ],
+   "steps": [
+    "Write WITH RECURSIVE and a name, such as tree.",
+    "Write the starting row: one person, or the boss.",
+    "Write UNION ALL.",
+    "Join the staff table to the step itself.",
+    "To go down, match s.manager_id to t.staff_id. To go up, match s.staff_id to t.manager_id."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-staff-tree.svg",
+     "alt": "The staff tree. Ada is at the top. Bea and Cal are below Ada. Gus and Lou are below Bea. Dot and Edie are below Cal. Joe and Kit are below Gus, Ivy is below Dot, and Fay and Hal are below Edie. Nell is below Joe, and Moe is below Fay."
+    },
+    {
+     "src": "sql-course-3/sql3-walk-down.svg",
+     "alt": "Walking down the tree in rounds. The starting row is Cal. Round 1 finds Edie and Dot. Round 2 finds Fay, Hal and Ivy. Round 3 finds Moe. Round 4 finds nobody, so the query stops. That is 7 people."
+    }
+   ],
+   "example": {
+    "title": "everyone below Cal, but not Cal",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change Cal to Bea in both places.</p>",
+    "code": [
+     "WITH RECURSIVE tree AS (",
+     "  SELECT staff_id, name",
+     "  FROM staff",
+     "  WHERE name = 'Cal'",
+     "  UNION ALL",
+     "  SELECT s.staff_id, s.name",
+     "  FROM tree AS t",
+     "  INNER JOIN staff AS s",
+     "  ON s.manager_id",
+     "    = t.staff_id)",
+     "SELECT name FROM tree",
+     "WHERE name <> 'Cal';"
+    ],
+    "explain": [
+     "The walk starts at Cal, so he is in the step.",
+     "The main query leaves him out."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE manager_id = NULL",
+     "why": "Nothing is equal to NULL, so there is no starting row and the result is empty.",
+     "right": "WHERE manager_id IS NULL"
+    },
+    {
+     "wrong": "ON s.staff_id = t.staff_id",
+     "why": "Each round finds the same person again, so the query never ends.",
+     "right": "ON s.manager_id = t.staff_id"
+    }
+   ],
+   "remember": [
+    "Start with one person, then join the staff table to the step itself.",
+    "The query stops when it finds nobody new, so this tree needs no WHERE to stop it.",
+    "To find the boss, write <code>IS NULL</code>, not <code>= NULL</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Everyone below Gus",
+     "task": "<p>Change this query, so that it shows <strong>Gus</strong> and everyone below him.</p>",
+     "starter": [
+      "WITH RECURSIVE tree AS (",
+      "  SELECT staff_id, name",
+      "  FROM staff",
+      "  WHERE name = 'Dot'",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name",
+      "  FROM tree AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.manager_id",
+      "    = t.staff_id)",
+      "SELECT name FROM tree;"
+     ],
+     "solution": [
+      "WITH RECURSIVE tree AS (",
+      "  SELECT staff_id, name",
+      "  FROM staff",
+      "  WHERE name = 'Gus'",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name",
+      "  FROM tree AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.manager_id",
+      "    = t.staff_id)",
+      "SELECT name FROM tree;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change only the name in the starting row.</li><li>4 people: Gus, Joe, Kit and Nell.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Going the wrong way",
+     "task": "<p>This query should show Ivy and everyone <strong>above</strong> her. It shows only Ivy. Fix it.</p>",
+     "starter": [
+      "WITH RECURSIVE chain AS (",
+      "  SELECT staff_id, name,",
+      "    manager_id",
+      "  FROM staff",
+      "  WHERE name = 'Ivy'",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name,",
+      "    s.manager_id",
+      "  FROM chain AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.manager_id",
+      "    = t.staff_id)",
+      "SELECT name FROM chain;"
+     ],
+     "solution": [
+      "WITH RECURSIVE chain AS (",
+      "  SELECT staff_id, name,",
+      "    manager_id",
+      "  FROM staff",
+      "  WHERE name = 'Ivy'",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name,",
+      "    s.manager_id",
+      "  FROM chain AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.staff_id",
+      "    = t.manager_id)",
+      "SELECT name FROM chain;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The ON line walks down, and nobody works for Ivy.</li><li>Turn it round: ON s.staff_id = t.manager_id.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Start from a job",
+     "task": "<p>How many people are in the <strong>Shop manager's</strong> part of the tree? Start with the person whose job is <code>Shop manager</code>, walk down, and show one number. Count the Shop manager too.</p>",
+     "starter": [
+      "-- The Shop manager's part"
+     ],
+     "solution": [
+      "-- The Shop manager's part",
+      "WITH RECURSIVE tree AS (",
+      "  SELECT staff_id, name",
+      "  FROM staff",
+      "  WHERE job = 'Shop manager'",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name",
+      "  FROM tree AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.manager_id",
+      "    = t.staff_id)",
+      "SELECT COUNT(*) FROM tree;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The starting row can test any column, such as job.</li><li>7 people.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "levels-and-paths",
+   "lesson": "levels-and-paths",
+   "title": "Levels and paths",
+   "intro": "<p>A walk can carry extra columns. A <strong>level</strong> counts the steps from the top. A <strong>path</strong> joins the names from the top down to each person. Sort by the path to put the tree in order.</p>",
+   "terms": [
+    {
+     "term": "Level",
+     "say": "How many steps down the tree a row is. The top is level 1."
+    },
+    {
+     "term": "Path",
+     "say": "The names from the top down to a row, joined as text."
+    },
+    {
+     "term": "Tree order",
+     "say": "Sorting by path, so people come under their manager."
+    }
+   ],
+   "steps": [
+    "In the starting row, write 1 AS level and name AS path.",
+    "In the second SELECT, write t.level + 1.",
+    "Then join the next name to the path of the person above, with ||.",
+    "In the main query, write ORDER BY path."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-levels-paths.svg",
+     "alt": "Levels and paths. Ada is level 1 with the path Ada. Cal is level 2 with the path Ada > Cal. Dot is level 3 with the path Ada > Cal > Dot. Ivy is level 4 with the path Ada > Cal > Dot > Ivy. Each step down adds 1 to the level and one name to the path."
+    }
+   ],
+   "example": {
+    "title": "only the first three levels",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change 3 to 2.</p>",
+    "code": [
+     "WITH RECURSIVE tree AS (",
+     "  SELECT staff_id, name,",
+     "    1 AS level,",
+     "    name AS path",
+     "  FROM staff",
+     "  WHERE manager_id IS NULL",
+     "  UNION ALL",
+     "  SELECT s.staff_id, s.name,",
+     "    t.level + 1,",
+     "    t.path || ' > ' || s.name",
+     "  FROM tree AS t",
+     "  INNER JOIN staff AS s",
+     "  ON s.manager_id",
+     "    = t.staff_id)",
+     "SELECT level, path FROM tree",
+     "WHERE level <= 3",
+     "ORDER BY path;"
+    ],
+    "explain": [
+     "The step makes the whole tree.",
+     "The main query keeps levels 1, 2 and 3: that is 7 people."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "s.level + 1",
+     "why": "The staff table has no level. The level is in the step, t.",
+     "right": "t.level + 1"
+    },
+    {
+     "wrong": "s.name || ' > ' || t.path",
+     "why": "This puts the new name in front, so the path is upside down.",
+     "right": "t.path || ' > ' || s.name"
+    }
+   ],
+   "remember": [
+    "Start the level at 1, and add 1 each time you go down.",
+    "Start the path with the name, and add the next name with <code>||</code>.",
+    "Sort by path to put people under their manager."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Start at 0",
+     "task": "<p>Some people call the top of a tree level 0. Change this query, so that Ada is level <strong>0</strong>.</p>",
+     "starter": [
+      "WITH RECURSIVE tree AS (",
+      "  SELECT staff_id, name,",
+      "    1 AS level",
+      "  FROM staff",
+      "  WHERE manager_id IS NULL",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name,",
+      "    t.level + 1",
+      "  FROM tree AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.manager_id",
+      "    = t.staff_id)",
+      "SELECT name, level FROM tree;"
+     ],
+     "solution": [
+      "WITH RECURSIVE tree AS (",
+      "  SELECT staff_id, name,",
+      "    0 AS level",
+      "  FROM staff",
+      "  WHERE manager_id IS NULL",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name,",
+      "    t.level + 1",
+      "  FROM tree AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.manager_id",
+      "    = t.staff_id)",
+      "SELECT name, level FROM tree;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change only the starting row.</li><li>Every other level goes down by 1 too.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The path is upside down",
+     "task": "<p>Each path should start with Ada. Fix this query.</p>",
+     "starter": [
+      "WITH RECURSIVE tree AS (",
+      "  SELECT staff_id, name,",
+      "    name AS path",
+      "  FROM staff",
+      "  WHERE manager_id IS NULL",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name,",
+      "    s.name || ' > ' || t.path",
+      "  FROM tree AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.manager_id",
+      "    = t.staff_id)",
+      "SELECT path FROM tree",
+      "ORDER BY path;"
+     ],
+     "solution": [
+      "WITH RECURSIVE tree AS (",
+      "  SELECT staff_id, name,",
+      "    name AS path",
+      "  FROM staff",
+      "  WHERE manager_id IS NULL",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name,",
+      "    t.path || ' > ' || s.name",
+      "  FROM tree AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.manager_id",
+      "    = t.staff_id)",
+      "SELECT path FROM tree",
+      "ORDER BY path;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The path of the person above comes first.</li><li>The new name goes at the end.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Furthest from the boss",
+     "task": "<p>Show the <strong>name</strong> of everyone on the <strong>lowest level</strong> of the tree. Find the level with a subquery. Do not type the number 5.</p>",
+     "starter": [
+      "-- Furthest from the boss"
+     ],
+     "solution": [
+      "-- Furthest from the boss",
+      "WITH RECURSIVE tree AS (",
+      "  SELECT staff_id, name,",
+      "    1 AS level",
+      "  FROM staff",
+      "  WHERE manager_id IS NULL",
+      "  UNION ALL",
+      "  SELECT s.staff_id, s.name,",
+      "    t.level + 1",
+      "  FROM tree AS t",
+      "  INNER JOIN staff AS s",
+      "  ON s.manager_id",
+      "    = t.staff_id)",
+      "SELECT name FROM tree",
+      "WHERE level = (",
+      "  SELECT MAX(level)",
+      "  FROM tree);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The step is used twice, as in Section 1.</li><li>Nell and Moe are on level 5.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "cross-join",
+   "lesson": "cross-join",
+   "title": "CROSS JOIN",
+   "intro": "<p>A <strong>CROSS JOIN</strong> pairs every row with every row. Use it for short lists, to make a <strong>grid</strong> of every pair. To pair the rows of one table with each other, a self join with <code>&lt;</code> gives <strong>each pair once</strong>.</p>",
+   "terms": [
+    {
+     "term": "CROSS JOIN",
+     "say": "The keywords that pair every row with every row, on purpose."
+    },
+    {
+     "term": "Grid",
+     "say": "Every possible pair, so you can see which ones are missing."
+    },
+    {
+     "term": "Each pair once",
+     "say": "A test that stops A with B coming back as B with A."
+    }
+   ],
+   "steps": [
+    "Make two short lists, with DISTINCT.",
+    "Multiply their row counts, to see how many pairs you will get.",
+    "Write CROSS JOIN between them, with no ON line.",
+    "To find the gaps, LEFT JOIN the real rows and look for NULL."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-grid.svg",
+     "alt": "A grid made with CROSS JOIN: 7 genres down the side and 4 platforms across the top, so 28 boxes. A number shows how many games the shop has. Nine boxes show 0: Adventure on Console, Music on Handheld, PC and Phone, Puzzle on PC, Racing on Phone, Sport on Handheld and PC, and Strategy on PC."
+    },
+    {
+     "src": "sql-course-3/sql3-pairs.svg",
+     "alt": "Three ways to pair Dot, Edie and Gus. With no test there are 9 pairs, and people are paired with themselves. With the test not equal there are 6 pairs, but Dot with Edie comes back as Edie with Dot. With the test less than there are 3 pairs, each one once."
+    }
+   ],
+   "example": {
+    "title": "the gaps on PC",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change PC to Handheld.</p>",
+    "code": [
+     "WITH genres AS (",
+     "  SELECT DISTINCT genre",
+     "  FROM games),",
+     "platforms AS (",
+     "  SELECT DISTINCT platform",
+     "  FROM games)",
+     "SELECT a.genre",
+     "FROM genres AS a",
+     "CROSS JOIN platforms AS b",
+     "LEFT JOIN games AS g",
+     "ON g.genre = a.genre",
+     "AND g.platform = b.platform",
+     "WHERE g.game_id IS NULL",
+     "AND b.platform = 'PC';"
+    ],
+    "explain": [
+     "The grid has 7 rows for PC, one for each genre.",
+     "4 of them have no game."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM customers\nCROSS JOIN orders",
+     "why": "This pairs every order with every customer, not only with its own.",
+     "right": "FROM customers AS c\nINNER JOIN orders AS o\nON o.customer_id\n  = c.customer_id"
+    },
+    {
+     "wrong": "ON a.staff_id <> b.staff_id",
+     "why": "Each pair comes twice, once each way round.",
+     "right": "ON a.staff_id < b.staff_id"
+    }
+   ],
+   "remember": [
+    "A CROSS JOIN has no ON line. It makes every pair.",
+    "Multiply the row counts before you run it: 20,000 x 1,000 is 20 million rows.",
+    "Use it for small lists, such as a grid of genres and platforms."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How many pairs?",
+     "task": "<p>This query counts the pairs of customers and games. Change it, so that it counts the pairs of <strong>staff</strong> and <strong>games</strong>.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "CROSS JOIN games;"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM staff",
+      "CROSS JOIN games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>14 x 40 = 560.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Trainees with themselves",
+     "task": "<p>The two trainees will work together for a day. This query should show <strong>one</strong> pair, but it shows 4 rows. Fix it.</p>",
+     "starter": [
+      "WITH trainees AS (",
+      "  SELECT staff_id, name",
+      "  FROM staff",
+      "  WHERE job = 'Trainee')",
+      "SELECT a.name AS one,",
+      "  b.name AS two",
+      "FROM trainees AS a",
+      "CROSS JOIN trainees AS b;"
+     ],
+     "solution": [
+      "WITH trainees AS (",
+      "  SELECT staff_id, name",
+      "  FROM staff",
+      "  WHERE job = 'Trainee')",
+      "SELECT a.name AS one,",
+      "  b.name AS two",
+      "FROM trainees AS a",
+      "INNER JOIN trainees AS b",
+      "ON a.staff_id < b.staff_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2 x 2 is 4, and that includes each person with themselves.</li><li>The test < leaves one pair: Moe and Nell.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three assistants",
+     "task": "<p>The people with a job that ends in <code>assistant</code> work in pairs. Show each pair <strong>once</strong>. Put the smaller staff_id in the first column.</p>",
+     "starter": [
+      "-- Pairs of assistants"
+     ],
+     "solution": [
+      "-- Pairs of assistants",
+      "WITH helpers AS (",
+      "  SELECT staff_id, name",
+      "  FROM staff",
+      "  WHERE job LIKE '%assistant')",
+      "SELECT a.name AS one,",
+      "  b.name AS two",
+      "FROM helpers AS a",
+      "INNER JOIN helpers AS b",
+      "ON a.staff_id < b.staff_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>LIKE '%assistant' finds Fay, Hal and Ivy.</li><li>3 people make 3 pairs.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

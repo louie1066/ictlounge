@@ -6061,7 +6061,7 @@ WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "
 # "refuse" with a constraint error and accepts every one in "allow"; each is undone), schema_has ("table" exists, with "columns" if given),
 # view_has ("view" exists, with "columns" if given) and index_has (any index on "table" that starts with "columns", in that order).
 SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "refuses", "schema_has", "view_has", "index_has"}
-SQL_DBS = {"shop-small", "shop-large", "shop-small-fk", "shop-visits"}   # files/sql-course/shop-small.db, and shop-large.db.gz (the big data set, read only)
+SQL_DBS = {"shop-small", "shop-large", "shop-small-fk", "shop-visits", "shop-extra"}   # files/sql-course/shop-small.db, shop-large.db.gz (the big data set, read only) and shop-extra.db (scripts/make_shop_extra.py)
 PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is written: every editor in it starts from that file
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page"}
