@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A house with two doorbell buttons, one at the front and one at the back. The front button is pressed, so F is 1. The back button is not pressed, so B is 0. One of them is 1, so the bell rings and X is 1.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One press is enough</text>
+  <path d="M210 142L320 70L430 142" fill="#fca5a5" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/><rect x="228" y="142" width="184" height="128" fill="#fef3c7" stroke="#1e293b" stroke-width="3"/>
+  <path d="M320 160a28 28 0 0 1 28 28v22l9 13H283l9 -13v-22a28 28 0 0 1 28 -28z" fill="#facc15" stroke="#a16207" stroke-width="3.5" stroke-linejoin="round"/><circle cx="320" cy="231" r="7" fill="#a16207"/><path d="M268 168q-11 20 0 40M372 168q11 20 0 40" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  <rect x="74" y="150" width="50" height="76" rx="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/><circle cx="99" cy="188" r="14" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
+  <path d="M146 190l-26 -9a7 7 0 0 0 -4 13l22 9M146 190v34h40v-40q-14 -14 -40 6z" fill="#fcd9b6" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M124 164H226" fill="none" stroke="#16a34a" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="516" y="150" width="50" height="76" rx="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/><circle cx="541" cy="188" r="14" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+  <path d="M514 164H414" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="20" y="290" width="290" height="70" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="333" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Front pressed?</text>
+  <text x="226" y="333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">F =</text>
+  <circle cx="278" cy="325" r="20" fill="#15803d"/><text x="278" y="332.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="330" y="290" width="290" height="70" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="346" y="333" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Back pressed?</text>
+  <text x="536" y="333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">B =</text>
+  <circle cx="588" cy="325" r="20" fill="#475569"/><text x="588" y="332.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <path d="M165 364V384H280V400" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M475 364V384H360V400" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="180" y="406" width="280" height="62" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="200" y="445" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The bell rings</text>
+  <text x="388" y="445" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X =</text>
+  <circle cx="438" cy="437" r="17" fill="#15803d"/><text x="438" y="443.46" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+</svg>

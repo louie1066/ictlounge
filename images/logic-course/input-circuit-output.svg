@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A signal moves from left to right. A switch on the left is the input. An arrow goes to a box called circuit. Another arrow goes to a lamp on the right, which is the output.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A signal goes in, and a signal comes out</text>
+  <rect x="16" y="90" width="170" height="280" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="101" y="128" font-size="27" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Input</text>
+  <rect x="64" y="160" width="74" height="110" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
+  <rect x="82" y="178" width="38" height="37" rx="5" fill="#16a34a"/>
+  <rect x="82" y="178" width="38" height="75" rx="5" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="101" y="312" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">A switch</text>
+  <text x="101" y="346" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A = 1</text>
+  <path d="M192 215H238" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="246" y="130" width="148" height="170" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="208" font-size="27" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Circuit</text>
+  <text x="320" y="242" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the signal</text>
+  <text x="320" y="266" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">moves along</text>
+  <path d="M400 215H446" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="454" y="90" width="170" height="280" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="539" y="128" font-size="27" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Output</text>
+  <path d="M539.0 178.0L539.0 165.0" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M568.8 190.2L578.0 180.9" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M509.2 190.2L499.9 180.9" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M581.0 220.0L594.0 220.0" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/>
+  <rect x="526.8" y="247.9" width="24.5" height="21.1" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="539" cy="220" r="34" fill="#facc15" stroke="#a16207" stroke-width="3.5"/>
+  <path d="M528.8 237.0L528.8 220L539 228.5L549.2 220L549.2 237.0" fill="none" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/>
+  <text x="539" y="312" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">A lamp</text>
+  <text x="539" y="346" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = 1</text>
+  <text x="320" y="424" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">The input is what you change.</text>
+  <text x="320" y="456" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">The output is what happens.</text>
+</svg>

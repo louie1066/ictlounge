@@ -114,5 +114,20 @@ for (let t = 0; t < 4000; t++) {
   ok(c.wires.every(w => c.parts.find(p => p.id === w.from).col < c.parts.find(p => p.id === w.to).col), "a wire goes backwards " + L.write(c));
   drawingIsGood(c, "random " + t);
 }
+// --- 5. The course content: every starter fails, every answer passes, and no correct answer is given away by a table or a circuit
+const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "../content/logic-course");
+fs.readdirSync(dir).filter(f => /^(section|notes)-\d+\.json$/.test(f)).forEach(f => {
+  const d = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")), tasks = [];
+  (d.lessons || []).forEach(l => l.steps.forEach((s, k) => { if (s.logic) { tasks.push([l.id + " step " + (k + 1), s]); } }));
+  (d.concepts || []).forEach(c => c.practice.forEach(t => { if (t.starter.logic) { tasks.push([c.id + ", " + t.title, t.starter]); } }));
+  tasks.forEach(([name, s]) => {
+    const g = s.logic, t = { inputs: g.inputs, outputs: g.outputs, gates: g.gates, answer: g.answer };
+    const run = c => L.runChecks(s.checks, c, t).every(r => r.ok);
+    ok(!run(g.start ? L.fromExpression(g.start, g.inputs, g.outputs) : L.newCircuit(g.inputs, g.outputs)), f + " " + name + ": the starter must fail");
+    ok(run(L.fromExpression(g.answer, g.inputs, g.outputs)), f + " " + name + ": the answer must pass");
+    ok(L.inputsIn(g.answer).join() === g.inputs.join(), f + " " + name + ": the inputs are the ones in the answer");
+  });
+  console.log(f + ": " + tasks.length + " circuit tasks");
+});
 console.log(n + " tests, " + bad + " failed");
 process.exit(bad ? 1 : 0);

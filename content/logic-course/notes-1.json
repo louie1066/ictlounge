@@ -1,0 +1,886 @@
+{
+ "title": "One Gate at a Time: Notes",
+ "summary": "Detailed notes on inputs and outputs, and on the NOT, AND and OR gates, with symbols, truth tables, worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "inputs-and-outputs",
+   "lesson": "on-and-off",
+   "title": "1, 0, inputs and outputs",
+   "intro": "<p>A computer works with two values only. We write <strong>1</strong> for on and <strong>0</strong> for off. A signal is a 1 or a 0 that moves along a wire.</p><p>An <strong>input</strong> goes into a circuit. An <strong>output</strong> comes out. We name inputs A, B and C, and we name the output X.</p>",
+   "terms": [
+    {
+     "term": "Input",
+     "say": "A signal that goes into a circuit. 1 means on. 0 means off.",
+     "eg": "A switch"
+    },
+    {
+     "term": "Output",
+     "say": "The signal that comes out of a circuit. 1 means on. 0 means off.",
+     "eg": "A lamp"
+    },
+    {
+     "term": "Logic gate",
+     "say": "A part that checks its inputs, follows one rule and gives an output of 1 or 0.",
+     "eg": "AND, OR, NOT"
+    }
+   ],
+   "steps": [
+    "Find the thing you change. This is the input.",
+    "Find the thing that happens. This is the output.",
+    "Give each one a letter.",
+    "Write what 1 means and what 0 means for each letter."
+   ],
+   "images": [
+    {
+     "src": "logic-course/switch-on-off.svg",
+     "alt": "Two light switches. The switch on the left is off, its lamp is dark, and it is written as 0. The switch on the right is on, its lamp is yellow, and it is written as 1."
+    },
+    {
+     "src": "logic-course/input-circuit-output.svg",
+     "alt": "A signal moves from left to right. A switch on the left is the input. An arrow goes to a box called circuit. Another arrow goes to a lamp on the right, which is the output."
+    },
+    {
+     "src": "logic-course/logic-gate-steps.svg",
+     "alt": "A logic gate drawn as a box with three steps inside: check the inputs, follow the rule, give the output. Inputs A and B go in on the left. Output X, which is 1 or 0, comes out on the right."
+    }
+   ],
+   "example": {
+    "title": "a switch and a lamp",
+    "intro": "<p>Tap A. The wire carries the signal to X.</p>",
+    "circuit": {
+     "expr": "A",
+     "mode": "live",
+     "table": false
+    },
+    "explain": [
+     "A is the input, because you change it.",
+     "X is the output, because it shows what happens.",
+     "When A is 1, the wire carries a 1, so X is 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The bell is the input",
+     "why": "The bell is what happens. You press the button, so the button is the input.",
+     "right": "The bell is the output"
+    },
+    {
+     "wrong": "X = 2",
+     "why": "A signal is only 1 or 0.",
+     "right": "X = 1"
+    }
+   ],
+   "remember": [
+    "1 means on and 0 means off.",
+    "A gate takes inputs and gives one output."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One wire",
+     "task": "<p>Join switch A to lamp X. Then tap A to test it.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [],
+       "answer": "A"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "A",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>One wire is enough. It passes the signal on.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The wire's table",
+     "task": "<p>A wire joins A to X. Fill in the table.</p>",
+     "starter": {
+      "table": {
+       "expr": "A"
+      }
+     },
+     "solution": {
+      "expr": "A",
+      "mode": "table"
+     },
+     "explain": "<ul class=\"pc-points\"><li>A wire does not change the signal. X is always the same as A.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Other letters",
+     "task": "<p>The input can have any letter. Join door switch D to lamp X.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "D"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [],
+       "answer": "D"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "D",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>The letter is only a name. It helps you remember what the input is.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "not-gate",
+   "lesson": "the-not-gate",
+   "title": "The NOT gate",
+   "intro": "<p>A <strong>NOT gate</strong> gives the opposite of its input. It changes 0 to 1 and 1 to 0. It is the only gate with one input.</p><p>The <strong>logic expression</strong> is X = NOT A. The symbol is a triangle with a small circle. The circle means “the opposite”.</p>",
+   "terms": [
+    {
+     "term": "NOT gate",
+     "say": "Gives the opposite of its input.",
+     "eg": "1 becomes 0"
+    },
+    {
+     "term": "Logic expression",
+     "say": "A short way to write what a circuit does. X is the output.",
+     "eg": "X = NOT A"
+    },
+    {
+     "term": "Truth table",
+     "say": "A table that lists every possible input and the output for each one.",
+     "eg": "A = 0, X = 1"
+    }
+   ],
+   "circuit": {
+    "expr": "NOT A",
+    "mode": "plain",
+    "table": true
+   },
+   "steps": [
+    "Read the input.",
+    "Change it to the opposite.",
+    "Write the answer in column X."
+   ],
+   "images": [
+    {
+     "src": "logic-course/not-fridge.svg",
+     "alt": "Two fridges. The first has its door closed, so the door is 1 and the light is 0. The second has its door open, so the door is 0 and the light is 1. The light is always the opposite of the door."
+    },
+    {
+     "src": "logic-course/not-gate-symbol.svg",
+     "alt": "The NOT gate symbol with labels. Input A comes in on the left. The gate is a triangle with a small circle at its tip. The label says that the small circle means the opposite. Output X goes out on the right."
+    },
+    {
+     "src": "logic-course/truth-table-parts.svg",
+     "alt": "A truth table for X = NOT A with labels. Column A is the input. Column X is the output. Each row is one possible input. In row 1, A is 0 and X is 1. In row 2, A is 1 and X is 0."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 1",
+    "intro": "<p><strong>Question:</strong> X = NOT A. A is 1. What is X?</p>",
+    "circuit": {
+     "expr": "NOT A",
+     "mode": "live",
+     "table": true
+    },
+    "explain": [
+     "A is 1.",
+     "NOT gives the opposite.",
+     "The opposite of 1 is 0, so <strong>X = 0</strong>. Tap A to check it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "NOT 0 = 0",
+     "why": "NOT never keeps the input the same.",
+     "right": "NOT 0 = 1"
+    },
+    {
+     "wrong": "X = A NOT B",
+     "why": "NOT has only one input, and it goes before the letter.",
+     "right": "X = NOT A"
+    },
+    {
+     "wrong": "A triangle with no circle",
+     "why": "The small circle is part of the symbol. Without it, the drawing does not mean NOT.",
+     "right": "A triangle with a small circle"
+    }
+   ],
+   "remember": [
+    "NOT gives the opposite.",
+    "NOT has only one input.",
+    "A truth table lists every possible input."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The NOT table",
+     "task": "<p>Fill in the truth table for X = NOT A.</p>",
+     "starter": {
+      "table": {
+       "expr": "NOT A"
+      }
+     },
+     "solution": {
+      "expr": "NOT A",
+      "mode": "table"
+     },
+     "explain": "<ul class=\"pc-points\"><li>X is always the opposite of A.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The quiet light",
+     "task": "<p>A light is on when a room is <strong>not</strong> noisy. N = 1 when it is noisy. Build the circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "N"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "NOT N"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "NOT N",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>The light is the opposite of N, so use NOT.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three NOT gates",
+     "task": "<p>This circuit has three NOT gates. It does the same job as one. Make it with only one NOT gate.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "NOT A",
+       "start": "NOT (NOT (NOT A))"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "NOT A",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>Two NOT gates turn the signal back to how it was.</li><li>So three NOT gates do the same as one.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "and-gate",
+   "lesson": "the-and-gate",
+   "title": "The AND gate",
+   "intro": "<p>An <strong>AND gate</strong> gives 1 only when both inputs are 1. If one input is 0, the output is 0.</p><p>The logic expression is X = A AND B. The symbol has a flat back and a round front.</p>",
+   "terms": [
+    {
+     "term": "AND gate",
+     "say": "Gives 1 only when both inputs are 1.",
+     "eg": "1 AND 1 = 1",
+     "mark": "AND"
+    }
+   ],
+   "circuit": {
+    "expr": "A AND B",
+    "mode": "plain",
+    "table": true
+   },
+   "steps": [
+    "Write the inputs in order: 00, 01, 10, 11.",
+    "Look at one row at a time.",
+    "Ask: are both inputs 1?",
+    "Write 1 for yes and 0 for no."
+   ],
+   "images": [
+    {
+     "src": "logic-course/and-microwave.svg",
+     "alt": "A microwave with two checks. Is the door closed? Yes, so D is 1. Is Start pressed? Yes, so S is 1. Both are 1, so the microwave starts and X is 1."
+    },
+    {
+     "src": "logic-course/four-rows.svg",
+     "alt": "How to list two inputs. Column A is 0, 0, 1, 1. Column B is 0, 1, 0, 1. Together the four rows are 00, 01, 10 and 11, which is counting in binary from 0 to 3."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 0 and B = 1",
+    "intro": "<p><strong>Question:</strong> X = A AND B. A is 0 and B is 1. What is X?</p>",
+    "circuit": {
+     "expr": "A AND B",
+     "mode": "live",
+     "table": true
+    },
+    "explain": [
+     "A is 0 and B is 1.",
+     "AND needs both inputs to be 1.",
+     "A is not 1, so <strong>X = 0</strong>. Tap the switches to check it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "1 AND 0 = 1",
+     "why": "One input is not enough. Both must be 1.",
+     "right": "1 AND 0 = 0"
+    },
+    {
+     "wrong": "Rows: 00, 01, 11",
+     "why": "Row 10 is missing. Two inputs always make 4 rows.",
+     "right": "Rows: 00, 01, 10, 11"
+    }
+   ],
+   "remember": [
+    "AND needs both inputs to be 1.",
+    "Two inputs make 4 rows: 00, 01, 10, 11."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The AND table",
+     "task": "<p>Fill in the truth table for X = A AND B.</p>",
+     "starter": {
+      "table": {
+       "expr": "A AND B"
+      }
+     },
+     "solution": {
+      "expr": "A AND B",
+      "mode": "table"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Only row 11 gives 1.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The bike light",
+     "task": "<p>A bike light is on when it is dark <strong>and</strong> the bike moves. D = 1 when it is dark. M = 1 when the bike moves. Build the circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "D",
+        "M"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "D AND M"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "D AND M",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>Both must be true, so use AND.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Take one gate away",
+     "task": "<p>This circuit must do X = A AND B. Every row is wrong. Fix it and use only one gate.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "A AND B",
+       "start": "NOT (A AND B)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "A AND B",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>The NOT gate changed every output to the opposite.</li><li>Delete it and join the AND gate to X.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "or-gate",
+   "lesson": "the-or-gate",
+   "title": "The OR gate",
+   "intro": "<p>An <strong>OR gate</strong> gives 1 when one input is 1, or both are. It gives 0 only when both inputs are 0.</p><p>The logic expression is X = A OR B. The symbol has a curved back and a pointed front.</p>",
+   "terms": [
+    {
+     "term": "OR gate",
+     "say": "Gives 1 when one input is 1, or both are.",
+     "eg": "1 OR 0 = 1",
+     "mark": "OR"
+    }
+   ],
+   "circuit": {
+    "expr": "A OR B",
+    "mode": "plain",
+    "table": true
+   },
+   "steps": [
+    "Write the inputs in order: 00, 01, 10, 11.",
+    "Look at one row at a time.",
+    "Ask: is there a 1 in this row?",
+    "Write 1 for yes and 0 for no."
+   ],
+   "images": [
+    {
+     "src": "logic-course/or-doorbell.svg",
+     "alt": "A house with two doorbell buttons, one at the front and one at the back. The front button is pressed, so F is 1. The back button is not pressed, so B is 0. One of them is 1, so the bell rings and X is 1."
+    },
+    {
+     "src": "logic-course/and-or-tables.svg",
+     "alt": "The truth tables for AND and OR side by side. AND gives 0, 0, 0, 1. OR gives 0, 1, 1, 1. The rows 01 and 10 are marked because they are the only rows where the two gates are different."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 1 and B = 1",
+    "intro": "<p><strong>Question:</strong> X = A OR B. A is 1 and B is 1. What is X?</p>",
+    "circuit": {
+     "expr": "A OR B",
+     "mode": "live",
+     "table": true
+    },
+    "explain": [
+     "A is 1 and B is 1.",
+     "OR gives 1 when one input is 1, or both are.",
+     "Both are 1, so <strong>X = 1</strong>. Tap the switches to check it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "1 OR 1 = 0",
+     "why": "OR also gives 1 when both inputs are 1.",
+     "right": "1 OR 1 = 1"
+    },
+    {
+     "wrong": "1 OR 1 = 2",
+     "why": "OR does not add numbers. The output is only 1 or 0.",
+     "right": "1 OR 1 = 1"
+    }
+   ],
+   "remember": [
+    "OR needs only one input to be 1.",
+    "OR also gives 1 when both inputs are 1."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The OR table",
+     "task": "<p>Fill in the truth table for X = A OR B.</p>",
+     "starter": {
+      "table": {
+       "expr": "A OR B"
+      }
+     },
+     "solution": {
+      "expr": "A OR B",
+      "mode": "table"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Every row with a 1 in it gives 1.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The phone",
+     "task": "<p>A phone buzzes when there is a call <strong>or</strong> a message. C = 1 for a call. M = 1 for a message. Build the circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "C",
+        "M"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "C OR M"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "C OR M",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>One of them is enough, so use OR.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The wrong gate",
+     "task": "<p>This circuit must do X = A OR B. Test it, find the mistake and fix it.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "A OR B",
+       "start": "A AND B"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "A OR B",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>The gate was AND. Rows 01 and 10 were wrong.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "choose-the-gate",
+   "lesson": "which-gate-is-it",
+   "title": "Choose the right gate",
+   "intro": "<p>You can recognise a gate in three ways: from its <strong>symbol</strong>, from its <strong>truth table</strong>, or from a <strong>story</strong>.</p><p>In a story, look for the words “and”, “or” and “not”.</p>",
+   "terms": [
+    {
+     "term": "Symbol",
+     "say": "The shape we draw for a gate. Each gate has its own shape.",
+     "eg": "The NOT triangle and circle"
+    }
+   ],
+   "steps": [
+    "For a symbol, look at the back first: flat is AND, curved is OR, and a triangle is NOT.",
+    "For a table, count the inputs. One input means NOT.",
+    "Then read column X: 0, 0, 0, 1 is AND, and 0, 1, 1, 1 is OR.",
+    "For a story, underline the key word. Then write what 1 means for each input."
+   ],
+   "images": [
+    {
+     "src": "logic-course/three-symbols.svg",
+     "alt": "The three gate symbols with their names. AND has a flat back and a round front. OR has a curved back and a pointed front. NOT is a triangle with a small circle at its tip."
+    },
+    {
+     "src": "logic-course/story-to-circuit.svg",
+     "alt": "A story turned into a circuit in three steps. 1, underline the key word: the light is on when it is dark and someone moves. 2, give each input a letter: D is dark, M is someone moves. 3, pick the gate: the word and means the AND gate, so X = D AND M."
+    }
+   ],
+   "example": {
+    "title": "a story",
+    "intro": "<p><strong>Question:</strong> A tap runs when a hand is near or the lever is pushed. H = 1 when a hand is near. L = 1 when the lever is pushed. Draw the circuit.</p>",
+    "circuit": {
+     "expr": "H OR L",
+     "mode": "live",
+     "table": true
+    },
+    "explain": [
+     "The key word is “or”.",
+     "The inputs are H and L. The output is X, the tap.",
+     "“Or” means the OR gate, so <strong>X = H OR L</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Flat back = OR",
+     "why": "OR has a curved back. A flat back is AND.",
+     "right": "Flat back = AND"
+    },
+    {
+     "wrong": "“not closed”: X = C",
+     "why": "C = 1 means closed. The word “not” needs a NOT gate.",
+     "right": "“not closed”: X = NOT C"
+    }
+   ],
+   "remember": [
+    "AND has a flat back and a round front.",
+    "OR has a curved back and a pointed front.",
+    "NOT is a triangle with a small circle."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Read the symbol",
+     "task": "<p>Look at the symbol. Fill in its truth table.</p>",
+     "starter": {
+      "table": {
+       "expr": "A AND B"
+      },
+      "circuit": {
+       "expr": "A AND B",
+       "mode": "plain",
+       "table": false,
+       "unnamed": true
+      }
+     },
+     "solution": {
+      "expr": "A AND B",
+      "mode": "table"
+     },
+     "explain": "<ul class=\"pc-points\"><li>A flat back means AND.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "From table to circuit",
+     "task": "<p>Build a circuit with this truth table. Use one gate.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "A OR B"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ],
+      "circuit": {
+       "expr": "A OR B",
+       "mode": "table"
+      }
+     },
+     "solution": {
+      "expr": "A OR B",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>Column X is 0, 1, 1, 1. This is OR.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A safe machine",
+     "task": "<p>A machine runs when the cover is down <strong>and</strong> the key is turned. C = 1 when the cover is down. K = 1 when the key is turned. Build the circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "C",
+        "K"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "C AND K"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "C AND K",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>Both must be true, so use AND.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

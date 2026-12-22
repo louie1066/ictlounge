@@ -9632,8 +9632,32 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-zoom .quiz-button { min-width: 44px; }
 .lb .lb-tools .hc-fullbtn { display: inline-flex; }   /* on phones too, as in the simulator */
 .lb-why { margin: 6px 0 10px; }
+.lb-bar[hidden], .lb .lg-bits[hidden] { display: none; }
 .lb-proof { margin-top: 10px; }
 .lb-proof .lesson-table { width: auto; min-width: 0; margin: 8px 0 0; }
 .lb-proof :is(th, td) { width: 3.2rem; padding: 6px 8px; text-align: center; }
 .lb--full .lb-frame { height: calc(100dvh - 21rem); min-height: 230px; overflow: auto; }
 @media (max-width: 767.98px) { .lb-add { flex: 1 1 0; padding: 2px 4px; gap: 3px; font-size: 0.95rem; } .lb-tools .pc-submit { flex: 1 1 auto; } .lb-zoom { margin-left: 0; } }
+
+/* Circuits in lessons and notes, and the truth table to fill in */
+.lb-live { margin: 14px 0; }
+.lb-live .lb { margin: 0; }
+.lb-live .lb-side { margin-top: 12px; overflow-x: auto; }
+.lb-live .lesson-table, .lb-fill .lesson-table { margin: 0; }
+.lb-table :is(th, td) { min-width: 2.9rem; }
+.lb-live tr.lg-now td { outline: 2px solid #f59e0b; outline-offset: -2px; }
+.lb-live tr.lg-now td.tt-in { background: #fef3c7; color: #1f2937; }
+.lb-live.has-table .lb-table tbody tr { cursor: default; }
+@media (min-width: 640px) { .lb-live.has-table { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; } .lb-live.has-table .lb-side { margin-top: 0; } }
+.lb-mystery { font: 700 28px Consolas, monospace; fill: var(--text); text-anchor: middle; pointer-events: none; }
+.lb-table-how { margin: 0 0 10px; }
+.lb-fill .tt-table td.tt-out { padding: 4px 8px; background: none; }
+.lb-cell { position: relative; width: 52px; height: 44px; padding: 0; font: 700 1.15rem Consolas, monospace; color: var(--text); background: var(--surface); border: 2px solid var(--text-muted); border-radius: 6px; cursor: pointer; }
+.lb-cell:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lb-cell.is-wrong { border-color: #dc2626; border-width: 3px; }
+.lb-cell.is-wrong::after { content: "\2717"; position: absolute; top: 0; right: 3px; font-size: 0.8rem; color: #b91c1c; }
+.lb-cell.is-right { border-color: #15803d; opacity: 1; }
+:root[data-theme="dark"] .lb-cell.is-wrong { border-color: #f87171; }
+:root[data-theme="dark"] .lb-cell.is-wrong::after { color: #f87171; }
+:root[data-theme="dark"] .lb-cell.is-right { border-color: #4ade80; }
+@media print { .lb-bar, .lb-edit, .lb-tools, .lb .lg-bits, .lb-swipe, .lb-tip, .lb .pc-reset-row, .lb .lb-why { display: none !important; } }
