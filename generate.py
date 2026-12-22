@@ -3722,6 +3722,7 @@ NEWS_PAGERS = {
     "news": [("prev", "Previous", "Home", "../index.html"), ("next", "Next", "Gaming News", "../gaming/index.html")],
     "gaming": [("prev", "Previous", "Tech News", "../news/index.html"), ("next", "Next", "Blog", "../blog/index.html")],
 }
+BLOG_PAGER = [("prev", "Previous", "Gaming News", "../gaming/index.html"), ("next", "Next", "Computing History", "computing-history/index.html")]
 HISTORY_PAGERS = {
     "computing-history": [("prev", "Previous", "Blog", "../index.html"), ("next", "Next", "Gaming History", "../gaming-history/index.html")],
     "gaming-history": [("prev", "Previous", "Computing History", "../computing-history/index.html"), ("next", "Next", "Video Game Articles", "../video-games/index.html")],
@@ -4639,7 +4640,7 @@ def blog_index_content(page_no=1):
         f'{blog_tabs()}',
         f'<section class="lx-sec lx-sec--paper" id="categories" aria-labelledby="blog-cats"><div class="lx-in"><h2 id="blog-cats">Categories</h2><div class="shelves">{categories}</div></div></section>'
         f'<section class="lx-sec" aria-labelledby="blog-latest"><div class="lx-in"><h2 id="blog-latest">Latest articles</h2>{blog_stories(BLOG["posts"], "../", lambda p: blog_url(p).removeprefix("blog/"), page=page_no)}</div></section>',
-        blog_side(), side_class=" lx-layout--blog"
+        blog_side(), landing_pager(BLOG_PAGER), side_class=" lx-layout--blog"
     )
 
 
