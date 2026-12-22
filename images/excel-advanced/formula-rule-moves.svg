@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The rule =C2&gt;B2 is typed for cell C2. Excel tests =C3&gt;B3 for C3 and =C4&gt;B4 for C4. 1150 is more than 900 and 365 is more than 300, so C2 and C4 are red</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Write one rule. Excel moves it.</text>
+  <rect x="24" y="70" width="348" height="282" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="70" width="348" height="34" fill="#e5e7eb"/>
+  <rect x="24" y="70" width="36" height="282" fill="#e5e7eb"/>
+  <path d="M60 70V352" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M164 70V352" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M268 70V352" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M372 70V352" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 104H372" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 166H372" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 228H372" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 290H372" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 352H372" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="112.0" y="95" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="216.0" y="95" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="320.0" y="95" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="42.0" y="142.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="42.0" y="204.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="42.0" y="266.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="42.0" y="328.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="68" y="142.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Room</text>
+  <text x="172" y="142.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Budget</text>
+  <text x="276" y="142.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Spent</text>
+  <text x="68" y="204.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Kitchen</text>
+  <text x="260" y="204.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">900</text>
+  <text x="68" y="266.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Hall</text>
+  <text x="260" y="266.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">200</text>
+  <text x="364" y="266.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">180</text>
+  <text x="68" y="328.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Garden</text>
+  <text x="260" y="328.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">300</text>
+  <rect x="269" y="167" width="102" height="60" fill="#FFC7CE"/>
+  <text x="364" y="205" font-size="21" text-anchor="end" fill="#9C0006" font-weight="700" xml:space="preserve">1150</text>
+  <rect x="269" y="291" width="102" height="60" fill="#FFC7CE"/>
+  <text x="364" y="329" font-size="21" text-anchor="end" fill="#9C0006" font-weight="700" xml:space="preserve">365</text>
+  <path d="M378 197H406" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="420" y="171" width="196" height="52" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="518" y="206" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=C2&gt;B2</text>
+  <path d="M378 259H406" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="420" y="233" width="196" height="52" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="518" y="268" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=C3&gt;B3</text>
+  <path d="M378 321H406" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="420" y="295" width="196" height="52" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="518" y="330" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=C4&gt;B4</text>
+  <rect x="24" y="376" width="592" height="78" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="320" y="408" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You type the rule for C2, the top-left cell.</text>
+  <text x="320" y="438" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">TRUE turns the cell red. FALSE does nothing.</text>
+</svg>

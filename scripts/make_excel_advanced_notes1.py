@@ -14,7 +14,7 @@ LESSONS = {les["id"]: les for les in json.loads((XC / "section-1.json").read_tex
 JS = """const A=globalThis.ExcelAdvanced=require(process.argv[1]);const X=require(process.argv[2]);const i=JSON.parse(require('fs').readFileSync(0,'utf8'));
 const d=A.solve(i.sheet,i.lines),st=s=>({fz:s.fz,unlocked:Object.keys(s.un),prot:s.prot,notes:s.notes});
 const vals=d.sheets.map((s,k)=>{const h=X.makeSheet(s.cells,d.names,A.otherOf(d,k)),o={};Object.keys(s.cells).forEach(c=>{o[c]=i.look?X.fmtValue(h.value(c),s.fmts[c],s.cells[c]):X.display(h.value(c))});return o});
-console.log(JSON.stringify({tabs:d.tabs,names:d.names,wprot:d.wprot,sheets:d.sheets.map(s=>({cells:s.cells,fmts:s.fmts,dv:s.dv,state:st(s)})),vals}))"""
+console.log(JSON.stringify({tabs:d.tabs,names:d.names,wprot:d.wprot,cf:d.cf,sheets:d.sheets.map(s=>({cells:s.cells,fmts:s.fmts,dv:s.dv,state:st(s)})),vals}))"""
 
 
 def solve(sheet, lines, shows=None):
@@ -29,6 +29,8 @@ def solve(sheet, lines, shows=None):
         assert got["vals"][k].get(c) == want, (key, got["vals"][k].get(c), want)
     out = {k: v for k, v in sheet.items() if k not in ("open", "target")} | {"cells": got["sheets"][0]["cells"], "dv": got["sheets"][0]["dv"], "named": got["names"],
                                                                             "state": got["sheets"][0]["state"] | {"wprot": got["wprot"]}}
+    if got["cf"]:
+        out["cf"] = got["cf"]
     if look:
         out["fmt"] = got["sheets"][0]["fmts"]
     if len(got["sheets"]) > 1:

@@ -146,7 +146,8 @@
   function SyntaxErr(msg) { this.msg = msg; }
   var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK", "AND", "OR", "NOT", "VLOOKUP", "HLOOKUP", "XLOOKUP",
     "LEFT", "RIGHT", "MID", "FIND", "LEN", "TRIM", "VALUE",   // this line: Excel Advanced, Section 2
-    "DATE", "DAY", "MONTH", "YEAR", "WEEKDAY", "TIME"];   // Excel Advanced, Section 3
+    "DATE", "DAY", "MONTH", "YEAR", "WEEKDAY", "TIME",   // Excel Advanced, Section 3
+    "IFS", "MAXIFS", "MINIFS", "MAXA", "IFERROR", "ISERROR"];   // Excel Advanced, Section 4
 
   /* A reference to another sheet or file: Prices!A2, 'Price list'!A2, prices.csv!A2 or [prices.csv]prices!A2. The key of such a cell is
      the sheet's name in capitals, ! and the cell: PRICES!A2. */
@@ -542,6 +543,39 @@
     if (first < 0) { throw bad(); }
     return (p.w - first + 7) % 7 + 1;
   }
+  /* Decisions and errors (Excel Advanced, Section 4). IFS gives the answer of the first true test, or #N/A. MAXIFS and MINIFS start with the
+     cells to search for the biggest or smallest number, and give 0 when no row fits. MAXA counts TRUE as 1, and FALSE and text as 0.
+     IFERROR and ISERROR look at the result of any formula, so they catch an error that is thrown as well as one that a cell holds. */
+  function decideFn(node, get) {
+    var name = node.name, a = node.args, i, v;
+    if (name === "IFS") {
+      if (a.length < 2 || a.length % 2) { throw new XlError("#N/A"); }
+      for (i = 0; i < a.length; i += 2) {
+        if (toBool(evalNode(a[i], get))) { return a[i + 1].type === "blank" ? 0 : evalNode(a[i + 1], get); }
+      }
+      throw new XlError("#N/A");
+    }
+    if (name === "MAXIFS" || name === "MINIFS") {
+      needArgs(node, 3, 253);
+      var hit = ifsRows(a[0], a.slice(1), get), nums = [];
+      hit.rows.forEach(function (r) { v = get(hit.base[r]); if (isErr(v)) { throw v; } if (typeof v === "number") { nums.push(v); } });
+      return nums.length ? Math[name === "MAXIFS" ? "max" : "min"].apply(null, nums) : 0;
+    }
+    if (name === "MAXA") {
+      needArgs(node, 1, 255);
+      var all = [];
+      a.forEach(function (arg) {
+        var got = argValues(arg, get);
+        got.values.forEach(function (x) { if (isErr(x)) { throw x; } if (x !== null) { all.push(typeof x === "string" && got.range ? 0 : toNum(x)); } });
+      });
+      return all.length ? Math.max.apply(null, all) : 0;
+    }
+    needArgs(node, name === "IFERROR" ? 2 : 1, name === "IFERROR" ? 2 : 1);
+    try { v = evalNode(a[0], get); } catch (e) { if (!(e instanceof XlError)) { throw e; } v = e; }
+    if (name === "ISERROR") { return isErr(v); }
+    if (isErr(v)) { v = a[1].type === "blank" ? null : evalNode(a[1], get); }
+    return v === null ? 0 : v;
+  }
   function callFn(node, get) {
     var name = node.name, args = node.args;
     if (FUNCS.indexOf(name) === -1) { throw new XlError("#NAME?"); }
@@ -549,6 +583,7 @@
     switch (name) {
       case "LEFT": case "RIGHT": case "MID": case "FIND": case "LEN": case "TRIM": case "VALUE": return textFn(node, get);
       case "DATE": case "DAY": case "MONTH": case "YEAR": case "WEEKDAY": case "TIME": return dateFn(node, get);
+      case "IFS": case "MAXIFS": case "MINIFS": case "MAXA": case "IFERROR": case "ISERROR": return decideFn(node, get);
       case "SUM": needArgs(node, 1, 255); return numbersOf(args, get).reduce(function (s, x) { return s + x; }, 0);
       case "AVERAGE":
         needArgs(node, 1, 255);
@@ -708,7 +743,11 @@
       cache[key] = v;
       return v;
     }
-    return { value: value, info: function (key) { value(key); return notes[key] || {}; } };
+    function calc(raw) {   // a formula that is not in a cell (a conditional formatting rule): its result, or an XlError
+      try { var ast = parseFormula(raw.slice(1)); return evalNode(hasNames ? resolveNames(ast, names) : ast, value); }
+      catch (e) { if (e instanceof XlError) { return e; } return new XlError("#NAME?"); }
+    }
+    return { value: value, calc: calc, info: function (key) { value(key); return notes[key] || {}; } };
   }
 
   // A parsed formula from the second sheet: B2 there means the second sheet's B2, so every reference with no sheet name gets that sheet's name
@@ -1342,6 +1381,11 @@
       // Conditional formatting (Section 8): "Highlight C2:C7: less than 5 (red)" (greater than, less than, equal to; red, yellow or
       // green, red if left out), "Clear rules C2:C7" (the rules on those cells), "Clear rules" (every rule on the sheet)
       if ((m = /^\s*Clear rules(?:\s+([A-Za-z]{1,3}\d+(?::[A-Za-z]{1,3}\d+)?))?\s*$/i.exec(line))) { out.push({ cfclear: m[1] ? boxText(boxOf(m[1].toUpperCase())) : null }); return; }
+      // Excel Advanced, Section 4: "Highlight A2:D9: formula =$D2="Late" (red)" (New Rule > Use a formula)
+      if ((m = /^\s*Highlight\s+([A-Za-z]{1,3}\d+(?::[A-Za-z]{1,3}\d+)?)\s*:\s*formula\s+(=.+?)\s*(?:\((red|yellow|green)\))?\s*$/i.exec(line))) {
+        out.push(boxOf(m[1].toUpperCase()) && !syntaxProblem(m[2]) ? { cf: { range: boxText(boxOf(m[1].toUpperCase())), op: "formula", v: m[2], style: (m[3] || "red").toLowerCase() } } : null);
+        return;
+      }
       if ((m = /^\s*Highlight\s+([A-Za-z]{1,3}\d+(?::[A-Za-z]{1,3}\d+)?)\s*:\s*(greater than|less than|equal to)\s+(.+?)\s*(?:\((\w+)\))?\s*$/i.exec(line))) {
         var cop = { "greater than": "gt", "less than": "lt", "equal to": "eq" }[m[2].toLowerCase().replace(/\s+/g, " ")];
         var sty = (m[4] || "red").toLowerCase(), cb = boxOf(m[1].toUpperCase());
@@ -1738,8 +1782,10 @@
   /* ---------- 4e. Conditional formatting (Section 8): Home > Conditional Formatting > Highlight Cells Rules ----------
      A rule is { range: "C2:C7", op: "gt" | "lt" | "eq", v: 5 or "Reorder", style: "red" | "yellow" | "green" }. A sheet keeps its
      rules newest first, as Excel lists them: when two rules colour the same cell, the newest one wins. An empty cell counts as 0
-     (or as empty text when the value is text), and text counts as greater than any number, as in Excel. */
-  var CF_OPS = { gt: ["Greater Than", "greater than"], lt: ["Less Than", "less than"], eq: ["Equal To", "equal to"] };
+     (or as empty text when the value is text), and text counts as greater than any number, as in Excel.
+     Excel Advanced, Section 4: op "formula" has a formula in v, written for the top-left cell of the range. It moves with each cell, as a
+     copied formula does ($ keeps a column or row), and colours the cell when the result is TRUE or a number other than 0. */
+  var CF_OPS = { gt: ["Greater Than", "greater than"], lt: ["Less Than", "less than"], eq: ["Equal To", "equal to"], formula: ["Formula", "where this formula is true"] };
   var CF_STYLES = { red: ["Light Red Fill with Dark Red Text", "#FFC7CE", "#9C0006", "light red fill"],
                     yellow: ["Yellow Fill with Dark Yellow Text", "#FFEB9C", "#9C5700", "yellow fill"],
                     green: ["Green Fill with Dark Green Text", "#C6EFCE", "#006100", "green fill"] };
@@ -1759,6 +1805,11 @@
     var c = compare(v === "" ? null : v, rule.v);
     return rule.op === "gt" ? c > 0 : rule.op === "lt" ? c < 0 : c === 0;
   }
+  function cfMeets(rule, sh, cells, key) {   // does the rule colour this cell now?
+    if (rule.op !== "formula") { return cfPass(rule, (cells[key] || "") === "" ? null : sh.value(key)); }
+    var b = boxOf(rule.range), r = parseRef(key), v = sh.calc(shiftFormula(rule.v, r.col - b.c1, r.row - b.r1));
+    return v === true || typeof v === "number" && v !== 0;
+  }
   function boxesMeet(a, b) { return a.c1 <= b.c2 && b.c1 <= a.c2 && a.r1 <= b.r2 && b.r1 <= a.r2; }
   function inBox(b, key) { var r = parseRef(key); return !!r && r.col >= b.c1 && r.col <= b.c2 && r.row >= b.r1 && r.row <= b.r2; }
   // The style that colours a cell now ("red", "yellow", "green"), or "" (sh: makeSheet(cells))
@@ -1766,8 +1817,7 @@
     var hit = "";
     (rules || []).some(function (r) {
       if (!inBox(boxOf(r.range), key)) { return false; }
-      var v = (cells[key] || "") === "" ? null : sh.value(key);
-      if (cfPass(r, v)) { hit = r.style; return true; }
+      if (cfMeets(r, sh, cells, key)) { hit = r.style; return true; }
       return false;
     });
     return hit;
@@ -1776,11 +1826,34 @@
   function cfWords(r) { return CF_OPS[r.op][0] + " " + cfShow(r.v) + " (" + CF_STYLES[r.style][3] + ")"; }
   function sameCrit(a, b) { return typeof b === "number" ? typeof a === "number" && Math.abs(a - b) < 1e-9 : typeof a !== "number" && loose(a) === loose(b); }
   /* The cond_format check: the range "cell" (such as C2:C7) has a rule "rule" (gt, lt or eq) with the value "value"; "style" (red, yellow
-     or green) if it matters; "only": true when that range must have no other rule (an old wrong rule left behind). */
-  function checkCond(c, rules) {
+     or green) if it matters; "only": true when that range must have no other rule (an old wrong rule left behind).
+     "rule": "formula": the learner's formula does not have to match "value" (the model formula), but it must colour the same cells, now and
+     after each change in "try", such as [{"D3": "Late"}]. st: { cells, names, other }. */
+  function formulaMiss(rule, c, st) {   // "" or what is wrong
+    var model = { range: rule.range, op: "formula", v: c.value }, bad = "";
+    [{}].concat(c.try || []).some(function (change) {
+      var cells = Object.assign({}, st.cells, change), sh = makeSheet(cells, st.names, st.other), now = !Object.keys(change).length;
+      return boxKeys(boxOf(rule.range)).some(function (k) {
+        var is = cfMeets(rule, sh, cells, k), want = cfMeets(model, sh, cells, k);
+        if (is === want) { return false; }
+        bad = "the rule " + rule.v + (is ? " colours " : " does not colour ") + k + (now ? "" : " when " + Object.keys(change).map(function (x) { return x + " changes to " + (change[x] || "nothing"); }).join(" and "));
+        return true;
+      });
+    });
+    return bad;
+  }
+  function checkCond(c, rules, st) {
     rules = rules || [];
     var want = boxText(boxOf(c.cell)), on = rules.filter(function (r) { return r.range === want; });
     if (!rules.length) { return { ok: false, got: "there is no conditional formatting rule yet" }; }
+    if (on.length && c.rule === "formula") {
+      var byF = on.filter(function (r) { return r.op === "formula"; });
+      if (!byF.length) { return { ok: false, got: "the rule on " + want + " does not use a formula" }; }
+      var miss = formulaMiss(byF[0], c, st);
+      if (miss) { return { ok: false, got: miss }; }
+      if (c.style && byF[0].style !== c.style) { return { ok: false, got: "the rule uses " + CF_STYLES[byF[0].style][3] }; }
+      return c.only && on.length > 1 ? { ok: false, got: want + " still has another rule: " + cfWords(on.filter(function (r) { return r !== byF[0]; })[0]) } : { ok: true, got: "" };
+    }
     if (!on.length) { return { ok: false, got: (rules.length > 1 ? "the rules are on " : "the rule is on ") + rules.map(function (r) { return r.range; }).join(", ") }; }
     var hit = on.filter(function (r) { return r.op === c.rule && sameCrit(r.v, cfCrit(c.value)); });
     if (!hit.length) { return { ok: false, got: "the rule on " + want + " is " + cfWords(on[0]) }; }
@@ -2152,7 +2225,7 @@
         return { ok: dc.ok, message: dc.ok ? "" : String(c.fail || "Not yet.").replace("{got}", dc.got) };
       }
       if (c.type === "cond_format") {
-        var cc = boxOf(c.cell) ? checkCond(c, ex.cf) : { ok: false, got: "" };
+        var cc = boxOf(c.cell) ? checkCond(c, ex.cf, { cells: cells, names: ex.names, other: ex.other }) : { ok: false, got: "" };
         return { ok: cc.ok, message: cc.ok ? "" : String(c.fail || "Not yet.").replace("{got}", cc.got) };
       }
       if (c.type === "chart") {
@@ -2553,7 +2626,7 @@
     if (cfg.adv.length) {   // what js/excel-advanced.js may read and change here
       adv = ADV().attach({
         cfg: cfg, sheet: o.sheet, n: n, coarse: coarse, root: root, scroll: scroll, tds: tds, colHeads: colHeads, rowHeads: rowHeads, cellIn: cellIn, bar: bar, elx: elx,
-        get: function () { return { cells: cells, fmts: fmts, dv: dv, names: names, w: widths }; },
+        get: function () { return { cells: cells, fmts: fmts, dv: dv, cf: cf, names: names, w: widths }; },
         setNames: function (v) { names = v; }, setDv: function (v) { dv = v; }, use: useSheet, given: given,
         sel: function () { return { col: sel.col, row: sel.row }; }, box: box, select: select, commit: commit, format: format, editing: function () { return editing; },
         pushUndo: function (g) { undo.push(g); if (undo.length > 100) { undo.shift(); } }, clearUndo: function () { undo = newUndo(); }, clearClip: function () { clip = null; },
@@ -2764,6 +2837,9 @@
           ctl["cf-" + op] = btn(cfg2, "xl-rb-cf xl-rb-cf-" + op, '<span class="xl-cf-sym" aria-hidden="true">' + { gt: "&gt;", lt: "&lt;", eq: "=" }[op] + "</span><span>" + CF_OPS[op][0] + "\u2026</span>",
             "Highlight Cells Rules > " + CF_OPS[op][0] + ": colour the selected cells that are " + CF_OPS[op][1] + " a value", function () { openCfBox(op); });
         });
+        if (cfg.adv.indexOf("rules") !== -1) {   // Excel Advanced, Section 4
+          btn(cfg2, "xl-rb-cf xl-rb-cf-new", "New Rule\u2026", "New Rule > Use a formula to determine which cells to format", function () { openRuleBox(); });
+        }
         ctl.cfclear = pick(cfg2, "xl-rs-cfclear", "Clear Rules", [["", "Clear Rules\u2026"], ["sel", "From Selected Cells"], ["all", "From Entire Sheet"]], function (v) { if (v) { clearCf(v === "all"); } });
       }
       if (adv) { adv.ribbon(group, btn, pick); }
@@ -2988,7 +3064,7 @@
         if (t === "") { say("Type a value in the box first, such as 5.", true); inp.focus(); return; }
         if (t.charAt(0) === "=") { say("Type a number or a word in the box. This page does not take a formula or a cell reference there.", true); inp.focus(); return; }
         var rule = { range: where, op: op, v: cfCrit(t), style: s.value }, sh = makeSheet(cells, names, cfg.other), hits = 0;
-        boxKeys(b).forEach(function (k) { if (cfPass(rule, (cells[k] || "") === "" ? null : sh.value(k))) { hits++; } });
+        boxKeys(b).forEach(function (k) { if (cfMeets(rule, sh, cells, k)) { hits++; } });
         closePanel();
         setCf([rule].concat(cf), "New rule on " + where + ": " + cfWords(rule) + ". " + (hits === 1 ? "1 cell meets" : hits + " cells meet") + " the rule now.");
       }
@@ -2996,6 +3072,39 @@
       panelButtons("OK", ok);
       inp.focus();
       say(CF_OPS[op][0] + ": type the value, pick the colours, then click OK. The rule colours " + where + ".");
+    }
+    // New Rule > Use a formula to determine which cells to format (Excel Advanced, Section 4)
+    function openRuleBox() {
+      if (cfLocked() || editing && !commit()) { return; }
+      var b = box(), where = boxText(b), top = refKey(b.c1, b.r1);
+      panelOpen("New Formatting Rule: use a formula", "xl-cfbox xl-rulebox");
+      var lead = elx("label", "xl-cf-lead", "Format values where this formula is true:"), inp = elx("input", "xl-cf-value xl-rule-f");
+      inp.type = "text"; inp.id = "xl-cfr-" + n; lead.setAttribute("for", inp.id);
+      ["autocomplete", "autocorrect", "autocapitalize"].forEach(function (x) { inp.setAttribute(x, "off"); });
+      inp.setAttribute("spellcheck", "false"); inp.setAttribute("enterkeyhint", "done");
+      panel.appendChild(lead);
+      panel.appendChild(inp);
+      var row = elx("div", "xl-cf-row"), wl = elx("label", "xl-cf-with"), s = elx("select", "xl-rsel xl-cf-style");
+      wl.appendChild(DOC.createTextNode("Format: "));
+      Object.keys(CF_STYLES).forEach(function (k) { var opt = elx("option", null, CF_STYLES[k][0]); opt.value = k; s.appendChild(opt); });
+      wl.appendChild(s);
+      row.appendChild(wl);
+      panel.appendChild(row);
+      panel.appendChild(elx("p", "xl-ce-note", "Applies to " + where + ". Write the formula for the top-left cell, " + top + "."));
+      function ok() {
+        var t = inp.value.trim().replace(/[\u201c\u201d]/g, '"');   // some phones type curly quotes
+        if (t.charAt(0) !== "=" || t.length < 2) { say("Start the rule with =, such as =" + top + ">10.", true); inp.focus(); return; }
+        var bad = syntaxProblem(t);
+        if (bad) { say(bad, true); inp.focus(); return; }
+        var rule = { range: where, op: "formula", v: t, style: s.value }, sh = makeSheet(cells, names, cfg.other), hits = 0;
+        boxKeys(b).forEach(function (k) { if (cfMeets(rule, sh, cells, k)) { hits++; } });
+        closePanel();
+        setCf([rule].concat(cf), "New rule on " + where + ": " + cfWords(rule) + ". It colours " + (hits === 1 ? "1 cell" : hits + " cells") + " now.");
+      }
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } });
+      panelButtons("OK", ok);
+      inp.focus();
+      say("New rule for " + where + ": type a formula for " + top + ", pick the colours, then click OK.");
     }
     function clearCf(all) {
       if (cfLocked()) { return; }
@@ -4991,7 +5100,7 @@
   }
 
   if (ADV()) {
-    ADV().use({ parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
+    ADV().use({ startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
       startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey,
       quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr,
       parseDataOps: parseDataOps, applyDataOps: applyDataOps, parseFormatOps: parseFormatOps, applyFormatOps: applyFormatOps });
