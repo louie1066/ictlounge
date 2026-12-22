@@ -1,0 +1,30 @@
+{
+ "title": "SQL Intermediate: Group and Join Your Data",
+ "page_title": "SQL Intermediate: Free Course on GROUP BY and JOINs",
+ "intro": "Ask bigger questions of the Pixel Games Shop. You already know SELECT, WHERE and COUNT from SQL Basic. Now get totals for each month or genre, join tables together, change data safely and design a database of your own. You type real queries in the browser, on the same 20,000 customers and 100,000 orders.",
+ "description": "A free SQL course for learners who know the basics. Practise GROUP BY, HAVING and INNER JOIN now, with subqueries, transactions and indexes to follow, on 100,000 orders in your browser.",
+ "level": "Intermediate",
+ "teaches": "SQL with SQLite: GROUP BY, HAVING, INNER JOIN, LEFT JOIN, subqueries, CASE, COALESCE, constraints, transactions, normalisation, views and indexes",
+ "before": "You need SELECT, FROM, WHERE, ORDER BY, COUNT, SUM and AVG. If any of these are new to you, take <a href=\"../sql-course/index.html\">SQL Basic</a> first.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example in the editor and run it.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what a query will show, spot the bug and fill in the gaps as you go.",
+  "<strong>Query:</strong> type SQL in the editor and press <strong>Run</strong>. The <strong>Result</strong> table shows the rows your query finds, and the <strong>Tables</strong> panel lists every table and column you can use.",
+  "<strong>Run safely:</strong> the database lives only in your browser, and nothing you type is sent anywhere. <strong>Stop</strong> ends a slow query. <strong>Submit</strong> checks your query, and the yellow box explains any error in plain words.",
+  "<strong>Save:</strong> your progress and your queries are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your query as a .sql file, and <strong>Reset code</strong> brings back the starter query."
+ ],
+ "sections": [
+  {"number": 1,
+     "picture": {"src": "sql-course-2/section-1-grouping.svg", "width": 480, "height": 340,
+                 "alt": "Six games in three colours are sorted into three groups. A result table shows one row for each group: Puzzle 1, Racing 3 and Sport 2"}, "title": "Grouping", "summary": "Get one answer for each genre, city or month with GROUP BY, and keep only the groups you want with HAVING.", "file": "section-1.json", "notes": "notes-1.json", "db": "shop-large"},
+  {"number": 2,
+     "picture": {"src": "sql-course-2/section-2-joining.svg", "width": 480, "height": 340,
+                 "alt": "Two tables, orders and customers, share the customer number 1. An arrow leads to one joined row: order 3 and the name Quinn"}, "title": "Joining Two Tables", "summary": "Put rows from two tables side by side with INNER JOIN, use short table names, and avoid the forgotten ON.", "file": "section-2.json", "notes": "notes-2.json", "db": "shop-small"},
+  {"number": 3, "title": "Joining More Tables", "summary": "Join three and four tables, work out the money taken in, and find rows with no match using LEFT JOIN."},
+  {"number": 4, "title": "Subqueries and CASE", "summary": "Put one query inside another, sort values into bands with CASE, and fill in empty values with COALESCE."},
+  {"number": 5, "title": "Safe Changes", "summary": "Stop bad data with rules on a table, and undo a mistake with transactions."},
+  {"number": 6, "title": "Designing a Database", "summary": "Turn one messy table into tidy linked tables, step by step."},
+  {"number": 7, "title": "Views and Indexes", "summary": "Save a query as a view, and make a search on 1,000,000 rows much faster with an index."},
+  {"number": 8, "title": "Final Project: Shop Detective 2", "summary": "Solve a bigger case across several tables, then design and build your own linked database."}
+ ]
+}

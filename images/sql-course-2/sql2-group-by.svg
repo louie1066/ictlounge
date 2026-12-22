@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>How GROUP BY works. Six games are listed with their genres: Racing, Sport, Racing, Puzzle, Sport, Racing. GROUP BY genre puts rows with the same genre together. COUNT(*) then counts each group: Puzzle 1, Racing 3, Sport 2.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How GROUP BY works</text>
+  <rect x="16" y="66" width="130" height="308" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="67" width="128" height="43" fill="#f1f5f9"/>
+  <text x="24" y="95.92" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <rect x="18" y="112" width="126" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="24" y="139.92000000000002" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <rect x="18" y="156" width="126" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="183.92000000000002" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <rect x="18" y="200" width="126" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="24" y="227.92000000000002" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <rect x="18" y="244" width="126" height="40" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="24" y="271.92" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Puzzle</text>
+  <rect x="18" y="288" width="126" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="315.92" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <rect x="18" y="332" width="126" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="24" y="359.92" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <path d="M16 110H146" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 154H146" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 198H146" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 242H146" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 286H146" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 330H146" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M152 220H190" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="198" y="74" width="170" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="283" y="110" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Puzzle</text>
+  <rect x="198" y="148" width="170" height="120" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="283" y="184" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="283" y="214" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="283" y="244" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Racing</text>
+  <rect x="198" y="282" width="170" height="90" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="283" y="318" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Sport</text>
+  <text x="283" y="348" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Sport</text>
+  <path d="M374 220H412" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="420" y="132" width="204" height="176" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="421" y="133" width="202" height="43" fill="#f1f5f9"/>
+  <text x="428" y="161.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <text x="520" y="161.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT(*)</text>
+  <rect x="422" y="178" width="88" height="40" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="428" y="205.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Puzzle</text>
+  <text x="520" y="205.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="422" y="222" width="88" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="428" y="249.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="520" y="249.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="422" y="266" width="88" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="428" y="293.92" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <text x="520" y="293.92" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <path d="M512 132V308" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M420 176H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M420 220H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M420 264H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="81" y="400" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6 rows</text>
+  <text x="283" y="400" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 groups</text>
+  <text x="522" y="400" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 summary rows</text>
+  <rect x="16" y="416" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="448" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Same value, same group. One row for each group.</text>
+</svg>
