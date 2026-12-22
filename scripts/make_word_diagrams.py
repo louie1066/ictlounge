@@ -435,10 +435,121 @@ def section_4():
     write("sub-lists", "A numbered list with a sub-list. Under step 1, Pack your bag, are items a and b, moved in to the right. Tab at the start of an item moves it in, and Shift and Tab moves it back out to the main list", p)
 
 
+def section_5():
+    TEAL = "#0f4761"
+    left = lambda x, y, s, size=22, **kw: text(x, y, s, size=size, anchor="start", **kw)
+    bar = lambda x, y, w, col="#94a3b8", h=10: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{col}"/>'
+    btn = lambda x, y, s, w=130, h=48, fill=TEAL, size=22: [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#ffffff" stroke="{WD}" stroke-width="3"/>', text(x + w / 2, y + h / 2 + 8, s, size=size, fill=fill)]
+    tick = lambda x, y: f'<path d="M{x} {y}l8 9l15 -20" fill="none" stroke="{GREEN[1]}" stroke-width="5" stroke-linecap="round"/>'
+    cross = lambda x, y: f'<path d="M{x} {y - 10}l18 18M{x + 18} {y - 10}l-18 18" stroke="{RED[1]}" stroke-width="5" stroke-linecap="round"/>'
+
+    # Course page picture
+    p = [f'<rect x="24" y="24" width="140" height="292" rx="6" fill="#f1f5f9" stroke="{LINE}" stroke-width="3"/>', left(38, 58, "Navigation", 19, bold=True), page(176, 24, 280, 292), text(316, 72, "Owls", size=38)]
+    for k, w in enumerate(("Food", "Homes")):
+        p += [left(40, 98 + k * 72, w, 22, fill=TEAL, bold=True), left(56, 128 + k * 72, ("At night", "Nests")[k], 19), left(200, 118 + k * 104, w, 28, fill=TEAL), bar(200, 134 + k * 104, 230), bar(200, 154 + k * 104, 190), bar(200, 174 + k * 104, 212)]
+    write("section-5-styles", "A document called Owls with two headings in the same style, beside a Navigation pane that lists the headings", p, h=340, w=480)
+
+    # 1. One click, many formats
+    p = [text(320, 40, "One click sets many formats", size=26, bold=True), text(320, 82, "You click one style:", size=21), *btn(240, 96, "Heading 1", w=160)]
+    for k, (a, b) in enumerate((("Size", "20 pt"), ("Colour", "dark teal"), ("Before", "18 pt"), ("After", "4 pt"))):
+        x = 24 + k * 152
+        p += [arrow(f"M320 150L{x + 68} 188", width=3), box(x, 194, 136, 84, BLUE, rx=10, sw=2), text(x + 68, 228, a, size=20), text(x + 68, 260, b, size=22, bold=True)]
+    p += [page(60, 300, 520, 116), left(84, 346, "New members", 30, fill=TEAL), left(84, 388, "Everyone is welcome on Monday evening.", 21), text(320, 452, "A style is a set of formats with a name.", size=22, bold=True)]
+    write("one-click-many-formats", "One click on the style Heading 1 sets four formats at once: size 20 points, the colour dark teal, 18 points of space before and 4 points of space after. Below is a heading in that style", p)
+
+    # 2. One style, many headings
+    p = [text(320, 40, "One style, many headings", size=26, bold=True), *btn(24, 206, "Heading 1", w=160), page(300, 62, 316, 330)]
+    for k, w in enumerate(("Getting there", "What to bring", "Lunch")):
+        y = 112 + k * 106
+        p += [arrow(f"M188 230L316 {y - 9}", color=WD, width=3), left(326, y, w, 28, fill=TEAL), bar(326, y + 16, 260), bar(326, y + 36, 210)]
+    p.append(box(40, 410, 560, 52, GREEN, rx=10))
+    p.append(text(320, 443, "All the headings match, on every page.", size=22, bold=True))
+    write("one-style-many-headings", "The style Heading 1 is used for three headings in one document: Getting there, What to bring and Lunch. All the headings match", p)
+
+    # 3. Title, Heading 1, Heading 2, Normal
+    p = [text(320, 38, "Four styles and their jobs", size=26, bold=True), page(20, 56, 330, 400), left(44, 110, "Our School Garden", 34), left(44, 146, "We grow food for the kitchen.", 20), left(44, 200, "Vegetables", 27, fill=TEAL), left(44, 240, "Beans", 22, fill=TEAL), left(44, 270, "They grow up tall sticks.", 20),
+         left(44, 312, "Pumpkins", 22, fill=TEAL), left(44, 342, "They need a lot of space.", 20), left(44, 396, "Flowers", 27, fill=TEAL), left(44, 430, "Bees visit them all day.", 20)]
+    for y, a, b, col, d in ((66, "Title", "the whole document", AMBER, "M404 98H362"), (162, "Heading 1", "a main part", BLUE, "M404 194H210"), (258, "Heading 2", "a smaller part", GREEN, "M404 290C330 250 240 238 126 234"), (370, "Normal", "ordinary text", GREY, "M404 402C370 380 330 352 300 344")):
+        p += [arrow(d, color=col[1], width=3), box(408, y, 212, 66, col, rx=8, sw=2), text(514, y + 28, a, size=22, bold=True), text(514, y + 54, b, size=19)]
+    write("title-headings-and-normal", "A document about a school garden. Title is the name of the whole document, Heading 1 is a main part such as Vegetables, Heading 2 is a smaller part such as Beans, and Normal is ordinary text", p)
+
+    # 4. Enter after a heading
+    p = [text(320, 40, "Word goes back to Normal", size=26, bold=True)]
+    for k, (n, s) in enumerate((("1", "Type the heading."), ("2", "Press Enter."), ("3", "Type your text."))):
+        y = 78 + k * 88
+        p += [f'<circle cx="46" cy="{y + 30}" r="20" fill="{WD}"/>', text(46, y + 37, n, size=22, bold=True, fill="#ffffff"), left(80, y + 38, s, 23)]
+    p += [page(330, 70, 286, 246), left(354, 128, "Beans", 29, fill=TEAL), *key(486, 98, "Enter", w=86, h=42), left(354, 206, "They grow up", 23), left(354, 238, "tall sticks.", 23), cursor(462, 238), text(473, 296, "This text is Normal.", size=20, fill=GREEN[1], bold=True),
+          box(40, 346, 560, 104, BLUE, rx=10), text(320, 386, "After a title or a heading, the next", size=22), text(320, 420, "paragraph has the Normal style.", size=22, bold=True)]
+    write("enter-after-a-heading", "Three steps: type the heading, press Enter, type your text. After a title or a heading, the next paragraph has the Normal style by itself", p)
+
+    # 5. By hand or with a style
+    p = [text(320, 40, "New colour for 30 headings", size=26, bold=True), text(166, 84, "By hand", size=23, bold=True, fill=RED[1]), text(478, 84, "With a style", size=23, bold=True, fill=GREEN[1]), page(24, 98, 284, 210), page(336, 98, 284, 210)]
+    for x in (24, 336):
+        for k, w in enumerate(("Food", "Homes", "Sounds")):
+            miss = x == 24 and k == 1
+            p += [left(x + 20, 138 + k * 64, w, 26, fill=TEAL if miss else "#c00000"), bar(x + 20, 150 + k * 64, 240 - k * 22), *([left(x + 116, 138 + k * 64, "forgotten!", 20, italic=True, fill=RED[1])] if miss else [])]
+    p += [text(166, 344, "30 headings,", size=21), text(166, 372, "30 changes", size=23, bold=True), text(478, 344, "30 headings,", size=21), text(478, 372, "1 change", size=23, bold=True), box(40, 396, 560, 62, GREEN, rx=10), text(320, 434, "Change the style, not each heading.", size=23, bold=True)]
+    write("by-hand-or-with-a-style", "Changing the colour of 30 headings. By hand you need 30 changes, and one heading was forgotten. With a style you need 1 change, and all the headings match", p)
+
+    # 6. Update to Match Selection
+    p = [text(320, 38, "Change a style in three steps", size=26, bold=True)]
+    for k, (a, b) in enumerate((("Change the look", "of one heading."), ("Right-click", "the style."), ("Click Update to", "Match Selection."))):
+        x = 14 + k * 208
+        p += [box(x, 58, 196, 300, GREY if k < 2 else GREEN, rx=10, sw=2), f'<circle cx="{x + 98}" cy="86" r="19" fill="{WD}"/>', text(x + 98, 93, str(k + 1), size=21, bold=True, fill="#ffffff"), text(x + 98, 310, a, size=20, bold=True), text(x + 98, 337, b, size=20, bold=True)]
+    for x, cols in ((14, ("#c00000", TEAL)), (430, ("#c00000", "#c00000"))):
+        p.append(page(x + 18, 118, 160, 160))
+        for j, w in enumerate(("Food", "Homes")):
+            p += [left(x + 32, 158 + j * 72, w, 26, fill=cols[j]), bar(x + 32, 170 + j * 72, 126), bar(x + 32, 186 + j * 72, 96)]
+    p += [*btn(250, 122, "Heading 1", w=140), f'<path d="M330 160l22 22l-11 1l7 14l-7 3l-6 -14l-8 8z" fill="{INK}" stroke="#ffffff" stroke-width="2"/>', f'<rect x="232" y="206" width="176" height="64" rx="4" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>', text(320, 232, "Update Heading 1", size=18), text(320, 256, "to Match...", size=18),
+          box(40, 378, 560, 82, BLUE, rx=10), text(320, 411, "Every heading with that style changes too.", size=22, bold=True), text(320, 442, "New headings get the new look as well.", size=20)]
+    write("update-to-match-selection", "Three steps. 1: change the look of one heading. 2: right-click its style, Heading 1. 3: click Update Heading 1 to Match Selection. Then every heading with that style changes too, and new headings get the new look", p)
+
+    # 7. The Navigation pane
+    p = [text(320, 38, "A map of your document", size=26, bold=True), f'<rect x="20" y="56" width="600" height="318" rx="8" fill="#e2e8f0" stroke="{LINE}" stroke-width="2"/>', f'<path d="M20 86V64a8 8 0 0 1 8 -8h584a8 8 0 0 1 8 8v22z" fill="{WD}"/>', text(320, 78, "camp-handbook.docx - Word", size=18, fill="#ffffff", bold=True),
+         f'<rect x="21" y="86" width="208" height="287" fill="#ffffff"/>', left(36, 118, "Navigation", 21, bold=True), f'<rect x="28" y="239" width="194" height="36" fill="{BLUE[0]}"/><rect x="28" y="239" width="5" height="36" fill="{WD}"/>']
+    for k, (w, sub) in enumerate((("Arriving", 0), ("Tents", 0), ("Your bed", 1), ("Food", 0), ("Breakfast", 1), ("Going home", 0))):
+        p.append(left(66 if sub else 44, 156 + k * 36, w, 20, bold=k == 3, fill=INK))
+    p += [page(256, 104, 340, 252), left(280, 156, "Food", 30, fill=TEAL), bar(280, 172, 286), bar(280, 192, 250), left(280, 238, "Breakfast", 24, fill=TEAL), bar(280, 252, 286), bar(280, 272, 220), bar(280, 292, 262), arrow("M226 257C248 257 238 148 272 148", color=RED[1]),
+          text(320, 412, "Click a heading in the pane.", size=22, bold=True), text(320, 444, "Word takes you to that part of the document.", size=21)]
+    write("navigation-pane", "A Word window with the Navigation pane on the left. It lists the headings, with smaller parts moved in. Food is clicked, and the page beside it shows the part called Food", p)
+
+    # 8. What shows in the pane
+    p = [text(320, 40, "What shows in the pane?", size=26, bold=True), text(170, 82, "On the page", size=21, bold=True), text(500, 82, "In the pane?", size=21, bold=True)]
+    for k, (w, sz, col, b, st, yes) in enumerate((("Camp Handbook", 32, INK, False, "Title", False), ("Tents", 28, TEAL, False, "Heading 1", True), ("Your bed", 23, TEAL, False, "Heading 2", True), ("Lost property", 26, INK, True, "Normal, made big and bold", False), ("Bring a warm blanket.", 21, INK, False, "Normal", False))):
+        y = 98 + k * 70
+        p += [box(24, y, 592, 60, GREEN if yes else GREY, rx=8, sw=2), left(44, y + 38, w, sz, fill=col, bold=b), *( [tick(480, y + 30), left(516, y + 38, "Yes", 23, bold=True, fill=GREEN[1])] if yes else [cross(480, y + 32), left(516, y + 38, "No", 23, bold=True, fill=RED[1])])]
+        if k != 3:
+            p.append(text(376, y + 37, st, size=19))
+        else:
+            p += [text(360, y + 26, "Normal, made", size=18), text(360, y + 48, "big and bold", size=18)]
+    write("what-shows-in-the-pane", "Five lines from a document. Tents in Heading 1 and Your bed in Heading 2 show in the Navigation pane. The Title, a Normal line made big and bold, and ordinary text do not", p)
+
+    # 9. What a screen reader says
+    wave = lambda x, y: f'<path d="M{x} {y - 7}h7l10 -9v32l-10 -9h-7z" fill="{WD}"/><path d="M{x + 24} {y - 6}a10 10 0 0 1 0 13M{x + 31} {y - 13}a19 19 0 0 1 0 27" fill="none" stroke="{WD}" stroke-width="3"/>'
+    p = [text(320, 40, "What does a screen reader say?", size=26, bold=True)]
+    for y, name, col, b, f, said, note, c in ((62, "Big, bold text", INK, True, "Opening hours", "\u201cOpening hours\u201d", "It sounds like any other text.", RED), (242, "Heading 1", TEAL, False, "Opening hours", "\u201cHeading level 1, Opening hours\u201d", "It sounds like a new part.", GREEN)):
+        p += [box(20, y, 600, 166, c, rx=10, sw=2), left(40, y + 32, name, 21, bold=True), page(40, y + 46, 220, 60), left(56, y + 85, f, 26, fill=col, bold=b), wave(282, y + 76), left(328, y + 83, said if len(said) < 20 else said[:17], 20, bold=True), text(320, y + 146, note, size=21)]
+        if len(said) >= 20:
+            p.append(left(328, y + 109, said[17:].strip(), 20, bold=True))
+    p.append(text(320, 446, "The exact words depend on the program.", size=20))
+    write("what-a-screen-reader-says", "The same words, Opening hours, made in two ways. As big, bold text, a screen reader says only the words. In the style Heading 1, it says that this is a heading at level 1, so the listener knows that a new part starts", p)
+
+    # 10. Heading levels
+    p = [text(320, 40, "Put smaller parts inside bigger ones", size=25, bold=True), text(166, 82, "Good order", size=22, bold=True, fill=GREEN[1]), text(478, 82, "A level is skipped", size=22, bold=True, fill=RED[1])]
+    for x, rows, c in ((20, (("Cats", 1), ("Food", 2), ("Sleep", 2), ("Dogs", 1), ("Food", 2)), GREEN), (332, (("Food", 2), ("Sleep", 2), ("Dogs", 1), ("Food", 2)), RED)):
+        p.append(box(x, 96, 288, 280, c, rx=10, sw=2))
+        for k, (w, lv) in enumerate(rows):
+            y = 110 + k * 52
+            p += [box(x + (14 if lv == 1 else 54), y, 262 if lv == 1 else 220, 44, BLUE if lv == 1 else ("#ffffff", "#1d4ed8"), rx=6, sw=2), left(x + (28 if lv == 1 else 68), y + 30, w, 22, bold=lv == 1), text(x + 262, y + 29, f"Heading {lv}", size=18, anchor="end")]
+    p += [text(476, 354, "Food of which animal?", size=21, bold=True), box(40, 396, 560, 62, AMBER, rx=10), text(320, 434, "Choose a style for its level, not its size.", size=22, bold=True)]
+    write("heading-levels", "Two lists of headings. In good order, Cats is a Heading 1 with Food and Sleep below it as Heading 2, then Dogs with its own Food. In the other list the first heading is a Heading 2 with nothing above it, so nobody knows which animal the food is for", p)
+
+
 section_1()
 section_2()
 section_3()
 section_4()
+section_5()
 
 if __name__ == "__main__":
     print(len(ALT), "diagrams written to", OUT)

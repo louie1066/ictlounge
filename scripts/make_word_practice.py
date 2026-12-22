@@ -72,7 +72,7 @@ def solved(step):
 
 FONTS = {"arial": "Arial", "calibri": "Calibri", "comic": "Comic Sans MS", "georgia": "Georgia", "impact": "Impact", "times": "Times New Roman", "verdana": "Verdana"}
 COLOURS = {"darkred": "C00000", "red": "FF0000", "orange": "FFC000", "yellow": "FFFF00", "lightgreen": "92D050", "green": "00B050", "lightblue": "00B0F0", "blue": "0070C0",
-           "darkblue": "002060", "purple": "7030A0", "lightgrey": "BFBFBF"}
+           "darkblue": "002060", "purple": "7030A0", "lightgrey": "BFBFBF", "teal": "0F4761"}
 HIGHLIGHTS = {"yellow": WD_COLOR_INDEX.YELLOW, "brightgreen": WD_COLOR_INDEX.BRIGHT_GREEN, "turquoise": WD_COLOR_INDEX.TURQUOISE, "pink": WD_COLOR_INDEX.PINK}
 
 
@@ -179,6 +179,61 @@ def section_4():
             num = (num if kind == was else new_list(d, kind)) if kind else 0
             was = kind
             format_paragraph(d, add_formatted(d, p), f, num)
+        save(d, name)
+
+
+def set_style(d, name, look, f):
+    """Makes one of Word's own styles (Title, Heading 1, Heading 2) look as it does in a new Microsoft 365 document, or as a learner changed it."""
+    s = d.styles[name]
+    rpr, ppr = s.element.get_or_add_rPr(), s.element.get_or_add_pPr()
+    for e in list(rpr):
+        rpr.remove(e)
+    for tag in ("w:pBdr", "w:spacing", "w:contextualSpacing"):
+        for e in ppr.findall(qn(tag)):
+            ppr.remove(e)
+    fonts = rpr.get_or_add_rFonts()
+    for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+        fonts.set(qn(a), "Aptos Display")
+    for w in look.split():
+        k, _, v = w.partition(":")
+        if k == "b":
+            s.font.bold = True
+        elif k == "s":
+            s.font.size = Pt(int(v))
+        elif k == "c":
+            s.font.color.rgb = RGBColor.from_string(COLOURS[v])
+        else:
+            raise ValueError(w)
+    for w in f.split():
+        k, _, v = w.partition(":")
+        if k in ("sb", "sa"):
+            setattr(s.paragraph_format, "space_before" if k == "sb" else "space_after", Pt(int(v)))
+        elif k == "ls":
+            s.paragraph_format.line_spacing = float(v)
+        else:
+            raise ValueError(w)
+    s.quick_style, s.hidden, s.unhide_when_used = True, False, False   # shows in the Styles gallery
+
+
+def section_5():
+    """The juggling fact sheet from the project (scripts/make_word_section5.py), before and after, with Word's own Title and Heading styles."""
+    from make_word_section5 import lessons
+    step = next(s for s in lessons()[-1]["steps"] if s.get("project"))
+    js = ('const W=require("./js/word-course.js"),s=JSON.parse(require("fs").readFileSync(0)),a=W.startParas(s.doc),b=W.parseSolution(s.solution,a).paras;'
+          'console.log(JSON.stringify([a,b].map(l=>({paras:l.map(p=>({...p,style:W.STYLES[W.styleOf(p)].name})),styles:{...W.STYLES,...Object.fromEntries(Object.entries(l.styles||{}).map(([k,v])=>[k,{...v,name:W.STYLES[k].name}]))}}))))')
+    pages = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(step), text=True, capture_output=True, check=True, cwd=OUT.parent.parent).stdout)
+    for name, title, pg in zip(("section-5-practice.docx", "section-5-model-answer.docx"), ("Juggling fact sheet (practice)", "Juggling fact sheet (model answer)"), pages):
+        d = new_document(title)
+        looks = {s["name"]: s["l"] for s in pg["styles"].values()}
+        for s in pg["styles"].values():
+            if s["name"] != "Normal":
+                set_style(d, s["name"], s["l"], s["f"])
+        for p in pg["paras"]:
+            if p["style"] == "Normal":
+                add_formatted(d, p)
+            else:
+                assert [look for _, look in p["m"]] == [looks[p["style"]]], p   # the look comes from the style only, with nothing added by hand
+                d.add_paragraph(p["t"], style=p["style"])
         save(d, name)
 
 

@@ -5972,10 +5972,12 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 # of its own, such as pasted web text) and selected ("is": the words that must be selected). Section 3: format (the "words" (first place, or "every":
 # true, "part" for a piece of them such as the 2 in H2O), paragraph "para" or the whole page has the formats in "is": see WORD_FORMAT_KEYS), only (nothing outside "words", a list, has the format
 # "key"), contrast (all text has at least 4.5 to 1 against the colour behind it) and fonts (no more than "max" different fonts). Section 4:
-# paragraph (paragraph "para", "paras": [first, last] or the whole page has the paragraph formats in "is": see WORD_PARA_KEYS; "tabs" counts tab characters).
+# paragraph (paragraph "para", "paras": [first, last] or the whole page has the paragraph formats in "is": see WORD_PARA_KEYS; "tabs" counts tab characters). Section 5: the paragraph key "style" (such as "Heading 1"),
+# style_look (the "style" itself, and all text that uses it, has the formats in "is") and heading_order (no Heading 2 without a Heading 1 above it).
 WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected",
-                    "format", "only", "contrast", "fonts", "paragraph"}
-WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level"}
+                    "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order"}
+WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level", "style"}
+WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title"}
 WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "size_max", "colour", "highlight", "script"}   # names and colours as on the buttons
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
@@ -6056,6 +6058,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(WORD_FORMAT_KEYS))}")
                         if check["type"] == "paragraph" and not (check.get("is") and set(check["is"]) <= WORD_PARA_KEYS):
                             sys.exit(f"{where}: a paragraph check needs \"is\" with some of {', '.join(sorted(WORD_PARA_KEYS))}")
+                        if check["type"] == "style_look" and not (check.get("style") in WORD_STYLES and check.get("is") and set(check["is"]) <= WORD_FORMAT_KEYS):
+                            sys.exit(f"{where}: a style_look check needs a \"style\" from {', '.join(sorted(WORD_STYLES))} and \"is\" with formats")
                         if check["type"] == "only" and check.get("key") not in WORD_FORMAT_KEYS:
                             sys.exit(f"{where}: an \"only\" check needs a \"key\" from {', '.join(sorted(WORD_FORMAT_KEYS))}")
                         if check["type"] == "fonts" and not check.get("max"):

@@ -32,7 +32,10 @@
                                    "biu" bold, italic, underline; "font" font and size; "colour" font colour and highlight; "case" Change Case,
                                    superscript and subscript; "paint" Format Painter and Clear All Formatting; "align" the four align buttons; "line" line
                                    spacing; "space" space before and after; "indent" Decrease and Increase Indent; "tab" one tab stop; "list" Bullets
-                                   and Numbering. With "indent", "tab" or "list" the Tab key works as in Word (Esc, then Tab, leaves the page)
+                                   and Numbering. With "indent", "tab" or "list" the Tab key works as in Word (Esc, then Tab, leaves the page);
+                                   "style" the buttons Normal, Heading 1, Heading 2 and Title; "update" the small arrow beside each one, with Update to Match
+                                   Selection; "nav" the Navigation pane (it starts closed. With "navopen": true it starts open)
+     "styles": {"h1": {"l": "s:20 c:red", "f": "sb:18 sa:4"}}   styles that are different from STYLES below when the page starts
      "web": {"title": "...", "t": "..."}   a small web page above the page, with text to copy that has its own look
      "spell": {"recieve": ["receive"]}     words to mark with a red line, with suggestions. "grammar": {"dogs is": ["dogs are"]} is the same
                                    with a double blue line. This is a list for the lesson, not a real spelling checker
@@ -40,12 +43,15 @@
    list of short words with spaces between them: one of LOOKS below (.wd-look-... in css/styles.css), then b, i, u, f:arial (FONTS), s:16 (points),
    c:red (COLOURS), h:yellow (HIGHLIGHTS), sup or sub. generate.py and scripts/make_word_section3.py write the same words.
    "f" is the format of the whole paragraph, in the same way: al:center (or right, justify), ls:1.5 (line spacing), sb:12 and sa:12 (points before and
-   after), in:1 (indent steps), first (first line indent), ts:8 (tab stop, cm), li:bullet or li:number, lv:1 (list level, 0 is the main list).
+   after), in:1 (indent steps), first (first line indent), ts:8 (tab stop, cm), li:bullet or li:number, lv:1 (list level, 0 is the main list),
+   st:h1, st:h2 or st:title (its style). A styled paragraph also has the formats of its style written out in "f" and "look": see STYLES, and styled() in
+   scripts/make_word_section5.py, which writes them.
    A task's "solution" is the finished page, one line for each paragraph, locked ones too. A last line such as
    "[Save as club-notice in School]" saves the page, and "[Select We meet at four.]" selects those words. "[Format Lost cat: Bold, 24 pt, Dark Red]"
    formats words ("line 2", "everything" and "the 2 in H2O" work too) and "[Clear line 2]" takes formats away. With one of these two, or a [Paragraph ...] line, in a solution, the other text
    keeps the formats it has on the starting page. "[Paragraph line 1: Center, 12 pt after]" formats paragraphs ("lines 2-5" and "everything" work too): see
-   readParaWords. Paragraphs from the starting page always keep their paragraph formats. */
+   readParaWords. "[Style lines 2, 5: Heading 1]" gives paragraphs a style and "[Change Heading 1: Dark Red, 24 pt, 12 pt before]" changes a style
+   everywhere. Paragraphs from the starting page always keep their paragraph formats. */
 (function () {
   "use strict";
 
@@ -59,10 +65,10 @@
     if (m) { q.m = m; }
     return withPara(q, p.f);
   }
-  function startParas(doc) { var l = ((doc && doc.paras) || []).map(para); return l.length ? l : [para("")]; }
-  function copy(paras) { return paras.map(function (p) { return withPara(p.m ? { t: p.t, k: p.k, m: p.m } : { t: p.t, k: p.k }, p.f); }); }
+  function startParas(doc) { var l = ((doc && doc.paras) || []).map(para); return withStyles(l.length ? l : [para("")], doc && doc.styles); }
+  function copy(paras) { return withStyles(paras.map(function (p) { return withPara(p.m ? { t: p.t, k: p.k, m: p.m } : { t: p.t, k: p.k }, p.f); }), paras.styles); }
   function textOf(paras) { return paras.map(function (p) { return p.t; }).join("\n"); }
-  function looksOf(paras) { return JSON.stringify(paras.map(function (p) { return p.f ? [p.m || 0, p.f] : p.m || 0; })); }
+  function looksOf(paras) { return JSON.stringify(paras.map(function (p) { return p.f ? [p.m || 0, p.f] : p.m || 0; })) + (paras.styles ? JSON.stringify(paras.styles) : ""); }
   function same(a, b) { return textOf(a) === textOf(b) && looksOf(a) === looksOf(b); }
 
   /* Looks: how text looks when it is not the page's own look. "m" is a list of [number of characters, look], such as [[5, "web"], [3, ""]],
@@ -87,7 +93,7 @@
   // Word's standard colours, with a light grey to show weak contrast
   var COLOURS = { auto: ["Automatic", "#1f1f1f"], darkred: ["Dark Red", "#c00000"], red: ["Red", "#ff0000"], orange: ["Orange", "#ffc000"], yellow: ["Yellow", "#ffff00"],
     lightgreen: ["Light Green", "#92d050"], green: ["Green", "#00b050"], lightblue: ["Light Blue", "#00b0f0"], blue: ["Blue", "#0070c0"], darkblue: ["Dark Blue", "#002060"],
-    purple: ["Purple", "#7030a0"], lightgrey: ["Light Grey", "#bfbfbf"] };
+    purple: ["Purple", "#7030a0"], lightgrey: ["Light Grey", "#bfbfbf"], teal: ["Dark Teal", "#0f4761"] };   // teal: the colour of Word's headings, only on pages with styles
   var HIGHLIGHTS = { none: ["No Color", "#ffffff"], yellow: ["Yellow", "#ffff00"], brightgreen: ["Bright Green", "#00ff00"], turquoise: ["Turquoise", "#00ffff"], pink: ["Pink", "#ff00ff"] };
   var BASE = { web: { f: "georgia", s: 16, hex: "#1d4ed8", back: "#fef9c3" }, poster: { f: "impact", s: 16, hex: "#b91c1c" }, note: { fname: "Segoe Print", s: 12, hex: "#15803d" } };
 
@@ -190,18 +196,20 @@
     right: ["Align Right", "aligned right", "r", "M4 6h16M10 10h10M4 14h16M10 18h10"], justify: ["Justify", "justified", "j", "M4 6h16M4 10h16M4 14h16M4 18h16"] };
 
   function readPara(f) {   // "al:center sa:12" -> every paragraph format, with the page's own where f says nothing
-    var o = { al: "left", ls: 1.15, sb: 0, sa: 8, in: 0, first: false, ts: 0, li: "", lv: 0 };
+    var o = { st: "", al: "left", ls: 1.15, sb: 0, sa: 8, in: 0, first: false, ts: 0, li: "", lv: 0 };
     String(f || "").split(" ").forEach(function (x) {
       var k = x.slice(0, 2), v = x.slice(3);
       if (x === "first") { o.first = true; }
+      else if (k === "st" && STYLES[v] && v !== "normal") { o.st = v; }
       else if (k === "al" && ALIGN[v] || k === "li" && (v === "bullet" || v === "number")) { o[k] = v; }
-      else if (k === "ls" && LINES.indexOf(Number(v)) >= 0 || (k === "sb" || k === "sa") && GAPS.indexOf(Number(v)) >= 0 || k === "ts" && STOPS.indexOf(Number(v)) >= 0 ||
+      else if (k === "ls" && LINES.indexOf(Number(v)) >= 0 || (k === "sb" || k === "sa") && (GAPS.indexOf(Number(v)) >= 0 || v === "4") || k === "ts" && STOPS.indexOf(Number(v)) >= 0 ||
         k === "in" && /^[1-8]$/.test(v) || k === "lv" && Number(v) > 0 && Number(v) < LEVELS) { o[k] = Number(v); }
     });
     return o;
   }
   function writePara(o) {   // always in the same order, and without what a paragraph has anyway
     var out = [];
+    if (o.st) { out.push("st:" + o.st); }
     if (o.al !== "left") { out.push("al:" + o.al); }
     if (o.ls !== 1.15) { out.push("ls:" + o.ls); }
     if (o.sb) { out.push("sb:" + o.sb); }
@@ -237,11 +245,63 @@
       return (v === 0 ? n[v] : v === 1 ? String.fromCharCode(96 + Math.min(n[v], 26)) : ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"][Math.min(n[v], 10) - 1]) + ".";
     });
   }
+  /* ---------- 1d. Styles as data ---------- */
+
+  /* A style is a look (l) and a paragraph format (f) with a name. These are Word's own for a new document; the ones a learner has changed are kept in
+     "styles" on the list of paragraphs. Giving a paragraph a style writes the style's formats into it, so drawing and checks need nothing new. */
+  var STYLES = { normal: { name: "Normal", l: "", f: "" }, h1: { name: "Heading 1", l: "s:20 c:teal", f: "sb:18 sa:4" }, h2: { name: "Heading 2", l: "s:16 c:teal", f: "sb:8 sa:4" },
+    title: { name: "Title", l: "s:28", f: "ls:1 sa:4" } };
+  var LOOK0 = { base: "", b: false, i: false, u: false, f: "aptos", s: 12, c: "auto", h: "none", v: "" };
+  function withStyles(list, styles) {   // styles: {h1: {l, f}}, or nothing
+    var keep = {};
+    Object.keys(STYLES).forEach(function (k) {
+      var d = styles && styles[k];
+      if (!d || typeof d !== "object") { return; }
+      d = { l: tidy(String(d.l || "")), f: changePara(String(d.f || ""), { st: "" }) };
+      if (d.l !== STYLES[k].l || d.f !== STYLES[k].f) { keep[k] = d; }
+    });
+    if (Object.keys(keep).length) { list.styles = keep; } else { delete list.styles; }
+    return list;
+  }
+  function styleOf(p) { return readPara(p.f).st || "normal"; }
+  function styleDef(paras, k) { return (paras.styles && paras.styles[k]) || STYLES[k]; }
+  function fullLook(l) { var o = readLook(l), q = {}; Object.keys(LOOK0).forEach(function (k) { q[k] = o[k] === undefined ? LOOK0[k] : o[k]; }); return q; }
+  /* Moves paragraph p from the style "from" to the style "to". What came from the old style follows. Other formats stay, but with "fresh" (a style button
+     was clicked) one that covers more than half of the paragraph goes, and so do paragraph formats such as Center: Word does the same. */
+  function restyle(p, from, to, key, fresh) {
+    var all = unpack(p).map(fullLook), was = fullLook(from.l), now = fullLook(to.l), q = { t: p.t, k: p.k };
+    Object.keys(LOOK0).forEach(function (k) {
+      var most = fresh && all.filter(function (o) { return o[k] !== was[k]; }).length > all.length / 2;
+      all.forEach(function (o) { if (most || o[k] === was[k]) { o[k] = now[k]; } });
+    });
+    var m = pack(all.map(writeLook)), f = readPara(p.f), a = readPara(from.f), b = readPara(to.f);
+    if (m) { q.m = m; }
+    Object.keys(b).forEach(function (k) { if (fresh || f[k] === a[k]) { f[k] = b[k]; } });
+    f.st = key === "normal" ? "" : key;
+    return withPara(q, writePara(f));
+  }
+  function giveStyle(paras, list, key) {   // the paragraphs in list get a style
+    return withStyles(paras.map(function (p) { return list.indexOf(p) >= 0 ? restyle(p, styleDef(paras, styleOf(p)), styleDef(paras, key), key, true) : p; }), paras.styles);
+  }
+  function changeStyle(paras, key, def) {   // the style itself changes, and every paragraph that has it (locked ones too: their words stay the same)
+    var styles = {}, old = styleDef(paras, key);
+    Object.keys(paras.styles || {}).forEach(function (k) { styles[k] = paras.styles[k]; });
+    styles[key] = def;
+    var out = withStyles([], styles), next = styleDef(out, key);
+    paras.forEach(function (p) { out.push(styleOf(p) === key ? restyle(p, old, next, key, false) : p); });
+    return out;
+  }
+  function headings(paras) {   // what the Navigation pane lists: [{i: paragraph, level, t}]
+    var out = [];
+    paras.forEach(function (p, i) { var s = styleOf(p); if ((s === "h1" || s === "h2") && p.t.trim()) { out.push({ i: i, level: s === "h1" ? 1 : 2, t: p.t.replace(/[\t\u000b]+/g, " ").trim() }); } });
+    return out;
+  }
   function badPara(p, is) {   // what is wrong with a paragraph, in words, or ""
     var o = readPara(p.f), out = [];
     Object.keys(is).forEach(function (k) {
       var v = is[k], tabs = p.t.split("\t").length - 1;
-      if (k === "align" && o.al !== v) { out.push(ALIGN[o.al][1]); }
+      if (k === "style") { if (STYLES[styleOf(p)].name !== v) { out.push("in the " + STYLES[styleOf(p)].name + " style"); } }
+      else if (k === "align" && o.al !== v) { out.push(ALIGN[o.al][1]); }
       else if (k === "line" && o.ls !== v) { out.push(o.ls.toFixed(o.ls === 1.15 ? 2 : 1) + " line spacing"); }
       else if (k === "before" && o.sb !== v) { out.push(o.sb + " pt before"); }
       else if (k === "after" && o.sa !== v) { out.push(o.sa + " pt after"); }
@@ -296,14 +356,16 @@
 
   /* Puts text in place of the characters from a to b. "\n" in text starts a new paragraph. Returns the new list of paragraphs, or
      null if a locked paragraph would change or go. A new paragraph can always start above or below a locked one.
-     looks: the look of each new character. Without it, new text looks like the text it replaces, or the text before it. */
-  function replace(paras, a, b, text, looks) {
+     looks: the look of each new character. Without it, new text looks like the text it replaces, or the text before it, or the paragraph's style.
+     fs: the format of each whole paragraph in the new text, for pasting. */
+  function replace(paras, a, b, text, looks, fs) {
     var s = find(paras, a), e = find(paras, b), i = s.i, j = e.i, k;
     for (k = i + 1; k < j; k++) { if (paras[k].k) { return null; } }
     var put = clean(text), parts = (paras[i].t.slice(0, s.o) + put + paras[j].t.slice(e.o)).split("\n");
     var made = parts.map(function (t) { return { t: t, k: false }; });
-    if (looks || paras[i].m || paras[j].m) {
-      var li = unpack(paras[i]), was = (a < b && li[s.o] !== undefined ? li[s.o] : li[s.o - 1]) || "", at = 0;
+    var own = styleDef(paras, styleOf(paras[i])).l;
+    if (looks || paras[i].m || paras[j].m || own) {
+      var li = unpack(paras[i]), side = a < b && li[s.o] !== undefined ? li[s.o] : li[s.o - 1], was = side === undefined ? own : side, at = 0;
       var all = li.slice(0, s.o).concat(put.split("").map(function (c, n) { return looks ? looks[n] || "" : was; }), unpack(paras[j]).slice(e.o));
       made.forEach(function (p) { var m = pack(all.slice(at, at + p.t.length)); if (m) { p.m = m; } at += p.t.length + 1; });
     }
@@ -311,6 +373,7 @@
       var gone = i !== j && s.o === 0 && e.o < paras[j].t.length;
       made.forEach(function (p, n) { withPara(p, (i !== j && n === made.length - 1 && (n || gone) ? paras[j] : paras[i]).f); });
     }
+    if (fs && s.o === 0) { made.slice(0, -1).forEach(function (p, n) { if (typeof fs[n] === "string") { delete p.f; withPara(p, fs[n]); } }); }
     var first = paras[i].k, last = j !== i && paras[j].k;
     if (first && i === j) {
       if (made[0].t === paras[i].t) { made[0].k = true; }
@@ -374,7 +437,7 @@
     return m ? pos + m[0].length : Math.min(text.length, pos + 1);
   }
 
-  /* Work kept in the browser: {"p": [text, or [text, 1] if locked, or [text, 0 or 1, looks or 0, paragraph format]], "s": what was saved}. Old work whose locked paragraphs no longer match the
+  /* Work kept in the browser: {"p": [text, or [text, 1] if locked, or [text, 0 or 1, looks or 0, paragraph format]], "s": what was saved, "st": changed styles}. Old work whose locked paragraphs no longer match the
      lesson (the lesson was changed) is left out. */
   function readEdits(code, start) {
     if (!code) { return null; }
@@ -385,7 +448,7 @@
     var locks = function (l) { return l.filter(function (p) { return p.k; }).map(function (p) { return p.t; }).join("\n"); };
     if (locks(list) !== locks(start)) { return null; }
     var s = e.s && typeof e.s === "object" && e.s.name ? { name: String(e.s.name), folder: String(e.s.folder || ""), text: String(e.s.text || "") } : null;
-    return { paras: list, saved: s };
+    return { paras: withStyles(list, e.st), saved: s };
   }
   function startSaved(doc) {   // "save": {"saved": {"name", "folder"}}: the page starts as a file that is already saved
     var s = doc && doc.save && doc.save.saved;
@@ -395,6 +458,7 @@
     if (same(paras, start) && JSON.stringify(saved || null) === JSON.stringify(first || null)) { return ""; }
     var e = { p: paras.map(function (p) { return p.f ? [p.t, p.k ? 1 : 0, p.m || 0, p.f] : p.m ? [p.t, p.k ? 1 : 0, p.m] : p.k ? [p.t, 1] : p.t; }) };
     if (saved) { e.s = saved; }
+    if (paras.styles) { e.st = paras.styles; }
     return JSON.stringify(e);
   }
 
@@ -484,6 +548,16 @@
         some.some(function (p) { amiss = badPara(p, c.is); if (amiss && !c.para) { amiss = "\u201c" + short(p.t.trim().replace(/\t+/g, " ")) + "\u201d has a problem: " + amiss; } return !!amiss; });
         ok = some.length === (c.para ? 1 : c.paras ? c.paras[1] - c.paras[0] + 1 : full.length) && some.length > 0 && !amiss;
         got = amiss || "missing from your page";
+      } else if (c.type === "style_look") {   // the style itself has every format in "is", and so does all the text that uses it
+        var key = keyOf(STYLES_BY_NAME, c.style.toLowerCase()), def = styleDef(paras, key), users = full.filter(function (p) { return styleOf(p) === key; });
+        got = "is " + badFormat(formatOf(def.l), c.is);
+        ok = got === "is ";
+        if (ok) { users.some(function (p) { return lettersIn({ p: p, a: 0, b: p.t.length }).some(function (y) { var w = badFormat(formatOf(y.look), c.is); if (w) { ok = false; got = "is right, but \u201c" + short(p.t) + "\u201d is " + w; } return !!w; }); }); }
+        if (ok && !users.length) { ok = false; got = "is not used on your page"; }
+      } else if (c.type === "heading_order") {   // the first heading is a Heading 1, so no Heading 2 is without a Heading 1 above it
+        var heads = headings(paras);
+        ok = heads.length > 0 && heads[0].level === 1;
+        got = heads.length ? "\u201c" + short(heads[0].t) + "\u201d is a Heading 2 with no Heading 1 above it" : "there are no headings yet";
       } else if (c.type === "fonts") {   // how many different fonts the page uses
         var used = [];
         partsOf(paras, {}).forEach(function (x) { lettersIn(x).forEach(function (y) { var n = formatOf(y.look).font; if (used.indexOf(n) < 0) { used.push(n); } }); });
@@ -508,7 +582,7 @@
 
   function parseSolution(lines, start) {   // -> {paras, save: {name, folder} or null, select: words or null}
     if (typeof lines === "string") { lines = lines.split("\n"); }
-    var save = null, select = null, forms = [], shapes = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
+    var save = null, select = null, forms = [], shapes = [], styles = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
     lines.forEach(function (l) {
       var m = /^\[Save as (.+) in (.+)\]$/.exec(l);
       if (m) { save = { name: m[1], folder: m[2] }; return; }
@@ -518,6 +592,8 @@
       if (m) { forms.push(m[1] === "Clear" && /^\[Clear/.test(l) ? { on: m[2], set: { clear: true } } : { on: m[1], set: readFormats(m[2]) }); return; }
       m = /^\[Paragraph (.+): (.+)\]$/.exec(l);
       if (m) { shapes.push({ on: m[1], set: readParaWords(m[2]) }); return; }
+      m = /^\[(Style|Change) (.+): (.+)\]$/.exec(l);
+      if (m) { styles.push(m[1] === "Style" ? { on: m[2], key: keyOf(STYLES_BY_NAME, m[3].toLowerCase()) } : { key: keyOf(STYLES_BY_NAME, m[2].toLowerCase()), change: m[3] }); return; }
       var k = locked.length && locked[0] === clean(l);
       if (k) { locked.shift(); }
       out.push(k ? copy([locks.shift()])[0] : { t: clean(l), k: false });
@@ -526,7 +602,18 @@
     var left = (start || []).slice();   // text that was on the starting page keeps its formats, then each format line is done in turn
     out.forEach(function (p) {
       var k = left.map(function (q) { return q.t.toLowerCase(); }).indexOf(p.t.toLowerCase());
-      if (k >= 0) { if ((forms.length || shapes.length) && left[k].m && !p.k) { p.m = left[k].m; } if (left[k].f) { p.f = left[k].f; } left.splice(k, 1); }
+      if (k >= 0) { if ((forms.length || shapes.length || styles.length || left[k].f) && left[k].m && !p.k) { p.m = left[k].m; } if (left[k].f) { p.f = left[k].f; } left.splice(k, 1); }
+    });
+    withStyles(out, start && start.styles);
+    styles.forEach(function (x) {
+      if (x.change) {
+        var old = styleDef(out, x.key), look = [], shape = [];
+        x.change.split(/, */).forEach(function (w) { (readParaWords(w).unknown ? look : shape).push(w); });
+        out = changeStyle(out, x.key, { l: look.length ? changeLook(old.l, readFormats(look.join(", "))) : old.l, f: shape.length ? changePara(old.f, readParaWords(shape.join(", "))) : old.f });
+        return;
+      }
+      var nums = (x.on.match(/\d+(?:-\d+)?/g) || []).map(function (n) { return n.split("-").map(Number); }), full = out.filter(function (p) { return p.t.trim() !== ""; });
+      out = giveStyle(out, full.filter(function (p, n) { return !p.k && (x.on === "everything" || nums.some(function (r) { return n + 1 >= r[0] && n + 1 <= (r[1] || r[0]); })); }), x.key);
     });
     shapes.forEach(function (x) {
       var m = /^lines? (\d+)(?:-(\d+))?$/.exec(x.on), full = out.filter(function (p) { return p.t.trim() !== ""; });
@@ -543,9 +630,10 @@
         });
       });
     }
-    return { paras: out, save: save, select: select, forms: forms, shapes: shapes, missing: locked };
+    return { paras: out, save: save, select: select, forms: forms, shapes: shapes, styles: styles, missing: locked };
   }
   function keyOf(list, name) { return Object.keys(list).filter(function (k) { return (typeof list[k] === "string" ? list[k] : list[k][0]).toLowerCase() === name; })[0]; }
+  var STYLES_BY_NAME = { normal: "Normal", h1: "Heading 1", h2: "Heading 2", title: "Title" };
   function readFormats(t) {   // "Bold, 24 pt, Arial, Dark Red, Yellow highlight, Superscript, Not bold" -> {b: true, s: 24, ...}
     var set = {};
     t.toLowerCase().split(/, */).forEach(function (w) {
@@ -603,6 +691,8 @@
   ICON.in = lineIcon("M4 5h16M12 10h8M12 14h8M4 19h16M4 9l4 3-4 3");
   ICON.bullet = lineIcon("M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01").replace("<path", '<path stroke-width="1.8"').replace("</svg>", '<path stroke-width="4" d="M4 6h.01M4 12h.01M4 18h.01"/></svg>');
   ICON.number = lineIcon("M10 6h11M10 12h11M10 18h11M3.5 5l1.5-1v5M3.5 14.5c0-2 3-1.6 3 0 0 1.2-3 2.2-3 3.5h3.2");
+
+  ICON.nav = lineIcon("M4 4h16v16H4zM10 4v16M5.8 8h2.4M5.8 11.5h2.4M5.8 15h2.4");
 
   // --- Reading the page: every browser keeps typed text a little differently, so positions are worked out from the text itself
   function isBreak(n) { return n.nodeType === 1 && n.nodeName === "BR"; }
@@ -715,7 +805,7 @@
     }
     if (has("text")) { ribbonButton("wd-rb-text", "Keep Text Only", "", "Paste, Keep Text Only (Ctrl + Shift + V)", function () { pasteButton(true); }); }
     if (has("find")) { ribbonButton("wd-rb-find", "Replace", "", "Find and Replace (Ctrl + H)", function () { if (composing) { finish(); } openFind(); }); }
-    var fontBar = fontButtons();
+    var navBtn = null, fontBar = fontButtons();
     if (spells) { ribbonButton("wd-rb-spell", "Check spelling", "", "Check spelling and grammar (F7)", function () { if (composing) { finish(); } spellNext(sel.a, true); }); }
 
     var saveBox = elx("div", "wd-savebox");
@@ -739,7 +829,9 @@
     var bar = elx("div", "wd-statusbar"), wordsEl = elx("span", null, "");
     bar.appendChild(elx("span", null, "Page 1 of 1"));
     bar.appendChild(wordsEl);
-    [titleBar, ribbon, saveBox, toolBox, desk, bar].forEach(function (x) { app.appendChild(x); });
+    var navBox = elx("nav", "wd-nav"), main = has("nav") ? elx("div", "wd-main") : desk;   // the Navigation pane sits beside the page (above it on phones)
+    if (has("nav")) { navBox.setAttribute("aria-label", "Navigation pane"); navBox.hidden = !cfg.navopen; main.appendChild(navBox); main.appendChild(desk); }
+    [titleBar, ribbon, saveBox, toolBox, main, bar].forEach(function (x) { app.appendChild(x); });
     if (web) { root.appendChild(web); }
     root.appendChild(app);
 
@@ -852,6 +944,10 @@
       if (!s.rangeCount) { return; }
       var r = s.getRangeAt(0).getBoundingClientRect(), f = find(paras, sel.b);
       if (!r.height) { r = (page.childNodes[f.i] || page).getBoundingClientRect(); }
+      if (has("nav") && !root.closest(".hc-full")) {   // this page scrolls inside its own box
+        var dr = desk.getBoundingClientRect(), dd = r.bottom > dr.bottom - 12 ? r.bottom - dr.bottom + 36 : r.top < dr.top + 4 ? r.top - dr.top - 20 : 0;
+        if (dd) { dd = -desk.scrollTop + (desk.scrollTop += dd, desk.scrollTop); r = { top: r.top - dd, bottom: r.bottom - dd }; }
+      }
       var vv = window.visualViewport, low = vv ? vv.offsetTop + vv.height : window.innerHeight, high = (vv ? vv.offsetTop : 0) + 80;
       var d = r.bottom > low - 24 ? r.bottom - low + 48 : r.top < high ? r.top - high : 0;
       if (d && root.closest(".hc-full")) { page.parentNode.scrollTop += d; } else if (d) { window.scrollBy({ top: d, behavior: "instant" }); }
@@ -864,10 +960,14 @@
       draw();
       if (o.onChange) { o.onChange(writeEdits(paras, saved, start, startSaved(cfg))); }
     }
-    function change(a, b, put, kind, looks) {
+    function change(a, b, put, kind, looks, fs) {
       if (pend !== null && !looks && put && kind === "type" && a === b) { looks = clean(put).split("").map(function () { return pend; }); }   // Bold was switched on for new typing
       if (kind !== "type" || put) { pend = null; }
-      var next = replace(paras, a, b, put, looks);
+      var next = replace(paras, a, b, put, looks, fs), at0 = find(paras, a), head = paras[at0.i];
+      if (next && put === "\n" && a === b && styleOf(head) !== "normal" && at0.o === head.t.length) {   // Enter at the end of a heading: Normal text comes next, as in Word
+        next[at0.i + 1] = withPara({ t: "", k: false }, styleDef(paras, "normal").f);
+      }
+      if (next) { withStyles(next, paras.styles); }
       if (!next) {
         say("That text is part of the question, so it is locked. Type above it or below it: press Enter to start a new paragraph.", true);
         return false;
@@ -887,7 +987,7 @@
       changed();
       return true;
     }
-    function edit(a, b, put, kind, looks) { var ok = change(a, b, put, kind, looks); draw(); showSel(); follow(); return ok; }
+    function edit(a, b, put, kind, looks, fs) { var ok = change(a, b, put, kind, looks, fs); draw(); showSel(); follow(); return ok; }
     function erase(how) {
       var t = text(), a = sel.a, b = sel.b;
       if (a === b && how === "back" && paraBack()) { return; }
@@ -967,8 +1067,8 @@
       else if (type === "insertFromPaste") { paste(put || "", textOnly); textOnly = false; }
       else if (type === "insertParagraph") {   // the new paragraph goes on with the same look, as in Word
         if (listEnd()) { return; }
-        var on = lookHere();
-        if (edit(sel.a, sel.b, "\n", "") && fontBar.any && find(paras, sel.a).o === paras[find(paras, sel.a).i].t.length) { pend = on; fontBar.show(); }
+        var on = lookHere(), was = styleOf(herePara());
+        if (edit(sel.a, sel.b, "\n", "") && fontBar.any && was === "normal" && find(paras, sel.a).o === paras[find(paras, sel.a).i].t.length) { pend = on; fontBar.show(); }
       }
       else if (type === "insertLineBreak") { edit(sel.a, sel.b, "\u000b", ""); }
       else if (type === "deleteContentBackward") { erase("back"); }
@@ -1026,7 +1126,8 @@
       looks = looks.slice(sel.a, sel.b);
       // The last paragraph has no paragraph mark of its own in the data. Taken whole, it is given one, as in Word
       if (sel.b === t.length && paras.length > 1 && (sel.a === 0 || t.charAt(sel.a - 1) === "\n")) { bit += "\n"; looks.push(""); }
-      CLIP = { text: bit.replace(/\u000b/g, "\n"), raw: bit, looks: looks,
+      var fi = find(paras, sel.a), whole = fi.o === 0;   // whole paragraphs take their paragraph formats and styles with them
+      CLIP = { text: bit.replace(/\u000b/g, "\n"), raw: bit, looks: looks, fs: whole ? paras.slice(fi.i, fi.i + bit.split("\n").length - 1).map(function (p) { return p.f || ""; }) : null,
         smart: isLetter(bit.charAt(0)) && /\S$/.test(bit) && !isLetter(t.charAt(sel.a - 1)) && !isLetter(t.charAt(sel.b)) };
     }
     function cutOut() {   // whole words take one of the spaces beside them away too, as in Word
@@ -1043,7 +1144,7 @@
         if (isLetter(t.charAt(a - 1)) || /[.,!?;:]/.test(t.charAt(a - 1))) { put = " " + put; looks = looks && [looks[0] && plain ? looks[0] : ""].concat(looks); }
         if (isLetter(t.charAt(b))) { put += " "; looks = looks && looks.concat([""]); }
       }
-      if (edit(a, b, put, "", looks || undefined) && has("clip")) { say(plain ? "Pasted the words only." : "Pasted."); }
+      if (edit(a, b, put, "", looks || undefined, mine && !plain && put === CLIP.raw ? CLIP.fs : null) && has("clip")) { say(plain ? "Pasted the words only." : "Pasted."); }
     }
     function cutCopy(what) {
       if (composing) { finish(); }
@@ -1141,6 +1242,7 @@
       if (pend !== null) { return pend; }
       var f = find(paras, sel.a), l = unpack(paras[f.i]);
       if (sel.a !== sel.b && l[f.o] === undefined && paras[f.i + 1]) { return unpack(paras[f.i + 1])[0] || ""; }
+      if (!l.length) { return styleDef(paras, styleOf(paras[f.i])).l; }
       return (sel.a !== sel.b ? l[f.o] : l[f.o - 1] !== undefined ? l[f.o - 1] : l[f.o]) || "";
     }
     function looksIn(a, b) {   // the looks of the selected letters (spaces count only if there is nothing else)
@@ -1160,6 +1262,8 @@
       return { a: a, b: b };
     }
     function swapKeep(next) {   // one step for Undo, and the same text stays selected
+      if (!next.styled) { withStyles(next, paras.styles); }
+      delete next.styled;
       if (same(next, paras)) { return false; }
       var keep = sel;
       undo.push({ p: paras, a: sel.a, b: sel.b });
@@ -1284,11 +1388,74 @@
       say(m[1] === "*" ? "A bulleted list has started." : "A numbered list has started.");
     }
 
+    // --- The Styles buttons and the Navigation pane (Section 5)
+    function setStyle(key) {
+      ready();
+      var list = touched();
+      if (!list.length) { say("That text is locked, so its style cannot change.", true); return; }
+      swapKeep(giveStyle(paras, list, key));
+      showSel();
+      fontBar.show();
+      say(list.length > 1 ? list.length + " paragraphs now have the " + STYLES[key].name + " style." : "The paragraph has the " + STYLES[key].name + " style.");
+    }
+    function matchStyle(key) {   // Update to Match Selection: the style takes the look of the selected text, and that paragraph gets the style too
+      ready();
+      var p = herePara(), next = changeStyle(paras, key, { l: lookHere(), f: p.f || "" }), i = paras.indexOf(p), n;
+      if (styleOf(p) !== key && !p.k) { next[i] = restyle(p, styleDef(paras, styleOf(p)), styleDef(next, key), key, true); }
+      next.styled = true;   // it brings its own styles
+      n = next.filter(function (q) { return styleOf(q) === key && q.t.trim(); }).length;
+      if (!swapKeep(next)) { say(STYLES[key].name + " already looks like this. Change the look of one heading first, then try again."); return; }
+      showSel();
+      fontBar.show();
+      say(STYLES[key].name + " has changed. " + (n === 1 ? "1 paragraph uses" : n + " paragraphs use") + " it.");
+    }
+    var navSeen = "";
+    function toggleNav() { navBox.hidden = !navBox.hidden; navSeen = ""; showNav(); say(navBox.hidden ? "The Navigation pane is closed." : "The Navigation pane is open."); }
+    function showNav() {
+      if (!has("nav")) { return; }
+      var list = headings(paras), at = find(paras, sel.a).i, now = -1, want;
+      navBtn.setAttribute("aria-pressed", navBox.hidden ? "false" : "true");
+      list.forEach(function (h, n) { if (h.i <= at) { now = n; } });
+      want = JSON.stringify([list, now]);
+      if (navBox.hidden || want === navSeen) { return; }
+      navSeen = want;
+      navBox.textContent = "";
+      navBox.appendChild(elx("p", "wd-nav-title", "Navigation"));
+      if (!list.length) { navBox.appendChild(elx("p", "wd-nav-none", "No headings yet. Text with the style Heading 1 or Heading 2 shows here.")); return; }
+      var ul = elx("ul", "wd-nav-list");
+      list.forEach(function (h, n) {
+        var li = elx("li"), b = elx("button", "wd-nav-go wd-nav-" + h.level, h.t);
+        b.type = "button";
+        if (n === now) { b.setAttribute("aria-current", "true"); }
+        b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+        b.addEventListener("click", function () { goTo(h); });
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      navBox.appendChild(ul);
+      var cur = ul.querySelector("[aria-current]"), box = navBox.getBoundingClientRect(), c = cur && cur.getBoundingClientRect();   // the current heading stays in view in a long list
+      if (c && (c.top < box.top || c.bottom > box.bottom)) { navBox.scrollTop += c.top - box.top - box.height / 2; }
+    }
+    function goTo(h) {   // the cursor goes to the heading, and the heading to the top of the page box. On touch screens the keyboard stays closed
+      if (composing) { finish(); }
+      var pos = 0, touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches, node = page.childNodes[h.i];
+      paras.slice(0, h.i).forEach(function (p) { pos += p.t.length + 1; });
+      pend = null;
+      lastKind = "";
+      if (!touch || focused()) { page.focus({ preventScroll: true }); }
+      sel = { a: pos, b: pos };
+      showSel();
+      desk.scrollTop += node.getBoundingClientRect().top - desk.getBoundingClientRect().top - 12;
+      showCount();
+      fontBar.show();
+      say("You are at " + h.t + ".");
+    }
+
     function clearLook() { applyLook(function (l) { return changeLook(l, { clear: true }); }, "The text has its normal look again. A highlight stays: use No Color to remove it.", "The next words you type will have the normal look."); }
 
     function fontButtons() {
       var none = { any: false, show: function () {}, key: function () { return false; }, paintNow: function () {} };
-      if (!["biu", "font", "colour", "case", "paint", "align", "line", "space", "indent", "tab", "list"].some(has)) { return none; }
+      if (!["biu", "font", "colour", "case", "paint", "align", "line", "space", "indent", "tab", "list", "style", "nav"].some(has)) { return none; }
       var B = {}, open = "", listen = function () {};
       function on(b, yes) { if (b) { b.setAttribute("aria-pressed", yes ? "true" : "false"); } }
       function menu(name, title, items) {   // the choices open in the box under the buttons, so the text stays selected
@@ -1343,7 +1510,7 @@
           return { label: HIGHLIGHTS[k][0], hex: HIGHLIGHTS[k][1], is: function (f) { return f.highlight === (k === "none" ? "" : HIGHLIGHTS[k][0]); },
             go: function () { applyLook(function (l) { return changeLook(l, { h: k }); }, k === "none" ? "The highlight has gone." : "The highlight is " + HIGHLIGHTS[k][0] + ".", ""); } };
         }));
-        menuButton("colour", "wd-rb-colour", "A", "", "Font Color", Object.keys(COLOURS).map(function (k) {
+        menuButton("colour", "wd-rb-colour", "A", "", "Font Color", Object.keys(COLOURS).filter(function (k) { return k !== "teal" || has("style"); }).map(function (k) {
           return { label: COLOURS[k][0], hex: COLOURS[k][1], is: function (f) { return f.colour === COLOURS[k][0]; },
             go: function () { applyLook(function (l) { return changeLook(l, { c: k }); }, "The font colour is " + COLOURS[k][0] + ".", "The next words you type will be " + COLOURS[k][0] + "."); } };
         }));
@@ -1412,6 +1579,16 @@
         ribbonButton("wd-rb-indent", "", ICON.in, "Increase Indent (Ctrl + M)", function () { shift(1, false); });
       }
       if (has("tab")) { menuButton("ts", "wd-rb-tab", "Tab stop", "", "Tab stop position", pick1("ts", [0].concat(STOPS), "The tab stop", " cm")); }
+      if (has("style")) {
+        ["normal", "h1", "h2", "title"].forEach(function (k) {
+          B["st-" + k] = ribbonButton("wd-rb-style wd-rb-st-" + k, STYLES[k].name, "", "Style: " + STYLES[k].name + ({ normal: " (Ctrl + Shift + N)", h1: " (Ctrl + Alt + 1)", h2: " (Ctrl + Alt + 2)" }[k] || ""), function () { setStyle(k); });
+          on(B["st-" + k], false);
+          if (!has("update")) { return; }
+          menuButton("up-" + k, "wd-rb-up wd-rb-up-" + k, "", "", "Change the style " + STYLES[k].name, [{ label: "Update " + STYLES[k].name + " to Match Selection", go: function () { matchStyle(k); } }]);
+          B["st-" + k].addEventListener("contextmenu", function (e) { e.preventDefault(); B["up-" + k].click(); });   // a right-click, as in Word
+        });
+      }
+      if (has("nav")) { navBtn = ribbonButton("wd-rb-nav", "Navigation Pane", ICON.nav, "Navigation Pane", toggleNav); }
       ["b", "i", "u", "sub", "sup", "paint", "left", "center", "right", "justify", "bullet", "number"].forEach(function (k) { on(B[k], false); });
 
       return {
@@ -1441,6 +1618,8 @@
             ["left", "center", "right", "justify"].forEach(function (x) { on(B[x], ps.length > 0 && allPara("al", x)); });
             ["bullet", "number"].forEach(function (x) { on(B[x], ps.length > 0 && allPara("li", x)); });
           }
+          if (B["st-h1"]) { var ss = touched().map(styleOf); Object.keys(STYLES).forEach(function (x) { on(B["st-" + x], ss.length > 0 && ss.every(function (y) { return y === x; })); }); }
+          showNav();
         },
         key: function (e, k) {   // the shortcuts, only for buttons this page has
           var ctrl = MAC ? e.metaKey : e.ctrlKey, alt = e.altKey, gr = e.getModifierState && e.getModifierState("AltGraph");
@@ -1449,6 +1628,7 @@
           if (!alt && !gr && B.bullet && ctrl && e.shiftKey && k === "l") { toggleList("bullet"); return true; }
           if (!alt && !gr && has("indent") && k === "m" && (MAC ? e.shiftKey && (e.ctrlKey || e.metaKey) : e.ctrlKey)) { shift(MAC ? e.ctrlKey ? 1 : -1 : e.shiftKey ? -1 : 1, false); return true; }
           if (!ctrl || gr) { return false; }
+          if (B["st-h1"] && (alt && (e.code === "Digit1" || e.code === "Digit2") || !alt && e.shiftKey && k === "n")) { setStyle(alt ? "h" + e.code.slice(5) : "normal"); return true; }
           var al = !alt && !e.shiftKey && B.left && Object.keys(ALIGN).filter(function (x) { return ALIGN[x][2] === k; })[0];
           if (al) { toggleAlign(al); return true; }
           if (alt) {
@@ -1570,6 +1750,7 @@
       what.select();
     }
     function swapIn(next) {   // many changes at once, one step for Undo
+      withStyles(next, paras.styles);
       undo.push({ p: paras, a: sel.a, b: sel.b });
       redo = [];
       paras = next;
@@ -1872,7 +2053,7 @@
     countWords: countWords, parseSolution: parseSolution, readEdits: readEdits, writeEdits: writeEdits, badName: badName, charBefore: charBefore,
     charAfter: charAfter, wordBefore: wordBefore, wordAfter: wordAfter, findAll: findAll, replaceAll: replaceAll, unpack: unpack,
     tidy: tidy, formatOf: formatOf, changeLook: changeLook, reshape: reshape, caseOf: caseOf, nextCase: nextCase, contrast: contrast, looksOf: looksOf,
-    readPara: readPara, changePara: changePara, listMarks: listMarks };
+    readPara: readPara, changePara: changePara, listMarks: listMarks, STYLES: STYLES, giveStyle: giveStyle, changeStyle: changeStyle, styleOf: styleOf, headings: headings };
   if (typeof window !== "undefined") { window.WordCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

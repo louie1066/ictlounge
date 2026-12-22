@@ -3,8 +3,8 @@ Run: python3 generate.py, python3 -m http.server 8765 in build/, then python3 sc
 import asyncio, json
 from playwright.async_api import async_playwright
 KEY="computelounge-wordcourse-v1"; B="http://localhost:8765/word-course/"
-S={n:[l["id"] for l in json.load(open(f"content/word-course/section-{n}.json"))["lessons"]] for n in (1,2,3,4)}
-L=S[1]+S[2]+S[3]+S[4]+["section-1-notes","section-2-notes","section-3-notes","section-4-notes","index"]
+S={n:[l["id"] for l in json.load(open(f"content/word-course/section-{n}.json"))["lessons"]] for n in (1,2,3,4,5)}
+L=S[1]+S[2]+S[3]+S[4]+S[5]+["section-1-notes","section-2-notes","section-3-notes","section-4-notes","section-5-notes","index"]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome"); bad=0; seen=0
@@ -16,11 +16,11 @@ async def main():
                 for l in L:
                     r=await pg.goto(B+l+".html"); await pg.wait_for_timeout(120); steps=await pg.locator(".pc-step").count()
                     for k in range(max(steps,1)):
-                        over=await pg.evaluate("""([k,steps])=>{if(steps)document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k));const cur=steps?'.pc-step.is-current ':'';document.querySelectorAll(cur+'.wd-rb-find').forEach(x=>x.click());const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll(cur+'.wd-ribbon,'+cur+'.wd-app,'+cur+'.wd-toolbox,'+cur+'.wd-web,'+cur+'.pc-code').forEach(x=>{m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}""",[k,steps]); seen+=1
+                        over=await pg.evaluate("""([k,steps])=>{if(steps)document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k));const cur=steps?'.pc-step.is-current ':'';document.querySelectorAll(cur+'.wd-rb-find,'+cur+'.wd-rb-nav[aria-pressed=false]').forEach(x=>x.click());const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll(cur+'.wd-ribbon,'+cur+'.wd-app,'+cur+'.wd-toolbox,'+cur+'.wd-web,'+cur+'.pc-code').forEach(x=>{m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}""",[k,steps]); seen+=1
                         if over>1: bad+=1; print("WIDE",th,w,l,k+1,over)
                     if r.status!=200 or errs: bad+=1; print("ERR",l,errs[:2]); errs.clear()
                 await c.close()
-        for th,w,l,k in (("light",1280,S[4][0],0),("dark",390,S[4][1],2),("dark",1280,S[4][2],2),("light",390,S[4][3],2),("dark",768,S[4][5],2),("light",1280,S[4][6],8),("light",390,"section-4-notes",None),("light",1280,"index",None)):
+        for th,w,l,k in (("light",1280,S[5][0],0),("dark",390,S[5][1],2),("dark",1280,S[5][2],2),("light",390,S[5][3],2),("dark",768,S[5][4],2),("light",1280,S[5][5],8),("light",390,"section-5-notes",None),("light",1280,"index",None)):
             c=await b.new_context(viewport={"width":w,"height":1000},has_touch=w<1000,is_mobile=w<768); await c.add_init_script(init(th,{"done":{},"reached":{l:k or 0},"code":{},"last":"","help":{}})); pg=await c.new_page(); await pg.goto(B+l+".html"); await pg.wait_for_timeout(400)
             for y in range(0,5000,800): await pg.evaluate(f"window.scrollTo(0,{y})"); await pg.wait_for_timeout(30)
             await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(100); await pg.screenshot(path=f"/tmp/s-{l[:12]}-{w}.png",full_page=True); await c.close()
