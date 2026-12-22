@@ -153,6 +153,10 @@
       if (st === "bar") { return para(run(title, { size: big, bold: true, color: col }), { style: "Heading1", keep: !first, before: up, after: sp(4), line: line, in: 10, border: ["left", 24, 7, col] }); }
       if (st === "over") { return para(run(title, { size: big, bold: true, color: col }), { style: "Heading1", keep: !first, before: up, after: sp(3), line: big * 1.32, border: ["top", 16, 4, col], right: Math.max(0, w - 130) }); }
       if (st === "block") { return para(run(title, { size: size, bold: true, color: col }), { style: "Heading1", keep: !first, before: up, after: sp(4), line: line, in: 13, border: ["left", 48, 7, col] }); }
+      if (st === "trail") { return para(run(title, { size: big, bold: true, color: col }), { style: "Heading1", keep: !first, before: up, after: sp(5), line: big * 1.32, border: ["bottom", 6, 1, D.mix(col, "#ffffff", 0.55)] }); }
+      if (st === "short") { return para(run(title, { size: fs(14), bold: true, color: col }), { style: "Heading1", keep: !first, before: up, after: sp(6), line: fs(14) * 1.32, align: "center", in: (w - 150) / 2, right: (w - 150) / 2, border: ["bottom", 10, 1, col] }); }
+      if (st === "plain") { return para(run(title, { size: fs(15), bold: true, color: col }), { style: "Heading1", keep: !first, before: up, after: sp(3), line: fs(15) * 1.32 }); }
+      if (st === "top") { return para(run(title.toUpperCase(), { size: fs(11.5), bold: true, color: col }), { style: "Heading1", keep: !first, before: up, after: sp(4), line: fs(11.5) * 1.32, border: ["top", 8, 4, col] }); }
       if (st === "margin") { return para(run(title, { size: size, bold: true, color: col }), { style: "Heading1", line: LH }); }
       return para(run(title, { size: big, bold: true, color: ink.accent || col }), { style: "Heading1", keep: !first, before: up, after: sp(5), line: big * 1.32, border: ["bottom", 4, 1, ink.rule || D.LINE] });
     }
@@ -160,6 +164,12 @@
     function sectionBody(s, ink, w, narrow) {
       var out = "", centre = tpl.skills === "join";
       if (s.type === "para") { return s.paras.map(function (p, i) { return para(run(p, { color: ink.main }), { before: i ? sp(3) : 0, align: centre && s.key === "interests" ? "center" : "" }); }).join(""); }
+      if (s.type === "entries" && tpl.dates) {   // a table with the dates on the left
+        return table([tpl.dates, w - tpl.dates], s.entries.map(function (e, i) {
+          var sub = e.title ? e.org : "", up = i ? sp(6) : 0, line = fs(11.5) * 1.32;
+          return [{ xml: para(run(e.dates, { color: D.SOFT }), { line: line }), top: up, right: 14 }, { top: up, xml: para(run(e.title || e.org, { size: fs(11.5), bold: true }), { line: line }) + (sub ? para(run(sub, { color: D.SOFT }), { after: sp(1.5) }) : "") + e.points.map(function (p) { return bullet(p, ink); }).join("") }];
+        })) + tiny();
+      }
       if (s.type === "entries") {
         s.entries.forEach(function (e, i) {
           var top = e.title || e.org, sub = e.title ? e.org : "", rail = tpl.rail ? ["left", 12, 8, D.mix(col, "#ffffff", 0.5)] : null, off = rail ? 12 : 0, up = i ? sp(6) : 0;
@@ -193,7 +203,7 @@
     function contactStack(ink) {
       var size = fs(10);
       return con.map(function (it) {
-        var ic = o.icons ? size + 7 : 0, room = tpl.panel.w - 40 - ic - 2, fit = size;   // a little smaller, if that keeps it on one line
+        var ic = o.icons ? size + 7 : 0, room = (tpl.panel ? tpl.panel.w - 40 : tpl.split) - ic - 2, fit = size;   // a little smaller, if that keeps it on one line
         while (fit > size * 0.86 && D.width(o.font, it.text, fit) > room) { fit -= 0.5; }
         if (D.width(o.font, it.text, fit) > room) { fit = size; }
         return para((o.icons ? icon(it.icon, ink.accent || col, size + 1.5) : "") + linked(run((o.icons ? "\t" : "") + it.text, { size: fit, color: ink.main }), it.href), { after: sp(4.5), line: size * 1.32, least: true, in: ic, hang: ic });
@@ -226,13 +236,17 @@
       var tint = tpl.head === "tint", dark = tpl.id === "timeline" ? { name: D.INK, role: col } : {}, pad = tint ? 14 : 0;
       if (tpl.head === "centre") { body = (pic ? photo(PH, "center") : "") + names({}, "center") + contactRow({}, "center"); }
       else {
-        var text = names(dark, "") + contactRow({}, "");
+        var text = names(dark, "") + (tpl.split ? "" : contactRow({}, ""));
         if (pic || tint) {
           var cell = { xml: text, left: pad, top: tint ? 10 : 0, bottom: tint ? 10 : 0, fill: tint ? info.tint : "", va: "center" };
           body = table(pic ? [full - PH - 18 - pad, PH + 18 + pad] : [full], [pic ? [cell, { xml: photo(PH, "right"), right: pad, top: cell.top, bottom: cell.bottom, fill: cell.fill, va: "center" }] : [cell]]) + tiny();
         } else { body = text; }
       }
-      if (tpl.hs === "margin") {
+      if (tpl.stripe) { head = behind(col, 0, 0, tpl.stripe, H); }
+      if (tpl.split) {
+        var wide = full - tpl.split - 30, thin = { stack: true };
+        body += para("", { line: 8 }) + table([tpl.split + 15, wide + 15], [[{ xml: (con.length ? heading("Contact", thin, tpl.split, true) + contactStack(thin) : "") + block(side, thin, tpl.split, true, !con.length), right: 15 }, { xml: block(main, {}, wide, true, true), left: 15, lineLeft: true }]]);
+      } else if (tpl.hs === "margin") {
         head = behind(col, 0, 0, W, 9);
         body += para("", { line: 8 }) + table([126, full - 126], all.map(function (s) { return [{ xml: heading(s.title, {}, 112, true), right: 14, top: sp(9), bottom: sp(9), lineTop: true }, { xml: sectionBody(s, {}, full - 126, false), top: sp(9), bottom: sp(9), lineTop: true }]; }));
       } else { body += block(all, {}, full, false); }
@@ -243,6 +257,7 @@
     var XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/", parts = [];
     function add(file, text) { parts.push({ name: file, bytes: typeof text === "string" ? new TextEncoder().encode(XML + text) : text }); }
     function relFile(list) { return '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + list.map(function (r) { return '<Relationship Id="' + r.id + '" Type="' + REL + r.type + '" Target="' + x(r.target) + '"' + (r.out ? ' TargetMode="External"' : "") + "/>"; }).join("") + "</Relationships>"; }
+    var edge = tpl.frame ? '<w:pgBorders w:offsetFrom="page">' + ["top", "left", "bottom", "right"].map(function (e) { return "<w:" + e + ' w:val="single" w:sz="10" w:space="16" w:color="' + hex(col) + '"/>'; }).join("") + "</w:pgBorders>" : "";   // the thin line round the page
     function field(code) {   // a page number that Word works out
       var look = '<w:r><w:rPr><w:color w:val="' + hex(D.SOFT) + '"/><w:sz w:val="17"/></w:rPr>';
       return look + '<w:fldChar w:fldCharType="begin"/></w:r>' + look + '<w:instrText xml:space="preserve"> ' + code + ' </w:instrText></w:r>' + look + '<w:fldChar w:fldCharType="separate"/></w:r>' + look + "<w:t>1</w:t></w:r>" + look + '<w:fldChar w:fldCharType="end"/></w:r>';
@@ -254,7 +269,7 @@
       '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>');
     add("_rels/.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + REL + 'officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>');
     add("docProps/core.xml", '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + x(name + " - CV") + "</dc:title><dc:creator>" + x(name) + "</dc:creator></cp:coreProperties>");
-    add("word/document.xml", "<w:document " + NS + "><w:body>" + body + '<w:sectPr><w:headerReference w:type="default" r:id="rIdH1"/><w:headerReference w:type="first" r:id="rIdH2"/><w:footerReference w:type="default" r:id="rIdF1"/><w:footerReference w:type="first" r:id="rIdF1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="' + tw(m.top) + '" w:right="' + tw(m.right) + '" w:bottom="' + tw(m.bottom) + '" w:left="' + tw(m.left) + '" w:header="0" w:footer="' + tw(18) + '" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>');
+    add("word/document.xml", "<w:document " + NS + "><w:body>" + body + '<w:sectPr><w:headerReference w:type="default" r:id="rIdH1"/><w:headerReference w:type="first" r:id="rIdH2"/><w:footerReference w:type="default" r:id="rIdF1"/><w:footerReference w:type="first" r:id="rIdF1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="' + tw(m.top) + '" w:right="' + tw(m.right) + '" w:bottom="' + tw(m.bottom) + '" w:left="' + tw(m.left) + '" w:header="0" w:footer="' + tw(tpl.frame ? 24 : 18) + '" w:gutter="0"/>' + edge + '<w:titlePg/></w:sectPr></w:body></w:document>');
     rels.push({ id: "rIdS", type: "styles", target: "styles.xml" }, { id: "rIdN", type: "numbering", target: "numbering.xml" }, { id: "rIdT", type: "settings", target: "settings.xml" }, { id: "rIdH1", type: "header", target: "header1.xml" }, { id: "rIdH2", type: "header", target: "header2.xml" }, { id: "rIdF1", type: "footer", target: "footer1.xml" });
     add("word/_rels/document.xml.rels", relFile(rels));
     add("word/header1.xml", headPara(head)); add("word/header2.xml", headPara(firstHead || head));

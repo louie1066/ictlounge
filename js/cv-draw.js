@@ -2,7 +2,7 @@
    CvDraw.fit(details, options) places the words on A4 pages and returns lists of simple shapes (words, boxes, icons, photo), measured
    in points (595 x 842). The same shapes are drawn three ways, so the preview, the PDF and the picture always match:
    toSvg() for the preview and the layout pictures, toCanvas() for PNG and JPG, and js/cv-files.js for the PDF.
-   The eight layouts are the TEMPLATES list below. A new one needs a line there and, if it has a new heading or header style, a case in
+   The twelve layouts are the TEMPLATES list below. A new one needs a line there and, if it has a new heading or header style, a case in
    heading() or header(). js/cv-files.js reads the same settings to build the Word file. */
 (function () {
   "use strict";
@@ -10,6 +10,7 @@
   var me = document.currentScript, FONT_DIR = new URL("vendor/cv-fonts/", me ? me.src : location.href).href;
 
   // head: how the name is shown. hs: heading style. panel: a coloured strip down one side. split: a second column with no colour.
+  // dates: the width of a column on the left for dates. frame: a thin line round the page. stripe: a coloured strip down the left edge.
   // skills: cols (bullets in columns), join (one centred line), chips (rounded boxes). simple: one column, so application websites read it well.
   var TEMPLATES = [
     { id: "simple", name: "Simple", text: "One clear column", simple: true, head: "left", hs: "rule", skills: "cols", photo: "square" },
@@ -19,7 +20,11 @@
     { id: "skills", name: "Skills first", text: "Good for a first job", simple: true, head: "tint", hs: "bar", skills: "chips", photo: "circle", skillsFirst: true },
     { id: "banner", name: "Banner", text: "Bold band across the top", simple: false, head: "banner", hs: "over", skills: "stack", photo: "square", split: 158 },
     { id: "panel", name: "Light panel", text: "Soft panel on the left", simple: false, head: "left", hs: "block", skills: "stack", photo: "circle", panel: { side: "left", w: 188, dark: false } },
-    { id: "dark", name: "Dark panel", text: "Strong panel on the right", simple: false, head: "left", hs: "line", skills: "stack", photo: "circle", panel: { side: "right", w: 188, dark: true } }
+    { id: "dark", name: "Dark panel", text: "Strong panel on the right", simple: false, head: "left", hs: "line", skills: "stack", photo: "circle", panel: { side: "right", w: 188, dark: true } },
+    { id: "dates", name: "Dates first", text: "Dates in their own column", simple: false, head: "left", hs: "trail", skills: "cols", photo: "square", dates: 104 },
+    { id: "frame", name: "Framed", text: "Thin border, classic look", simple: true, head: "centre", hs: "short", skills: "join", photo: "circle", frame: true },
+    { id: "stripe", name: "Side stripe", text: "Colour down the edge", simple: true, head: "left", hs: "plain", skills: "cols", photo: "circle", stripe: 16 },
+    { id: "columns", name: "Two columns", text: "Plain, with a side column", simple: false, head: "left", hs: "top", skills: "stack", photo: "square", split: 158 }
   ];
   var SIDE = ["skills", "languages", "certificates", "awards", "interests", "personal"];   // sections that go in the panel or second column
   var COLOURS = [["Navy", "#1f3a5f"], ["Blue", "#1d4ed8"], ["Teal", "#0f766e"], ["Green", "#166534"], ["Purple", "#5b21b6"], ["Burgundy", "#8a1c3b"], ["Brown", "#8a3a12"], ["Charcoal", "#374151"]];
@@ -125,12 +130,15 @@
     var dark = mix(col, "#000000", 0.12);
     function fs(n) { return Math.round(n * scale * FONTS[font].k * 2) / 2; }   // half points, as Word uses
     function sp(n) { return n * scale * tight; }
+    var IN = 12 * scale;   // how far bullet text is indented (not squeezed with the gaps)
     var BODY = fs(10.5), LH = BODY * 1.32;
     function wid(s, size, bold) { return width(font, s, size, bold); }
     function page(i) {
       while (pages.length <= i) {
         var p = { bg: [], fg: [] }; pages.push(p);
         if (tpl.panel) { p.bg.push({ t: "rect", x: tpl.panel.side === "left" ? 0 : W - tpl.panel.w, y: 0, w: tpl.panel.w, h: H, fill: tpl.panel.dark ? dark : tint }); }
+        if (tpl.stripe) { p.bg.push({ t: "rect", x: 0, y: 0, w: tpl.stripe, h: H, fill: col }); }
+        if (tpl.frame) { [[16, 16, W - 32, 1.2], [16, H - 17.2, W - 32, 1.2], [16, 16, 1.2, H - 32], [W - 17.2, 16, 1.2, H - 32]].forEach(function (b) { p.bg.push({ t: "rect", x: b[0], y: b[1], w: b[2], h: b[3], fill: col }); }); }
         if (tpl.bar) { p.bg.push({ t: "rect", x: 0, y: 0, w: W, h: 9, fill: col }); }
       }
       return pages[i];
@@ -172,7 +180,7 @@
           var at = x, lw = st.align ? wid(l, size, st.bold) : 0;
           if (st.align === "centre") { at = x + (w - lw) / 2; } else if (st.align === "right") { at = x + w - lw; }
           var y = self.y + lh / 2 + size * 0.33;
-          if (!i && st.bullet) { self.add({ t: "text", x: x - sp(10), y: y, s: "\u2022", size: size, color: st.dot || self.ink.accent || col }); }
+          if (!i && st.bullet) { self.add({ t: "text", x: x - IN * 0.83, y: y, s: "\u2022", size: size, color: st.dot || self.ink.accent || col }); }
           self.add({ t: "text", x: at, y: y, s: l, size: size, bold: st.bold, color: st.color || self.ink.main || INK, href: st.href });
           self.y += lh;
         });
@@ -212,6 +220,17 @@
         c.add({ t: "rect", x: c.x - 126, y: y, w: c.w + 126, h: 0.7, fill: LINE }); c.y += sp(9);
         var m = new Col(c.x - 126, 112, c.y, c.next); m.p = c.p; m.text(title, { size: size, bold: true, color: col, lh: LH });
         c.floor = m.y;
+      } else if (style === "trail") {   // the line carries on from the end of the words
+        c.text(title, { size: fs(13.5), lh: lh, bold: true, color: col }); var tx = wid(title, fs(13.5), true) + 10;
+        c.add({ t: "rect", x: c.x + tx, y: y + lh / 2, w: Math.max(0, c.w - tx), h: 1, fill: mix(col, "#ffffff", 0.55) }); c.y += sp(4);
+      } else if (style === "short") {
+        c.text(title, { size: fs(14), bold: true, color: col, align: "centre" });
+        c.add({ t: "rect", x: c.x + c.w / 2 - 20, y: c.y + sp(1), w: 40, h: 1.4, fill: col }); c.y += sp(7);
+      } else if (style === "plain") {
+        c.text(title, { size: fs(15), bold: true, color: col }); c.y += sp(3);
+      } else if (style === "top") {
+        c.add({ t: "rect", x: c.x, y: y, w: c.w, h: 1, fill: col }); c.y += sp(5);
+        c.text(title.toUpperCase(), { size: fs(11.5), bold: true, color: col }); c.y += sp(4);
       } else {   // line: a plain heading with a thin line under it
         c.text(title, { size: fs(13.5), bold: true, color: c.ink.accent || col });
         c.add({ t: "rect", x: c.x, y: c.y + sp(1), w: c.w, h: 0.7, fill: c.ink.rule || LINE }); c.y += sp(6);
@@ -222,21 +241,26 @@
     function entry(c, e, last, narrow) {
       var x0 = c.x, w0 = c.w, bold = fs(11.5), tl = bold * 1.32;
       if (tpl.rail) { c.x += 18; c.w -= 18; }
-      var dw = e.dates && !narrow ? wid(e.dates, BODY) + 12 : 0, top = e.title || e.org, sub = e.title ? e.org : "";
+      if (tpl.dates) { c.x += tpl.dates; c.w -= tpl.dates; }
+      var dw = e.dates && !narrow && !tpl.dates ? wid(e.dates, BODY) + 12 : 0, top = e.title || e.org, sub = e.title ? e.org : "";
       if (narrow && e.dates) { sub = sub ? sub + "  |  " + e.dates : e.dates; }
       var head = high(top, c.w - dw, bold, true) + (sub ? high(sub, c.w, BODY) : 0);
-      c.need(head + (e.points[0] ? Math.min(3, wrap(e.points[0], c.w - sp(12), BODY).length) * LH : 0));
+      c.need(head + (e.points[0] ? Math.min(3, wrap(e.points[0], c.w - IN, BODY).length) * LH : 0));
       var p0 = c.p, y0 = c.y + tl / 2;
       if (dw) { c.add({ t: "text", x: c.x + c.w - dw + 12, y: c.y + tl / 2 + BODY * 0.33, s: e.dates, size: BODY, color: SOFT }); }
+      var when = null;
+      if (tpl.dates && e.dates) { when = new Col(x0, tpl.dates - 14, c.y, c.next); when.p = c.p; when.text(e.dates, { lh: tl, color: SOFT }); }
       if (top) { c.text(top, { size: bold, bold: true, w: c.w - dw }); } else { c.y += tl; }
       if (sub) { c.text(sub, { color: c.ink.soft || SOFT }); }
       if (e.points.length) { c.y += sp(1.5); }
-      var tall = e.points.map(function (b) { return high(b, c.w - sp(12), BODY) + sp(1); }), n = tall.length;
+      var tall = e.points.map(function (b) { return high(b, c.w - IN, BODY) + sp(1); }), n = tall.length;
       e.points.forEach(function (b, i) {
         if (n > 2 && i === n - 2) { c.need(tall[i] + tall[i + 1]); }   // no single bullet left alone at the top of a page
-        c.text(b, { in: sp(12), bullet: true, w: c.w }); c.y += sp(1);
+        c.text(b, { in: IN, bullet: true, w: c.w }); c.y += sp(1);
       });
+      if (when && when.p === c.p && when.y > c.y) { c.y = when.y; }
       if (!last) { c.gap(sp(6)); }
+      if (tpl.dates) { c.x = x0; c.w = w0; }
       if (tpl.rail) {
         c.x = x0; c.w = w0;
         page(p0).bg.push({ t: "circle", cx: x0 + 5, cy: y0, r: 4, fill: "#ffffff", stroke: col, sw: 2 });
@@ -263,20 +287,20 @@
       }
       var n = 1;
       if (style === "cols") {
-        var most = Math.max.apply(null, items.map(function (s) { return wid(s, BODY); })) + sp(12) + 10;
+        var most = Math.max.apply(null, items.map(function (s) { return wid(s, BODY); })) + IN + 10;
         n = Math.max(1, Math.min(3, Math.floor(c.w / most), items.length));
       }
       var cw = c.w / n;
       for (i = 0; i < items.length; i += n) {
-        var row = items.slice(i, i + n), tall = Math.max.apply(null, row.map(function (s) { return high(s, cw - sp(12) - (n > 1 ? 6 : 0), BODY); }));
+        var row = items.slice(i, i + n), tall = Math.max.apply(null, row.map(function (s) { return high(s, cw - IN - (n > 1 ? 6 : 0), BODY); }));
         c.need(tall); var y = c.y;
-        row.forEach(function (s, k) { c.y = y; var keepX = c.x; c.x += k * cw; c.text(s, { in: sp(12), bullet: true, w: cw - (n > 1 ? 6 : 0) }); c.x = keepX; });
+        row.forEach(function (s, k) { c.y = y; var keepX = c.x; c.x += k * cw; c.text(s, { in: IN, bullet: true, w: cw - (n > 1 ? 6 : 0) }); c.x = keepX; });
         c.y = y + tall + sp(1.2);
       }
     }
     function section(c, s, narrow) {
       heading(c, s.title, s.type === "entries" ? fs(11.5) * 1.32 + LH * 3 : LH * Math.min(2, s.type === "para" ? high(s.paras[0], c.w, BODY) / LH : s.items.length));
-      if (s.type === "para") { s.paras.forEach(function (p, i) { if (i) { c.y += sp(3); } c.text(p, { align: tpl.id === "centred" && s.key !== "profile" && s.key !== "references" ? "centre" : "" }); }); }
+      if (s.type === "para") { s.paras.forEach(function (p, i) { if (i) { c.y += sp(3); } c.text(p, { align: tpl.head === "centre" && s.key !== "profile" && s.key !== "references" ? "centre" : "" }); }); }
       else if (s.type === "entries") { s.entries.forEach(function (e, i) { entry(c, e, i === s.entries.length - 1, narrow); }); }
       else { list(c, s.items, (s.key === "skills" || s.key === "languages" || (s.key === "personal" && tpl.skills !== "chips")) ? (narrow || c.ink.stack ? "stack" : tpl.skills) : (tpl.skills === "join" ? "join" : "stack")); }
       if (c.floor && c.floor > c.y) { c.y = c.floor; }
@@ -363,14 +387,20 @@
         if (pic) { hw -= PH + 18; put(c, W - M - inn - PH, y0 + (boxed ? 13 : 0), PH); }
         c.w = hw - 2 * inn; nameText(c, "", tpl.id === "timeline" ? INK : col, c.w);
         if (role) { c.text(role, { size: fs(14), color: tpl.id === "timeline" ? col : SOFT }); }
-        c.y += sp(4); contactRow(c, con, "", {});
+        if (!tpl.split) { c.y += sp(4); contactRow(c, con, "", {}); }
         c.x = M; c.w = W - 2 * M;
         if (pic) { c.y = Math.max(c.y, y0 + PH + (boxed ? 13 : 0)); }
         if (boxed) { c.y += 11; page(0).bg.push({ t: "rect", x: M, y: y0, w: c.w, h: c.y - y0, r: 8, fill: tint }); }
       }
       info.pic = pic ? PH : 0;
       if (tpl.hs === "margin") { c.x += 126; c.w -= 126; c.y += sp(4); }
-      all.forEach(function (s) { section(c, s); });
+      if (tpl.split) {   // Two columns: contact details and short lists on the left, the rest on the right
+        var y1 = c.y + sp(4), skip = tpl.split + 30, x1 = M + tpl.split + 15;
+        side = new Col(M, tpl.split, y1, 46, { stack: true }); c.x = M + skip; c.w = W - 2 * M - skip; c.y = y1; info.split = y1;
+        if (con.length) { heading(side, "Contact", LH); contactStack(side, con); }
+        all.forEach(function (s) { section(SIDE.indexOf(s.key) >= 0 ? side : c, s, SIDE.indexOf(s.key) < 0); });
+        pages.forEach(function (p, i) { p.bg.push({ t: "rect", x: x1, y: i ? 44 : y1 + sp(13), w: 0.7, h: BOTTOM - (i ? 44 : y1 + sp(13)), fill: LINE }); });
+      } else { all.forEach(function (s) { section(c, s); }); }
     }
     var end = pages.length === 1 ? 0 : 1;   // 2 pages or more: a small line at the foot with the name and page number
     if (end) {

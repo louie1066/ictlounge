@@ -51,7 +51,7 @@
     function design() {
       return { template: picked("cv-layout"), pages: Number(picked("cv-pages")), icons: picked("cv-icons") === "yes", colour: picked("cv-colour"), first: picked("cv-first"), font: $("[data-font]").value };
     }
-    function drawLayouts() {   // the eight small pictures are real pages, drawn as SVG with the chosen colour, font and icons
+    function drawLayouts() {   // the small pictures are real pages, drawn as SVG with the chosen colour, font and icons
       var o = design(), my = ++turn;
       D.loadFont(o.font).then(function () {
         if (my !== turn) { return; }
