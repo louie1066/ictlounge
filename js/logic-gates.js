@@ -3,7 +3,7 @@
    Tap a switch to change it between 0 and 1; wires carrying 1 turn green and lamps light up. The truth table and the
    expression for each output update as the circuit changes. A circuit can also be drawn from an expression.
    Mouse and touch both work: drag a part to move it, tap a pin and then another pin to join them with a wire.
-   The 1s and 0s leaving each gate are shown beside it. The board can be zoomed, made taller
+   The 1s and 0s going into and out of each gate are shown beside its pins. The board can be zoomed, made taller
    or shown full screen, and a drop-down explains why each gate gives 1 or 0. */
 (function () {
   "use strict";
@@ -314,7 +314,14 @@
       if (sh.bubble) { svg("circle", { cx: sh.bubble, cy: 25, r: 4, "class": "lg-gate" }, g); }
       var t = svg("text", { x: it.type === "NOT" ? 28 : 33, y: 29, "class": "lg-gate-label" }, g);
       t.textContent = it.type;
-      if (bitsChoice.checked) { drawBit(g, 73, 9, value); }
+      if (bitsChoice.checked) {
+        // Beside each pin: the first input above its line, the second below, the output above.
+        inPins(it).forEach(function (p, i) {
+          var w = wireInto(it.id, i);
+          drawBit(g, -2, i ? p[1] + 13 : p[1] - 13, w ? valueOf(w.from, null, {}) : 0);
+        });
+        drawBit(g, 73, 9, value);
+      }
       g.setAttribute("aria-label", it.type + " gate, output " + value);
     }
 
