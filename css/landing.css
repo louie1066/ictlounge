@@ -1,6 +1,6 @@
 /* Home page and section landing pages (Tech News, Gaming News, Blog, its categories and the two timelines).
    Loaded only on those pages (generate.py render_page). Everything sits inside .lx, so no other page changes.
-   Look: the slate of the site header taken darker, square corners like the lesson cards,
+   Look: the slate of the site header taken darker, the slant of the logo bars on the photos, square corners like the lesson cards,
    and one heading font (Lounge Display, a cut-down copy of Mona Sans under the SIL Open Font License). */
 
 @font-face {
@@ -23,6 +23,7 @@
   --lx-tint: #dfe7ef;
   --lx-line: #c9d1da;
   --lx-sun: #fbbf24;
+  --lx-slant: 17%;
   line-height: 1.6;
 }
 :root:not([data-theme="light"]) .lx {
@@ -36,6 +37,8 @@
   --lx-line: #334155;
 }
 main:has(> .lx) { max-width: none; padding: 0; }
+main:has(> .lx) > .lesson-layout { max-width: var(--page-max); margin: 0 auto; padding: 16px var(--pad) 24px; }
+main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--pad); }
 .lx-in { max-width: var(--page-max); margin: 0 auto; padding-inline: var(--pad); }
 
 .lx h1, .lx h2, .lx h3, .lx .story-title, .lx .photo-tile-title, .lx .shelf-name, .lx .console-name, .lx .timeline-link-name {
@@ -109,8 +112,8 @@ main:has(> .lx) { max-width: none; padding: 0; }
 .bits-out dd { display: flex; align-items: center; height: 2.6rem; margin: 0; font-family: "Lounge Display", system-ui, sans-serif; font-size: 2.1rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .bits-out dd.is-word { font-size: 1.1rem; }
 .bits-more { margin-top: 12px !important; }
-.lx .bits-more a { color: var(--lx-on); text-decoration: underline; text-underline-offset: 3px; }
-.lx .bits-more a:hover { color: var(--lx-sun); }
+.lx .bits-more a, .lx .lx-band .breadcrumb a, .lx figcaption a { color: var(--lx-on); text-decoration: underline; text-underline-offset: 3px; }
+.lx .bits-more a:hover, .lx .lx-band .breadcrumb a:hover, .lx figcaption a:hover { color: var(--lx-sun); }
 @media (prefers-reduced-motion: no-preference) {   /* once, on load: the bars rise from left to right */
   .bit-bar { animation: bit-rise 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; animation-delay: calc(var(--k) * 45ms + 150ms); }
   @keyframes bit-rise { from { transform: translateY(100%); } }
@@ -216,22 +219,18 @@ main:has(> .lx) { max-width: none; padding: 0; }
 .home-final { padding-block: clamp(44px, 6vw, 76px); }
 .lx .home-final h2 { margin-bottom: 24px; color: var(--lx-on); }
 
-/* ---------- Landing pages: title card, tabs, white cards, foot ---------- */
-.lx-hero { display: grid; gap: 20px; }
-.lx-hero .breadcrumb { margin-bottom: 14px; }
+/* ---------- Landing pages: band, tabs, foot ---------- */
+.lx-hero-grid { padding-top: 16px; }
+.lx-hero .breadcrumb { margin-bottom: 26px; color: var(--lx-on-soft); }
 .lx-hero .breadcrumb, .lx-hero .breadcrumb * { white-space: normal; overflow: visible; text-overflow: clip; }   /* a long breadcrumb wraps on phones instead of being cut off */
-.lx-hero h1 { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem); color: var(--lx-ink); }
-.lx-hero .lx-lead { margin-top: 12px; color: var(--text-muted); }
-.lx-hero .lx-lead ~ p { max-width: 68ch; margin-top: 14px; }
-.lx-hero-pic { min-width: 0; margin: 0; }
-.lx-hero-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: #fff; }
-.lx-hero-pic--whole img { object-fit: contain; }
-.lx-hero-pic figcaption { padding-top: 8px; font-size: 0.85rem; line-height: 1.45; text-align: center; color: var(--text-muted); }
-.lx .breadcrumb a, .lx .lx-hero-pic figcaption a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
-.lx .breadcrumb a:hover, .lx .lx-hero-pic figcaption a:hover { color: var(--link-hover); }
-/* Section links under the title on phones and tablets: every link is in view, in two or three columns (no sideways scrolling, so nothing is cut off).
+.lx-hero .lx-lead { margin-top: 16px; }
+.lx-hero-text { padding-bottom: 28px; }
+.lx-hero-pic { margin: 0 calc(var(--pad) * -1); }
+.lx-hero-pic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; clip-path: polygon(0 9%, 100% 0, 100% 100%, 0 100%); }
+.lx-hero-pic figcaption { padding: 8px var(--pad) 12px; font-size: 0.85rem; line-height: 1.45; color: var(--lx-on-soft); }
+/* Section links on phones and tablets: every link is in view, in two or three columns (no sideways scrolling, so nothing is cut off).
    From 1024px the side card holds the same links and the tabs are hidden. */
-.lx-tabs { border-bottom: 1px solid var(--lx-line); }
+.lx-tabs { background: var(--lx-paper); border-bottom: 1px solid var(--lx-line); }
 .lx-tabs .lx-in { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 .lx a.lx-tab { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; min-height: 48px; padding: 8px 0; border-top: 1px solid var(--lx-line); color: var(--lx-ink); font-size: 0.95rem; font-weight: 600; line-height: 1.25; transition: color 0.15s ease; }
 .lx a.lx-tab:nth-child(-n + 2) { border-top: 0; }
@@ -245,23 +244,27 @@ main:has(> .lx) { max-width: none; padding: 0; }
 }
 @media (min-width: 1024px) { .lx-tabs { display: none; } }
 
-/* The left column (the grid itself is .lesson-layout in styles.css). Phones and tablets: sections split by a line on the page background.
-   From 1024px every section is a white card, with the same edge and spacing as .lesson-card (Mark, 22 Dec 2026). */
+/* The two columns under the band: sections on the left, side card on the right (the grid itself is .lesson-layout in styles.css).
+   From 1024px every section is a white card, with the same edge and spacing as .lesson-card (Mark, 22 Dec 2026).
+   Phones and tablets: sections split by a line on the page background, as on lesson pages. */
 .lx-main .lx-in { max-width: none; padding-inline: 0; }
-.lx-main .lx-sec { padding-block: 32px; background: none; }
-.lx-main .lx-hero { padding-block: 4px 24px; }
+.lx-main .lx-sec { padding-block: 36px; background: none; }
 .lx-main .lx-sec + .lx-sec { border-top: 1px solid var(--lx-line); }
-.lx-foot .guide-nav { margin: 0; }
-.lx-foot .guide-nav + .lesson-crumb--card { margin-top: 16px; }
 .lx-layout--blog > .lesson-side { display: none; }
-@media (max-width: 1023.98px) { .lx-foot--crumb { display: none; } }   /* the breadcrumb is under the page instead */
 @media (min-width: 1024px) {
+  main:has(> .lx) > .lesson-layout { padding-top: 24px; }
   .lx-layout--blog > .lesson-side { display: block; }
   .lx-main .lx-sec, .lx-main .lx-foot { margin-bottom: 16px; padding: 24px; border: 1px solid #d0d1d5; border-radius: 4px; background: var(--surface); }
+  .lx-main .lx-sec + .lx-sec { border-top: 1px solid #d0d1d5; }
   :root[data-theme="dark"] .lx-main :is(.lx-sec, .lx-foot) { border-color: var(--border); }
   .lx-main .lx-foot--crumb { padding-block: 14px; }
+  .lx-foot .guide-nav + .lesson-crumb--card { margin-top: 16px; }
   .lx-foot--crumb .lesson-crumb--card { margin: 0; }
 }
+.lx-foot .guide-nav { margin: 0; }
+@media (max-width: 1023.98px) { .lx-foot--crumb { display: none; } }   /* the breadcrumb is under the page instead */
+.lx .lx-foot .breadcrumb a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.lx .lx-foot .breadcrumb a:hover { color: var(--link-hover); }
 
 /* News: the newest week, and the archive */
 .week-lead { display: grid; gap: 20px; }
@@ -331,8 +334,15 @@ main:has(> .lx) { max-width: none; padding: 0; }
   .lx .story--row .story-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.95rem; }
   .story--row { grid-template-columns: 132px minmax(0, 1fr); }
 
-  /* Title card: text on the left, the photo in the right third (as before the redesign). */
-  .lx-hero:has(> .lx-hero-pic) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  /* Landing band: text on the left, the photo on the right, slanted on both sides like the logo bars. The photo stops at the right edge
+     of the page content, in line with the header buttons and the sections below (Mark, 22 Dec 2026). */
+  .lx-hero-grid { position: relative; }
+  .lx-hero:not(.lx-hero--plain) .lx-hero-grid { min-height: 380px; }
+  .lx-hero:not(.lx-hero--plain) .lx-hero-text { width: 56%; padding-bottom: 44px; }
+  .lx-hero-pic { position: absolute; top: 0; right: var(--pad); bottom: 0; width: 41%; margin: 0; }
+  .lx-hero-pic img { width: 100%; height: 100%; aspect-ratio: auto; clip-path: polygon(var(--lx-slant) 0, 100% 0, calc(100% - var(--lx-slant)) 100%, 0 100%); }
+  .lx-hero-pic--whole img { object-fit: contain; padding: 0 12%; }
+  .lx-hero-pic figcaption { position: absolute; right: var(--lx-slant); bottom: 0; max-width: 72%; padding: 5px 14px; background: rgba(20, 32, 44, 0.86); font-size: 0.8rem; }
 }
 
 /* ---------- Desktop ---------- */
@@ -359,6 +369,8 @@ main:has(> .lx) { max-width: none; padding: 0; }
   .home-faq { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 56px; }
   .week-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: start; }
   .about-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 56px; }
+  .lx-hero:not(.lx-hero--plain) .lx-hero-grid { min-height: 420px; }
+  .lx-hero .breadcrumb { margin-bottom: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2497,20 +2497,19 @@ def story_card(href, image, alt, title, meta, text, root="", kind="card", level=
 
 
 def landing_band(crumb, title, intro, image="", alt="", caption="", root="../", extra="", whole=False):
-    """The first white card of a section landing page: the breadcrumb, title and introduction, with the section's photo on the right.
-    whole=True is for a product photo on a white background: it is shown complete, not cropped. `intro`, `caption` and `extra`
-    (more paragraphs under the introduction) are our own HTML."""
+    """The top of a section landing page: a full-width slate band with the breadcrumb, title and introduction, and the section's photo
+    cut to the slant of the logo bars. whole=True is for a product photo on a white background: it is shown complete, not cropped. `intro`, `caption` and `extra` are our own HTML."""
     figure = (f'<figure class="lx-hero-pic{" lx-hero-pic--whole" if whole else ""}"><img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" fetchpriority="high">'
               f'<figcaption>{caption}</figcaption></figure>') if image else ""
-    return (f'<section class="lx-sec lx-hero"><div class="lx-hero-text"><p class="breadcrumb lesson-crumb">{crumb}</p>'
-            f'<h1>{esc(title)}</h1><p class="lx-lead">{intro}</p>{extra}</div>{figure}</section>')
+    return (f'<section class="lx-band lx-hero{"" if image else " lx-hero--plain"}"><div class="lx-in lx-hero-grid"><div class="lx-hero-text"><p class="breadcrumb lesson-crumb">{crumb}</p>'
+            f'<h1>{esc(title)}</h1><p class="lx-lead">{intro}</p>{extra}</div>{figure}</div></section>')
 
 
 def landing_page(crumb, top, sections, side, pager="", side_class=""):
-    """A whole landing page in white cards, the same two columns as a lesson page: the title card, the tabs (phones and tablets),
-    one card per section and the bottom card on the left, the sticky side card on the right (desktop).
-    The bottom breadcrumb is in the bottom card on desktop and under the page on phones, as on lesson pages."""
-    return (f'<div class="lesson-layout{side_class}">\n<div class="lx lx-main">{top}{sections}'
+    """A whole landing page: the band and tabs, then the same two columns as a lesson page: one white card per section and a bottom
+    card on the left, the sticky side card on the right (desktop). The bottom breadcrumb is in the bottom card on desktop and
+    under the page on phones and tablets, as on lesson pages."""
+    return (f'<div class="lx lx-top">{top}</div>\n<div class="lesson-layout{side_class}">\n<div class="lx lx-main">{sections}'
             f'<div class="lx-foot{"" if pager else " lx-foot--crumb"}">{pager}<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p></div></div>\n{side}</div>\n'
             f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>')
 
@@ -3498,7 +3497,7 @@ def news_page_content(item, items, key="news"):
 
 
 def news_index_content(items, key="news"):
-    """The landing page of a news section: the title card, the newest week with its headlines, the earlier weeks as cards.
+    """The landing page of a news section: the band, the newest week with its headlines, the earlier weeks as cards.
     The side card lists every week by date (News archive)."""
     section = NEWS_SECTIONS[key]
     label = section["label"]
@@ -5062,10 +5061,11 @@ def timeline_index_content(tl):
     paragraphs = "".join(f'<p>{text}</p>\n' for text in tl["intro"])   # our own HTML from timeline.json
     pic = timeline_picture(tl)
     band = landing_band(crumb, tl["title"], esc(tl["summary"]), pic["image"], pic["image_alt"],
-                        f'Pictured: <a href="{pic["id"]}.html">{esc(pic["title"])}</a>, {esc(pic["date_label"])}', "../../", extra=paragraphs)
+                        f'Pictured: <a href="{pic["id"]}.html">{esc(pic["title"])}</a>, {esc(pic["date_label"])}', "../../")
     return (
+        f'<div class="lx lx-top">{band}{blog_tabs(tl["slug"], "../")}</div>\n'
         '<div class="lesson-layout">\n<article class="lesson">\n'
-        f'<div class="lx lx-main">{band}{blog_tabs(tl["slug"], "../")}</div>\n'
+        f'<section class="lesson-card lesson-head">\n{paragraphs}</section>\n'
         f'<section class="lesson-card tl-card-wrap"><h2 class="news-list-title">The timeline</h2>\n{timeline_graphic(tl)}</section>\n'
         f'{timeline_index_foot(tl, crumb)}'
         '</article>\n'
