@@ -170,6 +170,53 @@ def section_3():
         save(d, name)
 
 
+def harbour(d):
+    """Gives a new deck our own theme Harbour, variant 2 (THEMES in js/powerpoint-course.js), as a real theme: colours, fonts, background and a blue edge on the master."""
+    colours = {"dk1": "12263A", "lt1": "DCEEFB", "dk2": "0B3B66", "lt2": "FFFFFF", "accent1": "1D6FA5", "accent2": "5BB5E8", "accent3": "B7791F", "accent4": "1F6B35", "accent5": "9A3412", "accent6": "6B4EA0", "hlink": "0B4A7A", "folHlink": "6B4EA0"}
+    m = d.slide_master
+    for part in m.part.rels.values():
+        if part.reltype.endswith("/theme"):
+            x = etree.fromstring(part.target_part.blob)
+            x.set("name", "Harbour")
+            for tag, c in colours.items():
+                box = x.find(f".//{qn('a:clrScheme')}/{qn('a:' + tag)}")
+                for old in list(box):
+                    box.remove(old)
+                etree.SubElement(box, qn("a:srgbClr"), val=c)
+            for tag, font in (("majorFont", "Georgia"), ("minorFont", "Arial")):
+                x.find(f".//{qn('a:' + tag)}/{qn('a:latin')}").set("typeface", font)
+            part.target_part._blob = etree.tostring(x, xml_declaration=True, encoding="UTF-8", standalone=True)
+    m._element.find(qn("p:txStyles")).find(qn("p:titleStyle")).find(qn("a:lvl1pPr")).find(qn("a:defRPr")).find(qn("a:solidFill")).find(qn("a:schemeClr")).set("val", "tx2")
+    tree = m.shapes._spTree   # the edge goes behind the boxes. The master has no add_shape(), so it is written as XML
+    edge = etree.fromstring(f'<p:sp xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><p:nvSpPr><p:cNvPr id="99" name="Edge"/><p:cNvSpPr/><p:nvPr userDrawn="1"/></p:nvSpPr>'
+                            f'<p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{round(W * 0.024)}" cy="{H}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:schemeClr val="accent1"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr>'
+                            '<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="en-GB"/></a:p></p:txBody></p:sp>')
+    tree.insert(2, edge)
+
+
+def section_4():
+    """A talk about looking after a bike, before and after (the last step of scripts/make_powerpoint_section4.py lists the jobs)."""
+    talk = [(TITLE, "Look After Your Bike", ["By Stefan"]), (CONTENT, "Every week", ["Check the air in the tyres", "Try both brakes", "Look at the lights"]), (CONTENT, "Every month", ["Wash the frame", "Put oil on the chain"]),
+            (CONTENT, "Before a long ride", ["Take a pump and some water", "Tell somebody where you are going"]), (CONTENT, "Ask for help", ["We fix bikes on Fridays", "Bring yours to the yard"])]
+    d = new_deck("Look after your bike (practice)")
+    slides = [add(d, *s) for s in talk]
+    looks = {1: (("Comic Sans MS", 40, "FF0000"), ("Times New Roman", 20, "00B050")), 3: (("Impact", 54, "FFC000"), ("Verdana", 16, "BFBFBF"))}   # slides 2 and 4: fonts, sizes and colours set by hand
+    for i, boxes in looks.items():
+        for shape, (font, size, colour) in zip((slides[i].placeholders[0], slides[i].placeholders[1]), boxes):
+            for p in shape.text_frame.paragraphs:
+                for r in p.runs:
+                    r.font.name, r.font.size, r.font.color.rgb = font, Pt(size), RGBColor.from_string(colour)
+    fill = slides[2].background.fill   # slide 3: a background of its own
+    fill.solid()
+    fill.fore_color.rgb = RGBColor(0xFF, 0xFF, 0x00)
+    save(d, "section-4-practice.pptx")
+    d = new_deck("Look after your bike (model answer)")
+    harbour(d)
+    for s in talk:
+        add(d, *s)
+    save(d, "section-4-model-answer.pptx")
+
+
 def save(d, name):
     d.save(OUT / name)
     print("wrote", name)

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four slides that say Swim club. Dark text on a dark background and light text on a light background are hard to read. Light on dark and dark on light are easy to read. A new background does not change the text colour</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Can you read the text?</text>
+  <rect x="16" y="60" width="292" height="142" fill="#002060" stroke="#475569" stroke-width="3"/>
+  <text x="162" y="126" font-size="42" text-anchor="middle" fill="#1f1f1f" font-weight="700" xml:space="preserve">Swim club</text>
+  <text x="162" y="168" font-size="25" text-anchor="middle" fill="#1f1f1f" xml:space="preserve">Every Monday</text>
+  <circle cx="82" cy="224" r="15" fill="#b91c1c"/>
+  <path d="M76 218l12 12m0-12l-12 12" stroke="#ffffff" stroke-width="3.5"/>
+  <text x="106" y="231" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dark on dark</text>
+  <rect x="332" y="60" width="292" height="142" fill="#002060" stroke="#475569" stroke-width="3"/>
+  <text x="478" y="126" font-size="42" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Swim club</text>
+  <text x="478" y="168" font-size="25" text-anchor="middle" fill="#ffffff" xml:space="preserve">Every Monday</text>
+  <circle cx="398" cy="224" r="15" fill="#15803d"/>
+  <path d="M391 224l5 6 9-12" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+  <text x="422" y="231" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Light on dark</text>
+  <rect x="16" y="254" width="292" height="142" fill="#fff6cc" stroke="#475569" stroke-width="3"/>
+  <text x="162" y="320" font-size="42" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Swim club</text>
+  <text x="162" y="362" font-size="25" text-anchor="middle" fill="#ffffff" xml:space="preserve">Every Monday</text>
+  <circle cx="82" cy="418" r="15" fill="#b91c1c"/>
+  <path d="M76 412l12 12m0-12l-12 12" stroke="#ffffff" stroke-width="3.5"/>
+  <text x="106" y="425" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Light on light</text>
+  <rect x="332" y="254" width="292" height="142" fill="#fff6cc" stroke="#475569" stroke-width="3"/>
+  <text x="478" y="320" font-size="42" text-anchor="middle" fill="#1f1f1f" font-weight="700" xml:space="preserve">Swim club</text>
+  <text x="478" y="362" font-size="25" text-anchor="middle" fill="#1f1f1f" xml:space="preserve">Every Monday</text>
+  <circle cx="398" cy="418" r="15" fill="#15803d"/>
+  <path d="M391 418l5 6 9-12" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+  <text x="422" y="425" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dark on light</text>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A new background does not change the text colour.</text>
+</svg>

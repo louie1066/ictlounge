@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same slide with a picture of hills behind the text. With transparency 0% the picture is strong and the text is hard to read. With transparency 80% the picture is pale and the text is clear</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A picture behind the text</text>
+  <text x="162" y="82" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Transparency 0%</text>
+  <rect x="16" y="98" width="292" height="164" fill="#ffffff"/>
+  <g opacity="1"><rect x="16" y="98" width="292" height="164" fill="#7cc4f0"/><circle cx="250" cy="137" r="23" fill="#f7b500"/><path d="M16 200q73 -59 146 0t146 -10V262H16z" fill="#2f7d3b"/><circle cx="36" cy="219" r="7" fill="#e11d48"/><circle cx="73" cy="242" r="7" fill="#f7b500"/><circle cx="109" cy="219" r="7" fill="#ffffff"/><circle cx="145" cy="242" r="7" fill="#e11d48"/><circle cx="181" cy="219" r="7" fill="#f7b500"/><circle cx="217" cy="242" r="7" fill="#ffffff"/><circle cx="254" cy="219" r="7" fill="#e11d48"/><circle cx="290" cy="242" r="7" fill="#f7b500"/></g>
+  <rect x="16" y="98" width="292" height="164" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="36" y="146" font-size="34" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">In the hills</text>
+  <text x="36" y="192" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Bring good shoes</text>
+  <text x="36" y="232" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Bring some water</text>
+  <circle cx="32" cy="292" r="14" fill="#b91c1c"/>
+  <path d="M26 286l12 12m0-12l-12 12" stroke="#ffffff" stroke-width="3.5"/>
+  <text x="54" y="299" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The picture fights the text</text>
+  <text x="478" y="82" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Transparency 80%</text>
+  <rect x="332" y="98" width="292" height="164" fill="#ffffff"/>
+  <g opacity="0.2"><rect x="332" y="98" width="292" height="164" fill="#7cc4f0"/><circle cx="566" cy="137" r="23" fill="#f7b500"/><path d="M332 200q73 -59 146 0t146 -10V262H332z" fill="#2f7d3b"/><circle cx="352" cy="219" r="7" fill="#e11d48"/><circle cx="389" cy="242" r="7" fill="#f7b500"/><circle cx="425" cy="219" r="7" fill="#ffffff"/><circle cx="461" cy="242" r="7" fill="#e11d48"/><circle cx="497" cy="219" r="7" fill="#f7b500"/><circle cx="533" cy="242" r="7" fill="#ffffff"/><circle cx="570" cy="219" r="7" fill="#e11d48"/><circle cx="606" cy="242" r="7" fill="#f7b500"/></g>
+  <rect x="332" y="98" width="292" height="164" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="352" y="146" font-size="34" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">In the hills</text>
+  <text x="352" y="192" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Bring good shoes</text>
+  <text x="352" y="232" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Bring some water</text>
+  <circle cx="348" cy="292" r="14" fill="#15803d"/>
+  <path d="M341 292l5 6 9-12" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+  <text x="370" y="299" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The text is clear</text>
+  <rect x="40" y="328" width="560" height="126" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="362" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Transparency</text>
+  <path d="M130 396H510" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M130 396H434" stroke="#b7472a" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="434" cy="396" r="14" fill="#ffffff" stroke="#b7472a" stroke-width="5"/>
+  <text x="110" y="440" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0%: strong colours</text>
+  <text x="530" y="440" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">100%: you cannot see it</text>
+</svg>

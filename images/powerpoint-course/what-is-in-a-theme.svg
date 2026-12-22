@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A slide with a dark blue title and a blue edge. Labels show the three parts of a theme: two fonts, one for titles and one for the rest, a set of colours, and a background</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What is in a theme?</text>
+  <rect x="20" y="62" width="370" height="208" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="20" y="62" width="14" height="208" fill="#0b4a7a"/>
+  <text x="54" y="122" font-size="40" fill="#0b4a7a" font-family="Georgia, 'Times New Roman', serif">Our zoo</text>
+  <circle cx="60" cy="162" r="4" fill="#1f2937"/>
+  <text x="74" y="170" font-size="25" text-anchor="start" fill="#1f2937" xml:space="preserve">Lions sleep a lot</text>
+  <circle cx="60" cy="202" r="4" fill="#1f2937"/>
+  <text x="74" y="210" font-size="25" text-anchor="start" fill="#1f2937" xml:space="preserve">Owls hunt at night</text>
+  <rect x="410" y="62" width="214" height="98" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="517" y="94" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two fonts</text>
+  <text x="517" y="122" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">one for titles,</text>
+  <text x="517" y="146" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">one for the rest</text>
+  <rect x="410" y="172" width="214" height="98" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="517" y="204" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A background</text>
+  <text x="517" y="232" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the colour behind</text>
+  <text x="517" y="256" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">everything</text>
+  <rect x="20" y="292" width="604" height="168" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="322" y="328" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A set of colours that look good together</text>
+  <rect x="48" y="350" width="78" height="60" rx="6" fill="#0b4a7a" stroke="#475569" stroke-width="2"/>
+  <rect x="142" y="350" width="78" height="60" rx="6" fill="#1d6fa5" stroke="#475569" stroke-width="2"/>
+  <rect x="236" y="350" width="78" height="60" rx="6" fill="#5bb5e8" stroke="#475569" stroke-width="2"/>
+  <rect x="330" y="350" width="78" height="60" rx="6" fill="#dceefb" stroke="#475569" stroke-width="2"/>
+  <rect x="424" y="350" width="78" height="60" rx="6" fill="#ffe08a" stroke="#475569" stroke-width="2"/>
+  <rect x="518" y="350" width="78" height="60" rx="6" fill="#12263a" stroke="#475569" stroke-width="2"/>
+  <text x="322" y="442" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the theme colours</text>
+</svg>

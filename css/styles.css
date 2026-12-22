@@ -9062,6 +9062,37 @@ button.pv-chip { cursor: pointer; }
 .lesson .ppt-panel .ppt-ed .wd-page .wd-p { line-height: inherit; }
 .ppt-textrow .ppt-rb-font { min-width: 9.6rem; } .ppt-textrow .ppt-rb-size { min-width: 4.4rem; }
 .ppt-textrow .ppt-rb-bigger span { font-size: 1.12em; } .ppt-textrow .ppt-rb-smaller span { font-size: 0.86em; }
+/* PowerPoint Basic Section 4: themes. The colours are those of THEMES and BACKS in js/powerpoint-course.js. --ppt-bar: the coloured edge of the theme */
+.is-themed { --ppt-hand: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; --ppt-headfont: var(--ppt-hand); --ppt-font: var(--ppt-hand); }
+.ppt-th-plain-1 { --ppt-back: #ffffff; --ppt-ink: #1f1f1f; --ppt-head: #1f1f1f; } .ppt-th-plain-2 { --ppt-back: #e7e6e6; --ppt-ink: #1f1f1f; --ppt-head: #1f1f1f; }
+.ppt-th-plain-3 { --ppt-back: #3b3b3b; --ppt-ink: #ffffff; --ppt-head: #ffffff; } .ppt-th-plain-4 { --ppt-back: #000000; --ppt-ink: #ffffff; --ppt-head: #ffffff; }
+.ppt-th-harbour-1 { --ppt-back: #ffffff; --ppt-ink: #1f2937; --ppt-head: #0b4a7a; --ppt-bar: #0b4a7a; } .ppt-th-harbour-2 { --ppt-back: #dceefb; --ppt-ink: #12263a; --ppt-head: #0b3b66; --ppt-bar: #1d6fa5; }
+.ppt-th-harbour-3 { --ppt-back: #0b3b66; --ppt-ink: #ffffff; --ppt-head: #ffe08a; --ppt-bar: #5bb5e8; } .ppt-th-harbour-4 { --ppt-back: #12263a; --ppt-ink: #ffffff; --ppt-head: #9bd3f7; --ppt-bar: #5bb5e8; }
+.ppt-th-meadow-1 { --ppt-back: #ffffff; --ppt-ink: #1f2a1f; --ppt-head: #1f6b35; --ppt-bar: #3f9b4f; } .ppt-th-meadow-2 { --ppt-back: #e6f4e1; --ppt-ink: #1b2e1b; --ppt-head: #1c5a2c; --ppt-bar: #3f9b4f; }
+.ppt-th-meadow-3 { --ppt-back: #1c5a2c; --ppt-ink: #ffffff; --ppt-head: #fff3b0; --ppt-bar: #a5d66f; } .ppt-th-meadow-4 { --ppt-back: #10301a; --ppt-ink: #ffffff; --ppt-head: #c5eeb0; --ppt-bar: #a5d66f; }
+.ppt-th-sunset-1 { --ppt-back: #ffffff; --ppt-ink: #2b1b2e; --ppt-head: #9a3412; --ppt-bar: #ea7a2f; } .ppt-th-sunset-2 { --ppt-back: #fdebd8; --ppt-ink: #3b1f14; --ppt-head: #8a2c0d; --ppt-bar: #ea7a2f; }
+.ppt-th-sunset-3 { --ppt-back: #5b2245; --ppt-ink: #ffffff; --ppt-head: #ffd29a; --ppt-bar: #f59e4c; } .ppt-th-sunset-4 { --ppt-back: #2b1033; --ppt-ink: #ffffff; --ppt-head: #ffc38a; --ppt-bar: #f59e4c; }
+.ppt-bg-white { --ppt-back: #ffffff; } .ppt-bg-paleyellow { --ppt-back: #fff6cc; } .ppt-bg-paleblue { --ppt-back: #dbeafe; } .ppt-bg-palegreen { --ppt-back: #dcfce7; } .ppt-bg-grey { --ppt-back: #a6a6a6; } .ppt-bg-yellow { --ppt-back: #ffff00; }
+.ppt-bg-red { --ppt-back: #ff0000; } .ppt-bg-darkred { --ppt-back: #7f1d1d; } .ppt-bg-darkgreen { --ppt-back: #14532d; } .ppt-bg-darkblue { --ppt-back: #002060; } .ppt-bg-purple { --ppt-back: #7030a0; } .ppt-bg-black { --ppt-back: #000000; }
+[class*="ppt-th-harbour"] { --ppt-headfont: Georgia, "Noto Serif", serif; --ppt-font: Arial, Helvetica, sans-serif; } [class*="ppt-th-meadow"] { --ppt-headfont: Verdana, "DejaVu Sans", sans-serif; --ppt-font: Calibri, Carlito, sans-serif; }
+[class*="ppt-th-sunset"] { --ppt-headfont: Impact, "Arial Narrow", "Roboto Condensed", sans-serif; --ppt-font: Arial, Helvetica, sans-serif; }
+.is-themed.ppt-fo-aptos { --ppt-headfont: var(--ppt-hand); --ppt-font: var(--ppt-hand); } .is-themed.ppt-fo-georgia { --ppt-headfont: Georgia, "Noto Serif", serif; --ppt-font: Arial, Helvetica, sans-serif; }
+.is-themed.ppt-fo-verdana { --ppt-headfont: Verdana, "DejaVu Sans", sans-serif; --ppt-font: Calibri, Carlito, sans-serif; } .is-themed.ppt-fo-impact { --ppt-headfont: Impact, "Arial Narrow", "Roboto Condensed", sans-serif; --ppt-font: Arial, Helvetica, sans-serif; }
+.is-themed.ppt-fo-arial { --ppt-headfont: Arial, Helvetica, sans-serif; --ppt-font: Arial, Helvetica, sans-serif; }
+.ppt-slide.is-themed { color: var(--ppt-ink); background: var(--ppt-back); font-family: var(--ppt-font); }
+.ppt-slide[class*="ppt-th-harbour"] { background: linear-gradient(var(--ppt-bar), var(--ppt-bar)) 0 0 / 2.4% 100% no-repeat var(--ppt-back); }
+.ppt-slide[class*="ppt-th-meadow"] { background: linear-gradient(var(--ppt-bar), var(--ppt-bar)) 0 100% / 100% 4.6% no-repeat var(--ppt-back); }
+.ppt-slide[class*="ppt-th-sunset"] { background: linear-gradient(var(--ppt-bar), var(--ppt-bar)) 0 0 / 100% 3.6% no-repeat var(--ppt-back); }
+.is-themed .ppt-box-title { color: var(--ppt-head); font-family: var(--ppt-headfont); }
+.is-themed .ppt-box-body.ppt-in-section, .is-themed .ppt-prompt { color: inherit; }
+.ppt-slide.is-live.is-themed .ppt-box.is-locked { background: color-mix(in srgb, var(--ppt-ink) 12%, transparent); }
+.ppt-slide.is-live.is-themed .ppt-box[data-prompt].is-empty:not(.is-on)::before { color: inherit; }
+.ppt-slide.is-live.is-themed .ppt-box.is-on { border-color: var(--ppt-head); }
+.ppt-slide .ppt-ed .wd-page { color: inherit; font-family: inherit; caret-color: currentColor; }
+.ppt-panel.is-themed .wd-page { color: var(--ppt-ink); background: var(--ppt-back); font-family: var(--ppt-font); caret-color: currentColor; } .ppt-panel.is-themed .ppt-ed-title .wd-page { color: var(--ppt-head); font-family: var(--ppt-headfont); }
+.ppt-gallery .ppt-look .ppt-box { background: none; border: 0; }
+.lesson .ppt-gallery-note, .ppt-gallery-note { grid-column: 1 / -1; margin: 0; color: var(--text); } .ppt-backs, .ppt-backs-end { grid-column: 1 / -1; }
+.lesson .ppt-backs-end, .ppt-backs-end { margin: 0; }
 /* The slide that is open: each box has an outline, as in PowerPoint */
 .ppt-slide.is-live { outline: 0; box-shadow: 0 0 0 1px #9aa3af, 0 2px 8px rgba(0, 0, 0, 0.2); }
 .ppt-slide.is-live:focus-visible { box-shadow: 0 0 0 3px var(--focus); }

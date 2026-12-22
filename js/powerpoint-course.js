@@ -10,7 +10,8 @@
    Parts of this file:
    1. The presentation as data: slides, saved work, what changed
    1b. Formats: how text looks, and the bullets
-   2. Checks for Submit: slides, layout, order, text, lines, titles, no_empty, current, show, saved, format, levels, min_size, contrast, few_words, spelling
+   1c. Themes: colours, fonts and backgrounds
+   2. Checks for Submit: slides, layout, order, text, lines, titles, no_empty, current, show, saved, format, levels, min_size, contrast, few_words, spelling, theme, background, clean
    3. Solutions as text
    4. Drawing a slide (thumbnails, slide show, phones and examples use the same HTML as ppt_slide_html() in generate.py)
    5. The editor: ribbon, thumbnails, slide, typing box for phones, Undo, layouts, moving slides, Slide Sorter, text buttons, spelling, Save box, keys
@@ -38,7 +39,12 @@
      "tools": "biu" bold, italic, underline; "font" font and size; "colour"; "align"; "line" line spacing; "list" bullets and list levels. "text" is all of these
      "spell": {"recieve": ["receive"]}   words to mark with a red line, with suggestions. A list for the lesson, not a real spelling checker
    Solution lines: "-- In a box" (a sub-bullet), "[Format slide 2, title: Bold, 40 pt, Dark Blue]" (also subtitle, text, right, everything, "text line 2",
-     "text lines 1-3" and "text \"bees\"") and "[Ignore Zofia]". Lines that are also on the starting slides keep their formats. */
+     "text lines 1-3" and "text \"bees\"") and "[Ignore Zofia]". Lines that are also on the starting slides keep their formats.
+   From Section 4, a slide can have a "skin": "th:harbour v:2 bg:darkblue fo:arial" (theme, variant 1 to 4, a background of its own, and theme fonts that are not
+   the usual ones of the theme; see part 1c). What it does not say is the Plain theme, variant 1. PowerPoint can also have slides with different themes in one file.
+     "tools": "theme", "variant", "fonts", "back" (Format Background), or "design" for these four; "reset" is the Reset button of the Home tab
+   Solution lines: "[Theme: Harbour, variant 2]" (all slides), "[Fonts: Georgia and Arial]", "[Background of slide 2: Dark Blue]" (or "of all slides", or
+     ": the theme" for Reset Background) and "[Reset slide 3]". They are done before the [Format ...] lines. */
 (function () {
   "use strict";
 
@@ -61,7 +67,8 @@
   function boxName(s, b) { return b === "body" && "body2" in s.text ? "Left" : BOX_NAMES[b]; }
   // A slide is never changed: a change makes a new one, so Undo can keep the old ones. from: its place in the starting presentation (-1: a new slide)
   // fmt: the formats of a box, {body: [[parts, line format], ...]} with one item for each line. Boxes with no formats of their own are left out
-  function makeSlide(lay, text, locks, from, id, fmt) { return { id: id || nextId++, lay: lay, text: text, locks: locks || [], from: from === undefined ? -1 : from, fmt: fmt || {} }; }
+  // skin: its theme and background as text (part 1c), "" for a white slide
+  function makeSlide(lay, text, locks, from, id, fmt, skin) { return { id: id || nextId++, lay: lay, text: text, locks: locks || [], from: from === undefined ? -1 : from, fmt: fmt || {}, skin: skin || "" }; }
   function readSlide(x, i) {
     var lay = LAYOUTS[x.layout] ? x.layout : "content", text = {}, fmt = {};
     LAYOUTS[lay][1].forEach(function (b) {
@@ -69,27 +76,28 @@
       text[b] = rows.map(function (r) { return r.t; }).join("\n");
       fmt[b] = rows.map(function (r) { return [r.look ? [[r.t.length, r.look]] : r.m || 0, r.f || ""]; });
     });
-    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt));
+    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt), changeSkin(x.skin, {}));
   }
   function startSlides(deck) { var l = ((deck && deck.slides) || []).map(readSlide); return l.length ? l : [readSlide({ layout: "title" }, 0)]; }
-  function newSlide(like, lay) { lay = lay || (like && like.lay !== "title" ? like.lay : "content"); return makeSlide(lay, blank(lay)); }   // after a Title Slide comes Title and Content
+  function newSlide(like, lay) { lay = lay || (like && like.lay !== "title" ? like.lay : "content"); return makeSlide(lay, blank(lay), [], -1, 0, null, like ? changeSkin(like.skin, { bg: "" }) : ""); }   // after a Title Slide comes Title and Content. It has the same theme
   function blank(lay) { var t = {}; LAYOUTS[lay][1].forEach(function (b) { t[b] = ""; }); return t; }
   function withText(s, box, t, rows) {   // rows: the formats of its lines, or nothing
     var text = {}, fmt = {};
     boxesOf(s).forEach(function (b) { text[b] = b === box ? t : s.text[b]; var f = b === box ? rows : s.fmt[b]; if (f) { fmt[b] = f; } });
-    return makeSlide(s.lay, text, s.locks, s.from, s.id, fmt);
+    return makeSlide(s.lay, text, s.locks, s.from, s.id, fmt, s.skin);
   }
   function withLayout(s, lay) {   // another layout: the title stays the title, the words of the first box go to the new first box, and so on. No words are lost
     var own = LAYOUTS[lay][1], text = blank(lay), fmt = {}, one = own.indexOf("subtitle") >= 0 ? "subtitle" : "body", put = { title: "title", subtitle: one, body: one, body2: "body2" };
     boxesOf(s).forEach(function (b) { if (own.indexOf(put[b]) >= 0 || s.text[b].trim() !== "") { text[put[b]] = s.text[b]; if (s.fmt[b]) { fmt[put[b]] = s.fmt[b]; } } });
-    return makeSlide(lay, text, s.locks.map(function (b) { return put[b]; }).filter(function (b) { return b in text; }), s.from, s.id, fmt);
+    return makeSlide(lay, text, s.locks.map(function (b) { return put[b]; }).filter(function (b) { return b in text; }), s.from, s.id, fmt, s.skin);
   }
+  function withSkin(s, set) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, s.fmt, changeSkin(s.skin, set)); }
   function keepsLocks(s, now) { var e = withLayout(s, now.lay); return e.locks.every(function (b) { return now.text[b] === e.text[b]; }); }   // s: a starting slide, now: what it is now
   function moved(slides, i, to) { var l = slides.slice(); l.splice(to, 0, l.splice(i, 1)[0]); return l; }
-  function sameSlide(a, b) { return a === b || a.lay === b.lay && boxesOf(a).join() === boxesOf(b).join() && boxesOf(a).every(function (x) { return sameBox(a, b, x); }); }
+  function sameSlide(a, b) { return a === b || a.lay === b.lay && a.skin === b.skin && boxesOf(a).join() === boxesOf(b).join() && boxesOf(a).every(function (x) { return sameBox(a, b, x); }); }
   function sameBox(a, b, x) { return a.text[x] === b.text[x] && JSON.stringify(a.fmt[x] || 0) === JSON.stringify(b.fmt[x] || 0); }
   function sameDeck(a, b) { return a.length === b.length && a.every(function (s, i) { return sameSlide(s, b[i]); }); }
-  function deckText(slides) { return JSON.stringify(slides.map(function (s) { return [s.lay, s.text].concat(Object.keys(s.fmt).length ? [s.fmt] : []); })); }   // to see if anything changed after the last save
+  function deckText(slides) { return JSON.stringify(slides.map(function (s) { return [s.lay, s.text].concat(Object.keys(s.fmt).length ? [s.fmt] : [], s.skin ? [s.skin] : []); })); }   // to see if anything changed after the last save
   function isLocked(s, box) { return s.locks.indexOf(box) >= 0; }
   function linesOf(t) { return t.split("\n").filter(function (x) { return x.trim() !== ""; }); }
   function isEmpty(s) { return boxesOf(s).every(function (b) { return s.text[b].trim() === ""; }); }
@@ -115,7 +123,7 @@
     return { i: 0 };
   }
 
-  /* Work kept in the browser: {"v": 1, "s": [[layout, place in the starting presentation, {box: text}, {box: formats}]], "at", "sv": what was saved, "sh": slide shows,
+  /* Work kept in the browser: {"v": 1, "s": [[layout, place in the starting presentation, {box: text}, {box: formats}, skin]], "at", "sv": what was saved, "sh": slide shows,
      "ig": ignored spellings}.
      Old work whose locked boxes no longer match the lesson is left out. */
   function readEdits(code, start) {
@@ -130,7 +138,7 @@
       var from = start[x[1]] && !used[x[1]] ? x[1] : -1, text = {};
       if (from >= 0) { used[from] = true; }
       LAYOUTS[x[0]][1].concat(["body", "body2"].filter(function (b) { return b in x[2]; })).forEach(function (b) { text[b] = clean(x[2][b]); });
-      slides.push(makeSlide(x[0], text, from >= 0 ? withLayout(start[from], x[0]).locks : [], from, 0, x[3] && typeof x[3] === "object" ? tidyFmt(x[0], text, x[3]) : {}));
+      slides.push(makeSlide(x[0], text, from >= 0 ? withLayout(start[from], x[0]).locks : [], from, 0, x[3] && typeof x[3] === "object" ? tidyFmt(x[0], text, x[3]) : {}, changeSkin(x[4], {})));
     }
     if (start.some(function (s, k) { return s.locks.length && !slides.some(function (y) { return y.from === k && keepsLocks(s, y); }); })) { return null; }
     var v = e.sv && typeof e.sv === "object" && e.sv.name ? { name: String(e.sv.name), folder: String(e.sv.folder || ""), text: String(e.sv.text || "") } : null;
@@ -143,7 +151,7 @@
   function startAt(deck, start) { return Math.max(0, Math.min((Number(deck && deck.at) || 1) - 1, start.length - 1)); }
   function writeEdits(st, start, first, at0) {   // st: {slides, at, saved, shows}. "" when nothing is different from the start
     if (sameDeck(st.slides, start) && st.at === at0 && !st.shows.length && !(st.ignored || []).length && JSON.stringify(st.saved || null) === JSON.stringify(first || null)) { return ""; }
-    var e = { v: 1, s: st.slides.map(function (s) { return [s.lay, s.from, s.text].concat(Object.keys(s.fmt).length ? [s.fmt] : []); }), at: st.at };
+    var e = { v: 1, s: st.slides.map(function (s) { return [s.lay, s.from, s.text].concat(Object.keys(s.fmt).length || s.skin ? [s.fmt] : [], s.skin ? [s.skin] : []); }), at: st.at };
     if (st.saved) { e.sv = st.saved; }
     if (st.shows.length) { e.sh = st.shows; }
     if (st.ignored && st.ignored.length) { e.ig = st.ignored; }
@@ -161,7 +169,7 @@
      slides begin, so each size here has a stand-in there: 40 pt is Word's 26, and css/styles.css draws it as 40 pt (.ppt-ed .wd-s-26). */
   var SIZES = [10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 54, 60], STAND_IN = [8, 9, 10, 11, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72], SPACING = [1, 1.5, 2, 2.5, 3];
   var FONTS = ["aptos", "arial", "calibri", "comic", "georgia", "impact", "times", "verdana"];
-  var COLOURS = ["auto", "darkred", "red", "orange", "yellow", "lightgreen", "green", "lightblue", "blue", "darkblue", "purple", "lightgrey"];
+  var COLOURS = ["auto", "white", "darkred", "red", "orange", "yellow", "lightgreen", "green", "lightblue", "blue", "darkblue", "purple", "lightgrey"];
   function swapSize(l, from, to) { return String(l || "").replace(/(^| )s:(\d+)/, function (m, gap, n) { var k = from.indexOf(Number(n)); return k < 0 ? "" : gap + "s:" + to[k]; }).trim(); }
   function swapSizes(m, from, to) { return Array.isArray(m) ? m.map(function (x) { return [x[0], swapSize(x[1], from, to)]; }) : 0; }
   function isList(s, b) { return /^body/.test(b) && placeOf(s, b) !== "section"; }
@@ -210,10 +218,52 @@
         at += p.t.length;
         if (!bit.trim()) { return; }
         var f = W.formatOf(p.look);
-        out.push({ t: t, bold: f.bold, italic: f.italic, underline: f.underline, font: f.font, colour: f.colour, hex: f.hex, size: size ? Number(size[1]) : sizeOf(s, b, o.lv), align: o.al || (isMid(s, b) ? "center" : "left"), spacing: o.ls });
+        out.push({ t: t, bold: f.bold, italic: f.italic, underline: f.underline, font: /(^| )f:/.test(p.look) ? f.font : ownFont(s, b), colour: f.colour, hex: /(^| )c:/.test(p.look) ? f.hex : ownHex(s, b), size: size ? Number(size[1]) : sizeOf(s, b, o.lv), align: o.al || (isMid(s, b) ? "center" : "left"), spacing: o.ls });
       });
     });
     return out;
+  }
+
+  /* ---------- 1c. Themes ---------- */
+
+  /* Our own themes: name, theme fonts, and four variants, each with its name, background, text colour and title colour. The same colours are in css/styles.css
+     (.ppt-th-...), where a theme also has its coloured edge. PAIRS: theme fonts, for titles and for the rest. BACKS: the colours for Format Background. */
+  var THEMES = {
+    plain: ["Plain", "aptos", [["White", "#ffffff", "#1f1f1f", "#1f1f1f"], ["Light grey", "#e7e6e6", "#1f1f1f", "#1f1f1f"], ["Dark grey", "#3b3b3b", "#ffffff", "#ffffff"], ["Black", "#000000", "#ffffff", "#ffffff"]]],
+    harbour: ["Harbour", "georgia", [["White", "#ffffff", "#1f2937", "#0b4a7a"], ["Pale blue", "#dceefb", "#12263a", "#0b3b66"], ["Blue", "#0b3b66", "#ffffff", "#ffe08a"], ["Navy", "#12263a", "#ffffff", "#9bd3f7"]]],
+    meadow: ["Meadow", "verdana", [["White", "#ffffff", "#1f2a1f", "#1f6b35"], ["Pale green", "#e6f4e1", "#1b2e1b", "#1c5a2c"], ["Green", "#1c5a2c", "#ffffff", "#fff3b0"], ["Dark green", "#10301a", "#ffffff", "#c5eeb0"]]],
+    sunset: ["Sunset", "impact", [["White", "#ffffff", "#2b1b2e", "#9a3412"], ["Pale orange", "#fdebd8", "#3b1f14", "#8a2c0d"], ["Plum", "#5b2245", "#ffffff", "#ffd29a"], ["Dark purple", "#2b1033", "#ffffff", "#ffc38a"]]]
+  };
+  var PAIRS = { aptos: ["aptos", "aptos"], georgia: ["georgia", "arial"], verdana: ["verdana", "calibri"], impact: ["impact", "arial"], arial: ["arial", "arial"] };
+  var BACKS = { white: ["White", "#ffffff"], paleyellow: ["Pale Yellow", "#fff6cc"], paleblue: ["Pale Blue", "#dbeafe"], palegreen: ["Pale Green", "#dcfce7"], grey: ["Grey", "#a6a6a6"], yellow: ["Yellow", "#ffff00"],
+    red: ["Red", "#ff0000"], darkred: ["Dark Red", "#7f1d1d"], darkgreen: ["Dark Green", "#14532d"], darkblue: ["Dark Blue", "#002060"], purple: ["Purple", "#7030a0"], black: ["Black", "#000000"] };
+  function readSkin(k) {   // "th:harbour v:2" -> {th, v, bg, fo}. bg "": the background of the theme. fo: always filled in
+    var o = { th: "plain", v: 1, bg: "", fo: "" };
+    String(k || "").split(" ").forEach(function (x) {
+      var i = x.indexOf(":"), n = x.slice(0, i), v = x.slice(i + 1);
+      if (n === "th" && THEMES[v] || n === "bg" && BACKS[v] || n === "fo" && PAIRS[v]) { o[n] = v; } else if (n === "v" && /^[1-4]$/.test(v)) { o.v = Number(v); }
+    });
+    o.fo = o.fo || THEMES[o.th][1];
+    return o;
+  }
+  function changeSkin(k, set) {   // always written in the same way. A new theme brings its own fonts and starts with variant 1
+    var o = readSkin(k);
+    if (set.th) { o.v = 1; o.fo = THEMES[set.th][1]; }
+    Object.keys(set).forEach(function (n) { o[n] = set[n]; });
+    return [o.th !== "plain" ? "th:" + o.th : "", o.v !== 1 ? "v:" + o.v : "", o.bg ? "bg:" + o.bg : "", o.fo !== THEMES[o.th][1] ? "fo:" + o.fo : ""].filter(Boolean).join(" ");
+  }
+  function skinClass(k) { var o = readSkin(k); return k ? " is-themed ppt-th-" + o.th + "-" + o.v + (o.bg ? " ppt-bg-" + o.bg : "") + (o.fo !== THEMES[o.th][1] ? " ppt-fo-" + o.fo : "") : ""; }   // for a .ppt-slide. ppt_skin_class() in generate.py is the same
+  function variantOf(s) { var o = readSkin(s.skin); return THEMES[o.th][2][o.v - 1]; }
+  function backOf(s) { var o = readSkin(s.skin); return o.bg ? BACKS[o.bg][1] : variantOf(s)[1]; }
+  function ownHex(s, b) { return variantOf(s)[b === "title" ? 3 : 2]; }   // the colour and the font that a box gives its text ("Automatic")
+  function ownFont(s, b) { return fontName(PAIRS[readSkin(s.skin).fo][b === "title" ? 0 : 1]); }
+  function fontName(f) { return W.formatOf("f:" + f).font; }
+  function pairName(k) { var p = PAIRS[k]; return fontName(p[0]) + (p[1] === p[0] ? "" : " and " + fontName(p[1])); }
+  function keyFor(list, fn, name) { return Object.keys(list).filter(function (k) { return fn(k) === name; })[0]; }
+  function resetSlide(s) {   // the Reset button: the boxes have their usual look again. Words, list levels and the background stay
+    var fmt = {};
+    Object.keys(s.fmt).forEach(function (b) { fmt[b] = s.fmt[b].map(function (x) { return [0, (/lv:\d/.exec(x[1]) || [""])[0]]; }); });
+    return makeSlide(s.lay, s.text, s.locks, s.from, s.id, tidyFmt(s.lay, s.text, fmt), s.skin);
   }
 
   /* ---------- 2. Checks for Submit ---------- */
@@ -309,8 +359,8 @@
         st.slides.some(function (x, i) {
           return (!c.slide || c.slide === i + 1) && boxesOf(x).some(function (b) {
             return formatsOf(x, b, {}).some(function (f) {
-              var r = c.type === "contrast" ? W.contrast(f.hex, "#ffffff") : f.size;
-              got = r < c.min ? shown(f.t) + " on slide " + (i + 1) + " is " + (c.type === "contrast" ? f.colour : r + " pt") : "";
+              var r = c.type === "contrast" ? W.contrast(f.hex, backOf(x)) : f.size;
+              got = r < c.min ? shown(f.t) + " on slide " + (i + 1) + " is " + (c.type !== "contrast" ? r + " pt" : x.skin ? weak(f, x) : f.colour) : "";
               return !!got;
             });
           });
@@ -320,6 +370,32 @@
         n = (c.line ? linesOf(s.text[c.box] || "")[c.line - 1] || "" : s.text[c.box] || "").split(/\s+/).filter(function (w) { return /[^\W_]/.test(w); }).length;
         ok = n > 0 && n <= c.max;
         got = String(n);
+      } else if (c.type === "theme") {   // slide "slide", or every slide: the theme "is" (or a list), not the theme "not", the "variant" (or a list), the theme "fonts". Without "slide", all the slides must match slide 1
+        st.slides.some(function (x, i) {
+          if (c.slide && c.slide !== i + 1) { return false; }
+          var o = readSkin(x.skin), a = readSkin(st.slides[0].skin);
+          got = "is" in c && [].concat(c.is).indexOf(o.th) < 0 || c.not === o.th ? "the theme " + THEMES[o.th][0] : "variant" in c && [].concat(c.variant).indexOf(o.v) < 0 ? "variant " + o.v : "fonts" in c && o.fo !== c.fonts ? "the fonts " + pairName(o.fo) :
+            !c.slide && (o.th !== a.th || o.v !== a.v || o.fo !== a.fo) ? "a different theme, variant or fonts from slide 1" : "";
+          got = got && "Slide " + (i + 1) + " has " + got;
+          return !!got;
+        });
+        ok = !got;
+      } else if (c.type === "background") {   // "is": a colour from BACKS (or a list), or "theme". "slide": one slide, or else every slide
+        st.slides.some(function (x, i) {
+          var o = readSkin(x.skin);
+          got = (!c.slide || c.slide === i + 1) && [].concat(c.is).indexOf(o.bg || "theme") < 0 ? "Slide " + (i + 1) + " has " + (o.bg ? "the colour " + BACKS[o.bg][0] : "the background of the theme") : "";
+          return !!got;
+        });
+        ok = !got;
+      } else if (c.type === "clean") {   // no text has a font, size or colour of its own, so that the theme chooses them
+        st.slides.some(function (x, i) {
+          return (!c.slide || c.slide === i + 1) && boxesOf(x).some(function (b) {
+            return x.text[b].split("\n").some(function (t, k) {
+              return partsOf(x, b, k).some(function (p) { var m = /(?:^| )([fsc]):/.exec(p.look); got = m && p.t.trim() ? shown(p.t) + " on slide " + (i + 1) + " has a " + { f: "font", s: "size", c: "colour" }[m[1]] + " of its own" : ""; return !!got; });
+            });
+          });
+        });
+        ok = !got;
       } else if (c.type === "spelling") {   // none of "words" is left, unless the learner chose Ignore All for it
         slipsIn(st.slides, c.words.filter(function (w) { return (st.ignored || []).indexOf(w) < 0; })).slice(0, 1).forEach(function (h) { got = shown(h.word) + " on slide " + (h.i + 1); });
         ok = !got;
@@ -328,6 +404,10 @@
     });
   }
 
+  function weak(f, s) {   // "dark text on a Dark Blue background"
+    var o = readSkin(s.skin);
+    return (f.colour !== "Automatic" ? f.colour : W.contrast(f.hex, "#ffffff") > 4.5 ? "dark" : "light") + " text on a " + (o.bg ? BACKS[o.bg][0] : variantOf(s)[0].toLowerCase()) + " background";
+  }
   function slipsIn(slides, words) {   // the marked words, in order: [{i: slide, box, a, b, word}]. Locked boxes are left out
     var out = [];
     slides.forEach(function (s, i) {
@@ -368,7 +448,7 @@
   }
 
   function parseSolution(lines, start) {   // -> {slides, at, shows, save: {name, folder} or null, ignored}
-    var raw = [], at = 0, shows = [], save = null, jobs = [], ignored = [], m;
+    var raw = [], at = 0, shows = [], save = null, jobs = [], skins = [], ignored = [], m;
     (Array.isArray(lines) ? lines : String(lines).split("\n")).forEach(function (l) {
       var cur = raw[raw.length - 1];
       if (/^Slide \d+$/.test(l)) { raw.push({}); }
@@ -381,6 +461,7 @@
       else if ((m = /^\[Run the slide show from slide (\d+)\]$/.exec(l))) { shows.push(Number(m[1])); at = raw.length - 1; }
       else if ((m = /^\[Save as (.+) in (.+)\]$/.exec(l))) { save = { name: m[1], folder: m[2] }; }
       else if ((m = /^\[Ignore (.+)\]$/.exec(l))) { ignored.push(m[1].toLowerCase()); }   // the words in "spell" have small letters
+      else if ((m = /^\[(Theme|Fonts|Background of (?:slide \d+|all slides)|Reset slide \d+)(?:: (.+?)(?:, variant ([1-4]))?)?\]$/.exec(l))) { skins.push(m); }
       else if ((m = /^\[Format slide (\d+), (title|subtitle|text|right|everything)(?: lines? (\d+)(?:-(\d+))?)?(?: "(.+)")?: (.+)\]$/.exec(l))) { jobs.push(m); }
       else if (l.trim()) { throw new Error("A solution line that is not understood: " + l); }
     });
@@ -391,7 +472,7 @@
       if (hit >= 0) { used[hit] = true; }
       return hit;
     };
-    var slides = raw.map(function (r, i) {
+    var before = null, slides = raw.map(function (r, i) {
       var k = find(r, i), lay = r.lay || (k >= 0 ? start[k].lay : "subtitle" in r ? "title" : "content"), text = {};
       var old = k >= 0 ? withLayout(start[k], lay) : null, fmt = {};
       LAYOUTS[lay][1].forEach(function (b) {
@@ -399,7 +480,14 @@
         var had = old && old.fmt[b] ? old.text[b].split("\n") : [], lv = r.lv && r.lv[b] || [];
         fmt[b] = text[b].split("\n").map(function (t, n) { var x = had.indexOf(t) >= 0 ? old.fmt[b][had.indexOf(t)] : [0, ""]; return [x[0], x[1].replace(/ ?lv:\d/, "") + (lv[n] ? " lv:" + lv[n] : "")]; });
       });
-      return makeSlide(lay, text, old ? old.locks : [], k, k >= 0 ? start[k].id : 0, tidyFmt(lay, text, fmt));
+      before = makeSlide(lay, text, old ? old.locks : [], k, k >= 0 ? start[k].id : 0, tidyFmt(lay, text, fmt), old ? old.skin : before ? changeSkin(before.skin, { bg: "" }) : "");   // a new slide has the theme of the slide before it
+      return before;
+    });
+    skins.forEach(function (j) {
+      var n = Number((/\d+$/.exec(j[1]) || [0])[0]), what = j[1].split(" ")[0], set = what === "Theme" ? { th: keyFor(THEMES, function (k) { return THEMES[k][0]; }, j[2]), v: Number(j[3]) || 1 } :
+        what === "Fonts" ? { fo: keyFor(PAIRS, pairName, j[2]) } : what === "Background" ? { bg: j[2] === "the theme" ? "" : keyFor(BACKS, function (k) { return BACKS[k][0]; }, j[2]) } : null;
+      if (n > slides.length || set && Object.keys(set).some(function (k) { return set[k] === undefined; })) { throw new Error("A solution line that is not understood: " + j[0]); }
+      slides = slides.map(function (s, i) { return n && n !== i + 1 ? s : set ? withSkin(s, set) : resetSlide(s); });
     });
     jobs.forEach(function (j) {
       var i = Number(j[1]) - 1, one = { text: "body", right: "body2" }[j[2]] || j[2];
@@ -450,6 +538,8 @@
     layout: line("M3 4h18v16H3zM6 7h12M6 11h5v6H6zM13 11h5v6h-5z"), copy: line("M8 8h13v9H8zM5 14H3V5h13v2"), bin: line("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"),
     left: line("M4 6h16M4 10h10M4 14h16M4 18h10"), center: line("M4 6h16M7 10h10M4 14h16M7 18h10"), right: line("M4 6h16M10 10h10M4 14h16M10 18h10"), spacing: line("M11 6h9M11 12h9M11 18h9M6 5v14M3 8l3-3 3 3M3 16l3 3 3-3"),
     bullet: line("M10 6h10M10 12h10M10 18h10M4.5 6h1M4.5 12h1M4.5 18h1"), out: line("M11 6h9M11 12h9M11 18h9M8 9l-4 3 4 3"), in: line("M11 6h9M11 12h9M11 18h9M4 9l4 3-4 3"), spell: line("M4 14L8 4l4 10M5.5 10.5h5M12 18l3 3 6-8"),
+    theme: line("M3 4h18v12H3zM3 8h18M7 20h10M12 16v4"), variant: line("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"), fonts: line("M3 19l6-14 6 14M5.4 14h7.2M16 19v-7M21 19v-5a2.5 2.5 0 0 0-5 0"),
+    back: line("M4 20h16M6 12l7-8 6 6-7 7H9zM10 7l6 6"), reset: line("M4 4v6h6M4.5 10a8 8 0 1 1-.5 4"),
     up: line("M12 20V5M6 11l6-6 6 6"), down: line("M12 4v15M6 13l6 6 6-6"), sorter: line("M3 5h7v5H3zM14 5h7v5h-7zM3 14h7v5H3zM14 14h7v5h-7z"), normal: line("M3 4h4v4H3zM3 10h4v4H3zM3 16h4v4H3zM10 4h11v16H10z")
   };
   var SMALL = 600, WIDE = 800;   // widths of the lesson box: under SMALL, text is typed in a box under the slide. From WIDE, the thumbnails are beside the slide
@@ -460,6 +550,7 @@
     var st = { slides: start, at: at0, saved: first, shows: [], ignored: [] }, undo = [], redo = [], last = null;   // last: the last typing, so that a word is one step for Undo
     var has = function (t) { return cfg.tools === "all" || (cfg.tools || ["new", "show"]).indexOf(t) >= 0; };
     var hasText = function (t) { return Array.isArray(cfg.tools) && (cfg.tools.indexOf(t) >= 0 || cfg.tools.indexOf("text") >= 0); };   // "all" is every slide tool. The text tools are asked for by name
+    var hasTool = function (t) { return Array.isArray(cfg.tools) && (cfg.tools.indexOf(t) >= 0 || t !== "reset" && cfg.tools.indexOf("design") >= 0); };   // Section 4: asked for by name too
     var textTools = ["font", "biu", "colour", "align", "line", "list"].filter(hasText), words = {};   // words: the spellings that are marked now
     var rich = textTools.length > 0 || !!cfg.spell || start.concat((cfg.history || []).reduce(function (l, h) { return l.concat(h.map(readSlide)); }, [])).some(function (s) { return Object.keys(s.fmt).length; });   // false: words only, as in Sections 1 and 2
     var cur = null, T = {}, menuOpen = "", pressing = false;   // cur: the box that had the cursor last. T: the text buttons. menuOpen: the text menu that is open. pressing: a text button is at work
@@ -506,6 +597,7 @@
     }
     if (has("duplicate")) { ribbonButton("ppt-rb-copy", "Duplicate", ICON.copy, "Duplicate this slide", duplicate); }
     if (has("delete")) { delBtn = ribbonButton("ppt-rb-del", "Delete", ICON.bin, "Delete this slide", remove); }
+    if (hasTool("reset")) { ribbonButton("ppt-rb-reset", "Reset", ICON.reset, "Reset: give the boxes on this slide their usual look", reset); }
     if (has("sorter")) {
       normalBtn = ribbonButton("ppt-rb-normal", "Normal", ICON.normal, "Normal view: one big slide", function () { setView(false); });
       sorterBtn = ribbonButton("ppt-rb-sorter", "Slide Sorter", ICON.sorter, "Slide Sorter view: all the slides at once", function () { setView(true); });
@@ -515,6 +607,13 @@
     textRow.setAttribute("aria-label", "Text buttons");
     ribbon = textRow;
     textButtons();
+    var designRow = elx("div", "wd-ribbon ppt-designrow");
+    designRow.setAttribute("role", "group");
+    designRow.setAttribute("aria-label", "Design buttons");
+    ribbon = designRow;
+    [["theme", "Themes", "Themes: choose a look for all the slides"], ["variant", "Variants", "Variants: other colours of this theme"], ["fonts", "Fonts", "Theme fonts: other fonts for all the slides"], ["back", "Format Background", "Format Background: a colour behind the text"]].forEach(function (x) {
+      if (hasTool(x[0])) { ribbonButton("ppt-rb-" + x[0] + " ppt-rb-design wd-rb-menu", x[1], ICON[x[0]], x[2], function () { openDesign(x[0]); }).setAttribute("aria-expanded", "false"); }
+    });
     ribbon = topRow;
     var saveBox = elx("div", "wd-savebox"), gallery = elx("div", "ppt-gallery"), textBox = elx("div", "wd-savebox wd-toolbox ppt-textbox");   // textBox: the choices of a text menu, or a spelling suggestion
     saveBox.hidden = gallery.hidden = textBox.hidden = true;
@@ -531,7 +630,7 @@
     var bar = elx("div", "wd-statusbar"), where = elx("span"), full = elx("span", "ppt-toomuch");
     bar.appendChild(where);
     bar.appendChild(full);
-    [titleBar, ribbon].concat(slideRow.children.length ? [slideRow] : [], textRow.children.length ? [textRow] : [], [gallery, textBox, saveBox, work, bar]).forEach(function (x) { app.appendChild(x); });
+    [titleBar, ribbon].concat(slideRow.children.length ? [slideRow] : [], textRow.children.length ? [textRow] : [], designRow.children.length ? [designRow] : [], [gallery, textBox, saveBox, work, bar]).forEach(function (x) { app.appendChild(x); });
     root.appendChild(app);
     if (!o.noHelp) { root.appendChild(elx("p", "wd-keynote")); }
     var status = elx("p", "pc-status wd-status"), tools = elx("div", "pc-toolbar wd-tools");
@@ -640,7 +739,7 @@
       say("Slide " + (st.at + 1) + " is new. " + (small ? "Tap a box on it to type." : "Type its title, or click another box."));
     }
     function duplicate() {
-      insert(function () { var s = here(), t = {}; boxesOf(s).forEach(function (b) { t[b] = s.text[b]; }); return makeSlide(s.lay, t, [], -1, 0, s.fmt); });
+      insert(function () { var s = here(), t = {}; boxesOf(s).forEach(function (b) { t[b] = s.text[b]; }); return makeSlide(s.lay, t, [], -1, 0, s.fmt, s.skin); });
       toMoved(true);
       say("Slide " + (st.at + 1) + " is a copy of slide " + st.at + ".");
     }
@@ -669,6 +768,14 @@
       toSlide();
       say("The layout is now " + LAYOUTS[lay][0] + "." + (extra ? " This layout has fewer boxes, so a box with words stayed on the slide." : ""));
     }
+    function reset() {   // Home > Reset
+      settle();
+      var i = st.at, now = resetSlide(here());
+      if (sameSlide(now, here())) { toSlide(); say("This slide has its usual look already."); return; }
+      setSlides(st.slides.map(function (s, k) { return k === i ? now : s; }), i);
+      toSlide();
+      say("Slide " + (i + 1) + " has the look of its theme again.");
+    }
     function setView(on) {   // Slide Sorter or Normal view
       if (on === sorting) { return; }
       settle();
@@ -684,7 +791,7 @@
     // --- The text buttons (Section 3). The box that has the cursor is a Word page with these tools, so a button here presses the same one there: selecting,
     // typing with Bold switched on and phone keyboards work as in Word Basic. Then typed() puts the new formats on the slide
     function soon(fn) { setTimeout(fn, 0); }
-    function pageTools(s, b) { return textTools.concat(textTools.length ? ["select"] : [], hasText("list") && isList(s, b) ? ["indent"] : []).filter(function (t) { return t !== "list" || isList(s, b); }); }
+    function pageTools(s, b) { return textTools.concat(textTools.length ? ["select"] : [], hasText("colour") ? ["white"] : [], hasText("list") && isList(s, b) ? ["indent"] : []).filter(function (t) { return t !== "list" || isList(s, b); }); }
     function boxNow() {   // the box that a text button works on, or null
       var s = here(), b = small ? open : cur && cur.id === s.id ? cur.box : "";
       return b && !sorting && boxesOf(s).indexOf(b) >= 0 && !isLocked(s, b) ? editorFor(s, b) : null;
@@ -765,14 +872,14 @@
       var add = function (k, cls, label, icon, title, fn) { T[k] = ribbonButton(cls, label, icon, title, fn); return T[k]; };
       var menu = function (k, cls, label, icon, title, items) { add(k, cls + " wd-rb-menu", label, icon, title, function (ev) { openText(k, title, items(), ev.detail === 0); }).setAttribute("aria-expanded", "false"); };
       if (hasText("font")) {
-        menu("font", "ppt-rb-font", "Font", "", "Font", function () { return FONTS.map(function (f) { var n = W.formatOf("f:" + f).font; return { label: n, cls: "wd-f-" + f, on: T.font.firstChild.textContent === n, go: function () { choose("wd-rb-font", n); } }; }); });
+        menu("font", "ppt-rb-font", "Font", "", "Font", function () { return FONTS.map(function (f) { var e = boxNow(), n = fontName(f), t = f === "aptos" && e ? themeFont(e) : n; return { label: t, cls: t === n ? "wd-f-" + f : "", on: T.font.firstChild.textContent === t, go: function () { choose("wd-rb-font", n); if (t !== n) { say("The text has the font of the theme."); } } }; }); });
         menu("size", "ppt-rb-size", "Size", "", "Font Size", function () { return SIZES.map(function (n) { return { label: String(n), on: T.size.firstChild.textContent === String(n), go: function () { setSize(n); } }; }); });
         add("bigger", "ppt-rb-bigger", "A\u25b2", "", "Increase Font Size (Ctrl + Shift + >)", function () { stepSize(1); });
         add("smaller", "ppt-rb-smaller", "A\u25bc", "", "Decrease Font Size (Ctrl + Shift + <)", function () { stepSize(-1); });
       }
       if (hasText("biu")) { [["b", "bold", "Bold"], ["i", "italic", "Italic"], ["u", "underline", "Underline"]].forEach(function (x) { add(x[0], "wd-rb-" + x[1], x[0].toUpperCase(), "", x[2] + " (Ctrl + " + x[0].toUpperCase() + ")", function () { press("wd-rb-" + x[1]); }); }); }
       if (hasText("colour")) {
-        menu("colour", "ppt-rb-colour", "A", "", "Font Color", function () { return COLOURS.map(function (c) { var f = W.formatOf("c:" + c); return { label: f.colour, hex: f.hex, on: T.colour._now === f.colour, go: function () { choose("wd-rb-colour", f.colour); } }; }); });
+        menu("colour", "ppt-rb-colour", "A", "", "Font Color", function () { var e = boxNow(); return COLOURS.map(function (c) { var f = W.formatOf("c:" + c); return { label: f.colour, hex: c === "auto" && e ? ownHex(here(), e.box) : f.hex, on: T.colour._now === f.colour, go: function () { choose("wd-rb-colour", f.colour); } }; }); });
         T.colour.firstChild.className = "wd-colour-a";
       }
       if (hasText("align")) { [["left", "Align Left", "L"], ["center", "Center", "E"], ["right", "Align Right", "R"]].forEach(function (x) { add(x[0], "ppt-rb-" + x[0], "", ICON[x[0]], x[1] + " (Ctrl + " + x[2] + ")", function () { alignTo(x[0]); }); }); }
@@ -786,6 +893,7 @@
       if (cfg.spell) { add("spell", "ppt-rb-spell", "Spelling", ICON.spell, "Spelling (F7)", function () { nextSlip(null); }); }
       showText();
     }
+    function themeFont(e) { var n = ownFont(here(), e.box); return n === "Aptos" ? n : n + " (theme)"; }   // the first font in the list. A Word page calls it Aptos
     function showText() {   // the buttons show the formats at the cursor
       if (!textTools.length || !desk) { return; }
       var e = boxNow(), on = function (k, yes) { if (T[k]) { T[k].setAttribute("aria-pressed", String(!!yes)); } };
@@ -794,6 +902,7 @@
       on("bullet", e && isPressed(e, "wd-rb-bullet"));
       if (T.font) {
         var f = e ? inside(e, "wd-rb-font").textContent.trim() : "Font", n = e ? sizeNow(e) || "" : "Size";
+        f = e && f === "Aptos" ? themeFont(e) : f;
         T.font.firstChild.textContent = f || "\u00a0";
         T.font.setAttribute("aria-label", "Font: " + (!e ? "no box chosen" : f || "more than one"));
         T.size.firstChild.textContent = n || "\u00a0";
@@ -803,6 +912,7 @@
         var hex = e ? inside(e, "wd-rb-colour").firstChild.style.borderBottomColor : "";
         T.colour.firstChild.style.borderBottomColor = hex;
         T.colour._now = COLOURS.map(function (c) { return W.formatOf("c:" + c); }).filter(function (c) { var d = elx("i"); d.style.color = c.hex; return e && d.style.color === hex; }).map(function (c) { return c.colour; })[0];
+        if (T.colour._now === "Automatic") { T.colour.firstChild.style.borderBottomColor = ownHex(here(), e.box); }
       }
     }
     function closeText() {
@@ -898,7 +1008,7 @@
     // --- The Layout list: small pictures of the layouts. what: "layout" for this slide, "new" for a new slide
     function closeGallery() {
       gallery.hidden = true;
-      Array.prototype.forEach.call(app.querySelectorAll(".ppt-rb-layout, .ppt-rb-newas"), function (b) { b.setAttribute("aria-expanded", "false"); });
+      Array.prototype.forEach.call(app.querySelectorAll(".ppt-rb-layout, .ppt-rb-newas, .ppt-rb-design"), function (b) { b.setAttribute("aria-expanded", "false"); });
     }
     function openGallery(what) {
       var was = !gallery.hidden && gallery.getAttribute("data-what") === what;
@@ -921,6 +1031,67 @@
       gallery.hidden = false;
       app.querySelector(what === "new" ? ".ppt-rb-newas" : ".ppt-rb-layout").setAttribute("aria-expanded", "true");
       (gallery.querySelector("[aria-pressed=true]") || gallery.querySelector(".ppt-lay")).focus({ preventScroll: true });
+    }
+
+    // --- The Design buttons (Section 4). A theme changes every slide. A variant or other fonts change every slide that has the same theme as the open one
+    function dress(set, words) {   // set: for changeSkin
+      var th = readSkin(here().skin).th, i = st.at, next = st.slides.map(function (s) { return set.th || readSkin(s.skin).th === th ? withSkin(s, set) : s; });
+      if (sameDeck(next, st.slides)) { closeGallery(); toSlide(); say("Your slides have that already."); return; }
+      setSlides(next, i);
+      toSlide();
+      say(words);
+    }
+    function paint(set, every, words) {   // a background: on the open slide, or on every slide. The list stays open, as the pane in PowerPoint does
+      var i = st.at, next = st.slides.map(function (s, k) { return every || k === i ? withSkin(s, set) : s; }), focus = DOC.activeElement && DOC.activeElement.getAttribute("data-pick");
+      if (sameDeck(next, st.slides)) { say(every ? "Every slide has this background already." : "This slide has that background already."); return; }
+      setSlides(next, i);
+      openDesign("back");
+      (gallery.querySelector('[data-pick="' + focus + '"]') || gallery.querySelector("button")).focus({ preventScroll: true });
+      say(words);
+    }
+    function openDesign(what) {
+      var was = !gallery.hidden && gallery.getAttribute("data-what") === what, now = readSkin(here().skin), name = { theme: "Themes", variant: "Variants of " + THEMES[now.th][0], fonts: "Theme fonts", back: "Format Background: slide " + (st.at + 1) }[what];
+      closeGallery();
+      if (was) { return; }
+      closeText();
+      settle();
+      gallery.textContent = "";
+      gallery.setAttribute("data-what", what);
+      gallery.setAttribute("role", "group");
+      gallery.setAttribute("aria-label", name);
+      gallery.appendChild(elx("p", "ppt-gallery-title", name));
+      function pick(key, set, label, on, words) {   // a small picture of the open slide with the new look
+        var b = button("ppt-lay ppt-look", null, function () { dress(set, words); });
+        b.setAttribute("data-pick", key);
+        b.setAttribute("aria-pressed", String(on));
+        b.innerHTML = '<span class="ppt-slide' + skinClass(changeSkin(here().skin, Object.assign({ bg: "" }, set))) + '" aria-hidden="true">' + slideHtml(here(), false) + "</span><span>" + label + "</span>";
+        gallery.appendChild(b);
+      }
+      if (what === "theme") { Object.keys(THEMES).forEach(function (k) { pick(k, { th: k }, THEMES[k][0], now.th === k, "Every slide has the theme " + THEMES[k][0] + " now."); }); }
+      if (what === "variant") { THEMES[now.th][2].forEach(function (v, n) { pick(String(n + 1), { v: n + 1 }, (n + 1) + ": " + v[0], now.v === n + 1, "The slides have variant " + (n + 1) + " of " + THEMES[now.th][0] + " now."); }); }
+      if (what === "fonts") { Object.keys(PAIRS).forEach(function (k) { pick(k, { fo: k }, pairName(k), now.fo === k, "The theme fonts are " + pairName(k) + " now."); }); }
+      if (what === "back") {
+        var row = elx("div", "wd-menu ppt-backs"), end = elx("p", "wd-savebox-buttons ppt-backs-end");
+        row.setAttribute("role", "group");
+        row.setAttribute("aria-label", "Solid fill");
+        Object.keys(BACKS).forEach(function (k) {
+          var b = button("wd-opt", null, function () { paint({ bg: k }, false, "Slide " + (st.at + 1) + " has the background " + BACKS[k][0] + " now."); }), dot = elx("span", "wd-dot");
+          dot.style.background = BACKS[k][1];
+          b.appendChild(dot);
+          b.appendChild(elx("span", null, BACKS[k][0]));
+          b.setAttribute("data-pick", k);
+          b.setAttribute("aria-pressed", String(now.bg === k));
+          row.appendChild(b);
+        });
+        [["all", "Apply to All", function () { paint({ bg: readSkin(here().skin).bg }, true, "Every slide has the same background now."); }], ["none", "Reset Background", function () { paint({ bg: "" }, false, "Slide " + (st.at + 1) + " has the background of the theme again."); }],
+          ["close", "Close", function () { closeGallery(); toSlide(); }]].forEach(function (x) { var b = button("quiz-button pdf-secondary ppt-back-" + x[0], x[1], x[2]); b.setAttribute("data-pick", x[0]); end.appendChild(b); });
+        gallery.appendChild(elx("p", "ppt-gallery-note", "Solid fill"));
+        gallery.appendChild(row);
+        gallery.appendChild(end);
+      }
+      gallery.hidden = false;
+      app.querySelector(".ppt-rb-" + what).setAttribute("aria-expanded", "true");
+      (gallery.querySelector("[aria-pressed=true]") || gallery.querySelector("button")).focus({ preventScroll: true });
     }
 
     // --- The menu of a right-click on a thumbnail (a long press on some phones)
@@ -1023,7 +1194,8 @@
       to.push(now);
       st.slides = from.pop();
       last = null;
-      var w = whereChanged(now, st.slides);
+      var w = whereChanged(now, st.slides), a = now[st.at], b = st.slides[st.at];
+      if (a && b && a.id === b.id && a.skin !== b.skin) { w = { i: st.at }; }   // a theme changes every slide: stay on this one
       st.at = w.i;
       if (small && !w.box) { open = ""; }
       changed();
@@ -1069,6 +1241,8 @@
     }
     var onShow = "";   // which slide and which kind of boxes are drawn now
     function drawSlide(s) {
+      slideEl.className = "ppt-slide is-live" + skinClass(s.skin);
+      panel.className = "ppt-panel" + skinClass(s.skin);
       var want = s.id + s.lay + boxesOf(s).join() + (small ? " small" : " big");
       slideEl.setAttribute("aria-label", slideName(s, st.at));
       if (small) {
@@ -1117,7 +1291,7 @@
     }
     function drawThumbs() {
       st.slides.forEach(function (s, i) {
-        var b = thumbs.children[i], html = '<span class="ppt-thumb-n" aria-hidden="true">' + (i + 1) + '</span><span class="ppt-slide" aria-hidden="true">' + slideHtml(s, false) + "</span>";
+        var b = thumbs.children[i], html = '<span class="ppt-thumb-n" aria-hidden="true">' + (i + 1) + '</span><span class="ppt-slide' + skinClass(s.skin) + '" aria-hidden="true">' + slideHtml(s, false) + "</span>";
         if (!b) {
           b = button("ppt-thumb", null, function () { if (thumbs._noClick) { return; } this.focus({ preventScroll: true }); goTo(Array.prototype.indexOf.call(thumbs.children, this), false); });
           thumbs.appendChild(b);
@@ -1306,7 +1480,7 @@
       if (cfg.spell) { Object.keys(editors).forEach(function (k) { var x = st.slides.filter(function (y) { return keyOf(y, editors[k].box) === k; })[0]; if (x && editors[k].box in x.text) { fill(editors[k], x, true); } }); }
       cur = null;
       closeText();
-      undo = e ? [] : (cfg.history || []).map(function (h) { return h.map(function (x, i) { var s = readSlide(x, i); return start[i] ? makeSlide(s.lay, s.text, start[i].locks, i, start[i].id, s.fmt) : s; }); });
+      undo = e ? [] : (cfg.history || []).map(function (h) { return h.map(function (x, i) { var s = readSlide(x, i); return start[i] ? makeSlide(s.lay, s.text, start[i].locks, i, start[i].id, s.fmt, s.skin) : s; }); });
       redo = [];
       last = null;
       open = "";
@@ -1366,7 +1540,7 @@
     function draw() {
       slide.hidden = over;
       end.hidden = !over;
-      if (!over) { slide.innerHTML = slideHtml(slides[at], false); far = Math.max(far, at); }
+      if (!over) { slide.className = "ppt-slide" + skinClass(slides[at].skin); slide.innerHTML = slideHtml(slides[at], false); far = Math.max(far, at); }
       back.disabled = at === 0 && !over;
       count.textContent = over ? "End" : (at + 1) + " / " + slides.length;
       count.setAttribute("aria-label", over ? "End of the slide show" : "Slide " + (at + 1) + " of " + slides.length);
@@ -1518,7 +1692,7 @@
       try { deck = JSON.parse(holder.getAttribute("data-ppt-deck")); } catch (e) { return; }
       holder.textContent = "";
       var pg = buildDeck(holder, { deck: deck, noHelp: k > 0 });
-      var rb = button("quiz-button pdf-secondary", "Reset", function () { pg.setEdits(""); pg.say("The slides are back as they were."); });
+      var rb = button("quiz-button pdf-secondary", Array.isArray(deck.tools) && deck.tools.indexOf("reset") >= 0 ? "Start again" : "Reset", function () { pg.setEdits(""); pg.say("The slides are back as they were."); });
       rb.title = "Put the slides back as they were";
       pg.tools.appendChild(rb);
       holder.classList.add("is-live");
@@ -1529,7 +1703,7 @@
   }
 
   var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
-    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage };
+    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, readSkin: readSkin, changeSkin: changeSkin };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

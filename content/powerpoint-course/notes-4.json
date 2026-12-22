@@ -1,0 +1,947 @@
+{
+ "title": "Section 4 Notes: Themes and Backgrounds",
+ "summary": "Detailed notes for PowerPoint Basic Section 4: what a theme is, choosing a theme, variants, theme fonts, backgrounds that keep text clear, and the same look on every slide, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-theme-is",
+   "lesson": "what-a-theme-is",
+   "title": "What a theme is",
+   "intro": "<p>A theme is a ready-made look for your slides. It has three parts:</p><ul><li><strong>Fonts:</strong> one for titles and one for the rest.</li><li><strong>Colours:</strong> a set that looks good together.</li><li><strong>A background:</strong> the colour behind everything.</li></ul><p>You choose it once, and every slide changes.</p>",
+   "terms": [
+    {
+     "term": "Theme",
+     "say": "A ready-made set of colours, fonts and backgrounds for all your slides."
+    },
+    {
+     "term": "Theme fonts",
+     "say": "The two fonts a theme uses: one for titles and one for the rest of the text."
+    },
+    {
+     "term": "Theme colours",
+     "say": "A set of colours in a theme that look good together."
+    }
+   ],
+   "steps": [
+    "Write your slides first, or choose the theme first. Both ways work.",
+    "Choose a theme.",
+    "Look at every slide. Do the titles still fit on one or two lines?",
+    "Add new slides. They have the theme already."
+   ],
+   "images": [
+    {
+     "src": "powerpoint-course/one-theme-every-slide.svg",
+     "alt": "Three plain white slides called Our zoo, Lions and Birds. One theme turns all three dark blue with yellow titles. The look changes and the words stay the same",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/what-is-in-a-theme.svg",
+     "alt": "A slide with a dark blue title and a blue edge. Labels show the three parts of a theme: two fonts, one for titles and one for the rest, a set of colours, and a background",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One talk in four looks",
+    "intro": "<p>Choose each theme for this talk. Watch the title font as well as the colours.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Pizza Night",
+       "subtitle": "By Luca"
+      },
+      {
+       "layout": "content",
+       "title": "Choose your topping",
+       "body": [
+        "Mushrooms",
+        "Olives",
+        "Extra cheese"
+       ]
+      }
+     ],
+     "tools": [
+      "theme"
+     ]
+    },
+    "explain": [
+     "Each theme changes both slides.",
+     "The words and the bullets stay where they are.",
+     "Harbour uses Georgia for titles, and Meadow uses Verdana."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Changing the colour of every title by hand",
+     "why": "It takes a long time, and it is easy to miss one.",
+     "right": "Choose a theme"
+    },
+    {
+     "wrong": "A theme first, and no time left for the words",
+     "why": "A pretty slide with nothing to say does not help your audience.",
+     "right": "Plan what you want to say, then choose the look"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A blue talk",
+     "task": "<p>Give both slides the theme <strong>Harbour</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Boat",
+        "subtitle": "By Freya"
+       },
+       {
+        "layout": "content",
+        "title": "On board",
+        "body": [
+         "A red sail",
+         "Two oars"
+        ]
+       }
+      ],
+      "tools": [
+       "theme"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Boat",
+        "subtitle": "By Freya",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "On board",
+        "body": [
+         "A red sail",
+         "Two oars"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>Click Themes, then Harbour. You do not have to select anything first.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two talks in one",
+     "task": "<p>These slides come from two different talks. Give them all the theme <strong>Meadow</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Pond Life",
+        "subtitle": "By Aiko",
+        "skin": "th:sunset"
+       },
+       {
+        "layout": "content",
+        "title": "In the water",
+        "body": [
+         "Frogs",
+         "Newts"
+        ],
+        "skin": "th:harbour v:3"
+       }
+      ],
+      "tools": [
+       "theme"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Pond Life",
+        "subtitle": "By Aiko",
+        "skin": "th:meadow"
+       },
+       {
+        "layout": "content",
+        "title": "In the water",
+        "body": [
+         "Frogs",
+         "Newts"
+        ],
+        "skin": "th:meadow"
+       }
+      ]
+     },
+     "explain": "<p>The theme goes on every slide, whichever slide is open.</p>"
+    }
+   ],
+   "remember": [
+    "A theme changes the look of every slide at once.",
+    "It does not change your words."
+   ]
+  },
+  {
+   "id": "choose-a-theme",
+   "lesson": "choose-a-theme",
+   "title": "Choose a theme",
+   "intro": "<p>The themes are on the <strong>Design</strong> tab. Try a few before you decide.</p><p>A good theme suits what you talk about and the people who watch. If you are not sure, a plain one is always safe.</p>",
+   "terms": [
+    {
+     "term": "Design tab",
+     "say": "The part of the ribbon where you choose a theme and change the background."
+    },
+    {
+     "term": "Office Theme",
+     "say": "The plain white theme that a new presentation starts with."
+    }
+   ],
+   "steps": [
+    "Click the <strong>Design</strong> tab.",
+    "Point at a theme and wait. Your slide shows how it will look.",
+    "Click the theme that you want.",
+    "Too much colour? Choose <strong>Office Theme</strong> to make the slides plain again."
+   ],
+   "powerpoint": {
+    "path": "Design > Themes",
+    "note": "Click the small arrow beside the pictures to see more themes. Point at a theme and wait: your slide shows how it will look. PowerPoint's themes have other names, such as Feather and Slice."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/the-design-tab.svg",
+     "alt": "The Design tab of the ribbon has small pictures of themes on the left, variants in the middle and Format Background on the right. Themes change the look of every slide, variants are other colours of the same theme, and Format Background changes the colour behind the text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Which one suits the talk?",
+    "intro": "<p>This talk helps new pupils on their first day. Try the themes. Which one looks friendly and is easy to read?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Welcome to Our School",
+       "subtitle": "For new pupils"
+      },
+      {
+       "layout": "content",
+       "title": "Your first morning",
+       "body": [
+        "Go to the main hall",
+        "Find your class name",
+        "Ask us anything"
+       ]
+      }
+     ],
+     "tools": [
+      "theme"
+     ]
+    },
+    "explain": [
+     "All four themes here are easy to read.",
+     "Sunset looks warm and friendly. Harbour looks calm.",
+     "Your own choice can be different. Think about the people who watch."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Taking the first theme you see",
+     "why": "It may not suit your talk.",
+     "right": "Try three or four, then choose"
+    },
+    {
+     "wrong": "A party look for a serious talk",
+     "why": "People may think that you are joking.",
+     "right": "Calm colours for a serious topic"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Plain again",
+     "task": "<p>Make these slides plain and white. Choose the theme <strong>Plain</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Test Rules",
+        "subtitle": "Please read",
+        "skin": "th:sunset v:4"
+       },
+       {
+        "layout": "content",
+        "title": "In the room",
+        "body": [
+         "Phones off",
+         "No talking"
+        ],
+        "skin": "th:sunset v:4"
+       }
+      ],
+      "tools": [
+       "theme"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Test Rules",
+        "subtitle": "Please read"
+       },
+       {
+        "layout": "content",
+        "title": "In the room",
+        "body": [
+         "Phones off",
+         "No talking"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>In PowerPoint, the plain theme is called Office Theme.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A theme and a title",
+     "task": "<p>Type the title <strong>Let's Go Camping</strong> on slide 1. Then choose the theme <strong>Meadow</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "",
+        "subtitle": "By the outdoor club"
+       },
+       {
+        "layout": "content",
+        "title": "What to pack",
+        "body": [
+         "A tent",
+         "A torch"
+        ]
+       }
+      ],
+      "tools": [
+       "theme"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Let's Go Camping",
+        "subtitle": "By the outdoor club",
+        "skin": "th:meadow"
+       },
+       {
+        "layout": "content",
+        "title": "What to pack",
+        "body": [
+         "A tent",
+         "A torch"
+        ],
+        "skin": "th:meadow"
+       }
+      ]
+     },
+     "explain": "<p>Green goes well with the outdoors.</p>"
+    }
+   ],
+   "remember": [
+    "Choose the theme on the Design tab.",
+    "Pick a theme that suits your topic and your audience."
+   ]
+  },
+  {
+   "id": "variants",
+   "lesson": "variants",
+   "title": "Variants, colours and fonts",
+   "intro": "<p>A variant keeps the theme and changes its colours. Most themes have light ones and dark ones.</p><p>You can also give the theme other fonts. Then every title and every point changes together.</p>",
+   "terms": [
+    {
+     "term": "Variant",
+     "say": "Another version of the same theme, with different colours."
+    }
+   ],
+   "steps": [
+    "Choose the theme first.",
+    "Look at the <strong>Variants</strong> on the Design tab and click one.",
+    "For other fonts, click the small arrow in Variants, then <strong>Fonts</strong>.",
+    "Look at every slide. Is all the text still easy to read?"
+   ],
+   "powerpoint": {
+    "path": "Design > Variants",
+    "note": "For other fonts or colours, click the small arrow in Variants, then <strong>Fonts</strong> or <strong>Colors</strong>. Do you see no variants? Then the file has an older theme, or a theme that somebody made. Choose one of PowerPoint's own themes first."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/theme-variants.svg",
+     "alt": "The same slide in four variants of one theme. Variant 1 is white, variant 2 is pale blue, variant 3 is blue and variant 4 is navy. The blue edge and the fonts stay the same",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/light-or-dark-slides.svg",
+     "alt": "Light slides are often easier to see in a bright room. Dark slides do not shine in people's eyes in a dark hall. Try your slides in the real room",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From light to dark",
+    "intro": "<p>Choose variant 3, then variant 4. Look at the colour of the title and of the points.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Shadow Puppets",
+       "subtitle": "By Leila",
+       "skin": "th:sunset"
+      },
+      {
+       "layout": "content",
+       "title": "You need",
+       "body": [
+        "A lamp",
+        "A white sheet",
+        "Your hands"
+       ],
+       "skin": "th:sunset"
+      }
+     ],
+     "tools": [
+      "variant",
+      "fonts"
+     ]
+    },
+    "explain": [
+     "When the background gets dark, the text gets light by itself.",
+     "The edge at the top shows that it is still the theme Sunset.",
+     "This talk will be in a dark room, so a dark variant is a good choice."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Changing the font on every slide by hand",
+     "why": "You need many clicks, and new slides still have the old font.",
+     "right": "Change the theme fonts once"
+    },
+    {
+     "wrong": "Choosing a variant and not checking the slides",
+     "why": "Text that you coloured by hand does not change, so it can disappear.",
+     "right": "Look at every slide after the change"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make it dark",
+     "task": "<p>Choose variant <strong>4</strong> of the theme Harbour.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Deep Sea",
+        "subtitle": "By Marco",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Down there",
+        "body": [
+         "No light",
+         "Strange fish"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": [
+       "variant"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Deep Sea",
+        "subtitle": "By Marco",
+        "skin": "th:harbour v:4"
+       },
+       {
+        "layout": "content",
+        "title": "Down there",
+        "body": [
+         "No light",
+         "Strange fish"
+        ],
+        "skin": "th:harbour v:4"
+       }
+      ]
+     },
+     "explain": "<p>The theme stays the same. Only its colours change.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Colours and fonts",
+     "task": "<p>Choose variant <strong>2</strong> of this theme. Then change the theme fonts to <strong>Verdana and Calibri</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Spice Market",
+        "subtitle": "By Amira",
+        "skin": "th:sunset"
+       },
+       {
+        "layout": "content",
+        "title": "What you smell",
+        "body": [
+         "Cumin",
+         "Ginger"
+        ],
+        "skin": "th:sunset"
+       }
+      ],
+      "tools": [
+       "variant",
+       "fonts"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Spice Market",
+        "subtitle": "By Amira",
+        "skin": "th:sunset v:2 fo:verdana"
+       },
+       {
+        "layout": "content",
+        "title": "What you smell",
+        "body": [
+         "Cumin",
+         "Ginger"
+        ],
+        "skin": "th:sunset v:2 fo:verdana"
+       }
+      ]
+     },
+     "explain": "<p>Both slides changed, because theme fonts are for the whole talk.</p>"
+    }
+   ],
+   "remember": [
+    "Choose the theme first, then the variant.",
+    "Look at every slide after you change the colours or fonts."
+   ]
+  },
+  {
+   "id": "backgrounds-that-keep-text-clear",
+   "lesson": "backgrounds-that-keep-text-clear",
+   "title": "Backgrounds that keep text clear",
+   "intro": "<p>You can change the background of one slide, or of all the slides.</p><p>The words must stay easy to read. One plain colour is the safest choice. A photo behind the text is the hardest one.</p>",
+   "terms": [
+    {
+     "term": "Background",
+     "say": "The colour or picture behind everything on a slide."
+    },
+    {
+     "term": "Solid fill",
+     "say": "One plain colour that covers the whole background."
+    },
+    {
+     "term": "Apply to All",
+     "say": "A button that gives every slide the same background."
+    },
+    {
+     "term": "Transparency",
+     "say": "How see-through something is. A background picture with more transparency looks paler."
+    }
+   ],
+   "steps": [
+    "Click <strong>Format Background</strong> on the Design tab.",
+    "Choose <strong>Solid fill</strong> and a colour. Only the open slide changes.",
+    "Click <strong>Apply to All</strong> if every slide should have it.",
+    "Check the text: dark on light, or light on dark."
+   ],
+   "powerpoint": {
+    "path": "Design > Format Background > Solid fill",
+    "note": "A list opens on the right side of the window. Click <strong>Color</strong> to choose a colour. The button is at the bottom of the Format Background list. Do you want the old background back on one slide? Click <strong>Reset Background</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/apply-to-all.svg",
+     "alt": "Three slides. When you choose a background colour, only the open slide turns blue. After Apply to All, all three slides are blue",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/text-on-a-background.svg",
+     "alt": "Four slides that say Swim club. Dark text on a dark background and light text on a light background are hard to read. Light on dark and dark on light are easy to read. A new background does not change the text colour",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/background-picture-transparency.svg",
+     "alt": "The same slide with a picture of hills behind the text. With transparency 0% the picture is strong and the text is hard to read. With transparency 80% the picture is pale and the text is clear",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Good and bad backgrounds",
+    "intro": "<p>Look at the three slides. Which one is hard to read? Give it a better background.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Pale blue",
+       "body": [
+        "Dark text is clear"
+       ],
+       "skin": "bg:paleblue"
+      },
+      {
+       "layout": "content",
+       "title": "Purple",
+       "body": [
+        "Dark text is hard to see"
+       ],
+       "skin": "bg:purple"
+      },
+      {
+       "layout": "content",
+       "title": {
+        "t": "Dark blue",
+        "look": "c:white"
+       },
+       "body": [
+        {
+         "t": "Light text is clear",
+         "look": "c:white"
+        }
+       ],
+       "skin": "bg:darkblue"
+      }
+     ],
+     "tools": [
+      "back"
+     ]
+    },
+    "explain": [
+     "Slide 1 has dark text on a light colour.",
+     "Slide 2 has dark text on a dark colour, so the contrast is weak.",
+     "Slide 3 is dark too, but its text is white."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Bright red or bright yellow behind the text",
+     "why": "The colour is so strong that people look at it and not at your words.",
+     "right": "A pale colour or a dark, calm one"
+    },
+    {
+     "wrong": "A photo behind a list",
+     "why": "Some words are on a light part and some on a dark part.",
+     "right": "Put the photo beside the text"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One soft colour",
+     "task": "<p>Give this slide the background <strong>Pale Yellow</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Bake with us",
+        "body": [
+         "Every Thursday",
+         "Bring an apron"
+        ]
+       }
+      ],
+      "tools": [
+       "back"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Bake with us",
+        "body": [
+         "Every Thursday",
+         "Bring an apron"
+        ],
+        "skin": "bg:paleyellow"
+       }
+      ]
+     },
+     "explain": "<p>The text is dark and the background is light, so the contrast is strong.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Dark, but clear",
+     "task": "<p>Give this slide the background <strong>Dark Green</strong>. Then make the title and both points <strong>White</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Owl walk",
+        "body": [
+         "Meet at nine",
+         "Bring a red torch"
+        ]
+       }
+      ],
+      "tools": [
+       "back",
+       "colour"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": {
+         "t": "Owl walk",
+         "look": "c:white"
+        },
+        "body": [
+         {
+          "t": "Meet at nine",
+          "look": "c:white"
+         },
+         {
+          "t": "Bring a red torch",
+          "look": "c:white"
+         }
+        ],
+        "skin": "bg:darkgreen"
+       }
+      ]
+     },
+     "explain": "<p>The text does not change by itself. Press Ctrl + A in each box before you choose White.</p>"
+    }
+   ],
+   "remember": [
+    "Use a plain background behind text.",
+    "When you make the background dark, check that the text is light."
+   ]
+  },
+  {
+   "id": "the-same-look-on-every-slide",
+   "lesson": "the-same-look-on-every-slide",
+   "title": "The same look on every slide",
+   "intro": "<p>When every slide has the same look, people know that they are still in the same talk. They can think about your ideas.</p><p>What you change by hand does not follow the theme. If a slide has too many changes, click <strong>Reset</strong>.</p>",
+   "terms": [
+    {
+     "term": "Consistent",
+     "say": "The same all the way through. Consistent slides have matching fonts, colours and backgrounds."
+    },
+    {
+     "term": "Standard colours",
+     "say": "Colours that stay the same when you change the theme."
+    },
+    {
+     "term": "Reset",
+     "say": "A button that gives the text boxes on a slide their usual place, size and look again."
+    }
+   ],
+   "steps": [
+    "Choose one theme for the whole talk.",
+    "Look at the thumbnails. Does one slide look different?",
+    "Open that slide and click <strong>Reset</strong> on the Home tab.",
+    "Is the background still different? Click <strong>Format Background</strong>, then <strong>Reset Background</strong>.",
+    "Need a colour? Take one from <strong>Theme Colors</strong>, so that it changes with the theme."
+   ],
+   "powerpoint": {
+    "path": "Home > Reset",
+    "note": "The button is near New Slide and Layout. Reset works on the slide that is open. It keeps your words."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/one-talk-one-look.svg",
+     "alt": "On the left, three slides with three different looks seem to come from three talks. On the right, the same three slides have one theme and look like one talk",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/theme-and-standard-colours.svg",
+     "alt": "Font Color shows theme colours and standard colours. Words in a theme colour go from blue to orange when the theme changes. Words in the standard colour red stay red",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/reset-a-slide.svg",
+     "alt": "A slide with three fonts and three colours becomes tidy after Reset. Reset changes fonts, sizes, colours, bold, alignment and the place of the boxes. It does not change your words, the theme or the background",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Before and after Reset",
+    "intro": "<p>Both slides had the same words and the same theme at the start. Then somebody changed slide 2 by hand. Open it and click Reset.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Lost and found",
+       "body": [
+        "One blue scarf",
+        "Two gloves"
+       ],
+       "skin": "th:harbour v:2"
+      },
+      {
+       "layout": "content",
+       "title": {
+        "t": "Lost and found",
+        "look": "f:impact s:36 c:red"
+       },
+       "body": [
+        {
+         "t": "One blue scarf",
+         "look": "f:comic s:40"
+        },
+        {
+         "t": "Two gloves",
+         "look": "s:18 c:purple",
+         "f": "al:center"
+        }
+       ],
+       "skin": "th:harbour v:2"
+      }
+     ],
+     "tools": [
+      "reset"
+     ]
+    },
+    "explain": [
+     "After Reset, slide 2 looks just like slide 1.",
+     "The words are the same as before.",
+     "Reset did not change the theme or the background."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A new theme for every part of the talk",
+     "why": "It looks like several talks in one file.",
+     "right": "One theme, and clear titles for each part"
+    },
+    {
+     "wrong": "Fixing a messy slide piece by piece",
+     "why": "You can easily miss a word that still has an old size or colour.",
+     "right": "Click Reset"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Click once",
+     "task": "<p>This slide has colours and sizes of its own. Clean it up with <strong>one</strong> click.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": {
+         "t": "Snack bar",
+         "look": "s:60 c:purple"
+        },
+        "body": [
+         {
+          "t": "Fruit salad",
+          "look": "c:red"
+         },
+         {
+          "t": "Cheese rolls",
+          "look": "s:16"
+         }
+        ],
+        "skin": "th:meadow"
+       }
+      ],
+      "tools": [
+       "reset"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Snack bar",
+        "body": [
+         "Fruit salad",
+         "Cheese rolls"
+        ],
+        "skin": "th:meadow"
+       }
+      ]
+     },
+     "explain": "<p>The button is Reset.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two kinds of reset",
+     "task": "<p>Slide 1 has text that was changed by hand. Slide 2 has a background of its own. Make both slides look like the theme again.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": {
+         "t": "Our Band",
+         "look": "f:comic c:orange"
+        },
+        "subtitle": {
+         "t": "By Theo",
+         "look": "s:44"
+        },
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Who plays what",
+        "body": [
+         "Zara: drums",
+         "Theo: guitar"
+        ],
+        "skin": "th:harbour bg:grey"
+       }
+      ],
+      "tools": [
+       "reset",
+       "back"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Band",
+        "subtitle": "By Theo",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Who plays what",
+        "body": [
+         "Zara: drums",
+         "Theo: guitar"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>Slide 1 needs Reset. Slide 2 needs Format Background, then Reset Background.</p>"
+    }
+   ],
+   "remember": [
+    "Use one theme for the whole talk.",
+    "Let the theme choose the fonts and colours. Change them by hand only when you have a good reason."
+   ]
+  }
+ ]
+}

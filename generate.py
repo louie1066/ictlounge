@@ -6091,9 +6091,10 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # From Section 3: format (a box, line "line" of it or the words "words" in it: bold, italic, underline, size, font, colour, align, spacing), levels (the level of
 # each line: 1 main point, 2 sub-bullet, 0 no bullet), min_size and contrast (all the text of slide "slide", or of every slide: "min"), few_words (a box has at
 # most "max" words) and spelling (none of "words" is left, unless it was ignored).
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling"}
-PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey))")
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean"}
+PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey))")
 PPT_LINE = re.compile(r"(al:(left|center|right|justify)|ls:(1\.5|2|2\.5|3)|lv:[12]|li:none)")
+PPT_SKIN = re.compile(r"(?:th:(harbour|meadow|sunset))? ?(?:v:([2-4]))? ?(?:bg:(white|paleyellow|paleblue|palegreen|grey|yellow|red|darkred|darkgreen|darkblue|purple|black))? ?(?:fo:(aptos|georgia|verdana|impact|arial))?")   # Section 4: a theme and a background, as changeSkin() in js/powerpoint-course.js writes them
 PPT_LAYOUTS = {"title": ("title", "subtitle"), "content": ("title", "body"), "section": ("title", "body"), "two": ("title", "body", "body2"), "only": ("title",)}   # the boxes of each layout, as LAYOUTS in js/powerpoint-course.js
 # Markdown Basic tasks (js/md-run.js mark): code_has and code_lacks look at the Markdown as typed; has, count and attr look at the page it makes
 # (CSS selectors, as in the HTML courses); valid: "Check your Markdown" finds no mistakes (tips do not count).
@@ -6131,8 +6132,10 @@ def ppt_deck_problem(deck):
     for n, s in enumerate(slides, 1):
         if s.get("layout") not in PPT_LAYOUTS:
             return f'slide {n} needs a "layout" from {", ".join(PPT_LAYOUTS)}'
-        if set(s) - {"layout", "lock", *PPT_LAYOUTS[s["layout"]]}:
-            return f'slide {n} has a box that its layout does not have: {", ".join(sorted(set(s) - {"layout", "lock", *PPT_LAYOUTS[s["layout"]]}))}'
+        if not PPT_SKIN.fullmatch(s.get("skin", "")) or s.get("skin", "") != s.get("skin", "").strip():
+            return f'slide {n} has a skin that js/powerpoint-course.js does not know: {s["skin"]}'
+        if set(s) - {"layout", "lock", "skin", *PPT_LAYOUTS[s["layout"]]}:
+            return f'slide {n} has a box that its layout does not have: {", ".join(sorted(set(s) - {"layout", "lock", "skin", *PPT_LAYOUTS[s["layout"]]}))}'
         for line in (x for b in PPT_LAYOUTS[s["layout"]] for x in ppt_lines(s.get(b, ""))):   # the formats of Section 3
             looks = [look for _, look in line["m"]]
             if any(not PPT_LOOK.fullmatch(w) for look in looks for w in look.split()) or any(not PPT_LINE.fullmatch(w) for w in line["f"].split()):
@@ -6225,6 +6228,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a {check['type']} check needs is, min or max")
                         if check["type"] == "saved" and not (step.get("deck") or {}).get("save"):
                             sys.exit(f"{where}: a saved check needs a deck with \"save\"")
+                        if check["type"] == "background" and not check.get("is"):
+                            sys.exit(f"{where}: a background check needs \"is\"")
                         continue
                     if course["lang"] == "sql":
                         if check["type"] == "uses" and not (check.get("word") or check.get("any")):
@@ -6898,6 +6903,14 @@ def ppt_parts(line):
     return out
 
 
+def ppt_skin_class(skin):
+    """The classes for the theme and background of a slide, as skinClass() in js/powerpoint-course.js."""
+    if not skin:
+        return ""
+    th, v, bg, fo = PPT_SKIN.fullmatch(skin).groups()
+    return f' is-themed ppt-th-{th or "plain"}-{v or 1}' + (f" ppt-bg-{bg}" if bg else "") + (f" ppt-fo-{fo}" if fo else "")
+
+
 def ppt_slide_html(slide):
     """The boxes of one slide as plain HTML: the same as slideHtml() in js/powerpoint-course.js."""
     out = ""
@@ -6914,7 +6927,7 @@ def pc_deck_static(deck, caption=""):
     label = f' role="group" aria-label="{esc(caption)}"' if caption else ""
     one = len(deck["slides"]) == 1
     return (f'<div class="ppt-static{" is-one" if one else ""}"{label}>' + "".join(
-        f'<div class="ppt-static-item"><div class="ppt-slide">{ppt_slide_html(s)}</div>' + ("" if one else f'<p class="ppt-static-n">Slide {n}</p>') + "</div>"
+        f'<div class="ppt-static-item"><div class="ppt-slide{ppt_skin_class(s.get("skin", ""))}">{ppt_slide_html(s)}</div>' + ("" if one else f'<p class="ppt-static-n">Slide {n}</p>') + "</div>"
         for n, s in enumerate(deck["slides"], 1)) + "</div>\n")
 
 
