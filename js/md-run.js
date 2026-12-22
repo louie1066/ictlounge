@@ -115,6 +115,19 @@
   function slug(words) { return words.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-"); }   // a heading's address, without the #
   function label(words) { return words.trim().replace(/\s+/g, " ").toLowerCase(); }   // Markdown reads [Map] and [map] as the same label
 
+  // Tables (Section 4), read from the line as typed. cells: the parts between the | marks (\\| is not a mark). isDash: a row of dashes.
+  // dashLike: a row that was meant to be one, such as |___|___| or |---;|
+  function bare(l) { return String(l || "").replace(/^[\s>]+/, "").replace(/\s+$/, ""); }
+  function cells(l) {
+    var c = bare(l).replace(/\\\|/g, "\u0002").split("|");
+    if (c.length > 1 && !c[0].trim()) { c.shift(); }
+    if (c.length > 1 && !c[c.length - 1].trim()) { c.pop(); }
+    return c;
+  }
+  function isDash(l) { return bare(l).indexOf("|") !== -1 && cells(l).every(function (c) { return /^\s*:?-+:?\s*$/.test(c); }); }
+  function dashLike(l) { l = bare(l); return l.indexOf("|") !== -1 && /[-\u2013\u2014_=]/.test(l) && /^[\s:;.|\u2013\u2014_=-]+$/.test(l); }
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+
   /* Returns [{ line, html, tip }] in line order. A tip is good advice, not a mistake: it does not stop a task from passing. */
   function problems(src) {
     src = String(src).replace(/\r\n?/g, "\n");
@@ -160,15 +173,82 @@
       }
     }
 
-    var lastLevel = 0, titleLine = 0, listLine = 1;
+    // Section 4: code blocks. A closing line that did not work, a block that swallowed the next one, and code typed beside the opening marks
+    function checkFence(tok) {
+      var mk = tok.markup, ch = mk.charAt(0), first = tok.map[0] + 1, last = bare(raw[tok.map[1] - 1]), info = tok.info.trim(), k, m;
+      var closed = tok.map[1] - tok.map[0] > 1 && last.length >= mk.length && last.split("").every(function (c) { return c === ch; });
+      if (/\s|[()=;"'<>{}\[\]]/.test(info) || (info && closed && !tok.content.trim())) {
+        add(first, "Text on the same line as the opening " + code(mk) + " does not show on the page. Only a language name goes there. Move " + code(short(info)) + " to the next line.");
+      }
+      for (k = first; k < tok.map[1] - (closed ? 1 : 0); k++) {
+        m = new RegExp("^ {0,3}(" + ch + "+)(.*)$").exec(String(raw[k]).replace(/^(\s*>)+ ?/, ""));
+        if (!m) { continue; }
+        if (m[1].length >= mk.length && m[2].trim()) {
+          return add(k + 1, closed ? "A new code block starts here, but the one on line " + first + " is still open. Put " + code(mk) + " on a line of its own where the first one ends."
+            : "This line does not close the code block, because there is text after the " + code(mk) + ". Delete " + code(short(m[2])) + ", or move it to the next line.");
+        }
+        if (!closed && m[1].length < mk.length && !m[2].trim()) {
+          return add(k + 1, "This line does not close the code block. It has " + m[1].length + " of the " + mk.length + " marks it needs. Write " + code(mk) + ".");
+        }
+      }
+      if (!closed) { add(first, "The code block that starts on this line is never closed, so everything after it shows as code. Put " + code(mk) + " on a line of its own where the code ends."); }
+    }
+    // Section 4: a table that works, but has a row above it, a row with too many or too few cells, or normal text straight under it
+    function checkTable(i) {
+      var at = tokens[i].map[0], cols = cells(raw[at]).length, before = tokens[i - 1];
+      if (before && before.type === "paragraph_close" && at && /^\|.*\|/.test(bare(raw[at - 1]))) {
+        add(at + 2, "The row of dashes is in the wrong place. Move it up, so that it is straight under the headings.");
+      }
+      for (var k = at + 2; k < tokens[i].map[1]; k++) {
+        var n = cells(raw[k]).length;
+        if (!bare(raw[k])) { continue; }
+        if (n > cols) { add(k + 1, "This row has " + plural(n, "cell") + ", but the table has " + plural(cols, "column") + ", so the end of the row does not show. Take out the extra " + code("|") + ". To show a " + code("|") + " in a cell, write " + code("\\|") + "."); }
+        else if (cols > 1 && bare(raw[k]).indexOf("|") === -1) { add(k + 1, "This line is straight under the table, so it became a row. Leave a blank line above it."); }
+        else if (n < cols) { add(k + 1, "This row has " + plural(n, "cell") + ", but the table has " + plural(cols, "column") + ". The last box is empty.", true); }
+      }
+    }
+    // Section 4: rows of | that stayed as text. at: the paragraph's first line; i: its token. Returns nothing.
+    function checkRows(at, count, i) {
+      var rows = raw.slice(at - 1, at - 1 + count), run = [], k = 0, dash = -1;
+      function piped(l, loose) { l = bare(l); return /^\|.*\|/.test(l) || (loose && /\S\s*\|\s*\S/.test(l)); }
+      var all = rows.every(function (l) { return piped(l, count > 1); });
+      while (k < count && !piped(rows[k], all)) { k++; }
+      for (; k < count && piped(rows[k], all); k++) { run.push(k); if (dash < 0 && dashLike(rows[k])) { dash = run.length - 1; } }
+      if (!run.length || (run.length === 1 && count > 1)) { return; }
+      var line = at + run[0], cols = cells(rows[run[0]]).length, prev = tokens[i - 2], next = tokens[i + 2], up = at - 2, d, bad;
+      while (up >= 0 && !bare(raw[up])) { up--; }   // the last line with text above this paragraph
+      if (dash < 0 && run[0] === 0 && prev && prev.type === "table_close" && cells(raw[up]).length === cols) {
+        return add(line, "This row is not in the table, because there is a blank line above it. Delete the blank line.");
+      }
+      if (dash === 0 && prev && prev.type === "paragraph_close" && piped(raw[up], true) && isDash(rows[run[0]])) {
+        return add(line, "There is a blank line between the headings and the row of dashes. Delete it.");
+      }
+      if (next && next.type === "paragraph_open" && dashLike(raw[next.map[0]])) { return; }   // the message goes on the row of dashes
+      if (next && next.type === "table_open" && next.map[0] === at - 1 + count) { return; }   // checkTable has this one
+      if (dash < 0) {
+        return add(line, count === 1 ? "This row is not in a table. A table needs headings, then a row of dashes such as " + code("|---|---|") + " straight under them."
+          : "This table has no row of dashes, so it stays as plain text. Under the headings, add a row such as " + code("|" + new Array(cols + 1).join("---|")) + ".");
+      }
+      d = rows[run[dash]];
+      bad = cells(d).filter(function (c) { return !/^\s*:?-+:?\s*$/.test(c); }).join("|");
+      line = at + run[dash];
+      if (dash !== 1) { add(line, "The row of dashes is in the wrong place. It goes straight under the headings."); }
+      else if (/[_=]/.test(bad)) { add(line, "Use dashes in this row, not " + code(/_/.test(bad) ? "_" : "=") + ". Write " + code("---") + "."); }
+      else if (/[\u2013\u2014]/.test(bad)) { add(line, "This row has a long dash. Use the short dash on your keyboard, three times: " + code("---") + "."); }
+      else if (/[;.]/.test(bad)) { add(line, "To line up a column, use a colon " + code(":") + ", not " + code(/;/.test(bad) ? ";" : ".") + "."); }
+      else if (/:/.test(bad)) { add(line, "A colon goes at the end of the dashes, with no space. Write " + code(":---") + ", " + code(":---:") + " or " + code("---:") + "."); }
+      else if (cells(d).length !== cols) { add(line, "The headings have " + plural(cols, "column") + ", but this row has " + cells(d).length + ". Write " + code("---") + " once for each heading."); }
+      else { add(at + run[0], "This table needs a blank line above it."); }
+    }
+
+    var lastLevel = 0, titleLine = 0, listLine = 1, quoteOpen = false;
     tokens.forEach(function (tok, i) {
       if (tok.map) { rowLine = tok.map[0] + 1; }
       if (tok.type === "fence") {
-        var last = (raw[tok.map[1] - 1] || "").replace(/^[\s>]+/, "").trim();
-        var closed = tok.map[1] - tok.map[0] > 1 && last.length >= tok.markup.length && last.split("").every(function (ch) { return ch === tok.markup.charAt(0); });
-        if (!closed) { add(rowLine, "The code block that starts on this line is never closed, so everything after it shows as code. Put " + code(tok.markup) + " on a line of its own where the code ends."); }
+        checkFence(tok);
         return;
       }
+      if (tok.type === "table_open") { checkTable(i); }
       // A list indented too little is not inside the item above it (Section 2): a tip with the number of spaces it needs
       if (tok.type === "bullet_list_open" || tok.type === "ordered_list_open") {
         if (tok.level === 0) { listLine = rowLine; }
@@ -214,16 +294,31 @@
 
       // A table with no row of dashes stays as text with | in it
       if (inText) {
-        var piped = lines.filter(function (l) { return /^\s*\|.*\|/.test(l) || /\S\s*\|\s*\S/.test(l); });
-        if (piped.length > 1 && piped.length === lines.length) {
-          var dashes = lines.some(function (l) { return /-/.test(l) && /^[\s:|\u2014\u2013-]+$/.test(l); });
-          add(start, dashes ? "This table does not work yet. The row of dashes goes under the headings and needs the same number of columns as the headings."
-            : "This table has no row of dashes, so it stays as plain text. Under the headings, add a row such as " + code("|---|---|") + ".");
-        }
+        checkRows(start, lines.length, i);
+      }
+
+      // Code marks (Section 4): ''' or two backticks used as a fence, and a backtick with no partner
+      var fenceTold = false, cell = i > 0 && /^t[hd]_open$/.test(tokens[i - 1].type);
+      if (inText) {
+        (tok.children || []).forEach(function (c) {
+          if (c.type === "code_inline" && c.markup.length > 2) { add(start, "This shows as code in a sentence. For a code block, put each " + code("```") + " on a line of its own.", true); }
+        });
       }
 
       lines.forEach(function (t, k) {
         var line = start + k, src1 = raw[line - 1] || "";
+        if (inText && /^\s*('{3}|"{3}|[\u2018\u2019]{3})\s*[\w+#-]*\s*$/.test(src1)) {
+          if (!quoteOpen) { add(line, "A code block starts and ends with three backticks, " + code("```") + ". These are quote marks."); }
+          quoteOpen = !quoteOpen;
+        }
+        if (inText && !fenceTold && /^\s*(`{1,2}|``[a-z]+)\s*$/i.test(src1)) {
+          fenceTold = true;
+          add(line, "A code block needs three backticks, " + code("```") + ", on the line above the code and on the line below it.");
+        }
+        if (!fenceTold && t.indexOf("`") !== -1) {
+          if (!cell || !/`[^`]*\|[^`]*`/.test(src1)) { add(line, "Code in a sentence needs a backtick " + code("`") + " at both ends. One is missing on this line."); }
+          else if (!out.some(function (p) { return p.line === line; })) { add(line, "A " + code("|") + " starts a new cell, even in code. To show it, write " + code("\\|") + "."); }
+        }
         if (inText) {
           if ((m = /^\s*(#{1,6})\u00a0/.exec(t))) { add(line, "There is a special space after " + code(m[1]) + ". Delete it, then press the space bar."); }
           else if (/^\s*#{7,}/.test(t)) { add(line, "There are only six heading levels. Use one to six " + code("#") + " signs."); }

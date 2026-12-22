@@ -9,6 +9,7 @@ from make_html_diagrams import INK, LINE, BLUE, PURPLE, GREEN, AMBER, RED, C_TEX
 from make_md_section1 import ALT   # noqa: E402
 from make_md_section2 import ALT as ALT2   # noqa: E402
 from make_md_section3 import ALT as ALT3   # noqa: E402
+from make_md_section4 import ALT as ALT4   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "markdown-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -390,7 +391,115 @@ def section_3():
     write("md-travel-plan", ALT3["travel"], parts)
 
 
+def grid(x, y, widths, rows, h=40, size=20, align=None):
+    """A table as on the finished page. rows[0] holds the headings. align: "l", "c" or "r" for each column."""
+    out, align = [], align or "l" * len(widths)
+    for r, row in enumerate(rows):
+        cx = x
+        for w, cell, a in zip(widths, row, align):
+            out.append(f'<rect x="{cx}" y="{y + r * h}" width="{w}" height="{h}" fill="{"#eef2f6" if r == 0 else "#ffffff"}" stroke="#94a3b8" stroke-width="2"/>')
+            tx, an = {"l": (cx + 12, "start"), "c": (cx + w / 2, "middle"), "r": (cx + w - 12, "end")}[a]
+            out.append(text(tx, y + r * h + h / 2 + size * .35, cell, size=size, bold=r == 0, anchor=an))
+            cx += w
+    return out
+
+
+def grey(x, y, w, rows, size=22, gap=32, pad=16):
+    """A code block as on the finished page: a grey box with typewriter-style text, on an exact letter grid."""
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{len(rows) * gap + 20}" rx="6" fill="#e2e8f0"/>']
+    for r, row in enumerate(rows):
+        lead = len(row) - len(row.lstrip())
+        out.append(text(x + pad + lead * size * .6, y + 10 + r * gap + gap / 2 + size * .34, row.lstrip(), size=size, mono=True, anchor="start"))
+    return out
+
+
+def section_4():
+    note = lambda s, y=450: text(320, y, s, size=22, bold=True, fill=PURPLE[1])
+
+    # 1. Inline code
+    write("md-inline-code", ALT4["inline"], [
+        head("Code in a sentence"), text(320, 88, "You type", size=21, bold=True, fill=BLUE[1]), *dark(90, 102, 460, ["Press {`}Esc{`} to stop."], size=30, gap=62, pad=34, lit=((0, 6, 1, "#86efac"), (0, 10, 1, "#86efac"))),
+        text(320, 222, "a backtick at both ends", size=20, bold=True, fill=GREEN[1]), arrow("M320 240V280", width=5),
+        text(320, 312, "The page shows", size=21, bold=True, fill=GREEN[1]), box(90, 326, 460, 84, PAPER, rx=8), text(126, 378, "Press", size=29, anchor="start"),
+        '<rect x="212" y="348" width="70" height="42" rx="6" fill="#e2e8f0"/>', text(247, 378, "Esc", size=28, mono=True), text(294, 378, "to stop.", size=29, anchor="start"), note("The backticks do not show.", 454)])
+
+    # 2. The backtick key
+    parts = [head("Find the backtick key")]
+    for x, y, w, s, on in ((40, 62, 74, "Esc", 0), (132, 62, 64, "F1", 0), (206, 62, 64, "F2", 0), (40, 132, 74, "`", 1), (124, 132, 64, "1", 0), (198, 132, 64, "2", 0), (272, 132, 64, "3", 0), (40, 202, 104, "Tab", 0), (154, 202, 64, "Q", 0), (228, 202, 64, "W", 0)):
+        parts += [box(x, y, w, 60, GREEN if on else ("#f8fafc", "#94a3b8"), rx=8, sw=5 if on else 2), text(x + w / 2, y + (52 if on else 38), s, size=44 if on else 22, bold=True, mono=bool(on), fill=GREEN[1] if on else INK)]
+    parts += [text(490, 130, "Under Esc,", size=22, bold=True, fill=GREEN[1]), text(490, 160, "next to 1", size=22, bold=True, fill=GREEN[1]), text(490, 196, "on many keyboards", size=20)]
+    for x, col, sign, d, name, why in ((20, GREEN, tick, "M92 318L112 346", "Backtick", "makes code"), (330, RED, cross, "M104 316V348", "Apostrophe", "does not make code")):
+        parts += [box(x, 284, 290, 124, col), sign(x + 32, 314), f'<path transform="translate({x - 12} 14)" d="{d}" stroke="{INK}" stroke-width="9" stroke-linecap="round"/>', text(x + 190, 340, name, size=24, bold=True, fill=col[1]), text(x + 145, 390, why, size=21)]
+    write("md-backtick-key", ALT4["key"], parts + [note("They look alike, but they are different keys.", 450)])
+
+    # 3. Code block
+    write("md-code-block", ALT4["block"], [
+        head("A box for code"), text(170, 84, "You type", size=21, bold=True, fill=BLUE[1]), text(490, 84, "The page shows", size=21, bold=True, fill=GREEN[1]),
+        *dark(110, 98, 170, ["{```}", "JUMP", "  RUN", "# FLY", "{```}"], size=25, gap=48, pad=20), text(98, 141, "open", size=22, bold=True, anchor="end", fill=PURPLE[1]), text(98, 333, "close", size=22, bold=True, anchor="end", fill=PURPLE[1]),
+        arrow("M296 228H352", width=5), box(366, 98, 254, 262, PAPER, rx=8), *grey(386, 146, 214, ["JUMP", "  RUN", "# FLY"], size=25, gap=48),
+        text(320, 404, "The spaces and the # stay.", size=22), note("Three backticks above, and three below.", 446)])
+
+    # 4. Block not closed
+    parts = [head("Remember to close the block")]
+    for x, col, sign, label, rows in ((20, RED, cross, "Not closed", ["{```}", "JUMP", "## Rules", "Play fair."]), (330, GREEN, tick, "Closed", ["{```}", "JUMP", "{```}", "## Rules", "Play fair."])):
+        parts += [box(x, 58, 290, 366, col), sign(x + 32, 86), text(x + 58, 94, label, size=23, bold=True, anchor="start", fill=col[1]), *dark(x + 16, 110, 258, rows, size=21, gap=140 / len(rows), pad=16),
+                  text(x + 145, 292, "The page shows", size=19, bold=True, fill=LINE), box(x + 16, 302, 258, 110, PAPER, rx=8)]
+    parts += grey(44, 309, 242, ["JUMP", "## Rules", "Play fair."], size=19, gap=25, pad=12) + grey(354, 309, 242, ["JUMP"], size=19, gap=16, pad=12)
+    parts += [text(358, 374, "Rules", size=25, bold=True, anchor="start"), text(358, 401, "Play fair.", size=19, anchor="start")]
+    write("md-open-block", ALT4["unclosed"], parts + [note("No closing fence? Everything is code.", 456)])
+
+    # 5. Language name
+    parts = [head("The name helps an app add colours"), text(160, 84, "You type", size=21, bold=True, fill=BLUE[1]), text(490, 84, "Some apps show", size=21, bold=True, fill=GREEN[1])]
+    for y, name, label in ((100, "", "no language name"), (270, "python", "named python")):
+        parts += [*dark(20, y, 270, ["{```" + name + "}", 'print("Hi")', "{```}"], size=23, gap=36, pad=20), text(155, y + 152, label, size=20, bold=True, fill=PURPLE[1]), arrow(f"M302 {y + 65}H350", width=5),
+                  f'<rect x="362" y="{y + 26}" width="258" height="78" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>']
+        for s, col, at in (("print", "#1d4ed8", 0), ("(", INK, 5), ('"Hi"', "#15803d", 6), (")", INK, 10)):
+            parts.append(text(388 + at * 14.4, y + 73, s, size=24, mono=True, bold=bool(name), anchor="start", fill=col if name else INK))
+    write("md-language-name", ALT4["language"], parts + [note("The name does not show in the code.", 460)])
+
+    # 6. Parts of a table (24px letters are 14.4px wide)
+    write("md-table-parts", ALT4["table"], [
+        head("The parts of a table"), *dark(20, 62, 330, ["{|} Key {|} Action {|}", "{|---|---|}", "{|} A {|} Jump {|}", "{|} D {|} Duck {|}"], size=24, gap=44, pad=24, lit=((1, 0, 9, "#86efac"),)),
+        arrow("M440 98H362", color=BLUE[1]), text(450, 105, "headings", size=22, bold=True, anchor="start", fill=BLUE[1]), arrow("M440 140H362", color=GREEN[1]), text(450, 147, "dash row", size=22, bold=True, anchor="start", fill=GREEN[1]),
+        text(450, 196, "Each | is a pipe.", size=20, anchor="start"), text(450, 222, "It goes between", size=20, anchor="start"), text(450, 248, "columns.", size=20, anchor="start"),
+        arrow("M185 270V300", width=5), text(206, 294, "The page shows", size=20, bold=True, fill=LINE, anchor="start"), *grid(60, 310, (110, 170), [("Key", "Action"), ("A", "Jump"), ("D", "Duck")], h=38, size=21),
+        f'<rect x="170" y="348" width="170" height="38" fill="none" stroke="{AMBER[1]}" stroke-width="5"/>', arrow("M440 367H352", color=AMBER[1]), text(450, 374, "cell", size=22, bold=True, anchor="start", fill=AMBER[1]), note("The dash row does not show.", 460)])
+
+    # 7. Three mistakes
+    parts = [head("Three things that spoil a table")]
+    for k, (rows, label, fix) in enumerate(((["| Key | Do |", "| A | Jump |"], "No dash row", "Add |---|---| under the headings."), (["| Key | Do |", "|---|---|", "", "| A | Jump |"], "A blank line inside", "Delete the blank line."), (["|---|---|", "| A | Jump |", "Have fun!"], "No blank line below", "Add one above Have fun!"))):
+        y, bad = 60 + k * 126, {0: (0, 0, 0, ""), 1: (2, 0, 12, "#fca5a5"), 2: (2, 0, 9, "#fca5a5")}[k]
+        parts += [box(20, y, 600, 118, RED), *dark(34, y + 4, 226, rows, size=19, gap=88 / len(rows), pad=18, lit=(bad,) if k else ()), cross(290, y + 36), text(316, y + 44, label, size=23, bold=True, anchor="start", fill=RED[1]), text(280, y + 86, fix, size=20, bold=True, anchor="start", fill=GREEN[1])]
+    write("md-table-mistakes", ALT4["tablefix"], parts + [note("Check the dash row first.", 462)])
+
+    # 8. Three ways to align
+    parts = [head("The colon shows the side")]
+    for k, (col, d, name, a) in enumerate(((BLUE, "{:}---", "Left", "l"), (PURPLE, "{:}---{:}", "Centre", "c"), (GREEN, "---{:}", "Right", "r"))):
+        x = 20 + k * 205
+        n = len(d.replace("{", "").replace("}", ""))
+        parts += [box(x, 62, 190, 340, col), text(x + 95, 102, name, size=26, bold=True, fill=col[1]), *dark(x + 15, 118, 160, [d], size=32, gap=48, pad=(160 - n * 19.2) / 2), arrow(f"M{x + 95} 196V222", width=5),
+                  *grid(x + 15, 234, (160,), [("Score",), ("950",), ("1200",)], h=48, size=23, align=a)]
+    write("md-align", ALT4["align"], parts + [note("Change only the dash row.", 446)])
+
+    # 9. Numbers on the right
+    parts = [head("Numbers line up on the right")]
+    for x, col, sign, label, a, why in ((20, RED, cross, "On the left", "l", "hard to compare"), (330, GREEN, tick, "On the right", "r", "easy to compare")):
+        parts += [box(x, 62, 290, 346, col), sign(x + 34, 94), text(x + 62, 102, label, size=24, bold=True, anchor="start", fill=col[1]), *grid(x + 55, 124, (180,), [("Score",)], h=52, size=25, align=a)]
+        for r, s in enumerate(("950", "1200", "85")):
+            y = 176 + r * 56
+            parts += [f'<rect x="{x + 55}" y="{y}" width="180" height="56" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>', text(x + 67 if a == "l" else x + 223, y + 38, s, size=29, mono=True, anchor="start" if a == "l" else "end")]
+        parts.append(text(x + 145, 386, why, size=22, bold=True, fill=col[1]))
+    write("md-align-numbers", ALT4["numbers"], parts + [note("Which score is the biggest?", 450)])
+
+    # 10. Game guide plan
+    parts = [head("Plan: Game guide"), box(20, 56, 600, 410, PAPER), text(44, 90, "# Star Jump Guide", size=24, bold=True, mono=True, anchor="start", fill=BLUE[1]), text(596, 90, "title", size=20, anchor="end", fill=LINE)]
+    for y, col, s, row in ((104, GREEN, "## Controls", "a table: Key and Action"), (192, AMBER, "## Cheat codes", "a sentence with code, and a code block"), (280, PURPLE, "## High scores", "a table: Player and Score, on the right"), (368, BLUE, "## Code it", "a code block named python")):
+        parts += [box(40, y, 560, 80, col), text(60, y + 33, s, size=22, bold=True, mono=True, anchor="start", fill=col[1]), text(60, y + 63, row, size=20, anchor="start")]
+    write("md-game-plan", ALT4["game"], parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()

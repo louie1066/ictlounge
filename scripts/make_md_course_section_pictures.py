@@ -52,4 +52,21 @@ for y, parts in ((278, (("[", 1), ("Bus times", 0), ("](", 1), ("address", 0), (
         x += len(s) * 12.6
 c.add(3, "section-3-links-and-pictures.svg", p)
 
+# 4 Code and Tables: a finished page with a code block and a table, next to the marks that make them
+p = Pic("A finished page with a grey code box and a table of keys and actions, next to the marks that make them: three backticks for the code box, and pipes and dashes for the table")
+p.rect(14, 40, 150, 266, ("#0b1220", "#334155"), 8, 2)
+for y, mark, words in ((78, "```", ""), (106, "", "JUMP"), (134, "```", ""), (206, "|", "Key"), (240, "|---|", ""), (274, "|", "A")):
+    p.text(30, y, mark, 21, True, mono=True, anchor="start", fill="#fcd34d")
+    p.text(30 + (len(mark) + (1 if mark else 0)) * 12.6, y, words, 21, mono=True, anchor="start", fill="#f8fafc")
+p.line("M170 100H200")
+p.line("M170 234H200")
+y0 = p.window(210, 40, 256, 266)
+p.rect(228, 76, 220, 54, ("#e2e8f0", "#e2e8f0"), 6, 1)
+p.text(244, 111, "JUMP", 24, mono=True, anchor="start")
+for r, row in enumerate((("Key", "Action"), ("A", "Jump"), ("D", "Duck"))):
+    for x, w, cell in ((228, 80, row[0]), (308, 140, row[1])):
+        p.rect(x, 156 + r * 44, w, 44, ("#eef2f6" if r == 0 else "#ffffff", "#94a3b8"), 0, 2)
+        p.text(x + 12, 186 + r * 44, cell, 22, r == 0, anchor="start")
+c.add(4, "section-4-code-and-tables.svg", p)
+
 c.patch()

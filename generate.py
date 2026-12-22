@@ -6413,7 +6413,7 @@ def load_pycourse(slug):
                 for key in ("pseudo",):   # Cambridge pseudocode shown with the step: a list of lines
                     if key in step and not (isinstance(step[key], list) and step[key] and all(isinstance(l, str) for l in step[key])):
                         sys.exit(f"{where}: \"{key}\" must be a list of lines (strings)")
-                if any(not (t.get("word") and t.get("say")) or (t.get("mark") and t["mark"] not in t.get("eg", "")) for t in step.get("terms", [])):
+                if any(not (t.get("word") and t.get("say")) or any(m not in t.get("eg", "") for m in pc_term_marks(t)) for t in step.get("terms", [])):
                     sys.exit(f"{where}: every key word needs \"word\" and \"say\", and \"mark\" must be part of \"eg\"")
                 if step.get("remember") and not (isinstance(step["remember"], list) and 1 <= len(step["remember"]) <= 4):
                     sys.exit(f"{where}: \"remember\" is a list of 1 to 4 short points")
@@ -6690,14 +6690,21 @@ def pc_trace_table(sid, step):
             f'<tbody>{body}</tbody></table></div></div>\n')
 
 
+def pc_term_marks(t):
+    """The parts of a card's example to highlight: "mark" is one string, or a list of strings in the order they come."""
+    mark = t.get("mark") or []
+    return [mark] if isinstance(mark, str) else mark
+
+
 def pc_key_term(t):
-    """A key word card: {word, say (HTML), eg (code, optional), mark (the part of eg to highlight, optional)}."""
+    """A key word card: {word, say (HTML), eg (code, optional), mark (the part of eg to highlight, or a list of parts, optional)}."""
     eg = ""
     if t.get("eg"):
-        code = esc(t["eg"])
-        if t.get("mark"):   # split before escaping, so a mark such as ; is never found inside &quot;
-            before, _, after = t["eg"].partition(t["mark"])
-            code = f'{esc(before)}<mark>{esc(t["mark"])}</mark>{esc(after)}'
+        code, rest = "", t["eg"]
+        for mark in pc_term_marks(t):   # split before escaping, so a mark such as ; is never found inside &quot;
+            before, _, rest = rest.partition(mark)
+            code += f'{esc(before)}<mark>{esc(mark)}</mark>'
+        code += esc(rest)
         code = code.replace("&gt;", "&gt;<wbr>")   # a line may break after a tag's >, so link text such as Visit is not split in the middle on phones
         eg = f'<p class="keyterm-eg"><span class="keyterm-eg-label">Example</span><code>{code}</code></p>'
     return (f'<aside class="keyterm"><p class="keyterm-head"><dfn class="keyterm-word">{esc(t["word"])}</dfn>'
