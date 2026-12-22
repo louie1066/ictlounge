@@ -329,32 +329,29 @@ main td a:hover,   /* table links (at-a-glance tables) match breadcrumbs */
 
 /* Light / dark button icons: drawn SVG, centred by the button's flexbox. The button shows the mode
    it will switch to: a sun while the site is dark, a moon while it is light. */
-.theme-icon {
+.tool-icon {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 23px;
+  height: 23px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* Mouse-over for the colour-theme and search buttons (mouse devices only, so a tap on a phone does not
-   leave the button stuck in the hover look): the button keeps its fill and only the border changes to the
-   same accent colour as the other buttons. The sun turns a little and the magnifying glass grows, unless the visitor prefers
-   reduced motion. */
-@media (hover: hover) {
-  #themeToggle:hover,
-  #searchToggle:hover {
-    border-color: var(--accent-cyan);
-  }
-}
-
+/* Mouse-over movement for the header icons (mouse devices only): the sun turns a little, the magnifying glass
+   grows and the envelope lifts, unless the visitor prefers reduced motion. The colours are in the
+   "Header buttons" block further down. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #mailLink svg,
   #themeToggle .theme-icon,
   #searchToggle svg {
     transition: transform 0.25s ease;
+  }
+
+  #mailLink:hover svg {
+    transform: translateY(-2px);
   }
 
   #themeToggle:hover .theme-icon-sun {
@@ -366,7 +363,7 @@ main td a:hover,   /* table links (at-a-glance tables) match breadcrumbs */
   }
 
   #searchToggle:hover svg {
-    transform: scale(1.2);
+    transform: scale(1.12);
   }
 }
 
@@ -1604,11 +1601,6 @@ html.js .print-btn {
 
 @media (max-width: 359.98px) {
   /* Very narrow phones (320px): a smaller logo and name so the hamburger, brand and tools all fit. */
-  html.js .menu-toggle {
-    width: 40px;
-    height: 40px;
-  }
-
   html.js .brand-left {
     gap: 6px;
   }
@@ -2768,26 +2760,35 @@ ol li::marker { color: #EF5D15; }
 .lesson-figure img { border: 1px solid #cfd5dc; }
 :root[data-theme="dark"] .lesson-figure img { border-color: #475569; }
 
-/* Header buttons (colour theme, search, menu): white icons on the slate header bar, with a white outline.
+/* Header buttons (email, colour theme, search, menu): one matching set of rounded glass buttons on the slate
+   header bar, with icons in the pale blue of "Lounge" in the logo. Same look in light and dark mode.
    Only the buttons inside .header-tools change; the menu drawer keeps its own buttons. */
-/* Each header icon takes one colour from the logo's rainbow stripe. */
-.header-tools .icon-btn { background: transparent; }
-.header-tools #themeToggle { color: #ffff00; border-color: #ffff00; }   /* yellow */
-.header-tools #searchToggle { color: #00f200; border-color: #00f200; }  /* green */
-.header-tools #menuToggle { color: #16f3fc; border-color: #16f3fc; }    /* cyan */
-/* No white hover border on these buttons: it stayed on after a second press and hid the original colour.
-   The white active borders below set the colour while a button is in use. */
-/* Menu button, while the menu is open: its border and icon turn white. main.js adds
-   drawer-open to <html> when the menu opens and removes it when the menu closes, so the cyan returns. */
-html.js.drawer-open .header-tools #menuToggle { color: #ffffff; border-color: #ffffff; }
-
-/* Search button, while the search is open: its border turns white, and returns to green when the search
-   closes. search.js sets aria-expanded on the button. This overrides the green border above. */
-html.js .header-tools #searchToggle[aria-expanded="true"] { color: #ffffff; border-color: #ffffff; }
-
-/* Light/dark button, in dark mode: it stays yellow (v320, was white). Only the colour is set here,
-   so it matches the rule above. theme.js sets data-theme on <html>. */
-html[data-theme="dark"] .header-tools #themeToggle { color: #ffff00; border-color: #ffff00; }
+.header-tools {
+  --tool: #e0f2fe;      /* icon colour, and the fill of a button in use */
+  --tool-ink: #243b53;  /* icon colour on a button in use */
+}
+.header-tools .icon-btn {
+  border: 1px solid rgba(224, 242, 254, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--tool);
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.header-tools .tint { fill: currentColor; fill-opacity: 0.2; }   /* soft fill inside each icon */
+@media (hover: hover) {
+  .header-tools .icon-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(224, 242, 254, 0.6); color: #ffffff; }
+}
+.header-tools .icon-btn:active { background: rgba(255, 255, 255, 0.28); }
+.header-tools .icon-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+/* In use: the menu button while the menu is open (main.js adds drawer-open to <html>) and the search button
+   while the search is open (search.js sets aria-expanded) turn solid pale blue. */
+html.js.drawer-open .header-tools #menuToggle,
+html.js .header-tools #searchToggle[aria-expanded="true"] { background: var(--tool); border-color: var(--tool); color: var(--tool-ink); }
+/* The search field that slides out of the search button has the same corners and edge. */
+.header-tools .search-box,
+.header-tools .search-box input { border-radius: 12px; }
+.header-tools .search-box.is-open input { border: 1px solid var(--tool); }
 
 
 /* v173: lesson pictures. On a phone, pictures sit two per row (grouped by generate.py). A picture marked
