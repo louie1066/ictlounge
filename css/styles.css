@@ -329,13 +329,13 @@ main td a:hover,   /* table links (at-a-glance tables) match breadcrumbs */
 
 /* Light / dark button icons: drawn SVG, centred by the button's flexbox. The button shows the mode
    it will switch to: a sun while the site is dark, a moon while it is light. */
-.tool-icon {
+.header-icon {
   display: block;
-  width: 23px;
-  height: 23px;
+  width: 24px;   /* same as the drawing's own 24 x 24 grid, so lines land on whole pixels and stay sharp */
+  height: 24px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.9;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1349,7 +1349,7 @@ html.js .print-btn {
   /* The search field slides out to the left over the hamburger and brand (they stay where they are
      underneath and show again when it closes). It stops at the left edge of the page column. */
   .search-box.is-open {
-    width: calc(100vw - 2 * var(--gutter) - 104px);
+    width: calc(100vw - 2 * var(--gutter) - 90px);   /* 90px = search and menu buttons, less the 10px overhang */
   }
 
   html.js .drawer {
@@ -2733,34 +2733,32 @@ ol li::marker { color: #EF5D15; }
 .lesson-figure img { border: 1px solid #cfd5dc; }
 :root[data-theme="dark"] .lesson-figure img { border-color: #475569; }
 
-/* Header buttons (email, colour theme, search, menu): one matching set of rounded glass buttons on the slate
-   header bar, with icons in the pale blue of "Lounge" in the logo. Same look in light and dark mode.
+/* Header buttons (email, colour theme, search, menu): plain line icons with no box, like the menu row below
+   them, in the pale blue of "Lounge" in the logo. A soft rounded fill shows on mouse over and while in use.
    Only the buttons inside .header-tools change; the menu drawer keeps its own buttons. */
 .header-tools {
-  --tool: #e0f2fe;      /* icon colour, and the fill of a button in use */
-  --tool-ink: #243b53;  /* icon colour on a button in use */
+  --tool: #e0f2fe;
+  gap: 4px;
+  margin-right: -10px;   /* the icon itself, not its 44px touch area, lines up with the page edge */
 }
 .header-tools .icon-btn {
-  border: 1px solid rgba(224, 242, 254, 0.28);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.09);
-  background-clip: padding-box;   /* the fill stops at the border, so the round corners stay smooth */
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
   color: var(--tool);
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-.header-tools .tint { fill: currentColor; fill-opacity: 0.2; }   /* soft fill inside each icon */
-/* Mouse over: only the fill gets a little lighter. The icon does not move and the border stays the same,
-   because turning, scaling or brightening thin lines made their edges look rough. */
+.header-tools .bars .bar { stroke-width: 2; }   /* same line thickness as the other icons */
 @media (hover: hover) {
-  .header-tools .icon-btn:hover { background-color: rgba(255, 255, 255, 0.2); }
+  .header-tools .icon-btn:hover { background: rgba(255, 255, 255, 0.13); color: #ffffff; }
 }
-.header-tools .icon-btn:active { background-color: rgba(255, 255, 255, 0.28); }
-.header-tools .icon-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.header-tools .icon-btn:active { background: rgba(255, 255, 255, 0.2); }
+.header-tools .icon-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: -2px; }
 /* In use: the menu button while the menu is open (main.js adds drawer-open to <html>) and the search button
-   while the search is open (search.js sets aria-expanded) turn solid pale blue. */
+   while the search is open (search.js sets aria-expanded). */
 html.js.drawer-open .header-tools #menuToggle,
-html.js .header-tools #searchToggle[aria-expanded="true"] { background: var(--tool); border-color: var(--tool); color: var(--tool-ink); }
+html.js .header-tools #searchToggle[aria-expanded="true"] { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
 /* The search field that slides out of the search button has the same corners and edge. */
 .header-tools .search-box,
 .header-tools .search-box input { border-radius: 12px; }
