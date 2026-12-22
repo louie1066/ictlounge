@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The order to write a query: SELECT, FROM, WHERE to filter rows, GROUP BY to make groups, HAVING to filter groups, ORDER BY to sort, and LIMIT to keep the first few.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The order of a query</text>
+  <rect x="60" y="58" width="520" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="84" y="88" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="112" y="88" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT</text>
+  <text x="270" y="88" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">choose the columns</text>
+  <rect x="60" y="109" width="520" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="84" y="139" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="112" y="139" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM</text>
+  <text x="270" y="139" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">choose the table</text>
+  <rect x="60" y="160" width="520" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="84" y="190" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="112" y="190" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE</text>
+  <text x="270" y="190" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">filter the rows</text>
+  <rect x="60" y="211" width="520" height="44" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="84" y="241" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="112" y="241" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">GROUP BY</text>
+  <text x="270" y="241" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">make the groups</text>
+  <rect x="60" y="262" width="520" height="44" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="84" y="292" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="112" y="292" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HAVING</text>
+  <text x="270" y="292" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">filter the groups</text>
+  <rect x="60" y="313" width="520" height="44" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="84" y="343" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <text x="112" y="343" font-size="22" text-anchor="start" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ORDER BY</text>
+  <text x="270" y="343" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">sort the result</text>
+  <rect x="60" y="364" width="520" height="44" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="84" y="394" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <text x="112" y="394" font-size="22" text-anchor="start" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LIMIT</text>
+  <text x="270" y="394" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">keep the first few</text>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Leave out the lines you do not need.</text>
+  <text x="320" y="470" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">Keep the rest in this order.</text>
+</svg>

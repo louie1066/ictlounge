@@ -1,0 +1,1264 @@
+{
+ "title": "Section 6 Notes: Backgrounds",
+ "summary": "Detailed notes for Section 6 of CSS Basic: background pictures, repeat, size and position, cover and contain, linear and radial gradients, and readable text on a picture, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "background-pictures",
+   "lesson": "background-pictures",
+   "title": "Background pictures",
+   "intro": "<p><code>background-image</code> puts a picture behind the content of a box. The file name goes inside <code>url()</code>. The picture does not make the box bigger, so an empty box needs a <code>height</code>.</p>",
+   "terms": [
+    {
+     "term": "background-image",
+     "say": "Puts a picture behind the content of a box."
+    },
+    {
+     "term": "url()",
+     "say": "Holds the file name of the picture."
+    }
+   ],
+   "steps": [
+    "Choose a box and check that it has a height or some content.",
+    "Write <code>background-image:</code>.",
+    "Write <code>url()</code> with the file name in quotes inside it."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-background-image.svg",
+     "alt": "A background picture. On the left, a box with only the word Hello. In the middle, a picture of a sun over hills. On the right, the word Hello with the picture behind it. The code is background-image: url and the file name."
+    }
+   ],
+   "example": {
+    "title": "a zoo sign",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>tree.png</code> to <code>star.svg</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>My page</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1 class=\"a\">",
+     "      Tree Zoo",
+     "    </h1>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      ".a {",
+      "  height: 200px;",
+      "  background-image:",
+      "    url(\"tree.png\");",
+      "}"
+     ]
+    },
+    "explain": [
+     "The trees are behind the heading.",
+     "The box is 200px tall, so there is room for the picture."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "background-image: \"a.png\";",
+     "why": "The file name goes inside <code>url()</code>.",
+     "right": "background-image:\n  url(\"a.png\");"
+    },
+    {
+     "wrong": "url(\"Star.SVG\")",
+     "why": "The file is called <code>star.svg</code>, with small letters.",
+     "right": "url(\"star.svg\")"
+    }
+   ],
+   "remember": [
+    "The box needs a height or some content, or the picture does not show.",
+    "The file name must match exactly, including capital letters.",
+    "A background picture has no alt text, so use <code>&lt;img&gt;</code> for a picture that gives information."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a picture",
+     "task": "<p>Put <code>star.svg</code> behind the heading.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 class=\"a\">",
+      "      Tree Zoo",
+      "    </h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 class=\"a\">",
+      "      Tree Zoo",
+      "    </h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    url(\"star.svg\");",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Use background-image and url().</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "An empty box",
+     "task": "<p>Make the empty box <code>150px</code> tall and show <code>sunset.jpg</code> in it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 150px;",
+       "  background-image:",
+       "    url(\"sunset.jpg\");",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Two declarations: height and background-image.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the picture",
+     "task": "<p>The box should show the robot. Fix both mistakes.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  backgroundimage:",
+       "    url(\"robot.jpg\");",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    url(\"robot.png\");",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Check a hyphen and the end of the file name.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "repeat-size-and-position",
+   "lesson": "repeat-size-and-position",
+   "title": "Repeat, size and position",
+   "intro": "<p>A small picture repeats like tiles. <code>no-repeat</code> shows it once. <code>background-size</code> sets how big it is: use a size, <code>cover</code> or <code>contain</code>. <code>background-position</code> sets where it sits.</p>",
+   "terms": [
+    {
+     "term": "background-repeat",
+     "say": "Chooses if a small picture is repeated to fill the box."
+    },
+    {
+     "term": "background-size",
+     "say": "Sets how big the background picture is."
+    },
+    {
+     "term": "cover",
+     "say": "Fills the whole box. Parts of the picture may be cut off."
+    },
+    {
+     "term": "contain",
+     "say": "Shows the whole picture. There may be gaps."
+    },
+    {
+     "term": "background-position",
+     "say": "Sets where the picture sits in the box."
+    }
+   ],
+   "steps": [
+    "Add the picture with <code>background-image</code>.",
+    "For a photo that fills the box, use <code>cover</code>.",
+    "To see the whole picture, use <code>contain</code> with <code>no-repeat</code>.",
+    "Use <code>background-position: center</code> to keep the middle in view."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-background-size.svg",
+     "alt": "Four boxes with the same picture. With no other rule a small picture repeats. With no-repeat it shows once. With cover it fills the box, and the top and bottom are cut off. With contain the whole picture shows, with gaps at the sides."
+    }
+   ],
+   "example": {
+    "title": "a photo box",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>cover</code> to <code>contain</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>My page</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <div class=\"a\"></div>",
+     "    <p>Art room</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      ".a {",
+      "  height: 200px;",
+      "  background-image:",
+      "    url(\"sunset.jpg\");",
+      "  background-size: cover;",
+      "  background-position: center;",
+      "}"
+     ]
+    },
+    "explain": [
+     "The photo fills the box from side to side.",
+     "The middle of the photo stays in view.",
+     "With <code>contain</code>, the photo repeats in the gap until you add <code>no-repeat</code>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "background-repeat: none;",
+     "why": "The value is <code>no-repeat</code>.",
+     "right": "background-repeat:\n  no-repeat;"
+    },
+    {
+     "wrong": "background-position: middle;",
+     "why": "The word is <code>center</code>.",
+     "right": "background-position: center;"
+    }
+   ],
+   "remember": [
+    "A small background picture repeats unless you write <code>no-repeat</code>.",
+    "<code>cover</code> fills the box and may cut off parts. <code>contain</code> shows the whole picture and may leave gaps."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Small tiles",
+     "task": "<p>Make each star <code>40px</code> wide.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    url(\"star.svg\");",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    url(\"star.svg\");",
+       "  background-size: 40px;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Use background-size.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "One star",
+     "task": "<p>Show one <code>80px</code> star in the middle of the box.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  border: 2px solid gray;",
+       "  background-image:",
+       "    url(\"star.svg\");",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  border: 2px solid gray;",
+       "  background-image:",
+       "    url(\"star.svg\");",
+       "  background-size: 80px;",
+       "  background-repeat:",
+       "    no-repeat;",
+       "  background-position: center;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>You need size, repeat and position.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the photo",
+     "task": "<p>The photo should fill the box and be centred. Fix both mistakes.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    url(\"sunset.jpg\");",
+       "  background-size: covers;",
+       "  background-position: centre;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    url(\"sunset.jpg\");",
+       "  background-size: cover;",
+       "  background-position: center;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Check the spelling of both values.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "colour-gradients",
+   "lesson": "colour-gradients",
+   "title": "Colour gradients",
+   "intro": "<p><code>linear-gradient</code> blends colours in a straight line. It goes in <code>background-image</code>. With no direction it goes from top to bottom. To change that, write a direction first, such as <code>to right</code>.</p>",
+   "terms": [
+    {
+     "term": "Gradient",
+     "say": "A smooth change from one colour to another."
+    },
+    {
+     "term": "linear-gradient()",
+     "say": "A gradient that goes in a straight line."
+    },
+    {
+     "term": "Direction",
+     "say": "Tells the gradient which way to go."
+    }
+   ],
+   "steps": [
+    "Write <code>background-image:</code>.",
+    "Write <code>linear-gradient()</code>.",
+    "Inside the brackets, write a direction if you need one, then a comma.",
+    "Add two or more colours with commas between them."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-linear-gradient.svg",
+     "alt": "Three linear gradients from red to gold. With no direction red is at the top and gold at the bottom. With to right red is on the left. With to bottom right red is in the top left corner."
+    }
+   ],
+   "example": {
+    "title": "a soft sky",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>to right</code> to <code>to top</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>My page</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <div class=\"a\"></div>",
+     "    <p>Art room</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      ".a {",
+      "  height: 200px;",
+      "  background-image:",
+      "    linear-gradient(",
+      "      to right,",
+      "      pink, skyblue);",
+      "}"
+     ]
+    },
+    "explain": [
+     "Pink is on the left and sky blue is on the right.",
+     "The browser blends all the colours in between."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "background-color:\n  linear-gradient(red, blue);",
+     "why": "A gradient is a picture, not a colour.",
+     "right": "background-image:\n  linear-gradient(red, blue);"
+    },
+    {
+     "wrong": "linear-gradient(\n  right, red, tan)",
+     "why": "Write <code>to</code> before the side.",
+     "right": "linear-gradient(\n  to right, red, tan)"
+    }
+   ],
+   "remember": [
+    "A gradient goes in <code>background-image</code>, not <code>background-color</code>.",
+    "With no direction, a linear gradient goes from top to bottom."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two colours",
+     "task": "<p>Blend from <code>gold</code> at the top to <code>red</code> at the bottom.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    linear-gradient(",
+       "      gold, red);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>No direction is needed.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Sideways",
+     "task": "<p>Blend <code>red</code>, <code>gold</code> and <code>green</code> from left to right.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    linear-gradient(",
+       "      to right,",
+       "      red, gold, green);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Start with to right.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the gradient",
+     "task": "<p>The box should go from navy to aqua, left to right. Fix both mistakes.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-color:",
+       "    linear-gradient(",
+       "      right,",
+       "      navy, aqua);",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    linear-gradient(",
+       "      to right,",
+       "      navy, aqua);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Check the property and the direction.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "round-gradients",
+   "lesson": "round-gradients",
+   "title": "Round gradients",
+   "intro": "<p><code>radial-gradient</code> starts in the middle and spreads out. Write <code>circle</code> first for a perfectly round shape. A colour stop, such as <code>30%</code>, says where a colour sits between the middle and the edge.</p>",
+   "terms": [
+    {
+     "term": "radial-gradient()",
+     "say": "A gradient that spreads out from the middle."
+    },
+    {
+     "term": "Colour stop",
+     "say": "Where a colour sits in a gradient."
+    }
+   ],
+   "steps": [
+    "Write <code>background-image: radial-gradient()</code>.",
+    "Write <code>circle,</code> if you want a round shape.",
+    "Write the middle colour, then the edge colour.",
+    "Add percentages to make a part bigger or smaller."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-radial-gradient.svg",
+     "alt": "Three radial gradients from gold to red. In a wide box the shape is an oval. With circle it is perfectly round. With gold 50% the gold part in the middle is bigger."
+    }
+   ],
+   "example": {
+    "title": "a moon at night",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>20%</code> to <code>50%</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>My page</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <div class=\"a\"></div>",
+     "    <p>Art room</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      ".a {",
+      "  height: 200px;",
+      "  background-image:",
+      "    radial-gradient(",
+      "      circle,",
+      "      white 20%, navy);",
+      "}"
+     ]
+    },
+    "explain": [
+     "White is in the middle.",
+     "The change to navy starts 20% of the way out."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "radial-gradient(\n  circle gold, red)",
+     "why": "A comma is missing after <code>circle</code>.",
+     "right": "radial-gradient(\n  circle, gold, red)"
+    },
+    {
+     "wrong": "radial-gradient(\n  gold, 30%, red)",
+     "why": "The colour stop goes after its colour, with no comma.",
+     "right": "radial-gradient(\n  gold 30%, red)"
+    }
+   ],
+   "remember": [
+    "The first colour is in the middle and the last colour is at the edge.",
+    "Write <code>circle</code> first to make the gradient perfectly round."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A glow",
+     "task": "<p>Put <code>yellow</code> in the middle and <code>orange</code> at the edge.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    radial-gradient(",
+       "      yellow, orange);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Use radial-gradient.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A round sun",
+     "task": "<p>Make a circle: <code>gold</code> up to 40%, then <code>skyblue</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    radial-gradient(",
+       "      circle,",
+       "      gold 40%, skyblue);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Use circle and a colour stop.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the light",
+     "task": "<p>There should be a round light on black. Fix both mistakes.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    radial-gradient(",
+       "      circle",
+       "      white, 25%, black);",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\"></div>",
+      "    <p>Art room</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  height: 200px;",
+       "  background-image:",
+       "    radial-gradient(",
+       "      circle,",
+       "      white 25%, black);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>One comma is missing and one is not needed.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "text-on-a-picture",
+   "lesson": "text-on-a-picture",
+   "title": "Text on a picture",
+   "intro": "<p>Text on a photo can be hard to read. Add a dark <strong>overlay</strong>: a gradient with the same see-through black twice, written before the picture. Add a dark <code>background-color</code> in case the picture does not load.</p>",
+   "terms": [
+    {
+     "term": "Overlay",
+     "say": "A see-through layer of colour between a picture and its text."
+    }
+   ],
+   "steps": [
+    "Make the text white.",
+    "Write the overlay first in <code>background-image</code>, then a comma, then the picture.",
+    "Add a dark <code>background-color</code>.",
+    "Look at the text over the brightest part of the picture. If it is hard to read, make the overlay darker."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-text-on-picture.svg",
+     "alt": "Three layers: a sunset picture at the bottom, a see-through dark overlay on it and white text on top. Below, white text is hard to read on the bright picture and easy to read when the overlay is added."
+    }
+   ],
+   "example": {
+    "title": "a boat trip",
+    "intro": "<p>Click <strong>Try it</strong>, then change both <code>0.6</code> to <code>0.2</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>My page</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <div class=\"hero\">",
+     "      <h1>Boat Trip</h1>",
+     "    </div>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      ".hero {",
+      "  color: white;",
+      "  text-align: center;",
+      "  padding: 40px;",
+      "  background-color: navy;",
+      "  background-image:",
+      "    linear-gradient(",
+      "      rgba(0, 0, 0, 0.6),",
+      "      rgba(0, 0, 0, 0.6)),",
+      "    url(\"sunset.jpg\");",
+      "  background-size: cover;",
+      "  background-position: center;",
+      "}"
+     ]
+    },
+    "explain": [
+     "The picture is darker, so the white text stands out.",
+     "If the picture is missing, the box is navy and the text can still be read."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "url(\"a.jpg\"),\nlinear-gradient(...)",
+     "why": "The first layer is on top, so the picture hides the overlay.",
+     "right": "linear-gradient(...),\nurl(\"a.jpg\")"
+    },
+    {
+     "wrong": "background-image:\n  rgba(0, 0, 0, 0.6),\n  ...",
+     "why": "A plain colour cannot be a layer above a picture. Use a gradient.",
+     "right": "background-image:\n  linear-gradient(\n    rgba(0, 0, 0, 0.6),\n    rgba(0, 0, 0, 0.6)),\n  ..."
+    }
+   ],
+   "remember": [
+    "Put a dark overlay on the picture, then use white text.",
+    "The first layer in the list is on top, so write the overlay before the picture.",
+    "Set a <code>background-color</code> too, in case the picture does not load."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A safe colour",
+     "task": "<p>Add a <code>background-color</code> of <code>navy</code> behind the picture.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"hero\">",
+      "      <h1>Boat Trip</h1>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".hero {",
+       "  color: white;",
+       "  text-align: center;",
+       "  padding: 40px;",
+       "  background-image:",
+       "    linear-gradient(",
+       "      rgba(0, 0, 0, 0.6),",
+       "      rgba(0, 0, 0, 0.6)),",
+       "    url(\"sunset.jpg\");",
+       "  background-size: cover;",
+       "  background-position: center;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"hero\">",
+      "      <h1>Boat Trip</h1>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".hero {",
+       "  color: white;",
+       "  text-align: center;",
+       "  padding: 40px;",
+       "  background-color: navy;",
+       "  background-image:",
+       "    linear-gradient(",
+       "      rgba(0, 0, 0, 0.6),",
+       "      rgba(0, 0, 0, 0.6)),",
+       "    url(\"sunset.jpg\");",
+       "  background-size: cover;",
+       "  background-position: center;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Use background-color.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add the overlay",
+     "task": "<p>Add a black overlay of <code>0.6</code> on the picture.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"hero\">",
+      "      <h1>Boat Trip</h1>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".hero {",
+       "  color: white;",
+       "  text-align: center;",
+       "  padding: 40px;",
+       "  background-color: navy;",
+       "  background-image:",
+       "    url(\"sunset.jpg\");",
+       "  background-size: cover;",
+       "  background-position: center;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"hero\">",
+      "      <h1>Boat Trip</h1>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".hero {",
+       "  color: white;",
+       "  text-align: center;",
+       "  padding: 40px;",
+       "  background-color: navy;",
+       "  background-image:",
+       "    linear-gradient(",
+       "      rgba(0, 0, 0, 0.6),",
+       "      rgba(0, 0, 0, 0.6)),",
+       "    url(\"sunset.jpg\");",
+       "  background-size: cover;",
+       "  background-position: center;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Write linear-gradient() before url(), with a comma between them.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the banner",
+     "task": "<p>The text should be white on a dark picture. Fix both mistakes.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"hero\">",
+      "      <h1>Boat Trip</h1>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".hero {",
+       "  color: black;",
+       "  text-align: center;",
+       "  padding: 40px;",
+       "  background-color: navy;",
+       "  background-image:",
+       "    url(\"sunset.jpg\"),",
+       "    linear-gradient(",
+       "      rgba(0, 0, 0, 0.6),",
+       "      rgba(0, 0, 0, 0.6));",
+       "  background-size: cover;",
+       "  background-position: center;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"hero\">",
+      "      <h1>Boat Trip</h1>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".hero {",
+       "  color: white;",
+       "  text-align: center;",
+       "  padding: 40px;",
+       "  background-color: navy;",
+       "  background-image:",
+       "    linear-gradient(",
+       "      rgba(0, 0, 0, 0.6),",
+       "      rgba(0, 0, 0, 0.6)),",
+       "    url(\"sunset.jpg\");",
+       "  background-size: cover;",
+       "  background-position: center;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Check the text colour and the order of the layers.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

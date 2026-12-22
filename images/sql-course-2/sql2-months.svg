@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Group by month. The format '%Y-%m' keeps the year, so January 2025 and January 2026 are separate groups with 2230 and 2192 orders. The format '%m' alone puts every January into one group of 8771 orders. The year 2026 is a part year, because its orders stop in November.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Group by month: keep the year</text>
+  <rect x="16" y="60" width="296" height="206" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="164" y="96" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'%Y-%m'</text>
+  <rect x="40" y="112" width="248" height="120" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="41" y="113" width="246" height="39" fill="#f1f5f9"/>
+  <text x="48" y="139.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">month</text>
+  <text x="186" y="139.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <text x="48" y="179.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2025-01</text>
+  <text x="186" y="179.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2230</text>
+  <text x="48" y="219.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-01</text>
+  <text x="186" y="219.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2192</text>
+  <path d="M178 112V232" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 152H288" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 192H288" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="164" y="254" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">two Januaries, two groups</text>
+  <rect x="328" y="60" width="296" height="206" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="476" y="96" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'%m'</text>
+  <rect x="352" y="112" width="248" height="80" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="353" y="113" width="246" height="39" fill="#f1f5f9"/>
+  <text x="360" y="139.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">month</text>
+  <text x="498" y="139.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <text x="360" y="179.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">01</text>
+  <text x="498" y="179.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">8771</text>
+  <path d="M490 112V192" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M352 152H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="476" y="224" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">every January from</text>
+  <text x="476" y="248" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2023 to 2026 mixed</text>
+  <text x="320" y="304" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2026 is a part year</text>
+  <rect x="38.0" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="59.0" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">J</text>
+  <rect x="85.5" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="106.5" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">F</text>
+  <rect x="133.0" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="154.0" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">M</text>
+  <rect x="180.5" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="201.5" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">A</text>
+  <rect x="228.0" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="249.0" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">M</text>
+  <rect x="275.5" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="296.5" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">J</text>
+  <rect x="323.0" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="344.0" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">J</text>
+  <rect x="370.5" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="391.5" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">A</text>
+  <rect x="418.0" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="439.0" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">S</text>
+  <rect x="465.5" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="486.5" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">O</text>
+  <rect x="513.0" y="320" width="42" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="534.0" y="353" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">N</text>
+  <rect x="560.5" y="320" width="42" height="50" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+  <text x="581.5" y="353" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">D</text>
+  <text x="320" y="396" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The orders stop on 30 November 2026.</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Do not compare a part year with a full year.</text>
+</svg>

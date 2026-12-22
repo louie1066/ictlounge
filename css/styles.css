@@ -1913,9 +1913,9 @@ html.js .print-btn {
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.3;
-  display: -webkit-box;             /* three lines at most, so a long title cannot make the buttons tall */
+  display: -webkit-box;             /* four lines at most, so a long title cannot make the buttons tall */
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   overflow: hidden;
   overflow-wrap: break-word;
 }

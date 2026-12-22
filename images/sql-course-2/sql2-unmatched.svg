@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Rows with no match are left out. Vera has customer_id 16 and order 1 has customer_id 16, so they match. Jack has customer_id 13 and no order has that number. The result shows Vera with order 1. Jack is not in the result, and there is no warning.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rows with no match are left out</text>
+  <text x="16" y="84" font-size="21" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customers</text>
+  <rect x="16" y="96" width="236" height="138" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="97" width="234" height="45" fill="#f1f5f9"/>
+  <text x="24" y="127.28" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="176" y="127.28" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first</text>
+  <rect x="18" y="144" width="148" height="42" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="24" y="173.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">13</text>
+  <rect x="170" y="144" width="80" height="42" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="176" y="173.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Jack</text>
+  <rect x="18" y="190" width="148" height="42" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="219.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">16</text>
+  <rect x="170" y="190" width="80" height="42" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="176" y="219.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Vera</text>
+  <path d="M168 96V234" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 142H252" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 188H252" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="368" y="84" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <rect x="368" y="96" width="256" height="138" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="369" y="97" width="254" height="45" fill="#f1f5f9"/>
+  <text x="376" y="127.28" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="484" y="127.28" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <rect x="370" y="144" width="104" height="42" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="376" y="173.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="478" y="144" width="144" height="42" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="484" y="173.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">16</text>
+  <text x="376" y="219.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="484" y="219.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">11</text>
+  <path d="M476 96V234" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M368 142H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M368 188H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M256 211L362 166" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="128" y="268" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Jack: no order has 13</text>
+  <text x="500" y="268" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Vera: a match on 16</text>
+  <path d="M320 282V310" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="336" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The result</text>
+  <rect x="220" y="346" width="200" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="221" y="347" width="198" height="33" fill="#f1f5f9"/>
+  <text x="228" y="369.12" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first</text>
+  <text x="318" y="369.12" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="228" y="403.12" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Vera</text>
+  <text x="318" y="403.12" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M310 346V414" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M220 380H420" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="16" y="424" width="608" height="44" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="453" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Jack is missing, and SQL does not warn you.</text>
+</svg>

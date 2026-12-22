@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Section pictures for SQL Intermediate (images/sql-course-2/section-N-*.svg). Edit and re-run; never hand-edit the SVGs.
+One picture is added with each new section."""
+from section_pics_lib import *
+
+c = Course("sql-course-2")
+
+# 1 Grouping
+p = Pic("Six games in three colours are sorted into three groups. A result table shows one row for each group: Puzzle 1, Racing 3 and Sport 2")
+cols = {"R": BLUE, "S": GREEN, "P": AMBER}
+for k, g in enumerate("RSRPSR"):
+    p.rect(20, 24 + k * 38, 60, 30, cols[g])
+p.line("M92 136H124")
+y = 24
+for g, n in (("P", 1), ("R", 3), ("S", 2)):
+    h = 10 + n * 30
+    p.rect(136, y, 88, h, WHITE)
+    for k in range(n):
+        p.rect(150, y + 8 + k * 30, 60, 24, cols[g])
+    y += h + 8
+p.line("M236 136H268")
+for r, (a, b, g) in enumerate((("genre", "games", None), ("Puzzle", "1", "P"), ("Racing", "3", "R"), ("Sport", "2", "S"))):
+    for k, v in enumerate((a, b)):
+        p.rect(280 + k * 96, 56 + r * 40, 96, 40, cols[g] if g and k == 0 else GREY if r == 0 else WHITE, 0, 2)
+        p.text(328 + k * 96, 83 + r * 40, v, 19, bold=(r == 0))
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "GROUP BY: one row for each group", 21, True)
+c.add(1, "section-1-grouping.svg", p)
+
+# 2 Joining Two Tables
+p = Pic("Two tables, orders and customers, share the customer number 1. An arrow leads to one joined row: order 3 and the name Quinn")
+for x, head, vals, col in ((20, ("order", "cust."), (("2", "11"), ("3", "1"), ("4", "2")), BLUE), (270, ("cust.", "name"), (("1", "Quinn"), ("2", "Adam"), ("3", "Ella")), GREEN)):
+    p.text(x + 95, 26, "orders" if x == 20 else "customers", 19, bold=True, fill=col[1])
+    for r, row in enumerate((head,) + vals):
+        for k, v in enumerate(row):
+            hit = (x == 20 and r == 2) or (x == 270 and r == 1)
+            key = hit and k == (1 if x == 20 else 0)
+            p.rect(x + k * 95, 36 + r * 36, 95, 36, AMBER if key else col if hit else GREY if r == 0 else WHITE, 0, 2)
+            p.text(x + 47 + k * 95, 61 + r * 36, v, 18, bold=(r == 0))
+p.line("M212 126L264 92")
+p.line("M240 192V214")
+for k, (v, col) in enumerate((("order 3", BLUE), ("Quinn", GREEN))):
+    p.rect(130 + k * 110, 222, 110, 40, col, 0, 2); p.text(185 + k * 110, 248, v, 19, True)
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "INNER JOIN: match two tables", 21, True)
+c.add(2, "section-2-joining.svg", p)
+
+c.patch()

@@ -13,6 +13,7 @@
 (function () {
   "use strict";
 
+  var madeOnce = {};   // SQL Intermediate: big tables the worker has already made on this page (js/sql-worker.js, shop-visits)
   /* ---------- 1. Colours ---------- */
 
   function escapeHtml(text) {
@@ -986,10 +987,10 @@
     // script.js opens first, index.html and styles.css are locked, and the page runs in a preview that allows scripts but is not
     // the site's origin. A Stop button ends a run.
     var JSC = kit.course === "js-course" && !!window.JsRun, JR = window.JsRun;
-    // SQL Basic (data-course="sql-course", run by js/sql-run.js and js/sql-worker.js): works like console mode, with the code in
+    // SQL Basic and SQL Intermediate (data-course="sql-course" and "sql-course-2", run by js/sql-run.js and js/sql-worker.js): works like console mode, with the code in
     // query.sql and a Result panel (a table) in place of the console, a Tables panel and a Reset database button. Each editor has
     // its own database, made from opts.db or task.db (default shop-small) and kept between runs until Reset database.
-    var SQLC = kit.course === "sql-course" && !!window.SqlRun, SR = window.SqlRun;
+    var SQLC = /^sql-course(-2)?$/.test(kit.course) && !!window.SqlRun, SR = window.SqlRun;
     if (SQLC) { JSC = true; }   // every console-mode part of the editor is shared; the SQL parts below check SQLC first
     var PAGEJS = JSC && !SQLC && !!(opts.files && Object.keys(opts.files).length);
     var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : "") + (SQLC ? " hc-sql" : ""));
@@ -1820,6 +1821,19 @@
         row.appendChild(cols);
         schemaList.appendChild(row);
       });
+      // SQL Intermediate: views (a saved query: name and columns) and indexes (which table and columns each one is on)
+      (schema.views || []).forEach(function (v) {
+        var row = el("div", "hc-schema-table"), name = el("button", "hc-schema-name", v.name);
+        name.type = "button";
+        name.title = "Add " + v.name + " to your query";
+        name.addEventListener("click", function () { insertName(v.name); });
+        row.appendChild(name);
+        row.appendChild(el("span", "hc-schema-count", "view: " + (v.columns.map(function (c) { return c.name; }).join(", ") || "its table is gone")));
+        schemaList.appendChild(row);
+      });
+      (schema.indexes || []).forEach(function (x) {
+        schemaList.appendChild(el("p", "hc-schema-note", "Index " + x.name + " on " + x.table + " (" + x.columns.join(", ") + ")"));
+      });
     }
     function insertName(name) {
       if (area.readOnly) { return; }
@@ -1839,7 +1853,7 @@
       conBox.textContent = "";
       sqlFoot.textContent = "";
       var sets = r.sets || [], last = sets[sets.length - 1];
-      if (r.error && sets.length === 0) { sqlNote("is-err", SR.errorText(r.error)); return; }
+      if (r.error && sets.length === 0) { sqlNote("is-err", SR.errorText(r.error)); openNote(r); return; }
       if (last) {
         if (sets.length > 1) { sqlNote("is-info", "Your code ran " + sets.length + " queries. This is the result of the last one."); }
         var wrapT = el("div", "hc-sqltable-wrap");
@@ -1866,11 +1880,15 @@
         if (!last.total) { sqlNote("is-info", "No rows matched. The query worked, but nothing in the table fits it."); }
       } else if (!r.error) {
         sqlNote("is-info", r.changes ? "Done. " + nice(r.changes) + (r.changes === 1 ? " row was changed." : " rows were changed.") + " Use SELECT to see the table."
+          : /\b(CREATE|DROP)\s+VIEW\b/i.test(SR.blank(area.value)) ? "Done. Look at the Tables panel. Use SELECT to see the rows of a view."
+          : /\b(CREATE|DROP)\s+(UNIQUE\s+)?INDEX\b/i.test(SR.blank(area.value)) ? "Done. Look at the Tables panel to see the indexes."
           : /\b(CREATE|ALTER|DROP)\s+TABLE\b/i.test(SR.blank(area.value)) ? "Done. Your table change was made. Look at the Tables panel, and use SELECT to see the rows."
           : /\S/.test(SR.blank(area.value).replace(/;/g, "")) ? "Done. Your code ran, but it did not ask for any rows. Use SELECT to see data." : "Type a query first, such as SELECT * FROM games;");
       }
       if (r.error) { sqlNote("is-err", SR.errorText(r.error)); }
+      openNote(r);
     }
+    function openNote(r) { if (r.open) { sqlNote("is-info", "The transaction is still open. COMMIT keeps your changes. ROLLBACK undoes them."); } }
     function startSql(done) {
       clearTimeout(runTimer);
       hasRun = true;
@@ -1887,6 +1905,10 @@
         unwatch = SR.watch(dbName, function (st) {
           if (st.state === "loading" && st.total) { waitNote.textContent = "Getting the big data set first: " + Math.min(100, Math.round(st.loaded / st.total * 100)) + "%"; }
         });
+      }
+      if (SR.madeRows(dbName) && !madeOnce[dbName]) {   // SQL Intermediate: the first run makes the visits table
+        madeOnce[dbName] = true;
+        conBox.appendChild(el("p", "hc-sqlnote is-info", "Making " + nice(SR.madeRows(dbName)) + " rows first. This can take a few seconds…"));
       }
       SR.run(dbKey, dbName, area.value, function (r) {
         if (unwatch) { unwatch(); }

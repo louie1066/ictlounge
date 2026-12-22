@@ -1,0 +1,1677 @@
+{
+ "lessons": [
+  {
+   "id": "true-or-false",
+   "title": "True or False",
+   "summary": "Compare two values and get true or false.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Asking a question",
+     "html": "<p>Programs make choices by asking questions with a yes or no answer. In JavaScript the answers are <code>true</code> and <code>false</code>.</p><!--term--><p>To ask a question, compare two values. <code>&gt;</code> means greater than and <code>&lt;</code> means less than.</p><!--term--><p>Add <code>=</code> for \"or equal to\": <code>7 &gt;= 7</code> is true, but <code>7 &gt; 7</code> is false.</p>",
+     "terms": [
+      {
+       "word": "Boolean",
+       "say": "A value that is either <code>true</code> or <code>false</code>.",
+       "eg": "let ready = true;",
+       "mark": "true"
+      },
+      {
+       "word": "Comparison",
+       "say": "Compares two values and gives <code>true</code> or <code>false</code>.",
+       "eg": "7 > 5",
+       "mark": "7 > 5"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-compare.svg",
+      "alt": "Comparisons give true or false. === means equal, !== means not equal, > means greater than, < means less than, >= means greater than or equal to, <= means less than or equal to. 5 === 5 is true, but 5 === \"5\" is false because a number is not a string.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "console.log(7 > 5);",
+      "console.log(3 > 9);",
+      "console.log(7 >= 7);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>true</code>, <code>false</code> and <code>true</code>.</li><li>Change <code>&gt;=</code> to <code>&gt;</code> on line 3 and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "7 > 5",
+       "say": "Greater than: true."
+      },
+      {
+       "code": "7 >= 7",
+       "say": "Greater than or equal to: true."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Equal or not equal",
+     "html": "<p>Three equals signs, <code>===</code>, ask if two values are the same.</p><!--term--><p><code>!==</code> asks if they are different.</p><!--term--><p>You may see <code>==</code> in other people's code. It can change the type first, so <code>5 == \"5\"</code> is true. That causes bugs, so use <code>===</code>.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python compares with <code>==</code> and <code>!=</code>, and writes <code>True</code> and <code>False</code> with capitals. JavaScript uses <code>===</code>, <code>!==</code>, <code>true</code> and <code>false</code>.</p>",
+     "terms": [
+      {
+       "word": "Strictly equal",
+       "say": "<code>===</code> checks that the value and the type are the same.",
+       "eg": "5 === 5",
+       "mark": "==="
+      },
+      {
+       "word": "Not equal",
+       "say": "<code>!==</code> checks that two values are different.",
+       "eg": "5 !== 8",
+       "mark": "!=="
+      }
+     ],
+     "code": [
+      "let lives = 3;",
+      "console.log(lives === 3);",
+      "console.log(lives === \"3\");",
+      "console.log(lives !== 0);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>true</code>, <code>false</code> and <code>true</code>.</li><li>Line 3 is false because <code>\"3\"</code> is a string and <code>3</code> is a number.</li></ul>",
+     "cheat": [
+      {
+       "code": "lives === 3",
+       "say": "Is lives equal to 3?"
+      },
+      {
+       "code": "lives !== 0",
+       "say": "Is lives not 0?"
+      }
+     ],
+     "remember": [
+      "A comparison gives <code>true</code> or <code>false</code>.",
+      "Use <code>===</code> to compare. One <code>=</code> stores a value.",
+      "<code>5 === \"5\"</code> is <code>false</code>, because a number is not a string.",
+      "<code>&gt;=</code> means greater than or equal to, and <code>&lt;=</code> means less than or equal to."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line asks if age is equal to 12?",
+     "options": [
+      "age === 12",
+      "age = 12",
+      "age !== 12",
+      "age >= 12"
+     ],
+     "answer": 0,
+     "explain": "=== compares. One = would store 12 in age instead."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "false",
+      "true",
+      "10",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "10 is not less than 10. They are equal, so < gives false.",
+     "predict": true,
+     "code": [
+      "let n = 10;",
+      "console.log(n < 10);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Ask if the score is 50 or more, then ask if it is not 0.",
+     "code": [
+      "let score = 50;",
+      "console.log(score [[>=]] 50);",
+      "console.log(score [[!==]] 0);"
+     ],
+     "extra": [
+      "=",
+      "<",
+      "=>"
+     ],
+     "explain": ">= is true at 50 and above, and !== means not equal."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one equals sign",
+     "html": "<p>This should ask if <code>lives</code> is equal to 3 and show <code>true</code>, but it shows <code>3</code>. Fix the bug.</p>",
+     "starter": [
+      "let lives = 3;",
+      "console.log(lives = 3);"
+     ],
+     "hint": "One = stores a value. Use three to compare.",
+     "checks": [
+      {
+       "type": "output",
+       "lines": [
+        "true"
+       ],
+       "label": "The console shows true",
+       "fail": "The console must show <code>true</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "code_has",
+       "pattern": "lives\\s*===\\s*3|3\\s*===\\s*lives",
+       "label": "Compares lives with ===",
+       "fail": "Write <code>lives === 3</code>.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let lives = 3;",
+      "console.log(lives === 3);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a big enough score",
+     "html": "<p>You need 10 points or more to win. Use a comparison to show whether <code>points</code> is 10 or more. The console should show <code>true</code>.</p>",
+     "starter": [
+      "let points = 12;",
+      "// Is points 10 or more?"
+     ],
+     "hint": "Write console.log(points >= 10);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "points\\s*>=\\s*10|10\\s*<=\\s*points",
+       "label": "Compares points with 10 using >=",
+       "fail": "Write <code>points &gt;= 10</code> inside console.log.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "true"
+       ],
+       "label": "The console shows true",
+       "fail": "The console must show <code>true</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let points = 12;",
+      "console.log(points >= 10);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "if-statement",
+   "title": "if",
+   "summary": "Run some code only when a condition is true.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Making a choice",
+     "html": "<p>An <code>if</code> statement runs code only when something is true.</p><!--term--><p>The question goes in round brackets. It is called the condition.</p><!--term--><p>If the condition is false, JavaScript skips the code in the curly brackets.</p>",
+     "terms": [
+      {
+       "word": "if statement",
+       "say": "Runs code only when something is true.",
+       "eg": "if (age > 12) { }",
+       "mark": "if"
+      },
+      {
+       "word": "Condition",
+       "say": "The test inside the round brackets.",
+       "eg": "if (age > 12) { }",
+       "mark": "age > 12"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-if-flow.svg",
+      "alt": "How if works. Ask: is age > 12? If true, the code in the curly brackets runs. If false, JavaScript skips it. Both ways then carry on with the next line.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let age = 13;",
+      "if (age > 12) {",
+      "  console.log(\"Over 12\");",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>Over 12</code>.</li><li>Change <code>13</code> to <code>9</code> and run it again. Nothing is shown.</li></ul>",
+     "cheat": [
+      {
+       "code": "if (age > 12) { }",
+       "say": "Runs the block when the condition is true."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Inside or outside the block",
+     "html": "<p>The lines between <code>{</code> and <code>}</code> are a code block. They run together or not at all.</p><!--term--><p>Start each line in the block with two spaces. JavaScript does not need them, but people can see what is inside.</p><!--term--><p>Lines after the <code>}</code> always run.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python uses a colon and indentation. JavaScript uses <code>( )</code> round the condition and <code>{ }</code> round the block.</p>",
+     "terms": [
+      {
+       "word": "Code block",
+       "say": "The lines between <code>{</code> and <code>}</code> that belong together.",
+       "eg": "{ console.log(\"Hi\"); }",
+       "mark": "{ console.log(\"Hi\"); }"
+      },
+      {
+       "word": "Indentation",
+       "say": "Spaces at the start of a line that show it is inside a block.",
+       "eg": "  console.log(\"Hi\");",
+       "mark": "  "
+      }
+     ],
+     "code": [
+      "let coins = 2;",
+      "if (coins >= 5) {",
+      "  console.log(\"Buy a hat\");",
+      "}",
+      "console.log(\"Bye\");"
+     ],
+     "after": "<ul><li>Try it and press Run. Only <code>Bye</code> is shown.</li><li>Change <code>2</code> to <code>8</code> and run it again. Both lines are shown.</li></ul>",
+     "cheat": [
+      {
+       "code": "}",
+       "say": "Ends the block."
+      }
+     ],
+     "remember": [
+      "The condition goes in round brackets and the code goes in curly brackets.",
+      "The block runs only when the condition is true.",
+      "Do not put a semicolon after the condition."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the condition go?",
+     "options": [
+      "In round brackets",
+      "In curly brackets",
+      "In quote marks",
+      "After a semicolon"
+     ],
+     "answer": 0,
+     "explain": "if (condition) { code to run }"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Bye",
+      "Hot, then Bye",
+      "Hot",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "15 is not more than 20, so the block is skipped. The last line is outside the block.",
+     "predict": true,
+     "code": [
+      "let temp = 15;",
+      "if (temp > 20) {",
+      "  console.log(\"Hot\");",
+      "}",
+      "console.log(\"Bye\");"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Show Full when there are 30 people or more.",
+     "code": [
+      "let people = 30;",
+      "[[if]] (people [[>=]] 30) [[{]]",
+      "  console.log(\"Full\");",
+      "[[}]]"
+     ],
+     "extra": [
+      "If",
+      "=",
+      ";"
+     ],
+     "explain": "if has a small i, the condition goes in ( ), and { } holds the block."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a semicolon in the way",
+     "html": "<p>With 2 coins this should show only <code>End</code>, but it shows <code>Buy</code> as well. Fix line 2.</p>",
+     "starter": [
+      "let coins = 2;",
+      "if (coins > 5); {",
+      "  console.log(\"Buy\");",
+      "}",
+      "console.log(\"End\");"
+     ],
+     "hint": "The semicolon ends the if too early. Take it out.",
+     "checks": [
+      {
+       "type": "output",
+       "lacks": "Buy",
+       "label": "Does not show Buy",
+       "fail": "With 2 coins, <code>Buy</code> must not appear."
+      },
+      {
+       "type": "output",
+       "has": "End",
+       "label": "Shows End",
+       "fail": "Keep the line that shows <code>End</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "if\\s*\\(\\s*coins\\s*>\\s*5\\s*\\)\\s*\\{",
+       "label": "No semicolon after the condition",
+       "fail": "The <code>{</code> must come straight after <code>if (coins &gt; 5)</code>.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let coins = 2;",
+      "if (coins > 5) {",
+      "  console.log(\"Buy\");",
+      "}",
+      "console.log(\"End\");"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: battery warning",
+     "html": "<p>If <code>battery</code> is less than 20, show <code>Charge me</code>.</p>",
+     "starter": [
+      "let battery = 15;",
+      "// Your if statement"
+     ],
+     "hint": "Write if (battery < 20) { then console.log(\"Charge me\"); then } on its own line.",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "if",
+       "min": 1,
+       "label": "Uses if",
+       "fail": "Start with <code>if ( )</code> and a condition."
+      },
+      {
+       "type": "code_has",
+       "pattern": "battery\\s*<\\s*20|20\\s*>\\s*battery",
+       "label": "Tests if battery is less than 20",
+       "fail": "Use the condition <code>battery &lt; 20</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Charge me"
+       ],
+       "label": "The console shows Charge me",
+       "fail": "The console must show <code>Charge me</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let battery = 15;",
+      "if (battery < 20) {",
+      "  console.log(\"Charge me\");",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "if-else",
+   "title": "if ... else",
+   "summary": "Do one thing when a condition is true and another when it is false.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two paths",
+     "html": "<p>Sometimes you want something to happen when the answer is no. Add <code>else</code> after the first block.</p><!--term--><p>JavaScript runs one block or the other, never both.</p>",
+     "terms": [
+      {
+       "word": "else",
+       "say": "Runs its block when the condition is false.",
+       "eg": "else { lives--; }",
+       "mark": "else"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-if-else.svg",
+      "alt": "How if ... else works. Ask: is age > 12? If true, the first block shows Over 12. If false, the else block shows 12 or under. Only one block runs.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let age = 10;",
+      "if (age > 12) {",
+      "  console.log(\"Over 12\");",
+      "} else {",
+      "  console.log(\"12 or under\");",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>12 or under</code>.</li><li>Change <code>10</code> to <code>15</code> and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "} else {",
+       "say": "Runs when the condition is false."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Losing a life",
+     "html": "<p>You know that <code>++</code> adds 1. <code>--</code> takes 1 away.</p><!--term--><p>In a game, a wrong answer can cost a life.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python writes <code>else:</code>. JavaScript writes <code>} else {</code>. Python has no <code>--</code>, so there you write <code>lives -= 1</code>.</p>",
+     "terms": [
+      {
+       "word": "Decrement",
+       "say": "To take 1 away from a variable, using <code>--</code>.",
+       "eg": "lives--;",
+       "mark": "--"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-decrement.svg",
+      "alt": "Taking 1 away. lives holds 3. After lives--; it holds 2. ++ adds 1 and -- takes 1 away.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let guess = 4;",
+      "let lives = 3;",
+      "if (guess === 7) {",
+      "  console.log(\"Right!\");",
+      "} else {",
+      "  lives--;",
+      "  console.log(lives);",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The guess is wrong, so the console shows <code>2</code>.</li><li>Change the guess to <code>7</code> and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "lives--;",
+       "say": "Takes 1 away from lives."
+      }
+     ],
+     "remember": [
+      "Only one of the two blocks runs.",
+      "<code>else</code> has no condition of its own."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "When does the else block run?",
+     "options": [
+      "When the condition is false",
+      "When the condition is true",
+      "Every time",
+      "Only after an error"
+     ],
+     "answer": 0,
+     "explain": "else means: otherwise. It runs when the if condition is false."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Small",
+      "Big",
+      "Big, then Small",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "5 is not greater than 5, so the condition is false and else runs.",
+     "predict": true,
+     "code": [
+      "let n = 5;",
+      "if (n > 5) {",
+      "  console.log(\"Big\");",
+      "} else {",
+      "  console.log(\"Small\");",
+      "}"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Show Open or Closed, using the variable open.",
+     "code": [
+      "let open = false;",
+      "[[if]] (open) {",
+      "  console.log(\"Open\");",
+      "} [[else]] {",
+      "  console.log(\"Closed\");",
+      "[[}]]"
+     ],
+     "extra": [
+      "Else",
+      "{",
+      ")"
+     ],
+     "explain": "open is false, so the else block runs and shows Closed. A boolean can be the whole condition."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: else with a condition",
+     "html": "<p>This stops with an error. Fix it so the console shows <code>Child</code>.</p>",
+     "starter": [
+      "let age = 8;",
+      "if (age >= 18) {",
+      "  console.log(\"Adult\");",
+      "} else (age < 18) {",
+      "  console.log(\"Child\");",
+      "}"
+     ],
+     "hint": "else never has a condition. Take out (age < 18).",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Child"
+       ],
+       "label": "The console shows Child",
+       "fail": "The console must show <code>Child</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "uses",
+       "word": "if",
+       "min": 1,
+       "label": "Uses if",
+       "fail": "Start with <code>if ( )</code> and a condition."
+      },
+      {
+       "type": "uses",
+       "word": "else",
+       "min": 1,
+       "label": "Uses else",
+       "fail": "Add an <code>else</code> block for when the condition is false."
+      }
+     ],
+     "solution": [
+      "let age = 8;",
+      "if (age >= 18) {",
+      "  console.log(\"Adult\");",
+      "} else {",
+      "  console.log(\"Child\");",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: even or odd",
+     "html": "<p>Use <code>n % 2 === 0</code> to test if <code>n</code> is even. Show <code>Even</code> if it is, or <code>Odd</code> if it is not.</p>",
+     "starter": [
+      "let n = 7;",
+      "// Even or odd?"
+     ],
+     "hint": "Write if (n % 2 === 0) { show Even } else { show Odd }.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "n\\s*%\\s*2",
+       "label": "Finds the remainder with n % 2",
+       "fail": "Use <code>n % 2</code> in your condition.",
+       "flags": ""
+      },
+      {
+       "type": "uses",
+       "word": "if",
+       "min": 1,
+       "label": "Uses if",
+       "fail": "Start with <code>if ( )</code> and a condition."
+      },
+      {
+       "type": "uses",
+       "word": "else",
+       "min": 1,
+       "label": "Uses else",
+       "fail": "Add an <code>else</code> block for when the condition is false."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Odd"
+       ],
+       "label": "The console shows Odd",
+       "fail": "The console must show <code>Odd</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "code_has",
+       "pattern": "[\"'`]Even[\"'`]",
+       "label": "Can also show Even",
+       "fail": "Show <code>Even</code> in the other block.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let n = 7;",
+      "if (n % 2 === 0) {",
+      "  console.log(\"Even\");",
+      "} else {",
+      "  console.log(\"Odd\");",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "else-if-chains",
+   "title": "else if Chains",
+   "summary": "Choose between three or more paths.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More than two paths",
+     "html": "<p>What if there are three possible answers? Put <code>else if</code> between <code>if</code> and <code>else</code>, with a new condition.</p><!--term--><p>Together they make a chain. JavaScript starts at the top. It runs the first block with a true condition, then skips the rest.</p><!--term-->",
+     "terms": [
+      {
+       "word": "else if",
+       "say": "Tests another condition when the ones above are false.",
+       "eg": "else if (mark >= 50) { }",
+       "mark": "else if"
+      },
+      {
+       "word": "Chain",
+       "say": "An <code>if</code> with one or more <code>else if</code> parts, checked from top to bottom.",
+       "eg": "if … else if … else",
+       "mark": "if … else if … else"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-else-if.svg",
+      "alt": "An else if chain for a mark of 65. Is mark >= 80? False, so go down. Is mark >= 50? True, so the console shows Pass and JavaScript skips the rest. The final else shows Try again.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let mark = 65;",
+      "if (mark >= 80) {",
+      "  console.log(\"Top\");",
+      "} else if (mark >= 50) {",
+      "  console.log(\"Pass\");",
+      "} else {",
+      "  console.log(\"Try again\");",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>Pass</code>.</li><li>Try the marks <code>80</code>, <code>50</code> and <code>49</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "} else if (mark >= 50) {",
+       "say": "Tests this if the ones above are false."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The order matters",
+     "html": "<p>A mark of 95 is more than 80, but it is also more than 50. Whichever test comes first wins.</p><p>So with <code>&gt;=</code>, start with the highest number.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python joins the two words into <code>elif</code>. JavaScript keeps them apart: <code>else if</code>.</p>",
+     "code": [
+      "let mark = 95;",
+      "if (mark >= 50) {",
+      "  console.log(\"Pass\");",
+      "} else if (mark >= 80) {",
+      "  console.log(\"Top\");",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. It shows <code>Pass</code>, which is wrong for 95.</li><li>Swap the two tests and their messages, then run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "mark >= 80",
+       "say": "Test the highest number first."
+      }
+     ],
+     "remember": [
+      "JavaScript checks from top to bottom and stops at the first true condition.",
+      "With <code>&gt;=</code>, test the highest number first.",
+      "A final <code>else</code> catches everything that is left."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How many blocks run in a chain that ends with else?",
+     "options": [
+      "One",
+      "All of them",
+      "None",
+      "Two"
+     ],
+     "answer": 0,
+     "explain": "JavaScript runs the first block with a true condition. If none is true, it runs else."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Warm",
+      "Hot",
+      "Cold",
+      "Hot, then Warm"
+     ],
+     "answer": 0,
+     "explain": "20 is not 25 or more, but it is 15 or more, so Warm is shown and the chain stops.",
+     "predict": true,
+     "code": [
+      "let temp = 20;",
+      "if (temp >= 25) {",
+      "  console.log(\"Hot\");",
+      "} else if (temp >= 15) {",
+      "  console.log(\"Warm\");",
+      "} else {",
+      "  console.log(\"Cold\");",
+      "}"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Compare a number with 0 in three ways.",
+     "code": [
+      "let n = 0;",
+      "if (n > 0) {",
+      "  console.log(\"Above\");",
+      "} [[else if]] (n < 0) {",
+      "  console.log(\"Below\");",
+      "} [[else]] {",
+      "  console.log(\"Zero\");",
+      "}"
+     ],
+     "extra": [
+      "elseif",
+      "elif",
+      "if"
+     ],
+     "explain": "else if has a condition. The final else catches what is left: exactly 0."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong order",
+     "html": "<p>A mark of 90 should show <code>Top</code>, but it shows <code>Pass</code>. Put the tests in the right order.</p>",
+     "starter": [
+      "let mark = 90;",
+      "if (mark >= 50) {",
+      "  console.log(\"Pass\");",
+      "} else if (mark >= 80) {",
+      "  console.log(\"Top\");",
+      "} else {",
+      "  console.log(\"Try again\");",
+      "}"
+     ],
+     "hint": "Test mark >= 80 first and show Top. Then test mark >= 50 and show Pass.",
+     "checks": [
+      {
+       "type": "output",
+       "lines": [
+        "Top"
+       ],
+       "label": "The console shows Top",
+       "fail": "The console must show <code>Top</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "output",
+       "lacks": "Pass",
+       "label": "Does not show Pass",
+       "fail": "Only <code>Top</code> should appear for 90."
+      },
+      {
+       "type": "code_has",
+       "pattern": "mark\\s*>=\\s*80[\\s\\S]*else\\s+if\\s*\\(\\s*mark\\s*>=\\s*50",
+       "label": "Tests 80 before 50",
+       "fail": "Put <code>mark &gt;= 80</code> in the <code>if</code> and <code>mark &gt;= 50</code> in the <code>else if</code>.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let mark = 90;",
+      "if (mark >= 80) {",
+      "  console.log(\"Top\");",
+      "} else if (mark >= 50) {",
+      "  console.log(\"Pass\");",
+      "} else {",
+      "  console.log(\"Try again\");",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ticket prices",
+     "html": "<p>Show the right ticket. Under 5: <code>Free</code>. Under 16: <code>Child ticket</code>. Everyone else: <code>Adult ticket</code>.</p>",
+     "starter": [
+      "let age = 11;",
+      "// Your chain"
+     ],
+     "hint": "Write if (age < 5) { }, then else if (age < 16) { }, then else { }. Put a console.log in each block.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "age\\s*<\\s*5\\b[\\s\\S]*age\\s*<\\s*16",
+       "label": "Tests under 5, then under 16",
+       "fail": "Test <code>age &lt; 5</code> first, then <code>age &lt; 16</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "else\\s+if\\s*\\(",
+       "label": "Uses else if",
+       "fail": "Use <code>else if ( )</code> for the second test.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "else\\s*\\{",
+       "label": "Ends with else",
+       "fail": "Finish with an <code>else</code> block for adults.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Child ticket"
+       ],
+       "label": "The console shows Child ticket",
+       "fail": "The console must show <code>Child ticket</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let age = 11;",
+      "if (age < 5) {",
+      "  console.log(\"Free\");",
+      "} else if (age < 16) {",
+      "  console.log(\"Child ticket\");",
+      "} else {",
+      "  console.log(\"Adult ticket\");",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "and-or-not",
+   "title": "And, Or, Not",
+   "summary": "Join two tests into one condition, or turn a test around.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "&& means and",
+     "html": "<p>Sometimes two things must both be true. Join two comparisons with <code>&amp;&amp;</code>.</p><!--term--><p>Write a full comparison on each side.</p>",
+     "terms": [
+      {
+       "word": "&& (AND)",
+       "say": "True only when both sides are true.",
+       "eg": "age > 12 && age < 20",
+       "mark": "&&"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-and-or-not.svg",
+      "alt": "And, or, not. true && true is true; true && false, false && true and false && false are false. true || true, true || false and false || true are true; false || false is false. !true is false and !false is true.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let age = 15;",
+      "if (age > 12 && age < 20) {",
+      "  console.log(\"Teenager\");",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. Both sides are true, so the console shows <code>Teenager</code>.</li><li>Change <code>15</code> to <code>30</code>. One side is now false, so nothing is shown.</li></ul>",
+     "cheat": [
+      {
+       "code": "age > 12 && age < 20",
+       "say": "Both must be true."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "|| means or, ! means not",
+     "html": "<p><code>||</code> is true when at least one side is true. The <code>|</code> key is often near Enter or the left Shift key.</p><!--term--><p><code>!</code> in front of a boolean turns it around.</p><!--term--><p class=\"pc-python\"><strong>If you know Python:</strong> Python uses the words <code>and</code>, <code>or</code> and <code>not</code>. Python also allows <code>12 &lt; age &lt; 20</code>, but JavaScript needs <code>&amp;&amp;</code>.</p>",
+     "terms": [
+      {
+       "word": "|| (OR)",
+       "say": "True when at least one side is true.",
+       "eg": "day === 6 || day === 7",
+       "mark": "||"
+      },
+      {
+       "word": "! (NOT)",
+       "say": "Turns true into false, and false into true.",
+       "eg": "!ready",
+       "mark": "!"
+      }
+     ],
+     "code": [
+      "let day = 7;",
+      "if (day === 6 || day === 7) {",
+      "  console.log(\"Weekend\");",
+      "}",
+      "let raining = false;",
+      "if (!raining) {",
+      "  console.log(\"Go outside\");",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>Weekend</code>, then <code>Go outside</code>.</li><li>Change <code>false</code> to <code>true</code> and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "day === 6 || day === 7",
+       "say": "At least one must be true."
+      },
+      {
+       "code": "!raining",
+       "say": "True when raining is false."
+      }
+     ],
+     "remember": [
+      "<code>&amp;&amp;</code> needs both sides to be true. <code>||</code> needs at least one.",
+      "Write a full comparison on each side: <code>age &gt; 12 &amp;&amp; age &lt; 20</code>.",
+      "<code>!</code> swaps true and false."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "When is a && b true?",
+     "options": [
+      "When both are true",
+      "When at least one is true",
+      "When both are false",
+      "When only one is true"
+     ],
+     "answer": 0,
+     "explain": "&& means and, so both sides must be true."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "true, then false",
+      "false, then true",
+      "true, then true",
+      "false, then false"
+     ],
+     "answer": 0,
+     "explain": "One side is true, which is enough for ||. && needs both.",
+     "predict": true,
+     "code": [
+      "console.log(true || false);",
+      "console.log(true && false);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Ride if you are tall enough and have a ticket.",
+     "code": [
+      "let height = 150;",
+      "let ticket = true;",
+      "if (height > 140 [[&&]] ticket) {",
+      "  console.log(\"Ride!\");",
+      "}",
+      "if ([[!]]ticket) {",
+      "  console.log(\"Buy one\");",
+      "}"
+     ],
+     "extra": [
+      "||",
+      "&",
+      "not"
+     ],
+     "explain": "&& needs both. !ticket is true only when ticket is false."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a test in the middle",
+     "html": "<p>Age 25 is not a teenager, but this shows <code>Teen</code>. JavaScript cannot test both ends at once like this. Fix line 2 so it shows <code>Not a teen</code>.</p>",
+     "starter": [
+      "let age = 25;",
+      "if (13 <= age <= 19) {",
+      "  console.log(\"Teen\");",
+      "} else {",
+      "  console.log(\"Not a teen\");",
+      "}"
+     ],
+     "hint": "Write if (age >= 13 && age <= 19) {",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "&&",
+       "label": "Uses &&",
+       "fail": "Join two comparisons with <code>&amp;&amp;</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "(age\\s*(>=\\s*13|>\\s*12)|(13\\s*<=|12\\s*<)\\s*age)\\s*\\)?\\s*&&|&&\\s*\\(?\\s*(age\\s*(>=\\s*13|>\\s*12)|(13\\s*<=|12\\s*<)\\s*age)",
+       "label": "Tests that age is 13 or more",
+       "fail": "Use <code>age &gt;= 13</code> on one side.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "age\\s*(<=\\s*19|<\\s*20)|(19\\s*>=|20\\s*>)\\s*age",
+       "label": "Tests that age is 19 or less",
+       "fail": "Use <code>age &lt;= 19</code> on the other side.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Not a teen"
+       ],
+       "label": "The console shows Not a teen",
+       "fail": "The console must show <code>Not a teen</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let age = 25;",
+      "if (age >= 13 && age <= 19) {",
+      "  console.log(\"Teen\");",
+      "} else {",
+      "  console.log(\"Not a teen\");",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: free entry",
+     "html": "<p>The museum is free if you are under 5 or over 65. Show <code>Free</code> or <code>Pay</code>.</p>",
+     "starter": [
+      "let age = 70;",
+      "// Free or Pay?"
+     ],
+     "hint": "Write if (age < 5 || age > 65) { show Free } else { show Pay }.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\|\\|",
+       "label": "Uses ||",
+       "fail": "Join the two tests with <code>||</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "age\\s*<\\s*5\\b",
+       "label": "Tests under 5",
+       "fail": "One side is <code>age &lt; 5</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "age\\s*>\\s*65",
+       "label": "Tests over 65",
+       "fail": "The other side is <code>age &gt; 65</code>.",
+       "flags": ""
+      },
+      {
+       "type": "uses",
+       "word": "else",
+       "min": 1,
+       "label": "Uses else",
+       "fail": "Add an <code>else</code> block for when the condition is false."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Free"
+       ],
+       "label": "The console shows Free",
+       "fail": "The console must show <code>Free</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let age = 70;",
+      "if (age < 5 || age > 65) {",
+      "  console.log(\"Free\");",
+      "} else {",
+      "  console.log(\"Pay\");",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "random-numbers",
+   "title": "Random Numbers",
+   "summary": "Make dice rolls and surprises with Math.random() and Math.floor().",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A surprise every time",
+     "html": "<p>Games need surprises. A random number is one you cannot predict.</p><!--term--><p><code>Math.random()</code> gives a decimal from 0 up to, but not including, 1. Write a capital M and add the empty brackets.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Random number",
+       "say": "A number you cannot predict, like a dice roll.",
+       "eg": "Math.random()",
+       "mark": "Math.random()"
+      },
+      {
+       "word": "Math.random()",
+       "say": "Gives a random decimal from 0 up to, but not including, 1.",
+       "eg": "let r = Math.random();",
+       "mark": "Math.random()"
+      }
+     ],
+     "code": [
+      "console.log(Math.random());",
+      "let r = Math.random();",
+      "if (r < 0.5) {",
+      "  console.log(\"Heads\");",
+      "} else {",
+      "  console.log(\"Tails\");",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run several times. The answers change.</li><li><code>r &lt; 0.5</code> is true about half the time, like tossing a coin.</li></ul>",
+     "cheat": [
+      {
+       "code": "Math.random()",
+       "say": "A random decimal from 0 to just under 1."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Rolling a dice",
+     "html": "<p>A dice needs a whole number from 1 to 6. First multiply by 6, which gives 0 to just under 6.</p><p>Then <code>Math.floor()</code> rounds down, which gives 0, 1, 2, 3, 4 or 5.</p><!--term--><p>Last, add 1.</p><p>You can also write it all in one line: <code>Math.floor(Math.random() * 6) + 1</code>.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python does this with <code>random.randint(1, 6)</code>. JavaScript has no randint, so you build it yourself.</p>",
+     "terms": [
+      {
+       "word": "Math.floor()",
+       "say": "Rounds a number down to a whole number.",
+       "eg": "Math.floor(3.9)",
+       "mark": "Math.floor"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-dice.svg",
+      "alt": "Making a dice roll in three steps. Math.random() gives a decimal such as 0.62. Times 6 gives 3.72. Math.floor() rounds down to 3. Add 1 to get 4. The result is always a whole number from 1 to 6.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let r = Math.random() * 6;",
+      "let roll = Math.floor(r) + 1;",
+      "console.log(roll);"
+     ],
+     "after": "<ul><li>Try it and press Run several times. You always get a whole number from 1 to 6.</li><li>Change <code>6</code> to <code>20</code> for a 20-sided dice.</li></ul>",
+     "cheat": [
+      {
+       "code": "Math.floor(3.9)",
+       "say": "Rounds down to 3."
+      },
+      {
+       "code": "Math.floor(r) + 1",
+       "say": "Turns 0 to 5 into 1 to 6."
+      }
+     ],
+     "remember": [
+      "<code>Math.random()</code> is never exactly 1.",
+      "<code>Math.floor()</code> always rounds down, so <code>3.9</code> becomes <code>3</code>.",
+      "For a dice roll, use <code>Math.floor(Math.random() * 6) + 1</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which number can Math.random() never give?",
+     "options": [
+      "1",
+      "0",
+      "0.5",
+      "0.99"
+     ],
+     "answer": 0,
+     "explain": "It starts at 0 and goes up to just under 1."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "5",
+      "4",
+      "4.8",
+      "5.8"
+     ],
+     "answer": 0,
+     "explain": "Math.floor(4.8) rounds down to 4, then 1 is added.",
+     "predict": true,
+     "code": [
+      "let r = 4.8;",
+      "let n = Math.floor(r) + 1;",
+      "console.log(n);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Pick a whole number from 1 to 10.",
+     "code": [
+      "let r = Math.[[random]]() * [[10]];",
+      "let n = Math.[[floor]](r) + [[1]];",
+      "console.log(n);"
+     ],
+     "extra": [
+      "Random",
+      "9",
+      "round"
+     ],
+     "explain": "Times 10 gives 0 to just under 10, floor gives 0 to 9, and + 1 gives 1 to 10."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a dice with a zero",
+     "html": "<p>This dice gives 0 to 5. Fix line 2 so it gives 1 to 6.</p>",
+     "starter": [
+      "let r = Math.random() * 6;",
+      "let roll = Math.floor(r);",
+      "console.log(roll);"
+     ],
+     "hint": "Add + 1 after Math.floor(r).",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "Math.random",
+       "min": 1,
+       "label": "Uses Math.random()",
+       "fail": "Keep <code>Math.random()</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "Math\\.floor\\(.*\\)\\s*\\+\\s*1\\b|\\b1\\s*\\+\\s*Math\\.floor|Math\\.floor\\(\\s*(r\\s*\\+\\s*1|1\\s*\\+\\s*r)\\s*\\)",
+       "label": "Adds 1 to the rounded number",
+       "fail": "Write <code>Math.floor(r) + 1</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\*\\s*6\\b|\\b6\\s*\\*",
+       "label": "Still multiplies by 6",
+       "fail": "Keep <code>* 6</code> on line 1.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let r = Math.random() * 6;",
+      "let roll = Math.floor(r) + 1;",
+      "console.log(roll);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: win or lose",
+     "html": "<p>Roll a dice and store it in <code>roll</code>. Show the roll. Then show <code>You win</code> if it is 6, or <code>Try again</code> if it is not.</p>",
+     "starter": [
+      "// Roll, show, then test"
+     ],
+     "hint": "Make r and roll as in the lesson. Show roll. Then use if (roll === 6) { } else { }.",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "Math.random",
+       "min": 1,
+       "label": "Uses Math.random()",
+       "fail": "Start with <code>let r = Math.random() * 6;</code>."
+      },
+      {
+       "type": "uses",
+       "word": "Math.floor",
+       "min": 1,
+       "label": "Uses Math.floor()",
+       "fail": "Round down with <code>Math.floor(r) + 1</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "roll\\s*===\\s*6|6\\s*===\\s*roll",
+       "label": "Tests if roll is 6",
+       "fail": "Use the condition <code>roll === 6</code>.",
+       "flags": ""
+      },
+      {
+       "type": "uses",
+       "word": "else",
+       "min": 1,
+       "label": "Uses else",
+       "fail": "Add an <code>else</code> block for when the condition is false."
+      },
+      {
+       "type": "output",
+       "min": 2,
+       "label": "Shows the roll and a message",
+       "fail": "Show <code>roll</code> first, then one message."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let r = Math.random() * 6;",
+      "let roll = Math.floor(r) + 1;",
+      "console.log(roll);",
+      "if (roll === 6) {",
+      "  console.log(\"You win\");",
+      "} else {",
+      "  console.log(\"Try again\");",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Projects",
+   "summary": "Check what you know about decisions, then build a Grade checker and a Dice game.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 3 review",
+     "html": "<p>Time to check what you have learned in Section 3.</p><ol><li>Answer six quiz questions.</li><li>Fill in the gaps in one piece of code.</li><li>Build two projects: Grade checker and Dice game.</li></ol>",
+     "image": {
+      "src": "js-course/js-else-if.svg",
+      "alt": "An else if chain for a mark of 65. Is mark >= 80? False, so go down. Is mark >= 50? True, so the console shows Pass and JavaScript skips the rest. The final else shows Try again.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Use <code>if</code>, <code>else if</code> and <code>else</code> to choose which code runs.",
+      "Test your code with values on each side of the limit, such as 49, 50 and 51."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? In an if ... else, both blocks can run.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Only one block runs: the first if the condition is true, or else if it is false."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line checks that name is not Sam?",
+     "options": [
+      "name !== \"Sam\"",
+      "name === \"Sam\"",
+      "name = \"Sam\"",
+      "!name = \"Sam\""
+     ],
+     "answer": 0,
+     "explain": "!== means not equal."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "false",
+      "true",
+      "8",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "8 is a number and \"8\" is a string, so === gives false.",
+     "predict": true,
+     "code": [
+      "console.log(8 === \"8\");"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "B",
+      "A",
+      "C",
+      "A, then B"
+     ],
+     "answer": 0,
+     "explain": "70 is not 80 or more, but it is 60 or more, so B is shown and the chain stops.",
+     "predict": true,
+     "code": [
+      "let m = 70;",
+      "if (m >= 80) {",
+      "  console.log(\"A\");",
+      "} else if (m >= 60) {",
+      "  console.log(\"B\");",
+      "} else {",
+      "  console.log(\"C\");",
+      "}"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You need a ticket and a passport to fly. Which operator joins the two tests?",
+     "options": [
+      "&&",
+      "||",
+      "!",
+      "==="
+     ],
+     "answer": 0,
+     "explain": "Both must be true, so use &&."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Math.floor(7.9) give?",
+     "options": [
+      "7",
+      "8",
+      "7.9",
+      "0.9"
+     ],
+     "answer": 0,
+     "explain": "Math.floor always rounds down."
+    },
+    {
+     "type": "fill",
+     "ask": "Take a life away when the answer is wrong.",
+     "code": [
+      "let lives = 3;",
+      "let answer = 9;",
+      "if (answer [[===]] 8) {",
+      "  console.log(\"Right\");",
+      "} [[else]] {",
+      "  lives[[--]];",
+      "}",
+      "console.log(lives);"
+     ],
+     "extra": [
+      "=",
+      "++",
+      "elif"
+     ],
+     "explain": "=== compares, else runs when it is false, and -- takes 1 away. The console shows 2."
+    },
+    {
+     "type": "code",
+     "title": "Project 1: Grade checker",
+     "html": "<p>Turn a mark into a grade.</p><ul><li>80 or more: <code>Grade: A</code></li><li>60 or more: <code>Grade: B</code></li><li>40 or more: <code>Grade: C</code></li><li>Anything else: <code>Keep trying</code></li></ul><p>Submit checks your code with a mark of 72, so it should show <code>Grade: B</code>. Then test 79, 80 and 81 yourself with <strong>Run</strong>.</p>",
+     "starter": [
+      "let mark = 72;",
+      "// Your chain"
+     ],
+     "hint": "Start with if (mark >= 80) { }, then two else if parts for 60 and 40, then else { }.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "mark\\s*>=\\s*80[\\s\\S]*mark\\s*>=\\s*60[\\s\\S]*mark\\s*>=\\s*40",
+       "label": "Tests 80, then 60, then 40",
+       "fail": "Use <code>mark &gt;= 80</code>, then <code>mark &gt;= 60</code>, then <code>mark &gt;= 40</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "else\\s+if[\\s\\S]*else\\s+if",
+       "label": "Uses else if twice",
+       "fail": "Use <code>else if ( )</code> for 60 and for 40.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "else\\s*\\{",
+       "label": "Ends with else",
+       "fail": "Finish with an <code>else</code> block.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Grade: B"
+       ],
+       "label": "The console shows Grade: B and nothing else",
+       "fail": "With a mark of 72, the console must show only <code>Grade: B</code>.",
+       "exact": true
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let mark = 72;",
+      "if (mark >= 80) {",
+      "  console.log(\"Grade: A\");",
+      "} else if (mark >= 60) {",
+      "  console.log(\"Grade: B\");",
+      "} else if (mark >= 40) {",
+      "  console.log(\"Grade: C\");",
+      "} else {",
+      "  console.log(\"Keep trying\");",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 2: Dice game",
+     "html": "<p>You and the computer each roll a dice. The higher roll wins.</p><ul><li>Make a roll for you and a roll for the computer, each from 1 to 6.</li><li>Show both rolls.</li><li>Show <code>You win</code>, <code>Draw</code> or <code>You lose</code>.</li></ul><p>Run it several times to see all three messages.</p><p><strong>Extra challenge:</strong> use <code>&amp;&amp;</code> to show <code>Double six!</code> when both rolls are 6.</p>",
+     "starter": [
+      "// Dice game",
+      "let a = Math.random() * 6;",
+      "let you = Math.floor(a) + 1;"
+     ],
+     "hint": "Make b and cpu in the same way. Show both rolls. Then test you > cpu, else if you === cpu, else.",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "Math.random",
+       "min": 2,
+       "label": "Uses Math.random() for each roll",
+       "fail": "Each player needs their own <code>Math.random()</code>."
+      },
+      {
+       "type": "uses",
+       "word": "Math.floor",
+       "min": 2,
+       "label": "Uses Math.floor() for each roll",
+       "fail": "Round each roll down with <code>Math.floor()</code>, then add 1."
+      },
+      {
+       "type": "uses",
+       "word": "if",
+       "min": 1,
+       "label": "Uses if",
+       "fail": "Start with <code>if ( )</code> and a condition."
+      },
+      {
+       "type": "code_has",
+       "pattern": "else\\s+if\\s*\\(",
+       "label": "Uses else if",
+       "fail": "Use <code>else if ( )</code> for the second result.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "else\\s*\\{",
+       "label": "Ends with else",
+       "fail": "Finish with an <code>else</code> block for the last result.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "[\"'`][^\"'`]*\\b[Dd]raw\\b",
+       "label": "Has a message for a draw",
+       "fail": "Show <code>Draw</code> when the rolls are the same.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "min": 3,
+       "label": "Shows both rolls and a result",
+       "fail": "Show your roll, the computer's roll and the result."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "// Dice game",
+      "let a = Math.random() * 6;",
+      "let you = Math.floor(a) + 1;",
+      "let b = Math.random() * 6;",
+      "let cpu = Math.floor(b) + 1;",
+      "console.log(`You: ${you}`);",
+      "console.log(`PC: ${cpu}`);",
+      "if (you > cpu) {",
+      "  console.log(\"You win\");",
+      "} else if (you === cpu) {",
+      "  console.log(\"Draw\");",
+      "} else {",
+      "  console.log(\"You lose\");",
+      "}"
+     ],
+     "project": true
+    }
+   ]
+  }
+ ]
+}
