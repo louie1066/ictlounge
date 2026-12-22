@@ -7,16 +7,14 @@ from pathlib import Path
 XC = Path(__file__).resolve().parent.parent / "content" / "excel-advanced"
 B, M = "../excel-course/", "../excel-igcse/"
 
-SOON = [
-    ("What-if Models and Final Paper", "Build a model, try scenarios, use Goal Seek, then finish with two exam-style papers."),
-]
+SOON = []
 COURSE = {
     "title": "Excel Advanced: Spreadsheets for A-Level IT",
     "page_title": "Excel Advanced: Free Course for A-Level IT",
     "intro": "Take your Excel skills to the next level. This course follows the spreadsheet topics in Cambridge International AS and A Level Information Technology (9626), and it is just as useful for adults who already know the basics. You practise in a spreadsheet right on the page, with instant checks. Each section ends with an exam-style task and a practice file to try in Microsoft Excel.",
     "description": "A free advanced Excel course for A-Level IT (9626) students and adults. Practise mixed references, several sheets, protection and text functions on the page, with instant checks and practice files.",
     "level": "A Level",
-    "teaches": "Microsoft Excel for Cambridge International AS and A Level IT: mixed references, formulas and names across sheets, freeze panes, comments and notes, cell, sheet and workbook protection, designing a spreadsheet for its users, text functions, dates and times, IFS, MAXIFS, MINIFS and error handling, INDEX, MATCH, LOOKUP, two-way lookups and TRANSPOSE, importing text files, Text to Columns, Remove Duplicates and combining data from two sources, SUBTOTAL, subtotals and grouped rows, pivot tables and pivot charts, comparative and combination charts, secondary axes, axis scales, chart labels and pie sectors",
+    "teaches": "Microsoft Excel for Cambridge International AS and A Level IT: mixed references, formulas and names across sheets, freeze panes, comments and notes, cell, sheet and workbook protection, designing a spreadsheet for its users, text functions, dates and times, IFS, MAXIFS, MINIFS and error handling, INDEX, MATCH, LOOKUP, two-way lookups and TRANSPOSE, importing text files, Text to Columns, Remove Duplicates and combining data from two sources, SUBTOTAL, subtotals and grouped rows, pivot tables and pivot charts, comparative and combination charts, secondary axes, axis scales, chart labels and pie sectors, what-if models, scenarios, Goal Seek and testing a model",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
     "before": "Best after Excel Intermediate. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. You can do every lesson on this page, even without Excel. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -88,7 +86,11 @@ COURSE = {
                      "alt": "A combination chart with blue columns from Monday to Friday and an orange line. The columns use the scale on the left and the line uses the scale on the right"},
          "file": "section-8.json", "notes": "notes-8.json",
          "practice": {"file": "excel-advanced/section-8-practice.xlsx", "answer": "excel-advanced/section-8-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 9)],
+        {"number": 9, "title": "What-if Models and Final Paper", "summary": "Build a model with costs and profit, compare scenarios, work backwards with Goal Seek and test your model. Two exam-style papers and a certificate are coming next.",
+         "picture": {"src": "excel-advanced/section-9-what-if-models.svg", "width": 480, "height": 340,
+                     "alt": "A model with inputs on the left and a profit on the right. A blue arrow says What if and goes from the inputs to the profit. An orange arrow says Goal Seek and goes back"},
+         "file": "section-9.json"},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 10)],
 }
 
 
