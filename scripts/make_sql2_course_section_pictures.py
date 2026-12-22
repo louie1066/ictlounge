@@ -56,4 +56,16 @@ for r, (a, b) in enumerate((("name", "order"), ("Vera", "1"), ("Vera", "58"), ("
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "LEFT JOIN: keep every row", 21, True)
 c.add(3, "section-3-more-tables.svg", p)
 
+# 4 Subqueries and CASE
+p = Pic("A small query box sits inside a larger one and works out an average price. Below, arrows sort the price 7.99 into Budget, 19.99 into Standard and 59.99 into Premium")
+p.rect(20, 14, 440, 92, BLUE); p.text(130, 68, "price >", 24, True)
+p.rect(210, 30, 230, 60, AMBER); p.text(325, 68, "( average )", 22, True)
+for k, (price, band, col) in enumerate((("7.99", "Budget", GREEN), ("19.99", "Standard", AMBER), ("59.99", "Premium", PURPLE))):
+    y = 122 + k * 48
+    p.rect(60, y, 100, 38, WHITE); p.text(110, y + 26, price, 19)
+    p.line(f"M170 {y + 19}H252")
+    p.rect(264, y, 150, 38, col); p.text(339, y + 26, band, 19, True)
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "Queries inside queries", 21, True)
+c.add(4, "section-4-subqueries.svg", p)
+
 c.patch()
