@@ -8691,6 +8691,40 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .wd-look-web { padding: 1px 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.3em; color: #1d4ed8; background: #fef9c3; }
 .wd-look-poster { font-family: Impact, "Arial Narrow", sans-serif; font-size: 1.35em; color: #b91c1c; }
 .wd-look-note { font-family: "Segoe Print", "Bradley Hand", cursive; color: #15803d; }
+/* Section 3: the formats made with the Font buttons (formatOf in js/word-course.js). Sizes are for a page whose normal size is 12 pt */
+.wd-b { font-weight: 700; }
+.wd-i { font-style: italic; }
+.wd-u { text-decoration: underline; }
+.wd-f-aptos { font-family: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; }
+.wd-f-arial { font-family: Arial, Helvetica, sans-serif; }
+.wd-f-calibri { font-family: Calibri, Carlito, sans-serif; }
+.wd-f-comic { font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive; }
+.wd-f-georgia { font-family: Georgia, "Noto Serif", serif; }
+.wd-f-impact { font-family: Impact, "Arial Narrow", "Roboto Condensed", sans-serif; }
+.wd-f-times { font-family: "Times New Roman", Times, serif; }
+.wd-f-verdana { font-family: Verdana, "DejaVu Sans", sans-serif; }
+.wd-s-8 { font-size: 0.667em; } .wd-s-9 { font-size: 0.75em; } .wd-s-10 { font-size: 0.833em; } .wd-s-11 { font-size: 0.917em; } .wd-s-12 { font-size: 1em; } .wd-s-14 { font-size: 1.167em; }
+.wd-s-16 { font-size: 1.333em; } .wd-s-18 { font-size: 1.5em; } .wd-s-20 { font-size: 1.667em; } .wd-s-22 { font-size: 1.833em; } .wd-s-24 { font-size: 2em; } .wd-s-26 { font-size: 2.167em; }
+.wd-s-28 { font-size: 2.333em; } .wd-s-36 { font-size: 3em; } .wd-s-48 { font-size: 4em; } .wd-s-72 { font-size: 6em; }
+.wd-c-auto { color: #1f1f1f; } .wd-c-darkred { color: #c00000; } .wd-c-red { color: #ff0000; } .wd-c-orange { color: #ffc000; } .wd-c-yellow { color: #ffff00; } .wd-c-lightgreen { color: #92d050; }
+.wd-c-green { color: #00b050; } .wd-c-lightblue { color: #00b0f0; } .wd-c-blue { color: #0070c0; } .wd-c-darkblue { color: #002060; } .wd-c-purple { color: #7030a0; } .wd-c-lightgrey { color: #bfbfbf; }
+.wd-h-none { background: none; } .wd-h-yellow { background: #ffff00; } .wd-h-brightgreen { background: #00ff00; } .wd-h-turquoise { background: #00ffff; } .wd-h-pink { background: #ff00ff; }
+.wd-sup, .wd-sub { position: relative; font-size: 0.66em; line-height: 0; vertical-align: baseline; }
+.wd-sup { top: -0.55em; }
+.wd-sub { top: 0.25em; }
+.wd-page.is-paint { cursor: copy; }
+.wd-rb-bold { font-weight: 700; } .wd-rb-italic { font-family: Georgia, serif; font-style: italic; } .wd-rb-underline span { text-decoration: underline; }
+.wd-rb-font { min-width: 10.6rem; } .wd-rb-size { min-width: 3.9rem; }
+.wd-rb-menu { justify-content: space-between; }
+.wd-rb-menu::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 2px 0 3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.wd-colour-a { padding: 0 3px; font-weight: 700; line-height: 1.15; border-bottom: 5px solid #1f1f1f; box-shadow: 0 1px 0 var(--wd-line); }
+.wd-menu { display: flex; flex-wrap: wrap; gap: 6px; }
+.wd-opt { display: inline-flex; align-items: center; gap: 7px; min-width: 44px; min-height: 40px; padding: 2px 11px; justify-content: center; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; cursor: pointer; }
+.wd-opt:not([class*="wd-f-"]) { font-family: inherit; }
+.wd-opt:hover { border-color: var(--wd-blue); }
+.wd-opt:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.wd-opt[aria-pressed="true"] { border-color: var(--wd-blue); box-shadow: inset 0 0 0 2px var(--wd-blue); }
+.wd-dot { flex: none; width: 20px; height: 20px; border: 1px solid #64748b; border-radius: 3px; }
 .wd-err { text-decoration: underline wavy #d11a1a; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
 .wd-err-g { text-decoration: underline double #185abd; }
 .wd-hit { background: #fff3a3; }

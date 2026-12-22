@@ -3,8 +3,8 @@ Run: python3 generate.py, python3 -m http.server 8765 in build/, then python3 sc
 import asyncio, json
 from playwright.async_api import async_playwright
 KEY="computelounge-wordcourse-v1"; B="http://localhost:8765/word-course/"
-S={n:[l["id"] for l in json.load(open(f"content/word-course/section-{n}.json"))["lessons"]] for n in (1,2)}
-L=S[1]+S[2]+["section-1-notes","section-2-notes","index"]
+S={n:[l["id"] for l in json.load(open(f"content/word-course/section-{n}.json"))["lessons"]] for n in (1,2,3)}
+L=S[1]+S[2]+S[3]+["section-1-notes","section-2-notes","section-3-notes","index"]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome"); bad=0; seen=0
@@ -20,7 +20,7 @@ async def main():
                         if over>1: bad+=1; print("WIDE",th,w,l,k+1,over)
                     if r.status!=200 or errs: bad+=1; print("ERR",l,errs[:2]); errs.clear()
                 await c.close()
-        for th,w,l,k in (("light",1280,S[2][0],0),("dark",390,S[2][2],0),("dark",1280,S[2][5],0),("light",390,S[2][3],2),("dark",768,S[2][4],2),("light",1280,"index",None)):
+        for th,w,l,k in (("light",1280,S[3][0],0),("dark",390,S[3][1],2),("dark",1280,S[3][2],2),("light",390,S[3][3],2),("dark",768,S[3][4],2),("light",1280,S[3][6],8),("light",390,"section-3-notes",None),("light",1280,"index",None)):
             c=await b.new_context(viewport={"width":w,"height":1000},has_touch=w<1000,is_mobile=w<768); await c.add_init_script(init(th,{"done":{},"reached":{l:k or 0},"code":{},"last":"","help":{}})); pg=await c.new_page(); await pg.goto(B+l+".html"); await pg.wait_for_timeout(400)
             for y in range(0,5000,800): await pg.evaluate(f"window.scrollTo(0,{y})"); await pg.wait_for_timeout(30)
             await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(100); await pg.screenshot(path=f"/tmp/s-{l[:12]}-{w}.png",full_page=True); await c.close()

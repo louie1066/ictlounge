@@ -1,0 +1,998 @@
+{
+ "title": "Section 3 Notes: Making Text Look Good",
+ "summary": "Detailed notes for Word Basic Section 3: bold, italic and underline, fonts and sizes, colour and highlight, Change Case, superscript and subscript, the Format Painter, Clear All Formatting and readable text, with diagrams, pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "bold-italic-and-underline",
+   "lesson": "bold-italic-and-underline",
+   "title": "Bold, italic and underline",
+   "intro": "<p>These three formats change how a word looks, not what it says.</p><ul><li><strong>Bold</strong> is for words people must not miss.</li><li><strong>Italic</strong> is often for titles of books, films and games.</li><li><strong>Underline</strong> can look like a link on a screen, so use it with care.</li></ul>",
+   "terms": [
+    {
+     "term": "Bold",
+     "say": "Makes text thicker and darker so that it stands out."
+    },
+    {
+     "term": "Italic",
+     "say": "Makes text lean to the right, often for the title of a book or film."
+    },
+    {
+     "term": "Underline",
+     "say": "Puts a line under text."
+    }
+   ],
+   "steps": [
+    "Select the words you want to change.",
+    "Press <kbd>Ctrl</kbd> + <kbd>B</kbd>, <kbd>Ctrl</kbd> + <kbd>I</kbd> or <kbd>Ctrl</kbd> + <kbd>U</kbd>, or click the button.",
+    "To turn it off, select the words and press the same keys again."
+   ],
+   "word": {
+    "path": "Home > Bold, Italic or Underline",
+    "win": "Ctrl + B (bold), Ctrl + I (italic), Ctrl + U (underline)",
+    "mac": "Command + B (bold), Command + I (italic), Command + U (underline)",
+    "note": "The buttons are in the Font group. If the cursor is inside a word, Word changes the whole word, so you do not have to select it."
+   },
+   "images": [
+    {
+     "src": "word-course/bold-italic-underline.svg",
+     "alt": "Ctrl and B makes a word bold, so it is thicker and darker. Ctrl and I makes it italic, so it leans to the right. Ctrl and U underlines it, so it has a line under it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One word that matters",
+    "intro": "<p>Make <strong>not</strong> bold, so nobody misses it.</p>",
+    "doc": {
+     "paras": [
+      "Please do not feed the ducks."
+     ],
+     "tools": [
+      "select",
+      "biu"
+     ]
+    },
+    "explain": [
+     "Double-click the word not.",
+     "Click <strong>B</strong>. The button gets a blue border to show that bold is on.",
+     "Click <strong>B</strong> again to turn it off."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making a whole page bold",
+     "why": "If everything is bold, nothing stands out.",
+     "right": "Make only a few important words bold"
+    },
+    {
+     "wrong": "Clicking B before you select the text",
+     "why": "Then bold is on for the next words you type, not for the words already there.",
+     "right": "Select first, then click B"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Do not be late",
+     "task": "<p>Make <strong>nine</strong> bold.</p>",
+     "starter": {
+      "paras": [
+       "The exam starts at nine."
+      ],
+      "tools": [
+       "select",
+       "biu"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The exam starts at nine.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          4,
+          "b"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Double-click nine and press Ctrl + B.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the formats",
+     "task": "<p>Put the game title <strong>Star Garden</strong> in italics and take the underline off <strong>best</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The best game I have played is Star Garden.",
+        "m": [
+         [
+          4,
+          ""
+         ],
+         [
+          4,
+          "u"
+         ],
+         [
+          35,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "biu"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The best game I have played is Star Garden.",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          11,
+          "i"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Drag across Star Garden and press Ctrl + I. Double-click best and press Ctrl + U to turn the underline off.</p>"
+    }
+   ],
+   "remember": [
+    "Select the text first, then press Ctrl + B, Ctrl + I or Ctrl + U.",
+    "Press the same keys again to turn it off."
+   ]
+  },
+  {
+   "id": "font-and-size",
+   "lesson": "font-and-size",
+   "title": "Font and size",
+   "intro": "<p>The <strong>font</strong> is the design of the letters. The <strong>font size</strong> is how big they are, measured in points (pt).</p><p>Use one font and one size for all your main text. Give the title a bigger size, so people read it first.</p>",
+   "terms": [
+    {
+     "term": "Font",
+     "say": "The design of the letters, such as Arial or Times New Roman."
+    },
+    {
+     "term": "Font size",
+     "say": "How big the letters are."
+    },
+    {
+     "term": "Point (pt)",
+     "say": "The unit for font size. A bigger number means bigger letters."
+    }
+   ],
+   "steps": [
+    "Select the text. Press <kbd>Ctrl</kbd> + <kbd>A</kbd> if you want to change everything.",
+    "Click the arrow beside the font name and choose a font.",
+    "Click the arrow beside the size and choose a number.",
+    "Select the title and make it bigger, such as 20 to 28 pt."
+   ],
+   "word": {
+    "path": "Home > Font or Font Size",
+    "note": "Click the small arrow beside the name to see the list. Word can show more fonts than our page. A font can only show on a computer that has it, so your page may look a little different on another computer.",
+    "win": "Ctrl + Shift + > (bigger), Ctrl + Shift + < (smaller)"
+   },
+   "images": [
+    {
+     "src": "word-course/same-words-different-fonts.svg",
+     "alt": "The words Good day in three fonts: Arial, Times New Roman and Courier New. The letters have a different design in each one",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/sizes-in-points.svg",
+     "alt": "The word Hello at 12, 18, 24 and 36 points. 12 points suits main text, 24 a title and 36 a poster title. A bigger number means bigger letters, and 72 points is one inch",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From plain to clear",
+    "intro": "<p>Give the title a bigger size, and see how the page changes.</p>",
+    "doc": {
+     "paras": [
+      "Pet show",
+      "Bring your pet to the field on Sunday.",
+      "Prizes for every animal."
+     ],
+     "tools": [
+      "select",
+      "font"
+     ]
+    },
+    "explain": [
+     "Click three times in <strong>Pet show</strong>.",
+     "Click <strong>12</strong> and choose <strong>28</strong>.",
+     "Now you can see at once what the page is about."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making text bigger to fill the page",
+     "why": "A long text at 18 pt is tiring to read.",
+     "right": "Keep main text at 11 or 12 pt and add more facts if you need them"
+    },
+    {
+     "wrong": "Changing the size of one line at a time",
+     "why": "It is easy to miss a line, and then the sizes do not match.",
+     "right": "Select all the main text first, then choose one size"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A bigger title",
+     "task": "<p>Make the title <strong>24 pt</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Our school garden",
+       "We grow beans, carrots and mint."
+      ],
+      "tools": [
+       "select",
+       "font"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Our school garden",
+        "look": "s:24"
+       },
+       "We grow beans, carrots and mint."
+      ]
+     },
+     "explain": "<p>Click three times in the title, click the size and choose 24.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "One look for the text",
+     "task": "<p>Make all the text <strong>Verdana</strong>. Then make the title <strong>20 pt</strong> and the other lines <strong>12 pt</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Computer club",
+        "look": "f:times s:11"
+       },
+       {
+        "t": "Learn to make a game.",
+        "look": "f:comic s:16"
+       },
+       {
+        "t": "No experience needed.",
+        "look": "s:9"
+       }
+      ],
+      "tools": [
+       "select",
+       "font"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Computer club",
+        "look": "f:verdana s:20"
+       },
+       {
+        "t": "Learn to make a game.",
+        "look": "f:verdana"
+       },
+       {
+        "t": "No experience needed.",
+        "look": "f:verdana"
+       }
+      ]
+     },
+     "explain": "<p>Press Ctrl + A, then choose Verdana and 12. Select only the title and choose 20.</p>"
+    }
+   ],
+   "remember": [
+    "Use one size for all your main text and a bigger size for the title."
+   ]
+  },
+  {
+   "id": "text-colour-and-highlight",
+   "lesson": "text-colour-and-highlight",
+   "title": "Text colour and highlight",
+   "intro": "<p><strong>Font colour</strong> changes the letters. A <strong>highlight</strong> colours the space behind them.</p><p>Some people cannot tell some colours apart, and a black printer shows no colour at all. If a colour means something, say it in another way too.</p>",
+   "terms": [
+    {
+     "term": "Font colour",
+     "say": "The colour of the letters."
+    },
+    {
+     "term": "Highlight",
+     "say": "Puts a bright colour behind text, like a highlighter pen."
+    }
+   ],
+   "steps": [
+    "Select the text.",
+    "Click the arrow beside <strong>Font Color</strong> or <strong>Text Highlight Color</strong>.",
+    "Choose a colour.",
+    "To remove a highlight, select the text and choose <strong>No Color</strong>. For black letters, choose <strong>Automatic</strong>."
+   ],
+   "word": {
+    "path": "Home > Font Color or Text Highlight Color",
+    "note": "Click the small arrow beside the button to choose a colour, or <strong>No Color</strong> to remove the highlight."
+   },
+   "images": [
+    {
+     "src": "word-course/colour-or-highlight.svg",
+     "alt": "The word Today twice. With a font colour the letters are red. With a highlight the letters stay black and the background is yellow. To remove a highlight, choose No Color",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Notes for yourself",
+    "intro": "<p>Highlight the part you still have to check.</p>",
+    "doc": {
+     "paras": [
+      "The castle was built in 1290.",
+      "Ask the guide about the bridge."
+     ],
+     "tools": [
+      "select",
+      "colour"
+     ]
+    },
+    "explain": [
+     "Click three times in the second line.",
+     "Click <strong>Highlight</strong> and choose <strong>Yellow</strong>.",
+     "When you have finished, choose <strong>No Color</strong> to remove it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Writing: the red words are important",
+     "why": "Some readers cannot see which words are red.",
+     "right": "Make the words bold as well, or add the word Important"
+    },
+    {
+     "wrong": "Choosing a white font colour to hide a highlight",
+     "why": "The highlight is still there, and now nobody can read the words.",
+     "right": "Choose No Color for the highlight"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A blue title",
+     "task": "<p>Make the title <strong>Dark Blue</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Ocean animals",
+        "look": "b s:20"
+       },
+       "A blue whale is longer than a bus."
+      ],
+      "tools": [
+       "select",
+       "colour"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Ocean animals",
+        "look": "b s:20 c:darkblue"
+       },
+       "A blue whale is longer than a bus."
+      ]
+     },
+     "explain": "<p>Click three times in the title, click the A button and choose Dark Blue.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Clean up the highlights",
+     "task": "<p>Leave a yellow highlight only on <strong>Tuesday</strong>. Remove the others.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Homework is for Tuesday.",
+        "m": [
+         [
+          8,
+          "h:pink"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          7,
+          "h:yellow"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Read page 14 first.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          7,
+          "h:turquoise"
+         ],
+         [
+          7,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "colour"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Homework is for Tuesday.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          7,
+          "h:yellow"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       "Read page 14 first."
+      ]
+     },
+     "explain": "<p>Select Homework and choose No Color. Do the same with page 14.</p>"
+    }
+   ],
+   "remember": [
+    "Choose No Color to remove a highlight.",
+    "Do not use colour as the only way to show that something is important."
+   ]
+  },
+  {
+   "id": "case-superscript-and-subscript",
+   "lesson": "case-superscript-and-subscript",
+   "title": "Case, superscript and subscript",
+   "intro": "<p><strong>Change Case</strong> switches between small and capital letters for you.</p><p><strong>Superscript</strong> puts small text above the line, as in m². <strong>Subscript</strong> puts it below the line, as in H₂O.</p>",
+   "terms": [
+    {
+     "term": "Change Case",
+     "say": "Switches text between small letters and capital letters without typing it again."
+    },
+    {
+     "term": "Superscript",
+     "say": "Small text that sits above the normal line, such as the 2 in 10²."
+    },
+    {
+     "term": "Subscript",
+     "say": "Small text that sits below the normal line, such as the 2 in H₂O."
+    }
+   ],
+   "steps": [
+    "To change the case, select the text, click <strong>Aa</strong> and choose a case. You can also press <kbd>Shift</kbd> + <kbd>F3</kbd>.",
+    "Check names yourself. They need a capital letter.",
+    "For a small number, select <strong>only</strong> that number.",
+    "Click <strong>x²</strong> to move it up or <strong>x₂</strong> to move it down."
+   ],
+   "word": {
+    "path": "Home > Change Case, Superscript or Subscript",
+    "note": "The buttons show <strong>x²</strong> and <strong>x₂</strong>. Click the same button again to go back to normal.",
+    "win": "Shift + F3 (changes the case)",
+    "mac": "Fn + Shift + F3 (changes the case)"
+   },
+   "images": [
+    {
+     "src": "word-course/change-case.svg",
+     "alt": "A sentence typed with Caps Lock on: mY BLUE BAG IS LOST. Change Case can turn it into sentence case, lowercase, uppercase or a capital letter for each word, without typing it again",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/superscript-and-subscript.svg",
+     "alt": "In 10 squared the small 2 is a superscript: it sits higher than the normal line. In H2O the small 2 is a subscript: it sits lower. Superscript is used for powers and units, and subscript for chemical formulas",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A title and a unit",
+    "intro": "<p>Change the title to <strong>UPPERCASE</strong> and move the 2 up.</p>",
+    "doc": {
+     "paras": [
+      "room for rent",
+      "The room is 14 m2."
+     ],
+     "tools": [
+      "select",
+      "case"
+     ]
+    },
+    "explain": [
+     "Click three times in the title, click <strong>Aa</strong> and choose <strong>UPPERCASE</strong>.",
+     "Click just after the 2, hold <kbd>Shift</kbd> and press the left arrow once.",
+     "Click <strong>x²</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Selecting all of m2 before you click x²",
+     "why": "Then the m goes up too.",
+     "right": "Select only the 2"
+    },
+    {
+     "wrong": "Writing long texts in UPPERCASE",
+     "why": "Whole sentences in capitals are slow to read, and they can look like shouting.",
+     "right": "Use sentence case, and bold for a word that matters"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Caps Lock again",
+     "task": "<p>Change this to sentence case.</p>",
+     "starter": {
+      "paras": [
+       "wE ARE CLOSED TODAY. pLEASE COME BACK TOMORROW."
+      ],
+      "tools": [
+       "select",
+       "case"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "We are closed today. Please come back tomorrow."
+      ]
+     },
+     "explain": "<p>Press Ctrl + A, click Aa and choose Sentence case. If there were a name in the text, you would have to give it a capital letter yourself.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Air",
+     "task": "<p>Make the <strong>2</strong> in O2 and the <strong>2</strong> in CO2 subscripts.</p>",
+     "starter": {
+      "paras": [
+       "We breathe in O2 and breathe out CO2."
+      ],
+      "tools": [
+       "select",
+       "case"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "We breathe in O2 and breathe out CO2.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "sub"
+         ],
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "sub"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Select one 2 at a time and click x₂. O₂ is oxygen and CO₂ is carbon dioxide.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A maths rule",
+     "task": "<p>Make both small numbers superscripts, so the line says 3 squared plus 4 squared equals 25.</p>",
+     "starter": {
+      "paras": [
+       "32 + 42 = 25"
+      ],
+      "tools": [
+       "select",
+       "case"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "32 + 42 = 25",
+        "m": [
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "sup"
+         ],
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "sup"
+         ],
+         [
+          5,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Select the 2 after the 3 and click x². Do the same with the 2 after the 4. Leave the 2 in 25 alone. Now it is right: 9 + 16 = 25.</p>"
+    }
+   ],
+   "remember": [
+    "Press Shift + F3 to change the case.",
+    "Superscript goes up and subscript goes down."
+   ]
+  },
+  {
+   "id": "format-painter-and-clear-formatting",
+   "lesson": "format-painter-and-clear-formatting",
+   "title": "Format Painter and Clear All Formatting",
+   "intro": "<p>The <strong>Format Painter</strong> copies the look of some text and puts it on other text. The words stay the same.</p><p><strong>Clear All Formatting</strong> does the opposite: it takes the formats away. Only a highlight stays.</p>",
+   "terms": [
+    {
+     "term": "Format Painter",
+     "say": "Copies the look of some text and puts it on other text."
+    },
+    {
+     "term": "Clear All Formatting",
+     "say": "Takes the selected text back to its normal look."
+    }
+   ],
+   "steps": [
+    "Select text that has the look you want.",
+    "Click <strong>Format Painter</strong> once, or double-click it to paint many times.",
+    "Select the text you want to change.",
+    "If you double-clicked, press <kbd>Esc</kbd> when you have finished.",
+    "To start again, select the text and click <strong>Clear All Formatting</strong>."
+   ],
+   "word": {
+    "path": "Home > Format Painter, or Home > Clear All Formatting",
+    "win": "Ctrl + Alt + C (copy the look), Ctrl + Alt + V (paste the look)",
+    "note": "The button is a paintbrush in the Clipboard group."
+   },
+   "images": [
+    {
+     "src": "word-course/format-painter.svg",
+     "alt": "Select the red heading Monday, click Format Painter, then select Tuesday. Tuesday gets the same look, but its words do not change. Click once to paint one time, or double-click to paint many times and press Esc to stop",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/clear-all-formatting.svg",
+     "alt": "Three lines with different fonts, sizes and colours. After Clear All Formatting they all have the normal look of the page. A yellow highlight is still there, and No Color removes it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three matching names",
+    "intro": "<p>Give <strong>Yuki</strong> and <strong>Rosa</strong> the look of <strong>Omar</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Omar brings the drinks.",
+       "m": [
+        [
+         4,
+         "b c:darkred"
+        ],
+        [
+         19,
+         ""
+        ]
+       ]
+      },
+      "Yuki brings the plates.",
+      "Rosa brings the music."
+     ],
+     "tools": [
+      "select",
+      "paint"
+     ]
+    },
+    "explain": [
+     "Double-click the word Omar.",
+     "Double-click <strong>Format Painter</strong>.",
+     "Double-click Yuki, then Rosa.",
+     "Press <kbd>Esc</kbd>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Copy and paste to get the same look",
+     "why": "That brings the words too.",
+     "right": "Use the Format Painter, which copies only the look"
+    },
+    {
+     "wrong": "Thinking Clear All Formatting did not work",
+     "why": "The highlight is still there, but the other formats have gone.",
+     "right": "Choose No Color to remove the highlight as well"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Paint one heading",
+     "task": "<p>Give <strong>Afternoon</strong> the same look as <strong>Morning</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Morning",
+        "look": "b s:16 c:purple"
+       },
+       "We visit the farm.",
+       "Afternoon",
+       "We walk by the river."
+      ],
+      "tools": [
+       "select",
+       "paint"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Morning",
+        "look": "b s:16 c:purple"
+       },
+       "We visit the farm.",
+       {
+        "t": "Afternoon",
+        "look": "b s:16 c:purple"
+       },
+       "We walk by the river."
+      ]
+     },
+     "explain": "<p>Double-click Morning, click Format Painter, then double-click Afternoon.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Start again",
+     "task": "<p>Take both lines back to the normal look. Remove the highlight too.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The lift is broken.",
+        "look": "b i s:22 c:red"
+       },
+       {
+        "t": "Please use the stairs.",
+        "look": "f:comic h:brightgreen"
+       }
+      ],
+      "tools": [
+       "select",
+       "paint",
+       "colour"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The lift is broken.",
+       "Please use the stairs."
+      ]
+     },
+     "explain": "<p>Press Ctrl + A and click Clear All Formatting. Then click Highlight and choose No Color.</p>"
+    }
+   ],
+   "remember": [
+    "Click Format Painter once to use it once.",
+    "Double-click it to use it many times, then press Esc to stop."
+   ]
+  },
+  {
+   "id": "readable-text",
+   "lesson": "readable-text",
+   "title": "Readable text",
+   "intro": "<p>A good page is easy to read for everybody. Check three things:</p><ul><li><strong>Contrast:</strong> is the text very different from the paper?</li><li><strong>Fonts:</strong> are there only one or two, and are they plain?</li><li><strong>Size:</strong> is the main text 11 or 12 pt?</li></ul>",
+   "terms": [
+    {
+     "term": "Contrast",
+     "say": "How different the text colour is from the colour behind it."
+    },
+    {
+     "term": "Sans serif font",
+     "say": "A font with no small lines at the ends of its letters, such as Arial."
+    }
+   ],
+   "steps": [
+    "Look at your page from one big step away. Can you still read it?",
+    "Change pale text to <strong>Automatic</strong> or another dark colour.",
+    "Choose one plain font for the main text.",
+    "Set the main text to 11 or 12 pt.",
+    "Make only the title and the headings bigger."
+   ],
+   "word": {
+    "path": "Home > Font Color",
+    "note": "Click the small arrow beside the button to choose a colour. Choose <strong>Automatic</strong> to go back to black."
+   },
+   "images": [
+    {
+     "src": "word-course/weak-and-strong-contrast.svg",
+     "alt": "The words Exit is here in six colour pairs. Light grey on white, yellow on white and blue on dark blue have weak contrast and are hard to read. Black on white, dark blue on white and white on dark blue have strong contrast",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/serif-and-sans-serif.svg",
+     "alt": "The word Till in two fonts. In a serif font, such as Times New Roman, the letters have small lines at their ends. In a sans serif font, such as Arial, the ends are plain. Sans means without",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Find the weak spots",
+    "intro": "<p>Two lines on this page are hard to read. Can you see why?</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Fire exit",
+       "look": "b s:24"
+      },
+      {
+       "t": "Turn left at the end.",
+       "look": "c:lightgreen"
+      },
+      {
+       "t": "Do not use the lift.",
+       "look": "s:8"
+      }
+     ],
+     "tools": [
+      "select",
+      "font",
+      "colour"
+     ]
+    },
+    "explain": [
+     "The second line is light green on white, so the contrast is weak. Choose <strong>Automatic</strong>.",
+     "The third line is only 8 pt. Choose <strong>12</strong>.",
+     "The title is big, bold and dark, so it is fine."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Yellow or light grey letters on white paper",
+     "why": "The two colours are too close, so the words almost disappear.",
+     "right": "Use black, dark blue or another dark colour"
+    },
+    {
+     "wrong": "A new font for every line",
+     "why": "The reader looks at the fonts, not at the message.",
+     "right": "Use one font for the text, and one more for the title if you like"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Stronger colours",
+     "task": "<p>Give both lines the normal black colour.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Quiet, please",
+        "look": "c:orange"
+       },
+       {
+        "t": "People are working.",
+        "look": "c:lightblue"
+       }
+      ],
+      "tools": [
+       "select",
+       "colour"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Quiet, please",
+       "People are working."
+      ]
+     },
+     "explain": "<p>Press Ctrl + A, click the A button and choose Automatic.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Easy to read",
+     "task": "<p>Make all the text <strong>Arial</strong> and <strong>12 pt</strong>. Then make the title <strong>24 pt</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Chess evening",
+        "look": "f:impact s:10"
+       },
+       {
+        "t": "Bring your own board if you have one.",
+        "look": "f:comic s:9"
+       },
+       {
+        "t": "We finish at eight.",
+        "look": "f:times s:16"
+       }
+      ],
+      "tools": [
+       "select",
+       "font"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Chess evening",
+        "look": "f:arial s:24"
+       },
+       {
+        "t": "Bring your own board if you have one.",
+        "look": "f:arial"
+       },
+       {
+        "t": "We finish at eight.",
+        "look": "f:arial"
+       }
+      ]
+     },
+     "explain": "<p>Press Ctrl + A, then choose Arial and 12. Select the title and choose 24.</p>"
+    }
+   ],
+   "remember": [
+    "Use dark text on a light background.",
+    "Use one or two fonts, and make your main text 11 or 12 pt."
+   ]
+  }
+ ]
+}

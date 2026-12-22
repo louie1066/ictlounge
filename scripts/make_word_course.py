@@ -7,7 +7,7 @@ from pathlib import Path
 from make_word_diagrams import ALT
 
 WC = Path(__file__).resolve().parent.parent / "content" / "word-course"
-BUILT = {1: "section-1-meet-word", 2: "section-2-selecting-and-editing"}   # section number -> its picture
+BUILT = {1: "section-1-meet-word", 2: "section-2-selecting-and-editing", 3: "section-3-making-text-look-good"}   # section number -> its picture
 SECTIONS = [
     ("Meet Word", "Find out what a word processor does, find your way around the Word window, type, move the cursor, fix mistakes, undo and save."),
     ("Selecting and Editing", "Select words and paragraphs, cut, copy and paste, find and replace, and check your spelling."),

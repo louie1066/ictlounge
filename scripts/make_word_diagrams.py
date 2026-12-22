@@ -233,8 +233,97 @@ def section_2():
     write("what-the-checker-misses", "Three mistakes a spelling checker can miss: a letter form Ana should say from, swim in the see should say sea, and it is to hot should say too. All the wrong words are real words", p)
 
 
+def section_3():
+    word = lambda x, y, s, size=34, font="Arial, Helvetica, sans-serif", fill=INK, extra="", anchor="start": f'<text x="{x}" y="{y}" font-size="{size}" font-family="{font}" fill="{fill}" text-anchor="{anchor}" {extra} xml:space="preserve">{s}</text>'
+    serif, comic = "Georgia, 'Times New Roman', serif", "'Comic Sans MS', 'Comic Neue', cursive"
+    rule = lambda y: f'<path d="M24 {y}H616" stroke="#cbd5e1" stroke-width="2"/>'
+
+    # Course page picture
+    write("section-3-making-text-look-good", "A club notice on a page: a big bold dark blue title, a line with a yellow highlight and a line in italics, beside buttons for bold, italic, underline and font colour", [
+        page(30, 24, 306, 292), word(54, 84, "Art Club", 44, fill="#002060", extra='font-weight="700"'), '<rect x="50" y="112" width="196" height="36" fill="#ffff00"/>', word(54, 139, "Friday at 3 pm", 27),
+        word(54, 194, "Bring an old shirt.", 25), word(54, 240, "We will paint", 25), word(54, 282, "Sunset at Sea.", 25, extra='font-style="italic"'),
+        *key(360, 30, "B", w=90, h=56, size=30), *[f'<rect x="360" y="{y}" width="90" height="56" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>' for y in (102, 174, 246)],
+        word(405, 141, "I", 32, serif, extra='font-style="italic"', anchor="middle"), word(405, 212, "U", 30, extra='text-decoration="underline"', anchor="middle"), word(405, 278, "A", 30, extra='font-weight="700"', anchor="middle"), '<rect x="388" y="284" width="34" height="8" fill="#c00000"/>'], h=340, w=480)
+
+    # 1. Bold, italic, underline
+    p = [text(320, 40, "Three ways to change a word", size=26, bold=True)]
+    for y, k, s, extra, what in ((66, "Ctrl + B", "Bold", 'font-weight="700"', "thicker and darker"), (200, "Ctrl + I", "Italic", 'font-style="italic"', "leans to the right"), (334, "Ctrl + U", "Underline", 'text-decoration="underline"', "a line under it")):
+        p += [*key(24, y + 34, k, w=130, h=54, size=22, col=BLUE), page(182, y, 214, 118), word(289, y + 72, s, 38, extra=extra, anchor="middle"), text(420, y + 68, what, size=22, anchor="start")]
+    write("bold-italic-underline", "Ctrl and B makes a word bold, so it is thicker and darker. Ctrl and I makes it italic, so it leans to the right. Ctrl and U underlines it, so it has a line under it", p)
+
+    # 2. The same words in three fonts (only fonts that nearly every device has, or can copy closely)
+    p = [text(320, 40, "Same words, different fonts", size=26, bold=True)]
+    for k, (name, fam) in enumerate((("Arial", "Arial, Helvetica, sans-serif"), ("Times New Roman", "'Times New Roman', Times, serif"), ("Courier New", "'Courier New', Courier, monospace"))):
+        p += [page(24, 62 + k * 114, 592, 102), word(210, 128 + k * 114, "Good day", 50, fam, anchor="middle"), text(586, 122 + k * 114, name, size=22, fill=LINE, bold=True, anchor="end")]
+    p += [box(60, 412, 520, 50, BLUE, rx=10), text(320, 444, "A font is the design of the letters", size=22, bold=True)]
+    write("same-words-different-fonts", "The words Good day in three fonts: Arial, Times New Roman and Courier New. The letters have a different design in each one", p)
+
+    # 3. Sizes in points
+    p = [text(320, 40, "Font size is measured in points (pt)", size=25, bold=True), page(24, 62, 592, 300)]
+    for y, n in ((104, 12), (148, 18), (206, 24), (282, 36)):
+        p += [word(150, y, "Hello", round(n * 1.9, 1)), text(126, y, f"{n} pt", size=21, anchor="end", bold=True, fill=WD)]
+    p += [text(330, 104, "main text", size=21, anchor="start"), text(330, 206, "a title", size=21, anchor="start"), text(330, 282, "a poster title", size=21, anchor="start"), text(320, 342, "Real sizes are smaller than in this picture", size=18, fill=LINE),
+          box(40, 384, 560, 74, GREEN, rx=10), text(320, 414, "A bigger number means bigger letters.", size=22, bold=True), text(320, 444, "72 points is 1 inch (about 2.5 cm).", size=20)]
+    write("sizes-in-points", "The word Hello at 12, 18, 24 and 36 points. 12 points suits main text, 24 a title and 36 a poster title. A bigger number means bigger letters, and 72 points is one inch", p)
+
+    # 4. Font colour or highlight
+    p = [text(320, 40, "Colour the letters, or colour behind them", size=25, bold=True), text(166, 84, "Font colour", size=22, bold=True), text(478, 84, "Highlight", size=22, bold=True)]
+    p += [page(24, 100, 284, 160), page(336, 100, 284, 160), '<rect x="396" y="146" width="164" height="58" fill="#ffff00"/>', word(166, 192, "Today", 54, fill="#c00000", anchor="middle"), word(478, 192, "Today", 54, anchor="middle"),
+          text(166, 296, "The letters change colour", size=20), text(478, 296, "The background changes", size=20), rule(322),
+          text(46, 362, "To remove a highlight, choose", size=21, anchor="start"), box(366, 336, 170, 42, PAPER, rx=6, sw=2), '<rect x="378" y="346" width="22" height="22" fill="#ffffff" stroke="#475569" stroke-width="2"/>', text(412, 364, "No Color", size=21, anchor="start", bold=True),
+          box(40, 396, 560, 64, AMBER, rx=10), text(320, 435, "You can use both on the same word", size=21, bold=True)]
+    write("colour-or-highlight", "The word Today twice. With a font colour the letters are red. With a highlight the letters stay black and the background is yellow. To remove a highlight, choose No Color", p)
+
+    # 5. Change Case
+    p = [text(320, 40, "Change Case", size=26, bold=True), box(150, 58, 340, 54, RED, rx=8), text(320, 94, "mY BLUE BAG IS LOST.", size=25, bold=True), arrow("M320 118V142")]
+    for k, (name, s) in enumerate((("Sentence case.", "My blue bag is lost."), ("lowercase", "my blue bag is lost."), ("UPPERCASE", "MY BLUE BAG IS LOST."), ("Capitalize Each Word", "My Blue Bag Is Lost."))):
+        y = 150 + k * 62
+        p += [box(24, y, 268, 52, BLUE, rx=8, sw=2), text(158, y + 34, name, size=22, bold=True), box(306, y, 310, 52, PAPER, rx=8, sw=2), text(322, y + 34, s, size=23, anchor="start")]
+    p += [text(320, 434, "You do not need to type the words again.", size=21, bold=True), text(320, 462, "Shift + F3 goes from one kind to the next.", size=20)]
+    write("change-case", "A sentence typed with Caps Lock on: mY BLUE BAG IS LOST. Change Case can turn it into sentence case, lowercase, uppercase or a capital letter for each word, without typing it again", p)
+
+    # 6. Superscript and subscript
+    line = lambda y, x1, x2: f'<path d="M{x1} {y}H{x2}" stroke="{WD}" stroke-width="2" stroke-dasharray="7 6"/>'
+    p = [text(320, 40, "Above the line, below the line", size=26, bold=True), text(166, 84, "Superscript", size=23, bold=True, fill=GREEN[1]), text(478, 84, "Subscript", size=23, bold=True, fill=BLUE[1]), page(24, 100, 284, 210), page(336, 100, 284, 210),
+         line(236, 40, 292), line(236, 352, 604), word(84, 236, "10", 92), word(188, 190, "2", 54, fill=GREEN[1], extra='font-weight="700"'), word(382, 236, "H", 92), word(450, 256, "2", 54, fill=BLUE[1], extra='font-weight="700"'), word(482, 236, "O", 92),
+         text(166, 290, "sits higher", size=21), text(478, 290, "sits lower", size=21), text(166, 350, "10\u00b2  m\u00b2  5\u00b3", size=28, bold=True), text(166, 384, "powers and units", size=20), text(478, 350, "H\u2082O  CO\u2082", size=28, bold=True), text(478, 384, "chemical formulas", size=20),
+         box(60, 408, 520, 50, AMBER, rx=10), text(320, 440, "Select only the small character first", size=21, bold=True)]
+    write("superscript-and-subscript", "In 10 squared the small 2 is a superscript: it sits higher than the normal line. In H2O the small 2 is a subscript: it sits lower. Superscript is used for powers and units, and subscript for chemical formulas", p)
+
+    # 7. Format Painter
+    look = 'font-weight="700"'
+    p = [text(320, 40, "Copy the look, not the words", size=26, bold=True), page(20, 66, 176, 180), word(38, 116, "Monday", 31, serif, "#c00000", look), *lines(38, 160, ["Bring your", "sports shoes."], size=20, gap=32), text(108, 282, "1. Select text with", size=20), text(108, 308, "the look you like", size=20),
+         box(242, 106, 156, 96, BLUE, rx=10), '<path d="M284 126h56v24h-56zM340 134h14v28h-34v10M313 172h14v20h-14z" fill="#ffffff" stroke="#185abd" stroke-width="4" stroke-linejoin="round"/>', arrow("M202 154H236", color=WD), arrow("M404 154H438", color=WD),
+         text(320, 282, "2. Click", size=20), text(320, 308, "Format Painter", size=20, bold=True), page(444, 66, 176, 180), word(462, 116, "Tuesday", 31, serif, "#c00000", look), *lines(462, 160, ["Bring a book", "to read."], size=20, gap=32), text(532, 282, "3. Select the text", size=20), text(532, 308, "to change", size=20),
+         box(30, 336, 280, 118, GREEN, rx=10), text(170, 380, "Click once", size=23, bold=True), text(170, 414, "to paint one time", size=20), box(330, 336, 280, 118, AMBER, rx=10), text(470, 374, "Double-click", size=23, bold=True), text(470, 406, "to paint many times.", size=20), text(470, 434, "Press Esc to stop.", size=20)]
+    write("format-painter", "Select the red heading Monday, click Format Painter, then select Tuesday. Tuesday gets the same look, but its words do not change. Click once to paint one time, or double-click to paint many times and press Esc to stop", p)
+
+    # 8. Clear All Formatting
+    p = [text(320, 40, "Back to the normal look", size=26, bold=True), text(166, 84, "Before", size=22, bold=True), text(478, 84, "After", size=22, bold=True), page(24, 98, 284, 210), page(336, 98, 284, 210),
+         word(42, 150, "Big and red", 38, comic, "#c00000", look), '<rect x="38" y="238" width="196" height="36" fill="#ffff00"/>', word(42, 206, "Slanted words", 27, serif, extra='font-style="italic" text-decoration="underline"'), word(42, 264, "With highlight", 27, extra=look),
+         arrow("M312 200H332", color=WD, width=3), *lines(356, 150, ["Big and red"], size=22), *lines(356, 206, ["Slanted words"], size=22), '<rect x="352" y="242" width="146" height="30" fill="#ffff00"/>', *lines(356, 264, ["With highlight"], size=22),
+         box(40, 330, 560, 54, BLUE, rx=10), text(320, 365, "Select the text, then Clear All Formatting", size=22, bold=True), box(40, 398, 560, 62, AMBER, rx=10), text(320, 424, "The highlight is still there.", size=20, bold=True), text(320, 449, "Use Text Highlight Color > No Color for that.", size=20)]
+    write("clear-all-formatting", "Three lines with different fonts, sizes and colours. After Clear All Formatting they all have the normal look of the page. A yellow highlight is still there, and No Color removes it", p)
+
+    # 9. Contrast
+    p = [text(320, 40, "Can everybody read it?", size=26, bold=True), text(166, 84, "Weak contrast", size=22, bold=True, fill=RED[1]), text(478, 84, "Strong contrast", size=22, bold=True, fill=GREEN[1])]
+    for y, a, bg1, c, bg2 in ((98, "#bfbfbf", "#ffffff", "#1f1f1f", "#ffffff"), (204, "#ffff00", "#ffffff", "#002060", "#ffffff"), (310, "#0070c0", "#002060", "#ffffff", "#002060")):
+        for x, f, bg in ((24, a, bg1), (336, c, bg2)):
+            p += [f'<rect x="{x}" y="{y}" width="284" height="92" rx="3" fill="{bg}" stroke="{LINE}" stroke-width="3"/>', word(x + 142, y + 57, "Exit is here", 34, fill=f, anchor="middle")]
+    p += [text(320, 448, "The text and the paper need very different colours", size=21, bold=True)]
+    write("weak-and-strong-contrast", "The words Exit is here in six colour pairs. Light grey on white, yellow on white and blue on dark blue have weak contrast and are hard to read. Black on white, dark blue on white and white on dark blue have strong contrast", p)
+
+    # 10. Serif and sans serif
+    p = [text(320, 40, "Look at the ends of the letters", size=26, bold=True), text(166, 84, "Serif", size=23, bold=True, fill=AMBER[1]), text(478, 84, "Sans serif", size=23, bold=True, fill=GREEN[1]), page(24, 98, 284, 206), page(336, 98, 284, 206),
+         word(166, 244, "Till", 150, "'Times New Roman', Times, serif", anchor="middle"), word(478, 244, "Till", 150, anchor="middle"), text(166, 288, "small lines at the ends", size=20), text(478, 288, "plain ends", size=20),
+         text(166, 344, "Times New Roman, Georgia", size=20, bold=True), text(478, 344, "Arial, Verdana, Aptos", size=20, bold=True),
+         box(40, 372, 560, 84, BLUE, rx=10), text(320, 406, "Sans means without.", size=22, bold=True), text(320, 438, "Use one or two fonts in a document.", size=21)]
+    write("serif-and-sans-serif", "The word Till in two fonts. In a serif font, such as Times New Roman, the letters have small lines at their ends. In a sans serif font, such as Arial, the ends are plain. Sans means without", p)
+
+
 section_1()
 section_2()
+section_3()
 
 if __name__ == "__main__":
     print(len(ALT), "diagrams written to", OUT)

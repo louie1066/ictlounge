@@ -7,13 +7,14 @@
 
    Parts of this file:
    1. The document as data: positions, replace (with locked paragraphs), words, saved work
-   2. Checks for Submit: text, paragraphs, words, no_blank_lines, no_space_padding, saved
+   2. Checks for Submit: text, paragraphs, words, no_blank_lines, no_space_padding, saved, format, only, contrast, fonts
    3. Solutions as text, and colours for code boxes (none: Word has no code)
    4. The page: drawing it, finding the cursor, typing, phone keyboards, undo and redo, Show/Hide marks, Save box
    5. Task editor (Submit, Full screen, Reset, Undo reset) and examples on the page ([data-wd-doc])
 
    Section 2 added: looks (a paragraph can have "m", the look of each part of its text), selecting, the clipboard, Find and Replace, and
    spelling marks.
+   Section 3 added: the Font buttons (part 1b has the formats as data, "The Font buttons" in part 4 the buttons).
 
    A position is a number: every character counts 1, and so does the end of each paragraph. "\v" inside a paragraph is a line break
    (Shift + Enter).
@@ -27,12 +28,18 @@
      "save": {"folders": ["Documents", "School"], "name": "Document1"}   adds Save and the Save As box (a folder whose name starts
                                    with "OneDrive" turns AutoSave on). "saved": {"name", "folder"} in it starts with a saved file
      "tools": ["select", "clip", "text", "find"]   adds Select All; Cut, Copy and Paste; Keep Text Only; Replace (section 1 pages have none)
+                                   "biu" bold, italic, underline; "font" font and size; "colour" font colour and highlight; "case" Change Case,
+                                   superscript and subscript; "paint" Format Painter and Clear All Formatting
      "web": {"title": "...", "t": "..."}   a small web page above the page, with text to copy that has its own look
      "spell": {"recieve": ["receive"]}     words to mark with a red line, with suggestions. "grammar": {"dogs is": ["dogs are"]} is the same
                                    with a double blue line. This is a list for the lesson, not a real spelling checker
-   A paragraph can start with a look: {"t": "...", "look": "web"}. The looks are LOOKS below, drawn by .wd-look-... in css/styles.css.
+   A paragraph can start with a look: {"t": "...", "look": "web"}, or with a look for each part: {"t": "...", "m": [[4, "b s:16"], [9, ""]]}. A look is a
+   list of short words with spaces between them: one of LOOKS below (.wd-look-... in css/styles.css), then b, i, u, f:arial (FONTS), s:16 (points),
+   c:red (COLOURS), h:yellow (HIGHLIGHTS), sup or sub. generate.py and scripts/make_word_section3.py write the same words.
    A task's "solution" is the finished page, one line for each paragraph, locked ones too. A last line such as
-   "[Save as club-notice in School]" saves the page, and "[Select We meet at four.]" selects those words. */
+   "[Save as club-notice in School]" saves the page, and "[Select We meet at four.]" selects those words. "[Format Lost cat: Bold, 24 pt, Dark Red]"
+   formats words ("line 2", "everything" and "the 2 in H2O" work too) and "[Clear line 2]" takes formats away. With one of these two in a solution, the other text
+   keeps the formats it has on the starting page. */
 (function () {
   "use strict";
 
@@ -42,7 +49,8 @@
   function para(p) {
     if (typeof p === "string") { return { t: clean(p).replace(/\n/g, "\u000b"), k: false }; }
     var t = clean(p.t).replace(/\n/g, "\u000b"), q = { t: t, k: !!(p.lock || p.k) }, m = p.look ? [[t.length, p.look]] : p.m;
-    if (m && t) { q.m = m; }
+    m = m && t ? pack(unpack({ t: t, m: m })) : null;
+    if (m) { q.m = m; }
     return q;
   }
   function startParas(doc) { var l = ((doc && doc.paras) || []).map(para); return l.length ? l : [para("")]; }
@@ -56,7 +64,7 @@
   var LOOKS = ["web", "poster", "note"];
   function unpack(p) {
     var out = [];
-    (p.m || []).forEach(function (x) { for (var i = 0; i < x[0]; i++) { out.push(LOOKS.indexOf(x[1]) < 0 ? "" : x[1]); } });
+    (p.m || []).forEach(function (x) { var l = tidy(x[1]); for (var i = 0; i < x[0]; i++) { out.push(l); } });
     while (out.length < p.t.length) { out.push(""); }
     return out.slice(0, p.t.length);
   }
@@ -64,6 +72,138 @@
     var m = [];
     list.forEach(function (l) { if (m.length && m[m.length - 1][1] === l) { m[m.length - 1][0]++; } else { m.push([1, l]); } });
     return m.some(function (x) { return x[1]; }) ? m : null;
+  }
+
+  /* ---------- 1b. Formats: a look as data ---------- */
+
+  var FONTS = { aptos: "Aptos", arial: "Arial", calibri: "Calibri", comic: "Comic Sans MS", georgia: "Georgia", impact: "Impact", times: "Times New Roman", verdana: "Verdana" };
+  var SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72];
+  // Word's standard colours, with a light grey to show weak contrast
+  var COLOURS = { auto: ["Automatic", "#1f1f1f"], darkred: ["Dark Red", "#c00000"], red: ["Red", "#ff0000"], orange: ["Orange", "#ffc000"], yellow: ["Yellow", "#ffff00"],
+    lightgreen: ["Light Green", "#92d050"], green: ["Green", "#00b050"], lightblue: ["Light Blue", "#00b0f0"], blue: ["Blue", "#0070c0"], darkblue: ["Dark Blue", "#002060"],
+    purple: ["Purple", "#7030a0"], lightgrey: ["Light Grey", "#bfbfbf"] };
+  var HIGHLIGHTS = { none: ["No Color", "#ffffff"], yellow: ["Yellow", "#ffff00"], brightgreen: ["Bright Green", "#00ff00"], turquoise: ["Turquoise", "#00ffff"], pink: ["Pink", "#ff00ff"] };
+  var BASE = { web: { f: "georgia", s: 16, hex: "#1d4ed8", back: "#fef9c3" }, poster: { f: "impact", s: 16, hex: "#b91c1c" }, note: { fname: "Segoe Print", s: 12, hex: "#15803d" } };
+
+  function readLook(l) {   // "b s:16" -> {b: true, s: 16}
+    var o = {};
+    String(l || "").split(" ").forEach(function (x) {
+      var v = x.slice(2);
+      if (LOOKS.indexOf(x) >= 0) { o.base = x; }
+      else if (x === "b" || x === "i" || x === "u") { o[x] = true; }
+      else if (x === "sup" || x === "sub") { o.v = x; }
+      else if (/^f:/.test(x) && FONTS[v]) { o.f = v; }
+      else if (/^s:/.test(x) && Number(v) >= 1 && Number(v) <= 200) { o.s = Number(v); }
+      else if (/^c:/.test(x) && COLOURS[v]) { o.c = v; }
+      else if (/^h:/.test(x) && HIGHLIGHTS[v]) { o.h = v; }
+    });
+    return o;
+  }
+  function writeLook(o) {   // always in the same order, and without what the page has anyway
+    var own = !o.base, out = [];
+    if (o.base) { out.push(o.base); }
+    ["b", "i", "u"].forEach(function (k) { if (o[k]) { out.push(k); } });
+    if (o.f && !(own && o.f === "aptos")) { out.push("f:" + o.f); }
+    if (o.s && !(own && o.s === 12)) { out.push("s:" + o.s); }
+    if (o.c && !(own && o.c === "auto")) { out.push("c:" + o.c); }
+    if (o.h && !(own && o.h === "none")) { out.push("h:" + o.h); }
+    if (o.v) { out.push(o.v); }
+    return out.join(" ");
+  }
+  var TIDY = {};
+  function tidy(l) { if (!l) { return ""; } if (!(l in TIDY)) { TIDY[l] = writeLook(readLook(l)); } return TIDY[l]; }
+  function lookClass(l) {   // the classes in css/styles.css that draw a look
+    return l ? l.split(" ").map(function (x) { return LOOKS.indexOf(x) >= 0 ? "wd-look wd-look-" + x : "wd-" + x.replace(":", "-"); }).join(" ") : "";
+  }
+  function formatOf(l) {   // what a look comes to: every format, with the page's own where the look says nothing
+    var o = readLook(l), b = BASE[o.base] || {};
+    return { bold: !!o.b, italic: !!o.i, underline: !!o.u, font: o.f ? FONTS[o.f] : b.fname || FONTS[b.f || "aptos"], size: o.s || b.s || 12,
+      colour: o.c ? COLOURS[o.c][0] : b.hex ? "From the website" : "Automatic", highlight: o.h && o.h !== "none" ? HIGHLIGHTS[o.h][0] : "", script: o.v || "",
+      hex: o.c ? COLOURS[o.c][1] : b.hex || COLOURS.auto[1], back: o.h ? HIGHLIGHTS[o.h][1] : b.back || "#ffffff" };
+  }
+  function changeLook(l, set) {   // set: {b: true, s: 16, v: ""...}. {clear: true} leaves only the highlight, as Word does
+    var o = readLook(l);
+    if (set.clear) { return writeLook(o.h && o.h !== "none" ? { h: o.h } : {}); }
+    Object.keys(set).forEach(function (k) { o[k] = set[k]; });
+    return writeLook(o);
+  }
+  /* Changes the look of the characters from a to b: fn(look) gives the new one. Locked paragraphs stay as they are. */
+  function reshape(paras, a, b, fn) {
+    var base = 0;
+    return paras.map(function (p) {
+      var from = Math.max(0, a - base), to = Math.min(p.t.length, b - base), q = { t: p.t, k: p.k };
+      base += p.t.length + 1;
+      if (p.m) { q.m = p.m; }
+      if (p.k || from >= to) { return q; }
+      var m = pack(unpack(p).map(function (l, n) { return n >= from && n < to ? tidy(fn(l)) : l; }));
+      if (m) { q.m = m; } else { delete q.m; }
+      return q;
+    });
+  }
+  function luminance(hex) {
+    var v = [1, 3, 5].map(function (k) { var c = parseInt(hex.substr(k, 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function contrast(a, b) { var x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+  /* Change Case. kind: sentence, lower, upper, each or toggle. Every letter stays one letter, so looks stay in place. */
+  function caseOf(t, kind) {
+    var start = true, out = "", one = function (c, d) { return d.length === c.length ? d : c; };
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charAt(i), up = one(c, c.toUpperCase()), low = one(c, c.toLowerCase()), letter = isLetter(c);
+      if (kind === "upper") { out += up; }
+      else if (kind === "lower") { out += low; }
+      else if (kind === "toggle") { out += c === low ? up : low; }
+      else if (kind === "each") { out += letter && !isLetter(t.charAt(i - 1)) ? up : low; }
+      else {
+        out += start && letter ? up : low;
+        if (letter) { start = false; } else if (c === "\n" || /\s/.test(c) && /[.!?]/.test(t.charAt(i - 1))) { start = true; }
+      }
+    }
+    return out;
+  }
+  function nextCase(t) {   // Shift + F3 goes round: lowercase, Capitalize Each Word, UPPERCASE
+    return t === t.toLowerCase() ? "each" : t === t.toUpperCase() ? "lower" : "upper";
+  }
+  function recase(paras, a, b, kind) {
+    var base = 0, done = caseOf(textOf(paras).slice(a, b), kind);
+    return paras.map(function (p) {
+      var from = Math.max(0, a - base), to = Math.min(p.t.length, b - base), at = base + from - a, q = { t: p.t, k: p.k };
+      base += p.t.length + 1;
+      if (p.m) { q.m = p.m; }
+      if (!p.k && from < to) { q.t = p.t.slice(0, from) + done.slice(at, at + to - from) + p.t.slice(to); }
+      return q;
+    });
+  }
+
+  /* The part of the page a check or a solution line is about: [{p: paragraph, a, b}]. c: {para}, {words, every} or nothing for the whole page.
+     "part" is a piece of the words, such as the 2 in H2O */
+  function partsOf(paras, c) {
+    var full = paras.filter(function (p) { return p.t.trim() !== ""; });
+    if (c.para) { return full[c.para - 1] ? [{ p: full[c.para - 1], a: 0, b: full[c.para - 1].t.length }] : []; }
+    if (!c.words) { return full.map(function (p) { return { p: p, a: 0, b: p.t.length }; }); }
+    var out = [];
+    var skip = c.part ? Math.max(0, c.words.indexOf(c.part)) : 0;
+    paras.forEach(function (p) { findAll([{ t: p.t }], c.words, { whole: true }).forEach(function (h) { out.push({ p: p, a: h.a + skip, b: c.part ? h.a + skip + c.part.length : h.b }); }); });
+    return c.every ? out : out.slice(0, 1);
+  }
+  function lettersIn(part) {   // the look of each letter and number in a part (spaces and full stops do not matter)
+    var l = unpack(part.p), out = [];
+    for (var i = part.a; i < part.b; i++) { if (/[0-9]/.test(part.p.t.charAt(i)) || isLetter(part.p.t.charAt(i))) { out.push({ at: i, look: l[i] }); } }
+    return out;
+  }
+  function badFormat(f, is) {   // what is wrong with a format, in words, or ""
+    var out = [];
+    Object.keys(is).forEach(function (k) {
+      var v = is[k];
+      if (k === "bold" || k === "italic" || k === "underline") { if (f[k] !== v) { out.push(f[k] ? k : "not " + k); } }
+      else if (k === "size" && f.size !== v || k === "size_min" && f.size < v || k === "size_max" && f.size > v) { out.push(f.size + " pt"); }
+      else if (k === "font" && f.font !== v) { out.push("in " + f.font); }
+      else if (k === "colour" && (v === true ? f.colour === "Automatic" : f.colour !== v)) { out.push(f.colour === "Automatic" ? "in the normal colour" : "coloured " + f.colour); }
+      else if (k === "highlight" && (v === true ? !f.highlight : f.highlight !== v)) { out.push(f.highlight ? "highlighted in " + f.highlight : "not highlighted"); }
+      else if (k === "script" && f.script !== v) { out.push(f.script === "sup" ? "superscript" : f.script === "sub" ? "subscript" : "on the normal line"); }
+    });
+    return out.join(" and ");
   }
 
   function find(paras, pos) {   // position -> {i: paragraph, o: place in it}
@@ -193,6 +333,8 @@
   function nameKey(s) { return loose(bareName(s)).replace(/[-_ ]+/g, " "); }
   function short(t) { t = t.replace(/\u000b/g, " "); return t.length > 60 ? t.slice(0, 57) + "..." : t; }
 
+  function wordAt(t, i) { var a = i, b = i; while (/\S/.test(t.charAt(a - 1))) { a--; } while (/\S/.test(t.charAt(b))) { b++; } return t.slice(a, b); }
+
   /* checks: see WORD_CHECK_TYPES in generate.py. ex.saved: {name, folder, text} or null. Returns [{ok, message}]. "{got}" in a fail message is
      what was found. */
   function runChecks(checks, paras, ex) {
@@ -224,9 +366,41 @@
         ok = extra === 0;
         got = String(extra);
       } else if (c.type === "plain_look") {   // no text with a look of its own, such as text pasted from a website
-        var odd = paras.filter(function (p) { return p.m; });
+        var odd = paras.filter(function (p) { return p.m && unpack(p).some(function (l, n) { return l && /\S/.test(p.t.charAt(n)); }); });
         ok = !odd.length;
         got = odd.length ? "\u201c" + short(odd[0].t) + "\u201d" : "";
+      } else if (c.type === "format") {   // the words, paragraph or page have every format in "is"
+        var parts = partsOf(paras, c), wrong = "";
+        parts.some(function (x) { return lettersIn(x).some(function (y) { wrong = badFormat(formatOf(y.look), c.is); return !!wrong; }); });
+        ok = parts.length > 0 && !wrong;
+        got = parts.length ? wrong : "missing from your page";
+      } else if (c.type === "only") {   // nothing outside "words" (a list) has the format "key"
+        var free = [];
+        (c.words || []).forEach(function (w) { free = free.concat(partsOf(paras, { words: w, every: true })); });
+        partsOf(paras, {}).some(function (x) {
+          return lettersIn(x).some(function (y) {
+            var has = formatOf(y.look)[c.key];
+            if (!has || free.some(function (z) { return z.p === x.p && y.at >= z.a && y.at < z.b; })) { return false; }
+            got = "\u201c" + short(wordAt(x.p.t, y.at)) + "\u201d";
+            return true;
+          });
+        });
+        ok = !got;
+      } else if (c.type === "contrast") {   // every letter can be read: at least 4.5 to 1 against the colour behind it
+        partsOf(paras, {}).some(function (x) {
+          return lettersIn(x).some(function (y) {
+            var f = formatOf(y.look);
+            if (contrast(f.hex, f.back) >= 4.5) { return false; }
+            got = "\u201c" + short(wordAt(x.p.t, y.at)) + "\u201d";
+            return true;
+          });
+        });
+        ok = !got;
+      } else if (c.type === "fonts") {   // how many different fonts the page uses
+        var used = [];
+        partsOf(paras, {}).forEach(function (x) { lettersIn(x).forEach(function (y) { var n = formatOf(y.look).font; if (used.indexOf(n) < 0) { used.push(n); } }); });
+        ok = used.length > 0 && used.length <= c.max;
+        got = used.length + " fonts (" + used.join(", ") + ")";
       } else if (c.type === "selected") {
         var pick = String((ex && ex.selected) || "");
         ok = norm(pick) === norm(c.is);
@@ -246,17 +420,51 @@
 
   function parseSolution(lines, start) {   // -> {paras, save: {name, folder} or null, select: words or null}
     if (typeof lines === "string") { lines = lines.split("\n"); }
-    var save = null, select = null, out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
+    var save = null, select = null, forms = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
     lines.forEach(function (l) {
       var m = /^\[Save as (.+) in (.+)\]$/.exec(l);
       if (m) { save = { name: m[1], folder: m[2] }; return; }
       m = /^\[Select ([^]+)\]$/.exec(l);
       if (m) { select = m[1]; return; }
+      m = /^\[Format (.+): (.+)\]$/.exec(l) || /^\[(Clear) (.+)\]$/.exec(l);
+      if (m) { forms.push(m[1] === "Clear" && /^\[Clear/.test(l) ? { on: m[2], set: { clear: true } } : { on: m[1], set: readFormats(m[2]) }); return; }
       var k = locked.length && locked[0] === clean(l);
       if (k) { locked.shift(); }
       out.push(k ? copy([locks.shift()])[0] : { t: clean(l), k: false });
     });
-    return { paras: out.length ? out : [para("")], save: save, select: select, missing: locked };
+    if (!out.length) { out.push(para("")); }
+    if (forms.length) {   // text that was on the starting page keeps its formats, then each format line is done in turn
+      var left = (start || []).slice();
+      out.forEach(function (p) {
+        var k = left.map(function (q) { return q.t.toLowerCase(); }).indexOf(p.t.toLowerCase());
+        if (k >= 0) { if (left[k].m && !p.k) { p.m = left[k].m; } left.splice(k, 1); }
+      });
+      forms.forEach(function (x) {
+        var line = /^line (\d+)$/.exec(x.on), bit = /^the (\S+) in (\S+)$/.exec(x.on), c = bit ? { words: bit[2], part: bit[1], every: true } : x.on === "everything" ? {} : line ? { para: Number(line[1]) } : { words: x.on, every: true };
+        partsOf(out, c).forEach(function (y) {
+          var base = 0, i = out.indexOf(y.p);
+          out.slice(0, i).forEach(function (p) { base += p.t.length + 1; });
+          var now = reshape(out, base + y.a, base + y.b, function (l) { return changeLook(l, x.set); })[i];
+          if (now.m) { y.p.m = now.m; } else { delete y.p.m; }
+        });
+      });
+    }
+    return { paras: out, save: save, select: select, forms: forms, missing: locked };
+  }
+  function keyOf(list, name) { return Object.keys(list).filter(function (k) { return (typeof list[k] === "string" ? list[k] : list[k][0]).toLowerCase() === name; })[0]; }
+  function readFormats(t) {   // "Bold, 24 pt, Arial, Dark Red, Yellow highlight, Superscript, Not bold" -> {b: true, s: 24, ...}
+    var set = {};
+    t.toLowerCase().split(/, */).forEach(function (w) {
+      var off = /^not /.test(w), x = w.replace(/^not /, ""), size = /^(\d+) pt$/.exec(x), hi = /^(.+) highlight$/.exec(x);
+      if (x === "bold" || x === "italic" || x === "underline") { set[x.charAt(0)] = !off; }
+      else if (size) { set.s = Number(size[1]); }
+      else if (hi) { set.h = hi[1] === "no" ? "none" : keyOf(HIGHLIGHTS, hi[1]); }
+      else if (x === "superscript" || x === "subscript") { set.v = off ? "" : x.slice(0, 3); }
+      else if (keyOf(FONTS, x)) { set.f = keyOf(FONTS, x); }
+      else if (keyOf(COLOURS, x)) { set.c = keyOf(COLOURS, x); }
+      else { set.unknown = w; }
+    });
+    return set;
   }
   function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -278,6 +486,9 @@
     redo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l5 5-5 5M20 11H10a5 5 0 0 0 0 10h3"/></svg>',
     save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>'
   };
+
+  ICON.paint = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v6H4zM17 6h3v7h-9v3M9 16h4v5H9z"/></svg>';
+  ICON.clear = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L9 4l4 9M5 13h6M13 20l-3-3 7-7 4 4-6 6z"/></svg>';
 
   // --- Reading the page: every browser keeps typed text a little differently, so positions are worked out from the text itself
   function isBreak(n) { return n.nodeType === 1 && n.nodeName === "BR"; }
@@ -346,6 +557,7 @@
     var cfg = o.doc || {}, kit = o.kit || {};
     var start = startParas(cfg);
     var paras = copy(start), saved = null, undo = [], redo = [], sel = { a: 0, b: 0 }, marks = !!cfg.marks, lastKind = "", composing = false, before = null;
+    var pend = null, copied = null, paintWait = false;   // pend: the look for the next typing, when a Font button is clicked with nothing selected
     var android = /Android/i.test(navigator.userAgent);
     var has = function (t) { return (cfg.tools || []).indexOf(t) >= 0; }, hits = [], hit = null, ignored = {}, spells = !!(cfg.spell || cfg.grammar);
 
@@ -388,6 +600,7 @@
     }
     if (has("text")) { ribbonButton("wd-rb-text", "Keep Text Only", "", "Paste, Keep Text Only (Ctrl + Shift + V)", function () { pasteButton(true); }); }
     if (has("find")) { ribbonButton("wd-rb-find", "Replace", "", "Find and Replace (Ctrl + H)", function () { if (composing) { finish(); } openFind(); }); }
+    var fontBar = fontButtons();
     if (spells) { ribbonButton("wd-rb-spell", "Check spelling", "", "Check spelling and grammar (F7)", function () { if (composing) { finish(); } spellNext(sel.a, true); }); }
 
     var saveBox = elx("div", "wd-savebox");
@@ -459,7 +672,7 @@
     }
     function bitHtml(bit) { return marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
     function paint() {   // the classes for each paragraph: looks, spelling marks and found words. null where there are none
-      var all = paras.map(function (p) { return p.m ? unpack(p).map(function (l) { return l ? "wd-look wd-look-" + l : ""; }) : null; });
+      var all = paras.map(function (p) { return p.m ? unpack(p).map(lookClass) : null; });
       var add = function (h, cls) {
         var f = find(paras, h.a), list = all[f.i] || (all[f.i] = paras[f.i].t.split("").map(function () { return ""; }));
         for (var k = f.o; k < f.o + h.b - h.a; k++) { list[k] = (list[k] ? list[k] + " " : "") + cls; }
@@ -475,6 +688,7 @@
       undoBtn.disabled = !undo.length;
       redoBtn.disabled = !redo.length;
       drawTitle();
+      fontBar.show();
     }
     function showCount() {
       var n = countWords(paras), some = has("select") && sel.a !== sel.b ? countWords([{ t: text().slice(sel.a, sel.b) }]) : 0;
@@ -525,7 +739,7 @@
       var d = r.bottom > low - 24 ? r.bottom - low + 48 : r.top < high ? r.top - high : 0;
       if (d && root.closest(".hc-full")) { page.parentNode.scrollTop += d; } else if (d) { window.scrollBy({ top: d, behavior: "instant" }); }
     }
-    function move(pos) { sel = { a: pos, b: pos }; lastKind = ""; if (!focused()) { page.focus({ preventScroll: true }); } showSel(); follow(); }
+    function move(pos) { pend = null; sel = { a: pos, b: pos }; lastKind = ""; if (!focused()) { page.focus({ preventScroll: true }); } showSel(); follow(); }
 
     // --- Changing the document. Every change goes through change(), which keeps the old version for Undo
     function changed() {
@@ -534,6 +748,8 @@
       if (o.onChange) { o.onChange(writeEdits(paras, saved, start, startSaved(cfg))); }
     }
     function change(a, b, put, kind, looks) {
+      if (pend !== null && !looks && put && kind === "type" && a === b) { looks = clean(put).split("").map(function () { return pend; }); }   // Bold was switched on for new typing
+      if (kind !== "type" || put) { pend = null; }
       var next = replace(paras, a, b, put, looks);
       if (!next) {
         say("That text is part of the question, so it is locked. Type above it or below it: press Enter to start a new paragraph.", true);
@@ -572,6 +788,7 @@
       paras = v.p;
       sel = { a: v.a, b: v.b };
       lastKind = "";
+      pend = null;
       changed();
       showSel();
       follow();
@@ -630,7 +847,10 @@
       }
       if (type === "insertText" || type === "insertReplacementText") { edit(sel.a, sel.b, put || "", type === "insertText" ? "type" : ""); }
       else if (type === "insertFromPaste") { paste(put || "", textOnly); textOnly = false; }
-      else if (type === "insertParagraph") { edit(sel.a, sel.b, "\n", ""); }
+      else if (type === "insertParagraph") {   // the new paragraph goes on with the same look, as in Word
+        var on = lookHere();
+        if (edit(sel.a, sel.b, "\n", "") && fontBar.any && find(paras, sel.a).o === paras[find(paras, sel.a).i].t.length) { pend = on; fontBar.show(); }
+      }
       else if (type === "insertLineBreak") { edit(sel.a, sel.b, "\u000b", ""); }
       else if (type === "deleteContentBackward") { erase("back"); }
       else if (type === "deleteContentForward") { erase("fwd"); }
@@ -653,7 +873,8 @@
       textOnly = false;
       if (has("find") && k === "h" && e.ctrlKey && !e.altKey) { e.preventDefault(); openFind(); return; }   // Ctrl + H on a Mac too
       if (spells && k === "f7") { e.preventDefault(); spellNext(sel.a, true); return; }
-      if (!ctrl) { if (/^(arrow|home|end|page)/.test(k)) { lastKind = ""; } return; }
+      if (fontBar.key(e, k)) { e.preventDefault(); return; }
+      if (!ctrl) { if (/^(arrow|home|end|page)/.test(k)) { lastKind = ""; pend = null; } return; }
       if (k === "a") { e.preventDefault(); pick(0, text().length); return; }
       if (k === "v" && e.shiftKey) { textOnly = true; }   // the browser sends the paste next
       if (k === "f" && has("find")) { e.preventDefault(); openFind(); return; }
@@ -745,6 +966,7 @@
       if (!focused()) { page.focus({ preventScroll: true }); }
       showSel();
       showCount();
+      fontBar.show();
     }
     function pickWord() {
       var t = text(), a = sel.a, b = sel.a;
@@ -752,6 +974,7 @@
       while (isLetter(t.charAt(a - 1))) { a--; }
       while (isLetter(t.charAt(b))) { b++; }
       pick(a, b);
+      fontBar.paintNow();
     }
     function pickPara() {   // from the start of the paragraph to its end, with its paragraph mark
       var t = text(), a = sel.a, b = sel.b > sel.a && t.charAt(sel.b - 1) === "\n" ? sel.b - 1 : sel.b;
@@ -759,6 +982,7 @@
       if (sel.a === 0) { a = 0; }
       b = t.indexOf("\n", b);
       pick(a, b < 0 ? t.length : b + 1);
+      if (!paintWait) { fontBar.paintNow(); }
     }
     page.addEventListener("dblclick", function () {   // some browsers take the space after the word too
       if (!readSel()) { return; }
@@ -767,6 +991,10 @@
     });
     page.addEventListener("click", function (e) {
       if (e.detail === 3 && readSel()) { pickPara(); }
+    });
+    page.addEventListener("mousedown", function (e) {   // a drag that starts on selected text makes a new selection. Browsers would try to move the text
+      if (e.button || e.detail > 1 || e.shiftKey || !focused() || window.getSelection().isCollapsed) { return; }
+      window.getSelection().collapse(page, 0);
     });
     page.addEventListener("mousedown", function (e) {   // a click in the left margin selects the line beside it, as in Word
       if (e.button || e.detail > 1 || !has("select") || !window.getSelection().modify) { return; }
@@ -786,8 +1014,234 @@
       showCount();
     });
 
+    // --- The Font buttons (Section 3). A click changes the look of the selected text, or of the word the cursor is in; anywhere else it waits for the next typing
+    function lookHere() {   // the look at the cursor, or of the first selected character
+      if (pend !== null) { return pend; }
+      var f = find(paras, sel.a), l = unpack(paras[f.i]);
+      if (sel.a !== sel.b && l[f.o] === undefined && paras[f.i + 1]) { return unpack(paras[f.i + 1])[0] || ""; }
+      return (sel.a !== sel.b ? l[f.o] : l[f.o - 1] !== undefined ? l[f.o - 1] : l[f.o]) || "";
+    }
+    function looksIn(a, b) {   // the looks of the selected letters (spaces count only if there is nothing else)
+      var all = [], solid = [], base = 0;
+      paras.forEach(function (p) {
+        unpack(p).forEach(function (l, n) { if (base + n >= a && base + n < b && !p.k) { all.push(l); if (/\S/.test(p.t.charAt(n))) { solid.push(l); } } });
+        base += p.t.length + 1;
+      });
+      return solid.length ? solid : all;
+    }
+    function reach() {   // what a button works on: the selection, or the whole word around the cursor
+      var t = text(), a = sel.a, b = sel.b;
+      if (a !== b) { return { a: a, b: b }; }
+      if (!isLetter(t.charAt(a)) || !isLetter(t.charAt(a - 1))) { return null; }
+      while (isLetter(t.charAt(a - 1))) { a--; }
+      while (isLetter(t.charAt(b))) { b++; }
+      return { a: a, b: b };
+    }
+    function swapKeep(next) {   // one step for Undo, and the same text stays selected
+      if (same(next, paras)) { return false; }
+      var keep = sel;
+      undo.push({ p: paras, a: sel.a, b: sel.b });
+      if (undo.length > UNDO_MAX) { undo.shift(); }
+      redo = [];
+      paras = next;
+      sel = keep;
+      lastKind = "";
+      pend = null;
+      changed();
+      return true;
+    }
+    function ready() {   // before every button: the cursor is where the page says, and the page has the focus
+      if (composing) { finish(); }
+      if (focused()) { readSel(); } else { page.focus({ preventScroll: true }); }
+      showSel();
+    }
+    function lockedOnly(r) { if (looksIn(r.a, r.b).length) { return false; } say("That text is locked, so its look cannot change.", true); return true; }
+    function applyLook(fn, done, later) {
+      ready();
+      var r = reach();
+      if (!r) {
+        if (later) { pend = tidy(fn(lookHere())); fontBar.show(); say(later); } else { say("Select some text first.", true); }
+        return;
+      }
+      if (lockedOnly(r)) { return; }
+      swapKeep(reshape(paras, r.a, r.b, fn));
+      showSel();
+      fontBar.show();
+      say(done);
+    }
+    function toggle(key, value, name) {
+      ready();
+      var r = reach(), list = r ? looksIn(r.a, r.b) : [lookHere()], set = {};
+      var on = !(list.length && list.every(function (l) { return readLook(l)[key] === value; }));
+      set[key] = on ? value : key === "v" ? "" : false;
+      applyLook(function (l) { return changeLook(l, set); }, name + (on ? " is on." : " is off."), name + (on ? " is on for the next words you type." : " is off for the next words you type."));
+    }
+    function setSize(n) { applyLook(function (l) { return changeLook(l, { s: n }); }, "The size is " + n + " pt.", "The next words you type will be " + n + " pt."); }
+    function setCase(kind) {
+      ready();
+      var r = reach();
+      if (!r) { say("Select some text first.", true); return; }
+      if (lockedOnly(r)) { return; }
+      swapKeep(recase(paras, r.a, r.b, kind || nextCase(text().slice(r.a, r.b))));
+      showSel();
+      say("The capital letters have changed.");
+    }
+    function clearLook() { applyLook(function (l) { return changeLook(l, { clear: true }); }, "The text has its normal look again. A highlight stays: use No Color to remove it.", "The next words you type will have the normal look."); }
+
+    function fontButtons() {
+      var none = { any: false, show: function () {}, key: function () { return false; }, paintNow: function () {} };
+      if (!["biu", "font", "colour", "case", "paint"].some(has)) { return none; }
+      var B = {}, open = "", listen = function () {};
+      function on(b, yes) { if (b) { b.setAttribute("aria-pressed", yes ? "true" : "false"); } }
+      function menu(name, title, items) {   // the choices open in the box under the buttons, so the text stays selected
+        return function (e) {
+          if (open === name && !toolBox.hidden) { shutTool(true); return; }
+          if (composing) { finish(); }
+          if (focused()) { readSel(); }
+          if (hits.length) { hits = []; hit = null; draw(); }
+          toolStart(title);
+          open = name;
+          B[name].setAttribute("aria-expanded", "true");
+          var row = elx("div", "wd-menu wd-menu-" + name), now = formatOf(lookHere());
+          items.forEach(function (x) {
+            var b = elx("button", "wd-opt" + (x.cls ? " " + x.cls : ""));
+            b.type = "button";
+            if (x.hex) { var dot = elx("span", "wd-dot"); dot.style.background = x.hex; b.appendChild(dot); }
+            b.appendChild(elx("span", null, x.label));
+            if (x.is) { b.setAttribute("aria-pressed", x.is(now) ? "true" : "false"); }
+            b.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+            b.addEventListener("click", function () { shutTool(true); x.go(); });
+            row.appendChild(b);
+          });
+          toolBox.appendChild(row);
+          if (e.detail === 0) { (row.querySelector('[aria-pressed="true"]') || row.firstChild).focus({ preventScroll: true }); }   // opened with the keyboard
+        };
+      }
+      function menuButton(name, cls, label, icon, title, items) {
+        B[name] = ribbonButton(cls + " wd-rb-menu", label, icon, title, menu(name, title, items));
+        B[name].setAttribute("aria-expanded", "false");
+      }
+      if (has("font")) {
+        menuButton("font", "wd-rb-font", "Aptos", "", "Font", Object.keys(FONTS).map(function (k) {
+          return { label: FONTS[k], cls: "wd-f-" + k, is: function (f) { return f.font === FONTS[k]; }, go: function () { applyLook(function (l) { return changeLook(l, { f: k }); }, "The font is " + FONTS[k] + ".", "The next words you type will be in " + FONTS[k] + "."); } };
+        }));
+        menuButton("size", "wd-rb-size", "12", "", "Font Size", SIZES.map(function (n) { return { label: String(n), is: function (f) { return f.size === n; }, go: function () { setSize(n); } }; }));
+      }
+      if (has("biu")) {
+        B.b = ribbonButton("wd-rb-bold", "B", "", "Bold (Ctrl + B)", function () { toggle("b", true, "Bold"); });
+        B.i = ribbonButton("wd-rb-italic", "I", "", "Italic (Ctrl + I)", function () { toggle("i", true, "Italic"); });
+        B.u = ribbonButton("wd-rb-underline", "U", "", "Underline (Ctrl + U)", function () { toggle("u", true, "Underline"); });
+      }
+      if (has("case")) {
+        B.sub = ribbonButton("wd-rb-sub", "x\u2082", "", "Subscript", function () { toggle("v", "sub", "Subscript"); });
+        B.sup = ribbonButton("wd-rb-sup", "x\u00b2", "", "Superscript", function () { toggle("v", "sup", "Superscript"); });
+        menuButton("case", "wd-rb-case", "Aa", "", "Change Case", [["Sentence case.", "sentence"], ["lowercase", "lower"], ["UPPERCASE", "upper"], ["Capitalize Each Word", "each"], ["tOGGLE cASE", "toggle"]].map(function (x) {
+          return { label: x[0], go: function () { setCase(x[1]); } };
+        }));
+      }
+      if (has("colour")) {
+        menuButton("high", "wd-rb-high", "Highlight", "", "Text Highlight Color", Object.keys(HIGHLIGHTS).map(function (k) {
+          return { label: HIGHLIGHTS[k][0], hex: HIGHLIGHTS[k][1], is: function (f) { return f.highlight === (k === "none" ? "" : HIGHLIGHTS[k][0]); },
+            go: function () { applyLook(function (l) { return changeLook(l, { h: k }); }, k === "none" ? "The highlight has gone." : "The highlight is " + HIGHLIGHTS[k][0] + ".", ""); } };
+        }));
+        menuButton("colour", "wd-rb-colour", "A", "", "Font Color", Object.keys(COLOURS).map(function (k) {
+          return { label: COLOURS[k][0], hex: COLOURS[k][1], is: function (f) { return f.colour === COLOURS[k][0]; },
+            go: function () { applyLook(function (l) { return changeLook(l, { c: k }); }, "The font colour is " + COLOURS[k][0] + ".", "The next words you type will be " + COLOURS[k][0] + "."); } };
+        }));
+        B.colour.querySelector("span").className = "wd-colour-a";
+      }
+      var brush = null, since = 0, timer = 0;   // brush: {look, many}, while the Format Painter is on
+      function paintOff(word) { brush = null; page.classList.remove("is-paint"); on(B.paint, false); if (word) { say(word); } }
+      function paintOn() {
+        ready();
+        if (sel.a !== sel.b && lockedOnly(sel)) { return; }
+        brush = { look: lookHere(), many: false, a: sel.a, b: sel.b };
+        since = Date.now();
+        page.classList.add("is-paint");
+        on(B.paint, true);
+        say("The look is copied. Now select the text you want to change. Double-click Format Painter to use it many times.");
+      }
+      function paintNow() {
+        if (!brush) { return; }
+        var r = reach(), look = brush.look;
+        if (!r || r.a === brush.a && r.b === brush.b) { return; }
+        if (lockedOnly(r)) { return; }
+        swapKeep(reshape(paras, r.a, r.b, function () { return look; }));
+        showSel();
+        fontBar.show();
+        if (brush.many) { brush.a = r.a; brush.b = r.b; say("Painted. Select the next text, or press Esc to stop."); } else { paintOff("Painted."); }
+      }
+      function soon(ms) { clearTimeout(timer); timer = setTimeout(function () { paintWait = false; if (brush && !composing) { if (focused()) { readSel(); } paintNow(); } }, ms); }
+      if (has("paint")) {
+        B.paint = ribbonButton("wd-rb-paint", "Format Painter", ICON.paint, "Format Painter", function () {
+          if (brush && !brush.many && Date.now() - since < 600) { brush.many = true; say("Format Painter stays on. Select each piece of text, then press Esc to stop."); return; }
+          if (brush) { paintOff("Format Painter is off."); return; }
+          paintOn();
+        });
+        B.clear = ribbonButton("wd-rb-clear", "Clear All Formatting", ICON.clear, "Clear All Formatting", clearLook);
+        listen = function () {
+          page.addEventListener("mousedown", function () { clearTimeout(timer); if (brush) { paintWait = true; brush.a = brush.b = -1; } });
+          DOC.addEventListener("mouseup", function (e) {   // a drag paints at once; a click waits, in case it is a double-click or a third click
+            if (!brush || !paintWait) { return; }
+            soon(e.detail > 2 || e.detail < 2 && !window.getSelection().isCollapsed ? 30 : 380);
+          });
+          DOC.addEventListener("selectionchange", function () {   // a phone's own selection handles send no mouse events
+            if (brush && focused() && !paintWait && window.matchMedia && window.matchMedia("(pointer: coarse)").matches && !window.getSelection().isCollapsed) { soon(1200); }
+          });
+          page.addEventListener("keyup", function (e) { if (brush && e.key === "Shift") { soon(30); } });   // selected with Shift and the arrow keys
+          root.addEventListener("keydown", function (e) { if (brush && e.key === "Escape") { e.preventDefault(); paintOff("Format Painter is off."); } });
+        };
+      }
+      ["b", "i", "u", "sub", "sup", "paint"].forEach(function (k) { on(B[k], false); });
+
+      return {
+        any: true, paintNow: paintNow, listen: function () { listen(); },   // listen: called once the page has been made
+        off: function () { if (brush) { paintOff(""); } },
+        closed: function () { if (open && B[open]) { B[open].setAttribute("aria-expanded", "false"); } open = ""; },
+        show: function () {   // the buttons show the look at the cursor, or what all the selected text has
+          var list = pend === null && sel.a !== sel.b ? looksIn(sel.a, sel.b) : [], all;
+          if (!list.length) { list = [lookHere()]; }
+          list = list.filter(function (l, n) { return list.indexOf(l) === n; }).map(formatOf);
+          all = function (k, v) { return list.every(function (f) { return f[k] === v; }); };
+          on(B.b, all("bold", true));
+          on(B.i, all("italic", true));
+          on(B.u, all("underline", true));
+          on(B.sub, all("script", "sub"));
+          on(B.sup, all("script", "sup"));
+          if (B.font) {   // empty when the selected text has more than one font or size, as in Word
+            var name = all("font", list[0].font) ? list[0].font : "\u00a0", size = all("size", list[0].size) ? String(list[0].size) : "\u00a0";
+            B.font.firstChild.textContent = name;
+            B.font.setAttribute("aria-label", "Font: " + (name.trim() || "more than one"));
+            B.size.firstChild.textContent = size;
+            B.size.setAttribute("aria-label", "Font Size: " + (size.trim() || "more than one"));
+          }
+          if (B.colour) { B.colour.querySelector("span").style.borderBottomColor = list[0].hex; }
+        },
+        key: function (e, k) {   // the shortcuts, only for buttons this page has
+          var ctrl = MAC ? e.metaKey : e.ctrlKey, alt = e.altKey, gr = e.getModifierState && e.getModifierState("AltGraph");
+          if (k === "f3" && e.shiftKey && B.case) { setCase(""); return true; }
+          if (e.ctrlKey && k === " " && !alt && !e.shiftKey && B.clear) { clearLook(); return true; }
+          if (!ctrl || gr) { return false; }
+          if (alt) {
+            if (e.code === "KeyC" && B.paint) { paintOn(); if (brush) { copied = brush.look; paintOff("The look is copied. Select other text and press Ctrl + Alt + V."); } return true; }
+            if (e.code === "KeyV" && B.paint && copied !== null) { applyLook(function () { return copied; }, "Painted.", ""); return true; }
+            return false;
+          }
+          if (!e.shiftKey && B.b && (k === "b" || k === "i" || k === "u")) { toggle(k, true, { b: "Bold", i: "Italic", u: "Underline" }[k]); return true; }
+          if (e.shiftKey && B.sup && (k === "+" || k === "=")) { toggle("v", "sup", "Superscript"); return true; }
+          if (e.shiftKey && B.size && (k === ">" || k === "." || k === "<" || k === ",")) {
+            var now = formatOf(lookHere()).size, up = k === ">" || k === ".", list = SIZES.filter(function (n) { return up ? n > now : n < now; });
+            if (list.length) { setSize(up ? list[0] : list[list.length - 1]); }
+            return true;
+          }
+          return false;
+        }
+      };
+    }
+
     // --- Find and Replace, and spelling: both use the box under the buttons
     function shutTool(back) {
+      if (fontBar.any) { fontBar.closed(); }
       toolBox.hidden = true;
       toolBox.textContent = "";
       hits = [];
@@ -796,6 +1250,7 @@
       if (back) { page.focus({ preventScroll: true }); showSel(); }
     }
     function toolStart(title) {
+      if (fontBar.any) { fontBar.closed(); }
       toolBox.textContent = "";
       toolBox.hidden = false;
       toolBox.setAttribute("role", "group");
@@ -945,8 +1400,9 @@
     DOC.addEventListener("selectionchange", function () {    // the cursor moved: the next typing is a new step for Undo
       if (composing || !focused()) { return; }
       var was = sel.b;
-      if (readSel() && sel.b !== was) { lastKind = ""; }
+      if (readSel() && sel.b !== was) { lastKind = ""; pend = null; }
       if (has("select")) { showCount(); }
+      fontBar.show();
     });
     page.addEventListener("focus", function () { app.classList.add("is-on"); setTimeout(follow, 350); });
     page.addEventListener("blur", function () { app.classList.remove("is-on"); if (composing) { finish(); } });
@@ -1020,6 +1476,8 @@
       composing = false;
       saveBox.hidden = true;
       toolBox.hidden = true;
+      pend = null;
+      if (fontBar.any) { fontBar.closed(); fontBar.off(); }
       hits = [];
       hit = null;
       ignored = {};
@@ -1028,6 +1486,7 @@
       showSel();
       return !!e;
     }
+    if (fontBar.any) { fontBar.listen(); }
     setAll(o.edits || "");
     if (marks) { markBtn.setAttribute("aria-pressed", "true"); }
 
@@ -1182,7 +1641,8 @@
 
   var api = { colour: escHtml, editor: makeEditor, buildPage: buildPage, runChecks: runChecks, replace: replace, startParas: startParas, startSaved: startSaved, textOf: textOf,
     countWords: countWords, parseSolution: parseSolution, readEdits: readEdits, writeEdits: writeEdits, badName: badName, charBefore: charBefore,
-    charAfter: charAfter, wordBefore: wordBefore, wordAfter: wordAfter, findAll: findAll, replaceAll: replaceAll, unpack: unpack };
+    charAfter: charAfter, wordBefore: wordBefore, wordAfter: wordAfter, findAll: findAll, replaceAll: replaceAll, unpack: unpack,
+    tidy: tidy, formatOf: formatOf, changeLook: changeLook, reshape: reshape, caseOf: caseOf, nextCase: nextCase, contrast: contrast, looksOf: looksOf };
   if (typeof window !== "undefined") { window.WordCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

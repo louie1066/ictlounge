@@ -24,7 +24,7 @@ if (process.argv[3]) for (const c of file(process.argv[3]).concepts) for (const 
   n++;
   const s = W.startParas(p.starter), e = W.parseSolution(p.solution.paras.map(x => x.t || x), s);
   if (e.missing.length) say("notes solution loses locked text", c.id, p.title);
-  if (W.textOf(s) === W.textOf(e.paras) && !p.starter.save) say("notes solution is the same as the start", c.id, p.title);
+  if (W.textOf(s) === W.textOf(e.paras) && W.looksOf(s) === W.looksOf(W.startParas(p.solution)) && !p.starter.save) say("notes solution is the same as the start", c.id, p.title);
 }
 console.log(n, "tasks,", bad ? bad + " problems" : "all good");
 process.exit(bad ? 1 : 0);
