@@ -171,7 +171,7 @@
         return out;
       }
       if (centre) { return para(run(s.items.join("  \u2022  "), { color: ink.main }), { align: "center" }); }
-      if (!narrow && !ink.stack && (s.key === "skills" || s.key === "languages")) {
+      if (!narrow && !ink.stack && (s.key === "skills" || s.key === "languages" || (s.key === "personal" && tpl.skills !== "chips"))) {
         if (tpl.skills === "chips") { return para(s.items.map(function (t) { return run("\u00a0\u00a0" + t.replace(/ /g, "\u00a0") + "\u00a0\u00a0", { shade: info.tint }); }).join(run("  ")), { line: LH + sp(5) }); }
         var n = Math.min(3, s.items.length), rows = [], long = Math.max.apply(null, s.items.map(function (t) { return t.length; }));
         if (long * BODY * 0.52 + 24 > w / n) { n = long * BODY * 0.52 + 24 > w / 2 ? 1 : 2; }

@@ -9067,6 +9067,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .cv-colours input:checked + span::after { content: ""; width: 14px; height: 7px; margin-top: -4px; border: solid #ffffff; border-width: 0 0 3px 3px; transform: rotate(-45deg); }
 .cv-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 16px; }
 .cv .pdf-text { max-width: none; min-height: 44px; }
+.cv-personal .cv-help { margin: 0 0 12px; }
 .cv-area { resize: vertical; line-height: 1.5; }
 .cv-link { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 10px; }
 .cv-link .pdf-small { justify-self: start; }

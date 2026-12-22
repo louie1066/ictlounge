@@ -21,7 +21,7 @@
     { id: "panel", name: "Light panel", text: "Soft panel on the left", simple: false, head: "left", hs: "block", skills: "stack", photo: "circle", panel: { side: "left", w: 188, dark: false } },
     { id: "dark", name: "Dark panel", text: "Strong panel on the right", simple: false, head: "left", hs: "line", skills: "stack", photo: "circle", panel: { side: "right", w: 188, dark: true } }
   ];
-  var SIDE = ["skills", "languages", "certificates", "awards", "interests"];   // sections that go in the panel or second column
+  var SIDE = ["skills", "languages", "certificates", "awards", "interests", "personal"];   // sections that go in the panel or second column
   var COLOURS = [["Navy", "#1f3a5f"], ["Blue", "#1d4ed8"], ["Teal", "#0f766e"], ["Green", "#166534"], ["Purple", "#5b21b6"], ["Burgundy", "#8a1c3b"], ["Brown", "#8a3a12"], ["Charcoal", "#374151"]];
   // k evens out the fonts, because the same size looks bigger in some fonts than in others. word: the matching font in Word.
   var FONTS = {
@@ -78,6 +78,9 @@
     return cache[key] * size;
   }
 
+  // Optional personal details, expected in some countries only. Each one that is filled in is a line in the "Personal details" section.
+  var PERSONAL = [["born", "Date of birth"], ["nationality", "Nationality"], ["marital", "Marital status"], ["gender", "Gender"], ["permit", "Work permit or visa"], ["driving", "Driving licence"]];
+
   // ---------- the details as a list of sections ----------
   function contacts(d) {
     var out = [];
@@ -108,9 +111,10 @@
     ent("projects", "Projects", d.projects); ent("volunteer", "Volunteering", d.volunteer);
     list("skills", "Skills", lines(String(d.skills || "").replace(/[,;]/g, "\n")));
     list("languages", "Languages", lines(d.languages)); list("certificates", "Certificates", lines(d.certificates)); list("awards", "Awards", lines(d.awards));
+    list("personal", "Personal details", PERSONAL.filter(function (p) { return clean(d[p[0]]); }).map(function (p) { return p[1] + ": " + clean(d[p[0]]); }));
     para("interests", "Interests", d.interests); para("references", "References", d.references);
     order = o.first === "education" ? ["schools", "projects", "jobs", "volunteer"] : ["jobs", "schools", "projects", "volunteer"];
-    order = ["profile"].concat(tpl.skillsFirst ? ["skills"] : [], order, ["skills", "certificates", "languages", "awards", "interests", "references"]);
+    order = ["profile"].concat(tpl.skillsFirst ? ["skills"] : [], order, ["skills", "certificates", "languages", "awards", "interests", "personal", "references"]);
     return order.filter(function (k, i) { return s[k] && order.indexOf(k) === i; }).map(function (k) { return s[k]; });
   }
 
@@ -274,7 +278,7 @@
       heading(c, s.title, s.type === "entries" ? fs(11.5) * 1.32 + LH * 3 : LH * Math.min(2, s.type === "para" ? high(s.paras[0], c.w, BODY) / LH : s.items.length));
       if (s.type === "para") { s.paras.forEach(function (p, i) { if (i) { c.y += sp(3); } c.text(p, { align: tpl.id === "centred" && s.key !== "profile" && s.key !== "references" ? "centre" : "" }); }); }
       else if (s.type === "entries") { s.entries.forEach(function (e, i) { entry(c, e, i === s.entries.length - 1, narrow); }); }
-      else { list(c, s.items, (s.key === "skills" || s.key === "languages") ? (narrow || c.ink.stack ? "stack" : tpl.skills) : (tpl.skills === "join" ? "join" : "stack")); }
+      else { list(c, s.items, (s.key === "skills" || s.key === "languages" || (s.key === "personal" && tpl.skills !== "chips")) ? (narrow || c.ink.stack ? "stack" : tpl.skills) : (tpl.skills === "join" ? "join" : "stack")); }
       if (c.floor && c.floor > c.y) { c.y = c.floor; }
       c.floor = 0;
     }
@@ -451,6 +455,6 @@
   var FACE = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><clipPath id="c"><SHAPE/></clipPath></defs><g clip-path="url(#c)"><path fill="#d6e4ee" d="M0 0h100v100H0z"/><path fill="#3b2a24" d="M27 46c-2-24 10-34 23-34s25 10 23 34c-1 12 2 20 5 26H22c3-6 6-14 5-26z"/><path fill="#c98f6b" d="M43 58h14v18H43z"/><ellipse cx="50" cy="44" rx="16" ry="20" fill="#dba27c"/><path fill="#3b2a24" d="M33 42c2-14 10-19 18-19s15 6 16 19c-8-1-15-5-19-11-3 6-8 10-15 11z"/><path fill="#2f5d7c" d="M14 100c1-18 14-26 29-27 3 5 11 5 14 0 15 1 28 9 29 27z"/></g></svg>');
   var FACES = { circle: FACE.replace("%3CSHAPE%2F%3E", encodeURIComponent('<circle cx="50" cy="50" r="50"/>')), square: FACE.replace("%3CSHAPE%2F%3E", encodeURIComponent('<path d="M0 0h100v100H0z"/>')) };
 
-  window.CvDraw = { TEMPLATES: TEMPLATES, SIDE: SIDE, COLOURS: COLOURS, FONTS: FONTS, ICONS: ICONS, LINKS: LINKS, SAMPLE: SAMPLE, FACES: FACES, W: W, H: H, INK: INK, SOFT: SOFT, LINE: LINE,
+  window.CvDraw = { TEMPLATES: TEMPLATES, SIDE: SIDE, PERSONAL: PERSONAL, COLOURS: COLOURS, FONTS: FONTS, ICONS: ICONS, LINKS: LINKS, SAMPLE: SAMPLE, FACES: FACES, W: W, H: H, INK: INK, SOFT: SOFT, LINE: LINE,
     fit: fit, sections: sections, contacts: contacts, loadFont: loadFont, toSvg: toSvg, toCanvas: toCanvas, roundPath: roundPath, clean: clean, mix: mix, css: css, width: width, loadImage: loadImage };
 })();
