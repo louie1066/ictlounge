@@ -2533,13 +2533,31 @@ def blog_tabs(current=None, prefix=""):
     return landing_tabs(items, "Blog sections")
 
 
+PHONE_VISIBLE = 6   # cards shown on phones before "Show more" (the same number is in css/landing.css, .stories--fold)
+LIST_SPLIT_AT = 36        # a longer list is split: the Blog into pages, news by year
+LIST_PAGE_SIZE = 24      # cards on each of those pages
+
+
 def story_grid(cards, visible, more, less):
-    """A grid of story cards. Cards after `visible` sit under a "Show more" fold, which works without JavaScript."""
-    out = f'<div class="stories stories--grid">{"".join(cards[:visible])}</div>'
-    if len(cards) > visible:
-        out += (f'<details class="lx-more"><summary><span class="lx-more-open">{more}</span><span class="lx-more-close">{less}</span></summary>'
-                f'<div class="stories stories--grid">{"".join(cards[visible:])}</div></details>')
+    """A grid of story cards with a "Show more" button: after `visible` cards, or PHONE_VISIBLE on phones.
+    Every card is in the page; js/main.js hides the extra ones, so without JavaScript they all show."""
+    out = f'<div class="stories stories--grid">{"".join(cards)}</div>'
+    if len(cards) > PHONE_VISIBLE:
+        only = " lx-more-btn--phone" if len(cards) <= visible else ""
+        out += f'<button type="button" class="lx-more-btn{only}" aria-expanded="false" data-more="{more}" data-less="{less}" hidden>{more}</button>'
     return out
+
+
+def page_links(links, label):
+    """The row of links under a split list: (href, text, is current)."""
+    out = "".join(f'<a href="{href}"{" aria-current=" + chr(34) + "page" + chr(34) if here else ""}>{text}</a>' for href, text, here in links)
+    return f'<nav class="lx-pages" aria-label="{label}">{out}</nav>'
+
+
+def blog_page_count(posts, lead=True):
+    """How many pages a Blog list needs: 1 until it passes LIST_SPLIT_AT cards."""
+    n = len(posts) - (1 if lead else 0)
+    return -(-n // LIST_PAGE_SIZE) if n > LIST_SPLIT_AT else 1
 
 
 def with_breadcrumbs(title, body):
@@ -3496,9 +3514,10 @@ def news_page_content(item, items, key="news"):
     )
 
 
-def news_index_content(items, key="news"):
+def news_index_content(items, key="news", year=None):
     """The landing page of a news section: the band, the newest week with its headlines, the earlier weeks as cards.
-    The side card lists every week by date (News archive)."""
+    The side card lists every week by date (News archive).
+    Past LIST_SPLIT_AT older weeks it links to a page per year; year=N builds that page (every week of the year)."""
     section = NEWS_SECTIONS[key]
     label = section["label"]
     crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{label}</span>'
@@ -3506,21 +3525,30 @@ def news_index_content(items, key="news"):
     if not items:
         body = '<section class="lx-sec"><div class="lx-in"><p class="lx-note">The first weekly summary is coming soon.</p></div></section>'
     else:
+        split = len(items) - 1 > LIST_SPLIT_AT
+        years = sorted({i["date"].year for i in items}, reverse=True)
+        year_links = page_links([(f"{y}.html", f"All {y}", y == year) for y in years]
+                                + ([("index.html", "Latest", False)] if year else []), "News by year") if split else ""
         first = items[0]
         image, alt = news_photo(first) or (section["image"], section["image_alt"])
         headlines = "".join(f'<li><a href="{first["id"]}.html#{anchor}">{title}</a></li>' for anchor, title in news_story_titles(first["body"]))
         cards = []
-        for item in items[1:]:
+        older = [i for i in items if i["date"].year == year] if year else items[1:LIST_PAGE_SIZE + 1] if split else items[1:]
+        for item in older:
             photo = news_photo(item) or ("", "")
             cards.append(story_card(f'{item["id"]}.html', photo[0], photo[1], item["title"],
                                     f'{long_date(item["start"])} to {long_date(item["end"])}', item["summary"], "../", day=item["date"]))
-        body = (
+        if year:
+            body = (f'<section class="lx-sec" aria-labelledby="news-year"><div class="lx-in"><h2 id="news-year">{label}: {year}</h2>'
+                    f'<div class="stories stories--grid">{"".join(cards)}</div>{year_links}</div></section>')
+        else:
+            body = (
             '<section class="lx-sec" aria-labelledby="news-latest"><div class="lx-in"><h2 id="news-latest">Latest articles</h2>'
             f'<article class="week-lead"><a class="week-lead-pic" href="{first["id"]}.html" tabindex="-1" aria-hidden="true"><img src="../{image}" alt="{esc(alt)}" width="1200" height="900"></a>'
             f'<div class="week-lead-body"><h3 class="story-title"><a href="{first["id"]}.html">{esc(first["title"])}</a></h3>'
             f'<p class="story-meta">{esc(long_date(first["start"]))} to {esc(long_date(first["end"]))}</p>'
             f'<ul class="headlines">{headlines}</ul></div></article>'
-            + (story_grid(cards, NEWS_INDEX_LATEST, "Show more weeks", "Show fewer weeks") if cards else "") + '</div></section>')
+            + (story_grid(cards, NEWS_INDEX_LATEST, "Show more weeks", "Show fewer weeks") if cards else "") + year_links + '</div></section>')
     others = [(f"../{k}/index.html", NEWS_SECTIONS[k]["label"]) for k in NEWS_SECTIONS if k in LIVE_SECTIONS and k != key]
     return landing_page(crumb, f'{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"], whole=section.get("image_whole", False))}'
                         f'{tabs}', body, news_side(items, None, (), label, index=True, others=others))
@@ -4546,7 +4574,7 @@ def blog_side(current="", prefix=""):
     return f'<aside class="lesson-side" aria-label="Blog menu">\n{blog_categories_card(prefix, current, sticky=True)}</aside>\n'
 
 
-def blog_index_content():
+def blog_index_content(page_no=1):
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Blog</span>'
     sections = []   # (href, image, alt, name, count, text) for each category and timeline
     for key, category in BLOG_CATEGORIES.items():
@@ -4566,7 +4594,7 @@ def blog_index_content():
         crumb, f'{landing_band(crumb, "Blog", BLOG_INTRO, BLOG_HERO["image"], BLOG_HERO["alt"], caption)}'
         f'{blog_tabs()}',
         f'<section class="lx-sec lx-sec--paper" id="categories" aria-labelledby="blog-cats"><div class="lx-in"><h2 id="blog-cats">Categories</h2><div class="shelves">{categories}</div></div></section>'
-        f'<section class="lx-sec" aria-labelledby="blog-latest"><div class="lx-in"><h2 id="blog-latest">Latest articles</h2>{blog_stories(BLOG["posts"], "../", lambda p: blog_url(p).removeprefix("blog/"))}</div></section>',
+        f'<section class="lx-sec" aria-labelledby="blog-latest"><div class="lx-in"><h2 id="blog-latest">Latest articles</h2>{blog_stories(BLOG["posts"], "../", lambda p: blog_url(p).removeprefix("blog/"), page=page_no)}</div></section>',
         blog_side(), side_class=" lx-layout--blog"
     )
 
@@ -4578,15 +4606,25 @@ BLOG_HERO = {"post": "the-bbc-micro-and-the-zx-spectrum", "image": "images/blog/
 BLOG_VISIBLE = 12   # article cards shown before the "Show more articles" fold (12 fills rows of 4 or 3)
 
 
-def blog_stories(posts, root, href, meta=None, lead=True):
+def blog_stories(posts, root, href, meta=None, lead=True, page=1):
     """The newest article large (lead), then the others as cards. lead=False: every article is a card."""
     meta = meta or blog_label
     card = lambda p, kind: story_card(href(p), p["image"], p["image_alt"], p["title"], meta(p), p["summary"], root, kind)
     top, rest = (card(posts[0], "lead"), posts[1:]) if lead else ("", posts)
-    return top + (story_grid([card(p, "card") for p in rest], BLOG_VISIBLE, "Show more articles", "Show fewer articles") if rest else "")
+    pages = blog_page_count(posts, lead)
+    if pages == 1:
+        return top + (story_grid([card(p, "card") for p in rest], BLOG_VISIBLE, "Show more articles", "Show fewer articles") if rest else "")
+    name = lambda n: "index.html" if n == 1 else f"page-{n}.html"
+    links = [(name(n), str(n), n == page) for n in range(1, pages + 1)]
+    if page > 1:
+        links.insert(0, (name(page - 1), "Previous", False))
+    if page < pages:
+        links.append((name(page + 1), "Next", False))
+    cards = "".join(card(p, "card") for p in rest[(page - 1) * LIST_PAGE_SIZE:page * LIST_PAGE_SIZE])
+    return (top if page == 1 else "") + f'<div class="stories stories--grid">{cards}</div>' + page_links(links, "Article pages")
 
 
-def blog_category_content(key):
+def blog_category_content(key, page=1):
     category = BLOG_CATEGORIES[key]
     crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / {vga_crumb_mid(key)}<span aria-current="page">{esc(category["label"])}</span>'
     posts = [p for p in BLOG["posts"] if p["category"] == key]
@@ -4596,7 +4634,7 @@ def blog_category_content(key):
     elif top10:
         listing = vga_console_cards(posts)
     else:
-        listing = blog_stories(posts, "../../", lambda p: f'{p["id"]}.html', lambda p: f'{long_date(p["published"])}, {p["minutes"]} min read', lead=False)
+        listing = blog_stories(posts, "../../", lambda p: f'{p["id"]}.html', lambda p: f'{long_date(p["published"])}, {p["minutes"]} min read', lead=False, page=page)
     timeline = next((tl for tl in live_timelines() if tl["slug"] == category.get("timeline")), None)
     link = ""
     if timeline:
@@ -6993,6 +7031,14 @@ def main():
         ))
         paths.append(f"{key}/")
         page_count += 1
+        if len(items) - 1 > LIST_SPLIT_AT:
+            for y in sorted({i["date"].year for i in items}):
+                write(OUT_DIR / key / f"{y}.html", render_page(
+                    template, root="../", title=f"{section['label']} {y} | Compute Lounge",
+                    description=f"Every weekly {section['label']} summary from {y}. {section['description']}",
+                    nav_active=key, content=news_index_content(items, key, y), path=f"{key}/{y}.html"))
+                paths.append(f"{key}/{y}.html")
+                page_count += 1
         for item in items:
             page = f"{key}/{item['id']}.html"
             write(OUT_DIR / page, render_page(
@@ -7008,22 +7054,30 @@ def main():
 
     # Blog: the index, one page per category and one page per article (content/blog).
     if BLOG["posts"]:
-        write(OUT_DIR / "blog" / "index.html", render_page(
-            template, root="../", title="Blog: Computing and Gaming History | Compute Lounge",
-            description=BLOG_INTRO_SHORT, nav_active="blog", content=blog_index_content(), path="blog/"))
-        paths.append("blog/")
-        page_count += 1
+        for n in range(1, blog_page_count(BLOG["posts"]) + 1):
+            file, extra = ("index.html", "") if n == 1 else (f"page-{n}.html", f", page {n}")
+            path = "blog/" if n == 1 else f"blog/{file}"
+            write(OUT_DIR / "blog" / file, render_page(
+                template, root="../", title=f"Blog: Computing and Gaming History{extra} | Compute Lounge",
+                description=BLOG_INTRO_SHORT + (f" Page {n}." if n > 1 else ""), nav_active="blog", content=blog_index_content(n), path=path))
+            paths.append(path)
+            page_count += 1
         write(OUT_DIR / "blog" / VGA_LANDING["slug"] / "index.html", render_page(
             template, root="../../", title=f"{VGA_LANDING['label']} | Compute Lounge", description=VGA_LANDING["description"],
             nav_active="blog", content=vga_landing_content(), path=f"blog/{VGA_LANDING['slug']}/"))
         paths.append(f"blog/{VGA_LANDING['slug']}/")
         page_count += 1
         for key, category in BLOG_CATEGORIES.items():
-            write(OUT_DIR / "blog" / key / "index.html", render_page(
-                template, root="../../", title=f"{category['label']} | Compute Lounge", description=category["description"],
-                nav_active="blog", content=blog_category_content(key), path=f"blog/{key}/"))
-            paths.append(f"blog/{key}/")
-            page_count += 1
+            posts = [p for p in BLOG["posts"] if p["category"] == key]
+            for n in range(1, (1 if key == VGA_LANDING["category"] else blog_page_count(posts, lead=False)) + 1):
+                file, extra = ("index.html", "") if n == 1 else (f"page-{n}.html", f", page {n}")
+                path = f"blog/{key}/" if n == 1 else f"blog/{key}/{file}"
+                write(OUT_DIR / "blog" / key / file, render_page(
+                    template, root="../../", title=f"{category['label']}{extra} | Compute Lounge",
+                    description=category["description"] + (f" Page {n}." if n > 1 else ""),
+                    nav_active="blog", content=blog_category_content(key, n), path=path))
+                paths.append(path)
+                page_count += 1
         for post in BLOG["posts"]:
             page = blog_url(post)
             write(OUT_DIR / page, render_page(
