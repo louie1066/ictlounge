@@ -33,6 +33,9 @@
    "other": {"name": "Prices", "tab": "Orders", "cells": {...}, "cols": 3, "rows": 6} adds a second sheet to look things up in (read only), with
    sheet tabs under the grid ("tab" names the first one). A name that ends in .csv, such as "prices.csv", is another open file. Formulas
    use it as Prices!$A$2:$C$6 or prices.csv!$A$2:$C$6, and a click or drag on it while typing a formula puts the reference in.
+   "page": true (Excel for IGCSE ICT, Section 8) adds the Page Layout, Rows & Columns and Print Preview buttons, a MOP$ currency format and
+   ##### for numbers that do not fit (see 4g); "setup" holds the starting page setup. Solution lines like "Page orientation: Landscape",
+   "Column A width 20" and "Print values". Checks: page, layout, readable, printed.
    "sort": true adds the Sort & Filter group (A to Z, Z to A, Sort, Filter, Clear) and an Undo button, and "filter": {"box": "A1:D9",
    "crit": {}} starts with filter arrows (see 4c). Solution lines like "Sort A2:D9 by C: Smallest to Largest" sort and filter. A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
 (function () {
@@ -877,7 +880,9 @@
      Returns the cells that a merge covers (Excel keeps only the top-left cell's value). */
   function applyOp(fmts, b, op) {
     var keys = boxKeys(b), covered = [];
-    if (op.set) {
+    if (op.set === "mop") {
+      keys.forEach(function (k) { fmtPatch(fmts, k, { nf: "currency", sym: "MOP$", dp: null, sep: null }); });
+    } else if (op.set) {
       var patch = {};
       patch[op.set] = op.value;
       if (op.set === "nf") { patch.dp = null; patch.sep = null; patch.sym = null; }
@@ -922,6 +927,7 @@
       "align right": { set: "al", value: "right" }, "wrap text": { set: "wr", value: true }, "merge and centre": { merge: true }, "merge & centre": { merge: true },
       "unmerge": { unmerge: true }, "no fill": { set: "bg", value: null } };
     if (plain[p]) { return plain[p]; }
+    if (p === "currency mop$") { return { set: "mop" }; }
     for (var k = 0; k < NUMFMTS.length; k++) { if (NUMFMTS[k][1].toLowerCase() === p) { return { set: "nf", value: NUMFMTS[k][0] }; } }
     if ((m = /^size (\d+)$/.exec(p))) { return { set: "sz", value: +m[1] }; }
     if ((m = /^(\d+) decimal places?$/.exec(p))) { return { set: "dp", value: +m[1] }; }
@@ -985,6 +991,7 @@
       if ("align" in is && (f.al || "") !== is.align) { why.push(f.al ? "is aligned " + (f.al === "center" ? "centre" : f.al) : "uses the normal alignment"); }
       if ("wrap" in is && !!f.wr !== !!is.wrap) { why.push(f.wr ? "has Wrap text on" : "has Wrap text off"); }
       if ("number" in is && !(is.number === "date" ? /date$/.test(e.nf) : e.nf === is.number)) { why.push("has the " + NF_WORD[e.nf] + " format"); }
+      if ("symbol" in is && !(e.nf === "currency" && e.sym === is.symbol)) { why.push(e.nf === "currency" ? "uses the " + e.sym + " symbol" : "is not in the Currency format"); }
       if ("decimals" in is && (e.dp == null ? -1 : e.dp) !== is.decimals) { why.push(e.dp == null ? "has no set number of decimal places" : "shows " + e.dp + " decimal place" + (e.dp === 1 ? "" : "s")); }
       if (why.length) { bad = k + " " + why.join(" and "); return true; }
       return false;
@@ -1144,6 +1151,8 @@
       }
       if ((m = /^\s*Delete\s+name\s+(\S+)\s*$/i.exec(line))) { out.push({ delname: m[1] }); return; }
       if (/^\s*Clear filter\s*$/i.test(line)) { out.push({ clear: true }); return; }
+      // Page setup and printing (Excel for IGCSE ICT, Section 8): see parsePageLine
+      if (/^\s*(Page\s+\w+\s*:|(Hide|Unhide)\s+(column|row)\s|Column\s+[A-Za-z]{1,2}\s+width\s|Row\s+\d+\s+height\s|Print\s)/i.test(line)) { out.push(parsePageLine(line)); return; }
       // Charts (Section 7): "Chart A1:B8: Line", "Change chart type: Column", "Chart title: Rain this week" ("none" removes it),
       // "Horizontal axis title: Day", "Vertical axis title: Rain (mm)", "Legend: off", "Data labels: on", "No chart"
       if (/^\s*No chart\s*$/i.test(line)) { out.push({ nochart: true }); return; }
@@ -1200,12 +1209,13 @@
     });
     return out;
   }
-  function isDataLine(line) { return /^\s*(Insert\s+(row|column)\s|Delete\s+(row|column)\s|Delete\s+name\s|Name\s+[A-Za-z]{1,3}\d+(:[A-Za-z]{1,3}\d+)?\s+as\s|Save as\s|Sort\s|Filter\s|Highlight\s+[A-Za-z]{1,3}\d+|Clear rules\b|(Validate|Error alert|Clear validation)\s+[A-Za-z]{1,3}\d+|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
+  function isDataLine(line) { return /^\s*(Page\s+\w+\s*:|(Hide|Unhide)\s+(column|row)\s|Column\s+[A-Za-z]{1,2}\s+width\s|Row\s+\d+\s+height\s|Print\s|Insert\s+(row|column)\s|Delete\s+(row|column)\s|Delete\s+name\s|Name\s+[A-Za-z]{1,3}\d+(:[A-Za-z]{1,3}\d+)?\s+as\s|Save as\s|Sort\s|Filter\s|Highlight\s+[A-Za-z]{1,3}\d+|Clear rules\b|(Validate|Error alert|Clear validation)\s+[A-Za-z]{1,3}\d+|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
   /* Applies data ops to st = {cells, fmts, flt, chart, names} (changed in place). A sort takes part only in the rows the filter shows, as in Excel. */
   function applyDataOps(st, list) {
     (list || []).forEach(function (op) {
       if (!op) { return; }
       if (op.nofilter) { st.flt = null; return; }
+      if (op.pg || op.hide || op.colw || op.rowh || op.print) { applyPageOp(st, op); return; }
       if (op.insdel) {
         insDelCells(st, op.insdel.axis, op.insdel.at, op.insdel.kind, st.maxC || 26, st.maxR || 60);
         if (st.names) { st.names = adjustNames(st.names, op.insdel.axis, op.insdel.at, op.insdel.kind); }
@@ -1690,6 +1700,228 @@
     return { ok: true, got: "" };
   }
 
+  /* ---------- 4g. Page setup, row and column sizes, printing (Excel for IGCSE ICT, Section 8) ----------
+     A sheet's page setup ("setup" in the content, saved as "_pg"): { o: "portrait" | "landscape", wide: 0 (Automatic) or 1 page, tall: 0 or 1,
+     grid, head (print gridlines, print row and column headings), hdr, ftr (the centre header and footer), area: "A1:D9" or "",
+     hc: ["C"] (hidden columns), hr: [3] (hidden rows), w: {"A": 140} (column widths in pixels), h: {"1": 30} (row heights in points),
+     pr: {values: {...}, formulas: {...}, selection: {...}} (the last practice print of each kind) }. */
+  var PAPER = { portrait: [794, 1123], landscape: [1123, 794] }, PAGE_SIDE = 67, PAGE_TOP = 76, ROW_PX = 28, HEAD_W = 36;
+  function startPage(sheet) {
+    var x = (sheet && sheet.setup) || {};
+    return { o: x.o === "landscape" ? "landscape" : "portrait", wide: x.wide ? 1 : 0, tall: x.tall ? 1 : 0, grid: !!x.grid, head: !!x.head,
+             hdr: String(x.hdr || ""), ftr: String(x.ftr || ""), area: String(x.area || ""), hc: (x.hc || []).slice(), hr: (x.hr || []).slice(),
+             w: Object.assign({}, x.w || {}), h: Object.assign({}, x.h || {}), pr: JSON.parse(JSON.stringify(x.pr || {})) };
+  }
+  function copyPage(pg) { return startPage({ setup: pg }); }
+  function charsToPx(n) { return Math.round(n * 8 + 8); }
+  function pxToChars(px) { return Math.round((px - 8) / 8 * 10) / 10; }
+  // How wide a cell's text is. An estimate, so that the page, the preview and the checks always agree.
+  function textPx(text, f) { return Math.ceil(String(text).length * 8.2 * ((f && f.b) ? 1.07 : 1) * ((f && f.sz) ? f.sz / 11 : 1)) + 10; }
+  // The sheet as it would print: { cols: [{L, w}], rows: [{r, h}], get(key) -> {text, f, kind, w} }
+  function pageModel(o) {   // o: {cells, fmts, pg, names, other, widths (start widths), flt, formulas, area}
+    var sh = makeSheet(o.cells, o.names, o.other), fmts = o.fmts || {}, pg = o.pg;
+    var b = o.area ? boxOf(o.area) : pg.area ? boxOf(pg.area) : null;
+    if (!b) {
+      var mc = 0, mr = 0;
+      Object.keys(o.cells).concat(Object.keys(fmts)).forEach(function (k) {
+        var f = fmts[k] || {};
+        if ((o.cells[k] || "") === "" && !f.bg && !f.bd) { return; }
+        var mg = f.mg && boxOf(f.mg), r = parseRef(k);
+        mc = Math.max(mc, mg ? mg.c2 : r.col); mr = Math.max(mr, mg ? mg.r2 : r.row);
+      });
+      b = mc ? { c1: 1, r1: 1, c2: mc, r2: mr } : null;
+    }
+    var out = { cols: [], rows: [], cells: {}, sheet: sh };
+    if (!b) { return out; }
+    var filtered = o.flt ? hiddenRows(o.cells, fmts, o.flt) : {};
+    for (var c = b.c1; c <= b.c2; c++) {
+      var L = numToCol(c);
+      if (pg.hc.indexOf(L) !== -1) { continue; }
+      var w = pg.w[L] || Number((o.widths || {})[L]) || 84;
+      out.cols.push({ L: L, c: c, w: o.formulas ? w * 2 : w });   // Show formulas doubles the column widths, as in Excel
+    }
+    for (var r = b.r1; r <= b.r2; r++) {
+      if (pg.hr.indexOf(r) !== -1 || filtered[r]) { continue; }
+      out.rows.push({ r: r, h: pg.h[r] ? Math.round(pg.h[r] * ROW_PX / 15) : ROW_PX });
+    }
+    out.rows.forEach(function (row) {
+      out.cols.forEach(function (col, i) {
+        var key = col.L + row.r, f = fmts[key] || {}, raw = o.cells[key] || "", m = mergeAt(fmts, key);
+        if (m && m.anchor !== key) { return; }
+        var v = raw === "" ? null : sh.value(key), width = col.w, span = 1;
+        if (m) { for (var j = i + 1; j < out.cols.length && out.cols[j].c <= m.box.c2; j++) { width += out.cols[j].w; span++; } }
+        var kind = kindOf(v), text = o.formulas ? raw : kind === "number" ? fitNumber(v, f, raw, width) : fmtValue(v, f, raw), lines = [text], own = width;
+        // Text that is not wrapped runs on over empty cells to its right, as in Excel
+        if (text && !m && !f.wr && !f.al && (o.formulas ? text.charAt(0) !== "=" : kind === "text")) {
+          for (var n2 = i + 1; n2 < out.cols.length && textPx(text, f) > width && (o.cells[out.cols[n2].L + row.r] || "") === ""; n2++) { width += out.cols[n2].w; }
+        }
+        if (f.wr && !(kind === "number" && !o.formulas)) { lines = wrapLines(text, width, f); }
+        var cut = text === "#####" || lines.some(function (t) { return t !== "" && textPx(t, f) > width; });
+        if (lines.length > 1) { row.h = Math.max(row.h, lines.length * 19 + 8); }
+        out.cells[key] = { lines: lines, f: f, kind: o.formulas ? "raw" : kind, w: width, bw: own, span: span, cut: cut, raw: raw };
+      });
+    });
+    return out;
+  }
+  // A number too wide for its column: a General number is rounded to fit, as Excel does; anything else shows #####
+  function fitNumber(v, f, raw, width) {
+    var text = fmtValue(v, f, raw);
+    if (textPx(text, f) <= width) { return text; }
+    if (typeof v === "number" && effFmt(f, raw).nf === "general" && !Number.isInteger(v)) {
+      for (var dp = 9; dp >= 0; dp--) { var t = String(roundHalfAway(v, dp)); if (textPx(t, f) <= width) { return t; } }
+    }
+    return "#####";
+  }
+  function wrapLines(text, width, f) {
+    var lines = [""];
+    String(text).split(" ").forEach(function (word) {
+      var i = lines.length - 1, next = lines[i] ? lines[i] + " " + word : word;
+      if (lines[i] && textPx(next, f) > width) { lines.push(word); } else { lines[i] = next; }
+    });
+    return lines;
+  }
+  function cutCells(model) { return Object.keys(model.cells).filter(function (k) { return model.cells[k].cut; }); }
+  // Splits the model into pages (down, then across, as Excel does) and gives the scale that Fit to sets
+  function paginate(model, pg) {
+    var paper = PAPER[pg.o], W = paper[0] - 2 * PAGE_SIDE, H = paper[1] - 2 * PAGE_TOP, hw = pg.head ? HEAD_W : 0, hh = pg.head ? ROW_PX : 0;
+    var tw = model.cols.reduce(function (a, c) { return a + c.w; }, hw), th = model.rows.reduce(function (a, r) { return a + r.h; }, hh);
+    var scale = Math.min(1, pg.wide ? W / tw : 1, pg.tall ? H / th : 1);
+    function split(list, size, room) {
+      var out = [], cur = [], used = 0;
+      list.forEach(function (x) {
+        if (cur.length && used + x[size] > room + 0.5) { out.push(cur); cur = []; used = 0; }
+        cur.push(x); used += x[size];
+      });
+      if (cur.length) { out.push(cur); }
+      return out;
+    }
+    var across = split(model.cols, "w", W / scale - hw), down = split(model.rows, "h", H / scale - hh), pages = [];
+    across.forEach(function (cs) { down.forEach(function (rs) { pages.push({ cols: cs, rows: rs }); }); });
+    return { pages: pages, scale: scale };
+  }
+  function svgSafe(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function pageSvg(model, pg, page, scale, styleOf) {
+    var paper = PAPER[pg.o], W = paper[0], H = paper[1], hw = pg.head ? HEAD_W : 0, hh = pg.head ? ROW_PX : 0;
+    var out = ['<svg class="xl-page" viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="' + W + '" height="' + H + '" fill="#fff"/>'];
+    var say = function (x, y, t, more) { return '<text x="' + x + '" y="' + y + '" font-family="Calibri, Carlito, Arial, sans-serif" fill="#000"' + more + ">" + svgSafe(t) + "</text>"; };
+    if (pg.hdr) { out.push(say(W / 2, 46, pg.hdr, ' font-size="17" text-anchor="middle"')); }
+    if (pg.ftr) { out.push(say(W / 2, H - 34, pg.ftr, ' font-size="17" text-anchor="middle"')); }
+    out.push('<g transform="translate(' + PAGE_SIDE + " " + PAGE_TOP + ") scale(" + scale.toFixed(4) + ')">');
+    var rect = function (x, y, w, h, fill, line) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' + (line ? ' stroke="' + line + '" stroke-width="1"' : "") + "/>"; };
+    var x = hw, y = hh, lines = [];
+    if (pg.head) {
+      page.cols.forEach(function (c) { out.push(rect(x, 0, c.w, hh, "#eee", "#999"), say(x + c.w / 2, hh - 9, c.L, ' font-size="14" text-anchor="middle"')); x += c.w; });
+      page.rows.forEach(function (r) { out.push(rect(0, y, hw, r.h, "#eee", "#999"), say(hw / 2, y + r.h / 2 + 5, r.r, ' font-size="14" text-anchor="middle"')); y += r.h; });
+      y = hh;
+    }
+    page.rows.forEach(function (row) {
+      x = hw;
+      page.cols.forEach(function (col) {
+        var key = col.L + row.r, cell = model.cells[key];
+        if (cell) {
+          var f = cell.f, st = styleOf ? styleOf(key) : null, bg = st ? st[1] : f.bg, fc = st ? st[2] : f.fc, w = cell.w, size = Math.round(15 * (f.sz || 11) / 11);
+          out.push(rect(x, y, cell.bw, row.h, bg || (cell.span > 1 ? "#fff" : "none"), pg.grid ? "#999" : ""));
+          var al = f.al || (cell.kind === "number" ? "right" : cell.kind === "boolean" || cell.kind === "error" ? "center" : "left");
+          var tx = al === "right" ? w - 5 : al === "center" ? w / 2 : 5, anchor = al === "right" ? "end" : al === "center" ? "middle" : "start";
+          if (cell.lines[0] !== "") {
+            out.push('<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + row.h + '">' + cell.lines.map(function (t, i) {
+              return say(tx, row.h - 8 - (cell.lines.length - 1 - i) * 19, t, ' font-size="' + size + '" text-anchor="' + anchor + '"' + (f.b ? ' font-weight="700"' : "") + (f.i ? ' font-style="italic"' : "") + (fc ? ' style="fill:' + fc + '"' : ""));
+            }).join("") + "</svg>");
+          }
+          if (f.bd) {
+            if (f.bd.indexOf("t") !== -1) { lines.push("M" + x + " " + y + "h" + cell.bw); }
+            if (f.bd.indexOf("b") !== -1) { lines.push("M" + x + " " + (y + row.h) + "h" + cell.bw); }
+            if (f.bd.indexOf("l") !== -1) { lines.push("M" + x + " " + y + "v" + row.h); }
+            if (f.bd.indexOf("r") !== -1) { lines.push("M" + (x + cell.bw) + " " + y + "v" + row.h); }
+          }
+        }
+        x += col.w;
+      });
+      y += row.h;
+    });
+    if (lines.length) { out.push('<path d="' + lines.join("") + '" stroke="#000" stroke-width="1.5" fill="none"/>'); }
+    out.push("</g></svg>");
+    return out.join("");
+  }
+  // What a practice print records, for the "printed" check. mode: "values", "formulas" or "selection" (area)
+  function printRecord(st, mode, area) {
+    var formulas = st.formulas || mode === "formulas";
+    var model = pageModel({ cells: st.cells, fmts: st.fmts, pg: st.pg, names: st.names, other: st.other, widths: st.widths, flt: st.flt, formulas: formulas, area: area || "" });
+    var made = paginate(model, st.pg);
+    return { pages: made.pages.length, o: st.pg.o, grid: st.pg.grid, head: st.pg.head, cut: cutCells(model), area: area || st.pg.area || "" };
+  }
+  function parsePageLine(line) {
+    var m;
+    if ((m = /^\s*Page\s+(orientation|fit|gridlines|headings|header|footer|area)\s*:\s*(.*?)\s*$/i.exec(line))) {
+      var what = m[1].toLowerCase(), v = m[2], low = v.toLowerCase();
+      if (what === "orientation") { return /^(portrait|landscape)$/.test(low) ? { pg: { o: low } } : null; }
+      if (what === "fit") { var f = /^1 page wide(?:\s+by\s+1\s+tall)?$/.exec(low); return f ? { pg: { wide: 1, tall: /tall/.test(low) ? 1 : 0 } } : low === "automatic" ? { pg: { wide: 0, tall: 0 } } : null; }
+      if (what === "gridlines") { return /^(on|off)$/.test(low) ? { pg: { grid: low === "on" } } : null; }
+      if (what === "headings") { return /^(on|off)$/.test(low) ? { pg: { head: low === "on" } } : null; }
+      if (what === "header") { return { pg: { hdr: v } }; }
+      if (what === "footer") { return { pg: { ftr: v } }; }
+      return low === "none" ? { pg: { area: "" } } : boxOf(v.toUpperCase()) ? { pg: { area: boxText(boxOf(v.toUpperCase())) } } : null;
+    }
+    if ((m = /^\s*(Hide|Unhide)\s+(column|row)\s+([A-Za-z]{1,2}|\d{1,2})\s*$/i.exec(line))) {
+      return { hide: { axis: m[2].toLowerCase(), at: m[2].toLowerCase() === "row" ? parseInt(m[3], 10) : m[3].toUpperCase(), off: m[1].toLowerCase() === "unhide" } };
+    }
+    if ((m = /^\s*Column\s+([A-Za-z]{1,2})\s+width\s+(\d+(?:\.\d+)?)\s*$/i.exec(line))) { return { colw: { col: m[1].toUpperCase(), px: charsToPx(Number(m[2])) } }; }
+    if ((m = /^\s*Row\s+(\d{1,2})\s+height\s+(\d+)\s*$/i.exec(line))) { return { rowh: { row: Number(m[1]), pt: Number(m[2]) } }; }
+    if ((m = /^\s*Print\s+(values|formulas)\s*$/i.exec(line))) { return { print: { mode: m[1].toLowerCase() } }; }
+    if ((m = /^\s*Print\s+selection\s+([A-Za-z]{1,2}\d+(?::[A-Za-z]{1,2}\d+)?)\s*$/i.exec(line))) { return { print: { mode: "selection", area: boxText(boxOf(m[1].toUpperCase())) } }; }
+    return null;
+  }
+  function applyPageOp(st, op) {
+    var pg = st.pg = st.pg || startPage();
+    if (op.pg) { Object.assign(pg, op.pg); }
+    else if (op.hide) {
+      var list = op.hide.axis === "row" ? pg.hr : pg.hc, i = list.indexOf(op.hide.at);
+      if (op.hide.off) { if (i !== -1) { list.splice(i, 1); } } else if (i === -1) { list.push(op.hide.at); list.sort(function (a, b) { return a > b ? 1 : -1; }); }
+    } else if (op.colw) { pg.w[op.colw.col] = op.colw.px; }
+    else if (op.rowh) { pg.h[op.rowh.row] = op.rowh.pt; }
+    else if (op.print) { pg.pr[op.print.mode] = printRecord(st, op.print.mode, op.print.area); }
+  }
+  /* The page, layout, readable and printed checks.
+     page: "is": {orientation, pages_wide: 1, pages_tall: 1, gridlines, headings, header_has: [words], footer_has: [words], area}
+     layout: "is": {hidden_cols: ["C"], shown_cols: [...], hidden_rows: [], shown_rows: [], min_width: {"A": 17}, min_height: {"1": 30}}
+     readable: every entry fits its column (no ##### and nothing cut off)
+     printed: "mode": "values" | "formulas" | "selection", "is": {pages, orientation, gridlines, headings, readable, area} */
+  function checkPage(c, cells, fmts, ex) {
+    var pg = ex.pg || startPage(), is = c.is || {}, why = "";
+    var onoff = function (v) { return v ? "on" : "off"; };
+    var has = function (text, words, where) { words.forEach(function (w) { if (!why && loose(text).indexOf(loose(w)) === -1) { why = text ? "the " + where + " says \u201c" + text + "\u201d, without " + w : "the " + where + " is empty"; } }); };
+    if (c.type === "page") {
+      if (is.orientation && pg.o !== is.orientation) { why = "the orientation is " + pg.o; }
+      else if (is.pages_wide && pg.wide !== 1) { why = "Width is set to Automatic"; }
+      else if (is.pages_tall && pg.tall !== 1) { why = "Height is set to Automatic"; }
+      else if ("gridlines" in is && pg.grid !== is.gridlines) { why = "printing gridlines is " + onoff(pg.grid); }
+      else if ("headings" in is && pg.head !== is.headings) { why = "printing headings is " + onoff(pg.head); }
+      else if ("area" in is && pg.area !== is.area) { why = pg.area ? "the print area is " + pg.area : "no print area is set"; }
+      if (is.header_has) { has(pg.hdr, is.header_has, "header"); }
+      if (is.footer_has) { has(pg.ftr, is.footer_has, "footer"); }
+    } else if (c.type === "layout") {
+      (is.hidden_cols || []).forEach(function (L) { if (!why && pg.hc.indexOf(L) === -1) { why = "column " + L + " is still showing"; } });
+      (is.shown_cols || []).forEach(function (L) { if (!why && pg.hc.indexOf(L) !== -1) { why = "column " + L + " is hidden"; } });
+      (is.hidden_rows || []).forEach(function (r) { if (!why && pg.hr.indexOf(r) === -1) { why = "row " + r + " is still showing"; } });
+      (is.shown_rows || []).forEach(function (r) { if (!why && pg.hr.indexOf(r) !== -1) { why = "row " + r + " is hidden"; } });
+      Object.keys(is.min_width || {}).forEach(function (L) { var w = pg.w[L] || Number((ex.widths || {})[L]) || 84; if (!why && w < charsToPx(is.min_width[L])) { why = "column " + L + " is " + pxToChars(w) + " wide"; } });
+      Object.keys(is.min_height || {}).forEach(function (r) { var h = pg.h[r] || 15; if (!why && h < is.min_height[r]) { why = "row " + r + " is " + h + " high"; } });
+    } else if (c.type === "readable") {
+      var bad = cutCells(pageModel({ cells: cells, fmts: fmts, pg: pg, names: ex.names, other: ex.other, widths: ex.widths, area: c.cell || "" }));
+      if (bad.length) { why = bad.join(", ") + (bad.length > 1 ? " do" : " does") + " not fit"; }
+    } else {
+      var p = pg.pr[c.mode];
+      if (!p) { why = "there is no " + (c.mode === "selection" ? "selection" : c.mode) + " printout yet"; }
+      else if (is.orientation && p.o !== is.orientation) { why = "it was printed in " + p.o; }
+      else if (is.pages && p.pages !== is.pages) { why = "it printed on " + p.pages + " page" + (p.pages === 1 ? "" : "s"); }
+      else if ("gridlines" in is && p.grid !== is.gridlines) { why = "it was printed with gridlines " + onoff(p.grid); }
+      else if ("headings" in is && p.head !== is.headings) { why = "it was printed with headings " + onoff(p.head); }
+      else if (is.readable && p.cut.length) { why = "cells " + p.cut.join(", ") + " were cut off in the printout"; }
+      else if (is.area && p.area !== is.area) { why = "the printed cells were " + (p.area || "the whole sheet"); }
+    }
+    return { ok: !why, got: why };
+  }
+
   /* ---------- 5. Checks for Submit ---------- */
 
   function loose(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
@@ -1724,6 +1956,10 @@
       if (c.type === "file_type") {   // the sheet was saved as this kind of file ("xlsx"): the Save As .xlsx button on a "csv" sheet
         var okf = (ex.file || "csv") === String(c.is || "xlsx");
         return { ok: okf, message: okf ? "" : String(c.fail || "Not yet.").replace("{got}", ex.file === "xlsx" ? ".xlsx" : ".csv") };
+      }
+      if (c.type === "page" || c.type === "layout" || c.type === "readable" || c.type === "printed") {
+        var pc = checkPage(c, cells, fmts, ex);
+        return { ok: pc.ok, message: pc.ok ? "" : String(c.fail || "Not yet.").replace("{got}", pc.got) };
       }
       if (c.type === "validation") {
         var dc = boxOf(c.cell) ? checkDv(c, ex.dv, sheet) : { ok: false, got: "" };
@@ -1853,7 +2089,7 @@
              bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill,
              fmt: startFmts(sheet), ribbon: !!sheet.ribbon, sort: !!sheet.sort, flt: startFilter(sheet),
              charts: !!sheet.charts, chart: startChart(sheet), cond: !!sheet.cond, cf: startCf(sheet),
-             custom: !!sheet.custom, valid: !!sheet.valid, dv: startDv(sheet),
+             custom: !!sheet.custom, valid: !!sheet.valid, dv: startDv(sheet), page: !!sheet.page, pg: startPage(sheet),
              insdel: !!sheet.insdel, csv: sheet.csv ? String(sheet.csv) : "", names: !!sheet.names, named: startNames(sheet), other: startOther(sheet) };
   }
   // The second sheet: "other": {name, tab, cells, cols, rows, bold, widths} -> { key, name, tab, file, cells, cols, rows, bold, widths }, or null
@@ -1885,6 +2121,7 @@
     var dv = [];         // the data validation rules, newest first (see 4f); cfg.dv holds the starting rules
     var circled = false; // Circle Invalid Data is on
     var alerting = false;   // an error alert is open: the typing waits for its answer
+    var pg = startPage(); // the page setup (see 4g); cfg.pg holds the starting setup
     var names = {};      // the names of cells and ranges, {Sold: "B2:B9"} (see 3b); cfg.named holds the starting names
     var undo = [];       // [[{key, before}, ...]] for Ctrl+Z: one group per action (a fill changes many cells at once)
     var sel = { col: 1, row: 1 };   // the active cell
@@ -1892,7 +2129,8 @@
     var clip = null;                // what Copy took: { c1, r1, w, h, raws: [[raw]] }
     var showF = false, editing = null;   // editing: { key, mode: "enter" | "edit", from: "cell" | "bar", before }
     var widths = {};
-    for (var c = 1; c <= cfg.cols; c++) { var L = numToCol(c); widths[L] = Number(cfg.widths[L]) || COL_W; }
+    function setWidths() { for (var c = 1; c <= cfg.cols; c++) { var L = numToCol(c); widths[L] = pg.w[L] || Number(cfg.widths[L]) || COL_W; } }
+    setWidths();
     var coarse = !!kit.COARSE || (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
 
     var fileType = "csv";   // a "csv" sheet: "csv" until Save As .xlsx is clicked, then "xlsx"
@@ -1908,6 +2146,8 @@
       cf = edits && Object.prototype.hasOwnProperty.call(edits, "_cf") ? normCf(edits._cf) : JSON.parse(JSON.stringify(cfg.cf));
       dv = edits && Object.prototype.hasOwnProperty.call(edits, "_dv") ? normDv(edits._dv) : JSON.parse(JSON.stringify(cfg.dv));
       circled = false;
+      pg = copyPage(edits && edits._pg ? edits._pg : cfg.pg);
+      setWidths();
       names = JSON.parse(JSON.stringify(edits && edits._names && typeof edits._names === "object" ? edits._names : cfg.named));
       fmts = JSON.parse(JSON.stringify(cfg.fmt));
       var ef = (edits && edits._fmt) || {};
@@ -1924,6 +2164,7 @@
       Object.keys(fk).forEach(function (k) { if (JSON.stringify(fmts[k] || {}) !== JSON.stringify(cfg.fmt[k] || {})) { fd[k] = fmts[k] || {}; any = true; } });
       if (any) { out._fmt = fd; }
       if (JSON.stringify(cf) !== JSON.stringify(cfg.cf)) { out._cf = JSON.parse(JSON.stringify(cf)); }   // saved conditional formatting rules
+      if (JSON.stringify(pg) !== JSON.stringify(cfg.pg)) { out._pg = copyPage(pg); }   // saved page setup, sizes and prints
       if (JSON.stringify(dv) !== JSON.stringify(cfg.dv)) { out._dv = JSON.parse(JSON.stringify(dv)); }   // saved data validation rules
       if (JSON.stringify(names) !== JSON.stringify(cfg.named)) { out._names = JSON.parse(JSON.stringify(names)); }   // saved names
       if (JSON.stringify(chart) !== JSON.stringify(cfg.chart)) { out._chart = chart ? Object.assign({}, chart) : null; }   // saved chart
@@ -1933,7 +2174,7 @@
     }
 
     // --- The parts: Name Box and formula bar, the grid, buttons ---
-    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || cfg.cond || cfg.cf.length || cfg.valid || cfg.dv.length || cfg.insdel || cfg.names || cfg.csv || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
+    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || cfg.cond || cfg.cf.length || cfg.valid || cfg.dv.length || cfg.insdel || cfg.names || cfg.csv || cfg.page || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
     var top = elx("div", "xl-bar");
     var nameBox = elx("input", "xl-namebox");
     nameBox.type = "text";
@@ -2033,7 +2274,7 @@
     showBtn.setAttribute("aria-pressed", "false");
     showBtn.title = "Switch between results and formulas (Ctrl + ` in Excel)";
     tools.appendChild(showBtn);
-    if (cfg.sort || cfg.charts || cfg.cond || cfg.valid || cfg.insdel || cfg.names) {   // phones have no Ctrl + Z, and a wrong sort, chart, rule, insert, delete or name needs undoing
+    if (cfg.sort || cfg.charts || cfg.cond || cfg.valid || cfg.insdel || cfg.names || cfg.page) {   // phones have no Ctrl + Z, and a wrong sort, chart, rule, insert, delete or name needs undoing
       var undoAll = elx("button", "quiz-button pdf-secondary xl-undo", "\u21b6 Undo");
       undoAll.type = "button";
       undoAll.title = "Undo the last change (Ctrl + Z)";
@@ -2096,6 +2337,9 @@
       help.textContent += coarse ? " Names: select the cells, type a name in the Name Box and press Enter. Define Name, Name Manager and Undo are above the sheet."
         : " Names: select the cells, type a name with no spaces in the Name Box and press Enter. Typing a name that exists selects its cells. Define Name and Name Manager are above the sheet. Ctrl + Z undoes.";
     }
+    if (cfg.page) {
+      help.textContent += " Page setup: the buttons above the sheet set the column width and row height, hide rows and columns, and set up the page. Print Preview shows the pages. Nothing is sent to a real printer.";
+    }
     if (cfg.csv) {
       help.textContent += " This sheet is a CSV file that has just been opened. Click Save As .xlsx above the sheet to save it as an Excel workbook.";
     }
@@ -2108,7 +2352,7 @@
         : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
     }
 
-    var ribbon = cfg.ribbon || cfg.sort || cfg.charts || cfg.cond || cfg.valid || cfg.insdel || cfg.names ? makeRibbon() : null;
+    var ribbon = cfg.ribbon || cfg.sort || cfg.charts || cfg.cond || cfg.valid || cfg.insdel || cfg.names || cfg.page ? makeRibbon() : null;
     // A "csv" sheet starts as a CSV file that has just been opened. Save As .xlsx makes it a workbook (File > Save As in Excel).
     var fileBar = null, fileName = null, fileNote = null, fileBtn = null;
     if (cfg.csv) {
@@ -2144,8 +2388,13 @@
     var panel = elx("div", "xl-panel");   // the Sort box, the Sort Warning and a filter menu open here, between the formula bar and the grid
     panel.hidden = true;
     panel.setAttribute("role", "dialog");
+    var preview = elx("div", "xl-preview");
+    preview.hidden = true;
+    preview.setAttribute("role", "region");
+    preview.setAttribute("aria-label", "Print Preview");
     root.appendChild(top);
     root.appendChild(panel);
+    root.appendChild(preview);
     root.appendChild(scroll);
     var second = cfg.other ? makeSecond() : null;
     // The chart sits under the grid (in Excel it floats over the sheet). Its + button is Excel's Chart Elements button.
@@ -2278,6 +2527,25 @@
         ctl.ctype = pick(cd, "xl-rs-ctype", "Change Chart Type", [["", "Chart type…"]].concat(CHART_TYPES.map(function (t) { return [t, t.charAt(0).toUpperCase() + t.slice(1)]; })), function (v) { if (v) { retypeChart(v); } });
         ctl.cdel = btn(cd, "xl-rb-cdel", "Delete", "Delete the chart", function () { deleteChart(); });
       }
+      if (cfg.page) {
+        var rc = group("Rows & Columns");
+        ctl.cwidth = btn(rc, "xl-rb-pg", "Column Width", "Column Width: type a width for the selected columns", function () { openSizeBox("col"); });
+        ctl.rheight = btn(rc, "xl-rb-pg", "Row Height", "Row Height: type a height for the selected rows", function () { openSizeBox("row"); });
+        btn(rc, "xl-rb-pg", "Hide Column", "Hide the selected columns", function () { hide("col"); });
+        btn(rc, "xl-rb-pg", "Hide Row", "Hide the selected rows", function () { hide("row"); });
+        ctl.unhide = btn(rc, "xl-rb-pg", "Unhide All", "Unhide every hidden row and column", function () { pageChange(function () { pg.hc = []; pg.hr = []; }, "Every row and column is showing again."); });
+        var pl = group("Page Layout");
+        ctl.orient = pick(pl, "xl-rs-pg", "Orientation", [["portrait", "Portrait"], ["landscape", "Landscape"]], function (v) { pageChange(function () { pg.o = v; }, "Orientation: " + v + "."); });
+        ctl.wide = pick(pl, "xl-rs-pg", "Width (Scale to Fit)", [["0", "Width: Automatic"], ["1", "Width: 1 page"]], function (v) { pageChange(function () { pg.wide = Number(v); }, v === "1" ? "Fit to 1 page wide." : "Width: Automatic."); });
+        ctl.tall = pick(pl, "xl-rs-pg", "Height (Scale to Fit)", [["0", "Height: Automatic"], ["1", "Height: 1 page"]], function (v) { pageChange(function () { pg.tall = Number(v); }, v === "1" ? "Fit to 1 page tall." : "Height: Automatic."); });
+        ctl.pgrid = btn(pl, "xl-rb-pg", "Print Gridlines", "Sheet Options > Gridlines > Print", function () { pageChange(function () { pg.grid = !pg.grid; }, "Print gridlines " + (pg.grid ? "off." : "on.")); }, true);
+        ctl.phead = btn(pl, "xl-rb-pg", "Print Headings", "Sheet Options > Headings > Print", function () { pageChange(function () { pg.head = !pg.head; }, "Print headings " + (pg.head ? "off." : "on.")); }, true);
+        btn(pl, "xl-rb-pg", "Header &amp; Footer", "Type a header and a footer", function () { openHeaderBox(); });
+        btn(pl, "xl-rb-pg", "Set Print Area", "Print only the selected cells", function () { var a = boxText(box()); pageChange(function () { pg.area = a; }, "Print area set to " + a + "."); });
+        ctl.noarea = btn(pl, "xl-rb-pg", "Clear Print Area", "Print the whole sheet again", function () { pageChange(function () { pg.area = ""; }, "Print area cleared."); });
+        var pr = group("Print");
+        btn(pr, "xl-rb-pg xl-rb-preview", "Print Preview", "Print Preview (Ctrl + P)", function () { openPreview(); });
+      }
       if (cfg.cond) {   // Excel's Home tab > Styles group > Conditional Formatting > Highlight Cells Rules, and Clear Rules
         var cfg2 = group("Conditional Formatting");
         ["gt", "lt", "eq"].forEach(function (op) {
@@ -2287,6 +2555,11 @@
         ctl.cfclear = pick(cfg2, "xl-rs-cfclear", "Clear Rules", [["", "Clear Rules\u2026"], ["sel", "From Selected Cells"], ["all", "From Entire Sheet"]], function (v) { if (v) { clearCf(v === "all"); } });
       }
       function refreshData() {
+        if (ctl.orient) {
+          ctl.orient.value = pg.o; ctl.wide.value = String(pg.wide); ctl.tall.value = String(pg.tall);
+          ctl.pgrid.setAttribute("aria-pressed", pg.grid ? "true" : "false"); ctl.phead.setAttribute("aria-pressed", pg.head ? "true" : "false");
+          ctl.noarea.disabled = !pg.area; ctl.unhide.disabled = !pg.hc.length && !pg.hr.length;
+        }
         if (ctl.circle) { ctl.circle.setAttribute("aria-pressed", circled ? "true" : "false"); }
         if (ctl.cfclear) { ctl.cfclear.value = ""; ctl.cfclear.disabled = !cf.length; }
         if (ctl.filter) { ctl.filter.setAttribute("aria-pressed", flt ? "true" : "false"); ctl.clear.disabled = !flt || !Object.keys(flt.crit).length; }
@@ -2323,7 +2596,8 @@
       ctl.wr = btn(al, "xl-rb-wrap", "Wrap text", "Wrap text: show long text on more than one line in the cell", function () { toggle("wr", "wrap text"); }, true);
       ctl.mg = btn(al, "xl-rb-merge", "Merge &amp; Centre", "Merge & Centre: join the selected cells into one and centre what is in it", function () { format({ merge: true }, "merged and centred"); }, true);
       var num = group("Number");
-      ctl.nf = pick(num, "xl-rs-nf", "Number format", NUMFMTS, function (v) { format({ set: "nf", value: v === "general" ? "general" : v }, NUMFMTS.filter(function (x) { return x[0] === v; })[0][1] + " format"); });
+      var nfList = cfg.page ? NUMFMTS.concat([["mop", "Currency (MOP$)"]]) : NUMFMTS;
+      ctl.nf = pick(num, "xl-rs-nf", "Number format", nfList, function (v) { format(v === "mop" ? { set: "mop" } : { set: "nf", value: v }, nfList.filter(function (x) { return x[0] === v; })[0][1] + " format"); });
       btn(num, "xl-rb-pct", "%", "Percent Style (Ctrl + Shift + %)", function () { format({ set: "nf", value: "percent" }, "Percentage format"); });
       btn(num, "xl-rb-dec", '<span aria-hidden="true">.0</span><span class="xl-rb-arrow" aria-hidden="true">+</span>', "Increase Decimal: show one more decimal place", function () { format({ dp: 1 }, "one more decimal place"); });
       btn(num, "xl-rb-dec", '<span aria-hidden="true">.0</span><span class="xl-rb-arrow" aria-hidden="true">−</span>', "Decrease Decimal: show one fewer decimal place", function () { format({ dp: -1 }, "one fewer decimal place"); });
@@ -2338,7 +2612,7 @@
         ctl.fc.value = f.fc || "";
         ctl.bg.value = f.bg || "";
         ctl.bd.value = "";
-        ctl.nf.value = effFmt(f, cells[k] || "").nf;
+        ctl.nf.value = effFmt(f, cells[k] || "").sym === "MOP$" ? "mop" : effFmt(f, cells[k] || "").nf;
         ctl.fcSw.style.borderBottomColor = f.fc || "#000";
         ctl.bgSw.style.backgroundColor = f.bg || "transparent";
         refreshData();
@@ -3107,6 +3381,143 @@
       say("Filter menu for column " + L + ". Sort, or pick the rows to show, then click OK.");
     }
 
+    // --- Page setup, sizes and printing (cfg.page, see 4g) ---
+    function pageChange(fn, words) {
+      if (editing && !commit()) { return; }
+      var before = copyPage(pg);
+      fn();
+      if (JSON.stringify(before) !== JSON.stringify(pg)) {
+        undo.push([{ pg0: true, before: before }]);
+        if (undo.length > 100) { undo.shift(); }
+      }
+      setWidths();
+      paint();
+      if (o.onChange) { o.onChange(edits()); }
+      say(words);
+    }
+    function hide(axis) {
+      var b = box(), list = [];
+      for (var i = axis === "col" ? b.c1 : b.r1; i <= (axis === "col" ? b.c2 : b.r2); i++) { list.push(axis === "col" ? numToCol(i) : i); }
+      pageChange(function () {
+        var have = axis === "col" ? pg.hc : pg.hr;
+        list.forEach(function (x) { if (have.indexOf(x) === -1) { have.push(x); } });
+        have.sort(function (a, z) { return a > z ? 1 : -1; });
+      }, "Hidden: " + (axis === "col" ? "column " : "row ") + list.join(", ") + ". Nothing is deleted.");
+    }
+    function pageField(labelText, value, type) {
+      var lab = elx("label", "xl-panel-field"), input = elx("input", "xl-rsel");
+      lab.appendChild(elx("span", null, labelText));
+      input.type = type || "text";
+      input.value = value;
+      lab.appendChild(input);
+      return { lab: lab, input: input };
+    }
+    function showPanel(title, fields, ok) {
+      panel.textContent = "";
+      panel.hidden = false;
+      panel.classList.remove("xl-panel--warn");
+      panel.setAttribute("aria-label", title);
+      panel.appendChild(elx("p", "xl-panel-title", title));
+      var row = elx("div", "xl-panel-row");
+      fields.forEach(function (f) { row.appendChild(f.lab); });
+      panel.appendChild(row);
+      var go = function () { if (ok() !== false) { closePanel(false); focusGrid(); } };
+      var buttons = panelButtons("OK", go);
+      fields.forEach(function (f) { f.input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } }); });
+      fields[0].input.focus();
+      return buttons;
+    }
+    function openSizeBox(axis) {
+      var b = box(), col = axis === "col";
+      var now = col ? pxToChars(widths[numToCol(b.c1)]) : pg.h[b.r1] || 15;
+      var f = pageField(col ? "Column width" : "Row height", now, "number");
+      showPanel(col ? "Column Width" : "Row Height", [f], function () {
+        var n = Number(f.input.value);
+        if (!(n >= (col ? 2 : 10) && n <= (col ? 50 : 100))) { say(col ? "Type a width from 2 to 50." : "Type a height from 10 to 100.", true); return false; }
+        var at = [];
+        for (var i = col ? b.c1 : b.r1; i <= (col ? b.c2 : b.r2); i++) { at.push(col ? numToCol(i) : i); }
+        pageChange(function () { at.forEach(function (x) { if (col) { pg.w[x] = charsToPx(n); } else { pg.h[x] = n; } }); }, (col ? "Column " : "Row ") + at.join(", ") + ": " + (col ? "width " : "height ") + n + ".");
+      });
+    }
+    function openHeaderBox() {
+      var h = pageField("Header (centre)", pg.hdr), f = pageField("Footer (centre)", pg.ftr);
+      showPanel("Header & Footer", [h, f], function () { pageChange(function () { pg.hdr = h.input.value.trim().slice(0, 80); pg.ftr = f.input.value.trim().slice(0, 80); }, "Header and footer set. Open Print Preview to see them."); });
+    }
+    function openPreview() {
+      if (editing && !commit()) { return; }
+      closePanel(false);
+      var sheetSel = boxText(box()), mode = "sheet", zoom = false;
+      preview.textContent = "";
+      preview.hidden = false;
+      var bar2 = elx("div", "xl-preview-bar");
+      var what = elx("select", "xl-rsel");
+      what.setAttribute("aria-label", "Settings: what to print");
+      [["sheet", "Print Active Sheet"], ["selection", "Print Selection (" + sheetSel + ")"]].forEach(function (x) { var op = elx("option", null, x[1]); op.value = x[0]; what.appendChild(op); });
+      var pb = elx("button", "quiz-button", "\ud83d\udda8 Print"), zb = elx("button", "quiz-button pdf-secondary", "Zoom"), cb = elx("button", "quiz-button pdf-secondary", "Close");
+      pb.type = zb.type = cb.type = "button";
+      zb.setAttribute("aria-pressed", "false");
+      var info = elx("p", "xl-preview-info"), pages = elx("div", "xl-preview-pages");
+      info.setAttribute("role", "status");
+      [what, pb, zb, cb].forEach(function (x) { bar2.appendChild(x); });
+      preview.appendChild(elx("p", "xl-panel-title", "Print Preview"));
+      preview.appendChild(bar2);
+      preview.appendChild(info);
+      preview.appendChild(pages);
+      function draw() {
+        var area = mode === "selection" ? sheetSel : "";
+        var model = pageModel({ cells: cells, fmts: fmts, pg: pg, names: names, other: cfg.other, widths: widths, flt: flt, formulas: showF, area: area });
+        var made = paginate(model, pg), cut = cutCells(model);
+        pages.textContent = "";
+        pages.className = "xl-preview-pages is-" + pg.o + (zoom ? " is-zoomed" : "");
+        made.pages.forEach(function (page, i) {
+          var fig = elx("figure", "xl-preview-page");
+          fig.innerHTML = pageSvg(model, pg, page, made.scale, function (key) { var st = cf.length ? cfStyleAt(cf, model.sheet, cells, key) : ""; return st ? CF_STYLES[st] : null; });
+          fig.appendChild(elx("figcaption", null, "Page " + (i + 1) + " of " + made.pages.length));
+          fig.setAttribute("role", "img");
+          fig.setAttribute("aria-label", "Page " + (i + 1) + ": columns " + page.cols.map(function (c) { return c.L; }).join(", "));
+          pages.appendChild(fig);
+        });
+        info.textContent = made.pages.length + (made.pages.length === 1 ? " page, " : " pages, ") + pg.o + ", showing " + (showF ? "formulas" : "values") + "."
+          + (made.scale < 1 ? " Shrunk to " + Math.round(made.scale * 100) + "%." : "") + (cut.length ? " Cut off: " + cut.join(", ") + "." : " Everything fits its cell.");
+        info.classList.toggle("ce-bad", !!cut.length);
+      }
+      what.addEventListener("change", function () { mode = what.value; draw(); });
+      zb.addEventListener("click", function () { zoom = !zoom; zb.setAttribute("aria-pressed", zoom ? "true" : "false"); draw(); });
+      cb.addEventListener("click", function () { preview.hidden = true; focusGrid(); });
+      pb.addEventListener("click", function () {
+        var key = mode === "selection" ? "selection" : showF ? "formulas" : "values";
+        pg.pr[key] = printRecord({ cells: cells, fmts: fmts, pg: pg, names: names, other: cfg.other, widths: widths, flt: flt, formulas: showF }, key, mode === "selection" ? sheetSel : "");
+        if (o.onChange) { o.onChange(edits()); }
+        var n = pg.pr[key].pages;
+        preview.hidden = true;
+        focusGrid();
+        say("Practice printout made: " + (key === "selection" ? "the selection " + sheetSel : key) + ", " + n + (n === 1 ? " page" : " pages") + ". Nothing is sent to a real printer.");
+      });
+      draw();
+      pb.focus();
+    }
+    // Hidden rows and columns, and row heights. A hidden column is taken out of the colgroup so the other columns keep their widths.
+    function paintSizes() {
+      if (!cfg.page) { return; }
+      while (colgroup.childNodes.length > 1) { colgroup.removeChild(colgroup.lastChild); }
+      cols.slice(1).forEach(function (col) { if (pg.hc.indexOf(col.getAttribute("data-col")) === -1) { colgroup.appendChild(col); } });
+      Object.keys(colHeads).forEach(function (L) { colHeads[L].style.display = pg.hc.indexOf(L) !== -1 ? "none" : ""; });
+      for (var r = 1; r <= cfg.rows; r++) {
+        var tr = rowHeads[r].parentNode;
+        if (pg.hr.indexOf(r) !== -1) { tr.style.display = "none"; }
+        tr.style.height = pg.h[r] ? Math.round(pg.h[r] * ROW_PX / 15) + "px" : "";
+      }
+      Object.keys(tds).forEach(function (key) {
+        var td = tds[key], ref = parseRef(key), L = numToCol(ref.col);
+        if (pg.hc.indexOf(L) !== -1) { td.style.display = "none"; return; }
+        if (td.colSpan > 1) { td.colSpan -= pg.hc.filter(function (h) { var n = colToNum(h); return n > ref.col && n < ref.col + td.colSpan; }).length; }
+        var f = fmts[key] || {};
+        if (!showF && td.colSpan === 1 && td.classList.contains("xl-k-number") && textPx(td.firstChild.textContent, f) > widths[L]) {
+          td.firstChild.textContent = fitNumber(makeSheet(cells, names, cfg.other).value(key), f, cells[key] || "", widths[L]);
+        }
+      });
+    }
+
     // --- Drawing ---
     function selKey() { return refKey(sel.col, sel.row); }
     // What the Name Box shows: the name of the selected cells if they have one, as in Excel, otherwise the active cell
@@ -3147,12 +3558,13 @@
       });
       paintFilter();
       paintMergesAndBorders();
+      paintSizes();
       paintChart();
       for (var L in widths) {
-        var w = showF ? Math.max(widths[L], 130) : widths[L];
+        var w = !showF ? widths[L] : cfg.page ? widths[L] * 2 : Math.max(widths[L], 130);
         cols.forEach(function (col) { if (col.getAttribute("data-col") === L) { col.style.width = w + "px"; } });
       }
-      var tw = 44; for (var L2 in widths) { tw += showF ? Math.max(widths[L2], 130) : widths[L2]; }
+      var tw = 44; for (var L2 in widths) { if (!cfg.page || pg.hc.indexOf(L2) === -1) { tw += !showF ? widths[L2] : cfg.page ? widths[L2] * 2 : Math.max(widths[L2], 130); } }
       table.style.width = tw + "px";
       if (anyCirc && !circSaid) { circSaid = true; say("Circular reference: a formula uses its own cell, so it can never finish. Excel shows a warning and the cell shows 0.", true); }
       if (!anyCirc) { circSaid = false; }
@@ -3828,6 +4240,7 @@
         else if (k !== "Tab") { (editing.from === "bar" ? bar : cellIn).focus({ preventScroll: true }); }
         return;
       }
+      if (ctrl && !e.shiftKey && (k === "p" || k === "P") && cfg.page) { e.preventDefault(); openPreview(); return; }
       if (ctrl && e.shiftKey && (k === "L" || k === "l") && cfg.sort) { e.preventDefault(); toggleFilter(); return; }
       if (e.altKey && k === "F1" && cfg.charts) { e.preventDefault(); insertChart("column"); return; }
       if (e.altKey && k === "ArrowDown" && tds[selKey()].classList.contains("has-farrow")) { e.preventDefault(); openFilterMenu(sel.col); return; }
@@ -3963,8 +4376,13 @@
         if (text) { w = Math.max(w, textWidth(text, !!(fmts[key] || {}).b)); }
       }
       widths[L] = Math.max(MIN_W, Math.min(MAX_W, Math.ceil(w + 18)));
+      if (cfg.page) { keepWidth(L); }
       paint();
       say("Column " + L + " now fits its widest entry.");
+    }
+    function keepWidth(L) {   // on a page sheet the width is part of the task, so it is saved
+      pg.w[L] = Math.round(widths[L]);
+      if (o.onChange) { o.onChange(edits()); }
     }
     table.addEventListener("dblclick", function (e) { var g = e.target.closest && e.target.closest(".xl-grip"); if (g) { e.stopPropagation(); autofit(g.getAttribute("data-col")); } });
     table.addEventListener("pointerdown", function (e) {
@@ -3979,6 +4397,7 @@
         g.removeEventListener("pointermove", mv);
         g.removeEventListener("pointerup", up);
         g.removeEventListener("pointercancel", up);
+        if (moved && cfg.page) { keepWidth(L); }
         if (moved) { say("Column " + L + " is now " + Math.round(widths[L]) + " pixels wide."); g._taps = 0; return; }
         if (coarse) {   // a double tap fits the column on a touch screen
           g._taps = taps + 1;
@@ -3994,6 +4413,7 @@
     // --- Show formulas and undo ---
     function toggleShow() {
       showF = !showF;
+      preview.hidden = true;
       showBtn.setAttribute("aria-pressed", showF ? "true" : "false");
       showBtn.textContent = showF ? "Show results" : "Show formulas";
       root.classList.toggle("xl--formulas", showF);
@@ -4031,6 +4451,7 @@
         return;
       }
       u.slice().reverse().forEach(function (x) {
+        if (x.pg0) { var keep = pg.pr; pg = copyPage(x.before); pg.pr = keep; setWidths(); return; }
         if (x.flt) { flt = x.before ? JSON.parse(JSON.stringify(x.before)) : null; return; }
         if (x.chart) { chart = x.before ? Object.assign({}, x.before) : null; return; }
         if (x.cf) { cf = JSON.parse(JSON.stringify(x.before)); return; }
@@ -4069,12 +4490,14 @@
       applyOps: function (list) { applyFormatOps(fmts, list); paint(); markSel(); },
       filter: function () { return flt ? JSON.parse(JSON.stringify(flt)) : null; },
       names: function () { return JSON.parse(JSON.stringify(names)); },
-      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart, cf: cf, dv: dv, names: names, maxC: cfg.cols, maxR: cfg.rows, file: fileType }; applyDataOps(st, list); flt = st.flt; chart = st.chart; cf = st.cf; dv = st.dv; names = st.names; if (cfg.csv && st.file) { fileType = st.file; } paint(); markSel(); },
+      applyData: function (list) { var st = { cells: cells, fmts: fmts, pg: copyPage(pg), widths: widths, other: cfg.other, flt: flt, chart: chart, cf: cf, dv: dv, names: names, maxC: cfg.cols, maxR: cfg.rows, file: fileType }; applyDataOps(st, list); flt = st.flt; chart = st.chart; cf = st.cf; dv = st.dv; names = st.names; pg = st.pg; setWidths(); if (cfg.csv && st.file) { fileType = st.file; } paint(); markSel(); },
       setCell: function (key, raw) { var nk = normKey(key); if (!nk) { return; } if (raw === "" || raw == null) { delete cells[nk]; } else { cells[nk] = String(raw); } paint(); },
       file: function () { return cfg.csv ? fileType : ""; },
       chart: function () { return chart ? Object.assign({}, chart) : null; },
       cf: function () { return JSON.parse(JSON.stringify(cf)); },
       dv: function () { return JSON.parse(JSON.stringify(dv)); },
+      pg: function () { return copyPage(pg); },
+      widths: function () { return Object.assign({}, widths); },
       edits: edits,
       setEdits: function (e) { if (editing) { cancel(); } clip = null; reset(e); paint(); markSel(); },
       finish: function () { return commit(); },
@@ -4135,7 +4558,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), dv: sh.dv(), file: sh.file(), names: sh.names(), other: normSheet(task.sheet).other });
+      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), dv: sh.dv(), pg: sh.pg(), widths: sh.widths(), file: sh.file(), names: sh.names(), other: normSheet(task.sheet).other });
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -4320,7 +4743,7 @@
 
   var api = { adjustRefs: adjustRefs, insDelCells: insDelCells, colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
     parseSolution: parseSolution, parseFormatOps: parseFormatOps,
-    parseDataOps: parseDataOps, applyDataOps: applyDataOps, isDataLine: isDataLine, startFilter: startFilter, hiddenRows: hiddenRows, sortChanges: sortChanges,
+    startPage: startPage, pageModel: pageModel, paginate: paginate, pageSvg: pageSvg, cutCells: cutCells, parseDataOps: parseDataOps, applyDataOps: applyDataOps, isDataLine: isDataLine, startFilter: startFilter, hiddenRows: hiddenRows, sortChanges: sortChanges,
     currentRegion: currentRegion, guessHeader: guessHeader, chartData: chartData, chartFrom: chartFrom, chartRetype: chartRetype, chartSvg: chartSvg, chartWords: chartWords, startChart: startChart, startCf: startCf, startDv: startDv, dvAt: dvAt, dvPass: dvPass, checkCond: checkCond, cfStyleAt: cfStyleAt, cfCrit: cfCrit, niceScale: niceScale, checkChart: checkChart,  sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, nameProblem: nameProblem, findName: findName, adjustNames: adjustNames, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
   if (typeof window !== "undefined") { window.ExcelCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }

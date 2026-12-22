@@ -377,6 +377,50 @@ def section_7():
         print("wrote", OUT / name)
 
 
+def section_8():
+    from openpyxl.styles import Alignment, PatternFill
+    from make_excel_igcse_section8 import FERRY, FERRY_HEAD, ferry_cells
+
+    steps = ["Exam-style paper: Island Ferry ticket sales.",
+             "D4:D9: takings = price x tickets. E4:E9: Busy if tickets are 60 or more, otherwise Quiet.",
+             "C10 and D10: totals. C11: average tickets, rounded to a whole number. C12: count the Busy routes.",
+             "Merge and centre the title across A1:E1, size 16. Headings bold. Money in MOP$ with 2 decimal places.",
+             "Footer: your name, centre number and candidate number. Landscape, 1 page wide.",
+             "Print the values. Then show formulas, print gridlines and headings, and print the formulas on 1 page.",
+             "Save: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Ferry"
+        for key, v in ferry_cells(answer).items():
+            ws[key] = int(v) if v.isdigit() else v
+        for c in "ABCDE":
+            ws.column_dimensions[c].width = 30 if c in "CE" and answer else 18
+        if answer:
+            ws.merge_cells("A1:E1")
+            ws["A1"].alignment = Alignment(horizontal="center")
+            ws["A1"].font = Font(bold=True, size=16)
+            for c in "ABCDE":
+                ws[f"{c}3"].font = BOLD
+                ws[f"{c}3"].fill = PatternFill("solid", fgColor="DDEBF7")
+            for key in [f"B{r}" for r in range(4, 10)] + [f"D{r}" for r in range(4, 11)]:
+                ws[key].number_format = '"MOP$"#,##0.00'
+            ws.oddFooter.center.text = "Mia Chan, MO123, 4021"
+            ws.page_setup.orientation = "landscape"
+            ws.sheet_properties.pageSetUpPr.fitToPage = True
+            ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+            ws.print_options.gridLines = ws.print_options.headings = True
+            ws["G1"], ws["G1"].font = "Model answer: compare it with your own work.", NOTE
+        else:
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=7, value=line).font = BOLD if r == 1 else NOTE
+        ws.column_dimensions["G"].width = 100
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-8-model-answer.xlsx" if answer else "section-8-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -385,3 +429,4 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_7()
+    section_8()
