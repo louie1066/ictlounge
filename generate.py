@@ -4944,6 +4944,10 @@ def blog_post_content(post):
             links.append(f'<a class="guide-nav-link guide-nav-prev" href="{prev_post["id"]}.html" rel="prev">{ARROW_LEFT}'
                          f'<span class="guide-nav-text"><span class="guide-nav-label">Previous</span>'
                          f'<span class="guide-nav-title">{esc(prev_post["title"])}</span></span></a>')
+        else:   # the first console article goes back to the Top 10 main page (Mark, 22 Dec 2026)
+            links.append(f'<a class="guide-nav-link guide-nav-prev" href="index.html" rel="prev">{ARROW_LEFT}'
+                         f'<span class="guide-nav-text"><span class="guide-nav-label">Previous</span>'
+                         f'<span class="guide-nav-title">{esc(category["label"])}</span></span></a>')
         if next_post:
             links.append(f'<a class="guide-nav-link guide-nav-next" href="{next_post["id"]}.html" rel="next">'
                          f'<span class="guide-nav-text"><span class="guide-nav-label">Next</span>'
