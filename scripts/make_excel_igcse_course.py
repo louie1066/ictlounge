@@ -78,7 +78,11 @@ COURSE = {
                      "alt": "A price table with the code MUG found in the first column and its price 4 read from the third column by a VLOOKUP formula"},
          "file": "section-6.json", "notes": "notes-6.json",
          "practice": {"file": "excel-igcse/section-6-practice.xlsx", "answer": "excel-igcse/section-6-model-answer.xlsx"}},
-        {"number": 7, "title": "Interrogating and Checking Data", "summary": "Filter and sort data, use data validation, and plan tests with normal, extreme and abnormal data."},
+        {"number": 7, "title": "Interrogating and Checking Data", "summary": "Filter with AND, OR, NOT and wildcards, sort on two levels, check data with validation rules, and plan tests with normal, extreme and abnormal data.",
+         "picture": {"src": "excel-igcse/section-7-interrogating-data.svg", "width": 480, "height": 340,
+                     "alt": "A table of bookings filtered to show only two kayaks, next to a validation rule that accepts 8 people and rejects 9"},
+         "file": "section-7.json", "notes": "notes-7.json",
+         "practice": {"file": "excel-igcse/section-7-practice.xlsx", "answer": "excel-igcse/section-7-model-answer.xlsx"}},
         {"number": 8, "title": "Presenting and Printing", "summary": "Format a sheet for printing, set up the page, and print values and formulas."},
     ],
 }

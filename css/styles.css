@@ -8667,9 +8667,24 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 :root:not([data-theme="light"]) .xl-panel-msg { color: #fca5a5; }
 .xl-panel-msg:empty { display: none; }
 .xl-panel-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+/* Excel for IGCSE ICT Section 7: Custom Filter (two tests with And / Or), Add Level, Data Validation, error alerts, drop-down lists and rings */
+.xl-panel-field[hidden], .xl-panel-set[hidden] { display: none; }
+.xl-cu .xl-panel-row { align-items: center; margin: 0 0 4px; }
+.xl-cu .xl-rsel { flex: 0 1 13.5rem; max-width: none; min-height: 36px; }
+.xl-cu .xl-fm-num { flex: 0 1 9rem; min-width: 5rem; }
+.xl-cu-join { display: flex; gap: 18px; }
+.xl-sort-then { padding-top: 8px; border-top: 1px solid var(--xl-grid); }
+.xl-dvbox .xl-rsel, .xl-dv-in { min-height: 36px; }
+.xl-dv-in { width: 100%; padding: 2px 6px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-dv-a, .xl-dv-b { width: 6rem; }
+.xl-dv-wide { flex: 1 1 16rem; }
+.xl-dvarrow { position: absolute; top: 3px; right: 3px; bottom: 3px; display: inline-flex; align-items: center; justify-content: center; min-width: 20px; font-size: 0.8rem; line-height: 1;
+  color: #1f1f1f; background: #f3f3f3; border: 1px solid #b4b4b4; border-radius: 3px; cursor: pointer; }
+.xl-cell.is-circled::after { content: ""; position: absolute; inset: 1px; border: 2px solid #d00000; border-radius: 50%; pointer-events: none; }
+.xl-cell.is-circled .xl-v { padding: 0 8px; }
 @media (max-width: 767.98px) {
   .xl-panel-buttons .quiz-button { flex: 1 1 8rem; }
-  .xl-farrow { min-width: 26px; }
+  .xl-farrow, .xl-dvarrow { min-width: 26px; }
   .xl-cell.has-farrow { padding-right: 32px; }
 }
 /* Excel Basic charts (js/excel-course.js, part 4d): the chart under the grid, white like a chart in Excel, in both themes */

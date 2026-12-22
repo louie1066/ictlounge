@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Data validation drawn as a gate with a list of Kayak, Canoe and Paddleboard. Kayak is on the list, so it goes into the cell. Kyak is not on the list, so it is stopped. A note says pasted data goes round the gate</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Validation checks what you type</text>
+  <rect x="214" y="86" width="212" height="236" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="163.66666666666666" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The rule</text>
+  <text x="320.0" y="195.66666666666666" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">Kayak</text>
+  <text x="320.0" y="227.66666666666666" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">Canoe</text>
+  <text x="320.0" y="259.66666666666663" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">Paddleboard</text>
+  <rect x="20" y="110" width="130" height="62" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="85.0" y="148.66666666666666" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kayak</text>
+  <path d="M154 141H208" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M430 141H484" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="490" y="104" width="132" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="556.0" y="133.16666666666666" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">On the list</text>
+  <text x="556.0" y="162.16666666666666" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">goes in</text>
+  <rect x="20" y="236" width="130" height="62" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="85.0" y="274.6666666666667" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kyak</text>
+  <path d="M154 267H208" fill="none" stroke="#b91c1c" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M430 267H484" fill="none" stroke="#b91c1c" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="490" y="230" width="132" height="74" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="556.0" y="259.1666666666667" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Not there</text>
+  <text x="556.0" y="288.1666666666667" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">stopped</text>
+  <rect x="24" y="356" width="592" height="98" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320.0" y="396.8333333333333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pasted data goes round the gate</text>
+  <text x="320.0" y="427.8333333333333" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Data that was already in the cell is not checked.</text>
+</svg>

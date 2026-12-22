@@ -614,6 +614,104 @@ def section_6():
     write("xlookup-parts.svg", svg("The three parts of XLOOKUP: what to find (A2), the cells to search (D2 to D5) and the cells with the answers (F2 to F5). An extra fourth part says what to show if nothing is found", parts))
 
 
+def section_7():
+    def cbox(x, y, w, h, col, lines, size=21):
+        step = size + 9
+        y0 = y + h / 2 - step * (len(lines) - 1) / 2 + size / 3
+        return [box(x, y, w, h, col, rx=12, sw=3)] + [text(x + w / 2, y0 + k * step, ln, size=size, bold=k == 0) for k, ln in enumerate(lines)]
+
+    def tbl(x, y, rows, nums, cws, rh=38, size=20, shade=()):
+        """A small table with its own row numbers (hidden rows are left out)."""
+        parts, hw = [], 40
+        for r, (n, row) in enumerate(zip(nums, rows)):
+            yy = y + r * rh
+            parts += [box(x, yy, hw, rh, GREY_BOX, rx=0, sw=1.5), text(x + hw / 2, yy + rh / 2 + 7, str(n), size=size - 2, bold=True)]
+            xx = x + hw
+            for k, v in enumerate(row):
+                parts.append(box(xx, yy, cws[k], rh, BLUE if r == 0 else GREEN if n in shade else ("#ffffff", LINE), rx=0, sw=1.5))
+                right = v.isdigit()
+                parts.append(text(xx + (cws[k] - 10 if right else 10), yy + rh / 2 + 7, v, size=size, anchor="end" if right else "start", bold=r == 0))
+                xx += cws[k]
+        return parts
+
+    head = ("Member", "Type")
+    six = [("Sam", "Kayak"), ("Priya", "Canoe"), ("Sofia", "Kayak"), ("Leo", "Canoe"), ("Nadia", "Kayak")]
+
+    # Course page picture (480 x 340)
+    parts = [text(240, 38, "Search it. Check it.", size=24, bold=True), text(135, 76, "Filter: Kayak", size=20, bold=True), *tbl(24, 90, [head, six[0], six[2]], (1, 2, 4), (92, 92), rh=40, size=19),
+             text(372, 76, "Rule: 1 to 8", size=20, bold=True), *cbox(280, 90, 184, 54, GREEN, ["8  accepted"], 22), *cbox(280, 156, 184, 54, RED, ["9  rejected"], 22),
+             *cbox(24, 246, 440, 64, BLUE, ["Row 3 is hidden, not deleted"], 21)]
+    write("section-7-interrogating-data.svg", svg("A table of bookings filtered to show only two kayaks, next to a validation rule that accepts 8 people and rejects 9", parts, h=340, w=480))
+
+    # 1. A filter hides rows
+    parts = [text(320, 40, "A filter hides rows", size=26, bold=True), text(150, 84, "All the rows", size=21, bold=True), text(490, 84, "Type = Kayak", size=21, bold=True),
+             *tbl(24, 100, [head] + six, range(1, 7), (106, 106), rh=42), arrow("M286 226H352", width=5), *tbl(364, 100, [head, six[0], six[2], six[4]], (1, 2, 4, 6), (106, 106), rh=42, shade=(2, 4, 6)),
+             *cbox(24, 380, 592, 78, AMBER, ["Look at the row numbers: 1, 2, 4, 6", "Rows 3 and 5 are hidden. They are not deleted."], 21)]
+    write("filter-hides-rows.svg", svg("Five bookings before and after a filter for Kayak. The two canoe rows, 3 and 5, are hidden, and the row numbers 1, 2, 4 and 6 are left", parts))
+
+    # 2. Between on a number line
+    def px(v):
+        return 60 + (v - 5) * 21.2
+    parts = [text(320, 44, "Between 10 and 20", size=26, bold=True), text(320, 80, ">=10 And <=20", size=23, bold=True, mono=True),
+             box(px(10) - 10, 128, px(20) - px(10) + 20, 164, GREEN, rx=12, sw=3), f'<path d="M40 230H606" stroke="{INK}" stroke-width="4"/>']
+    for v in (5, 10, 15, 20, 25, 30):
+        parts += [f'<path d="M{px(v)} 220V240" stroke="{INK}" stroke-width="3"/>', text(px(v), 270, str(v), size=21, bold=v in (10, 20))]
+    for v in (9, 10, 12, 15, 16, 18, 20, 24, 28):
+        inside = 10 <= v <= 20
+        parts.append(f'<circle cx="{px(v)}" cy="190" r="8" fill="{GREEN[1] if inside else "#ffffff"}" stroke="{GREEN[1] if inside else RED[1]}" stroke-width="4"/>')
+    parts += [text(320, 160, "6 prices show", size=20, bold=True), *cbox(24, 340, 592, 110, AMBER, ["Both ends are included", "A price of exactly 10 or exactly 20 is in.", "9, 24 and 28 are out."], 22)]
+    write("filter-between.svg", svg("A number line from 5 to 30 with the prices of nine bookings. The part from 10 to 20 is shaded, and the prices 10 and 20 on the edges are included", parts))
+
+    # 3. AND and OR as two circles
+    def venn(x, title, both, sub):
+        a, b, y = x + 98, x + 182, 214
+        full = f'fill="{GREEN[0]}"'
+        none = 'fill="#ffffff"'
+        clip = f'<clipPath id="v{x}"><circle cx="{a}" cy="{y}" r="78"/></clipPath>'
+        out = [clip, f'<circle cx="{a}" cy="{y}" r="78" {none if both else full}/>', f'<circle cx="{b}" cy="{y}" r="78" {none if both else full}/>']
+        if both:
+            out.append(f'<circle cx="{b}" cy="{y}" r="78" fill="{GREEN[1]}" fill-opacity="0.35" clip-path="url(#v{x})"/>')
+        out += [f'<circle cx="{c}" cy="{y}" r="78" fill="none" stroke="{GREEN[1]}" stroke-width="4"/>' for c in (a, b)]
+        return out + [text(x + 140, 114, title, size=24, bold=True), text(a - 30, y + 7, "Kayak", size=19), text(b + 32, y + 7, "15 or", size=19), text(b + 32, y + 29, "less", size=19), text(x + 140, 322, sub, size=20, bold=True)]
+
+    parts = [text(320, 44, "And, or Or?", size=26, bold=True), *venn(24, "AND: both tests", True, "Only the middle"), *venn(336, "OR: one is enough", False, "Both circles"),
+             *cbox(24, 352, 286, 100, BLUE, ["Two columns filtered", "work like AND"], 21), *cbox(330, 352, 286, 100, BLUE, ["Or in one custom", "filter gives OR"], 21)]
+    write("filter-and-or.svg", svg("Two overlapping circles, Kayak and 15 or less. With AND only the overlap in the middle is coloured, so a row must pass both tests. With OR both whole circles are coloured, so one test is enough", parts))
+
+    # 4. Wildcards
+    parts = [text(320, 42, "Wildcards", size=26, bold=True)]
+    for k, (pat, what, found, col) in enumerate([("S*", "starts with S", "Sam, Sofia", GREEN), ("*a", "ends with a", "Priya, Sofia, Ana, Nadia, Lena", BLUE), ("???", "exactly 3 letters", "Sam, Leo, Ana, Kim", AMBER)]):
+        y = 70 + k * 94
+        parts += [box(24, y, 592, 80, col), text(94, y + 53, pat, size=36, bold=True, mono=True), text(180, y + 33, what, size=22, anchor="start", bold=True), text(180, y + 63, "finds " + found, size=21, anchor="start")]
+    parts += cbox(24, 362, 592, 92, GREY_BOX, ["*  any number of characters, even none", "?  exactly one character"], 23)
+    write("wildcards-star-and-question-mark.svg", svg("S star starts with S and finds Sam and Sofia. Star a ends with a and finds Priya, Sofia, Ana, Nadia and Lena. Three question marks find names with exactly 3 letters: Sam, Leo, Ana and Kim", parts))
+
+    # 5. Two-level sort
+    rows = [("Type", "Price"), ("Canoe", "16"), ("Canoe", "24"), ("Canoe", "28"), ("Kayak", "9"), ("Kayak", "15"), ("Kayak", "18")]
+    parts = [text(320, 42, "Sort by Type, then by Price", size=26, bold=True), *tbl(150, 74, rows, range(1, 8), (130, 130), rh=40, size=21, shade=(2, 3, 4)),
+             *cbox(14, 124, 124, 100, BLUE, ["Level 1", "Type", "A to Z"], 20), *cbox(464, 114, 162, 120, AMBER, ["Level 2", "Price goes up", "inside Canoe"], 20), *cbox(464, 244, 162, 110, AMBER, ["Starts again", "inside Kayak"], 20),
+             *cbox(24, 380, 592, 78, GREEN, ["Price only decides when Type is the same", "The main column always comes first."], 21)]
+    write("two-level-sort.svg", svg("A table sorted by Type from A to Z, then by Price from smallest to largest. The canoes are together with prices 16, 24 and 28, then the kayaks with 9, 15 and 18", parts))
+
+    # 6. Validation as a gate
+    parts = [text(320, 42, "Validation checks what you type", size=26, bold=True), *cbox(214, 86, 212, 236, BLUE, ["The rule", "Kayak", "Canoe", "Paddleboard"], 23),
+             *cbox(20, 110, 130, 62, GREY_BOX, ["Kayak"], 23), arrow("M154 141H208", color=GREEN[1], width=5), arrow("M430 141H484", color=GREEN[1], width=5), *cbox(490, 104, 132, 74, GREEN, ["On the list", "goes in"], 20),
+             *cbox(20, 236, 130, 62, GREY_BOX, ["Kyak"], 23), arrow("M154 267H208", color=RED[1], width=5), arrow("M430 267H484", color=RED[1], width=5), *cbox(490, 230, 132, 74, RED, ["Not there", "stopped"], 20),
+             *cbox(24, 356, 592, 98, AMBER, ["Pasted data goes round the gate", "Data that was already in the cell is not checked."], 22)]
+    write("validation-gate.svg", svg("Data validation drawn as a gate with a list of Kayak, Canoe and Paddleboard. Kayak is on the list, so it goes into the cell. Kyak is not on the list, so it is stopped. A note says pasted data goes round the gate", parts))
+
+    # 7. Test data on a number line
+    parts = [text(320, 42, "Rule: a whole number from 1 to 8", size=26, bold=True)]
+    for k, v in enumerate(range(-2, 11)):
+        x = 21 + k * 46
+        col = AMBER if v in (1, 8) else GREEN if 1 < v < 8 else RED
+        parts += [box(x, 84, 46, 62, col, rx=0, sw=2.5), text(x + 23, 124, str(v), size=22, bold=True)]
+    for k, (col, a, b) in enumerate([(GREEN, "Normal", "2 to 7: inside the limits. Accepted."), (AMBER, "Extreme", "1 and 8: on the limits. Accepted."), (RED, "Abnormal", "0, 9, -2 or \"five\". Rejected.")]):
+        y = 182 + k * 92
+        parts += [box(24, y, 592, 78, col), text(44, y + 48, a, size=24, bold=True, anchor="start"), text(180, y + 47, b, size=21, anchor="start")]
+    write("test-data-number-line.svg", svg("A number line from minus 2 to 10 for a rule of 1 to 8. The numbers 2 to 7 are normal, 1 and 8 are extreme, and 0, 9 and beyond are abnormal", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -621,3 +719,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()
