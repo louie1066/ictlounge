@@ -1,0 +1,50 @@
+{
+ "puzzles": [
+  {"id": "or-1", "cols": 5, "rows": 5, "pip": [0, 2], "facing": "right", "boards": [{"presents": [[2, 0]], "things": [{"type": "snowman", "at": [3, 2]}]}, {"presents": [[3, 3]]}], "blocks": ["forward", "turn-left", "turn-right", "if-snowman"], "solution": ["forward", "forward", {"if": "ahead", "see": "snowman", "do": ["turn-left", "forward"], "else": ["forward", "turn-right"]}, "forward"], "say": "The new block says if snowman ahead. When the answer is yes, Pip does the top box. When it is no, Pip does the else box. Walk two squares first, then ask the question.", "win": "One program, two different ways. You made Pip choose!"},
+  {"id": "or-2", "cols": 6, "rows": 5, "pip": [0, 4], "facing": "up", "boards": [{"tree": [4, 3], "things": [{"type": "snowman", "at": [0, 0]}, {"type": "snowman", "at": [5, 1]}]}, {"tree": [2, 4], "things": [{"type": "snowman", "at": [0, 1]}, {"type": "snowman", "at": [3, 2]}]}, {"tree": [5, 3], "things": [{"type": "snowman", "at": [0, 2]}]}], "blocks": ["forward", "turn-left", "turn-right", "until-tree", "if-snowman"], "start": [{"until": "tree", "do": ["forward"]}], "solution": [{"until": "tree", "do": [{"if": "ahead", "see": "snowman", "do": ["turn-right"], "else": ["forward"]}]}], "say": "A snowman stands at each corner on the way to the {home}. Press Go first to see what goes wrong. Then help Pip choose: turn, or walk?", "win": "Turn when there is a snowman, or else walk. It works on every map!"},
+  {"id": "or-3", "cols": 6, "rows": 5, "pip": [0, 4], "facing": "right", "boards": [{"presents": [[1, 4], [2, 4], [2, 3], [2, 2], [3, 2]], "things": [{"type": "snowman", "at": [4, 2]}]}, {"pip": [0, 4], "facing": "up", "presents": [[0, 3], [1, 3], [2, 3], [2, 2], [2, 1], [3, 1], [4, 1]], "things": [{"type": "snowman", "at": [5, 1]}]}, {"pip": [0, 0], "presents": [[1, 0], [2, 0], [2, 1], [2, 2], [1, 2]], "things": [{"type": "snowman", "at": [0, 2]}]}], "blocks": ["forward", "turn-left", "turn-right", "until-snowman", "if-gift"], "solution": [{"until": "snowman", "do": [{"if": "ahead", "see": "gift", "do": ["forward"], "else": ["turn-right"]}]}], "say": "Follow the {gift} trail until there is a snowman ahead. If there is a {gift} ahead, step on to it. If not, what should Pip do to look for it?", "win": "Pip followed every trail. Four blocks did all that work!"},
+  {"id": "or-4", "cols": 6, "rows": 5, "pip": [0, 4], "facing": "right", "boards": [{"tree": [5, 2], "things": [{"type": "snowman", "at": [2, 4]}, {"type": "snowman", "at": [4, 3]}]}, {"tree": [5, 3], "things": [{"type": "snowman", "at": [4, 4]}]}, {"tree": [5, 1], "things": [{"type": "snowman", "at": [1, 4]}, {"type": "snowman", "at": [2, 3]}, {"type": "snowman", "at": [3, 2]}]}], "blocks": ["forward", "turn-left", "turn-right", "until-tree", "if-snowman"], "solution": [{"until": "tree", "do": [{"if": "ahead", "see": "snowman", "do": ["turn-left", "forward", "turn-right"], "else": ["forward"]}]}], "say": "Snowmen are in the way to the {home}. If there is a snowman ahead, Pip must climb up one row and face the same way again. Or else, walk on.", "win": "Up and over! Pip got past every snowman."},
+  {"id": "or-5", "cols": 6, "rows": 5, "pip": [0, 4], "facing": "up", "boards": [{"pip": [2, 3], "tree": [5, 2], "facing": "right", "things": [{"type": "snowman", "at": [4, 3]}]}, {"pip": [2, 0], "facing": "right", "tree": [3, 4], "things": [{"type": "snowman", "at": [3, 0]}, {"type": "snowman", "at": [0, 2]}]}, {"pip": [3, 1], "tree": [5, 3], "things": [{"type": "snowman", "at": [5, 1]}, {"type": "snowman", "at": [3, 0]}]}], "blocks": ["forward", "turn-left", "turn-right", "until-tree", "if-snowman", "if-edge"], "solution": [{"until": "tree", "do": [{"if": "ahead", "see": "snowman", "do": ["turn-right"], "else": []}, {"if": "ahead", "see": "edge", "do": ["turn-left"], "else": []}, "forward"]}], "say": "Now ask two questions, one after the other. At a snowman, turn one way. At the edge of the snow, turn the other way. Then walk. The else box can stay empty.", "win": "Two questions and one walk. That is clever coding!"},
+  {"id": "or-6", "cols": 6, "rows": 5, "pip": [0, 4], "facing": "right", "boards": [{"tree": [4, 0], "presents": [[2, 4], [4, 2]], "things": [{"type": "snowman", "at": [2, 1]}]}, {"facing": "up", "tree": [5, 1], "presents": [[2, 2]], "things": [{"type": "snowman", "at": [0, 1]}, {"type": "snowman", "at": [2, 0]}]}, {"pip": [0, 3], "tree": [5, 4], "presents": [[2, 4]], "things": [{"type": "snowman", "at": [3, 3]}]}], "blocks": ["forward", "turn-left", "turn-right", "until-tree", "if-gift", "if-snowman"], "solution": [{"until": "tree", "do": [{"if": "ahead", "see": "gift", "do": ["forward", "turn-left"], "else": []}, {"if": "ahead", "see": "snowman", "do": ["turn-right"], "else": ["forward"]}]}], "say": "Each {gift} and each snowman is a signpost to the {home}. If there is a {gift} ahead, step on to it and turn left. If there is a snowman ahead, turn right, or else walk.", "win": "You read every signpost. You are a real explorer!"}
+ ],
+ "grownups": {
+  "learn": "In the last section Pip repeated blocks until something happened. Now Pip can also choose. An if / else block asks a question: if the answer is yes, Pip does one set of blocks, or else Pip does a different set. Every puzzle has two or three maps, and one program must work on all of them, so Pip has to decide on the way. Programmers call this selection. Games, phones and traffic lights make choices like this all the time.",
+  "words": [
+   [
+    "If",
+    "do the blocks in the box only when the answer to the question is yes."
+   ],
+   [
+    "Else",
+    "the blocks to do when the answer is no."
+   ],
+   [
+    "Condition",
+    "a question with a yes or no answer, such as \"Is there a snowman ahead?\""
+   ],
+   [
+    "Selection",
+    "choosing which instructions to do next."
+   ]
+  ],
+  "help": [
+   "Read the block aloud as a sentence: \"If there is a snowman ahead, turn right, or else go forward.\"",
+   "Watch the ring on the snow. A green ring with a tick means yes. Ask which box Pip will use before it moves.",
+   "Tap inside a box first, then tap a block to put it there. The else box is the lower one.",
+   "Put the if block inside repeat until, so Pip asks again before every step.",
+   "In puzzles 5 and 6 there are two questions, one after the other. Test one question at a time on map 1."
+  ],
+  "activity": {
+   "title": "Choose Your Way",
+   "need": "A room with some space, a chair or two as obstacles, a soft toy, paper and a pencil, and two or more people.",
+   "steps": [
+    "Put the toy on the floor as the goal and put a chair between the toy and the robot.",
+    "The coder writes: repeat until you are at the toy. If a chair is ahead, step round it, or else step forward.",
+    "The robot reads the question out loud before every move, answers yes or no, then does that part only.",
+    "Move the chair, or add another one. Run the same program again. Does it still work?",
+    "Swap places. Make up a new rule with colours, such as: if the card is red, turn left, or else turn right."
+   ],
+   "why": "The same program copes with different rooms because it looks before it moves. A list of steps with no question only works while nothing changes."
+  }
+ }
+}

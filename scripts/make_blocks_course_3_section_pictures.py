@@ -49,4 +49,21 @@ for y, n in ((150, 3), (246, 6)):                    # the same program on a sho
     p.tick(x1, cy, 19); snowman(14 + n * S + S / 2, cy)
 c.add(2, "section-2-until.svg", p)
 
+# 3 This or That
+p = Pic("A program that says if snowman ahead, turn right, else forward. With a snowman Pip turns, and with a clear path Pip walks on")
+p.rect(14, 14, 452, 160, AMBER, 14); p.text(34, 52, "If snowman ahead", 30, True, anchor="start")
+p.rect(60, 66, 210, 40, GREEN, 10); p.text(165, 96, "Turn right", 28, True)
+p.text(34, 132, "else", 28, True, anchor="start")
+p.rect(110, 126, 160, 40, BLUE, 10); p.text(190, 156, "Forward", 28, True)
+S = 62
+for y, snow in ((190, True), (264, False)):          # a snowman ahead means turn; a clear path means walk
+    board(p, 14, y, 4, 1, S)
+    cy, x0 = y + S / 2, 14 + S + S / 2
+    p.circle(x0, cy, 21, ("#1f2937", "#0f2a44"), 3); p.poly([(x0 + 12, cy), (x0 - 7, cy - 11), (x0 - 7, cy + 11)], ("#facc15", "#facc15"), 1)
+    if snow:
+        snowman(x0 + S, cy); p.rect(294, y + 4, 172, 54, GREEN, 12); p.text(380, y + 41, "Turn", 30, True)
+    else:
+        p.line(f"M{x0 + 26} {cy}H{x0 + 2 * S - 8}", stroke=BLUE[1]); p.rect(294, y + 4, 172, 54, BLUE, 12); p.text(380, y + 41, "Walk", 30, True)
+c.add(3, "section-3-this-or-that.svg", p)
+
 c.patch()
