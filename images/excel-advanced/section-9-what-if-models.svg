@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A model with its inputs, price 15 and places 12, on the left and the profit, 30, on the right. An arrow called What if goes from the inputs to the profit. An arrow called Goal Seek goes from the profit back to the inputs. For a profit of 150, the price must be 25</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <text x="240" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Forwards and backwards</text>
+  <rect x="16" y="104" width="150" height="136" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="91" y="136" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Inputs</text>
+  <text x="91" y="174" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Price 15</text>
+  <text x="91" y="208" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Places 12</text>
+  <rect x="314" y="104" width="150" height="136" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="389" y="136" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Result</text>
+  <text x="389" y="194" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Profit 30</text>
+  <text x="240" y="88" font-size="24" text-anchor="middle" fill="#1e40af" font-weight="700" xml:space="preserve">What if?</text>
+  <path d="M176 144H304" fill="none" stroke="#475569" stroke-width="7" marker-end="url(#a)"/>
+  <text x="240" y="274" font-size="24" text-anchor="middle" fill="#9a3412" font-weight="700" xml:space="preserve">Goal Seek</text>
+  <path d="M304 204H176" fill="none" stroke="#475569" stroke-width="7" marker-end="url(#a)"/>
+  <rect x="16" y="288" width="448" height="40" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="240" y="316" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Profit 150? The price must be 25</text>
+</svg>

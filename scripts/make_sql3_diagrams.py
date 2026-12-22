@@ -1,6 +1,6 @@
 """Draws the SVG diagrams for SQL Advanced into images/sql-course-3/. Run: python3 scripts/make_sql3_diagrams.py
 Same look and helpers as SQL Intermediate (scripts/make_sql2_diagrams.py): 640 x 480, text 17px or larger, new file names only.
-The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py, ALT3 in make_sql3_section3.py). Add a function for each new section."""
+The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py, ALT3 in make_sql3_section3.py, ALT4 in make_sql3_section4.py). Add a function for each new section."""
 import sys
 from pathlib import Path
 
@@ -10,6 +10,7 @@ from make_sql_diagrams import (LINE, BLUE, PURPLE, AMBER, RED, svg, text, box, a
 from make_sql3_section1 import ALT1  # noqa: E402
 from make_sql3_section2 import ALT2  # noqa: E402
 from make_sql3_section3 import ALT3  # noqa: E402
+from make_sql3_section4 import ALT4  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-3"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -275,6 +276,90 @@ def section_3():
     write("sql3-window-tools.svg", ALT3["tools"], parts + note("Add PARTITION BY to start again for each group."))
 
 
+def section_4():
+    """Section 4 Change over Time. Real rows of files/sql-course/shop-small.db."""
+    white = ("#ffffff", LINE)
+    # 1. a running total
+    parts = [text(320, 38, "Each row adds to the total", size=26, bold=True),
+             text(110, 84, "month", size=20, bold=True), text(300, 84, "orders", size=20, bold=True), text(520, 84, "running total", size=20, bold=True)]
+    for k, (m, n, t) in enumerate((("January", 2, 2), ("February", 2, 4), ("March", 5, 9), ("April", 1, 10))):
+        y = 98 + k * 78
+        parts += [box(16, y, 190, 52, white, rx=8), text(110, y + 35, m, size=22, bold=True), box(250, y, 100, 52, BLUE, rx=8), text(300, y + 36, str(n), size=25, bold=True),
+                  arrow(f"M356 {y + 26}H458"), text(406, y + 18, f"+ {n}", size=20, bold=True), box(466, y, 108, 52, GRN2, rx=8), text(520, y + 36, str(t), size=25, bold=True)]
+        if k < 3:
+            parts.append(arrow(f"M520 {y + 54}V{y + 76}"))
+    write("sql3-running-total.svg", ALT4["running"], parts + note("ORDER BY month goes inside OVER."))
+
+    # 2. start again each year
+    write("sql3-restart-total.svg", ALT4["restart"], [
+        text(320, 38, "A new year, a new total", size=26, bold=True),
+        *grid(16, 60, ["year", "month", "orders", "running"], [["2025", "2025-10", "2", "27"], ["2025", "2025-11", "1", "28"], ["2026", "2026-01", "3", "3"], ["2026", "2026-02", "2", "5"]], [90, 130, 100, 110], size=21, rh=54,
+              hl={(r, c): (BLUE if r < 2 else GRN2) for r in range(4) for c in (0, 3)}),
+        text(538, 172, "2025 ends", size=20, bold=True, fill=BLUE[1]), text(538, 200, "at 28", size=20, bold=True, fill=BLUE[1]),
+        text(538, 270, "2026 starts", size=20, bold=True, fill=GRN2[1]), text(538, 298, "again at 3", size=20, bold=True, fill=GRN2[1]),
+        panel(16, 346, 608, 50), *code_lines(34, 378, [[("PARTITION BY ", KW), ("year ", NAME), ("ORDER BY ", KW), ("month", NAME)]], size=22),
+        *note("PARTITION BY first. Then ORDER BY.")])
+
+    # 3. LAG and LEAD
+    parts = [text(320, 38, "Look back, or look forward", size=26, bold=True)]
+    for k, (m, n, cl) in enumerate((("February", "2", BLUE), ("March", "5", AMBER), ("April", "1", PURPLE))):
+        y = 66 + k * 92
+        parts += [box(170, y, 300, 62, cl, rx=10), text(190, y + 40, m, size=23, bold=True, anchor="start"), text(440, y + 41, n, size=26, bold=True)]
+    parts += [arrow("M164 184C100 170 100 110 162 98"), text(60, 128, "LAG", size=23, bold=True, mono=True, fill=BLUE[1]), text(60, 156, "gets 2", size=20),
+              arrow("M476 194C540 208 540 268 478 280"), text(580, 230, "LEAD", size=23, bold=True, mono=True, fill=PURPLE[1]), text(580, 258, "gets 1", size=20),
+              text(60, 206, "this row", size=19, bold=True, fill=AMBER[1]),
+              box(110, 338, 420, 58, GRN2, rx=10), text(320, 375, "Change in March: 5 - 2 = 3", size=23, bold=True), *note("New minus old gives the change.")]
+    write("sql3-lag-lead.svg", ALT4["lag"], parts)
+
+    # 4. the missing month
+    write("sql3-missing-month.svg", ALT4["missing"], [
+        text(320, 38, "LAG goes back one row", size=26, bold=True),
+        text(156, 80, "No calendar", size=22, bold=True, fill=RED[1]), text(484, 80, "With a calendar step", size=22, bold=True, fill=GRN2[1]),
+        *grid(16, 96, ["month", "orders", "LAG"], [["2025-11", "1", "2"], ["2026-01", "3", "1"]], [116, 92, 72], size=20, rh=52, hl={(0, 1): AMBER, (1, 2): AMBER}),
+        text(156, 286, "January looks at", size=20), text(156, 314, "November: wrong", size=20, bold=True, fill=RED[1]),
+        *grid(344, 96, ["month", "orders", "LAG"], [["2025-11", "1", "2"], ["2025-12", "0", "1"], ["2026-01", "3", "0"]], [116, 92, 72], size=20, rh=52, hl={(1, 1): AMBER, (2, 2): AMBER}),
+        text(484, 338, "January looks at", size=20), text(484, 366, "December: right", size=20, bold=True, fill=GRN2[1]),
+        *note("Give every month a row, even with 0.")])
+
+    # 5. days between orders
+    parts = [text(320, 38, "How long did customer 1 wait?", size=26, bold=True)]
+    for k, (d, gap) in enumerate((("10 Feb 2025", None), ("3 June 2025", 113), ("20 Oct 2025", 139), ("9 Aug 2026", 293))):
+        y = 58 + k * 90
+        parts += [box(40, y, 220, 58, BLUE, rx=10), text(150, y + 38, d, size=23, bold=True)]
+        if gap:
+            parts += [arrow(f"M150 {y - 30}V{y - 4}"), box(330, y, 270, 58, GRN2, rx=10), text(465, y + 38, f"{gap} days", size=23, bold=True)]
+        else:
+            parts += [box(330, y, 270, 58, ("#f1f5f9", LINE), rx=10), text(465, y + 38, "NULL (first order)", size=21, bold=True)]
+    write("sql3-days-between.svg", ALT4["days"], parts + note("JULIANDAY(new) - JULIANDAY(old)"))
+
+    # 6. a moving average
+    parts = [text(320, 38, "The frame moves down", size=26, bold=True)]
+    for x, frame, avg, cl, sums in ((16, (0, 3), "3.0", GRN2, "(2 + 2 + 5) / 3"), (330, (1, 4), "2.7", PURPLE, "(2 + 5 + 1) / 3")):
+        parts += [box(x, 56, 294, 340, white, rx=12), text(x + 147, 88, "Average for " + ("March" if frame[0] == 0 else "April"), size=21, bold=True, fill=cl[1])]
+        for k, (m, n) in enumerate((("Jan", "2"), ("Feb", "2"), ("Mar", "5"), ("Apr", "1"), ("May", "1"))):
+            y, inside = 102 + k * 42, frame[0] <= k < frame[1]
+            parts += [box(x + 50, y, 194, 36, cl if inside else ("#f1f5f9", "#cbd5e1"), rx=6, sw=2), text(x + 84, y + 26, m, size=20, bold=inside, anchor="start"), text(x + 208, y + 26, n, size=21, bold=inside)]
+        parts += [text(x + 147, 342, sums, size=21), text(x + 147, 378, f"= {avg}", size=24, bold=True, fill=cl[1])]
+    write("sql3-moving-average.svg", ALT4["moving"], parts + note("2 PRECEDING + this row = 3 rows"))
+
+    # 7. a pivot table
+    write("sql3-pivot.svg", ALT4["pivot"], [
+        text(320, 38, "Turn a long list on its side", size=26, bold=True),
+        text(146, 78, "Long list", size=22, bold=True), text(486, 78, "Pivot table", size=22, bold=True),
+        *grid(16, 92, ["genre", "year", "sold"], [["Racing", "2025", "29"], ["Racing", "2026", "22"], ["Sport", "2025", "13"], ["Sport", "2026", "21"]], [100, 84, 76], size=21, rh=52, hl={(0, 2): BLUE, (2, 2): BLUE, (1, 2): GRN2, (3, 2): GRN2}),
+        arrow("M286 222H338"),
+        *grid(350, 144, ["genre", "2025", "2026"], [["Racing", "29", "22"], ["Sport", "13", "21"]], [106, 84, 84], size=21, rh=52, hl={(r, c): cl for r in (-1, 0, 1) for c, cl in ((1, BLUE), (2, GRN2))}),
+        text(146, 382, "a row for each year", size=20), text(486, 340, "a column for each year", size=20, bold=True),
+        *note("GROUP BY makes rows. CASE makes columns.")])
+
+    # 8. which tool
+    parts = [text(320, 38, "Which tool do you need?", size=26, bold=True)]
+    for k, (need, tool, cl) in enumerate((("Growth so far", "SUM + ORDER BY", GRN2), ("The row before", "LAG(...)", BLUE), ("Days between dates", "JULIANDAY(...)", PURPLE), ("The trend", "AVG + ROWS", AMBER), ("Years across the top", "SUM(CASE ...)", RED))):
+        y = 56 + k * 70
+        parts += [box(16, y, 608, 60, cl, rx=12), text(32, y + 38, need, size=21, bold=True, anchor="start", fill=cl[1]), panel(330, y + 8, 280, 44), text(470, y + 38, tool, size=21, bold=True, mono=True, fill=KW)]
+    write("sql3-time-tools.svg", ALT4["tools"], parts + note("Check for missing months first."))
+
+
 # Games for each genre on Console, Handheld, PC and Phone, read from the file
 def _grid():
     import sqlite3
@@ -289,3 +374,4 @@ if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()

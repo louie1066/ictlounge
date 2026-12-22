@@ -1,0 +1,897 @@
+{
+ "title": "Section 4 notes: Change over Time",
+ "summary": "Step-by-step notes for Section 4: running totals, LAG and LEAD, days between dates, moving averages and pivot tables, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "running-totals",
+   "lesson": "running-totals",
+   "title": "Running totals",
+   "intro": "<p>A <strong>running total</strong> grows with each row. Put <strong>ORDER BY</strong> inside OVER, and SUM adds up the rows from the first one to this one. Add <strong>PARTITION BY</strong> to start the total again for each group.</p>",
+   "terms": [
+    {
+     "term": "Running total",
+     "say": "A total that grows with each row."
+    },
+    {
+     "term": "SUM with ORDER BY",
+     "say": "Adds up the rows from the first one to this one."
+    },
+    {
+     "term": "Restart the total",
+     "say": "PARTITION BY starts the total again for each group."
+    }
+   ],
+   "steps": [
+    "If you need totals for each month first, make them in a named step.",
+    "Write SUM and the column, then OVER and an opening bracket.",
+    "To start again for each group, write PARTITION BY and a column.",
+    "Write ORDER BY and the column that puts the rows in order.",
+    "If two rows can be equal, add a tie-breaker."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-running-total.svg",
+     "alt": "A running total of orders. January 2025 has 2 orders and the running total is 2. February has 2, and 2 + 2 is 4. March has 5, and 4 + 5 is 9. April has 1, and 9 + 1 is 10."
+    },
+    {
+     "src": "sql-course-3/sql3-restart-total.svg",
+     "alt": "The total starts again each year. In October 2025 the shop has 2 orders and the running total is 27. In November 2025 it has 1, and the total is 28. January 2026 is a new year with 3 orders, so the total starts again at 3. February 2026 has 2, and the total is 5."
+    }
+   ],
+   "example": {
+    "title": "the stock of the Sport games, added up",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change Sport to Racing.</p>",
+    "code": [
+     "SELECT title, stock,",
+     "  SUM(stock) OVER (",
+     "    ORDER BY title)",
+     "    AS running",
+     "FROM games",
+     "WHERE genre = 'Sport';"
+    ],
+    "explain": [
+     "Candy League has 19 and Garden Club has 28, so the second row shows 47.",
+     "The last row shows 101, the stock of all 5 Sport games."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT title,\n  SUM(stock) OVER ()\nFROM games\nORDER BY title;",
+     "why": "ORDER BY is outside the brackets. It only sorts the result, so every row shows the full total.",
+     "right": "SELECT title,\n  SUM(stock) OVER (\n    ORDER BY title)\nFROM games;"
+    },
+    {
+     "wrong": "COUNT(*) OVER (\n  ORDER BY order_date)",
+     "why": "Two orders on one day are added together, so a number is missed.",
+     "right": "COUNT(*) OVER (\n  ORDER BY order_date,\n    order_id)"
+    }
+   ],
+   "remember": [
+    "ORDER BY inside OVER turns a total into a running total.",
+    "Rows with the same date get the same running total. Add a tie-breaker, such as <code>order_id</code>.",
+    "Use PARTITION BY to start again for each year."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Copies so far",
+     "task": "<p>Change this query, so that it shows a <strong>running total</strong> of the quantity, in order of item_id, not the full total.</p>",
+     "starter": [
+      "SELECT item_id, quantity,",
+      "  SUM(quantity) OVER ()",
+      "    AS running",
+      "FROM order_items;"
+     ],
+     "solution": [
+      "SELECT item_id, quantity,",
+      "  SUM(quantity) OVER (",
+      "    ORDER BY item_id)",
+      "    AS running",
+      "FROM order_items;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put ORDER BY item_id in the empty brackets.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The words are in the wrong order",
+     "task": "<p>This query should make a running total of the orders that starts again each year. It stops with an error. Fix it.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    strftime('%Y',",
+      "      order_date) AS year,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY year, month)",
+      "SELECT month, orders,",
+      "  SUM(orders) OVER (",
+      "    ORDER BY month",
+      "    PARTITION BY year)",
+      "FROM monthly;"
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    strftime('%Y',",
+      "      order_date) AS year,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY year, month)",
+      "SELECT month, orders,",
+      "  SUM(orders) OVER (",
+      "    PARTITION BY year",
+      "    ORDER BY month)",
+      "FROM monthly;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Inside OVER, PARTITION BY always comes before ORDER BY.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The 100th copy",
+     "task": "<p>In which month did the shop sell its <strong>100th copy</strong>? The step gives the copies sold in each month. Show one row, with the month and the running total.</p>",
+     "starter": [
+      "-- The 100th copy",
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      o.order_date) AS month,",
+      "    strftime('%Y',",
+      "      o.order_date) AS year,",
+      "    SUM(i.quantity) AS copies",
+      "  FROM order_items AS i",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  GROUP BY year, month)",
+      "SELECT month, copies",
+      "FROM monthly;"
+     ],
+     "solution": [
+      "-- The 100th copy",
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      o.order_date) AS month,",
+      "    strftime('%Y',",
+      "      o.order_date) AS year,",
+      "    SUM(i.quantity) AS copies",
+      "  FROM order_items AS i",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  GROUP BY year, month),",
+      "totals AS (",
+      "  SELECT month,",
+      "    SUM(copies) OVER (",
+      "      ORDER BY month)",
+      "      AS running",
+      "  FROM monthly)",
+      "SELECT month, running",
+      "FROM totals",
+      "WHERE running >= 100",
+      "ORDER BY month",
+      "LIMIT 1;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Make the running total in a second step.</li><li>Keep the rows where it is 100 or more, and take the first one.</li><li>September 2025, with a running total of 104.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "this-month-and-last-month",
+   "lesson": "this-month-and-last-month",
+   "title": "LAG and LEAD",
+   "intro": "<p><strong>LAG()</strong> gets a value from an earlier row, and <strong>LEAD()</strong> gets one from a later row. Use them to find the <strong>change</strong> from one month to the next. The <strong>offset</strong> says how many rows to go.</p>",
+   "terms": [
+    {
+     "term": "LAG()",
+     "say": "Gets a value from an earlier row."
+    },
+    {
+     "term": "LEAD()",
+     "say": "Gets a value from a later row."
+    },
+    {
+     "term": "Change",
+     "say": "This value minus the one before."
+    },
+    {
+     "term": "Offset",
+     "say": "How many rows to go back or forward."
+    }
+   ],
+   "steps": [
+    "Make sure there is one row for each month. If a month can be missing, use a calendar step.",
+    "Write LAG and the column you want from the row before.",
+    "Write OVER with ORDER BY month in the brackets.",
+    "For the change, subtract: this value minus the LAG value.",
+    "To go back more than one row, add the offset, such as LAG(orders, 12)."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-lag-lead.svg",
+     "alt": "LAG looks back and LEAD looks forward. The row for March 2025 has 5 orders. LAG gets 2 from the row before, February. LEAD gets 1 from the row after, April. The change in March is 5 minus 2, which is 3."
+    },
+    {
+     "src": "sql-course-3/sql3-missing-month.svg",
+     "alt": "The missing month. With no calendar, the row before January 2026 is November 2025, with 1 order, because December has no row. With a calendar step, December 2025 has a row with 0 orders, so LAG gives 0 for January 2026."
+    }
+   ],
+   "example": {
+    "title": "the real change, with no missing month",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Look at December 2025 and January 2026.</p>",
+    "code": [
+     "WITH RECURSIVE months AS (",
+     "  SELECT '2025-01-01' AS day",
+     "  UNION ALL",
+     "  SELECT DATE(day, '+1 month')",
+     "  FROM months",
+     "  WHERE day < '2026-11-01'),",
+     "monthly AS (",
+     "  SELECT strftime('%Y-%m',",
+     "    m.day) AS month,",
+     "  COUNT(o.order_id) AS orders",
+     "  FROM months AS m",
+     "  LEFT JOIN orders AS o",
+     "  ON strftime('%Y-%m',",
+     "      o.order_date)",
+     "    = strftime('%Y-%m', m.day)",
+     "  GROUP BY month)",
+     "SELECT month, orders,",
+     "  orders - LAG(orders)",
+     "    OVER (ORDER BY month)",
+     "    AS difference",
+     "FROM monthly;"
+    ],
+    "explain": [
+     "December has 0 orders and November had 1, so the difference is -1.",
+     "January has 3 orders, so the difference is 3."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "LAG(orders)\n  - orders",
+     "why": "Old minus new gives the wrong sign, and LAG needs OVER.",
+     "right": "orders - LAG(orders)\n  OVER (ORDER BY month)"
+    },
+    {
+     "wrong": "LAG(12, orders)",
+     "why": "The column comes first, and then the offset.",
+     "right": "LAG(orders, 12)"
+    }
+   ],
+   "remember": [
+    "LAG looks back, and LEAD looks forward.",
+    "The first row has nothing before it, so LAG gives NULL.",
+    "LAG goes back one row, not one month. If a month is missing, it uses the month before that."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Look the other way",
+     "task": "<p>Change this query, so that it shows the orders of the <strong>next</strong> month, not the last one.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT month, orders,",
+      "  LAG(orders) OVER (",
+      "    ORDER BY month)",
+      "    AS other",
+      "FROM monthly;"
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT month, orders,",
+      "  LEAD(orders) OVER (",
+      "    ORDER BY month)",
+      "    AS other",
+      "FROM monthly;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>LEAD looks forward.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "LAG on its own",
+     "task": "<p>This query should show the orders of the month before. It stops with an error. Fix it.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT month, orders,",
+      "  LAG(orders) AS last_month",
+      "FROM monthly;"
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT month, orders,",
+      "  LAG(orders) OVER (",
+      "    ORDER BY month)",
+      "    AS last_month",
+      "FROM monthly;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>LAG is a window function, so it needs OVER.</li><li>Tell it the order: ORDER BY month.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Only the good months",
+     "task": "<p>Show the <strong>months</strong> that had <strong>more orders</strong> than the month before, and the <strong>difference</strong>. Use the calendar step, so that no month is missing.</p>",
+     "starter": [
+      "-- Only the good months",
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2025-01-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2026-11-01'),",
+      "monthly AS (",
+      "  SELECT strftime('%Y-%m',",
+      "    m.day) AS month,",
+      "  COUNT(o.order_id) AS orders",
+      "  FROM months AS m",
+      "  LEFT JOIN orders AS o",
+      "  ON strftime('%Y-%m',",
+      "      o.order_date)",
+      "    = strftime('%Y-%m', m.day)",
+      "  GROUP BY month)",
+      "SELECT month, orders",
+      "FROM monthly;"
+     ],
+     "solution": [
+      "-- Only the good months",
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2025-01-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2026-11-01'),",
+      "monthly AS (",
+      "  SELECT strftime('%Y-%m',",
+      "    m.day) AS month,",
+      "  COUNT(o.order_id) AS orders",
+      "  FROM months AS m",
+      "  LEFT JOIN orders AS o",
+      "  ON strftime('%Y-%m',",
+      "      o.order_date)",
+      "    = strftime('%Y-%m', m.day)",
+      "  GROUP BY month),",
+      "changes AS (",
+      "  SELECT month,",
+      "    orders - LAG(orders)",
+      "      OVER (ORDER BY month)",
+      "      AS difference",
+      "  FROM monthly)",
+      "SELECT month, difference",
+      "FROM changes",
+      "WHERE difference > 0;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>WHERE cannot use a window, so find the difference in another step.</li><li>Then keep the rows where it is above 0.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "days-between-orders",
+   "lesson": "days-between-orders",
+   "title": "Days between dates",
+   "intro": "<p>SQLite stores dates as text. <strong>JULIANDAY()</strong> turns a date into a day number, so that you can subtract. Use it with LAG to find the <strong>days between</strong> one order and the next.</p>",
+   "terms": [
+    {
+     "term": "JULIANDAY()",
+     "say": "Turns a date into a day number, so you can subtract dates."
+    },
+    {
+     "term": "Days between",
+     "say": "One day number minus another."
+    }
+   ],
+   "steps": [
+    "Get the earlier date with LAG, in a named step.",
+    "To keep customers apart, use PARTITION BY customer_id.",
+    "In the main query, put JULIANDAY( ) around each date.",
+    "Subtract the earlier date from the later one."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-days-between.svg",
+     "alt": "The days between customer 1's orders. The orders are on 10 February 2025, 3 June 2025, 20 October 2025 and 9 August 2026. The gaps are 113 days, 139 days and 293 days. The first order has no order before it, so its gap is NULL."
+    }
+   ],
+   "example": {
+    "title": "how old is each PC game?",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change the date to your next birthday.</p>",
+    "code": [
+     "SELECT title,",
+     "  JULIANDAY('2026-11-30')",
+     "  - JULIANDAY(release_date)",
+     "    AS days",
+     "FROM games",
+     "WHERE platform = 'PC';"
+    ],
+    "explain": [
+     "The later date comes first, so the answers are above 0.",
+     "For an age in years, divide the days by 365.25."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "order_date - last_date",
+     "why": "SQLite subtracts only the years.",
+     "right": "JULIANDAY(order_date)\n  - JULIANDAY(last_date)"
+    },
+    {
+     "wrong": "JULIANDAY(last_date)\n  - JULIANDAY(order_date)",
+     "why": "The dates are the wrong way round, so the answer has a minus sign.",
+     "right": "JULIANDAY(order_date)\n  - JULIANDAY(last_date)"
+    }
+   ],
+   "remember": [
+    "Use JULIANDAY before you subtract dates. In SQLite, one text date minus another gives the wrong answer.",
+    "PARTITION BY <code>customer_id</code> keeps each customer's orders apart.",
+    "A first order has no gap, so it shows NULL, and AVG leaves it out."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Days in a leap year",
+     "task": "<p>Change this query, so that it shows the number of days from 1 January <strong>2024</strong> to 1 January <strong>2025</strong>.</p>",
+     "starter": [
+      "SELECT",
+      "  JULIANDAY('2026-01-01')",
+      "  - JULIANDAY('2025-01-01');"
+     ],
+     "solution": [
+      "SELECT",
+      "  JULIANDAY('2025-01-01')",
+      "  - JULIANDAY('2024-01-01');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The answer is 366, because 2024 was a leap year.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A spelling mistake",
+     "task": "<p>This query should show how many days before 30 November 2026 each customer joined. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT first_name,",
+      "  JULIANDATE('2026-11-30')",
+      "  - JULIANDATE(joined)",
+      "    AS days",
+      "FROM customers;"
+     ],
+     "solution": [
+      "SELECT first_name,",
+      "  JULIANDAY('2026-11-30')",
+      "  - JULIANDAY(joined)",
+      "    AS days",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The name of the function is JULIANDAY. Change it in both places.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Who waits the longest?",
+     "task": "<p>For each customer with <strong>more than one order</strong>, show the <strong>customer_id</strong> and their <strong>average wait</strong> in days, rounded to 1 decimal place. Put the longest first.</p>",
+     "starter": [
+      "-- Who waits the longest?",
+      "WITH visits AS (",
+      "  SELECT customer_id,",
+      "    order_date,",
+      "    LAG(order_date) OVER (",
+      "      PARTITION BY customer_id",
+      "      ORDER BY order_date)",
+      "      AS last_date",
+      "  FROM orders)",
+      "SELECT * FROM visits;"
+     ],
+     "solution": [
+      "-- Who waits the longest?",
+      "WITH visits AS (",
+      "  SELECT customer_id,",
+      "    order_date,",
+      "    LAG(order_date) OVER (",
+      "      PARTITION BY customer_id",
+      "      ORDER BY order_date)",
+      "      AS last_date",
+      "  FROM orders)",
+      "SELECT customer_id,",
+      "  ROUND(AVG(",
+      "    JULIANDAY(order_date)",
+      "    - JULIANDAY(last_date)",
+      "    ), 1) AS average",
+      "FROM visits",
+      "WHERE last_date IS NOT NULL",
+      "GROUP BY customer_id",
+      "ORDER BY average DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Leave out the first orders with WHERE last_date IS NOT NULL.</li><li>Group by customer_id, and find the average of the days.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "moving-averages",
+   "lesson": "moving-averages",
+   "title": "Moving averages",
+   "intro": "<p>A <strong>moving average</strong> smooths a list that jumps up and down. The <strong>frame</strong> chooses which rows to use. With <strong>2 PRECEDING</strong> and the current row, each average uses 3 rows.</p>",
+   "terms": [
+    {
+     "term": "Moving average",
+     "say": "The average of this row and a few rows before it."
+    },
+    {
+     "term": "Frame",
+     "say": "The rows near this one that the window uses."
+    },
+    {
+     "term": "2 PRECEDING",
+     "say": "Start two rows before this one."
+    }
+   ],
+   "steps": [
+    "Make one row for each month or day.",
+    "Write AVG and the column, then OVER and an opening bracket.",
+    "Write ORDER BY and the date.",
+    "Write ROWS BETWEEN 2 PRECEDING AND CURRENT ROW.",
+    "Close the bracket, and use ROUND to tidy the answer.",
+    "Be careful with the first rows, because they have fewer rows to use."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-moving-average.svg",
+     "alt": "A 3-month moving average. The orders are 2 in January, 2 in February, 5 in March, 1 in April and 1 in May 2025. For March the frame is January, February and March, and the average is 3. For April the frame moves down one row to February, March and April, and the average is 2.7."
+    }
+   ],
+   "example": {
+    "title": "a 3-month average with no missing month",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change 2 to 5 for a 6-month average.</p>",
+    "code": [
+     "WITH RECURSIVE months AS (",
+     "  SELECT '2025-01-01' AS day",
+     "  UNION ALL",
+     "  SELECT DATE(day, '+1 month')",
+     "  FROM months",
+     "  WHERE day < '2026-11-01'),",
+     "monthly AS (",
+     "  SELECT strftime('%Y-%m',",
+     "    m.day) AS month,",
+     "  COUNT(o.order_id) AS orders",
+     "  FROM months AS m",
+     "  LEFT JOIN orders AS o",
+     "  ON strftime('%Y-%m',",
+     "      o.order_date)",
+     "    = strftime('%Y-%m', m.day)",
+     "  GROUP BY month)",
+     "SELECT month, orders,",
+     "  ROUND(AVG(orders) OVER (",
+     "    ORDER BY month",
+     "    ROWS BETWEEN 2 PRECEDING",
+     "    AND CURRENT ROW), 1)",
+     "    AS average",
+     "FROM monthly;"
+    ],
+    "explain": [
+     "For December 2025 the average is (2 + 1 + 0) / 3 = 1.",
+     "The calendar step gives December a row, so 3 rows are always 3 months."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ROWS BETWEEN 3 PRECEDING\n  AND CURRENT ROW",
+     "why": "This uses 4 rows, because the current row counts too.",
+     "right": "ROWS BETWEEN 2 PRECEDING\n  AND CURRENT ROW"
+    },
+    {
+     "wrong": "AVG(orders) OVER (\n  ROWS BETWEEN 2 PRECEDING\n  AND CURRENT ROW)",
+     "why": "There is no ORDER BY, so \"before\" has no meaning.",
+     "right": "AVG(orders) OVER (\n  ORDER BY month\n  ROWS BETWEEN 2 PRECEDING\n  AND CURRENT ROW)"
+    }
+   ],
+   "remember": [
+    "A moving average makes a jumpy list smoother, so you can see the trend.",
+    "<code>2 PRECEDING</code> and the current row make 3 rows.",
+    "The first two rows have fewer rows to use, so be careful with them."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Five months",
+     "task": "<p>Change this query, so that each average uses <strong>5</strong> rows.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT month,",
+      "  ROUND(AVG(orders) OVER (",
+      "    ORDER BY month",
+      "    ROWS BETWEEN 2 PRECEDING",
+      "    AND CURRENT ROW), 1)",
+      "    AS average",
+      "FROM monthly;"
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT month,",
+      "  ROUND(AVG(orders) OVER (",
+      "    ORDER BY month",
+      "    ROWS BETWEEN 4 PRECEDING",
+      "    AND CURRENT ROW), 1)",
+      "    AS average",
+      "FROM monthly;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Four rows before and this one make 5.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A word is missing",
+     "task": "<p>This query should show a 3-month moving average. It stops with an error. Fix it.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT month,",
+      "  AVG(orders) OVER (",
+      "    ORDER BY month",
+      "    ROWS BETWEEN 2 PRECEDING",
+      "    CURRENT ROW)",
+      "FROM monthly;"
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT month,",
+      "  AVG(orders) OVER (",
+      "    ORDER BY month",
+      "    ROWS BETWEEN 2 PRECEDING",
+      "    AND CURRENT ROW)",
+      "FROM monthly;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>BETWEEN always needs AND: BETWEEN this AND that.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Full frames only",
+     "task": "<p>Show the 3-month moving average, rounded to 1 decimal place, but <strong>leave out</strong> the months that have fewer than 3 rows to use. Show the month and the average.</p>",
+     "starter": [
+      "-- Full frames only",
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT * FROM monthly;"
+     ],
+     "solution": [
+      "-- Full frames only",
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS orders",
+      "  FROM orders",
+      "  GROUP BY month),",
+      "smooth AS (",
+      "  SELECT month,",
+      "    ROUND(AVG(orders) OVER (",
+      "      ORDER BY month",
+      "      ROWS BETWEEN 2 PRECEDING",
+      "      AND CURRENT ROW), 1)",
+      "      AS average,",
+      "    COUNT(*) OVER (",
+      "      ORDER BY month",
+      "      ROWS BETWEEN 2 PRECEDING",
+      "      AND CURRENT ROW)",
+      "      AS rows_used",
+      "  FROM monthly)",
+      "SELECT month, average",
+      "FROM smooth",
+      "WHERE rows_used = 3;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>In a step, count the rows in the same frame with COUNT(*).</li><li>In the main query, keep the rows where the count is 3.</li><li>20 months: the first two are left out.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "pivot-tables",
+   "lesson": "pivot-tables",
+   "title": "Pivot tables",
+   "intro": "<p>A <strong>pivot table</strong> has one group down the side and another across the top. GROUP BY makes the rows. A <strong>CASE inside SUM</strong> makes each column. <strong>ELSE 0</strong> shows 0, not NULL, when nothing matches.</p>",
+   "terms": [
+    {
+     "term": "Pivot table",
+     "say": "A table with one group down the side and another across the top."
+    },
+    {
+     "term": "CASE inside SUM",
+     "say": "Adds a number only when the test is true."
+    },
+    {
+     "term": "ELSE 0",
+     "say": "Shows 0, not NULL, when nothing matches."
+    }
+   ],
+   "steps": [
+    "Decide what goes down the side and what goes across the top.",
+    "Make a step with one row for each sale, with both of those columns and the number to add.",
+    "In the main query, write the column for the side.",
+    "For each column across the top, write SUM(CASE WHEN ... THEN ... ELSE 0 END) and a name.",
+    "Add GROUP BY and the column for the side."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-pivot.svg",
+     "alt": "From a long list to a pivot table. The long list has one row for each genre and year: Racing 2025 has 29, Racing 2026 has 22, Sport 2025 has 13 and Sport 2026 has 21. The pivot table has one row for each genre and one column for each year: Racing has 29 and 22, and Sport has 13 and 21."
+    }
+   ],
+   "example": {
+    "title": "games on each platform",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then add a third column for the Console games.</p>",
+    "code": [
+     "SELECT genre,",
+     "  SUM(CASE WHEN",
+     "    platform = 'PC'",
+     "    THEN 1 ELSE 0 END) AS pc,",
+     "  SUM(CASE WHEN",
+     "    platform = 'Phone'",
+     "    THEN 1 ELSE 0 END)",
+     "    AS phone",
+     "FROM games",
+     "GROUP BY genre;"
+    ],
+    "explain": [
+     "To count rows, add 1 for each match and 0 for the others.",
+     "There is no step here, because one table has everything."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SUM(CASE WHEN year = 2025\n  THEN quantity ELSE 0 END)",
+     "why": "strftime gives text, so the year needs quotes. Without them, nothing matches here.",
+     "right": "SUM(CASE WHEN year = '2025'\n  THEN quantity ELSE 0 END)"
+    },
+    {
+     "wrong": "GROUP BY genre, year",
+     "why": "This gives a row for each year again.",
+     "right": "GROUP BY genre"
+    }
+   ],
+   "remember": [
+    "GROUP BY makes the rows, and each CASE makes one column.",
+    "Use ELSE 0 to show 0 in place of NULL.",
+    "A new year needs a new column, because SQL does not add it for you."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No more NULL",
+     "task": "<p>Change this query, so that Music shows <strong>0</strong>, not NULL.</p>",
+     "starter": [
+      "WITH sales AS (",
+      "  SELECT g.genre,",
+      "    i.quantity,",
+      "    strftime('%Y',",
+      "      o.order_date) AS year",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id)",
+      "SELECT genre,",
+      "  SUM(CASE WHEN year = '2025'",
+      "    THEN quantity END)",
+      "    AS y2025",
+      "FROM sales",
+      "GROUP BY genre;"
+     ],
+     "solution": [
+      "WITH sales AS (",
+      "  SELECT g.genre,",
+      "    i.quantity,",
+      "    strftime('%Y',",
+      "      o.order_date) AS year",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id)",
+      "SELECT genre,",
+      "  SUM(CASE WHEN year = '2025'",
+      "    THEN quantity ELSE 0 END)",
+      "    AS y2025",
+      "FROM sales",
+      "GROUP BY genre;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add ELSE 0 before END.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "CASE has no end",
+     "task": "<p>This query should count the games in each genre that have fewer than 10 in stock. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT genre,",
+      "  SUM(CASE WHEN stock < 10",
+      "    THEN 1 ELSE 0) AS low",
+      "FROM games",
+      "GROUP BY genre;"
+     ],
+     "solution": [
+      "SELECT genre,",
+      "  SUM(CASE WHEN stock < 10",
+      "    THEN 1 ELSE 0 END) AS low",
+      "FROM games",
+      "GROUP BY genre;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Every CASE needs END.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Months and years",
+     "task": "<p>Show a table with <strong>months</strong> 01 to 12 down the side, and the number of <strong>orders</strong> in <strong>2025</strong> and in <strong>2026</strong> across the top. Sort it by month.</p>",
+     "starter": [
+      "-- Months and years"
+     ],
+     "solution": [
+      "-- Months and years",
+      "WITH dates AS (",
+      "  SELECT",
+      "    strftime('%m', order_date)",
+      "      AS month,",
+      "    strftime('%Y', order_date)",
+      "      AS year",
+      "  FROM orders)",
+      "SELECT month,",
+      "  SUM(CASE WHEN year = '2025'",
+      "    THEN 1 ELSE 0 END)",
+      "    AS y2025,",
+      "  SUM(CASE WHEN year = '2026'",
+      "    THEN 1 ELSE 0 END)",
+      "    AS y2026",
+      "FROM dates",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>In a step, get the month with '%m' and the year with '%Y'.</li><li>Add 1 for each order in the right year.</li><li>11 rows: neither year has an order in December, so there is no row 12.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

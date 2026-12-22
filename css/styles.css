@@ -8526,6 +8526,21 @@ button.pv-chip { cursor: pointer; }
 .pv-chartbar, .pv-chartfields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 8px; margin: 0 0 8px; }
 .pv-chartfields { align-items: center; font-size: 0.88rem; }
 @media (max-width: 767.98px) { .pv { padding: 8px; } .pv-more { width: 44px; height: 38px; } .pv-fields label, .pv-menu-item, .pv-chip { min-height: 40px; } .pv-fbtn { width: 30px; height: 30px; } }
+/* Exam charts (Excel Advanced, Section 8): js/excel-charts.js */
+.cx { box-sizing: border-box; min-width: 0; margin: 10px 0; padding: 10px; border: 1px solid var(--xl-grid); border-radius: 6px; }
+.cx[hidden], .cx-panel[hidden], .cx-cut[hidden], .cx-bar[hidden] { display: none; }
+.cx-pic { max-width: 560px; }
+.cx .cx-cut { margin: 6px 0 0; font-size: 0.92rem; font-weight: 600; color: var(--text); }
+.cx .cx-num { width: 7rem; max-width: 100%; }
+.cx-pic [data-slice].is-picked { stroke: #1f1f1f; stroke-width: 3; }
+.xl-cell.is-picked { background-color: var(--xl-sel-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--xl-green) 45%, transparent); }
+@media (max-width: 767.98px) { .cx { padding: 8px; } .cx-bar .xl-rb { min-height: 40px; } }
+/* Goal Seek (Excel Advanced, Section 9): js/excel-goalseek.js. The Set cell is green and the By changing cell is orange while the box is open */
+.xl-gsbox p { margin: 0 0 4px; }
+.xl-gsbox .gs-new { font-weight: 700; }
+.xl-gsbox .xl-panel-field .xl-dv-in { width: 8.5rem; max-width: 100%; }
+.xl-cell.gs-set { box-shadow: inset 0 0 0 3px #15803d; }
+.xl-cell.gs-by { box-shadow: inset 0 0 0 3px #c2410c; }
 /* Data tools (Excel Advanced, Section 6): the text file above the sheet, the two wizards, Remove Duplicates and Replace */
 .xl-txtfile { margin: 0 0 8px; padding: 8px 10px; border: 1px solid var(--xl-grid, var(--border)); border-radius: 6px; background: var(--surface); }
 .xl-txtfile p { margin: 0 0 4px; }

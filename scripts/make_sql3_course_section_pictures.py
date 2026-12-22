@@ -38,4 +38,17 @@ p.text(168, 40, "367 each: a tie", 20, True)
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "RANK() OVER (...)", 21, True, mono=True)
 c.add(3, "section-3-ranks.svg", p)
 
+# 4 Change over Time
+p = Pic("A bar chart of orders from January to June 2025: 2, 2, 5, 1, 1 and 3. A smooth line shows the 3-month moving average")
+orders = [2, 2, 5, 1, 1, 3]
+p.line("M40 250H450", arrow=False)
+for k, n in enumerate(orders):
+    x = 54 + k * 66
+    p.rect(x, 250 - n * 38, 46, n * 38, BLUE); p.text(x + 23, 242 - n * 38, str(n), 20, True)
+    p.text(x + 23, 270, "JFMAMJ"[k], 17, True)
+p.path("M" + " L".join(f"{77 + k * 66} {250 - sum(orders[max(0, k - 2):k + 1]) / len(orders[max(0, k - 2):k + 1]) * 38:.0f}" for k in range(6)), stroke=AMBER[1], sw=6)
+p.text(350, 50, "3-month average", 20, True); p.path("M232 44H262", stroke=AMBER[1], sw=6)
+p.rect(14, 282, 452, 46, GREEN); p.text(240, 314, "What is the trend?", 21, True)
+c.add(4, "section-4-trend.svg", p)
+
 c.patch()

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The missing month. With no calendar, the row before January 2026 is November 2025, with 1 order, because December has no row. With a calendar step, December 2025 has a row with 0 orders, so LAG gives 0 for January 2026.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">LAG goes back one row</text>
+  <text x="156" y="80" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No calendar</text>
+  <text x="484" y="80" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">With a calendar step</text>
+  <rect x="16" y="96" width="280" height="156" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="97" width="278" height="51" fill="#f1f5f9"/>
+  <text x="24" y="131.36" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">month</text>
+  <text x="140" y="131.36" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <text x="232" y="131.36" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LAG</text>
+  <text x="24" y="183.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2025-11</text>
+  <rect x="134" y="150" width="88" height="48" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="140" y="183.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="232" y="183.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="24" y="235.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-01</text>
+  <text x="140" y="235.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="226" y="202" width="68" height="48" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="232" y="235.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M132 96V252" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M224 96V252" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 148H296" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 200H296" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="156" y="286" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">January looks at</text>
+  <text x="156" y="314" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">November: wrong</text>
+  <rect x="344" y="96" width="280" height="208" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="345" y="97" width="278" height="51" fill="#f1f5f9"/>
+  <text x="352" y="131.36" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">month</text>
+  <text x="468" y="131.36" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <text x="560" y="131.36" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LAG</text>
+  <text x="352" y="183.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2025-11</text>
+  <text x="468" y="183.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="560" y="183.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="352" y="235.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2025-12</text>
+  <rect x="462" y="202" width="88" height="48" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="468" y="235.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="560" y="235.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="352" y="287.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-01</text>
+  <text x="468" y="287.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="554" y="254" width="68" height="48" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="560" y="287.36" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M460 96V304" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M552 96V304" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M344 148H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M344 200H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M344 252H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="484" y="338" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">January looks at</text>
+  <text x="484" y="366" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">December: right</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Give every month a row, even with 0.</text>
+</svg>

@@ -725,6 +725,151 @@ def section_7b():
     write("pivot-chart-swap.svg", svg("The same goals in two pivot charts. With Team in Rows and Month in Columns, the teams are along the axis and the months are the colours. With the fields swapped, the months are along the axis and the teams are the colours", parts))
 
 
+def wedge(cx, cy, r, a, z, col, pull=0):
+    """A pie slice from a to z (parts of the pie, from the top), pulled out by pull pixels."""
+    from math import cos, pi, sin
+    a, z = a * 2 * pi - pi / 2, z * 2 * pi - pi / 2
+    m = (a + z) / 2
+    cx, cy = cx + pull * cos(m), cy + pull * sin(m)
+    return f'<path d="M{cx:.1f} {cy:.1f}L{cx + r * cos(a):.1f} {cy + r * sin(a):.1f}A{r} {r} 0 {int(z - a > pi)} 1 {cx + r * cos(z):.1f} {cy + r * sin(z):.1f}Z" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>'
+
+
+def section_8():
+    """Exam Charts. Run: python3 scripts/make_excel_advanced_diagrams.py 8"""
+    blue, orange, green, amber = ("#60a5fa", "#1e3a8a"), ("#fb923c", "#7c2d12"), ("#4ade80", "#14532d"), ("#fbbf24", "#78350f")
+
+    def two_axes(x, y, w, h, vals, line, left, right, names, size):
+        """Columns with a scale on the left and a line with a scale on the right."""
+        out = bars(x, y, w, h, [(n, [v]) for n, v in zip(names, vals)], [blue], left[-1])
+        gw, pts = w / len(names), []
+        for k, v in enumerate(line):
+            pts.append((x + gw * (k + 0.5), y + h - h * v / right[-1]))
+        out.append(f'<path d="M{" L".join(f"{a:.0f} {b:.0f}" for a, b in pts)}" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round"/>')
+        out += [f'<circle cx="{a:.0f}" cy="{b:.0f}" r="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2"/>' for a, b in pts]
+        out += [text(x - 8, y + h - h * v / left[-1] + 7, str(v), size=size, anchor="end", bold=True, fill="#1e40af") for v in left]
+        out += [text(x + w + 8, y + h - h * v / right[-1] + 7, str(v), size=size, anchor="start", bold=True, fill="#9a3412") for v in right]
+        return out
+
+    # Course page picture: a combination chart
+    parts = [text(240, 38, "Two scales, one chart", size=26, bold=True), box(14, 54, 452, 272, WHITE_BOX), *two_axes(72, 82, 332, 200, [180, 240, 310, 430, 390], [18, 21, 24, 28, 27], [0, 250, 500], [0, 15, 30], ["Mon", "Tue", "Wed", "Thu", "Fri"], 20)]
+    write("section-8-exam-charts.svg", svg("A combination chart with blue columns from Monday to Friday and an orange line. The columns use the scale on the left, from 0 to 500, and the line uses the scale on the right, from 0 to 30", parts, h=340, w=480))
+
+    # 1. Separate ranges
+    rows = [("Plant", "Stock", "Price", "Sold"), ("Fern", "40", "6", "31"), ("Ivy", "25", "4", "18"), ("Rose", "60", "9", "47")]
+    pale, wide = ("#f3f4f6", "#9ca3af"), (78, 74, 70, 66)
+    parts = [text(320, 40, "Select only the columns you need", size=28, bold=True)]
+    for r, row in enumerate(rows):
+        cx = 18
+        for c, v in enumerate(row):
+            on = c in (0, 3)
+            parts += [box(cx, 84 + r * 52, wide[c], 52, GREEN if on else pale, rx=0, sw=2), text(cx + wide[c] / 2, 118 + r * 52, v, size=22, bold=on, fill=INK if on else "#4b5563")]
+            cx += wide[c]
+    parts += [box(18, 320, 288, 52, WHITE_BOX, rx=8), text(162, 354, "A1:A4,D1:D4", size=27, bold=True, mono=True), text(162, 410, "Hold Ctrl for the", size=23), text(162, 438, "second range", size=23), arrow("M312 200H350", width=6),
+              box(358, 72, 268, 380, WHITE_BOX), text(492, 108, "Sold", size=26, bold=True), *bars(376, 126, 232, 270, [("Fern", [31]), ("Ivy", [18]), ("Rose", [47])], [green], 50)]
+    write("separate-ranges.svg", svg("A table with four columns. The Plant and Sold columns are green, because they are selected as A1:A4 and D1:D4. The two columns in between are grey. An arrow goes to a column chart of the plants sold", parts))
+
+    # 2. Switch Row/Column
+    parts = [text(320, 40, "Switch Row/Column", size=28, bold=True)]
+    for x, say, groups, cols, keys in ((16, "Groups: drinks", [("Tea", [24, 36]), ("Cocoa", [18, 42]), ("Juice", [30, 15])], (blue, orange), ("Small", "Large")),
+                                       (328, "Groups: sizes", [("Small", [24, 18, 30]), ("Large", [36, 42, 15])], (green, amber, ("#a78bfa", "#4c1d95")), ("Tea", "Cocoa", "Juice"))):
+        parts += [box(x, 60, 296, 400, WHITE_BOX), text(x + 148, 98, say, size=25, bold=True), *bars(x + 18, 122, 260, 244, groups, cols, 45)]
+        step = 272 / len(keys)
+        for k, n in enumerate(keys):
+            cx = x + 12 + k * step + (step - 24 - len(n) * 11) / 2
+            parts += [f'<rect x="{cx:.0f}" y="418" width="18" height="18" fill="{cols[k][0]}" stroke="{cols[k][1]}" stroke-width="2"/>', text(cx + 24, 434, n, size=20, anchor="start")]
+    write("switch-row-column.svg", svg("The same numbers in two charts. In the first chart, the groups are the drinks and the colours are the sizes. After Switch Row/Column, the groups are the sizes and the colours are the drinks", parts))
+
+    # 3. Two number scales
+    parts = [text(320, 40, "Each series has its own scale", size=28, bold=True), box(14, 58, 612, 330, WHITE_BOX), *two_axes(92, 96, 456, 240, [180, 240, 310, 430, 390], [18, 21, 24, 28, 27], [0, 100, 200, 300, 400, 500], [0, 6, 12, 18, 24, 30], ["Mon", "Tue", "Wed", "Thu", "Fri"], 21),
+             box(14, 400, 298, 66, BLUE), text(163, 427, "Primary axis (left)", size=22, bold=True), text(163, 455, "Ice creams sold", size=21), box(328, 400, 298, 66, AMBER), text(477, 427, "Secondary axis (right)", size=22, bold=True), text(477, 455, "Temperature (\u00b0C)", size=21)]
+    write("two-number-scales.svg", svg("A combination chart. Blue columns use the primary axis on the left, from 0 to 500 ice creams. An orange line uses the secondary axis on the right, from 0 to 30 degrees", parts))
+
+    # 4. Start at zero
+    parts = [text(320, 40, "The same two numbers", size=28, bold=True)]
+    for x, lo, hi, ticks, c, say in ((16, 480, 500, (480, 490, 500), RED, "Starts at 480: a trick"), (328, 0, 600, (0, 200, 400, 600), GREEN, "Starts at 0: fair")):
+        parts += [box(x, 58, 296, 340, WHITE_BOX), *bars(x + 66, 92, 212, 250, [("North", [485 - lo]), ("East", [498 - lo])], [blue], hi - lo)]
+        parts += [text(x + 58, 92 + 250 - 250 * (t - lo) / (hi - lo) + 7, str(t), size=21, anchor="end") for t in ticks]
+        parts += [text(x + 66 + 53, 92 + 250 - 250 * (485 - lo) / (hi - lo) - 8, "485", size=22, bold=True), text(x + 66 + 159, 92 + 250 - 250 * (498 - lo) / (hi - lo) - 6, "498", size=22, bold=True), box(x, 410, 296, 54, c), text(x + 148, 445, say, size=23, bold=True)]
+    write("start-at-zero.svg", svg("The same two numbers, 485 and 498, in two charts. When the axis starts at 480, the second column looks more than three times as tall. When the axis starts at 0, the two columns look almost the same", parts))
+
+    # 5. The parts of a label
+    parts = [text(320, 40, "What can a label say?", size=28, bold=True), wedge(170, 262, 144, 0, 0.45, blue), wedge(170, 262, 144, 0.45, 0.7, ("#e5e7eb", "#6b7280")), wedge(170, 262, 144, 0.7, 0.9, ("#e5e7eb", "#6b7280")), wedge(170, 262, 144, 0.9, 1, ("#e5e7eb", "#6b7280")), text(238, 262, "Bus", size=30, bold=True)]
+    for k, (a, b, c) in enumerate((("Category name", "Bus", BLUE), ("Value", "90", AMBER), ("Percentage", "45%", GREEN))):
+        parts += [box(356, 78 + k * 126, 264, 108, c), text(488, 116 + k * 126, a, size=24, bold=True), text(488, 164 + k * 126, b, size=36, bold=True)]
+    parts += [text(170, 446, "90 of 200 students", size=23)]
+    write("label-parts.svg", svg("A pie chart with one blue slice for Bus, 90 of 200 students. Three boxes show the labels that it can have: the category name Bus, the value 90 and the percentage 45%", parts))
+
+    # 6. One sector or the whole pie
+    cols, cuts = (blue, orange, amber, green), (0, 0.4, 0.6, 0.85, 1)
+    parts = [text(320, 40, "One sector, or the whole pie?", size=28, bold=True)]
+    for x, pulls, c, a, b in ((16, (0, 0, 0, 30), GREEN, "Click the pie, then", "click one slice again"), (328, (24, 24, 24, 24), RED, "Click the pie only once:", "every slice moves")):
+        parts += [box(x, 58, 296, 320, WHITE_BOX), *[wedge(x + 148, 222, 108, cuts[k], cuts[k + 1], cols[k], p) for k, p in enumerate(pulls)], box(x, 390, 296, 76, c), text(x + 148, 422, a, size=23, bold=True), text(x + 148, 452, b, size=23, bold=True)]
+    write("pull-out-one-sector.svg", svg("Two pie charts. In the first one, only one green sector is pulled out. In the second one, every sector is pulled out, because the whole pie was selected", parts))
+
+
+def section_9():
+    """What-if Models. Run: python3 scripts/make_excel_advanced_diagrams.py 9"""
+    # Course page picture: forwards and backwards through a model
+    parts = [text(240, 38, "Forwards and backwards", size=26, bold=True),
+             box(16, 104, 150, 136, BLUE), text(91, 136, "Inputs", size=24, bold=True), text(91, 174, "Price 15", size=22), text(91, 208, "Places 12", size=22),
+             box(314, 104, 150, 136, GREEN), text(389, 136, "Result", size=24, bold=True), text(389, 194, "Profit 30", size=26, bold=True),
+             text(240, 88, "What if?", size=24, bold=True, fill="#1e40af"), arrow("M176 144H304", width=7), text(240, 274, "Goal Seek", size=24, bold=True, fill="#9a3412"), arrow("M304 204H176", width=7),
+             box(16, 288, 448, 40, AMBER, rx=8, sw=2), text(240, 316, "Profit 150? The price must be 25", size=22, bold=True)]
+    write("section-9-what-if-models.svg", svg("A model with its inputs, price 15 and places 12, on the left and the profit, 30, on the right. An arrow called What if goes from the inputs to the profit. An arrow called Goal Seek goes from the profit back to the inputs. For a profit of 150, the price must be 25", parts, h=340, w=480))
+
+    # 1. Income, costs and profit as bars of the same length (120 dollars = 576 px)
+    parts = [text(320, 42, "40 faces at $3 each", size=29, bold=True), box(32, 84, 576, 88, GREEN, rx=6), text(320, 139, "Income $120", size=32, bold=True)]
+    x = 32
+    for w, a, b, c in ((96, "$20", "", RED), (120, "$25", "", AMBER), (360, "Profit $75", "", BLUE)):
+        parts += [box(x, 208, w, 88, c, rx=6), text(x + w / 2, 263, a, size=30, bold=True)]
+        x += w
+    parts += [box(32, 334, 280, 112, RED, rx=8), text(172, 372, "Variable costs", size=26, bold=True), text(172, 404, "Paint for every face", size=23), text(172, 433, "40 \u00d7 $0.50 = $20", size=22),
+              box(328, 334, 280, 112, AMBER, rx=8), text(468, 372, "Fixed costs", size=26, bold=True), text(468, 404, "One table for the day", size=23), text(468, 433, "$25", size=22)]
+    write("income-costs-profit.svg", svg("Income of 120 dollars is a long green bar. Under it, the same length is split into variable costs of 20 dollars, fixed costs of 25 dollars and a profit of 75 dollars", parts))
+
+    # 2. Three scenarios
+    parts = [text(320, 42, "One model, three scenarios", size=29, bold=True)]
+    for x, name, case, n, p, c in ((14, "Rainy", "Worst case", "80", "\u2212$120", RED), (222, "Cloudy", "Most likely", "200", "$240", AMBER), (430, "Sunny", "Best case", "320", "$600", GREEN)):
+        parts += [box(x, 70, 196, 300, c), text(x + 98, 114, name, size=31, bold=True), text(x + 98, 148, case, size=24), text(x + 98, 212, n, size=40, bold=True), text(x + 98, 242, "customers", size=23), text(x + 98, 310, p, size=38, bold=True), text(x + 98, 342, "profit", size=23)]
+    parts += [box(14, 390, 612, 66, WHITE_BOX), text(320, 432, "The formulas are the same in all three", size=25, bold=True)]
+    write("three-scenarios.svg", svg("Three cards for the noodle van. Rainy, the worst case: 80 customers and a loss of 120 dollars. Cloudy, the most likely case: 200 customers and a profit of 240 dollars. Sunny, the best case: 320 customers and a profit of 600 dollars", parts))
+
+    # 3. The scenario picker
+    parts = [text(320, 42, "One choice changes the model", size=29, bold=True), box(32, 72, 270, 62, AMBER, rx=6), text(140, 113, "Sunny", size=30, bold=True), box(252, 72, 50, 62, WHITE_BOX, rx=6), '<path d="M264 96h26l-13 16z" fill="#374151"/>',
+             text(470, 100, "Choose here", size=25, bold=True), text(470, 130, "(a drop-down list)", size=22)]
+    for r, row in enumerate((("Input", "Rainy", "Cloudy", "Sunny"), ("Customers", "80", "200", "320"), ("Spends ($)", "5", "5", "6"))):
+        parts += rows_(32, 172 + r * 52, [row], (180, 132, 132, 132), 52, size=24, tint=None)
+    parts += [f'<rect x="{32 + 180 + 264}" y="172" width="132" height="156" fill="none" stroke="#b45309" stroke-width="6"/>', arrow("M542 334V372", width=7), box(32, 378, 576, 74, GREEN), text(320, 425, "Model: 320 customers, $6 each", size=28, bold=True)]
+    write("scenario-picker.svg", svg("The word Sunny is chosen in a drop-down list. In the table under it, the Sunny column has a thick border. An arrow takes its numbers, 320 customers and 6 dollars each, into the model", parts))
+
+    # 4. The three boxes of Goal Seek
+    parts = [text(320, 42, "Goal Seek has three boxes", size=29, bold=True)]
+    for k, (a, b, q, c) in enumerate((("Set cell", "B9", "Which result?", GREEN), ("To value", "150", "How much do I want?", BLUE), ("By changing cell", "B4", "Which input may change?", AMBER))):
+        y = 72 + k * 98
+        parts += [box(20, y, 600, 84, c), text(36, y + 38, a, size=27, bold=True, anchor="start"), text(36, y + 69, q, size=23, anchor="start"), box(440, y + 14, 160, 56, WHITE_BOX, rx=4), text(520, y + 53, b, size=30, bold=True, mono=True)]
+    parts += [box(20, 376, 600, 80, WHITE_BOX), text(320, 410, "Excel changes B4 again and again,", size=24, bold=True), text(320, 442, "until B9 shows 150", size=24, bold=True)]
+    write("goal-seek-three-boxes.svg", svg("The three boxes of Goal Seek. Set cell, B9: which result? To value, 150: how much do I want? By changing cell, B4: which input may change? Excel changes B4 again and again, until B9 shows 150", parts))
+
+    # 5. Break-even: soap at 8 dollars, 3 dollars each to make, 140 dollars for the table. 0 to 50 bars, 0 to 400 dollars
+    X0, Y0, W, H = 92, 396, 500, 316
+    px, py = (lambda n: X0 + W * n / 50), (lambda d: Y0 - H * d / 400)
+    parts = [text(320, 40, "The break-even point", size=29, bold=True), f'<path d="M{X0} {Y0 - H}V{Y0}H{X0 + W}" fill="none" stroke="{INK}" stroke-width="3"/>']
+    parts += [text(X0 - 10, py(d) + 7, str(d), size=21, anchor="end") for d in (0, 100, 200, 300, 400)] + [text(px(n), Y0 + 26, str(n), size=21) for n in (0, 10, 20, 30, 40, 50)]
+    parts += [f'<path d="M{px(0)} {py(140)}L{px(28):.0f} {py(224):.0f}V{py(224):.0f}L{px(0)} {py(0)}Z" fill="#fee2e2"/>', f'<path d="M{px(28):.0f} {py(224):.0f}L{px(50)} {py(400)}V{py(290):.0f}Z" fill="#dcfce7"/>',
+              f'<path d="M{px(0)} {py(140):.0f}L{px(50)} {py(290):.0f}" stroke="#b91c1c" stroke-width="6" fill="none"/>', f'<path d="M{px(0)} {py(0)}L{px(50)} {py(400)}" stroke="#15803d" stroke-width="6" fill="none"/>',
+              f'<path d="M{px(28):.0f} {py(224):.0f}V{Y0}" stroke="{INK}" stroke-width="3" stroke-dasharray="8 6"/>', f'<circle cx="{px(28):.0f}" cy="{py(224):.0f}" r="11" fill="#fbbf24" stroke="{INK}" stroke-width="3"/>',
+              text(px(3), py(196), "Loss", size=26, bold=True, fill="#991b1b", anchor="start"), text(px(46.6), py(303), "Profit", size=21, bold=True, fill="#14532d"), text(px(37), py(356), "Income", size=24, bold=True, fill="#15803d", anchor="end"), text(px(49), py(238), "Costs", size=24, bold=True, fill="#b91c1c", anchor="end"),
+              text(px(29.5), py(60), "28 bars: profit 0", size=24, bold=True, anchor="start"), text(X0 + W / 2, 456, "Bars sold", size=23, bold=True), text(X0 - 10, 62, "$", size=24, bold=True, anchor="end")]
+    write("break-even-lines.svg", svg("Two lines on a chart of soap bars and dollars. The costs start at 140 dollars and rise slowly. The income starts at 0 and rises faster. They cross at 28 bars, the break-even point. Before it there is a loss, and after it there is a profit", parts))
+
+    # 6. The steps of a test
+    parts = [text(320, 42, "How to test a model", size=29, bold=True)]
+    for x, y, n, a, b, c in ((20, 70, "1", "Choose the data", "10 parcels", BLUE), (332, 70, "2", "Expected result", "10 \u00d7 $4 = $40", AMBER), (332, 234, "3", "Actual result", "The model: $40", GREEN), (20, 234, "4", "Compare them", "The same: pass", WHITE_BOX)):
+        parts += [box(x, y, 288, 126, c), f'<circle cx="{x + 32}" cy="{y + 32}" r="20" fill="{INK}"/>', text(x + 32, y + 40, n, size=24, bold=True, fill="#ffffff"), text(x + 62, y + 41, a, size=25, bold=True, anchor="start"), text(x + 144, y + 96, b, size=27)]
+    parts += [arrow("M310 133H328", width=5), arrow("M476 198V228", width=5), arrow("M330 297H312", width=5), box(20, 384, 600, 72, RED), text(320, 414, "Different? Check your own answer first,", size=23, bold=True), text(320, 443, "then look for a logic error", size=23, bold=True)]
+    write("test-a-model.svg", svg("The steps of a test. 1: choose the data, 10 parcels. 2: work out the expected result, 40 dollars. 3: run the model and read the actual result, 40 dollars. 4: compare them. They are the same, so the test passes. If they are different, look for a logic error", parts))
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5", "6", "7", "7b"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5", "6", "7", "7b", "8", "9"]:
         globals()[f"section_{n}"]()
