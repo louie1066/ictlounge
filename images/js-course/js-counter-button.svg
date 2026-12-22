@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A counter button. With let count = 0 outside the function, three clicks show 1, 2 and 3. With let count = 0 inside the function, three clicks show 1, 1 and 1, because the counter starts again each time.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where do you make the counter?</text>
+  <rect x="16" y="60" width="296" height="350" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="164" y="96" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Outside the function</text>
+  <rect x="30" y="112" width="268" height="142" rx="8" fill="#0b1220"/>
+  <text x="42" y="145.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">let</tspan><tspan fill="#f8fafc"> count = </tspan><tspan fill="#fca5a5">0</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="42" y="175.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">function</tspan><tspan fill="#f8fafc"> add() {</tspan></text>
+  <text x="42" y="205.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">  count++;</tspan></text>
+  <text x="42" y="236.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">}</tspan></text>
+  <text x="78" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 1</text>
+  <rect x="38" y="300" width="80" height="66" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="78" y="344" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="164" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 2</text>
+  <rect x="124" y="300" width="80" height="66" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="164" y="344" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="250" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 3</text>
+  <rect x="210" y="300" width="80" height="66" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="250" y="344" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="164" y="396" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">It keeps its value.</text>
+  <rect x="328" y="60" width="296" height="350" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="476" y="96" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Inside the function</text>
+  <rect x="342" y="112" width="268" height="142" rx="8" fill="#0b1220"/>
+  <text x="354" y="145.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">function</tspan><tspan fill="#f8fafc"> add() {</tspan></text>
+  <text x="354" y="175.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">  let</tspan><tspan fill="#f8fafc"> count = </tspan><tspan fill="#fca5a5">0</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="354" y="205.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">  count++;</tspan></text>
+  <text x="354" y="236.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">}</tspan></text>
+  <text x="390" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 1</text>
+  <rect x="350" y="300" width="80" height="66" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="390" y="344" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="476" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 2</text>
+  <rect x="436" y="300" width="80" height="66" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="476" y="344" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="562" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 3</text>
+  <rect x="522" y="300" width="80" height="66" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="562" y="344" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="476" y="396" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">It starts again at 0.</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Make the counter once, above the function.</text>
+</svg>

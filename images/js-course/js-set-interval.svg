@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>setInterval as a countdown. The page shows 3 at the start, 2 after 1 second, 1 after 2 seconds and 0 after 3 seconds. Then clearInterval(timer) stops the timer.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">setInterval repeats until you stop it</text>
+  <rect x="60" y="60" width="520" height="58" rx="10" fill="#0b1220"/>
+  <text y="97.05" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="99.2 113.0 126.8 140.6 154.4" fill="#f8fafc">timer</tspan><tspan x="168.2 182.0 195.8" fill="#e2e8f0"> = </tspan><tspan x="209.6 223.4 237.2 251.0 264.8 278.6 292.4 306.2 320.0 333.8 347.6" fill="#93c5fd">setInterval</tspan><tspan x="361.4 375.2 389.0 402.8 416.6 430.4 444.2" fill="#e2e8f0">(tick, </tspan><tspan x="458.0 471.8 485.6 499.4" fill="#fca5a5">1000</tspan><tspan x="513.2 527.0" fill="#e2e8f0">);</tspan></text>
+  <rect x="24" y="158" width="124" height="104" rx="14" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="86" y="230" font-size="54" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="86" y="296" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Start</text>
+  <text x="86" y="326" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <rect x="180" y="158" width="124" height="104" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="242" y="230" font-size="54" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="242" y="296" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1 s</text>
+  <text x="242" y="326" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">tick()</text>
+  <path d="M150 210H174" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="336" y="158" width="124" height="104" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="398" y="230" font-size="54" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="398" y="296" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 s</text>
+  <text x="398" y="326" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">tick()</text>
+  <path d="M306 210H330" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="492" y="158" width="124" height="104" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="554" y="230" font-size="54" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <text x="554" y="296" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 s</text>
+  <text x="554" y="326" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">tick()</text>
+  <path d="M462 210H486" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="170" y="352" width="440" height="56" rx="10" fill="#0b1220"/>
+  <text y="388.4" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="238.8 253.2 267.6 282.0 296.4 310.8 325.2 339.6 354.0 368.4 382.8 397.2 411.6" fill="#93c5fd">clearInterval</tspan><tspan x="426.0 440.4 454.8 469.2 483.6 498.0 512.4 526.8" fill="#e2e8f0">(timer);</tspan></text>
+  <path d="M554 336V346" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
+  <text x="150" y="387" font-size="22" text-anchor="end" fill="#b91c1c" font-weight="700" xml:space="preserve">At 0, stop:</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Without clearInterval, it never stops.</text>
+</svg>

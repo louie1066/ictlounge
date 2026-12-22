@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>setTimeout on a time line. At 0 seconds, setTimeout(hi, 2000) starts the timer, and the next line of code runs without waiting. At 2 seconds, the function hi runs, once.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">setTimeout waits, and runs once</text>
+  <rect x="100" y="60" width="440" height="92" rx="8" fill="#0b1220"/>
+  <text x="114" y="98.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">setTimeout</tspan><tspan fill="#e2e8f0">(hi, </tspan><tspan fill="#fca5a5">2000</tspan><tspan fill="#e2e8f0">);</tspan></text>
+  <text x="114" y="132.8" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">console.log</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#86efac">"I am first"</tspan><tspan fill="#e2e8f0">);</tspan></text>
+  <path d="M50 300H606" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="320" y="408" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">1 second is 1000 milliseconds</text>
+  <path d="M90 288V312" stroke="#475569" stroke-width="5"/>
+  <text x="90" y="346" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0 s</text>
+  <path d="M310 288V312" stroke="#475569" stroke-width="5"/>
+  <text x="310" y="346" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1 s</text>
+  <path d="M530 288V312" stroke="#475569" stroke-width="5"/>
+  <text x="530" y="346" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 s</text>
+  <rect x="20" y="180" width="200" height="78" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="120" y="212" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The timer starts.</text>
+  <text x="120" y="242" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">I am first</text>
+  <path d="M90 262V282" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="440" y="180" width="180" height="78" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="530" y="212" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Time is up:</text>
+  <text x="530" y="242" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">hi() runs</text>
+  <path d="M530 262V282" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <text x="330" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-style="italic" xml:space="preserve">waiting...</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">The next line of code does not wait.</text>
+</svg>

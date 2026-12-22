@@ -820,6 +820,112 @@ def section_7(alt):
     draw("js-append-loop.svg", alt["append"], parts)
 
 
+def section_8(alt):
+    white = ("#ffffff", LINE)
+    listen = lambda fn: [('"click"', STR), (", ", PUN), *fn]
+
+    def button(x, y, w, label, h=52):
+        return [box(x, y, w, h, BLUE, rx=10), text(x + w / 2, y + h / 2 + 8, label, size=22, bold=True)]
+
+    def field(x, y, w, words, h=52):
+        """An input box with typed text and a cursor."""
+        return [box(x, y, w, h, white, rx=6), text(x + 16, y + h / 2 + 8, words, size=24, anchor="start"), f'<path d="M{x + 20 + len(words) * 13.5} {y + 12}V{y + h - 12}" stroke="{INK}" stroke-width="2.5"/>']
+
+    def pointer(x, y):
+        return f'<path d="M{x} {y}v34l9-8 7 15 8-4-7-15h12z" fill="#ffffff" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
+
+    parts = title("An event makes your code run")
+    for x, head, col, lines in [(16, "1. Event", BLUE, ["Someone clicks", "the button."]), (226, "2. Listener", AMBER, ["It hears", "the click."]), (436, "3. Handler", GREEN, ["The function", "hi() runs."])]:
+        parts += [box(x, 66, 188, 236, col, rx=14), text(x + 94, 102, head, size=24, bold=True, fill=col[1]), *[text(x + 94, 244 + k * 30, t, size=22) for k, t in enumerate(lines)]]
+    parts += [*button(40, 134, 140, "Click me"), pointer(136, 166), *dark(240, 134, 160, [('"click"', STR)], 24, 56), *dark(450, 134, 160, [("hi", FN), ("() { }", PUN)], 24, 56),
+              arrow("M206 162H222", width=5), arrow("M416 162H432", width=5),
+              box(16, 330, 294, 82, GREY, rx=12), text(163, 364, "When the page loads:", size=21, bold=True), text(163, 394, "hi() waits", size=21),
+              box(330, 330, 294, 82, GREEN, rx=12), text(477, 364, "At each click:", size=21, bold=True), text(477, 394, "hi() runs again", size=21), note(454, "You write the function. The event starts it.")]
+    draw("js-event-flow.svg", alt["flow"], parts)
+
+    parts = title("The three parts of a listener")
+    size, cw = 28, 28 * 0.6
+    code = [("btn", C_TEXT), (".", PUN), ("addEventListener", FN), ("(", PUN), ('"click"', STR), (", ", PUN), ("hi", NUM), (");", PUN)]
+    x0 = 320 - 34 * cw / 2
+    parts += [f'<rect x="16" y="72" width="608" height="76" rx="10" fill="#0b1220"/>', mono(x0, 120, code, size)[0]]
+    for (a, n), bx, col, head, lines in [((0, 3), 16, BLUE, "btn", ["Which element", "should wait?"]), ((21, 7), 226, GREEN, '"click"', ["Which event", "should it wait for?"]), ((30, 2), 436, RED, "hi", ["Which function", "should run?"])]:
+        m = x0 + (a + n / 2) * cw
+        parts += [f'<path d="M{x0 + a * cw} 158H{x0 + (a + n) * cw}" stroke="{col[1]}" stroke-width="6"/>', arrow(f"M{m} 162V196H{bx + 94}V226", color=col[1]),
+                  box(bx, 236, 188, 142, col, rx=14), text(bx + 94, 276, head, size=26, bold=True, mono=True, fill=col[1]), *[text(bx + 94, 318 + k * 30, t, size=20) for k, t in enumerate(lines)]]
+    parts += [note(420, "The event name is in quote marks."), note(454, "The function name has no brackets.")]
+    draw("js-add-listener.svg", alt["parts"], parts)
+
+    parts = title("With or without brackets?")
+    for y, fn, col, head, lines in [(62, [("hi", FN)], GREEN, "Right", ["The browser gets the name.", "hi runs at each click."]), (250, [("hi", FN), ("()", NUM)], RED, "Wrong", ["hi runs now, only once.", "A click does nothing."])]:
+        parts += [box(20, y, 600, 174, col, rx=14), text(40, y + 38, head, size=25, bold=True, anchor="start", fill=col[1]), *dark(40, y + 58, 240, listen(fn), 26, 64),
+                  arrow(f"M290 {y + 90}H322", width=5), *[text(334, y + 80 + k * 36, t, size=19, anchor="start", bold=k == 0) for k, t in enumerate(lines)]]
+    parts.append(note(456, "Brackets mean: run it now."))
+    draw("js-listener-brackets.svg", alt["brackets"], parts)
+
+    parts = title("Where do you make the counter?")
+    for x, head, col, code, shows in [(16, "Outside", GREEN, [[("let", FN), (" count = ", C_TEXT), ("0", NUM), (";", PUN)], [("function", FN), (" add() {", C_TEXT)], [("  count++;", C_TEXT)], [("}", PUN)]], "123"),
+                                      (328, "Inside", RED, [[("function", FN), (" add() {", C_TEXT)], [("  let", FN), (" count = ", C_TEXT), ("0", NUM), (";", PUN)], [("  count++;", C_TEXT)], [("}", PUN)]], "111")]:
+        parts += [box(x, 60, 296, 350, col, rx=14), text(x + 148, 96, head + " the function", size=23, bold=True, fill=col[1]), *code_panel(x + 14, 112, 268, 142, code, size=21, pad=12)]
+        for k, v in enumerate(shows):
+            cx = x + 22 + k * 86
+            parts += [text(cx + 40, 288, f"Click {k + 1}", size=20), box(cx, 300, 80, 66, white, rx=8), text(cx + 40, 344, v, size=30, bold=True)]
+        parts.append(text(x + 148, 396, "It keeps its value." if x == 16 else "It starts again at 0.", size=21, bold=True, fill=col[1]))
+    parts.append(note(450, "Make the counter once, above the function."))
+    draw("js-counter-button.svg", alt["counter"], parts)
+
+    parts = title("From an input box to a number")
+    parts += [text(110, 116, "On the page", size=21, bold=True), *field(20, 131, 180, "12", 60), arrow("M208 161H236", width=5),
+              *dark(244, 76, 170, [("box", C_TEXT), (".", PUN), ("value", FN)], 22, 44), box(244, 130, 170, 62, AMBER, rx=10), text(329, 170, '"12"', size=28, bold=True, mono=True), text(329, 220, "a string", size=21, bold=True, fill=AMBER[1]),
+              arrow("M422 160H450", width=5), *dark(458, 76, 164, [("Number", FN), ("( )", PUN)], 22, 44), box(458, 130, 164, 62, GREEN, rx=10), text(540, 170, "12", size=28, bold=True, mono=True), text(540, 220, "a number", size=21, bold=True, fill=GREEN[1])]
+    for y, code, res, say, col in [(252, [('"12"', STR), (" + ", PUN), ("1", NUM)], '"121"', "joins", AMBER), (336, [("12", NUM), (" + ", PUN), ("1", NUM)], "13", "adds", GREEN)]:
+        parts += [*dark(40, y, 220, code, 26, 66), arrow(f"M270 {y + 33}H310", width=5), box(320, y, 160, 66, col, rx=10), text(400, y + 43, res, size=28, bold=True, mono=True), text(500, y + 42, say, size=24, bold=True, anchor="start", fill=col[1])]
+    parts.append(note(450, "Use Number() before you do maths."))
+    draw("js-input-value.svg", alt["value"], parts)
+
+    parts = title("Check the input in this order")
+    for y, q, code, a in [(62, "1. Is the box empty?", [("text", C_TEXT), (" === ", PUN), ('""', STR)], "Type a number."), (206, "2. Is it NaN?", [("Number.isNaN", FN), ("(n)", PUN)], "Use digits.")]:
+        parts += [box(20, y, 320, 108, BLUE, rx=14), text(180, y + 36, q, size=22, bold=True), *dark(40, y + 48, 280, code, 22, 48), arrow(f"M348 {y + 54}H416", color=RED[1], width=5), text(376, y + 36, "yes", size=21, bold=True, fill=RED[1]),
+                  box(426, y + 14, 194, 80, RED, rx=12), text(523, y + 62, a, size=22, bold=True), arrow(f"M180 {y + 112}V{y + 140}", color=GREEN[1], width=5), text(200, y + 134, "no", size=21, bold=True, anchor="start", fill=GREEN[1])]
+    parts += [box(20, 350, 320, 66, GREEN, rx=14), text(180, 391, "3. Work out the answer", size=22, bold=True), note(456, 'Empty comes first: Number("") is 0.')]
+    draw("js-check-input.svg", alt["check"], parts)
+
+    parts = title("Four events you can listen for")
+    for n, (ev, say, col) in enumerate([("click", "a click or a tap", BLUE), ("input", "the text in a box changes", GREEN), ("keydown", "a key goes down", AMBER), ("mouseover", "the pointer moves onto it", PURPLE)]):
+        y = 60 + n * 92
+        parts += [box(20, y, 600, 80, col, rx=14), *dark(34, y + 13, 200, [(f'"{ev}"', STR)], 25, 54), text(254, y + 48, say, size=22, bold=True, anchor="start")]
+        if ev == "click":
+            parts += [box(538, y + 20, 66, 40, white, rx=8), text(571, y + 48, "OK", size=20, bold=True), pointer(586, y + 38)]
+        elif ev == "input":
+            parts += [box(546, y + 20, 58, 40, white, rx=5), text(554, y + 48, "ca|", size=20, anchor="start")]
+        elif ev == "keydown":
+            parts += [box(556, y + 18, 46, 44, white, rx=8), text(579, y + 48, "A", size=22, bold=True)]
+        else:
+            parts += [box(548, y + 20, 56, 40, white, rx=5), pointer(566, y + 28)]
+    parts.append(note(456, "addEventListener works with all of them."))
+    draw("js-event-types.svg", alt["events"], parts)
+
+    parts = title("setTimeout waits, and runs once")
+    parts += [*code_panel(100, 60, 440, 92, [[("setTimeout", FN), ("(hi, ", PUN), ("2000", NUM), (");", PUN)], log([('"I am first"', STR)])], size=24, pad=14),
+              arrow("M50 300H606", width=5), text(320, 408, "1 second is 1000 milliseconds", size=22)]
+    for x, t in [(90, "0 s"), (310, "1 s"), (530, "2 s")]:
+        parts += [f'<path d="M{x} 288V312" stroke="{LINE}" stroke-width="5"/>', text(x, 346, t, size=24, bold=True)]
+    parts += [box(20, 180, 200, 78, BLUE, rx=12), text(120, 212, "The timer starts.", size=20), text(120, 242, "I am first", size=21, bold=True), arrow("M90 262V282", color=BLUE[1]),
+              box(440, 180, 180, 78, GREEN, rx=12), text(530, 212, "Time is up:", size=20), text(530, 242, "hi() runs", size=21, bold=True), arrow("M530 262V282", color=GREEN[1]),
+              text(330, 226, "waiting...", size=22, italic=True), note(450, "The next line of code does not wait.")]
+    draw("js-set-timeout.svg", alt["timeout"], parts)
+
+    parts = title("setInterval repeats until you stop it")
+    parts += [*dark(60, 60, 520, [("timer", C_TEXT), (" = ", PUN), ("setInterval", FN), ("(tick, ", PUN), ("1000", NUM), (");", PUN)], 23, 58)]
+    for n, v in enumerate("3210"):
+        x = 24 + n * 156
+        col = RED if v == "0" else GREEN if n else GREY
+        parts += [box(x, 158, 124, 104, col, rx=14), text(x + 62, 230, v, size=54, bold=True), text(x + 62, 296, "Start" if not n else f"{n} s", size=23, bold=True), text(x + 62, 326, "" if not n else "tick()", size=21, mono=True)]
+        if n:
+            parts.append(arrow(f"M{x - 30} 210H{x - 6}", width=5))
+    parts += [*dark(170, 352, 440, [("clearInterval", FN), ("(timer);", PUN)], 24, 56), arrow("M554 336V346", color=RED[1]), text(150, 387, "At 0, stop:", size=22, bold=True, anchor="end", fill=RED[1]), note(450, "Without clearInterval, it never stops.")]
+    draw("js-set-interval.svg", alt["interval"], parts)
+
+
 if __name__ == "__main__":
     from make_js_section2 import ALT as ALT2   # noqa: E402
     from make_js_section3 import ALT as ALT3   # noqa: E402 (after Section 2: section 3 swaps in its own ALT)
@@ -827,6 +933,7 @@ if __name__ == "__main__":
     from make_js_section5 import ALT as ALT5   # noqa: E402
     from make_js_section6 import ALT as ALT6   # noqa: E402
     from make_js_section7 import ALT as ALT7   # noqa: E402
+    from make_js_section8 import ALT as ALT8   # noqa: E402
     section_1()
     section_2(ALT2)
     section_3(ALT3)
@@ -834,3 +941,4 @@ if __name__ == "__main__":
     section_5(ALT5)
     section_6(ALT6)
     section_7(ALT7)
+    section_8(ALT8)

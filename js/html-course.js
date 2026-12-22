@@ -2047,7 +2047,7 @@
           startJs(function () {
             var jsCount = showHelp(), checks = opts.task.checks || [];
             if (SQLC) { markSql(checks, function (marks) { showMarks(marks, jsCount, typing); }); }
-            else if (PAGEJS) { JR.markPage(checks, files[mainName], jsCode(), buildPage, function (marks) { showMarks(marks, jsCount, typing); }); }
+            else if (PAGEJS) { result.hidden = true; say("Checking your page. This can take a few seconds."); JR.markPage(checks, files[mainName], jsCode(), buildPage, function (marks) { showMarks(marks, jsCount, typing); }); }
             else { showMarks(JR.markConsole(checks, jsCode(), jsLines, jsErr && jsErr.name !== "Stopped" ? jsErr : null), jsCount, typing); }
           });
           return;
