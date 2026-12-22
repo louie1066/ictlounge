@@ -1,0 +1,1146 @@
+{
+ "title": "Section 6 notes: Designing a Database",
+ "summary": "Step-by-step notes for Section 6: problems in a messy table, first, second and third normal form, link tables, ER diagrams and saving the price paid, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "messy-table-problems",
+   "lesson": "messy-table-problems",
+   "title": "Problems in a messy table",
+   "intro": "<p>When one table holds facts about different things, facts are written again and again. That causes an <strong>update problem</strong>, an <strong>insert problem</strong> and a <strong>delete problem</strong>.</p>",
+   "terms": [
+    {
+     "term": "Update problem",
+     "say": "A fact is changed in one row but missed in another. Also called an update anomaly."
+    },
+    {
+     "term": "Insert problem",
+     "say": "You cannot add one fact without another. Also called an insert anomaly."
+    },
+    {
+     "term": "Delete problem",
+     "say": "Deleting one fact loses another. Also called a delete anomaly."
+    }
+   ],
+   "steps": [
+    "Read along one row and name each thing it is about.",
+    "Look for facts that appear in more than one row.",
+    "Ask: what happens if one copy changes?",
+    "Ask: what is lost if a row is deleted?"
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-messy-table.svg",
+     "alt": "One messy table with the columns customer, city, game and price. Vera is in two rows, with the city Lakeside in both. Changing one of them to Bayview is an update problem. A new game with no buyer cannot be added properly, which is an insert problem. Deleting Jack's only row also loses the Maze game and its price, which is a delete problem."
+    }
+   ],
+   "example": {
+    "title": "one change, two answers",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS sales;",
+     "CREATE TABLE sales (",
+     "  customer TEXT,",
+     "  city TEXT,",
+     "  game TEXT,",
+     "  price INTEGER",
+     ");",
+     "INSERT INTO sales VALUES",
+     "  ('Vera', 'Lakeside',",
+     "    'Racer', 20),",
+     "  ('Vera', 'Lakeside',",
+     "    'Puzzler', 10),",
+     "  ('Sofia', 'Hilltop',",
+     "    'Racer', 20),",
+     "  ('Jack', 'Hilltop',",
+     "    'Maze', 15);",
+     "UPDATE sales",
+     "SET city = 'Bayview'",
+     "WHERE game = 'Puzzler';",
+     "SELECT * FROM sales;"
+    ],
+    "explain": [
+     "Only one of Vera's rows changed.",
+     "The table now gives her two cities."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "UPDATE sales\nSET city = 'Bayview'\nWHERE customer = 'Vera'\n  AND game = 'Racer';",
+     "why": "Only one copy of the fact changes.",
+     "right": "UPDATE sales\nSET city = 'Bayview'\nWHERE customer = 'Vera';"
+    }
+   ],
+   "remember": [
+    "Store each fact in one place only.",
+    "A messy table causes trouble when you add, change or delete a row.",
+    "If one table is about two different things, split it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the copies",
+     "task": "<p>How many rows hold the city <code>Hilltop</code>? Write a query that counts them.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS sales;",
+      "CREATE TABLE sales (",
+      "  customer TEXT,",
+      "  city TEXT,",
+      "  game TEXT,",
+      "  price INTEGER",
+      ");",
+      "INSERT INTO sales VALUES",
+      "  ('Vera', 'Lakeside',",
+      "    'Racer', 20),",
+      "  ('Vera', 'Lakeside',",
+      "    'Puzzler', 10),",
+      "  ('Sofia', 'Hilltop',",
+      "    'Racer', 20),",
+      "  ('Jack', 'Hilltop',",
+      "    'Maze', 15);",
+      "-- Count the Hilltop rows"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS sales;",
+      "CREATE TABLE sales (",
+      "  customer TEXT,",
+      "  city TEXT,",
+      "  game TEXT,",
+      "  price INTEGER",
+      ");",
+      "INSERT INTO sales VALUES",
+      "  ('Vera', 'Lakeside',",
+      "    'Racer', 20),",
+      "  ('Vera', 'Lakeside',",
+      "    'Puzzler', 10),",
+      "  ('Sofia', 'Hilltop',",
+      "    'Racer', 20),",
+      "  ('Jack', 'Hilltop',",
+      "    'Maze', 15);",
+      "-- Count the Hilltop rows",
+      "SELECT COUNT(*) FROM sales",
+      "WHERE city = 'Hilltop';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2</li><li>Sofia and Jack each have one row.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the whole fact",
+     "task": "<p>Sofia has moved to <strong>Bayview</strong>. Change her city, then show the table.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS sales;",
+      "CREATE TABLE sales (",
+      "  customer TEXT,",
+      "  city TEXT,",
+      "  game TEXT,",
+      "  price INTEGER",
+      ");",
+      "INSERT INTO sales VALUES",
+      "  ('Vera', 'Lakeside',",
+      "    'Racer', 20),",
+      "  ('Vera', 'Lakeside',",
+      "    'Puzzler', 10),",
+      "  ('Sofia', 'Hilltop',",
+      "    'Racer', 20),",
+      "  ('Jack', 'Hilltop',",
+      "    'Maze', 15);",
+      "-- Sofia moves"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS sales;",
+      "CREATE TABLE sales (",
+      "  customer TEXT,",
+      "  city TEXT,",
+      "  game TEXT,",
+      "  price INTEGER",
+      ");",
+      "INSERT INTO sales VALUES",
+      "  ('Vera', 'Lakeside',",
+      "    'Racer', 20),",
+      "  ('Vera', 'Lakeside',",
+      "    'Puzzler', 10),",
+      "  ('Sofia', 'Hilltop',",
+      "    'Racer', 20),",
+      "  ('Jack', 'Hilltop',",
+      "    'Maze', 15);",
+      "-- Sofia moves",
+      "UPDATE sales",
+      "SET city = 'Bayview'",
+      "WHERE customer = 'Sofia';",
+      "SELECT city FROM sales",
+      "WHERE customer = 'Sofia';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Name the customer in WHERE, not one of her games.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "See the delete problem",
+     "task": "<p>Delete Sofia's sale. Then count how many rows still mention <code>Racer</code>.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS sales;",
+      "CREATE TABLE sales (",
+      "  customer TEXT,",
+      "  city TEXT,",
+      "  game TEXT,",
+      "  price INTEGER",
+      ");",
+      "INSERT INTO sales VALUES",
+      "  ('Vera', 'Lakeside',",
+      "    'Racer', 20),",
+      "  ('Vera', 'Lakeside',",
+      "    'Puzzler', 10),",
+      "  ('Sofia', 'Hilltop',",
+      "    'Racer', 20),",
+      "  ('Jack', 'Hilltop',",
+      "    'Maze', 15);",
+      "-- Delete, then count"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS sales;",
+      "CREATE TABLE sales (",
+      "  customer TEXT,",
+      "  city TEXT,",
+      "  game TEXT,",
+      "  price INTEGER",
+      ");",
+      "INSERT INTO sales VALUES",
+      "  ('Vera', 'Lakeside',",
+      "    'Racer', 20),",
+      "  ('Vera', 'Lakeside',",
+      "    'Puzzler', 10),",
+      "  ('Sofia', 'Hilltop',",
+      "    'Racer', 20),",
+      "  ('Jack', 'Hilltop',",
+      "    'Maze', 15);",
+      "-- Delete, then count",
+      "DELETE FROM sales",
+      "WHERE customer = 'Sofia';",
+      "SELECT COUNT(*) FROM sales",
+      "WHERE game = 'Racer';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1: Vera's row.</li><li>If that row went too, the price of Racer would be lost.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "first-normal-form",
+   "lesson": "first-normal-form",
+   "title": "First normal form",
+   "intro": "<p><strong>Normalisation</strong> tidies tables in steps. The first step is <strong>first normal form</strong>: one value in each cell, no <strong>repeating columns</strong>, and a key for every row.</p>",
+   "terms": [
+    {
+     "term": "Normalisation",
+     "say": "Splitting messy tables into tidy ones, step by step."
+    },
+    {
+     "term": "First normal form (1NF)",
+     "say": "One value in each cell, no repeating columns, and a key for every row."
+    },
+    {
+     "term": "Repeating columns",
+     "say": "Numbered columns that hold the same kind of fact."
+    }
+   ],
+   "steps": [
+    "Find cells that hold a list.",
+    "Find numbered columns, such as game1 and game2.",
+    "Give each value a row of its own.",
+    "Add a primary key."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-first-normal-form.svg",
+     "alt": "First normal form. Before: Vera's row holds the list Racer, Puzzler in one cell. After: two rows, Vera with Racer and Vera with Puzzler, so each cell holds one value."
+    }
+   ],
+   "example": {
+    "title": "one game in each row",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS picks;",
+     "CREATE TABLE picks (",
+     "  pick_id INTEGER",
+     "    PRIMARY KEY,",
+     "  player TEXT,",
+     "  game TEXT",
+     ");",
+     "INSERT INTO picks VALUES",
+     "  (1, 'Ada', 'Racer 2'),",
+     "  (2, 'Ada', 'Maze'),",
+     "  (3, 'Ben', 'Racer');",
+     "SELECT * FROM picks;"
+    ],
+    "explain": [
+     "3 rows, one value in each cell.",
+     "pick_id is different in every row."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "player TEXT,\ngame1 TEXT,\ngame2 TEXT",
+     "why": "Numbered columns are repeating columns.",
+     "right": "pick_id INTEGER PRIMARY KEY,\nplayer TEXT,\ngame TEXT"
+    }
+   ],
+   "remember": [
+    "Put one value in each cell, not a list.",
+    "Do not use numbered columns such as game1, game2 and game3. Use more rows.",
+    "Give every row a primary key."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count one game",
+     "task": "<p>Add the rows <code>(1, 'Ada', 'Maze')</code> and <code>(2, 'Ben', 'Maze')</code> to picks. Then count the players of Maze.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS picks;",
+      "CREATE TABLE picks (",
+      "  pick_id INTEGER",
+      "    PRIMARY KEY,",
+      "  player TEXT,",
+      "  game TEXT",
+      ");",
+      "-- Add, then count"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS picks;",
+      "CREATE TABLE picks (",
+      "  pick_id INTEGER",
+      "    PRIMARY KEY,",
+      "  player TEXT,",
+      "  game TEXT",
+      ");",
+      "-- Add, then count",
+      "INSERT INTO picks VALUES",
+      "  (1, 'Ada', 'Maze'),",
+      "  (2, 'Ben', 'Maze');",
+      "SELECT COUNT(*) FROM picks",
+      "WHERE game = 'Maze';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2</li><li>With one value in each cell, = finds every player.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Keys must differ",
+     "task": "<p>This code stops with an error. Fix it, so that both rows go in.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS picks;",
+      "CREATE TABLE picks (",
+      "  pick_id INTEGER",
+      "    PRIMARY KEY,",
+      "  player TEXT,",
+      "  game TEXT",
+      ");",
+      "INSERT INTO picks VALUES",
+      "  (1, 'Ada', 'Maze'),",
+      "  (1, 'Ada', 'Kart');",
+      "SELECT game FROM picks;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS picks;",
+      "CREATE TABLE picks (",
+      "  pick_id INTEGER",
+      "    PRIMARY KEY,",
+      "  player TEXT,",
+      "  game TEXT",
+      ");",
+      "INSERT INTO picks VALUES",
+      "  (1, 'Ada', 'Maze'),",
+      "  (2, 'Ada', 'Kart');",
+      "SELECT game FROM picks;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A primary key cannot repeat.</li><li>Give the second row the key 2.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Split a list",
+     "task": "<p>A cell held <code>Red, Blue</code> for Mia's hats. Make a table <strong>hats</strong> with <strong>hat_id</strong> (primary key), <strong>owner</strong> and <strong>colour</strong>. Add one row for each hat, then show the table.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS hats;",
+      "-- Make hats"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS hats;",
+      "-- Make hats",
+      "CREATE TABLE hats (",
+      "  hat_id INTEGER",
+      "    PRIMARY KEY,",
+      "  owner TEXT,",
+      "  colour TEXT",
+      ");",
+      "INSERT INTO hats VALUES",
+      "  (1, 'Mia', 'Red'),",
+      "  (2, 'Mia', 'Blue');",
+      "SELECT * FROM hats;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2 rows, one colour in each.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "second-and-third-normal-form",
+   "lesson": "second-and-third-normal-form",
+   "title": "Second and third normal form",
+   "intro": "<p>A <strong>composite key</strong> uses two or more columns. In <strong>2NF</strong>, every other column depends on the whole key. In <strong>3NF</strong>, no column depends on another column that is not a key.</p>",
+   "terms": [
+    {
+     "term": "Composite key",
+     "say": "A primary key made from two or more columns."
+    },
+    {
+     "term": "Depends on",
+     "say": "If you know one value, you can look up the other."
+    },
+    {
+     "term": "Second normal form (2NF)",
+     "say": "1NF, and every other column depends on the whole key."
+    },
+    {
+     "term": "Third normal form (3NF)",
+     "say": "2NF, and no column depends on another column that is not a key."
+    }
+   ],
+   "steps": [
+    "Find the key of the table.",
+    "For each other column, ask what it depends on.",
+    "Only part of the key? Move it to a new table (2NF).",
+    "A column that is not the key? Move it to a new table (3NF)."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-second-normal-form.svg",
+     "alt": "Second normal form. A table has the key order_no and game_id, and the columns title and quantity. The title depends only on game_id, which is part of the key. So the title moves to a titles table, and the order lines keep order_no, game_id and quantity."
+    }
+   ],
+   "example": {
+    "title": "a key from two columns",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS basket;",
+     "CREATE TABLE basket (",
+     "  order_no INTEGER NOT NULL,",
+     "  game_id INTEGER NOT NULL,",
+     "  title TEXT,",
+     "  quantity INTEGER,",
+     "  PRIMARY KEY (",
+     "    order_no, game_id)",
+     ");",
+     "INSERT INTO basket VALUES",
+     "  (1, 5, 'Maze', 2),",
+     "  (1, 6, 'Kart', 1),",
+     "  (2, 5, 'Maze', 1);",
+     "SELECT * FROM basket",
+     "WHERE order_no = 1;"
+    ],
+    "explain": [
+     "Order 1 has two games.",
+     "The pair order_no and game_id is different in every row."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "order_no INTEGER PRIMARY KEY,\ngame_id INTEGER PRIMARY KEY",
+     "why": "A table has only one primary key.",
+     "right": "PRIMARY KEY (\n  order_no, game_id)"
+    },
+    {
+     "wrong": "PRIMARY KEY (a, b)\nwith a INTEGER",
+     "why": "SQLite lets NULL into a composite key.",
+     "right": "a INTEGER NOT NULL"
+    }
+   ],
+   "remember": [
+    "2NF: every other column depends on the whole key, not on part of it.",
+    "A 1NF table whose only key is one column is already in 2NF.",
+    "3NF: no column depends on another column that is not a key.",
+    "In SQLite, add NOT NULL to each column of a composite key, because NULL can get in."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Same game, new order",
+     "task": "<p>Add a row to the basket: order <strong>3</strong>, game <strong>5</strong>, <code>Maze</code>, quantity 4. Then count the rows with game 5.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS basket;",
+      "CREATE TABLE basket (",
+      "  order_no INTEGER NOT NULL,",
+      "  game_id INTEGER NOT NULL,",
+      "  title TEXT,",
+      "  quantity INTEGER,",
+      "  PRIMARY KEY (",
+      "    order_no, game_id)",
+      ");",
+      "INSERT INTO basket VALUES",
+      "  (1, 5, 'Maze', 2),",
+      "  (1, 6, 'Kart', 1),",
+      "  (2, 5, 'Maze', 1);",
+      "-- Add order 3"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS basket;",
+      "CREATE TABLE basket (",
+      "  order_no INTEGER NOT NULL,",
+      "  game_id INTEGER NOT NULL,",
+      "  title TEXT,",
+      "  quantity INTEGER,",
+      "  PRIMARY KEY (",
+      "    order_no, game_id)",
+      ");",
+      "INSERT INTO basket VALUES",
+      "  (1, 5, 'Maze', 2),",
+      "  (1, 6, 'Kart', 1),",
+      "  (2, 5, 'Maze', 1);",
+      "-- Add order 3",
+      "INSERT INTO basket VALUES",
+      "  (3, 5, 'Maze', 4);",
+      "SELECT COUNT(*) FROM basket",
+      "WHERE game_id = 5;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3</li><li>The pair 3 and 5 is new, so it goes in.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The pair is used",
+     "task": "<p>This code stops with an error. Order 1 should have one more copy of game 5. Change the last line so that it runs.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS basket;",
+      "CREATE TABLE basket (",
+      "  order_no INTEGER NOT NULL,",
+      "  game_id INTEGER NOT NULL,",
+      "  title TEXT,",
+      "  quantity INTEGER,",
+      "  PRIMARY KEY (",
+      "    order_no, game_id)",
+      ");",
+      "INSERT INTO basket VALUES",
+      "  (1, 5, 'Maze', 2),",
+      "  (1, 6, 'Kart', 1),",
+      "  (2, 5, 'Maze', 1);",
+      "INSERT INTO basket VALUES",
+      "  (1, 5, 'Maze', 1);",
+      "SELECT quantity FROM basket;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS basket;",
+      "CREATE TABLE basket (",
+      "  order_no INTEGER NOT NULL,",
+      "  game_id INTEGER NOT NULL,",
+      "  title TEXT,",
+      "  quantity INTEGER,",
+      "  PRIMARY KEY (",
+      "    order_no, game_id)",
+      ");",
+      "INSERT INTO basket VALUES",
+      "  (1, 5, 'Maze', 2),",
+      "  (1, 6, 'Kart', 1),",
+      "  (2, 5, 'Maze', 1);",
+      "UPDATE basket",
+      "SET quantity = 3",
+      "WHERE order_no = 1",
+      "  AND game_id = 5;",
+      "SELECT quantity FROM basket;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The pair 1 and 5 is used already.</li><li>Use UPDATE to change the quantity to 3.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Move the colour",
+     "task": "<p>Make a table <strong>houses</strong> with <strong>house</strong> (TEXT, primary key) and <strong>colour</strong>. Add Oak, green. Then show the table.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS houses;",
+      "-- Make houses"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS houses;",
+      "-- Make houses",
+      "CREATE TABLE houses (",
+      "  house TEXT PRIMARY KEY,",
+      "  colour TEXT",
+      ");",
+      "INSERT INTO houses VALUES",
+      "  ('Oak', 'green');",
+      "SELECT * FROM houses;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The colour is now written once for each house.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "link-tables",
+   "lesson": "link-tables",
+   "title": "Link tables",
+   "intro": "<p>A <strong>many-to-many</strong> link needs a <strong>link table</strong> with the keys of both tables. <strong>INSERT ... SELECT</strong> fills a table from a query.</p>",
+   "terms": [
+    {
+     "term": "Many-to-many",
+     "say": "Many rows in one table match many rows in another."
+    },
+    {
+     "term": "Link table",
+     "say": "A table that joins two others by holding both their keys."
+    },
+    {
+     "term": "INSERT ... SELECT",
+     "say": "Adds the rows that a query finds."
+    }
+   ],
+   "steps": [
+    "Make the two main tables, each with a primary key.",
+    "Make a third table with both keys as foreign keys.",
+    "Make the pair its primary key.",
+    "Add one row for each pair."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-link-table.svg",
+     "alt": "Many-to-many. Three players and two clubs. Ada is in both clubs, and the Chess club has two players. A link table called joined holds one row for each pair: player 1 and club 1, player 1 and club 2, player 2 and club 1."
+    }
+   ],
+   "example": {
+    "title": "players and clubs",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS joined;",
+     "DROP TABLE IF EXISTS players;",
+     "DROP TABLE IF EXISTS clubs;",
+     "CREATE TABLE players (",
+     "  player_id INTEGER",
+     "    PRIMARY KEY,",
+     "  name TEXT",
+     ");",
+     "CREATE TABLE clubs (",
+     "  club_id INTEGER",
+     "    PRIMARY KEY,",
+     "  club TEXT",
+     ");",
+     "INSERT INTO players VALUES",
+     "  (1, 'Ada'), (2, 'Ben');",
+     "INSERT INTO clubs VALUES",
+     "  (1, 'Chess'), (2, 'Art');",
+     "CREATE TABLE joined (",
+     "  player_id INTEGER NOT NULL",
+     "    REFERENCES players",
+     "      (player_id),",
+     "  club_id INTEGER NOT NULL",
+     "    REFERENCES clubs(club_id),",
+     "  PRIMARY KEY (",
+     "    player_id, club_id)",
+     ");",
+     "INSERT INTO joined VALUES",
+     "  (1, 1), (1, 2), (2, 1);",
+     "SELECT p.name, c.club",
+     "FROM joined AS j",
+     "INNER JOIN players AS p",
+     "ON j.player_id",
+     "  = p.player_id",
+     "INNER JOIN clubs AS c",
+     "ON j.club_id = c.club_id;"
+    ],
+    "explain": [
+     "joined holds three pairs.",
+     "Two joins turn the numbers into names."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "INSERT INTO bargains\nVALUES\nSELECT title, price\nFROM games;",
+     "why": "INSERT ... SELECT has no VALUES.",
+     "right": "INSERT INTO bargains\nSELECT title, price\nFROM games;"
+    }
+   ],
+   "remember": [
+    "A many-to-many link needs a third table.",
+    "The link table holds a foreign key to each of the other two tables.",
+    "A composite key stops the same pair being added twice.",
+    "Facts about the pair, such as quantity, go in the link table."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more pair",
+     "task": "<p>Ben joins the Art club. Add the pair, then count the rows in joined.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS joined;",
+      "DROP TABLE IF EXISTS players;",
+      "DROP TABLE IF EXISTS clubs;",
+      "CREATE TABLE players (",
+      "  player_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE clubs (",
+      "  club_id INTEGER",
+      "    PRIMARY KEY,",
+      "  club TEXT",
+      ");",
+      "INSERT INTO players VALUES",
+      "  (1, 'Ada'), (2, 'Ben');",
+      "INSERT INTO clubs VALUES",
+      "  (1, 'Chess'), (2, 'Art');",
+      "CREATE TABLE joined (",
+      "  player_id INTEGER NOT NULL",
+      "    REFERENCES players",
+      "      (player_id),",
+      "  club_id INTEGER NOT NULL",
+      "    REFERENCES clubs(club_id),",
+      "  PRIMARY KEY (",
+      "    player_id, club_id)",
+      ");",
+      "INSERT INTO joined VALUES",
+      "  (1, 1), (1, 2), (2, 1);",
+      "-- Ben joins Art"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS joined;",
+      "DROP TABLE IF EXISTS players;",
+      "DROP TABLE IF EXISTS clubs;",
+      "CREATE TABLE players (",
+      "  player_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE clubs (",
+      "  club_id INTEGER",
+      "    PRIMARY KEY,",
+      "  club TEXT",
+      ");",
+      "INSERT INTO players VALUES",
+      "  (1, 'Ada'), (2, 'Ben');",
+      "INSERT INTO clubs VALUES",
+      "  (1, 'Chess'), (2, 'Art');",
+      "CREATE TABLE joined (",
+      "  player_id INTEGER NOT NULL",
+      "    REFERENCES players",
+      "      (player_id),",
+      "  club_id INTEGER NOT NULL",
+      "    REFERENCES clubs(club_id),",
+      "  PRIMARY KEY (",
+      "    player_id, club_id)",
+      ");",
+      "INSERT INTO joined VALUES",
+      "  (1, 1), (1, 2), (2, 1);",
+      "-- Ben joins Art",
+      "INSERT INTO joined VALUES",
+      "  (2, 2);",
+      "SELECT COUNT(*) FROM joined;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>4</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "No VALUES here",
+     "task": "<p>This code stops with an error. Fix it, so that it copies the PC games.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS pc;",
+      "CREATE TABLE pc (title TEXT);",
+      "INSERT INTO pc VALUES",
+      "SELECT title FROM games",
+      "WHERE platform = 'PC';",
+      "SELECT COUNT(*) FROM pc;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS pc;",
+      "CREATE TABLE pc (title TEXT);",
+      "INSERT INTO pc",
+      "SELECT title FROM games",
+      "WHERE platform = 'PC';",
+      "SELECT COUNT(*) FROM pc;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Take out VALUES.</li><li>7 PC games are copied.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Who is in Chess?",
+     "task": "<p>Join joined to players, and show the names of the players in club <strong>1</strong> in A to Z order.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS joined;",
+      "DROP TABLE IF EXISTS players;",
+      "DROP TABLE IF EXISTS clubs;",
+      "CREATE TABLE players (",
+      "  player_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE clubs (",
+      "  club_id INTEGER",
+      "    PRIMARY KEY,",
+      "  club TEXT",
+      ");",
+      "INSERT INTO players VALUES",
+      "  (1, 'Ada'), (2, 'Ben');",
+      "INSERT INTO clubs VALUES",
+      "  (1, 'Chess'), (2, 'Art');",
+      "CREATE TABLE joined (",
+      "  player_id INTEGER NOT NULL",
+      "    REFERENCES players",
+      "      (player_id),",
+      "  club_id INTEGER NOT NULL",
+      "    REFERENCES clubs(club_id),",
+      "  PRIMARY KEY (",
+      "    player_id, club_id)",
+      ");",
+      "INSERT INTO joined VALUES",
+      "  (1, 1), (1, 2), (2, 1);",
+      "-- Who is in club 1?"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS joined;",
+      "DROP TABLE IF EXISTS players;",
+      "DROP TABLE IF EXISTS clubs;",
+      "CREATE TABLE players (",
+      "  player_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE clubs (",
+      "  club_id INTEGER",
+      "    PRIMARY KEY,",
+      "  club TEXT",
+      ");",
+      "INSERT INTO players VALUES",
+      "  (1, 'Ada'), (2, 'Ben');",
+      "INSERT INTO clubs VALUES",
+      "  (1, 'Chess'), (2, 'Art');",
+      "CREATE TABLE joined (",
+      "  player_id INTEGER NOT NULL",
+      "    REFERENCES players",
+      "      (player_id),",
+      "  club_id INTEGER NOT NULL",
+      "    REFERENCES clubs(club_id),",
+      "  PRIMARY KEY (",
+      "    player_id, club_id)",
+      ");",
+      "INSERT INTO joined VALUES",
+      "  (1, 1), (1, 2), (2, 1);",
+      "-- Who is in club 1?",
+      "SELECT p.name",
+      "FROM joined AS j",
+      "INNER JOIN players AS p",
+      "ON j.player_id",
+      "  = p.player_id",
+      "WHERE j.club_id = 1",
+      "ORDER BY p.name;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2 rows: Ada and Ben.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "er-diagrams",
+   "lesson": "er-diagrams",
+   "title": "ER diagrams",
+   "intro": "<p>An <strong>ER diagram</strong> shows entities as boxes, their <strong>attributes</strong> inside, and lines for the links. A <strong>crow's foot</strong> marks the many end.</p>",
+   "terms": [
+    {
+     "term": "ER diagram",
+     "say": "A picture of the tables and the links between them. ER means entity relationship."
+    },
+    {
+     "term": "Attribute",
+     "say": "A fact about an entity. It becomes a column."
+    },
+    {
+     "term": "Crow's foot",
+     "say": "The three-pronged mark at the \"many\" end of a line."
+    }
+   ],
+   "steps": [
+    "Write a box for each entity.",
+    "List the attributes and mark the primary key.",
+    "Draw a line between linked boxes.",
+    "Put the crow's foot at the many end, where the foreign key goes."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-er-diagram.svg",
+     "alt": "An ER diagram of the shop. Four boxes, customers, orders, order_items and games, each listing its main attributes. Lines join them. A crow's foot marks the many end: at orders, and at order_items from both orders and games."
+    }
+   ],
+   "example": {
+    "title": "one band, many songs",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS songs;",
+     "DROP TABLE IF EXISTS bands;",
+     "CREATE TABLE bands (",
+     "  band_id INTEGER",
+     "    PRIMARY KEY,",
+     "  name TEXT",
+     ");",
+     "CREATE TABLE songs (",
+     "  title TEXT,",
+     "  band_id INTEGER",
+     "    REFERENCES bands(band_id)",
+     ");",
+     "INSERT INTO bands VALUES",
+     "  (1, 'Comets');",
+     "INSERT INTO songs VALUES",
+     "  ('Sky', 1), ('Sea', 1);",
+     "SELECT COUNT(*) FROM songs",
+     "WHERE band_id = 1;"
+    ],
+    "explain": [
+     "songs is at the many end.",
+     "Both songs hold band_id 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "bands holds song_id",
+     "why": "The key is at the wrong end, so a band could have one song only.",
+     "right": "songs holds band_id"
+    }
+   ],
+   "remember": [
+    "Each box is a table, and each line is a link.",
+    "The crow's foot goes at the \"many\" end, where the foreign key is.",
+    "Draw the diagram before you write CREATE TABLE."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more song",
+     "task": "<p>Add the song <code>Sun</code> for band <strong>1</strong>. Then count the songs.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS bands;",
+      "CREATE TABLE bands (",
+      "  band_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE songs (",
+      "  title TEXT,",
+      "  band_id INTEGER",
+      "    REFERENCES bands(band_id)",
+      ");",
+      "INSERT INTO bands VALUES",
+      "  (1, 'Comets');",
+      "-- Add Sun"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS bands;",
+      "CREATE TABLE bands (",
+      "  band_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE songs (",
+      "  title TEXT,",
+      "  band_id INTEGER",
+      "    REFERENCES bands(band_id)",
+      ");",
+      "INSERT INTO bands VALUES",
+      "  (1, 'Comets');",
+      "-- Add Sun",
+      "INSERT INTO songs VALUES",
+      "  ('Sun', 1);",
+      "SELECT COUNT(*) FROM songs;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A band that is not there",
+     "task": "<p>This song points to a band that does not exist. Fix the number.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS bands;",
+      "CREATE TABLE bands (",
+      "  band_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE songs (",
+      "  title TEXT,",
+      "  band_id INTEGER",
+      "    REFERENCES bands(band_id)",
+      ");",
+      "INSERT INTO bands VALUES",
+      "  (1, 'Comets');",
+      "INSERT INTO songs VALUES",
+      "  ('Sky', 9);",
+      "SELECT band_id FROM songs;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS bands;",
+      "CREATE TABLE bands (",
+      "  band_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE songs (",
+      "  title TEXT,",
+      "  band_id INTEGER",
+      "    REFERENCES bands(band_id)",
+      ");",
+      "INSERT INTO bands VALUES",
+      "  (1, 'Comets');",
+      "INSERT INTO songs VALUES",
+      "  ('Sky', 1);",
+      "SELECT band_id FROM songs;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The foreign key must match a band.</li><li>Band 1 is the only one.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Orders in the diagram",
+     "task": "<p>Follow the lines of the shop diagram: show the titles of the games in order <strong>58</strong>.</p>",
+     "starter": [
+      "-- Games in order 58"
+     ],
+     "solution": [
+      "-- Games in order 58",
+      "SELECT g.title",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "WHERE i.order_id = 58;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>order_items links the order to games.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "price-paid",
+   "lesson": "price-paid",
+   "title": "Saving the price paid",
+   "intro": "<p>Prices change. Store the <strong>price paid</strong> with each order item. It is a <strong>snapshot</strong>, so old totals stay the same.</p>",
+   "terms": [
+    {
+     "term": "Price paid",
+     "say": "The price on the day of the sale, stored with the sale."
+    },
+    {
+     "term": "Snapshot",
+     "say": "A copy of a value, kept as it was at that moment."
+    }
+   ],
+   "steps": [
+    "Add a price_paid column to order_items.",
+    "Fill old rows with the best price you know.",
+    "Save the price with every new sale.",
+    "Work out totals from price_paid."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-price-paid.svg",
+     "alt": "Saving the price paid. A game costs 19.99 when it is sold, and the order saves price_paid 19.99. Later the game's price in the games table changes to 24.99. The order still shows 19.99."
+    }
+   ],
+   "example": {
+    "title": "a total that stays",
+    "intro": "<p>Click <strong>Try it</strong>, press <strong>Reset database</strong>, then press Run.</p>",
+    "code": [
+     "ALTER TABLE order_items",
+     "ADD COLUMN price_paid REAL;",
+     "UPDATE order_items",
+     "SET price_paid = (",
+     "  SELECT price FROM games",
+     "  WHERE games.game_id",
+     "    = order_items.game_id);",
+     "UPDATE games",
+     "SET price = price * 2",
+     "WHERE game_id = 36;",
+     "SELECT ROUND(SUM(",
+     "  price_paid * quantity), 2)",
+     "FROM order_items",
+     "WHERE order_id = 58;"
+    ],
+    "explain": [
+     "The game is dearer, but order 58 is still 39.98."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SUM(g.price * i.quantity)",
+     "why": "This uses today's price, so old totals move.",
+     "right": "SUM(price_paid * quantity)"
+    }
+   ],
+   "remember": [
+    "The price in games is today's price. It can change.",
+    "Save the price paid in order_items when the sale is made.",
+    "This is not duplicate data. Today's price and the price paid are two different facts."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the column",
+     "task": "<p>Add <strong>price_paid</strong> to order_items. Then count how many rows have a value.</p>",
+     "starter": [
+      "-- Add the column"
+     ],
+     "solution": [
+      "-- Add the column",
+      "ALTER TABLE order_items",
+      "ADD COLUMN price_paid REAL;",
+      "SELECT COUNT(price_paid)",
+      "FROM order_items;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>0: a new column is empty.</li><li>Press Reset database before you run it again.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Name the right column",
+     "task": "<p>This total should use the price paid, but it stops with an error. Fix it.</p>",
+     "starter": [
+      "ALTER TABLE order_items",
+      "ADD COLUMN price_paid REAL;",
+      "UPDATE order_items",
+      "SET price_paid = (",
+      "  SELECT price FROM games",
+      "  WHERE games.game_id",
+      "    = order_items.game_id);",
+      "SELECT SUM(",
+      "  paid * quantity)",
+      "FROM order_items",
+      "WHERE order_id = 58;"
+     ],
+     "solution": [
+      "ALTER TABLE order_items",
+      "ADD COLUMN price_paid REAL;",
+      "UPDATE order_items",
+      "SET price_paid = (",
+      "  SELECT price FROM games",
+      "  WHERE games.game_id",
+      "    = order_items.game_id);",
+      "SELECT SUM(",
+      "  price_paid * quantity)",
+      "FROM order_items",
+      "WHERE order_id = 58;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The column is called price_paid.</li><li>Press Reset database first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A new sale",
+     "task": "<p>Order 61 is made for you. Add item <strong>151</strong>: 1 copy of game <strong>1</strong>, with the price taken from games. Then show the price_paid of item 151.</p>",
+     "starter": [
+      "ALTER TABLE order_items",
+      "ADD COLUMN price_paid REAL;",
+      "INSERT INTO orders",
+      "VALUES (61, 13, '2026-12-01');",
+      "-- Add item 151"
+     ],
+     "solution": [
+      "ALTER TABLE order_items",
+      "ADD COLUMN price_paid REAL;",
+      "INSERT INTO orders",
+      "VALUES (61, 13, '2026-12-01');",
+      "-- Add item 151",
+      "INSERT INTO order_items",
+      "SELECT 151, 61, 1, 1, price",
+      "FROM games",
+      "WHERE game_id = 1;",
+      "SELECT price_paid",
+      "FROM order_items",
+      "WHERE item_id = 151;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>19.99, the price of Space Racer.</li><li>Press Reset database before you run it again.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

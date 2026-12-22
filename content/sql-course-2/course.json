@@ -40,7 +40,14 @@
    "file": "section-5.json",
    "notes": "notes-5.json",
    "db": "shop-small-fk"},
-  {"number": 6, "title": "Designing a Database", "summary": "Turn one messy table into tidy linked tables, step by step."},
+  {"number": 6,
+     "picture": {"src": "sql-course-2/section-6-design.svg", "width": 480, "height": 340,
+                 "alt": "One messy table is split into three tidy tables, players, entries and events, and a crow's foot line joins the outer tables to the middle one"},
+   "title": "Designing a Database",
+   "summary": "Turn one messy table into tidy linked tables, step by step.",
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "db": "shop-small-fk"},
   {"number": 7, "title": "Views and Indexes", "summary": "Save a query as a view, and make a search on 1,000,000 rows much faster with an index."},
   {"number": 8, "title": "Final Project: Shop Detective 2", "summary": "Solve a bigger case across several tables, then design and build your own linked database."}
  ]

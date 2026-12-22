@@ -12,6 +12,7 @@ from make_sql2_section2 import ALT2  # noqa: E402
 from make_sql2_section3 import ALT3  # noqa: E402
 from make_sql2_section4 import ALT4  # noqa: E402
 from make_sql2_section5 import ALT5  # noqa: E402
+from make_sql2_section6 import ALT6  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-2"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -494,9 +495,102 @@ def section_5():
     write("sql2-safe-tools.svg", ALT5["tools"], parts)
 
 
+def section_6():
+    """Section 6 Designing a Database. The tables are the small ones the lessons make; 19.99 is the real price of game 36."""
+    def note(t):
+        return [box(16, 412, 608, 54, AMBER, rx=10), text(320, 446, t, size=20, bold=True)]
+
+    def label(x, y, t, col):
+        return text(x, y, t, size=20, bold=True, mono=True, fill=col[1])
+
+    # 1. one messy table
+    parts = [text(320, 38, "One messy table", size=26, bold=True),
+             *grid(68, 60, ["customer", "city", "game", "price"], [["Vera", "Lakeside", "Racer", "20"], ["Vera", "Lakeside", "Puzzler", "10"], ["Sofia", "Hilltop", "Racer", "20"], ["Jack", "Hilltop", "Maze", "15"]],
+                   [130, 140, 140, 94], size=19, rh=42, hl={(0, 1): AMBER, (1, 1): AMBER, (3, 2): RED, (3, 3): RED})]
+    for k, (head, a, b, col) in enumerate((("Update", "Change one city,", "miss the other.", AMBER), ("Insert", "A new game has", "no customer.", BLUE), ("Delete", "Delete Jack and", "lose Maze too.", RED))):
+        x = 16 + k * 208
+        parts += [box(x, 286, 192, 112, col, rx=10), text(x + 96, 318, head, size=22, bold=True, fill=col[1]), text(x + 96, 351, a, size=19), text(x + 96, 379, b, size=19)]
+    write("sql2-messy-table.svg", ALT6["messy"], parts + note("Repeated facts cause three kinds of trouble."))
+
+    # 2. 1NF
+    write("sql2-first-normal-form.svg", ALT6["nf1"], [
+        text(320, 38, "First normal form (1NF)", size=26, bold=True), text(320, 78, "Before: a list in one cell", size=20, bold=True, fill=RED[1]),
+        *grid(140, 92, ["player", "games"], [["Vera", "Racer, Puzzler"]], [140, 220], size=20, rh=46, hl={(0, 1): RED}),
+        arrow("M320 194V226"), text(320, 256, "After: one value in each cell", size=20, bold=True, fill=GRN2[1]),
+        *grid(140, 270, ["player", "game"], [["Vera", "Racer"], ["Vera", "Puzzler"]], [140, 220], size=20, rh=42, hl={(0, 1): GRN2, (1, 1): GRN2}),
+        *note("One value in each cell.")])
+
+    # 3. 2NF
+    write("sql2-second-normal-form.svg", ALT6["nf2"], [
+        text(320, 38, "Second normal form (2NF)", size=26, bold=True), text(320, 76, "The key is order_no and game_id", size=20),
+        *grid(58, 90, ["order_no", "game_id", "title", "quantity"], [["1", "5", "Maze", "2"], ["2", "5", "Maze", "1"]], [134, 134, 130, 126], size=19, rh=40, hl={(0, 2): RED, (1, 2): RED}),
+        text(320, 240, "title depends on game_id only, so it moves", size=20, bold=True), arrow("M180 250V276"), arrow("M460 250V276"),
+        label(176, 304, "basket", BLUE), *grid(16, 316, ["order_no", "game_id", "quantity"], [["1", "5", "2"]], [110, 104, 110], size=18, rh=38),
+        label(490, 304, "titles", PURPLE), *grid(374, 316, ["game_id", "title"], [["5", "Maze"]], [130, 120], size=18, rh=38),
+        *note("Every other column depends on the whole key.")])
+
+    # 4. 3NF
+    write("sql2-third-normal-form.svg", ALT6["nf3"], [
+        text(320, 38, "Third normal form (3NF)", size=26, bold=True),
+        *grid(110, 62, ["order_no", "buyer", "city"], [["1", "Vera", "Lakeside"], ["2", "Vera", "Lakeside"]], [140, 140, 140], size=19, rh=42, hl={(0, 2): RED, (1, 2): RED}),
+        text(320, 222, "city depends on buyer, not on order_no", size=20, bold=True), arrow("M180 232V260"), arrow("M460 232V260"),
+        label(164, 290, "orders", BLUE), *grid(38, 304, ["order_no", "buyer"], [["1", "Vera"], ["2", "Vera"]], [130, 120], size=18, rh=34),
+        label(476, 290, "buyers", PURPLE), *grid(346, 304, ["buyer", "city"], [["Vera", "Lakeside"]], [120, 140], size=18, rh=34),
+        *note("No column depends on a column that is not a key.")])
+
+    # 5. link table
+    write("sql2-link-table.svg", ALT6["link"], [
+        text(320, 38, "Many-to-many needs a link table", size=25, bold=True),
+        label(112, 82, "players", BLUE), *grid(14, 94, ["player_id", "name"], [["1", "Ada"], ["2", "Ben"]], [118, 72], size=18, rh=42, hl={(0, 0): BLUE}),
+        label(328, 82, "joined", GRN2), *grid(220, 94, ["player_id", "club_id"], [["1", "1"], ["1", "2"], ["2", "1"]], [120, 96], size=18, rh=42),
+        label(536, 82, "clubs", PURPLE), *grid(448, 94, ["club_id", "club"], [["1", "Chess"], ["2", "Art"]], [96, 80], size=18, rh=42, hl={(0, 0): PURPLE}),
+        arrow("M218 160H208"), arrow("M438 160H446"),
+        text(320, 314, "Ada is in both clubs.", size=20), text(320, 346, "Chess has two players.", size=20),
+        text(320, 388, "The key is player_id and club_id together.", size=20, bold=True),
+        *note("Each row is one pair.")])
+
+    # 6. ER diagram
+    def entity(x, y, name, attrs, col):
+        return [box(x, y, 192, 128, col, rx=10), label(x + 96, y + 30, name, col)] + [text(x + 96, y + 62 + i * 28, a, size=18, mono=True) for i, a in enumerate(attrs)]
+
+    def foot(x, y, side):
+        """A crow's foot touching a box at (x, y); side is where the line comes from"""
+        dx, dy = {"l": (-22, 0), "r": (22, 0), "t": (0, -22)}[side]
+        ends = ((x, y - 13), (x, y + 13)) if dy == 0 else ((x - 13, y), (x + 13, y))
+        return "".join(f'<path d="M{x + dx} {y + dy}L{a} {b}" stroke="{LINE}" stroke-width="4" fill="none"/>' for a, b in ends)
+
+    def line(d):
+        return f'<path d="{d}" stroke="{LINE}" stroke-width="4" fill="none"/>'
+
+    write("sql2-er-diagram.svg", ALT6["er"], [
+        text(320, 38, "The shop as an ER diagram", size=26, bold=True),
+        *entity(16, 66, "customers", ["customer_id", "first_name", "city"], BLUE), *entity(432, 66, "orders", ["order_id", "customer_id", "order_date"], GRN2),
+        *entity(16, 254, "games", ["game_id", "title", "price"], PURPLE), *entity(432, 254, "order_items", ["order_id", "game_id", "quantity"], AMBER),
+        line("M208 130H432"), foot(432, 130, "l"), line("M528 194V254"), foot(528, 254, "t"), line("M208 318H432"), foot(432, 318, "l"),
+        text(320, 116, "one to many", size=18), text(320, 304, "one to many", size=18),
+        *note("The crow's foot marks the many end.")])
+
+    # 7. price paid
+    parts = [text(320, 38, "Save the price paid", size=26, bold=True), text(164, 80, "On the day of the sale", size=20, bold=True), text(476, 80, "A month later", size=20, bold=True)]
+    for x, price, col in ((24, "19.99", GRN2), (336, "24.99", RED)):
+        parts += [label(x + 140, 116, "games", PURPLE), box(x, 128, 280, 66, col, rx=10), text(x + 140, 170, "price " + price, size=24, bold=True),
+                  label(x + 140, 250, "order_items", BLUE), box(x, 262, 280, 66, GRN2, rx=10), text(x + 140, 304, "price_paid 19.99", size=24, bold=True)]
+    parts += [arrow("M164 198V222"), text(320, 372, "The price changes. The old order does not.", size=20, bold=True)]
+    write("sql2-price-paid.svg", ALT6["price"], parts + note("price_paid is a snapshot."))
+
+    # 8. the project
+    parts = [text(320, 38, "Fix the messy table", size=26, bold=True), label(320, 84, "signups", RED), box(100, 96, 440, 74, RED, rx=10),
+             text(320, 127, "player, phone, event, day, fee", size=20, mono=True), text(320, 156, "names and numbers repeated", size=18), arrow("M320 178V212")]
+    for x, name, attrs, col in ((16, "players", ["player_id", "name", "phone"], BLUE), (224, "entries", ["player_id", "event_id", "fee_paid"], GRN2), (432, "events", ["event_id", "name", "day, fee"], PURPLE)):
+        parts += entity(x, 224, name, attrs, col)
+    parts += [line("M208 288H224"), foot(224, 288, "l"), line("M416 288H432"), foot(416, 288, "r"), text(320, 388, "entries links players and events", size=20, bold=True)]
+    write("sql2-design-project.svg", ALT6["project"], parts + note("Three tidy tables. Nothing is lost."))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()

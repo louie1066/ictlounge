@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An ER diagram of the shop. Four boxes, customers, orders, order_items and games, each listing its main attributes. Lines join them. A crow's foot marks the many end: at orders, and at order_items from both orders and games.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The shop as an ER diagram</text>
+  <rect x="16" y="66" width="192" height="128" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="112" y="96" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customers</text>
+  <text x="112" y="128" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="112" y="156" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first_name</text>
+  <text x="112" y="184" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">city</text>
+  <rect x="432" y="66" width="192" height="128" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="528" y="96" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <text x="528" y="128" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="528" y="156" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="528" y="184" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_date</text>
+  <rect x="16" y="254" width="192" height="128" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="112" y="284" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="112" y="316" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <text x="112" y="344" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="112" y="372" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <rect x="432" y="254" width="192" height="128" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="528" y="284" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_items</text>
+  <text x="528" y="316" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="528" y="344" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <text x="528" y="372" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">quantity</text>
+  <path d="M208 130H432" stroke="#475569" stroke-width="4" fill="none"/>
+  <path d="M410 130L432 117" stroke="#475569" stroke-width="4" fill="none"/><path d="M410 130L432 143" stroke="#475569" stroke-width="4" fill="none"/>
+  <path d="M528 194V254" stroke="#475569" stroke-width="4" fill="none"/>
+  <path d="M528 232L515 254" stroke="#475569" stroke-width="4" fill="none"/><path d="M528 232L541 254" stroke="#475569" stroke-width="4" fill="none"/>
+  <path d="M208 318H432" stroke="#475569" stroke-width="4" fill="none"/>
+  <path d="M410 318L432 305" stroke="#475569" stroke-width="4" fill="none"/><path d="M410 318L432 331" stroke="#475569" stroke-width="4" fill="none"/>
+  <text x="320" y="116" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">one to many</text>
+  <text x="320" y="304" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">one to many</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The crow's foot marks the many end.</text>
+</svg>

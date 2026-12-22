@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One messy table with the columns customer, city, game and price. Vera is in two rows, with the city Lakeside in both. Changing one of them to Bayview is an update problem. A new game with no buyer cannot be added properly, which is an insert problem. Deleting Jack's only row also loses the Maze game and its price, which is a delete problem.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One messy table</text>
+  <rect x="68" y="60" width="504" height="210" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="69" y="61" width="502" height="41" fill="#f1f5f9"/>
+  <text x="76" y="88.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer</text>
+  <text x="206" y="88.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">city</text>
+  <text x="346" y="88.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game</text>
+  <text x="486" y="88.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="76" y="130.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Vera</text>
+  <rect x="200" y="104" width="136" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="206" y="130.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Lakeside</text>
+  <text x="346" y="130.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Racer</text>
+  <text x="486" y="130.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <text x="76" y="172.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Vera</text>
+  <rect x="200" y="146" width="136" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="206" y="172.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Lakeside</text>
+  <text x="346" y="172.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Puzzler</text>
+  <text x="486" y="172.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">10</text>
+  <text x="76" y="214.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Sofia</text>
+  <text x="206" y="214.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Hilltop</text>
+  <text x="346" y="214.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Racer</text>
+  <text x="486" y="214.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <text x="76" y="256.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Jack</text>
+  <text x="206" y="256.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Hilltop</text>
+  <rect x="340" y="230" width="136" height="38" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="346" y="256.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Maze</text>
+  <rect x="480" y="230" width="90" height="38" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="486" y="256.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">15</text>
+  <path d="M198 60V270" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M338 60V270" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M478 60V270" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M68 102H572" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M68 144H572" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M68 186H572" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M68 228H572" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="16" y="286" width="192" height="112" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="112" y="318" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Update</text>
+  <text x="112" y="351" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Change one city,</text>
+  <text x="112" y="379" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">miss the other.</text>
+  <rect x="224" y="286" width="192" height="112" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="318" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Insert</text>
+  <text x="320" y="351" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">A new game has</text>
+  <text x="320" y="379" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">no customer.</text>
+  <rect x="432" y="286" width="192" height="112" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="528" y="318" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Delete</text>
+  <text x="528" y="351" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Delete Jack and</text>
+  <text x="528" y="379" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">lose Maze too.</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Repeated facts cause three kinds of trouble.</text>
+</svg>

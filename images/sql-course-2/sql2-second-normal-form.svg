@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Second normal form. A table has the key order_no and game_id, and the columns title and quantity. The title depends only on game_id, which is part of the key. So the title moves to a titles table, and the order lines keep order_no, game_id and quantity.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Second normal form (2NF)</text>
+  <text x="320" y="76" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The key is order_no and game_id</text>
+  <rect x="58" y="90" width="524" height="120" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="59" y="91" width="522" height="39" fill="#f1f5f9"/>
+  <text x="66" y="117.2" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_no</text>
+  <text x="200" y="117.2" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <text x="334" y="117.2" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="464" y="117.2" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">quantity</text>
+  <text x="66" y="157.2" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="200" y="157.2" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="328" y="132" width="126" height="36" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="334" y="157.2" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Maze</text>
+  <text x="464" y="157.2" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="66" y="197.2" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="200" y="197.2" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="328" y="172" width="126" height="36" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="334" y="197.2" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Maze</text>
+  <text x="464" y="197.2" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M192 90V210" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M326 90V210" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M456 90V210" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M58 130H582" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M58 170H582" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="240" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">title depends on game_id only, so it moves</text>
+  <path d="M180 250V276" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M460 250V276" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="176" y="304" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">basket</text>
+  <rect x="16" y="316" width="324" height="76" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="317" width="322" height="37" fill="#f1f5f9"/>
+  <text x="24" y="341.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_no</text>
+  <text x="134" y="341.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <text x="238" y="341.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">quantity</text>
+  <text x="24" y="379.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="134" y="379.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="238" y="379.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <path d="M126 316V392" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M230 316V392" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 354H340" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="490" y="304" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">titles</text>
+  <rect x="374" y="316" width="250" height="76" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="375" y="317" width="248" height="37" fill="#f1f5f9"/>
+  <text x="382" y="341.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <text x="512" y="341.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="382" y="379.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="512" y="379.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Maze</text>
+  <path d="M504 316V392" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M374 354H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every other column depends on the whole key.</text>
+</svg>
