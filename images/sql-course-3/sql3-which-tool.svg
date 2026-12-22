@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three tools for long queries. To name a step, use WITH totals AS. To add another step, use a comma, then big AS. To make new rows, use WITH RECURSIVE, with a starting row, UNION ALL and a stopping rule.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three tools for long queries</text>
+  <rect x="16" y="60" width="608" height="74" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="32" y="105" font-size="20" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Name a step</text>
+  <rect x="226" y="72" width="384" height="50" rx="10" fill="#0b1220"/>
+  <text x="242" y="104" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WITH </text>
+  <text x="299.0" y="104" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">totals </text>
+  <text x="378.8" y="104" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AS </text>
+  <text x="413.0" y="104" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">( ... )</text>
+  <rect x="16" y="150" width="608" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="32" y="195" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Add another step</text>
+  <rect x="226" y="162" width="384" height="50" rx="10" fill="#0b1220"/>
+  <text x="242" y="194" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">...</text>
+  <text x="276.2" y="194" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">), </text>
+  <text x="310.4" y="194" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">big </text>
+  <text x="356.0" y="194" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AS </text>
+  <text x="390.2" y="194" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">( ... )</text>
+  <rect x="16" y="240" width="608" height="150" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="32" y="285" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Make new rows</text>
+  <rect x="226" y="252" width="384" height="126" rx="10" fill="#0b1220"/>
+  <text x="242" y="284" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WITH RECURSIVE </text>
+  <text x="413.0" y="284" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">days </text>
+  <text x="470.0" y="284" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AS </text>
+  <text x="504.2" y="284" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(</text>
+  <text x="242" y="316" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  start </text>
+  <text x="333.2" y="316" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">UNION ALL </text>
+  <text x="447.2" y="316" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">next</text>
+  <text x="242" y="348" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  WHERE </text>
+  <text x="333.2" y="348" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">not finished yet )</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Build one step, test it, then add the next.</text>
+</svg>

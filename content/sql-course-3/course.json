@@ -1,0 +1,31 @@
+{
+ "title": "SQL Advanced: Reports, Rankings and Trends",
+ "page_title": "SQL Advanced: Free Course on WITH and Reports",
+ "intro": "Build bigger reports from smaller steps. You already know joins, GROUP BY and subqueries from SQL Intermediate. Now split a long query into named steps, make your own calendar, and build a report that shows the quiet months as well as the busy ones. You type real queries in the browser, on the same Pixel Games Shop.",
+ "description": "A free SQL course for learners who know joins. Break long queries into steps with WITH, count with recursive queries and build reports with no gaps, in your browser.",
+ "level": "Advanced",
+ "teaches": "SQL with SQLite: common table expressions (WITH), recursive queries and reports with a calendar",
+ "before": "You need GROUP BY, HAVING, INNER JOIN, LEFT JOIN and subqueries. If any of these are new to you, take <a href=\"../sql-course-2/index.html\">SQL Intermediate</a> first.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example in the editor and run it.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what a query will show, spot the bug and fill in the gaps as you go.",
+  "<strong>Query:</strong> type SQL in the editor and press <strong>Run</strong>. The <strong>Result</strong> table shows the rows your query finds, and the <strong>Tables</strong> panel lists every table and column you can use.",
+  "<strong>Run safely:</strong> the database lives only in your browser, and nothing you type is sent anywhere. <strong>Stop</strong> ends a slow query. <strong>Submit</strong> checks your query, and the yellow box explains any error in plain words.",
+  "<strong>Save:</strong> your progress and your queries are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your query as a .sql file, and <strong>Reset code</strong> brings back the starter query."
+ ],
+ "sections": [
+  {"number": 1,
+     "picture": {"src": "sql-course-3/section-1-steps.svg", "width": 480, "height": 340,
+                 "alt": "Two named steps, totals and big, lead down to a main query. Beside them, a calendar shows November with 1 order, December with 0 and January with 3"}, "title": "Queries in Steps", "summary": "Break a long query into named steps with WITH, count with a recursive query, and show the month with no sales.",
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "db": "shop-small"},
+  {"number": 2, "title": "Tables That Join Themselves", "summary": "Join a table to itself to find each person's manager, and walk down a whole staff tree."},
+  {"number": 3, "title": "Ranking with Windows", "summary": "Number and rank rows inside each group, and find the top 3 in every genre."},
+  {"number": 4, "title": "Change over Time", "summary": "Make running totals, compare this month with last month, and build a table with years across the top."},
+  {"number": 5, "title": "Combining and Cleaning Data", "summary": "Put lists together, find who came back and who left, and tidy a messy customer list."},
+  {"number": 6, "title": "Rules That Run Themselves", "summary": "Let the database change the stock for you when something is sold, with triggers."},
+  {"number": 7, "title": "Faster Queries", "summary": "Read a longer query plan, and rewrite a slow query so that it runs much faster."},
+  {"number": 8, "title": "Final Project: Shop Analyst", "summary": "Plan and write two full reports for the shop, and build a table that looks after itself."}
+ ]
+}

@@ -993,10 +993,10 @@
     // script.js opens first, index.html and styles.css are locked, and the page runs in a preview that allows scripts but is not
     // the site's origin. A Stop button ends a run.
     var JSC = kit.course === "js-course" && !!window.JsRun, JR = window.JsRun;
-    // SQL Basic and SQL Intermediate (data-course="sql-course" and "sql-course-2", run by js/sql-run.js and js/sql-worker.js): works like console mode, with the code in
+    // SQL Basic, Intermediate and Advanced (data-course="sql-course", "sql-course-2" and "sql-course-3", run by js/sql-run.js and js/sql-worker.js): works like console mode, with the code in
     // query.sql and a Result panel (a table) in place of the console, a Tables panel and a Reset database button. Each editor has
     // its own database, made from opts.db or task.db (default shop-small) and kept between runs until Reset database.
-    var SQLC = /^sql-course(-2)?$/.test(kit.course) && !!window.SqlRun, SR = window.SqlRun;
+    var SQLC = /^sql-course(-[23])?$/.test(kit.course) && !!window.SqlRun, SR = window.SqlRun;
     if (SQLC) { JSC = true; }   // every console-mode part of the editor is shared; the SQL parts below check SQLC first
     var PAGEJS = JSC && !SQLC && !!(opts.files && Object.keys(opts.files).length);
     var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : "") + (SQLC ? " hc-sql" : ""));
@@ -1967,7 +1967,7 @@
     function markSql(checks, cb) {
       SR.mark(dbName, area.value, opts.task.solution || "", checks, function (r) {
         if (r.marks) { cb(r.marks); return; }
-        var why = r.error && r.error.kind === "time" ? "Your query took too long to check. Look for a mistake, then try again." : SR.errorText(r.error);
+        var why = r.error && r.error.kind === "time" ? "Your query took too long to check. " + (SR.endless(area.value) ? "A recursive query needs a stopping rule." : "Look for a mistake, then try again.") : SR.errorText(r.error);
         cb(checks.map(function () { return { ok: false, message: why }; }));
       });
     }

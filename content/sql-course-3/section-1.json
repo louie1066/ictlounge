@@ -1,0 +1,1969 @@
+{
+ "lessons": [
+  {
+   "id": "name-a-step",
+   "title": "Name a Step with WITH",
+   "summary": "Give a query a name, then use it like a table, so a long query is easy to read from top to bottom.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Give a query a name",
+     "html": "<p>How many dear games are in each genre? There are two jobs here: find the dear games, then count them.</p><p><strong>WITH</strong> lets you do the first job and give it a name.</p><!--term--><p>The query in brackets is a <strong>named step</strong>. Here it is called <code>dear</code>, and the last SELECT uses it like a table.</p><!--term-->",
+     "terms": [
+      {
+       "word": "WITH",
+       "say": "Gives a query a name, so the main query can use it like a table.",
+       "eg": "WITH dear AS (...)",
+       "mark": "WITH"
+      },
+      {
+       "word": "Named step",
+       "say": "A query in brackets with a name, written before the main query.",
+       "eg": "dear AS (SELECT ...)",
+       "mark": "dear"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-named-step.svg",
+      "alt": "A named step. The step is called dear. It is a query in brackets that finds the games with a price over 40, and it gives 8 rows. The main query below reads FROM dear, as if dear were a table, and counts the games in each genre.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH dear AS (",
+      "  SELECT title, genre, price",
+      "  FROM games",
+      "  WHERE price > 40)",
+      "SELECT genre,",
+      "  COUNT(*) AS total",
+      "FROM dear",
+      "GROUP BY genre;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>: the 8 dear games, counted by genre.</li><li>Read it from the top: first find the dear games, then count them.</li><li>The step can give only what is after its SELECT: title, genre and price.</li></ul>",
+     "cheat": [
+      {
+       "code": "WITH dear AS (\n  SELECT ...\n)\nSELECT * FROM dear;",
+       "say": "Names a query, then uses it like a table."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The same answer, easier to read",
+     "html": "<p>In SQL Intermediate you put a subquery in FROM. That works, but you must read it from the inside out. A named step gives the same answer, in the order you think.</p><p>In books and on websites, a named step is called a <strong>CTE</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "CTE",
+       "say": "The official name for a named step. It is short for common table expression.",
+       "eg": "WITH totals AS (...)",
+       "mark": "totals AS (...)"
+      }
+     ],
+     "code": [
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)",
+      "SELECT AVG(total)",
+      "FROM counts;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. A customer who has ordered makes 2.5 orders on average.</li><li>The step counts the orders for each customer. The last two lines find the average.</li><li>MySQL and SQL Server have WITH too, and it works in the same way.</li></ul>",
+     "cheat": [
+      {
+       "code": "WITH counts AS (\n  SELECT customer_id,\n    COUNT(*) AS total\n  ...\n)",
+       "say": "Name the counted column with AS, so the main query can use it."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One query, then it is gone",
+     "html": "<p>A step is not a table, and it is not saved. It lasts for one query, up to the semicolon.</p><p>This code has two queries. The first one works. The second one cannot see <code>dear</code>, so it stops with an error.</p>",
+     "code": [
+      "WITH dear AS (",
+      "  SELECT title, genre, price",
+      "  FROM games",
+      "  WHERE price > 40)",
+      "SELECT COUNT(*) FROM dear;",
+      "SELECT * FROM dear;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>, and read the yellow box.</li><li>To keep a query for later, save it with CREATE VIEW.</li><li>To use the step in the second query, write the step again.</li></ul>",
+     "remember": [
+      "Write the named step first, then the main query.",
+      "Put the step in round brackets after AS.",
+      "The name works only in that one query. After it ends, the name is gone."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the main query do with a named step?",
+     "options": [
+      "It uses it like a table",
+      "It saves it in the database",
+      "It runs it after the result is shown",
+      "It changes the rows in it"
+     ],
+     "answer": 0,
+     "explain": "The name goes after FROM or JOIN, just like the name of a table."
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to use the same query next week. What should you make?",
+     "options": [
+      "A view",
+      "A named step",
+      "A subquery",
+      "A primary key"
+     ],
+     "answer": 0,
+     "explain": "A view is saved in the database. A named step ends with its query."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will this query show? There are 40 games, and 8 of them cost more than 40.",
+     "options": [
+      "40",
+      "8",
+      "32",
+      "48"
+     ],
+     "answer": 0,
+     "explain": "The main query reads from games, not from dear, so the step is not used. SQL gives no warning.",
+     "predict": true,
+     "code": [
+      "WITH dear AS (",
+      "  SELECT title, genre, price",
+      "  FROM games",
+      "  WHERE price > 40)",
+      "SELECT COUNT(*) FROM games;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query to count the Racing games.",
+     "code": [
+      "[[WITH]] racing AS (",
+      "  SELECT title FROM games",
+      "  WHERE genre = 'Racing')",
+      "SELECT COUNT(*)",
+      "FROM [[racing]];"
+     ],
+     "extra": [
+      "FROM",
+      "games",
+      "GROUP BY"
+     ],
+     "explain": "WITH names the step. The main query then reads from that name."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: cut in two",
+     "html": "<p>This query should count the dear games. It stops with an error. Press <strong>Run</strong>, then fix it.</p>",
+     "starter": [
+      "WITH dear AS (",
+      "  SELECT title, genre, price",
+      "  FROM games",
+      "  WHERE price > 40);",
+      "SELECT COUNT(*)",
+      "FROM dear;"
+     ],
+     "hint": "The steps and the main query are one query. Take out the semicolon after the bracket.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 8",
+       "fail": "Count the rows of <code>dear</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH dear AS (",
+      "  SELECT title, genre, price",
+      "  FROM games",
+      "  WHERE price > 40)",
+      "SELECT COUNT(*)",
+      "FROM dear;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: PC games",
+     "html": "<p>Make a step called <code>pc_games</code> with every game on the <strong>PC</strong> platform. Then show each <strong>genre</strong> and its number of PC games.</p>",
+     "starter": [
+      "-- PC games by genre"
+     ],
+     "hint": "WITH pc_games AS (SELECT * FROM games WHERE platform = 'PC') SELECT genre, COUNT(*) FROM pc_games GROUP BY genre;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows each genre and its number of PC games",
+       "fail": "Keep the PC games in the step. Then count them for each genre."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY",
+       "fail": "Use <code>GROUP BY</code> in your code.",
+       "min": 1,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- PC games by genre",
+      "WITH pc_games AS (",
+      "  SELECT * FROM games",
+      "  WHERE platform = 'PC')",
+      "SELECT genre, COUNT(*)",
+      "FROM pc_games",
+      "GROUP BY genre;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: turn it round",
+     "html": "<p>This query finds the most copies sold of one game. The answer is right, but it is hard to read. Write it again with a named step called <code>sold</code>.</p>",
+     "starter": [
+      "-- The most copies",
+      "SELECT MAX(copies)",
+      "FROM (",
+      "  SELECT game_id,",
+      "    SUM(quantity) AS copies",
+      "  FROM order_items",
+      "  GROUP BY game_id",
+      ") AS t;"
+     ],
+     "hint": "Start with WITH sold AS ( and move the inside query there. After the bracket, write SELECT MAX(copies) FROM sold;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 14",
+       "fail": "The answer is the biggest number of copies."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- The most copies",
+      "WITH sold AS (",
+      "  SELECT game_id,",
+      "    SUM(quantity) AS copies",
+      "  FROM order_items",
+      "  GROUP BY game_id)",
+      "SELECT MAX(copies)",
+      "FROM sold;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-steps-in-one-query",
+   "title": "Two Steps in One Query",
+   "summary": "Add a second step that uses the first one, test one step at a time, and join a step to a table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A step that uses a step",
+     "html": "<p>How many orders are worth more than 200? First add up the money for each order. Then keep the big ones. Then count them.</p><p>That is two steps and a count. Put a <strong>comma</strong> between the steps.</p><!--term--><p>The last SELECT is the <strong>main query</strong>. It gives the result you see.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Comma between steps",
+       "say": "Separates one named step from the next.",
+       "eg": "totals AS (...), big AS (...)",
+       "mark": "),"
+      },
+      {
+       "word": "Main query",
+       "say": "The last SELECT. It gives the result you see.",
+       "eg": "SELECT * FROM big;",
+       "mark": "SELECT * FROM big;"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-two-steps.svg",
+      "alt": "Two steps in one query. The order_items table has 150 rows. The step totals adds up the money for each order, so it has 60 rows. The step big keeps the orders over 200, so it has 7 rows. The main query counts them and shows one number, 7.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH totals AS (",
+      "  SELECT i.order_id, SUM(",
+      "    g.price * i.quantity)",
+      "    AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY i.order_id),",
+      "big AS (",
+      "  SELECT * FROM totals",
+      "  WHERE money > 200)",
+      "SELECT COUNT(*)",
+      "FROM big;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>: 7 orders.</li><li>The step <code>big</code> reads from <code>totals</code>, the step above it.</li><li>WITH is there only once, at the start.</li></ul>",
+     "cheat": [
+      {
+       "code": "WITH totals AS (\n  ...),\nbig AS (\n  SELECT * FROM totals\n  WHERE ...)\nSELECT * FROM big;",
+       "say": "Two steps, with a comma between them."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Test one step at a time",
+     "html": "<p>When a long query gives a strange answer, look inside it. Change only the main query, so that it shows one step.</p><p>This is the same query with a new last part. It shows the first rows of <code>totals</code>.</p>",
+     "code": [
+      "WITH totals AS (",
+      "  SELECT i.order_id, SUM(",
+      "    g.price * i.quantity)",
+      "    AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY i.order_id),",
+      "big AS (",
+      "  SELECT * FROM totals",
+      "  WHERE money > 200)",
+      "SELECT * FROM totals",
+      "LIMIT 5;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. One row is one order.</li><li>Change totals to big, and run it again. One value looks odd: 308.90000000000003. Computers store some decimals like this, and ROUND tidies them.</li><li>When each step is right, put the real main query back.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT * FROM totals\nLIMIT 5;",
+       "say": "A main query that lets you look inside a step."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Join a step to a table",
+     "html": "<p>A step works like a table, so you can join it too. The step <code>counts</code> has only customer numbers. A join adds the names.</p>",
+     "code": [
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)",
+      "SELECT c.first_name, n.total",
+      "FROM counts AS n",
+      "INNER JOIN customers AS c",
+      "ON n.customer_id",
+      "  = c.customer_id",
+      "WHERE n.total = 5;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. Ben has 5 orders, the most of any customer.</li><li>A step can have a short name, like a table: <code>counts AS n</code>.</li><li>The step must give the key, customer_id, or there is nothing to join on.</li></ul>",
+     "remember": [
+      "Write WITH once, and put a comma between the steps.",
+      "Do not put a comma after the last step.",
+      "A step can use the steps above it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A query has three named steps. How many times do you write WITH?",
+     "options": [
+      "Once",
+      "Twice",
+      "Three times",
+      "Four times"
+     ],
+     "answer": 0,
+     "explain": "WITH goes before the first step only. Commas separate the others."
+    },
+    {
+     "type": "quiz",
+     "ask": "The second step gives no rows, and you do not know why. What is a good first test?",
+     "options": [
+      "Make the main query show the first step",
+      "Take out the commas between the steps",
+      "Put a semicolon after each step",
+      "Give both steps the same name"
+     ],
+     "answer": 0,
+     "explain": "Check the first step on its own. If it is right, the mistake is in the second step."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: the step totals has 60 rows, one for each order. What will this query show?",
+     "options": [
+      "60",
+      "7",
+      "150",
+      "67"
+     ],
+     "answer": 0,
+     "explain": "The main query counts the rows of totals. The step big is there, but it is not used.",
+     "predict": true,
+     "code": [
+      "WITH totals AS (",
+      "  SELECT i.order_id, SUM(",
+      "    g.price * i.quantity)",
+      "    AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY i.order_id),",
+      "big AS (",
+      "  SELECT * FROM totals",
+      "  WHERE money > 200)",
+      "SELECT COUNT(*)",
+      "FROM totals;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the Phone games that cost less than 10.",
+     "code": [
+      "WITH phone AS (",
+      "  SELECT * FROM games",
+      "  WHERE platform = 'Phone')[[,]]",
+      "cheap AS (",
+      "  SELECT * FROM [[phone]]",
+      "  WHERE price < 10)",
+      "SELECT title FROM cheap;"
+     ],
+     "extra": [
+      ";",
+      "WITH",
+      "cheap"
+     ],
+     "explain": "A comma separates the steps, and the second step reads from the first."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: two steps, one mistake",
+     "html": "<p>This query should count the orders worth more than 200. It stops with an error. Press <strong>Run</strong>, then fix it.</p>",
+     "starter": [
+      "WITH totals AS (",
+      "  SELECT i.order_id, SUM(",
+      "    g.price * i.quantity)",
+      "    AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY i.order_id)",
+      "big AS (",
+      "  SELECT * FROM totals",
+      "  WHERE money > 200)",
+      "SELECT COUNT(*)",
+      "FROM big;"
+     ],
+     "hint": "Look at the line where the first step ends. Something is missing after the bracket.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 7",
+       "fail": "Count the orders in <code>big</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH totals AS (",
+      "  SELECT i.order_id, SUM(",
+      "    g.price * i.quantity)",
+      "    AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY i.order_id),",
+      "big AS (",
+      "  SELECT * FROM totals",
+      "  WHERE money > 200)",
+      "SELECT COUNT(*)",
+      "FROM big;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the regulars",
+     "html": "<p>The first step is written for you. It counts the orders for each customer.</p><p>Add a second step called <code>regulars</code>, with the customers who have <strong>4 or more</strong> orders. Then show <strong>how many</strong> regulars there are.</p>",
+     "starter": [
+      "-- How many regulars?",
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)"
+     ],
+     "hint": "Put a comma after the bracket. Then write regulars AS (SELECT * FROM counts WHERE total >= 4) and SELECT COUNT(*) FROM regulars;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 3",
+       "fail": "Keep the customers with a total of 4 or more, then count them."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- How many regulars?",
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id),",
+      "regulars AS (",
+      "  SELECT * FROM counts",
+      "  WHERE total >= 4)",
+      "SELECT COUNT(*)",
+      "FROM regulars;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: name the regulars",
+     "html": "<p>Now show the <strong>first_name</strong> and <strong>total</strong> for each of the 3 regulars.</p><ul><li>Join your step to <code>customers</code>.</li><li>Put the biggest total first. For the same total, use A to Z order of first_name.</li></ul>",
+     "starter": [
+      "-- Who are the regulars?",
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)"
+     ],
+     "hint": "FROM counts AS n INNER JOIN customers AS c ON n.customer_id = c.customer_id WHERE n.total >= 4 ORDER BY n.total DESC, c.first_name;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 3 regulars, biggest total first",
+       "fail": "Show first_name and total for customers with 4 or more orders, biggest first, then A to Z.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "uses",
+       "label": "Uses JOIN",
+       "fail": "Use <code>JOIN</code> in your code.",
+       "min": 1,
+       "word": "JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Who are the regulars?",
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)",
+      "SELECT c.first_name, n.total",
+      "FROM counts AS n",
+      "INNER JOIN customers AS c",
+      "ON n.customer_id",
+      "  = c.customer_id",
+      "WHERE n.total >= 4",
+      "ORDER BY n.total DESC,",
+      "  c.first_name;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "use-a-step-twice",
+   "title": "Write It Once, Use It Twice",
+   "summary": "Compare each row with the average of all the rows, without writing the same subquery twice.",
+   "db": "shop-large",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One step, two jobs",
+     "html": "<p>Which customers order more than the average? You need the number of orders for each customer <strong>twice</strong>: once to test each customer, and once to work out the average.</p><p>With subqueries, you would write the same query two times. With a named step, you write it once and <strong>reuse</strong> it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Reuse a step",
+       "say": "Use the same named step more than once in a query.",
+       "eg": "FROM totals WHERE total > (SELECT AVG(total) FROM totals)",
+       "mark": "FROM totals"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-use-twice.svg",
+      "alt": "One step, used twice. The step counts has one row for each buyer: 18,147 rows. The main query reads it once to test each buyer, and once more to find the average, 5.51. The result is 8,742 buyers who ordered more than the average.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)",
+      "SELECT COUNT(*)",
+      "FROM counts",
+      "WHERE total > (",
+      "  SELECT AVG(total)",
+      "  FROM counts);"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>: 8,742 of the 18,147 customers who have ordered.</li><li>The name <code>counts</code> is in the main query twice.</li><li>To look at only one year, you would add a WHERE line in one place.</li></ul>",
+     "cheat": [
+      {
+       "code": "FROM counts\nWHERE total > (\n  SELECT AVG(total)\n  FROM counts)",
+       "say": "Uses the same step twice: for the rows and for the average."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A step can hide a table",
+     "html": "<p>What happens if a step has the same name as a real table? The step wins. In this query, <code>games</code> is not the games table. It is a list of cities.</p>",
+     "code": [
+      "WITH games AS (",
+      "  SELECT city",
+      "  FROM customers)",
+      "SELECT COUNT(*)",
+      "FROM games;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. It shows 20,000, the number of customers. The shop has 1,000 games.</li><li>There is no error, so a mistake like this is hard to see.</li><li>The real table is safe. It is hidden only in this query.</li></ul>",
+     "remember": [
+      "If you write the same subquery twice, make it a named step.",
+      "Then you fix or change it in one place only.",
+      "Do not give a step the name of a real table, because the step hides that table."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is a named step better than writing the same subquery twice?",
+     "options": [
+      "A change is made in one place only",
+      "It is saved for the next query",
+      "It can change the rows in a table",
+      "It works without a main query"
+     ],
+     "answer": 0,
+     "explain": "If you change one copy and forget the other, the answer is wrong and there is no error."
+    },
+    {
+     "type": "quiz",
+     "ask": "You are writing a step about orders. Which is the best name for it?",
+     "options": [
+      "orders_2026",
+      "orders",
+      "customers",
+      "SELECT"
+     ],
+     "answer": 0,
+     "explain": "It says what is in the step. The names orders and customers belong to real tables, and SELECT is an SQL word."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: a customer who has ordered makes about 5.5 orders on average. The most is 18. What will this query show?",
+     "options": [
+      "5",
+      "18",
+      "5.5",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "The query keeps the totals under 5.5, and the biggest whole number under 5.5 is 5.",
+     "predict": true,
+     "code": [
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)",
+      "SELECT MAX(total)",
+      "FROM counts",
+      "WHERE total < (",
+      "  SELECT AVG(total)",
+      "  FROM counts);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the customers with the most orders.",
+     "code": [
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)",
+      "SELECT customer_id, total",
+      "FROM [[counts]]",
+      "WHERE total = (",
+      "  SELECT [[MAX(total)]]",
+      "  FROM counts);"
+     ],
+     "extra": [
+      "orders",
+      "AVG(total)",
+      "COUNT(*)"
+     ],
+     "explain": "The step is used twice: once for the rows, and once to find the biggest total."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong name",
+     "html": "<p>This query should count the customers with more than 10 orders. It stops with an error. Press <strong>Run</strong>, then fix it.</p>",
+     "starter": [
+      "WITH orders AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)",
+      "SELECT COUNT(*)",
+      "FROM orders",
+      "WHERE total > 10;"
+     ],
+     "hint": "The step has the same name as the table it reads. Give the step a new name, and use that name in the main query.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the right number of customers",
+       "fail": "Count the customers with more than 10 orders."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)",
+      "SELECT COUNT(*)",
+      "FROM counts",
+      "WHERE total > 10;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the big genres",
+     "html": "<p>The step counts the games in each genre. Show the <strong>genre</strong> and <strong>total</strong> for each genre with <strong>more games than the average genre</strong>. Put the biggest first.</p>",
+     "starter": [
+      "-- The big genres",
+      "WITH genres AS (",
+      "  SELECT genre,",
+      "    COUNT(*) AS total",
+      "  FROM games",
+      "  GROUP BY genre)"
+     ],
+     "hint": "SELECT genre, total FROM genres WHERE total > (SELECT AVG(total) FROM genres) ORDER BY total DESC;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 4 big genres, biggest first",
+       "fail": "Compare each total with the average total of all the genres. Put the biggest first.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "uses",
+       "label": "Uses AVG",
+       "fail": "Use <code>AVG</code> in your code.",
+       "min": 1,
+       "word": "AVG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- The big genres",
+      "WITH genres AS (",
+      "  SELECT genre,",
+      "    COUNT(*) AS total",
+      "  FROM games",
+      "  GROUP BY genre)",
+      "SELECT genre, total",
+      "FROM genres",
+      "WHERE total > (",
+      "  SELECT AVG(total)",
+      "  FROM genres)",
+      "ORDER BY total DESC;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: cities above the average",
+     "html": "<p>Make a step called <code>cities</code> with each city and its number of <strong>customers</strong>. Leave out customers with no city.</p><p>Then show the <strong>city</strong> and the number for each city with <strong>more customers than the average city</strong>. Put the biggest first.</p>",
+     "starter": [
+      "-- Cities above the average"
+     ],
+     "hint": "WITH cities AS (SELECT city, COUNT(*) AS people FROM customers WHERE city IS NOT NULL GROUP BY city), then compare people with (SELECT AVG(people) FROM cities).",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the cities above the average, biggest first",
+       "fail": "Count the customers in each city, without the NULL group. Then keep the cities above the average, biggest first.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "uses",
+       "label": "Uses AVG",
+       "fail": "Use <code>AVG</code> in your code.",
+       "min": 1,
+       "word": "AVG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Cities above the average",
+      "WITH cities AS (",
+      "  SELECT city,",
+      "    COUNT(*) AS people",
+      "  FROM customers",
+      "  WHERE city IS NOT NULL",
+      "  GROUP BY city)",
+      "SELECT city, people",
+      "FROM cities",
+      "WHERE people > (",
+      "  SELECT AVG(people)",
+      "  FROM cities)",
+      "ORDER BY people DESC,",
+      "  city;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "counting-with-a-recursive-query",
+   "title": "Counting with a Recursive Query",
+   "summary": "Make a list of numbers with no table at all: start with one row, add more, and tell the query when to stop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two lists into one",
+     "html": "<p>So far, every row has come from a table. SQL can make rows too. <code>SELECT 1</code> makes one row with the number 1 in it.</p><p><strong>UNION ALL</strong> puts the rows of two queries into one list.</p><!--term-->",
+     "terms": [
+      {
+       "word": "UNION ALL",
+       "say": "Puts the rows of two queries into one list.",
+       "eg": "SELECT 1 UNION ALL SELECT 2",
+       "mark": "UNION ALL"
+      }
+     ],
+     "code": [
+      "SELECT 1 AS n",
+      "UNION ALL",
+      "SELECT 2;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>: two rows, 1 and 2.</li><li>Both queries must give the same number of columns.</li><li>The column takes its name from the first query.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT 1 AS n\nUNION ALL\nSELECT 2;",
+       "say": "Two queries, one list of rows."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A step that uses its own name",
+     "html": "<p>To count to 5 you could write five SELECTs. To count to 1,000 you need a better way.</p><p>A <strong>recursive query</strong> is a step that reads from <strong>itself</strong>.</p><!--term--><p>It begins with a <strong>starting row</strong>. Then the second SELECT takes the row before, and makes the next one from it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Recursive query",
+       "say": "A step that uses its own name to make more rows.",
+       "eg": "WITH RECURSIVE count_up AS (...)",
+       "mark": "RECURSIVE count_up"
+      },
+      {
+       "word": "Starting row",
+       "say": "The first row. The other rows grow from it.",
+       "eg": "SELECT 1 AS n",
+       "mark": "1"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-recursive.svg",
+      "alt": "How a recursive query counts to 5. The starting row is 1. The second SELECT adds 1 to the row before, so 1 makes 2, 2 makes 3, 3 makes 4 and 4 makes 5. UNION ALL puts all the rows in one list. At 5 the test n is less than 5 is false, so the counting stops.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH RECURSIVE count_up AS (",
+      "  SELECT 1 AS n",
+      "  UNION ALL",
+      "  SELECT n + 1 FROM count_up",
+      "  WHERE n < 5)",
+      "SELECT n FROM count_up;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>: the numbers 1 to 5.</li><li>Row 1 makes 2, row 2 makes 3, and so on.</li><li>Change 5 to 1000 and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "WITH RECURSIVE count_up AS (\n  SELECT 1 AS n\n  UNION ALL\n  SELECT n + 1 FROM count_up\n  WHERE n < 5)\nSELECT n FROM count_up;",
+       "say": "Counts from 1 to 5."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Tell it when to stop",
+     "html": "<p>The WHERE line is the <strong>stopping rule</strong>. It looks at the row before. When the row before is 4, the test 4 &lt; 5 is true, so SQL makes 5. When it is 5, the test is false, and the counting stops.</p><!--term--><p>With no WHERE line, you have an <strong>endless query</strong>. On this page, it is stopped after a few seconds.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Stopping rule",
+       "say": "The WHERE test that ends the counting.",
+       "eg": "WHERE n < 5",
+       "mark": "WHERE n < 5"
+      },
+      {
+       "word": "Endless query",
+       "say": "A recursive query that never stops by itself.",
+       "eg": "SELECT n + 1 FROM count_up (no WHERE)",
+       "mark": "no WHERE"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-stopping-rule.svg",
+      "alt": "With and without a stopping rule. With WHERE n < 5, the rows are 1, 2, 3, 4 and 5, and the query ends. With no WHERE, the rows are 1, 2, 3, 4, 5, 6, 7 and so on, and the query never ends by itself.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH RECURSIVE tens AS (",
+      "  SELECT 10 AS n",
+      "  UNION ALL",
+      "  SELECT n + 10 FROM tens",
+      "  WHERE n < 50)",
+      "SELECT n FROM tens;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>: 10, 20, 30, 40 and 50.</li><li>The first number and the size of each jump are yours to choose.</li><li>The jump must go towards the stopping rule.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE n < 50",
+       "say": "The stopping rule: make another row only while this is true."
+      }
+     ],
+     "remember": [
+      "A recursive query needs a starting row, UNION ALL and a stopping rule.",
+      "<code>WHERE n &lt; 5</code> counts up to 5, because the test looks at the row before.",
+      "With no stopping rule, the query never ends by itself."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "If you use MySQL or SQL Server",
+     "html": "<p>Recursive queries work in other databases too, with small differences:</p><ul><li><strong>MySQL:</strong> you must write the word RECURSIVE. By default, it stops the query with an error after 1,000 rounds.</li><li><strong>SQL Server:</strong> there is no word RECURSIVE. Write only WITH. By default, the limit is 100 rounds.</li><li><strong>SQLite</strong> (this course): there is no limit of its own, so check your stopping rule.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of a recursive query makes the first row?",
+     "options": [
+      "The SELECT before UNION ALL",
+      "The SELECT after UNION ALL",
+      "The main query",
+      "The WHERE line"
+     ],
+     "answer": 0,
+     "explain": "The first SELECT gives the starting row. The second SELECT makes all the others."
+    },
+    {
+     "type": "quiz",
+     "ask": "A recursive query has the stopping rule WHERE n > 0, and each round adds 1. What happens?",
+     "options": [
+      "It never ends by itself",
+      "It stops at 0",
+      "It makes one row",
+      "It stops with an error at once"
+     ],
+     "answer": 0,
+     "explain": "Every number is bigger than 0, so the test is always true."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what is the last number in this list?",
+     "options": [
+      "6",
+      "5",
+      "4",
+      "7"
+     ],
+     "answer": 0,
+     "explain": "The test looks at the row before. 5 <= 5 is true, so SQL makes one more row: 6.",
+     "predict": true,
+     "code": [
+      "WITH RECURSIVE count_up AS (",
+      "  SELECT 1 AS n",
+      "  UNION ALL",
+      "  SELECT n + 1 FROM count_up",
+      "  WHERE n <= 5)",
+      "SELECT n FROM count_up;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query to count from 1 to 10.",
+     "code": [
+      "WITH RECURSIVE nums AS (",
+      "  SELECT 1 AS n",
+      "  [[UNION ALL]]",
+      "  SELECT n + 1 FROM [[nums]]",
+      "  WHERE n < 10)",
+      "SELECT n FROM nums;"
+     ],
+     "extra": [
+      "GROUP BY",
+      "games",
+      "JOIN"
+     ],
+     "explain": "UNION ALL adds the new rows to the list, and the second SELECT reads from its own step."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: it never ends",
+     "html": "<p>This query should count from <strong>1 to 10</strong>. Press <strong>Run</strong>. It is stopped after 5 seconds, because it never ends. Fix it.</p>",
+     "starter": [
+      "WITH RECURSIVE count_up AS (",
+      "  SELECT 1 AS n",
+      "  UNION ALL",
+      "  SELECT n + 1 FROM count_up)",
+      "SELECT n FROM count_up;"
+     ],
+     "hint": "There is no stopping rule. Add WHERE n < 10 after FROM count_up, inside the bracket.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 1 to 10",
+       "fail": "The list must stop at 10."
+      },
+      {
+       "type": "uses",
+       "label": "Uses RECURSIVE",
+       "fail": "Use <code>RECURSIVE</code> in your code.",
+       "min": 1,
+       "word": "RECURSIVE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH RECURSIVE count_up AS (",
+      "  SELECT 1 AS n",
+      "  UNION ALL",
+      "  SELECT n + 1 FROM count_up",
+      "  WHERE n < 10)",
+      "SELECT n FROM count_up;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: even numbers",
+     "html": "<p>Show the even numbers from <strong>2 to 20</strong>. Use a recursive query.</p>",
+     "starter": [
+      "-- Even numbers"
+     ],
+     "hint": "Start with SELECT 2 AS n. In the second SELECT, use n + 2, and stop with WHERE n < 20.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 2, 4, 6 and so on, up to 20",
+       "fail": "Start at 2, add 2 each time, and stop at 20."
+      },
+      {
+       "type": "uses",
+       "label": "Uses RECURSIVE",
+       "fail": "Use <code>RECURSIVE</code> in your code.",
+       "min": 1,
+       "word": "RECURSIVE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Even numbers",
+      "WITH RECURSIVE evens AS (",
+      "  SELECT 2 AS n",
+      "  UNION ALL",
+      "  SELECT n + 2 FROM evens",
+      "  WHERE n < 20)",
+      "SELECT n FROM evens;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: lift-off",
+     "html": "<p>Count <strong>down</strong> from <strong>10 to 1</strong>, with 10 at the top.</p>",
+     "starter": [
+      "-- Count down"
+     ],
+     "hint": "Start with 10 and use n - 1. The stopping rule changes too: WHERE n > 1.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 10 down to 1, in that order",
+       "fail": "Start at 10, take away 1 each time, and stop at 1.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses RECURSIVE",
+       "fail": "Use <code>RECURSIVE</code> in your code.",
+       "min": 1,
+       "word": "RECURSIVE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Count down",
+      "WITH RECURSIVE lift_off AS (",
+      "  SELECT 10 AS n",
+      "  UNION ALL",
+      "  SELECT n - 1 FROM lift_off",
+      "  WHERE n > 1)",
+      "SELECT n FROM lift_off;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-calendar-with-no-gaps",
+   "title": "A Calendar with No Gaps",
+   "summary": "Make a row for every month, join the orders to it, and show the month when nothing was sold.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The month that is missing",
+     "html": "<p>The owner wants the number of orders for each month, from July 2025 to June 2026. That is 12 months. Run this query and count the rows.</p>",
+     "code": [
+      "SELECT",
+      "  strftime('%Y-%m',",
+      "    order_date) AS month,",
+      "  COUNT(*) AS total",
+      "FROM orders",
+      "WHERE order_date",
+      "  BETWEEN '2025-07-01'",
+      "  AND '2026-06-30'",
+      "GROUP BY month;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. There are only 11 rows.</li><li>Look between 2025-11 and 2026-01. There is no December.</li><li>Nobody ordered in December 2025, so there are no rows to group. In a report, a missing month is easy to miss.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Make your own calendar",
+     "html": "<p>The orders table cannot tell you about a month it does not have. So make the months yourself.</p><p>A <strong>calendar step</strong> is a recursive query that counts with dates.</p><!--term--><p>To move to the next month, use a <strong>date step</strong> inside DATE.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Calendar step",
+       "say": "A step that makes one row for each month or day.",
+       "eg": "months AS (...)",
+       "mark": "months"
+      },
+      {
+       "word": "Date step",
+       "say": "Moves a date forward, such as by one month.",
+       "eg": "DATE(day, '+1 month')",
+       "mark": "'+1 month'"
+      }
+     ],
+     "code": [
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2025-07-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2026-06-01')",
+      "SELECT day FROM months;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>: 12 dates, one for each month.</li><li>The stopping rule compares dates. It works because they are written as year-month-day.</li><li>Use <code>'+1 day'</code> or <code>'+7 days'</code> for other calendars.</li><li>In MySQL, write <code>day + INTERVAL 1 MONTH</code>. In SQL Server, write <code>DATEADD(month, 1, day)</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "DATE(day, '+1 month')",
+       "say": "The date one month later."
+      },
+      {
+       "code": "SELECT '2025-07-01' AS day\nUNION ALL\nSELECT DATE(day, '+1 month')\nFROM months\nWHERE day < '2026-06-01'",
+       "say": "Makes the first day of each month."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Join the orders to the calendar",
+     "html": "<p>Now start from the calendar and LEFT JOIN the orders. LEFT JOIN keeps every month, even one with no match.</p><p>December now has a <strong>zero row</strong>: a row that says nothing was sold.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Zero row",
+       "say": "A row that shows 0 because nothing happened.",
+       "eg": "2025-12, 0",
+       "mark": "0"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-calendar.svg",
+      "alt": "The missing month. GROUP BY on its own shows October 2025 with 2 orders, November with 1 and January 2026 with 3. December is not there. With a calendar and a LEFT JOIN, the list has December too, with 0 orders.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2025-07-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2026-06-01')",
+      "SELECT",
+      "  strftime('%Y-%m', m.day)",
+      "    AS month,",
+      "  COUNT(o.order_id) AS total",
+      "FROM months AS m",
+      "LEFT JOIN orders AS o",
+      "ON strftime('%Y-%m',",
+      "    o.order_date)",
+      "  = strftime('%Y-%m', m.day)",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>: 12 rows, and December shows 0.</li><li>The ON line compares the year and month of the two dates.</li><li>The calendar must be the left table, after FROM.</li></ul>",
+     "cheat": [
+      {
+       "code": "FROM months AS m\nLEFT JOIN orders AS o\nON strftime('%Y-%m',\n    o.order_date)\n  = strftime('%Y-%m', m.day)",
+       "say": "Keeps every month, with or without orders."
+      }
+     ],
+     "remember": [
+      "GROUP BY cannot show a month that has no rows. A calendar step can.",
+      "Start from the calendar, then LEFT JOIN the orders.",
+      "Use <code>COUNT(order_id)</code>, not <code>COUNT(*)</code>, to get 0 for an empty month.",
+      "Start on day 1 of the month. One month after 31 January comes out as 3 March."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does GROUP BY leave out December 2025?",
+     "options": [
+      "There are no orders to put in that group",
+      "GROUP BY shows only 11 rows",
+      "December is hidden by the WHERE line",
+      "The date format is wrong"
+     ],
+     "answer": 0,
+     "explain": "GROUP BY makes groups from the rows it finds. No rows means no group."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which table goes after FROM, so that no month is lost?",
+     "options": [
+      "The calendar",
+      "The orders",
+      "The customers",
+      "Either one"
+     ],
+     "answer": 0,
+     "explain": "LEFT JOIN keeps every row of the first table, so the calendar must come first."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: nobody ordered on 5 November 2026. What will this query show?",
+     "options": [
+      "1",
+      "0",
+      "NULL",
+      "No rows"
+     ],
+     "answer": 0,
+     "explain": "LEFT JOIN keeps the calendar row, and COUNT(*) counts that row. COUNT(o.order_id) would give 0.",
+     "predict": true,
+     "code": [
+      "WITH days AS (",
+      "  SELECT '2026-11-05' AS day)",
+      "SELECT COUNT(*)",
+      "FROM days AS d",
+      "LEFT JOIN orders AS o",
+      "ON o.order_date = d.day;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the calendar step for the first 7 days of November 2026.",
+     "code": [
+      "WITH RECURSIVE days AS (",
+      "  SELECT '2026-11-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, [['+1 day']])",
+      "  FROM days",
+      "  WHERE day [[<]] '2026-11-07')",
+      "SELECT day FROM days;"
+     ],
+     "extra": [
+      "'+1 month'",
+      ">",
+      "="
+     ],
+     "explain": "Move one day at a time, while the day before is earlier than 7 November."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a sale in December?",
+     "html": "<p>This report says that December 2025 had <strong>1</strong> order. It should say 0. Press <strong>Run</strong>, look at December, then fix the bug.</p>",
+     "starter": [
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2025-07-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2026-06-01')",
+      "SELECT",
+      "  strftime('%Y-%m', m.day)",
+      "    AS month,",
+      "  COUNT(*) AS total",
+      "FROM months AS m",
+      "LEFT JOIN orders AS o",
+      "ON strftime('%Y-%m',",
+      "    o.order_date)",
+      "  = strftime('%Y-%m', m.day)",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ],
+     "hint": "COUNT(*) counts the calendar row too. Count a column from orders: COUNT(o.order_id).",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 12 months, with 0 for December",
+       "fail": "Count only the rows that have an order.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses RECURSIVE",
+       "fail": "Use <code>RECURSIVE</code> in your code.",
+       "min": 1,
+       "word": "RECURSIVE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2025-07-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2026-06-01')",
+      "SELECT",
+      "  strftime('%Y-%m', m.day)",
+      "    AS month,",
+      "  COUNT(o.order_id) AS total",
+      "FROM months AS m",
+      "LEFT JOIN orders AS o",
+      "ON strftime('%Y-%m',",
+      "    o.order_date)",
+      "  = strftime('%Y-%m', m.day)",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one week, day by day",
+     "html": "<p>The calendar step makes the first 7 days of November 2026. Show each <strong>day</strong> and its number of <strong>orders</strong>, with a 0 when there are none. Put the days in order.</p>",
+     "starter": [
+      "-- Orders for each day",
+      "WITH RECURSIVE days AS (",
+      "  SELECT '2026-11-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 day')",
+      "  FROM days",
+      "  WHERE day < '2026-11-07')"
+     ],
+     "hint": "SELECT d.day, COUNT(o.order_id) AS total FROM days AS d LEFT JOIN orders AS o ON o.order_date = d.day GROUP BY d.day ORDER BY d.day;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 7 days, with the right count for each one",
+       "fail": "Start from <code>days</code>, LEFT JOIN orders on the date, and count the order_id for each day.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses LEFT JOIN",
+       "fail": "Use <code>LEFT JOIN</code> in your code.",
+       "min": 1,
+       "word": "LEFT JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Orders for each day",
+      "WITH RECURSIVE days AS (",
+      "  SELECT '2026-11-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 day')",
+      "  FROM days",
+      "  WHERE day < '2026-11-07')",
+      "SELECT d.day,",
+      "  COUNT(o.order_id) AS total",
+      "FROM days AS d",
+      "LEFT JOIN orders AS o",
+      "ON o.order_date = d.day",
+      "GROUP BY d.day",
+      "ORDER BY d.day;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: new customers in 2024",
+     "html": "<p>The calendar step makes the 12 months of 2024. Show each <strong>month</strong>, like 2024-01, and the number of <strong>customers</strong> who joined in it. Months with nobody must show 0. Put the months in order.</p>",
+     "starter": [
+      "-- New customers in 2024",
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2024-01-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2024-12-01')"
+     ],
+     "hint": "LEFT JOIN customers AS c. In ON, compare strftime('%Y-%m', c.joined) with strftime('%Y-%m', m.day). Then COUNT(c.customer_id), GROUP BY month and ORDER BY month.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 12 months, with the right count for each one",
+       "fail": "Start from <code>months</code>, LEFT JOIN customers on the month they joined, and count the customer_id.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses LEFT JOIN",
+       "fail": "Use <code>LEFT JOIN</code> in your code.",
+       "min": 1,
+       "word": "LEFT JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- New customers in 2024",
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2024-01-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2024-12-01')",
+      "SELECT",
+      "  strftime('%Y-%m', m.day)",
+      "    AS month,",
+      "  COUNT(c.customer_id)",
+      "    AS total",
+      "FROM months AS m",
+      "LEFT JOIN customers AS c",
+      "ON strftime('%Y-%m',",
+      "    c.joined)",
+      "  = strftime('%Y-%m', m.day)",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project: Report in Steps",
+   "summary": "Check what you know about named steps, then build a six-part report for the shop owner.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which tool do you need?",
+     "html": "<p>You have three new tools for long queries. Look at the picture, then try the quiz and the project.</p><p>In the project, build each query slowly: write a step, run it, then add the next part.</p>",
+     "image": {
+      "src": "sql-course-3/sql3-which-tool.svg",
+      "alt": "Three tools for long queries. To name a step, use WITH totals AS. To add another step, use a comma, then big AS. To make new rows, use WITH RECURSIVE, with a starting row, UNION ALL and a stopping rule.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Build one step, test it, then add the next.",
+      "Give each step a name that says what is in it.",
+      "Use WITH to name a step, and WITH RECURSIVE to make new rows."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these starts a query with two named steps in the right way?",
+     "options": [
+      "WITH a AS (...), b AS (...)",
+      "WITH a AS (...); b AS (...)",
+      "WITH a AS (...), WITH b AS (...)",
+      "WITH a, b AS (...)"
+     ],
+     "answer": 0,
+     "explain": "One WITH, a comma between the steps, and AS with brackets for each step."
+    },
+    {
+     "type": "quiz",
+     "ask": "When does the name of a step stop working?",
+     "options": [
+      "At the end of its query",
+      "When you close the page",
+      "When you press Reset database",
+      "Never"
+     ],
+     "answer": 0,
+     "explain": "A named step belongs to one query. To keep a query, make a view."
+    },
+    {
+     "type": "quiz",
+     "ask": "A step called totals gives order_id and money. The main query asks for order_date. What happens?",
+     "options": [
+      "An error: the step has no such column",
+      "It shows NULL for every date",
+      "It finds the date in the orders table",
+      "It shows today's date"
+     ],
+     "answer": 0,
+     "explain": "The main query can use only the columns that the step gives. Join orders to get the date."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many rows will this query show?",
+     "options": [
+      "4",
+      "5",
+      "3",
+      "20"
+     ],
+     "answer": 0,
+     "explain": "The rows are 5, 10, 15 and 20. At 20, the test 20 < 20 is false.",
+     "predict": true,
+     "code": [
+      "WITH RECURSIVE fives AS (",
+      "  SELECT 5 AS n",
+      "  UNION ALL",
+      "  SELECT n + 5 FROM fives",
+      "  WHERE n < 20)",
+      "SELECT n FROM fives;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the games that cost more than the average Racing game.",
+     "code": [
+      "WITH racing [[AS]] (",
+      "  SELECT * FROM games",
+      "  WHERE genre = 'Racing')",
+      "SELECT title FROM games",
+      "WHERE price > (",
+      "  SELECT AVG(price)",
+      "  FROM [[racing]]);"
+     ],
+     "extra": [
+      "ON",
+      "games",
+      "genre"
+     ],
+     "explain": "A named step can be used in a subquery too."
+    },
+    {
+     "type": "code",
+     "title": "Report in Steps 1 of 6: the biggest orders",
+     "html": "<p>Your project is a report for the owner. Each task is one part of it.</p><p>Show the <strong>5 orders</strong> that are worth the most: the <strong>order_id</strong> and the money. Put the biggest first.</p><ul><li>Make a step called <code>totals</code> with the money for each order.</li><li>In the main query, round the money to 2 decimal places.</li><li>Prices are today's prices.</li></ul>",
+     "starter": [
+      "-- Report 1: biggest orders"
+     ],
+     "hint": "The step joins order_items to games, adds up g.price * i.quantity AS money, and groups by i.order_id. The main query sorts by money DESC and keeps 5 rows.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 5 biggest orders, biggest first",
+       "fail": "Show order_id and the money, rounded to 2 places, for the 5 biggest orders.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Report 1: biggest orders",
+      "WITH totals AS (",
+      "  SELECT i.order_id, SUM(",
+      "    g.price * i.quantity)",
+      "    AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY i.order_id)",
+      "SELECT order_id,",
+      "  ROUND(money, 2)",
+      "FROM totals",
+      "ORDER BY money DESC",
+      "LIMIT 5;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report in Steps 2 of 6: above the average",
+     "html": "<p>How many orders are worth <strong>more than the average order</strong>? Show one number.</p><ul><li>The step is written for you. Use it twice.</li></ul>",
+     "starter": [
+      "-- Report 2: above the average",
+      "WITH totals AS (",
+      "  SELECT i.order_id, SUM(",
+      "    g.price * i.quantity)",
+      "    AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY i.order_id)"
+     ],
+     "hint": "SELECT COUNT(*) FROM totals WHERE money > (SELECT AVG(money) FROM totals);",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 23",
+       "fail": "Compare the money of each order with the average money of all the orders."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "uses",
+       "label": "Uses AVG",
+       "fail": "Use <code>AVG</code> in your code.",
+       "min": 1,
+       "word": "AVG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Report 2: above the average",
+      "WITH totals AS (",
+      "  SELECT i.order_id, SUM(",
+      "    g.price * i.quantity)",
+      "    AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY i.order_id)",
+      "SELECT COUNT(*)",
+      "FROM totals",
+      "WHERE money > (",
+      "  SELECT AVG(money)",
+      "  FROM totals);"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report in Steps 3 of 6: the best genres",
+     "html": "<p>Which <strong>genres</strong> took more money than the average genre? Show the <strong>genre</strong> and the money, with the biggest first.</p><ul><li>Make a step with the money for each genre.</li><li>Round the money to 2 decimal places in the main query.</li></ul>",
+     "starter": [
+      "-- Report 3: the best genres"
+     ],
+     "hint": "This is like report 1, but the step groups by g.genre. Then compare money with (SELECT AVG(money) FROM your step).",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 3 best genres, biggest first",
+       "fail": "Find the money for each genre, then keep the genres above the average, biggest first.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "uses",
+       "label": "Uses AVG",
+       "fail": "Use <code>AVG</code> in your code.",
+       "min": 1,
+       "word": "AVG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Report 3: the best genres",
+      "WITH genre_money AS (",
+      "  SELECT g.genre, SUM(",
+      "    g.price * i.quantity)",
+      "    AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY g.genre)",
+      "SELECT genre,",
+      "  ROUND(money, 2)",
+      "FROM genre_money",
+      "WHERE money > (",
+      "  SELECT AVG(money)",
+      "  FROM genre_money)",
+      "ORDER BY money DESC;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report in Steps 4 of 6: how often do they order?",
+     "html": "<p>How many customers made 1 order? How many made 2, 3, 4 or 5? Show the <strong>number of orders</strong> and the <strong>number of customers</strong>, with 1 order at the top.</p><ul><li>First count the orders for each customer in a step.</li><li>Then count the customers for each number.</li></ul>",
+     "starter": [
+      "-- Report 4: how often?"
+     ],
+     "hint": "The step gives customer_id and COUNT(*) AS total. The main query is SELECT total, COUNT(*) FROM your step GROUP BY total ORDER BY total;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 5 rows, from 1 order to 5 orders",
+       "fail": "Group the step by the number of orders, and count the customers in each group.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY 2 times",
+       "fail": "Use <code>GROUP BY</code> in your code 2 times.",
+       "min": 2,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Report 4: how often?",
+      "WITH counts AS (",
+      "  SELECT customer_id,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id)",
+      "SELECT total,",
+      "  COUNT(*) AS customers",
+      "FROM counts",
+      "GROUP BY total",
+      "ORDER BY total;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report in Steps 5 of 6: twelve months",
+     "html": "<p>The last part of the report needs a calendar. Show the <strong>first day</strong> of every month from <strong>July 2025</strong> to <strong>June 2026</strong>, in order. The first row is 2025-07-01.</p>",
+     "starter": [
+      "-- Report 5: the calendar"
+     ],
+     "hint": "WITH RECURSIVE months AS (SELECT '2025-07-01' AS day UNION ALL SELECT DATE(day, '+1 month') FROM months WHERE day < '2026-06-01')",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 12 dates, from 2025-07-01 to 2026-06-01",
+       "fail": "Start at 2025-07-01, move one month at a time, and stop at 2026-06-01.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses RECURSIVE",
+       "fail": "Use <code>RECURSIVE</code> in your code.",
+       "min": 1,
+       "word": "RECURSIVE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Report 5: the calendar",
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2025-07-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2026-06-01')",
+      "SELECT day FROM months;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report in Steps 6 of 6: customers each month",
+     "html": "<p>For each of the 12 months, show the month, like <code>2025-07</code>, and the number of <strong>different customers</strong> who ordered. A month with no orders must show 0. Put the months in order.</p><ul><li>The calendar is written for you.</li><li>One customer can order twice in a month, so count each one once.</li><li>Well done: that finishes the report!</li></ul>",
+     "starter": [
+      "-- Report 6: customers",
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2025-07-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2026-06-01')"
+     ],
+     "hint": "LEFT JOIN orders AS o on the month, as in the last lesson. Then use COUNT(DISTINCT o.customer_id).",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 12 months, with the right count for each one",
+       "fail": "Start from <code>months</code>, LEFT JOIN orders on the month, and count each different customer_id once.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses LEFT JOIN",
+       "fail": "Use <code>LEFT JOIN</code> in your code.",
+       "min": 1,
+       "word": "LEFT JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Report 6: customers",
+      "WITH RECURSIVE months AS (",
+      "  SELECT '2025-07-01' AS day",
+      "  UNION ALL",
+      "  SELECT DATE(day, '+1 month')",
+      "  FROM months",
+      "  WHERE day < '2026-06-01')",
+      "SELECT",
+      "  strftime('%Y-%m', m.day)",
+      "    AS month,",
+      "  COUNT(DISTINCT",
+      "    o.customer_id) AS total",
+      "FROM months AS m",
+      "LEFT JOIN orders AS o",
+      "ON strftime('%Y-%m',",
+      "    o.order_date)",
+      "  = strftime('%Y-%m', m.day)",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ],
+     "project": true
+    }
+   ]
+  }
+ ]
+}

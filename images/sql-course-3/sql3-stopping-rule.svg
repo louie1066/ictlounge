@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>With and without a stopping rule. With WHERE n &lt; 5, the rows are 1, 2, 3, 4 and 5, and the query ends. With no WHERE, the rows are 1, 2, 3, 4, 5, 6, 7 and so on, and the query never ends by itself.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tell it when to stop</text>
+  <rect x="16" y="58" width="294" height="336" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="163" y="94" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE n &lt; 5</text>
+  <text x="163" y="124" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a stopping rule</text>
+  <rect x="42" y="146" width="52" height="48" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="68" y="179" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="104" y="146" width="52" height="48" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="130" y="179" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="166" y="146" width="52" height="48" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="192" y="179" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="228" y="146" width="52" height="48" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="254" y="179" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="42" y="210" width="52" height="48" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="68" y="243" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="163" y="330" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">stops at 5</text>
+  <rect x="330" y="58" width="294" height="336" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="477" y="94" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">no WHERE</text>
+  <text x="477" y="124" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">nothing to stop it</text>
+  <rect x="356" y="146" width="52" height="48" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="382" y="179" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="418" y="146" width="52" height="48" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="444" y="179" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="480" y="146" width="52" height="48" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="506" y="179" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="542" y="146" width="52" height="48" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="568" y="179" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="356" y="210" width="52" height="48" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="382" y="243" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <rect x="418" y="210" width="52" height="48" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="444" y="243" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <rect x="480" y="210" width="52" height="48" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="506" y="243" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <text x="568" y="243" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">...</text>
+  <text x="477" y="330" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">never ends</text>
+  <text x="163" y="364" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">5 rows, and the query is done</text>
+  <text x="477" y="364" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">stopped by the time limit</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The rule must become false in the end.</text>
+</svg>
