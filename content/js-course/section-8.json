@@ -1,0 +1,4618 @@
+{
+ "lessons": [
+  {
+   "id": "what-events-are",
+   "title": "Events: Something Happens",
+   "summary": "Find out how a page waits for you, and then reacts.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A page that waits",
+     "html": "<p>Until now, your code ran from top to bottom and then it was finished.</p><p>Real pages wait for you. You click, tap or type, and the page reacts. Each of these actions is an event.</p><!--term--><p>Code that waits for an event is called an event listener.</p><!--term--><p>When the event happens, a function runs. That function is the event handler.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Event",
+       "say": "Something that happens on the page, such as a click or a key press.",
+       "eg": "\"click\"",
+       "mark": "\"click\""
+      },
+      {
+       "word": "Event listener",
+       "say": "Code that waits for an event, then runs a function.",
+       "eg": "btn.addEventListener( )",
+       "mark": "addEventListener"
+      },
+      {
+       "word": "Event handler",
+       "say": "The function that runs when the event happens.",
+       "eg": "function hi() { }",
+       "mark": "hi"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-event-flow.svg",
+      "alt": "What happens with an event. Step 1, the event: someone clicks the button. Step 2, the listener hears the click. Step 3, the handler, which is a function, runs. When the page loads, the function waits. It runs again with every click.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. The console shows only <code>Ready</code>. The function <code>hi</code> has not run yet.</li><li>Now click the button in the preview. <code>You clicked!</code> appears. Click again to run the function again.</li><li>The last lines join the button to the function. The next lesson explains them.</li></ul>",
+     "cheat": [
+      {
+       "code": "function hi() { }",
+       "say": "A handler is an ordinary function."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function hi() {",
+       "  console.log(\"You clicked!\");",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", hi",
+       ");",
+       "console.log(\"Ready\");"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Many things to wait for",
+     "html": "<p>A page can have many listeners. Each one waits for its own event and runs its own function.</p><p>You cannot know which button people will click first, and you do not need to. The page is ready for any order.</p>",
+     "after": "<ul><li>Try it and press Run. Click <code>Red</code>, then <code>Blue</code>, then <code>Red</code> again.</li><li>Each button has its own handler: <code>goRed</code> or <code>goBlue</code>.</li><li>Change <code>\"blue\"</code> to another colour name and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "red.addEventListener( )",
+       "say": "Each element can have its own listener."
+      }
+     ],
+     "remember": [
+      "An event is something that happens, such as a click, a key press or typing.",
+      "Your function does not run when the page loads. It waits for the event."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Colours</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Pick a colour</h1>",
+      "  <button id=\"r\">Red</button>",
+      "  <button id=\"b\">Blue</button>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let title =",
+       "  document.querySelector(\"h1\");",
+       "let red =",
+       "  document.querySelector(\"#r\");",
+       "let blue =",
+       "  document.querySelector(\"#b\");",
+       "function goRed() {",
+       "  title.style.color = \"red\";",
+       "}",
+       "function goBlue() {",
+       "  title.style.color = \"blue\";",
+       "}",
+       "red.addEventListener(",
+       "  \"click\", goRed",
+       ");",
+       "blue.addEventListener(",
+       "  \"click\", goBlue",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is an event?",
+     "options": [
+      "Someone taps a button",
+      "A variable holds the number 5",
+      "A heading has an id",
+      "A CSS rule makes text red"
+     ],
+     "answer": 0,
+     "explain": "An event is something that happens. The other three just are the way they are.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Nobody clicks the button. Predict what the console shows. Then run the code to check.",
+     "options": [
+      "Start, then End",
+      "Start, then Hi, then End",
+      "Hi, then Start, then End",
+      "Only Hi"
+     ],
+     "answer": 0,
+     "explain": "Nobody has clicked, so hi has not run. The rest of the code does not wait for a click.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function hi() {",
+       "  console.log(\"Hi\");",
+       "}",
+       "console.log(\"Start\");",
+       "btn.addEventListener(",
+       "  \"click\", hi",
+       ");",
+       "console.log(\"End\");"
+      ]
+     },
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Make a handler called wave and join it to the button.",
+     "code": [
+      "let btn =",
+      "  document.querySelector(\"#go\");",
+      "[[function]] wave() {",
+      "  console.log(\"Hello!\");",
+      "}",
+      "btn.addEventListener(",
+      "  [[\"click\"]], [[wave]]",
+      ");"
+     ],
+     "extra": [
+      "let",
+      "click",
+      "hello"
+     ],
+     "explain": "A handler is a function. The event name is a string, and then comes the name of the function."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: what is its name?",
+     "html": "<p>A click should change the paragraph to <code>Thank you!</code>, but the code stops with an error. Fix the line that has the wrong name.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Compare the name of the function with the name next to \"click\". They must be the same.",
+     "checks": [
+      {
+       "type": "click_then",
+       "click": "#go",
+       "times": 1,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Thank you!"
+        }
+       ],
+       "label": "Works when the checker clicks the button once: the paragraph must say Thank you!",
+       "fail": "Test: the checker clicks the button once. Then the paragraph must say <code>Thank you!</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function thanks() {",
+       "  out.textContent = \"Thank you!\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", thank",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function thanks() {",
+       "  out.textContent = \"Thank you!\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", thanks",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write the handler",
+     "html": "<p>The listener is given. Write the function <code>greet</code>, so that a click changes the heading to <code>Nice to meet you!</code>. The heading must still say <code>Hello</code> before the click.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Start with function greet() { and change title.textContent inside it. Put the text in a variable first if the line gets long.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bfunction\\s+greet\\s*\\(\\s*\\s*\\)",
+       "label": "Makes a function called greet",
+       "fail": "Start with <code>function greet() {</code>. Check the capital letters.",
+       "flags": ""
+      },
+      {
+       "type": "dom_text",
+       "selector": "h1",
+       "is": "Hello",
+       "label": "Before a click, the heading says Hello",
+       "fail": "Before a click, the heading must say <code>Hello</code>. Check the spelling."
+      },
+      {
+       "type": "click_then",
+       "click": "#go",
+       "times": 1,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "h1",
+         "is": "Nice to meet you!"
+        }
+       ],
+       "label": "Works when the checker clicks the button once: the heading must say Nice to meet you!",
+       "fail": "Test: the checker clicks the button once. Then the heading must say <code>Nice to meet you!</code>."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let title =",
+       "  document.querySelector(\"h1\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "",
+       "// Write the function greet",
+       "",
+       "// Given: a click runs greet",
+       "btn.addEventListener(",
+       "  \"click\", greet",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let title =",
+       "  document.querySelector(\"h1\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function greet() {",
+       "  let msg = \"Nice to meet you!\";",
+       "  title.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", greet",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "listening-for-clicks",
+   "title": "Listening for Clicks",
+   "summary": "Use addEventListener to join a button to a function.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which element, which event, which function",
+     "html": "<p>To make a button work, you answer three questions.</p><p>Which element should wait? Write its name first, and then <code>addEventListener</code>.</p><!--term--><p>Which event should it wait for? For a button, it is a click.</p><!--term--><p>Which function should run? Write its name last.</p><p>You can write all of this on one line. The code here uses three short lines, so that it fits on a phone. It works in the same way.</p>",
+     "terms": [
+      {
+       "word": ".addEventListener()",
+       "say": "Tells an element which event to wait for and which function to run.",
+       "eg": "btn.addEventListener(\"click\", hi);",
+       "mark": ".addEventListener"
+      },
+      {
+       "word": "\"click\"",
+       "say": "The event for a mouse click or a tap on a screen.",
+       "eg": "\"click\"",
+       "mark": "\"click\""
+      }
+     ],
+     "image": {
+      "src": "js-course/js-add-listener.svg",
+      "alt": "The parts of btn.addEventListener(\"click\", hi); btn says which element to watch. \"click\" says which event to wait for. hi says which function to run.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Then click the button. The paragraph changes to <code>It works!</code>.</li><li>Click again. The function runs again, but the text is already the same.</li></ul>",
+     "cheat": [
+      {
+       "code": "btn.addEventListener(\"click\", hi);",
+       "say": "Runs hi at each click on btn."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function show() {",
+       "  out.textContent = \"It works!\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", show",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The name only, no brackets",
+     "html": "<p>Brackets after a function name mean \"run it now\". You do not want that here. You want the browser to run it later.</p><p>So give <code>addEventListener</code> only the name. Think of a phone number: you give it to a friend, and the friend calls when it is time.</p><p>The code in this example has the mistake, so that you can see what it does.</p>",
+     "image": {
+      "src": "js-course/js-listener-brackets.svg",
+      "alt": "With or without brackets. \"click\", hi gives the browser the function, so it runs at each click. \"click\", hi() runs the function straight away, when the page loads, and a click does nothing.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. The paragraph says <code>Hi!</code> at once, before any click.</li><li>Look for <code>hi()</code> near the end. Delete the two brackets and press Run again.</li><li>Now the paragraph says <code>Waiting...</code> until you click.</li></ul>",
+     "cheat": [
+      {
+       "code": "\"click\", hi",
+       "say": "Right: only the name of the function."
+      }
+     ],
+     "remember": [
+      "Write the function name without brackets: <code>btn.addEventListener(\"click\", hi);</code>",
+      "With brackets, <code>hi()</code> runs straight away and does not wait for the click.",
+      "Write <code>\"click\"</code> in small letters, not <code>\"onclick\"</code>. A wrong event name does nothing and gives no error."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function hi() {",
+       "  out.textContent = \"Hi!\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", hi()",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line runs the function hi at each click?",
+     "options": [
+      "btn.addEventListener(\"click\", hi);",
+      "btn.addEventListener(\"click\", hi());",
+      "btn.addEventListener(\"onclick\", hi);",
+      "btn.addEventListener(click, hi);"
+     ],
+     "answer": 0,
+     "explain": "The event name is \"click\", in quote marks. The function name has no brackets.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Nobody clicks the button. Look closely at the listener. Predict what the console shows. Then run the code to check.",
+     "options": [
+      "Hi, then End",
+      "End, then Hi",
+      "Only End",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "The brackets in hi() run the function straight away, before the last line.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function hi() {",
+       "  console.log(\"Hi\");",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", hi()",
+       ");",
+       "console.log(\"End\");"
+      ]
+     },
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Run the function show when someone clicks the button.",
+     "code": [
+      "let btn =",
+      "  document.querySelector(\"#go\");",
+      "function show() {",
+      "  console.log(\"Clicked\");",
+      "}",
+      "[[btn]].[[addEventListener]](",
+      "  [[\"click\"]], [[show]]",
+      ");"
+     ],
+     "extra": [
+      "show()",
+      "\"onclick\"",
+      "addClick"
+     ],
+     "explain": "First the element, then addEventListener, then the event in quote marks and the name of the function without brackets."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: nothing happens",
+     "html": "<p>The paragraph should say <code>Saved!</code> after a click. There is no error, but the button does nothing. Fix the event name.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "The event is called \"click\". A wrong name gives no error.",
+     "checks": [
+      {
+       "type": "click_then",
+       "click": "#go",
+       "times": 1,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Saved!"
+        }
+       ],
+       "label": "Works when the checker clicks the button once: the paragraph must say Saved!",
+       "fail": "Test: the checker clicks the button once. Then the paragraph must say <code>Saved!</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function save() {",
+       "  out.textContent = \"Saved!\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"onclick\", save",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function save() {",
+       "  out.textContent = \"Saved!\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", save",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: stop and go",
+     "html": "<p>Look at <code>index.html</code>. Make both buttons work. The button with the id <code>red</code> changes the paragraph to <code>Stop!</code>. The button with the id <code>go</code> changes it to <code>Go!</code>. You need two functions and two listeners.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Traffic light</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Traffic light</h1>",
+      "  <button id=\"red\">Red</button>",
+      "  <button id=\"go\">Green</button>",
+      "  <p id=\"out\">Get ready</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Find #red and #go first. Write one function for each button, then one addEventListener for each button.",
+     "checks": [
+      {
+       "type": "dom_text",
+       "selector": "#out",
+       "is": "Get ready",
+       "label": "Before a click, the paragraph says Get ready",
+       "fail": "Before a click, the paragraph must say <code>Get ready</code>. Check the spelling."
+      },
+      {
+       "type": "click_then",
+       "click": "#red",
+       "times": 1,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Stop!"
+        }
+       ],
+       "label": "Works when the checker clicks the red button: the paragraph must say Stop!",
+       "fail": "Test: the checker clicks the red button. Then the paragraph must say <code>Stop!</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#go",
+       "times": 1,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Go!"
+        }
+       ],
+       "label": "Works when the checker clicks the green button: the paragraph must say Go!",
+       "fail": "Test: the checker clicks the green button. Then the paragraph must say <code>Go!</code>."
+      },
+      {
+       "type": "uses",
+       "word": "addEventListener",
+       "min": 2,
+       "label": "Uses addEventListener 2 times",
+       "fail": "Use <code>addEventListener</code> 2 times."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Traffic light</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Traffic light</h1>",
+      "  <button id=\"red\">Red</button>",
+      "  <button id=\"go\">Green</button>",
+      "  <p id=\"out\">Get ready</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "// Find the two buttons",
+       "",
+       "// Write two functions",
+       "",
+       "// Add two listeners"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let red =",
+       "  document.querySelector(\"#red\");",
+       "let green =",
+       "  document.querySelector(\"#go\");",
+       "function halt() {",
+       "  out.textContent = \"Stop!\";",
+       "}",
+       "function move() {",
+       "  out.textContent = \"Go!\";",
+       "}",
+       "red.addEventListener(",
+       "  \"click\", halt",
+       ");",
+       "green.addEventListener(",
+       "  \"click\", move",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-counter-button",
+   "title": "A Counter Button",
+   "summary": "Remember a number between clicks, and show it on the page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Count the clicks",
+     "html": "<p>Likes, scores and items in a basket all work in the same way: a click changes a number.</p><p>The number must be kept between clicks. So make the variable at the top, outside the function.</p><!--term--><p>The handler has two jobs. First it changes the number, and then it shows the number on the page.</p>",
+     "terms": [
+      {
+       "word": "Global variable",
+       "say": "A variable made outside every function. All your functions can use it.",
+       "eg": "let count = 0;",
+       "mark": "count"
+      }
+     ],
+     "after": "<ul><li>Try it and press Run. Click the button a few times and watch the number grow.</li><li>Change <code>count++</code> to <code>count += 10</code> and run it again.</li><li>Put <code>//</code> in front of <code>out.textContent = count;</code>. Now <code>count</code> still grows, but you cannot see it.</li></ul>",
+     "cheat": [
+      {
+       "code": "count++;",
+       "say": "Adds 1 to count."
+      },
+      {
+       "code": "out.textContent = count;",
+       "say": "Shows the new number."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let count = 0;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function add() {",
+       "  count++;",
+       "  out.textContent = count;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", add",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Outside, not inside",
+     "html": "<p>Where you make the variable matters. This example has the variable in the wrong place.</p><p>Each click runs the whole function. If <code>let count = 0;</code> is inside, every click starts with a new <code>count</code> that holds 0.</p>",
+     "image": {
+      "src": "js-course/js-counter-button.svg",
+      "alt": "A counter button. With let count = 0 outside the function, three clicks show 1, 2 and 3. With let count = 0 inside the function, three clicks show 1, 1 and 1, because the counter starts again each time.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Click three times. The page shows <code>1</code> each time.</li><li>Move <code>let count = 0;</code> to the top of the code, above the first line. Run it again.</li><li>Now the page counts 1, 2, 3.</li></ul>",
+     "cheat": [
+      {
+       "code": "let count = 0;",
+       "say": "Put the counter above the function."
+      }
+     ],
+     "remember": [
+      "Make the counter outside the function. Inside, it would start again at 0 with every click.",
+      "Change the variable first, then show it with <code>textContent</code>. The page does not update by itself."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function add() {",
+       "  let count = 0;",
+       "  count++;",
+       "  out.textContent = count;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", add",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The variable score is now 3, but the page still says 0. What is missing?",
+     "options": [
+      "A line that puts score in textContent",
+      "A second button on the page",
+      "A second variable called score",
+      "A dot in front of score"
+     ],
+     "answer": 0,
+     "explain": "The page does not update by itself. Your handler must put the new number on the page.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone clicks the button twice. Predict what the console shows. Then run the code and click twice to check.",
+     "options": [
+      "7, then 4",
+      "7, then 7",
+      "10, then 7",
+      "Only 4"
+     ],
+     "answer": 0,
+     "explain": "n is outside the function, so it keeps its value: 10 - 3 is 7, and then 7 - 3 is 4.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 10;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function take() {",
+       "  n = n - 3;",
+       "  console.log(n);",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", take",
+       ");"
+      ]
+     },
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Add 5 points at each click and show the score.",
+     "code": [
+      "// btn and out are ready",
+      "let score = 0;",
+      "function add() {",
+      "  [[score]] += 5;",
+      "  out.[[textContent]] = score;",
+      "}",
+      "btn.addEventListener(",
+      "  \"click\", [[add]]",
+      ");"
+     ],
+     "extra": [
+      "count",
+      "add()",
+      "style"
+     ],
+     "explain": "Change the variable first, and then show it. The listener needs the name of the function without brackets."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: stuck on 1",
+     "html": "<p>The button should count 1, 2, 3, but it always shows 1. Move one line to fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "The variable starts again at 0 with each click. Move let likes = 0; to the top, outside the function.",
+     "checks": [
+      {
+       "type": "click_then",
+       "click": "#go",
+       "times": 1,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "1"
+        }
+       ],
+       "label": "Works when the checker clicks the button once: the page must show 1",
+       "fail": "Test: the checker clicks the button once. Then the page must show <code>1</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#go",
+       "times": 3,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "3"
+        }
+       ],
+       "label": "Works when the checker clicks the button 3 times: the page must show 3",
+       "fail": "Test: the checker clicks the button 3 times. Then the page must show <code>3</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function like() {",
+       "  let likes = 0;",
+       "  likes++;",
+       "  out.textContent = likes;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", like",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let likes = 0;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function like() {",
+       "  likes++;",
+       "  out.textContent = likes;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", like",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: lives",
+     "html": "<p>A game starts with 5 lives. The button with the id <code>add</code> adds one life. The button with the id <code>hit</code> takes one life away. Show the number after each click. The number must never go below 0.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Lives</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Lives</h1>",
+      "  <button id=\"add\">Add</button>",
+      "  <button id=\"hit\">Hit</button>",
+      "  <p id=\"out\">5</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Write two functions. In the one that takes a life, use if (lives > 0) before you take 1 away.",
+     "checks": [
+      {
+       "type": "click_then",
+       "click": "#add",
+       "times": 2,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "7"
+        }
+       ],
+       "label": "Works when the checker clicks Add twice: the page must show 7",
+       "fail": "Test: the checker clicks Add twice. Then the page must show <code>7</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#hit",
+       "times": 1,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "4"
+        }
+       ],
+       "label": "Works when the checker clicks Hit once: the page must show 4",
+       "fail": "Test: the checker clicks Hit once. Then the page must show <code>4</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#hit",
+       "times": 8,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "0"
+        }
+       ],
+       "label": "Works when the checker clicks Hit 8 times: the page must show 0",
+       "fail": "Test: the checker clicks Hit 8 times. Then the page must show <code>0</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#add",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#hit",
+         "times": 3
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "3"
+        }
+       ],
+       "label": "Works when the checker clicks Add once, and then Hit 3 times: the page must show 3",
+       "fail": "Test: the checker clicks Add once, and then Hit 3 times. Then the page must show <code>3</code>."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Lives</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Lives</h1>",
+      "  <button id=\"add\">Add</button>",
+      "  <button id=\"hit\">Hit</button>",
+      "  <p id=\"out\">5</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let lives = 5;",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let lives = 5;",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let more =",
+       "  document.querySelector(\"#add\");",
+       "let less =",
+       "  document.querySelector(\"#hit\");",
+       "function add() {",
+       "  lives++;",
+       "  out.textContent = lives;",
+       "}",
+       "function take() {",
+       "  if (lives > 0) {",
+       "    lives--;",
+       "  }",
+       "  out.textContent = lives;",
+       "}",
+       "more.addEventListener(",
+       "  \"click\", add",
+       ");",
+       "less.addEventListener(",
+       "  \"click\", take",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "reading-an-input-box",
+   "title": "Reading an Input Box",
+   "summary": "Find out what someone typed, and use it in your code.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What did they type?",
+     "html": "<p>Many pages ask you for something: a name, a password or a search word. They use an input box.</p><!--term--><p>In the HTML, it is an <code>&lt;input&gt;</code> tag with an id. A <code>&lt;label&gt;</code> next to it says what to type.</p><p>In JavaScript, <code>value</code> gives you the text in the box.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Input box",
+       "say": "A box on the page that people can type in.",
+       "eg": "input id=\"age\"",
+       "mark": "input"
+      },
+      {
+       "word": ".value",
+       "say": "The text that is in an input box now.",
+       "eg": "box.value",
+       "mark": ".value"
+      }
+     ],
+     "after": "<ul><li>Try it and press Run. Type your name in the preview and click the button.</li><li><code>box</code> is the whole input box. <code>box.value</code> is only the text in it.</li><li>Type a different name and click again. The function reads the box again each time.</li></ul>",
+     "cheat": [
+      {
+       "code": "box.value",
+       "say": "The text in the box now."
+      },
+      {
+       "code": "box.value = \"\";",
+       "say": "Makes the box empty."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Say hello</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Say hello</h1>",
+      "  <label for=\"box\">Your name</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Say hello</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function greet() {",
+       "  let name = box.value;",
+       "  let msg = `Hi, ${name}!`;",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", greet",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Numbers arrive as text",
+     "html": "<p>A value from an input box is always a string. That is a problem if you want to do maths.</p><p>You know from Section 2 that <code>+</code> joins strings. So <code>\"12\" + 1</code> is <code>\"121\"</code>.</p><p>Use <code>Number()</code> to turn the string into a number first.</p>",
+     "image": {
+      "src": "js-course/js-input-value.svg",
+      "alt": "From an input box to a number. The box holds 12. box.value gives the string \"12\". Number(box.value) gives the number 12. The string plus 1 gives \"121\". The number plus 1 gives 13.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Type <code>12</code> and click the button.</li><li>The console shows <code>121</code>, because the text was joined.</li><li>Then it shows <code>13</code>, because <code>Number()</code> made a real number.</li></ul>",
+     "cheat": [
+      {
+       "code": "Number(box.value)",
+       "say": "Turns the text in the box into a number."
+      }
+     ],
+     "remember": [
+      "<code>.value</code> gives you a string, even if someone types a number. Use <code>Number()</code> before you do maths.",
+      "Read <code>.value</code> inside the function, so that you get what is in the box at that moment.",
+      "Use <code>.value</code> for an input box and <code>.textContent</code> for a heading or paragraph."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Your age</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Your age</h1>",
+      "  <label for=\"box\">Your age</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Work it out</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function work() {",
+       "  let text = box.value;",
+       "  console.log(text + 1);",
+       "  let age = Number(text);",
+       "  console.log(age + 1);",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", work",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone types 7 in an input box. What does typeof box.value give?",
+     "options": [
+      "\"string\"",
+      "\"number\"",
+      "\"input\"",
+      "\"boolean\""
+     ],
+     "answer": 0,
+     "explain": "The value of an input box is always a string, even if it looks like a number.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The box already has 4 in it when the page opens. Predict what the console shows. Then run the code to check.",
+     "options": [
+      "44",
+      "8",
+      "4",
+      "NaN"
+     ],
+     "answer": 0,
+     "explain": "a is the string \"4\", so + joins it to itself. For 8, you need Number(box.value).",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>A box</h1>",
+      "  <label for=\"box\">A number</label>",
+      "  <input id=\"box\" value=\"4\">",
+      "  <button id=\"go\">OK</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let a = box.value;",
+       "console.log(a + a);"
+      ]
+     },
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Read a number from the box and show the double of it.",
+     "code": [
+      "function twice() {",
+      "  let text = box.[[value]];",
+      "  let n = [[Number]](text);",
+      "  out.[[textContent]] = n * 2;",
+      "}"
+     ],
+     "extra": [
+      "String",
+      "text",
+      "number"
+     ],
+     "explain": "Use value for the input box, Number() to get a real number and textContent for the paragraph."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: Hi, nobody",
+     "html": "<p>Someone types a name and clicks, but the page only says <code>Hi, !</code>. The box is read too early, before anyone can type. Move one line to fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Say hello</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Say hello</h1>",
+      "  <label for=\"box\">Your name</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Say hello</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Move let name = box.value; so that it is the first line inside the function.",
+     "checks": [
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Sam"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Hi, Sam!"
+        }
+       ],
+       "label": "Works when the checker types Sam and clicks: the paragraph must say Hi, Sam!",
+       "fail": "Test: the checker types <code>Sam</code> and clicks. Then the paragraph must say <code>Hi, Sam!</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Li"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Hi, Li!"
+        }
+       ],
+       "label": "Works when the checker types Li and clicks: the paragraph must say Hi, Li!",
+       "fail": "Test: the checker types <code>Li</code> and clicks. Then the paragraph must say <code>Hi, Li!</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Say hello</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Say hello</h1>",
+      "  <label for=\"box\">Your name</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Say hello</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let name = box.value;",
+       "function greet() {",
+       "  let msg = `Hi, ${name}!`;",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", greet",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function greet() {",
+       "  let name = box.value;",
+       "  let msg = `Hi, ${name}!`;",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", greet",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add two numbers",
+     "html": "<p>Look at <code>index.html</code>. There are two boxes, with the ids <code>a</code> and <code>b</code>. When someone clicks the button, add the two numbers. Show the answer in the paragraph, like this: <code>Total: 12</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Adding</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Adding</h1>",
+      "  <label for=\"a\">First number</label>",
+      "  <input id=\"a\">",
+      "  <label for=\"b\">Second number</label>",
+      "  <input id=\"b\">",
+      "  <button id=\"go\">Add</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "In the function, use Number( ) on each value. Add the two numbers, then build the text with `Total: ${sum}`.",
+     "checks": [
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#a",
+         "value": "5"
+        },
+        {
+         "selector": "#b",
+         "value": "7"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Total: 12"
+        }
+       ],
+       "label": "Works when the checker types 5 and 7 and clicks: the paragraph must say Total: 12",
+       "fail": "Test: the checker types <code>5</code> and <code>7</code> and clicks. Then the paragraph must say <code>Total: 12</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#a",
+         "value": "20"
+        },
+        {
+         "selector": "#b",
+         "value": "1.5"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Total: 21.5"
+        }
+       ],
+       "label": "Works when the checker types 20 and 1.5 and clicks: the paragraph must say Total: 21.5",
+       "fail": "Test: the checker types <code>20</code> and <code>1.5</code> and clicks. Then the paragraph must say <code>Total: 21.5</code>."
+      },
+      {
+       "type": "uses",
+       "word": "value",
+       "min": 2,
+       "label": "Uses value 2 times",
+       "fail": "Use <code>value</code> 2 times."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Adding</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Adding</h1>",
+      "  <label for=\"a\">First number</label>",
+      "  <input id=\"a\">",
+      "  <label for=\"b\">Second number</label>",
+      "  <input id=\"b\">",
+      "  <button id=\"go\">Add</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "// Find the two boxes",
+       "",
+       "// Write the function",
+       "",
+       "// Add the listener"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let one =",
+       "  document.querySelector(\"#a\");",
+       "let two =",
+       "  document.querySelector(\"#b\");",
+       "function add() {",
+       "  let a = Number(one.value);",
+       "  let b = Number(two.value);",
+       "  let sum = a + b;",
+       "  let msg = `Total: ${sum}`;",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", add",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "checking-input",
+   "title": "Checking Input",
+   "summary": "Deal with empty boxes and words where you need a number.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Is the box empty?",
+     "html": "<p>People make mistakes. They click too soon, or they type <code>ten</code> when you need <code>10</code>. Good code expects this.</p><p>Checking what someone typed is called validation.</p><!--term--><p>First, make sure that there is something in the box. A box with only spaces looks empty, so take the spaces away first.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Validation",
+       "say": "Checking that what someone typed makes sense before you use it.",
+       "eg": "if (text === \"\")",
+       "mark": "if (text === \"\")"
+      },
+      {
+       "word": ".trim()",
+       "say": "Gives you the text without the spaces at the start and end.",
+       "eg": "text.trim()",
+       "mark": ".trim"
+      }
+     ],
+     "after": "<ul><li>Try it and press Run. Click the button with an empty box. The page tells you what to do.</li><li>Now type a name and click. The page says hello.</li><li>Type only a few spaces and click. <code>trim()</code> takes them away, so the box counts as empty.</li></ul>",
+     "cheat": [
+      {
+       "code": "box.value.trim()",
+       "say": "The text, without spaces at the ends."
+      },
+      {
+       "code": "if (text === \"\") { }",
+       "say": "Is the box empty?"
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Say hello</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Say hello</h1>",
+      "  <label for=\"box\">Your name</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Say hello</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function greet() {",
+       "  let text = box.value.trim();",
+       "  let msg = `Hi, ${text}!`;",
+       "  if (text === \"\") {",
+       "    msg = \"Type your name.\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", greet",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Is it a number?",
+     "html": "<p>If the text is not a number, <code>Number()</code> gives you <code>NaN</code>, which means \"not a number\".</p><p>To test for it, use <code>Number.isNaN()</code>.</p><!--term--><p>The order matters. Test for an empty box first, because <code>Number(\"\")</code> is 0. Without that test, an empty box would show <code>Double: 0</code>.</p>",
+     "terms": [
+      {
+       "word": "Number.isNaN()",
+       "say": "Gives true if a value is NaN, and false if it is not.",
+       "eg": "Number.isNaN(n)",
+       "mark": "Number.isNaN"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-check-input.svg",
+      "alt": "Checking input in order. First question: is the text empty? If yes, show Type a number. If no, second question: is it NaN? If yes, show Use digits. If no, work out the answer.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Type <code>6</code> and click. The page shows <code>Double: 12</code>.</li><li>Type <code>six</code> and click. The page asks for digits.</li><li>Click with an empty box. The page asks for a number.</li></ul>",
+     "cheat": [
+      {
+       "code": "Number.isNaN(n)",
+       "say": "true if n is NaN."
+      }
+     ],
+     "remember": [
+      "Check for an empty box first, because <code>Number(\"\")</code> gives 0, not <code>NaN</code>.",
+      "Use <code>Number.isNaN(n)</code>. The test <code>n === NaN</code> is always false.",
+      "Tell people how to fix the mistake, with a short message on the page."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Double it</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Double it</h1>",
+      "  <label for=\"box\">A number</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Double it</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function work() {",
+       "  let text = box.value.trim();",
+       "  let n = Number(text);",
+       "  let msg = `Double: ${n * 2}`;",
+       "  if (text === \"\") {",
+       "    msg = \"Type a number.\";",
+       "  } else if (Number.isNaN(n)) {",
+       "    msg = \"Use digits, like 12.\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", work",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Number(\"\") give you?",
+     "options": [
+      "0",
+      "NaN",
+      "null",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "An empty string becomes 0. That is why you must test for an empty box first.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Then run the code to check.",
+     "options": [
+      "false, then true",
+      "true, then true",
+      "true, then false",
+      "false, then false"
+     ],
+     "answer": 0,
+     "explain": "n is NaN, but NaN is never equal to anything, not even to itself. Only Number.isNaN() finds it.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Double it</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Double it</h1>",
+      "  <label for=\"box\">A number</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Double it</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = Number(\"ten\");",
+       "console.log(n === NaN);",
+       "console.log(Number.isNaN(n));"
+      ]
+     },
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Finish the two tests.",
+     "code": [
+      "let text = box.value.[[trim]]();",
+      "let n = Number(text);",
+      "if (text [[===]] \"\") {",
+      "  console.log(\"Empty\");",
+      "} else if (Number.[[isNaN]](n)) {",
+      "  console.log(\"Not a number\");",
+      "}"
+     ],
+     "extra": [
+      "=",
+      "NaN",
+      "cut"
+     ],
+     "explain": "trim() takes away the spaces, === compares, and Number.isNaN() finds NaN."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: Next age: NaN",
+     "html": "<p>If someone types <code>ten</code>, the page should say <code>Use digits.</code>, but it says <code>Next age: NaN</code>. Fix the condition.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Your age</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Your age</h1>",
+      "  <label for=\"box\">Your age</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Work it out</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "NaN is never equal to anything. Use Number.isNaN(n) as the condition.",
+     "checks": [
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "ten"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Use digits."
+        }
+       ],
+       "label": "Works when the checker types ten and clicks: the paragraph must say Use digits.",
+       "fail": "Test: the checker types <code>ten</code> and clicks. Then the paragraph must say <code>Use digits.</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "10"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Next age: 11"
+        }
+       ],
+       "label": "Works when the checker types 10 and clicks: the paragraph must say Next age: 11",
+       "fail": "Test: the checker types <code>10</code> and clicks. Then the paragraph must say <code>Next age: 11</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Your age</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Your age</h1>",
+      "  <label for=\"box\">Your age</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Work it out</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function work() {",
+       "  let n = Number(box.value);",
+       "  let msg = `Next age: ${n + 1}`;",
+       "  if (n === NaN) {",
+       "    msg = \"Use digits.\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", work",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function work() {",
+       "  let n = Number(box.value);",
+       "  let msg = `Next age: ${n + 1}`;",
+       "  if (Number.isNaN(n)) {",
+       "    msg = \"Use digits.\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", work",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ticket desk",
+     "html": "<p>Someone types an age and clicks. If the box is empty, show <code>Type your age.</code> If it is not a number, show <code>Use digits.</code> If the age is under 12, show <code>Child ticket</code>. If not, show <code>Adult ticket</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Tickets</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Tickets</h1>",
+      "  <label for=\"box\">Your age</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Get a ticket</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Use an if, else if, else if, else chain. Test for the empty box first, then for NaN, then for n < 12.",
+     "checks": [
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": ""
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Type your age."
+        }
+       ],
+       "label": "Works when the checker leaves the box empty and clicks: the paragraph must say Type your age.",
+       "fail": "Test: the checker leaves the box empty and clicks. Then the paragraph must say <code>Type your age.</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "old"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Use digits."
+        }
+       ],
+       "label": "Works when the checker types old and clicks: the paragraph must say Use digits.",
+       "fail": "Test: the checker types <code>old</code> and clicks. Then the paragraph must say <code>Use digits.</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "11"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Child ticket"
+        }
+       ],
+       "label": "Works when the checker types 11 and clicks: the paragraph must say Child ticket",
+       "fail": "Test: the checker types <code>11</code> and clicks. Then the paragraph must say <code>Child ticket</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "12"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Adult ticket"
+        }
+       ],
+       "label": "Works when the checker types 12 and clicks: the paragraph must say Adult ticket",
+       "fail": "Test: the checker types <code>12</code> and clicks. Then the paragraph must say <code>Adult ticket</code>."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Tickets</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Tickets</h1>",
+      "  <label for=\"box\">Your age</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Get a ticket</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "// Write the function",
+       "",
+       "// Add the listener"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function sell() {",
+       "  let text = box.value.trim();",
+       "  let n = Number(text);",
+       "  let msg = \"Adult ticket\";",
+       "  if (text === \"\") {",
+       "    msg = \"Type your age.\";",
+       "  } else if (Number.isNaN(n)) {",
+       "    msg = \"Use digits.\";",
+       "  } else if (n < 12) {",
+       "    msg = \"Child ticket\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", sell",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "other-events",
+   "title": "Other Events",
+   "summary": "React to typing, key presses and the mouse pointer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "While someone types",
+     "html": "<p>A click is only one kind of event. You can listen for others in the same way. Only the event name changes.</p><p>An input box has an event for each change to its text.</p><!--term--><p>Use it for a live search, or to show how many letters are left. No button is needed.</p>",
+     "terms": [
+      {
+       "word": "\"input\"",
+       "say": "The event for each change to the text in an input box.",
+       "eg": "\"input\"",
+       "mark": "\"input\""
+      }
+     ],
+     "image": {
+      "src": "js-course/js-event-types.svg",
+      "alt": "Four events. \"click\" is a click or a tap. \"input\" is each change to the text in a box. \"keydown\" is a key going down. \"mouseover\" is the mouse pointer moving onto an element.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Type in the box and watch the number change with each letter.</li><li>Delete a letter. That is a change too, so the number goes down.</li></ul>",
+     "cheat": [
+      {
+       "code": "box.addEventListener(\"input\", show);",
+       "say": "Runs show at each change to the text."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function show() {",
+       "  let n = box.value.length;",
+       "  let msg = `${n} characters`;",
+       "  out.textContent = msg;",
+       "}",
+       "box.addEventListener(",
+       "  \"input\", show",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Which key was it?",
+     "html": "<p>Games and chat boxes react to single keys.</p><!--term--><p>Your function needs to know which key it was. The browser puts facts about the event in an object and gives it to your function. Add a parameter to catch it. Most people call it <code>event</code>.</p><!--term--><p><code>event.key</code> is the name of the key, such as <code>\"a\"</code>, <code>\"Enter\"</code> or <code>\"ArrowUp\"</code>.</p>",
+     "terms": [
+      {
+       "word": "\"keydown\"",
+       "say": "The event for pressing a key.",
+       "eg": "\"keydown\"",
+       "mark": "\"keydown\""
+      },
+      {
+       "word": "Event object",
+       "say": "Facts about the event, which the browser gives to your function.",
+       "eg": "event.key",
+       "mark": "event"
+      }
+     ],
+     "after": "<ul><li>Try it and press Run. Click in the box and press some keys. The page shows the name of each one.</li><li>Press <code>Enter</code>, <code>Shift</code> and an arrow key.</li><li>On some phones, letters show as <code>Unidentified</code>. The Enter key still works.</li></ul>",
+     "cheat": [
+      {
+       "code": "function press(event) { }",
+       "say": "The parameter holds facts about the event."
+      },
+      {
+       "code": "event.key === \"Enter\"",
+       "say": "Was it the Enter key?"
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function press(event) {",
+       "  out.textContent = event.key;",
+       "}",
+       "box.addEventListener(",
+       "  \"keydown\", press",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "When the pointer moves over",
+     "html": "<p>An element can also react when the mouse pointer moves onto it.</p><!--term--><p>The opposite event is <code>\"mouseout\"</code>. It happens when the pointer leaves.</p>",
+     "terms": [
+      {
+       "word": "\"mouseover\"",
+       "say": "The event for moving the mouse pointer onto an element.",
+       "eg": "\"mouseover\"",
+       "mark": "\"mouseover\""
+      }
+     ],
+     "after": "<ul><li>Try it and press Run. Move the mouse pointer onto the paragraph, and then away from it.</li><li>On a phone, tap the paragraph. Many phones treat a tap as the pointer moving over, but do not count on it.</li></ul>",
+     "cheat": [
+      {
+       "code": "box.addEventListener(\"mouseover\", light);",
+       "say": "Runs light when the pointer moves onto box."
+      }
+     ],
+     "remember": [
+      "Use <code>\"input\"</code> when the page should change while someone types.",
+      "<code>event.key</code> tells you which key was pressed, such as <code>\"Enter\"</code>.",
+      "Phones have no mouse pointer, so do not hide anything important behind <code>\"mouseover\"</code>."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Pointer</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Pointer</h1>",
+      "  <p id=\"out\">Move over me</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#out\");",
+       "function light() {",
+       "  box.classList.add(\"hot\");",
+       "}",
+       "function dark() {",
+       "  box.classList.remove(\"hot\");",
+       "}",
+       "box.addEventListener(",
+       "  \"mouseover\", light",
+       ");",
+       "box.addEventListener(",
+       "  \"mouseout\", dark",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to show how many letters someone has typed, and change it with each letter. Which event is best?",
+     "options": [
+      "\"input\"",
+      "\"click\"",
+      "\"mouseover\"",
+      "\"typing\""
+     ],
+     "answer": 0,
+     "explain": "The \"input\" event happens at each change to the text. There is no event called \"typing\".",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone types cat, one letter at a time. Predict what the console shows. Then run the code and type cat to check.",
+     "options": [
+      "c, then ca, then cat",
+      "Only cat",
+      "c, then a, then t",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The function runs at each letter, and box.value is all the text in the box at that moment.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "function show() {",
+       "  console.log(box.value);",
+       "}",
+       "box.addEventListener(",
+       "  \"input\", show",
+       ");"
+      ]
+     },
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Show Sent! when someone presses Enter.",
+     "code": [
+      "function press([[event]]) {",
+      "  let k = event.[[key]];",
+      "  if (k === [[\"Enter\"]]) {",
+      "    console.log(\"Sent!\");",
+      "  }",
+      "}",
+      "box.addEventListener(",
+      "  [[\"keydown\"]], press",
+      ");"
+     ],
+     "extra": [
+      "value",
+      "Enter",
+      "\"click\""
+     ],
+     "explain": "The parameter event holds the facts, and event.key is the name of the key. Names of keys and events are strings."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: it does not follow",
+     "html": "<p>The paragraph should copy the text while someone types. Now it changes only when you click the box. Fix the event name.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Which event happens at each change to the text in a box?",
+     "checks": [
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Hello"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Hello"
+        }
+       ],
+       "label": "Works when the checker types Hello and does not click: the paragraph must say Hello",
+       "fail": "Test: the checker types <code>Hello</code> and does not click. Then the paragraph must say <code>Hello</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function copy() {",
+       "  out.textContent = box.value;",
+       "}",
+       "box.addEventListener(",
+       "  \"click\", copy",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function copy() {",
+       "  out.textContent = box.value;",
+       "}",
+       "box.addEventListener(",
+       "  \"input\", copy",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: chat box",
+     "html": "<p>Make a small chat box. When someone presses <code>Enter</code> in the box, add the message to the list as a new <code>li</code>. Then make the box empty. Other keys must not add anything.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Chat</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Chat</h1>",
+      "  <ul></ul>",
+      "  <label for=\"box\">Message</label>",
+      "  <input id=\"box\">",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Write a function send() that creates the li, fills it, appends it and sets box.value to an empty string. In press(event), call send() if event.key is \"Enter\".",
+     "checks": [
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Hello"
+        }
+       ],
+       "key": "Enter",
+       "keyOn": "#box",
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "ul li",
+         "min": 1,
+         "max": 1
+        },
+        {
+         "type": "dom_text",
+         "selector": "ul li",
+         "is": "Hello"
+        }
+       ],
+       "label": "Works when the checker types Hello and presses Enter: the list must have one item that says Hello",
+       "fail": "Test: the checker types <code>Hello</code> and presses Enter. Then the list must have one item that says <code>Hello</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Hello"
+        }
+       ],
+       "key": "Enter",
+       "keyOn": "#box",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#box",
+         "is": ""
+        },
+        {
+         "type": "dom_count",
+         "selector": "ul li",
+         "min": 1,
+         "max": 1
+        }
+       ],
+       "label": "Works when the checker types Hello and presses Enter: the box must be empty again",
+       "fail": "Test: the checker types <code>Hello</code> and presses Enter. Then the box must be empty again."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Hello"
+        }
+       ],
+       "key": "Shift",
+       "keyOn": "#box",
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "ul li",
+         "min": 0,
+         "max": 0
+        },
+        {
+         "type": "dom_text",
+         "selector": "#box",
+         "is": "Hello"
+        },
+        {
+         "type": "runs"
+        }
+       ],
+       "label": "Works when the checker types Hello and presses the Shift key: the list must still be empty, and the box must still say Hello",
+       "fail": "Test: the checker types <code>Hello</code> and presses the Shift key. Then the list must still be empty, and the box must still say <code>Hello</code>."
+      },
+      {
+       "type": "uses",
+       "word": "addEventListener",
+       "min": 1,
+       "label": "Uses addEventListener",
+       "fail": "Use <code>addEventListener</code>. Check the capital letters."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Chat</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Chat</h1>",
+      "  <ul></ul>",
+      "  <label for=\"box\">Message</label>",
+      "  <input id=\"box\">",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let list =",
+       "  document.querySelector(\"ul\");",
+       "",
+       "// Write send()",
+       "",
+       "// Write press(event)",
+       "",
+       "// Add the listener"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let list =",
+       "  document.querySelector(\"ul\");",
+       "function send() {",
+       "  let item =",
+       "    document.createElement(\"li\");",
+       "  item.textContent = box.value;",
+       "  list.append(item);",
+       "  box.value = \"\";",
+       "}",
+       "function press(event) {",
+       "  if (event.key === \"Enter\") {",
+       "    send();",
+       "  }",
+       "}",
+       "box.addEventListener(",
+       "  \"keydown\", press",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "timers",
+   "title": "Timers",
+   "summary": "Run code later, or again and again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Run it later",
+     "html": "<p>Not every event comes from a person. Time can start your code too.</p><!--term--><p>Computers count short times in milliseconds.</p><!--term--><p><code>setTimeout</code> needs two things: the name of a function, and how long to wait.</p><!--term--><p>The rest of your code does not wait. It carries on at once.</p>",
+     "terms": [
+      {
+       "word": "Timer",
+       "say": "Code that runs later, or again and again.",
+       "eg": "setTimeout(hi, 2000);",
+       "mark": "setTimeout(hi, 2000);"
+      },
+      {
+       "word": "Millisecond",
+       "say": "A very short time. There are 1000 milliseconds in one second.",
+       "eg": "1000",
+       "mark": "1000"
+      },
+      {
+       "word": "setTimeout()",
+       "say": "Runs a function once, after a wait.",
+       "eg": "setTimeout(hi, 2000);",
+       "mark": "setTimeout"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-set-timeout.svg",
+      "alt": "setTimeout on a time line. At 0 seconds, setTimeout(hi, 2000) starts the timer, and the next line of code runs without waiting. At 2 seconds, the function hi runs, once.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. The console shows <code>I am first</code> at once.</li><li>Two seconds later, it shows <code>Time is up!</code>.</li><li>Change <code>2000</code> to <code>5000</code>. Now you wait for five seconds.</li></ul>",
+     "cheat": [
+      {
+       "code": "setTimeout(hi, 2000);",
+       "say": "Runs hi once, after 2 seconds."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "function hi() {",
+       "  console.log(\"Time is up!\");",
+       "}",
+       "setTimeout(hi, 2000);",
+       "console.log(\"I am first\");"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Again and again",
+     "html": "<p>A clock changes every second. <code>setInterval</code> runs your function again and again.</p><!--term--><p>It does not stop by itself, so keep the timer in a variable. Then you can stop it with <code>clearInterval</code>.</p><!--term--><p>This example counts down from 5 and stops at 0.</p>",
+     "terms": [
+      {
+       "word": "setInterval()",
+       "say": "Runs a function again and again, with the same wait each time.",
+       "eg": "setInterval(tick, 1000);",
+       "mark": "setInterval"
+      },
+      {
+       "word": "clearInterval()",
+       "say": "Stops a timer that repeats.",
+       "eg": "clearInterval(timer);",
+       "mark": "clearInterval"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-set-interval.svg",
+      "alt": "setInterval as a countdown. The page shows 3 at the start, 2 after 1 second, 1 after 2 seconds and 0 after 3 seconds. Then clearInterval(timer) stops the timer.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Watch the number go down each second.</li><li>Put <code>//</code> in front of <code>clearInterval(timer);</code> and run it again. The number goes below 0 and does not stop.</li><li>Change <code>1000</code> to <code>200</code> for a fast countdown.</li></ul>",
+     "cheat": [
+      {
+       "code": "setInterval(tick, 1000);",
+       "say": "Runs tick every second."
+      },
+      {
+       "code": "clearInterval(timer);",
+       "say": "Stops the timer."
+      }
+     ],
+     "remember": [
+      "Timers count in milliseconds, so 1000 is one second.",
+      "<code>setTimeout</code> runs once. <code>setInterval</code> repeats until you use <code>clearInterval</code>.",
+      "The code after <code>setTimeout</code> does not wait. It runs first."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Countdown</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Countdown</h1>",
+      "  <p id=\"out\">5</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 5;",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function tick() {",
+       "  n--;",
+       "  out.textContent = n;",
+       "  if (n === 0) {",
+       "    clearInterval(timer);",
+       "  }",
+       "}",
+       "let timer =",
+       "  setInterval(tick, 1000);"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you wait for 3 seconds with setTimeout?",
+     "options": [
+      "setTimeout(hi, 3000);",
+      "setTimeout(hi, 3);",
+      "setTimeout(3000, hi);",
+      "setTimeout(hi(), 3000);"
+     ],
+     "answer": 0,
+     "explain": "The function name comes first, without brackets. Then comes the time: 3 seconds is 3000 milliseconds.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Then run the code to check.",
+     "options": [
+      "B, then A",
+      "A, then B",
+      "Only A",
+      "Only B"
+     ],
+     "answer": 0,
+     "explain": "The timer waits for half a second. The last line does not wait, so B comes first.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "function late() {",
+       "  console.log(\"A\");",
+       "}",
+       "setTimeout(late, 500);",
+       "console.log(\"B\");"
+      ]
+     },
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Count up every second, and stop at 3.",
+     "code": [
+      "let n = 0;",
+      "function tick() {",
+      "  n++;",
+      "  console.log(n);",
+      "  if (n === 3) {",
+      "    [[clearInterval]](timer);",
+      "  }",
+      "}",
+      "let timer =",
+      "  [[setInterval]]([[tick]], [[1000]]);"
+     ],
+     "extra": [
+      "setTimeout",
+      "tick()",
+      "1"
+     ],
+     "explain": "setInterval repeats, and clearInterval stops it. The function name has no brackets, and one second is 1000 milliseconds."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: below zero",
+     "html": "<p>The countdown should stop at 0, but it goes on to -1, -2 and -3. Look at what <code>clearInterval</code> gets, and fix that line.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Countdown</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Countdown</h1>",
+      "  <p id=\"out\">3</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "clearInterval needs the timer, not the function. In which variable is the timer?",
+     "checks": [
+      {
+       "type": "dom_text",
+       "selector": "#out",
+       "is": "0",
+       "wait": 2500,
+       "label": "After 2.5 seconds, the page still shows 0",
+       "fail": "The checker waited for 2.5 seconds. The page must show <code>0</code> and stay there."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Countdown</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Countdown</h1>",
+      "  <p id=\"out\">3</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 3;",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function tick() {",
+       "  n--;",
+       "  out.textContent = n;",
+       "  if (n === 0) {",
+       "    clearInterval(tick);",
+       "  }",
+       "}",
+       "let timer =",
+       "  setInterval(tick, 300);"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 3;",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function tick() {",
+       "  n--;",
+       "  out.textContent = n;",
+       "  if (n === 0) {",
+       "    clearInterval(timer);",
+       "  }",
+       "}",
+       "let timer =",
+       "  setInterval(tick, 300);"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: rocket launch",
+     "html": "<p>A click on the button starts a countdown. Every half second (500 milliseconds), take 1 away from <code>n</code> and show it. When <code>n</code> is 0, stop the timer and show <code>Lift off!</code> instead of the number.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Rocket</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Rocket</h1>",
+      "  <button id=\"go\">Launch</button>",
+      "  <p id=\"out\">3</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "In launch(), write timer = setInterval(tick, 500); without let, because timer is made at the top. In tick(), take 1 away and show n. If n is 0, use clearInterval(timer) and show the text.",
+     "checks": [
+      {
+       "type": "dom_text",
+       "selector": "#out",
+       "is": "3",
+       "wait": 1000,
+       "label": "Before a click, the page shows 3",
+       "fail": "The countdown must not start before the click. Start the timer inside the function that the click runs."
+      },
+      {
+       "type": "click_then",
+       "click": "#go",
+       "times": 1,
+       "wait": 3000,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Lift off!"
+        }
+       ],
+       "label": "Works when the checker clicks once and waits for 3 seconds: the page must say Lift off!",
+       "fail": "Test: the checker clicks once and waits for 3 seconds. Then the page must say <code>Lift off!</code>."
+      },
+      {
+       "type": "uses",
+       "word": "setInterval",
+       "min": 1,
+       "label": "Uses setInterval",
+       "fail": "Use <code>setInterval</code>. Check the capital letters."
+      },
+      {
+       "type": "uses",
+       "word": "clearInterval",
+       "min": 1,
+       "label": "Uses clearInterval",
+       "fail": "Use <code>clearInterval</code>. Check the capital letters."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Rocket</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Rocket</h1>",
+      "  <button id=\"go\">Launch</button>",
+      "  <p id=\"out\">3</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 3;",
+       "let timer;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "",
+       "// Write tick()",
+       "",
+       "// Write launch()",
+       "",
+       "// Add the listener"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 3;",
+       "let timer;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function tick() {",
+       "  n--;",
+       "  out.textContent = n;",
+       "  if (n === 0) {",
+       "    clearInterval(timer);",
+       "    let msg = \"Lift off!\";",
+       "    out.textContent = msg;",
+       "  }",
+       "}",
+       "function launch() {",
+       "  timer = setInterval(tick, 500);",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", launch",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-projects",
+   "title": "Quiz and Projects: Tips and Guesses",
+   "summary": "Check what you know, then build a tip calculator and a guessing game.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 8 review",
+     "html": "<p>Time to check what you have learned in Section 8.</p><ol><li>Answer five quiz questions.</li><li>Fill in the gaps in one piece of code.</li><li>Build two projects: Tip calculator and Guess the number.</li></ol>",
+     "image": {
+      "src": "js-course/js-event-flow.svg",
+      "alt": "What happens with an event. Step 1, the event: someone clicks the button. Step 2, the listener hears the click. Step 3, the handler, which is a function, runs. When the page loads, the function waits. It runs again with every click.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Follow four steps: read the box, check it, work out the answer, show it.",
+      "Test your page with an empty box, with words and with a number."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is an event handler?",
+     "options": [
+      "The function that runs when an event happens",
+      "A button that people can click",
+      "The name of an event, such as \"click\"",
+      "A timer that repeats"
+     ],
+     "answer": 0,
+     "explain": "The listener waits for the event, and the handler is the function that runs.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone clicks the button three times. Predict what the console shows. Then run the code and click three times to check.",
+     "options": [
+      "2, then 4, then 8",
+      "2, then 2, then 2",
+      "1, then 2, then 4",
+      "Only 8"
+     ],
+     "answer": 0,
+     "explain": "n is outside the function, so each click doubles the last value: 2, 4, 8.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 1;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function grow() {",
+       "  n = n * 2;",
+       "  console.log(n);",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", grow",
+       ");"
+      ]
+     },
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone types 5 in box and 3 in box2. What does box.value + box2.value give?",
+     "options": [
+      "\"53\"",
+      "8",
+      "NaN",
+      "\"8\""
+     ],
+     "answer": 0,
+     "explain": "Both values are strings, so + joins them. Use Number() on each value to get 8.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line stops a countdown?",
+     "options": [
+      "clearInterval(timer);",
+      "setInterval(0);",
+      "timer = 0;",
+      "stopInterval(timer);"
+     ],
+     "answer": 0,
+     "explain": "clearInterval() needs the variable that holds the timer.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Then run the code to check.",
+     "options": [
+      "A, then C, then A",
+      "A, then A, then C",
+      "C, then A",
+      "A, then C"
+     ],
+     "answer": 0,
+     "explain": "a(); with brackets runs at once. Then C is shown. The timer runs a again after 300 milliseconds.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "function a() {",
+       "  console.log(\"A\");",
+       "}",
+       "setTimeout(a, 300);",
+       "a();",
+       "console.log(\"C\");"
+      ]
+     },
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Check the box before you use the number.",
+     "code": [
+      "function check() {",
+      "  let text = box.[[value]].trim();",
+      "  let n = [[Number]](text);",
+      "  if (text === [[\"\"]]) {",
+      "    console.log(\"Empty\");",
+      "  } else if ([[Number.isNaN]](n)) {",
+      "    console.log(\"Not a number\");",
+      "  }",
+      "}"
+     ],
+     "extra": [
+      "textContent",
+      "NaN",
+      "null"
+     ],
+     "explain": "Read the value, turn it into a number, test for an empty string and then test for NaN."
+    },
+    {
+     "type": "code",
+     "title": "Project 1: Tip calculator",
+     "html": "<p>In some countries, people leave a tip in a restaurant. Build a page that works it out.</p><ul><li>The box with the id <code>a</code> is for the bill, which is the price of the meal. The box with the id <code>b</code> is for the tip as a percentage, such as 15.</li><li>When someone clicks the button, work out the tip: multiply the two numbers, then divide by 100. Use <code>Math.round()</code> to round it to a whole number.</li><li>Show the tip and the total in the paragraph, like this: <code>Tip: 4, total: 28</code>.</li><li>If one or both boxes are empty, show <code>Fill in both boxes.</code></li><li>If one of them is not a number, show <code>Use digits only.</code></li></ul><p><strong>Extra challenge:</strong> show a message if someone types a number below 0.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Tip calculator</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Tip calculator</h1>",
+      "  <p>",
+      "    <label for=\"a\">Bill</label>",
+      "    <input id=\"a\">",
+      "  </p>",
+      "  <p>",
+      "    <label for=\"b\">Tip (%)</label>",
+      "    <input id=\"b\">",
+      "  </p>",
+      "  <button id=\"go\">Work it out</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "If one value is NaN, then the total is NaN too. So you can work out the total first and test it with Number.isNaN(total). For the empty test, use || between the two conditions.",
+     "checks": [
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#a",
+         "value": "24"
+        },
+        {
+         "selector": "#b",
+         "value": "15"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Tip: 4, total: 28"
+        }
+       ],
+       "label": "Works when the checker types 24 and 15 and clicks: the paragraph must say Tip: 4, total: 28",
+       "fail": "Test: the checker types <code>24</code> and <code>15</code> and clicks. Then the paragraph must say <code>Tip: 4, total: 28</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#a",
+         "value": "50"
+        },
+        {
+         "selector": "#b",
+         "value": "10"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Tip: 5, total: 55"
+        }
+       ],
+       "label": "Works when the checker types 50 and 10 and clicks: the paragraph must say Tip: 5, total: 55",
+       "fail": "Test: the checker types <code>50</code> and <code>10</code> and clicks. Then the paragraph must say <code>Tip: 5, total: 55</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#a",
+         "value": ""
+        },
+        {
+         "selector": "#b",
+         "value": "10"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Fill in both boxes."
+        }
+       ],
+       "label": "Works when the checker leaves the bill empty and clicks: the paragraph must say Fill in both boxes.",
+       "fail": "Test: the checker leaves the bill empty and clicks. Then the paragraph must say <code>Fill in both boxes.</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#a",
+         "value": "50"
+        },
+        {
+         "selector": "#b",
+         "value": ""
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Fill in both boxes."
+        }
+       ],
+       "label": "Works when the checker leaves the tip empty and clicks: the paragraph must say Fill in both boxes.",
+       "fail": "Test: the checker leaves the tip empty and clicks. Then the paragraph must say <code>Fill in both boxes.</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#a",
+         "value": "ten"
+        },
+        {
+         "selector": "#b",
+         "value": "10"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Use digits only."
+        }
+       ],
+       "label": "Works when the checker types ten as the bill and clicks: the paragraph must say Use digits only.",
+       "fail": "Test: the checker types <code>ten</code> as the bill and clicks. Then the paragraph must say <code>Use digits only.</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#a",
+         "value": "50"
+        },
+        {
+         "selector": "#b",
+         "value": "lots"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Use digits only."
+        }
+       ],
+       "label": "Works when the checker types lots as the tip and clicks: the paragraph must say Use digits only.",
+       "fail": "Test: the checker types <code>lots</code> as the tip and clicks. Then the paragraph must say <code>Use digits only.</code>."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Tip calculator</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Tip calculator</h1>",
+      "  <p>",
+      "    <label for=\"a\">Bill</label>",
+      "    <input id=\"a\">",
+      "  </p>",
+      "  <p>",
+      "    <label for=\"b\">Tip (%)</label>",
+      "    <input id=\"b\">",
+      "  </p>",
+      "  <button id=\"go\">Work it out</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "// Find the two boxes",
+       "",
+       "// Write the function",
+       "",
+       "// Add the listener"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let box1 =",
+       "  document.querySelector(\"#a\");",
+       "let box2 =",
+       "  document.querySelector(\"#b\");",
+       "function work() {",
+       "  let a = box1.value.trim();",
+       "  let b = box2.value.trim();",
+       "  let bill = Number(a);",
+       "  let rate = Number(b) / 100;",
+       "  let part = bill * rate;",
+       "  let tip = Math.round(part);",
+       "  let sum = bill + tip;",
+       "  let msg = `Tip: ${tip}, `;",
+       "  msg += `total: ${sum}`;",
+       "  if (a === \"\" || b === \"\") {",
+       "    msg = \"Fill in both boxes.\";",
+       "  } else if (Number.isNaN(sum)) {",
+       "    msg = \"Use digits only.\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", work",
+       ");"
+      ]
+     },
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project 2: Guess the number",
+     "html": "<p>The computer picks a secret number from 1 to 10. Can you find it?</p><ul><li>The secret number is given. Make a variable <code>tries</code> that starts at 0.</li><li>When someone clicks the button, read the guess. If the box is empty or does not hold a number, show <code>Type a number.</code> This does not count as a try.</li><li>If it is a number, add 1 to <code>tries</code>.</li><li>If the guess is too small, show <code>Too low</code>. If it is too big, show <code>Too high</code>.</li><li>If it is right, show the number of tries, like this: <code>Yes! Tries: 3</code></li></ul><p>When you press <strong>Submit</strong>, the checker makes the secret number 5, so that it can test your game.</p><p><strong>Extra challenge:</strong> let people press <code>Enter</code> to guess, and make the box empty after each guess.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Guess the number</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Guess the number</h1>",
+      "  <label for=\"box\">A number from 1 to 10</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Guess</button>",
+      "  <p id=\"out\">Good luck!</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Test for an empty box and NaN first, with ||. In the else part, add 1 to tries. Then compare the guess with secret. Remember that Number(\"\") is 0, so an empty box needs its own test.",
+     "checks": [
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "2"
+        }
+       ],
+       "random": 0.42,
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Too low"
+        }
+       ],
+       "label": "Works when the secret is 5 and the checker guesses 2: the paragraph must say Too low",
+       "fail": "Test: the secret is 5 and the checker guesses <code>2</code>. Then the paragraph must say <code>Too low</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "9"
+        }
+       ],
+       "random": 0.42,
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Too high"
+        }
+       ],
+       "label": "Works when the secret is 5 and the checker guesses 9: the paragraph must say Too high",
+       "fail": "Test: the secret is 5 and the checker guesses <code>9</code>. Then the paragraph must say <code>Too high</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "5"
+        }
+       ],
+       "random": 0.42,
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Yes! Tries: 1"
+        }
+       ],
+       "label": "Works when the secret is 5 and the checker guesses 5: the paragraph must say Yes! Tries: 1",
+       "fail": "Test: the secret is 5 and the checker guesses <code>5</code>. Then the paragraph must say <code>Yes! Tries: 1</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "2"
+        }
+       ],
+       "random": 0.42,
+       "rounds": [
+        {
+         "inputs": [
+          {
+           "selector": "#box",
+           "value": "9"
+          }
+         ],
+         "click": "#go"
+        },
+        {
+         "inputs": [
+          {
+           "selector": "#box",
+           "value": "5"
+          }
+         ],
+         "click": "#go"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Yes! Tries: 3"
+        }
+       ],
+       "label": "Works when the checker guesses 2, then 9, then 5: the paragraph must say Yes! Tries: 3",
+       "fail": "Test: the checker guesses <code>2</code>, then <code>9</code>, then <code>5</code>. Then the paragraph must say <code>Yes! Tries: 3</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": ""
+        }
+       ],
+       "random": 0.42,
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Type a number."
+        }
+       ],
+       "label": "Works when the checker leaves the box empty and clicks: the paragraph must say Type a number.",
+       "fail": "Test: the checker leaves the box empty and clicks. Then the paragraph must say <code>Type a number.</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "six"
+        }
+       ],
+       "random": 0.42,
+       "rounds": [
+        {
+         "inputs": [
+          {
+           "selector": "#box",
+           "value": "5"
+          }
+         ],
+         "click": "#go"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Yes! Tries: 1"
+        }
+       ],
+       "label": "Works when the checker types six, and then guesses 5: the paragraph must say Yes! Tries: 1",
+       "fail": "Test: the checker types <code>six</code>, and then guesses <code>5</code>. Then the paragraph must say <code>Yes! Tries: 1</code>."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Guess the number</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Guess the number</h1>",
+      "  <label for=\"box\">A number from 1 to 10</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Guess</button>",
+      "  <p id=\"out\">Good luck!</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let r = Math.random() * 10;",
+       "let secret = Math.floor(r) + 1;",
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "",
+       "// Make tries",
+       "",
+       "// Write the function",
+       "",
+       "// Add the listener"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let r = Math.random() * 10;",
+       "let secret = Math.floor(r) + 1;",
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let tries = 0;",
+       "function test(n) {",
+       "  tries++;",
+       "  if (n < secret) {",
+       "    return \"Too low\";",
+       "  } else if (n > secret) {",
+       "    return \"Too high\";",
+       "  }",
+       "  return `Yes! Tries: ${tries}`;",
+       "}",
+       "function guess() {",
+       "  let text = box.value.trim();",
+       "  let n = Number(text);",
+       "  let msg = \"Type a number.\";",
+       "  let ok = text !== \"\";",
+       "  if (ok && !Number.isNaN(n)) {",
+       "    msg = test(n);",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", guess",
+       ");"
+      ]
+     },
+     "project": true
+    }
+   ]
+  }
+ ]
+}

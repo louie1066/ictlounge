@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four events. "click" is a click or a tap. "input" is each change to the text in a box. "keydown" is a key going down. "mouseover" is the mouse pointer moving onto an element.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four events you can listen for</text>
+  <rect x="20" y="60" width="600" height="80" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="34" y="73" width="200" height="54" rx="10" fill="#0b1220"/>
+  <text y="108.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="81.5 96.5 111.5 126.5 141.5 156.5 171.5" fill="#86efac">"click"</tspan></text>
+  <text x="254" y="108" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">a click or a tap</text>
+  <rect x="538" y="80" width="66" height="40" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="571" y="108" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OK</text>
+  <path d="M586 98v34l9-8 7 15 8-4-7-15h12z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="20" y="152" width="600" height="80" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="34" y="165" width="200" height="54" rx="10" fill="#0b1220"/>
+  <text y="200.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="81.5 96.5 111.5 126.5 141.5 156.5 171.5" fill="#86efac">"input"</tspan></text>
+  <text x="254" y="200" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">the text in a box changes</text>
+  <rect x="546" y="172" width="58" height="40" rx="5" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="554" y="200" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">ca|</text>
+  <rect x="20" y="244" width="600" height="80" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="34" y="257" width="200" height="54" rx="10" fill="#0b1220"/>
+  <text y="292.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="66.5 81.5 96.5 111.5 126.5 141.5 156.5 171.5 186.5" fill="#86efac">"keydown"</tspan></text>
+  <text x="254" y="292" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">a key goes down</text>
+  <rect x="556" y="262" width="46" height="44" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="579" y="292" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="20" y="336" width="600" height="80" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="34" y="349" width="200" height="54" rx="10" fill="#0b1220"/>
+  <text y="384.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="51.5 66.5 81.5 96.5 111.5 126.5 141.5 156.5 171.5 186.5 201.5" fill="#86efac">"mouseover"</tspan></text>
+  <text x="254" y="384" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">the pointer moves onto it</text>
+  <rect x="548" y="356" width="56" height="40" rx="5" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M566 364v34l9-8 7 15 8-4-7-15h12z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">addEventListener works with all of them.</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Checking input in order. First question: is the text empty? If yes, show Type a number. If no, second question: is it NaN? If yes, show Use digits. If no, work out the answer.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Check the input in this order</text>
+  <rect x="20" y="62" width="320" height="108" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="180" y="98" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Is the box empty?</text>
+  <rect x="40" y="110" width="280" height="48" rx="10" fill="#0b1220"/>
+  <text y="141.7" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="107.4 120.6 133.8 147.0" fill="#f8fafc">text</tspan><tspan x="160.2 173.4 186.6 199.8 213.0" fill="#e2e8f0"> === </tspan><tspan x="226.2 239.4" fill="#86efac">""</tspan></text>
+  <path d="M348 116H416" fill="none" stroke="#b91c1c" stroke-width="5" marker-end="url(#a)"/>
+  <text x="376" y="98" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="426" y="76" width="194" height="80" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="523" y="124" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Type a number.</text>
+  <path d="M180 174V202" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <text x="200" y="196" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">no</text>
+  <rect x="20" y="206" width="320" height="108" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="180" y="242" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Is it NaN?</text>
+  <rect x="40" y="254" width="280" height="48" rx="10" fill="#0b1220"/>
+  <text y="285.7" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="81.0 94.2 107.4 120.6 133.8 147.0 160.2 173.4 186.6 199.8 213.0 226.2" fill="#93c5fd">Number.isNaN</tspan><tspan x="239.4 252.6 265.8" fill="#e2e8f0">(n)</tspan></text>
+  <path d="M348 260H416" fill="none" stroke="#b91c1c" stroke-width="5" marker-end="url(#a)"/>
+  <text x="376" y="242" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="426" y="220" width="194" height="80" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="523" y="268" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use digits.</text>
+  <path d="M180 318V346" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <text x="200" y="340" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">no</text>
+  <rect x="20" y="350" width="320" height="66" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="180" y="391" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Work out the answer</text>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Empty comes first: Number("") is 0.</text>
+</svg>

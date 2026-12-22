@@ -1,0 +1,2701 @@
+{
+ "title": "Section 8 notes: Events and Input",
+ "summary": "Step-by-step notes for Section 8: events and listeners, counter buttons, reading and checking input boxes, key and mouse events, and timers.",
+ "concepts": [
+  {
+   "id": "what-events-are",
+   "lesson": "what-events-are",
+   "title": "Events: something happens",
+   "intro": "<p>An event is something that happens on the page, such as a click. A listener waits for the event. When it happens, the handler runs. The handler is an ordinary function.</p>",
+   "terms": [
+    {
+     "term": "Event",
+     "say": "Something that happens on the page, such as a click or a key press."
+    },
+    {
+     "term": "Event listener",
+     "say": "Code that waits for an event, then runs a function."
+    },
+    {
+     "term": "Event handler",
+     "say": "The function that runs when the event happens."
+    }
+   ],
+   "steps": [
+    "Choose the element to watch, such as a button.",
+    "Decide what should happen, and write it in a function.",
+    "Join the function to the element with a listener.",
+    "Run the page. Nothing happens yet.",
+    "Click to test it."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-event-flow.svg",
+     "alt": "What happens with an event. Step 1, the event: someone clicks the button. Step 2, the listener hears the click. Step 3, the handler, which is a function, runs. When the page loads, the function waits. It runs again with every click."
+    }
+   ],
+   "example": {
+    "title": "a surprise button",
+    "intro": "<p>Press Try it and Run. Then click the button.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Button</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Hello</h1>",
+     "  <button id=\"go\">Click me</button>",
+     "  <p id=\"out\">Waiting...</p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "<code>boo</code> is the handler. It does not run when the page loads.",
+     "The last three lines are the listener. They join <code>boo</code> to the button."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}",
+      "button, input {",
+      "  font-size: 18px;",
+      "  padding: 8px 12px;",
+      "}",
+      "#out {",
+      "  font-size: 24px;",
+      "}"
+     ],
+     "script.js": [
+      "let btn =",
+      "  document.querySelector(\"#go\");",
+      "let out =",
+      "  document.querySelector(\"#out\");",
+      "function boo() {",
+      "  out.textContent = \"Boo!\";",
+      "}",
+      "btn.addEventListener(",
+      "  \"click\", boo",
+      ");"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "function boo() { ... }",
+     "why": "A function alone does nothing on a click. It also needs a listener.",
+     "right": "btn.addEventListener(\n  \"click\", boo\n);"
+    },
+    {
+     "wrong": "boo();",
+     "why": "This runs the function once, straight away. It does not wait for a click.",
+     "right": "btn.addEventListener(\n  \"click\", boo\n);"
+    }
+   ],
+   "remember": [
+    "An event is something that happens, such as a click, a key press or typing.",
+    "Your function does not run when the page loads. It waits for the event."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A new message",
+     "task": "<p>The listener is given. Write the function <code>bye</code>, so that a click changes the paragraph to <code>Goodbye!</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The name in the listener and the name of the function are the same.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "",
+       "// Write bye()",
+       "",
+       "btn.addEventListener(",
+       "  \"click\", bye",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function bye() {",
+       "  out.textContent = \"Goodbye!\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", bye",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Paint it purple",
+     "task": "<p>The listener is given. Write <code>paint</code>, so that a click makes the text of the heading <code>purple</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A handler can do anything that you learned in Section 7.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let title =",
+       "  document.querySelector(\"h1\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "",
+       "// Write paint()",
+       "",
+       "btn.addEventListener(",
+       "  \"click\", paint",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let title =",
+       "  document.querySelector(\"h1\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function paint() {",
+       "  title.style.color = \"purple\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", paint",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Hide and show",
+     "task": "<p>The listener is given. Write <code>swap</code>, so that each click toggles the class <code>gone</code> on the paragraph.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The rule for <code>.gone</code> in <code>styles.css</code> hides the paragraph. The first click hides it, and the second click shows it again.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "",
+       "// Write swap()",
+       "",
+       "btn.addEventListener(",
+       "  \"click\", swap",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function swap() {",
+       "  out.classList.toggle(\"gone\");",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", swap",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "listening-for-clicks",
+   "lesson": "listening-for-clicks",
+   "title": "Listening for clicks",
+   "intro": "<p><code>addEventListener</code> joins an element, an event and a function. The event name is a string. The function name has no brackets, because the browser runs it later.</p>",
+   "terms": [
+    {
+     "term": ".addEventListener()",
+     "say": "Tells an element which event to wait for and which function to run."
+    },
+    {
+     "term": "\"click\"",
+     "say": "The event for a mouse click or a tap on a screen."
+    }
+   ],
+   "steps": [
+    "Find the element and store it.",
+    "Write a function for the job.",
+    "Write the name of the element, then <code>.addEventListener( )</code>.",
+    "Put in the event name, such as <code>\"click\"</code>, and a comma.",
+    "Put in the name of the function, without brackets."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-add-listener.svg",
+     "alt": "The parts of btn.addEventListener(\"click\", hi); btn says which element to watch. \"click\" says which event to wait for. hi says which function to run."
+    }
+   ],
+   "example": {
+    "title": "lamp on",
+    "intro": "<p>Press Try it and Run. Then click On.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Lamp</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Lamp</h1>",
+     "  <button id=\"on\">On</button>",
+     "  <button id=\"off\">Off</button>",
+     "  <p id=\"out\">The lamp is off</p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "Only the On button has a listener, so the Off button does nothing yet.",
+     "You will make the Off button work in the first task."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}",
+      "button, input {",
+      "  font-size: 18px;",
+      "  padding: 8px 12px;",
+      "}",
+      "#out {",
+      "  font-size: 24px;",
+      "}"
+     ],
+     "script.js": [
+      "let btn =",
+      "  document.querySelector(\"#on\");",
+      "let out =",
+      "  document.querySelector(\"#out\");",
+      "function light() {",
+      "  let msg = \"The lamp is on\";",
+      "  out.textContent = msg;",
+      "}",
+      "btn.addEventListener(",
+      "  \"click\", light",
+      ");"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "btn.addEventListener(\n  \"click\", hi()\n);",
+     "why": "The brackets run the function straight away.",
+     "right": "btn.addEventListener(\n  \"click\", hi\n);"
+    },
+    {
+     "wrong": "btn.addEventListener(\n  \"Click\", hi\n);",
+     "why": "Event names use small letters. This one does nothing.",
+     "right": "btn.addEventListener(\n  \"click\", hi\n);"
+    },
+    {
+     "wrong": "btn.addEventListener(\n  click, hi\n);",
+     "why": "Without quote marks, JavaScript looks for a variable called click.",
+     "right": "btn.addEventListener(\n  \"click\", hi\n);"
+    }
+   ],
+   "remember": [
+    "Write the function name without brackets: <code>btn.addEventListener(\"click\", hi);</code>",
+    "With brackets, <code>hi()</code> runs straight away and does not wait for the click.",
+    "Write <code>\"click\"</code> in small letters, not <code>\"onclick\"</code>. A wrong event name does nothing and gives no error."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Lamp off",
+     "task": "<p>Make the Off button work. A click changes the paragraph to <code>Good night</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Lamp</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Lamp</h1>",
+      "  <button id=\"on\">On</button>",
+      "  <button id=\"off\">Off</button>",
+      "  <p id=\"out\">The lamp is off</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Lamp</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Lamp</h1>",
+      "  <button id=\"on\">On</button>",
+      "  <button id=\"off\">Off</button>",
+      "  <p id=\"out\">The lamp is off</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The pattern is the same as in the example. Only the element and the text are different.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#off\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#off\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function dark() {",
+       "  out.textContent = \"Good night\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", dark",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Two buttons, one page",
+     "task": "<p>Make the text on the page <code>green</code> when someone clicks On, and <code>gray</code> when someone clicks Off. Change the colour of <code>document.body</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Lamp</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Lamp</h1>",
+      "  <button id=\"on\">On</button>",
+      "  <button id=\"off\">Off</button>",
+      "  <p id=\"out\">The lamp is off</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Lamp</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Lamp</h1>",
+      "  <button id=\"on\">On</button>",
+      "  <button id=\"off\">Off</button>",
+      "  <p id=\"out\">The lamp is off</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each button has its own function and its own listener.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let yes =",
+       "  document.querySelector(\"#on\");",
+       "let no =",
+       "  document.querySelector(\"#off\");",
+       "let page = document.body;"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let yes =",
+       "  document.querySelector(\"#on\");",
+       "let no =",
+       "  document.querySelector(\"#off\");",
+       "let page = document.body;",
+       "function green() {",
+       "  page.style.color = \"green\";",
+       "}",
+       "function gray() {",
+       "  page.style.color = \"gray\";",
+       "}",
+       "yes.addEventListener(",
+       "  \"click\", green",
+       ");",
+       "no.addEventListener(",
+       "  \"click\", gray",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Add a line",
+     "task": "<p>Each click adds a new paragraph that says <code>Hello</code> to the end of the page.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The function makes a new paragraph each time it runs. The page starts with one paragraph, so after 3 clicks it has 4.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function more() {",
+       "  let p =",
+       "    document.createElement(\"p\");",
+       "  p.textContent = \"Hello\";",
+       "  document.body.append(p);",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", more",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-counter-button",
+   "lesson": "a-counter-button",
+   "title": "A counter button",
+   "intro": "<p>A counter needs a variable that keeps its value between clicks. Make it outside the function. In the function, change the variable first and then show it.</p>",
+   "terms": [
+    {
+     "term": "Global variable",
+     "say": "A variable made outside every function. All your functions can use it."
+    }
+   ],
+   "steps": [
+    "Make the variable at the top, such as <code>let count = 0;</code>.",
+    "In the function, change the variable.",
+    "Then put it on the page with <code>textContent</code>.",
+    "Add the listener."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-counter-button.svg",
+     "alt": "A counter button. With let count = 0 outside the function, three clicks show 1, 2 and 3. With let count = 0 inside the function, three clicks show 1, 1 and 1, because the counter starts again each time."
+    }
+   ],
+   "example": {
+    "title": "count in tens",
+    "intro": "<p>Press Try it and Run. Then click a few times.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Counter</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Click counter</h1>",
+     "  <button id=\"go\">Add 1</button>",
+     "  <p id=\"out\">0</p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "<code>count</code> is made once, when the page loads.",
+     "Each click adds 10 and shows the new number."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}",
+      "button, input {",
+      "  font-size: 18px;",
+      "  padding: 8px 12px;",
+      "}",
+      "#out {",
+      "  font-size: 24px;",
+      "}"
+     ],
+     "script.js": [
+      "let count = 0;",
+      "let btn =",
+      "  document.querySelector(\"#go\");",
+      "let out =",
+      "  document.querySelector(\"#out\");",
+      "function add() {",
+      "  count += 10;",
+      "  out.textContent = count;",
+      "}",
+      "btn.addEventListener(",
+      "  \"click\", add",
+      ");"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "function add() {\n  let count = 0;",
+     "why": "The counter starts at 0 again with each click.",
+     "right": "let count = 0;\nfunction add() {"
+    },
+    {
+     "wrong": "out.textContent = count;\ncount++;",
+     "why": "This shows the old number. Change it first, and then show it.",
+     "right": "count++;\nout.textContent = count;"
+    }
+   ],
+   "remember": [
+    "Make the counter outside the function. Inside, it would start again at 0 with every click.",
+    "Change the variable first, then show it with <code>textContent</code>. The page does not update by itself."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count down",
+     "task": "<p>Start at 10. Take 1 away at each click and show the number.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>After the first click, the page shows 9.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let count = 10;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let count = 10;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function take() {",
+       "  count--;",
+       "  out.textContent = count;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", take",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Stop at five",
+     "task": "<p>Count up from 0, but stop at 5. More clicks change nothing.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Counter</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click counter</h1>",
+      "  <button id=\"go\">Add 1</button>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The <code>if</code> lets the number grow only while it is less than 5.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let count = 0;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let count = 0;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function add() {",
+       "  if (count < 5) {",
+       "    count++;",
+       "  }",
+       "  out.textContent = count;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", add",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Next, please",
+     "task": "<p>Each click shows the next name from the array. After the last name, start again with the first one.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>i</code> is the index of the next name. When it is as big as the length of the array, it goes back to 0.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let names = [\"Ana\", \"Bo\", \"Cy\"];",
+       "let i = 0;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let names = [\"Ana\", \"Bo\", \"Cy\"];",
+       "let i = 0;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function next() {",
+       "  out.textContent = names[i];",
+       "  i++;",
+       "  if (i === names.length) {",
+       "    i = 0;",
+       "  }",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", next",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "reading-an-input-box",
+   "lesson": "reading-an-input-box",
+   "title": "Reading an input box",
+   "intro": "<p><code>.value</code> gives you the text in an input box. It is always a string. For maths, turn it into a number with <code>Number()</code>.</p>",
+   "terms": [
+    {
+     "term": "Input box",
+     "say": "A box on the page that people can type in."
+    },
+    {
+     "term": ".value",
+     "say": "The text that is in an input box now."
+    }
+   ],
+   "steps": [
+    "Give the <code>&lt;input&gt;</code> an id in the HTML.",
+    "Find the box and store it.",
+    "Inside the function, read <code>box.value</code>.",
+    "If you need a number, use <code>Number(box.value)</code>.",
+    "Show the answer with <code>textContent</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-input-value.svg",
+     "alt": "From an input box to a number. The box holds 12. box.value gives the string \"12\". Number(box.value) gives the number 12. The string plus 1 gives \"121\". The number plus 1 gives 13."
+    }
+   ],
+   "example": {
+    "title": "shout my name",
+    "intro": "<p>Press Try it and Run. Type a name and click.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Say hello</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Say hello</h1>",
+     "  <label for=\"box\">Your name</label>",
+     "  <input id=\"box\">",
+     "  <button id=\"go\">Say hello</button>",
+     "  <p id=\"out\"></p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "The box is read inside the function, at the moment of the click.",
+     "The value is a string, so <code>.toUpperCase()</code> works on it."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}",
+      "button, input {",
+      "  font-size: 18px;",
+      "  padding: 8px 12px;",
+      "}",
+      "#out {",
+      "  font-size: 24px;",
+      "}"
+     ],
+     "script.js": [
+      "let box =",
+      "  document.querySelector(\"#box\");",
+      "let btn =",
+      "  document.querySelector(\"#go\");",
+      "let out =",
+      "  document.querySelector(\"#out\");",
+      "function shout() {",
+      "  let text = box.value;",
+      "  let big = text.toUpperCase();",
+      "  out.textContent = big;",
+      "}",
+      "btn.addEventListener(",
+      "  \"click\", shout",
+      ");"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "box.textContent",
+     "why": "An input box keeps its text in value. This gives you an empty string.",
+     "right": "box.value"
+    },
+    {
+     "wrong": "let sum = a.value + b.value;",
+     "why": "Both values are strings, so 2 and 3 give 23.",
+     "right": "let x = Number(a.value);\nlet y = Number(b.value);\nlet sum = x + y;"
+    }
+   ],
+   "remember": [
+    "<code>.value</code> gives you a string, even if someone types a number. Use <code>Number()</code> before you do maths.",
+    "Read <code>.value</code> inside the function, so that you get what is in the box at that moment.",
+    "Use <code>.value</code> for an input box and <code>.textContent</code> for a heading or paragraph."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Copy it",
+     "task": "<p>A click puts the text from the box in the paragraph.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Say hello</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Say hello</h1>",
+      "  <label for=\"box\">Your name</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Say hello</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Say hello</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Say hello</h1>",
+      "  <label for=\"box\">Your name</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Say hello</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>value</code> is for the box. <code>textContent</code> is for the paragraph.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function copy() {",
+       "  out.textContent = box.value;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", copy",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Ten years later",
+     "task": "<p>Someone types an age. Show the age in ten years, such as <code>Later: 23</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Your age</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Your age</h1>",
+      "  <label for=\"box\">Your age</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Work it out</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Your age</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Your age</h1>",
+      "  <label for=\"box\">Your age</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Work it out</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Without <code>Number()</code>, 13 + 10 would give 1310.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function later() {",
+       "  let age = Number(box.value);",
+       "  let old = age + 10;",
+       "  let msg = `Later: ${old}`;",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", later",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Shopping list",
+     "task": "<p>A click adds the text in the box to the list and makes the box empty.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Shopping</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Shopping</h1>",
+      "  <label for=\"box\">What do you need?</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Add</button>",
+      "  <ul></ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Shopping</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Shopping</h1>",
+      "  <label for=\"box\">What do you need?</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Add</button>",
+      "  <ul></ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can change <code>box.value</code> too. An empty string makes the box empty.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let list =",
+       "  document.querySelector(\"ul\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let list =",
+       "  document.querySelector(\"ul\");",
+       "function add() {",
+       "  let item =",
+       "    document.createElement(\"li\");",
+       "  item.textContent = box.value;",
+       "  list.append(item);",
+       "  box.value = \"\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", add",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "checking-input",
+   "lesson": "checking-input",
+   "title": "Checking input",
+   "intro": "<p>Never trust an input box. Test for an empty box first, and then for <code>NaN</code>. Show a short message that says how to fix the mistake.</p>",
+   "terms": [
+    {
+     "term": "Validation",
+     "say": "Checking that what someone typed makes sense before you use it."
+    },
+    {
+     "term": ".trim()",
+     "say": "Gives you the text without the spaces at the start and end."
+    },
+    {
+     "term": "Number.isNaN()",
+     "say": "Gives true if a value is NaN, and false if it is not."
+    }
+   ],
+   "steps": [
+    "Read the text and trim it.",
+    "Turn it into a number.",
+    "Is the text empty? Ask for something.",
+    "Is the number <code>NaN</code>? Ask for digits.",
+    "If not, work out the answer."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-check-input.svg",
+     "alt": "Checking input in order. First question: is the text empty? If yes, show Type a number. If no, second question: is it NaN? If yes, show Use digits. If no, work out the answer."
+    }
+   ],
+   "example": {
+    "title": "half of it",
+    "intro": "<p>Press Try it and Run. Test it with 9, with a word and with an empty box.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Half of it</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Half of it</h1>",
+     "  <label for=\"box\">A number</label>",
+     "  <input id=\"box\">",
+     "  <button id=\"go\">Work it out</button>",
+     "  <p id=\"out\"></p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "<code>msg</code> starts with the answer.",
+     "If a test finds a problem, the message replaces it.",
+     "The last line shows whatever is in <code>msg</code>."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}",
+      "button, input {",
+      "  font-size: 18px;",
+      "  padding: 8px 12px;",
+      "}",
+      "#out {",
+      "  font-size: 24px;",
+      "}"
+     ],
+     "script.js": [
+      "let box =",
+      "  document.querySelector(\"#box\");",
+      "let btn =",
+      "  document.querySelector(\"#go\");",
+      "let out =",
+      "  document.querySelector(\"#out\");",
+      "function half() {",
+      "  let text = box.value.trim();",
+      "  let n = Number(text);",
+      "  let msg = n / 2;",
+      "  if (text === \"\") {",
+      "    msg = \"Type a number.\";",
+      "  } else if (Number.isNaN(n)) {",
+      "    msg = \"Use digits.\";",
+      "  }",
+      "  out.textContent = msg;",
+      "}",
+      "btn.addEventListener(",
+      "  \"click\", half",
+      ");"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "if (n === NaN) {",
+     "why": "This is always false, even when n is NaN.",
+     "right": "if (Number.isNaN(n)) {"
+    },
+    {
+     "wrong": "if (box === \"\") {",
+     "why": "box is the element. You want the text in it.",
+     "right": "if (box.value === \"\") {"
+    }
+   ],
+   "remember": [
+    "Check for an empty box first, because <code>Number(\"\")</code> gives 0, not <code>NaN</code>.",
+    "Use <code>Number.isNaN(n)</code>. The test <code>n === NaN</code> is always false.",
+    "Tell people how to fix the mistake, with a short message on the page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Do not leave it empty",
+     "task": "<p>If the box is empty, show <code>Type a name.</code> If not, show <code>Thanks!</code></p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Say hello</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Say hello</h1>",
+      "  <label for=\"box\">Your name</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Say hello</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Say hello</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Say hello</h1>",
+      "  <label for=\"box\">Your name</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Say hello</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>trim()</code> makes a box with only spaces count as empty.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function check() {",
+       "  let text = box.value.trim();",
+       "  let msg = \"Thanks!\";",
+       "  if (text === \"\") {",
+       "    msg = \"Type a name.\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", check",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Number or not?",
+     "task": "<p>Show <code>A number</code> if the text is a number, and <code>Not a number</code> if it is not. If the box is empty, show <code>Empty</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Double it</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Double it</h1>",
+      "  <label for=\"box\">A number</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Double it</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Double it</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Double it</h1>",
+      "  <label for=\"box\">A number</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Double it</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The empty test comes first, because <code>Number(\"\")</code> is 0, and 0 is a number.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function check() {",
+       "  let text = box.value.trim();",
+       "  let n = Number(text);",
+       "  let msg = \"A number\";",
+       "  if (text === \"\") {",
+       "    msg = \"Empty\";",
+       "  } else if (Number.isNaN(n)) {",
+       "    msg = \"Not a number\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", check",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "One to ten",
+     "task": "<p>Accept only numbers from 1 to 10. Show <code>OK</code> for those. For anything else, show <code>Type 1 to 10.</code></p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Double it</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Double it</h1>",
+      "  <label for=\"box\">A number</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Double it</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Double it</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Double it</h1>",
+      "  <label for=\"box\">A number</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Double it</button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>An empty box gives 0, which is too small. A word gives <code>NaN</code>, and every size comparison with <code>NaN</code> is false. So one test is enough here.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function check() {",
+       "  let n = Number(box.value);",
+       "  let msg = \"Type 1 to 10.\";",
+       "  if (n >= 1 && n <= 10) {",
+       "    msg = \"OK\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", check",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "other-events",
+   "lesson": "other-events",
+   "title": "Other events",
+   "intro": "<p><code>addEventListener</code> works with many events. Use <code>\"input\"</code> for changes to a box, <code>\"keydown\"</code> for keys and <code>\"mouseover\"</code> for the mouse pointer. The browser gives your function an event object with more facts.</p>",
+   "terms": [
+    {
+     "term": "\"input\"",
+     "say": "The event for each change to the text in an input box."
+    },
+    {
+     "term": "\"keydown\"",
+     "say": "The event for pressing a key."
+    },
+    {
+     "term": "Event object",
+     "say": "Facts about the event, which the browser gives to your function."
+    },
+    {
+     "term": "\"mouseover\"",
+     "say": "The event for moving the mouse pointer onto an element."
+    }
+   ],
+   "steps": [
+    "Choose the event that fits.",
+    "Write the function.",
+    "If you need facts about the event, add the parameter <code>event</code>.",
+    "Add the listener with the right event name."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-event-types.svg",
+     "alt": "Four events. \"click\" is a click or a tap. \"input\" is each change to the text in a box. \"keydown\" is a key going down. \"mouseover\" is the mouse pointer moving onto an element."
+    }
+   ],
+   "example": {
+    "title": "letters left",
+    "intro": "<p>Press Try it and Run. Then type in the box.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Live text</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Live text</h1>",
+     "  <label for=\"box\">Type here</label>",
+     "  <input id=\"box\">",
+     "  <p id=\"out\">Nothing yet</p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "The function runs at each change, so the number is always right.",
+     "<code>.length</code> counts the characters in the box."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}",
+      "button, input {",
+      "  font-size: 18px;",
+      "  padding: 8px 12px;",
+      "}",
+      "#out {",
+      "  font-size: 24px;",
+      "}"
+     ],
+     "script.js": [
+      "let box =",
+      "  document.querySelector(\"#box\");",
+      "let out =",
+      "  document.querySelector(\"#out\");",
+      "function left() {",
+      "  let n = 20 - box.value.length;",
+      "  let msg = `${n} left`;",
+      "  out.textContent = msg;",
+      "}",
+      "box.addEventListener(",
+      "  \"input\", left",
+      ");"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "function press() {\n  let k = event.key;",
+     "why": "Add the parameter, so that your function gets the event.",
+     "right": "function press(event) {\n  let k = event.key;"
+    },
+    {
+     "wrong": "if (event.key === \"enter\") {",
+     "why": "Key names have capital letters, such as Enter and Shift.",
+     "right": "if (event.key === \"Enter\") {"
+    }
+   ],
+   "remember": [
+    "Use <code>\"input\"</code> when the page should change while someone types.",
+    "<code>event.key</code> tells you which key was pressed, such as <code>\"Enter\"</code>.",
+    "Phones have no mouse pointer, so do not hide anything important behind <code>\"mouseover\"</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Live greeting",
+     "task": "<p>While someone types a name, show <code>Hi</code> and the name in the paragraph.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>With <code>\"input\"</code>, you do not need a button.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function greet() {",
+       "  let msg = `Hi ${box.value}`;",
+       "  out.textContent = msg;",
+       "}",
+       "box.addEventListener(",
+       "  \"input\", greet",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Too long",
+     "task": "<p>Make the text in the paragraph say <code>Too long</code> when the box has more than 8 characters, and <code>OK</code> when it does not.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The test runs at each change, so the message goes back to OK when you delete letters.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function check() {",
+       "  let msg = \"OK\";",
+       "  if (box.value.length > 8) {",
+       "    msg = \"Too long\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "box.addEventListener(",
+       "  \"input\", check",
+       ");"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Up and down",
+     "task": "<p>Start at 0. In the box, the <code>ArrowUp</code> key adds 1 and the <code>ArrowDown</code> key takes 1 away. Show the number in the paragraph.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Live text</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Live text</h1>",
+      "  <label for=\"box\">Type here</label>",
+      "  <input id=\"box\">",
+      "  <p id=\"out\">Nothing yet</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Click in the box before you press the keys. This task needs a real keyboard.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 0;",
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 0;",
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function press(event) {",
+       "  let k = event.key;",
+       "  if (k === \"ArrowUp\") {",
+       "    n++;",
+       "  } else if (k === \"ArrowDown\") {",
+       "    n--;",
+       "  }",
+       "  out.textContent = n;",
+       "}",
+       "box.addEventListener(",
+       "  \"keydown\", press",
+       ");"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "timers",
+   "lesson": "timers",
+   "title": "Timers",
+   "intro": "<p><code>setTimeout</code> runs a function once, after a wait. <code>setInterval</code> runs it again and again, until you stop it with <code>clearInterval</code>. Times are in milliseconds.</p>",
+   "terms": [
+    {
+     "term": "Timer",
+     "say": "Code that runs later, or again and again."
+    },
+    {
+     "term": "Millisecond",
+     "say": "A very short time. There are 1000 milliseconds in one second."
+    },
+    {
+     "term": "setTimeout()",
+     "say": "Runs a function once, after a wait."
+    },
+    {
+     "term": "setInterval()",
+     "say": "Runs a function again and again, with the same wait each time."
+    },
+    {
+     "term": "clearInterval()",
+     "say": "Stops a timer that repeats."
+    }
+   ],
+   "steps": [
+    "Write the function that should run.",
+    "For one run, use <code>setTimeout</code> with the function name and the time.",
+    "To repeat, use <code>setInterval</code> and keep the timer in a variable.",
+    "Decide when the timer should stop.",
+    "Stop it with <code>clearInterval</code> and that variable."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-set-interval.svg",
+     "alt": "setInterval as a countdown. The page shows 3 at the start, 2 after 1 second, 1 after 2 seconds and 0 after 3 seconds. Then clearInterval(timer) stops the timer."
+    }
+   ],
+   "example": {
+    "title": "a clock that counts",
+    "intro": "<p>Press Try it and Run. The number goes up each second.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Clock</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Clock</h1>",
+     "  <p id=\"out\">0</p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "There is no <code>clearInterval</code>, so this clock runs until you close the page or press Run again.",
+     "<code>tick</code> has no brackets in the last line."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}",
+      "button, input {",
+      "  font-size: 18px;",
+      "  padding: 8px 12px;",
+      "}",
+      "#out {",
+      "  font-size: 24px;",
+      "}"
+     ],
+     "script.js": [
+      "let n = 0;",
+      "let out =",
+      "  document.querySelector(\"#out\");",
+      "function tick() {",
+      "  n++;",
+      "  out.textContent = n;",
+      "}",
+      "setInterval(tick, 1000);"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "setTimeout(hi(), 1000);",
+     "why": "The brackets run hi straight away.",
+     "right": "setTimeout(hi, 1000);"
+    },
+    {
+     "wrong": "setTimeout(hi, 5);",
+     "why": "This is 5 milliseconds, not 5 seconds.",
+     "right": "setTimeout(hi, 5000);"
+    },
+    {
+     "wrong": "clearInterval(tick);",
+     "why": "tick is the function. clearInterval needs the timer.",
+     "right": "clearInterval(timer);"
+    }
+   ],
+   "remember": [
+    "Timers count in milliseconds, so 1000 is one second.",
+    "<code>setTimeout</code> runs once. <code>setInterval</code> repeats until you use <code>clearInterval</code>.",
+    "The code after <code>setTimeout</code> does not wait. It runs first."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Wait for it",
+     "task": "<p>After 2 seconds, change the paragraph to <code>Surprise!</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2 seconds is 2000 milliseconds.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function pop() {",
+       "  out.textContent = \"Surprise!\";",
+       "}",
+       "setTimeout(pop, 2000);"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Count to ten",
+     "task": "<p>Count up from 0, once every 200 milliseconds. Stop at 10.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Clock</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Clock</h1>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Clock</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Clock</h1>",
+      "  <p id=\"out\">0</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Keep the timer in a variable, so that you can stop it.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 0;",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 0;",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function tick() {",
+       "  n++;",
+       "  out.textContent = n;",
+       "  if (n === 10) {",
+       "    clearInterval(timer);",
+       "  }",
+       "}",
+       "let timer =",
+       "  setInterval(tick, 200);"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Blinking text",
+     "task": "<p>Toggle the class <code>off</code> on the paragraph every half second. Stop after 6 times, so that people can read it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>6 is even, so the class is off at the end and you can see the text. Text that never stops blinking is hard to read.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".off {",
+       "  visibility: hidden;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 0;",
+       "let out =",
+       "  document.querySelector(\"#out\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".off {",
+       "  visibility: hidden;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 0;",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function blink() {",
+       "  out.classList.toggle(\"off\");",
+       "  n++;",
+       "  if (n === 6) {",
+       "    clearInterval(timer);",
+       "  }",
+       "}",
+       "let timer =",
+       "  setInterval(blink, 500);"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

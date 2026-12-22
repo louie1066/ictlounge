@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>With or without brackets. "click", hi gives the browser the function, so it runs at each click. "click", hi() runs the function straight away, when the page loads, and a click does nothing.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With or without brackets?</text>
+  <rect x="20" y="62" width="600" height="174" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="100" font-size="25" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Right</text>
+  <rect x="40" y="120" width="240" height="64" rx="10" fill="#0b1220"/>
+  <text y="161.1" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="74.2 89.8 105.4 121.0 136.6 152.2 167.8" fill="#86efac">"click"</tspan><tspan x="183.4 199.0" fill="#e2e8f0">, </tspan><tspan x="214.6 230.2" fill="#93c5fd">hi</tspan></text>
+  <path d="M290 152H322" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="334" y="142" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The browser gets the name.</text>
+  <text x="334" y="178" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">hi runs at each click.</text>
+  <rect x="20" y="250" width="600" height="174" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="40" y="288" font-size="25" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Wrong</text>
+  <rect x="40" y="308" width="240" height="64" rx="10" fill="#0b1220"/>
+  <text y="349.1" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="58.6 74.2 89.8 105.4 121.0 136.6 152.2" fill="#86efac">"click"</tspan><tspan x="167.8 183.4" fill="#e2e8f0">, </tspan><tspan x="199.0 214.6" fill="#93c5fd">hi</tspan><tspan x="230.2 245.8" fill="#fca5a5">()</tspan></text>
+  <path d="M290 340H322" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="334" y="330" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">hi runs now, only once.</text>
+  <text x="334" y="366" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">A click does nothing.</text>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Brackets mean: run it now.</text>
+</svg>

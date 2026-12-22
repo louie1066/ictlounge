@@ -12,7 +12,7 @@
    7. Console mode: one Web Worker per run, with Stop and a 3 second limit
    8. Page mode: the preview page (sandbox="allow-scripts", no allow-same-origin) and hidden check pages
    9. Checks for Submit: output, uses, no_var, runs, code_has, code_lacks, dom_text, dom_style, dom_count, dom_class,
-      click_then, input_then
+      click_then, input_then (both may have "random", a fixed Math.random, and "rounds", more turns on the same page)
 
    Why this is safe:
    - Console mode runs in a Web Worker: it has no page, no localStorage and no cookies, and fetch, XMLHttpRequest, indexedDB,
@@ -607,6 +607,9 @@
       rt.run(cfg.code);
     };
     if (!cfg.probe) { return; }
+    if (cfg.probe.action && cfg.probe.action.random != null) {   // a fixed "random" number, so a game with a secret number can be checked
+      Math.random = function () { return cfg.probe.action.random; };
+    }
     // Hidden check page: after load, do the clicks and typing, wait, then measure
     var doc = document;
     function find(sel) { try { return doc.querySelector(sel); } catch (e) { return null; } }
@@ -655,6 +658,16 @@
     }
     function act(c, next) {
       var steps = [];
+      addSteps(c, steps);
+      (c.rounds || []).forEach(function (r) { addSteps(r, steps); });   // more turns on the same page: { inputs, key, keyOn, hover, click, times }
+      (function go() {
+        var s = steps.shift();
+        if (!s) { setT(next, Math.min(5000, c.wait || 0) + 30); return; }
+        try { s(); } catch (e) { rt.report(e); }
+        setT(go, 20);
+      }());
+    }
+    function addSteps(c, steps) {
       (c.inputs || []).forEach(function (inp) { steps.push(function () {
         var box = find(inp.selector);
         if (!box) { return; }
@@ -670,12 +683,6 @@
       }); }
       if (c.hover) { steps.push(function () { var h = find(c.hover); if (h) { h.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })); } }); }
       for (var t = 0; t < (c.click ? (c.times || 1) : 0); t++) { steps.push(function () { var b = find(c.click); if (b) { b.click(); } }); }
-      (function go() {
-        var s = steps.shift();
-        if (!s) { setT(next, Math.min(5000, c.wait || 0) + 30); return; }
-        try { s(); } catch (e) { rt.report(e); }
-        setT(go, 20);
-      }());
     }
     var setT = window.setTimeout.bind(window);   // the learner's code may change setTimeout; this copy is taken first
     window.addEventListener("load", function () {
