@@ -148,7 +148,8 @@
     "LEFT", "RIGHT", "MID", "FIND", "LEN", "TRIM", "VALUE",   // this line: Excel Advanced, Section 2
     "DATE", "DAY", "MONTH", "YEAR", "WEEKDAY", "TIME",   // Excel Advanced, Section 3
     "IFS", "MAXIFS", "MINIFS", "MAXA", "IFERROR", "ISERROR",   // Excel Advanced, Section 4
-    "MATCH", "INDEX", "LOOKUP", "TRANSPOSE"];   // Excel Advanced, Section 5
+    "MATCH", "INDEX", "LOOKUP", "TRANSPOSE",   // Excel Advanced, Section 5
+    "SUBTOTAL"];   // Excel Advanced, Section 7
 
   /* A reference to another sheet or file: Prices!A2, 'Price list'!A2, prices.csv!A2 or [prices.csv]prices!A2. The key of such a cell is
      the sheet's name in capitals, ! and the cell: PRICES!A2. */
@@ -630,6 +631,34 @@
     if (isErr(v)) { v = a[1].type === "blank" ? null : evalNode(a[1], get); }
     return v === null ? 0 : v;
   }
+  /* SUBTOTAL (Excel Advanced, Section 7). get.off says which rows are hidden: "f" by a filter (always left out), "h" by hand or in a closed group
+     (left out by 101 to 111 only). Cells that hold a SUBTOTAL formula themselves are left out too, so nothing is counted twice. */
+  function subtotalFn(node, get) {
+    needArgs(node, 2, 255);
+    var n = Math.trunc(toNum(evalNode(node.args[0], get))), byHand = n > 100, k = byHand ? n - 100 : n, vals = [], nums, m, sq;
+    if (!(k >= 1 && k <= 11)) { throw new XlError("#VALUE!"); }
+    node.args.slice(1).forEach(function (arg) {
+      rangeKeysOf(arg).forEach(function (key) {
+        var off = get.off && key.indexOf("!") === -1 ? get.off[parseRef(key).row] : "";
+        if (off === "f" || off && byHand || get.raw && /(^|[^A-Za-z0-9_.])SUBTOTAL\s*\(/i.test(get.raw(key))) { return; }
+        var v = get(key);
+        if (v !== null) { vals.push(v); }
+      });
+    });
+    if (k === 3) { return vals.length; }
+    if (k !== 2) { vals.forEach(function (v) { if (isErr(v)) { throw v; } }); }
+    nums = vals.filter(function (v) { return typeof v === "number"; });
+    var sum = nums.reduce(function (t, x) { return t + x; }, 0), c = nums.length;
+    if (k === 2) { return c; }
+    if (k === 9) { return sum; }
+    if (k === 4 || k === 5) { return c ? Math[k === 4 ? "max" : "min"].apply(null, nums) : 0; }
+    if (k === 6) { return c ? nums.reduce(function (t, x) { return t * x; }, 1) : 0; }
+    if (c < (k === 7 || k === 10 ? 2 : 1)) { throw new XlError("#DIV/0!"); }
+    m = sum / c;
+    if (k === 1) { return m; }
+    sq = nums.reduce(function (t, x) { return t + (x - m) * (x - m); }, 0) / (k === 7 || k === 10 ? c - 1 : c);
+    return k === 7 || k === 8 ? Math.sqrt(sq) : sq;
+  }
   function callFn(node, get) {
     var name = node.name, args = node.args;
     if (FUNCS.indexOf(name) === -1) { throw new XlError("#NAME?"); }
@@ -638,6 +667,7 @@
       case "LEFT": case "RIGHT": case "MID": case "FIND": case "LEN": case "TRIM": case "VALUE": return textFn(node, get);
       case "DATE": case "DAY": case "MONTH": case "YEAR": case "WEEKDAY": case "TIME": return dateFn(node, get);
       case "IFS": case "MAXIFS": case "MINIFS": case "MAXA": case "IFERROR": case "ISERROR": return decideFn(node, get);
+      case "SUBTOTAL": return subtotalFn(node, get);
       case "SUM": needArgs(node, 1, 255); return numbersOf(args, get).reduce(function (s, x) { return s + x; }, 0);
       case "AVERAGE":
         needArgs(node, 1, 255);
@@ -766,7 +796,7 @@
 
   /* cells: { "B2": "raw text as typed" }. Returns { value(key), info(key) }: value is null, a number, text, true/false or an
      XlError; info(key).syntax holds a message when a formula cannot be read; info(key).circular is true for a loop. */
-  function makeSheet(cells, names, other) {   // other: the second sheet, { key: "PRICES", cells } (only typed values, no formulas)
+  function makeSheet(cells, names, other, off) {   // other: the second sheet, { key: "PRICES", cells } (only typed values, no formulas); off: the hidden rows, for SUBTOTAL (see rowsOff)
     var cache = {}, busy = {}, notes = {};
     var hasNames = !!names && Object.keys(names).length > 0, spills = {};
     /* Spilling: =TRANSPOSE(A1:B4) in one cell fills a block of cells. at: each filled cell, with the cell its value comes from and the cell
@@ -837,6 +867,8 @@
       cache[key] = v;
       return v;
     }
+    value.off = off || null;
+    value.raw = function (key) { var i = key.lastIndexOf("!"); return String((i === -1 || !other || key.slice(0, i) !== other.key ? cells[key.slice(i + 1)] : other.cells[key.slice(i + 1)]) || ""); };
     function calc(raw) {   // a formula that is not in a cell (a conditional formatting rule): its result, or an XlError
       try { var ast = parseFormula(raw.slice(1)); return evalNode(hasNames ? resolveNames(ast, names) : ast, value); }
       catch (e) { if (e instanceof XlError) { return e; } return new XlError("#NAME?"); }
@@ -1417,6 +1449,13 @@
         if (!critPass(flt.crit[L], v, fmtValue(v, (fmts || {})[k], raw))) { out[r] = true; }
       }
     });
+    return out;
+  }
+  // Every row that does not show: {row: "f"} for a filter, {row: "h"} for rows hidden by hand or in a closed group (byHand: {row: true})
+  function rowsOff(cells, fmts, flt, byHand) {
+    var out = {}, f = hiddenRows(cells, fmts, flt);
+    Object.keys(byHand || {}).forEach(function (r) { out[r] = "h"; });
+    Object.keys(f).forEach(function (r) { out[r] = "f"; });
     return out;
   }
   /* Solution lines for sorting and filtering (the words are Excel's own):
@@ -2296,8 +2335,8 @@
      ex: { start: {cells, fmts} (the starting sheet), filter, chart, cf (the conditional formatting rules) }. */
   function runChecks(checks, cells, fmts, ex) {
     ex = ex || {};
-    var sheet = makeSheet(cells, ex.names, ex.other);
     fmts = fmts || {};
+    var sheet = makeSheet(cells, ex.names, ex.other, ex.off || rowsOff(cells, fmts, ex.filter));
     return (checks || []).map(function (c) {
       if (c.on === 2 && ex.second) { return runChecks([Object.assign({}, c, { on: 0 })], ex.second.cells, ex.second.fmts, ex.second)[0]; }   // Excel Advanced: a check on the second sheet
       if (ADV() && ADV().checks.indexOf(c.type) !== -1) {
@@ -2470,7 +2509,7 @@
     var cells = {};      // every cell's raw text, as now
     var fmts = {};       // every cell's formats, as now (see 4b); cfg.fmt holds the starting formats
     var flt = null;      // the filter, as now (see 4c), or null when there are no filter arrows; cfg.flt holds the starting filter
-    var hidden = {};     // the rows the filter hides now: {row: true}
+    var hidden = {}, off = {};     // the rows that do not show now (the same list twice): {row: "f" for the filter, "h" by hand or in a closed group}
     var chart = null;    // the chart, as now (see 4d), or null; cfg.chart holds the starting chart
     var cf = [];         // the conditional formatting rules, newest first (see 4e); cfg.cf holds the starting rules
     var dv = [];         // the data validation rules, newest first (see 4f); cfg.dv holds the starting rules
@@ -2722,7 +2761,7 @@
     if (cfg.adv.length) {   // what js/excel-advanced.js may read and change here
       adv = ADV().attach({
         cfg: cfg, sheet: o.sheet, n: n, coarse: coarse, root: root, scroll: scroll, tds: tds, colHeads: colHeads, rowHeads: rowHeads, cellIn: cellIn, bar: bar, elx: elx,
-        get: function () { return { cells: cells, fmts: fmts, dv: dv, cf: cf, names: names, w: widths }; },
+        get: function () { return { cells: cells, fmts: fmts, dv: dv, cf: cf, names: names, w: widths, flt: flt }; }, hidden: function () { return hidden; },
         setNames: function (v) { names = v; }, setDv: function (v) { dv = v; }, use: useSheet, given: given,
         sel: function () { return { col: sel.col, row: sel.row }; }, box: box, select: select, commit: commit, format: format, editing: function () { return editing; },
         pushUndo: function (g) { undo.push(g); if (undo.length > 100) { undo.shift(); } }, clearUndo: function () { undo = newUndo(); }, clearClip: function () { clip = null; }, clip: function () { return clip; },
@@ -2822,7 +2861,7 @@
           cleared = rest.filter(function (k) { return (cells[k] || "") !== ""; });
         }
       }
-      if (op.dp) { op.from = shownDecimals(makeSheet(cells, names, cfg.other).value(selKey()), fmts[selKey()], cells[selKey()] || ""); op.cells = cells; }
+      if (op.dp) { op.from = shownDecimals(makeSheet(cells, names, cfg.other, off).value(selKey()), fmts[selKey()], cells[selKey()] || ""); op.cells = cells; }
       applyOp(fmts, b, op);
       var group = [], all = {};
       Object.keys(before).concat(Object.keys(fmts)).forEach(function (k) { all[k] = 1; });
@@ -3159,7 +3198,7 @@
         var t = inp.value.trim();
         if (t === "") { say("Type a value in the box first, such as 5.", true); inp.focus(); return; }
         if (t.charAt(0) === "=") { say("Type a number or a word in the box. This page does not take a formula or a cell reference there.", true); inp.focus(); return; }
-        var rule = { range: where, op: op, v: cfCrit(t), style: s.value }, sh = makeSheet(cells, names, cfg.other), hits = 0;
+        var rule = { range: where, op: op, v: cfCrit(t), style: s.value }, sh = makeSheet(cells, names, cfg.other, off), hits = 0;
         boxKeys(b).forEach(function (k) { if (cfMeets(rule, sh, cells, k)) { hits++; } });
         closePanel();
         setCf([rule].concat(cf), "New rule on " + where + ": " + cfWords(rule) + ". " + (hits === 1 ? "1 cell meets" : hits + " cells meet") + " the rule now.");
@@ -3192,7 +3231,7 @@
         if (t.charAt(0) !== "=" || t.length < 2) { say("Start the rule with =, such as =" + top + ">10.", true); inp.focus(); return; }
         var bad = syntaxProblem(t);
         if (bad) { say(bad, true); inp.focus(); return; }
-        var rule = { range: where, op: "formula", v: t, style: s.value }, sh = makeSheet(cells, names, cfg.other), hits = 0;
+        var rule = { range: where, op: "formula", v: t, style: s.value }, sh = makeSheet(cells, names, cfg.other, off), hits = 0;
         boxKeys(b).forEach(function (k) { if (cfMeets(rule, sh, cells, k)) { hits++; } });
         closePanel();
         setCf([rule].concat(cf), "New rule on " + where + ": " + cfWords(rule) + ". It colours " + (hits === 1 ? "1 cell" : hits + " cells") + " now.");
@@ -3357,7 +3396,7 @@
     }
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); if (alerting) { cancel(); focusGrid(); return; } closePanel(); say("Cancelled. Nothing changed."); } });
     function colType(col, r1, r2) {   // "date", "number" or "text": what most of the column holds (for the words on the sort buttons)
-      var sh = makeSheet(cells, names, cfg.other), nums = 0, dates = 0, texts = 0;
+      var sh = makeSheet(cells, names, cfg.other, off), nums = 0, dates = 0, texts = 0;
       for (var r = r1; r <= r2; r++) {
         var k = refKey(col, r), raw = cells[k] || "";
         if (raw === "") { continue; }
@@ -3367,11 +3406,12 @@
       return nums > texts ? (dates > nums / 2 ? "date" : "number") : "text";
     }
     var ORDER = { text: ["A to Z", "Z to A"], number: ["Smallest to Largest", "Largest to Smallest"], date: ["Oldest to Newest", "Newest to Oldest"] };
-    function headName(col, row) { var t = display(makeSheet(cells, names, cfg.other).value(refKey(col, row))); return t ? "\u201c" + t + "\u201d" : "column " + numToCol(col); }
+    function headName(col, row) { var t = display(makeSheet(cells, names, cfg.other, off).value(refKey(col, row))); return t ? "\u201c" + t + "\u201d" : "column " + numToCol(col); }
     function visibleRows(b) { return rowsOf(b).filter(function (r) { return !hidden[r]; }); }
     /* Sorts box b by column col. header: the top row stays where it is. Every row moves as a whole, with its formats. */
     function sortIn(b, col, desc, header, more) {   // more: the levels under the first, [{col, desc}]
       closePanel(false);
+      if (adv && adv.stopSort(b)) { return; }
       var data = { c1: b.c1, c2: b.c2, r1: b.r1 + (header ? 1 : 0), r2: b.r2 };
       if (data.r2 <= data.r1) { say("There is only one row to sort. Select a cell in a table with more rows.", true); return; }
       if (mergesIn(fmts, data).length) { say("Excel cannot sort these rows because some of the cells are merged. Unmerge them first.", true); return; }
@@ -3507,12 +3547,12 @@
       if (undo.length > 100) { undo.shift(); }
       flt = nf;
       paint();
-      if (hidden[sel.row]) { select(sel.col, boxOf(flt.box).r1, true); }
+      if (hidden[sel.row] && flt) { select(sel.col, boxOf(flt.box).r1, true); }
       if (o.onChange) { o.onChange(edits()); }
       return true;
     }
     function records() {
-      var fb = boxOf(flt.box), all = fb.r2 - fb.r1, shown = all - Object.keys(hidden).length;
+      var fb = boxOf(flt.box), all = fb.r2 - fb.r1, shown = all - Object.keys(hidden).filter(function (r) { return hidden[r] === "f"; }).length;
       return shown + " of " + all + " records found.";
     }
     function toggleFilter() {
@@ -3704,7 +3744,7 @@
       if (locked(key)) { lockedMsg(key); return; }
       panelOpen("Choose for " + key, "xl-droplist");
       var list = elx("div", "xl-nl-list");
-      dvItems(rule, makeSheet(cells, names, cfg.other)).forEach(function (t) {
+      dvItems(rule, makeSheet(cells, names, cfg.other, off)).forEach(function (t) {
         var bt = elx("button", "quiz-button pdf-secondary xl-nl-item", t);
         bt.type = "button";
         bt.addEventListener("click", function () { closePanel(false); setCell(key, t); bar.value = cells[key] || ""; focusGrid(); say(key + " now shows " + t + "."); });
@@ -3719,7 +3759,7 @@
       if (!flt) { return; }
       if (cfg.lockAll) { say("This sheet is a solution to look at. Try the filter in the practice sheet."); return; }
       var fb = boxOf(flt.box), L = numToCol(col), name = headName(col, fb.r1), crit = flt.crit[L] || null;
-      var type = colType(col, fb.r1 + 1, fb.r2), sh = makeSheet(cells, names, cfg.other);
+      var type = colType(col, fb.r1 + 1, fb.r2), sh = makeSheet(cells, names, cfg.other, off);
       panelOpen("Filter arrow: column " + L + " (" + name + ")", "xl-panel--filter");
       var sorts = elx("div", "xl-panel-row");
       ORDER[type].forEach(function (w, i) {
@@ -3937,7 +3977,7 @@
         if (td.colSpan > 1) { td.colSpan -= pg.hc.filter(function (h) { var n = colToNum(h); return n > ref.col && n < ref.col + td.colSpan; }).length; }
         var f = fmts[key] || {};
         if (!showF && td.colSpan === 1 && td.classList.contains("xl-k-number") && textPx(td.firstChild.textContent, f) > widths[L]) {
-          td.firstChild.textContent = fitNumber(makeSheet(cells, names, cfg.other).value(key), f, cells[key] || "", widths[L]);
+          td.firstChild.textContent = fitNumber(makeSheet(cells, names, cfg.other, off).value(key), f, cells[key] || "", widths[L]);
         }
       });
     }
@@ -3952,7 +3992,8 @@
     }
     function paint() {
       paintFile();
-      var sh = makeSheet(cells, names, cfg.other);
+      off = rowsOff(cells, fmts, flt, adv ? adv.handRows() : null);
+      var sh = makeSheet(cells, names, cfg.other, off);
       var anyCirc = false;
       Object.keys(tds).forEach(function (key) {
         var td = tds[key], raw = cells[key] || "";
@@ -3992,7 +4033,7 @@
         var w = !showF ? widths[L] : cfg.page ? widths[L] * 2 : Math.max(widths[L], 130);
         cols.forEach(function (col) { if (col.getAttribute("data-col") === L) { col.style.width = w + "px"; } });
       }
-      var tw = 44; for (var L2 in widths) { if (!cfg.page || pg.hc.indexOf(L2) === -1) { tw += !showF ? widths[L2] : cfg.page ? widths[L2] * 2 : Math.max(widths[L2], 130); } }
+      var tw = 44 + (adv ? adv.gutter() : 0); for (var L2 in widths) { if (!cfg.page || pg.hc.indexOf(L2) === -1) { tw += !showF ? widths[L2] : cfg.page ? widths[L2] * 2 : Math.max(widths[L2], 130); } }
       table.style.width = tw + "px";
       if (adv) { adv.freeze(); }
       if (anyCirc && !circSaid) { circSaid = true; say("Circular reference: a formula uses its own cell, so it can never finish. Excel shows a warning and the cell shows 0.", true); }
@@ -4138,7 +4179,7 @@
     // Rows the filter hides are taken out of the grid (their row numbers are skipped); the other row numbers in the table turn blue
     // while a filter is on, and each header cell gets a filter arrow (a funnel when that column is filtered), as in Excel
     function paintFilter() {
-      hidden = hiddenRows(cells, fmts, flt);
+      hidden = off;
       var fb = flt && boxOf(flt.box), active = !!fb && Object.keys(flt.crit).length > 0;
       for (var r = 1; r <= cfg.rows; r++) {
         rowHeads[r].parentNode.style.display = hidden[r] ? "none" : "";
@@ -4213,7 +4254,7 @@
     function keepInView(key) {
       var td = tds[key];
       if (!td) { return; }
-      var fz = adv ? adv.frozen(key) : { h: 0, w: 0, row: false, col: false }, head = 26 + fz.h, left = 44 + fz.w;   // frozen rows and columns cover part of the view
+      var fz = adv ? adv.frozen(key) : { h: 0, w: 0, row: false, col: false }, head = 26 + fz.h, left = 44 + fz.w + (adv ? adv.gutter() : 0);   // frozen rows and columns cover part of the view
       var t = td.offsetTop, b = t + td.offsetHeight, l = td.offsetLeft, rr = l + td.offsetWidth;
       if (fz.row) { /* a frozen row is always in view */ }
       else if (t - head < scroll.scrollTop) { scroll.scrollTop = t - head; }
@@ -4414,7 +4455,7 @@
       if (rule && raw !== editing.before) {   // data validation checks what was typed, before it goes into the cell
         var tryCells = Object.assign({}, cells);
         tryCells[key] = raw;
-        var trySh = makeSheet(tryCells, names, cfg.other);
+        var trySh = makeSheet(tryCells, names, cfg.other, off);
         if (!dvPass(rule, trySh.value(key), trySh)) { openAlert(rule, key, raw); return false; }
       }
       var editing0 = editing.before;
@@ -4426,7 +4467,7 @@
       var auto = adv && raw !== editing0 ? adv.entryFmt(key, raw) : null;   // =DATE(...) makes the cell a date, as in Excel
       if (auto) { setMany([[key, raw, auto]]); } else { setCell(key, raw); }
       bar.value = cells[selKey()] || "";
-      var v = makeSheet(cells, names, cfg.other).value(key);
+      var v = makeSheet(cells, names, cfg.other, off).value(key);
       if (raw !== "") { say(key + " now shows " + ((dateKind(effFmt(fmts[key], raw)) ? fmtValue(v, fmts[key], raw) : display(v)) || "nothing") + (isFormula(raw) ? " (formula " + raw + ")" : "") + "."); }
       return true;
     }
@@ -4906,6 +4947,7 @@
         Object.keys(u[0].cells).forEach(function (k) { cells[k] = u[0].cells[k]; });
         Object.keys(u[0].fmts).forEach(function (k) { fmts[k] = u[0].fmts[k]; });
         names = JSON.parse(JSON.stringify(u[0].names0 || {}));
+        if (u[0].adv0) { adv.restore(u[0].adv0); }
         paint();
         if (o.onChange) { o.onChange(edits()); }
         say(u[0].what ? "Undone: " + u[0].what + "." : "Undone: the rows and columns are back as they were.");
@@ -4929,7 +4971,7 @@
       if (u[0].cf) { markSel(); say("Undone: the conditional formatting is back as it was."); return; }
       if (u[0].dv) { markSel(); say("Undone: the data validation is back as it was."); return; }
       if (u[0].names) { markSel(); say("Undone: the names are back as they were."); return; }
-      if (u[0].flt) { if (hidden[sel.row]) { select(sel.col, boxOf(flt.box).r1, true); } markSel(); say("Undone: the filter is back as it was."); return; }
+      if (u[0].flt) { if (hidden[sel.row] && flt) { select(sel.col, boxOf(flt.box).r1, true); } markSel(); say("Undone: the filter is back as it was."); return; }
       var first = u[0].key || u[0].fkey, n = {}, ub = null;
       u.forEach(function (x) {   // select the cells that changed back, as Excel does
         var k = x.key || x.fkey, rr = parseRef(k);
@@ -5229,7 +5271,7 @@
   if (ADV()) {
     ADV().use({ startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
       startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey,
-      quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr, typedValue: typedValue, currentRegion: currentRegion, shiftFormula: shiftFormula,
+      quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr, typedValue: typedValue, currentRegion: currentRegion, shiftFormula: shiftFormula, insDelCells: insDelCells, startFilter: startFilter, rowsOff: rowsOff,
       parseDataOps: parseDataOps, applyDataOps: applyDataOps, parseFormatOps: parseFormatOps, applyFormatOps: applyFormatOps });
   }
 
