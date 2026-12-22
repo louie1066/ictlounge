@@ -19,4 +19,14 @@ for r, (a, b) in enumerate((("month", "orders"), ("Nov", "1"), ("Dec", "0"), ("J
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "WITH: one step at a time", 21, True)
 c.add(1, "section-1-steps.svg", p)
 
+# 2 Tables That Join Themselves
+p = Pic("A small staff tree. Ada is at the top, Bea and Cal are below her, and Dot and Edie are below Cal")
+for d in ("M240 64V88H130V112", "M240 64V88H350V112", "M350 156V180H280V204", "M350 156V180H420V204"):
+    p.line(d, arrow=False)
+for x, y, name, col in ((240, 20, "Ada", AMBER), (130, 112, "Bea", PURPLE), (350, 112, "Cal", PURPLE), (280, 204, "Dot", GREEN), (420, 204, "Edie", GREEN)):
+    p.rect(x - 52, y, 104, 44, col); p.text(x, y + 30, name, 22, True)
+p.text(110, 232, "manager_id", 18, True, mono=True); p.text(110, 256, "= staff_id", 18, True, mono=True)
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "One table, joined to itself", 21, True)
+c.add(2, "section-2-tree.svg", p)
+
 c.patch()

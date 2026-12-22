@@ -6,6 +6,7 @@ Later sections import the helpers from here: SC3, img, builder, use, run, mark, 
 "err" on an example or a predict quiz is the error it should stop with (tested, then left out of the JSON).
 Run with --test to check every starter fails and every solution passes against Python's sqlite3, and that FACTS are still true."""
 import json
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from make_sql2_section6 import quiz, predict, fill, task   # noqa: E402
 from make_sql2_section8 import deep, end   # noqa: E402
 
 SC3 = Path(__file__).resolve().parent.parent / "content" / "sql-course-3"
-LARGE, SMALL = "shop-large", "shop-small"
+LARGE, SMALL, EXTRA = "shop-large", "shop-small", "shop-extra"   # EXTRA: the small shop with staff and old_customers (make_shop_extra.py)
 mark = s8.mark
 
 
@@ -25,9 +26,9 @@ def img(name, alt):
     return {"src": f"sql-course-3/{name}.svg", "alt": alt, "width": 640, "height": 480}
 
 
-def small():
+def small(first=None):
     """The small shop, with a limit on the work done, so a recursive query with no stopping rule ends with the error "interrupted"."""
-    db, left = s8._small(), [400]
+    db, left = (first or s8._small)(), [400]
 
     def tick():
         left[0] -= 1
@@ -36,9 +37,15 @@ def small():
     return db
 
 
+def _extra():
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    db.deserialize((SC3.parent.parent / "files" / "sql-course" / "shop-extra.db").read_bytes())
+    return db
+
+
 def use(name):
     """run() and mark() start from this database"""
-    s5.fk_db = s8.big if name == LARGE else small
+    s5.fk_db = s8.big if name == LARGE else (lambda: small(_extra)) if name == EXTRA else small
 
 
 ALT1 = {

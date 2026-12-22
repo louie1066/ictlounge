@@ -1,0 +1,272 @@
+/* Markdown Basic course (markdown-course/ pages): reading Markdown. Used by js/html-course.js (the editor, data-course="markdown-course")
+   and js/py-course.js (colours). Needs js/vendor/markdown-it first. Exported as window.MdRun.
+
+   Parts of this file:
+   1. Converter: Markdown to HTML with markdown-it, plus GitHub's extras (tables, crossed-out text, task lists, footnotes, alert boxes,
+      jump links to headings). HTML typed in the Markdown is kept; the preview's sandbox is what stops scripts (js/html-course.js).
+   2. "Check your Markdown": Markdown never shows an error, so this finds marks that did not work and explains each one with its line.
+      It reads markdown-it's own result: a mark is only reported when it is still there as plain text.
+   3. Colours for the code box and examples, with an option to show every space as a dot
+   4. Marking for Submit: code_has / code_lacks read the text as typed; has, count and attr read the finished page; valid = no mistakes */
+(function (G) {
+  "use strict";
+  if (!G.markdownit) { return; }
+
+  function esc(text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function code(text) { return "<code>" + esc(text) + "</code>"; }
+  function short(text, n) { text = String(text).trim(); return text.length > (n || 28) ? text.slice(0, n || 28).trim() + "…" : text; }
+
+  /* ---------- 1. Converter ---------- */
+
+  var ALERTS = { note: "Note", tip: "Tip", important: "Important", warning: "Warning", caution: "Caution" };
+
+  // > [!NOTE] on its own line starts an alert box, as on GitHub
+  function alertBoxes(state) {
+    var t = state.tokens;
+    for (var i = 0; i + 2 < t.length; i++) {
+      if (t[i].type !== "blockquote_open" || t[i + 1].type !== "paragraph_open" || t[i + 2].type !== "inline") { continue; }
+      var m = /^\[!(note|tip|important|warning|caution)\][ \t]*(\n|$)/i.exec(t[i + 2].content);
+      if (!m) { continue; }
+      var kind = m[1].toLowerCase(), depth = 0, j = i;
+      for (; j < t.length; j++) {
+        if (t[j].type === "blockquote_open") { depth++; }
+        if (t[j].type === "blockquote_close" && --depth === 0) { break; }
+      }
+      t[i].tag = "div";
+      t[i].attrSet("class", "md-alert md-alert-" + kind);
+      if (t[j]) { t[j].tag = "div"; }
+      t[i + 2].content = t[i + 2].content.slice(m[0].length);
+      if (t[i + 2].map) { t[i + 2].map = [t[i + 2].map[0] + 1, t[i + 2].map[1]]; }
+      var title = new state.Token("html_block", "", 0);
+      title.content = "<p class=\"md-alert-title\">" + ALERTS[kind] + "</p>\n";
+      if (t[i + 2].content) { t.splice(i + 1, 0, title); } else { t.splice(i + 1, 3, title); }   // the marker's own paragraph is dropped when it holds nothing else
+    }
+  }
+
+  // GitHub's ids for headings: "My hobbies" is #my-hobbies. Only added when the text has a jump link, so "See the HTML" stays simple.
+  function headingIds(state) {
+    if (!/\]\(#|^\s*\[[^\]]+\]:\s*#/m.test(state.src)) { return; }
+    var used = {};
+    state.tokens.forEach(function (tok, i) {
+      if (tok.type !== "heading_open") { return; }
+      var words = (state.tokens[i + 1].children || []).map(function (c) { return /^(text|text_special|code_inline)$/.test(c.type) ? c.content : ""; }).join("");
+      var id = words.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-"), n = used[id];
+      used[id] = (n || 0) + 1;
+      tok.attrSet("id", n ? id + "-" + n : id);
+    });
+  }
+
+  function make() {
+    var md = G.markdownit({ html: true, linkify: true });
+    // Web addresses become links by themselves when they start with http, https or www. A name such as notes.md does not.
+    md.linkify.set({ fuzzyLink: false });
+    md.linkify.add("www.", {
+      validate: function (text, pos) {
+        var m = /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s<]*[^\s<.,:;!?)"'])?/i.exec(text.slice(pos));
+        return m ? m[0].length : 0;
+      },
+      normalize: function (match) { match.url = "http://" + match.url; }
+    });
+    if (G.markdownitFootnote) { md.use(G.markdownitFootnote); }
+    if (G.markdownitTaskLists) { md.use(G.markdownitTaskLists); }
+    md.core.ruler.after("block", "alert_boxes", alertBoxes);
+    md.core.ruler.push("heading_ids", headingIds);
+    return md;
+  }
+  var writer = make(), reader = make();
+  reader.core.ruler.disable("text_join");   // keeps \* apart from a * that did not work
+
+  function toHtml(src) { return writer.render(String(src)); }
+
+  // The finished page for the preview: the HTML with a plain, readable style (close to how GitHub shows Markdown)
+  var STYLE = "body{margin:14px;font:16px/1.5 Arial,Helvetica,sans-serif;color:#1e293b;background:#fff;overflow-wrap:break-word}" +
+    "body>:first-child{margin-top:0}h1,h2,h3,h4,h5,h6{line-height:1.25;margin:1.1em 0 .5em}h1{font-size:2em}h2{font-size:1.5em}h3{font-size:1.25em}" +
+    "h4{font-size:1em}h5{font-size:.875em}h6{font-size:.85em;color:#475569}p,ul,ol,table,pre,blockquote{margin:0 0 1em}" +
+    "li>p{margin:.5em 0}ul ul,ul ol,ol ul,ol ol{margin:0}img{max-width:100%;height:auto}a{color:#1d4ed8}hr{border:0;border-top:3px solid #cbd5e1;margin:1.4em 0}" +
+    "blockquote{padding:0 1em;color:#475569;border-left:4px solid #94a3b8}code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:#e8edf3;padding:.15em .35em;border-radius:4px}" +
+    "pre{background:#eef2f6;padding:12px;border-radius:6px;overflow:auto}pre code{background:none;padding:0}" +
+    "table{border-collapse:collapse}th,td{border:1px solid #94a3b8;padding:6px 12px}th{background:#eef2f6}" +
+    ".contains-task-list{list-style:none;padding-left:.4em}.task-list-item-checkbox{margin-right:.5em}" +
+    ".md-alert{margin:0 0 1em;padding:8px 14px;border-left:5px solid #1d4ed8;background:#eff6ff}.md-alert>:last-child{margin-bottom:0}.md-alert-title{font-weight:700;margin:0 0 4px;color:#1d4ed8}" +
+    ".md-alert-tip{border-color:#15803d;background:#f0fdf4}.md-alert-tip .md-alert-title{color:#15803d}" +
+    ".md-alert-important{border-color:#6d28d9;background:#f5f3ff}.md-alert-important .md-alert-title{color:#6d28d9}" +
+    ".md-alert-warning{border-color:#b45309;background:#fffbeb}.md-alert-warning .md-alert-title{color:#92400e}" +
+    ".md-alert-caution{border-color:#b91c1c;background:#fef2f2}.md-alert-caution .md-alert-title{color:#b91c1c}" +
+    ".footnotes{font-size:.9em}.footnotes-sep{margin-top:2em}";
+  function page(src) {
+    return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><style>" + STYLE + "</style></head><body>\n" + toHtml(src) + "</body></html>";
+  }
+
+  /* ---------- 2. Check your Markdown ---------- */
+
+  // The text of an inline token that is still plain, line by line. \u0001 stands for code, \u0002 for a mark typed with \ before it.
+  function plainLines(tok) {
+    var out = [""];
+    (tok.children || []).forEach(function (c) {
+      if (c.type === "softbreak" || c.type === "hardbreak") { out.push(""); }
+      else if (c.type === "text") { out[out.length - 1] += c.content; }
+      else if (c.type === "code_inline") { out[out.length - 1] += "\u0001"; }
+      else if (c.type === "text_special") { out[out.length - 1] += c.content === c.markup ? c.content : "\u0002"; }   // \\ before a letter or a space is not a mark, so it stays as typed
+    });
+    return out;
+  }
+  var ADDRESS = /[.\/#:@]/;
+
+  /* Returns [{ line, html, tip }] in line order. A tip is good advice, not a mistake: it does not stop a task from passing. */
+  function problems(src) {
+    src = String(src).replace(/\r\n?/g, "\n");
+    var out = [], raw = src.split("\n"), tokens = reader.parse(src, {}), rowLine = 1;
+    function add(line, html, tip) {
+      if (!out.some(function (p) { return p.line === line && p.html === html; })) { out.push({ line: line, html: html, tip: !!tip }); }
+    }
+    var lastLevel = 0, titleLine = 0;
+    tokens.forEach(function (tok, i) {
+      if (tok.map) { rowLine = tok.map[0] + 1; }
+      if (tok.type === "fence") {
+        var last = (raw[tok.map[1] - 1] || "").replace(/^[\s>]+/, "").trim();
+        var closed = tok.map[1] - tok.map[0] > 1 && last.length >= tok.markup.length && last.split("").every(function (ch) { return ch === tok.markup.charAt(0); });
+        if (!closed) { add(rowLine, "The code block that starts on this line is never closed, so everything after it shows as code. Put " + code(tok.markup) + " on a line of its own where the code ends."); }
+        return;
+      }
+      if (tok.type === "code_block") {
+        add(rowLine, "This line starts with four or more spaces, so Markdown shows it as code. Delete the spaces at the start.");
+        return;
+      }
+      if (tok.type === "heading_open") {
+        var level = Number(tok.tag.slice(1));
+        if (tok.markup === "-" || tok.markup === "=") {
+          add(rowLine, "The " + code(tok.markup + tok.markup + tok.markup) + " straight under this text turns it into a heading. For a dividing line, leave a blank line above it.", true);
+        }
+        if (level === 1 && titleLine) { add(rowLine, "This page already has a title on line " + titleLine + ". Use " + code("##") + " for a section.", true); }
+        else if (lastLevel && level > lastLevel + 1) {
+          add(rowLine, "This heading jumps from " + code("######".slice(0, lastLevel)) + " to " + code("######".slice(0, level)) + ". Go down one level at a time: use " + code("######".slice(0, lastLevel + 1)) + ".", true);
+        }
+        if (level === 1 && !titleLine) { titleLine = rowLine; }
+        lastLevel = level;
+        return;
+      }
+      if (tok.type !== "inline") { return; }
+
+      var start = tok.map ? tok.map[0] + 1 : rowLine, lines = plainLines(tok), inText = i > 0 && tokens[i - 1].type === "paragraph_open", m;
+      // Pictures with no words between the square brackets, and links with no address
+      var at = start;
+      (tok.children || []).forEach(function (c) {
+        if (c.type === "softbreak" || c.type === "hardbreak") { at++; }
+        if (c.type === "image" && !c.content.trim()) { add(at, "This picture has no description. Write a few words between the square brackets, like " + code("![A red bus](bus.png)") + "."); }
+        if (c.type === "link_open" && !c.attrGet("href")) { add(at, "This link has no address. Put it between the round brackets, like " + code("[BBC](https://www.bbc.co.uk)") + "."); }
+      });
+
+      // A table with no row of dashes stays as text with | in it
+      if (inText) {
+        var piped = lines.filter(function (l) { return /^\s*\|.*\|/.test(l) || /\S\s*\|\s*\S/.test(l); });
+        if (piped.length > 1 && piped.length === lines.length) {
+          var dashes = lines.some(function (l) { return /-/.test(l) && /^[\s:|\u2014\u2013-]+$/.test(l); });
+          add(start, dashes ? "This table does not work yet. The row of dashes goes under the headings and needs the same number of columns as the headings."
+            : "This table has no row of dashes, so it stays as plain text. Under the headings, add a row such as " + code("|---|---|") + ".");
+        }
+      }
+
+      lines.forEach(function (t, k) {
+        var line = start + k, src1 = raw[line - 1] || "";
+        if (inText) {
+          if ((m = /^\s*(#{1,6})\u00a0/.exec(t))) { add(line, "There is a special space after " + code(m[1]) + ". Delete it, then press the space bar."); }
+          else if (/^\s*#{7,}/.test(t)) { add(line, "There are only six heading levels. Use one to six " + code("#") + " signs."); }
+          else if ((m = /^\s*(#{1,6})([^#\s].*)$/.exec(t))) { add(line, "A heading needs a space after the " + code("#") + ". Write " + code(m[1] + " " + short(m[2])) + "."); }
+          if ((m = /^\s*([-+*])([A-Za-z\[].*)$/.exec(t))) {
+            add(line, "A bullet needs a space after the " + code(m[1]) + ". Write " + code(m[1] + " " + short(m[2])) + "." + (m[1] === "*" ? " For italic text, put a " + code("*") + " at both ends." : ""));
+          }
+          if ((m = /^\s*(\d{1,9}[.)])([A-Za-z\u0001*_].*)$/.exec(t))) { add(line, "A numbered item needs a space after the " + code(m[1].slice(-1)) + ". Write " + code(m[1] + " " + short(m[2].replace(/\u0001/g, "…"))) + "."); }
+        }
+        // ** or __ still on the page: a space just inside the marks, or only one end
+        ["**", "__"].forEach(function (mk) {
+          var q = mk === "**" ? "\\*\\*" : "__", bad = t.indexOf(mk) !== -1 && !/^[\s*_]+$/.test(t);
+          if (!bad) { return; }
+          if (new RegExp(q + "\\s+[^*_]*" + q).test(t) || new RegExp(q + "[^*_\\s][^*_]*\\s+" + q).test(t)) {
+            add(line, "Bold text has no space just inside the marks. Write " + code(mk + "bold" + mk) + ", not " + code(mk + " bold " + mk) + ".");
+          } else if (new RegExp("(^|[\\s(])" + q + "\\S").test(t)) {
+            add(line, "Bold text starts here with " + code(mk) + " but does not end. Put " + code(mk) + " after the last bold word.");
+          } else if (new RegExp("\\S" + q + "($|[\\s.,!?)])").test(t)) {
+            add(line, "There is a " + code(mk) + " here with no " + code(mk) + " before it. Bold text needs the marks at both ends.");
+          }
+        });
+        if ((m = /\(([^()\n]+)\)\[([^\]\n]{2,})\]/.exec(t)) && ADDRESS.test(m[2])) {
+          add(line, "The brackets are the wrong way round. A link is " + code("[words](address)") + ": square brackets first, then round.");
+        }
+        if ((m = /\[([^\[\]]{2,})\]\s+\(([^()\s]+)\)/.exec(t)) && ADDRESS.test(m[2])) {
+          add(line, "There is a space between " + code("]") + " and " + code("(") + ". Delete it, so the two brackets touch.");
+        }
+        if ((m = /\[[^\[\]]*\]\(([^()]*\S\s+\S[^()]*)\)/.exec(t))) {
+          add(line, "An address cannot have a space in it. Take the space out, or rename the file, like " + code(short(m[1].trim().replace(/\s+/g, "-"))) + ".");
+        }
+        // Line breaks (Section 1): \ must be the very last thing on the line, with another line after it
+        if (/\\[ \t]+$/.test(src1) && /\\\s*$/.test(t)) { add(line, "Nothing can come after the " + code("\\") + ", not even a space. Delete the space at the end of this line."); }
+        else if (/\\$/.test(t)) { add(line, "The " + code("\\") + " shows on the page, because no line comes after it in this paragraph. Delete it."); }
+        else if (k < lines.length - 1 && /[^\s] $/.test(src1)) { add(line, "This line ends with one space. A line break needs two spaces, or a " + code("\\") + ".", true); }
+        else if (k < lines.length - 1 && /[^\/:]\/$/.test(t)) { add(line, "For a line break, use a backslash " + code("\\") + ", not " + code("/") + ".", true); }
+      });
+    });
+    out.sort(function (a, b) { return a.line - b.line; });
+    return out;
+  }
+
+  /* ---------- 3. Colours ---------- */
+
+  // spaces: true shows every space as a dot (drawn by CSS on .md-sp, so the text keeps its width and wraps at the same places)
+  function colour(src, spaces) {
+    function txt(s) { return spaces ? esc(s).replace(/ /g, "<span class=\"md-sp\"> </span>") : esc(s); }
+    function span(cls, s) { return s ? "<span class=\"ce-" + cls + "\">" + txt(s) + "</span>" : ""; }
+    var INLINE = /(\\[!-\/:-@\[-`{-~])|(`+)([^`]|[^`][\s\S]*?[^`])\2(?!`)|(!?\[)([^\[\]]*)(\]\()([^()\s]*)([^()]*)(\))|(<\/?[A-Za-z!][^>]*>)|(\*{1,3}|_{1,3}|~~)|(\\$)|(\|)/g;
+    function inline(s, base) {
+      function plain(x) { return base ? span(base, x) : txt(x); }
+      var out = "", last = 0, m;
+      INLINE.lastIndex = 0;
+      while ((m = INLINE.exec(s)) !== null) {
+        out += plain(s.slice(last, m.index));
+        if (m[1]) { out += span("com", m[1]); }
+        else if (m[2]) { out += span("str", m[0]); }
+        else if (m[4]) { out += span("kw", m[4]) + inline2(m[5]) + span("kw", m[6]) + span("str", m[7]) + plain(m[8]) + span("kw", m[9]); }
+        else if (m[10]) { out += span("tag", m[10]); }
+        else { out += span("kw", m[0]); }
+        last = m.index + m[0].length;
+      }
+      return out + plain(s.slice(last));
+    }
+    function inline2(s) { return span("fn", s); }
+    var fence = "";
+    return String(src).split("\n").map(function (line) {
+      var m = /^(\s*(?:>\s?)*)(`{3,}|~{3,})(.*)$/.exec(line);
+      if (fence) {
+        if (m && m[2].charAt(0) === fence.charAt(0) && m[2].length >= fence.length && !m[3].trim()) { fence = ""; return txt(m[1]) + span("kw", m[2]) + txt(m[3]); }
+        return span("str", line);
+      }
+      if (m && m[3].indexOf("`") === -1) { fence = m[2]; return txt(m[1]) + span("kw", m[2]) + span("fn", m[3]); }
+      if ((m = /^( {0,3})(#{1,6})(?=[ \t]|$)(.*)$/.exec(line))) { return txt(m[1]) + span("kw", m[2]) + inline(m[3], "tag"); }
+      if (/^ {0,3}([-*_])([ \t]*\1){2,}[ \t]*$/.test(line)) { return span("kw", line); }
+      if ((m = /^(\s*)((?:[-*+]|\d{1,9}[.)]) (?:\[[ xX]\] )?|>+ ?)(.*)$/.exec(line))) { return txt(m[1]) + span("num", m[2]) + inline(m[3]); }
+      return inline(line);
+    }).join("\n");
+  }
+
+  /* ---------- 4. Marking ---------- */
+
+  // checks as in js/html-course.js. runChecks is HtmlCourse.runChecks, which reads the finished page. Calls back with [{ ok, message }].
+  function mark(checks, src, runChecks, callback) {
+    src = String(src).replace(/\r\n?/g, "\n");
+    var onPage = checks.filter(function (c) { return !/^(code_has|code_lacks|valid)$/.test(c.type); });
+    runChecks(onPage, toHtml(src), function (marks) {
+      var next = 0;
+      callback(checks.map(function (c) {
+        if (onPage.indexOf(c) !== -1) { return marks[next++]; }
+        var ok;
+        if (c.type === "valid") { ok = !problems(src).some(function (p) { return !p.tip; }); }
+        else {
+          var found = (String(src).match(new RegExp(c.pattern, (c.flags || "i").replace("g", "") + "g")) || []).length;
+          ok = c.type === "code_has" ? found >= (c.min || 1) : found === 0;
+        }
+        return { ok: ok, message: ok ? "" : c.fail };
+      }));
+    });
+  }
+
+  G.MdRun = { toHtml: toHtml, page: page, problems: problems, colour: colour, mark: mark };
+}(typeof window !== "undefined" ? window : globalThis));
