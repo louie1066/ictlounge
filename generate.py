@@ -1117,6 +1117,33 @@ def share_bar(root, path, title):
     )
 
 
+NAV_TITLE_MAX = 24   # fits one line of a Previous / Next button on desktop, two on a phone
+NAV_TITLE = re.compile(r'<span class="guide-nav-title">(.*?)</span>', re.S)
+
+
+def nav_title(match):
+    """Shortens a long title on a Previous / Next button. The full title stays as a tooltip."""
+    full = html.unescape(match.group(1))
+    short = re.sub(r"^The (?:10 )?(?:Best-Selling|Biggest) (?:10 )?(.+?) Games(?: of All Time)?$", r"\1 Top 10", full).replace("Sega Master System", "Master System")
+    if len(short) > NAV_TITLE_MAX:
+        short = re.sub(r"\s*\([^)]*\)", "", short)
+    test = " test" if short.endswith(": test") else ""
+    if len(short) > NAV_TITLE_MAX:
+        short = short.removesuffix(": test")
+        head = short.split(":")[0]
+        short = head if ":" in short and len(head) >= 4 else short
+        room = NAV_TITLE_MAX - len(test)
+        if len(short) > room:
+            words = short[:room].split(" ")[:-1]   # whole words only, leaving room for the dots
+            while words and words[-1].strip(",:;").lower() in {"a", "an", "and", "as", "at", "for", "from", "in", "of", "on", "or", "the", "to", "with", "&", "-"}:
+                words.pop()
+            short = (" ".join(words).rstrip(",:;") or short[:room - 1]) + "\u2026"
+        short += test
+    if short == full:
+        return match.group(0)
+    return f'<span class="guide-nav-title" title="{esc(full)}">{esc(short)}</span>'
+
+
 def render_page(template, *, root, title, description, nav_active, content, path=None, extra_head="",
                 image="", og_type="website", image_size=("1200", "630"), share=False):
     """Fill the layout template. root is "" on the home page and "../" elsewhere.
@@ -1166,6 +1193,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
         content = re.sub(r"<h1[^>]*>.*?</h1>", lambda m: ('<div class="tool-head-row">' + m.group(0) + share_html + '</div>\n'
                    '<p class="cc-share-msg" data-share-status role="status" aria-live="polite"></p>'),
                          content, count=1, flags=re.S)
+    content = NAV_TITLE.sub(nav_title, content)
     replacements = {
         "{{root}}": root,
         "{{search_v}}": search_version(),
@@ -4821,11 +4849,11 @@ def blog_post_content(post):
         links = []
         if prev_post:
             links.append(f'<a class="guide-nav-link guide-nav-prev" href="{prev_post["id"]}.html" rel="prev">{ARROW_LEFT}'
-                         f'<span class="guide-nav-text"><span class="guide-nav-label">Previous console</span>'
+                         f'<span class="guide-nav-text"><span class="guide-nav-label">Previous</span>'
                          f'<span class="guide-nav-title">{esc(prev_post["title"])}</span></span></a>')
         if next_post:
             links.append(f'<a class="guide-nav-link guide-nav-next" href="{next_post["id"]}.html" rel="next">'
-                         f'<span class="guide-nav-text"><span class="guide-nav-label">Next console</span>'
+                         f'<span class="guide-nav-text"><span class="guide-nav-label">Next</span>'
                          f'<span class="guide-nav-title">{esc(next_post["title"])}</span></span>{ARROW_RIGHT}</a>')
         pager = f'<nav class="guide-nav" aria-label="Previous and next console">{"".join(links)}</nav>' if links else ""
     body = arrange_blog_figures(post["body"].replace("{{root}}", "../../"))
@@ -5049,7 +5077,7 @@ def timeline_index_foot(tl, crumb):
              f'<a class="guide-nav-link guide-nav-prev" href="../index.html">{ARROW_LEFT}'
              '<span class="guide-nav-text"><span class="guide-nav-label">Back to</span><span class="guide-nav-title">The Blog</span></span></a>'
              f'<a class="guide-nav-link guide-nav-next" href="{first["id"]}.html">'
-             f'<span class="guide-nav-text"><span class="guide-nav-label">Start here: {esc(first["date_label"])}</span>'
+             f'<span class="guide-nav-text"><span class="guide-nav-label">Start here</span>'
              f'<span class="guide-nav-title">{esc(first["title"])}</span></span>{ARROW_RIGHT}</a></nav>')
     return ('<section class="lesson-card blog-article tl-index-foot">\n<footer class="lesson-foot">\n'
             f'{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</footer>\n</section>\n')
