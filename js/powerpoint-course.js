@@ -9,10 +9,11 @@
 
    Parts of this file:
    1. The presentation as data: slides, saved work, what changed
-   2. Checks for Submit: slides, layout, order, text, lines, titles, no_empty, current, show, saved
+   1b. Formats: how text looks, and the bullets
+   2. Checks for Submit: slides, layout, order, text, lines, titles, no_empty, current, show, saved, format, levels, min_size, contrast, few_words, spelling
    3. Solutions as text
    4. Drawing a slide (thumbnails, slide show, phones and examples use the same HTML as ppt_slide_html() in generate.py)
-   5. The editor: ribbon, thumbnails, slide, typing box for phones, Undo, layouts, moving slides, Slide Sorter, Save box, keys
+   5. The editor: ribbon, thumbnails, slide, typing box for phones, Undo, layouts, moving slides, Slide Sorter, text buttons, spelling, Save box, keys
    6. The slide show
    7. Task editor (Submit, Full screen, Reset, Undo reset) and examples on the page ([data-ppt-deck])
 
@@ -30,7 +31,14 @@
    A task's "solution" is the finished presentation as lines: "Slide 1", "Title: Bees", "Subtitle: By Sam", "- In a hive", then what was done:
      "Layout: Two Content" (needed when the layout changes or a slide is new), "Text: words" (the box of a Section Header), "Right box:" (the next points go there),
      "[Go to slide 3]", "[Run the slide show from slide 1]", "[Save as bee-talk in School]".
-   Text inside a box: "\n" starts a new paragraph and "\v" is a line break (Shift + Enter). */
+   Text inside a box: "\n" starts a new paragraph and "\v" is a line break (Shift + Enter).
+   From Section 3, a line can have formats: {"t": "Bees", "look": "b s:40 c:darkblue", "f": "al:center"}, or "m": [[4, "b"], [6, ""]] for each part of the line.
+   look: b, i, u, f:arial, s:40 (points, from SIZES), c:red (names as in js/word-course.js). f: al:left (center, right, justify), ls:1.5 (line spacing), lv:1 (a
+   sub-bullet; 0 is a main point) and li:none (no bullet). What a line does not say, it has from its box. ppt_line() in generate.py reads the same words.
+     "tools": "biu" bold, italic, underline; "font" font and size; "colour"; "align"; "line" line spacing; "list" bullets and list levels. "text" is all of these
+     "spell": {"recieve": ["receive"]}   words to mark with a red line, with suggestions. A list for the lesson, not a real spelling checker
+   Solution lines: "-- In a box" (a sub-bullet), "[Format slide 2, title: Bold, 40 pt, Dark Blue]" (also subtitle, text, right, everything, "text line 2",
+     "text lines 1-3" and "text \"bees\"") and "[Ignore Zofia]". Lines that are also on the starting slides keep their formats. */
 (function () {
   "use strict";
 
@@ -52,26 +60,36 @@
   function placeOf(s, b) { return LAYOUTS[s.lay][1].indexOf(b) >= 0 ? s.lay : "body2" in s.text ? "two" : "content"; }   // a box that stayed keeps its old place
   function boxName(s, b) { return b === "body" && "body2" in s.text ? "Left" : BOX_NAMES[b]; }
   // A slide is never changed: a change makes a new one, so Undo can keep the old ones. from: its place in the starting presentation (-1: a new slide)
-  function makeSlide(lay, text, locks, from, id) { return { id: id || nextId++, lay: lay, text: text, locks: locks || [], from: from === undefined ? -1 : from }; }
+  // fmt: the formats of a box, {body: [[parts, line format], ...]} with one item for each line. Boxes with no formats of their own are left out
+  function makeSlide(lay, text, locks, from, id, fmt) { return { id: id || nextId++, lay: lay, text: text, locks: locks || [], from: from === undefined ? -1 : from, fmt: fmt || {} }; }
   function readSlide(x, i) {
-    var lay = LAYOUTS[x.layout] ? x.layout : "content", text = {};
-    LAYOUTS[lay][1].forEach(function (b) { text[b] = clean(Array.isArray(x[b]) ? x[b].join("\n") : x[b]); });
-    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i);
+    var lay = LAYOUTS[x.layout] ? x.layout : "content", text = {}, fmt = {};
+    LAYOUTS[lay][1].forEach(function (b) {
+      var rows = readLines(x[b]);
+      text[b] = rows.map(function (r) { return r.t; }).join("\n");
+      fmt[b] = rows.map(function (r) { return [r.look ? [[r.t.length, r.look]] : r.m || 0, r.f || ""]; });
+    });
+    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt));
   }
   function startSlides(deck) { var l = ((deck && deck.slides) || []).map(readSlide); return l.length ? l : [readSlide({ layout: "title" }, 0)]; }
   function newSlide(like, lay) { lay = lay || (like && like.lay !== "title" ? like.lay : "content"); return makeSlide(lay, blank(lay)); }   // after a Title Slide comes Title and Content
   function blank(lay) { var t = {}; LAYOUTS[lay][1].forEach(function (b) { t[b] = ""; }); return t; }
-  function withText(s, box, t) { var text = {}; boxesOf(s).forEach(function (b) { text[b] = b === box ? t : s.text[b]; }); return makeSlide(s.lay, text, s.locks, s.from, s.id); }
+  function withText(s, box, t, rows) {   // rows: the formats of its lines, or nothing
+    var text = {}, fmt = {};
+    boxesOf(s).forEach(function (b) { text[b] = b === box ? t : s.text[b]; var f = b === box ? rows : s.fmt[b]; if (f) { fmt[b] = f; } });
+    return makeSlide(s.lay, text, s.locks, s.from, s.id, fmt);
+  }
   function withLayout(s, lay) {   // another layout: the title stays the title, the words of the first box go to the new first box, and so on. No words are lost
-    var own = LAYOUTS[lay][1], text = blank(lay), one = own.indexOf("subtitle") >= 0 ? "subtitle" : "body", put = { title: "title", subtitle: one, body: one, body2: "body2" };
-    boxesOf(s).forEach(function (b) { if (own.indexOf(put[b]) >= 0 || s.text[b].trim() !== "") { text[put[b]] = s.text[b]; } });
-    return makeSlide(lay, text, s.locks.map(function (b) { return put[b]; }).filter(function (b) { return b in text; }), s.from, s.id);
+    var own = LAYOUTS[lay][1], text = blank(lay), fmt = {}, one = own.indexOf("subtitle") >= 0 ? "subtitle" : "body", put = { title: "title", subtitle: one, body: one, body2: "body2" };
+    boxesOf(s).forEach(function (b) { if (own.indexOf(put[b]) >= 0 || s.text[b].trim() !== "") { text[put[b]] = s.text[b]; if (s.fmt[b]) { fmt[put[b]] = s.fmt[b]; } } });
+    return makeSlide(lay, text, s.locks.map(function (b) { return put[b]; }).filter(function (b) { return b in text; }), s.from, s.id, fmt);
   }
   function keepsLocks(s, now) { var e = withLayout(s, now.lay); return e.locks.every(function (b) { return now.text[b] === e.text[b]; }); }   // s: a starting slide, now: what it is now
   function moved(slides, i, to) { var l = slides.slice(); l.splice(to, 0, l.splice(i, 1)[0]); return l; }
-  function sameSlide(a, b) { return a === b || a.lay === b.lay && boxesOf(a).join() === boxesOf(b).join() && boxesOf(a).every(function (x) { return a.text[x] === b.text[x]; }); }
+  function sameSlide(a, b) { return a === b || a.lay === b.lay && boxesOf(a).join() === boxesOf(b).join() && boxesOf(a).every(function (x) { return sameBox(a, b, x); }); }
+  function sameBox(a, b, x) { return a.text[x] === b.text[x] && JSON.stringify(a.fmt[x] || 0) === JSON.stringify(b.fmt[x] || 0); }
   function sameDeck(a, b) { return a.length === b.length && a.every(function (s, i) { return sameSlide(s, b[i]); }); }
-  function deckText(slides) { return JSON.stringify(slides.map(function (s) { return [s.lay, s.text]; })); }   // to see if anything changed after the last save
+  function deckText(slides) { return JSON.stringify(slides.map(function (s) { return [s.lay, s.text].concat(Object.keys(s.fmt).length ? [s.fmt] : []); })); }   // to see if anything changed after the last save
   function isLocked(s, box) { return s.locks.indexOf(box) >= 0; }
   function linesOf(t) { return t.split("\n").filter(function (x) { return x.trim() !== ""; }); }
   function isEmpty(s) { return boxesOf(s).every(function (b) { return s.text[b].trim() === ""; }); }
@@ -88,7 +106,7 @@
       if (f && t && f.id === t.id) {
         if (sameSlide(f, t)) { continue; }
         if (f.lay !== t.lay) { return { i: i }; }
-        var box = boxesOf(t).filter(function (b) { return f.text[b] !== t.text[b]; })[0];
+        var box = boxesOf(t).filter(function (b) { return !sameBox(f, t, b); })[0];
         return { i: i, box: box, pos: box ? diff(f.text[box], t.text[box]).y : 0 };
       }
       if (f && t && from.length === to.length && from[i + 1] && from[i + 1].id === t.id) { return { i: Math.max(0, to.map(function (x) { return x.id; }).indexOf(f.id)) }; }   // a slide moved down
@@ -97,7 +115,8 @@
     return { i: 0 };
   }
 
-  /* Work kept in the browser: {"v": 1, "s": [[layout, place in the starting presentation, {box: text}]], "at", "sv": what was saved, "sh": slide shows}.
+  /* Work kept in the browser: {"v": 1, "s": [[layout, place in the starting presentation, {box: text}, {box: formats}]], "at", "sv": what was saved, "sh": slide shows,
+     "ig": ignored spellings}.
      Old work whose locked boxes no longer match the lesson is left out. */
   function readEdits(code, start) {
     if (!code) { return null; }
@@ -111,11 +130,11 @@
       var from = start[x[1]] && !used[x[1]] ? x[1] : -1, text = {};
       if (from >= 0) { used[from] = true; }
       LAYOUTS[x[0]][1].concat(["body", "body2"].filter(function (b) { return b in x[2]; })).forEach(function (b) { text[b] = clean(x[2][b]); });
-      slides.push(makeSlide(x[0], text, from >= 0 ? withLayout(start[from], x[0]).locks : [], from));
+      slides.push(makeSlide(x[0], text, from >= 0 ? withLayout(start[from], x[0]).locks : [], from, 0, x[3] && typeof x[3] === "object" ? tidyFmt(x[0], text, x[3]) : {}));
     }
     if (start.some(function (s, k) { return s.locks.length && !slides.some(function (y) { return y.from === k && keepsLocks(s, y); }); })) { return null; }
     var v = e.sv && typeof e.sv === "object" && e.sv.name ? { name: String(e.sv.name), folder: String(e.sv.folder || ""), text: String(e.sv.text || "") } : null;
-    return { slides: slides, at: Math.max(0, Math.min(Number(e.at) || 0, slides.length - 1)), saved: v, shows: Array.isArray(e.sh) ? e.sh.filter(Array.isArray) : [] };
+    return { slides: slides, at: Math.max(0, Math.min(Number(e.at) || 0, slides.length - 1)), saved: v, shows: Array.isArray(e.sh) ? e.sh.filter(Array.isArray) : [], ignored: Array.isArray(e.ig) ? e.ig.map(String) : [] };
   }
   function startSaved(deck) {   // "save": {"saved": {"name", "folder"}}: the presentation starts as a file that is already saved
     var s = deck && deck.save && deck.save.saved;
@@ -123,16 +142,79 @@
   }
   function startAt(deck, start) { return Math.max(0, Math.min((Number(deck && deck.at) || 1) - 1, start.length - 1)); }
   function writeEdits(st, start, first, at0) {   // st: {slides, at, saved, shows}. "" when nothing is different from the start
-    if (sameDeck(st.slides, start) && st.at === at0 && !st.shows.length && JSON.stringify(st.saved || null) === JSON.stringify(first || null)) { return ""; }
-    var e = { v: 1, s: st.slides.map(function (s) { return [s.lay, s.from, s.text]; }), at: st.at };
+    if (sameDeck(st.slides, start) && st.at === at0 && !st.shows.length && !(st.ignored || []).length && JSON.stringify(st.saved || null) === JSON.stringify(first || null)) { return ""; }
+    var e = { v: 1, s: st.slides.map(function (s) { return [s.lay, s.from, s.text].concat(Object.keys(s.fmt).length ? [s.fmt] : []); }), at: st.at };
     if (st.saved) { e.sv = st.saved; }
     if (st.shows.length) { e.sh = st.shows; }
+    if (st.ignored && st.ignored.length) { e.ig = st.ignored; }
     return JSON.stringify(e);
   }
 
   /* File names, with the same rules as in js/word-course.js */
   function bareName(name) { return String(name).trim().replace(/\.pptx$/i, "").trim(); }
   function isCloud(folder) { return /^OneDrive/i.test(folder || ""); }
+
+  /* ---------- 1b. Formats: how text looks, and the bullets ---------- */
+
+  /* A slide keeps only what is different from its box: a title is 44 pt and a line in the text box has a bullet without saying so. The text in a box is a Word
+     page, and Word's own rules are different (12 pt, on the left, no bullet). toPage() and fromPage() turn one into the other. Word's list of sizes stops where
+     slides begin, so each size here has a stand-in there: 40 pt is Word's 26, and css/styles.css draws it as 40 pt (.ppt-ed .wd-s-26). */
+  var SIZES = [10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 54, 60], STAND_IN = [8, 9, 10, 11, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72], SPACING = [1, 1.5, 2, 2.5, 3];
+  var FONTS = ["aptos", "arial", "calibri", "comic", "georgia", "impact", "times", "verdana"];
+  var COLOURS = ["auto", "darkred", "red", "orange", "yellow", "lightgreen", "green", "lightblue", "blue", "darkblue", "purple", "lightgrey"];
+  function swapSize(l, from, to) { return String(l || "").replace(/(^| )s:(\d+)/, function (m, gap, n) { var k = from.indexOf(Number(n)); return k < 0 ? "" : gap + "s:" + to[k]; }).trim(); }
+  function swapSizes(m, from, to) { return Array.isArray(m) ? m.map(function (x) { return [x[0], swapSize(x[1], from, to)]; }) : 0; }
+  function isList(s, b) { return /^body/.test(b) && placeOf(s, b) !== "section"; }
+  function isMid(s, b) { return placeOf(s, b) === "title"; }   // the boxes of a Title Slide are centred
+  function readLine(f) { var o = { al: "", ls: 1, lv: 0, none: false }; String(f || "").split(" ").forEach(function (x) { var k = x.slice(0, 2), v = x.slice(3); if (k === "al") { o.al = v; } else if (k === "ls" || k === "lv") { o[k] = Number(v); } else if (x === "li:none") { o.none = true; } }); return o; }
+  function toPage(s, b) {   // -> Word's paragraphs: [{t, m, f}]
+    var rows = s.fmt[b] || [];
+    return s.text[b].split("\n").map(function (t, i) {
+      var x = rows[i] || [0, ""], o = readLine(x[1]), al = o.al || (isMid(s, b) ? "center" : "");
+      return { t: t, m: swapSizes(x[0], SIZES, STAND_IN), f: W.changePara((al ? "al:" + al : "") + (o.ls !== 1 ? " ls:" + o.ls : "") + (isList(s, b) && !o.none ? " li:bullet" + (o.lv ? " lv:" + o.lv : "") : ""), {}) };
+    });
+  }
+  function fromPage(paras, s, b) {   // -> the formats of the lines, or null when there are none
+    var rows = paras.map(function (p) {
+      var o = W.readPara(p.f), f = [];
+      if (o.al !== (isMid(s, b) ? "center" : "left")) { f.push("al:" + o.al); }
+      if (o.ls !== 1.15 && o.ls !== 1) { f.push("ls:" + o.ls); }
+      if (isList(s, b)) { if (!o.li) { f.push("li:none"); } else if (o.lv) { f.push("lv:" + o.lv); } }
+      return [swapSizes(p.m, STAND_IN, SIZES), f.join(" ")];
+    });
+    return rows.some(function (x) { return x[0] || x[1]; }) ? rows : null;
+  }
+  function tidyFmt(lay, text, fmt) {   // formats from a lesson or from saved work, written the way fromPage() writes them
+    var s = makeSlide(lay, text, [], -1, 0, fmt), out = {};
+    Object.keys(text).forEach(function (b) { var f = Array.isArray(fmt[b]) && fmt[b].some(function (x) { return x && (x[0] || x[1]); }) ? fromPage(W.startParas({ paras: toPage(s, b) }), s, b) : null; if (f) { out[b] = f; } });
+    return out;
+  }
+  function readLines(v) {   // the words of a box in a lesson: text, a line with formats, or a list of them
+    return (Array.isArray(v) ? v : [v]).reduce(function (l, x) { return l.concat(x && typeof x === "object" ? [{ t: clean(x.t), look: x.look, m: x.m, f: x.f }] : clean(x).split("\n").map(function (t) { return { t: t }; })); }, []);
+  }
+  function sizeOf(s, b, lv) { return b === "title" ? /^(title|section)$/.test(placeOf(s, b)) ? 60 : 44 : isList(s, b) ? [28, 24, 20][lv || 0] : 24; }   // the size a box gives its text. css/styles.css has the same
+  function partsOf(s, b, i) {   // line i in parts: [{t, look}]
+    var t = s.text[b].split("\n")[i], m = ((s.fmt[b] || [])[i] || [])[0], at = 0;
+    return m ? m.map(function (x) { var p = { t: t.slice(at, at + x[0]), look: x[1] }; at += x[0]; return p; }) : [{ t: t, look: "" }];
+  }
+  function formatsOf(s, b, c) {   // the formats of every part with letters: all of the box, or line c.line, or the words c.words
+    var out = [], n = 0;
+    s.text[b].split("\n").forEach(function (t, i) {
+      if (!t.trim()) { return; }
+      n++;
+      if (c.line && c.line !== n) { return; }
+      var o = readLine(((s.fmt[b] || [])[i] || [])[1]), a = c.words ? loose(t).indexOf(loose(c.words)) : 0, z = c.words ? a + c.words.length : t.length, at = 0;
+      if (a < 0) { return; }
+      partsOf(s, b, i).forEach(function (p) {
+        var bit = p.t.slice(Math.max(0, a - at), Math.max(0, z - at)), size = /(?:^| )s:(\d+)/.exec(p.look);
+        at += p.t.length;
+        if (!bit.trim()) { return; }
+        var f = W.formatOf(p.look);
+        out.push({ t: t, bold: f.bold, italic: f.italic, underline: f.underline, font: f.font, colour: f.colour, hex: f.hex, size: size ? Number(size[1]) : sizeOf(s, b, o.lv), align: o.al || (isMid(s, b) ? "center" : "left"), spacing: o.ls });
+      });
+    });
+    return out;
+  }
 
   /* ---------- 2. Checks for Submit ---------- */
 
@@ -205,15 +287,88 @@
         else if ("name" in c && nameKey(v.name) !== nameKey(c.name)) { got = "is called " + v.name + ".pptx"; }
         else if (v.text !== deckText(st.slides)) { got = "has changes you made after the last save"; }
         else { ok = true; }
+      } else if (c.type === "format") {   // every letter of a box, of line "line" of it or of the words "words" has these formats
+        var parts = formatsOf(s, c.box, c), size = "size" in c ? typeof c.size === "number" ? { is: c.size } : c.size : null, not = "";
+        got = parts.length ? "" : "not there";
+        parts.some(function (f) {
+          ["bold", "italic", "underline"].forEach(function (k) { if (!not && k in c && f[k] !== c[k]) { not = f[k] ? k : "not " + k; } });
+          if (!not && size && !between(f.size, size)) { not = f.size + " pt"; }
+          ["font", "colour", "align"].forEach(function (k) { if (!not && k in c && [].concat(c[k]).indexOf(f[k]) < 0) { not = k === "align" ? { left: "on the left", center: "in the center", right: "on the right", justify: "justified" }[f[k]] : f[k]; } });
+          if (!not && "spacing" in c && !between(f.spacing, c.spacing)) { not = f.spacing.toFixed(1); }
+          return not;
+        });
+        got = got || not;
+        ok = !got;
+      } else if (c.type === "levels") {   // the level of each line: 1 is a main point, 2 a sub-bullet, 0 no bullet
+        var lv = [];
+        (s.text[c.box] || "").split("\n").forEach(function (t, i) { if (t.trim()) { var o = readLine(((s.fmt[c.box] || [])[i] || [])[1]); lv.push(o.none ? 0 : o.lv + 1); } });
+        ok = lv.join() === c.is.join();
+        n = c.is.map(function (x, i) { return x !== lv[i]; }).indexOf(true);
+        got = lv.length !== c.is.length ? "There are " + lv.length + " lines, and there should be " + c.is.length : n < 0 ? "" : shown(linesOf(s.text[c.box])[n]) + " is " + (lv[n] ? "at level " + lv[n] : "not a bullet point");
+      } else if (c.type === "min_size" || c.type === "contrast") {   // all the text of slide "slide", or of the whole presentation
+        st.slides.some(function (x, i) {
+          return (!c.slide || c.slide === i + 1) && boxesOf(x).some(function (b) {
+            return formatsOf(x, b, {}).some(function (f) {
+              var r = c.type === "contrast" ? W.contrast(f.hex, "#ffffff") : f.size;
+              got = r < c.min ? shown(f.t) + " on slide " + (i + 1) + " is " + (c.type === "contrast" ? f.colour : r + " pt") : "";
+              return !!got;
+            });
+          });
+        });
+        ok = !got;
+      } else if (c.type === "few_words") {   // no more than "max" words in a box
+        n = (s.text[c.box] || "").split(/\s+/).filter(function (w) { return /[^\W_]/.test(w); }).length;
+        ok = n > 0 && n <= c.max;
+        got = String(n);
+      } else if (c.type === "spelling") {   // none of "words" is left, unless the learner chose Ignore All for it
+        slipsIn(st.slides, c.words.filter(function (w) { return (st.ignored || []).indexOf(w) < 0; })).slice(0, 1).forEach(function (h) { got = shown(h.word) + " on slide " + (h.i + 1); });
+        ok = !got;
       }
       return { ok: ok, message: ok ? "" : String(c.fail || "").split("{got}").join(got) };
     });
   }
 
+  function slipsIn(slides, words) {   // the marked words, in order: [{i: slide, box, a, b, word}]. Locked boxes are left out
+    var out = [];
+    slides.forEach(function (s, i) {
+      boxesOf(s).forEach(function (b) {
+        if (isLocked(s, b)) { return; }
+        words.reduce(function (l, w) { return l.concat(W.findAll(W.startParas({ paras: s.text[b].split("\n") }), w, { whole: true }).map(function (h) { return { i: i, box: b, a: h.a, b: h.b, word: w }; })); }, [])
+          .sort(function (x, y) { return x.a - y.a; }).forEach(function (h) { out.push(h); });
+      });
+    });
+    return out;
+  }
+
   /* ---------- 3. Solutions as text ---------- */
 
-  function parseSolution(lines, start) {   // -> {slides, at, shows, save: {name, folder} or null}
-    var raw = [], at = 0, shows = [], save = null, m;
+  function setFormat(s, box, part, words) {   // part: {from, to: line numbers, words}. words: "Bold, 40 pt, Dark Blue, Center"
+    var look = {}, para = {}, paras = W.startParas({ paras: toPage(s, box) }), base = 0, n = 0;
+    words.split(", ").forEach(function (w) {
+      var m = /^(\d+) pt$/.exec(w), f = FONTS.filter(function (k) { return W.formatOf("f:" + k).font === w; })[0], c = COLOURS.filter(function (k) { return W.formatOf("c:" + k).colour === w; })[0];
+      if (/^(Not )?(bold|italic|underline)$/i.test(w)) { look[/(b|i|u)[a-z]+$/i.exec(w)[1].toLowerCase()] = !/^Not/.test(w); }
+      else if (m && SIZES.indexOf(Number(m[1])) >= 0) { look.s = STAND_IN[SIZES.indexOf(Number(m[1]))]; }
+      else if (f) { look.f = f; }
+      else if (c) { look.c = c; }
+      else if (/^(Align Left|Center|Align Right)$/.test(w)) { para.al = w.replace("Align ", "").toLowerCase(); }
+      else if ((m = /^([\d.]+) lines$/.exec(w))) { para.ls = Number(m[1]); }
+      else if (w === "No bullet") { para.li = ""; para.lv = 0; }
+      else { throw new Error("A format that is not understood: " + w); }
+    });
+    paras.slice().forEach(function (p, i) {
+      if (p.t.trim()) { n++; }
+      var a = part.words ? p.t.indexOf(part.words) : 0;
+      if (p.t.trim() && (!part.from || n >= part.from && n <= part.to) && a >= 0) {
+        if (Object.keys(look).length) { paras = W.reshape(paras, base + a, base + a + (part.words || p.t).length, function (l) { return W.changeLook(l, look); }); }
+        if (Object.keys(para).length) { paras[i].f = W.changePara(paras[i].f, para); }
+      }
+      base += p.t.length + 1;
+    });
+    return withText(s, box, s.text[box], fromPage(paras, s, box));
+  }
+
+  function parseSolution(lines, start) {   // -> {slides, at, shows, save: {name, folder} or null, ignored}
+    var raw = [], at = 0, shows = [], save = null, jobs = [], ignored = [], m;
     (Array.isArray(lines) ? lines : String(lines).split("\n")).forEach(function (l) {
       var cur = raw[raw.length - 1];
       if (/^Slide \d+$/.test(l)) { raw.push({}); }
@@ -221,10 +376,12 @@
       else if ((m = /^Text: ?(.*)$/.exec(l)) && cur) { cur.body = m[1]; }
       else if (l === "Right box:" && cur) { cur.right = true; }
       else if ((m = /^(Title|Subtitle): ?(.*)$/.exec(l)) && cur) { cur[m[1].toLowerCase()] = m[2]; }
-      else if ((m = /^- (.*)$/.exec(l)) && cur) { var side = cur.right ? "body2" : "body"; cur[side] = (cur[side] ? cur[side] + "\n" : "") + m[1]; }
+      else if ((m = /^(-{1,3}) (.*)$/.exec(l)) && cur) { var side = cur.right ? "body2" : "body"; cur[side] = (cur[side] ? cur[side] + "\n" : "") + m[2]; cur.lv = cur.lv || { body: [], body2: [] }; cur.lv[side].push(m[1].length - 1); }
       else if ((m = /^\[Go to slide (\d+)\]$/.exec(l))) { at = Number(m[1]) - 1; }
       else if ((m = /^\[Run the slide show from slide (\d+)\]$/.exec(l))) { shows.push(Number(m[1])); at = raw.length - 1; }
       else if ((m = /^\[Save as (.+) in (.+)\]$/.exec(l))) { save = { name: m[1], folder: m[2] }; }
+      else if ((m = /^\[Ignore (.+)\]$/.exec(l))) { ignored.push(m[1]); }
+      else if ((m = /^\[Format slide (\d+), (title|subtitle|text|right|everything)(?: lines? (\d+)(?:-(\d+))?)?(?: "(.+)")?: (.+)\]$/.exec(l))) { jobs.push(m); }
       else if (l.trim()) { throw new Error("A solution line that is not understood: " + l); }
     });
     var used = {}, find = function (r, i) {   // the slide it was at the start: the one with the same title, or the one in the same place
@@ -236,21 +393,41 @@
     };
     var slides = raw.map(function (r, i) {
       var k = find(r, i), lay = r.lay || (k >= 0 ? start[k].lay : "subtitle" in r ? "title" : "content"), text = {};
-      LAYOUTS[lay][1].forEach(function (b) { text[b] = r[b] || ""; });
-      return makeSlide(lay, text, k >= 0 ? withLayout(start[k], lay).locks : [], k, k >= 0 ? start[k].id : 0);
+      var old = k >= 0 ? withLayout(start[k], lay) : null, fmt = {};
+      LAYOUTS[lay][1].forEach(function (b) {
+        text[b] = r[b] || "";
+        var had = old && old.fmt[b] ? old.text[b].split("\n") : [], lv = r.lv && r.lv[b] || [];
+        fmt[b] = text[b].split("\n").map(function (t, n) { var x = had.indexOf(t) >= 0 ? old.fmt[b][had.indexOf(t)] : [0, ""]; return [x[0], x[1].replace(/ ?lv:\d/, "") + (lv[n] ? " lv:" + lv[n] : "")]; });
+      });
+      return makeSlide(lay, text, old ? old.locks : [], k, k >= 0 ? start[k].id : 0, tidyFmt(lay, text, fmt));
     });
-    return { slides: slides, at: at, save: save, shows: shows.map(function (f) { return [f, slides.length, slides.length]; }),
+    jobs.forEach(function (j) {
+      var i = Number(j[1]) - 1, one = { text: "body", right: "body2" }[j[2]] || j[2];
+      if (!slides[i] || one !== "everything" && !(one in slides[i].text)) { throw new Error("No such box: " + j[0]); }
+      (one === "everything" ? boxesOf(slides[i]) : [one]).forEach(function (b) { slides[i] = setFormat(slides[i], b, { from: Number(j[3]) || 0, to: Number(j[4] || j[3]) || 0, words: j[5] }, j[6]); });
+    });
+    return { slides: slides, at: at, save: save, ignored: ignored, shows: shows.map(function (f) { return [f, slides.length, slides.length]; }),
       lost: start.filter(function (s, k) { return s.locks.length && !slides.some(function (x) { return x.from === k && keepsLocks(s, x); }); }).length };
   }
 
   /* ---------- 4. Drawing a slide ---------- */
 
   function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function linesHtml(t) { return t.split("\n").map(function (l) { return '<span class="ppt-line' + (l.trim() ? "" : " is-empty") + '">' + (escHtml(l).replace(/\u000b/g, "<br>") || "<br>") + "</span>"; }).join(""); }
+  function lineClass(s, b, f) {   // the classes in css/styles.css for the format of a line
+    var o = readLine(f), list = isList(s, b);
+    return (list && o.none ? " ppt-plain" : list && o.lv ? " ppt-lv-" + o.lv : "") + (o.al ? " wd-al-" + o.al : "") + (o.ls !== 1 ? " ppt-ls-" + String(o.ls).replace(".", "-") : "");
+  }
+  function lookClass(l) { return l.split(" ").map(function (x) { return (x.slice(0, 2) === "s:" ? "ppt-" : "wd-") + x.replace(":", "-"); }).join(" "); }
+  function linesHtml(s, b) {
+    return s.text[b].split("\n").map(function (l, i) {
+      var h = partsOf(s, b, i).map(function (p) { var t = escHtml(p.t).replace(/\u000b/g, "<br>"); return p.look ? '<span class="' + lookClass(p.look) + '">' + t + "</span>" : t; }).join("");
+      return '<span class="ppt-line' + (l.trim() ? "" : " is-empty") + lineClass(s, b, ((s.fmt[b] || [])[i] || [])[1]) + '">' + (h || "<br>") + "</span>";
+    }).join("");
+  }
   function slideHtml(s, prompts) {   // the boxes of a slide. prompts: empty boxes say "Click to add title". In a slide show they do not
     return boxesOf(s).map(function (b) {
       var empty = s.text[b].trim() === "";
-      return '<span class="ppt-box ppt-box-' + b + " ppt-in-" + placeOf(s, b) + (empty ? " is-empty" : "") + '">' + (empty ? prompts ? '<span class="ppt-prompt">' + PROMPTS[b] + "</span>" : "" : '<span class="ppt-text">' + linesHtml(s.text[b]) + "</span>") + "</span>";
+      return '<span class="ppt-box ppt-box-' + b + " ppt-in-" + placeOf(s, b) + (empty ? " is-empty" : "") + '">' + (empty ? prompts ? '<span class="ppt-prompt">' + PROMPTS[b] + "</span>" : "" : '<span class="ppt-text">' + linesHtml(s, b) + "</span>") + "</span>";
     }).join("");
   }
   function slideName(s, i) { return "Slide " + (i + 1) + (s.text.title.trim() ? ": " + short(s.text.title) : ", no title yet"); }
@@ -271,6 +448,8 @@
     save: line("M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"), undo: line("M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2"), redo: line("M15 7l5 5-5 5M20 12H10a5 5 0 0 0 0 10h2"),
     add: line("M3 6h18v12H3zM12 9v6M9 12h6"), show: line("M3 4h18v12H3zM12 16v4M8 20h8M10 7.5l5 2.5-5 2.5z"), here: line("M3 4h18v12H3zM12 16v4M8 20h8M8 10h7M12 7l3 3-3 3"),
     layout: line("M3 4h18v16H3zM6 7h12M6 11h5v6H6zM13 11h5v6h-5z"), copy: line("M8 8h13v9H8zM5 14H3V5h13v2"), bin: line("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"),
+    left: line("M4 6h16M4 10h10M4 14h16M4 18h10"), center: line("M4 6h16M7 10h10M4 14h16M7 18h10"), right: line("M4 6h16M10 10h10M4 14h16M10 18h10"), spacing: line("M11 6h9M11 12h9M11 18h9M6 5v14M3 8l3-3 3 3M3 16l3 3 3-3"),
+    bullet: line("M10 6h10M10 12h10M10 18h10M4.5 6h1M4.5 12h1M4.5 18h1"), out: line("M11 6h9M11 12h9M11 18h9M8 9l-4 3 4 3"), in: line("M11 6h9M11 12h9M11 18h9M4 9l4 3-4 3"), spell: line("M4 14L8 4l4 10M5.5 10.5h5M12 18l3 3 6-8"),
     up: line("M12 20V5M6 11l6-6 6 6"), down: line("M12 4v15M6 13l6 6 6-6"), sorter: line("M3 5h7v5H3zM14 5h7v5h-7zM3 14h7v5H3zM14 14h7v5h-7z"), normal: line("M3 4h4v4H3zM3 10h4v4H3zM3 16h4v4H3zM10 4h11v16H10z")
   };
   var SMALL = 600, WIDE = 800;   // widths of the lesson box: under SMALL, text is typed in a box under the slide. From WIDE, the thumbnails are beside the slide
@@ -278,8 +457,12 @@
   /* Builds one presentation in mount. o: { deck, edits (saved work), task, onChange(code), noHelp }. */
   function buildDeck(mount, o) {
     var cfg = o.deck || {}, start = startSlides(cfg), first = startSaved(cfg), at0 = startAt(cfg, start);
-    var st = { slides: start, at: at0, saved: first, shows: [] }, undo = [], redo = [], last = null;   // last: the last typing, so that a word is one step for Undo
+    var st = { slides: start, at: at0, saved: first, shows: [], ignored: [] }, undo = [], redo = [], last = null;   // last: the last typing, so that a word is one step for Undo
     var has = function (t) { return cfg.tools === "all" || (cfg.tools || ["new", "show"]).indexOf(t) >= 0; };
+    var hasText = function (t) { return Array.isArray(cfg.tools) && (cfg.tools.indexOf(t) >= 0 || cfg.tools.indexOf("text") >= 0); };   // "all" is every slide tool. The text tools are asked for by name
+    var textTools = ["font", "biu", "colour", "align", "line", "list"].filter(hasText), words = {};   // words: the spellings that are marked now
+    var rich = textTools.length > 0 || !!cfg.spell || start.concat((cfg.history || []).reduce(function (l, h) { return l.concat(h.map(readSlide)); }, [])).some(function (s) { return Object.keys(s.fmt).length; });   // false: words only, as in Sections 1 and 2
+    var cur = null, T = {}, menuOpen = "", pressing = false;   // cur: the box that had the cursor last. T: the text buttons. menuOpen: the text menu that is open. pressing: a text button is at work
     var sorting = false, drag = null, menu = null;   // sorting: Slide Sorter is open. drag: the thumbnail that the mouse is moving. menu: the right-click menu
     var editors = {}, small = null, open = "", putting = false;   // open: the box that is in the typing box (small screens). putting: text goes into a box from here, not from the learner
 
@@ -327,9 +510,14 @@
       normalBtn = ribbonButton("ppt-rb-normal", "Normal", ICON.normal, "Normal view: one big slide", function () { setView(false); });
       sorterBtn = ribbonButton("ppt-rb-sorter", "Slide Sorter", ICON.sorter, "Slide Sorter view: all the slides at once", function () { setView(true); });
     }
+    var textRow = elx("div", "wd-ribbon ppt-textrow");
+    textRow.setAttribute("role", "group");
+    textRow.setAttribute("aria-label", "Text buttons");
+    ribbon = textRow;
+    textButtons();
     ribbon = topRow;
-    var saveBox = elx("div", "wd-savebox"), gallery = elx("div", "ppt-gallery");
-    saveBox.hidden = gallery.hidden = true;
+    var saveBox = elx("div", "wd-savebox"), gallery = elx("div", "ppt-gallery"), textBox = elx("div", "wd-savebox wd-toolbox ppt-textbox");   // textBox: the choices of a text menu, or a spelling suggestion
+    saveBox.hidden = gallery.hidden = textBox.hidden = true;
     var work = elx("div", "ppt-work"), thumbs = elx("div", "ppt-thumbs"), desk = elx("div", "ppt-desk"), slideEl = elx("div", "ppt-slide is-live");
     thumbs.setAttribute("role", "group");
     thumbs.setAttribute("aria-label", "Thumbnails");
@@ -343,7 +531,7 @@
     var bar = elx("div", "wd-statusbar"), where = elx("span"), full = elx("span", "ppt-toomuch");
     bar.appendChild(where);
     bar.appendChild(full);
-    [titleBar, ribbon].concat(slideRow.children.length ? [slideRow] : [], [gallery, saveBox, work, bar]).forEach(function (x) { app.appendChild(x); });
+    [titleBar, ribbon].concat(slideRow.children.length ? [slideRow] : [], textRow.children.length ? [textRow] : [], [gallery, textBox, saveBox, work, bar]).forEach(function (x) { app.appendChild(x); });
     root.appendChild(app);
     if (!o.noHelp) { root.appendChild(elx("p", "wd-keynote")); }
     var status = elx("p", "pc-status wd-status"), tools = elx("div", "pc-toolbar wd-tools");
@@ -362,9 +550,10 @@
       var k = keyOf(s, box), e = editors[k];
       if (e) { return e; }
       e = editors[k] = { id: s.id, box: box, holder: elx("div", "ppt-ed ppt-ed-" + box) };
-      e.pg = W.buildPage(e.holder, { noHelp: true, doc: { paras: s.text[box].split("\n") }, onChange: function () { if (!putting) { typed(e); } } });
+      e.pg = W.buildPage(e.holder, { noHelp: true, doc: rich ? { paras: toPage(s, box), tools: pageTools(s, box), spell: cfg.spell ? words : null } : { paras: s.text[box].split("\n") }, onChange: function () { if (!putting) { typed(e); } } });
       e.page = e.holder.querySelector(".wd-page");
-      e.page.addEventListener("focus", function () { if (e.holder.parentNode) { e.holder.parentNode.classList.add("is-on"); } });
+      e.root = e.holder.querySelector(".wd-status");
+      e.page.addEventListener("focus", function () { cur = { id: s.id, box: box }; soon(showText); if (e.holder.parentNode) { e.holder.parentNode.classList.add("is-on"); } });
       e.page.addEventListener("blur", function () { if (e.holder.parentNode) { e.holder.parentNode.classList.remove("is-on"); } });
       return e;
     }
@@ -372,21 +561,27 @@
       var e = editorFor(s, b);
       e.page.setAttribute("aria-label", boxName(s, b) + " box. " + PROMPTS[b] + ".");
       e.holder.classList.toggle("is-plain", b === "body" && s.lay === "section");
+      e.holder.classList.toggle("is-rich", rich);
       return e;
     }
     function textIn(e) { return W.textOf(e.pg.paras()); }
-    function fill(e, t) {   // the data goes into its box, if it is different there
-      if (textIn(e) === t) { return; }
+    function fmtIn(e, s) { return rich ? fromPage(e.pg.paras(), s, e.box) : null; }
+    function fill(e, s, force) {   // the data goes into its box, if it is different there
+      if (!force && textIn(e) === s.text[e.box] && JSON.stringify(fmtIn(e, s)) === JSON.stringify(s.fmt[e.box] || null)) { return; }
       putting = true;
-      e.pg.setEdits(JSON.stringify({ p: t.split("\n") }));
+      e.pg.setEdits(JSON.stringify({ p: rich ? toPage(s, e.box).map(function (p) { return [p.t, 0, p.m, p.f]; }) : s.text[e.box].split("\n") }));
       putting = false;
     }
-    function setCaret(e, pos) {
+    function setCaret(e, pos, to) {   // to: the other end of a selection
+      var a = spot(e, pos), b = to === undefined ? a : spot(e, to);
+      if (a && b) { window.getSelection().setBaseAndExtent(a[0], a[1], b[0], b[1]); }
+    }
+    function spot(e, pos) {   // a position in the text -> a place in the page's HTML
       var before = textIn(e).slice(0, pos), i = before.split("\n").length - 1, left = pos - (before.lastIndexOf("\n") + 1), p = e.page.childNodes[i];
-      if (!p) { return; }
+      if (!p) { return null; }
       var walk = DOC.createTreeWalker(p, 4), n, node = p, off = 0;
       while ((n = walk.nextNode())) { node = n; off = Math.min(left, n.data.length); if (left <= n.data.length) { break; } left -= n.data.length; }
-      window.getSelection().setBaseAndExtent(node, off, node, off);
+      return [node, off];
     }
     function toSlide() { (sorting ? thumbs.children[st.at] : slideEl).focus({ preventScroll: true }); }   // the next key comes to the slide, or to its picture in Slide Sorter
     function enter(box, pos) {   // the cursor goes into a box of the slide that is open
@@ -404,18 +599,22 @@
     function typed(e) {
       var i = st.slides.map(function (s) { return s.id; }).indexOf(e.id), now = textIn(e);
       if (i < 0) { return; }
-      var old = st.slides[i].text[e.box];
-      if (old === now || old === undefined) { return; }
+      var old = st.slides[i].text[e.box], rows = fmtIn(e, st.slides[i]);
+      if (old === undefined) { return; }
+      if (old === now) {   // only the formats changed: one step for Undo
+        if (JSON.stringify(rows) !== JSON.stringify(st.slides[i].fmt[e.box] || null)) { keepOld(); last = null; put(rows); if (!pressing) { soon(function () { echo(e); }); } }
+        return;
+      }
       // Undo takes back one word at a time, or one run of Backspace or Delete, as in Word Basic
-      var d = diff(old, now), put = now.slice(d.a, d.y), kind = put === "\n" ? "" : d.x === d.a ? "type" : put ? "fix" : "cut";
+      function put(f) { st.slides = st.slides.map(function (s, k) { return k === i ? withText(s, e.box, now, f) : s; }); changed(); }
+      var d = diff(old, now), bit = now.slice(d.a, d.y), kind = bit === "\n" ? "" : d.x === d.a ? "type" : bit ? "fix" : "cut";
       var goesOn = last && last.key === keyOf(e, e.box) && !redo.length && undo.length && (
-        kind === "type" ? last.kind === "type" && d.a === last.end && !(/\S/.test(put) && /[\s\u000b]$/.test(old.slice(0, d.a))) :
+        kind === "type" ? last.kind === "type" && d.a === last.end && !(/\S/.test(bit) && /[\s\u000b]$/.test(old.slice(0, d.a))) :
           kind === "fix" ? last.kind === "type" && d.x === last.end :   // a phone keyboard corrects the word it is writing
             kind === "cut" ? last.kind === "cut" && (d.x === last.end || d.a === last.end) : false);
       if (!goesOn) { keepOld(); }
       last = kind ? { key: keyOf(e, e.box), kind: kind === "fix" ? "type" : kind, end: d.y } : null;
-      st.slides = st.slides.map(function (s, k) { return k === i ? withText(s, e.box, now) : s; });
-      changed();
+      put(rows);
     }
     function changed() {
       if (st.saved && isCloud(st.saved.folder)) { st.saved = { name: st.saved.name, folder: st.saved.folder, text: deckText(st.slides) }; }   // AutoSave
@@ -429,6 +628,7 @@
       last = null;
       open = "";
       closeGallery();
+      closeText();
       st.slides = list;
       st.at = at;
       changed();
@@ -440,7 +640,7 @@
       say("Slide " + (st.at + 1) + " is new. " + (small ? "Tap a box on it to type." : "Type its title, or click another box."));
     }
     function duplicate() {
-      insert(function () { var s = here(), t = {}; boxesOf(s).forEach(function (b) { t[b] = s.text[b]; }); return makeSlide(s.lay, t); });
+      insert(function () { var s = here(), t = {}; boxesOf(s).forEach(function (b) { t[b] = s.text[b]; }); return makeSlide(s.lay, t, [], -1, 0, s.fmt); });
       toMoved(true);
       say("Slide " + (st.at + 1) + " is a copy of slide " + st.at + ".");
     }
@@ -481,6 +681,220 @@
       say(on ? "Slide Sorter shows all your slides. " + (small ? "Double-tap" : "Double-click") + " one to open it in Normal view." : "Normal view.");
     }
 
+    // --- The text buttons (Section 3). The box that has the cursor is a Word page with these tools, so a button here presses the same one there: selecting,
+    // typing with Bold switched on and phone keyboards work as in Word Basic. Then typed() puts the new formats on the slide
+    function soon(fn) { setTimeout(fn, 0); }
+    function pageTools(s, b) { return textTools.concat(textTools.length ? ["select"] : [], hasText("list") && isList(s, b) ? ["indent"] : []).filter(function (t) { return t !== "list" || isList(s, b); }); }
+    function boxNow() {   // the box that a text button works on, or null
+      var s = here(), b = small ? open : cur && cur.id === s.id ? cur.box : "";
+      return b && !sorting && boxesOf(s).indexOf(b) >= 0 && !isLocked(s, b) ? editorFor(s, b) : null;
+    }
+    function boxFirst() {
+      var e = boxNow();
+      if (!e) { say(small ? "Tap a box on the slide first. Then select the words in the typing box." : "Click a box on the slide first, then select the words you want to change.", true); }
+      return e;
+    }
+    function inside(e, cls) { return e.holder.querySelector(".wd-ribbon ." + cls); }
+    function isPressed(e, cls) { var b = inside(e, cls); return !!b && b.getAttribute("aria-pressed") === "true"; }
+    function lineOf(e) {   // the line the cursor is in, or the first one that is selected
+      var g = window.getSelection(), at = g.rangeCount && e.page.contains(g.anchorNode) ? g.getRangeAt(0).startContainer : null, i = 0;
+      while (at && at.parentNode !== e.page && at !== e.page) { at = at.parentNode; }
+      if (at && at !== e.page) { i = Array.prototype.indexOf.call(e.page.childNodes, at); e.line = i; }
+      return Math.min(at ? i : e.line || 0, e.page.childNodes.length - 1);
+    }
+    function levelNow(e) { return readLine(((here().fmt[e.box] || [])[lineOf(e)] || [])[1]).lv; }
+    function sizeNow(e) {   // 0 when the selected words have more than one size
+      var t = inside(e, "wd-rb-size").textContent.trim(), k = STAND_IN.indexOf(Number(t));
+      return !t ? 0 : k < 0 ? sizeOf(here(), e.box, levelNow(e)) : SIZES[k];
+    }
+    function echo(e, words) {   // what the box says about the change. It speaks of Word's sizes and lists
+      var note = e.root.textContent;
+      if (!note && !words) { return; }
+      say(words || note.replace(/(\d+)( pt)/, function (m, n, pt) { var k = STAND_IN.indexOf(Number(n)); return (k < 0 ? n : SIZES[k]) + pt; }), e.root.classList.contains("ce-bad"));
+      showText();
+    }
+    function press(cls, words) {   // presses a button of the box. words(e): what to say
+      var e = boxFirst();
+      if (!e) { return; }
+      closeText();
+      e.pg.finish();
+      pressing = true;
+      inside(e, cls).click();
+      pressing = false;
+      echo(e, words && words(e));
+    }
+    function choose(cls, label) {   // chooses from a menu of the box
+      var e = boxFirst(), hit;
+      if (!e) { return; }
+      e.pg.finish();
+      closeText();
+      pressing = true;
+      inside(e, cls).click();
+      hit = Array.prototype.filter.call(e.holder.querySelectorAll(".wd-toolbox .wd-opt"), function (b) { return b.textContent === label; })[0];
+      if (hit) { hit.click(); }
+      pressing = false;
+      echo(e);
+    }
+    function setSize(n) { choose("wd-rb-size", String(STAND_IN[SIZES.indexOf(n)])); }
+    function stepSize(d) {
+      var e = boxFirst(), now = e && (sizeNow(e) || sizeOf(here(), e.box, levelNow(e))), list = SIZES.filter(function (n) { return d > 0 ? n > now : n < now; });
+      if (!e) { return; }
+      if (list.length) { setSize(d > 0 ? list[0] : list[list.length - 1]); } else { say("This is the " + (d > 0 ? "biggest" : "smallest") + " size here."); }
+    }
+    function alignTo(k) {
+      var e = boxFirst();
+      if (e && isPressed(e, "wd-rb-" + k)) { say("The text is there already."); e.page.focus({ preventScroll: true }); return; }
+      if (e) { press("wd-rb-" + k, function () { return "The text is " + { left: "on the left", center: "in the center", right: "on the right", justify: "justified" }[k] + "."; }); }
+    }
+    function toLevel(d) {   // Increase or Decrease List Level
+      var e = boxFirst(), was = st.slides;
+      if (!e) { return; }
+      if (!isPressed(e, "wd-rb-bullet")) { say(isList(here(), e.box) ? "Turn on Bullets first. Then you can change the level." : "Only the points in a text box have levels.", true); return; }
+      press(d > 0 ? "wd-rb-indent" : "wd-rb-outdent", function () { return levelSaid(e, was, d); });
+    }
+    function levelSaid(e, was, d) {
+      var lv = levelNow(e);
+      return was === st.slides ? d < 0 ? "This is a main point already." : lineOf(e) ? "This point cannot move further in. It is already under the point above it." : "The first point stays a main point. Move a point below it." : lv ? "This is now a sub-bullet, at level " + (lv + 1) + "." : "This is a main point, at level 1.";
+    }
+    function toBullets() {
+      var e = boxFirst();
+      if (e && !inside(e, "wd-rb-bullet")) { say("Bullets are for the text box, not for a title.", true); return; }
+      press("wd-rb-bullet", function () { return isPressed(e, "wd-rb-bullet") ? "Bullets are on." : "Bullets are off."; });
+    }
+    function textButtons() {
+      var add = function (k, cls, label, icon, title, fn) { T[k] = ribbonButton(cls, label, icon, title, fn); return T[k]; };
+      var menu = function (k, cls, label, icon, title, items) { add(k, cls + " wd-rb-menu", label, icon, title, function (ev) { openText(k, title, items(), ev.detail === 0); }).setAttribute("aria-expanded", "false"); };
+      if (hasText("font")) {
+        menu("font", "ppt-rb-font", "Font", "", "Font", function () { return FONTS.map(function (f) { var n = W.formatOf("f:" + f).font; return { label: n, cls: "wd-f-" + f, on: T.font.firstChild.textContent === n, go: function () { choose("wd-rb-font", n); } }; }); });
+        menu("size", "ppt-rb-size", "Size", "", "Font Size", function () { return SIZES.map(function (n) { return { label: String(n), on: T.size.firstChild.textContent === String(n), go: function () { setSize(n); } }; }); });
+        add("bigger", "ppt-rb-bigger", "A\u25b2", "", "Increase Font Size (Ctrl + Shift + >)", function () { stepSize(1); });
+        add("smaller", "ppt-rb-smaller", "A\u25bc", "", "Decrease Font Size (Ctrl + Shift + <)", function () { stepSize(-1); });
+      }
+      if (hasText("biu")) { [["b", "bold", "Bold"], ["i", "italic", "Italic"], ["u", "underline", "Underline"]].forEach(function (x) { add(x[0], "wd-rb-" + x[1], x[0].toUpperCase(), "", x[2] + " (Ctrl + " + x[0].toUpperCase() + ")", function () { press("wd-rb-" + x[1]); }); }); }
+      if (hasText("colour")) {
+        menu("colour", "ppt-rb-colour", "A", "", "Font Color", function () { return COLOURS.map(function (c) { var f = W.formatOf("c:" + c); return { label: f.colour, hex: f.hex, on: T.colour._now === f.colour, go: function () { choose("wd-rb-colour", f.colour); } }; }); });
+        T.colour.firstChild.className = "wd-colour-a";
+      }
+      if (hasText("align")) { [["left", "Align Left", "L"], ["center", "Center", "E"], ["right", "Align Right", "R"]].forEach(function (x) { add(x[0], "ppt-rb-" + x[0], "", ICON[x[0]], x[1] + " (Ctrl + " + x[2] + ")", function () { alignTo(x[0]); }); }); }
+      if (hasText("line")) { menu("line", "ppt-rb-line", "", ICON.spacing, "Line Spacing", function () { var e = boxNow(), now = e ? readLine(((here().fmt[e.box] || [])[lineOf(e)] || [])[1]).ls : 0; return SPACING.map(function (n) { return { label: n.toFixed(1), on: now === n, go: function () { choose("wd-rb-line", n.toFixed(1)); } }; }); }); }
+      if (hasText("list")) {
+        add("bullet", "ppt-rb-bullet", "", ICON.bullet, "Bullets", toBullets);
+        add("out", "ppt-rb-out", "", ICON.out, "Decrease List Level (Shift + Tab)", function () { toLevel(-1); });
+        add("in", "ppt-rb-in", "", ICON.in, "Increase List Level (Tab)", function () { toLevel(1); });
+      }
+      if (textTools.length) { add("all", "ppt-rb-all", "Select All", "", "Select All (Ctrl + A)", function () { press("wd-rb-all", function () { return "Everything in the box is selected."; }); }); }
+      if (cfg.spell) { add("spell", "ppt-rb-spell", "Spelling", ICON.spell, "Spelling (F7)", function () { nextSlip(null); }); }
+      showText();
+    }
+    function showText() {   // the buttons show the formats at the cursor
+      if (!textTools.length || !desk) { return; }
+      var e = boxNow(), on = function (k, yes) { if (T[k]) { T[k].setAttribute("aria-pressed", String(!!yes)); } };
+      ["b", "i", "u"].forEach(function (k) { on(k, e && isPressed(e, "wd-rb-" + { b: "bold", i: "italic", u: "underline" }[k])); });
+      ["left", "center", "right"].forEach(function (k) { on(k, e && isPressed(e, "wd-rb-" + k)); });
+      on("bullet", e && isPressed(e, "wd-rb-bullet"));
+      if (T.font) {
+        var f = e ? inside(e, "wd-rb-font").textContent.trim() : "Font", n = e ? sizeNow(e) || "" : "Size";
+        T.font.firstChild.textContent = f || "\u00a0";
+        T.font.setAttribute("aria-label", "Font: " + (!e ? "no box chosen" : f || "more than one"));
+        T.size.firstChild.textContent = n || "\u00a0";
+        T.size.setAttribute("aria-label", "Font Size: " + (!e ? "no box chosen" : n || "more than one"));
+      }
+      if (T.colour) {
+        var hex = e ? inside(e, "wd-rb-colour").firstChild.style.borderBottomColor : "";
+        T.colour.firstChild.style.borderBottomColor = hex;
+        T.colour._now = COLOURS.map(function (c) { return W.formatOf("c:" + c); }).filter(function (c) { var d = elx("i"); d.style.color = c.hex; return e && d.style.color === hex; }).map(function (c) { return c.colour; })[0];
+      }
+    }
+    function closeText() {
+      textBox.hidden = true;
+      textBox.textContent = "";
+      if (menuOpen) { T[menuOpen].setAttribute("aria-expanded", "false"); }
+      menuOpen = "";
+    }
+    function openBox(title) {
+      closeText();
+      closeGallery();
+      saveBox.hidden = true;
+      textBox.setAttribute("role", "group");
+      textBox.setAttribute("aria-label", title);
+      textBox.appendChild(elx("p", "wd-savebox-title", title));
+      textBox.hidden = false;
+    }
+    function openText(k, title, items, byKey) {   // the choices of a menu open under the buttons, so the words stay selected
+      var was = menuOpen === k, row = elx("div", "wd-menu wd-menu-" + k);
+      if (was) { closeText(); return; }
+      if (!boxFirst()) { closeText(); return; }
+      openBox(title);
+      menuOpen = k;
+      T[k].setAttribute("aria-expanded", "true");
+      items.forEach(function (x) {
+        var b = button("wd-opt" + (x.cls ? " " + x.cls : ""), null, x.go), dot;
+        if (x.hex) { dot = elx("span", "wd-dot"); dot.style.background = x.hex; b.appendChild(dot); }
+        b.appendChild(elx("span", null, x.label));
+        b.setAttribute("aria-pressed", String(!!x.on));
+        b.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+        row.appendChild(b);
+      });
+      textBox.appendChild(row);
+      if (byKey) { (row.querySelector('[aria-pressed="true"]') || row.firstChild).focus({ preventScroll: true }); }
+    }
+    if (rich) { DOC.addEventListener("selectionchange", function () { if (app.contains(DOC.activeElement)) { soon(showText); } }); }
+
+    // --- Spelling: the marked words, one at a time, on all the slides
+    function listWords() { Object.keys(words).forEach(function (w) { delete words[w]; }); Object.keys(cfg.spell || {}).forEach(function (w) { if (st.ignored.indexOf(w) < 0) { words[w] = cfg.spell[w]; } }); }
+    function nextSlip(after) {   // after: the word that was looked at last
+      settle();
+      var list = slipsIn(st.slides, Object.keys(words)), h = (after && list.filter(function (x) { return x.i > after.i || x.i === after.i && (x.box !== after.box ? boxesOf(here()).indexOf(x.box) > boxesOf(here()).indexOf(after.box) : x.a >= after.a); })[0]) || list[0];
+      if (!h) { closeText(); toSlide(); say(after ? "The spelling check is finished. Now read your slides yourself." : "There are no red lines on your slides. Now read them yourself."); return; }
+      openSlip(h);
+    }
+    function openSlip(h) {
+      if (sorting) { setView(false); }
+      if (st.at !== h.i) { goTo(h.i); }
+      var s = here(), was = s.text[h.box].slice(h.a, h.b), p = elx("p", "wd-slip"), row = elx("p", "wd-savebox-buttons");
+      if (small) { openPanel(h.box); } else { enter(h.box); setCaret(editorFor(s, h.box), h.a, h.b); }
+      openBox("Spelling");
+      p.appendChild(DOC.createTextNode("Not in the word list, slide " + (h.i + 1) + ": "));
+      p.appendChild(elx("strong", null, was));
+      textBox.appendChild(p);
+      words[h.word].forEach(function (w) {
+        w = was.charAt(0) !== was.charAt(0).toLowerCase() ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+        row.appendChild(button("quiz-button wd-fix", w, function () {
+          var now = here(), next = W.replace(W.startParas({ paras: toPage(now, h.box) }), h.a, h.b, w), i = st.at;
+          keepOld();
+          last = null;
+          st.slides = st.slides.map(function (x, k) { return k === i ? withText(now, h.box, W.textOf(next), fromPage(next, now, h.box)) : x; });
+          changed();
+          nextSlip({ i: i, box: h.box, a: h.a + w.length });
+        }));
+      });
+      row.appendChild(button("quiz-button pdf-secondary", "Ignore All", function () {
+        st.ignored = st.ignored.concat([h.word]);
+        listWords();
+        st.slides.forEach(function (x) { boxesOf(x).forEach(function (b) { var e = editors[keyOf(x, b)]; if (e) { fill(e, x, true); } }); });   // the red lines are drawn again
+        tell();
+        nextSlip({ i: h.i, box: h.box, a: h.b });
+      }));
+      row.appendChild(button("quiz-button pdf-secondary", "Close", function () { closeText(); toSlide(); }));
+      textBox.appendChild(row);
+      row.firstChild.focus({ preventScroll: true });
+      say("");
+    }
+    function slipAt(e) {   // the marked word under the mouse or finger
+      var el = cfg.spell && e.target.closest && e.target.closest(".wd-err"), box = el && el.closest(".ppt-ed"), r = DOC.createRange(), k, ed, at;
+      if (!el) { return null; }
+      ed = Object.keys(editors).map(function (x) { return editors[x]; }).filter(function (x) { return x.holder === box; })[0];
+      k = el;
+      while (k.parentNode !== ed.page) { k = k.parentNode; }
+      r.setStart(k, 0);
+      r.setEnd(el, 0);
+      at = linesBefore(ed, k) + r.toString().length;
+      return slipsIn(st.slides, Object.keys(words)).filter(function (h) { return h.i === st.at && h.box === ed.box && at >= h.a && at < h.b; })[0] || null;
+    }
+    function linesBefore(ed, p) { return textIn(ed).split("\n").slice(0, Array.prototype.indexOf.call(ed.page.childNodes, p)).join("\n").length + (p.previousSibling ? 1 : 0); }
+    app.addEventListener("contextmenu", function (e) { var h = slipAt(e); if (h) { e.preventDefault(); e.stopPropagation(); openSlip(h); } }, true);
+    app.addEventListener("click", function (e) { var h = window.matchMedia && window.matchMedia("(pointer: coarse)").matches && slipAt(e); if (h) { e.stopPropagation(); settle(); openSlip(h); } }, true);
+
     // --- The Layout list: small pictures of the layouts. what: "layout" for this slide, "new" for a new slide
     function closeGallery() {
       gallery.hidden = true;
@@ -490,6 +904,7 @@
       var was = !gallery.hidden && gallery.getAttribute("data-what") === what;
       closeGallery();
       if (was) { return; }
+      closeText();
       settle();
       gallery.textContent = "";
       gallery.setAttribute("data-what", what);
@@ -625,6 +1040,7 @@
       last = null;
       open = "";
       closeGallery();
+      closeText();
       draw();
       tell();
       if (focus) { toSlide(); }
@@ -634,7 +1050,7 @@
     function draw() {
       var s = here(), live = {};
       st.slides.forEach(function (x) { boxesOf(x).forEach(function (b) { live[keyOf(x, b)] = x; }); });
-      Object.keys(editors).forEach(function (k) { var e = editors[k]; if (live[k]) { fill(e, live[k].text[e.box]); } else if (e.holder.parentNode) { e.holder.parentNode.removeChild(e.holder); } });
+      Object.keys(editors).forEach(function (k) { var e = editors[k]; if (live[k]) { fill(e, live[k]); } else if (e.holder.parentNode) { e.holder.parentNode.removeChild(e.holder); } });
       drawSlide(s);
       drawThumbs();
       undoBtn.disabled = !undo.length;
@@ -649,6 +1065,7 @@
       saveState.textContent = !cfg.save ? "" : !v ? "Not saved yet" : isCloud(v.folder) ? "AutoSave: On. Saved to " + v.folder : was ? "Saved to " + v.folder : "Changes not saved";
       saveState.classList.toggle("is-off", !!cfg.save && !was);
       measure();
+      showText();
     }
     var onShow = "";   // which slide and which kind of boxes are drawn now
     function drawSlide(s) {
@@ -675,7 +1092,7 @@
         panel.textContent = "";
         boxesOf(s).forEach(function (b) {
           var el = elx("div", "ppt-box ppt-box-" + b + " ppt-in-" + placeOf(s, b));
-          if (isLocked(s, b)) { el.className += " is-locked"; el.innerHTML = '<span class="ppt-text">' + linesHtml(s.text[b]) + "</span>"; }
+          if (isLocked(s, b)) { el.className += " is-locked"; el.innerHTML = '<span class="ppt-text">' + linesHtml(s, b) + "</span>"; }
           else { el.setAttribute("data-prompt", PROMPTS[b]); el.setAttribute("data-box", b); el.appendChild(named(s, b).holder); }
           slideEl.appendChild(el);
         });
@@ -750,6 +1167,21 @@
       e.preventDefault();
       enter(el.getAttribute("data-box"));
     });
+    app.addEventListener("beforeinput", function (e) {   // Enter on an empty bullet makes one more, as in PowerPoint. Word would end the list
+      var ed = rich && e.inputType === "insertParagraph" && e.target.closest(".wd-page") && boxNow();
+      if (!ed || ed.page !== e.target.closest(".wd-page") || !isPressed(ed, "wd-rb-bullet") && !isList(here(), ed.box)) { return; }
+      var i = lineOf(ed), s = here(), l = s.text[ed.box].split("\n"), f = s.fmt[ed.box] ? s.fmt[ed.box].slice() : null;
+      if (l[i] !== "" || !window.getSelection().isCollapsed) { return; }
+      e.preventDefault();
+      e.stopPropagation();
+      l.splice(i, 0, "");
+      if (f) { f.splice(i, 0, f[i]); }
+      keepOld();
+      last = null;
+      st.slides = st.slides.map(function (x, k) { return k === st.at ? withText(s, ed.box, l.join("\n"), f) : x; });
+      changed();
+      enter(ed.box, l.slice(0, i + 1).join("\n").length + 1);
+    }, true);
     app.addEventListener("beforeinput", function (e) {   // Undo from a phone's keyboard, a shake or the browser's menu
       if (/^history/.test(e.inputType || "") && e.target.closest && e.target.closest(".wd-page")) { e.preventDefault(); e.stopPropagation(); step(e.inputType === "historyUndo" ? undo : redo, e.inputType === "historyUndo" ? redo : undo, e.inputType === "historyUndo" ? "undo" : "redo"); }
     }, true);
@@ -767,6 +1199,19 @@
       else if (cmd && k === "z") { if (e.shiftKey) { step(redo, undo, "redo"); } else { step(undo, redo, "undo"); } }
       else if (cmd && k === "y") { step(redo, undo, "redo"); }
       else if (cmd && k === "d") { if (has("duplicate")) { duplicate(); } else { say("There is no Duplicate in this step."); } }   // Ctrl + D and Ctrl + Shift + D: Microsoft's pages name both
+      else if (cfg.spell && k === "f7") { nextSlip(null); }
+      else if (k === "escape" && !textBox.hidden) { closeText(); var back = boxNow(); if (back) { back.page.focus({ preventScroll: true }); } else { toSlide(); } }
+      else if (textBox.contains(e.target)) { hit = false; }
+      else if (hasText("font") && cmd && e.shiftKey && /^[<>,.]$/.test(k)) { stepSize(/[>.]/.test(k) ? 1 : -1); }
+      else if (hasText("align") && cmd && !e.shiftKey && /^[lerj]$/.test(k) && e.target.closest(".wd-page")) { alignTo({ l: "left", e: "center", r: "right", j: "justify" }[k]); }
+      else if (k === "tab" && rich && e.target.closest(".wd-page")) {   // a level in or out. In a title, or with no bullets, Tab goes to the next box
+        var ed = boxNow();
+        if (!ed || !isPressed(ed, "wd-rb-bullet")) { e.stopPropagation(); return; }
+        var was = st.slides, back1 = e.shiftKey;
+        pressing = true;
+        soon(function () { pressing = false; echo(ed, was === st.slides || deckText(was) !== deckText(st.slides) && sameWords(was, st.slides) ? levelSaid(ed, was, back1 ? -1 : 1) : "That put a gap in the text. For a sub-bullet, put the cursor at the start of the point first."); });
+        hit = false;
+      }
       else if (k === "escape" && !gallery.hidden) { closeGallery(); toSlide(); }
       else if (gallery.contains(e.target)) { hit = false; }
       else if (cmd && /^arrow(up|down)$/.test(k) && has("move") && !e.target.closest(".wd-page")) {
@@ -787,6 +1232,7 @@
       if (hit) { e.preventDefault(); e.stopPropagation(); }
     }, true);
 
+    function sameWords(a, b) { return a.length === b.length && a.every(function (s, i) { return JSON.stringify(s.text) === JSON.stringify(b[i].text); }); }
     function toMoved(onThumb) { if (onThumb) { thumbs.children[st.at].focus({ preventScroll: true }); } }   // the keys follow the slide
 
     // --- Saving: a practice Save As box, as in Word Basic. Nothing is written to the learner's computer
@@ -855,8 +1301,12 @@
 
     function setAll(code) {   // code: saved work, or "" for the starting presentation
       var e = readEdits(code, start);
-      st = e ? { slides: e.slides, at: e.at, saved: e.saved, shows: e.shows } : { slides: start, at: at0, saved: first, shows: [] };
-      undo = e ? [] : (cfg.history || []).map(function (h) { return h.map(function (x, i) { var s = readSlide(x, i); return start[i] ? makeSlide(s.lay, s.text, start[i].locks, i, start[i].id) : s; }); });
+      st = e ? { slides: e.slides, at: e.at, saved: e.saved, shows: e.shows, ignored: e.ignored } : { slides: start, at: at0, saved: first, shows: [], ignored: [] };
+      listWords();
+      if (cfg.spell) { Object.keys(editors).forEach(function (k) { var x = st.slides.filter(function (y) { return keyOf(y, editors[k].box) === k; })[0]; if (x && editors[k].box in x.text) { fill(editors[k], x, true); } }); }
+      cur = null;
+      closeText();
+      undo = e ? [] : (cfg.history || []).map(function (h) { return h.map(function (x, i) { var s = readSlide(x, i); return start[i] ? makeSlide(s.lay, s.text, start[i].locks, i, start[i].id, s.fmt) : s; }); });
       redo = [];
       last = null;
       open = "";
@@ -880,10 +1330,12 @@
         var s = parseSolution(solution, start);
         keepOld();
         last = null;
-        st = { slides: s.slides, at: s.at, shows: s.shows, saved: s.save ? { name: s.save.name, folder: s.save.folder, text: deckText(s.slides) } : st.saved ? { name: st.saved.name, folder: st.saved.folder, text: deckText(s.slides) } : null };
+        st = { slides: s.slides, at: s.at, shows: s.shows, ignored: st.ignored.concat(s.ignored), saved: s.save ? { name: s.save.name, folder: s.save.folder, text: deckText(s.slides) } : st.saved ? { name: st.saved.name, folder: st.saved.folder, text: deckText(s.slides) } : null };
         open = "";
         onShow = "";
         closeGallery();
+        listWords();
+        closeText();
         draw();
       },
       focus: toSlide
@@ -1077,7 +1529,7 @@
   }
 
   var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
-    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS };
+    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

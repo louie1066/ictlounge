@@ -6077,7 +6077,12 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # it, "is", "has" or "lacks"; with no "slide", the whole presentation), lines (how many lines a box has), titles (every slide has its own title),
 # layout (the layout of slide "slide"), order (the titles of all the slides in order: "is", and "or" for a second right order),
 # no_empty (no slide without words), current (slide "slide" is open), show (the slide show ran from slide "from" to the last one) and saved (as in Word Basic).
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved"}
+# From Section 3: format (a box, line "line" of it or the words "words" in it: bold, italic, underline, size, font, colour, align, spacing), levels (the level of
+# each line: 1 main point, 2 sub-bullet, 0 no bullet), min_size and contrast (all the text of slide "slide", or of every slide: "min"), few_words (a box has at
+# most "max" words) and spelling (none of "words" is left, unless it was ignored).
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling"}
+PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey))")
+PPT_LINE = re.compile(r"(al:(left|center|right|justify)|ls:(1\.5|2|2\.5|3)|lv:[12]|li:none)")
 PPT_LAYOUTS = {"title": ("title", "subtitle"), "content": ("title", "body"), "section": ("title", "body"), "two": ("title", "body", "body2"), "only": ("title",)}   # the boxes of each layout, as LAYOUTS in js/powerpoint-course.js
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides"}
@@ -6092,6 +6097,17 @@ def pc_doc_ok(doc):
     return bool(paras) and isinstance(paras, list) and all(isinstance(p, str) or isinstance(p, dict) and isinstance(p.get("t"), str) for p in paras)
 
 
+def ppt_lines(box):
+    """The lines of one box of a slide: [{"t": text, "m": [[length, look]...], "f": line format}]. A line in the content is text, or {"t", "look" or "m", "f"}."""
+    out = []
+    for x in box if isinstance(box, list) else [box]:
+        if isinstance(x, dict):
+            out.append({"t": x["t"], "m": [[len(x["t"]), x["look"]]] if x.get("look") else x.get("m", []), "f": x.get("f", "")})
+        else:
+            out += [{"t": t, "m": [], "f": ""} for t in str(x).split("\n")]
+    return out
+
+
 def ppt_deck_problem(deck):
     """What is wrong with the slides of a PowerPoint Basic step, or "" (see the content format at the top of js/powerpoint-course.js)."""
     slides = deck.get("slides") if isinstance(deck, dict) else None
@@ -6102,6 +6118,12 @@ def ppt_deck_problem(deck):
             return f'slide {n} needs a "layout" from {", ".join(PPT_LAYOUTS)}'
         if set(s) - {"layout", "lock", *PPT_LAYOUTS[s["layout"]]}:
             return f'slide {n} has a box that its layout does not have: {", ".join(sorted(set(s) - {"layout", "lock", *PPT_LAYOUTS[s["layout"]]}))}'
+        for line in (x for b in PPT_LAYOUTS[s["layout"]] for x in ppt_lines(s.get(b, ""))):   # the formats of Section 3
+            looks = [look for _, look in line["m"]]
+            if any(not PPT_LOOK.fullmatch(w) for look in looks for w in look.split()) or any(not PPT_LINE.fullmatch(w) for w in line["f"].split()):
+                return f'slide {n} has a format that js/powerpoint-course.js does not know: {looks} {line["f"]}'
+            if line["m"] and sum(k for k, _ in line["m"]) != len(line["t"]):
+                return f'slide {n}: the parts in "m" are not as long as the line "{line["t"]}"'
     return ""
 
 
@@ -6844,14 +6866,30 @@ def pc_in_word(box):
     return pc_in_excel({"title": "In Word", **box}).replace('class="xl-inexcel"', 'class="xl-inexcel wd-inword"', 1).replace(XL_ICON, WD_ICON, 1)
 
 
+def ppt_line_class(f, points):
+    """The classes for the format of a line, as lineClass() in js/powerpoint-course.js. points: the box has bullets."""
+    f = dict(w.split(":") for w in f.split())
+    return ((" ppt-plain" if points and "li" in f else f' ppt-lv-{f["lv"]}' if points and "lv" in f else "") + (f' wd-al-{f["al"]}' if "al" in f else "")
+            + (f' ppt-ls-{f["ls"].replace(".", "-")}' if "ls" in f else ""))
+
+
+def ppt_parts(line):
+    """The words of a line, with a span for each part that has a look (linesHtml() in js/powerpoint-course.js)."""
+    out, at = "", 0
+    for n, look in line["m"] or [[len(line["t"]), ""]]:
+        bit = esc(line["t"][at:at + n])
+        cls = " ".join(("ppt-" if w.startswith("s:") else "wd-") + w.replace(":", "-") for w in look.split())
+        out, at = out + (f'<span class="{cls}">{bit}</span>' if cls else bit), at + n
+    return out
+
+
 def ppt_slide_html(slide):
     """The boxes of one slide as plain HTML: the same as slideHtml() in js/powerpoint-course.js."""
     out = ""
     for b in PPT_LAYOUTS[slide["layout"]]:
-        lines = slide.get(b, "")
-        lines = lines if isinstance(lines, list) else str(lines).split("\n")
-        empty = not "".join(lines).strip()
-        text = "".join(f'<span class="ppt-line{"" if t.strip() else " is-empty"}">{esc(t) or "<br>"}</span>' for t in lines)
+        lines = ppt_lines(slide.get(b, ""))
+        empty = not "".join(x["t"] for x in lines).strip()
+        text = "".join(f'<span class="ppt-line{"" if x["t"].strip() else " is-empty"}{ppt_line_class(x["f"], b.startswith("body") and slide["layout"] != "section")}">{ppt_parts(x) or "<br>"}</span>' for x in lines)
         out += f'<span class="ppt-box ppt-box-{b} ppt-in-{slide["layout"]}{" is-empty" if empty else ""}">' + ("" if empty else f'<span class="ppt-text">{text}</span>') + "</span>"
     return out
 
