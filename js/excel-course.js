@@ -4788,13 +4788,11 @@
   /* "Check what you know" on the Excel Intermediate and Advanced start pages ([data-xl-selfcheck], made by generate.py pc_before_you_start).
      One click marks every question like the unit tests: the right option goes green, a wrong choice goes red, and each wrong answer links to
      the lesson that teaches the skill. The score line links to the first wrong answer, and the button becomes Try again. Answers are not
-     saved; only whether the quiz is folded away is (the visitor's choice, in this browser). */
+     saved, and the quiz starts closed on every page load. */
   function initSelfCheck() {
     Array.prototype.forEach.call(DOC.querySelectorAll("[data-xl-selfcheck]"), function (box) {
       var btn = box.querySelector("[data-xl-sc-check]"), out = box.querySelector(".xl-sc-result"), qs = Array.prototype.slice.call(box.querySelectorAll(".xl-sc-q"));
-      var key = "lc-selfcheck-" + box.getAttribute("data-xl-selfcheck"), done = false;
-      try { if (localStorage.getItem(key) === "closed") { box.open = false; } } catch (e) { /* storage may be off */ }
-      box.addEventListener("toggle", function () { try { localStorage.setItem(key, box.open ? "open" : "closed"); } catch (e) { /* ignore */ } });
+      var done = false;
       box.querySelector("[data-xl-sc-hide]").addEventListener("click", function () {   // the Hide link under the quiz
         var head = box.querySelector("summary");
         box.open = false;
