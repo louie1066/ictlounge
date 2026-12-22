@@ -1,0 +1,4293 @@
+{
+ "lessons": [
+  {
+   "id": "ifs-many-answers",
+   "title": "IFS: Many Answers, One Function",
+   "summary": "Choose between three or more answers without putting one IF inside another.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tests in a row",
+     "html": "<p>A nested IF with many answers needs many brackets. IFS does the same job in one function.</p><!--term--><!--term--><p>In <strong>C2</strong>, type <strong>=IFS(B2&gt;=50,\"Gold\",B2&gt;=30,\"Silver\")</strong>. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "IFS",
+       "say": "Checks several tests in order and gives the answer for the first true one.",
+       "eg": "=IFS(B2>=50,\"Gold\",B2>=30,\"Silver\")",
+       "mark": "IFS"
+      },
+      {
+       "word": "Pair",
+       "say": "A test and the answer that goes with it.",
+       "eg": "B2>=50,\"Gold\""
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/ifs-pairs.svg",
+      "alt": "The formula IFS split into three pairs. B2>=50 gives Gold, B2>=30 gives Silver and TRUE gives Bronze. Excel reads the pairs in order and stops at the first true test",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Points",
+       "C1": "Medal",
+       "A2": "Ola",
+       "B2": "62",
+       "A3": "Pim",
+       "B3": "35",
+       "A4": "Quin",
+       "B4": "18"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > Logical > IFS",
+      "note": "IFS is in Microsoft 365, and in Excel 2019 and later. Older versions show <strong>#NAME?</strong>, so use a nested IF there."
+     },
+     "after": "<p>Ola gets <strong>Gold</strong> and Pim gets <strong>Silver</strong>. Quin shows <strong>#N/A</strong>, because 18 passes no test. You will fix that soon.</p>",
+     "cheat": [
+      {
+       "code": "=IFS(B2>=50,\"Gold\",B2>=30,\"Silver\")",
+       "say": "The answer of the first true test"
+      }
+     ],
+     "remember": [
+      "IFS works in pairs: a test, then its answer."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The order matters",
+     "html": "<p>Here the tests are in the wrong order. Ola has 62 points but gets Silver, because 62 is also more than 30.</p><p>Change <strong>C2</strong> so that it tests <strong>50</strong> first. Fill it down to the last row.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Points",
+       "C1": "Medal",
+       "A2": "Ola",
+       "B2": "62",
+       "A3": "Pim",
+       "B3": "35",
+       "A4": "Rosa",
+       "B4": "50",
+       "C2": "=IFS(B2>=30,\"Silver\",B2>=50,\"Gold\")",
+       "C3": "=IFS(B3>=30,\"Silver\",B3>=50,\"Gold\")",
+       "C4": "=IFS(B4>=30,\"Silver\",B4>=50,\"Gold\")"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Now Ola and Rosa get <strong>Gold</strong>. If you use &lt; or &lt;=, turn the order round and test the smallest number first.</p>",
+     "remember": [
+      "Excel stops at the first test that is true, so with &gt;= test the biggest number first."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2 holds 45. What does =IFS(B2>=20,\"Pass\",B2>=40,\"Merit\") show?",
+     "options": [
+      "Pass",
+      "Merit",
+      "Pass, Merit",
+      "#N/A"
+     ],
+     "answer": 0,
+     "explain": "45 passes the first test, so Excel stops there. It never reaches the test for Merit.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Catch everything else",
+     "html": "<p>IF has a value for “false”. IFS does not, so it needs a last pair that is always true.</p><!--term--><p>In <strong>C2</strong>, add <strong>,TRUE,\"Bronze\"</strong> before the last bracket. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "Catch-all",
+       "say": "A last pair that gives an answer when no other test is true.",
+       "eg": "TRUE,\"Bronze\"",
+       "mark": "TRUE"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Points",
+       "C1": "Medal",
+       "A2": "Ola",
+       "B2": "62",
+       "A3": "Pim",
+       "B3": "35",
+       "A4": "Quin",
+       "B4": "18",
+       "C2": "=IFS(B2>=50,\"Gold\",B2>=30,\"Silver\")",
+       "C3": "=IFS(B3>=50,\"Gold\",B3>=30,\"Silver\")",
+       "C4": "=IFS(B4>=50,\"Gold\",B4>=30,\"Silver\")"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Quin now gets <strong>Bronze</strong>. The word TRUE has no quotes, because it is a value and not text.</p>",
+     "cheat": [
+      {
+       "code": "TRUE,\"Bronze\"",
+       "say": "The last pair in IFS: everything else"
+      }
+     ],
+     "remember": [
+      "If no test is true, IFS shows #N/A.",
+      "End with TRUE and an answer to catch everything that is left."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "A game gives 3 stars for 90 or more, 2 stars for 60 or more, and 1 star for any other score. Complete the formula.",
+     "code": [
+      "=[[IFS]](B2>=[[90]],3,B2>=[[60]],2,[[TRUE]],1)"
+     ],
+     "extra": [
+      "IF",
+      "FALSE",
+      "30"
+     ],
+     "explain": "Test the biggest number first. TRUE catches every score below 60. The answers are numbers, so they have no quotes."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: postage prices",
+     "html": "<p>The price to post a parcel depends on its weight:</p><ul><li>up to <strong>1</strong> kg: 4</li><li>up to <strong>5</strong> kg: 9</li><li>anything heavier: 15</li></ul><p>In <strong>C2:C6</strong>, use <strong>IFS</strong> to show the price in dollars. Show a number, not text.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Weight (kg)",
+       "C1": "Price",
+       "A2": "P1",
+       "B2": "0.4",
+       "A3": "P2",
+       "B3": "1",
+       "A4": "P3",
+       "B4": "3.2",
+       "A5": "P4",
+       "B5": "5",
+       "A6": "P5",
+       "B6": "12"
+      },
+      "cols": 3,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 116,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Use <= this time, so test the smallest number first. Do not put the prices in quotes.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses IFS",
+       "fail": "C2 should use IFS. It shows {got}.",
+       "name": "IFS"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C6",
+       "label": "C2:C6 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         9
+        ],
+        [
+         9
+        ],
+        [
+         15
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =IFS(B2<=1,4,B2<=5,9,TRUE,15)",
+      "C3: =IFS(B3<=1,4,B3<=5,9,TRUE,15)",
+      "C4: =IFS(B4<=1,4,B4<=5,9,TRUE,15)",
+      "C5: =IFS(B5<=1,4,B5<=5,9,TRUE,15)",
+      "C6: =IFS(B6<=1,4,B6<=5,9,TRUE,15)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: only small shirts",
+     "html": "<p>A shop gives a shirt size for each chest measurement: from <strong>80</strong> cm Small, from <strong>95</strong> cm Medium and from <strong>110</strong> cm Large. Anything under 80 is Kids.</p><p>No one gets Medium or Large. Fix <strong>C2:C5</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Chest (cm)",
+       "C1": "Size",
+       "A2": "Tariq",
+       "B2": "112",
+       "A3": "Uma",
+       "B3": "84",
+       "A4": "Viktor",
+       "B4": "97",
+       "A5": "Wen",
+       "B5": "71",
+       "C2": "=IFS(B2>=80,\"Small\",B2>=95,\"Medium\",B2>=110,\"Large\",TRUE,\"Kids\")",
+       "C3": "=IFS(B3>=80,\"Small\",B3>=95,\"Medium\",B3>=110,\"Large\",TRUE,\"Kids\")",
+       "C4": "=IFS(B4>=80,\"Small\",B4>=95,\"Medium\",B4>=110,\"Large\",TRUE,\"Kids\")",
+       "C5": "=IFS(B5>=80,\"Small\",B5>=95,\"Medium\",B5>=110,\"Large\",TRUE,\"Kids\")"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 108,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "112 is more than 80, so Excel stops at Small. Which test should come first?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses IFS",
+       "fail": "C2 should use IFS. It shows {got}.",
+       "name": "IFS"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C5",
+       "label": "C2:C5 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Large"
+        ],
+        [
+         "Small"
+        ],
+        [
+         "Medium"
+        ],
+        [
+         "Kids"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =IFS(B2>=110,\"Large\",B2>=95,\"Medium\",B2>=80,\"Small\",TRUE,\"Kids\")",
+      "C3: =IFS(B3>=110,\"Large\",B3>=95,\"Medium\",B3>=80,\"Small\",TRUE,\"Kids\")",
+      "C4: =IFS(B4>=110,\"Large\",B4>=95,\"Medium\",B4>=80,\"Small\",TRUE,\"Kids\")",
+      "C5: =IFS(B5>=110,\"Large\",B5>=95,\"Medium\",B5>=80,\"Small\",TRUE,\"Kids\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ifs-bands-and-blanks",
+   "title": "IFS with Bands and Blanks",
+   "summary": "Sort numbers into bands, deal with empty cells, and test two things at once.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Numbers in bands",
+     "html": "<p>A weather site uses words for temperatures. Each word covers a band of numbers.</p><!--term--><p>In <strong>C2</strong>, type <strong>=IFS(B2&lt;5,\"Cold\",B2&lt;15,\"Cool\",B2&lt;25,\"Warm\",TRUE,\"Hot\")</strong>. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "Band",
+       "say": "A group of values that all get the same answer.",
+       "eg": "30 to 49 is Silver"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/ifs-bands.svg",
+      "alt": "A temperature line with four bands. Below 5 is Cold, 5 to below 15 is Cool, 15 to below 25 is Warm, and 25 or more is Hot",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "City",
+       "B1": "Degrees",
+       "C1": "Word",
+       "A2": "Oslo",
+       "B2": "3",
+       "A3": "Porto",
+       "B3": "14",
+       "A4": "Quito",
+       "B4": "15",
+       "A5": "Delhi",
+       "B5": "31"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Porto is <strong>Cool</strong> and Quito is <strong>Warm</strong>, because 15 is not less than 15. You do not need to write “from 5 to 15”. If Excel reaches the second test, the number is already 5 or more.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2 holds 60. What does =IFS(B2<30,\"Low\",B2<60,\"Medium\",TRUE,\"High\") show?",
+     "options": [
+      "High",
+      "Medium",
+      "Low",
+      "#N/A"
+     ],
+     "answer": 0,
+     "explain": "60 is not less than 60, so the second test is false. The catch-all gives High.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Empty cells",
+     "html": "<p>Paris has sent no temperature, but the sheet says <strong>Cold</strong>. Excel read the empty cell as 0.</p><p>In <strong>C2</strong>, add <strong>B2=\"\",\"\",</strong> straight after <strong>=IFS(</strong>. Fill it down to the last row.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "City",
+       "B1": "Degrees",
+       "C1": "Word",
+       "A2": "Lima",
+       "B2": "19",
+       "A3": "Paris",
+       "A4": "Oslo",
+       "B4": "0",
+       "C2": "=IFS(B2<5,\"Cold\",B2<15,\"Cool\",B2<25,\"Warm\",TRUE,\"Hot\")",
+       "C3": "=IFS(B3<5,\"Cold\",B3<15,\"Cool\",B3<25,\"Warm\",TRUE,\"Hot\")",
+       "C4": "=IFS(B4<5,\"Cold\",B4<15,\"Cool\",B4<25,\"Warm\",TRUE,\"Hot\")"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Paris now shows nothing. Oslo still shows <strong>Cold</strong>, because a typed 0 is a real temperature.</p>",
+     "cheat": [
+      {
+       "code": "=IFS(B2=\"\",\"\",B2<5,\"Cold\",TRUE,\"OK\")",
+       "say": "Test for an empty cell first"
+      }
+     ],
+     "remember": [
+      "An empty cell counts as 0 in a number test, so test for blank first."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two things at once",
+     "html": "<p>A theme park has three areas. The big ride is for people who are at least 12 years old <strong>and</strong> at least 150 cm tall. From the age of 6, everyone else can go on the small ride.</p><p>In <strong>C2</strong>, type <strong>=IFS(AND(A2&gt;=12,B2&gt;=150),\"Big ride\",A2&gt;=6,\"Small ride\",TRUE,\"Play area\")</strong>. Fill it down to the last row.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Age",
+       "B1": "Height (cm)",
+       "C1": "Area",
+       "A2": "14",
+       "B2": "162",
+       "A3": "13",
+       "B3": "145",
+       "A4": "8",
+       "B4": "128",
+       "A5": "4",
+       "B5": "101"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 116,
+       "C": 120
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>The 13-year-old is only 145 cm tall. AND is false, so Excel moves on to the next pair and shows <strong>Small ride</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=IFS(AND(A2>=12,B2>=150),\"Yes\",TRUE,\"No\")",
+       "say": "AND as a test inside IFS"
+      }
+     ],
+     "remember": [
+      "You can use AND or OR as a test inside IFS."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which pair should come first when some cells in column B may be empty?",
+     "options": [
+      "B2=\"\",\"\"",
+      "TRUE,\"\"",
+      "B2<10,\"Low\"",
+      "B2=0,\"\""
+     ],
+     "answer": 0,
+     "explain": "Test for an empty cell first. B2=0 would also hide a real 0, and TRUE first would stop every other test.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "A bus is free for people under 5 and for people of 65 or over. Under 18 pays 1, and everyone else pays 2. Complete the formula.",
+     "code": [
+      "=IFS([[OR]](A2<5,A2>=[[65]]),0,A2<[[18]],1,[[TRUE]],2)"
+     ],
+     "extra": [
+      "AND",
+      "NOT",
+      "FALSE"
+     ],
+     "explain": "One of the two free groups is enough, so use OR. TRUE catches everyone from 18 to 64."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: music exam results",
+     "html": "<p>In <strong>C2:C7</strong>, use one <strong>IFS</strong> formula to show the result:</p><ul><li>no mark yet: show nothing (\"\")</li><li>85 or more: Distinction</li><li>65 or more: Merit</li><li>50 or more: Pass</li><li>anything else: Try again</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Student",
+       "B1": "Mark",
+       "C1": "Result",
+       "A2": "Alba",
+       "B2": "91",
+       "A3": "Bo",
+       "B3": "64",
+       "A4": "Cai",
+       "A5": "Dina",
+       "B5": "85",
+       "A6": "Emre",
+       "B6": "49",
+       "A7": "Fleur",
+       "B7": "70"
+      },
+      "cols": 3,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Start with the pair for an empty cell. Then test 85, 65 and 50, and end with TRUE.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses IFS",
+       "fail": "C2 should use IFS. It shows {got}.",
+       "name": "IFS"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C7",
+       "label": "C2:C7 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Distinction"
+        ],
+        [
+         "Pass"
+        ],
+        [
+         ""
+        ],
+        [
+         "Distinction"
+        ],
+        [
+         "Try again"
+        ],
+        [
+         "Merit"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =IFS(B2=\"\",\"\",B2>=85,\"Distinction\",B2>=65,\"Merit\",B2>=50,\"Pass\",TRUE,\"Try again\")",
+      "C3: =IFS(B3=\"\",\"\",B3>=85,\"Distinction\",B3>=65,\"Merit\",B3>=50,\"Pass\",TRUE,\"Try again\")",
+      "C4: =IFS(B4=\"\",\"\",B4>=85,\"Distinction\",B4>=65,\"Merit\",B4>=50,\"Pass\",TRUE,\"Try again\")",
+      "C5: =IFS(B5=\"\",\"\",B5>=85,\"Distinction\",B5>=65,\"Merit\",B5>=50,\"Pass\",TRUE,\"Try again\")",
+      "C6: =IFS(B6=\"\",\"\",B6>=85,\"Distinction\",B6>=65,\"Merit\",B6>=50,\"Pass\",TRUE,\"Try again\")",
+      "C7: =IFS(B7=\"\",\"\",B7>=85,\"Distinction\",B7>=65,\"Merit\",B7>=50,\"Pass\",TRUE,\"Try again\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the empty tank",
+     "html": "<p>A farm checks how full its water tanks are. An empty cell means that nobody has read the meter, so column C should show <strong>No reading</strong>. It shows Low.</p><p>Fix <strong>C2:C5</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Tank",
+       "B1": "Full (%)",
+       "C1": "Level",
+       "A2": "North",
+       "B2": "12",
+       "A3": "South",
+       "A4": "East",
+       "B4": "55",
+       "A5": "West",
+       "B5": "90",
+       "C2": "=IFS(B2<20,\"Low\",B2<80,\"OK\",TRUE,\"Full\",B2=\"\",\"No reading\")",
+       "C3": "=IFS(B3<20,\"Low\",B3<80,\"OK\",TRUE,\"Full\",B3=\"\",\"No reading\")",
+       "C4": "=IFS(B4<20,\"Low\",B4<80,\"OK\",TRUE,\"Full\",B4=\"\",\"No reading\")",
+       "C5": "=IFS(B5<20,\"Low\",B5<80,\"OK\",TRUE,\"Full\",B5=\"\",\"No reading\")"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The test for an empty cell is there, but Excel never reaches it.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses IFS",
+       "fail": "C2 should use IFS. It shows {got}.",
+       "name": "IFS"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C5",
+       "label": "C2:C5 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Low"
+        ],
+        [
+         "No reading"
+        ],
+        [
+         "OK"
+        ],
+        [
+         "Full"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =IFS(B2=\"\",\"No reading\",B2<20,\"Low\",B2<80,\"OK\",TRUE,\"Full\")",
+      "C3: =IFS(B3=\"\",\"No reading\",B3<20,\"Low\",B3<80,\"OK\",TRUE,\"Full\")",
+      "C4: =IFS(B4=\"\",\"No reading\",B4<20,\"Low\",B4<80,\"OK\",TRUE,\"Full\")",
+      "C5: =IFS(B5=\"\",\"No reading\",B5<20,\"Low\",B5<80,\"OK\",TRUE,\"Full\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maxifs-and-minifs",
+   "title": "MAXIFS and MINIFS",
+   "summary": "Find the largest or smallest number for one group, or for rows that meet two conditions.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The best in one group",
+     "html": "<p>MAX finds the longest jump of all. To find the longest <strong>Junior</strong> jump, Excel must look at the group too.</p><!--term--><!--term--><p>In <strong>C8</strong>, type <strong>=MAXIFS(C2:C6,B2:B6,\"Junior\")</strong>.</p>",
+     "terms": [
+      {
+       "word": "MAXIFS",
+       "say": "Finds the largest number in the rows that meet your conditions.",
+       "eg": "=MAXIFS(C2:C9,B2:B9,\"Junior\")",
+       "mark": "MAXIFS"
+      },
+      {
+       "word": "Answer range",
+       "say": "The cells that hold the numbers you want to find.",
+       "eg": "C2:C9"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/maxifs-parts.svg",
+      "alt": "The formula MAXIFS(C2:C6,B2:B6,\"Junior\") with its three parts: the answer range C2:C6, the range to test B2:B6, and the condition Junior. The Junior rows are marked and the largest of them is 437",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Group",
+       "C1": "Jump (cm)",
+       "A2": "Aisha",
+       "B2": "Junior",
+       "C2": "412",
+       "A3": "Bruno",
+       "B3": "Senior",
+       "C3": "538",
+       "A4": "Carmen",
+       "B4": "Junior",
+       "C4": "437",
+       "A5": "Deepak",
+       "B5": "Senior",
+       "C5": "561",
+       "A6": "Ewa",
+       "B6": "Junior",
+       "C6": "405",
+       "A8": "Best Junior"
+      },
+      "cols": 3,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8"
+      ],
+      "widths": {
+       "A": 108,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "C8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > More Functions > Statistical > MAXIFS",
+      "note": "<strong>MINIFS</strong> is in the same list. Both are in Microsoft 365, and in Excel 2019 and later."
+     },
+     "after": "<p>The answer is <strong>437</strong>, Carmen’s jump. The Senior jumps are longer, but they do not count.</p>",
+     "cheat": [
+      {
+       "code": "=MAXIFS(C2:C6,B2:B6,\"Junior\")",
+       "say": "The largest number in the Junior rows"
+      }
+     ],
+     "remember": [
+      "MAXIFS and MINIFS start with the answer range, like SUMIFS."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The smallest can be the best",
+     "html": "<p>These are times for a 400 m run. The fastest runner has the <strong>smallest</strong> number.</p><!--term--><p>In <strong>C8</strong>, type <strong>=MINIFS(C2:C6,B2:B6,\"Senior\")</strong>.</p>",
+     "terms": [
+      {
+       "word": "MINIFS",
+       "say": "Finds the smallest number in the rows that meet your conditions.",
+       "eg": "=MINIFS(C2:C9,B2:B9,\"Junior\")",
+       "mark": "MINIFS"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Group",
+       "C1": "Seconds",
+       "A2": "Aisha",
+       "B2": "Junior",
+       "C2": "71",
+       "A3": "Bruno",
+       "B3": "Senior",
+       "C3": "58",
+       "A4": "Carmen",
+       "B4": "Junior",
+       "C4": "66",
+       "A5": "Deepak",
+       "B5": "Senior",
+       "C5": "62",
+       "A6": "Ewa",
+       "B6": "Junior",
+       "C6": "69",
+       "A8": "Best Senior"
+      },
+      "cols": 3,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8"
+      ],
+      "widths": {
+       "A": 108,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "C8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>The answer is <strong>58</strong>, Bruno’s time.</p>",
+     "cheat": [
+      {
+       "code": "=MINIFS(C2:C6,B2:B6,\"Senior\")",
+       "say": "The smallest number in the Senior rows"
+      }
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: one letter matters",
+      "note": "If a question says <strong>MAXIF</strong>, type <strong>MAXIFS</strong>. Excel shows <strong>#NAME?</strong> without the S."
+     },
+     "remember": [
+      "The syllabus says MAXIF and MINIF. In Excel, type MAXIFS and MINIFS."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ranges of different sizes",
+     "html": "<p>This formula shows an error. The answer range has five rows, but the second range has only four.</p><p>In <strong>C8</strong>, change <strong>B2:B5</strong> to <strong>B2:B6</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Group",
+       "C1": "Jump (cm)",
+       "A2": "Aisha",
+       "B2": "Junior",
+       "C2": "412",
+       "A3": "Bruno",
+       "B3": "Senior",
+       "C3": "538",
+       "A4": "Carmen",
+       "B4": "Junior",
+       "C4": "437",
+       "A5": "Deepak",
+       "B5": "Senior",
+       "C5": "561",
+       "A6": "Ewa",
+       "B6": "Junior",
+       "C6": "405",
+       "A8": "Best Senior",
+       "C8": "=MAXIFS(C2:C6,B2:B5,\"Senior\")"
+      },
+      "cols": 3,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8"
+      ],
+      "widths": {
+       "A": 108,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "C8"
+      ],
+      "target": [
+       "C8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Now it shows <strong>561</strong>. Start and end every range on the same rows.</p>",
+     "remember": [
+      "All the ranges must be the same size."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two conditions, or none that fit",
+     "html": "<p>Add another range and condition to test two things.</p><ol><li>In <strong>D8</strong>, type <strong>=MAXIFS(D2:D6,B2:B6,\"Cat\",C2:C6,\"&lt;5\")</strong> to find the heaviest cat under 5 years old.</li><li>In <strong>D9</strong>, type <strong>=MAXIFS(D2:D6,B2:B6,\"Rabbit\")</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Kind",
+       "C1": "Age",
+       "D1": "Weight (kg)",
+       "A2": "Misty",
+       "B2": "Cat",
+       "C2": "3",
+       "D2": "4",
+       "A3": "Rex",
+       "B3": "Dog",
+       "C3": "4",
+       "D3": "22",
+       "A4": "Tom",
+       "B4": "Cat",
+       "C4": "9",
+       "D4": "6",
+       "A5": "Coco",
+       "B5": "Cat",
+       "C5": "2",
+       "D5": "5",
+       "A6": "Bella",
+       "B6": "Dog",
+       "C6": "7",
+       "D6": "18",
+       "A8": "Young cat",
+       "A9": "Rabbit"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A8",
+       "A9"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 72,
+       "C": 60,
+       "D": 116
+      },
+      "target": [
+       "D8",
+       "D9"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>D8 shows <strong>5</strong>, because Tom is too old to count. D9 shows <strong>0</strong>. No rabbit weighs 0 kg: there are no rabbits in the list.</p>",
+     "cheat": [
+      {
+       "code": "=MAXIFS(D2:D6,B2:B6,\"Cat\",C2:C6,\"<5\")",
+       "say": "Two conditions: both must be true"
+      }
+     ],
+     "remember": [
+      "If no row matches, the answer is 0, so check that a 0 is real."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "C2:C4 holds 8, 15 and 11. B2:B4 holds Red, Blue and Red. What does =MAXIFS(C2:C4,B2:B4,\"Red\") show?",
+     "options": [
+      "11",
+      "15",
+      "8",
+      "19"
+     ],
+     "answer": 0,
+     "explain": "The Red rows hold 8 and 11. The larger one is 11. The 15 is in a Blue row.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Column B holds a town and column C holds a rent. Find the cheapest rent in Leeds.",
+     "code": [
+      "=[[MINIFS]]([[C2:C20]],[[B2:B20]],\"Leeds\")"
+     ],
+     "extra": [
+      "MAXIFS",
+      "MIN",
+      "B2:B10"
+     ],
+     "explain": "The cheapest rent is the smallest number. The answer range, with the rents, comes first."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the tent shop",
+     "html": "<p>Use <strong>MAXIFS</strong> or <strong>MINIFS</strong> each time.</p><ol><li>In <strong>D10</strong>, find the <strong>highest</strong> price of a <strong>Tent</strong>.</li><li>In <strong>D11</strong>, find the <strong>lowest</strong> price of a <strong>Tent</strong>.</li><li>In <strong>D12</strong>, find the <strong>lowest</strong> price of a <strong>Tent</strong> that sleeps <strong>4 or more</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Kind",
+       "C1": "Sleeps",
+       "D1": "Price",
+       "A2": "Dome",
+       "B2": "Tent",
+       "C2": "2",
+       "D2": "79",
+       "A3": "Lodge",
+       "B3": "Tent",
+       "C3": "6",
+       "D3": "240",
+       "A4": "Cosy",
+       "B4": "Bag",
+       "C4": "1",
+       "D4": "35",
+       "A5": "Ridge",
+       "B5": "Tent",
+       "C5": "4",
+       "D5": "149",
+       "A6": "Arctic",
+       "B6": "Bag",
+       "C6": "1",
+       "D6": "310",
+       "A7": "Solo",
+       "B7": "Tent",
+       "C7": "1",
+       "D7": "64",
+       "A8": "Breeze",
+       "B8": "Tent",
+       "C8": "5",
+       "D8": "165",
+       "A10": "Highest",
+       "A11": "Lowest",
+       "A12": "Lowest, 4+"
+      },
+      "cols": 4,
+      "rows": 13,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A10",
+       "A11",
+       "A12"
+      ],
+      "widths": {
+       "A": 112,
+       "B": 72,
+       "C": 80,
+       "D": 80
+      },
+      "target": [
+       "D10",
+       "D11",
+       "D12"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The answer range is D2:D8 every time. For the last one, add C2:C8 and the condition \">=4\".",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D10",
+       "label": "D10 uses MAXIFS",
+       "fail": "D10 should use MAXIFS. It shows {got}.",
+       "name": "MAXIFS"
+      },
+      {
+       "type": "value",
+       "cell": "D10",
+       "label": "D10 shows 240",
+       "fail": "D10 should show 240. It shows {got}.",
+       "formula": true,
+       "is": 240
+      },
+      {
+       "type": "uses_function",
+       "cell": "D11",
+       "label": "D11 uses MINIFS",
+       "fail": "D11 should use MINIFS. It shows {got}.",
+       "name": "MINIFS"
+      },
+      {
+       "type": "value",
+       "cell": "D11",
+       "label": "D11 shows 64",
+       "fail": "D11 should show 64. It shows {got}.",
+       "formula": true,
+       "is": 64
+      },
+      {
+       "type": "uses_function",
+       "cell": "D12",
+       "label": "D12 uses MINIFS",
+       "fail": "D12 should use MINIFS. It shows {got}.",
+       "name": "MINIFS"
+      },
+      {
+       "type": "value",
+       "cell": "D12",
+       "label": "D12 shows 149",
+       "fail": "D12 should show 149. It shows {got}.",
+       "formula": true,
+       "is": 149
+      }
+     ],
+     "solution": [
+      "D10: =MAXIFS(D2:D8,B2:B8,\"Tent\")",
+      "D11: =MINIFS(D2:D8,B2:B8,\"Tent\")",
+      "D12: =MINIFS(D2:D8,B2:B8,\"Tent\",C2:C8,\">=4\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the best score is 0",
+     "html": "<p><strong>C8</strong> should show the highest score of the <strong>Blue</strong> team, but it shows 0. There are Blue scores in the list.</p><p>Fix the formula in <strong>C8</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Player",
+       "B1": "Team",
+       "C1": "Score",
+       "A2": "Femi",
+       "B2": "Blue",
+       "C2": "31",
+       "A3": "Greta",
+       "B3": "Green",
+       "C3": "47",
+       "A4": "Hugo",
+       "B4": "Blue",
+       "C4": "38",
+       "A5": "Ines",
+       "B5": "Green",
+       "C5": "29",
+       "A6": "Jamal",
+       "B6": "Blue",
+       "C6": "22",
+       "A8": "Best Blue",
+       "C8": "=MAXIFS(B2:B6,C2:C6,\"Blue\")"
+      },
+      "cols": 3,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "C8"
+      ],
+      "target": [
+       "C8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Which range holds the numbers? That one must come first.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "C8",
+       "label": "C8 uses MAXIFS",
+       "fail": "C8 should use MAXIFS. It shows {got}.",
+       "name": "MAXIFS"
+      },
+      {
+       "type": "value",
+       "cell": "C8",
+       "label": "C8 shows 38",
+       "fail": "C8 should show 38. It shows {got}.",
+       "formula": true,
+       "is": 38
+      }
+     ],
+     "solution": [
+      "C8: =MAXIFS(C2:C6,B2:B6,\"Blue\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maxa",
+   "title": "MAXA",
+   "summary": "Work with TRUE and FALSE in cells, and find out if anything in a list is TRUE.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "MAX and MAXA",
+     "html": "<p>Some lists hold TRUE and FALSE in place of numbers. A tick box in Excel, for example, stores one of them.</p><!--term--><!--term--><p>In <strong>B7</strong>, type <strong>=MAX(B2:B5)</strong>. In <strong>B8</strong>, type <strong>=MAXA(B2:B5)</strong>.</p>",
+     "terms": [
+      {
+       "word": "Logical value",
+       "say": "TRUE or FALSE stored in a cell.",
+       "eg": "TRUE"
+      },
+      {
+       "word": "MAXA",
+       "say": "Finds the largest value and counts TRUE as 1 and FALSE as 0.",
+       "eg": "=MAXA(B2:B9)",
+       "mark": "MAXA"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/max-and-maxa.svg",
+      "alt": "The same three cells, TRUE, FALSE and TRUE, read by two functions. MAX ignores them and gives 0. MAXA counts them as 1, 0 and 1 and gives 1",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Guest",
+       "B1": "Arrived",
+       "A2": "Kofi",
+       "B2": "TRUE",
+       "A3": "Lena",
+       "B3": "FALSE",
+       "A4": "Milo",
+       "B4": "TRUE",
+       "A5": "Nadia",
+       "B5": "FALSE",
+       "A7": "MAX",
+       "A8": "MAXA"
+      },
+      "cols": 3,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "A7",
+       "A8"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "B7",
+       "B8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > More Functions > Statistical > MAXA",
+      "note": "<strong>MINA</strong> and <strong>AVERAGEA</strong> are in the same list. They count TRUE as 1 and FALSE as 0 too."
+     },
+     "after": "<p>MAX shows <strong>0</strong>, because it finds no numbers. MAXA shows <strong>1</strong>, because TRUE counts as 1.</p>",
+     "cheat": [
+      {
+       "code": "=MAXA(B2:B5)",
+       "say": "The largest value, with TRUE as 1 and FALSE as 0"
+      }
+     ],
+     "remember": [
+      "MAX ignores TRUE and FALSE in cells. MAXA counts them as 1 and 0."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2:B4 holds 4, 9 and TRUE. What does =MAXA(B2:B4) show?",
+     "options": [
+      "9",
+      "1",
+      "10",
+      "TRUE"
+     ],
+     "answer": 0,
+     "explain": "TRUE counts as 1. The values are 4, 9 and 1, and the largest is 9.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Is anything TRUE?",
+     "html": "<p>MAXA is a quick way to ask “is there at least one?”. Each cell here shows if a door is open.</p><p>In <strong>B7</strong>, type <strong>=IF(MAXA(B2:B5)=1,\"Door open\",\"All closed\")</strong>. Then change <strong>B4</strong> to <strong>FALSE</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Door",
+       "B1": "Open?",
+       "A2": "Front",
+       "B2": "FALSE",
+       "A3": "Back",
+       "B3": "FALSE",
+       "A4": "Garage",
+       "B4": "TRUE",
+       "A5": "Side",
+       "B5": "FALSE",
+       "A7": "Alarm"
+      },
+      "cols": 3,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "A7"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 108,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B7"
+      ],
+      "target": [
+       "B7",
+       "B4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>With one open door you see <strong>Door open</strong>. When B4 is FALSE, every value is 0, so you see <strong>All closed</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=IF(MAXA(B2:B5)=1,\"Yes\",\"No\")",
+       "say": "Yes if at least one cell is TRUE"
+      }
+     ],
+     "remember": [
+      "If a range holds only TRUE and FALSE, MAXA gives 1 when at least one cell is TRUE."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "C2:C9 holds only FALSE. What do =MAX(C2:C9) and =MAXA(C2:C9) show?",
+     "options": [
+      "Both show 0",
+      "MAX shows 0 and MAXA shows 1",
+      "Both show FALSE",
+      "MAX shows #N/A and MAXA shows 0"
+     ],
+     "answer": 0,
+     "explain": "MAX finds no numbers, so it shows 0. MAXA counts each FALSE as 0, so it shows 0 too.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "When the two answers differ",
+     "html": "<p>These cells should hold the part of a tank that is full, so each one is between 0 and 1. Somebody has typed <strong>TRUE</strong> in one of them.</p><p>In <strong>B6</strong>, type <strong>=MAX(B2:B4)</strong>. In <strong>B7</strong>, type <strong>=MAXA(B2:B4)</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Tank",
+       "B1": "Part full",
+       "A2": "North",
+       "B2": "0.4",
+       "A3": "South",
+       "B3": "TRUE",
+       "A4": "East",
+       "B4": "0.7",
+       "A6": "MAX",
+       "A7": "MAXA"
+      },
+      "cols": 3,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "A6",
+       "A7"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "B6",
+       "B7"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>MAX shows <strong>0.7</strong> and MAXA shows <strong>1</strong>. For ordinary numbers, use MAX. Choose MAXA only when TRUE and FALSE should count.</p>"
+    },
+    {
+     "type": "fill",
+     "ask": "B2:B30 holds TRUE for each student who has paid. Show Yes if at least one student has paid.",
+     "code": [
+      "=IF([[MAXA]](B2:B30)=[[1]],\"[[Yes]]\",\"No\")"
+     ],
+     "extra": [
+      "MAX",
+      "0",
+      "TRUE"
+     ],
+     "explain": "MAXA gives 1 when at least one cell is TRUE. MAX would ignore every TRUE."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: leak sensors",
+     "html": "<p>A museum has a leak sensor in each room. TRUE means that it found water.</p><ol><li>In <strong>E2:E5</strong>, use <strong>MAXA</strong> to show 1 if the sensor found water on any day, and 0 if it did not.</li><li>In <strong>F2:F5</strong>, use column E to show <strong>Check room</strong> or <strong>Dry</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Room",
+       "B1": "Mon",
+       "C1": "Tue",
+       "D1": "Wed",
+       "E1": "Any day",
+       "F1": "Action",
+       "A2": "Hall",
+       "B2": "FALSE",
+       "C2": "FALSE",
+       "D2": "FALSE",
+       "A3": "Library",
+       "B3": "FALSE",
+       "C3": "TRUE",
+       "D3": "FALSE",
+       "A4": "Cellar",
+       "B4": "TRUE",
+       "C4": "TRUE",
+       "D4": "TRUE",
+       "A5": "Studio",
+       "B5": "FALSE",
+       "C5": "FALSE",
+       "D5": "FALSE"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 68,
+       "C": 68,
+       "D": 68,
+       "E": 84,
+       "F": 108
+      },
+      "target": [
+       "E2",
+       "E3",
+       "E4",
+       "E5",
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "For the Hall, use MAXA on B2:D2. In column F, use IF to test whether E2 is 1.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses MAXA",
+       "fail": "E2 should use MAXA. It shows {got}.",
+       "name": "MAXA"
+      },
+      {
+       "type": "values",
+       "cell": "E2:E5",
+       "label": "E2:E5 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         1
+        ],
+        [
+         0
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "F2:F5",
+       "label": "F2:F5 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Dry"
+        ],
+        [
+         "Check room"
+        ],
+        [
+         "Check room"
+        ],
+        [
+         "Dry"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =MAXA(B2:D2)",
+      "E3: =MAXA(B3:D3)",
+      "E4: =MAXA(B4:D4)",
+      "E5: =MAXA(B5:D5)",
+      "F2: =IF(E2=1,\"Check room\",\"Dry\")",
+      "F3: =IF(E3=1,\"Check room\",\"Dry\")",
+      "F4: =IF(E4=1,\"Check room\",\"Dry\")",
+      "F5: =IF(E5=1,\"Check room\",\"Dry\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: nobody volunteers",
+     "html": "<p>A club asks who can help at each event. Column E should say <strong>Yes</strong> if at least one person can help, but it always says No.</p><p>Fix <strong>E2:E4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Event",
+       "B1": "Olga",
+       "C1": "Piotr",
+       "D1": "Rita",
+       "E1": "Help?",
+       "A2": "Fair",
+       "B2": "TRUE",
+       "C2": "FALSE",
+       "D2": "TRUE",
+       "A3": "Quiz",
+       "B3": "FALSE",
+       "C3": "FALSE",
+       "D3": "FALSE",
+       "A4": "Concert",
+       "B4": "FALSE",
+       "C4": "TRUE",
+       "D4": "FALSE",
+       "E2": "=IF(MAX(B2:D2)=1,\"Yes\",\"No\")",
+       "E3": "=IF(MAX(B3:D3)=1,\"Yes\",\"No\")",
+       "E4": "=IF(MAX(B4:D4)=1,\"Yes\",\"No\")"
+      },
+      "cols": 5,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 72,
+       "C": 72,
+       "D": 72,
+       "E": 72
+      },
+      "open": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "target": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "MAX ignores TRUE and FALSE. Which function counts them?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses MAXA",
+       "fail": "E2 should use MAXA. It shows {got}.",
+       "name": "MAXA"
+      },
+      {
+       "type": "values",
+       "cell": "E2:E4",
+       "label": "E2:E4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Yes"
+        ],
+        [
+         "No"
+        ],
+        [
+         "Yes"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =IF(MAXA(B2:D2)=1,\"Yes\",\"No\")",
+      "E3: =IF(MAXA(B3:D3)=1,\"Yes\",\"No\")",
+      "E4: =IF(MAXA(B4:D4)=1,\"Yes\",\"No\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iferror",
+   "title": "IFERROR: Clear Messages",
+   "summary": "Show a clear message in place of an error code, without hiding real mistakes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Errors that are not your fault",
+     "html": "<p>A formula can be right and still show an error, because some data is missing.</p><!--term--><p>In <strong>D2</strong>, type <strong>=B2/C2</strong> to find the average length of a ride. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "Error value",
+       "say": "A code that Excel shows when a formula cannot give an answer.",
+       "eg": "#DIV/0!"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Total km",
+       "C1": "Rides",
+       "D1": "Average",
+       "A2": "Ava",
+       "B2": "84",
+       "C2": "4",
+       "A3": "Basil",
+       "B3": "0",
+       "C3": "0",
+       "A4": "Cora",
+       "B4": "60",
+       "C4": "5"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Basil has made no rides, so Excel tries to divide by 0 and shows <strong>#DIV/0!</strong>. The people who read the sheet may think that it is broken.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Your own message",
+     "html": "<!--term--><!--term--><p>In <strong>D2</strong>, change the formula to <strong>=IFERROR(B2/C2,\"No rides\")</strong>. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "IFERROR",
+       "say": "Shows your own message or value in place of an error.",
+       "eg": "=IFERROR(B2/C2,\"No laps\")",
+       "mark": "IFERROR"
+      },
+      {
+       "word": "Value if error",
+       "say": "The part of IFERROR that shows when there is an error.",
+       "eg": "\"No laps\""
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/iferror-two-paths.svg",
+      "alt": "The formula IFERROR(B2/C2,\"No rides\") has two paths. 84 divided by 4 works, so it shows 21. 0 divided by 0 gives an error, so it shows No rides",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Total km",
+       "C1": "Rides",
+       "D1": "Average",
+       "A2": "Ava",
+       "B2": "84",
+       "C2": "4",
+       "A3": "Basil",
+       "B3": "0",
+       "C3": "0",
+       "A4": "Cora",
+       "B4": "60",
+       "C4": "5",
+       "D2": "=B2/C2",
+       "D3": "=B3/C3",
+       "D4": "=B4/C4"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > Logical > IFERROR",
+      "note": "The box calls the two parts <strong>Value</strong> and <strong>Value_if_error</strong>."
+     },
+     "after": "<p>Basil shows <strong>No rides</strong>. Ava still shows <strong>21</strong>, because her formula has no error.</p>",
+     "cheat": [
+      {
+       "code": "=IFERROR(B2/C2,\"No rides\")",
+       "say": "The answer, or a message if there is an error"
+      }
+     ],
+     "remember": [
+      "IFERROR has two parts: the formula, then what to show if there is an error."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2 holds 30 and C2 holds 6. What does =IFERROR(B2/C2,\"None\") show?",
+     "options": [
+      "5",
+      "None",
+      "30",
+      "TRUE"
+     ],
+     "answer": 0,
+     "explain": "30 divided by 6 works, so IFERROR shows the ordinary answer, 5.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Why 0 is a bad message",
+     "html": "<p>This sheet shows 0 for a rider with no rides. The average in <strong>D6</strong> counts that 0, so it is too low.</p><p>In <strong>D2</strong>, change the last 0 to <strong>\"No rides\"</strong>. Fill it down to <strong>D4</strong> and watch D6.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Total km",
+       "C1": "Rides",
+       "D1": "Average",
+       "A2": "Ava",
+       "B2": "84",
+       "C2": "4",
+       "A3": "Basil",
+       "B3": "0",
+       "C3": "0",
+       "A4": "Cora",
+       "B4": "60",
+       "C4": "5",
+       "D2": "=IFERROR(B2/C2,0)",
+       "D3": "=IFERROR(B3/C3,0)",
+       "D4": "=IFERROR(B4/C4,0)",
+       "A6": "All riders",
+       "D6": "=AVERAGE(D2:D4)"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A6"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>The average goes from <strong>11</strong> to <strong>16.5</strong>. AVERAGE leaves out text, so it now uses only Ava and Cora.</p>",
+     "remember": [
+      "Show a message, not 0. A false 0 changes an average."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A message that hides a mistake",
+     "html": "<p>The numbers are there, but B6 says <strong>No data</strong>. Take IFERROR away to see the real problem: in <strong>B6</strong>, type <strong>=SUMM(B2:B4)</strong>.</p><p>Then type <strong>=SUM(B2:B4)</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Visitors",
+       "A2": "Fri",
+       "B2": "120",
+       "A3": "Sat",
+       "B3": "310",
+       "A4": "Sun",
+       "B4": "275",
+       "A6": "Total",
+       "B6": "=IFERROR(SUMM(B2:B4),\"No data\")"
+      },
+      "cols": 3,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "A6"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "open": [
+       "B6"
+      ],
+      "target": [
+       "B6"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>First you see <strong>#NAME?</strong>, because there is no function called SUMM. The right total is <strong>705</strong>. IFERROR hid a spelling mistake.</p>",
+     "remember": [
+      "IFERROR hides every error, even a misspelt function name. Get the formula working first."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A friendlier lookup",
+     "html": "<p>A lookup shows #N/A when it cannot find a code. Put the whole lookup inside IFERROR.</p><p>In <strong>B2</strong>, type <strong>=IFERROR(VLOOKUP(A2,$E$2:$F$4,2,FALSE),\"Not found\")</strong>. Fill it down to <strong>B4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "A2": "K3",
+       "A3": "K9",
+       "A4": "K1",
+       "E1": "Code",
+       "F1": "Price",
+       "E2": "K1",
+       "F2": "12",
+       "E3": "K2",
+       "F3": "20",
+       "E4": "K3",
+       "F4": "35"
+      },
+      "cols": 6,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 96,
+       "C": 40,
+       "D": 40,
+       "E": 64,
+       "F": 64
+      },
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: use the exact message",
+      "note": "If the question gives a message, such as <strong>Not found</strong>, type it exactly, inside quotes."
+     },
+     "after": "<p>K3 costs <strong>35</strong> and K1 costs <strong>12</strong>. K9 is not in the table, so B3 shows <strong>Not found</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=IFERROR(VLOOKUP(A2,$E$2:$F$4,2,FALSE),\"Not found\")",
+       "say": "A lookup with a clear message"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Show the cost for each person. If nobody comes, show Nobody.",
+     "code": [
+      "=[[IFERROR]](B2[[/]]C2,[[\"Nobody\"]])"
+     ],
+     "extra": [
+      "ISERROR",
+      "Nobody",
+      "*"
+     ],
+     "explain": "The sum comes first, then the message. The message is text, so it needs quotes."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the snack bar",
+     "html": "<p>The price list is in <strong>F1:G5</strong>.</p><ol><li>In <strong>C2:C6</strong>, look up the price of each code. If the code is not in the list, show <strong>Not found</strong>.</li><li>In <strong>D2:D6</strong>, work out quantity × price. If there is an error, show <strong>Check code</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Quantity",
+       "C1": "Price",
+       "D1": "Cost",
+       "A2": "TEA",
+       "B2": "3",
+       "A3": "JUI",
+       "B3": "2",
+       "A4": "TEE",
+       "B4": "4",
+       "A5": "CAK",
+       "B5": "5",
+       "A6": "SUP",
+       "B6": "1",
+       "F1": "Code",
+       "G1": "Price",
+       "F2": "TEA",
+       "G2": "2",
+       "F3": "JUI",
+       "G3": "3",
+       "F4": "CAK",
+       "G4": "4",
+       "F5": "SOU",
+       "G5": "6"
+      },
+      "cols": 7,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 88,
+       "C": 92,
+       "D": 104,
+       "E": 32,
+       "F": 64,
+       "G": 64
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Put =VLOOKUP(A2,$F$2:$G$5,2,FALSE) inside IFERROR. In column D, text times a number gives an error, so IFERROR works there too.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses IFERROR",
+       "fail": "C2 should use IFERROR. It shows {got}.",
+       "name": "IFERROR"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C6",
+       "label": "C2:C6 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         2
+        ],
+        [
+         3
+        ],
+        [
+         "Not found"
+        ],
+        [
+         4
+        ],
+        [
+         "Not found"
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses IFERROR",
+       "fail": "D2 should use IFERROR. It shows {got}.",
+       "name": "IFERROR"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "D2:D6 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         6
+        ],
+        [
+         6
+        ],
+        [
+         "Check code"
+        ],
+        [
+         20
+        ],
+        [
+         "Check code"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =IFERROR(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Not found\")",
+      "C3: =IFERROR(VLOOKUP(A3,$F$2:$G$5,2,FALSE),\"Not found\")",
+      "C4: =IFERROR(VLOOKUP(A4,$F$2:$G$5,2,FALSE),\"Not found\")",
+      "C5: =IFERROR(VLOOKUP(A5,$F$2:$G$5,2,FALSE),\"Not found\")",
+      "C6: =IFERROR(VLOOKUP(A6,$F$2:$G$5,2,FALSE),\"Not found\")",
+      "D2: =IFERROR(B2*C2,\"Check code\")",
+      "D3: =IFERROR(B3*C3,\"Check code\")",
+      "D4: =IFERROR(B4*C4,\"Check code\")",
+      "D5: =IFERROR(B5*C5,\"Check code\")",
+      "D6: =IFERROR(B6*C6,\"Check code\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: no data anywhere",
+     "html": "<p>Column E should show the average of each student’s scores. Only Gus has no scores, but every row says <strong>No data</strong>.</p><p>Fix <strong>E2:E4</strong>. Keep the message for Gus.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Student",
+       "B1": "Test 1",
+       "C1": "Test 2",
+       "D1": "Test 3",
+       "E1": "Average",
+       "A2": "Faye",
+       "B2": "7",
+       "C2": "9",
+       "D2": "8",
+       "A3": "Gus",
+       "A4": "Hiro",
+       "B4": "6",
+       "D4": "10",
+       "E2": "=IFERROR(AVERGE(B2:D2),\"No data\")",
+       "E3": "=IFERROR(AVERGE(B3:D3),\"No data\")",
+       "E4": "=IFERROR(AVERGE(B4:D4),\"No data\")"
+      },
+      "cols": 5,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 72,
+       "C": 72,
+       "D": 72,
+       "E": 88
+      },
+      "open": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "target": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Take IFERROR away for a moment and look at the error code. Then read the function name letter by letter.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses IFERROR",
+       "fail": "E2 should use IFERROR. It shows {got}.",
+       "name": "IFERROR"
+      },
+      {
+       "type": "values",
+       "cell": "E2:E4",
+       "label": "E2:E4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         8
+        ],
+        [
+         "No data"
+        ],
+        [
+         8
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =IFERROR(AVERAGE(B2:D2),\"No data\")",
+      "E3: =IFERROR(AVERAGE(B3:D3),\"No data\")",
+      "E4: =IFERROR(AVERAGE(B4:D4),\"No data\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iserror",
+   "title": "ISERROR: Check for an Error",
+   "summary": "Test a cell for an error, show one of two messages and count the problems.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Is there an error?",
+     "html": "<p>Four tables share a restaurant bill. Column D divides the bill by the number of people.</p><!--term--><p>In <strong>E2</strong>, type <strong>=ISERROR(D2)</strong>. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "ISERROR",
+       "say": "Checks for an error and gives TRUE or FALSE.",
+       "eg": "=ISERROR(D2)",
+       "mark": "ISERROR"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Table",
+       "B1": "Bill",
+       "C1": "People",
+       "D1": "Each",
+       "E1": "Error?",
+       "A2": "Table 1",
+       "B2": "48",
+       "C2": "4",
+       "A3": "Table 2",
+       "B3": "35",
+       "C3": "0",
+       "A4": "Table 3",
+       "B4": "60",
+       "C4": "5",
+       "A5": "Table 4",
+       "B5": "27",
+       "D2": "=B2/C2",
+       "D3": "=B3/C3",
+       "D4": "=B4/C4",
+       "D5": "=B5/C5"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 84,
+       "E": 80
+      },
+      "target": [
+       "E2",
+       "E3",
+       "E4",
+       "E5"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > More Functions > Information > ISERROR",
+      "note": "The same list has <strong>ISBLANK</strong>, <strong>ISNUMBER</strong> and <strong>ISTEXT</strong>. They also give TRUE or FALSE."
+     },
+     "after": "<p>Rows 3 and 5 show <strong>TRUE</strong>. ISERROR does not change column D. It only answers the question.</p>",
+     "cheat": [
+      {
+       "code": "=ISERROR(D2)",
+       "say": "TRUE if D2 holds an error, FALSE if not"
+      }
+     ],
+     "remember": [
+      "ISERROR gives only TRUE or FALSE. Put it inside IF to show a message."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2 holds the text ten. What does =ISERROR(B2*2) show?",
+     "options": [
+      "TRUE",
+      "FALSE",
+      "#VALUE!",
+      "20"
+     ],
+     "answer": 0,
+     "explain": "Text times a number gives #VALUE!, which is an error. ISERROR shows TRUE and not the error itself.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Two messages",
+     "html": "<!--term--><p>In <strong>E2</strong>, type <strong>=IF(ISERROR(D2),\"Count people\",\"Ready\")</strong>. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "Error check",
+       "say": "ISERROR inside IF, so you choose both answers.",
+       "eg": "=IF(ISERROR(D2),\"Check\",\"OK\")",
+       "mark": "ISERROR(D2)"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/iferror-or-iserror.svg",
+      "alt": "IFERROR and IF with ISERROR side by side. When D2 is 12, IFERROR shows 12 and the error check shows OK. When D2 is an error, both show the word Check",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Table",
+       "B1": "Bill",
+       "C1": "People",
+       "D1": "Each",
+       "E1": "Message",
+       "A2": "Table 1",
+       "B2": "48",
+       "C2": "4",
+       "A3": "Table 2",
+       "B3": "35",
+       "C3": "0",
+       "A4": "Table 3",
+       "B4": "60",
+       "C4": "5",
+       "A5": "Table 4",
+       "B5": "27",
+       "D2": "=B2/C2",
+       "D3": "=B3/C3",
+       "D4": "=B4/C4",
+       "D5": "=B5/C5"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 84,
+       "E": 116
+      },
+      "target": [
+       "E2",
+       "E3",
+       "E4",
+       "E5"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Tables 1 and 3 show <strong>Ready</strong>. With IFERROR you would see 12 there, not a word.</p>",
+     "cheat": [
+      {
+       "code": "=IF(ISERROR(D2),\"Check\",\"OK\")",
+       "say": "One message for an error, another for no error"
+      }
+     ],
+     "remember": [
+      "IFERROR changes only the errors. IF with ISERROR lets you choose the other answer too."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Count the errors",
+     "html": "<p>In a long list, you may want to know how many errors there are. Column C already holds TRUE or FALSE.</p><p>In <strong>C8</strong>, type <strong>=COUNTIF(C2:C6,TRUE)</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Typed",
+       "B1": "Half of it",
+       "C1": "Error?",
+       "A2": "14",
+       "A3": "8",
+       "A4": "six",
+       "A5": "20",
+       "A6": "1O",
+       "B2": "=A2/2",
+       "B3": "=A3/2",
+       "B4": "=A4/2",
+       "B5": "=A5/2",
+       "B6": "=A6/2",
+       "C2": "=ISERROR(B2)",
+       "C3": "=ISERROR(B3)",
+       "C4": "=ISERROR(B4)",
+       "C5": "=ISERROR(B5)",
+       "C6": "=ISERROR(B6)",
+       "A8": "Errors"
+      },
+      "cols": 3,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "C8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>There are <strong>2</strong> errors. <strong>six</strong> is a word, and the last one is a 1 with the letter O, not the number 10.</p>",
+     "cheat": [
+      {
+       "code": "=COUNTIF(C2:C6,TRUE)",
+       "say": "How many cells hold TRUE"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to see the answer when it works and the word None when it does not. What is the shortest way?",
+     "options": [
+      "IFERROR",
+      "IF with ISERROR",
+      "ISERROR",
+      "IFS"
+     ],
+     "answer": 0,
+     "explain": "IFERROR shows the ordinary answer by itself. With IF and ISERROR you must write the sum twice.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "D2 holds a lookup. Show Missing if it gives an error, and Found if it does not.",
+     "code": [
+      "=[[IF]]([[ISERROR]](D2),[[\"Missing\"]],[[\"Found\"]])"
+     ],
+     "extra": [
+      "IFERROR",
+      "TRUE"
+     ],
+     "explain": "ISERROR is the test. The first answer shows when it is TRUE, so that is the message for an error."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: spare parts",
+     "html": "<p>Column B looks up each part in the stock list. Leave column B as it is.</p><ol><li>In <strong>C2:C6</strong>, show <strong>Order it</strong> if column B holds an error, and <strong>In stock</strong> if it does not. Use <strong>ISERROR</strong>.</li><li>In <strong>C8</strong>, count how many cells say <strong>Order it</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "Shelf",
+       "C1": "Action",
+       "A2": "Belt",
+       "A3": "Pump",
+       "A4": "Valve",
+       "A5": "Fan",
+       "A6": "Chain",
+       "B2": "=VLOOKUP(A2,$E$2:$F$4,2,FALSE)",
+       "B3": "=VLOOKUP(A3,$E$2:$F$4,2,FALSE)",
+       "B4": "=VLOOKUP(A4,$E$2:$F$4,2,FALSE)",
+       "B5": "=VLOOKUP(A5,$E$2:$F$4,2,FALSE)",
+       "B6": "=VLOOKUP(A6,$E$2:$F$4,2,FALSE)",
+       "A8": "To order",
+       "E1": "Stock",
+       "F1": "Shelf",
+       "E2": "Pump",
+       "F2": "4",
+       "E3": "Fan",
+       "F3": "2",
+       "E4": "Belt",
+       "F4": "7"
+      },
+      "cols": 6,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 72,
+       "C": 92,
+       "D": 32,
+       "E": 68,
+       "F": 64
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Put ISERROR(B2) inside IF as the test. For the total, use COUNTIF on C2:C6.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses ISERROR",
+       "fail": "C2 should use ISERROR. It shows {got}.",
+       "name": "ISERROR"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C6",
+       "label": "C2:C6 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "In stock"
+        ],
+        [
+         "In stock"
+        ],
+        [
+         "Order it"
+        ],
+        [
+         "In stock"
+        ],
+        [
+         "Order it"
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "C8",
+       "label": "C8 uses COUNTIF",
+       "fail": "C8 should use COUNTIF. It shows {got}.",
+       "name": "COUNTIF"
+      },
+      {
+       "type": "value",
+       "cell": "C8",
+       "label": "C8 shows 2",
+       "fail": "C8 should show 2. It shows {got}.",
+       "formula": true,
+       "is": 2
+      }
+     ],
+     "solution": [
+      "C2: =IF(ISERROR(B2),\"Order it\",\"In stock\")",
+      "C3: =IF(ISERROR(B3),\"Order it\",\"In stock\")",
+      "C4: =IF(ISERROR(B4),\"Order it\",\"In stock\")",
+      "C5: =IF(ISERROR(B5),\"Order it\",\"In stock\")",
+      "C6: =IF(ISERROR(B6),\"Order it\",\"In stock\")",
+      "C8: =COUNTIF(C2:C6,\"Order it\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong way round",
+     "html": "<p>Column D should say <strong>Fix</strong> only when column C holds an error. Look at rows 2 and 3.</p><p>Fix <strong>D2:D4</strong>. Keep <strong>ISERROR</strong> in the formula.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Pages",
+       "B1": "Days",
+       "C1": "A day",
+       "D1": "Note",
+       "A2": "300",
+       "B2": "10",
+       "A3": "240",
+       "B3": "0",
+       "A4": "180",
+       "B4": "12",
+       "C2": "=A2/B2",
+       "C3": "=A3/B3",
+       "C4": "=A4/B4",
+       "D2": "=IF(ISERROR(C2),\"OK\",\"Fix\")",
+       "D3": "=IF(ISERROR(C3),\"OK\",\"Fix\")",
+       "D4": "=IF(ISERROR(C4),\"OK\",\"Fix\")"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 80,
+       "C": 80,
+       "D": 80
+      },
+      "open": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "ISERROR is TRUE when there is an error. Which answer does IF show for TRUE?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses ISERROR",
+       "fail": "D2 should use ISERROR. It shows {got}.",
+       "name": "ISERROR"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D4",
+       "label": "D2:D4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "OK"
+        ],
+        [
+         "Fix"
+        ],
+        [
+         "OK"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =IF(ISERROR(C2),\"Fix\",\"OK\")",
+      "D3: =IF(ISERROR(C3),\"Fix\",\"OK\")",
+      "D4: =IF(ISERROR(C4),\"Fix\",\"OK\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "colour-cells-with-a-formula",
+   "title": "Colour Cells with a Formula",
+   "summary": "Write your own conditional formatting rule, compare two columns and colour a whole row.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your own rule",
+     "html": "<p>Greater Than compares a cell with one number. A formula can compare it with <strong>another cell</strong>.</p><!--term--><!--term--><ol><li>Select <strong>C2:C5</strong>.</li><li>Click <strong>New Rule…</strong> above the sheet.</li><li>Type <strong>=C2&gt;B2</strong>, keep the red colour and click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Formula rule",
+       "say": "A conditional formatting rule that uses your own formula.",
+       "eg": "=C2>B2"
+      },
+      {
+       "word": "Top-left cell",
+       "say": "The first cell of the range you select. You write the rule for this cell.",
+       "eg": "A2 in A2:D9",
+       "mark": "A2"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/formula-rule-moves.svg",
+      "alt": "The rule =C2>B2 is written for C2. Excel uses =C3>B3 for C3 and =C4>B4 for C4. The two cells where the test is TRUE are red",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Room",
+       "B1": "Budget",
+       "C1": "Spent",
+       "A2": "Kitchen",
+       "B2": "900",
+       "C2": "1150",
+       "A3": "Hall",
+       "B3": "200",
+       "C3": "180",
+       "A4": "Bedroom",
+       "B4": "450",
+       "C4": "450",
+       "A5": "Garden",
+       "B5": "300",
+       "C5": "365"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "excel": {
+      "path": "Home > Conditional Formatting > New Rule > Use a formula to determine which cells to format",
+      "note": "Type the formula, click <strong>Format</strong>, choose a colour on the <strong>Fill</strong> tab, then click <strong>OK</strong>. On a Mac, first choose <strong>Classic</strong> in the <strong>Style</strong> box. If you click a cell while you type the rule, Excel adds two $ signs. Take away the ones you do not need."
+     },
+     "after": "<p><strong>1150</strong> and <strong>365</strong> turn red. You wrote the rule for C2, and Excel tested =C3&gt;B3, =C4&gt;B4 and =C5&gt;B5 by itself.</p>",
+     "cheat": [
+      {
+       "code": "=C2>B2",
+       "say": "A rule for C2:C5: colour the cell if it is more than column B"
+      }
+     ],
+     "remember": [
+      "A formula rule starts with = and gives TRUE or FALSE. It does not need IF.",
+      "Write the rule for the top-left cell. Excel adjusts it for the other cells."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You select B2:B20 and want to colour each number that is smaller than the number in column C. Which rule do you type?",
+     "options": [
+      "=B2<C2",
+      "=IF(B2<C2,\"Red\")",
+      "=B2:B20<C2:C20",
+      "B2<C2"
+     ],
+     "answer": 0,
+     "explain": "Write the test for the top-left cell, B2. Start with =. The rule needs TRUE or FALSE, so leave out IF.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Colour the whole row",
+     "html": "<p>Every cell in the row must look at the same column, so lock the column with $.</p><!--term--><ol><li>Select <strong>A2:D5</strong>.</li><li>Click <strong>New Rule…</strong> and type <strong>=$D2=\"Late\"</strong>.</li><li>Choose a colour and click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Row rule",
+       "say": "A formula rule that colours the whole row.",
+       "eg": "=$D2=\"Late\"",
+       "mark": "$D"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/row-rule-dollar.svg",
+      "alt": "Two copies of a table. With =$D2=\"Late\" the whole Tiles row is red, because every cell looks at column D. With =D2=\"Late\" only the first cell is red, because the next cells look at columns E, F and G",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Worker",
+       "C1": "Days left",
+       "D1": "Status",
+       "A2": "Paint",
+       "B2": "Ada",
+       "C2": "12",
+       "D2": "Done",
+       "A3": "Tiles",
+       "B3": "Bill",
+       "C3": "3",
+       "D3": "Late",
+       "A4": "Lights",
+       "B4": "Ada",
+       "C4": "8",
+       "D4": "Open",
+       "A5": "Doors",
+       "B5": "Carl",
+       "C5": "1",
+       "D5": "Late"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 80,
+       "C": 96,
+       "D": 80
+      },
+      "target": [
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "after": "<p>The rows for <strong>Tiles</strong> and <strong>Doors</strong> are coloured. The row number has no $, so each row looks at its own status.</p>",
+     "cheat": [
+      {
+       "code": "=$D2=\"Late\"",
+       "say": "A rule for A2:D5: colour the whole row"
+      }
+     ],
+     "remember": [
+      "To colour the whole row, put $ before the column letter only: =$D2=\"Late\"."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Use any test you know",
+     "html": "<p>AND, OR and ISERROR work in a rule too, because they give TRUE or FALSE.</p><ol><li>Select <strong>A2:D5</strong> and make a <strong>yellow</strong> rule: <strong>=AND($B2=\"Ada\",$C2&lt;10)</strong>.</li><li>Select <strong>A2:D5</strong> again and make a <strong>red</strong> rule: <strong>=ISERROR($C2)</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Worker",
+       "C1": "Days left",
+       "D1": "Status",
+       "A2": "Paint",
+       "B2": "Ada",
+       "C2": "12",
+       "D2": "Done",
+       "A3": "Tiles",
+       "B3": "Bill",
+       "C3": "3",
+       "D3": "Late",
+       "A4": "Lights",
+       "B4": "Ada",
+       "C4": "8",
+       "D4": "Open",
+       "A5": "Doors",
+       "B5": "Carl",
+       "C5": "=5/0",
+       "D5": "Open"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 80,
+       "C": 96,
+       "D": 80
+      },
+      "target": [
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "excel": {
+      "path": "Home > Conditional Formatting > Manage Rules",
+      "note": "Here you can read, change and delete rules. This page has no Manage Rules box, so clear a wrong rule and make a new one."
+     },
+     "after": "<p>Only <strong>Lights</strong> is yellow: Ada has it, and 8 is less than 10. The <strong>Doors</strong> row is red, because C5 holds an error.</p>",
+     "cheat": [
+      {
+       "code": "=ISERROR($C2)",
+       "say": "A rule that colours rows with an error in column C"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You select A2:C9 and type the rule =$B2>50. B4 holds 80. Which cells of row 4 are coloured?",
+     "options": [
+      "A4, B4 and C4",
+      "Only B4",
+      "Only A4",
+      "None of them"
+     ],
+     "answer": 0,
+     "explain": "$B locks the column, so A4, B4 and C4 all test B4. 80 is more than 50, so all three are coloured.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "You select A2:E30. Colour each row where column E says No.",
+     "code": [
+      "=[[$E2]]=[[\"No\"]]"
+     ],
+     "extra": [
+      "$E$2",
+      "E2",
+      "E$2",
+      "No"
+     ],
+     "explain": "Lock the column and leave the row free. $E$2 would make every row look at E2."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tools on loan",
+     "html": "<p>A garden club lends tools for <strong>14 days</strong>. Make one <strong>yellow</strong> rule for <strong>A2:D7</strong> that colours the <strong>whole row</strong> if the tool has been away for <strong>more than 14 days</strong> and its status is <strong>Out</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Member",
+       "C1": "Days",
+       "D1": "Status",
+       "A2": "Mower",
+       "B2": "Ines",
+       "C2": "20",
+       "D2": "Out",
+       "A3": "Spade",
+       "B3": "Jo",
+       "C3": "14",
+       "D3": "Out",
+       "A4": "Rake",
+       "B4": "Karl",
+       "C4": "31",
+       "D4": "Back",
+       "A5": "Shears",
+       "B5": "Lola",
+       "C5": "15",
+       "D5": "Out",
+       "A6": "Hose",
+       "B6": "Max",
+       "C6": "6",
+       "D6": "Out",
+       "A7": "Ladder",
+       "B7": "Nia",
+       "C7": "9",
+       "D7": "Back"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 84,
+       "C": 64,
+       "D": 76
+      },
+      "target": [
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "A7",
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7",
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "hint": "Select A2:D7. Use AND with two tests, one for $C2 and one for $D2, and choose the yellow colours.",
+     "checks": [
+      {
+       "type": "cond_format",
+       "cell": "A2:D7",
+       "label": "A2:D7 has a formula rule that colours the late rows, and only those",
+       "fail": "Look again: {got}.",
+       "rule": "formula",
+       "value": "=AND($C2>14,$D2=\"Out\")",
+       "try": [
+        {
+         "C3": "15"
+        },
+        {
+         "D2": "Back"
+        },
+        {
+         "C6": "40"
+        }
+       ]
+      },
+      {
+       "type": "cond_format",
+       "cell": "A2:D7",
+       "label": "The rule uses the yellow colours",
+       "fail": "Not yet: {got}.",
+       "rule": "formula",
+       "value": "=AND($C2>14,$D2=\"Out\")",
+       "style": "yellow"
+      }
+     ],
+     "solution": [
+      "Highlight A2:D7: formula =AND($C2>14,$D2=\"Out\") (yellow)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: only one cell is red",
+     "html": "<p>The rule on <strong>A2:C6</strong> is <strong>=C2=\"No\"</strong>. It should colour the <strong>whole row</strong> of each person who has not replied, but only the names turn red.</p><ol><li>Select <strong>A2:C6</strong> and clear the old rule (<strong>Clear Rules…</strong>).</li><li>Make a new <strong>red</strong> rule that works.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Table",
+       "C1": "Replied",
+       "A2": "Otto",
+       "B2": "4",
+       "C2": "Yes",
+       "A3": "Petra",
+       "B3": "2",
+       "C3": "No",
+       "A4": "Raj",
+       "B4": "4",
+       "C4": "No",
+       "A5": "Selma",
+       "B5": "1",
+       "C5": "Yes",
+       "A6": "Theo",
+       "B6": "3",
+       "C6": "No"
+      },
+      "cols": 3,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 96,
+       "C": 104,
+       "D": 104
+      },
+      "target": [
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ],
+      "cf": [
+       {
+        "range": "A2:C6",
+        "op": "formula",
+        "v": "=C2=\"No\"",
+        "style": "red"
+       }
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "hint": "Column B looks at D2 and column C looks at E2. Lock the column in the rule.",
+     "checks": [
+      {
+       "type": "cond_format",
+       "cell": "A2:C6",
+       "label": "A2:C6 has one red rule that colours the whole row for each No",
+       "fail": "Look again: {got}.",
+       "rule": "formula",
+       "value": "=$C2=\"No\"",
+       "try": [
+        {
+         "C2": "No"
+        },
+        {
+         "C6": "Yes"
+        }
+       ],
+       "style": "red",
+       "only": true
+      }
+     ],
+     "solution": [
+      "Clear rules A2:C6",
+      "Highlight A2:C6: formula =$C2=\"No\" (red)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "colour-a-whole-row",
+   "title": "Colour a Whole Row",
+   "summary": "Practise row rules: select the right cells, put the $ in the right place and keep the limit in a cell.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One cell decides for the row",
+     "html": "<p>In a wide table, a coloured row is easier to read than one coloured cell. This shop wants to see every item with <strong>fewer than 5</strong> left.</p><ol><li>Select <strong>A2:D9</strong>, all the data but not the headings.</li><li>Click <strong>New Rule…</strong> above the sheet.</li><li>Type <strong>=$D2&lt;5</strong> and click <strong>OK</strong>.</li></ol>",
+     "image": {
+      "src": "excel-advanced/whole-row-rule.svg",
+      "alt": "The rule =$D2<5 on A2:D4. In row 3 every cell checks D3, which holds 4, so the whole row is red. The dollar sign locks column D and the row number is free to change",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Shelf",
+       "C1": "Price",
+       "D1": "Left",
+       "A2": "Pens",
+       "B2": "A1",
+       "C2": "2",
+       "D2": "24",
+       "A3": "Glue",
+       "B3": "A2",
+       "C3": "3",
+       "D3": "4",
+       "A4": "Paper",
+       "B4": "B1",
+       "C4": "6",
+       "D4": "11",
+       "A5": "Rulers",
+       "B5": "B2",
+       "C5": "1",
+       "D5": "2",
+       "A6": "Tape",
+       "B6": "B3",
+       "C6": "2",
+       "D6": "9",
+       "A7": "Paint",
+       "B7": "C1",
+       "C7": "8",
+       "D7": "0",
+       "A8": "Chalk",
+       "B8": "C2",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Clips",
+       "B9": "C3",
+       "C9": "1",
+       "D9": "5"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 62,
+       "C": 62,
+       "D": 62
+      },
+      "target": [],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "after": "<p>The rows for Glue, Rulers and Paint turn red. Clips has exactly 5, so it stays white.</p>",
+     "excel": {
+      "path": "Home > Conditional Formatting > New Rule > Use a formula to determine which cells to format",
+      "note": "Type the formula, click <strong>Format</strong>, choose a colour on the <strong>Fill</strong> tab, then click <strong>OK</strong>. On a Mac, first choose <strong>Classic</strong> in the <strong>Style</strong> box. If you click a cell while you type the rule, Excel adds two $ signs. Take away the ones you do not need."
+     },
+     "cheat": [
+      {
+       "code": "=$D2<5",
+       "say": "A rule for A2:D9: colour the row when D is below 5"
+      }
+     ],
+     "remember": [
+      "To colour a whole row, select all the columns first."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Without the dollar sign",
+     "html": "<p>This rule is <strong>=D2&lt;5</strong>. In column A it checks D, but in column B it checks <strong>E</strong>, and in column C it checks <strong>F</strong>. Those cells are empty, and Excel counts empty as 0, so the wrong cells turn red.</p><ol><li>Open <strong>Clear Rules…</strong> and choose <strong>From Entire Sheet</strong>.</li><li>Select <strong>A2:D9</strong> and make the rule <strong>=$D2&lt;5</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Shelf",
+       "C1": "Price",
+       "D1": "Left",
+       "A2": "Pens",
+       "B2": "A1",
+       "C2": "2",
+       "D2": "24",
+       "A3": "Glue",
+       "B3": "A2",
+       "C3": "3",
+       "D3": "4",
+       "A4": "Paper",
+       "B4": "B1",
+       "C4": "6",
+       "D4": "11",
+       "A5": "Rulers",
+       "B5": "B2",
+       "C5": "1",
+       "D5": "2",
+       "A6": "Tape",
+       "B6": "B3",
+       "C6": "2",
+       "D6": "9",
+       "A7": "Paint",
+       "B7": "C1",
+       "C7": "8",
+       "D7": "0",
+       "A8": "Chalk",
+       "B8": "C2",
+       "C8": "2",
+       "D8": "15",
+       "A9": "Clips",
+       "B9": "C3",
+       "C9": "1",
+       "D9": "5"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 62,
+       "C": 62,
+       "D": 62
+      },
+      "target": [],
+      "cf": [
+       {
+        "range": "A2:D9",
+        "op": "formula",
+        "v": "=D2<5",
+        "style": "red"
+       }
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "after": "<p>Now every cell in a row looks at column D. The row number has no dollar sign, so it can still change from row to row.</p>",
+     "remember": [
+      "Put $ before the column letter only: $D2, not $D$2."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The rule on A2:D9 is =$D$2<5, and D2 holds 24. Which rows are coloured?",
+     "options": [
+      "None",
+      "Every row",
+      "Only row 2",
+      "The rows with less than 5 in D"
+     ],
+     "answer": 0,
+     "explain": "With both dollar signs, every cell checks D2. It holds 24, so the rule is FALSE everywhere.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Keep the limit in a cell",
+     "html": "<p>Put the limit in a cell, so that people can change it without opening the rule. Here the limit is in <strong>B8</strong>.</p><ol><li>Select <strong>A2:C6</strong> and make a <strong>yellow</strong> rule: <strong>=$C2&gt;$B$8</strong>.</li><li>Change <strong>B8</strong> to <strong>40</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Runner",
+       "B1": "Class",
+       "C1": "Minutes",
+       "A2": "Abel",
+       "B2": "7A",
+       "C2": "31",
+       "A3": "Bibi",
+       "B3": "7C",
+       "C3": "48",
+       "A4": "Cleo",
+       "B4": "7A",
+       "C4": "36",
+       "A5": "Dario",
+       "B5": "7B",
+       "C5": "42",
+       "A6": "Edda",
+       "B6": "7C",
+       "C6": "29",
+       "A8": "Limit",
+       "B8": "35"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 66,
+       "C": 84,
+       "D": 60
+      },
+      "open": [
+       "B8"
+      ],
+      "target": [
+       "B8"
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "after": "<p>With 35, three rows are yellow. With 40, only Bibi and Dario are. The limit needs both dollar signs, because it is always in the same cell.</p>",
+     "cheat": [
+      {
+       "code": "=$C2>$B$8",
+       "say": "A row rule with its limit in B8"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You select A2:F30. The limit is in cell H1. Which rule colours each row where column F is above the limit?",
+     "options": [
+      "=$F2>$H$1",
+      "=$F2>H1",
+      "=$F$2>$H$1",
+      "=F2>$H1"
+     ],
+     "answer": 0,
+     "explain": "Column F needs $ before the letter only. The limit stays in one cell, so it needs both dollar signs.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "You select A2:E50. Column E holds a mark. Complete the rules.",
+     "code": [
+      "Colour the row when the mark is below 40: =[[$E2]]<40",
+      "Colour the row when the mark is below the limit in H1: =$E2<[[$H$1]]"
+     ],
+     "extra": [
+      "$E$2",
+      "E2",
+      "H1"
+     ],
+     "explain": "Lock only the column for the mark. Lock the column and the row for a limit that stays in one cell."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: water use",
+     "html": "<p>Make one <strong>yellow</strong> rule for <strong>A2:C7</strong>. It should colour the <strong>whole row</strong> of each flat that used <strong>more litres than the limit in B9</strong>. The rule must still work when the limit changes.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Flat",
+       "B1": "People",
+       "C1": "Litres",
+       "A2": "1A",
+       "B2": "2",
+       "C2": "240",
+       "A3": "1B",
+       "B3": "4",
+       "C3": "510",
+       "A4": "2A",
+       "B4": "1",
+       "C4": "300",
+       "A5": "2B",
+       "B5": "3",
+       "C5": "325",
+       "A6": "3A",
+       "B6": "5",
+       "C6": "610",
+       "A7": "3B",
+       "B7": "2",
+       "C7": "190",
+       "A9": "Limit",
+       "B9": "300"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A9"
+      ],
+      "widths": {
+       "A": 66,
+       "B": 76,
+       "C": 76,
+       "D": 60
+      },
+      "target": [
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "A7",
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "hint": "Compare $C2 with $B$9. Do not type 300 in the rule.",
+     "checks": [
+      {
+       "type": "cond_format",
+       "cell": "A2:C7",
+       "label": "A2:C7 has a yellow rule that colours the rows above the limit, and only those",
+       "fail": "Look again: {got}.",
+       "rule": "formula",
+       "value": "=$C2>$B$9",
+       "try": [
+        {
+         "B9": "550"
+        },
+        {
+         "C2": "420"
+        }
+       ],
+       "style": "yellow"
+      }
+     ],
+     "solution": [
+      "Highlight A2:C7: formula =$C2>$B$9 (yellow)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too much red",
+     "html": "<p>Only the rows with <strong>more than 3</strong> days absent should be <strong>red</strong>. The rule is <strong>=C$2&gt;3</strong>, and its dollar sign is in the wrong place.</p><ol><li>Clear the old rule (<strong>Clear Rules…</strong>).</li><li>Make the right <strong>red</strong> rule for <strong>A2:C7</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Days",
+       "A2": "Finn",
+       "B2": "8A",
+       "C2": "4",
+       "A3": "Gwen",
+       "B3": "8B",
+       "C3": "1",
+       "A4": "Hari",
+       "B4": "8A",
+       "C4": "6",
+       "A5": "Isla",
+       "B5": "8C",
+       "C5": "3",
+       "A6": "Juan",
+       "B6": "8B",
+       "C6": "0",
+       "A7": "Kate",
+       "B7": "8C",
+       "C7": "5"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 66,
+       "C": 66,
+       "D": 60
+      },
+      "target": [
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "A7",
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ],
+      "cf": [
+       {
+        "range": "A2:C7",
+        "op": "formula",
+        "v": "=C$2>3",
+        "style": "red"
+       }
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "hint": "The dollar sign must lock the column, not the row.",
+     "checks": [
+      {
+       "type": "cond_format",
+       "cell": "A2:C7",
+       "label": "A2:C7 has one red rule that colours the rows with more than 3 days, and only those",
+       "fail": "Look again: {got}.",
+       "rule": "formula",
+       "value": "=$C2>3",
+       "try": [
+        {
+         "C3": "7"
+        },
+        {
+         "C2": "2"
+        }
+       ],
+       "style": "red",
+       "only": true
+      }
+     ],
+     "solution": [
+      "Clear rules A2:C7",
+      "Highlight A2:C7: formula =$C2>3 (red)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smarter-decisions-exam-task",
+   "title": "Quiz and Exam Task: Kart Race Night",
+   "summary": "Check the whole section with a quiz, then work out averages, awards and best results for a kart race.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 in a nutshell",
+     "html": "<ul><li><strong>IFS</strong> gives the answer of the first true test. End with <strong>TRUE</strong>.</li><li><strong>MAXIFS</strong> and <strong>MINIFS</strong> find the largest and the smallest number in the rows that fit.</li><li><strong>MAXA</strong> counts TRUE as 1 and FALSE as 0.</li><li><strong>IFERROR</strong> shows a message in place of an error.</li><li><strong>ISERROR</strong> gives TRUE or FALSE. Use it inside IF.</li><li>A <strong>formula rule</strong> colours cells when your test is true. Use <strong>$</strong> before the column letter to colour a row.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "B2 holds 12. What does =IFS(B2>50,\"A\",B2>20,\"B\") show?",
+     "options": [
+      "#N/A",
+      "B",
+      "FALSE",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "12 passes no test and there is no TRUE pair at the end, so IFS shows #N/A.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula finds the lowest price of a red item? Prices are in C2:C9 and colours are in B2:B9.",
+     "options": [
+      "=MINIFS(C2:C9,B2:B9,\"Red\")",
+      "=MINIFS(B2:B9,\"Red\",C2:C9)",
+      "=MINIFS(B2:B9,C2:C9,\"Red\")",
+      "=MINIF(C2:C9,B2:B9,\"Red\")"
+     ],
+     "answer": 0,
+     "explain": "The prices come first, then the range to test and the condition. Excel has no MINIF.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A2:A5 holds FALSE, TRUE, FALSE and FALSE. What does =MAXA(A2:A5) show?",
+     "options": [
+      "1",
+      "0",
+      "TRUE",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "TRUE counts as 1 and FALSE as 0, so the largest value is 1.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "C2 holds #N/A. Which formula shows Missing?",
+     "options": [
+      "=IFERROR(C2,\"Missing\")",
+      "=ISERROR(C2,\"Missing\")",
+      "=IF(C2=\"#N/A\",\"Missing\",\"OK\")",
+      "=IF(ISERROR(C2),\"OK\",\"Missing\")"
+     ],
+     "answer": 0,
+     "explain": "IFERROR shows its message for the error. ISERROR takes only one part, and the last formula has its answers the wrong way round.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You select A2:F40 to colour each row where column F is above 100. Which rule is right?",
+     "options": [
+      "=$F2>100",
+      "=F$2>100",
+      "=$F$2>100",
+      "=F2>100"
+     ],
+     "answer": 0,
+     "explain": "The $ before F keeps every cell of the row on column F. The row number must be free to change.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 1: averages and awards",
+     "html": "<p><strong>Kart Race Night.</strong> Total time is in seconds. Two drivers did not complete a lap.</p><ol><li>In <strong>E4:E11</strong>, work out the average lap: total time ÷ laps. If there is an error, show <strong>No laps</strong>.</li><li>In <strong>F4:F11</strong>, use <strong>IFS</strong> to show the award:<ul><li>No laps: <strong>None</strong></li><li>32 seconds or less: <strong>Gold</strong></li><li>36 seconds or less: <strong>Silver</strong></li><li>any other time: <strong>Finisher</strong></li></ul></li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Kart Race Night",
+       "A3": "Driver",
+       "B3": "Group",
+       "C3": "Laps",
+       "D3": "Total time",
+       "E3": "Average lap",
+       "F3": "Award",
+       "A4": "Anya",
+       "B4": "Junior",
+       "C4": "12",
+       "D4": "396",
+       "A5": "Ben",
+       "B5": "Senior",
+       "C5": "14",
+       "D5": "420",
+       "A6": "Cleo",
+       "B6": "Junior",
+       "C6": "11",
+       "D6": "385",
+       "A7": "Dev",
+       "B7": "Senior",
+       "C7": "0",
+       "D7": "0",
+       "A8": "Eli",
+       "B8": "Junior",
+       "C8": "0",
+       "D8": "0",
+       "A9": "Fay",
+       "B9": "Senior",
+       "C9": "13",
+       "D9": "403",
+       "A10": "Gio",
+       "B10": "Junior",
+       "C10": "10",
+       "D10": "400",
+       "A11": "Hana",
+       "B11": "Senior",
+       "C11": "12",
+       "D11": "456"
+      },
+      "cols": 6,
+      "rows": 12,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "E3",
+       "F3"
+      ],
+      "widths": {
+       "A": 132,
+       "B": 96,
+       "C": 72,
+       "D": 96,
+       "E": 108,
+       "F": 88
+      },
+      "target": [
+       "E4",
+       "E5",
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "E10",
+       "E11",
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11"
+      ],
+      "fmt": {
+       "E4": {
+        "nf": "number"
+       },
+       "E5": {
+        "nf": "number"
+       },
+       "E6": {
+        "nf": "number"
+       },
+       "E7": {
+        "nf": "number"
+       },
+       "E8": {
+        "nf": "number"
+       },
+       "E9": {
+        "nf": "number"
+       },
+       "E10": {
+        "nf": "number"
+       },
+       "E11": {
+        "nf": "number"
+       }
+      },
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Column E is a division inside IFERROR. In column F, test E4=\"No laps\" first, then test 32 before 36, and end with TRUE.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E4",
+       "label": "E4 uses IFERROR",
+       "fail": "E4 should use IFERROR. It shows {got}.",
+       "name": "IFERROR"
+      },
+      {
+       "type": "values",
+       "cell": "E4:E11",
+       "label": "E4:E11 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         33.0
+        ],
+        [
+         30.0
+        ],
+        [
+         35.0
+        ],
+        [
+         "No laps"
+        ],
+        [
+         "No laps"
+        ],
+        [
+         31.0
+        ],
+        [
+         40.0
+        ],
+        [
+         38.0
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "F4",
+       "label": "F4 uses IFS",
+       "fail": "F4 should use IFS. It shows {got}.",
+       "name": "IFS"
+      },
+      {
+       "type": "values",
+       "cell": "F4:F11",
+       "label": "F4:F11 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Silver"
+        ],
+        [
+         "Gold"
+        ],
+        [
+         "Silver"
+        ],
+        [
+         "None"
+        ],
+        [
+         "None"
+        ],
+        [
+         "Gold"
+        ],
+        [
+         "Finisher"
+        ],
+        [
+         "Finisher"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E4: =IFERROR(D4/C4,\"No laps\")",
+      "E5: =IFERROR(D5/C5,\"No laps\")",
+      "E6: =IFERROR(D6/C6,\"No laps\")",
+      "E7: =IFERROR(D7/C7,\"No laps\")",
+      "E8: =IFERROR(D8/C8,\"No laps\")",
+      "E9: =IFERROR(D9/C9,\"No laps\")",
+      "E10: =IFERROR(D10/C10,\"No laps\")",
+      "E11: =IFERROR(D11/C11,\"No laps\")",
+      "F4: =IFS(E4=\"No laps\",\"None\",E4<=32,\"Gold\",E4<=36,\"Silver\",TRUE,\"Finisher\")",
+      "F5: =IFS(E5=\"No laps\",\"None\",E5<=32,\"Gold\",E5<=36,\"Silver\",TRUE,\"Finisher\")",
+      "F6: =IFS(E6=\"No laps\",\"None\",E6<=32,\"Gold\",E6<=36,\"Silver\",TRUE,\"Finisher\")",
+      "F7: =IFS(E7=\"No laps\",\"None\",E7<=32,\"Gold\",E7<=36,\"Silver\",TRUE,\"Finisher\")",
+      "F8: =IFS(E8=\"No laps\",\"None\",E8<=32,\"Gold\",E8<=36,\"Silver\",TRUE,\"Finisher\")",
+      "F9: =IFS(E9=\"No laps\",\"None\",E9<=32,\"Gold\",E9<=36,\"Silver\",TRUE,\"Finisher\")",
+      "F10: =IFS(E10=\"No laps\",\"None\",E10<=32,\"Gold\",E10<=36,\"Silver\",TRUE,\"Finisher\")",
+      "F11: =IFS(E11=\"No laps\",\"None\",E11<=32,\"Gold\",E11<=36,\"Silver\",TRUE,\"Finisher\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 2: best results",
+     "html": "<ol><li>In <strong>B14:B15</strong>, find the most laps for each group. Use one formula with absolute references and copy it down.</li><li>In <strong>C14:C15</strong>, find the fastest average lap for each group. Use one formula and copy it down.</li><li>Make a <strong>red</strong> rule for <strong>A4:F11</strong> that colours the whole row of each driver with no laps.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Kart Race Night",
+       "A3": "Driver",
+       "B3": "Group",
+       "C3": "Laps",
+       "D3": "Total time",
+       "E3": "Average lap",
+       "F3": "Award",
+       "A13": "Group",
+       "B13": "Most laps",
+       "C13": "Fastest average",
+       "A14": "Junior",
+       "A15": "Senior",
+       "A4": "Anya",
+       "B4": "Junior",
+       "C4": "12",
+       "D4": "396",
+       "A5": "Ben",
+       "B5": "Senior",
+       "C5": "14",
+       "D5": "420",
+       "A6": "Cleo",
+       "B6": "Junior",
+       "C6": "11",
+       "D6": "385",
+       "A7": "Dev",
+       "B7": "Senior",
+       "C7": "0",
+       "D7": "0",
+       "A8": "Eli",
+       "B8": "Junior",
+       "C8": "0",
+       "D8": "0",
+       "A9": "Fay",
+       "B9": "Senior",
+       "C9": "13",
+       "D9": "403",
+       "A10": "Gio",
+       "B10": "Junior",
+       "C10": "10",
+       "D10": "400",
+       "A11": "Hana",
+       "B11": "Senior",
+       "C11": "12",
+       "D11": "456",
+       "E4": "=IFERROR(D4/C4,\"No laps\")",
+       "E5": "=IFERROR(D5/C5,\"No laps\")",
+       "E6": "=IFERROR(D6/C6,\"No laps\")",
+       "E7": "=IFERROR(D7/C7,\"No laps\")",
+       "E8": "=IFERROR(D8/C8,\"No laps\")",
+       "E9": "=IFERROR(D9/C9,\"No laps\")",
+       "E10": "=IFERROR(D10/C10,\"No laps\")",
+       "E11": "=IFERROR(D11/C11,\"No laps\")",
+       "F4": "=IFS(E4=\"No laps\",\"None\",E4<=32,\"Gold\",E4<=36,\"Silver\",TRUE,\"Finisher\")",
+       "F5": "=IFS(E5=\"No laps\",\"None\",E5<=32,\"Gold\",E5<=36,\"Silver\",TRUE,\"Finisher\")",
+       "F6": "=IFS(E6=\"No laps\",\"None\",E6<=32,\"Gold\",E6<=36,\"Silver\",TRUE,\"Finisher\")",
+       "F7": "=IFS(E7=\"No laps\",\"None\",E7<=32,\"Gold\",E7<=36,\"Silver\",TRUE,\"Finisher\")",
+       "F8": "=IFS(E8=\"No laps\",\"None\",E8<=32,\"Gold\",E8<=36,\"Silver\",TRUE,\"Finisher\")",
+       "F9": "=IFS(E9=\"No laps\",\"None\",E9<=32,\"Gold\",E9<=36,\"Silver\",TRUE,\"Finisher\")",
+       "F10": "=IFS(E10=\"No laps\",\"None\",E10<=32,\"Gold\",E10<=36,\"Silver\",TRUE,\"Finisher\")",
+       "F11": "=IFS(E11=\"No laps\",\"None\",E11<=32,\"Gold\",E11<=36,\"Silver\",TRUE,\"Finisher\")"
+      },
+      "cols": 6,
+      "rows": 16,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "E3",
+       "F3",
+       "A13",
+       "B13",
+       "C13"
+      ],
+      "widths": {
+       "A": 132,
+       "B": 96,
+       "C": 136,
+       "D": 96,
+       "E": 108,
+       "F": 88
+      },
+      "target": [
+       "B14",
+       "B15",
+       "C14",
+       "C15"
+      ],
+      "fmt": {
+       "E4": {
+        "nf": "number"
+       },
+       "E5": {
+        "nf": "number"
+       },
+       "E6": {
+        "nf": "number"
+       },
+       "E7": {
+        "nf": "number"
+       },
+       "E8": {
+        "nf": "number"
+       },
+       "E9": {
+        "nf": "number"
+       },
+       "E10": {
+        "nf": "number"
+       },
+       "E11": {
+        "nf": "number"
+       },
+       "C14": {
+        "nf": "number"
+       },
+       "C15": {
+        "nf": "number"
+       }
+      },
+      "fill": true,
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "hint": "The condition is the group name in A14, so type the cell and not the word. The fastest lap is the smallest number. For the rule, look at $E4 or $C4.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "B14",
+       "label": "B14 uses MAXIFS",
+       "fail": "B14 should use MAXIFS. It shows {got}.",
+       "name": "MAXIFS"
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B14",
+       "label": "B14 uses $C$4 and $C$11",
+       "fail": "B14 should use $C$4 and $C$11. It has {got}.",
+       "refs": [
+        "$C$4",
+        "$C$11"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "B14:B15",
+       "label": "B14:B15 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         12
+        ],
+        [
+         14
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "C14",
+       "label": "C14 uses MINIFS",
+       "fail": "C14 should use MINIFS. It shows {got}.",
+       "name": "MINIFS"
+      },
+      {
+       "type": "values",
+       "cell": "C14:C15",
+       "label": "C14:C15 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         33.0
+        ],
+        [
+         30.0
+        ]
+       ]
+      },
+      {
+       "type": "cond_format",
+       "cell": "A4:F11",
+       "label": "A4:F11 has a red rule that colours the rows with no laps, and only those",
+       "fail": "Look again: {got}.",
+       "rule": "formula",
+       "value": "=$E4=\"No laps\"",
+       "try": [
+        {
+         "C5": "0",
+         "D5": "0"
+        },
+        {
+         "C7": "10",
+         "D7": "350"
+        }
+       ],
+       "style": "red"
+      }
+     ],
+     "solution": [
+      "B14: =MAXIFS($C$4:$C$11,$B$4:$B$11,A14)",
+      "B15: =MAXIFS($C$4:$C$11,$B$4:$B$11,A15)",
+      "C14: =MINIFS($E$4:$E$11,$B$4:$B$11,A14)",
+      "C15: =MINIFS($E$4:$E$11,$B$4:$B$11,A15)",
+      "Highlight A4:F11: formula =$E4=\"No laps\" (red)"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": true,
+     "html": "<ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do both parts of the exam task again in Excel.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>), then compare with the model answer.</li></ol>"
+    }
+   ]
+  }
+ ]
+}

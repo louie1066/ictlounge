@@ -306,6 +306,131 @@ def section_3():
     write("night-shift.svg", svg("A night shift from 22:00 to 06:00 across midnight: 2 hours before midnight and 6 hours after it, 8 hours in all. The formula adds 1 to the finish time because it is on the next day", parts))
 
 
+def section_4():
+    red = ("#FFC7CE", "#9C0006")
+
+    # Course page picture: IFS pairs, an error turned into a message, and a coloured row
+    parts = [text(240, 38, "Smarter decisions", size=26, bold=True)]
+    for k, (a, b, c) in enumerate((("\u2265 50", "Gold", AMBER), ("\u2265 30", "Silver", GREY_BOX), ("TRUE", "Bronze", BLUE))):
+        y = 58 + k * 58
+        parts += [box(24, y, 90, 48, WHITE_BOX, rx=8, sw=2), text(69, y + 33, a, size=22, bold=True, mono=True), arrow(f"M118 {y + 24}H138"), box(144, y, 104, 48, c, rx=8, sw=2), text(196, y + 32, b, size=22, bold=True)]
+    parts += [box(284, 58, 172, 48, red, rx=8, sw=2), text(370, 91, "#DIV/0!", size=24, bold=True, mono=True), arrow("M370 112V166"), box(284, 174, 172, 48, GREEN, rx=8, sw=2), text(370, 206, "No laps", size=24, bold=True),
+              text(382, 146, "IFERROR", size=20, bold=True, anchor="start"), box(24, 250, 432, 70, red, rx=10, sw=2), text(240, 294, '=$E4="No laps"', size=26, bold=True, mono=True)]
+    write("section-4-smarter-decisions.svg", svg("IFS gives Gold, Silver or Bronze from three tests. IFERROR turns the error #DIV/0! into the message No laps. A red box holds the rule =$E4=\"No laps\"", parts, h=340, w=480))
+
+    # 1. IFS pairs
+    parts = [text(320, 42, "Read the pairs in order", size=26, bold=True)]
+    for k, (a, b, c, why) in enumerate((("B2>=50", '"Gold"', AMBER, "1st"), ("B2>=30", '"Silver"', GREY_BOX, "2nd"), ("TRUE", '"Bronze"', BLUE, "last"))):
+        y = 66 + k * 106
+        parts += [text(24, y + 48, why, size=22, bold=True, anchor="start"), box(90, y, 220, 74, WHITE_BOX), text(200, y + 47, a, size=30, bold=True, mono=True), arrow(f"M318 {y + 37}H384", ), text(350, y + 24, "true", size=18), box(396, y, 220, 74, c), text(506, y + 47, b, size=30, bold=True, mono=True)]
+        if k < 2:
+            parts += [arrow(f"M200 {y + 78}V{y + 102}"), text(216, y + 98, "false", size=18, anchor="start")]
+    parts += [box(24, 384, 592, 72, GREEN, sw=2), text(320, 416, "Excel stops at the first true test.", size=24, bold=True), text(320, 444, "TRUE at the end catches everything else.", size=21)]
+    write("ifs-pairs.svg", svg("Three pairs of an IFS formula, read in order. B2>=50 gives Gold. If that is false, B2>=30 gives Silver. TRUE at the end gives Bronze", parts))
+
+    # 2. Bands
+    parts = [text(320, 42, "One word for each band", size=26, bold=True)]
+    for x, w, name, why, c in ((24, 148, "Cold", "B2<5", BLUE), (172, 148, "Cool", "B2<15", GREEN), (320, 148, "Warm", "B2<25", AMBER), (468, 148, "Hot", "TRUE", RED)):
+        parts += [box(x, 120, w, 110, c, rx=0), text(x + w / 2, 186, name, size=30, bold=True), text(x + w / 2, 262, why, size=25, bold=True, mono=True)]
+    for x, n in ((172, "5"), (320, "15"), (468, "25")):
+        parts += [f'<path d="M{x} 104V240" stroke="{INK}" stroke-width="5"/>', text(x, 94, n, size=28, bold=True, mono=True)]
+    parts += [box(24, 296, 592, 156, GREY_BOX, sw=2), text(320, 336, "15 is not less than 15, so it is Warm.", size=25, bold=True), text(320, 378, "Excel tests the bands from the left.", size=23), text(320, 418, "If it reaches B2<15, the number is 5 or more.", size=23)]
+    write("ifs-bands.svg", svg("A temperature line with four bands. Below 5 is Cold, from 5 to below 15 is Cool, from 15 to below 25 is Warm, and 25 or more is Hot", parts))
+
+    # 3. MAXIFS parts
+    parts = [text(320, 40, "Three parts, in this order", size=26, bold=True), text(24, 92, "=MAXIFS(", size=25, bold=True, mono=True, anchor="start")]
+    for x, w, s, why, c in ((158, 122, "C2:C6", "answer range", GREEN), (290, 122, "B2:B6", "range to test", BLUE), (422, 160, '"Junior"', "condition", AMBER)):
+        parts += [box(x, 62, w, 46, c, rx=8), text(x + w / 2, 94, s, size=25, bold=True, mono=True), text(x + w / 2, 134, why, size=19, bold=True)]
+    parts.append(text(588, 92, ")", size=25, bold=True, mono=True, anchor="start"))
+    rows = [("Name", "Group", "Jump"), ("Aisha", "Junior", "412"), ("Bruno", "Senior", "538"), ("Carmen", "Junior", "437"), ("Deepak", "Senior", "561"), ("Ewa", "Junior", "405")]
+    cells = {f"{'ABC'[c]}{r}": t(v, "right" if c == 2 and r > 1 else "left", r == 1 or v == "437") for r, row in enumerate(rows, 1) for c, v in enumerate(row)}
+    g, cb = grid(24, 156, 3, 6, cw=108, rh=42, hw=36, hh=30, size=20, cells=cells, sel="C4")
+    parts += g
+    for r in (2, 4, 6):
+        x, y, w, h = cb(f"B{r}")
+        parts.append(f'<rect x="{x + 2}" y="{y + 2}" width="{w - 4}" height="{h - 4}" fill="none" stroke="{AMBER[1]}" stroke-width="3" rx="4"/>')
+    parts += [box(412, 196, 204, 96, AMBER, sw=2), text(514, 232, "Junior rows:", size=22, bold=True), text(514, 266, "412, 437, 405", size=22), arrow("M514 298V324"), box(412, 332, 204, 96, GREEN), text(514, 368, "The largest", size=22, bold=True), text(514, 410, "437", size=36, bold=True, mono=True)]
+    write("maxifs-parts.svg", svg("MAXIFS has three parts: the answer range C2:C6, the range to test B2:B6 and the condition Junior. The Junior rows hold 412, 437 and 405, so the answer is 437", parts))
+
+    # 4. MAX and MAXA
+    parts = [text(320, 42, "The same cells, two answers", size=26, bold=True)]
+    for x, name, c, vals, got, why in ((24, "MAX", GREY_BOX, ("ignored",) * 3, "0", "It finds no numbers."), (332, "MAXA", GREEN, ("1", "0", "1"), "1", "The largest value is 1.")):
+        parts += [box(x, 64, 284, 386, c), text(x + 142, 106, name, size=32, bold=True, mono=True)]
+        for k, (v, n) in enumerate(zip(("TRUE", "FALSE", "TRUE"), vals)):
+            y = 124 + k * 62
+            parts += [box(x + 18, y, 104, 52, WHITE_BOX, rx=6, sw=2), text(x + 70, y + 35, v, size=23, bold=True, mono=True), arrow(f"M{x + 128} {y + 26}H{x + 156}"), text(x + 212, y + 35, n, size=24 if len(n) > 1 else 30, bold=len(n) == 1, mono=len(n) == 1)]
+        parts += [text(x + 142, 374, got, size=54, bold=True, mono=True), text(x + 142, 424, why, size=22)]
+    write("max-and-maxa.svg", svg("Three cells hold TRUE, FALSE and TRUE. MAX ignores them and gives 0. MAXA counts them as 1, 0 and 1 and gives 1", parts))
+
+    # 5. IFERROR
+    parts = [text(320, 42, '=IFERROR(B2/C2,"No rides")', size=30, bold=True, mono=True)]
+    for x, a, b, got, why, c, d in ((24, "84 / 4", "works", "21", "the answer", BLUE, GREEN), (332, "0 / 0", "#DIV/0!", "No rides", "your message", red, AMBER)):
+        parts += [box(x, 72, 284, 124, c), text(x + 142, 122, a, size=36, bold=True, mono=True), text(x + 142, 172, b, size=27, bold=True, mono=b[0] == "#"), arrow(f"M{x + 142} 202V244"), box(x, 252, 284, 124, d), text(x + 142, 312, got, size=38, bold=True), text(x + 142, 356, why, size=23)]
+    parts += [box(24, 396, 592, 58, GREY_BOX, sw=2), text(320, 433, "The message shows only when there is an error.", size=23, bold=True)]
+    write("iferror-two-paths.svg", svg("IFERROR has two paths. 84 divided by 4 works, so the cell shows 21. 0 divided by 0 gives #DIV/0!, so the cell shows No rides", parts))
+
+    # 6. IFERROR or ISERROR
+    parts = [text(320, 40, "What does the cell show?", size=26, bold=True), text(300, 84, "D2 holds 12", size=22, bold=True), text(510, 84, "D2 holds #N/A", size=22, bold=True)]
+    for y, f1, f2, a, b in ((104, "=IFERROR(", 'D2,"Check")', "12", "Check"), (240, "=IF(ISERROR(D2),", '"Check","OK")', "OK", "Check")):
+        parts += [text(24, y + 30, f1 + f2, size=24, bold=True, mono=True, anchor="start"), box(204, y + 46, 192, 70, GREEN), text(300, y + 93, a, size=32, bold=True), box(414, y + 46, 192, 70, red), text(510, y + 93, b, size=32, bold=True)]
+    parts += [text(24, 194, "IFERROR", size=22, bold=True, anchor="start"), text(24, 330, "Error check", size=22, bold=True, anchor="start"),
+              box(24, 380, 592, 74, GREY_BOX, sw=2), text(320, 411, "IFERROR keeps the good answer.", size=23, bold=True), text(320, 441, "An error check lets you change both.", size=23, bold=True)]
+    write("iferror-or-iserror.svg", svg("Two formulas for the same cell. When D2 holds 12, IFERROR shows 12 and the error check shows OK. When D2 holds #N/A, both show Check", parts))
+
+    # 7. The rule moves
+    parts = [text(320, 40, "Write one rule. Excel moves it.", size=26, bold=True)]
+    rows = [("Room", "Budget", "Spent"), ("Kitchen", "900", "1150"), ("Hall", "200", "180"), ("Garden", "300", "365")]
+    cells = {f"{'ABC'[c]}{r}": t(v, "right" if c and r > 1 else "left", r == 1) for r, row in enumerate(rows, 1) for c, v in enumerate(row)}
+    g, cb = grid(24, 70, 3, 4, cw=104, rh=62, hw=36, hh=34, size=21, cells={k: v for k, v in cells.items() if k not in ("C2", "C4")})
+    parts += g
+    for k in ("C2", "C4"):
+        x, y, w, h = cb(k)
+        parts += [f'<rect x="{x + 1}" y="{y + 1}" width="{w - 2}" height="{h - 2}" fill="{red[0]}"/>', text(x + w - 8, y + 39, cells[k][0], size=21, bold=True, fill=red[1], anchor="end")]
+    for r, f, c in ((2, "=C2>B2", AMBER), (3, "=C3>B3", GREY_BOX), (4, "=C4>B4", GREY_BOX)):
+        x, y, w, h = cb(f"C{r}")
+        parts += [arrow(f"M{x + w + 6} {y + 31}H{x + w + 34}"), box(420, y + 5, 196, 52, c, rx=8, sw=3 if r == 2 else 2), text(518, y + 40, f, size=27, bold=True, mono=True)]
+    parts += [box(24, 376, 592, 78, BLUE, sw=2), text(320, 408, "You type the rule for C2, the top-left cell.", size=23, bold=True), text(320, 438, "TRUE turns the cell red. FALSE does nothing.", size=22)]
+    write("formula-rule-moves.svg", svg("The rule =C2>B2 is typed for cell C2. Excel tests =C3>B3 for C3 and =C4>B4 for C4. 1150 is more than 900 and 365 is more than 300, so C2 and C4 are red", parts))
+
+    # 8. Row rule
+    parts = []
+    for y, f, n, why, c in ((16, '=$D2="Late"', 4, "Every cell looks at column D.", GREEN), (252, '=D2="Late"', 1, "B2 looks at E2. C2 looks at F2.", AMBER)):
+        parts += [text(24, y + 34, f, size=30, bold=True, mono=True, anchor="start"), text(616, y + 32, "whole row" if n == 4 else "one cell", size=24, bold=True, anchor="end")]
+        vals = {"A1": "Job", "B1": "Worker", "C1": "Days", "D1": "Status", "A2": "Tiles", "B2": "Bill", "C2": "3", "D2": "Late"}
+        g, cb = grid(24, y + 50, 4, 2, cw=138, rh=44, hw=40, hh=30, size=21, cells={k: t(v, "left", k[1] == "1") for k, v in vals.items() if k[1] == "1" or "ABCD".index(k[0]) >= n})
+        parts += g
+        for k in "ABCD"[:n]:
+            bx, by, w, h = cb(k + "2")
+            parts += [f'<rect x="{bx + 1}" y="{by + 1}" width="{w - 2}" height="{h - 2}" fill="{red[0]}"/>', text(bx + 8, by + 30, vals[k + "2"], size=21, bold=True, fill=red[1], anchor="start")]
+        parts += [box(24, y + 178, 592, 40, c, rx=8, sw=2), text(320, y + 206, why, size=22, bold=True)]
+    write("row-rule-dollar.svg", svg("Two rules on the same row. With =$D2=\"Late\" all four cells are red, because every cell looks at column D. With =D2=\"Late\" only the first cell is red", parts))
+
+
+def section_4b():
+    """Lesson Colour a Whole Row, added to Section 4 later. Run: python3 scripts/make_excel_advanced_diagrams.py 4b"""
+    cf = {"red": ("#FFC7CE", "#9C0006"), "yellow": ("#FFEB9C", "#9C5700"), "green": ("#C6EFCE", "#006100")}
+
+    def tint(cb, key, s, align="left", style="red", size=20, bold=True):
+        """A cell coloured by a formatting rule, drawn over the grid."""
+        x, y, w, h = cb(key)
+        tx = x + 8 if align == "left" else x + w - 8
+        return (f'<rect x="{x + 1}" y="{y + 1}" width="{w - 2}" height="{h - 2}" fill="{cf[style][0]}"/>'
+                + text(tx, y + h / 2 + 7, s, size=size, bold=bold, anchor="start" if align == "left" else "end", fill=cf[style][1]))
+
+    def table_(x, y, heads, rows, hot, **kw):
+        """A small sheet with coloured cells. hot: {"C3": "red"}"""
+        cells = {f"{'ABCDE'[c]}1": t(h, "left" if c == 0 else "right", True) for c, h in enumerate(heads)}
+        cells |= {f"{'ABCDE'[c]}{r}": t(v, "left" if c == 0 else "right") for r, row in enumerate(rows, 2) for c, v in enumerate(row)}
+        g, cb = grid(x, y, len(heads), len(rows) + 1, cells={k: v for k, v in cells.items() if k not in hot}, **kw)
+        return g + [tint(cb, k, cells[k][0], cells[k][1], c, size=kw.get("size", 20)) for k, c in hot.items()], cb
+
+    # The whole-row rule
+    parts = [text(320, 62, "=$D2<5", size=52, bold=True, mono=True), text(222, 100, "$ locks column D", size=22, bold=True), text(456, 100, "the row can change", size=22, bold=True)]
+    g, cb = table_(48, 128, ["Item", "Shelf", "Price", "Left"], [["Pens", "A1", "2", "24"], ["Glue", "A2", "3", "4"], ["Paper", "B1", "6", "11"]], {k: "red" for k in ("A3", "B3", "C3", "D3")}, cw=122, rh=50, hw=44, hh=34, size=23)
+    parts += [*g, box(24, 384, 592, 74, AMBER, sw=2), text(320, 415, "Every cell in row 3 checks D3.", size=24, bold=True), text(320, 445, "D3 is below 5, so the whole row is red.", size=22)]
+    write("whole-row-rule.svg", svg("The rule =$D2<5 on A2:D4. In row 3 every cell checks D3, which holds 4, so the whole row is red. The dollar sign locks column D and the row number is free to change", parts))
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b"]:
         globals()[f"section_{n}"]()

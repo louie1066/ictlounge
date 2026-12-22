@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two rules on the same row. With =$D2="Late" all four cells are red, because every cell looks at column D. With =D2="Late" only the first cell is red</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="24" y="50" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=$D2="Late"</text>
+  <text x="616" y="48" font-size="24" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">whole row</text>
+  <rect x="24" y="66" width="592" height="118" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="66" width="592" height="30" fill="#e5e7eb"/>
+  <rect x="24" y="66" width="40" height="118" fill="#e5e7eb"/>
+  <path d="M64 66V184" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M202 66V184" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M340 66V184" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M478 66V184" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M616 66V184" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 96H616" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 140H616" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 184H616" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="133.0" y="87" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="271.0" y="87" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="409.0" y="87" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="547.0" y="87" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D</text>
+  <text x="44.0" y="125.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="44.0" y="169.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="72" y="125.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Job</text>
+  <text x="210" y="125.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Worker</text>
+  <text x="348" y="125.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Days</text>
+  <text x="486" y="125.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Status</text>
+  <rect x="65" y="141" width="136" height="42" fill="#FFC7CE"/>
+  <text x="72" y="170" font-size="21" text-anchor="start" fill="#9C0006" font-weight="700" xml:space="preserve">Tiles</text>
+  <rect x="203" y="141" width="136" height="42" fill="#FFC7CE"/>
+  <text x="210" y="170" font-size="21" text-anchor="start" fill="#9C0006" font-weight="700" xml:space="preserve">Bill</text>
+  <rect x="341" y="141" width="136" height="42" fill="#FFC7CE"/>
+  <text x="348" y="170" font-size="21" text-anchor="start" fill="#9C0006" font-weight="700" xml:space="preserve">3</text>
+  <rect x="479" y="141" width="136" height="42" fill="#FFC7CE"/>
+  <text x="486" y="170" font-size="21" text-anchor="start" fill="#9C0006" font-weight="700" xml:space="preserve">Late</text>
+  <rect x="24" y="194" width="592" height="40" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="222" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every cell looks at column D.</text>
+  <text x="24" y="286" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=D2="Late"</text>
+  <text x="616" y="284" font-size="24" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">one cell</text>
+  <rect x="24" y="302" width="592" height="118" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="302" width="592" height="30" fill="#e5e7eb"/>
+  <rect x="24" y="302" width="40" height="118" fill="#e5e7eb"/>
+  <path d="M64 302V420" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M202 302V420" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M340 302V420" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M478 302V420" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M616 302V420" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 332H616" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 376H616" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 420H616" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="133.0" y="323" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="271.0" y="323" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="409.0" y="323" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="547.0" y="323" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D</text>
+  <text x="44.0" y="361.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="44.0" y="405.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="72" y="361.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Job</text>
+  <text x="210" y="361.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Worker</text>
+  <text x="348" y="361.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Days</text>
+  <text x="486" y="361.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Status</text>
+  <text x="210" y="405.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Bill</text>
+  <text x="348" y="405.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="486" y="405.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Late</text>
+  <rect x="65" y="377" width="136" height="42" fill="#FFC7CE"/>
+  <text x="72" y="406" font-size="21" text-anchor="start" fill="#9C0006" font-weight="700" xml:space="preserve">Tiles</text>
+  <rect x="24" y="430" width="592" height="40" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="458" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B2 looks at E2. C2 looks at F2.</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three cells hold TRUE, FALSE and TRUE. MAX ignores them and gives 0. MAXA counts them as 1, 0 and 1 and gives 1</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same cells, two answers</text>
+  <rect x="24" y="64" width="284" height="386" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="166" y="106" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MAX</text>
+  <rect x="42" y="124" width="104" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="94" y="159" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TRUE</text>
+  <path d="M152 150H180" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="236" y="159" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">ignored</text>
+  <rect x="42" y="186" width="104" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="94" y="221" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FALSE</text>
+  <path d="M152 212H180" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="236" y="221" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">ignored</text>
+  <rect x="42" y="248" width="104" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="94" y="283" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TRUE</text>
+  <path d="M152 274H180" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="236" y="283" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">ignored</text>
+  <text x="166" y="374" font-size="54" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="166" y="424" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">It finds no numbers.</text>
+  <rect x="332" y="64" width="284" height="386" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="106" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MAXA</text>
+  <rect x="350" y="124" width="104" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="402" y="159" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TRUE</text>
+  <path d="M460 150H488" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="544" y="159" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="350" y="186" width="104" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="402" y="221" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FALSE</text>
+  <path d="M460 212H488" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="544" y="221" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="350" y="248" width="104" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="402" y="283" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TRUE</text>
+  <path d="M460 274H488" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="544" y="283" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="474" y="374" font-size="54" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="474" y="424" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">The largest value is 1.</text>
+</svg>

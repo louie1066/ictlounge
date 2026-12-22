@@ -8,7 +8,6 @@ XC = Path(__file__).resolve().parent.parent / "content" / "excel-advanced"
 B, M = "../excel-course/", "../excel-igcse/"
 
 SOON = [
-    ("Smarter Decisions and Errors", "Use IFS, MAXIFS, MINIFS and MAXA, and replace error codes with clear messages."),
     ("Advanced Lookups", "Find any value with MATCH and INDEX, look up in two directions, and turn a table round."),
     ("Cleaning and Combining Data", "Import text files, split and join fields, remove duplicates and bring two sources together."),
     ("Summarising Data", "Make subtotals, groups, pivot tables and pivot charts from a long table."),
@@ -21,7 +20,7 @@ COURSE = {
     "intro": "Take your Excel skills to the next level. This course follows the spreadsheet topics in Cambridge International AS and A Level Information Technology (9626), and it is just as useful for adults who already know the basics. You practise in a spreadsheet right on the page, with instant checks. Each section ends with an exam-style task and a practice file to try in Microsoft Excel.",
     "description": "A free advanced Excel course for A-Level IT (9626) students and adults. Practise mixed references, several sheets, protection and text functions on the page, with instant checks and practice files.",
     "level": "A Level",
-    "teaches": "Microsoft Excel for Cambridge International AS and A Level IT: mixed references, formulas and names across sheets, freeze panes, comments and notes, cell, sheet and workbook protection, designing a spreadsheet for its users, and text functions",
+    "teaches": "Microsoft Excel for Cambridge International AS and A Level IT: mixed references, formulas and names across sheets, freeze panes, comments and notes, cell, sheet and workbook protection, designing a spreadsheet for its users, text functions, dates and times, IFS, MAXIFS, MINIFS and error handling",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
     "before": "Best after Excel Intermediate. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. You can do every lesson on this page, even without Excel. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -68,7 +67,12 @@ COURSE = {
                      "alt": "A calendar page for Sunday 14 March 2027 with its serial number 46460, and a clock at 9:30. Under them is a formula that works out decimal hours"},
          "file": "section-3.json", "notes": "notes-3.json",
          "practice": {"file": "excel-advanced/section-3-practice.xlsx", "answer": "excel-advanced/section-3-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 4)],
+        {"number": 4, "title": "Smarter Decisions and Errors", "summary": "Use IFS, MAXIFS, MINIFS and MAXA, replace error codes with clear messages, and colour rows with your own rule.",
+         "picture": {"src": "excel-advanced/section-4-smarter-decisions.svg", "width": 480, "height": 340,
+                     "alt": "IFS gives Gold, Silver or Bronze from three tests. IFERROR turns #DIV/0! into the message No laps. A red box holds a rule that colours a row"},
+         "file": "section-4.json", "notes": "notes-4.json",
+         "practice": {"file": "excel-advanced/section-4-practice.xlsx", "answer": "excel-advanced/section-4-model-answer.xlsx"}},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 5)],
 }
 
 
