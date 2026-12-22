@@ -522,9 +522,102 @@ def section_5():
     write("or-and-not.svg", svg("A table of two tests. AND is true only when both are true. OR is true when at least one is true. NOT turns true into false and false into true", parts))
 
 
+def section_6():
+    from make_excel_igcse_section6 import SHOP, ACT
+
+    def cbox(x, y, w, h, col, lines, size=21):
+        step = size + 9
+        y0 = y + h / 2 - step * (len(lines) - 1) / 2 + size / 3
+        return [box(x, y, w, h, col, rx=12, sw=3)] + [text(x + w / 2, y0 + k * step, ln, size=size, bold=k == 0) for k, ln in enumerate(lines)]
+
+    def ring(b, col, sw=5):
+        x, y, w, h = b
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{col[1]}" stroke-width="{sw}"/>'
+
+    def table(x, y, rows, **kw):
+        c = {f"{'ABCDEF'[k]}{r}": t(v, "right" if v.isdigit() else "left", r == 1) for r, row in enumerate(rows, 1) for k, v in enumerate(row) if v}
+        return grid(x, y, len(rows[0]), len(rows), cells=c, **kw)
+
+    shop = [("Code", "Item", "Price")] + SHOP
+
+    # Course page picture (480 x 340)
+    g, cb = table(60, 60, shop, cw=105, rh=36, hw=40, hh=30, size=20)
+    parts = [text(240, 38, "Find it in a table", size=24, bold=True), *g, ring(cb("A3"), AMBER), ring(cb("C3"), GREEN), arrow("M254 180H302", width=4),
+             *cbox(30, 286, 420, 44, BLUE, ["=VLOOKUP(A2,Prices!A2:C5,3,FALSE)"], 20)]
+    write("section-6-lookups.svg", svg("A price table with the code MUG found in the first column and its price 4 read from the third column by a VLOOKUP formula", parts, h=340, w=480))
+
+    # 1. Lookup table (in columns D to F, as in the lesson)
+    g, cb = table(150, 92, shop, cw=120, rh=44, hw=44, hh=34, size=22)
+    g = [p.replace(">A</text>", ">D</text>").replace(">B</text>", ">E</text>").replace(">C</text>", ">F</text>") for p in g]
+    ax, ay, aw, ah = cb("A3")
+    cx, cy, cw_, ch = cb("C3")
+    parts = [text(320, 40, "Down, then across", size=26, bold=True), text(ax + 60, 82, "column 1", size=18), text(ax + 180, 82, "column 2", size=18), text(ax + 300, 82, "column 3", size=18), *g,
+             ring((ax, ay, aw, ah), AMBER), ring((cx, cy, cw_, ch), GREEN),
+             *cbox(14, 178, 124, 76, AMBER, ["MUG", "look for"], 20), arrow(f"M{ax + 84} {ay + 24}H{ax + 118}", width=4), arrow(f"M{ax + 176} {ay + 24}H{ax + 236}", width=4),
+             *cbox(24, 370, 592, 78, GREEN, ["Answer: 4", "MUG is in the first column. Its price is in column 3."], 21)]
+    write("lookup-table-parts.svg", svg("A lookup table with the columns Code, Item and Price. The code MUG is found going down the first column, then the formula reads across to column 3 and brings back the price 4", parts))
+
+    # 2. Exact match
+    parts = [text(320, 40, "The code PEG is not in the table", size=26, bold=True),
+             *cbox(24, 66, 592, 56, GREY_BOX, ["Codes: BLK, MUG, ROP, TOR"], 22),
+             *cbox(24, 146, 592, 60, RED, ["=VLOOKUP(\"PEG\",D2:F5,3)"], 22), arrow("M320 210V238"), *cbox(24, 242, 592, 60, RED, ["4  (the price of a mug: wrong)"], 22),
+             *cbox(24, 326, 592, 60, GREEN, ["=VLOOKUP(\"PEG\",D2:F5,3,FALSE)"], 22), arrow("M320 390V414"), *cbox(24, 418, 592, 54, GREEN, ["#N/A  (not in the table: honest)"], 22)]
+    write("exact-match-false.svg", svg("Looking up the code PEG, which is not in the table. Without FALSE the formula gives 4, the price of a mug, which is wrong. With FALSE it gives the error N/A, which tells you the code is not there", parts))
+
+    # 3. HLOOKUP
+    y0 = 128
+    parts = [text(320, 40, "Across, then down", size=26, bold=True), text(320, 78, "Look for: Climb", size=22)]
+    for r, row in enumerate(ACT):
+        for c, v in enumerate(row):
+            x, y = 100 + c * 128, y0 + r * 62
+            col = AMBER if v == "Climb" else GREEN if v == "15" else GREY_BOX if c == 0 else ("#ffffff", LINE)
+            parts += [box(x, y, 128, 62, col, rx=0, sw=2), text(x + 64, y + 39, v, size=22, bold=r == 0 or c == 0)]
+        parts.append(text(52, y0 + r * 62 + 39, f"row {r + 1}", size=19))
+    parts += [arrow("M232 114H400", width=4), arrow("M464 178V200", width=4), *cbox(24, 344, 592, 104, BLUE, ["=HLOOKUP(A2,$B$7:$D$9,2,FALSE)", "Go across the top row to Climb,", "then down to row 2: 15"], 21)]
+    write("hlookup-across.svg", svg("A table with Kayak, Climb and Archery along the top row. HLOOKUP goes across the top row to find Climb, then down to row 2 of the table and brings back the price 15", parts))
+
+    # 4. IF before the lookup, and IF choosing the column
+    def flow(title, q, yes, no, bottom):
+        return [text(320, 40, title, size=26, bold=True), *cbox(170, 74, 300, 78, AMBER, [q], 24), arrow("M250 156L170 224", color=GREEN[1]), arrow("M390 156L470 224", color=RED[1]),
+                text(176, 190, "yes", size=21, bold=True), text(466, 190, "no", size=21, bold=True), *cbox(24, 230, 286, 104, GREEN, yes, 21), *cbox(330, 230, 286, 104, RED, no, 21), *cbox(24, 372, 592, 72, BLUE, bottom, 19)]
+
+    write("if-before-lookup.svg", svg("A flow diagram. Is A2 not empty? Yes does the lookup and shows the price. No shows nothing, so there is no N/A error in empty rows",
+                                      flow("Is there a code to look up?", 'A2 <> "" ?', ["Do the lookup", "show the price"], ["Show nothing", "no #N/A error"], ['=IF(A2<>"",VLOOKUP(...),"")'])))
+    write("if-empty-then-lookup.svg", svg("A flow diagram. Is A2 empty? Yes shows nothing. No does the VLOOKUP and shows the price",
+                                          flow("Is the cell empty?", 'A2 = "" ?', ["Show nothing", '""'], ["Do the VLOOKUP", "show the price"], ['=IF(A2="","",VLOOKUP(...))'])))
+    write("if-chooses-column.svg", svg("The IF inside a VLOOKUP asks if B2 is Staff. Yes gives column 3, the staff price of 6. No gives column 2, the camper price of 8",
+                                       flow("IF picks the column", 'B2 = "Staff" ?', ["Column 3", "staff price: 6"], ["Column 2", "camper price: 8"], ['=VLOOKUP(A2,$E$2:$G$5,IF(B2="Staff",3,2),FALSE)'])))
+
+    # 5. + 1
+    parts = [text(320, 40, "Item number + 1 = row number", size=26, bold=True), text(112, 92, "Item", size=21, bold=True), text(330, 92, "+ 1", size=21, bold=True), text(500, 92, "Table", size=21, bold=True)]
+    for k, name in enumerate(["Lake", "Kayak", "Swim", "Fish"]):
+        y = 108 + k * 68
+        parts += [text(372, y + 37, f"row {k + 1}", size=20), *cbox(420, y, 180, 56, GREY_BOX if k == 0 else GREEN, [name], 22)]
+        if k:
+            parts += [*cbox(62, y, 100, 56, AMBER, [str(k)], 24), arrow(f"M168 {y + 28}H322", width=4)]
+    parts += [text(204, 144, "heading: not an item", size=20), *cbox(24, 392, 592, 66, BLUE, ["=HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)"], 23)]
+    write("hlookup-plus-one.svg", svg("A table with the heading Lake in row 1 and the activities Kayak, Swim and Fish in rows 2, 3 and 4. Item 1 is in row 2, item 2 is in row 3 and item 3 is in row 4, so the row number is the item number plus 1", parts))
+
+    # 6. Another sheet
+    g1, c1 = table(16, 108, [("Code", "Price"), ("ROP", "6")], cw=92, rh=44, hw=36, hh=32, size=20)
+    g2, c2 = table(296, 108, shop, cw=96, rh=40, hw=36, hh=32, size=20)
+    parts = [text(320, 40, "The table is on another sheet", size=26, bold=True), text(126, 92, "Orders", size=22, bold=True), text(458, 92, "Prices", size=22, bold=True), *g1, *g2,
+             ring(c1("B2"), GREEN), ring(c2("A4"), AMBER), ring(c2("C4"), GREEN), arrow("M560 344V366H190V236", width=4),
+             *cbox(24, 386, 592, 72, BLUE, ["=VLOOKUP(A2,Prices!$A$2:$C$5,3,FALSE)"], 23)]
+    write("lookup-another-sheet.svg", svg("Two sheets, Orders and Prices. The formula on the Orders sheet searches the table Prices!$A$2:$C$5 on the other sheet and brings the price 6 back", parts))
+
+    # 7. XLOOKUP
+    parts = [text(320, 40, "XLOOKUP: no counting", size=26, bold=True), *cbox(24, 66, 592, 62, GREY_BOX, ["=XLOOKUP(A2,$D$2:$D$5,$F$2:$F$5)"], 25)]
+    for k, (col, a, b) in enumerate([(AMBER, "1. What to find", "A2"), (BLUE, "2. Cells to search", "$D$2:$D$5"), (GREEN, "3. Cells with the answers", "$F$2:$F$5"), (GREY_BOX, "4. If not found (extra)", '"Not found"')]):
+        y = 150 + k * 78
+        parts += [box(24, y, 592, 64, col), text(44, y + 40, a, size=22, anchor="start", bold=True), text(596, y + 40, b, size=22, anchor="end")]
+    write("xlookup-parts.svg", svg("The three parts of XLOOKUP: what to find (A2), the cells to search (D2 to D5) and the cells with the answers (F2 to F5). An extra fourth part says what to show if nothing is found", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()

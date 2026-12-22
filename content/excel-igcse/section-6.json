@@ -1,0 +1,3556 @@
+{
+ "lessons": [
+  {
+   "id": "vlookup-find-a-row",
+   "title": "VLOOKUP: Find a Row",
+   "summary": "See what a lookup table is, then use VLOOKUP to find a code in it and bring back the answer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A table to search",
+     "html": "<p>A camp shop gives each item a short <strong>code</strong>. The item names and prices are in one table.</p><p>A <strong>lookup table</strong> is a table that a formula searches.</p><!--term--><p>The <strong>lookup value</strong> is what you search for. Here it is the code in A2.</p><!--term--><p>You do this yourself with a menu: find the dish, then read across to the price. Excel does the same.</p>",
+     "terms": [
+      {
+       "word": "Lookup table",
+       "say": "A table a formula searches to find an answer.",
+       "eg": "D1:F5"
+      },
+      {
+       "word": "Lookup value",
+       "say": "The thing you search for.",
+       "eg": "A2"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/lookup-table-parts.svg",
+      "alt": "A lookup table with the columns Code, Item and Price. The code MUG is found going down the first column, then the formula reads across to column 3 and brings back the price 4",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "MUG"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [],
+      "target": [],
+      "lock_all": true
+     },
+     "after": "<p>Find MUG in column D, then read across. The item is Mug and the price is 4.</p>",
+     "cheat": [
+      {
+       "code": "D1:F5",
+       "say": "A lookup table: codes in its first column, answers beside them"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Let VLOOKUP do it",
+     "html": "<p><strong>VLOOKUP</strong> searches <strong>down</strong> the first column. The V stands for vertical, which means up and down.</p><!--term--><p>It has four parts: what to find, where to look, which column has the answer, and <strong>FALSE</strong>. The next lesson explains FALSE.</p><p>The third part is the <strong>index number</strong>.</p><!--term--><p>Try it: change <strong>A2</strong> from MUG to <strong>TOR</strong>. Watch <strong>B2</strong>.</p>",
+     "terms": [
+      {
+       "word": "VLOOKUP",
+       "say": "Searches down the first column of a table, then reads across.",
+       "eg": "=VLOOKUP(A2,D2:F5,3,FALSE)",
+       "mark": "VLOOKUP"
+      },
+      {
+       "word": "Index number",
+       "say": "Which column (or row) of the table holds the answer. The first one is 1.",
+       "eg": "=VLOOKUP(A2,D2:F5,3,FALSE)",
+       "mark": "3"
+      }
+     ],
+     "excel": {
+      "path": "Formulas > Lookup & Reference > VLOOKUP",
+      "note": "Or type <strong>=VLOOKUP(</strong> in the cell. Excel shows <strong>lookup_value</strong>, <strong>table_array</strong>, <strong>col_index_num</strong> and <strong>range_lookup</strong> under the cell."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "MUG",
+       "B2": "=VLOOKUP(A2,D2:F5,3,FALSE)"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "A2"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "after": "<p>Price is the <strong>third</strong> column of the table D2:F5, so the index number is 3.</p>",
+     "cheat": [
+      {
+       "code": "=VLOOKUP(A2,D2:F5,3,FALSE)",
+       "say": "Find A2 in column D, bring back column 3 of the table"
+      }
+     ],
+     "remember": [
+      "The value you search for must be in the first column (VLOOKUP) or the top row (HLOOKUP)."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The table is D2:F5, with Code, Item and Price. A2 holds ROP. What does =VLOOKUP(A2,D2:F5,2,FALSE) show?",
+     "options": [
+      "Rope",
+      "6",
+      "ROP",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "The index number is 2, and the second column of the table is Item.",
+     "title": "Predict the result",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about VLOOKUP.",
+     "code": [
+      "VLOOKUP searches [[down]] the first column.",
+      "The value you search for is the [[lookup value]].",
+      "The column with the answer is the [[index number]]."
+     ],
+     "extra": [
+      "across",
+      "total"
+     ],
+     "explain": "VLOOKUP goes down the first column to find the row, then across to the column you number."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: name and price",
+     "html": "<p>A customer wants the item with the code <strong>BLK</strong>.</p><ol><li>In <strong>B2</strong>, use VLOOKUP to show the <strong>item</strong>.</li><li>In <strong>C2</strong>, use VLOOKUP to show the <strong>price</strong>.</li></ol><p>The table is E2:G5.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Item",
+       "C1": "Price",
+       "E1": "Code",
+       "F1": "Item",
+       "G1": "Price",
+       "E2": "BLK",
+       "F2": "Blanket",
+       "G2": "15",
+       "E3": "MUG",
+       "F3": "Mug",
+       "G3": "4",
+       "E4": "ROP",
+       "F4": "Rope",
+       "G4": "6",
+       "E5": "TOR",
+       "F5": "Torch",
+       "G5": "8",
+       "A2": "BLK"
+      },
+      "cols": 7,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "open": [
+       "B2",
+       "C2"
+      ],
+      "target": [
+       "B2",
+       "C2"
+      ]
+     },
+     "hint": "Both formulas start =VLOOKUP(A2,E2:G5, and end ,FALSE). Item is column 2 of the table and Price is column 3.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows Blanket",
+       "fail": "B2 should show Blanket. It shows {got}.",
+       "formula": true,
+       "is": "Blanket"
+      },
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "C2 shows 15",
+       "fail": "C2 should show 15. It shows {got}.",
+       "formula": true,
+       "is": 15
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses VLOOKUP",
+       "fail": "B2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      },
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses VLOOKUP",
+       "fail": "C2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "B2: =VLOOKUP(A2,E2:G5,2,FALSE)",
+      "C2: =VLOOKUP(A2,E2:G5,3,FALSE)"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: count the columns",
+      "note": "Count from the first column of the <strong>table</strong>, not from column A of the sheet."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong column",
+     "html": "<p><strong>B2</strong> should show the <strong>price</strong> of a torch, 8. It shows the item name.</p><p>Retype the formula in B2.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "TOR",
+       "B2": "=VLOOKUP(A2,D2:F5,2,FALSE)"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B2"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "hint": "Price is the third column of the table, so the index number is 3.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 8",
+       "fail": "B2 should show 8. It shows {got}.",
+       "formula": true,
+       "is": 8
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses VLOOKUP",
+       "fail": "B2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "B2: =VLOOKUP(A2,D2:F5,3,FALSE)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exact-match-and-locking-the-table",
+   "title": "Exact Match and Locking the Table",
+   "summary": "End a lookup with FALSE for an exact match, and lock the table with $ so the formula can be filled down.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why FALSE?",
+     "html": "<p>The shop does not sell anything with the code <strong>PEG</strong>. Both formulas below search for it.</p><p>B2 leaves out the last part. Excel then takes a <strong>near</strong> match, so it shows the price of a mug. That is wrong, and nothing warns you.</p><p>B3 ends with FALSE. That asks for an <strong>exact match</strong>.</p><!--term--><p>Try it: change <strong>A3</strong> to <strong>ROP</strong>, a code that is in the table.</p>",
+     "terms": [
+      {
+       "word": "Exact match (FALSE)",
+       "say": "The last part of the formula. Excel must find the same value, not a near one.",
+       "eg": "=VLOOKUP(A2,D2:F5,3,FALSE)",
+       "mark": "FALSE"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/exact-match-false.svg",
+      "alt": "Looking up the code PEG, which is not in the table. Without FALSE the formula gives 4, the price of a mug, which is wrong. With FALSE it gives the error N/A, which tells you the code is not there",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "PEG",
+       "A3": "PEG",
+       "B2": "=VLOOKUP(A2,D2:F5,3)",
+       "B3": "=VLOOKUP(A3,D2:F5,3,FALSE)"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "A3"
+      ],
+      "target": [
+       "B2",
+       "B3"
+      ]
+     },
+     "after": "<p><strong>#N/A</strong> looks worse than 4, but it is honest: PEG is not in the table.</p>",
+     "cheat": [
+      {
+       "code": "FALSE",
+       "say": "The last part of a lookup: exact match only"
+      }
+     ],
+     "remember": [
+      "End with FALSE for an exact match."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "PEG is not in the table. What does =VLOOKUP(\"PEG\",D2:F5,3,FALSE) show?",
+     "options": [
+      "#N/A",
+      "0",
+      "FALSE",
+      "The nearest price"
+     ],
+     "answer": 0,
+     "explain": "With FALSE, a value that is not in the table gives #N/A.",
+     "title": "Predict the result",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Lock the table before you fill",
+     "html": "<p>When you fill a formula down, its references move down too. The code must move: A2, A3, A4. The table must <strong>stay</strong>.</p><p>Put <strong>$</strong> signs in the table range: <strong>$D$2:$F$5</strong>.</p><p>Try it: click <strong>B2</strong>, then <strong>B6</strong>. Look at the formula bar. Only the code changes.</p>",
+     "excel": {
+      "title": "In Excel: add the $ signs",
+      "win": "F4",
+      "mac": "Command + T",
+      "note": "Click in the table range in the formula first. You can also type each <strong>$</strong>."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "TOR",
+       "A3": "BLK",
+       "A4": "MUG",
+       "A5": "BLK",
+       "A6": "ROP",
+       "B2": "=VLOOKUP(A2,$D$2:$F$5,3,FALSE)",
+       "B3": "=VLOOKUP(A3,$D$2:$F$5,3,FALSE)",
+       "B4": "=VLOOKUP(A4,$D$2:$F$5,3,FALSE)",
+       "B5": "=VLOOKUP(A5,$D$2:$F$5,3,FALSE)",
+       "B6": "=VLOOKUP(A6,$D$2:$F$5,3,FALSE)"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [],
+      "target": [],
+      "lock_all": true
+     },
+     "after": "<p>B6 still searches $D$2:$F$5, so it finds ROP.</p>",
+     "cheat": [
+      {
+       "code": "=VLOOKUP(A2,$D$2:$F$5,3,FALSE)",
+       "say": "Ready to fill down: the table is locked"
+      }
+     ],
+     "remember": [
+      "Lock the lookup table with $ before you fill down."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the formula so it is ready to fill down.",
+     "code": [
+      "=VLOOKUP(A2,[[$D$2:$F$5]],[[3]],[[FALSE]])"
+     ],
+     "extra": [
+      "D2:F5",
+      "TRUE"
+     ],
+     "explain": "The table has $ signs, Price is column 3, and FALSE gives an exact match."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: price list",
+     "html": "<p>Show the <strong>item</strong> for each code. Type the formula in <strong>B2</strong>, with the table locked. Then fill it down: select from the first cell to the last and use <strong>Fill down</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Item",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "TOR",
+       "A3": "BLK",
+       "A4": "MUG",
+       "A5": "BLK",
+       "A6": "ROP"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "fill": true
+     },
+     "hint": "B2 is =VLOOKUP(A2,$D$2:$F$5,2,FALSE). Then fill down to B6.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows Torch",
+       "fail": "B2 should show Torch. It shows {got}.",
+       "formula": true,
+       "is": "Torch"
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows Blanket",
+       "fail": "B3 should show Blanket. It shows {got}.",
+       "formula": true,
+       "is": "Blanket"
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows Mug",
+       "fail": "B4 should show Mug. It shows {got}.",
+       "formula": true,
+       "is": "Mug"
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows Blanket",
+       "fail": "B5 should show Blanket. It shows {got}.",
+       "formula": true,
+       "is": "Blanket"
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 shows Rope",
+       "fail": "B6 should show Rope. It shows {got}.",
+       "formula": true,
+       "is": "Rope"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses VLOOKUP",
+       "fail": "B2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "B2: =VLOOKUP(A2,$D$2:$F$5,2,FALSE)",
+      "B3: =VLOOKUP(A3,$D$2:$F$5,2,FALSE)",
+      "B4: =VLOOKUP(A4,$D$2:$F$5,2,FALSE)",
+      "B5: =VLOOKUP(A5,$D$2:$F$5,2,FALSE)",
+      "B6: =VLOOKUP(A6,$D$2:$F$5,2,FALSE)"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: FALSE and $",
+      "note": "Check two things in every lookup: <strong>FALSE</strong> at the end, and <strong>$</strong> signs on the table range."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the table moved",
+     "html": "<p>This formula was filled down without <strong>$</strong> signs. <strong>B3</strong> to <strong>B6</strong> show #N/A.</p><p>Fix <strong>B2</strong>, then fill it down to row 6.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "TOR",
+       "A3": "BLK",
+       "A4": "MUG",
+       "A5": "BLK",
+       "A6": "ROP",
+       "B2": "=VLOOKUP(A2,D2:F5,3,FALSE)",
+       "B3": "=VLOOKUP(A3,D3:F6,3,FALSE)",
+       "B4": "=VLOOKUP(A4,D4:F7,3,FALSE)",
+       "B5": "=VLOOKUP(A5,D5:F8,3,FALSE)",
+       "B6": "=VLOOKUP(A6,D6:F9,3,FALSE)"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "fill": true
+     },
+     "hint": "The table range is $D$2:$F$5.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 8",
+       "fail": "B2 should show 8. It shows {got}.",
+       "formula": true,
+       "is": 8
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows 15",
+       "fail": "B3 should show 15. It shows {got}.",
+       "formula": true,
+       "is": 15
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows 4",
+       "fail": "B4 should show 4. It shows {got}.",
+       "formula": true,
+       "is": 4
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows 15",
+       "fail": "B5 should show 15. It shows {got}.",
+       "formula": true,
+       "is": 15
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 shows 6",
+       "fail": "B6 should show 6. It shows {got}.",
+       "formula": true,
+       "is": 6
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses VLOOKUP",
+       "fail": "B2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "B2: =VLOOKUP(A2,$D$2:$F$5,3,FALSE)",
+      "B3: =VLOOKUP(A3,$D$2:$F$5,3,FALSE)",
+      "B4: =VLOOKUP(A4,$D$2:$F$5,3,FALSE)",
+      "B5: =VLOOKUP(A5,$D$2:$F$5,3,FALSE)",
+      "B6: =VLOOKUP(A6,$D$2:$F$5,3,FALSE)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hlookup-search-across",
+   "title": "HLOOKUP: Search Across",
+   "summary": "Use HLOOKUP when the values you search for are along the top row of the table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A table on its side",
+     "html": "<p>This table has the activities <strong>along the top</strong>. Each activity has its own column.</p><p><strong>HLOOKUP</strong> searches <strong>across</strong> the top row. The H stands for horizontal, which means side to side.</p><!--term--><p>The index number now counts <strong>rows</strong> down the table. Row 1 is the top row, so Price is row 2.</p><p>Try it: change <strong>A2</strong> from Climb to <strong>Kayak</strong>.</p>",
+     "terms": [
+      {
+       "word": "HLOOKUP",
+       "say": "Searches across the top row of a table, then reads down.",
+       "eg": "=HLOOKUP(A2,$B$7:$D$9,2,FALSE)",
+       "mark": "HLOOKUP"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/hlookup-across.svg",
+      "alt": "A table with Kayak, Climb and Archery along the top row. HLOOKUP goes across the top row to find Climb, then down to row 2 of the table and brings back the price 15",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Formulas > Lookup & Reference > HLOOKUP",
+      "note": "It has the same four parts as VLOOKUP. The third part is a <strong>row</strong> number (<strong>row_index_num</strong>)."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Activity",
+       "B1": "Price",
+       "A2": "Climb",
+       "A7": "Activity",
+       "B7": "Kayak",
+       "C7": "Climb",
+       "D7": "Archery",
+       "A8": "Price",
+       "B8": "12",
+       "C8": "15",
+       "D8": "9",
+       "A9": "Leader",
+       "B9": "Sam",
+       "C9": "Ivy",
+       "D9": "Raj",
+       "B2": "=HLOOKUP(A2,$B$7:$D$9,2,FALSE)"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "A7",
+       "B7",
+       "C7",
+       "D7",
+       "A8",
+       "A9"
+      ],
+      "open": [
+       "A2"
+      ],
+      "target": [
+       "A2"
+      ],
+      "widths": {
+       "A": 102
+      }
+     },
+     "after": "<p>The table range is $B$7:$D$9. It starts with the row that holds the activity names.</p>",
+     "cheat": [
+      {
+       "code": "=HLOOKUP(A2,$B$7:$D$9,2,FALSE)",
+       "say": "Find A2 along the top row, bring back row 2 of the table"
+      }
+     ],
+     "remember": [
+      "VLOOKUP searches down; HLOOKUP searches across."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Row 7 holds Kayak, Climb, Archery. Row 8 holds prices and row 9 holds leaders. A2 holds Archery. What does =HLOOKUP(A2,$B$7:$D$9,3,FALSE) show?",
+     "options": [
+      "Raj",
+      "9",
+      "Archery",
+      "Ivy"
+     ],
+     "answer": 0,
+     "explain": "Row 3 of the table is the leaders row. Raj leads Archery.",
+     "title": "Predict the result",
+     "sheet": {
+      "cells": {
+       "A1": "Activity",
+       "B1": "Leader",
+       "A2": "Archery",
+       "A7": "Activity",
+       "B7": "Kayak",
+       "C7": "Climb",
+       "D7": "Archery",
+       "A8": "Price",
+       "B8": "12",
+       "C8": "15",
+       "D8": "9",
+       "A9": "Leader",
+       "B9": "Sam",
+       "C9": "Ivy",
+       "D9": "Raj"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "A7",
+       "B7",
+       "C7",
+       "D7",
+       "A8",
+       "A9"
+      ],
+      "open": [],
+      "target": [],
+      "widths": {
+       "A": 102
+      }
+     },
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "[[HLOOKUP]] searches across the top row.",
+      "[[VLOOKUP]] searches down the first column.",
+      "In HLOOKUP, the index number counts [[rows]]."
+     ],
+     "extra": [
+      "columns",
+      "SUM"
+     ],
+     "explain": "H is for horizontal (across). V is for vertical (down)."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who is the leader?",
+     "html": "<p>Show the <strong>leader</strong> of each activity. Type the formula in <strong>B2</strong>, with the table locked. Then fill it down: select from the first cell to the last and use <strong>Fill down</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Activity",
+       "B1": "Leader",
+       "A2": "Climb",
+       "A3": "Archery",
+       "A4": "Kayak",
+       "A5": "Climb",
+       "A7": "Activity",
+       "B7": "Kayak",
+       "C7": "Climb",
+       "D7": "Archery",
+       "A8": "Price",
+       "B8": "12",
+       "C8": "15",
+       "D8": "9",
+       "A9": "Leader",
+       "B9": "Sam",
+       "C9": "Ivy",
+       "D9": "Raj"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "A7",
+       "B7",
+       "C7",
+       "D7",
+       "A8",
+       "A9"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "fill": true,
+      "widths": {
+       "A": 102
+      }
+     },
+     "hint": "The leaders are in row 3 of the table: =HLOOKUP(A2,$B$7:$D$9,3,FALSE).",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows Ivy",
+       "fail": "B2 should show Ivy. It shows {got}.",
+       "formula": true,
+       "is": "Ivy"
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows Raj",
+       "fail": "B3 should show Raj. It shows {got}.",
+       "formula": true,
+       "is": "Raj"
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows Sam",
+       "fail": "B4 should show Sam. It shows {got}.",
+       "formula": true,
+       "is": "Sam"
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows Ivy",
+       "fail": "B5 should show Ivy. It shows {got}.",
+       "formula": true,
+       "is": "Ivy"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses HLOOKUP",
+       "fail": "B2 should use HLOOKUP, such as =HLOOKUP(value,table,row,FALSE). It has {got}.",
+       "name": "HLOOKUP"
+      }
+     ],
+     "solution": [
+      "B2: =HLOOKUP(A2,$B$7:$D$9,3,FALSE)",
+      "B3: =HLOOKUP(A3,$B$7:$D$9,3,FALSE)",
+      "B4: =HLOOKUP(A4,$B$7:$D$9,3,FALSE)",
+      "B5: =HLOOKUP(A5,$B$7:$D$9,3,FALSE)"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: V or H?",
+      "note": "Look at where the search words are. In a <strong>column</strong>, use <strong>VLOOKUP</strong>. In a <strong>row</strong> along the top, use <strong>HLOOKUP</strong>."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong lookup",
+     "html": "<p><strong>B2</strong> should show the price of Climb, 15. It shows #N/A.</p><p>Look at where the activity names are, then retype the formula in B2.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Activity",
+       "B1": "Price",
+       "A2": "Climb",
+       "A7": "Activity",
+       "B7": "Kayak",
+       "C7": "Climb",
+       "D7": "Archery",
+       "A8": "Price",
+       "B8": "12",
+       "C8": "15",
+       "D8": "9",
+       "A9": "Leader",
+       "B9": "Sam",
+       "C9": "Ivy",
+       "D9": "Raj",
+       "B2": "=VLOOKUP(A2,$B$7:$D$9,2,FALSE)"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "A7",
+       "B7",
+       "C7",
+       "D7",
+       "A8",
+       "A9"
+      ],
+      "open": [
+       "B2"
+      ],
+      "target": [
+       "B2"
+      ],
+      "widths": {
+       "A": 102
+      }
+     },
+     "hint": "The names are along the top row, so use HLOOKUP.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 15",
+       "fail": "B2 should show 15. It shows {got}.",
+       "formula": true,
+       "is": 15
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses HLOOKUP",
+       "fail": "B2 should use HLOOKUP, such as =HLOOKUP(value,table,row,FALSE). It has {got}.",
+       "name": "HLOOKUP"
+      }
+     ],
+     "solution": [
+      "B2: =HLOOKUP(A2,$B$7:$D$9,2,FALSE)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "if-with-a-lookup",
+   "title": "IF with a Lookup",
+   "summary": "Use IF to skip empty rows before a lookup, and to choose which column the answer comes from.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Skip the empty rows",
+     "html": "<p>An order form often has empty rows. A lookup on an empty cell shows <strong>#N/A</strong>, and it spoils any total.</p><p>Ask first: is there a code? <strong>A2&lt;&gt;\"\"</strong> means \"A2 is not empty\".</p><p>If it is true, do the lookup. If not, show nothing.</p><p>Try it: type <strong>BLK</strong> in <strong>A3</strong>, which is empty now.</p>",
+     "image": {
+      "src": "excel-igcse/if-before-lookup.svg",
+      "alt": "A flow diagram. Is A2 not empty? Yes does the lookup and shows the price. No shows nothing, so there is no N/A error in empty rows",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "ROP",
+       "A4": "MUG",
+       "A5": "TOR",
+       "B2": "=IF(A2<>\"\",VLOOKUP(A2,$D$2:$F$5,3,FALSE),\"\")",
+       "B3": "=IF(A3<>\"\",VLOOKUP(A3,$D$2:$F$5,3,FALSE),\"\")",
+       "B4": "=IF(A4<>\"\",VLOOKUP(A4,$D$2:$F$5,3,FALSE),\"\")",
+       "B5": "=IF(A5<>\"\",VLOOKUP(A5,$D$2:$F$5,3,FALSE),\"\")",
+       "B6": "=IF(A6<>\"\",VLOOKUP(A6,$D$2:$F$5,3,FALSE),\"\")"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "A3"
+      ],
+      "target": [
+       "A3"
+      ]
+     },
+     "after": "<p>Rows 3 and 6 show nothing until they have a code.</p>",
+     "cheat": [
+      {
+       "code": "=IF(A2<>\"\",VLOOKUP(A2,$D$2:$F$5,3,FALSE),\"\")",
+       "say": "Look up only if A2 is not empty"
+      }
+     ],
+     "remember": [
+      "Test that a cell is not empty before you look it up: IF(A2&lt;&gt;\"\", lookup, \"\")."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A2 is empty. What does =IF(A2<>\"\",VLOOKUP(A2,$D$2:$F$5,3,FALSE),\"\") show?",
+     "options": [
+      "Nothing",
+      "#N/A",
+      "0",
+      "FALSE"
+     ],
+     "answer": 0,
+     "explain": "The test is false, so IF shows \"\", which is nothing. The lookup is never done.",
+     "title": "Predict the result",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Test for empty first",
+     "html": "<p>You can also ask the question the other way round: is the cell <strong>empty</strong>?</p><ol><li><strong>If A2 is empty</strong> (A2=\"\"), show nothing (\"\").</li><li><strong>If not</strong>, do the VLOOKUP.</li></ol><p>The answer for an empty cell comes first, and the lookup goes last.</p><p>Try it: type <strong>MUG</strong> in <strong>A3</strong>, which is empty now.</p>",
+     "image": {
+      "src": "excel-igcse/if-empty-then-lookup.svg",
+      "alt": "A flow diagram. Is A2 empty? Yes shows nothing. No does the VLOOKUP and shows the price",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "ROP",
+       "A4": "MUG",
+       "A5": "TOR",
+       "B2": "=IF(A2=\"\",\"\",VLOOKUP(A2,$D$2:$F$5,3,FALSE))",
+       "B3": "=IF(A3=\"\",\"\",VLOOKUP(A3,$D$2:$F$5,3,FALSE))",
+       "B4": "=IF(A4=\"\",\"\",VLOOKUP(A4,$D$2:$F$5,3,FALSE))",
+       "B5": "=IF(A5=\"\",\"\",VLOOKUP(A5,$D$2:$F$5,3,FALSE))",
+       "B6": "=IF(A6=\"\",\"\",VLOOKUP(A6,$D$2:$F$5,3,FALSE))"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "A3"
+      ],
+      "target": [
+       "A3"
+      ]
+     },
+     "after": "<p>Both ways give the same result. Only the order changes: with <strong>=\"\"</strong> the lookup is last, with <strong>&lt;&gt;\"\"</strong> the lookup is in the middle.</p>",
+     "cheat": [
+      {
+       "code": "=IF(A2=\"\",\"\",VLOOKUP(A2,$D$2:$F$5,3,FALSE))",
+       "say": "If A2 is empty show nothing, else look it up"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Let IF choose the column",
+     "html": "<p>Now the shop has two prices: one for campers and one for staff.</p><p>The index number can be an <strong>IF</strong>. For Staff it gives 3, for everyone else it gives 2.</p><p>Try it: change <strong>B2</strong> from Staff to <strong>Camper</strong>.</p>",
+     "image": {
+      "src": "excel-igcse/if-chooses-column.svg",
+      "alt": "The IF inside a VLOOKUP asks if B2 is Staff. Yes gives column 3, the staff price of 6. No gives column 2, the camper price of 8",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Who",
+       "C1": "Price",
+       "A2": "TOR",
+       "B2": "Staff",
+       "A3": "BLK",
+       "B3": "Camper",
+       "A4": "ROP",
+       "B4": "Staff",
+       "E1": "Code",
+       "F1": "Camper",
+       "G1": "Staff",
+       "E2": "BLK",
+       "F2": "15",
+       "G2": "10",
+       "E3": "MUG",
+       "F3": "4",
+       "G3": "2",
+       "E4": "ROP",
+       "F4": "6",
+       "G4": "5",
+       "E5": "TOR",
+       "F5": "8",
+       "G5": "6",
+       "C2": "=VLOOKUP(A2,$E$2:$G$5,IF(B2=\"Staff\",3,2),FALSE)",
+       "C3": "=VLOOKUP(A3,$E$2:$G$5,IF(B3=\"Staff\",3,2),FALSE)",
+       "C4": "=VLOOKUP(A4,$E$2:$G$5,IF(B4=\"Staff\",3,2),FALSE)"
+      },
+      "cols": 7,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "open": [
+       "B2"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "after": "<p>This longer formula gives the same answer: <strong>=IF(B2=\"Staff\",</strong> one VLOOKUP with column 3<strong>,</strong> another with column 2<strong>)</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=VLOOKUP(A2,$E$2:$G$5,IF(B2=\"Staff\",3,2),FALSE)",
+       "say": "Column 3 for Staff, column 2 for the rest"
+      }
+     ],
+     "remember": [
+      "IF can choose which column a lookup takes its answer from."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the formula: show nothing when A2 is empty.",
+     "code": [
+      "=IF(A2[[<>]]\"\",[[VLOOKUP]](A2,$D$2:$F$5,3,FALSE),[[\"\"]])"
+     ],
+     "extra": [
+      "=",
+      "0"
+     ],
+     "explain": "<> means not equal. Two quote marks with nothing between them show nothing."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: an order form",
+     "html": "<p>Show the <strong>item</strong> for each code. If the code cell is empty, show nothing. If not, use VLOOKUP. Type the formula in <strong>B2</strong>. Then fill it down: select from the first cell to the last and use <strong>Fill down</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Item",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "MUG",
+       "A3": "BLK",
+       "A5": "TOR"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "fill": true
+     },
+     "hint": "B2 is =IF(A2=\"\",\"\",VLOOKUP(A2,$D$2:$F$5,2,FALSE)). The version that starts =IF(A2<>\"\", is right too.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows Mug",
+       "fail": "B2 should show Mug. It shows {got}.",
+       "formula": true,
+       "is": "Mug"
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows Blanket",
+       "fail": "B3 should show Blanket. It shows {got}.",
+       "formula": true,
+       "is": "Blanket"
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows nothing",
+       "fail": "B4 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows Torch",
+       "fail": "B5 should show Torch. It shows {got}.",
+       "formula": true,
+       "is": "Torch"
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 shows nothing",
+       "fail": "B6 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses IF",
+       "fail": "B2 should use IF, such as =IF(test,yes,no). It has {got}.",
+       "name": "IF"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses VLOOKUP",
+       "fail": "B2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "B2: =IF(A2=\"\",\"\",VLOOKUP(A2,$D$2:$F$5,2,FALSE))",
+      "B3: =IF(A3=\"\",\"\",VLOOKUP(A3,$D$2:$F$5,2,FALSE))",
+      "B4: =IF(A4=\"\",\"\",VLOOKUP(A4,$D$2:$F$5,2,FALSE))",
+      "B5: =IF(A5=\"\",\"\",VLOOKUP(A5,$D$2:$F$5,2,FALSE))",
+      "B6: =IF(A6=\"\",\"\",VLOOKUP(A6,$D$2:$F$5,2,FALSE))"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: blank rows",
+      "note": "If the table you fill in has empty rows, put the <strong>IF</strong> in the first formula, then fill it down every row."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: camper or staff",
+     "html": "<p>Show the right <strong>price</strong> for each person. Camper prices are in column 2 of the table and Staff prices are in column 3. Type the formula in <strong>C2</strong>. Then fill it down: select from the first cell to the last and use <strong>Fill down</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Who",
+       "C1": "Price",
+       "A2": "TOR",
+       "B2": "Staff",
+       "A3": "BLK",
+       "B3": "Camper",
+       "A4": "ROP",
+       "B4": "Staff",
+       "A5": "BLK",
+       "B5": "Staff",
+       "A6": "MUG",
+       "B6": "Camper",
+       "E1": "Code",
+       "F1": "Camper",
+       "G1": "Staff",
+       "E2": "BLK",
+       "F2": "15",
+       "G2": "10",
+       "E3": "MUG",
+       "F3": "4",
+       "G3": "2",
+       "E4": "ROP",
+       "F4": "6",
+       "G4": "5",
+       "E5": "TOR",
+       "F5": "8",
+       "G5": "6"
+      },
+      "cols": 7,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ],
+      "fill": true
+     },
+     "hint": "C2 is =VLOOKUP(A2,$E$2:$G$5,IF(B2=\"Staff\",3,2),FALSE).",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "C2 shows 6",
+       "fail": "C2 should show 6. It shows {got}.",
+       "formula": true,
+       "is": 6
+      },
+      {
+       "type": "value",
+       "cell": "C3",
+       "label": "C3 shows 15",
+       "fail": "C3 should show 15. It shows {got}.",
+       "formula": true,
+       "is": 15
+      },
+      {
+       "type": "value",
+       "cell": "C4",
+       "label": "C4 shows 5",
+       "fail": "C4 should show 5. It shows {got}.",
+       "formula": true,
+       "is": 5
+      },
+      {
+       "type": "value",
+       "cell": "C5",
+       "label": "C5 shows 10",
+       "fail": "C5 should show 10. It shows {got}.",
+       "formula": true,
+       "is": 10
+      },
+      {
+       "type": "value",
+       "cell": "C6",
+       "label": "C6 shows 4",
+       "fail": "C6 should show 4. It shows {got}.",
+       "formula": true,
+       "is": 4
+      },
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses IF",
+       "fail": "C2 should use IF, such as =IF(test,yes,no). It has {got}.",
+       "name": "IF"
+      },
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses VLOOKUP",
+       "fail": "C2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "C2: =VLOOKUP(A2,$E$2:$G$5,IF(B2=\"Staff\",3,2),FALSE)",
+      "C3: =VLOOKUP(A3,$E$2:$G$5,IF(B3=\"Staff\",3,2),FALSE)",
+      "C4: =VLOOKUP(A4,$E$2:$G$5,IF(B4=\"Staff\",3,2),FALSE)",
+      "C5: =VLOOKUP(A5,$E$2:$G$5,IF(B5=\"Staff\",3,2),FALSE)",
+      "C6: =VLOOKUP(A6,$E$2:$G$5,IF(B6=\"Staff\",3,2),FALSE)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: errors in empty rows",
+     "html": "<p>The total in <strong>B7</strong> shows #N/A, because <strong>B3</strong> looks up an empty cell.</p><p>Retype the formula in <strong>B3</strong> so an empty row shows nothing.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "ROP",
+       "A4": "MUG",
+       "B2": "=VLOOKUP(A2,$D$2:$F$5,3,FALSE)",
+       "B3": "=VLOOKUP(A3,$D$2:$F$5,3,FALSE)",
+       "B4": "=VLOOKUP(A4,$D$2:$F$5,3,FALSE)",
+       "A7": "Total",
+       "B7": "=SUM(B2:B4)"
+      },
+      "cols": 6,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "B3"
+      ]
+     },
+     "hint": "Use =IF(A3=\"\",\"\", the lookup) or =IF(A3<>\"\", the lookup, \"\").",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows nothing",
+       "fail": "B3 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "uses_function",
+       "cell": "B3",
+       "label": "B3 uses IF",
+       "fail": "B3 should use IF, such as =IF(test,yes,no). It has {got}.",
+       "name": "IF"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B3",
+       "label": "B3 uses VLOOKUP",
+       "fail": "B3 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "B7 shows 10",
+       "fail": "B7 should show 10. It shows {got}.",
+       "formula": true,
+       "is": 10
+      }
+     ],
+     "solution": [
+      "B3: =IF(A3<>\"\",VLOOKUP(A3,$D$2:$F$5,3,FALSE),\"\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lookup-a-list-with-plus-one",
+   "title": "Look Up a List with + 1",
+   "summary": "Use an item number + 1 as the row number, so one HLOOKUP formula can bring back a whole list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why + 1?",
+     "html": "<p>Each camp has a list of activities under its name. You want the whole list for the camp in <strong>B1</strong>.</p><p>The numbers 1 to 5 are in column A, so they can choose the row. But row 1 of the table holds the <strong>headings</strong>. Activity 1 is in row 2, activity 2 is in row 3, and so on.</p><p>So the row number is <strong>A4+1</strong>.</p><p>Try it: change <strong>B1</strong> from Lake to <strong>Beach</strong>. The whole list changes.</p>",
+     "image": {
+      "src": "excel-igcse/hlookup-plus-one.svg",
+      "alt": "A table with the heading Lake in row 1 and the activities Kayak, Swim and Fish in rows 2, 3 and 4. Item 1 is in row 2, item 2 is in row 3 and item 3 is in row 4, so the row number is the item number plus 1",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Camp",
+       "B1": "Lake",
+       "A3": "No.",
+       "B3": "Activity",
+       "A4": "1",
+       "A5": "2",
+       "A6": "3",
+       "A7": "4",
+       "A8": "5",
+       "D1": "Lake",
+       "E1": "Hill",
+       "F1": "Beach",
+       "D2": "Kayak",
+       "E2": "Climb",
+       "F2": "Surf",
+       "D3": "Swim",
+       "E3": "Hike",
+       "F3": "Swim",
+       "D4": "Fish",
+       "E4": "Cave",
+       "F4": "Kites",
+       "D5": "Sail",
+       "F5": "Shells",
+       "D6": "Raft",
+       "B4": "=HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)",
+       "B5": "=HLOOKUP($B$1,$D$1:$F$6,A5+1,FALSE)",
+       "B6": "=HLOOKUP($B$1,$D$1:$F$6,A6+1,FALSE)",
+       "B7": "=HLOOKUP($B$1,$D$1:$F$6,A7+1,FALSE)",
+       "B8": "=HLOOKUP($B$1,$D$1:$F$6,A8+1,FALSE)"
+      },
+      "cols": 6,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B1"
+      ],
+      "target": [],
+      "widths": {
+       "B": 102
+      }
+     },
+     "after": "<p>Beach has only four activities, so the last cell shows <strong>0</strong>. The next step fixes that.</p><p>B1 has <strong>$</strong> signs too, because every row looks up the same camp.</p>",
+     "cheat": [
+      {
+       "code": "=HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)",
+       "say": "Item number + 1 skips the heading row"
+      }
+     ],
+     "remember": [
+      "If row 1 holds headings, item 1 is in row 2, so use the item number + 1."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Row 1 of the table holds headings. A6 holds 3. Which row of the table does A6+1 read?",
+     "options": [
+      "Row 4, which holds item 3",
+      "Row 3, which holds item 2",
+      "Row 6, which holds item 5",
+      "Row 1, which holds the headings"
+     ],
+     "answer": 0,
+     "explain": "3 + 1 is 4. Item 3 is in row 4, because the headings take row 1.",
+     "title": "Predict the result",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Hide the zeros",
+     "html": "<p>When a lookup finds an <strong>empty</strong> cell, it shows <strong>0</strong>. Hill has only three activities, so two rows would show 0.</p><p>Use IF: if the lookup equals 0, show nothing. If not, do the lookup again and show it.</p><p>Try it: change <strong>B1</strong> from Hill to <strong>Lake</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Camp",
+       "B1": "Hill",
+       "A3": "No.",
+       "B3": "Activity",
+       "A4": "1",
+       "A5": "2",
+       "A6": "3",
+       "A7": "4",
+       "A8": "5",
+       "D1": "Lake",
+       "E1": "Hill",
+       "F1": "Beach",
+       "D2": "Kayak",
+       "E2": "Climb",
+       "F2": "Surf",
+       "D3": "Swim",
+       "E3": "Hike",
+       "F3": "Swim",
+       "D4": "Fish",
+       "E4": "Cave",
+       "F4": "Kites",
+       "D5": "Sail",
+       "F5": "Shells",
+       "D6": "Raft",
+       "B4": "=IF(HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE))",
+       "B5": "=IF(HLOOKUP($B$1,$D$1:$F$6,A5+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A5+1,FALSE))",
+       "B6": "=IF(HLOOKUP($B$1,$D$1:$F$6,A6+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A6+1,FALSE))",
+       "B7": "=IF(HLOOKUP($B$1,$D$1:$F$6,A7+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A7+1,FALSE))",
+       "B8": "=IF(HLOOKUP($B$1,$D$1:$F$6,A8+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A8+1,FALSE))"
+      },
+      "cols": 6,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B1"
+      ],
+      "target": [],
+      "widths": {
+       "B": 102
+      }
+     },
+     "after": "<p>The lookup is in the formula twice: once in the test, and once as the answer.</p>",
+     "cheat": [
+      {
+       "code": "=IF(HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE))",
+       "say": "Show nothing when the lookup finds an empty cell"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The headings are in row [[1]] of the table.",
+      "Item 1 is in row [[2]], so add [[1]] to the item number.",
+      "A lookup that finds an empty cell shows [[0]]."
+     ],
+     "extra": [
+      "5",
+      "#N/A"
+     ],
+     "explain": "The heading row pushes every item down by one row."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the Lake list",
+     "html": "<p>Show the five activities for the camp in <strong>B1</strong>. Use <strong>HLOOKUP</strong>, with the number in column A + 1 as the row. Type the formula in <strong>B4</strong>, lock <strong>B1</strong> and the table, then fill down to row 8.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Camp",
+       "B1": "Lake",
+       "A3": "No.",
+       "B3": "Activity",
+       "A4": "1",
+       "A5": "2",
+       "A6": "3",
+       "A7": "4",
+       "A8": "5",
+       "D1": "Lake",
+       "E1": "Hill",
+       "F1": "Beach",
+       "D2": "Kayak",
+       "E2": "Climb",
+       "F2": "Surf",
+       "D3": "Swim",
+       "E3": "Hike",
+       "F3": "Swim",
+       "D4": "Fish",
+       "E4": "Cave",
+       "F4": "Kites",
+       "D5": "Sail",
+       "F5": "Shells",
+       "D6": "Raft"
+      },
+      "cols": 6,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "B8"
+      ],
+      "target": [
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "B8"
+      ],
+      "fill": true,
+      "widths": {
+       "B": 102
+      }
+     },
+     "hint": "B4 is =HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE).",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows Kayak",
+       "fail": "B4 should show Kayak. It shows {got}.",
+       "formula": true,
+       "is": "Kayak"
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows Swim",
+       "fail": "B5 should show Swim. It shows {got}.",
+       "formula": true,
+       "is": "Swim"
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 shows Fish",
+       "fail": "B6 should show Fish. It shows {got}.",
+       "formula": true,
+       "is": "Fish"
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "B7 shows Sail",
+       "fail": "B7 should show Sail. It shows {got}.",
+       "formula": true,
+       "is": "Sail"
+      },
+      {
+       "type": "value",
+       "cell": "B8",
+       "label": "B8 shows Raft",
+       "fail": "B8 should show Raft. It shows {got}.",
+       "formula": true,
+       "is": "Raft"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B4",
+       "label": "B4 uses HLOOKUP",
+       "fail": "B4 should use HLOOKUP, such as =HLOOKUP(value,table,row,FALSE). It has {got}.",
+       "name": "HLOOKUP"
+      }
+     ],
+     "solution": [
+      "B4: =HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)",
+      "B5: =HLOOKUP($B$1,$D$1:$F$6,A5+1,FALSE)",
+      "B6: =HLOOKUP($B$1,$D$1:$F$6,A6+1,FALSE)",
+      "B7: =HLOOKUP($B$1,$D$1:$F$6,A7+1,FALSE)",
+      "B8: =HLOOKUP($B$1,$D$1:$F$6,A8+1,FALSE)"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: explain the +1",
+      "note": "If a question asks why the formula has <strong>+1</strong>, say that the first row of the table holds the headings."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: no zeros",
+     "html": "<p>The camp is now <strong>Hill</strong>, which has three activities. Show them, and show <strong>nothing</strong> in the other two rows. Type the formula in <strong>B4</strong>, then fill down to row 8.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Camp",
+       "B1": "Hill",
+       "A3": "No.",
+       "B3": "Activity",
+       "A4": "1",
+       "A5": "2",
+       "A6": "3",
+       "A7": "4",
+       "A8": "5",
+       "D1": "Lake",
+       "E1": "Hill",
+       "F1": "Beach",
+       "D2": "Kayak",
+       "E2": "Climb",
+       "F2": "Surf",
+       "D3": "Swim",
+       "E3": "Hike",
+       "F3": "Swim",
+       "D4": "Fish",
+       "E4": "Cave",
+       "F4": "Kites",
+       "D5": "Sail",
+       "F5": "Shells",
+       "D6": "Raft"
+      },
+      "cols": 6,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "B8"
+      ],
+      "target": [
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "B8"
+      ],
+      "fill": true,
+      "widths": {
+       "B": 102
+      }
+     },
+     "hint": "Start =IF(HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)=0,\"\", then type the same HLOOKUP again and close the IF bracket.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows Climb",
+       "fail": "B4 should show Climb. It shows {got}.",
+       "formula": true,
+       "is": "Climb"
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows Hike",
+       "fail": "B5 should show Hike. It shows {got}.",
+       "formula": true,
+       "is": "Hike"
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 shows Cave",
+       "fail": "B6 should show Cave. It shows {got}.",
+       "formula": true,
+       "is": "Cave"
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "B7 shows nothing",
+       "fail": "B7 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "B8",
+       "label": "B8 shows nothing",
+       "fail": "B8 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "uses_function",
+       "cell": "B4",
+       "label": "B4 uses IF",
+       "fail": "B4 should use IF, such as =IF(test,yes,no). It has {got}.",
+       "name": "IF"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B4",
+       "label": "B4 uses HLOOKUP",
+       "fail": "B4 should use HLOOKUP, such as =HLOOKUP(value,table,row,FALSE). It has {got}.",
+       "name": "HLOOKUP"
+      }
+     ],
+     "solution": [
+      "B4: =IF(HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE))",
+      "B5: =IF(HLOOKUP($B$1,$D$1:$F$6,A5+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A5+1,FALSE))",
+      "B6: =IF(HLOOKUP($B$1,$D$1:$F$6,A6+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A6+1,FALSE))",
+      "B7: =IF(HLOOKUP($B$1,$D$1:$F$6,A7+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A7+1,FALSE))",
+      "B8: =IF(HLOOKUP($B$1,$D$1:$F$6,A8+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A8+1,FALSE))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the heading is in the list",
+     "html": "<p>The list should start with <strong>Kayak</strong>. It starts with Lake, the heading.</p><p>Fix <strong>B4</strong>, then fill it down to row 8.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Camp",
+       "B1": "Lake",
+       "A3": "No.",
+       "B3": "Activity",
+       "A4": "1",
+       "A5": "2",
+       "A6": "3",
+       "A7": "4",
+       "A8": "5",
+       "D1": "Lake",
+       "E1": "Hill",
+       "F1": "Beach",
+       "D2": "Kayak",
+       "E2": "Climb",
+       "F2": "Surf",
+       "D3": "Swim",
+       "E3": "Hike",
+       "F3": "Swim",
+       "D4": "Fish",
+       "E4": "Cave",
+       "F4": "Kites",
+       "D5": "Sail",
+       "F5": "Shells",
+       "D6": "Raft",
+       "B4": "=HLOOKUP($B$1,$D$1:$F$6,A4,FALSE)",
+       "B5": "=HLOOKUP($B$1,$D$1:$F$6,A5,FALSE)",
+       "B6": "=HLOOKUP($B$1,$D$1:$F$6,A6,FALSE)",
+       "B7": "=HLOOKUP($B$1,$D$1:$F$6,A7,FALSE)",
+       "B8": "=HLOOKUP($B$1,$D$1:$F$6,A8,FALSE)"
+      },
+      "cols": 6,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "B8"
+      ],
+      "target": [
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "B8"
+      ],
+      "fill": true,
+      "widths": {
+       "B": 102
+      }
+     },
+     "hint": "Change A4 to A4+1 in the formula.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows Kayak",
+       "fail": "B4 should show Kayak. It shows {got}.",
+       "formula": true,
+       "is": "Kayak"
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows Swim",
+       "fail": "B5 should show Swim. It shows {got}.",
+       "formula": true,
+       "is": "Swim"
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 shows Fish",
+       "fail": "B6 should show Fish. It shows {got}.",
+       "formula": true,
+       "is": "Fish"
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "B7 shows Sail",
+       "fail": "B7 should show Sail. It shows {got}.",
+       "formula": true,
+       "is": "Sail"
+      },
+      {
+       "type": "value",
+       "cell": "B8",
+       "label": "B8 shows Raft",
+       "fail": "B8 should show Raft. It shows {got}.",
+       "formula": true,
+       "is": "Raft"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B4",
+       "label": "B4 uses HLOOKUP",
+       "fail": "B4 should use HLOOKUP, such as =HLOOKUP(value,table,row,FALSE). It has {got}.",
+       "name": "HLOOKUP"
+      }
+     ],
+     "solution": [
+      "B4: =HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)",
+      "B5: =HLOOKUP($B$1,$D$1:$F$6,A5+1,FALSE)",
+      "B6: =HLOOKUP($B$1,$D$1:$F$6,A6+1,FALSE)",
+      "B7: =HLOOKUP($B$1,$D$1:$F$6,A7+1,FALSE)",
+      "B8: =HLOOKUP($B$1,$D$1:$F$6,A8+1,FALSE)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lookup-from-another-sheet-or-file",
+   "title": "Look Up from Another Sheet or File",
+   "summary": "Use a lookup table that is on another sheet, or in another file such as a CSV file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Another sheet",
+     "html": "<p>The price table is often kept away from the orders. Here it is on a second sheet called <strong>Prices</strong>. Use the tabs under the grid to look at both.</p><p>In the formula, write the sheet name and an exclamation mark before the range: <strong>Prices!$A$2:$C$5</strong>.</p><p>Try it: click <strong>D2</strong> to read the formula, then change <strong>A2</strong> to <strong>TOR</strong>.</p>",
+     "image": {
+      "src": "excel-igcse/lookup-another-sheet.svg",
+      "alt": "Two sheets, Orders and Prices. The formula on the Orders sheet searches the table Prices!$A$2:$C$5 on the other sheet and brings the price 6 back",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Qty",
+       "C1": "Day",
+       "D1": "Price",
+       "A2": "ROP",
+       "B2": "2",
+       "C2": "Mon",
+       "A3": "BLK",
+       "B3": "1",
+       "C3": "Tue",
+       "A4": "TOR",
+       "B4": "3",
+       "C4": "Tue",
+       "A5": "MUG",
+       "B5": "4",
+       "C5": "Wed",
+       "D2": "=VLOOKUP(A2,Prices!$A$2:$C$5,3,FALSE)",
+       "D3": "=VLOOKUP(A3,Prices!$A$2:$C$5,3,FALSE)",
+       "D4": "=VLOOKUP(A4,Prices!$A$2:$C$5,3,FALSE)",
+       "D5": "=VLOOKUP(A5,Prices!$A$2:$C$5,3,FALSE)"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "A2"
+      ],
+      "target": [
+       "A2"
+      ],
+      "other": {
+       "name": "Prices",
+       "tab": "Orders",
+       "cells": {
+        "A1": "Code",
+        "B1": "Item",
+        "C1": "Price",
+        "A2": "BLK",
+        "B2": "Blanket",
+        "C2": "15",
+        "A3": "MUG",
+        "B3": "Mug",
+        "C3": "4",
+        "A4": "ROP",
+        "B4": "Rope",
+        "C4": "6",
+        "A5": "TOR",
+        "B5": "Torch",
+        "C5": "8"
+       },
+       "cols": 3,
+       "rows": 5,
+       "bold": [
+        "A1",
+        "B1",
+        "C1"
+       ]
+      }
+     },
+     "after": "<p>Everything else is the same: the index number, <strong>FALSE</strong> and the <strong>$</strong> signs.</p>",
+     "cheat": [
+      {
+       "code": "=VLOOKUP(A2,Prices!$A$2:$C$5,3,FALSE)",
+       "say": "Search a table on the Prices sheet"
+      }
+     ],
+     "remember": [
+      "Lock the lookup table with $ before you fill down."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Another file",
+     "html": "<p>In an exam task the table is often in a separate <strong>CSV file</strong>. Open both files in Excel. The formula then starts with the file name: <strong>prices.csv!$A$2:$C$5</strong>.</p><p>You do not have to type it. Type <strong>=VLOOKUP(A2,</strong> then go to the other file and drag across the table.</p>",
+     "excel": {
+      "title": "In Excel: use another file",
+      "mouse": "Open both files. Type the formula up to the table part, go to the other file and drag across the table.",
+      "note": "Excel writes the file name and the <strong>$</strong> signs for you. If the table is on another sheet of the same file, click its tab and drag, then add the <strong>$</strong> signs yourself."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Qty",
+       "C1": "Day",
+       "D1": "Price",
+       "A2": "ROP",
+       "B2": "2",
+       "C2": "Mon",
+       "A3": "BLK",
+       "B3": "1",
+       "C3": "Tue",
+       "A4": "TOR",
+       "B4": "3",
+       "C4": "Tue",
+       "A5": "MUG",
+       "B5": "4",
+       "C5": "Wed",
+       "D2": "=VLOOKUP(A2,prices.csv!$A$2:$C$5,3,FALSE)",
+       "D3": "=VLOOKUP(A3,prices.csv!$A$2:$C$5,3,FALSE)",
+       "D4": "=VLOOKUP(A4,prices.csv!$A$2:$C$5,3,FALSE)",
+       "D5": "=VLOOKUP(A5,prices.csv!$A$2:$C$5,3,FALSE)"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [],
+      "target": [],
+      "other": {
+       "name": "prices.csv",
+       "tab": "orders.xlsx",
+       "cells": {
+        "A1": "Code",
+        "B1": "Item",
+        "C1": "Price",
+        "A2": "BLK",
+        "B2": "Blanket",
+        "C2": "15",
+        "A3": "MUG",
+        "B3": "Mug",
+        "C3": "4",
+        "A4": "ROP",
+        "B4": "Rope",
+        "C4": "6",
+        "A5": "TOR",
+        "B5": "Torch",
+        "C5": "8"
+       },
+       "cols": 3,
+       "rows": 5,
+       "bold": [
+        "A1",
+        "B1",
+        "C1"
+       ]
+      },
+      "lock_all": true
+     },
+     "after": "<p>Sometimes you may see square brackets, such as <strong>[prices.csv]prices!$A$2:$C$5</strong>. That is the file name, then the sheet name. If the other file is closed, Excel also shows its folder.</p>",
+     "cheat": [
+      {
+       "code": "=VLOOKUP(A2,prices.csv!$A$2:$C$5,3,FALSE)",
+       "say": "Search a table in the file prices.csv"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of =VLOOKUP(A2,Prices!$A$2:$C$5,3,FALSE) tells Excel to use another sheet?",
+     "options": [
+      "Prices!",
+      "$A$2:$C$5",
+      "A2",
+      "FALSE"
+     ],
+     "answer": 0,
+     "explain": "The sheet name and the ! come before the range.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the formula. The table is on the sheet called Prices.",
+     "code": [
+      "=VLOOKUP(A2,[[Prices!]][[$A$2:$C$5]],3,FALSE)"
+     ],
+     "extra": [
+      "Prices:",
+      "Orders!"
+     ],
+     "explain": "The sheet name comes first, then !, then the locked range."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: prices from the other sheet",
+     "html": "<p>Show the <strong>price</strong> for each code in <strong>D2</strong> to <strong>D5</strong>. The table is on the <strong>Prices</strong> sheet, in A2:C5.</p><p>Type the formula in D2 with the table locked, then fill down.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Qty",
+       "C1": "Day",
+       "D1": "Price",
+       "A2": "ROP",
+       "B2": "2",
+       "C2": "Mon",
+       "A3": "BLK",
+       "B3": "1",
+       "C3": "Tue",
+       "A4": "TOR",
+       "B4": "3",
+       "C4": "Tue",
+       "A5": "MUG",
+       "B5": "4",
+       "C5": "Wed"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "other": {
+       "name": "Prices",
+       "tab": "Orders",
+       "cells": {
+        "A1": "Code",
+        "B1": "Item",
+        "C1": "Price",
+        "A2": "BLK",
+        "B2": "Blanket",
+        "C2": "15",
+        "A3": "MUG",
+        "B3": "Mug",
+        "C3": "4",
+        "A4": "ROP",
+        "B4": "Rope",
+        "C4": "6",
+        "A5": "TOR",
+        "B5": "Torch",
+        "C5": "8"
+       },
+       "cols": 3,
+       "rows": 5,
+       "bold": [
+        "A1",
+        "B1",
+        "C1"
+       ]
+      },
+      "fill": true
+     },
+     "hint": "D2 is =VLOOKUP(A2,Prices!$A$2:$C$5,3,FALSE).",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows 6",
+       "fail": "D2 should show 6. It shows {got}.",
+       "formula": true,
+       "is": 6
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows 15",
+       "fail": "D3 should show 15. It shows {got}.",
+       "formula": true,
+       "is": 15
+      },
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 shows 8",
+       "fail": "D4 should show 8. It shows {got}.",
+       "formula": true,
+       "is": 8
+      },
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 shows 4",
+       "fail": "D5 should show 4. It shows {got}.",
+       "formula": true,
+       "is": 4
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses VLOOKUP",
+       "fail": "D2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "D2: =VLOOKUP(A2,Prices!$A$2:$C$5,3,FALSE)",
+      "D3: =VLOOKUP(A3,Prices!$A$2:$C$5,3,FALSE)",
+      "D4: =VLOOKUP(A4,Prices!$A$2:$C$5,3,FALSE)",
+      "D5: =VLOOKUP(A5,Prices!$A$2:$C$5,3,FALSE)"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: FALSE and $",
+      "note": "Check two things in every lookup: <strong>FALSE</strong> at the end, and <strong>$</strong> signs on the table range."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: items from a CSV file",
+     "html": "<p>The table is now in the file <strong>prices.csv</strong>, in A2:C5. Show the <strong>item</strong> for each code in <strong>D2</strong> to <strong>D5</strong>.</p><p>Type <strong>=VLOOKUP(A2,</strong> in D2, open the prices.csv tab and drag across A2 to C5. Finish the formula, then fill down.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Qty",
+       "C1": "Day",
+       "D1": "Item",
+       "A2": "ROP",
+       "B2": "2",
+       "C2": "Mon",
+       "A3": "BLK",
+       "B3": "1",
+       "C3": "Tue",
+       "A4": "TOR",
+       "B4": "3",
+       "C4": "Tue",
+       "A5": "MUG",
+       "B5": "4",
+       "C5": "Wed"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "other": {
+       "name": "prices.csv",
+       "tab": "orders.xlsx",
+       "cells": {
+        "A1": "Code",
+        "B1": "Item",
+        "C1": "Price",
+        "A2": "BLK",
+        "B2": "Blanket",
+        "C2": "15",
+        "A3": "MUG",
+        "B3": "Mug",
+        "C3": "4",
+        "A4": "ROP",
+        "B4": "Rope",
+        "C4": "6",
+        "A5": "TOR",
+        "B5": "Torch",
+        "C5": "8"
+       },
+       "cols": 3,
+       "rows": 5,
+       "bold": [
+        "A1",
+        "B1",
+        "C1"
+       ]
+      },
+      "fill": true
+     },
+     "hint": "D2 is =VLOOKUP(A2,prices.csv!$A$2:$C$5,2,FALSE).",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows Rope",
+       "fail": "D2 should show Rope. It shows {got}.",
+       "formula": true,
+       "is": "Rope"
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows Blanket",
+       "fail": "D3 should show Blanket. It shows {got}.",
+       "formula": true,
+       "is": "Blanket"
+      },
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 shows Torch",
+       "fail": "D4 should show Torch. It shows {got}.",
+       "formula": true,
+       "is": "Torch"
+      },
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 shows Mug",
+       "fail": "D5 should show Mug. It shows {got}.",
+       "formula": true,
+       "is": "Mug"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses VLOOKUP",
+       "fail": "D2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "D2: =VLOOKUP(A2,prices.csv!$A$2:$C$5,2,FALSE)",
+      "D3: =VLOOKUP(A3,prices.csv!$A$2:$C$5,2,FALSE)",
+      "D4: =VLOOKUP(A4,prices.csv!$A$2:$C$5,2,FALSE)",
+      "D5: =VLOOKUP(A5,prices.csv!$A$2:$C$5,2,FALSE)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the sheet name is missing",
+     "html": "<p><strong>D2</strong> should show the price, 6. It shows <strong>Mon</strong>, because it searches this sheet, not the Prices sheet.</p><p>Retype the formula in D2.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Qty",
+       "C1": "Day",
+       "D1": "Price",
+       "A2": "ROP",
+       "B2": "2",
+       "C2": "Mon",
+       "A3": "BLK",
+       "B3": "1",
+       "C3": "Tue",
+       "A4": "TOR",
+       "B4": "3",
+       "C4": "Tue",
+       "A5": "MUG",
+       "B5": "4",
+       "C5": "Wed",
+       "D2": "=VLOOKUP(A2,$A$2:$C$5,3,FALSE)"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2"
+      ],
+      "target": [
+       "D2"
+      ],
+      "other": {
+       "name": "Prices",
+       "tab": "Orders",
+       "cells": {
+        "A1": "Code",
+        "B1": "Item",
+        "C1": "Price",
+        "A2": "BLK",
+        "B2": "Blanket",
+        "C2": "15",
+        "A3": "MUG",
+        "B3": "Mug",
+        "C3": "4",
+        "A4": "ROP",
+        "B4": "Rope",
+        "C4": "6",
+        "A5": "TOR",
+        "B5": "Torch",
+        "C5": "8"
+       },
+       "cols": 3,
+       "rows": 5,
+       "bold": [
+        "A1",
+        "B1",
+        "C1"
+       ]
+      }
+     },
+     "hint": "Put Prices! before the range.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows 6",
+       "fail": "D2 should show 6. It shows {got}.",
+       "formula": true,
+       "is": 6
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses VLOOKUP",
+       "fail": "D2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "D2: =VLOOKUP(A2,Prices!$A$2:$C$5,3,FALSE)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xlookup-and-not-found",
+   "title": "XLOOKUP and #N/A",
+   "summary": "Try XLOOKUP, the newer lookup function, and fix a lookup that shows #N/A.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The newer lookup",
+     "html": "<p><strong>XLOOKUP</strong> does the job of VLOOKUP and HLOOKUP. You do not count columns.</p><!--term--><p>You give it three things: what to find, the cells to search, and the cells with the answers. It looks for an exact match unless you tell it not to, so there is no FALSE.</p><p>Try it: change <strong>A2</strong> from ROP to <strong>BLK</strong>.</p>",
+     "terms": [
+      {
+       "word": "XLOOKUP",
+       "say": "A newer lookup. You give it the cells to search and the cells to answer from.",
+       "eg": "=XLOOKUP(A2,$D$2:$D$5,$F$2:$F$5)",
+       "mark": "XLOOKUP"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/xlookup-parts.svg",
+      "alt": "The three parts of XLOOKUP: what to find (A2), the cells to search (D2 to D5) and the cells with the answers (F2 to F5). An extra fourth part says what to show if nothing is found",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Formulas > Lookup & Reference > XLOOKUP",
+      "note": "XLOOKUP is in Microsoft 365, and in Excel 2021 and later. Older versions show <strong>#NAME?</strong>."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "ROP",
+       "B2": "=XLOOKUP(A2,$D$2:$D$5,$F$2:$F$5)"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "A2"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "after": "<p>There is also an older function called <strong>LOOKUP</strong>. It needs a sorted table, so use one of the other three.</p>",
+     "cheat": [
+      {
+       "code": "=XLOOKUP(A2,$D$2:$D$5,$F$2:$F$5)",
+       "say": "Search column D, answer from column F"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Not found",
+     "html": "<p>When a lookup cannot find the value, it shows <strong>#N/A</strong>, short for \"not available\".</p><!--term--><p>In this sheet, A3 has a spelling mistake: <strong>MGU</strong>. VLOOKUP shows the error. XLOOKUP can show your own message, from its fourth part.</p><p>Try it: fix the code in <strong>A3</strong>. Type <strong>MUG</strong>.</p>",
+     "terms": [
+      {
+       "word": "#N/A",
+       "say": "The error a lookup shows when it cannot find the value.",
+       "eg": "#N/A"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "C1": "Item",
+       "E1": "Code",
+       "F1": "Item",
+       "G1": "Price",
+       "E2": "BLK",
+       "F2": "Blanket",
+       "G2": "15",
+       "E3": "MUG",
+       "F3": "Mug",
+       "G3": "4",
+       "E4": "ROP",
+       "F4": "Rope",
+       "G4": "6",
+       "E5": "TOR",
+       "F5": "Torch",
+       "G5": "8",
+       "A2": "TOR",
+       "A3": "MGU",
+       "B2": "=VLOOKUP(A2,$E$2:$G$5,3,FALSE)",
+       "B3": "=VLOOKUP(A3,$E$2:$G$5,3,FALSE)",
+       "C2": "=XLOOKUP(A2,$E$2:$E$5,$F$2:$F$5,\"Not found\")",
+       "C3": "=XLOOKUP(A3,$E$2:$E$5,$F$2:$F$5,\"Not found\")"
+      },
+      "cols": 7,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "open": [
+       "A3"
+      ],
+      "target": [
+       "A3"
+      ]
+     },
+     "after": "<p>Look for a spelling mistake, an extra space, or a table range that misses a row.</p>",
+     "cheat": [
+      {
+       "code": "=XLOOKUP(A2,$D$2:$D$5,$E$2:$E$5,\"Not found\")",
+       "say": "Show your own message instead of #N/A"
+      }
+     ],
+     "remember": [
+      "#N/A means not found: check the spelling and the table range."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "D2:D5 holds BLK, MUG, ROP and TOR. A2 holds PEG. What does =XLOOKUP(A2,$D$2:$D$5,$F$2:$F$5,\"Sold out\") show?",
+     "options": [
+      "Sold out",
+      "#N/A",
+      "0",
+      "PEG"
+     ],
+     "answer": 0,
+     "explain": "PEG is not in the list, so XLOOKUP shows the text in its fourth part.",
+     "title": "Predict the result",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "[[#N/A]] means the value was not found.",
+      "XLOOKUP needs the cells to [[search]] and the cells with the [[answers]]."
+     ],
+     "extra": [
+      "#NAME?",
+      "headings"
+     ],
+     "explain": "XLOOKUP(what to find, cells to search, cells with the answers)."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: your own message",
+     "html": "<p>Show the <strong>item</strong> for each code with <strong>XLOOKUP</strong>. A code that is not in the table should show <strong>Not found</strong>. Type the formula in <strong>B2</strong>, with both ranges locked. Then fill it down: select from the first cell to the last and use <strong>Fill down</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Item",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "MUG",
+       "A3": "PEG",
+       "A4": "TOR",
+       "A5": "BLK",
+       "A6": "CUP"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "fill": true
+     },
+     "hint": "B2 is =XLOOKUP(A2,$D$2:$D$5,$E$2:$E$5,\"Not found\").",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows Mug",
+       "fail": "B2 should show Mug. It shows {got}.",
+       "formula": true,
+       "is": "Mug"
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows Not found",
+       "fail": "B3 should show Not found. It shows {got}.",
+       "formula": true,
+       "is": "Not found"
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows Torch",
+       "fail": "B4 should show Torch. It shows {got}.",
+       "formula": true,
+       "is": "Torch"
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows Blanket",
+       "fail": "B5 should show Blanket. It shows {got}.",
+       "formula": true,
+       "is": "Blanket"
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 shows Not found",
+       "fail": "B6 should show Not found. It shows {got}.",
+       "formula": true,
+       "is": "Not found"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses XLOOKUP",
+       "fail": "B2 should use XLOOKUP, such as =XLOOKUP(value,search cells,answer cells). It has {got}.",
+       "name": "XLOOKUP"
+      }
+     ],
+     "solution": [
+      "B2: =XLOOKUP(A2,$D$2:$D$5,$E$2:$E$5,\"Not found\")",
+      "B3: =XLOOKUP(A3,$D$2:$D$5,$E$2:$E$5,\"Not found\")",
+      "B4: =XLOOKUP(A4,$D$2:$D$5,$E$2:$E$5,\"Not found\")",
+      "B5: =XLOOKUP(A5,$D$2:$D$5,$E$2:$E$5,\"Not found\")",
+      "B6: =XLOOKUP(A6,$D$2:$D$5,$E$2:$E$5,\"Not found\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two causes of #N/A",
+     "html": "<p><strong>B3</strong> and <strong>B4</strong> show #N/A.</p><ol><li>The code in <strong>A3</strong> is spelt wrong. It should be the code for a <strong>blanket</strong>.</li><li>The table range misses the last row. Fix the formula in <strong>B2</strong> and fill it down to row 4.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Price",
+       "D1": "Code",
+       "E1": "Item",
+       "F1": "Price",
+       "D2": "BLK",
+       "E2": "Blanket",
+       "F2": "15",
+       "D3": "MUG",
+       "E3": "Mug",
+       "F3": "4",
+       "D4": "ROP",
+       "E4": "Rope",
+       "F4": "6",
+       "D5": "TOR",
+       "E5": "Torch",
+       "F5": "8",
+       "A2": "MUG",
+       "A3": "BKL",
+       "A4": "TOR",
+       "B2": "=VLOOKUP(A2,$D$2:$F$4,3,FALSE)",
+       "B3": "=VLOOKUP(A3,$D$2:$F$4,3,FALSE)",
+       "B4": "=VLOOKUP(A4,$D$2:$F$4,3,FALSE)"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "A3",
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "target": [
+       "A3",
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "fill": true
+     },
+     "hint": "A3 should be BLK, and the table range should be $D$2:$F$5.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 4",
+       "fail": "B2 should show 4. It shows {got}.",
+       "formula": true,
+       "is": 4
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows 15",
+       "fail": "B3 should show 15. It shows {got}.",
+       "formula": true,
+       "is": 15
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows 8",
+       "fail": "B4 should show 8. It shows {got}.",
+       "formula": true,
+       "is": 8
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses VLOOKUP",
+       "fail": "B2 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      }
+     ],
+     "solution": [
+      "A3: BLK",
+      "B2: =VLOOKUP(A2,$D$2:$F$5,3,FALSE)",
+      "B3: =VLOOKUP(A3,$D$2:$F$5,3,FALSE)",
+      "B4: =VLOOKUP(A4,$D$2:$F$5,3,FALSE)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-exam-task",
+   "title": "Quiz and Exam Task: Camp Kit Hire",
+   "summary": "Check what you know about lookups, then try two exam-style tasks: a hire bill and a packing list.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "The names you search for are down the left side of a table. Which function fits?",
+     "options": [
+      "VLOOKUP",
+      "HLOOKUP",
+      "SUMIF",
+      "COUNTIF"
+     ],
+     "answer": 0,
+     "explain": "VLOOKUP searches down the first column.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula can be filled down safely?",
+     "options": [
+      "=VLOOKUP(A2,$D$2:$F$5,2,FALSE)",
+      "=VLOOKUP(A2,D2:F5,2,FALSE)",
+      "=VLOOKUP($A$2,$D$2:$F$5,2,FALSE)",
+      "=VLOOKUP($A$2,D2:F5,2,FALSE)"
+     ],
+     "answer": 0,
+     "explain": "The table is locked and the code in A2 can move to A3, A4 and so on.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A VLOOKUP leaves out the last part, FALSE. What can happen?",
+     "options": [
+      "It gives a near match that is wrong",
+      "It always shows #N/A",
+      "It adds the column up",
+      "It searches across the top row"
+     ],
+     "answer": 0,
+     "explain": "Without FALSE, Excel takes an approximate match.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the IF for in =VLOOKUP(A2,$E$2:$G$5,IF(B2=\"Staff\",3,2),FALSE)?",
+     "options": [
+      "To choose the answer column",
+      "To skip the empty rows",
+      "To lock the table range",
+      "To sort the lookup table"
+     ],
+     "answer": 0,
+     "explain": "IF gives the index number: 3 for Staff, 2 for everyone else.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A lookup shows #N/A. What should you check first?",
+     "options": [
+      "The spelling and the table range",
+      "The width of the column",
+      "The colour of the cell",
+      "The name of the font"
+     ],
+     "answer": 0,
+     "explain": "#N/A means the value was not found in the first column or top row of the table.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Read task 1 first",
+     "html": "<p>A camp hires out kit. The hire form is on the sheet <strong>Hire</strong>, with six rows for items. Some rows are empty. The table is on the sheet <strong>Kit</strong>: code, item, member price and visitor price for one day.</p><p>Write each formula in row 5, then fill it down to row 10. An empty row must show nothing.</p><ol><li><strong>B (Item):</strong> look up the code on the Kit sheet and show the item.</li><li><strong>D (Price):</strong> look up the price for one day: the <strong>member</strong> price if Type is Member, else the <strong>visitor</strong> price.</li><li><strong>F (Cost):</strong> Price times Days.</li><li><strong>F11:</strong> the total cost.</li></ol>",
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: blank rows",
+      "note": "If the table you fill in has empty rows, put the <strong>IF</strong> in the first formula, then fill it down every row."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Exam task 1: the hire bill",
+     "html": "<p>Do the steps above. The table is Kit!A2:D7. Submit checks some rows in each column.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Camp Kit Hire",
+       "A4": "Code",
+       "B4": "Item",
+       "C4": "Type",
+       "D4": "Price",
+       "E4": "Days",
+       "F4": "Cost",
+       "A5": "TNT",
+       "C5": "Member",
+       "E5": "3",
+       "A6": "STV",
+       "C6": "Visitor",
+       "E6": "2",
+       "A8": "LMP",
+       "C8": "Visitor",
+       "E8": "4",
+       "A9": "TNT",
+       "C9": "Visitor",
+       "E9": "1",
+       "A11": "Total"
+      },
+      "cols": 6,
+      "rows": 11,
+      "fill": true,
+      "bold": [
+       "A1",
+       "A4",
+       "B4",
+       "C4",
+       "D4",
+       "E4",
+       "F4",
+       "A11"
+      ],
+      "open": [
+       "B5",
+       "B6",
+       "B7",
+       "B8",
+       "B9",
+       "B10",
+       "D5",
+       "D6",
+       "D7",
+       "D8",
+       "D9",
+       "D10",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11"
+      ],
+      "target": [
+       "B5",
+       "B6",
+       "B7",
+       "B8",
+       "B9",
+       "B10",
+       "D5",
+       "D6",
+       "D7",
+       "D8",
+       "D9",
+       "D10",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11"
+      ],
+      "widths": {
+       "A": 130,
+       "B": 124,
+       "C": 84,
+       "D": 74,
+       "E": 64,
+       "F": 74
+      },
+      "other": {
+       "name": "Kit",
+       "tab": "Hire",
+       "cells": {
+        "A1": "Code",
+        "B1": "Item",
+        "C1": "Member",
+        "D1": "Visitor",
+        "A2": "BAG",
+        "B2": "Sleeping bag",
+        "C2": "3",
+        "D2": "5",
+        "A3": "CHR",
+        "B3": "Chair",
+        "C3": "1",
+        "D3": "2",
+        "A4": "LMP",
+        "B4": "Lamp",
+        "C4": "2",
+        "D4": "3",
+        "A5": "MAT",
+        "B5": "Mat",
+        "C5": "1.5",
+        "D5": "2.5",
+        "A6": "STV",
+        "B6": "Stove",
+        "C6": "4",
+        "D6": "6",
+        "A7": "TNT",
+        "B7": "Tent",
+        "C7": "8",
+        "D7": "12"
+       },
+       "cols": 4,
+       "rows": 7,
+       "bold": [
+        "A1",
+        "B1",
+        "C1",
+        "D1"
+       ],
+       "widths": {
+        "B": 124
+       }
+      }
+     },
+     "hint": "B5 is =IF(A5<>\"\",VLOOKUP(A5,Kit!$A$2:$D$7,2,FALSE),\"\"). D5 is the same with IF(C5=\"Member\",3,4) as the index number. F5 is =IF(A5=\"\",\"\",D5*E5).",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows Tent",
+       "fail": "B5 should show Tent. It shows {got}.",
+       "formula": true,
+       "is": "Tent"
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 shows Stove",
+       "fail": "B6 should show Stove. It shows {got}.",
+       "formula": true,
+       "is": "Stove"
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "B7 shows nothing",
+       "fail": "B7 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "B10",
+       "label": "B10 shows nothing",
+       "fail": "B10 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 shows 8",
+       "fail": "D5 should show 8. It shows {got}.",
+       "formula": true,
+       "is": 8
+      },
+      {
+       "type": "value",
+       "cell": "D6",
+       "label": "D6 shows 6",
+       "fail": "D6 should show 6. It shows {got}.",
+       "formula": true,
+       "is": 6
+      },
+      {
+       "type": "value",
+       "cell": "D8",
+       "label": "D8 shows 3",
+       "fail": "D8 should show 3. It shows {got}.",
+       "formula": true,
+       "is": 3
+      },
+      {
+       "type": "value",
+       "cell": "D10",
+       "label": "D10 shows nothing",
+       "fail": "D10 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "F5",
+       "label": "F5 shows 24",
+       "fail": "F5 should show 24. It shows {got}.",
+       "formula": true,
+       "is": 24
+      },
+      {
+       "type": "value",
+       "cell": "F7",
+       "label": "F7 shows nothing",
+       "fail": "F7 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "F8",
+       "label": "F8 shows 12",
+       "fail": "F8 should show 12. It shows {got}.",
+       "formula": true,
+       "is": 12
+      },
+      {
+       "type": "value",
+       "cell": "F11",
+       "label": "F11 shows 60",
+       "fail": "F11 should show 60. It shows {got}.",
+       "formula": true,
+       "is": 60
+      },
+      {
+       "type": "uses_function",
+       "cell": "B5",
+       "label": "B5 uses VLOOKUP",
+       "fail": "B5 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D5",
+       "label": "D5 uses VLOOKUP",
+       "fail": "D5 should use VLOOKUP, such as =VLOOKUP(value,table,column,FALSE). It has {got}.",
+       "name": "VLOOKUP"
+      },
+      {
+       "type": "uses_function",
+       "cell": "F11",
+       "label": "F11 uses SUM",
+       "fail": "F11 should use SUM, such as =SUM(F5:F10). It has {got}.",
+       "name": "SUM"
+      }
+     ],
+     "solution": [
+      "B5: =IF(A5<>\"\",VLOOKUP(A5,Kit!$A$2:$D$7,2,FALSE),\"\")",
+      "B6: =IF(A6<>\"\",VLOOKUP(A6,Kit!$A$2:$D$7,2,FALSE),\"\")",
+      "B7: =IF(A7<>\"\",VLOOKUP(A7,Kit!$A$2:$D$7,2,FALSE),\"\")",
+      "B8: =IF(A8<>\"\",VLOOKUP(A8,Kit!$A$2:$D$7,2,FALSE),\"\")",
+      "B9: =IF(A9<>\"\",VLOOKUP(A9,Kit!$A$2:$D$7,2,FALSE),\"\")",
+      "B10: =IF(A10<>\"\",VLOOKUP(A10,Kit!$A$2:$D$7,2,FALSE),\"\")",
+      "D5: =IF(A5<>\"\",VLOOKUP(A5,Kit!$A$2:$D$7,IF(C5=\"Member\",3,4),FALSE),\"\")",
+      "D6: =IF(A6<>\"\",VLOOKUP(A6,Kit!$A$2:$D$7,IF(C6=\"Member\",3,4),FALSE),\"\")",
+      "D7: =IF(A7<>\"\",VLOOKUP(A7,Kit!$A$2:$D$7,IF(C7=\"Member\",3,4),FALSE),\"\")",
+      "D8: =IF(A8<>\"\",VLOOKUP(A8,Kit!$A$2:$D$7,IF(C8=\"Member\",3,4),FALSE),\"\")",
+      "D9: =IF(A9<>\"\",VLOOKUP(A9,Kit!$A$2:$D$7,IF(C9=\"Member\",3,4),FALSE),\"\")",
+      "D10: =IF(A10<>\"\",VLOOKUP(A10,Kit!$A$2:$D$7,IF(C10=\"Member\",3,4),FALSE),\"\")",
+      "F5: =IF(A5=\"\",\"\",D5*E5)",
+      "F6: =IF(A6=\"\",\"\",D6*E6)",
+      "F7: =IF(A7=\"\",\"\",D7*E7)",
+      "F8: =IF(A8=\"\",\"\",D8*E8)",
+      "F9: =IF(A9=\"\",\"\",D9*E9)",
+      "F10: =IF(A10=\"\",\"\",D10*E10)",
+      "F11: =SUM(F5:F10)"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: check the empty rows",
+      "note": "Fill each formula down all six rows. A row with no code should show nothing, not <strong>#N/A</strong> or <strong>#VALUE!</strong>."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Exam task 2: the packing list",
+     "html": "<p>Each kind of trip has its own packing list. The headings are in row 1 of the table D1:F6.</p><p>In <strong>B4</strong>, use <strong>HLOOKUP</strong> and the number in column A to show the list for the trip in <strong>B1</strong>. Show nothing when there is no item. Fill down to row 8.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Trip",
+       "B1": "Hills",
+       "A3": "No.",
+       "B3": "Pack",
+       "A4": "1",
+       "A5": "2",
+       "A6": "3",
+       "A7": "4",
+       "A8": "5",
+       "D1": "River",
+       "E1": "Hills",
+       "F1": "Snow",
+       "D2": "Towel",
+       "E2": "Boots",
+       "F2": "Gloves",
+       "D3": "Hat",
+       "E3": "Map",
+       "F3": "Scarf",
+       "D4": "Float",
+       "E4": "Coat",
+       "F4": "Boots",
+       "D5": "Sun cream",
+       "E5": "Rope",
+       "F5": "Flask",
+       "D6": "Shorts"
+      },
+      "cols": 6,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "fill": true,
+      "open": [
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "B8"
+      ],
+      "target": [
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "B8"
+      ],
+      "widths": {
+       "D": 113
+      }
+     },
+     "hint": "Start =IF(HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)=0,\"\", then type the same HLOOKUP again.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows Boots",
+       "fail": "B4 should show Boots. It shows {got}.",
+       "formula": true,
+       "is": "Boots"
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows Map",
+       "fail": "B5 should show Map. It shows {got}.",
+       "formula": true,
+       "is": "Map"
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 shows Coat",
+       "fail": "B6 should show Coat. It shows {got}.",
+       "formula": true,
+       "is": "Coat"
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "B7 shows Rope",
+       "fail": "B7 should show Rope. It shows {got}.",
+       "formula": true,
+       "is": "Rope"
+      },
+      {
+       "type": "value",
+       "cell": "B8",
+       "label": "B8 shows nothing",
+       "fail": "B8 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "uses_function",
+       "cell": "B4",
+       "label": "B4 uses HLOOKUP",
+       "fail": "B4 should use HLOOKUP, such as =HLOOKUP(value,table,row,FALSE). It has {got}.",
+       "name": "HLOOKUP"
+      }
+     ],
+     "solution": [
+      "B4: =IF(HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE))",
+      "B5: =IF(HLOOKUP($B$1,$D$1:$F$6,A5+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A5+1,FALSE))",
+      "B6: =IF(HLOOKUP($B$1,$D$1:$F$6,A6+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A6+1,FALSE))",
+      "B7: =IF(HLOOKUP($B$1,$D$1:$F$6,A7+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A7+1,FALSE))",
+      "B8: =IF(HLOOKUP($B$1,$D$1:$F$6,A8+1,FALSE)=0,\"\",HLOOKUP($B$1,$D$1:$F$6,A8+1,FALSE))"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: explain the +1",
+      "note": "If a question asks why the formula has <strong>+1</strong>, say that the first row of the table holds the headings."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "practice": true,
+     "html": "<p>Open Excel and try both exam tasks in the real program.</p><ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do task 1 on the <strong>Hire</strong> sheet and task 2 on the <strong>Packing</strong> sheet.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save when you finish (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>).</li></ol><p>The practice file has the data and the steps. Then open the model answer to compare.</p>",
+     "remember": [
+      "End with FALSE for an exact match.",
+      "Lock the lookup table with $ before you fill down.",
+      "Test that a cell is not empty before you look it up: IF(A2&lt;&gt;\"\", lookup, \"\").",
+      "#N/A means not found: check the spelling and the table range."
+     ]
+    }
+   ]
+  }
+ ]
+}

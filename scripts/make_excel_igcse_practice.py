@@ -249,9 +249,71 @@ def section_5():
         print("wrote", OUT / name)
 
 
+def section_6():
+    from make_excel_igcse_section6 import HEAD, HIRE, KITROWS, FORMULAS, PACK, PACK_FORMULA
+
+    def num(v):
+        return float(v) if "." in v else int(v) if v.isdigit() else v
+
+    hire = ["Exam task 1: the hire bill. The table is on the Kit sheet. Type each formula in row 5, then fill it down to row 10.",
+            "Two rows are empty. An empty row must show nothing.",
+            "B: look up the code on the Kit sheet and show the item.",
+            "D: look up the price: the Member price if Type is Member, else the Visitor price.",
+            "F: Price times Days. F11: the total cost.",
+            "Then do task 2 on the Packing sheet."]
+    pack = ["Exam task 2: the packing list. The headings are in row 1 of the table D1:F6.",
+            "B4: use HLOOKUP and the number in column A to show the list for the trip in B1. Fill down to row 8.",
+            "Show nothing when there is no item. Then change B1 to River and to Snow to test it.",
+            "Save: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        ws, kit, pk = wb.active, wb.create_sheet("Kit"), wb.create_sheet("Packing")
+        ws.title = "Hire"
+        ws["A1"] = "Camp Kit Hire"
+        ws["A1"].font = BOLD
+        for sheet, top, left, rows in ((ws, 4, 1, [HEAD] + HIRE), (kit, 1, 1, KITROWS), (pk, 1, 4, PACK)):
+            for r, row in enumerate(rows, top):
+                for c, v in enumerate(row, left):
+                    if v:
+                        sheet.cell(row=r, column=c, value=num(v))
+                    if r == top:
+                        sheet.cell(row=r, column=c).font = BOLD
+        ws["A11"] = "Total"
+        ws["A11"].font = BOLD
+        for key, v in {"A1": "Trip", "A3": "No.", "B3": "Pack"}.items():
+            pk[key] = v
+            pk[key].font = BOLD
+        pk["B1"] = "Hills"
+        for r in range(4, 9):
+            pk.cell(row=r, column=1, value=r - 3)
+        if answer:
+            for letter, f in FORMULAS.items():
+                for r in range(5, 11):
+                    ws[f"{letter}{r}"] = f.format(r=r)
+            ws["F11"] = "=SUM(F5:F10)"
+            for r in range(4, 9):
+                pk[f"B{r}"] = PACK_FORMULA.format(r=r)
+            for sheet in (ws, pk):
+                sheet["H1"] = "Model answer: compare it with your own work."
+                sheet["H1"].font = NOTE
+        else:
+            for sheet, steps in ((ws, hire), (pk, pack)):
+                for r, line in enumerate(steps, 1):
+                    sheet.cell(row=r, column=8, value=line).font = BOLD if r == 1 else NOTE
+        for sheet in (ws, kit, pk):
+            for col in "ABCDEF":
+                sheet.column_dimensions[col].width = 14
+            sheet.column_dimensions["H"].width = 100
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-6-model-answer.xlsx" if answer else "section-6-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()

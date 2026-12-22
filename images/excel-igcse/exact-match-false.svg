@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Looking up the code PEG, which is not in the table. Without FALSE the formula gives 4, the price of a mug, which is wrong. With FALSE it gives the error N/A, which tells you the code is not there</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The code PEG is not in the table</text>
+  <rect x="24" y="66" width="592" height="56" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320.0" y="101.33333333333333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Codes: BLK, MUG, ROP, TOR</text>
+  <rect x="24" y="146" width="592" height="60" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320.0" y="183.33333333333334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=VLOOKUP("PEG",D2:F5,3)</text>
+  <path d="M320 210V238" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="242" width="592" height="60" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320.0" y="279.3333333333333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4  (the price of a mug: wrong)</text>
+  <rect x="24" y="326" width="592" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="363.3333333333333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=VLOOKUP("PEG",D2:F5,3,FALSE)</text>
+  <path d="M320 390V414" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="418" width="592" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="452.3333333333333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">#N/A  (not in the table: honest)</text>
+</svg>
