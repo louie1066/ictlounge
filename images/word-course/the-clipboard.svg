@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Text is selected on one page and copied to the clipboard. From the clipboard it is pasted on another page. You can paste the same text many times, until you copy or cut something else</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The clipboard keeps your text</text>
+  <rect x="14" y="100" width="176" height="210" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="32" y="126" width="104" height="32" fill="#a9c8f5"/>
+  <text x="34" y="150" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Meet at 9</text>
+  <text x="34" y="196" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">by the gate</text>
+  <path d="M198 200H242" fill="none" stroke="#185abd" stroke-width="4" marker-end="url(#a)"/>
+  <text x="220" y="176" font-size="20" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">Copy</text>
+  <rect x="254" y="116" width="136" height="190" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="292" y="98" width="60" height="34" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="268" y="146" width="108" height="142" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="280" y="206" font-size="26" text-anchor="start" fill="#1e293b" xml:space="preserve">Meet</text>
+  <text x="280" y="244" font-size="26" text-anchor="start" fill="#1e293b" xml:space="preserve">at 9</text>
+  <path d="M398 200H440" fill="none" stroke="#185abd" stroke-width="4" marker-end="url(#a)"/>
+  <text x="420" y="176" font-size="20" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">Paste</text>
+  <rect x="450" y="100" width="176" height="210" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="470" y="150" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Hi Tom!</text>
+  <text x="470" y="196" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Meet at 9</text>
+  <rect x="580" y="175" width="4" height="26" fill="#dc2626"/>
+  <text x="102" y="342" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Select it</text>
+  <text x="322" y="342" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The clipboard</text>
+  <text x="538" y="342" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Paste it</text>
+  <rect x="40" y="372" width="560" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="406" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You can paste the same text many times.</text>
+  <text x="320" y="438" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Copy or cut again, and Paste gives you the new text.</text>
+</svg>

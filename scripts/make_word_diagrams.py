@@ -143,7 +143,98 @@ def section_1():
     write("autosave", "Two ways a file is saved. For a file on this computer, you save your changes with Ctrl and S. For a file in OneDrive, AutoSave is on and Word saves for you every few seconds", p)
 
 
+def section_2():
+    hi = lambda x, y, w, h=30, col="#a9c8f5": f'<rect x="{x}" y="{y - h + 8}" width="{w}" height="{h}" fill="{col}"/>'
+    bad = lambda x, y, w: f'<path d="M{x} {y + 7}' + "".join(f"q3 -6 6 0t6 0" for _ in range(int(w // 12))) + '" fill="none" stroke="#d11a1a" stroke-width="2.5"/>'
+    web = lambda x, y, s, size=23: f'<text x="{x}" y="{y}" font-size="{size}" font-family="Georgia, serif" fill="#1d4ed8" xml:space="preserve">{s}</text>'
+
+    # Course page picture
+    write("section-2-selecting-and-editing", "A page with one word selected in blue, and three buttons beside it: Cut, Copy and Paste", [
+        page(30, 24, 280, 292), *lines(54, 74, ["Dear parents,"], size=24), hi(52, 122, 71, 34), *lines(54, 122, ["Green Lake is"], size=24), *lines(54, 164, ["an hour away", "by bus. Bring", "a warm jacket."], size=24, gap=42),
+        *[p for k, s in enumerate(("Cut", "Copy", "Paste")) for p in key(336, 52 + k * 86, s, w=116, h=56, size=24, col=(BLUE, GREEN, AMBER)[k])]], h=340, w=480)
+
+    # 1. Selecting with the mouse
+    p = [text(320, 40, "Selecting with the mouse", size=26, bold=True)]
+    for y, how, what, bars in [(64, "Double-click a word", "one word", [(72, 0, 43)]), (198, "Click left of a line", "one line", [(24, 0, 226)]), (332, "Click 3 times", "one paragraph", [(24, 0, 226), (24, 1, 142)])]:
+        p += [page(12, y, 296, 116), *[hi(x, y + 48 + r * 38, w, 32) for x, r, w in bars], *lines(26, y + 48, ["The bus is late again", "this morning."], size=24, gap=38),
+              text(330, y + 50, how, size=23, anchor="start", bold=True), text(330, y + 82, "selects " + what, size=21, anchor="start")]
+    write("ways-to-select", "Three ways to select with the mouse. Double-click a word to select one word. Click to the left of a line to select that line. Click three times in a paragraph to select all of it. Selected text is shown in blue", p)
+
+    # 2. Cut or copy
+    p = [text(320, 40, "Cut moves it. Copy repeats it.", size=26, bold=True), text(166, 82, "Cut, then paste", size=22, bold=True, fill=BLUE[1]), text(478, 82, "Copy, then paste", size=22, bold=True, fill=GREEN[1]), '<path d="M322 66V450" stroke="#cbd5e1" stroke-width="2"/>']
+    for x, col, after in ((30, BLUE, ["Socks", "Shoes"]), (342, GREEN, ["Shoes", "Socks", "Shoes"])):
+        p += [page(x, 98, 272, 126), hi(x + 24, 142, 74, 32), *lines(x + 24, 142, ["Shoes", "Socks"], size=26, gap=48), text(x + 252, 142, "before", size=19, anchor="end"),
+              arrow(f"M{x + 136} 234V268", color=col[1]), page(x, 278, 272, 172), *lines(x + 24, 322, after, size=26, gap=48), text(x + 252, 322, "after", size=19, anchor="end")]
+    write("cut-or-copy", "Two lists that start with Shoes and then Socks. Cutting Shoes and pasting it below Socks gives Socks, Shoes. Copying Shoes and pasting it below Socks gives Shoes, Socks, Shoes", p)
+
+    # 3. The clipboard
+    p = [text(320, 40, "The clipboard keeps your text", size=26, bold=True), page(14, 100, 176, 210), hi(32, 150, 104, 32), *lines(34, 150, ["Meet at 9", "by the gate"], size=24, gap=46),
+         arrow("M198 200H242", color=WD), text(220, 176, "Copy", size=20, bold=True, fill=WD), box(254, 116, 136, 190, AMBER, rx=10), box(292, 98, 60, 34, GREY, rx=6), box(268, 146, 108, 142, PAPER, rx=4, sw=2),
+         *lines(280, 206, ["Meet", "at 9"], size=26, gap=38), arrow("M398 200H440", color=WD), text(420, 176, "Paste", size=20, bold=True, fill=WD), page(450, 100, 176, 210), *lines(470, 150, ["Hi Tom!", "Meet at 9"], size=24, gap=46), cursor(580, 196),
+         text(102, 342, "Select it", size=21, bold=True), text(322, 342, "The clipboard", size=21, bold=True), text(538, 342, "Paste it", size=21, bold=True),
+         box(40, 372, 560, 84, BLUE, rx=10), text(320, 406, "You can paste the same text many times.", size=22, bold=True), text(320, 438, "Copy or cut again, and Paste gives you the new text.", size=20)]
+    write("the-clipboard", "Text is selected on one page and copied to the clipboard. From the clipboard it is pasted on another page. You can paste the same text many times, until you copy or cut something else", p)
+
+    # 4. Paste with the look or without it
+    p = [text(320, 40, "Two ways to paste", size=26, bold=True), box(120, 60, 400, 92, ("#ffffff", LINE), rx=8), f'<path d="M121 90V68a7 7 0 0 1 7-7h384a7 7 0 0 1 7 7v22z" fill="#e2e8f0"/>', text(136, 82, "A web page", size=17, anchor="start", bold=True),
+         '<rect x="138" y="104" width="306" height="36" fill="#fef9c3"/>', web(144, 130, "Red pandas eat bamboo.", 26),
+         arrow("M220 160L170 196"), arrow("M420 160L470 196")]
+    for x, head, col, sub in ((20, "Paste", RED, "The old look comes too"), (334, "Keep Text Only", GREEN, "Only the words come")):
+        p += [text(x + 143, 222, head, size=23, bold=True, fill=col[1]), page(x, 236, 286, 150), *lines(x + 18, 276, ["My notes"], size=23), text(x + 143, 420, sub, size=21, bold=True)]
+    p += ['<rect x="34" y="296" width="262" height="34" fill="#fef9c3"/>', web(38, 320, "Red pandas eat bamboo."), *lines(352, 320, ["Red pandas eat bamboo."], size=22), text(320, 458, "Ctrl + V pastes with the look. Ctrl + Shift + V keeps text only.", size=20)]
+    write("paste-or-text-only", "Blue text on a yellow background is copied from a web page. Pasted the normal way, it keeps its old look and does not match the notes. With Keep Text Only, the words match the rest of the notes", p)
+
+    # 5. Marks on a page
+    dot = lambda x, y: f'<circle cx="{x}" cy="{y - 7}" r="3.2" fill="{WD}"/>'
+    p = [text(320, 40, "What the marks mean", size=26, bold=True), page(30, 66, 580, 218)]
+    mono = lambda x, y, s: f'<text x="{x}" y="{y}" font-size="28" font-family="DejaVu Sans Mono, Consolas, monospace" fill="{INK}" xml:space="preserve" textLength="{len(s) * 17}">{s}</text>'
+    for y, s in ((120, "Lost dog"), (168, ""), (216, "He has  one brown ear."), (264, "Call Ana.")):
+        p += ([mono(56, y, s)] if s else []) + [dot(56 + k * 17 + 8.5, y) for k, c in enumerate(s) if c == " "] + [text(56 + len(s) * 17 + 14, y, "\u00b6", size=28, bold=True, fill=WD)]
+    p += [f'<rect x="{56 + 6 * 17 - 3}" y="188" width="40" height="38" rx="6" fill="none" stroke="#b91c1c" stroke-width="3"/>', '<rect x="50" y="140" width="38" height="38" rx="6" fill="none" stroke="#b91c1c" stroke-width="3"/>',
+          text(480, 172, "extra empty line", size=20, bold=True, fill=RED[1]), arrow("M390 164H96", color=RED[1], width=2), text(524, 256, "two spaces", size=20, bold=True, fill=RED[1]), arrow("M464 250C380 250 260 252 186 230", color=RED[1], width=2),
+          f'<circle cx="86" cy="330" r="6" fill="{WD}"/>', text(120, 338, "a space", size=23, anchor="start"), text(86, 384, "\u00b6", size=32, bold=True, fill=WD), text(120, 382, "the end of a paragraph", size=23, anchor="start"),
+          text(66, 426, "\u2192", size=32, bold=True, fill=WD, anchor="start"), text(120, 426, "a tab", size=23, anchor="start"), box(396, 316, 210, 110, GREEN, rx=10), text(501, 362, "The marks", size=22, bold=True), text(501, 394, "do not print", size=22, bold=True)]
+    write("marks-on-a-page", "A page with the marks showing. A dot is a space, the paragraph sign is the end of a paragraph and an arrow is a tab. The marks show an empty line that is not needed and two spaces between two words", p)
+
+    # 6. Find and Replace
+    p = [text(320, 40, "Find and Replace", size=26, bold=True), box(30, 62, 580, 178, ("#f8fafc", LINE), rx=8)]
+    for y, lab, val in ((78, "Find what", "Tuesday"), (132, "Replace with", "Friday")):
+        p += [text(50, y + 30, lab, size=21, anchor="start", bold=True), box(200, y, 384, 42, PAPER, rx=4, sw=2), text(214, y + 29, val, size=22, anchor="start")]
+    for x, s, w in ((50, "Find Next", 150), (216, "Replace", 130), (362, "Replace All", 160)):
+        p += [box(x, 188, w, 40, BLUE, rx=6, sw=2), text(x + w / 2, 215, s, size=20, bold=True)]
+    p += [page(30, 262, 266, 122), hi(135, 304, 88, 32, "#ffe08a"), hi(48, 350, 88, 32, "#ffe08a"), *lines(50, 304, ["Art club: Tuesday", "Tuesday is busy."], size=22, gap=46),
+          arrow("M304 322H336", color=WD), page(346, 262, 266, 122), *lines(366, 304, ["Art club: Friday", "Friday is busy."], size=22, gap=46),
+          box(60, 404, 520, 56, GREEN, rx=10), text(320, 440, "One change is made in every place", size=22, bold=True)]
+    write("find-and-replace", "The Find and Replace box with Tuesday in Find what and Friday in Replace with, and the buttons Find Next, Replace and Replace All. Below it, both places that said Tuesday now say Friday", p)
+
+    # 7. Whole words and Match case
+    p = [text(320, 40, "Find the right words only", size=26, bold=True)]
+    for y, find_, tick, yes, no in ((62, "art", "Find whole words only", "art", "party"), (266, "May", "Match case", "May", "may")):
+        p += [box(20, y, 600, 186, ("#f8fafc", LINE), rx=10, sw=2), text(44, y + 40, "Find:", size=22, anchor="start"), text(104, y + 40, find_, size=22, anchor="start", bold=True), box(330, y + 18, 28, 28, PAPER, rx=4), f'<path d="M335 {y + 32}l7 8 12-16" fill="none" stroke="{GREEN[1]}" stroke-width="4"/>',
+              text(370, y + 40, tick, size=21, anchor="start", bold=True), box(60, y + 72, 220, 90, GREEN, rx=8), text(170, y + 110, yes, size=30, bold=True), text(170, y + 146, "found", size=20), box(360, y + 72, 220, 90, GREY, rx=8), text(470, y + 110, no, size=30, bold=True), text(470, y + 146, "left alone", size=20)]
+    write("whole-words-and-match-case", "Two examples. With Find whole words only ticked, a search for art finds art and leaves party alone. With Match case ticked, a search for May finds May with a capital letter and leaves may alone", p)
+
+    # 8. Spelling marks
+    p = [text(320, 40, "Lines under your words", size=26, bold=True), page(30, 64, 580, 84), *lines(56, 116, ["Please bring a warm jaket."], size=28), bad(319, 116, 60), arrow("M349 156V184", color=RED[1]),
+         box(214, 192, 240, 120, PAPER, rx=6, sw=2), hi(222, 226, 224, 38, "#dbeafe"), text(236, 226, "jacket", size=22, anchor="start", bold=True), text(236, 262, "jackets", size=22, anchor="start"), text(236, 298, "Ignore", size=22, anchor="start"),
+         text(108, 240, "Right-click", size=21, bold=True), text(108, 268, "the word", size=21), text(544, 240, "Pick the", size=21, bold=True), text(544, 268, "right one", size=21, bold=True),
+         text(150, 368, "jaket", size=28, anchor="end"), bad(91, 368, 60), text(190, 368, "red wavy line: check the spelling", size=22, anchor="start"),
+         text(150, 428, "dogs is", size=28, anchor="end"), '<path d="M61 437H150M61 442H150" stroke="#185abd" stroke-width="2"/>', text(190, 428, "blue double line: check the grammar", size=22, anchor="start")]
+    write("spelling-marks", "The word jaket has a wavy red line under it. Right-click the word to see suggestions such as jacket, and pick the right one. A blue double line, as under the words dogs is, means check the grammar", p)
+
+    # 9. What the checker can miss
+    p = [text(320, 40, "Real words in the wrong place", size=26, bold=True), text(166, 84, "What it says", size=21, bold=True, fill=RED[1]), text(478, 84, "What it should say", size=21, bold=True, fill=GREEN[1])]
+    for k, (a, w1, b, w2) in enumerate([("a letter ", "form", "Ana", "from"), ("swim in the ", "see", "", "sea"), ("it is ", "to", "hot", "too")]):
+        y = 100 + k * 92
+        p += [box(24, y, 284, 76, RED, rx=8, sw=2), box(336, y, 284, 76, GREEN, rx=8, sw=2)]
+        for x, w, col in ((42, w1, RED[1]), (354, w2, GREEN[1])):
+            p.append(f'<text x="{x}" y="{y + 47}" font-size="25" fill="{INK}" xml:space="preserve">{a}<tspan font-weight="700" fill="{col}">{w}</tspan>{" " + b if b else ""}</text>')
+    p += [box(40, 388, 560, 72, BLUE, rx=10), text(320, 418, "There may be no red line, because", size=21), text(320, 446, "form, see and to are all real words.", size=21, bold=True)]
+    write("what-the-checker-misses", "Three mistakes a spelling checker can miss: a letter form Ana should say from, swim in the see should say sea, and it is to hot should say too. All the wrong words are real words", p)
+
+
 section_1()
+section_2()
 
 if __name__ == "__main__":
     print(len(ALT), "diagrams written to", OUT)

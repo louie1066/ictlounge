@@ -12,6 +12,9 @@
    4. The page: drawing it, finding the cursor, typing, phone keyboards, undo and redo, Show/Hide marks, Save box
    5. Task editor (Submit, Full screen, Reset, Undo reset) and examples on the page ([data-wd-doc])
 
+   Section 2 added: looks (a paragraph can have "m", the look of each part of its text), selecting, the clipboard, Find and Replace, and
+   spelling marks.
+
    A position is a number: every character counts 1, and so does the end of each paragraph. "\v" inside a paragraph is a line break
    (Shift + Enter).
 
@@ -23,19 +26,45 @@
      "resize": true                adds a Narrow page button, to watch word wrap
      "save": {"folders": ["Documents", "School"], "name": "Document1"}   adds Save and the Save As box (a folder whose name starts
                                    with "OneDrive" turns AutoSave on). "saved": {"name", "folder"} in it starts with a saved file
+     "tools": ["select", "clip", "text", "find"]   adds Select All; Cut, Copy and Paste; Keep Text Only; Replace (section 1 pages have none)
+     "web": {"title": "...", "t": "..."}   a small web page above the page, with text to copy that has its own look
+     "spell": {"recieve": ["receive"]}     words to mark with a red line, with suggestions. "grammar": {"dogs is": ["dogs are"]} is the same
+                                   with a double blue line. This is a list for the lesson, not a real spelling checker
+   A paragraph can start with a look: {"t": "...", "look": "web"}. The looks are LOOKS below, drawn by .wd-look-... in css/styles.css.
    A task's "solution" is the finished page, one line for each paragraph, locked ones too. A last line such as
-   "[Save as club-notice in School]" saves the page. */
+   "[Save as club-notice in School]" saves the page, and "[Select We meet at four.]" selects those words. */
 (function () {
   "use strict";
 
   /* ---------- 1. The document as data ---------- */
 
   function clean(t) { return String(t == null ? "" : t).replace(/\u00a0/g, " ").replace(/[\u200b\ufeff]/g, "").replace(/\r\n?/g, "\n"); }
-  function para(p) { return typeof p === "string" ? { t: clean(p).replace(/\n/g, "\u000b"), k: false } : { t: clean(p.t).replace(/\n/g, "\u000b"), k: !!(p.lock || p.k) }; }
+  function para(p) {
+    if (typeof p === "string") { return { t: clean(p).replace(/\n/g, "\u000b"), k: false }; }
+    var t = clean(p.t).replace(/\n/g, "\u000b"), q = { t: t, k: !!(p.lock || p.k) }, m = p.look ? [[t.length, p.look]] : p.m;
+    if (m && t) { q.m = m; }
+    return q;
+  }
   function startParas(doc) { var l = ((doc && doc.paras) || []).map(para); return l.length ? l : [para("")]; }
-  function copy(paras) { return paras.map(function (p) { return { t: p.t, k: p.k }; }); }
+  function copy(paras) { return paras.map(function (p) { return p.m ? { t: p.t, k: p.k, m: p.m } : { t: p.t, k: p.k }; }); }
   function textOf(paras) { return paras.map(function (p) { return p.t; }).join("\n"); }
-  function same(a, b) { return textOf(a) === textOf(b); }
+  function looksOf(paras) { return JSON.stringify(paras.map(function (p) { return p.m || 0; })); }
+  function same(a, b) { return textOf(a) === textOf(b) && looksOf(a) === looksOf(b); }
+
+  /* Looks: how text looks when it is not the page's own look. "m" is a list of [number of characters, look], such as [[5, "web"], [3, ""]],
+     and is left out when the whole paragraph has the page's look. unpack() gives one look for each character. */
+  var LOOKS = ["web", "poster", "note"];
+  function unpack(p) {
+    var out = [];
+    (p.m || []).forEach(function (x) { for (var i = 0; i < x[0]; i++) { out.push(LOOKS.indexOf(x[1]) < 0 ? "" : x[1]); } });
+    while (out.length < p.t.length) { out.push(""); }
+    return out.slice(0, p.t.length);
+  }
+  function pack(list) {
+    var m = [];
+    list.forEach(function (l) { if (m.length && m[m.length - 1][1] === l) { m[m.length - 1][0]++; } else { m.push([1, l]); } });
+    return m.some(function (x) { return x[1]; }) ? m : null;
+  }
 
   function find(paras, pos) {   // position -> {i: paragraph, o: place in it}
     for (var i = 0; i < paras.length; i++) {
@@ -47,12 +76,18 @@
   }
 
   /* Puts text in place of the characters from a to b. "\n" in text starts a new paragraph. Returns the new list of paragraphs, or
-     null if a locked paragraph would change or go. A new paragraph can always start above or below a locked one. */
-  function replace(paras, a, b, text) {
+     null if a locked paragraph would change or go. A new paragraph can always start above or below a locked one.
+     looks: the look of each new character. Without it, new text looks like the text it replaces, or the text before it. */
+  function replace(paras, a, b, text, looks) {
     var s = find(paras, a), e = find(paras, b), i = s.i, j = e.i, k;
     for (k = i + 1; k < j; k++) { if (paras[k].k) { return null; } }
-    var parts = (paras[i].t.slice(0, s.o) + clean(text) + paras[j].t.slice(e.o)).split("\n");
+    var put = clean(text), parts = (paras[i].t.slice(0, s.o) + put + paras[j].t.slice(e.o)).split("\n");
     var made = parts.map(function (t) { return { t: t, k: false }; });
+    if (looks || paras[i].m || paras[j].m) {
+      var li = unpack(paras[i]), was = (a < b && li[s.o] !== undefined ? li[s.o] : li[s.o - 1]) || "", at = 0;
+      var all = li.slice(0, s.o).concat(put.split("").map(function (c, n) { return looks ? looks[n] || "" : was; }), unpack(paras[j]).slice(e.o));
+      made.forEach(function (p) { var m = pack(all.slice(at, at + p.t.length)); if (m) { p.m = m; } at += p.t.length + 1; });
+    }
     var first = paras[i].k, last = j !== i && paras[j].k;
     if (first && i === j) {
       if (made[0].t === paras[i].t) { made[0].k = true; }
@@ -64,6 +99,31 @@
       if (last) { if (made[made.length - 1].t !== paras[j].t) { return null; } made[made.length - 1].k = true; }
     }
     return copy(paras.slice(0, i)).concat(made, copy(paras.slice(j + 1)));
+  }
+
+  /* Every place where words are found: [{a, b}]. o: {match (same capitals), whole (whole words only)}. Locked paragraphs are left out. */
+  function findAll(paras, words, o) {
+    var out = [], base = 0, w = clean(words), low = function (x) { return o && o.match ? x : x.toLowerCase(); };
+    w = low(w);
+    paras.forEach(function (p) {
+      var t = low(p.t), i = w && !p.k ? t.indexOf(w) : -1;
+      while (i >= 0) {
+        var ok = !(o && o.whole) || !(isLetter(t.charAt(i - 1)) && isLetter(w.charAt(0))) && !(isLetter(t.charAt(i + w.length)) && isLetter(w.charAt(w.length - 1)));
+        if (ok) { out.push({ a: base + i, b: base + i + w.length }); }
+        i = t.indexOf(w, i + (ok ? w.length : 1));
+      }
+      base += p.t.length + 1;
+    });
+    return out;
+  }
+  function isLetter(c) { return !!c && (/[0-9'\u2019]/.test(c) || c.toLowerCase() !== c.toUpperCase()); }
+  function likeCase(found, put, match) {   // Word keeps a capital at the start of the word it replaces, unless Match case is on
+    return !match && put && put === put.toLowerCase() && found.charAt(0) !== found.charAt(0).toLowerCase() ? put.charAt(0).toUpperCase() + put.slice(1) : put;
+  }
+  function replaceAll(paras, words, put, o) {   // -> {paras, n}
+    var hits = findAll(paras, words, o), t = textOf(paras), next = paras;
+    for (var i = hits.length - 1; i >= 0; i--) { next = replace(next, hits[i].a, hits[i].b, likeCase(t.slice(hits[i].a, hits[i].b), put, o && o.match)) || next; }
+    return { paras: next, n: hits.length };
   }
 
   function countWords(paras) { var m = textOf(paras).match(/[^\s\u000b]+/g); return m ? m.length : 0; }
@@ -91,14 +151,14 @@
     return m ? pos + m[0].length : Math.min(text.length, pos + 1);
   }
 
-  /* Work kept in the browser: {"p": [text or [text, 1] if locked], "s": what was saved}. Old work whose locked paragraphs no longer match the
+  /* Work kept in the browser: {"p": [text, or [text, 1] if locked, or [text, 0 or 1, looks]], "s": what was saved}. Old work whose locked paragraphs no longer match the
      lesson (the lesson was changed) is left out. */
   function readEdits(code, start) {
     if (!code) { return null; }
     var e = code;
     if (typeof code === "string") { try { e = JSON.parse(code); } catch (err) { return null; } }
     if (!e || !Array.isArray(e.p) || !e.p.length) { return null; }
-    var list = e.p.map(function (x) { return Array.isArray(x) ? { t: String(x[0]), k: !!x[1] } : { t: String(x), k: false }; });
+    var list = e.p.map(function (x) { return Array.isArray(x) ? para({ t: String(x[0]), k: !!x[1], m: Array.isArray(x[2]) ? x[2] : null }) : { t: String(x), k: false }; });
     var locks = function (l) { return l.filter(function (p) { return p.k; }).map(function (p) { return p.t; }).join("\n"); };
     if (locks(list) !== locks(start)) { return null; }
     var s = e.s && typeof e.s === "object" && e.s.name ? { name: String(e.s.name), folder: String(e.s.folder || ""), text: String(e.s.text || "") } : null;
@@ -110,7 +170,7 @@
   }
   function writeEdits(paras, saved, start, first) {   // first: what was saved at the start (startSaved)
     if (same(paras, start) && JSON.stringify(saved || null) === JSON.stringify(first || null)) { return ""; }
-    var e = { p: paras.map(function (p) { return p.k ? [p.t, 1] : p.t; }) };
+    var e = { p: paras.map(function (p) { return p.m ? [p.t, p.k ? 1 : 0, p.m] : p.k ? [p.t, 1] : p.t; }) };
     if (saved) { e.s = saved; }
     return JSON.stringify(e);
   }
@@ -159,6 +219,18 @@
         var pad = paras.filter(function (p) { return /^ {2,}\S| {3,}\S/.test(p.t); }).length;
         ok = pad === 0;
         got = String(pad);
+      } else if (c.type === "no_extra_spaces") {   // two spaces together, or a space at the start of a paragraph
+        var extra = (textOf(paras).match(/ {2,}(?=\S)|^ (?=\S)/gm) || []).length;
+        ok = extra === 0;
+        got = String(extra);
+      } else if (c.type === "plain_look") {   // no text with a look of its own, such as text pasted from a website
+        var odd = paras.filter(function (p) { return p.m; });
+        ok = !odd.length;
+        got = odd.length ? "\u201c" + short(odd[0].t) + "\u201d" : "";
+      } else if (c.type === "selected") {
+        var pick = String((ex && ex.selected) || "");
+        ok = norm(pick) === norm(c.is);
+        got = pick.trim() ? "\u201c" + short(pick.trim().replace(/\n/g, " ")) + "\u201d is selected" : "nothing is selected";
       } else if (c.type === "saved") {
         if (!saved) { got = "is not saved yet"; }
         else if ("folder" in c && loose(saved.folder) !== loose(c.folder)) { got = "is in the folder " + saved.folder; }
@@ -172,17 +244,19 @@
 
   /* ---------- 3. Solutions as text ---------- */
 
-  function parseSolution(lines, start) {   // -> {paras, save: {name, folder} or null}
+  function parseSolution(lines, start) {   // -> {paras, save: {name, folder} or null, select: words or null}
     if (typeof lines === "string") { lines = lines.split("\n"); }
-    var save = null, out = [], locked = (start || []).filter(function (p) { return p.k; }).map(function (p) { return p.t; });
+    var save = null, select = null, out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
     lines.forEach(function (l) {
       var m = /^\[Save as (.+) in (.+)\]$/.exec(l);
       if (m) { save = { name: m[1], folder: m[2] }; return; }
+      m = /^\[Select ([^]+)\]$/.exec(l);
+      if (m) { select = m[1]; return; }
       var k = locked.length && locked[0] === clean(l);
       if (k) { locked.shift(); }
-      out.push({ t: clean(l), k: k });
+      out.push(k ? copy([locks.shift()])[0] : { t: clean(l), k: false });
     });
-    return { paras: out.length ? out : [para("")], save: save, missing: locked };
+    return { paras: out.length ? out : [para("")], save: save, select: select, missing: locked };
   }
   function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -265,12 +339,15 @@
     return hit || { node: p, off: 0 };
   }
 
+  var CLIP = null;   // the last text cut or copied on any page: {text, looks, smart}. The computer's own clipboard gets the words too
+
   /* Builds one Word-style page in mount. o: { doc, edits (saved work), task, kit, onChange(code), noHelp }. */
   function buildPage(mount, o) {
     var cfg = o.doc || {}, kit = o.kit || {};
     var start = startParas(cfg);
     var paras = copy(start), saved = null, undo = [], redo = [], sel = { a: 0, b: 0 }, marks = !!cfg.marks, lastKind = "", composing = false, before = null;
     var android = /Android/i.test(navigator.userAgent);
+    var has = function (t) { return (cfg.tools || []).indexOf(t) >= 0; }, hits = [], hit = null, ignored = {}, spells = !!(cfg.spell || cfg.grammar);
 
     // --- The window: title bar, buttons, page, status bar
     var root = elx("div", "wd" + (o.task ? " wd--task" : ""));
@@ -303,9 +380,21 @@
       say(on ? "The page is narrow. The words moved to new lines by themselves." : "The page is wide again. The words moved back by themselves.");
     }) : null;
     if (wideBtn) { wideBtn.removeAttribute("aria-label"); }
+    if (has("select")) { ribbonButton("wd-rb-all", "Select All", "", "Select All (Ctrl + A)", function () { if (composing) { finish(); } pick(0, text().length); }); }
+    if (has("clip")) {
+      ribbonButton("wd-rb-cut", "Cut", "", "Cut (Ctrl + X)", function () { cutCopy("cut"); });
+      ribbonButton("wd-rb-copy", "Copy", "", "Copy (Ctrl + C)", function () { cutCopy("copy"); });
+      ribbonButton("wd-rb-paste", "Paste", "", "Paste (Ctrl + V)", function () { pasteButton(false); });
+    }
+    if (has("text")) { ribbonButton("wd-rb-text", "Keep Text Only", "", "Paste, Keep Text Only (Ctrl + Shift + V)", function () { pasteButton(true); }); }
+    if (has("find")) { ribbonButton("wd-rb-find", "Replace", "", "Find and Replace (Ctrl + H)", function () { if (composing) { finish(); } openFind(); }); }
+    if (spells) { ribbonButton("wd-rb-spell", "Check spelling", "", "Check spelling and grammar (F7)", function () { if (composing) { finish(); } spellNext(sel.a, true); }); }
 
     var saveBox = elx("div", "wd-savebox");
     saveBox.hidden = true;
+    var toolBox = elx("div", "wd-savebox wd-toolbox");   // Find and Replace, or a spelling suggestion
+    toolBox.hidden = true;
+    var web = cfg.web ? webBox() : null;
     var desk = elx("div", "wd-desk");
     var page = elx("div", "wd-page");
     page.setAttribute("contenteditable", "true");
@@ -322,7 +411,8 @@
     var bar = elx("div", "wd-statusbar"), wordsEl = elx("span", null, "");
     bar.appendChild(elx("span", null, "Page 1 of 1"));
     bar.appendChild(wordsEl);
-    [titleBar, ribbon, saveBox, desk, bar].forEach(function (x) { app.appendChild(x); });
+    [titleBar, ribbon, saveBox, toolBox, desk, bar].forEach(function (x) { app.appendChild(x); });
+    if (web) { root.appendChild(web); }
     root.appendChild(app);
 
     // Touch screens: phone keyboards have no Delete key and no arrow keys
@@ -331,7 +421,8 @@
     keys.setAttribute("aria-label", "Keys");
     [["\u25c0", "Move left", function () { move(charBefore(text(), sel.a !== sel.b ? sel.a + 1 : sel.a)); }],
       ["\u25b6", "Move right", function () { move(charAfter(text(), sel.a !== sel.b ? sel.b - 1 : sel.b)); }],
-      ["Backspace", "Backspace", function () { erase("back"); }], ["Delete", "Delete", function () { erase("fwd"); }]].forEach(function (d) {
+      ["Backspace", "Backspace", function () { erase("back"); }], ["Delete", "Delete", function () { erase("fwd"); }]].concat(!has("select") ? [] : [
+        ["Select word", "Select word", pickWord], ["Select paragraph", "Select paragraph", pickPara]]).forEach(function (d) {
       var b = elx("button", "wd-key", d[0]);
       b.type = "button";
       b.setAttribute("aria-label", d[1]);
@@ -353,24 +444,46 @@
     function text() { return textOf(paras); }
 
     // --- Drawing. Only paragraphs that look different are drawn again, so a phone keyboard is not disturbed while it is writing a word
-    function lineHtml(t) {
+    function lineHtml(t, looks) {   // looks: a class for each character, or nothing
       var h = t.split("\u000b").map(function (bit) {
-        return marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>') : escHtml(bit);
+        var from = 0, out = "", cls = looks ? looks.splice(0, bit.length + 1) : null;
+        while (cls && from < bit.length) {
+          var to = from + 1;
+          while (to < bit.length && cls[to] === cls[from]) { to++; }
+          out += cls[from] ? '<span class="' + cls[from] + '">' + bitHtml(bit.slice(from, to)) + "</span>" : bitHtml(bit.slice(from, to));
+          from = to;
+        }
+        return cls ? out : bitHtml(bit);
       }).join('<br data-lb="">');
       return h === "" || /\u000b$/.test(t) ? h + "<br>" : h;
+    }
+    function bitHtml(bit) { return marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
+    function paint() {   // the classes for each paragraph: looks, spelling marks and found words. null where there are none
+      var all = paras.map(function (p) { return p.m ? unpack(p).map(function (l) { return l ? "wd-look wd-look-" + l : ""; }) : null; });
+      var add = function (h, cls) {
+        var f = find(paras, h.a), list = all[f.i] || (all[f.i] = paras[f.i].t.split("").map(function () { return ""; }));
+        for (var k = f.o; k < f.o + h.b - h.a; k++) { list[k] = (list[k] ? list[k] + " " : "") + cls; }
+      };
+      if (spells) { slips().forEach(function (h) { add(h, h.grammar ? "wd-err wd-err-g" : "wd-err"); }); }
+      hits.forEach(function (h) { add(h, hit && h.a === hit.a ? "wd-hit is-now" : "wd-hit"); });
+      return all;
     }
     function draw() {
       if (!composing) { drawPage(); }   // never while a phone keyboard is in the middle of a word
       page.classList.toggle("has-marks", marks);
-      var n = countWords(paras);
-      wordsEl.textContent = n + (n === 1 ? " word" : " words");
+      showCount();
       undoBtn.disabled = !undo.length;
       redoBtn.disabled = !redo.length;
       drawTitle();
     }
+    function showCount() {
+      var n = countWords(paras), some = has("select") && sel.a !== sel.b ? countWords([{ t: text().slice(sel.a, sel.b) }]) : 0;
+      wordsEl.textContent = (some ? some + " of " : "") + n + (n === 1 ? " word" : " words");
+    }
     function drawPage() {
+      var cl = paint();
       paras.forEach(function (p, i) {
-        var node = page.childNodes[i], want = lineHtml(p.t), cls = "wd-p" + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "");
+        var node = page.childNodes[i], want = lineHtml(p.t, cl[i]), cls = "wd-p" + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "");
         if (!node || node.nodeName !== "P") {
           var fresh = elx("p");
           if (node) { page.replaceChild(fresh, node); } else { page.appendChild(fresh); }
@@ -420,13 +533,13 @@
       draw();
       if (o.onChange) { o.onChange(writeEdits(paras, saved, start, startSaved(cfg))); }
     }
-    function change(a, b, put, kind) {
-      var next = replace(paras, a, b, put);
+    function change(a, b, put, kind, looks) {
+      var next = replace(paras, a, b, put, looks);
       if (!next) {
         say("That text is part of the question, so it is locked. Type above it or below it: press Enter to start a new paragraph.", true);
         return false;
       }
-      if (textOf(next) === text()) { return true; }
+      if (same(next, paras)) { return true; }
       // Undo takes back one word at a time, or one run of Backspace or Delete
       var old = text(), join = kind && kind === lastKind && sel.a === a && !redo.length && undo.length &&
         !(kind === "type" && /\S/.test(put) && /[\s\u000b]$/.test(old.slice(0, a)));
@@ -441,7 +554,7 @@
       changed();
       return true;
     }
-    function edit(a, b, put, kind) { change(a, b, put, kind); draw(); showSel(); follow(); }
+    function edit(a, b, put, kind, looks) { var ok = change(a, b, put, kind, looks); draw(); showSel(); follow(); return ok; }
     function erase(how) {
       var t = text(), a = sel.a, b = sel.b;
       if (a === b) {
@@ -516,7 +629,7 @@
         if (ra !== null && rb !== null) { sel = { a: Math.min(ra, rb), b: Math.max(ra, rb) }; }
       }
       if (type === "insertText" || type === "insertReplacementText") { edit(sel.a, sel.b, put || "", type === "insertText" ? "type" : ""); }
-      else if (type === "insertFromPaste") { edit(sel.a, sel.b, put || "", ""); }   // the words only, no formats
+      else if (type === "insertFromPaste") { paste(put || "", textOnly); textOnly = false; }
       else if (type === "insertParagraph") { edit(sel.a, sel.b, "\n", ""); }
       else if (type === "insertLineBreak") { edit(sel.a, sel.b, "\u000b", ""); }
       else if (type === "deleteContentBackward") { erase("back"); }
@@ -537,7 +650,13 @@
     page.addEventListener("keydown", function (e) {
       if (e.isComposing || e.keyCode === 229) { return; }
       var ctrl = (MAC ? e.metaKey : e.ctrlKey) && !e.altKey, k = (e.key || "").toLowerCase();
+      textOnly = false;
+      if (has("find") && k === "h" && e.ctrlKey && !e.altKey) { e.preventDefault(); openFind(); return; }   // Ctrl + H on a Mac too
+      if (spells && k === "f7") { e.preventDefault(); spellNext(sel.a, true); return; }
       if (!ctrl) { if (/^(arrow|home|end|page)/.test(k)) { lastKind = ""; } return; }
+      if (k === "a") { e.preventDefault(); pick(0, text().length); return; }
+      if (k === "v" && e.shiftKey) { textOnly = true; }   // the browser sends the paste next
+      if (k === "f" && has("find")) { e.preventDefault(); openFind(); return; }
       if (k === "z") { e.preventDefault(); if (e.shiftKey) { goForward(); } else { goBack(); } }
       else if (k === "y") { e.preventDefault(); goForward(); }
       else if (k === "s" && !e.shiftKey) { e.preventDefault(); doSave(); }
@@ -545,19 +664,289 @@
       else if ((k === "home" || k === "end") && !e.shiftKey) { e.preventDefault(); move(k === "home" ? 0 : text().length); }
     });
     page.addEventListener("copy", copyOut);
-    page.addEventListener("cut", function (e) { if (copyOut(e)) { edit(sel.a, sel.b, "", ""); } });
+    page.addEventListener("cut", function (e) { if (copyOut(e)) { cutOut(); } });
     function copyOut(e) {
       readSel();
       if (sel.a === sel.b || !e.clipboardData) { return false; }
-      e.clipboardData.setData("text/plain", text().slice(sel.a, sel.b).replace(/\u000b/g, "\n"));
+      take();
+      e.clipboardData.setData("text/plain", CLIP.text);
       e.preventDefault();
+      if (has("clip") && e.type === "copy") { say("Copied. Click where you want the text, then paste."); }
       return true;
+    }
+
+    // --- The clipboard. Looks stay with text cut or copied on our pages; text from other programs comes in as words only
+    var textOnly = false;
+    function take() {
+      var t = text(), bit = t.slice(sel.a, sel.b), looks = [];
+      paras.forEach(function (p, i) { looks = looks.concat(i ? [""] : [], unpack(p)); });
+      looks = looks.slice(sel.a, sel.b);
+      // The last paragraph has no paragraph mark of its own in the data. Taken whole, it is given one, as in Word
+      if (sel.b === t.length && paras.length > 1 && (sel.a === 0 || t.charAt(sel.a - 1) === "\n")) { bit += "\n"; looks.push(""); }
+      CLIP = { text: bit.replace(/\u000b/g, "\n"), raw: bit, looks: looks,
+        smart: isLetter(bit.charAt(0)) && /\S$/.test(bit) && !isLetter(t.charAt(sel.a - 1)) && !isLetter(t.charAt(sel.b)) };
+    }
+    function cutOut() {   // whole words take one of the spaces beside them away too, as in Word
+      var t = text(), a = sel.a, b = sel.b;
+      if (CLIP.smart && t.charAt(b) !== "" && /[ .,!?;:\n]/.test(t.charAt(b)) && t.charAt(a - 1) === " ") { a--; }
+      else if (CLIP.smart && t.charAt(b) === " " && (a === 0 || t.charAt(a - 1) === "\n")) { b++; }
+      if (edit(a, b, "", "")) { say("Cut. The text is on the clipboard. Click where you want it, then paste."); }
+    }
+    function paste(words, plain) {
+      var t = text(), a = sel.a, b = sel.b, mine = CLIP && clean(words) === CLIP.text, put = mine ? CLIP.raw : clean(words), looks = mine && !plain ? CLIP.looks : null, f = find(paras, a);
+      if (plain) { var side = f.o ? unpack(paras[f.i])[f.o - 1] : ""; looks = put.split("").map(function () { return side; }); }   // the look of the text before it
+      if (!put) { return; }
+      if (mine && CLIP.smart) {   // a space between words that would touch
+        if (isLetter(t.charAt(a - 1)) || /[.,!?;:]/.test(t.charAt(a - 1))) { put = " " + put; looks = looks && [looks[0] && plain ? looks[0] : ""].concat(looks); }
+        if (isLetter(t.charAt(b))) { put += " "; looks = looks && looks.concat([""]); }
+      }
+      if (edit(a, b, put, "", looks || undefined) && has("clip")) { say(plain ? "Pasted the words only." : "Pasted."); }
+    }
+    function cutCopy(what) {
+      if (composing) { finish(); }
+      if (focused()) { readSel(); }
+      if (sel.a === sel.b) { say("Select some text first.", true); return; }
+      if (!focused()) { page.focus({ preventScroll: true }); showSel(); }
+      var done = false;
+      try { done = DOC.execCommand(what); } catch (e) { /* the browser said no: use our own clipboard */ }
+      if (!done || !CLIP) { take(); if (what === "cut") { cutOut(); } else { say("Copied. Click where you want the text, then paste."); } }
+    }
+    function pasteButton(plain) {
+      if (composing) { finish(); }
+      if (focused()) { readSel(); } else { page.focus({ preventScroll: true }); showSel(); }
+      if (!CLIP) { say("The clipboard is empty. Select some text and click Copy or Cut first." + (cfg.web ? " You can copy the text on the web page above." : ""), true); return; }
+      paste(CLIP.text, plain);
+    }
+    function webBox() {   // a small web page with text to copy
+      var box = elx("div", "wd-web"), words = elx("p", "wd-web-text"), b = elx("button", "quiz-button pdf-secondary", "Copy this text");
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", "Web page: " + cfg.web.title);
+      box.appendChild(elx("p", "wd-web-bar", cfg.web.title));
+      words.appendChild(elx("span", "wd-look wd-look-web", cfg.web.t));
+      box.appendChild(words);
+      box.appendChild(b);
+      b.type = "button";
+      var grab = function (t) { CLIP = { text: clean(t), raw: clean(t), looks: t.split("").map(function () { return "web"; }), smart: false }; say("Copied from the web page. Click your page where you want the text, then paste."); };
+      b.addEventListener("click", function () {
+        grab(cfg.web.t);
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(cfg.web.t).catch(function () { /* our own clipboard has it */ }); }
+      });
+      words.addEventListener("copy", function (e) {
+        var t = String(window.getSelection());
+        if (t && e.clipboardData) { grab(t); e.clipboardData.setData("text/plain", t); e.preventDefault(); }
+      });
+      return box;
+    }
+
+    // --- Selecting
+    function pick(a, b) {
+      sel = { a: a, b: b };
+      lastKind = "";
+      if (!focused()) { page.focus({ preventScroll: true }); }
+      showSel();
+      showCount();
+    }
+    function pickWord() {
+      var t = text(), a = sel.a, b = sel.a;
+      if (!isLetter(t.charAt(a)) && !isLetter(t.charAt(a - 1))) { say("Tap a word first, then Select word.", true); return; }
+      while (isLetter(t.charAt(a - 1))) { a--; }
+      while (isLetter(t.charAt(b))) { b++; }
+      pick(a, b);
+    }
+    function pickPara() {   // from the start of the paragraph to its end, with its paragraph mark
+      var t = text(), a = sel.a, b = sel.b > sel.a && t.charAt(sel.b - 1) === "\n" ? sel.b - 1 : sel.b;
+      a = t.lastIndexOf("\n", a - 1) + 1;
+      if (sel.a === 0) { a = 0; }
+      b = t.indexOf("\n", b);
+      pick(a, b < 0 ? t.length : b + 1);
+    }
+    page.addEventListener("dblclick", function () {   // some browsers take the space after the word too
+      if (!readSel()) { return; }
+      var bit = text().slice(sel.a, sel.b);
+      if (/\S\s+$/.test(bit)) { pick(sel.a, sel.a + bit.replace(/\s+$/, "").length); }
+    });
+    page.addEventListener("click", function (e) {
+      if (e.detail === 3 && readSel()) { pickPara(); }
+    });
+    page.addEventListener("mousedown", function (e) {   // a click in the left margin selects the line beside it, as in Word
+      if (e.button || e.detail > 1 || !has("select") || !window.getSelection().modify) { return; }
+      var line = Array.prototype.filter.call(page.childNodes, function (p) { var r = p.getBoundingClientRect(); return e.clientY >= r.top && e.clientY <= r.bottom; })[0];
+      if (!line || e.clientX >= line.getBoundingClientRect().left - 2) { return; }
+      var x = line.getBoundingClientRect().left + 3, c = DOC.caretPositionFromPoint ? DOC.caretPositionFromPoint(x, e.clientY) : null;
+      var g = !c && DOC.caretRangeFromPoint ? DOC.caretRangeFromPoint(x, e.clientY) : null, node = c ? c.offsetNode : g && g.startContainer, off = c ? c.offset : g && g.startOffset;
+      if (!node || !page.contains(node)) { return; }
+      e.preventDefault();
+      page.focus({ preventScroll: true });
+      var s = window.getSelection();
+      s.collapse(node, off);
+      s.modify("move", "backward", "lineboundary");
+      s.modify("extend", "forward", "lineboundary");
+      readSel();
+      lastKind = "";
+      showCount();
+    });
+
+    // --- Find and Replace, and spelling: both use the box under the buttons
+    function shutTool(back) {
+      toolBox.hidden = true;
+      toolBox.textContent = "";
+      hits = [];
+      hit = null;
+      draw();
+      if (back) { page.focus({ preventScroll: true }); showSel(); }
+    }
+    function toolStart(title) {
+      toolBox.textContent = "";
+      toolBox.hidden = false;
+      toolBox.setAttribute("role", "group");
+      toolBox.setAttribute("aria-label", title);
+      toolBox.appendChild(elx("p", "wd-savebox-title", title));
+      toolBox.onkeydown = function (e) { if (e.key === "Escape") { e.preventDefault(); shutTool(true); } };
+    }
+    function toolButton(row, label, main, fn) {
+      var b = elx("button", "quiz-button" + (main ? "" : " pdf-secondary"), label);
+      b.type = "button";
+      b.addEventListener("click", fn);
+      row.appendChild(b);
+      return b;
+    }
+    function showSpot(h) {   // scrolls the page so the found word can be seen (inside the page box in full screen)
+      var el = page.querySelector(".wd-hit.is-now");
+      if (h && el) { el.scrollIntoView({ block: "nearest", behavior: "instant" }); }
+    }
+    function openFind() {
+      var start0 = sel.a !== sel.b && text().slice(sel.a, sel.b).indexOf("\n") < 0 ? text().slice(sel.a, sel.b) : "";
+      toolStart("Find and Replace");
+      var field = function (label, cls, value) {
+        var l = elx("label", "wd-field"), i = elx("input", cls);
+        l.appendChild(elx("span", null, label));
+        i.type = "text";
+        i.autocomplete = "off";
+        i.spellcheck = false;
+        i.setAttribute("autocapitalize", "off");
+        i.value = value;
+        l.appendChild(i);
+        toolBox.appendChild(l);
+        return i;
+      };
+      var tick = function (label, cls) {
+        var l = elx("label", "wd-tick"), i = elx("input", cls);
+        i.type = "checkbox";
+        l.appendChild(i);
+        l.appendChild(elx("span", null, label));
+        ticks.appendChild(l);
+        i.addEventListener("change", look);
+        return i;
+      };
+      var what = field("Find what", "wd-find-what", start0), put = field("Replace with", "wd-find-put", ""), ticks = elx("p", "wd-ticks");
+      toolBox.appendChild(ticks);
+      var match = tick("Match case", "wd-find-match"), whole = tick("Find whole words only", "wd-find-whole");
+      var msg = elx("p", "wd-tool-msg"), row = elx("p", "wd-savebox-buttons"), from = sel.a;
+      msg.setAttribute("role", "status");
+      var opts = function () { return { match: match.checked, whole: whole.checked }; };
+      function look() {
+        hits = findAll(paras, what.value, opts());
+        hit = null;
+        draw();
+        msg.textContent = !what.value ? "" : hits.length ? hits.length + (hits.length === 1 ? " match" : " matches") : "No matches.";
+      }
+      function next() {
+        look();
+        if (!what.value) { msg.textContent = "Type the words to find first."; what.focus(); return; }
+        if (!hits.length) { return; }
+        hit = hits.filter(function (h) { return h.a >= from; })[0] || hits[0];
+        from = hit.b;
+        sel = { a: hit.a, b: hit.b };
+        draw();
+        showSpot(hit);
+        msg.textContent = "Match " + (hits.indexOf(hit) + 1) + " of " + hits.length;
+      }
+      what.addEventListener("input", function () { from = 0; look(); });
+      toolButton(row, "Find Next", true, next);
+      toolButton(row, "Replace", false, function () {
+        if (!hit) { next(); return; }   // as in Word: the first click finds a match, the next one changes it
+        var h = hit, now = text().slice(h.a, h.b), word = likeCase(now, put.value, match.checked);
+        if (change(h.a, h.b, word, "")) { from = h.a + word.length; }
+        next();
+        if (!hits.length) { msg.textContent = "Changed. There are no more matches."; }
+      });
+      toolButton(row, "Replace All", false, function () {
+        if (!what.value) { next(); return; }
+        var res = replaceAll(paras, what.value, put.value, opts());
+        if (res.n) { swapIn(res.paras); }
+        look();
+        msg.textContent = res.n ? "All done. " + res.n + (res.n === 1 ? " change was made." : " changes were made.") : "No matches, so nothing was changed.";
+      });
+      toolButton(row, "Close", false, function () { shutTool(true); });
+      toolBox.insertBefore(msg, null);
+      toolBox.appendChild(row);
+      what.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); next(); } });
+      look();
+      what.focus();
+      what.select();
+    }
+    function swapIn(next) {   // many changes at once, one step for Undo
+      undo.push({ p: paras, a: sel.a, b: sel.b });
+      redo = [];
+      paras = next;
+      sel = { a: 0, b: 0 };
+      lastKind = "";
+      changed();
+    }
+
+    function slips() {   // the marked words, in order: [{a, b, fix, grammar}]
+      var out = [];
+      [["spell", false], ["grammar", true]].forEach(function (k) {
+        Object.keys(cfg[k[0]] || {}).forEach(function (w) {
+          if (ignored[w]) { return; }
+          findAll(paras, w, { whole: true }).forEach(function (h) { out.push({ a: h.a, b: h.b, word: w, fix: cfg[k[0]][w], grammar: k[1] }); });
+        });
+      });
+      return out.sort(function (x, y) { return x.a - y.a; });
+    }
+    function spellNext(from, first) {
+      var list = slips(), s = list.filter(function (x) { return x.b > from; })[0] || list[0];
+      if (!s) { shutTool(true); say(first ? "There are no marked words." : "The check is finished. Now read your work yourself."); return; }
+      openSlip(s);
+    }
+    function openSlip(s) {
+      var words = text().slice(s.a, s.b);
+      hits = [{ a: s.a, b: s.b }];
+      hit = hits[0];
+      sel = { a: s.a, b: s.b };
+      draw();
+      toolStart(s.grammar ? "Grammar" : "Spelling");
+      var p = elx("p", "wd-slip"), row = elx("p", "wd-savebox-buttons");
+      p.appendChild(DOC.createTextNode(s.grammar ? "Check these words: " : "Not in the word list: "));
+      p.appendChild(elx("strong", null, words));
+      toolBox.appendChild(p);
+      s.fix.forEach(function (f) {
+        toolButton(row, likeCase(words, f), true, function () { var w = likeCase(words, f); if (change(s.a, s.b, w, "")) { spellNext(s.a + w.length); } });
+      });
+      toolButton(row, "Ignore", false, function () { ignored[s.word] = true; spellNext(s.b); });
+      toolButton(row, "Close", false, function () { shutTool(true); });
+      toolBox.appendChild(row);
+      row.firstChild.focus({ preventScroll: true });
+      showSpot(hit);
+    }
+    function slipAt(e) {
+      if (!e.target.closest || !e.target.closest(".wd-err")) { return null; }
+      var a = placeOf(page, e.target, 0);
+      return slips().filter(function (s) { return a >= s.a && a < s.b; })[0] || null;
+    }
+    page.addEventListener("contextmenu", function (e) {   // right-click a marked word, as in Word
+      var s = spells && slipAt(e);
+      if (s) { e.preventDefault(); openSlip(s); }
+    });
+    if (spells && window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+      page.addEventListener("click", function (e) { var s = !composing && slipAt(e); if (s) { openSlip(s); } });
     }
     ["dragstart", "drop"].forEach(function (n) { page.addEventListener(n, function (e) { e.preventDefault(); }); });
     DOC.addEventListener("selectionchange", function () {    // the cursor moved: the next typing is a new step for Undo
       if (composing || !focused()) { return; }
       var was = sel.b;
       if (readSel() && sel.b !== was) { lastKind = ""; }
+      if (has("select")) { showCount(); }
     });
     page.addEventListener("focus", function () { app.classList.add("is-on"); setTimeout(follow, 350); });
     page.addEventListener("blur", function () { app.classList.remove("is-on"); if (composing) { finish(); } });
@@ -630,6 +1019,10 @@
       lastKind = "";
       composing = false;
       saveBox.hidden = true;
+      toolBox.hidden = true;
+      hits = [];
+      hit = null;
+      ignored = {};
       page.textContent = "";
       draw();
       showSel();
@@ -651,8 +1044,10 @@
         else if (saved) { saved.text = textOf(paras); }
         sel = { a: text().length, b: text().length };
         lastKind = "";
-        draw();
+        shutTool(false);
+        if (s.select) { var at = text().indexOf(s.select); pick(at, at + s.select.length); }
       },
+      selected: function () { return text().slice(sel.a, sel.b); },
       focus: function () { page.focus(); }
     };
   }
@@ -701,7 +1096,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       pg.finish();
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
-      var results = runChecks(task.checks || [], pg.paras(), { saved: pg.saved() });
+      var results = runChecks(task.checks || [], pg.paras(), { saved: pg.saved(), selected: pg.selected() });
       var passed = results.every(function (m) { return m.ok; });
       items.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -787,7 +1182,7 @@
 
   var api = { colour: escHtml, editor: makeEditor, buildPage: buildPage, runChecks: runChecks, replace: replace, startParas: startParas, startSaved: startSaved, textOf: textOf,
     countWords: countWords, parseSolution: parseSolution, readEdits: readEdits, writeEdits: writeEdits, badName: badName, charBefore: charBefore,
-    charAfter: charAfter, wordBefore: wordBefore, wordAfter: wordAfter };
+    charAfter: charAfter, wordBefore: wordBefore, wordAfter: wordAfter, findAll: findAll, replaceAll: replaceAll, unpack: unpack };
   if (typeof window !== "undefined") { window.WordCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());
