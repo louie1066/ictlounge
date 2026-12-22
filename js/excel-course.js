@@ -123,7 +123,8 @@
   /* ---------- 3. Formula engine ---------- */
 
   function SyntaxErr(msg) { this.msg = msg; }
-  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK", "AND", "OR", "NOT", "VLOOKUP", "HLOOKUP", "XLOOKUP"];
+  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK", "AND", "OR", "NOT", "VLOOKUP", "HLOOKUP", "XLOOKUP",
+    "LEFT", "RIGHT", "MID", "FIND", "LEN", "TRIM", "VALUE"];   // the last line: Excel Advanced, Section 2
 
   /* A reference to another sheet or file: Prices!A2, 'Price list'!A2, prices.csv!A2 or [prices.csv]prices!A2. The key of such a cell is
      the sheet's name in capitals, ! and the cell: PRICES!A2. */
@@ -452,11 +453,45 @@
     if (a[3] && a[3].type !== "blank") { return evalNode(a[3], get); }
     throw new XlError("#N/A");
   }
+  /* Text functions (Excel Advanced, Section 2). Each takes single cells, not ranges. LEFT, RIGHT, MID and TRIM always give text, even
+     when it is all digits; FIND and LEN give a number; VALUE turns text that looks like a number (450, $5, 50%, a date) into one. */
+  function textFn(node, get) {
+    var name = node.name, a = node.args;
+    var str = function (i) { return toText(evalNode(a[i], get)); };
+    var whole = function (i, none, least) {   // a whole number, cut down as Excel does; "none" when that part is left out
+      if (a.length <= i) { return none; }
+      var n = Math.trunc(toNum(evalNode(a[i], get)));
+      if (n < least) { throw new XlError("#VALUE!"); }
+      return n;
+    };
+    var s, n, at;
+    switch (name) {
+      case "LEFT": needArgs(node, 1, 2); s = str(0); return s.slice(0, whole(1, 1, 0));
+      case "RIGHT": needArgs(node, 1, 2); s = str(0); n = whole(1, 1, 0); return n ? s.slice(-n) : "";
+      case "MID": needArgs(node, 3, 3); s = str(0); at = whole(1, 1, 1); n = whole(2, 0, 0); return s.slice(at - 1, at - 1 + n);
+      case "FIND":   // capitals matter, and there are no wildcards
+        needArgs(node, 2, 3);
+        var want = str(0);
+        s = str(1); at = whole(2, 1, 1);
+        n = at > s.length + 1 ? -1 : s.indexOf(want, at - 1);
+        if (n < 0) { throw new XlError("#VALUE!"); }
+        return n + 1;
+      case "LEN": needArgs(node, 1, 1); return str(0).length;
+      case "TRIM": needArgs(node, 1, 1); return str(0).replace(/ +/g, " ").replace(/^ | $/g, "");
+      default:   // VALUE
+        needArgs(node, 1, 1);
+        var v = evalNode(a[0], get);
+        if (isErr(v)) { throw v; }
+        if (typeof v === "boolean" || (typeof v === "string" && v.charAt(0) === "'")) { throw new XlError("#VALUE!"); }
+        return toNum(v);
+    }
+  }
   function callFn(node, get) {
     var name = node.name, args = node.args;
     if (FUNCS.indexOf(name) === -1) { throw new XlError("#NAME?"); }
     var nums, total;
     switch (name) {
+      case "LEFT": case "RIGHT": case "MID": case "FIND": case "LEN": case "TRIM": case "VALUE": return textFn(node, get);
       case "SUM": needArgs(node, 1, 255); return numbersOf(args, get).reduce(function (s, x) { return s + x; }, 0);
       case "AVERAGE":
         needArgs(node, 1, 255);
@@ -3602,6 +3637,7 @@
         var text = showF ? raw : fmtValue(v, f, raw);
         td.className = td.className.replace(/\s?xl-k-\w+/g, "") + (showF ? " xl-k-raw" : " xl-k-" + k);
         td.firstChild.textContent = text;
+        td.classList.toggle("xl-sp", /^ |  | $/.test(text) && !f.wr);   // extra spaces show, as in Excel
         td.classList.toggle("is-bold", !!f.b);
         td.classList.toggle("is-italic", !!f.i);
         td.classList.toggle("is-wrap", !!f.wr);

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The text 12 kg in five numbered boxes. FIND of a space gives 3 and FIND of a small k gives 4. FIND of a capital K gives the error #VALUE! because capital and small letters are different</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">FIND gives a position</text>
+  <rect x="152" y="64" width="64" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="184.0" y="107.52" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="184.0" y="152" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="220" y="64" width="64" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="252.0" y="107.52" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <text x="252.0" y="152" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="288" y="64" width="64" height="64" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320.0" y="152" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="356" y="64" width="64" height="64" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="388.0" y="107.52" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">k</text>
+  <text x="388.0" y="152" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="424" y="64" width="64" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="456.0" y="107.52" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">g</text>
+  <text x="456.0" y="152" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="24" y="184" width="592" height="80" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="44" y="234" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=FIND(" ",A2)</text>
+  <text x="596" y="218" font-size="25" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <text x="596" y="248" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">the space is number 3</text>
+  <rect x="24" y="276" width="592" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="44" y="326" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=FIND("k",A2)</text>
+  <text x="596" y="310" font-size="25" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <text x="596" y="340" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">the small k is number 4</text>
+  <rect x="24" y="368" width="592" height="80" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="44" y="418" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=FIND("K",A2)</text>
+  <text x="596" y="402" font-size="25" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">#VALUE!</text>
+  <text x="596" y="432" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">there is no capital K</text>
+</svg>

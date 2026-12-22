@@ -16,7 +16,7 @@
      "Protect sheet", "Unprotect sheet", "Protect workbook", "Unprotect workbook", "Rename sheet Sheet2 to Prices", "Note on B2: text",
      "Comment on B2: text", "Reply on B2: text", "Delete note B2", "Input message B4:B8: Title | Text".
    Checks ("on": 2 looks at the second sheet): uses_ref ("refs": ["$A3", "B$2"] all appear, typed exactly so), uses_sheet ("sheet": "Prices"),
-     values ("cell": "B4:D8", "is": rows of results, "formula": true), frozen ("at": "B2", or "" for none), note ("kind": "note" or "comment", "has", "replies"), no_note,
+     values ("cell": "B4:D8", "is": rows of results, "formula": true, "exact": true if spaces and capitals must match), frozen ("at": "B2", or "" for none), note ("kind": "note" or "comment", "has", "replies"), no_note,
      unlocked ("cell": the only cells that are unlocked, such as "B4:B8"), sheet_protected, workbook_protected, sheet_name ("n": 1 or 2, "is"),
      input_message ("cell": every cell in the range shows a message).
 
@@ -186,6 +186,9 @@
         for (var col = b.c1; col <= b.c2 && !got; col++) {
           var k = X.refKey(col, r), v = sh.value(k), want = c.is[r - b.r1][col - b.c1];
           if (!X.sameValue(v, want, 1e-9)) { got = k + " shows " + (X.display(v) || "nothing") + " but should show " + want; }
+          else if (c.exact && typeof want === "string" && v !== want) {   // the letters match, so it is a space or a capital letter
+            got = k + (v.toLowerCase() === want.toLowerCase() ? " has different capital letters from \"" : " has an extra space. It should be \"") + want + "\"";
+          }
           else if (c.formula && !X.isFormula(cells[k] || "")) { got = k + " is typed, not a formula"; }
         }
       }
