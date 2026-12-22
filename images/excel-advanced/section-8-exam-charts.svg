@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A combination chart with blue columns from Monday to Friday and an orange line. The columns use the scale on the left, from 0 to 500, and the line uses the scale on the right, from 0 to 30</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <text x="240" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two scales, one chart</text>
+  <rect x="14" y="54" width="452" height="272" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="80.0" y="210.0" width="47.4" height="72.0" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="105.2" y="307" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Mon</text>
+  <rect x="146.4" y="186.0" width="47.4" height="96.0" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="171.60000000000002" y="307" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tue</text>
+  <rect x="212.8" y="158.0" width="47.4" height="124.0" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="238.0" y="307" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Wed</text>
+  <rect x="279.2" y="110.0" width="47.4" height="172.0" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="304.40000000000003" y="307" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Thu</text>
+  <rect x="345.6" y="126.0" width="47.4" height="156.0" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="370.8" y="307" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fri</text>
+  <path d="M72 282H404" stroke="#1e293b" stroke-width="3"/>
+  <path d="M105 162 L172 142 L238 122 L304 95 L371 102" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="105" cy="162" r="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2"/>
+  <circle cx="172" cy="142" r="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2"/>
+  <circle cx="238" cy="122" r="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2"/>
+  <circle cx="304" cy="95" r="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2"/>
+  <circle cx="371" cy="102" r="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2"/>
+  <text x="64" y="289.0" font-size="20" text-anchor="end" fill="#1e40af" font-weight="700" xml:space="preserve">0</text>
+  <text x="64" y="189.0" font-size="20" text-anchor="end" fill="#1e40af" font-weight="700" xml:space="preserve">250</text>
+  <text x="64" y="89.0" font-size="20" text-anchor="end" fill="#1e40af" font-weight="700" xml:space="preserve">500</text>
+  <text x="412" y="289.0" font-size="20" text-anchor="start" fill="#9a3412" font-weight="700" xml:space="preserve">0</text>
+  <text x="412" y="189.0" font-size="20" text-anchor="start" fill="#9a3412" font-weight="700" xml:space="preserve">15</text>
+  <text x="412" y="89.0" font-size="20" text-anchor="start" fill="#9a3412" font-weight="700" xml:space="preserve">30</text>
+</svg>

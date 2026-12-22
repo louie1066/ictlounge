@@ -1,0 +1,1327 @@
+{
+ "title": "Section 8 Notes: Exam Charts",
+ "summary": "Notes for Excel Advanced Section 8: separate ranges, comparative and combination charts, the secondary axis, axis scales, labels and pie sectors.",
+ "concepts": [
+  {
+   "id": "charts-from-separate-ranges",
+   "lesson": "charts-from-separate-ranges",
+   "title": "Charts from separate ranges",
+   "intro": "<p>A table often has more columns than you need. Select only the columns that the question asks for.</p>",
+   "terms": [
+    {
+     "term": "Separate ranges",
+     "say": "Cells that are not next to each other. Hold Ctrl to select them together.",
+     "eg": "A1:A6 and D1:D6"
+    },
+    {
+     "term": "Contiguous",
+     "say": "Cells that are next to each other, in one block.",
+     "eg": "A1:C6"
+    },
+    {
+     "term": "Non-contiguous",
+     "say": "The exam word for separate ranges.",
+     "eg": "A1:A6,D1:D6",
+     "mark": ","
+    }
+   ],
+   "steps": [
+    "Find the columns that the question names.",
+    "Drag over the first range, with its heading.",
+    "Hold Ctrl and drag over the next range. Use the same rows.",
+    "Choose Insert > Charts and pick the chart type."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/separate-ranges.svg",
+     "alt": "A table with four columns. The Plant and Sold columns are green, because they are selected. The two columns in between are grey. An arrow goes to a column chart of the plants sold",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Charts",
+    "mouse": "Drag over the first range. Hold Ctrl and drag over the next one.",
+    "mac": "Hold Command, not Ctrl",
+    "note": "You can also type both ranges in the Name Box with a comma between them, such as <strong>A1:A6,D1:D6</strong>. Then press Enter."
+   },
+   "example": {
+    "title": "Cakes sold",
+    "intro": "<p>This chart uses <strong>A1:A4</strong> and <strong>D1:D4</strong>. Click <strong>Select Data…</strong> to see the ranges.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Cake",
+      "B1": "Price",
+      "C1": "Eggs",
+      "D1": "Sold",
+      "A2": "Lemon",
+      "B2": "4",
+      "C2": "2",
+      "D2": "22",
+      "A3": "Carrot",
+      "B3": "5",
+      "C3": "3",
+      "D3": "16",
+      "A4": "Honey",
+      "B4": "3",
+      "C4": "1",
+      "D4": "28"
+     },
+     "cols": 5,
+     "rows": 5,
+     "adv": [
+      "charts"
+     ],
+     "widths": {
+      "A": 72,
+      "B": 60,
+      "C": 60,
+      "D": 60
+     },
+     "state": {
+      "chart": {
+       "src": "A1:A4,D1:D4",
+       "type": "column",
+       "title": "Cakes sold"
+      }
+     },
+     "bold": [
+      "A1",
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ]
+    },
+    "explain": [
+     "The prices and the eggs are not in the chart.",
+     "The heading Sold is in the range, so Excel knows the name of the series."
+    ],
+    "excel": {
+     "exam": true,
+     "title": "Exam tip: read which columns",
+     "note": "The question names the data to use. Find those columns first. Leave out totals and averages, unless the question asks for them."
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "A1:D4",
+     "why": "The chart also draws the prices and the eggs.",
+     "right": "A1:A4,D1:D4"
+    },
+    {
+     "wrong": "A1:A4,D2:D4",
+     "why": "The ranges start on different rows, so the names and numbers do not match.",
+     "right": "A1:A4,D1:D4"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How many eggs?",
+     "task": "<p>Make a <strong>bar</strong> chart of the <strong>Eggs</strong> in each <strong>Cake</strong>. Give it the title <strong>Eggs in each cake</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Cake",
+       "B1": "Price",
+       "C1": "Eggs",
+       "D1": "Sold",
+       "A2": "Lemon",
+       "B2": "4",
+       "C2": "2",
+       "D2": "22",
+       "A3": "Carrot",
+       "B3": "5",
+       "C3": "3",
+       "D3": "16",
+       "A4": "Honey",
+       "B4": "3",
+       "C4": "1",
+       "D4": "28"
+      },
+      "cols": 5,
+      "rows": 5,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 60,
+       "C": 60,
+       "D": 60
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Cake",
+       "B1": "Price",
+       "C1": "Eggs",
+       "D1": "Sold",
+       "A2": "Lemon",
+       "B2": "4",
+       "C2": "2",
+       "D2": "22",
+       "A3": "Carrot",
+       "B3": "5",
+       "C3": "3",
+       "D3": "16",
+       "A4": "Honey",
+       "B4": "3",
+       "C4": "1",
+       "D4": "28"
+      },
+      "cols": 5,
+      "rows": 5,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 60,
+       "C": 60,
+       "D": 60
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "chart": {
+        "src": "A1:A4,C1:C4",
+        "type": "bar",
+        "swap": false,
+        "ser": null,
+        "title": "Eggs in each cake",
+        "x": null,
+        "y": null,
+        "y2": null,
+        "legend": false,
+        "lab": null,
+        "scale": {},
+        "out": {}
+       },
+       "wprot": false
+      }
+     },
+     "explain": "<p>Select A1:A4, add C1:C4 and click Bar. You can also type A1:A4,C1:C4 in the Name Box.</p>"
+    }
+   ],
+   "remember": [
+    "Select the first range, then hold Ctrl and select the next one.",
+    "Each range must start and end on the same rows.",
+    "Include the headings, so that the legend shows the right names.",
+    "Do not select the columns in between. They would be drawn too."
+   ]
+  },
+  {
+   "id": "comparative-charts",
+   "lesson": "comparative-charts",
+   "title": "Comparative charts",
+   "intro": "<p>A comparative chart answers questions such as: which one is bigger, this year or last year?</p>",
+   "terms": [
+    {
+     "term": "Comparative chart",
+     "say": "A chart that shows two or more series side by side.",
+     "eg": "small and large drinks"
+    },
+    {
+     "term": "Clustered",
+     "say": "The bars for each category stand next to each other in a small group.",
+     "eg": "Clustered Column",
+     "mark": "Clustered"
+    },
+    {
+     "term": "Switch Row/Column",
+     "say": "Swaps the categories and the series.",
+     "eg": "Chart Design > Switch Row/Column"
+    }
+   ],
+   "steps": [
+    "Select the names and two or more columns of numbers.",
+    "Choose Clustered Column, Clustered Bar or Line.",
+    "Look at the groups. Are the bars that you want to compare next to each other?",
+    "If not, choose Switch Row/Column.",
+    "Check that there is a legend."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/switch-row-column.svg",
+     "alt": "The same numbers in two charts. In the first chart, the groups are the drinks and the colours are the sizes. After Switch Row/Column, the groups are the sizes and the colours are the drinks",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Chart Design > Switch Row/Column",
+    "note": "Click the chart first, or you will not see the Chart Design tab."
+   },
+   "example": {
+    "title": "Pets in our street",
+    "intro": "<p>Click <strong>Switch Row/Column</strong> two times. Which chart is better for comparing dogs then and now?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pet",
+      "B1": "2 years ago",
+      "C1": "Now",
+      "A2": "Dogs",
+      "B2": "14",
+      "C2": "19",
+      "A3": "Cats",
+      "B3": "21",
+      "C3": "17",
+      "A4": "Rabbits",
+      "B4": "6",
+      "C4": "11"
+     },
+     "cols": 4,
+     "rows": 5,
+     "adv": [
+      "charts"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 92,
+      "C": 64
+     },
+     "state": {
+      "chart": {
+       "src": "A1:C4",
+       "type": "column",
+       "title": "Pets in our street",
+       "legend": true
+      }
+     },
+     "bold": [
+      "A1",
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "With the pets along the axis, the two years stand side by side.",
+     "There are more dogs and rabbits now, but fewer cats."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No legend",
+     "why": "Nobody knows which colour is which year.",
+     "right": "Add a legend"
+    },
+    {
+     "wrong": "Lines between dogs, cats and rabbits",
+     "why": "Pets do not change into each other. A line shows change over time.",
+     "right": "Use columns or bars"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "A chart for the report",
+     "task": "<p>Make a comparative <strong>column</strong> chart of the pets. Add the title <strong>Pets then and now</strong> and the axis titles <strong>Pet</strong> and <strong>Number of pets</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "2 years ago",
+       "C1": "Now",
+       "A2": "Dogs",
+       "B2": "14",
+       "C2": "19",
+       "A3": "Cats",
+       "B3": "21",
+       "C3": "17",
+       "A4": "Rabbits",
+       "B4": "6",
+       "C4": "11"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 92,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "2 years ago",
+       "C1": "Now",
+       "A2": "Dogs",
+       "B2": "14",
+       "C2": "19",
+       "A3": "Cats",
+       "B3": "21",
+       "C3": "17",
+       "A4": "Rabbits",
+       "B4": "6",
+       "C4": "11"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 92,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "chart": {
+        "src": "A1:C4",
+        "type": "column",
+        "swap": false,
+        "ser": null,
+        "title": "Pets then and now",
+        "x": "Pet",
+        "y": "Number of pets",
+        "y2": null,
+        "legend": true,
+        "lab": null,
+        "scale": {},
+        "out": {}
+       },
+       "wprot": false
+      }
+     },
+     "explain": "<p>The three columns are next to each other, so select A1:C4. Excel adds the legend, because there are two series.</p>"
+    }
+   ],
+   "remember": [
+    "A comparative chart needs a legend, so people know what each colour means.",
+    "Use columns or bars to compare amounts, and lines to compare changes over time.",
+    "If the wrong things are grouped together, choose Switch Row/Column."
+   ]
+  },
+  {
+   "id": "combination-charts-and-secondary-axis",
+   "lesson": "combination-charts-and-secondary-axis",
+   "title": "Combination charts and the secondary axis",
+   "intro": "<p>Sometimes two series have different units, such as people and dollars. Give each one its own scale.</p>",
+   "terms": [
+    {
+     "term": "Combination chart",
+     "say": "Two chart types in one chart, such as columns and a line. Excel calls it a combo chart.",
+     "eg": "sales and temperature"
+    },
+    {
+     "term": "Primary axis",
+     "say": "The main number scale, on the left.",
+     "eg": "0 to 500 ice creams"
+    },
+    {
+     "term": "Secondary axis",
+     "say": "A second number scale, on the right.",
+     "eg": "0 to 30 °C"
+    }
+   ],
+   "steps": [
+    "Select the names and the two series.",
+    "Choose Combo.",
+    "Make one series columns and the other series a line.",
+    "Tick Secondary Axis for one of them, usually the line.",
+    "Add a title to each axis, with the unit."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/two-number-scales.svg",
+     "alt": "A combination chart. Blue columns use the primary axis on the left, from 0 to 500 ice creams. An orange line uses the secondary axis on the right, from 0 to 30 degrees",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Recommended Charts > All Charts > Combo",
+    "note": "To change a chart that you already have, choose <strong>Chart Design > Change Chart Type > Combo</strong>."
+   },
+   "example": {
+    "title": "Bus riders and fares",
+    "intro": "<p>What happens to the riders when the fare goes up? Open <strong>Combo…</strong> and untick Secondary Axis to see why the chart needs it.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Month",
+      "B1": "Riders",
+      "C1": "Fare ($)",
+      "A2": "Jan",
+      "B2": "640",
+      "C2": "2",
+      "A3": "Feb",
+      "B3": "610",
+      "C3": "2",
+      "A4": "Mar",
+      "B4": "480",
+      "C4": "3",
+      "A5": "Apr",
+      "B5": "350",
+      "C5": "4"
+     },
+     "cols": 4,
+     "rows": 6,
+     "adv": [
+      "charts"
+     ],
+     "widths": {
+      "A": 68,
+      "B": 68,
+      "C": 76
+     },
+     "state": {
+      "chart": {
+       "src": "A1:C5",
+       "type": "combo",
+       "ser": [
+        {
+         "t": "column"
+        },
+        {
+         "t": "line",
+         "a2": true
+        }
+       ],
+       "title": "Bus riders and fares",
+       "x": "Month",
+       "y": "Riders",
+       "y2": "Fare ($)",
+       "legend": true
+      }
+     },
+     "bold": [
+      "A1",
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "When the fare goes up, fewer people take the bus.",
+     "Without the secondary axis, the fare is a flat line at the bottom."
+    ],
+    "excel": {
+     "path": "Chart Design > Add Chart Element > Axis Titles > Secondary Vertical",
+     "note": "The <strong>+</strong> button beside the chart adds axis titles too. Point to <strong>Axis Titles</strong> and click the small arrow."
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "Both series on the secondary axis",
+     "why": "They share one scale again, so nothing is better.",
+     "right": "Move only one series"
+    },
+    {
+     "wrong": "Axis titles that say “Axis Title”",
+     "why": "The reader cannot tell which scale is which.",
+     "right": "Riders on the left, Fare ($) on the right"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Make it again",
+     "task": "<p>Make a combination chart of the table: <strong>Riders</strong> as columns, and <strong>Fare ($)</strong> as a line on the secondary axis. Add the title <strong>Riders and fares</strong> and three axis titles.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Riders",
+       "C1": "Fare ($)",
+       "A2": "Jan",
+       "B2": "640",
+       "C2": "2",
+       "A3": "Feb",
+       "B3": "610",
+       "C3": "2",
+       "A4": "Mar",
+       "B4": "480",
+       "C4": "3",
+       "A5": "Apr",
+       "B5": "350",
+       "C5": "4"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 68,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Riders",
+       "C1": "Fare ($)",
+       "A2": "Jan",
+       "B2": "640",
+       "C2": "2",
+       "A3": "Feb",
+       "B3": "610",
+       "C3": "2",
+       "A4": "Mar",
+       "B4": "480",
+       "C4": "3",
+       "A5": "Apr",
+       "B5": "350",
+       "C5": "4"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 68,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "chart": {
+        "src": "A1:C5",
+        "type": "combo",
+        "swap": false,
+        "ser": [
+         {
+          "t": "column",
+          "a2": false
+         },
+         {
+          "t": "line",
+          "a2": true
+         }
+        ],
+        "title": "Riders and fares",
+        "x": "Month",
+        "y": "Riders",
+        "y2": "Fare ($)",
+        "legend": true,
+        "lab": null,
+        "scale": {},
+        "out": {}
+       },
+       "wprot": false
+      }
+     },
+     "explain": "<p>The secondary title is in + Elements only after you tick Secondary Axis.</p>"
+    }
+   ],
+   "remember": [
+    "Use a secondary axis when the two series have different units or very different sizes.",
+    "Give both number axes a title with the unit, or nobody knows which scale to read.",
+    "Put only one of the two series on the secondary axis."
+   ]
+  },
+  {
+   "id": "axis-scale-and-intervals",
+   "lesson": "axis-scale-and-intervals",
+   "title": "Axis scale and intervals",
+   "intro": "<p>The scale decides how a chart looks, so an exam question often gives you the numbers to use.</p>",
+   "terms": [
+    {
+     "term": "Scale",
+     "say": "The numbers along an axis, from the lowest to the highest.",
+     "eg": "0, 10, 20, 30, 40"
+    },
+    {
+     "term": "Axis minimum",
+     "say": "The number where the axis starts.",
+     "eg": "Minimum: 0",
+     "mark": "0"
+    },
+    {
+     "term": "Axis maximum",
+     "say": "The number where the axis ends.",
+     "eg": "Maximum: 40",
+     "mark": "40"
+    },
+    {
+     "term": "Interval",
+     "say": "The gap between the numbers on an axis. Excel calls it the Major unit.",
+     "eg": "Major unit: 10",
+     "mark": "10"
+    }
+   ],
+   "steps": [
+    "Double-click the numbers on the axis.",
+    "Type the minimum and the maximum.",
+    "Type the interval in the Major unit box.",
+    "Check that you can see every value."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/start-at-zero.svg",
+     "alt": "The same two numbers, 485 and 498, in two charts. When the axis starts at 480, the second column looks more than three times as tall. When the axis starts at 0, the two columns look almost the same",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Double-click the numbers on the axis to open Format Axis.",
+    "note": "Look under <strong>Axis Options</strong>. The minimum and maximum are in <strong>Bounds</strong>, and the interval is in <strong>Units > Major</strong>. <strong>Reset</strong> makes a number automatic again."
+   },
+   "example": {
+    "title": "Laps in one hour",
+    "intro": "<p>Ben looks much faster than Ada. Change the minimum to <strong>0</strong> and the major unit to <strong>10</strong>. Is he?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Runner",
+      "B1": "Laps",
+      "A2": "Ada",
+      "B2": "46",
+      "A3": "Ben",
+      "B3": "49",
+      "A4": "Cy",
+      "B4": "47"
+     },
+     "cols": 3,
+     "rows": 5,
+     "adv": [
+      "charts"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 60
+     },
+     "state": {
+      "chart": {
+       "src": "A1:B4",
+       "type": "column",
+       "title": "Laps in one hour",
+       "x": "Runner",
+       "y": "Laps",
+       "scale": {
+        "y": [
+         45,
+         50,
+         1
+        ]
+       }
+      }
+     },
+     "bold": [
+      "A1",
+      "A1",
+      "B1"
+     ]
+    },
+    "explain": [
+     "The axis starts at 45, so you see only the tops of the columns.",
+     "Ada ran 46 laps and Ben ran 49. That is a difference of 3."
+    ],
+    "excel": {
+     "exam": true,
+     "title": "Exam tip: type every number",
+     "note": "Even if Excel already shows the right scale, type the minimum, the maximum and the interval that the question gives. Then they cannot change by themselves."
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "Maximum: 48",
+     "why": "Ben's column is cut off, because he ran 49 laps.",
+     "right": "Maximum: 50 or more"
+    },
+    {
+     "wrong": "Major unit: 1 on a scale from 0 to 50",
+     "why": "There are 51 numbers on the axis, and nobody can read them.",
+     "right": "Major unit: 10"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A fair chart",
+     "task": "<p>Change the scale: from <strong>0</strong> to <strong>60</strong>, with an interval of <strong>15</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Runner",
+       "B1": "Laps",
+       "A2": "Ada",
+       "B2": "46",
+       "A3": "Ben",
+       "B3": "49",
+       "A4": "Cy",
+       "B4": "47"
+      },
+      "cols": 3,
+      "rows": 5,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 60
+      },
+      "state": {
+       "chart": {
+        "src": "A1:B4",
+        "type": "column",
+        "title": "Laps in one hour",
+        "x": "Runner",
+        "y": "Laps",
+        "scale": {
+         "y": [
+          45,
+          50,
+          1
+         ]
+        }
+       }
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Runner",
+       "B1": "Laps",
+       "A2": "Ada",
+       "B2": "46",
+       "A3": "Ben",
+       "B3": "49",
+       "A4": "Cy",
+       "B4": "47"
+      },
+      "cols": 3,
+      "rows": 5,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 60
+      },
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "chart": {
+        "src": "A1:B4",
+        "type": "column",
+        "swap": false,
+        "ser": null,
+        "title": "Laps in one hour",
+        "x": "Runner",
+        "y": "Laps",
+        "y2": null,
+        "legend": false,
+        "lab": null,
+        "scale": {
+         "y": [
+          0,
+          60,
+          15
+         ]
+        },
+        "out": {}
+       },
+       "wprot": false
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1"
+      ],
+      "dv": [],
+      "named": {}
+     },
+     "explain": "<p>The axis shows 0, 15, 30, 45 and 60. Now the three columns look almost the same.</p>"
+    }
+   ],
+   "remember": [
+    "Excel chooses the scale for you until you type your own numbers.",
+    "A column chart should start at 0. If it does not, small differences look big.",
+    "If you set a maximum that is too low, the tallest columns are cut off.",
+    "A scale that you typed stays the same when the data changes, so check it again."
+   ]
+  },
+  {
+   "id": "chart-labels",
+   "lesson": "chart-labels",
+   "title": "Chart labels",
+   "intro": "<p>A label puts the name or the number on the chart, so the reader does not have to guess.</p>",
+   "terms": [
+    {
+     "term": "Category name",
+     "say": "A label that says which slice or bar it is.",
+     "eg": "Bus"
+    },
+    {
+     "term": "Value",
+     "say": "A label that shows the number from the sheet.",
+     "eg": "90"
+    },
+    {
+     "term": "Percentage",
+     "say": "A label that shows a slice's share of the whole pie.",
+     "eg": "45%"
+    },
+    {
+     "term": "Label position",
+     "say": "Where the label sits, such as Inside End or Outside End.",
+     "eg": "Outside End"
+    }
+   ],
+   "steps": [
+    "Read what the question asks for: a name, a value or a percentage.",
+    "Open the label options.",
+    "Tick those boxes and untick the others.",
+    "Choose the label position.",
+    "Take the legend away if the names are on the slices."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/label-parts.svg",
+     "alt": "A pie chart with one slice for Bus. Three boxes show the labels that it can have: the category name Bus, the value 90 and the percentage 45%",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Chart Design > Add Chart Element > Data Labels > More Data Label Options",
+    "note": "Tick what you want under <strong>Label Contains</strong>. Excel starts with <strong>Value</strong>, so untick it if you do not need it."
+   },
+   "example": {
+    "title": "Four school clubs",
+    "intro": "<p>Add the <strong>category name</strong> and the <strong>value</strong> to each slice. Then take the legend away.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Club",
+      "B1": "Members",
+      "A2": "Chess",
+      "B2": "18",
+      "A3": "Dance",
+      "B3": "42",
+      "A4": "Drama",
+      "B4": "30",
+      "A5": "Robots",
+      "B5": "30"
+     },
+     "cols": 3,
+     "rows": 6,
+     "adv": [
+      "charts"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 80
+     },
+     "state": {
+      "chart": {
+       "src": "A1:B5",
+       "type": "pie",
+       "title": "Members of the clubs",
+       "legend": true
+      }
+     },
+     "bold": [
+      "A1",
+      "A1",
+      "B1"
+     ]
+    },
+    "explain": [
+     "There are 120 members in the four clubs.",
+     "Dance has 42 members, so its percentage is 35%."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A legend and category names",
+     "why": "The same names are there twice.",
+     "right": "Use one of them"
+    },
+    {
+     "wrong": "Percentages on a line chart",
+     "why": "The points are not parts of a whole, so Excel does not have this label.",
+     "right": "Use values"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Shares, not numbers",
+     "task": "<p>Show the <strong>category name</strong> and the <strong>percentage</strong> at the <strong>Inside End</strong>. Take the legend away.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Club",
+       "B1": "Members",
+       "A2": "Chess",
+       "B2": "18",
+       "A3": "Dance",
+       "B3": "42",
+       "A4": "Drama",
+       "B4": "30",
+       "A5": "Robots",
+       "B5": "30"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 80
+      },
+      "state": {
+       "chart": {
+        "src": "A1:B5",
+        "type": "pie",
+        "title": "Members of the clubs",
+        "legend": true
+       }
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Club",
+       "B1": "Members",
+       "A2": "Chess",
+       "B2": "18",
+       "A3": "Dance",
+       "B3": "42",
+       "A4": "Drama",
+       "B4": "30",
+       "A5": "Robots",
+       "B5": "30"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 80
+      },
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "chart": {
+        "src": "A1:B5",
+        "type": "pie",
+        "swap": false,
+        "ser": null,
+        "title": "Members of the clubs",
+        "x": null,
+        "y": null,
+        "y2": null,
+        "legend": false,
+        "lab": {
+         "name": true,
+         "value": false,
+         "pct": true,
+         "pos": "in"
+        },
+        "scale": {},
+        "out": {}
+       },
+       "wprot": false
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1"
+      ],
+      "dv": [],
+      "named": {}
+     },
+     "explain": "<p>The labels are Chess 15%, Dance 35%, Drama 25% and Robots 25%. Together they make 100%.</p>"
+    }
+   ],
+   "remember": [
+    "If each slice has its name on it, you do not need a legend.",
+    "Percentages are only for pie and doughnut charts.",
+    "Use only the labels that the question asks for. Too many are hard to read."
+   ]
+  },
+  {
+   "id": "pull-out-a-pie-sector",
+   "lesson": "pull-out-a-pie-sector",
+   "title": "Pull out a pie sector",
+   "intro": "<p>A sector that is pulled out says: look at me. Use it for one sector only.</p>",
+   "terms": [
+    {
+     "term": "Sector",
+     "say": "The exam word for a slice of a pie chart.",
+     "eg": "Extract the Bus sector",
+     "mark": "sector"
+    },
+    {
+     "term": "Pie explosion",
+     "say": "Excel's name for how far a slice is pulled out, as a percentage.",
+     "eg": "20%"
+    }
+   ],
+   "steps": [
+    "Click the pie. Every slice is selected.",
+    "Click the slice that you want. Now only that slice is selected.",
+    "Drag it away from the centre, or type a percentage.",
+    "Check that no other slice moved."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/pull-out-one-sector.svg",
+     "alt": "Two pie charts. In the first one, only one green sector is pulled out. In the second one, every sector is pulled out, because the whole pie was selected",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Click the pie, then click one slice. Drag the slice away from the centre.",
+    "note": "For an exact number, right-click the slice and choose <strong>Format Data Point</strong>. For one slice, Excel calls the slider <strong>Point Explosion</strong>. For the whole pie, it is <strong>Pie Explosion</strong>."
+   },
+   "example": {
+    "title": "Look at Chess",
+    "intro": "<p>The smallest club needs more members. Change the percentage in <strong>Pull Out…</strong> and watch the pie.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Club",
+      "B1": "Members",
+      "A2": "Chess",
+      "B2": "18",
+      "A3": "Dance",
+      "B3": "42",
+      "A4": "Drama",
+      "B4": "30",
+      "A5": "Robots",
+      "B5": "30"
+     },
+     "cols": 3,
+     "rows": 6,
+     "adv": [
+      "charts"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 80
+     },
+     "state": {
+      "chart": {
+       "src": "A1:B5",
+       "type": "pie",
+       "title": "Members of the clubs",
+       "legend": false,
+       "lab": {
+        "name": true,
+        "pct": true,
+        "pos": "out"
+       },
+       "out": {
+        "0": 20
+       }
+      }
+     },
+     "bold": [
+      "A1",
+      "A1",
+      "B1"
+     ]
+    },
+    "explain": [
+     "Chess is still 15% of the pie.",
+     "The other slices stay together."
+    ],
+    "excel": {
+     "exam": true,
+     "title": "Exam tip: only one sector",
+     "note": "“Extract the sector” means that only that slice moves. If the whole pie comes apart, undo it. Then click the slice one more time before you drag."
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "Dragging after only one click",
+     "why": "The whole pie comes apart.",
+     "right": "Click the slice again, then drag"
+    },
+    {
+     "wrong": "Pulling out three slices",
+     "why": "The reader does not know where to look.",
+     "right": "Pull out one slice"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Look at Robots",
+     "task": "<p>Put Chess back in the pie. Then pull out only <strong>Robots</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Club",
+       "B1": "Members",
+       "A2": "Chess",
+       "B2": "18",
+       "A3": "Dance",
+       "B3": "42",
+       "A4": "Drama",
+       "B4": "30",
+       "A5": "Robots",
+       "B5": "30"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 80
+      },
+      "state": {
+       "chart": {
+        "src": "A1:B5",
+        "type": "pie",
+        "title": "Members of the clubs",
+        "legend": false,
+        "lab": {
+         "name": true,
+         "pct": true,
+         "pos": "out"
+        },
+        "out": {
+         "0": 20
+        }
+       }
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Club",
+       "B1": "Members",
+       "A2": "Chess",
+       "B2": "18",
+       "A3": "Dance",
+       "B3": "42",
+       "A4": "Drama",
+       "B4": "30",
+       "A5": "Robots",
+       "B5": "30"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 80
+      },
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "chart": {
+        "src": "A1:B5",
+        "type": "pie",
+        "swap": false,
+        "ser": null,
+        "title": "Members of the clubs",
+        "x": null,
+        "y": null,
+        "y2": null,
+        "legend": false,
+        "lab": {
+         "name": true,
+         "value": false,
+         "pct": true,
+         "pos": "out"
+        },
+        "scale": {},
+        "out": {
+         "3": 20
+        }
+       },
+       "wprot": false
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1"
+      ],
+      "dv": [],
+      "named": {}
+     },
+     "explain": "<p>0% puts a slice back. Any number bigger than 0 pulls Robots out.</p>"
+    }
+   ],
+   "remember": [
+    "Click the pie once to select all the slices. Click one slice again to select only that slice.",
+    "Pulling out a slice does not change its value or its percentage."
+   ]
+  }
+ ]
+}

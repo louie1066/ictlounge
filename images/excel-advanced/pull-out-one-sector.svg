@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two pie charts. In the first one, only one green sector is pulled out. In the second one, every sector is pulled out, because the whole pie was selected</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One sector, or the whole pie?</text>
+  <rect x="16" y="58" width="296" height="320" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M164.0 222.0L164.0 114.0A108 108 0 0 1 227.5 309.4Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="3"/>
+  <path d="M164.0 222.0L227.5 309.4A108 108 0 0 1 100.5 309.4Z" fill="#fb923c" stroke="#7c2d12" stroke-width="3"/>
+  <path d="M164.0 222.0L100.5 309.4A108 108 0 0 1 76.6 158.5Z" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>
+  <path d="M150.4 195.3L63.0 131.8A108 108 0 0 1 150.4 87.3Z" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
+  <rect x="16" y="390" width="296" height="76" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="164" y="422" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Click the pie, then</text>
+  <text x="164" y="452" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">click one slice again</text>
+  <rect x="328" y="58" width="296" height="320" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M498.8 214.6L498.8 106.6A108 108 0 0 1 562.3 302.0Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="3"/>
+  <path d="M476.0 246.0L539.5 333.4A108 108 0 0 1 412.5 333.4Z" fill="#fb923c" stroke="#7c2d12" stroke-width="3"/>
+  <path d="M452.3 225.8L388.8 313.1A108 108 0 0 1 364.9 162.3Z" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>
+  <path d="M465.1 200.6L377.7 137.1A108 108 0 0 1 465.1 92.6Z" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
+  <rect x="328" y="390" width="296" height="76" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="476" y="422" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Click the pie only once:</text>
+  <text x="476" y="452" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">every slice moves</text>
+</svg>
