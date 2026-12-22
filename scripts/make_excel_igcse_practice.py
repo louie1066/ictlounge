@@ -310,6 +310,117 @@ def section_6():
         print("wrote", OUT / name)
 
 
+def section_7():
+    from openpyxl.worksheet.datavalidation import DataValidation
+    from openpyxl.worksheet.filters import CustomFilter, CustomFilters, FilterColumn
+    from make_excel_igcse_section7 import HIRE, HIRE_HEAD
+
+    task1 = ["Exam task 1: search the hire list. The table is A1:E11.",
+             "E13: count the hires with a reference that starts with K. Use COUNTIF and a wildcard.",
+             "E14: count the hires that cost 30 or more.",
+             "Sort the table by Area (A to Z), then by Cost (largest to smallest).",
+             "Filter the table to show only the hires with a cost from 18 to 40 that are not in the Bay area.",
+             "Then do task 2 on the Form sheet."]
+    task2 = ["Exam task 2: a booking form that checks itself.",
+             "Give B2:B6 a drop-down list: Kayak, Canoe, Sailboat.",
+             "Give C2:C6 a rule: whole numbers from 1 to 6, with a Stop alert and your own message.",
+             "Mia wants a Canoe for 6 people. Fill in B2 and C2.",
+             "B9:B11: type the type of test data for the People rule: Normal, Extreme or Abnormal.",
+             "Test the rule: type 4, 6 and 7 in C3.",
+             "Save: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        ws, fm = wb.active, wb.create_sheet("Form")
+        ws.title = "Hires"
+        rows = sorted(HIRE, key=lambda r: (r[2], -int(r[4]))) if answer else HIRE
+        for r, row in enumerate([HIRE_HEAD] + list(rows), 1):
+            for c, v in enumerate(row, 1):
+                ws.cell(row=r, column=c, value=int(v) if v.isdigit() else v)
+                if r == 1:
+                    ws.cell(row=r, column=c).font = BOLD
+        ws["A13"], ws["A14"] = "K hires", "30 or more"
+        for c, v in enumerate(("Name", "Boat", "People"), 1):
+            fm.cell(row=1, column=c, value=v).font = BOLD
+        fm["A2"] = "Mia"
+        for key, v in {"A8": "Data", "B8": "Type of data", "A9": 4, "A10": 6, "A11": 7}.items():
+            fm[key] = v
+        fm["A8"].font = fm["B8"].font = BOLD
+        if answer:
+            ws["E13"], ws["E14"] = '=COUNTIF(A2:A11,"K*")', '=COUNTIF(E2:E11,">=30")'
+            ws.auto_filter.ref = "A1:E11"
+            ws.auto_filter.filterColumn = [
+                FilterColumn(colId=2, customFilters=CustomFilters(customFilter=[CustomFilter(operator="notEqual", val="Bay")])),
+                FilterColumn(colId=4, customFilters=CustomFilters(_and=True, customFilter=[CustomFilter(operator="greaterThanOrEqual", val="18"), CustomFilter(operator="lessThanOrEqual", val="40")]))]
+            for r, row in enumerate(rows, 2):
+                ws.row_dimensions[r].hidden = row[2] == "Bay" or not 18 <= int(row[4]) <= 40
+            boats = DataValidation(type="list", formula1='"Kayak,Canoe,Sailboat"', allow_blank=True, showErrorMessage=True, errorTitle="Boat", error="Pick a boat from the list")
+            people = DataValidation(type="whole", operator="between", formula1="1", formula2="6", allow_blank=True, showErrorMessage=True, errorStyle="stop", errorTitle="People", error="Enter a whole number from 1 to 6")
+            for rule, cells in ((boats, "B2:B6"), (people, "C2:C6")):
+                rule.add(cells)
+                fm.add_data_validation(rule)
+            for key, v in {"B2": "Canoe", "C2": 6, "B9": "Normal", "B10": "Extreme", "B11": "Abnormal"}.items():
+                fm[key] = v
+            for sheet in (ws, fm):
+                sheet["G1"] = "Model answer: compare it with your own work."
+                sheet["G1"].font = NOTE
+        else:
+            for sheet, steps in ((ws, task1), (fm, task2)):
+                for r, line in enumerate(steps, 1):
+                    sheet.cell(row=r, column=7, value=line).font = BOLD if r == 1 else NOTE
+        for sheet in (ws, fm):
+            for col in "ABCDE":
+                sheet.column_dimensions[col].width = 14
+            sheet.column_dimensions["G"].width = 100
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-7-model-answer.xlsx" if answer else "section-7-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
+def section_8():
+    from openpyxl.styles import Alignment, PatternFill
+    from make_excel_igcse_section8 import FERRY, FERRY_HEAD, ferry_cells
+
+    steps = ["Exam-style paper: Island Ferry ticket sales.",
+             "D4:D9: takings = price x tickets. E4:E9: Busy if tickets are 60 or more, otherwise Quiet.",
+             "C10 and D10: totals. C11: average tickets, rounded to a whole number. C12: count the Busy routes.",
+             "Merge and centre the title across A1:E1, size 16. Headings bold. Money in MOP$ with 2 decimal places.",
+             "Footer: your name, centre number and candidate number. Landscape, 1 page wide.",
+             "Print the values. Then show formulas, print gridlines and headings, and print the formulas on 1 page.",
+             "Save: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Ferry"
+        for key, v in ferry_cells(answer).items():
+            ws[key] = int(v) if v.isdigit() else v
+        for c in "ABCDE":
+            ws.column_dimensions[c].width = 30 if c in "CE" and answer else 18
+        if answer:
+            ws.merge_cells("A1:E1")
+            ws["A1"].alignment = Alignment(horizontal="center")
+            ws["A1"].font = Font(bold=True, size=16)
+            for c in "ABCDE":
+                ws[f"{c}3"].font = BOLD
+                ws[f"{c}3"].fill = PatternFill("solid", fgColor="DDEBF7")
+            for key in [f"B{r}" for r in range(4, 10)] + [f"D{r}" for r in range(4, 11)]:
+                ws[key].number_format = '"MOP$"#,##0.00'
+            ws.oddFooter.center.text = "Mia Chan, MO123, 4021"
+            ws.page_setup.orientation = "landscape"
+            ws.sheet_properties.pageSetUpPr.fitToPage = True
+            ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+            ws.print_options.gridLines = ws.print_options.headings = True
+            ws["G1"], ws["G1"].font = "Model answer: compare it with your own work.", NOTE
+        else:
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=7, value=line).font = BOLD if r == 1 else NOTE
+        ws.column_dimensions["G"].width = 100
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-8-model-answer.xlsx" if answer else "section-8-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -317,3 +428,5 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()
+    section_8()

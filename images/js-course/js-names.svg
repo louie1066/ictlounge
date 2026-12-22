@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Naming rules and camelCase. topScore joins top and Score, with a capital for the second word. age, topScore and player2 are allowed. 2player, top score and const are not. score and Score are different names.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Naming rules and camelCase</text>
+  <rect x="40" y="64" width="560" height="65.6" rx="8" fill="#0b1220"/>
+  <text x="58" y="108.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#c4b5fd">let </tspan><tspan fill="#f8fafc">topScore</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#fca5a5">50</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="320" y="172" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">top + Score = topScore</text>
+  <text x="320" y="204" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the second word starts with a capital</text>
+  <rect x="20" y="230" width="290" height="180" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165.0" y="264" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Allowed</text>
+  <text x="165.0" y="296" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">age</text>
+  <text x="165.0" y="324" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">topScore</text>
+  <text x="165.0" y="352" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">player2</text>
+  <rect x="330" y="230" width="290" height="180" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475.0" y="264" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Not allowed</text>
+  <text x="475.0" y="296" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">2player (number first)</text>
+  <text x="475.0" y="324" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">top score (space)</text>
+  <text x="475.0" y="352" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">const (keyword)</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">score and Score are different names.</text>
+</svg>

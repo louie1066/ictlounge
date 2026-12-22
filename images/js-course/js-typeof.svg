@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>typeof and Number(). typeof "5" is string, typeof 5 is number and typeof true is boolean. Number("5") gives the number 5, but Number("ten") gives NaN.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">typeof and Number()</text>
+  <rect x="20" y="64" width="192" height="110" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="116" y="100" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">typeof "5"</text>
+  <path d="M116 112V134" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="116" y="162" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">string</text>
+  <rect x="224" y="64" width="192" height="110" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="100" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">typeof 5</text>
+  <path d="M320 112V134" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="320" y="162" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">number</text>
+  <rect x="428" y="64" width="192" height="110" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="524" y="100" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">typeof true</text>
+  <path d="M524 112V134" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="524" y="162" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">boolean</text>
+  <rect x="40" y="204" width="130" height="70" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="105" y="248" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"5"</text>
+  <path d="M178 239H462" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="320" y="228" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Number( )</text>
+  <rect x="470" y="204" width="130" height="70" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="535" y="248" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="40" y="300" width="130" height="70" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="105" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"ten"</text>
+  <path d="M178 335H462" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="320" y="324" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Number( )</text>
+  <rect x="470" y="300" width="130" height="70" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="535" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NaN</text>
+  <text x="320" y="420" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Change text to a number before maths.</text>
+</svg>

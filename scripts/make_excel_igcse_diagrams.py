@@ -614,6 +614,163 @@ def section_6():
     write("xlookup-parts.svg", svg("The three parts of XLOOKUP: what to find (A2), the cells to search (D2 to D5) and the cells with the answers (F2 to F5). An extra fourth part says what to show if nothing is found", parts))
 
 
+def section_7():
+    def cbox(x, y, w, h, col, lines, size=21):
+        step = size + 9
+        y0 = y + h / 2 - step * (len(lines) - 1) / 2 + size / 3
+        return [box(x, y, w, h, col, rx=12, sw=3)] + [text(x + w / 2, y0 + k * step, ln, size=size, bold=k == 0) for k, ln in enumerate(lines)]
+
+    def tbl(x, y, rows, nums, cws, rh=38, size=20, shade=()):
+        """A small table with its own row numbers (hidden rows are left out)."""
+        parts, hw = [], 40
+        for r, (n, row) in enumerate(zip(nums, rows)):
+            yy = y + r * rh
+            parts += [box(x, yy, hw, rh, GREY_BOX, rx=0, sw=1.5), text(x + hw / 2, yy + rh / 2 + 7, str(n), size=size - 2, bold=True)]
+            xx = x + hw
+            for k, v in enumerate(row):
+                parts.append(box(xx, yy, cws[k], rh, BLUE if r == 0 else GREEN if n in shade else ("#ffffff", LINE), rx=0, sw=1.5))
+                right = v.isdigit()
+                parts.append(text(xx + (cws[k] - 10 if right else 10), yy + rh / 2 + 7, v, size=size, anchor="end" if right else "start", bold=r == 0))
+                xx += cws[k]
+        return parts
+
+    head = ("Member", "Type")
+    six = [("Sam", "Kayak"), ("Priya", "Canoe"), ("Sofia", "Kayak"), ("Leo", "Canoe"), ("Nadia", "Kayak")]
+
+    # Course page picture (480 x 340)
+    parts = [text(240, 38, "Search it. Check it.", size=24, bold=True), text(135, 76, "Filter: Kayak", size=20, bold=True), *tbl(24, 90, [head, six[0], six[2]], (1, 2, 4), (92, 92), rh=40, size=19),
+             text(372, 76, "Rule: 1 to 8", size=20, bold=True), *cbox(280, 90, 184, 54, GREEN, ["8  accepted"], 22), *cbox(280, 156, 184, 54, RED, ["9  rejected"], 22),
+             *cbox(24, 246, 440, 64, BLUE, ["Row 3 is hidden, not deleted"], 21)]
+    write("section-7-interrogating-data.svg", svg("A table of bookings filtered to show only two kayaks, next to a validation rule that accepts 8 people and rejects 9", parts, h=340, w=480))
+
+    # 1. A filter hides rows
+    parts = [text(320, 40, "A filter hides rows", size=26, bold=True), text(150, 84, "All the rows", size=21, bold=True), text(490, 84, "Type = Kayak", size=21, bold=True),
+             *tbl(24, 100, [head] + six, range(1, 7), (106, 106), rh=42), arrow("M286 226H352", width=5), *tbl(364, 100, [head, six[0], six[2], six[4]], (1, 2, 4, 6), (106, 106), rh=42, shade=(2, 4, 6)),
+             *cbox(24, 380, 592, 78, AMBER, ["Look at the row numbers: 1, 2, 4, 6", "Rows 3 and 5 are hidden. They are not deleted."], 21)]
+    write("filter-hides-rows.svg", svg("Five bookings before and after a filter for Kayak. The two canoe rows, 3 and 5, are hidden, and the row numbers 1, 2, 4 and 6 are left", parts))
+
+    # 2. Between on a number line
+    def px(v):
+        return 60 + (v - 5) * 21.2
+    parts = [text(320, 44, "Between 10 and 20", size=26, bold=True), text(320, 80, ">=10 And <=20", size=23, bold=True, mono=True),
+             box(px(10) - 10, 128, px(20) - px(10) + 20, 164, GREEN, rx=12, sw=3), f'<path d="M40 230H606" stroke="{INK}" stroke-width="4"/>']
+    for v in (5, 10, 15, 20, 25, 30):
+        parts += [f'<path d="M{px(v)} 220V240" stroke="{INK}" stroke-width="3"/>', text(px(v), 270, str(v), size=21, bold=v in (10, 20))]
+    for v in (9, 10, 12, 15, 16, 18, 20, 24, 28):
+        inside = 10 <= v <= 20
+        parts.append(f'<circle cx="{px(v)}" cy="190" r="8" fill="{GREEN[1] if inside else "#ffffff"}" stroke="{GREEN[1] if inside else RED[1]}" stroke-width="4"/>')
+    parts += [text(320, 160, "6 prices show", size=20, bold=True), *cbox(24, 340, 592, 110, AMBER, ["Both ends are included", "A price of exactly 10 or exactly 20 is in.", "9, 24 and 28 are out."], 22)]
+    write("filter-between.svg", svg("A number line from 5 to 30 with the prices of nine bookings. The part from 10 to 20 is shaded, and the prices 10 and 20 on the edges are included", parts))
+
+    # 3. AND and OR as two circles
+    def venn(x, title, both, sub):
+        a, b, y = x + 98, x + 182, 214
+        full = f'fill="{GREEN[0]}"'
+        none = 'fill="#ffffff"'
+        clip = f'<clipPath id="v{x}"><circle cx="{a}" cy="{y}" r="78"/></clipPath>'
+        out = [clip, f'<circle cx="{a}" cy="{y}" r="78" {none if both else full}/>', f'<circle cx="{b}" cy="{y}" r="78" {none if both else full}/>']
+        if both:
+            out.append(f'<circle cx="{b}" cy="{y}" r="78" fill="{GREEN[1]}" fill-opacity="0.35" clip-path="url(#v{x})"/>')
+        out += [f'<circle cx="{c}" cy="{y}" r="78" fill="none" stroke="{GREEN[1]}" stroke-width="4"/>' for c in (a, b)]
+        return out + [text(x + 140, 114, title, size=24, bold=True), text(a - 30, y + 7, "Kayak", size=19), text(b + 32, y + 7, "15 or", size=19), text(b + 32, y + 29, "less", size=19), text(x + 140, 322, sub, size=20, bold=True)]
+
+    parts = [text(320, 44, "And, or Or?", size=26, bold=True), *venn(24, "AND: both tests", True, "Only the middle"), *venn(336, "OR: one is enough", False, "Both circles"),
+             *cbox(24, 352, 286, 100, BLUE, ["Two columns filtered", "work like AND"], 21), *cbox(330, 352, 286, 100, BLUE, ["Or in one custom", "filter gives OR"], 21)]
+    write("filter-and-or.svg", svg("Two overlapping circles, Kayak and 15 or less. With AND only the overlap in the middle is coloured, so a row must pass both tests. With OR both whole circles are coloured, so one test is enough", parts))
+
+    # 4. Wildcards
+    parts = [text(320, 42, "Wildcards", size=26, bold=True)]
+    for k, (pat, what, found, col) in enumerate([("S*", "starts with S", "Sam, Sofia", GREEN), ("*a", "ends with a", "Priya, Sofia, Ana, Nadia, Lena", BLUE), ("???", "exactly 3 letters", "Sam, Leo, Ana, Kim", AMBER)]):
+        y = 70 + k * 94
+        parts += [box(24, y, 592, 80, col), text(94, y + 53, pat, size=36, bold=True, mono=True), text(180, y + 33, what, size=22, anchor="start", bold=True), text(180, y + 63, "finds " + found, size=21, anchor="start")]
+    parts += cbox(24, 362, 592, 92, GREY_BOX, ["*  any number of characters, even none", "?  exactly one character"], 23)
+    write("wildcards-star-and-question-mark.svg", svg("S star starts with S and finds Sam and Sofia. Star a ends with a and finds Priya, Sofia, Ana, Nadia and Lena. Three question marks find names with exactly 3 letters: Sam, Leo, Ana and Kim", parts))
+
+    # 5. Two-level sort
+    rows = [("Type", "Price"), ("Canoe", "16"), ("Canoe", "24"), ("Canoe", "28"), ("Kayak", "9"), ("Kayak", "15"), ("Kayak", "18")]
+    parts = [text(320, 42, "Sort by Type, then by Price", size=26, bold=True), *tbl(150, 74, rows, range(1, 8), (130, 130), rh=40, size=21, shade=(2, 3, 4)),
+             *cbox(14, 124, 124, 100, BLUE, ["Level 1", "Type", "A to Z"], 20), *cbox(464, 114, 162, 120, AMBER, ["Level 2", "Price goes up", "inside Canoe"], 20), *cbox(464, 244, 162, 110, AMBER, ["Starts again", "inside Kayak"], 20),
+             *cbox(24, 380, 592, 78, GREEN, ["Price only decides when Type is the same", "The main column always comes first."], 21)]
+    write("two-level-sort.svg", svg("A table sorted by Type from A to Z, then by Price from smallest to largest. The canoes are together with prices 16, 24 and 28, then the kayaks with 9, 15 and 18", parts))
+
+    # 6. Validation as a gate
+    parts = [text(320, 42, "Validation checks what you type", size=26, bold=True), *cbox(214, 86, 212, 236, BLUE, ["The rule", "Kayak", "Canoe", "Paddleboard"], 23),
+             *cbox(20, 110, 130, 62, GREY_BOX, ["Kayak"], 23), arrow("M154 141H208", color=GREEN[1], width=5), arrow("M430 141H484", color=GREEN[1], width=5), *cbox(490, 104, 132, 74, GREEN, ["On the list", "goes in"], 20),
+             *cbox(20, 236, 130, 62, GREY_BOX, ["Kyak"], 23), arrow("M154 267H208", color=RED[1], width=5), arrow("M430 267H484", color=RED[1], width=5), *cbox(490, 230, 132, 74, RED, ["Not there", "stopped"], 20),
+             *cbox(24, 356, 592, 98, AMBER, ["Pasted data goes round the gate", "Data that was already in the cell is not checked."], 22)]
+    write("validation-gate.svg", svg("Data validation drawn as a gate with a list of Kayak, Canoe and Paddleboard. Kayak is on the list, so it goes into the cell. Kyak is not on the list, so it is stopped. A note says pasted data goes round the gate", parts))
+
+    # 7. Test data on a number line
+    parts = [text(320, 42, "Rule: a whole number from 1 to 8", size=26, bold=True)]
+    for k, v in enumerate(range(-2, 11)):
+        x = 21 + k * 46
+        col = AMBER if v in (1, 8) else GREEN if 1 < v < 8 else RED
+        parts += [box(x, 84, 46, 62, col, rx=0, sw=2.5), text(x + 23, 124, str(v), size=22, bold=True)]
+    for k, (col, a, b) in enumerate([(GREEN, "Normal", "2 to 7: inside the limits. Accepted."), (AMBER, "Extreme", "1 and 8: on the limits. Accepted."), (RED, "Abnormal", "0, 9, -2 or \"five\". Rejected.")]):
+        y = 182 + k * 92
+        parts += [box(24, y, 592, 78, col), text(44, y + 48, a, size=24, bold=True, anchor="start"), text(180, y + 47, b, size=21, anchor="start")]
+    write("test-data-number-line.svg", svg("A number line from minus 2 to 10 for a rule of 1 to 8. The numbers 2 to 7 are normal, 1 and 8 are extreme, and 0, 9 and beyond are abnormal", parts))
+
+
+def section_8():
+    def cbox(x, y, w, h, col, lines, size=21):
+        step = size + 9
+        y0 = y + h / 2 - step * (len(lines) - 1) / 2 + size / 3
+        return [box(x, y, w, h, col, rx=12, sw=3)] + [text(x + w / 2, y0 + k * step, ln, size=size, bold=k == 0) for k, ln in enumerate(lines)]
+
+    def tbl(x, y, rows, cws, rh=36, size=19):
+        parts = []
+        for r, row in enumerate(rows):
+            xx = x
+            for k, v in enumerate(row):
+                parts += [box(xx, y + r * rh, cws[k], rh, BLUE if r == 0 else ("#ffffff", LINE), rx=0, sw=1.5), text(xx + cws[k] / 2, y + r * rh + rh / 2 + 7, v, size=size, bold=r == 0)]
+                xx += cws[k]
+        return parts
+
+    paper = ("#ffffff", LINE)
+    # Course page picture (480 x 340)
+    parts = [text(240, 36, "Set it up. Print it.", size=24, bold=True), box(40, 56, 400, 264, paper, rx=4, sw=3), text(240, 90, "Art Fair Stall", size=22, bold=True),
+             *tbl(90, 112, [("Item", "Takings"), ("Badges", "180"), ("Posters", "270")], (150, 150), rh=40), text(240, 296, "Mia Chan  4021", size=20)]
+    write("section-8-presenting-and-printing.svg", svg("A landscape page with a title, a small table and a footer with a name and candidate number", parts, h=340, w=480))
+
+    # 1. Too narrow
+    parts = [text(320, 42, "##### means too narrow", size=26, bold=True), text(170, 92, "Narrow", size=21, bold=True), text(470, 92, "Wide enough", size=21, bold=True),
+             *tbl(100, 110, [("D",), ("#####",), ("#####",)], (140,), rh=56, size=24), arrow("M262 194H358", width=5),
+             *tbl(370, 110, [("D",), ("MOP$1,320.00",), ("MOP$270.00",)], (200,), rh=56, size=24),
+             *cbox(24, 330, 592, 110, AMBER, ["The numbers are still there", "Make the column wider to see them."], 23)]
+    write("column-too-narrow.svg", svg("Two columns of the same money values. The narrow column shows hash signs. The wider column shows MOP 1,320.00 and MOP 270.00", parts))
+
+    # 2. Portrait and landscape
+    head = ("A", "B", "C", "D")
+    parts = [text(320, 40, "Portrait or landscape?", size=26, bold=True), text(170, 76, "Portrait: 2 pages", size=21, bold=True),
+             box(30, 92, 134, 200, paper, rx=4, sw=3), *tbl(40, 110, [head[:3], ("", "", "")], (38, 38, 38)), box(176, 92, 134, 200, paper, rx=4, sw=3), *tbl(186, 110, [head[3:], ("",)], (38,)),
+             text(476, 76, "Landscape: 1 page", size=21, bold=True), box(350, 122, 254, 170, paper, rx=4, sw=3), *tbl(363, 140, [head, ("", "", "", "")], (57, 57, 57, 57)),
+             *cbox(24, 330, 592, 110, GREEN, ["A wide sheet suits landscape", "Read the question first."], 23)]
+    write("portrait-and-landscape.svg", svg("A wide table on portrait pages is split over two pages, with column D on the second. On a landscape page all four columns fit on one", parts))
+
+    # 3. Header and footer
+    parts = [text(320, 40, "Header, table, footer", size=26, bold=True), box(100, 60, 320, 390, paper, rx=4, sw=3),
+             *cbox(120, 76, 280, 46, BLUE, ["Art Fair Stall"], 21), *tbl(148, 170, [("", "A", "B"), ("1", "Item", "Sold"), ("2", "Badges", "18")], (34, 110, 80), rh=42),
+             *cbox(120, 388, 280, 46, AMBER, ["Mia Chan  4021"], 21),
+             arrow("M470 99H426", width=4), text(540, 106, "Header", size=22, bold=True), arrow("M470 411H426", width=4), text(540, 418, "Footer", size=22, bold=True),
+             text(530, 224, "Gridlines and", size=20, bold=True), text(530, 252, "headings", size=20, bold=True)]
+    write("header-and-footer.svg", svg("A page with a title in the header at the top, a table with gridlines, column letters and row numbers in the middle, and a name and candidate number in the footer", parts))
+
+    # 4. Two rules
+    parts = [text(320, 40, "Two rules on the same cells", size=26, bold=True)]
+    for k, (v, col) in enumerate([("6", RED), ("10", paper), ("34", GREEN), ("3", RED), ("30", paper)]):
+        parts += [box(80, 74 + k * 60, 140, 60, col, rx=0, sw=2), text(150, 113 + k * 60, v, size=26, bold=True)]
+    parts += [*cbox(280, 86, 320, 90, RED, ["Less than 10", "red"], 23), *cbox(280, 200, 320, 90, GREEN, ["Greater than 30", "green"], 23), *cbox(280, 314, 320, 90, GREY_BOX, ["10 and 30", "no colour"], 23)]
+    write("two-colour-rules.svg", svg("A column of stock numbers. 6 and 3 are red because they are less than 10. 34 is green because it is more than 30. 10 and 30 have no colour", parts))
+
+    # 5. Values and formulas
+    parts = [text(320, 40, "Two printouts of one sheet", size=26, bold=True), text(320, 82, "Values", size=22, bold=True),
+             *tbl(130, 96, [("Price", "Sold", "Takings"), ("5", "40", "200"), ("8", "25", "200")], (120, 120, 140), rh=42),
+             text(320, 270, "Formulas", size=22, bold=True), *tbl(60, 284, [("Price", "Sold", "Takings"), ("5", "40", "=A2*B2"), ("8", "25", "=A3*B3")], (120, 120, 280), rh=42),
+             text(320, 446, "Formulas need wider columns.", size=21, bold=True)]
+    write("values-and-formulas.svg", svg("The same small table printed twice. The first printout shows the answers. The second shows the formulas in a wider column", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -621,3 +778,5 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()
+    section_8()

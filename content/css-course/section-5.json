@@ -1,0 +1,2583 @@
+{
+ "lessons": [
+  {
+   "id": "every-element-is-a-box",
+   "title": "Every Element is a Box",
+   "summary": "See the box around each element, and learn the four layers of the box model.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Boxes everywhere",
+     "html": "<p>The browser draws every element as a <strong>box</strong>. You do not see it until you give it a background or a border.</p><p>This is the <strong>box model</strong>. In the middle is the <strong>content</strong>. Around it are padding, then the border, then margin.</p><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Pet Show</h1>",
+      "    <p>Bring your pet.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  background-color: gold;",
+       "}",
+       "p {",
+       "  background-color: aqua;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Each box is as wide as the page, not just as wide as the words.</li><li>Change <code>gold</code> to <code>pink</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "background-color: gold;",
+       "say": "Colours the box, so you can see it."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Box model",
+       "say": "Every element is a box with four layers.",
+       "eg": "content, padding, border, margin",
+       "mark": "padding"
+      },
+      {
+       "word": "Content",
+       "say": "The text or picture inside the box.",
+       "eg": "<p>Hello</p>",
+       "mark": "Hello"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-box-model.svg",
+      "alt": "The box model. Four boxes inside each other. From the inside out they are content, the word Hello, then padding, then the border, then margin around the outside.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Every element on a page is a box.",
+      "From the inside out, the layers are content, padding, border and margin."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which layer of a box is in the middle?",
+     "explain": "The content is the text or picture. The other layers go around it.",
+     "options": [
+      "Content",
+      "Padding",
+      "Border",
+      "Margin"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which order is right, from the inside out?",
+     "explain": "Padding is inside the border and margin is outside it.",
+     "options": [
+      "content, padding, border, margin",
+      "content, border, padding, margin",
+      "content, margin, border, padding",
+      "padding, content, border, margin"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "A paragraph is a box that is as wide as the space it is in.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>News</h2>",
+      "    <p>Hi.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "options": [
+      "A gold strip as wide as the page behind Hi.",
+      "Gold behind the letters of Hi. only",
+      "A small gold square around Hi.",
+      "The whole page turns gold"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule to show the box of every paragraph.",
+     "code": [
+      "p {",
+      "  [[background]]-color:",
+      "    [[aqua]];",
+      "}"
+     ],
+     "extra": [
+      "border",
+      "text",
+      "box"
+     ],
+     "explain": "background-color fills the box of the element."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the hidden box",
+     "html": "<p>The heading should have a gold box, but it does not. Look at the property, then fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Pet Show</h1>",
+      "    <p>Bring your pet.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  background-colour: gold;",
+       "}"
+      ]
+     },
+     "hint": "CSS uses the spelling color.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "background-color",
+       "is": "gold",
+       "label": "The heading has a gold box",
+       "fail": "The heading has no gold box yet. Check the spelling of the property."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Pet Show</h1>",
+      "    <p>Bring your pet.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  background-color: gold;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: show the boxes",
+     "html": "<p>Show two boxes:</p><ul><li><code>h1</code>: give it a <strong>background-color</strong></li><li><code>p</code>: give it a different background colour</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Pet Show</h1>",
+      "    <p>Bring your pet.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "Write one rule for h1 and one for p, each with background-color.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "h1",
+       "prop": "background-color",
+       "label": "The h1 rule sets background-color",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>h1</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "p",
+       "prop": "background-color",
+       "label": "The p rule sets background-color",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>p</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Pet Show</h1>",
+      "    <p>Bring your pet.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  background-color: gold;",
+       "}",
+       "p {",
+       "  background-color: aqua;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "borders",
+   "title": "Borders",
+   "summary": "Draw lines around boxes with border, and choose the width, style and colour.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Draw a line around a box",
+     "html": "<p><code>border</code> draws a line around a box. Write three things: how thick, what <strong>style</strong>, and what colour.</p><!--term--><!--term--><p>Common styles are <code>solid</code>, <code>dashed</code> and <code>dotted</code>.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Keep Out</h1>",
+      "    <p>Staff only.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  border: 4px solid red;",
+       "}",
+       "p {",
+       "  border: 2px dashed blue;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The heading has a solid line and the paragraph a dashed one.</li><li>Change <code>dashed</code> to <code>dotted</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "border: 3px solid navy;",
+       "say": "Width, style and colour of the line."
+      }
+     ],
+     "terms": [
+      {
+       "word": "border",
+       "say": "A line around the edge of a box.",
+       "eg": "border: 3px solid navy;",
+       "mark": "border"
+      },
+      {
+       "word": "Border style",
+       "say": "The kind of line: solid, dashed or dotted.",
+       "eg": "border-style: dashed;",
+       "mark": "dashed"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-borders.svg",
+      "alt": "The parts of border: 6px solid navy. 6px is the width, solid is the style and navy is the colour. Three boxes show the styles solid, dashed and dotted.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Write a border as width, style, colour: <code>3px solid navy</code>.",
+      "A border needs a style, such as <code>solid</code>, or it does not show."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which declaration draws a solid red line 3 pixels thick?",
+     "explain": "The property is border, then the width, the style and the colour.",
+     "options": [
+      "border: 3px solid red;",
+      "border: 3px red line;",
+      "line: 3px solid red;",
+      "border: solid 3 red;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What happens with <code>border: 5px red;</code>?",
+     "explain": "A border needs a style such as solid. Without one, nothing is drawn.",
+     "options": [
+      "No line appears",
+      "A solid red border shows",
+      "A dashed red border shows",
+      "A thin black border shows"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "border draws the line on all four sides of the box, here with dots.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Menu</h2>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h2 {",
+       "  border: 6px dotted green;",
+       "}"
+      ]
+     },
+     "options": [
+      "A dotted green line around Menu's box",
+      "A solid green line around Menu",
+      "A dotted line under Menu only",
+      "Nothing changes"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: a thick dashed border.",
+     "code": [
+      ".sale {",
+      "  [[border]]:",
+      "    6px [[dashed]] orange;",
+      "}"
+     ],
+     "extra": [
+      "outline",
+      "dash",
+      "line"
+     ],
+     "explain": "The order is width, style, colour. The style is spelled dashed."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no line",
+     "html": "<p>The sign should have a red line around the heading, but no line shows. Fix the rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Keep Out</h1>",
+      "    <p>Staff only.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  border: 4px red;",
+       "}"
+      ]
+     },
+     "hint": "A border needs a style. Add solid.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "border-top-style",
+       "is": "solid",
+       "label": "The heading has a solid border",
+       "fail": "No line yet. Add the style <code>solid</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Keep Out</h1>",
+      "    <p>Staff only.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  border: 4px solid red;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two borders",
+     "html": "<p>Frame the sign:</p><ul><li><code>h1</code>: a <strong>solid</strong> border, at least <code>3px</code></li><li><code>p</code>: a <strong>dashed</strong> or <strong>dotted</strong> border</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Keep Out</h1>",
+      "    <p>Staff only.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "Try border: 4px solid navy; for h1 and border: 2px dashed gray; for p.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "border-top-style",
+       "is": "solid",
+       "label": "The h1 border is solid",
+       "fail": "Give the h1 a <code>solid</code> border."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "border-top-width",
+       "min": 3,
+       "max": 40,
+       "label": "The h1 border is at least 3px",
+       "fail": "Use at least <code>3px</code>."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "(^|[\\s}])p\\s*\\{[^}]*border[^;}]*(dashed|dotted)",
+       "label": "The p border is dashed or dotted",
+       "fail": "Give the <code>p</code> a <code>dashed</code> or <code>dotted</code> border."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Keep Out</h1>",
+      "    <p>Staff only.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  border: 4px solid navy;",
+       "}",
+       "p {",
+       "  border: 2px dashed gray;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "padding",
+   "title": "Padding",
+   "summary": "Add space inside a box with padding, on all sides or one side at a time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Room inside the box",
+     "html": "<p><code>padding</code> is the space between the content and the border. Without it, words can touch the line.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Ticket</h1>",
+      "    <p>Seat 12.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  border: 3px solid teal;",
+       "  padding: 20px;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The words have room on every side.</li><li>Change <code>20px</code> to <code>0px</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "padding: 20px;",
+       "say": "20px of space inside, on every side."
+      }
+     ],
+     "terms": [
+      {
+       "word": "padding",
+       "say": "Space inside the border, around the content.",
+       "eg": "padding: 20px;",
+       "mark": "padding"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-padding.svg",
+      "alt": "Padding is the space between the content and the border. One box has no padding, so its text touches the edge. Another has padding, so there is room around the text. Four values go clockwise: top, right, bottom, left.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Different sides",
+     "html": "<p>Give <strong>four values</strong> to set each side. They go clockwise: top, right, bottom, left.</p><!--term--><p>Two values also work: <code>10px 40px</code> means 10px at the top and bottom, and 40px at the left and right.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Ticket</h1>",
+      "    <p>Seat 12.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  border: 3px solid teal;",
+       "  padding:",
+       "    5px 10px 30px 60px;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. There is most space on the left.</li><li>Change it to <code>10px 40px</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "padding: 10px 40px;",
+       "say": "Top and bottom, then left and right."
+      },
+      {
+       "code": "padding-left: 30px;",
+       "say": "Space on one side only."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Four values",
+       "say": "Sizes for the top, right, bottom and left.",
+       "eg": "padding: 5px 10px 5px 10px;",
+       "mark": "5px 10px 5px 10px"
+      }
+     ],
+     "remember": [
+      "Padding is inside the border, so the background colour fills it.",
+      "Four values go clockwise: top, right, bottom, left.",
+      "With two values, the first is top and bottom, and the second is left and right."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In <code>padding: 1px 2px 3px 4px;</code>, which side gets <code>2px</code>?",
+     "explain": "The values go clockwise: top, right, bottom, left.",
+     "options": [
+      "right",
+      "top",
+      "bottom",
+      "left"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where is padding?",
+     "explain": "Padding is between the content and the border.",
+     "options": [
+      "Inside the border",
+      "Outside the border",
+      "Only under the text",
+      "Inside each letter"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The background colour fills the padding, so the gold box grows. The text stays the same size.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p>Go</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  background-color: gold;",
+       "  padding: 40px;",
+       "}"
+      ]
+     },
+     "options": [
+      "A tall gold strip with space around Go",
+      "A thin gold strip around Go",
+      "Gold space outside, white around Go",
+      "Go gets much bigger"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: 10px top and bottom, 30px left and right.",
+     "code": [
+      ".tag {",
+      "  [[padding]]:",
+      "    [[10px]] [[30px]];",
+      "}"
+     ],
+     "extra": [
+      "margin",
+      "border",
+      "40px"
+     ],
+     "explain": "With two values, the first is top and bottom, and the second is left and right."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: wrong space",
+     "html": "<p>The words should have 20px of space <strong>inside</strong> the line, but they touch it. Fix the property.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Ticket</h1>",
+      "    <p>Seat 12.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  border: 3px solid teal;",
+       "  margin: 20px;",
+       "}"
+      ]
+     },
+     "hint": "Space inside the border is padding.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "p",
+       "prop": "padding-left",
+       "min": 20,
+       "max": 20,
+       "label": "The paragraph has 20px of padding",
+       "fail": "The space inside is not 20px yet. Use <code>padding</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Ticket</h1>",
+      "    <p>Seat 12.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p {",
+       "  border: 3px solid teal;",
+       "  padding: 20px;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a roomy ticket",
+     "html": "<p>Give the ticket room:</p><ul><li><code>h1</code>: <strong>padding</strong> of at least <code>10px</code> all round</li><li><code>p</code>: more padding on the <strong>left</strong> than on the top</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Ticket</h1>",
+      "    <p>Seat 12.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1, p {",
+       "  border: 2px solid teal;",
+       "}"
+      ]
+     },
+     "hint": "Try h1 { padding: 15px; } and p { padding: 5px 10px 5px 40px; }.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "padding-left",
+       "min": 10,
+       "max": 200,
+       "label": "The heading has padding on the sides",
+       "fail": "Give h1 at least <code>10px</code> of padding."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "padding-top",
+       "min": 10,
+       "max": 200,
+       "label": "The heading has padding at the top",
+       "fail": "Give h1 at least <code>10px</code> of padding."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "padding(-left)?\\s*:",
+       "label": "styles.css uses padding",
+       "fail": "Use <code>padding</code>."
+      },
+      {
+       "type": "computed",
+       "selector": "p",
+       "prop": "padding-left",
+       "min": 20,
+       "label": "The paragraph has 20px or more on the left",
+       "fail": "Give the p at least <code>20px</code> on the left, and less at the top."
+      },
+      {
+       "type": "computed",
+       "selector": "p",
+       "prop": "padding-top",
+       "min": 0,
+       "max": 19,
+       "label": "The paragraph has less than 20px at the top",
+       "fail": "Keep the top padding of p under <code>20px</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Ticket</h1>",
+      "    <p>Seat 12.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1, p {",
+       "  border: 2px solid teal;",
+       "}",
+       "h1 { padding: 15px; }",
+       "p {",
+       "  padding: 5px 10px 5px 40px;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "margin",
+   "title": "Margin and Centring",
+   "summary": "Push boxes apart with margin, and centre a box with margin: auto.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Room outside the box",
+     "html": "<p><code>margin</code> is the space <strong>outside</strong> the border. It pushes other boxes away.</p><!--term--><p>Like padding, it takes one, two or four values.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">One</p>",
+      "    <p class=\"b\">Two</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  background-color: gold;",
+       "  margin: 30px;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The two boxes are pushed away from each other and from the sides.</li><li>Change <code>30px</code> to <code>0px</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "margin: 30px;",
+       "say": "30px of space outside, on every side."
+      }
+     ],
+     "terms": [
+      {
+       "word": "margin",
+       "say": "Space outside the border that pushes other boxes away.",
+       "eg": "margin: 20px;",
+       "mark": "margin"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-margin.svg",
+      "alt": "Margin is the space outside the border. Two boxes are pushed apart by margin. Below, margin: 0 auto puts a box with a width in the middle, with equal space on both sides.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Centre a box",
+     "html": "<p><code>margin: 0 auto;</code> means no margin at the top and bottom, and <strong>auto</strong> at the sides. The spare space is shared, so the box sits in the middle.</p><!--term--><p>The box needs a <code>width</code>. Without one, it already fills the whole line.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Middle</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: aqua;",
+       "  width: 150px;",
+       "  margin: 0 auto;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The box is in the middle of the page.</li><li>Delete the <code>width</code> line and press Run. The box fills the line.</li></ul>",
+     "cheat": [
+      {
+       "code": "margin: 0 auto;",
+       "say": "Centres a box that has a width."
+      }
+     ],
+     "terms": [
+      {
+       "word": "margin: auto",
+       "say": "Shares the spare space on both sides to centre a box.",
+       "eg": "margin: 0 auto;",
+       "mark": "auto"
+      }
+     ],
+     "remember": [
+      "Margin is outside the border, so the background colour does not fill it.",
+      "To centre a box with <code>margin: 0 auto</code>, give it a width."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which space is <strong>outside</strong> the border?",
+     "explain": "margin is outside the border. padding is inside it.",
+     "options": [
+      "margin",
+      "padding",
+      "content",
+      "width"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a box need before <code>margin: 0 auto</code> can centre it?",
+     "explain": "Without a width the box fills the line, so there is no spare space to share.",
+     "options": [
+      "A width",
+      "A border",
+      "A background colour",
+      "A height"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "margin-left adds space outside the left side, so the whole box starts later.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">One</p>",
+      "    <p class=\"b\">Two</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a, .b {",
+       "  border: 2px solid black;",
+       "}",
+       ".b { margin-left: 100px; }"
+      ]
+     },
+     "options": [
+      "Box Two starts further right than box One",
+      "Box One starts further right",
+      "The word Two moves, but its box stays",
+      "Both boxes move right"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule to centre the box.",
+     "code": [
+      ".menu {",
+      "  [[width]]: 200px;",
+      "  [[margin]]: 0 [[auto]];",
+      "}"
+     ],
+     "extra": [
+      "padding",
+      "center",
+      "middle"
+     ],
+     "explain": "A width and margin: 0 auto centre a box."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: not in the middle",
+     "html": "<p>The box should be in the middle of the page, but it stays on the left. Fix the rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Win!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  border: 2px solid red;",
+       "  width: 200px;",
+       "  margin: 0 center;",
+       "}"
+      ]
+     },
+     "hint": "margin uses auto, not center.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "margin-left",
+       "min": 100,
+       "max": 800,
+       "label": "The box is in the middle",
+       "fail": "The box is not centred yet. Use <code>auto</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Win!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  border: 2px solid red;",
+       "  width: 200px;",
+       "  margin: 0 auto;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: space and centre",
+     "html": "<p>Lay out the two notes:</p><ul><li><code>.a</code>: a <strong>width</strong> of 200px, centred with <code>margin</code></li><li><code>.b</code>: a <strong>margin</strong> of at least <code>30px</code> on the left</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">One</p>",
+      "    <p class=\"b\">Two</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  border: 2px solid gray;",
+       "}"
+      ]
+     },
+     "hint": "In .a write width: 200px; and margin: 10px auto;. In .b write margin-left: 40px;.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "width",
+       "min": 200,
+       "max": 200,
+       "label": ".a is 200px wide",
+       "fail": "Give <code>.a</code> a width of <code>200px</code>."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "\\.a[^{}]*\\{[^}]*margin[^;}]*auto",
+       "label": ".a is centred with auto",
+       "fail": "In <code>.a</code>, use margin with <code>auto</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "margin-left",
+       "min": 100,
+       "max": 800,
+       "label": ".a sits in the middle",
+       "fail": "Use <code>auto</code> for the left and right margins."
+      },
+      {
+       "type": "computed",
+       "selector": ".b",
+       "prop": "margin-left",
+       "min": 30,
+       "max": 400,
+       "label": ".b has 30px or more on the left",
+       "fail": "Give <code>.b</code> a left margin of <code>30px</code> or more."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">One</p>",
+      "    <p class=\"b\">Two</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p {",
+       "  border: 2px solid gray;",
+       "}",
+       ".a {",
+       "  width: 200px;",
+       "  margin: 10px auto;",
+       "}",
+       ".b { margin-left: 40px; }"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "width-and-height",
+   "title": "Width and Height",
+   "summary": "Set the size of a box with width, height and max-width.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How wide and how tall",
+     "html": "<p><code>width</code> sets how wide the content is and <code>height</code> sets how tall it is.</p><!--term--><!--term--><p>Padding and border are added on top. So a 200px box with 20px padding takes 240px.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Fun Fair</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: aqua;",
+       "  width: 200px;",
+       "  height: 100px;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The box keeps its size, however short the words are.</li><li>Add <code>padding: 20px;</code> and press Run. The box grows.</li></ul>",
+     "cheat": [
+      {
+       "code": "width: 200px;",
+       "say": "Content 200px wide."
+      },
+      {
+       "code": "height: 100px;",
+       "say": "Content 100px tall."
+      }
+     ],
+     "terms": [
+      {
+       "word": "width",
+       "say": "How wide the content of a box is.",
+       "eg": "width: 200px;",
+       "mark": "width"
+      },
+      {
+       "word": "height",
+       "say": "How tall the content of a box is.",
+       "eg": "height: 100px;",
+       "mark": "height"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-width-height.svg",
+      "alt": "Width and max-width. width: 200px sets how wide the content is. A box with width 500px is wider than a small phone screen. A box with max-width 500px shrinks to fit the screen.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Never too wide",
+     "html": "<p><code>max-width</code> is the widest a box may be. On a small screen the box can still shrink to fit.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Fun Fair</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: aqua;",
+       "  max-width: 500px;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Then use the preview width buttons. On a phone, the box shrinks.</li><li>Change <code>max-width</code> to <code>width</code> and press Run. Check the phone width again.</li></ul>",
+     "cheat": [
+      {
+       "code": "max-width: 500px;",
+       "say": "Up to 500px, smaller if needed."
+      }
+     ],
+     "terms": [
+      {
+       "word": "max-width",
+       "say": "The widest a box is allowed to be.",
+       "eg": "max-width: 300px;",
+       "mark": "max-width"
+      }
+     ],
+     "remember": [
+      "Padding and border are added on top of the <code>width</code>.",
+      "Use <code>max-width</code> so a box can shrink on a small screen."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A box has <code>width: 100px</code> and <code>padding: 10px</code>. How wide is it in total?",
+     "explain": "Padding is added on the left and the right: 100 + 10 + 10.",
+     "options": [
+      "120px",
+      "100px",
+      "110px",
+      "80px"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which property lets a box shrink on a small screen?",
+     "explain": "max-width sets the widest size only. The box can be narrower.",
+     "options": [
+      "max-width",
+      "width",
+      "height",
+      "font-size"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The box is 80px wide and 150px tall.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Fun Fair</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: aqua;",
+       "  width: 80px;",
+       "  height: 150px;",
+       "}"
+      ]
+     },
+     "options": [
+      "A tall, narrow aqua box",
+      "A wide, short aqua box",
+      "Very tall letters",
+      "Nothing changes"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: a picture frame that is never wider than 300px.",
+     "code": [
+      ".frame {",
+      "  [[max]]-[[width]]: 300px;",
+      "}"
+     ],
+     "extra": [
+      "min",
+      "height",
+      "size"
+     ],
+     "explain": "max-width sets the widest the box may be."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: too wide",
+     "html": "<p>On a phone, this box is too wide for the screen. Change one property so it can shrink.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Fun Fair</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: aqua;",
+       "  width: 600px;",
+       "}"
+      ]
+     },
+     "hint": "Use max-width in place of width.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": ".a",
+       "prop": "max-width",
+       "label": "The .a rule sets max-width",
+       "fail": "In styles.css, add <code>max-width: ...;</code> to the <code>.a</code> rule."
+      },
+      {
+       "type": "at_width",
+       "width": 320,
+       "selector": ".a",
+       "prop": "width",
+       "max": 320,
+       "label": "The box fits a phone screen",
+       "fail": "The box is still too wide on a phone. Use <code>max-width</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Fun Fair</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: aqua;",
+       "  max-width: 600px;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: size two boxes",
+     "html": "<p>Size the boxes:</p><ul><li><code>.a</code>: <strong>width</strong> 150px and <strong>height</strong> 80px</li><li><code>.b</code>: a <strong>max-width</strong> of 300px</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">One</p>",
+      "    <p class=\"b\">Two</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "In .a write width: 150px; and height: 80px;. In .b write max-width: 300px;.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "width",
+       "min": 150,
+       "max": 150,
+       "label": ".a is 150px wide",
+       "fail": "Set <code>width: 150px;</code> on .a."
+      },
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "height",
+       "min": 80,
+       "max": 80,
+       "label": ".a is 80px tall",
+       "fail": "Set <code>height: 80px;</code> on .a."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": ".b",
+       "prop": "max-width",
+       "label": "styles.css has .b { max-width: 300px; }",
+       "fail": "In styles.css, add <code>max-width: 300px;</code> to the <code>.b</code> rule.",
+       "value": "300px"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">One</p>",
+      "    <p class=\"b\">Two</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p {",
+       "  background-color: gold;",
+       "}",
+       ".a {",
+       "  width: 150px;",
+       "  height: 80px;",
+       "}",
+       ".b { max-width: 300px; }"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "box-sizing",
+   "title": "box-sizing",
+   "summary": "Use box-sizing: border-box so a box stays the width you write.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The width you write",
+     "html": "<p>Padding and border make a box wider than its <code>width</code>. <code>box-sizing</code> can change that.</p><!--term--><p>With <code>border-box</code>, the padding and border fit <strong>inside</strong> the width.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Old way</p>",
+      "    <p class=\"b\">New way</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  width: 200px;",
+       "  padding: 20px;",
+       "  border: 5px solid navy;",
+       "}",
+       ".b {",
+       "  box-sizing: border-box;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Both have <code>width: 200px</code>. The first is 250px wide in total, the second is 200px.</li><li>Change <code>20px</code> to <code>40px</code> and press Run. Only the first box grows.</li></ul>",
+     "cheat": [
+      {
+       "code": "box-sizing: border-box;",
+       "say": "Padding and border fit inside the width."
+      }
+     ],
+     "terms": [
+      {
+       "word": "box-sizing",
+       "say": "Chooses what the width includes.",
+       "eg": "box-sizing: border-box;",
+       "mark": "box-sizing"
+      },
+      {
+       "word": "border-box",
+       "say": "The width includes the padding and border.",
+       "eg": "width: 200px; stays 200px",
+       "mark": "200px"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-box-sizing.svg",
+      "alt": "box-sizing. Both boxes have width 200px, padding 20px and border 5px. By default the box is 250px wide in total. With border-box it is 200px wide in total.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "With <code>border-box</code>, the padding and border fit inside the width.",
+      "Margin is never part of the width."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "<code>width: 200px; padding: 20px; box-sizing: border-box;</code> How wide is the box?",
+     "explain": "With border-box the padding is inside the width.",
+     "options": [
+      "200px",
+      "240px",
+      "220px",
+      "160px"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is <strong>not</strong> part of the width, even with <code>border-box</code>?",
+     "explain": "Margin is outside the box, so it is never part of the width.",
+     "options": [
+      "margin",
+      "padding",
+      "border",
+      "the background"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "A is 150 + 30 + 30 = 210px wide. B stays 150px.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">A</p>",
+      "    <p class=\"b\">B</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  width: 150px;",
+       "  padding: 30px;",
+       "  background-color: gold;",
+       "}",
+       ".b {",
+       "  box-sizing: border-box;",
+       "}"
+      ]
+     },
+     "options": [
+      "Box A is wider than box B",
+      "Box B is wider than box A",
+      "Both boxes are the same width",
+      "Box B has no padding"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule so the padding fits inside the width.",
+     "code": [
+      "* {",
+      "  [[box-sizing]]:",
+      "    [[border-box]];",
+      "}"
+     ],
+     "extra": [
+      "content-box",
+      "box-model",
+      "padding-box"
+     ],
+     "explain": "Many websites use this rule on every element with *."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: still too wide",
+     "html": "<p>The box should be 200px wide in total, but it is wider. Look at the value, then fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Menu</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  width: 200px;",
+       "  padding: 20px;",
+       "  border: 2px solid red;",
+       "  box-sizing: border;",
+       "}"
+      ]
+     },
+     "hint": "The value is border-box.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "box-sizing",
+       "is": "border-box",
+       "label": "The box uses border-box",
+       "fail": "The value is not right yet. Write <code>border-box</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Menu</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  width: 200px;",
+       "  padding: 20px;",
+       "  border: 2px solid red;",
+       "  box-sizing: border-box;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two equal boxes",
+     "html": "<p>The boxes have different padding, so they have different widths. Make both <strong>exactly 240px</strong> wide in total.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Cats</p>",
+      "    <p class=\"b\">Dogs</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  width: 240px;",
+       "  border: 3px solid teal;",
+       "}",
+       ".a { padding: 10px; }",
+       ".b { padding: 30px; }"
+      ]
+     },
+     "hint": "Add box-sizing: border-box; to the p rule.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "p",
+       "prop": "box-sizing",
+       "is": "border-box",
+       "label": "The boxes use border-box",
+       "fail": "Add <code>box-sizing: border-box;</code> to the p rule.",
+       "count": 2
+      },
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "width",
+       "min": 240,
+       "max": 240,
+       "label": "Cats is 240px wide",
+       "fail": "Keep <code>width: 240px;</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".b",
+       "prop": "width",
+       "min": 240,
+       "max": 240,
+       "label": "Dogs is 240px wide",
+       "fail": "Keep <code>width: 240px;</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Cats</p>",
+      "    <p class=\"b\">Dogs</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p {",
+       "  width: 240px;",
+       "  border: 3px solid teal;",
+       "  box-sizing: border-box;",
+       "}",
+       ".a { padding: 10px; }",
+       ".b { padding: 30px; }"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "corners-and-shadows",
+   "title": "Corners and Shadows",
+   "summary": "Round corners with border-radius and lift a box with box-shadow.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Round the corners",
+     "html": "<p><code>border-radius</code> rounds the corners of a box. A bigger number gives a rounder corner.</p><!--term--><p>Use <code>50%</code> on a square box to make a circle.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">New!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: gold;",
+       "  width: 100px;",
+       "  height: 100px;",
+       "  border-radius: 20px;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The square has soft corners.</li><li>Change <code>20px</code> to <code>50%</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "border-radius: 12px;",
+       "say": "Rounded corners."
+      },
+      {
+       "code": "border-radius: 50%;",
+       "say": "A circle, if the box is square."
+      }
+     ],
+     "terms": [
+      {
+       "word": "border-radius",
+       "say": "Rounds the corners of a box.",
+       "eg": "border-radius: 12px;",
+       "mark": "12px"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-corners-shadows.svg",
+      "alt": "border-radius and box-shadow. Three boxes have corners of 0, 16px and 50 percent, which makes a circle. A box with a shadow shows the numbers in box-shadow: 8px right, 8px down, 10px blur, then the colour.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Lift a box",
+     "html": "<p><code>box-shadow</code> adds a shadow to a box. Write how far right, how far down, the blur, then the colour.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">New!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: gold;",
+       "  padding: 20px;",
+       "  box-shadow:",
+       "    6px 6px 10px gray;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The box seems to float above the page.</li><li>Change <code>10px</code> to <code>0px</code> and press Run. The edge turns sharp.</li></ul>",
+     "cheat": [
+      {
+       "code": "4px 4px 8px gray",
+       "say": "box-shadow: right, down, blur, colour."
+      }
+     ],
+     "terms": [
+      {
+       "word": "box-shadow",
+       "say": "Adds a shadow to a box.",
+       "eg": "box-shadow: 4px 4px 8px gray;",
+       "mark": "box-shadow"
+      }
+     ],
+     "remember": [
+      "<code>border-radius: 50%</code> turns a square box into a circle.",
+      "The <code>box-shadow</code> numbers are right, down, then blur."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which declaration rounds the corners?",
+     "explain": "The property is border-radius.",
+     "options": [
+      "border-radius: 10px;",
+      "corner-radius: 10px;",
+      "border-round: 10px;",
+      "box-radius: 10px;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "In <code>box-shadow: 2px 8px 4px gray;</code>, how far <strong>down</strong> does the shadow move?",
+     "explain": "The second number is how far down.",
+     "options": [
+      "8px",
+      "2px",
+      "4px",
+      "10px"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The box is square and the radius is 50%, so it becomes a circle.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">New!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: aqua;",
+       "  width: 120px;",
+       "  height: 120px;",
+       "  border-radius: 50%;",
+       "}"
+      ]
+     },
+     "options": [
+      "An aqua circle",
+      "An aqua square",
+      "A square with a few round corners",
+      "An aqua strip across the page"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: round corners and a soft shadow.",
+     "code": [
+      ".box {",
+      "  [[border-radius]]: 12px;",
+      "  [[box-shadow]]:",
+      "    3px 3px 6px gray;",
+      "}"
+     ],
+     "extra": [
+      "text-shadow",
+      "border-round",
+      "shadow"
+     ],
+     "explain": "border-radius rounds corners. box-shadow adds a shadow to the box."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong shadow",
+     "html": "<p>The <strong>box</strong> should have a shadow, but only the letters have one. Fix the property.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">New!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: gold;",
+       "  padding: 20px;",
+       "  text-shadow:",
+       "    5px 5px gray;",
+       "}"
+      ]
+     },
+     "hint": "The shadow of a box is box-shadow.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": ".a",
+       "prop": "box-shadow",
+       "label": "The .a rule sets box-shadow",
+       "fail": "In styles.css, add <code>box-shadow: ...;</code> to the <code>.a</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">New!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: gold;",
+       "  padding: 20px;",
+       "  box-shadow:",
+       "    5px 5px gray;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a badge",
+     "html": "<p>Make a round badge from <code>.a</code>:</p><ul><li>a <strong>width</strong> and <strong>height</strong> of 120px</li><li>a <strong>border-radius</strong> of 50%</li><li>a <strong>box-shadow</strong></li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">New!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "Add width, height, border-radius: 50%; and box-shadow: 4px 4px 8px gray;.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "width",
+       "min": 120,
+       "max": 120,
+       "label": "The badge is 120px wide",
+       "fail": "Set <code>width: 120px;</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "height",
+       "min": 120,
+       "max": 120,
+       "label": "The badge is 120px tall",
+       "fail": "Set <code>height: 120px;</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".a",
+       "prop": "border-top-left-radius",
+       "is": "50%",
+       "label": "The badge is a circle",
+       "fail": "Set <code>border-radius: 50%;</code>."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": ".a",
+       "prop": "box-shadow",
+       "label": "The .a rule sets box-shadow",
+       "fail": "In styles.css, add <code>box-shadow: ...;</code> to the <code>.a</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">New!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  background-color: gold;",
+       "  width: 120px;",
+       "  height: 120px;",
+       "  border-radius: 50%;",
+       "  box-shadow:",
+       "    4px 4px 8px gray;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-project",
+   "title": "Section 5 Quiz and Project",
+   "summary": "Check what you know about the box model, then build a profile card.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 5 review",
+     "html": "<p>Time to check what you have learned in Section 5.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a profile card.</li></ol><p>Websites often use a <strong>card</strong>: one box that holds things about one topic.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Card",
+       "say": "A box that groups things about one topic.",
+       "eg": "photo, name, short text",
+       "mark": "name"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-profile-card.svg",
+      "alt": "A profile card: a round photo, the name Sam Lee and two lines of text in one box with rounded corners. Padding is the space inside the card and margin is the space around it.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Use padding for space inside a card and margin for space around it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which property adds space inside the border?",
+     "explain": "padding is inside the border.",
+     "options": [
+      "padding",
+      "margin",
+      "width",
+      "border"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The background colour fills the padding.",
+     "explain": "The background fills the content and padding, not the margin.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value draws a line made of short dashes?",
+     "explain": "dashed is made of short lines. dotted is made of dots.",
+     "options": [
+      "dashed",
+      "solid",
+      "dotted",
+      "broken"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which declaration centres a box that has a width?",
+     "explain": "auto shares the spare space on both sides.",
+     "options": [
+      "margin: 0 auto;",
+      "margin: center;",
+      "padding: 0 auto;",
+      "text-align: box;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value makes padding and border fit inside the width?",
+     "explain": "box-sizing: border-box does this.",
+     "options": [
+      "border-box",
+      "content-box",
+      "padding-box",
+      "box-border"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The box has a width and auto side margins, so it is centred.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Hi</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  border: 4px solid red;",
+       "  width: 100px;",
+       "  padding: 20px;",
+       "  margin: 0 auto;",
+       "}"
+      ]
+     },
+     "options": [
+      "A small red-framed box in the middle",
+      "A red frame across the whole page",
+      "A small red-framed box on the left",
+      "Red letters in the middle"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the card rule.",
+     "code": [
+      ".card {",
+      "  [[padding]]: 20px;",
+      "  border-[[radius]]: 12px;",
+      "}"
+     ],
+     "extra": [
+      "margin",
+      "round",
+      "shadow"
+     ],
+     "explain": "padding gives room inside. border-radius rounds the corners."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the photo rule to make a circle.",
+     "code": [
+      ".photo {",
+      "  width: 100px;",
+      "  [[height]]: 100px;",
+      "  border-radius: [[50%]];",
+      "}"
+     ],
+     "extra": [
+      "size",
+      "5px",
+      "tall"
+     ],
+     "explain": "A square box with a 50% radius is a circle."
+    },
+    {
+     "type": "code",
+     "title": "Project: profile card",
+     "html": "<p>Turn this plain page into a profile card. Look at the Goal for one idea. Yours can be different.</p><ul><li><code>.card</code>: a <strong>max-width</strong>, centred with <code>margin</code></li><li><code>.card</code>: <strong>padding</strong>, a <strong>border</strong>, rounded corners and a <strong>box-shadow</strong></li><li><code>.card</code>: <code>box-sizing: border-box</code></li><li><code>.photo</code>: the same <strong>width</strong> and <strong>height</strong>, made into a circle and centred</li></ul><p><strong>Extra challenge:</strong> give the photo a thick border.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"card\">",
+      "      <div class=\"photo\">",
+      "      </div>",
+      "      <h1>Sam Lee</h1>",
+      "      <p>I like to draw.</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Arial, sans-serif;",
+       "  text-align: center;",
+       "}",
+       ".photo {",
+       "  background-color: teal;",
+       "}"
+      ]
+     },
+     "hint": "Work from the top of the list, one property at a time, and press Run after each one.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": ".card",
+       "prop": "max-width",
+       "label": "The .card rule sets max-width",
+       "fail": "In styles.css, add <code>max-width: ...;</code> to the <code>.card</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "\\.card[^{}]*\\{[^}]*margin[^;}]*auto",
+       "label": "The card is centred with auto",
+       "fail": "In <code>.card</code>, use margin with <code>auto</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".card",
+       "prop": "padding-left",
+       "min": 10,
+       "max": 100,
+       "label": "The card has 10px or more of padding",
+       "fail": "Give the card some <code>padding</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".card",
+       "prop": "border-top-width",
+       "min": 1,
+       "label": "The card has a border",
+       "fail": "Give the card a <code>border</code> with a style."
+      },
+      {
+       "type": "computed",
+       "selector": ".card",
+       "prop": "border-top-left-radius",
+       "min": 1,
+       "max": 200,
+       "label": "The card has rounded corners",
+       "fail": "Add <code>border-radius</code> to the card."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": ".card",
+       "prop": "box-shadow",
+       "label": "The .card rule sets box-shadow",
+       "fail": "In styles.css, add <code>box-shadow: ...;</code> to the <code>.card</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".card",
+       "prop": "box-sizing",
+       "is": "border-box",
+       "label": "The card uses border-box",
+       "fail": "Add <code>box-sizing: border-box;</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".photo",
+       "prop": "width",
+       "min": 40,
+       "max": 250,
+       "label": "The photo has a width",
+       "fail": "Give <code>.photo</code> a <code>width</code> such as <code>100px</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".photo",
+       "prop": "height",
+       "min": 40,
+       "max": 250,
+       "label": "The photo has a height",
+       "fail": "Give <code>.photo</code> a <code>height</code> such as <code>100px</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".photo",
+       "prop": "border-top-left-radius",
+       "is": "50%",
+       "label": "The photo is a circle",
+       "fail": "Set <code>border-radius: 50%;</code> on the photo."
+      },
+      {
+       "type": "computed",
+       "selector": ".photo",
+       "prop": "margin-left",
+       "min": 1,
+       "max": 800,
+       "label": "The photo is centred",
+       "fail": "Centre the photo with <code>margin: 0 auto;</code>."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The name is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"card\">",
+      "      <div class=\"photo\">",
+      "      </div>",
+      "      <h1>Sam Lee</h1>",
+      "      <p>I like to draw.</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Arial, sans-serif;",
+       "  text-align: center;",
+       "}",
+       ".photo {",
+       "  background-color: teal;",
+       "}",
+       ".photo {",
+       "  width: 100px;",
+       "  height: 100px;",
+       "  border-radius: 50%;",
+       "  margin: 0 auto;",
+       "}",
+       ".card {",
+       "  max-width: 300px;",
+       "  margin: 20px auto;",
+       "  padding: 20px;",
+       "  border: 2px solid teal;",
+       "  border-radius: 16px;",
+       "  box-shadow:",
+       "    4px 4px 10px gray;",
+       "  box-sizing: border-box;",
+       "}"
+      ]
+     },
+     "project": true
+    }
+   ]
+  }
+ ]
+}

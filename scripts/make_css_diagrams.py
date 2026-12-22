@@ -399,6 +399,184 @@ def section_3():
     write("css-colour-themes.svg", svg("Three colour themes for the same card. Day: dark blue text on pale yellow. Night: gold and white text on dark navy. Sea: dark teal text on light aqua. A colour theme is a small set of colours that work well together, and every text colour must be easy to read on its background", parts))
 
 
+def section_4():
+    SERIF, SANS, MONO = "Georgia, 'Times New Roman', serif", "Arial, Helvetica, sans-serif", "Consolas, 'DejaVu Sans Mono', monospace"
+
+    def t(x, y, s, size=20, family=SANS, fill=INK, extra="", anchor="middle"):
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{family}" fill="{fill}" text-anchor="{anchor}" {extra}>{s}</text>'
+
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    # 1. Font families and back-up fonts
+    parts = [head("Fonts and back-up fonts")]
+    for x, col, fam, name, say in [(20, AMBER, SERIF, "serif", "with feet"), (226, BLUE, SANS, "sans-serif", "no feet"),
+                                   (432, GREEN, MONO, "monospace", "same widths")]:
+        parts += [box(x, 64, 188, 160, col, rx=10), t(x + 94, 140, "Aa", 64, fam), t(x + 94, 184, name, 24, fam), t(x + 94, 212, say, 19)]
+    parts += [*code_panel(20, 246, 600, 58, [[("font-family", PROP), (": ", PUN), ("Verdana, Arial, sans-serif", VAL), (";", PUN)]], size=21)]
+    for i, (name, say) in enumerate([("Verdana", "1. try this"), ("Arial", "2. or this"), ("sans-serif", "3. or any like it")]):
+        x = 20 + i * 212
+        parts += [box(x, 336, 176, 62, PURPLE, rx=10), text(x + 88, 376, name, size=23, bold=True), text(x + 88, 430, say, size=19)]
+        if i < 2:
+            parts.append(arrow(f"M{x + 180} 367H{x + 208}", width=4))
+    write("css-font-families.svg", svg("Three kinds of font, serif, sans-serif and monospace, and the order of back-up fonts Verdana, Arial, sans-serif", parts))
+
+    # 2. Size units
+    parts = [head("Font size units"), text(320, 76, "Text around it: 20px. Whole page: 16px.", size=20, bold=True)]
+    for i, (code, px, how, col) in enumerate([("24px", 24, "always 24px", AMBER), ("1.5em", 30, "1.5 x 20 = 30px", BLUE),
+                                               ("150%", 30, "150% of 20 = 30px", GREEN), ("1.5rem", 24, "1.5 x 16 = 24px", PURPLE)]):
+        y = 94 + i * 94
+        parts += [box(20, y, 600, 82, col, rx=10), text(36, y + 50, code, size=26, bold=True, mono=True, anchor="start"),
+                  t(240, y + 41 + px * 0.35, "Hello", px), text(604, y + 50, how, size=20, anchor="end")]
+    write("css-size-units.svg", svg("Four font sizes. 24px is always 24 pixels. When the text around it is 20px, 1.5em and 150% are both 30px. 1.5rem uses the 16px page size, so it is 24px", parts))
+
+    # 3. Weight and style
+    parts = [head("Weight and style"), text(165, 86, "font-weight", size=23, bold=True, mono=True), text(475, 86, "font-style", size=23, bold=True, mono=True),
+             box(20, 104, 290, 150, AMBER, rx=10), t(165, 162, "Cat", 46, extra='font-weight="400"'), t(165, 224, "Cat", 46, extra='font-weight="700"'),
+             box(330, 104, 290, 150, BLUE, rx=10), t(475, 162, "Cat", 46), t(475, 224, "Cat", 46, extra='font-style="italic"'),
+             text(165, 286, "normal = 400", size=21), text(165, 318, "bold = 700", size=21),
+             text(475, 286, "normal (upright)", size=21), text(475, 318, "italic (slanted)", size=21),
+             *code_panel(20, 344, 600, 100, [[("font-weight", PROP), (": ", PUN), ("bold", VAL), (";", PUN)],
+                                            [("font-style", PROP), (": ", PUN), ("italic", VAL), (";", PUN)]], size=23)]
+    write("css-weight-style.svg", svg("font-weight sets how thick letters are: normal is 400 and bold is 700. font-style makes text upright or italic", parts))
+
+    # 4. Alignment and spacing
+    parts = [head("Alignment and spacing")]
+    for x, val, anchor, tx in [(20, "left", "start", 34), (226, "center", "middle", 320), (432, "right", "end", 606)]:
+        parts += [box(x, 64, 188, 120, BLUE, rx=10), text(x + 94, 212, val, size=22, bold=True, mono=True)]
+        for k, word in enumerate(["A short", "poem", "about cats"]):
+            parts.append(t(tx, 98 + k * 32, word, 21, anchor=anchor))
+    for x, label, gap in [(20, "line-height: 1", 22), (330, "line-height: 2", 40)]:
+        parts += [box(x, 232, 290, 130, AMBER, rx=10), text(x + 145, 390, label, size=21, bold=True, mono=True)]
+        for k, word in enumerate(["The sun is up.", "The sky is blue.", "Birds sing."]):
+            parts.append(t(x + 145, 262 + k * gap, word, 21))
+    parts += [t(165, 436, "SPACE", 30), t(475, 436, "SPACE", 30, extra='letter-spacing="10"'),
+              text(320, 470, "letter-spacing: 0 and 10px", size=19, mono=True)]
+    write("css-align-spacing.svg", svg("text-align puts text on the left, centre or right. A bigger line-height gives more room between lines. letter-spacing adds room between letters", parts))
+
+    # 5. Transform and decoration
+    parts = [head("Change case, add lines"), text(320, 76, "text-transform", size=23, bold=True, mono=True)]
+    for i, (val, out) in enumerate([("uppercase", "BIG NEWS"), ("lowercase", "big news"), ("capitalize", "Big News")]):
+        x = 20 + i * 206
+        parts += [box(x, 92, 188, 100, GREEN, rx=10), t(x + 94, 137, out, 27), text(x + 94, 174, val, size=19, mono=True)]
+    parts += [text(320, 230, "HTML stays: big news", size=21, bold=True), text(320, 278, "text-decoration", size=23, bold=True, mono=True)]
+    for i, (val, deco) in enumerate([("underline", "underline"), ("line-through", "line-through"), ("none", "none")]):
+        x = 20 + i * 206
+        parts += [box(x, 296, 188, 120, PURPLE, rx=10), t(x + 94, 346, "Home", 32, extra=f'text-decoration="{deco}"'), text(x + 94, 394, val, size=19, mono=True)]
+    parts.append(text(320, 456, "Links are underlined unless you use none.", size=20))
+    write("css-transform-decoration.svg", svg("text-transform shows text as uppercase, lowercase or capitalize without changing the HTML. text-decoration adds an underline or a line through, or removes lines with none", parts))
+
+    # 6. Text shadow
+    parts = [head("The parts of text-shadow"),
+             *code_panel(20, 62, 600, 58, [[("text-shadow", PROP), (": ", PUN), ("4px 4px 3px gray", VAL), (";", PUN)]], size=24)]
+    for i, (n, say, col) in enumerate([("4px", "right", AMBER), ("4px", "down", BLUE), ("3px", "blur", GREEN), ("gray", "colour", PURPLE)]):
+        x = 20 + i * 153
+        parts += [box(x, 138, 141, 86, col, rx=10), text(x + 70, 176, n, size=24, bold=True, mono=True), text(x + 70, 208, say, size=21)]
+    for x, shadow, label, blur in [(20, "3px 3px 0px", "no blur", 0), (330, "3px 3px 5px", "5px blur", 5)]:
+        parts += [box(x, 248, 290, 140, WHITE, rx=10), t(x + 145, 338, "Wow!", 70, extra=f'style="text-shadow: {shadow} #94a3b8" font-weight="bold"'),
+                  text(x + 145, 420, label, size=22, bold=True)]
+    parts.append(text(320, 462, "A minus number goes left or up.", size=20))
+    write("css-text-shadow.svg", svg("The parts of text-shadow: 4px right, 4px down, 3px blur and the colour gray. A shadow with no blur has a sharp edge and a shadow with blur has a soft edge", parts))
+
+    # 7. Text hierarchy
+    parts = [head("Text hierarchy: what to read first"), box(20, 62, 440, 390, WHITE, rx=12),
+             t(240, 132, "SPACE NEWS", 46, SERIF, extra='font-weight="bold"'),
+             t(240, 192, "A new trip to the Moon", 27, SERIF, extra='font-style="italic"'),
+             *[t(240, 248 + k * 32, s, 19) for k, s in enumerate(["The crew will fly round the", "Moon and then come home.",
+                                                                   "They will take photos and", "test the ship on the way."])]]
+    for y, n, say in [(116, "1", "headline"), (186, "2", "intro"), (296, "3", "story")]:
+        parts += [box(478, y - 28, 142, 58, AMBER, rx=10), text(549, y + 9, f"{n}. {say}", size=21, bold=True)]
+    write("css-text-hierarchy.svg", svg("A magazine page with a big bold headline, a smaller italic intro and small story text, numbered in the order you read them", parts))
+
+
+def section_5():
+    """Section 5, The Box Model (new files css-box-model.svg and so on)."""
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    def rect(x, y, w, h, fill, stroke="none", sw=0, rx=0, extra=""):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" {extra}/>'
+
+    def panel(y, prop, val, size=23):
+        return code_panel(20, y, 600, 58, [[(prop, PROP), (": ", PUN), (val, VAL), (";", PUN)]], size=size)
+
+    # 1. The box model
+    parts = [head("The box model"), rect(20, 62, 600, 400, "#fef3c7", AMBER[1], 3, extra='stroke-dasharray="10 7"'),
+             text(320, 92, "margin", size=23, bold=True), rect(80, 108, 480, 308, "#dbeafe", BLUE[1], 12),
+             text(320, 134, "border", size=23, bold=True), rect(130, 152, 380, 220, "#dcfce7"),
+             text(320, 188, "padding", size=23, bold=True), rect(190, 212, 260, 108, "#ffffff", GREEN[1], 3),
+             text(320, 260, "content", size=23, bold=True), text(320, 296, "Hello", size=28)]
+    write("css-box-model.svg", svg("The box model: content in the middle, then padding, then the border, then margin", parts))
+
+    # 2. Borders
+    parts = [head("The parts of border"), *panel(62, "border", "6px solid navy", 26)]
+    for i, (s, say) in enumerate([("6px", "width"), ("solid", "style"), ("navy", "colour")]):
+        x = 20 + i * 206
+        parts += [box(x, 138, 188, 86, [AMBER, BLUE, PURPLE][i], rx=10), text(x + 94, 176, s, size=26, bold=True, mono=True), text(x + 94, 208, say, size=21)]
+    for i, (name, dash) in enumerate([("solid", ""), ("dashed", "18 10"), ("dotted", "1 14")]):
+        x = 24 + i * 206
+        cap = ' stroke-linecap="round"' if name == "dotted" else ""
+        parts += [rect(x, 262, 180, 120, "#ffffff", INK, 8, extra=f'stroke-dasharray="{dash}"{cap}'), text(x + 90, 330, "Aa", size=36),
+                  text(x + 90, 424, name, size=23, bold=True, mono=True)]
+    parts.append(text(320, 464, "No style means no line.", size=20))
+    write("css-borders.svg", svg("The parts of border: width, style and colour. Three boxes show solid, dashed and dotted lines", parts))
+
+    # 3. Padding
+    parts = [head("Padding: space inside"), rect(30, 82, 250, 130, "#ffffff", INK, 5), text(36, 112, "No room here", size=24, anchor="start"),
+             text(155, 244, "padding: 0", size=20, mono=True), rect(360, 82, 250, 130, "#dcfce7", INK, 5), rect(400, 122, 170, 50, "#ffffff"),
+             text(485, 155, "Room here", size=24), text(485, 244, "padding: 40px", size=20, mono=True),
+             *panel(270, "padding", "5px 10px 15px 20px"), rect(220, 364, 200, 70, "#dcfce7", INK, 4), text(320, 407, "content", size=22),
+             text(320, 354, "1. top 5px", size=20), text(430, 406, "2. right 10px", size=20, anchor="start"),
+             text(320, 462, "3. bottom 15px", size=20), text(210, 406, "4. left 20px", size=20, anchor="end")]
+    write("css-padding.svg", svg("Padding is the space between content and border. Four values go clockwise: top, right, bottom, left", parts))
+
+    # 4. Margin
+    parts = [head("Margin: space outside"), box(170, 66, 300, 60, BLUE, rx=0), text(320, 104, "Box one", size=22),
+             arrow("M320 132V184", head=False), text(336, 165, "margin", size=20, anchor="start", bold=True),
+             box(170, 190, 300, 60, BLUE, rx=0), text(320, 228, "Box two", size=22),
+             *panel(278, "margin", "0 auto", 26), rect(20, 356, 600, 90, "#f1f5f9", LINE, 2), box(220, 371, 200, 60, AMBER, rx=0),
+             text(320, 409, "width: 200px", size=20, mono=True), text(120, 408, "auto", size=24, bold=True, mono=True),
+             text(520, 408, "auto", size=24, bold=True, mono=True), text(320, 472, "Equal space on both sides", size=20)]
+    write("css-margin.svg", svg("Margin pushes two boxes apart. margin: 0 auto centres a box with a width, with equal space on both sides", parts))
+
+    # 5. Width and max-width
+    parts = [head("width and max-width")]
+    for x, name, w, say in [(60, "width: 500px", 270, "Too wide: it sticks out"), (380, "max-width: 500px", 180, "Shrinks to fit")]:
+        parts += [rect(x, 70, 200, 290, "#ffffff", INK, 6, rx=20), text(x + 100, 110, "phone", size=20, fill=LINE),
+                  box(x + 10, 150, w, 90, GREEN if w == 180 else RED, rx=0), text(x + 100, 203, "box", size=24),
+                  text(x + 100, 398, name, size=21, bold=True, mono=True), text(x + 100, 434, say, size=20)]
+    write("css-width-height.svg", svg("On a phone, a box with width 500px is too wide for the screen, but a box with max-width 500px shrinks to fit", parts))
+
+    # 6. box-sizing
+    parts = [head("box-sizing"), text(320, 76, "width: 200px; padding: 20px; border: 5px", size=21, mono=True)]
+    for y, name, total, say in [(104, "content-box (usual)", 250, "250px wide"), (284, "border-box", 200, "200px wide")]:
+        w = total * 2
+        x = 320 - w / 2
+        parts += [text(320, y + 16, name, size=23, bold=True, mono=True), rect(x + 5, y + 36, w - 10, 70, "#dcfce7", INK, 10),
+                  rect(x + 50, y + 51, w - 100, 40, "#ffffff"), text(320, y + 78, "content", size=20),
+                  arrow(f"M{x} {y + 130}H{x + w}", head=False), arrow(f"M{x} {y + 120}v20", head=False),
+                  arrow(f"M{x + w} {y + 120}v20", head=False), text(320, y + 162, say, size=22, bold=True)]
+    write("css-box-sizing.svg", svg("With width 200px, padding 20px and border 5px, the box is 250px wide by default and 200px wide with border-box", parts))
+
+    # 7. Corners and shadows
+    parts = [head("Corners and shadows"), text(320, 76, "border-radius", size=23, bold=True, mono=True)]
+    for i, (val, rx) in enumerate([("0", 0), ("16px", 24), ("50%", 60)]):
+        x = 70 + i * 190
+        parts += [rect(x, 94, 120, 120, AMBER[0], AMBER[1], 4, rx=rx), text(x + 60, 244, val, size=22, mono=True)]
+    parts += [rect(228, 280, 200, 90, "#94a3b8", rx=8, extra='style="filter:blur(5px)"'), box(220, 272, 200, 90, BLUE, rx=8),
+              *panel(396, "box-shadow", "8px 8px 10px gray"), text(320, 476, "right, down, blur, colour", size=20)]
+    write("css-corners-shadows.svg", svg("border-radius rounds corners and 50% makes a circle. box-shadow takes right, down, blur and colour", parts))
+
+    # 8. Profile card
+    parts = [head("A profile card"), rect(188, 72, 280, 340, "#cbd5e1", rx=20), box(180, 64, 280, 340, WHITE, rx=20),
+             f'<circle cx="320" cy="152" r="56" fill="{TEAL[0]}" stroke="{TEAL[1]}" stroke-width="5"/>', text(320, 162, "photo", size=22),
+             text(320, 256, "Sam Lee", size=36, bold=True), text(320, 304, "I like to draw.", size=22), text(320, 336, "I am 13.", size=22),
+             arrow("M140 380H206", width=4), text(132, 387, "padding", size=21, anchor="end", bold=True),
+             arrow("M560 230H468", width=4), text(570, 214, "margin", size=20, anchor="middle", bold=True),
+             text(320, 446, "One box for one topic.", size=22, bold=True)]
+    write("css-profile-card.svg", svg("A profile card with a round photo, a name and two lines of text in one box with rounded corners and a shadow", parts))
+
+
 def web_layers():
     """The three layers of a web page (new file css-web-layers.svg): JavaScript on top, CSS in the middle, HTML at the bottom."""
     rows = [(70, AMBER, "JavaScript", "behaviour: what the page does", "A button that adds to a score"),
@@ -444,5 +622,7 @@ if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()
+    section_5()
     web_layers()
     colour_names()

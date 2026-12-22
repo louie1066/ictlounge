@@ -1,0 +1,2680 @@
+{
+ "lessons": [
+  {
+   "id": "rows-and-columns",
+   "title": "Rows and Columns: Size, Hide, Unhide",
+   "summary": "Fix ##### by changing the column width, make a row taller, and hide columns without deleting them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why #####?",
+     "html": "<p>A spreadsheet can be correct but hard to read. When a number is too long for its column, Excel shows <strong>#####</strong>.</p><p>The number is still there. Only the column is too narrow.</p><p>Try it:</p><ol><li>Type <strong>D2</strong> in the Name Box and press Enter.</li><li>Click <strong>Column Width</strong> and type <strong>16</strong>.</li></ol><p>You can also double-click the line at the right of the letter <strong>D</strong>.</p>",
+     "image": {
+      "src": "excel-igcse/column-too-narrow.svg",
+      "alt": "Two columns of the same money values. The narrow column shows hash signs. The wider column shows MOP 1,320.00",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Home > Cells > Format > Column Width or Row Height",
+      "note": "You can also drag the line at the right of a column letter. Double-click that line to fit the widest entry."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 100,
+       "C": 84,
+       "D": 70
+      },
+      "page": true,
+      "open": [],
+      "target": [],
+      "fmt": {
+       "B2": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "B3": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "B4": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "B5": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "B6": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D2": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D3": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D4": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D5": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D6": {
+        "nf": "currency",
+        "sym": "MOP$"
+       }
+      }
+     },
+     "after": "<p>The money shows as soon as the column is wide enough. The values never changed.</p>",
+     "cheat": [
+      {
+       "code": "#####",
+       "say": "The column is too narrow"
+      },
+      {
+       "code": "Column Width",
+       "say": "Type how wide the column is"
+      }
+     ],
+     "remember": [
+      "##### means the column is too narrow, so make it wider."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A cell shows #####. What should you do?",
+     "options": [
+      "Make the column wider",
+      "Type the number again",
+      "Delete the cell",
+      "Change the formula to text"
+     ],
+     "answer": 0,
+     "explain": "##### is not a wrong answer. The column is just too narrow to show it.",
+     "title": "Predict the result",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Hide, do not delete",
+     "html": "<p>Sometimes a column should not be seen or printed. <strong>Hide</strong> it.</p><!--term--><p>Try it: click a cell in column <strong>C</strong> and click <strong>Hide Column</strong>. Look at D2: it still works. Then click <strong>Unhide All</strong>.</p>",
+     "terms": [
+      {
+       "word": "Hide",
+       "say": "Stops a row or column showing, without deleting it.",
+       "eg": "Hide column C"
+      }
+     ],
+     "excel": {
+      "path": "Right-click the column letter or row number > Hide",
+      "note": "To show it again, select the columns (or rows) on both sides, right-click and choose <strong>Unhide</strong>."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 100,
+       "C": 84,
+       "D": 120
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "after": "<p>The column letters jump from B to D, so you can tell a column is hidden. Takings still uses the hidden numbers.</p>",
+     "cheat": [
+      {
+       "code": "Hide Column",
+       "say": "Not shown, not printed, still used"
+      }
+     ],
+     "remember": [
+      "Hidden rows and columns do not print, but formulas still use their values."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "##### means the column is too [[narrow]].",
+      "A hidden column is not [[deleted]].",
+      "Formulas still [[use]] values in hidden cells."
+     ],
+     "extra": [
+      "printed",
+      "short"
+     ],
+     "explain": "Hiding only changes what you see and print."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make it readable",
+     "html": "<p>Two columns are too narrow.</p><ol><li>Make column <strong>A</strong> wide enough for the longest item.</li><li>Make column <strong>D</strong> wide enough for the money.</li><li>Make row <strong>1</strong> <strong>30</strong> high.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 100,
+       "C": 84,
+       "D": 70
+      },
+      "page": true,
+      "open": [],
+      "target": [],
+      "fmt": {
+       "B2": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "B3": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "B4": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "B5": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "B6": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D2": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D3": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D4": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D5": {
+        "nf": "currency",
+        "sym": "MOP$"
+       },
+       "D6": {
+        "nf": "currency",
+        "sym": "MOP$"
+       }
+      }
+     },
+     "hint": "Select a cell in the column, then Column Width. Try 18 for A and 15 for D. For the row, select A1 and use Row Height.",
+     "checks": [
+      {
+       "type": "readable",
+       "cell": "A1:D6",
+       "label": "Every entry can be read: no ##### and nothing cut off",
+       "fail": "Some cells are too narrow: {got}."
+      },
+      {
+       "type": "layout",
+       "label": "Row 1 is at least 30 high",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "min_height": {
+         "1": 30
+        }
+       }
+      }
+     ],
+     "solution": [
+      "Column A width 18",
+      "Column D width 15",
+      "Row 1 height 30"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: everything must be visible",
+      "note": "A marker cannot give marks for text or formulas that are cut off."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: hide the helper columns",
+     "html": "<p>The poster for the stall should show only <strong>Item</strong> and <strong>Takings</strong>. Hide columns <strong>B</strong> and <strong>C</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 100,
+       "C": 84,
+       "D": 120
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "hint": "Type B1:C1 in the Name Box and press Enter. Then click Hide Column.",
+     "checks": [
+      {
+       "type": "layout",
+       "label": "Columns B and C are hidden",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "hidden_cols": [
+         "B",
+         "C"
+        ]
+       }
+      },
+      {
+       "type": "layout",
+       "label": "Columns A and D still show",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "shown_cols": [
+         "A",
+         "D"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Hide column B",
+      "Hide column C"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a missing row",
+     "html": "<p>The <strong>Badges</strong> row has vanished, but its money is still needed on the printout. Show it again.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 100,
+       "C": 84,
+       "D": 120
+      },
+      "page": true,
+      "open": [],
+      "target": [],
+      "setup": {
+       "hr": [
+        4
+       ]
+      }
+     },
+     "hint": "Look at the row numbers: 3 is followed by 5. Click Unhide All.",
+     "checks": [
+      {
+       "type": "layout",
+       "label": "Row 4 is showing",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "shown_rows": [
+         4
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Unhide row 4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrap-merge-and-fill",
+   "title": "Wrap Text, Merge and Centre, Fonts and Fill",
+   "summary": "Put a title across the table, wrap long headings, and use fonts and fill colour to make it clear.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A title across the table",
+     "html": "<p>A title looks best over the whole table. <strong>Merge and centre</strong> does this.</p><!--term--><p>Try it: type <strong>A1:D1</strong> in the Name Box, press Enter, then click <strong>Merge &amp; Centre</strong>. Make it bold and size 16.</p>",
+     "terms": [
+      {
+       "word": "Merge and centre",
+       "say": "Joins cells into one and centres the text.",
+       "eg": "A title across A1:E1"
+      }
+     ],
+     "excel": {
+      "path": "Home > Alignment",
+      "note": "<strong>Wrap Text</strong> and <strong>Merge &amp; Center</strong> are both here. Excel spells Center the American way."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Art Fair Stall",
+       "A2": "Item sold at the fair",
+       "B2": "Price of one item",
+       "C2": "Number sold",
+       "D2": "Money taken",
+       "A3": "Postcards",
+       "B3": "5",
+       "C3": "40",
+       "D3": "200",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "180"
+      },
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 100,
+       "B": 90,
+       "C": 80,
+       "D": 80
+      },
+      "ribbon": true,
+      "fmt": {},
+      "open": [],
+      "target": []
+     },
+     "after": "<p>A1 to D1 are now one cell. Its name is still A1.</p>",
+     "cheat": [
+      {
+       "code": "Merge & Centre",
+       "say": "One wide cell with centred text"
+      }
+     ],
+     "remember": [
+      "Merge and centre keeps only the top-left value."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Long headings",
+     "html": "<p><strong>Wrap text</strong> puts long text on more lines, so the column can stay narrow.</p><!--term--><p>Try it: select <strong>A2:D2</strong> and click <strong>Wrap text</strong>. Then give the headings a <strong>Light blue</strong> fill.</p>",
+     "terms": [
+      {
+       "word": "Wrap text",
+       "say": "Shows long text on more lines inside one cell.",
+       "eg": "A long heading in A1"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Art Fair Stall",
+       "A2": "Item sold at the fair",
+       "B2": "Price of one item",
+       "C2": "Number sold",
+       "D2": "Money taken",
+       "A3": "Postcards",
+       "B3": "5",
+       "C3": "40",
+       "D3": "200",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "180"
+      },
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 100,
+       "B": 90,
+       "C": 80,
+       "D": 80
+      },
+      "ribbon": true,
+      "fmt": {
+       "A1": {
+        "b": true,
+        "sz": 16
+       }
+      },
+      "open": [],
+      "target": []
+     },
+     "after": "<p>The row grows taller so every word fits.</p>",
+     "cheat": [
+      {
+       "code": "Wrap text",
+       "say": "More lines in one cell"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A1 holds Art and B1 holds Fair. You merge and centre A1:B1. What does the merged cell show?",
+     "options": [
+      "Art",
+      "Fair",
+      "Art Fair",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Only the top-left value is kept. Type the whole title in A1 first.",
+     "title": "Predict the result",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "[[Wrap]] text puts long text on more lines.",
+      "[[Merge]] and centre joins cells into one.",
+      "[[Fill]] colour paints the back of a cell."
+     ],
+     "extra": [
+      "Hide",
+      "Font"
+     ],
+     "explain": "Font colour changes the letters. Fill colour changes the background."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish the headings",
+     "html": "<ol><li>Merge and centre <strong>A1:D1</strong>.</li><li>Make the title <strong>bold</strong>, size <strong>16</strong>.</li><li>Turn on <strong>Wrap text</strong> for <strong>A2:D2</strong>.</li><li>Make <strong>A2:D2</strong> bold with a <strong>Light blue</strong> fill.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Art Fair Stall",
+       "A2": "Item sold at the fair",
+       "B2": "Price of one item",
+       "C2": "Number sold",
+       "D2": "Money taken",
+       "A3": "Postcards",
+       "B3": "5",
+       "C3": "40",
+       "D3": "200",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "180"
+      },
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 100,
+       "B": 90,
+       "C": 80,
+       "D": 80
+      },
+      "ribbon": true,
+      "fmt": {},
+      "open": [],
+      "target": [
+       "A1"
+      ]
+     },
+     "hint": "Select the cells first, then click the button.",
+     "checks": [
+      {
+       "type": "format",
+       "cell": "A1:D1",
+       "label": "A1:D1 is merged and centred",
+       "fail": "{got}.",
+       "is": {
+        "merge": true
+       }
+      },
+      {
+       "type": "format",
+       "cell": "A1",
+       "label": "The title is bold, size 16",
+       "fail": "{got}.",
+       "is": {
+        "bold": true,
+        "size": 16
+       }
+      },
+      {
+       "type": "format",
+       "cell": "A2:D2",
+       "label": "The headings wrap, are bold and have a light blue fill",
+       "fail": "{got}.",
+       "is": {
+        "wrap": true,
+        "bold": true,
+        "fill": "Light blue"
+       }
+      }
+     ],
+     "solution": [
+      "Format A1:D1: Merge and centre",
+      "Format A1: Bold, Size 16",
+      "Format A2:D2: Wrap text, Bold, Fill colour Light blue"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a lopsided title",
+     "html": "<p>The title should be centred over the <strong>whole</strong> table, but it only covers two columns. Fix it.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Art Fair Stall",
+       "A2": "Item sold at the fair",
+       "B2": "Price of one item",
+       "C2": "Number sold",
+       "D2": "Money taken",
+       "A3": "Postcards",
+       "B3": "5",
+       "C3": "40",
+       "D3": "200",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "180"
+      },
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 100,
+       "B": 90,
+       "C": 80,
+       "D": 80
+      },
+      "ribbon": true,
+      "fmt": {
+       "A1": {
+        "mg": "A1:B1",
+        "al": "center",
+        "b": true
+       }
+      },
+      "open": [],
+      "target": []
+     },
+     "hint": "Select A1:D1 and click Merge & Centre.",
+     "checks": [
+      {
+       "type": "format",
+       "cell": "A1:D1",
+       "label": "The title is merged across A1:D1",
+       "fail": "{got}.",
+       "is": {
+        "merge": true
+       }
+      }
+     ],
+     "solution": [
+      "Format A1:D1: Merge and centre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "currency-percent-decimals",
+   "title": "Currency (MOP), Percentages and Decimal Places",
+   "summary": "Show money in MOP, show shares as percentages and choose the number of decimal places.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Same number, new look",
+     "html": "<p>A <strong>number format</strong> changes how a number looks. The value stays the same.</p><!--term--><p>Try it: select <strong>B2:C4</strong>. In the number format list, choose <strong>Currency (MOP$)</strong>.</p>",
+     "terms": [
+      {
+       "word": "Number format",
+       "say": "Changes how a number looks, not its value.",
+       "eg": "MOP$25.00"
+      }
+     ],
+     "excel": {
+      "path": "Home > Number",
+      "note": "For MOP, open the <strong>Number Format</strong> list, choose <strong>More Number Formats</strong>, then <strong>Currency</strong>, and pick the symbol."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Takings",
+       "D1": "Share",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "200",
+       "D2": "=C2/C4",
+       "A3": "Posters",
+       "B3": "45",
+       "C3": "270",
+       "D3": "=C3/C4",
+       "A4": "Total",
+       "C4": "=SUM(C2:C3)"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 110,
+       "B": 120,
+       "C": 120,
+       "D": 100
+      },
+      "ribbon": true,
+      "page": true,
+      "fmt": {},
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Click B2. The formula bar still shows 5.</p>",
+     "cheat": [
+      {
+       "code": "Currency (MOP$)",
+       "say": "Money with the MOP$ symbol"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Percentages and places",
+     "html": "<p>D2 works out a share, such as 0.425531... The <strong>%</strong> button shows it as a percentage.</p><p>Try it: select <strong>D2:D3</strong>, click <strong>%</strong>, then <strong>Increase Decimal</strong> once.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Takings",
+       "D1": "Share",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "200",
+       "D2": "=C2/C4",
+       "A3": "Posters",
+       "B3": "45",
+       "C3": "270",
+       "D3": "=C3/C4",
+       "A4": "Total",
+       "C4": "=SUM(C2:C3)"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 110,
+       "B": 120,
+       "C": 120,
+       "D": 100
+      },
+      "ribbon": true,
+      "page": true,
+      "fmt": {},
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Do not multiply by 100 yourself. The Percentage format does it for you.</p>",
+     "cheat": [
+      {
+       "code": "% then .0+",
+       "say": "Percentage with one decimal place"
+      }
+     ],
+     "remember": [
+      "Formatting changes how a number looks; ROUND changes the value."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A1 holds 2.46 and is formatted to 0 decimal places. What does =A1*10 show with 1 decimal place?",
+     "options": [
+      "24.6",
+      "20.0",
+      "25.0",
+      "2.5"
+     ],
+     "answer": 0,
+     "explain": "A1 only looks like 2. Its value is still 2.46, so the answer is 24.6.",
+     "title": "Predict the result",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A format changes how a number [[looks]].",
+      "0.25 shown as a percentage is [[25%]].",
+      "To change the value itself, use [[ROUND]]."
+     ],
+     "extra": [
+      "0.25%",
+      "INT"
+     ],
+     "explain": "Formatting never changes what is stored in the cell."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: money and shares",
+     "html": "<ol><li>Show <strong>B2:C4</strong> as <strong>MOP$</strong> with <strong>2</strong> decimal places.</li><li>Show <strong>D2:D3</strong> as a <strong>percentage</strong> with <strong>1</strong> decimal place.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Takings",
+       "D1": "Share",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "200",
+       "D2": "=C2/C4",
+       "A3": "Posters",
+       "B3": "45",
+       "C3": "270",
+       "D3": "=C3/C4",
+       "A4": "Total",
+       "C4": "=SUM(C2:C3)"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 110,
+       "B": 120,
+       "C": 120,
+       "D": 100
+      },
+      "ribbon": true,
+      "page": true,
+      "fmt": {},
+      "open": [],
+      "target": []
+     },
+     "hint": "Choose Currency (MOP$) from the list. For D2:D3 click %, then Increase Decimal.",
+     "checks": [
+      {
+       "type": "format",
+       "cell": "B2:C4",
+       "label": "B2:C4 are MOP$ with 2 decimal places",
+       "fail": "{got}.",
+       "is": {
+        "number": "currency",
+        "symbol": "MOP$"
+       }
+      },
+      {
+       "type": "format",
+       "cell": "D2:D3",
+       "label": "D2:D3 are percentages with 1 decimal place",
+       "fail": "{got}.",
+       "is": {
+        "number": "percent",
+        "decimals": 1
+       }
+      },
+      {
+       "type": "readable",
+       "cell": "A1:D4",
+       "label": "Every entry can be read: no ##### and nothing cut off",
+       "fail": "Some cells are too narrow: {got}."
+      }
+     ],
+     "solution": [
+      "Format B2:C4: Currency MOP$",
+      "Format D2:D3: Percentage, 1 decimal place"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: only the formats asked for",
+      "note": "Use exactly the symbol and number of decimal places the question gives."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: 2000%",
+     "html": "<p>B2 should show a discount of <strong>20%</strong>, but it shows 2000%. Fix the value in <strong>B2</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Discount",
+       "A2": "Posters",
+       "B2": "20"
+      },
+      "cols": 2,
+      "rows": 2,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "B": 110
+      },
+      "fmt": {
+       "B2": {
+        "nf": "percent"
+       }
+      },
+      "ribbon": true,
+      "open": [
+       "B2"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "hint": "20 as a percentage means 20 times 100. Type 20% or 0.2.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "is": 0.2,
+       "label": "B2 holds 20%",
+       "fail": "B2 should be 20%. Its value is {got}."
+      }
+     ],
+     "solution": [
+      "B2: 0.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-conditional-formatting-rules",
+   "title": "Two Conditional Formatting Rules",
+   "summary": "Use two rules on the same cells so low and high values stand out in different colours.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Low in red, high in green",
+     "html": "<p><strong>Conditional formatting</strong> colours a cell only when it passes a test. The same cells can have two rules.</p><p>Try it: select <strong>B2:B6</strong>. Make a <strong>Less Than 10</strong> rule in red. Then make a <strong>Greater Than 30</strong> rule in green.</p>",
+     "image": {
+      "src": "excel-igcse/two-colour-rules.svg",
+      "alt": "A column of stock numbers. 6 and 3 are red because they are less than 10. 34 is green because it is more than 30. 10 and 30 have no colour",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Home > Styles > Conditional Formatting > Highlight Cells Rules",
+      "note": "Make the first rule, then select the same cells and make the second one."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Left",
+       "A2": "Postcards",
+       "B2": "6",
+       "A3": "Bookmarks",
+       "B3": "10",
+       "A4": "Badges",
+       "B4": "34",
+       "A5": "Posters",
+       "B5": "3",
+       "A6": "Tote bags",
+       "B6": "30"
+      },
+      "cols": 2,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 120
+      },
+      "cond": true,
+      "cf": [],
+      "open": [],
+      "target": []
+     },
+     "after": "<p>6 and 3 turn red. 34 turns green. 10 and 30 stay plain.</p>",
+     "cheat": [
+      {
+       "code": "Less Than 10 (red)",
+       "say": "10 itself is not coloured"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The rules are less than 10 (red) and greater than 30 (green). What colour is a cell that holds 30?",
+     "options": [
+      "No colour",
+      "Red",
+      "Green",
+      "Both colours"
+     ],
+     "answer": 0,
+     "explain": "30 is not greater than 30 and not less than 10.",
+     "title": "Predict the result",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Pick the rule for each job.",
+     "code": [
+      "Marks under 40 in red: [[Less Than]] 40",
+      "Sales over 500 in green: [[Greater Than]] 500",
+      "Only the word Sold: [[Equal To]] Sold"
+     ],
+     "extra": [
+      "Between",
+      "Sort"
+     ],
+     "explain": "Read whether the number itself should be coloured."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: flag the stock",
+     "html": "<p>For <strong>B2:B6</strong>:</p><ol><li>Values <strong>less than 10</strong> in <strong>red</strong>.</li><li>Values <strong>greater than 30</strong> in <strong>green</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Left",
+       "A2": "Postcards",
+       "B2": "6",
+       "A3": "Bookmarks",
+       "B3": "10",
+       "A4": "Badges",
+       "B4": "34",
+       "A5": "Posters",
+       "B5": "3",
+       "A6": "Tote bags",
+       "B6": "30"
+      },
+      "cols": 2,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 120
+      },
+      "cond": true,
+      "cf": [],
+      "open": [],
+      "target": []
+     },
+     "hint": "Select B2:B6 before each rule.",
+     "checks": [
+      {
+       "type": "cond_format",
+       "cell": "B2:B6",
+       "rule": "lt",
+       "value": 10,
+       "style": "red",
+       "label": "Less than 10 is red",
+       "fail": "Check the rule: {got}."
+      },
+      {
+       "type": "cond_format",
+       "cell": "B2:B6",
+       "rule": "gt",
+       "value": 30,
+       "style": "green",
+       "label": "Greater than 30 is green",
+       "fail": "Check the rule: {got}."
+      }
+     ],
+     "solution": [
+      "Highlight B2:B6: less than 10 (red)",
+      "Highlight B2:B6: greater than 30 (green)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the colours are wrong",
+     "html": "<p>Low stock should be red. Someone made a <strong>greater than 10</strong> rule instead of <strong>less than 10</strong>.</p><p>Clear the rules and make both rules again.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Left",
+       "A2": "Postcards",
+       "B2": "6",
+       "A3": "Bookmarks",
+       "B3": "10",
+       "A4": "Badges",
+       "B4": "34",
+       "A5": "Posters",
+       "B5": "3",
+       "A6": "Tote bags",
+       "B6": "30"
+      },
+      "cols": 2,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 120
+      },
+      "cond": true,
+      "cf": [
+       {
+        "range": "B2:B6",
+        "op": "gt",
+        "v": 10,
+        "style": "red"
+       }
+      ],
+      "open": [],
+      "target": []
+     },
+     "hint": "Use Clear Rules, then add Less Than 10 (red) and Greater Than 30 (green).",
+     "checks": [
+      {
+       "type": "cond_format",
+       "cell": "B2:B6",
+       "rule": "lt",
+       "value": 10,
+       "style": "red",
+       "label": "Less than 10 is red",
+       "fail": "Check the rule: {got}."
+      },
+      {
+       "type": "cond_format",
+       "cell": "B2:B6",
+       "rule": "gt",
+       "value": 30,
+       "style": "green",
+       "label": "Greater than 30 is green",
+       "fail": "Check the rule: {got}."
+      }
+     ],
+     "solution": [
+      "Clear rules B2:B6",
+      "Highlight B2:B6: less than 10 (red)",
+      "Highlight B2:B6: greater than 30 (green)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "page-setup",
+   "title": "Page Setup: Orientation, Fit, Gridlines and Footer",
+   "summary": "Choose portrait or landscape, fit the sheet to a page, print gridlines and headings, and add your details.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which way round?",
+     "html": "<p><strong>Page orientation</strong> is portrait (tall) or landscape (wide).</p><!--term--><p>Try it: click <strong>Print Preview</strong> and count the pages. Close it, choose <strong>Landscape</strong>, then preview again.</p>",
+     "terms": [
+      {
+       "word": "Page orientation",
+       "say": "Which way round the page is.",
+       "eg": "Portrait or Landscape"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/portrait-and-landscape.svg",
+      "alt": "A wide table on a portrait page is split over two pages. On a landscape page it fits on one",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Page Layout > Page Setup, Scale to Fit and Sheet Options",
+      "note": "For a header or footer, use <strong>Insert > Text > Header &amp; Footer</strong>. Under <strong>Sheet Options</strong>, tick <strong>Print</strong> for gridlines and headings."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Stall helper",
+       "C1": "Price",
+       "D1": "Number sold",
+       "E1": "Takings",
+       "F1": "Money left over",
+       "A2": "Postcards",
+       "B2": "Ana",
+       "C2": "5",
+       "D2": "40",
+       "E2": "200",
+       "F2": "120",
+       "A3": "Bookmarks",
+       "B3": "Ben",
+       "C3": "8",
+       "D3": "25",
+       "E3": "200",
+       "F3": "140",
+       "A4": "Badges",
+       "B4": "Cal",
+       "C4": "10",
+       "D4": "18",
+       "E4": "180",
+       "F4": "90",
+       "A5": "Posters",
+       "B5": "Dev",
+       "C5": "45",
+       "D5": "6",
+       "E5": "270",
+       "F5": "110"
+      },
+      "cols": 6,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 130,
+       "B": 130,
+       "C": 130,
+       "D": 130,
+       "E": 130,
+       "F": 150
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Portrait needs two pages. Landscape needs only one.</p>",
+     "cheat": [
+      {
+       "code": "Orientation: Landscape",
+       "say": "The wide way, for wide sheets"
+      }
+     ],
+     "remember": [
+      "Use Landscape for a wide sheet."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Fit to a set number of pages",
+     "html": "<p><strong>Fit to page</strong> shrinks the printout.</p><!--term--><p>Try it: keep Portrait, set Width to <strong>1 page</strong>, and preview.</p>",
+     "terms": [
+      {
+       "word": "Fit to page",
+       "say": "Shrinks the printout to a set number of pages.",
+       "eg": "1 page wide"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Stall helper",
+       "C1": "Price",
+       "D1": "Number sold",
+       "E1": "Takings",
+       "F1": "Money left over",
+       "A2": "Postcards",
+       "B2": "Ana",
+       "C2": "5",
+       "D2": "40",
+       "E2": "200",
+       "F2": "120",
+       "A3": "Bookmarks",
+       "B3": "Ben",
+       "C3": "8",
+       "D3": "25",
+       "E3": "200",
+       "F3": "140",
+       "A4": "Badges",
+       "B4": "Cal",
+       "C4": "10",
+       "D4": "18",
+       "E4": "180",
+       "F4": "90",
+       "A5": "Posters",
+       "B5": "Dev",
+       "C5": "45",
+       "D5": "6",
+       "E5": "270",
+       "F5": "110"
+      },
+      "cols": 6,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 130,
+       "B": 130,
+       "C": 130,
+       "D": 130,
+       "E": 130,
+       "F": 150
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Everything is on one page, but the text is smaller.</p>",
+     "cheat": [
+      {
+       "code": "Width: 1 page",
+       "say": "All the columns on one page"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Lines, letters and your details",
+     "html": "<p>Excel does not print <strong>gridlines and headings</strong> unless you ask.</p><!--term--><p>A <strong>header or footer</strong> prints on every page.</p><!--term--><p>Try it: turn on <strong>Print Gridlines</strong> and <strong>Print Headings</strong>. Click <strong>Header &amp; Footer</strong>, type your name in the footer, then preview.</p>",
+     "terms": [
+      {
+       "word": "Gridlines and headings",
+       "say": "The cell lines, and the column letters and row numbers.",
+       "eg": "A, B, C and 1, 2, 3"
+      },
+      {
+       "word": "Header and footer",
+       "say": "Text at the top or bottom of every page.",
+       "eg": "Your name and candidate number"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/header-and-footer.svg",
+      "alt": "A page with a title in the header at the top, a table with gridlines and headings in the middle, and a name and candidate number in the footer at the bottom",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Stall helper",
+       "C1": "Price",
+       "D1": "Number sold",
+       "E1": "Takings",
+       "F1": "Money left over",
+       "A2": "Postcards",
+       "B2": "Ana",
+       "C2": "5",
+       "D2": "40",
+       "E2": "200",
+       "F2": "120",
+       "A3": "Bookmarks",
+       "B3": "Ben",
+       "C3": "8",
+       "D3": "25",
+       "E3": "200",
+       "F3": "140",
+       "A4": "Badges",
+       "B4": "Cal",
+       "C4": "10",
+       "D4": "18",
+       "E4": "180",
+       "F4": "90",
+       "A5": "Posters",
+       "B5": "Dev",
+       "C5": "45",
+       "D5": "6",
+       "E5": "270",
+       "F5": "110"
+      },
+      "cols": 6,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 130,
+       "B": 130,
+       "C": 130,
+       "D": 130,
+       "E": 130,
+       "F": 150
+      },
+      "page": true,
+      "open": [],
+      "target": [],
+      "setup": {
+       "o": "landscape"
+      }
+     },
+     "after": "<p>The footer sits at the bottom of the page, outside the table.</p>",
+     "cheat": [
+      {
+       "code": "Header & Footer",
+       "say": "Text on every page"
+      }
+     ],
+     "remember": [
+      "Put your name, centre number and candidate number in the header or footer.",
+      "For a formulas printout, turn on gridlines and row and column headings if the question asks."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A sheet is set to Width: 1 page and Height: Automatic. It has many rows. What happens?",
+     "options": [
+      "The columns fit and the rows can run onto more pages",
+      "Everything is forced onto one page",
+      "Only the first page prints",
+      "The columns are deleted"
+     ],
+     "answer": 0,
+     "explain": "Only the width is limited. The height can use as many pages as it needs.",
+     "title": "Predict the result",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A wide table suits [[Landscape]] orientation.",
+      "Text at the bottom of every page is the [[footer]].",
+      "Column letters and row numbers are the [[headings]]."
+     ],
+     "extra": [
+      "Portrait",
+      "header"
+     ],
+     "explain": "The header is at the top and the footer is at the bottom."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: set up the page",
+     "html": "<p>Set this sheet up for printing:</p><ol><li>Landscape.</li><li>Width: 1 page.</li><li>Footer: <strong>Mia Chan, MO123, 4021</strong></li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Stall helper",
+       "C1": "Price",
+       "D1": "Number sold",
+       "E1": "Takings",
+       "F1": "Money left over",
+       "A2": "Postcards",
+       "B2": "Ana",
+       "C2": "5",
+       "D2": "40",
+       "E2": "200",
+       "F2": "120",
+       "A3": "Bookmarks",
+       "B3": "Ben",
+       "C3": "8",
+       "D3": "25",
+       "E3": "200",
+       "F3": "140",
+       "A4": "Badges",
+       "B4": "Cal",
+       "C4": "10",
+       "D4": "18",
+       "E4": "180",
+       "F4": "90",
+       "A5": "Posters",
+       "B5": "Dev",
+       "C5": "45",
+       "D5": "6",
+       "E5": "270",
+       "F5": "110"
+      },
+      "cols": 6,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 130,
+       "B": 130,
+       "C": 130,
+       "D": 130,
+       "E": 130,
+       "F": 150
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "hint": "Use Orientation, Width (Scale to Fit) and Header & Footer.",
+     "checks": [
+      {
+       "type": "page",
+       "label": "The page is landscape and 1 page wide",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "orientation": "landscape",
+        "pages_wide": 1
+       }
+      },
+      {
+       "type": "page",
+       "label": "The footer has the name and both numbers",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "footer_has": [
+         "Mia Chan",
+         "MO123",
+         "4021"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Page orientation: Landscape",
+      "Page fit: 1 page wide",
+      "Page footer: Mia Chan, MO123, 4021"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: your details",
+      "note": "A printout with no name and numbers may not be marked. Check where the question wants them."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the printout has no grid",
+     "html": "<p>The question asks for <strong>gridlines</strong> and <strong>row and column headings</strong>. Both are off. Turn them on.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Stall helper",
+       "C1": "Price",
+       "D1": "Number sold",
+       "E1": "Takings",
+       "F1": "Money left over",
+       "A2": "Postcards",
+       "B2": "Ana",
+       "C2": "5",
+       "D2": "40",
+       "E2": "200",
+       "F2": "120",
+       "A3": "Bookmarks",
+       "B3": "Ben",
+       "C3": "8",
+       "D3": "25",
+       "E3": "200",
+       "F3": "140",
+       "A4": "Badges",
+       "B4": "Cal",
+       "C4": "10",
+       "D4": "18",
+       "E4": "180",
+       "F4": "90",
+       "A5": "Posters",
+       "B5": "Dev",
+       "C5": "45",
+       "D5": "6",
+       "E5": "270",
+       "F5": "110"
+      },
+      "cols": 6,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 130,
+       "B": 130,
+       "C": 130,
+       "D": 130,
+       "E": 130,
+       "F": 150
+      },
+      "page": true,
+      "open": [],
+      "target": [],
+      "setup": {
+       "o": "landscape"
+      }
+     },
+     "hint": "Click Print Gridlines and Print Headings.",
+     "checks": [
+      {
+       "type": "page",
+       "label": "Gridlines and headings will print",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "gridlines": true,
+        "headings": true
+       }
+      }
+     ],
+     "solution": [
+      "Page gridlines: on",
+      "Page headings: on"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "print-preview-and-printing",
+   "title": "Print Preview: Values, Formulas and a Selection",
+   "summary": "Check the preview, print the answers and then the formulas, and print only part of a sheet.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look before you print",
+     "html": "<p><strong>Print preview</strong> shows the pages before any paper is used.</p><!--term--><p>Try it: click <strong>Print Preview</strong>, check nothing is cut off, then click <strong>Print</strong>. This is a practice print.</p>",
+     "terms": [
+      {
+       "word": "Print preview",
+       "say": "Shows the pages before you print.",
+       "eg": "Ctrl + P"
+      }
+     ],
+     "excel": {
+      "path": "File > Print",
+      "note": "Press <kbd>Ctrl</kbd> + <kbd>P</kbd> (Mac: <kbd>Command</kbd> + <kbd>P</kbd>). <kbd>Ctrl</kbd> + <kbd>`</kbd> shows formulas. Choose <strong>Print Selection</strong> under Settings to print only the selected cells."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6",
+       "E1": "Restock?",
+       "E2": "=IF(C2>=20,\"Order more\",\"Enough\")",
+       "E3": "=IF(C3>=20,\"Order more\",\"Enough\")",
+       "E4": "=IF(C4>=20,\"Order more\",\"Enough\")",
+       "E5": "=IF(C5>=20,\"Order more\",\"Enough\")",
+       "E6": "=IF(C6>=20,\"Order more\",\"Enough\")"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 84,
+       "C": 84,
+       "D": 96,
+       "E": 110
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Nothing is sent to a real printer. The page records what you printed.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl + P",
+       "say": "Print preview"
+      }
+     ],
+     "remember": [
+      "Check Print preview before you print: nothing should be cut off."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Print the formulas",
+     "html": "<p><strong>Show formulas</strong> puts the formulas in the cells and makes the columns wider.</p><!--term--><p>Try it: click <strong>Show formulas</strong> and preview. If column E is cut off, widen it, then preview again.</p>",
+     "terms": [
+      {
+       "word": "Show formulas",
+       "say": "Shows the formulas instead of the answers.",
+       "eg": "Ctrl + `"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/values-and-formulas.svg",
+      "alt": "The same small table printed twice. The first printout shows the answers. The second shows the formulas in wider columns",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6",
+       "E1": "Restock?",
+       "E2": "=IF(C2>=20,\"Order more\",\"Enough\")",
+       "E3": "=IF(C3>=20,\"Order more\",\"Enough\")",
+       "E4": "=IF(C4>=20,\"Order more\",\"Enough\")",
+       "E5": "=IF(C5>=20,\"Order more\",\"Enough\")",
+       "E6": "=IF(C6>=20,\"Order more\",\"Enough\")"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 84,
+       "C": 84,
+       "D": 96,
+       "E": 110
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "after": "<p>A long formula needs more room than its answer.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl + `",
+       "say": "Show or hide formulas"
+      }
+     ],
+     "remember": [
+      "Show formulas, then widen the columns so every formula can be read in full."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Print only part",
+     "html": "<p>A <strong>print area</strong> sets the only cells that print. <strong>Print Selection</strong> does it once.</p><!--term--><p>Try it: type <strong>A1:B6</strong> in the Name Box and press Enter. Open Print Preview and choose <strong>Print Selection</strong>.</p>",
+     "terms": [
+      {
+       "word": "Print area",
+       "say": "The only cells set to print.",
+       "eg": "A1:D12"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6",
+       "E1": "Restock?",
+       "E2": "=IF(C2>=20,\"Order more\",\"Enough\")",
+       "E3": "=IF(C3>=20,\"Order more\",\"Enough\")",
+       "E4": "=IF(C4>=20,\"Order more\",\"Enough\")",
+       "E5": "=IF(C5>=20,\"Order more\",\"Enough\")",
+       "E6": "=IF(C6>=20,\"Order more\",\"Enough\")"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 84,
+       "C": 84,
+       "D": 96,
+       "E": 110
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "after": "<p>Set Print Area keeps the choice. Clear Print Area prints the whole sheet again.</p>",
+     "cheat": [
+      {
+       "code": "Set Print Area",
+       "say": "Always print just these cells"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Column C is hidden. You print the sheet. What is on the paper?",
+     "options": [
+      "Every column except C",
+      "Every column, C too",
+      "Only column C",
+      "A blank page"
+     ],
+     "answer": 0,
+     "explain": "Hidden columns are left out of the printout.",
+     "title": "Predict the result",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Press Ctrl + [[P]] for print preview.",
+      "Show [[formulas]] before you print the formulas.",
+      "A print [[area]] sets the only cells that print."
+     ],
+     "extra": [
+      "S",
+      "gridlines"
+     ],
+     "explain": "Ctrl + S saves. Ctrl + P previews and prints."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two printouts",
+     "html": "<ol><li>Print the <strong>values</strong>.</li><li>Click <strong>Show formulas</strong>.</li><li>Choose <strong>Landscape</strong> and Width: <strong>1 page</strong>.</li><li>Widen column <strong>E</strong> so the formula is complete.</li><li>Print the <strong>formulas</strong> on <strong>one</strong> page.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6",
+       "E1": "Restock?",
+       "E2": "=IF(C2>=20,\"Order more\",\"Enough\")",
+       "E3": "=IF(C3>=20,\"Order more\",\"Enough\")",
+       "E4": "=IF(C4>=20,\"Order more\",\"Enough\")",
+       "E5": "=IF(C5>=20,\"Order more\",\"Enough\")",
+       "E6": "=IF(C6>=20,\"Order more\",\"Enough\")"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 84,
+       "C": 84,
+       "D": 96,
+       "E": 110
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "hint": "Column E needs a width of about 20. Check the preview says Everything fits.",
+     "checks": [
+      {
+       "type": "printed",
+       "mode": "values",
+       "label": "The values are printed with nothing cut off",
+       "fail": "Check the printout: {got}.",
+       "is": {
+        "readable": true
+       }
+      },
+      {
+       "type": "printed",
+       "mode": "formulas",
+       "label": "The formulas are printed on 1 page, complete",
+       "fail": "Check the printout: {got}.",
+       "is": {
+        "pages": 1,
+        "readable": true
+       }
+      }
+     ],
+     "solution": [
+      "Print values",
+      "Page orientation: Landscape",
+      "Page fit: 1 page wide",
+      "Column E width 20",
+      "Print formulas"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: two printouts",
+      "note": "You are often asked to print the <strong>values</strong> and then the <strong>formulas</strong>. They may need different orientations."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: print a selection",
+     "html": "<p>Print only <strong>A1:B6</strong>, the items and their prices.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6",
+       "E1": "Restock?",
+       "E2": "=IF(C2>=20,\"Order more\",\"Enough\")",
+       "E3": "=IF(C3>=20,\"Order more\",\"Enough\")",
+       "E4": "=IF(C4>=20,\"Order more\",\"Enough\")",
+       "E5": "=IF(C5>=20,\"Order more\",\"Enough\")",
+       "E6": "=IF(C6>=20,\"Order more\",\"Enough\")"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 84,
+       "C": 84,
+       "D": 96,
+       "E": 110
+      },
+      "page": true,
+      "open": [],
+      "target": []
+     },
+     "hint": "Select A1:B6 first. Then in Print Preview choose Print Selection and click Print.",
+     "checks": [
+      {
+       "type": "printed",
+       "mode": "selection",
+       "label": "A1:B6 was printed on its own",
+       "fail": "Check the printout: {got}.",
+       "is": {
+        "area": "A1:B6"
+       }
+      }
+     ],
+     "solution": [
+      "Print selection A1:B6"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong print area",
+     "html": "<p>The whole table <strong>A1:E6</strong> should print, but a print area is still set to A1:B6. Fix it.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "D1": "Takings",
+       "A2": "Postcards",
+       "B2": "5",
+       "C2": "40",
+       "D2": "=B2*C2",
+       "A3": "Bookmarks",
+       "B3": "8",
+       "C3": "25",
+       "D3": "=B3*C3",
+       "A4": "Badges",
+       "B4": "10",
+       "C4": "18",
+       "D4": "=B4*C4",
+       "A5": "Posters",
+       "B5": "45",
+       "C5": "6",
+       "D5": "=B5*C5",
+       "A6": "Canvas tote bags",
+       "B6": "120",
+       "C6": "11",
+       "D6": "=B6*C6",
+       "E1": "Restock?",
+       "E2": "=IF(C2>=20,\"Order more\",\"Enough\")",
+       "E3": "=IF(C3>=20,\"Order more\",\"Enough\")",
+       "E4": "=IF(C4>=20,\"Order more\",\"Enough\")",
+       "E5": "=IF(C5>=20,\"Order more\",\"Enough\")",
+       "E6": "=IF(C6>=20,\"Order more\",\"Enough\")"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 84,
+       "C": 84,
+       "D": 96,
+       "E": 110
+      },
+      "page": true,
+      "open": [],
+      "target": [],
+      "setup": {
+       "area": "A1:B6"
+      }
+     },
+     "hint": "Click Clear Print Area.",
+     "checks": [
+      {
+       "type": "page",
+       "label": "No print area is set",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "area": ""
+       }
+      }
+     ],
+     "solution": [
+      "Page area: none"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-final-paper",
+   "title": "Final Quiz, Exam-style Paper and Certificate",
+   "summary": "Check what you learned, complete the Island Ferry paper in two parts, try it in Excel and print your certificate.",
+   "certificate": true,
+   "certificate_text": "and completed Excel for IGCSE ICT: models, functions, lookups, filtering, validation and printing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 8 in a nutshell",
+     "html": "<ul><li><strong>#####</strong> means a column is too narrow. <strong>Hide</strong> keeps data but does not show or print it.</li><li><strong>Merge and centre</strong> makes a title. <strong>Wrap text</strong> fits long headings.</li><li>Number formats change the look, not the value.</li><li>Set the <strong>orientation</strong>, <strong>Scale to Fit</strong> and <strong>footer</strong>, then check the <strong>preview</strong>.</li></ul><p>The final paper uses skills from the whole course.</p>",
+     "remember": [
+      "Read the question: it tells you the orientation and the number of pages."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A printout must be on one page wide. Which setting do you use?",
+     "options": [
+      "Scale to Fit: Width 1 page",
+      "Wrap text",
+      "Set Print Area",
+      "Freeze Panes"
+     ],
+     "answer": 0,
+     "explain": "Scale to Fit shrinks the sheet until the columns fit.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these changes the value of a cell?",
+     "options": [
+      "=ROUND(A1,0)",
+      "Decrease Decimal",
+      "Currency format",
+      "Bold"
+     ],
+     "answer": 0,
+     "explain": "Only a formula such as ROUND makes a new value. Formats change the look.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A column is hidden. A formula uses its cells. What happens?",
+     "options": [
+      "The formula still works",
+      "The formula shows #REF!",
+      "The formula shows 0",
+      "The column is deleted"
+     ],
+     "answer": 0,
+     "explain": "Hidden cells are still part of the sheet.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you check before printing formulas?",
+     "options": [
+      "Every formula can be read in full",
+      "Every column is hidden",
+      "The sheet is saved as CSV",
+      "The text is red"
+     ],
+     "answer": 0,
+     "explain": "A formula that is cut off cannot be marked.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Put your name and numbers in the header or [[footer]].",
+      "A title across columns uses [[Merge]] and centre."
+     ],
+     "extra": [
+      "Wrap",
+      "gridline"
+     ],
+     "explain": "These details and the title are common exam instructions."
+    },
+    {
+     "type": "code",
+     "title": "Final paper, part 1: the formulas",
+     "html": "<p><strong>Island Ferry ticket sales.</strong> Complete the model.</p><ol><li><strong>D4:D9</strong>: takings = price × tickets.</li><li><strong>E4:E9</strong>: show <strong>Busy</strong> if tickets are 60 or more, otherwise <strong>Quiet</strong>.</li><li><strong>C10</strong> and <strong>D10</strong>: totals.</li><li><strong>C11</strong>: average tickets, rounded to a whole number.</li><li><strong>C12</strong>: count the Busy routes.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Island Ferry Ticket Sales",
+       "A3": "Route",
+       "B3": "Price",
+       "C3": "Tickets",
+       "D3": "Takings",
+       "E3": "Status",
+       "A4": "Gull Island",
+       "B4": "25",
+       "C4": "120",
+       "A5": "Coral Bay",
+       "B5": "40",
+       "C5": "45",
+       "A6": "Pine Rock",
+       "B6": "32",
+       "C6": "80",
+       "A7": "Lantern Cove",
+       "B7": "55",
+       "C7": "30",
+       "A8": "Shell Point",
+       "B8": "18",
+       "C8": "150",
+       "A9": "Heron Isle",
+       "B9": "46",
+       "C9": "64",
+       "A10": "Total",
+       "A11": "Average tickets",
+       "A12": "Busy routes"
+      },
+      "cols": 5,
+      "rows": 12,
+      "widths": {
+       "A": 140,
+       "B": 100,
+       "C": 100,
+       "D": 120,
+       "E": 90
+      },
+      "bold": [
+       "A1"
+      ],
+      "page": true,
+      "ribbon": true,
+      "open": [],
+      "target": [
+       "D4",
+       "D5",
+       "D6",
+       "D7",
+       "D8",
+       "D9",
+       "E4",
+       "E5",
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "C10",
+       "D10",
+       "C11",
+       "C12"
+      ],
+      "fill": true
+     },
+     "hint": "Write D4 and E4 first, then Fill down. You need SUM, ROUND, AVERAGE, IF and COUNTIF.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 shows 3000",
+       "fail": "D4 should show 3000. It shows {got}.",
+       "formula": true,
+       "is": 3000
+      },
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 shows 1800",
+       "fail": "D5 should show 1800. It shows {got}.",
+       "formula": true,
+       "is": 1800
+      },
+      {
+       "type": "value",
+       "cell": "D6",
+       "label": "D6 shows 2560",
+       "fail": "D6 should show 2560. It shows {got}.",
+       "formula": true,
+       "is": 2560
+      },
+      {
+       "type": "value",
+       "cell": "D7",
+       "label": "D7 shows 1650",
+       "fail": "D7 should show 1650. It shows {got}.",
+       "formula": true,
+       "is": 1650
+      },
+      {
+       "type": "value",
+       "cell": "D8",
+       "label": "D8 shows 2700",
+       "fail": "D8 should show 2700. It shows {got}.",
+       "formula": true,
+       "is": 2700
+      },
+      {
+       "type": "value",
+       "cell": "D9",
+       "label": "D9 shows 2944",
+       "fail": "D9 should show 2944. It shows {got}.",
+       "formula": true,
+       "is": 2944
+      },
+      {
+       "type": "value",
+       "cell": "E5",
+       "is": "Quiet",
+       "formula": true,
+       "label": "Status shows Busy for 60 tickets or more, otherwise Quiet",
+       "fail": "E5 should show Quiet. It shows {got}."
+      },
+      {
+       "type": "value",
+       "cell": "E9",
+       "is": "Busy",
+       "formula": true,
+       "label": "E9 shows Busy",
+       "fail": "E9 should show Busy. It shows {got}."
+      },
+      {
+       "type": "value",
+       "cell": "C10",
+       "is": 489,
+       "formula": true,
+       "label": "C10 totals the tickets",
+       "fail": "C10 should show 489. It shows {got}."
+      },
+      {
+       "type": "value",
+       "cell": "D10",
+       "is": 14654,
+       "formula": true,
+       "label": "D10 totals the takings",
+       "fail": "D10 should show 14654. It shows {got}."
+      },
+      {
+       "type": "value",
+       "cell": "C11",
+       "is": 82,
+       "formula": true,
+       "label": "C11 is the average, rounded to a whole number",
+       "fail": "C11 should show 82. It shows {got}."
+      },
+      {
+       "type": "uses_function",
+       "cell": "C11",
+       "name": "ROUND",
+       "label": "C11 uses ROUND",
+       "fail": "Use ROUND around AVERAGE."
+      },
+      {
+       "type": "value",
+       "cell": "C12",
+       "is": 4,
+       "formula": true,
+       "label": "C12 counts the Busy routes",
+       "fail": "C12 should show 4. It shows {got}."
+      }
+     ],
+     "solution": [
+      "D4: =B4*C4",
+      "D5: =B5*C5",
+      "D6: =B6*C6",
+      "D7: =B7*C7",
+      "D8: =B8*C8",
+      "D9: =B9*C9",
+      "E4: =IF(C4>=60,\"Busy\",\"Quiet\")",
+      "E5: =IF(C5>=60,\"Busy\",\"Quiet\")",
+      "E6: =IF(C6>=60,\"Busy\",\"Quiet\")",
+      "E7: =IF(C7>=60,\"Busy\",\"Quiet\")",
+      "E8: =IF(C8>=60,\"Busy\",\"Quiet\")",
+      "E9: =IF(C9>=60,\"Busy\",\"Quiet\")",
+      "C10: =SUM(C4:C9)",
+      "D10: =SUM(D4:D9)",
+      "C11: =ROUND(AVERAGE(C4:C9),0)",
+      "C12: =COUNTIF(E4:E9,\"Busy\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Final paper, part 2: present and print",
+     "html": "<ol><li>Merge and centre <strong>A1:E1</strong> and make it size <strong>16</strong>.</li><li>Make <strong>A3:E3</strong> bold.</li><li>Show <strong>B4:B9</strong> and <strong>D4:D10</strong> as <strong>MOP$</strong> with 2 decimal places.</li><li>Footer: <strong>Mia Chan, MO123, 4021</strong></li><li>Landscape, 1 page wide.</li><li>Print the <strong>values</strong>.</li><li>Turn on gridlines and headings, show formulas, widen any column that cuts a formula, and print the <strong>formulas</strong> on 1 page.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Island Ferry Ticket Sales",
+       "A3": "Route",
+       "B3": "Price",
+       "C3": "Tickets",
+       "D3": "Takings",
+       "E3": "Status",
+       "A4": "Gull Island",
+       "B4": "25",
+       "C4": "120",
+       "A5": "Coral Bay",
+       "B5": "40",
+       "C5": "45",
+       "A6": "Pine Rock",
+       "B6": "32",
+       "C6": "80",
+       "A7": "Lantern Cove",
+       "B7": "55",
+       "C7": "30",
+       "A8": "Shell Point",
+       "B8": "18",
+       "C8": "150",
+       "A9": "Heron Isle",
+       "B9": "46",
+       "C9": "64",
+       "A10": "Total",
+       "A11": "Average tickets",
+       "A12": "Busy routes",
+       "D4": "=B4*C4",
+       "E4": "=IF(C4>=60,\"Busy\",\"Quiet\")",
+       "D5": "=B5*C5",
+       "E5": "=IF(C5>=60,\"Busy\",\"Quiet\")",
+       "D6": "=B6*C6",
+       "E6": "=IF(C6>=60,\"Busy\",\"Quiet\")",
+       "D7": "=B7*C7",
+       "E7": "=IF(C7>=60,\"Busy\",\"Quiet\")",
+       "D8": "=B8*C8",
+       "E8": "=IF(C8>=60,\"Busy\",\"Quiet\")",
+       "D9": "=B9*C9",
+       "E9": "=IF(C9>=60,\"Busy\",\"Quiet\")",
+       "C10": "=SUM(C4:C9)",
+       "D10": "=SUM(D4:D9)",
+       "C11": "=ROUND(AVERAGE(C4:C9),0)",
+       "C12": "=COUNTIF(E4:E9,\"Busy\")"
+      },
+      "cols": 5,
+      "rows": 12,
+      "widths": {
+       "A": 140,
+       "B": 100,
+       "C": 100,
+       "D": 120,
+       "E": 90
+      },
+      "bold": [
+       "A1"
+      ],
+      "page": true,
+      "ribbon": true,
+      "open": [],
+      "target": [
+       "A1"
+      ]
+     },
+     "hint": "Do the formats first, then the page setup, then print twice. For the formulas, columns C and E need more width: select a cell below the title, such as C4. The merged title would resize all five columns.",
+     "checks": [
+      {
+       "type": "format",
+       "cell": "A1:E1",
+       "label": "The title is merged and centred",
+       "fail": "{got}.",
+       "is": {
+        "merge": true
+       }
+      },
+      {
+       "type": "format",
+       "cell": "A1",
+       "label": "The title is size 16",
+       "fail": "{got}.",
+       "is": {
+        "size": 16
+       }
+      },
+      {
+       "type": "format",
+       "cell": "A3:E3",
+       "label": "The headings are bold",
+       "fail": "{got}.",
+       "is": {
+        "bold": true
+       }
+      },
+      {
+       "type": "format",
+       "cell": "B4:B9",
+       "label": "The prices are in MOP$",
+       "fail": "{got}.",
+       "is": {
+        "number": "currency",
+        "symbol": "MOP$"
+       }
+      },
+      {
+       "type": "format",
+       "cell": "D4:D10",
+       "label": "The takings are in MOP$",
+       "fail": "{got}.",
+       "is": {
+        "number": "currency",
+        "symbol": "MOP$"
+       }
+      },
+      {
+       "type": "page",
+       "label": "The footer has the name and numbers",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "footer_has": [
+         "Mia Chan",
+         "MO123",
+         "4021"
+        ]
+       }
+      },
+      {
+       "type": "printed",
+       "mode": "values",
+       "label": "Values printed: landscape, 1 page, nothing cut off",
+       "fail": "Check the printout: {got}.",
+       "is": {
+        "orientation": "landscape",
+        "pages": 1,
+        "readable": true
+       }
+      },
+      {
+       "type": "printed",
+       "mode": "formulas",
+       "label": "Formulas printed: gridlines, headings, 1 page, nothing cut off",
+       "fail": "Check the printout: {got}.",
+       "is": {
+        "pages": 1,
+        "gridlines": true,
+        "headings": true,
+        "readable": true
+       }
+      }
+     ],
+     "solution": [
+      "Format A1:E1: Merge and centre",
+      "Format A1: Size 16",
+      "Format A3:E3: Bold",
+      "Format B4:B9: Currency MOP$",
+      "Format D4:D10: Currency MOP$",
+      "Page footer: Mia Chan, MO123, 4021",
+      "Page orientation: Landscape",
+      "Page fit: 1 page wide",
+      "Print values",
+      "Page gridlines: on",
+      "Page headings: on",
+      "Column C width 17",
+      "Column E width 13",
+      "Print formulas"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: two printouts",
+      "note": "You are often asked to print the <strong>values</strong> and then the <strong>formulas</strong>. They may need different orientations."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "html": "<ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do the whole paper again in Excel, then check it in <strong>Print Preview</strong>.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>), then compare with the model answer.</li></ol>"
+    }
+   ]
+  }
+ ]
+}

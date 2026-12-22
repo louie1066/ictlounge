@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>border-radius rounds corners and 50% makes a circle. box-shadow takes right, down, blur and colour</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Corners and shadows</text>
+  <text x="320" y="76" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">border-radius</text>
+  <rect x="70" y="94" width="120" height="120" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="4" />
+  <text x="130" y="244" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="260" y="94" width="120" height="120" rx="24" fill="#fef3c7" stroke="#b45309" stroke-width="4" />
+  <text x="320" y="244" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">16px</text>
+  <rect x="450" y="94" width="120" height="120" rx="60" fill="#fef3c7" stroke="#b45309" stroke-width="4" />
+  <text x="510" y="244" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">50%</text>
+  <rect x="228" y="280" width="200" height="90" rx="8" fill="#94a3b8" stroke="none" stroke-width="0" style="filter:blur(5px)"/>
+  <rect x="220" y="272" width="200" height="90" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="20" y="396" width="600" height="58" rx="8" fill="#0b1220"/>
+  <text x="34" y="433.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">box-shadow</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">8px 8px 10px gray</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="320" y="476" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">right, down, blur, colour</text>
+</svg>

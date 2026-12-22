@@ -681,6 +681,10 @@
   openFromHash();
 })();
 
+/* iPhone and iPad only show a link's pressed style (:active) when the page listens for touches. This empty listener switches it on,
+   so the Previous and Next buttons fill with colour as soon as they are pressed. */
+document.addEventListener("touchstart", function () {}, { passive: true });
+
 /* Stop copying and pasting site content (applies to every page).
    Copy, cut, paste and the right-click menu are blocked everywhere except
    form fields and the search boxes, so visitors can still type and search. */
@@ -1072,4 +1076,12 @@ document.addEventListener("click", function (event) {
   equalise();
   window.addEventListener("resize", queue);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+})();
+
+/* Section tabs on the news and blog landing pages (phones): the row scrolls sideways, so bring the current tab into view. */
+(function () {
+  var tab = document.querySelector(".lx-tab[aria-current]");
+  if (!tab) return;
+  var over = tab.getBoundingClientRect().right - document.documentElement.clientWidth + 16;   // how far it runs off the right edge
+  if (over > 0) tab.parentNode.scrollLeft = over;
 })();

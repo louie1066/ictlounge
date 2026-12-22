@@ -1,0 +1,1459 @@
+{
+ "title": "Section 8 Notes: Presenting and Printing",
+ "summary": "Detailed notes for Excel for IGCSE ICT Section 8: column width, hide, wrap, merge, number formats, two colour rules, page setup and printing, with practice tasks.",
+ "concepts": [
+  {
+   "id": "rows-and-columns",
+   "lesson": "rows-and-columns",
+   "title": "Rows and columns",
+   "intro": "<p>Make columns wide enough, and hide what should not print.</p>",
+   "terms": [
+    {
+     "term": "Hide",
+     "say": "Stops a row or column showing, without deleting it.",
+     "eg": "Hide column C"
+    }
+   ],
+   "steps": [
+    "Select a cell in the column.",
+    "Choose Column Width and type a number, or double-click the line beside the column letter.",
+    "To hide, right-click the column letter or row number and choose Hide."
+   ],
+   "images": [
+    {
+     "src": "excel-igcse/column-too-narrow.svg",
+     "alt": "Two columns of the same money values. The narrow column shows hash signs. The wider column shows MOP 1,320.00",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Cells > Format > Column Width or Row Height",
+    "note": "You can also drag the line at the right of a column letter. Double-click that line to fit the widest entry."
+   },
+   "example": {
+    "title": "A hidden column",
+    "intro": "<p>Column <strong>C</strong> is hidden. Column D still works it out.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Cost",
+      "C1": "Paid",
+      "D1": "Owes",
+      "A2": "Ana",
+      "B2": "150",
+      "C2": "100",
+      "D2": "=B2-C2",
+      "A3": "Ben",
+      "B3": "150",
+      "C3": "150",
+      "D3": "=B3-C3",
+      "A4": "Cal",
+      "B4": "150",
+      "C4": "40",
+      "D4": "=B4-C4"
+     },
+     "cols": 4,
+     "rows": 4,
+     "widths": {
+      "A": 90,
+      "B": 84,
+      "C": 84,
+      "D": 84
+     },
+     "page": true,
+     "ribbon": true,
+     "setup": {
+      "o": "portrait",
+      "wide": 0,
+      "tall": 0,
+      "grid": false,
+      "head": false,
+      "hdr": "",
+      "ftr": "",
+      "area": "",
+      "hc": [
+       "C"
+      ],
+      "hr": [],
+      "w": {},
+      "h": {},
+      "pr": {}
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      }
+     }
+    },
+    "explain": [
+     "The letters jump from B to D.",
+     "Owes still uses the amount paid."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting a column to hide it",
+     "why": "The data is lost and formulas show #REF!.",
+     "right": "Hide the column"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Room for money",
+     "task": "<p>Make column <strong>A</strong> <strong>20</strong> wide and row <strong>1</strong> <strong>24</strong> high.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 90,
+       "B": 84,
+       "C": 84,
+       "D": 84
+      },
+      "page": true,
+      "ribbon": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 90,
+       "B": 84,
+       "C": 84,
+       "D": 84
+      },
+      "page": true,
+      "ribbon": true,
+      "setup": {
+       "o": "portrait",
+       "wide": 0,
+       "tall": 0,
+       "grid": false,
+       "head": false,
+       "hdr": "",
+       "ftr": "",
+       "area": "",
+       "hc": [],
+       "hr": [],
+       "w": {
+        "A": 168
+       },
+       "h": {
+        "1": 24
+       },
+       "pr": {}
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Use Column Width and Row Height.</p>"
+    }
+   ],
+   "remember": [
+    "##### means the column is too narrow, so make it wider.",
+    "Hidden rows and columns do not print, but formulas still use their values."
+   ]
+  },
+  {
+   "id": "wrap-merge-and-fill",
+   "lesson": "wrap-merge-and-fill",
+   "title": "Wrap, merge and fill",
+   "intro": "<p>A clear title and clear headings make a sheet easy to read.</p>",
+   "terms": [
+    {
+     "term": "Merge and centre",
+     "say": "Joins cells into one and centres the text.",
+     "eg": "A title across A1:E1"
+    },
+    {
+     "term": "Wrap text",
+     "say": "Shows long text on more lines inside one cell.",
+     "eg": "A long heading in A1"
+    }
+   ],
+   "steps": [
+    "Type the title in the first cell.",
+    "Select across the table and click Merge &amp; Center.",
+    "Select the headings and turn on Wrap Text, bold and a fill colour."
+   ],
+   "images": [],
+   "excel": {
+    "path": "Home > Alignment",
+    "note": "<strong>Wrap Text</strong> and <strong>Merge &amp; Center</strong> are both here. Excel spells Center the American way."
+   },
+   "example": {
+    "title": "A finished title",
+    "intro": "<p>The title is merged across A1 to D1.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "School Trip",
+      "A2": "Pupil",
+      "B2": "Cost",
+      "C2": "Paid",
+      "D2": "Owes",
+      "A3": "Ana",
+      "B3": "150",
+      "C3": "100",
+      "D3": "=B2-C2",
+      "A4": "Ben",
+      "B4": "150",
+      "C4": "150",
+      "D4": "=B3-C3",
+      "A5": "Cal",
+      "B5": "150",
+      "C5": "40",
+      "D5": "=B4-C4"
+     },
+     "cols": 4,
+     "rows": 5,
+     "widths": {
+      "A": 90
+     },
+     "ribbon": true,
+     "page": true,
+     "setup": {
+      "o": "portrait",
+      "wide": 0,
+      "tall": 0,
+      "grid": false,
+      "head": false,
+      "hdr": "",
+      "ftr": "",
+      "area": "",
+      "hc": [],
+      "hr": [],
+      "w": {},
+      "h": {},
+      "pr": {}
+     },
+     "fmt": {
+      "A1": {
+       "mg": "A1:D1",
+       "al": "center",
+       "b": true,
+       "sz": 16
+      },
+      "A2": {
+       "b": true,
+       "bg": "#DDEBF7"
+      },
+      "B2": {
+       "b": true,
+       "bg": "#DDEBF7"
+      },
+      "C2": {
+       "b": true,
+       "bg": "#DDEBF7"
+      },
+      "D2": {
+       "b": true,
+       "bg": "#DDEBF7"
+      }
+     }
+    },
+    "explain": [
+     "The merged cell is still called A1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the title in B1, then merging A1:D1",
+     "why": "Only the top-left value is kept, so the title is lost.",
+     "right": "Type the title in A1"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Centre the title",
+     "task": "<p>Merge and centre <strong>A1:D1</strong> and give it a <strong>Light yellow</strong> fill.</p>",
+     "starter": {
+      "cells": {
+       "A1": "School Trip",
+       "A2": "Pupil",
+       "B2": "Cost",
+       "C2": "Paid",
+       "D2": "Owes",
+       "A3": "Ana",
+       "B3": "150",
+       "C3": "100",
+       "D3": "=B2-C2",
+       "A4": "Ben",
+       "B4": "150",
+       "C4": "150",
+       "D4": "=B3-C3",
+       "A5": "Cal",
+       "B5": "150",
+       "C5": "40",
+       "D5": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 5,
+      "widths": {
+       "A": 90
+      },
+      "ribbon": true,
+      "page": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "School Trip",
+       "A2": "Pupil",
+       "B2": "Cost",
+       "C2": "Paid",
+       "D2": "Owes",
+       "A3": "Ana",
+       "B3": "150",
+       "C3": "100",
+       "D3": "=B2-C2",
+       "A4": "Ben",
+       "B4": "150",
+       "C4": "150",
+       "D4": "=B3-C3",
+       "A5": "Cal",
+       "B5": "150",
+       "C5": "40",
+       "D5": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 5,
+      "widths": {
+       "A": 90
+      },
+      "ribbon": true,
+      "page": true,
+      "setup": {
+       "o": "portrait",
+       "wide": 0,
+       "tall": 0,
+       "grid": false,
+       "head": false,
+       "hdr": "",
+       "ftr": "",
+       "area": "",
+       "hc": [],
+       "hr": [],
+       "w": {},
+       "h": {},
+       "pr": {}
+      },
+      "fmt": {
+       "A1": {
+        "mg": "A1:D1",
+        "al": "center",
+        "bg": "#FFF2CC"
+       }
+      }
+     },
+     "explain": "<p>Select A1:D1 first.</p>"
+    }
+   ],
+   "remember": [
+    "Merge and centre keeps only the top-left value."
+   ]
+  },
+  {
+   "id": "currency-percent-decimals",
+   "lesson": "currency-percent-decimals",
+   "title": "Money, percentages and places",
+   "intro": "<p>A number format changes the look. The value stays the same.</p>",
+   "terms": [
+    {
+     "term": "Number format",
+     "say": "Changes how a number looks, not its value.",
+     "eg": "MOP$25.00"
+    }
+   ],
+   "steps": [
+    "Select the cells.",
+    "Choose Currency and the MOP$ symbol, or click %.",
+    "Use Increase or Decrease Decimal."
+   ],
+   "images": [],
+   "excel": {
+    "path": "Home > Number",
+    "note": "For MOP, open the <strong>Number Format</strong> list, choose <strong>More Number Formats</strong>, then <strong>Currency</strong>, and pick the symbol."
+   },
+   "example": {
+    "title": "Money in MOP",
+    "intro": "<p>B2 to D4 are formatted as MOP$.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Cost",
+      "C1": "Paid",
+      "D1": "Owes",
+      "A2": "Ana",
+      "B2": "150",
+      "C2": "100",
+      "D2": "=B2-C2",
+      "A3": "Ben",
+      "B3": "150",
+      "C3": "150",
+      "D3": "=B3-C3",
+      "A4": "Cal",
+      "B4": "150",
+      "C4": "40",
+      "D4": "=B4-C4"
+     },
+     "cols": 4,
+     "rows": 4,
+     "widths": {
+      "A": 110,
+      "B": 110,
+      "C": 110,
+      "D": 110
+     },
+     "page": true,
+     "ribbon": true,
+     "setup": {
+      "o": "portrait",
+      "wide": 0,
+      "tall": 0,
+      "grid": false,
+      "head": false,
+      "hdr": "",
+      "ftr": "",
+      "area": "",
+      "hc": [],
+      "hr": [],
+      "w": {},
+      "h": {},
+      "pr": {}
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      },
+      "B2": {
+       "nf": "currency",
+       "sym": "MOP$"
+      },
+      "C2": {
+       "nf": "currency",
+       "sym": "MOP$"
+      },
+      "D2": {
+       "nf": "currency",
+       "sym": "MOP$"
+      },
+      "B3": {
+       "nf": "currency",
+       "sym": "MOP$"
+      },
+      "C3": {
+       "nf": "currency",
+       "sym": "MOP$"
+      },
+      "D3": {
+       "nf": "currency",
+       "sym": "MOP$"
+      },
+      "B4": {
+       "nf": "currency",
+       "sym": "MOP$"
+      },
+      "C4": {
+       "nf": "currency",
+       "sym": "MOP$"
+      },
+      "D4": {
+       "nf": "currency",
+       "sym": "MOP$"
+      }
+     }
+    },
+    "explain": [
+     "The formula bar still shows plain numbers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing MOP and the number as text",
+     "why": "Excel cannot add text.",
+     "right": "Type the number, then apply the format"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "No cents",
+     "task": "<p>Show <strong>B2:D4</strong> as <strong>MOP$</strong> with <strong>0</strong> decimal places.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 110,
+       "B": 110,
+       "C": 110,
+       "D": 110
+      },
+      "page": true,
+      "ribbon": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 110,
+       "B": 110,
+       "C": 110,
+       "D": 110
+      },
+      "page": true,
+      "ribbon": true,
+      "setup": {
+       "o": "portrait",
+       "wide": 0,
+       "tall": 0,
+       "grid": false,
+       "head": false,
+       "hdr": "",
+       "ftr": "",
+       "area": "",
+       "hc": [],
+       "hr": [],
+       "w": {},
+       "h": {},
+       "pr": {}
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "B2": {
+        "nf": "currency",
+        "sym": "MOP$",
+        "dp": 0
+       },
+       "C2": {
+        "nf": "currency",
+        "sym": "MOP$",
+        "dp": 0
+       },
+       "D2": {
+        "nf": "currency",
+        "sym": "MOP$",
+        "dp": 0
+       },
+       "B3": {
+        "nf": "currency",
+        "sym": "MOP$",
+        "dp": 0
+       },
+       "C3": {
+        "nf": "currency",
+        "sym": "MOP$",
+        "dp": 0
+       },
+       "D3": {
+        "nf": "currency",
+        "sym": "MOP$",
+        "dp": 0
+       },
+       "B4": {
+        "nf": "currency",
+        "sym": "MOP$",
+        "dp": 0
+       },
+       "C4": {
+        "nf": "currency",
+        "sym": "MOP$",
+        "dp": 0
+       },
+       "D4": {
+        "nf": "currency",
+        "sym": "MOP$",
+        "dp": 0
+       }
+      }
+     },
+     "explain": "<p>Choose Currency (MOP$), then Decrease Decimal twice.</p>"
+    }
+   ],
+   "remember": [
+    "Formatting changes how a number looks; ROUND changes the value."
+   ]
+  },
+  {
+   "id": "two-conditional-formatting-rules",
+   "lesson": "two-conditional-formatting-rules",
+   "title": "Two colour rules",
+   "intro": "<p>One set of cells can have two rules.</p>",
+   "steps": [
+    "Select the cells.",
+    "Make the first Highlight Cells rule.",
+    "Select the same cells and make the second rule."
+   ],
+   "images": [
+    {
+     "src": "excel-igcse/two-colour-rules.svg",
+     "alt": "A column of stock numbers. 6 and 3 are red because they are less than 10. 34 is green because it is more than 30. 10 and 30 have no colour",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Styles > Conditional Formatting > Highlight Cells Rules",
+    "note": "Make the first rule, then select the same cells and make the second one."
+   },
+   "example": {
+    "title": "Who still owes?",
+    "intro": "<p>Red for more than 100, green for less than 1.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Cost",
+      "C1": "Paid",
+      "D1": "Owes",
+      "A2": "Ana",
+      "B2": "150",
+      "C2": "100",
+      "D2": "=B2-C2",
+      "A3": "Ben",
+      "B3": "150",
+      "C3": "150",
+      "D3": "=B3-C3",
+      "A4": "Cal",
+      "B4": "150",
+      "C4": "40",
+      "D4": "=B4-C4"
+     },
+     "cols": 4,
+     "rows": 4,
+     "widths": {
+      "A": 90,
+      "B": 84,
+      "C": 84,
+      "D": 84
+     },
+     "page": true,
+     "ribbon": true,
+     "cond": true,
+     "setup": {
+      "o": "portrait",
+      "wide": 0,
+      "tall": 0,
+      "grid": false,
+      "head": false,
+      "hdr": "",
+      "ftr": "",
+      "area": "",
+      "hc": [],
+      "hr": [],
+      "w": {},
+      "h": {},
+      "pr": {}
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      }
+     },
+     "cf": [
+      {
+       "range": "D2:D4",
+       "op": "lt",
+       "v": 1,
+       "style": "green"
+      },
+      {
+       "range": "D2:D4",
+       "op": "gt",
+       "v": 100,
+       "style": "red"
+      }
+     ]
+    },
+    "explain": [
+     "Ben owes 0, so his cell is green.",
+     "Cal owes 110, so his cell is red."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Greater than 100 when 100 should be coloured",
+     "why": "100 is not greater than 100.",
+     "right": "Greater than 99, for whole numbers"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Part payments",
+     "task": "<p>Colour <strong>C2:C4</strong>: <strong>less than 100</strong> in <strong>yellow</strong> and <strong>greater than 120</strong> in <strong>green</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 90,
+       "B": 84,
+       "C": 84,
+       "D": 84
+      },
+      "page": true,
+      "ribbon": true,
+      "cond": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 90,
+       "B": 84,
+       "C": 84,
+       "D": 84
+      },
+      "page": true,
+      "ribbon": true,
+      "cond": true,
+      "setup": {
+       "o": "portrait",
+       "wide": 0,
+       "tall": 0,
+       "grid": false,
+       "head": false,
+       "hdr": "",
+       "ftr": "",
+       "area": "",
+       "hc": [],
+       "hr": [],
+       "w": {},
+       "h": {},
+       "pr": {}
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "cf": [
+       {
+        "range": "C2:C4",
+        "op": "gt",
+        "v": 120,
+        "style": "green"
+       },
+       {
+        "range": "C2:C4",
+        "op": "lt",
+        "v": 100,
+        "style": "yellow"
+       }
+      ]
+     },
+     "explain": "<p>Make two rules on the same cells.</p>"
+    }
+   ]
+  },
+  {
+   "id": "page-setup",
+   "lesson": "page-setup",
+   "title": "Page setup",
+   "intro": "<p>Set the page before you print.</p>",
+   "terms": [
+    {
+     "term": "Page orientation",
+     "say": "Which way round the page is.",
+     "eg": "Portrait or Landscape"
+    },
+    {
+     "term": "Fit to page",
+     "say": "Shrinks the printout to a set number of pages.",
+     "eg": "1 page wide"
+    },
+    {
+     "term": "Gridlines and headings",
+     "say": "The cell lines, and the column letters and row numbers.",
+     "eg": "A, B, C and 1, 2, 3"
+    },
+    {
+     "term": "Header and footer",
+     "say": "Text at the top or bottom of every page.",
+     "eg": "Your name and candidate number"
+    }
+   ],
+   "steps": [
+    "Choose Portrait or Landscape.",
+    "Set Scale to Fit if the question gives a number of pages.",
+    "Tick Print for gridlines and headings if asked.",
+    "Add your details in the header or footer."
+   ],
+   "images": [
+    {
+     "src": "excel-igcse/portrait-and-landscape.svg",
+     "alt": "A wide table on a portrait page is split over two pages. On a landscape page it fits on one",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-igcse/header-and-footer.svg",
+     "alt": "A page with a title in the header at the top, a table with gridlines and headings in the middle, and a name and candidate number in the footer at the bottom",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Page Layout > Page Setup, Scale to Fit and Sheet Options",
+    "note": "For a header or footer, use <strong>Insert > Text > Header &amp; Footer</strong>. Under <strong>Sheet Options</strong>, tick <strong>Print</strong> for gridlines and headings."
+   },
+   "example": {
+    "title": "Ready to print",
+    "intro": "<p>This sheet is set to landscape, with gridlines and a footer. Click Print Preview.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Cost",
+      "C1": "Paid",
+      "D1": "Owes",
+      "A2": "Ana",
+      "B2": "150",
+      "C2": "100",
+      "D2": "=B2-C2",
+      "A3": "Ben",
+      "B3": "150",
+      "C3": "150",
+      "D3": "=B3-C3",
+      "A4": "Cal",
+      "B4": "150",
+      "C4": "40",
+      "D4": "=B4-C4"
+     },
+     "cols": 4,
+     "rows": 4,
+     "widths": {
+      "A": 90,
+      "B": 84,
+      "C": 84,
+      "D": 84
+     },
+     "page": true,
+     "ribbon": true,
+     "setup": {
+      "o": "landscape",
+      "wide": 0,
+      "tall": 0,
+      "grid": true,
+      "head": false,
+      "hdr": "",
+      "ftr": "Sam Lee, MO123, 4007",
+      "area": "",
+      "hc": [],
+      "hr": [],
+      "w": {},
+      "h": {},
+      "pr": {}
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      }
+     }
+    },
+    "explain": [
+     "The footer is at the bottom of the page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing your name in a cell below the table",
+     "why": "A footer prints on every page. A cell prints once.",
+     "right": "Use Header & Footer"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Set it up",
+     "task": "<p>Set <strong>Landscape</strong>, <strong>1 page wide</strong>, with <strong>headings</strong> printed.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 90,
+       "B": 84,
+       "C": 84,
+       "D": 84
+      },
+      "page": true,
+      "ribbon": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 90,
+       "B": 84,
+       "C": 84,
+       "D": 84
+      },
+      "page": true,
+      "ribbon": true,
+      "setup": {
+       "o": "landscape",
+       "wide": 1,
+       "tall": 0,
+       "grid": false,
+       "head": true,
+       "hdr": "",
+       "ftr": "",
+       "area": "",
+       "hc": [],
+       "hr": [],
+       "w": {},
+       "h": {},
+       "pr": {}
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>All three are in the Page Layout buttons. Use Print Preview to check.</p>"
+    }
+   ],
+   "remember": [
+    "Use Landscape for a wide sheet.",
+    "Put your name, centre number and candidate number in the header or footer.",
+    "For a formulas printout, turn on gridlines and row and column headings if the question asks."
+   ]
+  },
+  {
+   "id": "print-preview-and-printing",
+   "lesson": "print-preview-and-printing",
+   "title": "Preview and print",
+   "intro": "<p>Check the preview, then print the values and, if asked, the formulas.</p>",
+   "terms": [
+    {
+     "term": "Print preview",
+     "say": "Shows the pages before you print.",
+     "eg": "Ctrl + P"
+    },
+    {
+     "term": "Show formulas",
+     "say": "Shows the formulas instead of the answers.",
+     "eg": "Ctrl + `"
+    },
+    {
+     "term": "Print area",
+     "say": "The only cells set to print.",
+     "eg": "A1:D12"
+    }
+   ],
+   "steps": [
+    "Press Ctrl + P and check every page.",
+    "Print the values.",
+    "Press Ctrl + ` to show formulas, widen columns, preview and print again."
+   ],
+   "images": [
+    {
+     "src": "excel-igcse/values-and-formulas.svg",
+     "alt": "The same small table printed twice. The first printout shows the answers. The second shows the formulas in wider columns",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "File > Print",
+    "note": "Press <kbd>Ctrl</kbd> + <kbd>P</kbd> (Mac: <kbd>Command</kbd> + <kbd>P</kbd>). <kbd>Ctrl</kbd> + <kbd>`</kbd> shows formulas. Choose <strong>Print Selection</strong> under Settings to print only the selected cells."
+   },
+   "example": {
+    "title": "A print area",
+    "intro": "<p>Only <strong>A1:B4</strong> is set to print. Click Print Preview.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Cost",
+      "C1": "Paid",
+      "D1": "Owes",
+      "A2": "Ana",
+      "B2": "150",
+      "C2": "100",
+      "D2": "=B2-C2",
+      "A3": "Ben",
+      "B3": "150",
+      "C3": "150",
+      "D3": "=B3-C3",
+      "A4": "Cal",
+      "B4": "150",
+      "C4": "40",
+      "D4": "=B4-C4"
+     },
+     "cols": 4,
+     "rows": 4,
+     "widths": {
+      "A": 90,
+      "B": 84,
+      "C": 84,
+      "D": 84
+     },
+     "page": true,
+     "ribbon": true,
+     "setup": {
+      "o": "portrait",
+      "wide": 0,
+      "tall": 0,
+      "grid": false,
+      "head": false,
+      "hdr": "",
+      "ftr": "",
+      "area": "A1:B4",
+      "hc": [],
+      "hr": [],
+      "w": {},
+      "h": {},
+      "pr": {}
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      }
+     }
+    },
+    "explain": [
+     "Paid and Owes are left out."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Printing formulas without checking",
+     "why": "Long formulas get cut off.",
+     "right": "Preview, widen, then print"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Challenge",
+     "title": "Names and costs only",
+     "task": "<p>Set the print area to <strong>A1:B4</strong> with gridlines on.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 90,
+       "B": 84,
+       "C": 84,
+       "D": 84
+      },
+      "page": true,
+      "ribbon": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Cost",
+       "C1": "Paid",
+       "D1": "Owes",
+       "A2": "Ana",
+       "B2": "150",
+       "C2": "100",
+       "D2": "=B2-C2",
+       "A3": "Ben",
+       "B3": "150",
+       "C3": "150",
+       "D3": "=B3-C3",
+       "A4": "Cal",
+       "B4": "150",
+       "C4": "40",
+       "D4": "=B4-C4"
+      },
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 90,
+       "B": 84,
+       "C": 84,
+       "D": 84
+      },
+      "page": true,
+      "ribbon": true,
+      "setup": {
+       "o": "portrait",
+       "wide": 0,
+       "tall": 0,
+       "grid": true,
+       "head": false,
+       "hdr": "",
+       "ftr": "",
+       "area": "A1:B4",
+       "hc": [],
+       "hr": [],
+       "w": {},
+       "h": {},
+       "pr": {}
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Select A1:B4, click Set Print Area, then Print Gridlines.</p>"
+    }
+   ],
+   "remember": [
+    "Show formulas, then widen the columns so every formula can be read in full.",
+    "Check Print preview before you print: nothing should be cut off.",
+    "Read the question: it tells you the orientation and the number of pages."
+   ]
+  }
+ ]
+}

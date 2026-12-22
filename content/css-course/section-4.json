@@ -1,0 +1,2382 @@
+{
+ "lessons": [
+  {
+   "id": "fonts",
+   "title": "Fonts and Back-up Fonts",
+   "summary": "Choose a font with font-family, and list back-up fonts in case the first one is missing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Choose a font",
+     "html": "<p>A <strong>font</strong> is the design of the letters. The property <code>font-family</code> chooses it.</p><!--term--><!--term--><p>There are three families you can always use. <strong>serif</strong> letters have small \"feet\". <strong>sans-serif</strong> letters do not. In <code>monospace</code>, every letter is the same width.</p><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Chess Club</h1>",
+      "    <p>Mondays at 3.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { font-family: serif; }",
+       "p {",
+       "  font-family: sans-serif;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The heading has feet on its letters. The paragraph does not.</li><li>Change <code>serif</code> to <code>monospace</code> and press Run. The heading looks typed.</li></ul>",
+     "cheat": [
+      {
+       "code": "font-family: serif;",
+       "say": "Letters with small feet."
+      },
+      {
+       "code": "font-family: sans-serif;",
+       "say": "Letters without feet."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Font",
+       "say": "The design of the letters.",
+       "eg": "Arial",
+       "mark": "Arial"
+      },
+      {
+       "word": "font-family",
+       "say": "The property that chooses the font.",
+       "eg": "font-family: Arial;",
+       "mark": "font-family"
+      },
+      {
+       "word": "serif",
+       "say": "Letters with small \"feet\" at the ends.",
+       "eg": "font-family: serif;",
+       "mark": "serif"
+      },
+      {
+       "word": "sans-serif",
+       "say": "Letters without \"feet\".",
+       "eg": "font-family: sans-serif;",
+       "mark": "sans-serif"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-font-families.svg",
+      "alt": "Three kinds of font. Serif letters have small feet, sans-serif letters have none, and monospace letters are all the same width. Below, font-family: Verdana, Arial, sans-serif. The browser tries Verdana first, then Arial, then any sans-serif font.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which kind of font has small \"feet\" on its letters?",
+     "explain": "serif letters have small feet at the ends. sans means \"without\", so sans-serif letters have none.",
+     "options": [
+      "serif",
+      "sans-serif",
+      "monospace",
+      "no-serif"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "learn",
+     "title": "Back-up fonts",
+     "html": "<p>Not every computer or phone has every font. So you can give a list, with commas. The browser uses the first font it has.</p><p>Each spare font is a <strong>back-up font</strong>. End the list with a family name, such as <code>sans-serif</code>, so there is always one that works.</p><!--term--><p>Put quotes around a name with spaces, like <code>\"Times New Roman\"</code>.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Film Night</h1>",
+      "    <p>Popcorn is free.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  font-family:",
+       "    Georgia, serif;",
+       "}",
+       "p {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. If your device has no Verdana, you still see a font without feet.</li><li>Change <code>Georgia</code> to <code>\"Courier New\"</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "Verdana, sans-serif",
+       "say": "Try Verdana, or any font without feet."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Back-up font",
+       "say": "The next font to try if the first one is missing.",
+       "eg": "Verdana, sans-serif",
+       "mark": "sans-serif"
+      }
+     ],
+     "remember": [
+      "List your favourite font first, with commas between the fonts.",
+      "End the list with <code>serif</code>, <code>sans-serif</code> or <code>monospace</code>.",
+      "Put quotes around a font name with spaces, like <code>\"Times New Roman\"</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In <code>font-family: Verdana, Arial, sans-serif;</code>, when is Arial used?",
+     "explain": "The browser reads the list from the left and uses the first font it has. Arial is the back-up for Verdana.",
+     "options": [
+      "Only when Verdana is missing",
+      "Always, for every second letter",
+      "When the text is too long",
+      "When Verdana is also used"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The body rule makes the text monospace, but the h1 has its own rule, so the heading is serif.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Recipe</h1>",
+      "    <p>Mix the eggs.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { font-family: serif; }",
+       "body {",
+       "  font-family: monospace;",
+       "}"
+      ]
+     },
+     "options": [
+      "A heading with feet and a typed-looking paragraph",
+      "A typed-looking heading and a paragraph with feet",
+      "Everything looks typed",
+      "A plain heading without feet and a typed paragraph"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: use Arial, or any font without feet.",
+     "code": [
+      "p {",
+      "  [[font-family]]:",
+      "    Arial[[,]] [[sans-serif]];",
+      "}"
+     ],
+     "extra": [
+      "font",
+      ";",
+      "serif"
+     ],
+     "explain": "font-family takes a list with commas. sans-serif is the family without feet."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a missing comma",
+     "html": "<p>The heading should look typed (monospace), but it does not. Look at the list of fonts, then fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Secret Code</h1>",
+      "    <p>Read this.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  font-family:",
+       "    Courier monospace;",
+       "}"
+      ]
+     },
+     "hint": "Put a comma between Courier and monospace.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "h1",
+       "prop": "font-family",
+       "label": "The h1 font list ends with , monospace",
+       "fail": "In styles.css, add <code>font-family: ...;</code> to the <code>h1</code> rule.",
+       "contains": ", monospace"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Secret Code</h1>",
+      "    <p>Read this.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  font-family:",
+       "    Courier, monospace;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two fonts",
+     "html": "<p>Give the page two fonts:</p><ul><li><code>h1</code>: a list that ends with <code>serif</code></li><li><code>p</code>: a list that ends with <code>sans-serif</code></li></ul><p>Put at least one font name before the family name in each list.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Art Show</h1>",
+      "    <p>Come and see.</p>",
+      "    <p>Room 12.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "Try h1 { font-family: Georgia, serif; } and p { font-family: Arial, sans-serif; }, each on its own lines.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "h1",
+       "prop": "font-family",
+       "label": "The h1 list has a font, then serif",
+       "fail": "In styles.css, add <code>font-family: ...;</code> to the <code>h1</code> rule.",
+       "contains": ", serif"
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "p",
+       "prop": "font-family",
+       "label": "The p list has a font, then sans-serif",
+       "fail": "In styles.css, add <code>font-family: ...;</code> to the <code>p</code> rule.",
+       "contains": ", sans-serif"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Art Show</h1>",
+      "    <p>Come and see.</p>",
+      "    <p>Room 12.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  font-family:",
+       "    Georgia, serif;",
+       "}",
+       "p {",
+       "  font-family:",
+       "    Arial, sans-serif;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "text-sizes",
+   "title": "Text Sizes",
+   "summary": "Set text size with font-size, using px, em, rem and %.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Pixels",
+     "html": "<p><code>font-size</code> sets how big text is. The easiest unit is <strong>px</strong>, or pixels. <code>20px</code> is the same size wherever you use it.</p><!--term--><!--term--><p>Normal page text is usually <strong>16px</strong>.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Big News</h1>",
+      "    <p>Read all about it.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { font-size: 40px; }",
+       "p { font-size: 20px; }"
+      ]
+     },
+     "after": "<ul><li>Try it. Change <code>40px</code> to <code>60px</code> and press Run.</li><li>Change <code>20px</code> to <code>12px</code>. Small text is hard to read.</li></ul>",
+     "cheat": [
+      {
+       "code": "font-size: 20px;",
+       "say": "Text 20 pixels high."
+      }
+     ],
+     "terms": [
+      {
+       "word": "font-size",
+       "say": "The property that sets how big the text is.",
+       "eg": "font-size: 24px;",
+       "mark": "font-size"
+      },
+      {
+       "word": "px",
+       "say": "Pixels: a fixed size.",
+       "eg": "16px",
+       "mark": "px"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-size-units.svg",
+      "alt": "Four font sizes of the word Hello. The text around it is 20 pixels and the whole page is 16 pixels. 24px is always 24 pixels. 1.5em is 1.5 times 20, which is 30. 150% of 20 is also 30. 1.5rem is 1.5 times 16, which is 24.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "em, rem and %",
+     "html": "<p>Other units depend on another size. <strong>em</strong> means times the size of the text around the element. <strong>%</strong> works the same way: <code>150%</code> is <code>1.5em</code>.</p><!--term--><!--term--><p><strong>rem</strong> means times the size of the <strong>whole page's</strong> text, usually 16px. So <code>2rem</code> is usually 32px.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"box\">",
+      "      <p class=\"a\">1.5em</p>",
+      "      <p class=\"b\">150%</p>",
+      "      <p class=\"c\">1.5rem</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".box { font-size: 24px; }",
+       ".a { font-size: 1.5em; }",
+       ".b { font-size: 150%; }",
+       ".c { font-size: 1.5rem; }"
+      ]
+     },
+     "after": "<ul><li>Try it. The first two are 36px: 1.5 times the box's 24px. The last is 24px: 1.5 times the page's 16px.</li><li>Change <code>24px</code> to <code>12px</code> and press Run. Only the first two shrink.</li></ul>",
+     "cheat": [
+      {
+       "code": "1.5em  or  150%",
+       "say": "1.5 times the text size around it."
+      },
+      {
+       "code": "2rem",
+       "say": "2 times the page's text size."
+      }
+     ],
+     "terms": [
+      {
+       "word": "em",
+       "say": "Times the text size of the element around it.",
+       "eg": "1.5em",
+       "mark": "em"
+      },
+      {
+       "word": "%",
+       "say": "A share of the text size around it.",
+       "eg": "150%",
+       "mark": "%"
+      },
+      {
+       "word": "rem",
+       "say": "Times the text size of the whole page.",
+       "eg": "2rem",
+       "mark": "rem"
+      }
+     ],
+     "remember": [
+      "Write the unit right after the number, with no space: <code>20px</code>.",
+      "Normal page text is usually 16px, so <code>2rem</code> is usually 32px.",
+      "For <code>font-size</code>, <code>1.5em</code> and <code>150%</code> give the same result."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The text around an element is <code>20px</code>. How big is <code>2em</code> text?",
+     "explain": "em means times the size around it: 2 times 20px is 40px.",
+     "options": [
+      "40px",
+      "20px",
+      "22px",
+      "2px"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The page text is 16px. A box has <code>font-size: 30px</code>. Inside it, how big is <code>2rem</code>?",
+     "explain": "rem ignores the box. It always uses the page size: 2 times 16px is 32px.",
+     "options": [
+      "32px",
+      "60px",
+      "30px",
+      "16px"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "3em is three times the normal size. 50% is half of it.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Ant</p>",
+      "    <p class=\"b\">Bee</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a { font-size: 3em; }",
+       ".b { font-size: 50%; }"
+      ]
+     },
+     "options": [
+      "A big word Ant and a small word Bee",
+      "A small word Ant and a big word Bee",
+      "Both words are the same size",
+      "Both words are very big"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: the heading is 2 times the page size, and the note is 80% of the size around it.",
+     "code": [
+      "h1 { font-size: 2[[rem]]; }",
+      ".note {",
+      "  [[font-size]]: 80[[%]];",
+      "}"
+     ],
+     "extra": [
+      "px",
+      "size",
+      "em"
+     ],
+     "explain": "rem uses the page's text size. % is a share of the size around the element."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no unit",
+     "html": "<p>The heading should be 48px, but it does not change. Look at the value, then fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Sports Day</h1>",
+      "    <p>Run and jump.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { font-size: 48; }"
+      ]
+     },
+     "hint": "A size needs a unit. Write 48px, with no space.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "font-size",
+       "is": "48px",
+       "label": "The heading is 48px",
+       "fail": "The heading is not 48px yet. Add the unit <code>px</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Sports Day</h1>",
+      "    <p>Run and jump.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { font-size: 48px; }"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three sizes",
+     "html": "<p>Make the sizes show what is most important:</p><ul><li><code>h1</code>: use <strong>rem</strong>, at least <code>2.5rem</code></li><li><code>p</code>: use <strong>px</strong>, between 18px and 22px</li><li><code>.small</code>: use <strong>em</strong> or <strong>%</strong>, smaller than normal</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Book Fair</h1>",
+      "    <p>Friday in the hall.</p>",
+      "    <p class=\"small\">",
+      "      Bring money.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "Try h1 { font-size: 3rem; }, p { font-size: 20px; } and .small { font-size: 0.8em; }.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "h1",
+       "prop": "font-size",
+       "label": "The h1 size uses rem",
+       "fail": "In styles.css, add <code>font-size: ...;</code> to the <code>h1</code> rule.",
+       "contains": "rem"
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "font-size",
+       "min": 40,
+       "max": 200,
+       "label": "The heading is at least 2.5rem",
+       "fail": "Use at least <code>2.5rem</code>."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "p",
+       "prop": "font-size",
+       "label": "The p size uses px",
+       "fail": "In styles.css, add <code>font-size: ...;</code> to the <code>p</code> rule.",
+       "contains": "px"
+      },
+      {
+       "type": "computed",
+       "selector": "p:not(.small)",
+       "prop": "font-size",
+       "min": 18,
+       "max": 22,
+       "label": "The paragraph is 18px to 22px",
+       "fail": "Choose a size from 18px to 22px."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "\\.small[^{}]*\\{[^}]*font-size\\s*:\\s*[\\d.]+(em|%)",
+       "label": ".small uses em or %",
+       "fail": "In <code>.small</code>, set font-size with <code>em</code> or <code>%</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".small",
+       "prop": "font-size",
+       "min": 8,
+       "max": 15.9,
+       "label": "The .small text is smaller than normal",
+       "fail": "Make <code>.small</code> smaller, such as <code>0.8em</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Book Fair</h1>",
+      "    <p>Friday in the hall.</p>",
+      "    <p class=\"small\">",
+      "      Bring money.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { font-size: 3rem; }",
+       "p { font-size: 20px; }",
+       ".small { font-size: 0.8em; }"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "weight-and-style",
+   "title": "Bold and Italic",
+   "summary": "Make text thick with font-weight and slanted with font-style.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Thick and slanted",
+     "html": "<p><code>font-weight</code> sets how thick letters are. <code>bold</code> is thick and <code>normal</code> is not. You can use numbers too, from 100 to 900.</p><!--term--><p><code>font-style: italic;</code> slants the letters. <code>normal</code> stands them up again.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Quiz Night</h1>",
+      "    <p class=\"a\">",
+      "      Big prizes!",
+      "    </p>",
+      "    <p class=\"b\">",
+      "      Doors open at 6.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  font-weight: normal;",
+       "}",
+       ".a { font-weight: bold; }",
+       ".b { font-style: italic; }"
+      ]
+     },
+     "after": "<ul><li>Try it. The heading is no longer bold. Headings are bold until you change them.</li><li>Change the heading's <code>normal</code> to <code>900</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "font-weight: bold;",
+       "say": "Thick letters, the same as 700."
+      },
+      {
+       "code": "font-style: italic;",
+       "say": "Slanted letters."
+      }
+     ],
+     "terms": [
+      {
+       "word": "font-weight",
+       "say": "How thick the letters are.",
+       "eg": "font-weight: bold;",
+       "mark": "bold"
+      },
+      {
+       "word": "font-style",
+       "say": "Makes text slanted (italic) or upright.",
+       "eg": "font-style: italic;",
+       "mark": "italic"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-weight-style.svg",
+      "alt": "font-weight and font-style. The word Cat is shown normal, which is 400, and bold, which is 700. It is also shown upright and italic, which is slanted.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "<code>normal</code> is the same as 400 and <code>bold</code> is the same as 700.",
+      "Use <code>font-weight</code> for thickness and <code>font-style</code> for slant."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which number is the same as <code>bold</code>?",
+     "explain": "bold is the same as 700. normal is the same as 400.",
+     "options": [
+      "700",
+      "400",
+      "100",
+      "500"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which declaration makes text slanted?",
+     "explain": "font-style controls slant. font-weight only controls thickness.",
+     "options": [
+      "font-style: italic;",
+      "text-style: italic;",
+      "font-type: italic;",
+      "italic: yes;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The h2 loses its bold and becomes italic. The paragraph becomes bold.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Menu</h2>",
+      "    <p>Soup of the day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h2 {",
+       "  font-weight: normal;",
+       "  font-style: italic;",
+       "}",
+       "p { font-weight: bold; }"
+      ]
+     },
+     "options": [
+      "A thin slanted heading and a bold paragraph",
+      "A bold heading and a slanted paragraph",
+      "A bold slanted heading and a normal paragraph",
+      "Both are bold"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: a bold price and a slanted note.",
+     "code": [
+      ".price {",
+      "  [[font-weight]]: bold;",
+      "}",
+      ".note {",
+      "  font-style: [[italic]];",
+      "}"
+     ],
+     "extra": [
+      "font-style",
+      "bold",
+      "font-thick"
+     ],
+     "explain": "font-weight sets thickness. font-style: italic slants the letters."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: wrong property",
+     "html": "<p>The warning should be slanted, but it stays upright. Look at the property, then fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Pool</h1>",
+      "    <p class=\"warn\">",
+      "      No running.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".warn {",
+       "  font-weight: italic;",
+       "}"
+      ]
+     },
+     "hint": "Slant is set by font-style. Change font-weight to font-style.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".warn",
+       "prop": "font-style",
+       "is": "italic",
+       "label": "The warning is italic",
+       "fail": "The warning is not slanted yet. Use <code>font-style</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Pool</h1>",
+      "    <p class=\"warn\">",
+      "      No running.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".warn {",
+       "  font-style: italic;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: weight and style",
+     "html": "<p>Style this poster:</p><ul><li><code>h1</code>: turn the bold <strong>off</strong></li><li><code>.date</code>: make it <strong>bold</strong></li><li><code>.tip</code>: make it <strong>italic</strong></li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Picnic</h1>",
+      "    <p class=\"date\">Sunday</p>",
+      "    <p class=\"tip\">",
+      "      Bring a hat.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "font-weight: normal; turns bold off. Use font-weight: bold; and font-style: italic; for the others.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "font-weight",
+       "is": "normal",
+       "label": "The heading is not bold",
+       "fail": "Set <code>font-weight: normal;</code> on the h1."
+      },
+      {
+       "type": "computed",
+       "selector": ".date",
+       "prop": "font-weight",
+       "is": "bold",
+       "label": "The date is bold",
+       "fail": "Make <code>.date</code> bold."
+      },
+      {
+       "type": "computed",
+       "selector": ".tip",
+       "prop": "font-style",
+       "is": "italic",
+       "label": "The tip is italic",
+       "fail": "Make <code>.tip</code> italic."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Picnic</h1>",
+      "    <p class=\"date\">Sunday</p>",
+      "    <p class=\"tip\">",
+      "      Bring a hat.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  font-weight: normal;",
+       "}",
+       ".date { font-weight: bold; }",
+       ".tip { font-style: italic; }"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "align-and-spacing",
+   "title": "Alignment and Spacing",
+   "summary": "Line text up with text-align, and space it out with line-height and letter-spacing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Left, centre or right",
+     "html": "<p><code>text-align</code> puts text on the <code>left</code>, in the middle or on the <code>right</code>. The middle value is spelled <code>center</code>.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>My Cat</h1>",
+      "    <p>My cat sleeps all day.",
+      "    At night she runs and",
+      "    jumps on every bed.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { text-align: center; }",
+       "p { text-align: right; }"
+      ]
+     },
+     "after": "<ul><li>Try it. The heading is in the middle and the poem is on the right.</li><li>Change <code>right</code> to <code>center</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "text-align: center;",
+       "say": "Puts text in the middle."
+      }
+     ],
+     "terms": [
+      {
+       "word": "text-align",
+       "say": "Puts text on the left, centre or right.",
+       "eg": "text-align: center;",
+       "mark": "center"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-align-spacing.svg",
+      "alt": "Alignment and spacing. A short poem lined up on the left, in the centre and on the right. Three lines with line-height 1 are close together and with line-height 2 are far apart. The word SPACE with and without extra letter spacing.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Room to read",
+     "html": "<p><code>line-height</code> sets the height of each line. A number like <code>1.5</code> means 1.5 times the text size.</p><!--term--><p><code>letter-spacing</code> adds space between letters. It looks good on headings.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>My Cat</h1>",
+      "    <p>My cat sleeps all day.",
+      "    At night she runs and",
+      "    jumps on every bed.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  letter-spacing: 6px;",
+       "}",
+       "p { line-height: 2; }"
+      ]
+     },
+     "after": "<ul><li>Try it. The title is spread out and the poem has more room.</li><li>Change <code>2</code> to <code>1</code> and press Run. The lines squash together.</li></ul>",
+     "cheat": [
+      {
+       "code": "line-height: 1.5;",
+       "say": "Lines 1.5 times the text size high."
+      },
+      {
+       "code": "letter-spacing: 2px;",
+       "say": "2px extra between letters."
+      }
+     ],
+     "terms": [
+      {
+       "word": "line-height",
+       "say": "The height of each line of text.",
+       "eg": "line-height: 1.5;",
+       "mark": "1.5"
+      },
+      {
+       "word": "letter-spacing",
+       "say": "The space between letters.",
+       "eg": "letter-spacing: 2px;",
+       "mark": "2px"
+      }
+     ],
+     "remember": [
+      "CSS uses the American spelling <code>center</code>.",
+      "A <code>line-height</code> of about 1.5 makes paragraphs easy to read."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which declaration puts text in the middle?",
+     "explain": "The property is text-align and the value is center, with the American spelling.",
+     "options": [
+      "text-align: center;",
+      "text-align: centre;",
+      "text-align: middle;",
+      "text: center;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does <code>line-height</code> change?",
+     "explain": "A bigger line-height gives more room between lines. letter-spacing is for letters.",
+     "options": [
+      "The height of each line of text",
+      "The space between letters",
+      "The thickness of the letters",
+      "The width of the page"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "letter-spacing spreads the heading's letters. It stays on the left. The paragraph moves to the right.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Sale</h1>",
+      "    <p>Today only.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  letter-spacing: 12px;",
+       "}",
+       "p { text-align: right; }"
+      ]
+     },
+     "options": [
+      "A spread-out heading on the left and text on the right",
+      "A heading in the middle and text on the left",
+      "A squashed heading and text in the middle",
+      "Both the heading and text on the right"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: a centred heading and easy-to-read paragraphs.",
+     "code": [
+      "h1 {",
+      "  text-align: [[center]];",
+      "}",
+      "p {",
+      "  [[line-height]]: 1.5;",
+      "}"
+     ],
+     "extra": [
+      "centre",
+      "letter-spacing",
+      "height"
+     ],
+     "explain": "CSS spells it center. line-height 1.5 gives the lines room."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a spelling mistake",
+     "html": "<p>The heading should be in the middle, but it stays on the left. Fix the value.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Welcome</h1>",
+      "    <p>Come in.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { text-align: centre; }"
+      ]
+     },
+     "hint": "CSS uses the American spelling: center.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "text-align",
+       "is": "center",
+       "label": "The heading is in the middle",
+       "fail": "The heading is not in the middle yet. Check the spelling of the value."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Welcome</h1>",
+      "    <p>Come in.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { text-align: center; }"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy a poem",
+     "html": "<p>Make the poem easy to read:</p><ul><li><code>h1</code>: centre it and add <strong>letter-spacing</strong></li><li><code>p</code>: centre it, with a <strong>line-height</strong> of 1.5 or more</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>My Cat</h1>",
+      "    <p>My cat sleeps all day.",
+      "    At night she runs and",
+      "    jumps on every bed.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "Put text-align: center; in both rules. Add letter-spacing: 3px; to h1 and line-height: 1.6; to p.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "text-align",
+       "is": "center",
+       "label": "The heading is centred",
+       "fail": "Centre the h1."
+      },
+      {
+       "type": "computed",
+       "selector": "p",
+       "prop": "text-align",
+       "is": "center",
+       "label": "The poem is centred",
+       "fail": "Centre the p."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "h1",
+       "prop": "letter-spacing",
+       "label": "The h1 rule sets letter-spacing",
+       "fail": "In styles.css, add <code>letter-spacing: ...;</code> to the <code>h1</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "p",
+       "prop": "line-height",
+       "label": "The p rule sets line-height",
+       "fail": "In styles.css, add <code>line-height: ...;</code> to the <code>p</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "line-height\\s*:\\s*(1\\.[5-9]|2|[2-9]\\dpx|1[5-9]\\d%|2\\d\\d%)",
+       "label": "line-height is 1.5 or more",
+       "fail": "Use a line-height of <code>1.5</code> or more."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>My Cat</h1>",
+      "    <p>My cat sleeps all day.",
+      "    At night she runs and",
+      "    jumps on every bed.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  text-align: center;",
+       "  letter-spacing: 3px;",
+       "}",
+       "p {",
+       "  text-align: center;",
+       "  line-height: 1.6;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "transform-and-decoration",
+   "title": "Capitals and Underlines",
+   "summary": "Change capital letters with text-transform, and add or remove lines with text-decoration.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Capitals without retyping",
+     "html": "<p><code>text-transform</code> changes how letters look. <code>uppercase</code> shows capitals, <code>lowercase</code> shows small letters, and <code>capitalize</code> gives each word a capital first letter.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"#\">Home</a>",
+      "      <a href=\"#\">Games</a>",
+      "    </nav>",
+      "    <h1>the fun club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  text-transform: capitalize;",
+       "}",
+       "a {",
+       "  text-transform: uppercase;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The HTML still says <code>Home</code>, but you see HOME.</li><li>Change <code>capitalize</code> to <code>uppercase</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "text-transform: uppercase;",
+       "say": "Shows all letters as capitals."
+      }
+     ],
+     "terms": [
+      {
+       "word": "text-transform",
+       "say": "Changes capital and small letters on screen.",
+       "eg": "text-transform: uppercase;",
+       "mark": "uppercase"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-transform-decoration.svg",
+      "alt": "text-transform shows the words big news as BIG NEWS with uppercase, big news with lowercase and Big News with capitalize, while the HTML stays the same. text-decoration shows the word Home underlined, with a line through it, and with no line.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Lines on text",
+     "html": "<p><code>text-decoration</code> adds or removes lines. <code>underline</code> draws a line under, <code>line-through</code> crosses words out, and <code>none</code> removes lines.</p><!--term--><p>Links have an underline until you set <code>none</code>.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"#\">Home</a>",
+      "      <a href=\"#\">Games</a>",
+      "    </nav>",
+      "    <p class=\"old\">Was $10</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "a {",
+       "  text-decoration: none;",
+       "}",
+       ".old {",
+       "  text-decoration:",
+       "    line-through;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The menu links have no underline and the old price is crossed out.</li><li>Change <code>none</code> to <code>underline</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "text-decoration: none;",
+       "say": "Removes the underline."
+      },
+      {
+       "code": "text-decoration: line-through;",
+       "say": "Crosses text out."
+      }
+     ],
+     "terms": [
+      {
+       "word": "text-decoration",
+       "say": "Adds or removes lines on text.",
+       "eg": "text-decoration: none;",
+       "mark": "none"
+      }
+     ],
+     "remember": [
+      "<code>text-transform</code> changes how the text looks, not the words in your HTML.",
+      "<code>capitalize</code> gives each word a capital first letter (spelled with a z).",
+      "Remove link underlines only when links are still easy to spot, like in a menu."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which declaration removes the underline from a link?",
+     "explain": "text-decoration controls lines on text, and none removes them.",
+     "options": [
+      "text-decoration: none;",
+      "text-decoration: off;",
+      "text-transform: none;",
+      "decoration: none;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The HTML says <code>red fox</code>. What does <code>capitalize</code> show?",
+     "explain": "capitalize gives each word a capital first letter.",
+     "options": [
+      "Red Fox",
+      "RED FOX",
+      "Red fox",
+      "red fox"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "lowercase turns the H into h. The second word gets a line under it.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Hello</p>",
+      "    <p class=\"b\">World</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  text-transform: lowercase;",
+       "}",
+       ".b {",
+       "  text-decoration: underline;",
+       "}"
+      ]
+     },
+     "options": [
+      "hello in small letters and World underlined",
+      "HELLO in capitals and World underlined",
+      "Hello underlined and world in small letters",
+      "hello crossed out and World normal"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: capital headings and links with no underline.",
+     "code": [
+      "h2 {",
+      "  text-transform: [[uppercase]];",
+      "}",
+      "a {",
+      "  [[text-decoration]]: none;",
+      "}"
+     ],
+     "extra": [
+      "capitals",
+      "underline",
+      "font-style"
+     ],
+     "explain": "uppercase shows capitals. text-decoration: none removes the underline."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a British spelling",
+     "html": "<p>Each word of the heading should start with a capital. Nothing changes. Fix the value.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>the school play</h1>",
+      "    <p>Tickets on sale.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  text-transform: capitalise;",
+       "}"
+      ]
+     },
+     "hint": "CSS spells it capitalize, with a z.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "text-transform",
+       "is": "capitalize",
+       "label": "Each word starts with a capital",
+       "fail": "Check the spelling of the value: CSS uses a z."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>the school play</h1>",
+      "    <p>Tickets on sale.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  text-transform: capitalize;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a tidy menu",
+     "html": "<p>Style this menu:</p><ul><li><code>nav a</code>: remove the underline and show <strong>capitals</strong></li><li><code>.sold</code>: cross it out</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"#\">Shop</a>",
+      "      <a href=\"#\">Help</a>",
+      "    </nav>",
+      "    <p class=\"sold\">",
+      "      Red kite",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "In nav a use text-decoration: none; and text-transform: uppercase;. In .sold use text-decoration: line-through;.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "nav a",
+       "prop": "text-decoration-line",
+       "is": "none",
+       "label": "The menu links have no underline",
+       "fail": "Remove the underline with <code>text-decoration: none;</code>."
+      },
+      {
+       "type": "computed",
+       "selector": "nav a",
+       "prop": "text-transform",
+       "is": "uppercase",
+       "label": "The menu links show capitals",
+       "fail": "Use <code>text-transform: uppercase;</code>."
+      },
+      {
+       "type": "computed",
+       "selector": ".sold",
+       "prop": "text-decoration-line",
+       "is": "line-through",
+       "label": ".sold is crossed out",
+       "fail": "Use <code>line-through</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"#\">Shop</a>",
+      "      <a href=\"#\">Help</a>",
+      "    </nav>",
+      "    <p class=\"sold\">",
+      "      Red kite",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "nav a {",
+       "  text-decoration: none;",
+       "  text-transform: uppercase;",
+       "}",
+       ".sold {",
+       "  text-decoration:",
+       "    line-through;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "text-shadows",
+   "title": "Text Shadows",
+   "summary": "Add a shadow behind text with text-shadow, and soften it with blur.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Make a shadow",
+     "html": "<p><code>text-shadow</code> draws a copy of the text behind it. Write two sizes and a colour. The first moves the shadow <strong>right</strong>, the second moves it <strong>down</strong>.</p><!--term--><p>A minus number moves it left or up.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Wow!</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  font-size: 64px;",
+       "  text-shadow:",
+       "    4px 4px silver;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. A grey copy sits below and to the right.</li><li>Change the first <code>4px</code> to <code>-4px</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "text-shadow: 4px 4px gray;",
+       "say": "Right, down, then colour."
+      }
+     ],
+     "terms": [
+      {
+       "word": "text-shadow",
+       "say": "Adds a shadow behind text.",
+       "eg": "text-shadow: 2px 2px gray;",
+       "mark": "2px 2px gray"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-text-shadow.svg",
+      "alt": "The parts of text-shadow: 4px 4px 3px gray. The first number moves the shadow right, the second moves it down, the third blurs it and the last is its colour. A shadow with no blur has a sharp edge and one with a blur of 5px is soft.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Soft shadows",
+     "html": "<p>A third number is the <strong>blur</strong>: how soft the edge is. <code>0px</code> is sharp. A bigger number is softer.</p><!--term--><p>On a dark page, a bright blurred shadow looks like a glow.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Glow</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  background-color: #1e293b;",
+       "}",
+       "h1 {",
+       "  color: white;",
+       "  font-size: 64px;",
+       "  text-shadow:",
+       "    0px 0px 12px aqua;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The shadow is right behind the letters, so it glows.</li><li>Change <code>12px</code> to <code>2px</code> and press Run. The glow gets sharper.</li></ul>",
+     "cheat": [
+      {
+       "code": "2px 2px 4px gray",
+       "say": "Right, down, blur, colour."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Blur",
+       "say": "How soft the edge of the shadow is.",
+       "eg": "2px 2px 4px gray",
+       "mark": "4px"
+      }
+     ],
+     "remember": [
+      "The first number moves the shadow right and the second moves it down.",
+      "A third number blurs the shadow.",
+      "Keep shadows small so the words stay easy to read."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In <code>text-shadow: 2px 6px red;</code>, what does <code>6px</code> do?",
+     "explain": "The first number is across and the second is down.",
+     "options": [
+      "Moves the shadow downwards",
+      "Moves the shadow right",
+      "Blurs the shadow",
+      "Makes the text bigger"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which shadow has a soft, blurred edge?",
+     "explain": "Only a third number blurs the shadow.",
+     "options": [
+      "2px 2px 8px gray",
+      "2px 2px gray",
+      "8px 2px gray",
+      "2px 8px gray"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "-6px across moves the shadow left. 0px down keeps it level.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Echo</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  font-size: 60px;",
+       "  text-shadow:",
+       "    -6px 0px silver;",
+       "}"
+      ]
+     },
+     "options": [
+      "A grey shadow a little to the left",
+      "A grey copy just to the right of the word",
+      "A grey copy under the word",
+      "A grey copy above the word"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: a shadow 3px right, 3px down and 5px blur.",
+     "code": [
+      "h1 {",
+      "  [[text-shadow]]:",
+      "    3px 3px [[5px]] gray;",
+      "}"
+     ],
+     "extra": [
+      "shadow",
+      "gray",
+      "3"
+     ],
+     "explain": "The property is text-shadow and the third number is the blur."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: commas in the wrong place",
+     "html": "<p>The heading should have a shadow, but it has none. Look at the value, then fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  text-shadow:",
+       "    3px, 3px, gray;",
+       "}"
+      ]
+     },
+     "hint": "Use spaces, not commas, between the parts of one shadow.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "text-shadow",
+       "is": "3px 3px gray",
+       "label": "The heading has the shadow",
+       "fail": "The shadow is not there yet. Use spaces between the parts."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  text-shadow:",
+       "    3px 3px gray;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a glowing title",
+     "html": "<p>On this dark page:</p><ul><li>give the <code>h1</code> a light text <strong>color</strong></li><li>give it a <strong>text-shadow</strong> with a blur (three numbers and a colour)</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Night Run</h1>",
+      "    <p>Friday at 8.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  background-color: #1e293b;",
+       "}",
+       "p { color: white; }"
+      ]
+     },
+     "hint": "Try h1 { color: white; text-shadow: 0px 0px 10px gold; }, on separate lines.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "h1",
+       "prop": "color",
+       "label": "The h1 rule sets color",
+       "fail": "In styles.css, add <code>color: ...;</code> to the <code>h1</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "color",
+       "contrast": 3,
+       "label": "The title is easy to read",
+       "fail": "The text and its background are too alike. Choose colours that stand out from each other."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "text-shadow\\s*:\\s*(-?\\d+(px|em)?\\s+){2}[1-9]\\d*(px|em)",
+       "label": "The text-shadow has a blur",
+       "fail": "Write three numbers, such as <code>0px 0px 10px</code>, then a colour."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Night Run</h1>",
+      "    <p>Friday at 8.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  background-color: #1e293b;",
+       "}",
+       "p { color: white; }",
+       "h1 {",
+       "  color: white;",
+       "  text-shadow:",
+       "    0px 0px 10px gold;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Check what you know about text and fonts, then style a magazine headline.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 review",
+     "html": "<p>Time to check what you have learned in Section 4.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a magazine headline.</li></ol><p>Magazines use <strong>text hierarchy</strong>: the most important words are the biggest, so you read them first.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Text hierarchy",
+       "say": "Using size and weight to show what to read first.",
+       "eg": "headline, then intro, then story",
+       "mark": "headline"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-text-hierarchy.svg",
+      "alt": "A magazine page. 1, a big bold headline, SPACE NEWS. 2, a smaller italic intro, A new trip to the Moon. 3, small story text. Size and weight show the order to read them.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Make the headline the biggest text on the page.",
+      "Use one or two fonts, not lots of them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which should end a list of fonts?",
+     "explain": "A family name such as serif or sans-serif always works on every device.",
+     "options": [
+      "A family name, such as sans-serif",
+      "A semicolon inside quotes",
+      "The word default",
+      "A font size"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? <code>rem</code> uses the text size of the whole page.",
+     "explain": "rem always uses the page's text size. em uses the size around the element.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which property makes letters thicker?",
+     "explain": "font-weight sets thickness.",
+     "options": [
+      "font-weight",
+      "font-style",
+      "font-size",
+      "text-decoration"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value shows all letters as capitals?",
+     "explain": "uppercase shows every letter as a capital. capitalize only changes first letters.",
+     "options": [
+      "uppercase",
+      "capitalize",
+      "upper",
+      "bold"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "How many pixels right does <code>text-shadow: 5px 2px 1px red;</code> move the shadow?",
+     "explain": "The first number is how far right.",
+     "options": [
+      "5px",
+      "2px",
+      "1px",
+      "7px"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "All three declarations work together: slanted, centred and in capitals.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Zoo</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  font-style: italic;",
+       "  text-align: center;",
+       "  text-transform: uppercase;",
+       "}"
+      ]
+     },
+     "options": [
+      "ZOO slanted, in the middle",
+      "Zoo slanted, on the left",
+      "zoo slanted, in the middle",
+      "Zoo bold and underlined"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules for a headline.",
+     "code": [
+      "h1 {",
+      "  font-[[size]]: 3rem;",
+      "  text-[[align]]: center;",
+      "}"
+     ],
+     "extra": [
+      "weight",
+      "shadow",
+      "style"
+     ],
+     "explain": "font-size sets how big it is. text-align puts it in the middle."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules for the story text.",
+     "code": [
+      ".story {",
+      "  [[font-family]]:",
+      "    Georgia, serif;",
+      "  line-[[height]]: 1.6;",
+      "}"
+     ],
+     "extra": [
+      "font",
+      "space",
+      "size"
+     ],
+     "explain": "font-family chooses the font and line-height gives the lines room."
+    },
+    {
+     "type": "code",
+     "title": "Project: magazine headline",
+     "html": "<p>Turn this plain page into a magazine page. Look at the Goal for one idea. Yours can be different.</p><ul><li><code>body</code>: a <strong>font-family</strong> list that ends with a family name</li><li><code>h1</code>: at least <code>2.5rem</code>, in <strong>capitals</strong>, centred, with a <strong>text-shadow</strong></li><li><code>.intro</code>: <strong>italic</strong> and bigger than the story</li><li><code>.story</code>: a <strong>line-height</strong></li><li><code>a</code>: <strong>bold</strong> with no underline</li></ul><p><strong>Extra challenge:</strong> add <code>letter-spacing</code> to the headline and a second font for it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space News</h1>",
+      "    <p class=\"intro\">",
+      "      A trip to the Moon.",
+      "    </p>",
+      "    <p class=\"story\">",
+      "      Then they came home.",
+      "    </p>",
+      "    <a href=\"#\">Read more</a>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "Work from the top of the list, one rule at a time, and press Run after each one.",
+     "checks": [
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "font-family\\s*:[^;}]*,\\s*(sans-serif|serif|monospace)",
+       "label": "A font list ends with a family name",
+       "fail": "Give the body a list such as <code>Georgia, serif</code>."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "font-size",
+       "min": 40,
+       "max": 200,
+       "label": "The headline is at least 2.5rem",
+       "fail": "Use at least <code>2.5rem</code>."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "text-transform",
+       "is": "uppercase",
+       "label": "The headline is in capitals",
+       "fail": "Use <code>text-transform: uppercase;</code>."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "text-align",
+       "is": "center",
+       "label": "The headline is centred",
+       "fail": "Use <code>text-align: center;</code>."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "h1",
+       "prop": "text-shadow",
+       "label": "The h1 rule sets text-shadow",
+       "fail": "In styles.css, add <code>text-shadow: ...;</code> to the <code>h1</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".intro",
+       "prop": "font-style",
+       "is": "italic",
+       "label": "The intro is italic",
+       "fail": "Make <code>.intro</code> italic."
+      },
+      {
+       "type": "computed",
+       "selector": ".intro",
+       "prop": "font-size",
+       "min": 18,
+       "max": 39,
+       "label": "The intro is bigger than the story, smaller than the headline",
+       "fail": "Give <code>.intro</code> a size such as <code>24px</code>."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": ".story",
+       "prop": "line-height",
+       "label": "The .story rule sets line-height",
+       "fail": "In styles.css, add <code>line-height: ...;</code> to the <code>.story</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "a",
+       "prop": "font-weight",
+       "is": "bold",
+       "label": "The link is bold",
+       "fail": "Make the link bold."
+      },
+      {
+       "type": "computed",
+       "selector": "a",
+       "prop": "text-decoration-line",
+       "is": "none",
+       "label": "The link has no underline",
+       "fail": "Use <code>text-decoration: none;</code>."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The headline is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space News</h1>",
+      "    <p class=\"intro\">",
+      "      A trip to the Moon.",
+      "    </p>",
+      "    <p class=\"story\">",
+      "      Then they came home.",
+      "    </p>",
+      "    <a href=\"#\">Read more</a>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Georgia, serif;",
+       "}",
+       "h1 {",
+       "  font-size: 3rem;",
+       "  text-align: center;",
+       "  text-transform: uppercase;",
+       "  text-shadow:",
+       "    3px 3px silver;",
+       "}",
+       ".intro {",
+       "  font-size: 24px;",
+       "  font-style: italic;",
+       "}",
+       ".story { line-height: 1.6; }",
+       "a {",
+       "  font-weight: bold;",
+       "  text-decoration: none;",
+       "}"
+      ]
+     },
+     "project": true
+    }
+   ]
+  }
+ ]
+}

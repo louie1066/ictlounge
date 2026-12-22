@@ -239,12 +239,36 @@
   {
    "number": 7,
    "title": "Interrogating and Checking Data",
-   "summary": "Filter and sort data, use data validation, and plan tests with normal, extreme and abnormal data."
+   "summary": "Filter with AND, OR, NOT and wildcards, sort on two levels, check data with validation rules, and plan tests with normal, extreme and abnormal data.",
+   "picture": {
+    "src": "excel-igcse/section-7-interrogating-data.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A table of bookings filtered to show only two kayaks, next to a validation rule that accepts 8 people and rejects 9"
+   },
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "practice": {
+    "file": "excel-igcse/section-7-practice.xlsx",
+    "answer": "excel-igcse/section-7-model-answer.xlsx"
+   }
   },
   {
    "number": 8,
    "title": "Presenting and Printing",
-   "summary": "Format a sheet for printing, set up the page, and print values and formulas."
+   "summary": "Format a sheet for printing, set up the page, print values and formulas, and sit the final exam-style paper.",
+   "picture": {
+    "src": "excel-igcse/section-8-presenting-and-printing.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A landscape page with a title, a small table and a footer with a name and candidate number, next to a print button"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "excel-igcse/section-8-practice.xlsx",
+    "answer": "excel-igcse/section-8-model-answer.xlsx"
+   }
   }
  ]
 }
