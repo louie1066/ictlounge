@@ -8443,7 +8443,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-sc-q.is-unanswered { background: var(--panel-yellow-bg); }
 .xl-sc-q.is-right .quiz-option, .xl-sc-q.is-wrong .quiz-option { cursor: default; }
 .xl-sc-q.is-wrong .xl-sc-fb { background: var(--panel-red-bg); }   /* green comes from .quiz-feedback */
-.lesson .xl-selfcheck ul.quiz-options { list-style: none; margin: 0; padding: 0; }   /* no list squares beside the option boxes */
+.lesson .xl-selfcheck ul.quiz-options { list-style: none; margin: 8px 0 0; padding: 0; }   /* no list squares beside the option boxes */
 .xl-sc-result { font-weight: 700; }
 /* The quiz folds away: open at first, with an arrow and Hide or Show beside the heading */
 .xl-selfcheck { margin: 24px 0; padding-top: 20px; border-top: 1px solid var(--border); }
