@@ -43,16 +43,21 @@
       $("[data-q-layout]").append(make("option", { value: t.id, textContent: t.name }));
     });
     D.COLOURS.forEach(function (c, i) {
-      var dot = make("span", { title: c[0] }); dot.style.background = c[1];
-      $("[data-colours]").append(make("label", {}, [make("input", { type: "radio", name: "cv-colour", value: c[1], defaultChecked: !i, "aria-label": c[0] }), dot]));
+      var dot = make("span", { title: c[0] });
+      $("[data-colours]").append(make("label", {}, [make("input", { type: "radio", name: "cv-colour", value: i, defaultChecked: !i, "aria-label": c[0] }), dot]));
     });
     function picked(name) { return $('input[name="' + name + '"]:checked').value; }
     function pickIt(name, value) { var el = $$('input[name="' + name + '"]').filter(function (e) { return e.value === String(value); })[0]; if (el) { el.checked = true; } }
+    function hex() { return D.COLOURS[picked("cv-colour")][picked("cv-shade")]; }   // the chosen colour in the chosen shade
+    function paintDots() { $$("[data-colours] span").forEach(function (dot, i) { dot.style.background = D.COLOURS[i][picked("cv-shade")]; }); }
+    function pickHex(value) {   // from a saved file: find which colour and shade it is
+      D.COLOURS.forEach(function (c, i) { var k = c.indexOf(value, 1); if (k > 0) { pickIt("cv-colour", i); pickIt("cv-shade", k); } });
+    }
     function design() {
-      return { template: picked("cv-layout"), pages: Number(picked("cv-pages")), icons: picked("cv-icons") === "yes", colour: picked("cv-colour"), first: picked("cv-first"), font: $("[data-font]").value };
+      return { template: picked("cv-layout"), pages: Number(picked("cv-pages")), icons: picked("cv-icons") === "yes", colour: hex(), first: picked("cv-first"), font: $("[data-font]").value };
     }
     function drawLayouts() {   // the small pictures are real pages, drawn as SVG with the chosen colour, font and icons
-      var o = design(), my = ++turn;
+      var o = design(), my = ++turn; paintDots();
       D.loadFont(o.font).then(function () {
         if (my !== turn) { return; }
         $$(".cv-thumb").forEach(function (el, i) {
@@ -232,7 +237,7 @@
       if (!data || data.app !== APP || !data.details) { note.textContent = "This is not a CV Maker file. Choose the file that Save my details made. Its name ends in CV details.json."; return; }
       if (!(await sure("Open these details?"))) { return; }
       var o = data.design || {}, p = data.photo; photo = null; showPhoto(); fill(data.details);
-      pickIt("cv-layout", o.template); pickIt("cv-pages", o.pages); pickIt("cv-icons", o.icons === false ? "no" : "yes"); pickIt("cv-colour", o.colour); pickIt("cv-first", o.first);
+      pickIt("cv-layout", o.template); pickIt("cv-pages", o.pages); pickIt("cv-icons", o.icons === false ? "no" : "yes"); pickHex(o.colour); pickIt("cv-first", o.first);
       if (D.FONTS[o.font]) { $("[data-font]").value = o.font; }
       var num = function (v, lo, hi, std) { return typeof v === "number" && v >= lo && v <= hi ? v : std; };
       if (p && /^data:image\/(jpeg|png);base64,/.test(p.src)) { try { await setPhoto(p.src, num(p.zoom, 1, 4, 1), num(p.x, 0, 1, 0.5), num(p.y, 0, 1, 0.3)); } catch (e) { /* the rest is still useful */ } }
