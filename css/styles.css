@@ -8830,6 +8830,31 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-loop.bc-if--else.is-target { box-shadow: none; }
 .bc-if--else.is-target > .bc-if-bodies > .bc-loop-body:first-child, .bc-else-body.is-target { border-style: solid; box-shadow: 0 0 0 4px rgba(14, 116, 144, .4); }
 @media (max-width: 420px) { .bc-app--words .bc-block[class*="bc-block--until-"]:not(.bc-block--mini) { width: 104px; } .bc-app--words .bc-block[class*="bc-block--if"]:not(.bc-block--mini) { width: 86px; } }
+/* Section 4: my move with a number (pink, a box with the number to change and nothing inside), repeat number (orange, used in the
+   move) and the number in the move's card, which shows the number while the move runs (setNumber). */
+.bc-block--magic-number { background: var(--bc-magic); box-shadow: 0 5px 0 var(--bc-magic-edge); border-radius: 34px 16px 34px 16px; }
+.bc-block--magic-number:active { box-shadow: 0 2px 0 var(--bc-magic-edge); }
+.bc-block--repeat-number { background: var(--bc-repeat); box-shadow: 0 5px 0 var(--bc-repeat-edge); color: #3b1d00; border-radius: 16px 16px 16px 4px; }
+.bc-block--repeat-number:active { box-shadow: 0 2px 0 var(--bc-repeat-edge); }
+.bc-app--words .bc-block--repeat-number:not(.bc-block--mini) { width: 112px; }
+.bc-loop.bc-call { border-color: var(--bc-magic); background: rgba(190, 24, 93, .08); }
+.bc-call > .bc-loop-head { flex-flow: row wrap; justify-content: center; gap: 6px; min-width: 0; }
+.bc-call .bc-loop-count, .bc-call .bc-loop-step { border-color: var(--bc-magic); }
+.bc-call .bc-loop-count { min-width: 44px; min-height: 44px; justify-content: center; }
+.bc-call .bc-loop-dots { display: none; }
+.bc-call .bc-loop-num { font-size: 1.5rem; }
+.bc-loop-count--number { justify-content: center; min-width: 84px; min-height: 44px; margin-top: 4px; border-color: var(--bc-magic); }
+.bc-move-num { padding: 1px 6px; border: 2px solid var(--bc-magic); border-radius: 8px; background: var(--surface); color: var(--text); font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.bc-move-num.is-lit { background: #facc15; color: #1f2937; }
+.bc-app--words .bc-strip--events { flex-wrap: nowrap; }     /* a wide card must not stretch past the code box */
+.bc-app--words .bc-magic-card, .bc-app--words .bc-magic-card > .bc-event-body { min-width: 0; }
+.bc-app--words .bc-magic-card .bc-event-head { width: 96px; }
+@media (max-width: 1199px) {     /* phones, tablets and small laptops: the card's name goes above its blocks, so the blocks get the full width */
+  .bc-app--words .bc-magic-card { flex-direction: column; gap: 6px; }
+  .bc-app--words .bc-magic-card .bc-event-head { flex-direction: row; gap: 8px; width: auto; min-height: 44px; }
+  .bc-app--words .bc-magic-card .bc-event-pic { width: 32px; height: 32px; }
+  .bc-app--words .bc-magic-card .bc-event-when { font-size: .95rem; }
+}
 /* Section picture on a course page: right of the text, desktop only (like .pc-section-pic) */
 .bc-section-pic { display: none; }
 @media (min-width: 1024px) {

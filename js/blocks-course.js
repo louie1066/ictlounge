@@ -23,9 +23,12 @@
   // Pip's Polar Expedition Section 2: {"until": "snowman", "do": [...]} becomes {op: "until", see, body}: do the inside again and
   // again until there is a snowman ahead ("edge": the edge of the snow is ahead; "tree": Pip is at the tree).
   // {"if": "ahead", "see": ..., "do": [...], "else": [...]} becomes {op: "if", dir: "ahead", see, body, not: {op: "else", body}}.
+  // Section 4: {"magic": 3} becomes {op: "magic", n: 3}: the magic move with a number. In the move, {"repeat": "number", "do": [...]}
+  // becomes {op: "repeat", n: "number", body}: repeat as many times as the number the move was given.
   function fromJSON(list) {
     return (list || []).map(function (b) {
       if (typeof b === "string") return { op: b };
+      if (b.magic) return { op: "magic", n: b.magic };
       if (b.until) return { op: "until", see: b.until, body: fromJSON(b["do"]) };
       if (b["if"] === "ahead") return { op: "if", dir: "ahead", see: b.see, body: fromJSON(b["do"]), not: { op: "else", body: fromJSON(b["else"]) } };
       if (b["if"]) return { op: "if", dir: b["if"], see: b.see, body: fromJSON(b["do"]) };
@@ -36,16 +39,18 @@
   // The blocks in the order they run. path is where the block sits in the code ("2" or "2.0"), so it can light up.
   // routine: the blocks of the magic move (Pip's Coding Quest Section 3). A magic block runs them; their paths start
   // with "m" ("m.0") and step.call is the path of the magic block that ran them.
-  function flatten(program, prefix, routine) {
+  // num: the number the magic move was given. A magic block with a number is a step too (op "call"), so the page can show the number.
+  function flatten(program, prefix, routine, num) {
     var out = [];
     program.forEach(function (b, i) {
       var path = prefix === undefined ? String(i) : prefix + "." + i;
       if (b.op === "repeat") {
-        for (var k = 0; k < b.n; k++) {
-          flatten(b.body, path, routine).forEach(function (s) { s.outer = s.outer || path; out.push(s); });
+        for (var k = 0, times = b.n === "number" ? num : b.n; k < times; k++) {
+          flatten(b.body, path, routine, num).forEach(function (s) { s.outer = s.outer || path; out.push(s); });
         }
       } else if (b.op === "magic") {
-        flatten(routine || [], "m").forEach(function (s) { s.call = s.call || path; out.push(s); });
+        if (b.n) out.push({ op: "call", path: path, n: b.n });
+        flatten(routine || [], "m", undefined, b.n).forEach(function (s) { s.call = s.call || path; out.push(s); });
       } else {
         out.push({ op: b.op, path: path });
       }
@@ -72,6 +77,11 @@
   // Section 5: a repeat counter block (its number is whatever the counter says when it starts).
   function usesCounter(program) {
     return program.some(function (b) { return b.n === "counter" || usesCounter(kids(b)); });
+  }
+
+  // Pip's Polar Expedition Section 4: Pip's code gives the magic move a number ("my move 3").
+  function givesNumber(program) {
+    return program.some(function (b) { return (b.op === "magic" && !!b.n) || givesNumber(kids(b)); });
   }
 
   // Section 4: a puzzle with "boards" (2 or 3 maps) is played on each map: the shared fields plus the map's own presents,
@@ -103,11 +113,12 @@
     var autopick = puzzle.blocks.indexOf("gift") < 0;
     if (usesMagic(program) && !(routine && routine.length)) return { ok: false, reason: "nomagic", steps: [], failAt: -1 };
     var checks = 0;
-    var taken = {}, steps = [], counter = 0;    // Section 5: the counter (add one blocks make it go up)
+    var taken = {}, steps = [], counter = 0, num = 0;    // num: the number the magic move was given; Section 5: the counter (add one blocks make it go up)
     // One block: returns "" when it worked, else why Pip stopped (the failing step is the last one in steps).
     function doStep(s) {
       var step = { op: s.op, path: s.path, outer: s.outer, call: s.call, x: x, y: y, pick: false };
       if (s.op === "count") { counter++; step.count = counter; }
+      else if (s.op === "call") step.n = s.n;
       else if (TURNS[s.op]) { face = turned(face, s.op); step.face = face; }
       else if (MOVES[s.op] || s.op === "forward") {
         var way = s.op === "forward" ? face : s.op;
@@ -163,7 +174,7 @@
       for (var i = 0; i < list.length; i++) {
         var b = list[i], path = prefix === undefined ? String(i) : prefix + "." + i, why = "";
         if (b.op === "repeat") {
-          var times = b.n;
+          var times = b.n === "number" ? num : b.n;
           if (b.n === "counter") {               // Section 5: read the counter when the repeat starts; the board shows it
             times = counter;
             steps.push({ op: "counter", path: path, outer: outer, call: call, x: x, y: y, n: counter, pick: false });
@@ -179,6 +190,7 @@
         } else if (b.op === "until") {
           why = until(b, path, outer, call);
         } else if (b.op === "magic") {
+          if (b.n) { num = b.n; doStep({ op: "call", path: path, outer: outer, call: call, n: b.n }); }
           why = walk(routine || [], "m", undefined, path);
         } else why = doStep({ op: b.op, path: path, outer: outer, call: call });
         if (why) return why;
@@ -281,12 +293,13 @@
   // Repeat until: the question in code words, and in a spoken sentence.
   var UNTIL_WORD = { snowman: "snowman ahead", edge: "edge ahead", tree: "at the {home}" };
   var UNTIL_SAY = { snowman: "there is a snowman ahead", edge: "the edge is ahead", tree: "Pip is at the {home}" };
+  function blockWord(b) { return b.op === "magic" && b.n ? "my move " + b.n : CODE_WORD[b.op] || b.op; }
   function ifWords(b) { return "if " + SEE_WORD[b.see] + " " + WAY[b.dir]; }
   function codeWords(list) {
     return list.map(function (b) {
-      return b.op === "repeat" ? "repeat " + b.n + " times { " + codeWords(b.body) + " }"     // n can be "counter" (Section 5)
+      return b.op === "repeat" ? "repeat " + b.n + " times { " + codeWords(b.body) + " }"     // n can be "counter" (Section 5) or "number"
         : b.op === "until" ? "repeat until " + UNTIL_WORD[b.see] + " { " + codeWords(b.body) + " }"
-        : b.op === "if" ? ifWords(b) + " { " + codeWords(b.body) + " }" + (b.not ? " else { " + codeWords(b.not.body) + " }" : "") : CODE_WORD[b.op] || b.op;
+        : b.op === "if" ? ifWords(b) + " { " + codeWords(b.body) + " }" + (b.not ? " else { " + codeWords(b.not.body) + " }" : "") : blockWord(b);
     }).join(", ");
   }
   function codeLines(list, pad) {
@@ -297,7 +310,7 @@
       else if (b.op === "until") out = out.concat([pad + "repeat until " + UNTIL_WORD[b.see] + " {"], codeLines(b.body, pad + "  "), [pad + "}"]);
       else if (b.op === "if") out = out.concat([pad + ifWords(b) + " {"], codeLines(b.body, pad + "  "),
         b.not ? [pad + "} else {"].concat(codeLines(b.not.body, pad + "  ")) : [], [pad + "}"]);
-      else out.push(pad + (CODE_WORD[b.op] || b.op));
+      else out.push(pad + blockWord(b));
     });
     return out;
   }
@@ -312,13 +325,13 @@
       var path = prefix === undefined ? String(i) : prefix + "." + i;
       if (b.body) out = out.concat([{ text: pad + (b.op === "repeat" ? "repeat " + b.n + " times {" : b.op === "until" ? "repeat until " + UNTIL_WORD[b.see] + " {" : ifWords(b) + " {"), path: path, op: b.op }],
         codeRows(b.body, path, pad + "  "), b.not ? [{ text: pad + "} else {", path: "", op: "" }].concat(codeRows(b.not.body, path + ".e", pad + "  ")) : [], [{ text: pad + "}", path: "", op: "" }]);
-      else out.push({ text: pad + (CODE_WORD[b.op] || b.op), path: path, op: b.op });
+      else out.push({ text: pad + blockWord(b), path: path, op: b.op });
     });
     return out;
   }
   function realRows(program, routine) {
     var head = usesMagic(program) && routine && routine.length
-      ? [{ text: "my move is {", path: "", op: "" }].concat(codeRows(routine, "m", "  "), [{ text: "}", path: "", op: "" }]) : [];
+      ? [{ text: givesNumber(program) ? "my move (number) is {" : "my move is {", path: "", op: "" }].concat(codeRows(routine, "m", "  "), [{ text: "}", path: "", op: "" }]) : [];
     return head.concat(codeRows(program));
   }
   function realLines(program, routine) { return realRows(program, routine).map(function (r) { return r.text; }); }
@@ -329,7 +342,7 @@
   }
 
   var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor, usesMagic: usesMagic,
-    usesIf: usesIf, usesCounter: usesCounter, boardOf: boardOf, simulateAll: simulateAll,
+    usesIf: usesIf, usesCounter: usesCounter, givesNumber: givesNumber, boardOf: boardOf, simulateAll: simulateAll,
     simulateEvent: simulateEvent, simulateEvents: simulateEvents, scriptsFromJSON: scriptsFromJSON, eventStars: eventStars, ACTION: ACTION,
     canReach: canReach, codeWords: codeWords, codeLines: codeLines, realRows: realRows, realLines: realLines, askOp: askOp };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
@@ -540,6 +553,11 @@
       '<rect x="-3" y="-3" width="66" height="66" rx="12" fill="#3b1d00" stroke="#f59e0b" stroke-width="4"/>' + u[1] + '</g>';
   });
   BLOCK_ICON["if-edge"] = ASK + '<g transform="translate(27 16) scale(.58)">' + EDGE_SHAPE + '</g>';
+  // Section 4: My move with a number is the magic wand with a number sign; repeat number is the repeat arrows with a pink number sign.
+  var NUM_BADGE = '<g transform="translate(29 29) scale(.52)"><rect x="-2" y="-2" width="64" height="64" rx="12" fill="#831843" stroke="#fff" stroke-width="4"/>' +
+    '<path d="M24 11 L18 49 M42 11 L36 49 M11 23 H50 M9 38 H48" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>';
+  BLOCK_ICON["magic-number"] = '<g transform="scale(.8)">' + BLOCK_ICON.magic + '</g>' + NUM_BADGE;
+  BLOCK_ICON["repeat-number"] = '<g transform="scale(.78)">' + BLOCK_ICON.repeat + '</g>' + NUM_BADGE;
   var WAY_MARK = '<span class="bc-way" aria-hidden="true"><svg viewBox="0 0 40 26" focusable="false"><path d="M20 3 L37 23 H3Z"/></svg></span>';
   var TAP_ICON = '<svg class="bc-tap-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="9" fill="currentColor"/>' +
     '<circle cx="30" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/></svg>';
@@ -547,7 +565,8 @@
     jump: "Jump", dance: "Dance", sing: "Sing", ring: "Ring the bell", lights: "Lights on", snow: "Make it snow", magic: "Magic move",
     "if-snowman": "If snowman", "if-gift": "If {gift}", count: "Add one", "repeat-counter": "Repeat counter",
     forward: "Forward", "turn-left": "Turn left", "turn-right": "Turn right",
-    "until-snowman": "Until snowman", "until-edge": "Until edge", "until-tree": "Until {place}", "if-edge": "If edge" };
+    "until-snowman": "Until snowman", "until-edge": "Until edge", "until-tree": "Until {place}", "if-edge": "If edge",
+    "magic-number": "My move", "repeat-number": "Repeat number" };
   // Section 6 free path: Pip's footprints (two little three-toed feet), turned to the way Pip walked.
   var FOOT = '<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="#5b8fc9">' +
     '<path d="M17 46 L11 33 L17 36 L19 27 L22 36 L28 33 L23 46Z"/><path d="M37 33 L31 20 L37 23 L39 14 L42 23 L48 20 L43 33Z"/></g></svg>';
@@ -922,7 +941,8 @@
     g.program = fromJSON(p.start);
     g.target = null;
     // a puzzle with a magic move of the child's own (Pip's Coding Quest Section 6: the free path and build-your-own too)
-    g.magic = (!p.kind || p.kind === "path" || p.kind === "build") && (p.blocks || []).indexOf("magic") >= 0;
+    g.magic = (!p.kind || p.kind === "path" || p.kind === "build") && (p.blocks || []).some(function (b) { return b.indexOf("magic") === 0; });
+    g.numbered = g.magic && p.blocks.indexOf("magic-number") >= 0;      // Polar Expedition Section 4: the move takes a number
     g.routine = fromJSON(p.start_routine);
     g.into = "main";
     g.event = p.kind === "event";
@@ -1228,13 +1248,16 @@
     if (g.running) return;
     if (countBlocks(g.program) + countBlocks(g.routine) >= (g.data.max_blocks || MAX_BLOCKS)) { SOUND.oops(); return; }
     var card = g.into === "routine" ? g.routine : g.program;
-    if (op === "magic" && g.into === "routine") {
+    if (op === "repeat-number" && g.into !== "routine") {
+      SOUND.oops(); g.tell("Repeat number only works inside my magic move. Tap the pink box first."); return;
+    }
+    if (op.indexOf("magic") === 0 && g.into === "routine") {
       SOUND.oops(); g.tell("The magic move can't go inside itself. Tap Pip's code first."); return;
     }
     // "nest" (a course setting): how many repeats (and if blocks) may sit inside each other. Code with Pip has no limit.
     var isIf = op.indexOf("if-") === 0;      // Section 4: "if-snowman" or "if-gift" makes an if block that looks to the right
     var isUntil = op.indexOf("until-") === 0;
-    var box = op === "repeat" || op === "repeat-counter" || isIf || isUntil;      // blocks that hold other blocks
+    var box = op === "repeat" || op === "repeat-counter" || op === "repeat-number" || isIf || isUntil;      // blocks that hold other blocks
     if (box && g.data.nest && g.target && depthOf(card, g.target, 1) >= g.data.nest) {
       SOUND.oops();
       g.tell(isIf || isUntil || usesIf(card) ? "Only two boxes can go inside each other. Tap outside first." : "Only two repeats can go inside each other. Tap outside this repeat first.");
@@ -1242,6 +1265,7 @@
     }
     SOUND.tap();
     var block = op === "repeat" ? { op: "repeat", n: 2, body: [] } : op === "repeat-counter" ? { op: "repeat", n: "counter", body: [] }
+      : op === "repeat-number" ? { op: "repeat", n: "number", body: [] } : op === "magic-number" ? { op: "magic", n: 2 }
       : isUntil ? { op: "until", see: op.slice(6), body: [] }
       : isIf && g.puzzle().facing ? { op: "if", see: op.slice(3), dir: "ahead", body: [], not: { op: "else", body: [] } }     // turning puzzles: if / else
       : isIf ? { op: "if", see: op.slice(3), dir: "right", body: [] } : { op: op };
@@ -1392,16 +1416,18 @@
       g.zones.push({ el: into, list: list, owner: owner || null, root: root });
       list.forEach(function (b, i) {
         var path = prefix === undefined ? String(i) : prefix + "." + i;
-        if (b.op === "repeat" || b.op === "if" || b.op === "until") {
+        var isCall = b.op === "magic" && !!b.n;      // my move with a number: a box with the number to change, and nothing inside
+        if (b.op === "repeat" || b.op === "if" || b.op === "until" || isCall) {
           var isIf = b.op === "if", isUntil = b.op === "until";
-          var box = el("div", "bc-loop" + (isIf ? " bc-if" : "") + (b.not ? " bc-if--else" : "") + (b === g.target ? " is-target" : ""));
+          var box = el("div", "bc-loop" + (isCall ? " bc-call" : "") + (isIf ? " bc-if" : "") + (b.not ? " bc-if--else" : "") + (b === g.target ? " is-target" : ""));
           box.dataset.path = path;
           var head = el("div", "bc-loop-head");
           var byCounter = b.n === "counter";       // Section 5: repeat as many times as the counter says
-          var rm = el("button", "bc-block bc-block--" + (isUntil ? "until-" + b.see : isIf ? "if" : byCounter ? "repeat-counter" : "repeat") + " bc-block--placed",
-            blockFace(isUntil ? "until-" + b.see : isIf ? "if-" + b.see : byCounter ? "repeat-counter" : "repeat", g.data.words));
+          var byNumber = b.n === "number";         // Polar Expedition Section 4: repeat as many times as the move's number says
+          var hasNum = isCall || (b.op === "repeat" && !byCounter && !byNumber);      // a number to change
+          var rm = el("button", "bc-block bc-block--" + (isIf ? "if" : paletteOp(b)) + " bc-block--placed", blockFace(paletteOp(b), g.data.words));
           rm.type = "button";
-          rm.setAttribute("aria-label", isUntil ? "Take away the repeat until block" : isIf ? "Take away the if block" : byCounter ? "Take away the repeat counter block" : "Take away the repeat block");
+          rm.setAttribute("aria-label", isUntil ? "Take away the repeat until block" : isIf ? "Take away the if block" : byCounter ? "Take away the repeat counter block" : byNumber ? "Take away the repeat number block" : isCall ? "Take away my move" : "Take away the repeat block");
           rm.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
           g.dragOut(rm, list, i);
           head.appendChild(rm);
@@ -1415,7 +1441,7 @@
             look.addEventListener("click", function (e) { e.stopPropagation(); g.turnIf(b, path); });
             head.appendChild(look);
           }
-          var most = g.data.repeat_max || 5;      // Pip's Coding Quest goes up to 10
+          var most = mostFor(g, b);
           if (byCounter) {                         // no number to change: the bead says "as many as the counter"; tap to hear it
             var asCounter = el("button", "bc-loop-count bc-loop-count--counter", '<span class="bc-loop-bead">' + blockIcon("counter") + '</span><span class="bc-loop-word">counter</span>');
             asCounter.type = "button";
@@ -1423,14 +1449,21 @@
             asCounter.addEventListener("click", function (e) { e.stopPropagation(); if (!g.running) { SOUND.tap(); g.tell("Repeat as many times as the counter says."); } });
             head.appendChild(asCounter);
           }
+          if (byNumber) {                          // the same for the move's number
+            var asNumber = el("button", "bc-loop-count bc-loop-count--number", '<span class="bc-loop-word">number</span>');
+            asNumber.type = "button";
+            asNumber.setAttribute("aria-label", "Repeat as many times as the number you give my move.");
+            asNumber.addEventListener("click", function (e) { e.stopPropagation(); if (!g.running) { SOUND.tap(); g.tell("Repeat as many times as the number you give my move."); } });
+            head.appendChild(asNumber);
+          }
           var count = el("button", "bc-loop-count", '<span class="bc-loop-dots">' + loopDots(b.n) + '</span><span class="bc-loop-num">' + b.n + '</span>');
           count.type = "button";
-          count.setAttribute("aria-label", "Repeat " + b.n + " times. Tap to change.");
+          count.setAttribute("aria-label", isCall ? "My move " + b.n + ". Tap to change the number." : "Repeat " + b.n + " times. Tap to change.");
           count.addEventListener("click", function (e) { e.stopPropagation(); g.setRepeat(b, b.n >= most ? 2 : b.n + 1); });
-          if (b.op === "repeat" && !byCounter) head.appendChild(count);
-          if (most > 5 && b.op === "repeat" && !byCounter) {                          // big numbers: a minus and a plus button, so 9 is not 7 taps away
+          if (hasNum) head.appendChild(count);
+          if (most > 5 && hasNum) {                          // big numbers: a minus and a plus button, so 9 is not 7 taps away
             var steps = el("span", "bc-loop-steps");
-            [["-", "Fewer times", -1], ["+", "More times", 1]].forEach(function (s) {
+            [["-", isCall ? "Smaller number" : "Fewer times", -1], ["+", isCall ? "Bigger number" : "More times", 1]].forEach(function (s) {
               var sb = el("button", "bc-loop-step", s[0] === "-" ? "&minus;" : "+");
               sb.type = "button";
               sb.setAttribute("aria-label", s[1]);
@@ -1440,6 +1473,7 @@
             });
             head.appendChild(steps);
           }
+          if (isCall) { box.appendChild(head); into.appendChild(box); return; }
           var body = el("div", "bc-loop-body");
           body.addEventListener("click", function (e) {
             e.stopPropagation();
@@ -1506,9 +1540,12 @@
     return rows.join("<br>");
   }
 
+  // The biggest number for this block: a repeat goes up to the course's "repeat_max" (Pip's Coding Quest: 10), my move up to 8 (the widest board).
+  function mostFor(g, b) { return b.op === "magic" ? 8 : g.data.repeat_max || 5; }
+
   // Change a repeat number. Pip's Coding Quest says the number out loud (big numbers are hard to count from dots).
   Game.prototype.setRepeat = function (b, n) {
-    var g = this, most = g.data.repeat_max || 5;
+    var g = this, most = mostFor(g, b);
     if (g.running || n < 2 || n > most) return;
     SOUND.tap(); b.n = n; g.keep(); g.drawStrip();
     if (most > 5) speak(String(n));
@@ -1557,7 +1594,8 @@
      ["main", g.program, undefined, pipSVG(), "Pip's code"]].forEach(function (c) {
       var card = el("div", "bc-event bc-magic-card bc-magic-card--" + c[0] + (g.into === c[0] && !g.target ? " is-target" : ""));
       card.dataset.card = c[0];
-      var head = el("button", "bc-event-head", '<span class="bc-event-pic">' + c[3] + '</span><span class="bc-event-when">' + c[4] + '</span>');
+      var head = el("button", "bc-event-head", '<span class="bc-event-pic">' + c[3] + '</span><span class="bc-event-when">' + c[4] + '</span>' +
+        (g.numbered && c[0] === "routine" ? '<span class="bc-move-num">number</span>' : ""));
       head.type = "button";
       head.setAttribute("aria-label", c[4] + ". Tap to put blocks here.");
       function pick(e) { e.stopPropagation(); if (!g.running) { SOUND.tap(); g.into = c[0]; g.target = null; g.drawStrip(); } }
@@ -1572,6 +1610,14 @@
       card.appendChild(body);
       g.strip.appendChild(card);
     });
+  };
+
+  // Polar Expedition Section 4: while my move runs, its card shows the number it was given ("number: 3"). No n: back to "number".
+  Game.prototype.setNumber = function (n) {
+    var chip = this.strip.querySelector(".bc-move-num");
+    if (!chip) return;
+    chip.textContent = n ? "number: " + n : "number";
+    chip.classList.toggle("is-lit", !!n);
   };
 
   // ---------- Section 6 reveal step (Pip's Coding Quest): "kind": "reveal" ----------
@@ -1693,7 +1739,7 @@
   Game.prototype.light = function (step) {
     var g = this, root = g.reveal ? g.revealBox : g.strip;      // the reveal step lights the lines of real code
     root.querySelectorAll(".is-running").forEach(function (n) { n.classList.remove("is-running"); });
-    if (!step) return;
+    if (!step) { g.setNumber(); return; }
     [step.path, step.call].forEach(function (path) {
       if (!path) return;
       var n = root.querySelector('[data-path="' + path + '"]');
@@ -1773,8 +1819,8 @@
   };
 
   // The block in the palette that matches a block of the answer.
-  function paletteOp(b) { return b.op === "until" ? "until-" + b.see : b.op === "if" ? "if-" + b.see : b.op === "repeat" && b.n === "counter" ? "repeat-counter" : b.op; }
-  function sameKind(a, b) { return a.op === b.op && (a.op === "if" ? a.dir === b.dir && a.see === b.see : a.op === "until" ? a.see === b.see : true); }     // a repeat counts even when its number is different
+  function paletteOp(b) { return b.op === "until" ? "until-" + b.see : b.op === "if" ? "if-" + b.see : b.op === "repeat" && b.n === "counter" ? "repeat-counter" : b.n === "number" ? "repeat-number" : b.op === "magic" && b.n ? "magic-number" : b.op; }
+  function sameKind(a, b) { return a.op === b.op && (a.op === "if" ? a.dir === b.dir && a.see === b.see : a.op === "until" ? a.see === b.see : (a.n === "number") === (b.n === "number")); }     // a repeat counts even when its number is different
 
   // Pictures of the answer, small and not tappable.
   function hintChips(list) {
@@ -1783,11 +1829,14 @@
       if (b.body) {
         var box = el("span", "bc-chip-loop" + (b.op === "if" ? " bc-chip-loop--if" : ""));
         box.appendChild(el("span", "bc-block bc-block--mini bc-block--" + paletteOp(b), blockIcon(paletteOp(b))));
-        box.appendChild(el("span", "bc-chip-note", b.op === "until" ? words(UNTIL_WORD[b.see]).replace("Christmas ", "") : b.op === "if" ? WAY[b.dir] : b.n === "counter" ? "counter" : "&times;" + b.n));
+        box.appendChild(el("span", "bc-chip-note", b.op === "until" ? words(UNTIL_WORD[b.see]).replace("Christmas ", "") : b.op === "if" ? WAY[b.dir] : b.n === "counter" || b.n === "number" ? b.n : "&times;" + b.n));
         box.appendChild(hintChips(b.body));
         if (b.not && b.not.body.length) { box.appendChild(el("span", "bc-chip-note", "else")); box.appendChild(hintChips(b.not.body)); }
         wrap.appendChild(box);
-      } else wrap.appendChild(el("span", "bc-block bc-block--mini bc-block--" + b.op, blockIcon(b.op)));
+      } else {
+        wrap.appendChild(el("span", "bc-block bc-block--mini bc-block--" + paletteOp(b), blockIcon(paletteOp(b))));
+        if (b.n) wrap.appendChild(el("span", "bc-chip-note", String(b.n)));       // my move with a number
+      }
     });
     return wrap;
   }
@@ -1795,10 +1844,11 @@
   // The answer in short spoken words, e.g. "Repeat 3 times: right, up. Then pick up."
   function planWords(list) {
     return list.map(function (b) {
-      if (b.op === "repeat") return "repeat " + (b.n === "counter" ? "as many times as the counter says" : b.n + " times") + ": " + planWords(b.body);
+      if (b.op === "repeat") return "repeat " + (b.n === "counter" ? "as many times as the counter says" : b.n === "number" ? "number times" : b.n + " times") + ": " + planWords(b.body);
       if (b.op === "until") return "repeat until " + UNTIL_SAY[b.see] + ": " + planWords(b.body);
       if (b.not) return "if " + (b.see === "edge" ? "the edge is ahead" : "there is a " + SEE_WORD[b.see] + " ahead") + ": " + (planWords(b.body) || "do nothing") + (b.not.body.length ? ", else: " + planWords(b.not.body) : "");
       if (b.op === "if") return "if Pip sees a " + SEE_WORD[b.see] + " " + WAY[b.dir] + ": " + planWords(b.body);
+      if (b.op === "magic" && b.n) return "my move " + b.n;
       return (BLOCK_NAME[b.op] || b.op).toLowerCase();
     }).join(", then ");
   }
@@ -1807,7 +1857,7 @@
   // Then the box offers "Show me the answer", which puts the answer in Pip's code for 1 star.
   Game.prototype.hint = function () {
     var g = this, p = g.puzzle(), answer = fromJSON(p.solution), mine = fromJSON(p.routine);
-    var own = g.magic && !g.routine.length;                                  // a magic move puzzle: the move comes first
+    var own = g.magic && (!g.routine.length || (g.numbered && JSON.stringify(g.routine) !== JSON.stringify(mine)));     // a magic move puzzle: the move comes first
     var list = own ? mine : answer, have = own ? g.routine : g.program, k = 0;
     SOUND.tap();
     if (g.running) return;
@@ -1816,14 +1866,14 @@
     if (g.hintLevel === 1) {
       var wrong = null;
       while (k < have.length && k < list.length && sameKind(have[k], list[k])) {
-        if (have[k].op === "repeat" && have[k].n !== list[k].n && list[k].n !== "counter") { wrong = list[k]; break; }
+        if ((have[k].op === "repeat" || have[k].n) && have[k].n !== list[k].n && list[k].n !== "counter") { wrong = list[k]; break; }
         k++;
       }
       var next = list[Math.min(k, list.length - 1)], msg;
-      if (wrong) { msg = "Good start! Change the Repeat number to " + wrong.n + "."; next = wrong; }
+      if (wrong) { msg = "Good start! Change the " + (wrong.op === "magic" ? "My move" : "Repeat") + " number to " + wrong.n + "."; next = wrong; }
       else if (k >= list.length) msg = "All the big blocks are there. Check the numbers and the blocks inside, then tap Go.";
-      else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" ? "If" : next.op === "until" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
-        (next.op === "repeat" && next.n !== "counter" ? " Make it " + next.n + "." : "") + (next.op === "if" ? " Pip looks " + WAY[next.dir] + "." : "");
+      else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" ? "If" : next.op === "until" || next.n === "number" || next.n && next.op === "magic" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
+        (next.n && next.n !== "counter" && next.n !== "number" ? " Make it " + next.n + "." : "") + (next.op === "if" ? " Pip looks " + WAY[next.dir] + "." : "");
       if (own) msg = "First make your own move. " + msg;
       g.hintBox.appendChild(el("p", "bc-hint-text", msg));
       g.tell(msg);
@@ -1928,6 +1978,10 @@
         if (step.op === "count") {               // Section 5: the counter goes up and Pip says the number
           g.setCounter(step.count); g.counter.classList.add("is-pop"); SOUND.yes(); speak(String(step.count));
           return g.pause(700).then(function () { g.counter.classList.remove("is-pop"); });
+        }
+        if (step.op === "call") {                // my move starts: its number goes into the pink card, and Pip says it
+          g.setNumber(step.n); SOUND.yes(); speak("My move " + step.n);
+          return g.pause(900);
         }
         if (step.op === "counter") {             // a repeat counter block starts: it reads the counter
           g.setCounter(step.n, true);

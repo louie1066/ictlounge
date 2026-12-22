@@ -4155,6 +4155,10 @@ BC_UNTIL_SEE = {"snowman", "edge", "tree"}
 BC_AHEAD_SEE = BC_IF_SEE | {"edge"}
 BC_CODE_BLOCKS |= {"until-" + s for s in BC_UNTIL_SEE} | {"if-edge"}
 BC_MOST_CHECKS = 1000      # repeat until: more questions than this in one run counts as "never stops" (MOST_CHECKS in the JS)
+# Section 4: the magic move with a number. {"magic": 3} in Pip's code gives the move the number 3; {"repeat": "number", "do": [...]}
+# in the move repeats that many times (palette blocks "magic-number" and "repeat-number", always together).
+BC_CODE_BLOCKS |= {"magic-number", "repeat-number"}
+BC_MOST_NUMBER = 8         # the biggest number a move can be given (mostFor in the JS)
 # Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
@@ -4166,23 +4170,26 @@ BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal",
 
 
 def bc_kids(block):
-    """Every block inside a box: an if / else has two lists."""
-    return block["do"] + block.get("else", [])
+    """Every block inside a box: an if / else has two lists; a magic block with a number has none."""
+    return block.get("do", []) + block.get("else", [])
 
 
-def bc_flatten(program, routine=None):
-    """The blocks in the order they run: a repeat block runs its inside n times; a magic block runs the routine."""
+def bc_flatten(program, routine=None, num=0):
+    """The blocks in the order they run: a repeat block runs its inside n times; a magic block runs the routine.
+    num: the number the magic move was given (a magic block with a number is a "call" step too, as in the JS)."""
     out = []
     for block in program:
         if isinstance(block, dict) and "if" in block:    # static view (blocks used): the if block, then its inside once
             out += ["if-" + block["see"]] + bc_flatten(bc_kids(block), routine)
         elif isinstance(block, dict) and "until" in block:
             out += ["until-" + block["until"]] + bc_flatten(block["do"], routine)
-        elif isinstance(block, dict) and block["repeat"] == "counter":    # static view: the block, then its inside once
+        elif isinstance(block, dict) and block.get("repeat") == "counter":    # static view: the block, then its inside once
             out += ["repeat-counter"] + bc_flatten(block["do"], routine)
+        elif isinstance(block, dict) and "magic" in block:
+            out += ["call"] + bc_flatten(routine or [], None, block["magic"])
         elif isinstance(block, dict):
-            for _ in range(block["repeat"]):
-                out += bc_flatten(block["do"], routine)
+            for _ in range(num if block["repeat"] == "number" else block["repeat"]):
+                out += bc_flatten(block["do"], routine, num)
         elif block == "magic":
             out += bc_flatten(routine or [])
         else:
@@ -4196,12 +4203,12 @@ def bc_dicts(program):
 
 
 def bc_uses_magic(program):
-    return any(bc_uses_magic(bc_kids(b)) if isinstance(b, dict) else b == "magic" for b in program)
+    return any("magic" in b or bc_uses_magic(bc_kids(b)) if isinstance(b, dict) else b == "magic" for b in program)
 
 
 def bc_uses_if(program):
     """True for programs that run block by block: with an if, a repeat until or a repeat counter block (Section 5)."""
-    return any(isinstance(b, dict) and ("if" in b or "until" in b or b["repeat"] == "counter" or bc_uses_if(b["do"])) for b in program)
+    return any(isinstance(b, dict) and ("if" in b or "until" in b or b.get("repeat") == "counter" or bc_uses_if(bc_kids(b))) for b in program)
 
 
 def bc_used(program):
@@ -4210,7 +4217,7 @@ def bc_used(program):
     for b in program:
         if isinstance(b, dict):
             out |= {"if-" + b["see"] if "if" in b else "until-" + b["until"] if "until" in b
-                    else "repeat-counter" if b["repeat"] == "counter" else "repeat"} | bc_used(bc_kids(b))
+                    else "magic-number" if "magic" in b else {"counter": "repeat-counter", "number": "repeat-number"}.get(b["repeat"], "repeat")} | bc_used(bc_kids(b))
         else:
             out.add(b)
     return out
@@ -4239,7 +4246,7 @@ def bc_simulate(puzzle, program, routine=None):
     blocked = {tuple(t["at"]) for t in puzzle.get("things", []) if t["type"] in ("snowman", "ice")}
     autopick = "gift" not in puzzle["blocks"]
     got = set()
-    counter = 0
+    counter = num = 0        # num: the number the magic move was given
     face = puzzle.get("facing")
     if bc_uses_magic(program) and not routine:
         return False, "nomagic"
@@ -4297,6 +4304,7 @@ def bc_simulate(puzzle, program, routine=None):
 
     def walk(prog):
         """Programs with "if" run block by block, because the answer depends on where Pip is at that moment."""
+        nonlocal num
         for b in prog:
             if isinstance(b, dict) and "if" in b:
                 way = face if b["if"] == "ahead" else b["if"]
@@ -4304,8 +4312,11 @@ def bc_simulate(puzzle, program, routine=None):
                 why = walk(b["do"] if sees(b["see"], look) else b.get("else", []))
             elif isinstance(b, dict) and "until" in b:
                 why = until(b)
+            elif isinstance(b, dict) and "magic" in b:
+                num = b["magic"]
+                why = walk(routine or [])
             elif isinstance(b, dict):
-                times = counter if b["repeat"] == "counter" else b["repeat"]     # the counter is read when the repeat starts
+                times = {"counter": counter, "number": num}.get(b["repeat"], b["repeat"])     # the counter is read when the repeat starts
                 why = next((w for _ in range(times) for w in [walk(b["do"])] if w), "")
             elif b == "magic":
                 why = walk(routine or [])
@@ -4354,15 +4365,19 @@ def bc_program(raw, where, depth=1, routine=False):
             if nest and depth > nest:
                 raise SystemExit(f"{where}: blocks go only {nest} deep inside each other")
             out.append({"if": block["if"], "see": block["see"], "do": bc_program(block["do"], where, depth + 1, routine)})
+        elif isinstance(block, dict) and "magic" in block:     # my move with a number (Pip's Polar Expedition Section 4)
+            if routine or set(block) != {"magic"} or not isinstance(block["magic"], int) or not 2 <= block["magic"] <= BC_MOST_NUMBER:
+                raise SystemExit(f"{where}: a magic move with a number is {{\"magic\": 2 to {BC_MOST_NUMBER}}}, in Pip's code only")
+            out.append(block)
         elif isinstance(block, dict):
-            if set(block) != {"repeat", "do"} or not (block["repeat"] == "counter" or isinstance(block["repeat"], int) and 2 <= block["repeat"] <= most):
-                raise SystemExit(f"{where}: a repeat block needs \"repeat\" (2 to {most}, or \"counter\") and \"do\"")
+            if set(block) != {"repeat", "do"} or not (block["repeat"] == "counter" or routine and block["repeat"] == "number" or isinstance(block["repeat"], int) and 2 <= block["repeat"] <= most):
+                raise SystemExit(f"{where}: a repeat block needs \"repeat\" (2 to {most}, \"counter\", or \"number\" in a magic move) and \"do\"")
             if nest and depth > nest:
                 raise SystemExit(f"{where}: repeats go only {nest} deep inside each other")
             out.append({"repeat": block["repeat"], "do": bc_program(block["do"], where, depth + 1, routine)})
         elif routine and block == "magic":
             raise SystemExit(f"{where}: the magic move cannot use itself")
-        elif block in BC_BLOCKS - {"repeat", "repeat-counter"} - {b for b in BC_CODE_BLOCKS if b.startswith(("if-", "until-"))}:
+        elif block in BC_BLOCKS - {"repeat", "repeat-counter", "repeat-number", "magic-number"} - {b for b in BC_CODE_BLOCKS if b.startswith(("if-", "until-"))}:
             out.append(block)
         else:
             raise SystemExit(f"{where}: unknown block {block!r}")
@@ -4502,13 +4517,18 @@ def bc_check_puzzle(puzzle, where, need_present=True):
     solution = bc_program(puzzle["solution"], where)
     start = bc_program(puzzle.get("start", []), where)
     # Magic move puzzles: "routine" is the move in the solution, "start_routine" the move the child starts with
-    magic = "magic" in puzzle["blocks"]
+    numbered = "magic-number" in puzzle["blocks"]
+    magic = "magic" in puzzle["blocks"] or numbered
     if not magic and ("routine" in puzzle or "start_routine" in puzzle):
         raise SystemExit(f"{where}: \"routine\" needs the magic block in \"blocks\"")
     routine = bc_program(puzzle.get("routine", []), where, routine=True)
     start_routine = bc_program(puzzle.get("start_routine", []), where, routine=True)
     if magic and (not routine or bc_flatten(solution, ["*"]).count("*") < 2):
         raise SystemExit(f"{where}: a magic move puzzle needs a \"routine\" that the solution uses at least twice")
+    # A move with a number: the two blocks come together, never with the plain magic block, and the solution gives 2 or more different numbers
+    if numbered != ("repeat-number" in puzzle["blocks"]) or numbered and ("magic" in puzzle["blocks"] or not puzzle.get("facing")
+            or "repeat-number" not in bc_used(routine) or len({b["magic"] for b in bc_dicts(solution) if "magic" in b}) < 2):
+        raise SystemExit(f"{where}: a move with a number needs magic-number and repeat-number (not magic), \"facing\", and two different numbers in the solution")
 
     ifs = [b for p in (solution, start, routine, start_routine) for b in bc_dicts(p) if "if" in b]
     if any((b["if"] == "ahead") != bool(puzzle.get("facing")) for b in ifs):

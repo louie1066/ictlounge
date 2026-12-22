@@ -1,0 +1,51 @@
+{
+ "puzzles": [
+  {"id": "num-1", "cols": 7, "rows": 5, "pip": [0, 0], "facing": "right", "presents": [[6, 0], [6, 4], [3, 4]], "things": [{"type": "snowman", "at": [1, 2]}, {"type": "ice", "at": [4, 2]}], "blocks": ["forward", "turn-right", "repeat-number", "magic-number"], "solution": [{"magic": 6}, {"magic": 4}, {"magic": 3}], "routine": [{"repeat": "number", "do": ["forward"]}, "turn-right"], "start": [{"magic": 2}], "start_routine": [{"repeat": "number", "do": ["forward"]}, "turn-right"], "say": "The pink box is my magic move, and now it takes a number. Pip walks that many squares, then turns right. Press Go to see my move 2. Then change the number and add more moves.", "win": "My move 6, my move 4, my move 3. One move did three different jobs!"},
+  {"id": "num-2", "cols": 7, "rows": 5, "pip": [1, 4], "facing": "right", "presents": [[6, 4], [6, 0], [3, 0], [3, 2]], "things": [{"type": "ice", "at": [4, 2]}, {"type": "ice", "at": [1, 1]}], "blocks": ["forward", "turn-left", "turn-right", "repeat-number", "magic-number"], "solution": [{"magic": 5}, {"magic": 4}, {"magic": 3}, {"magic": 2}], "routine": [{"repeat": "number", "do": ["forward"]}, "turn-left"], "start": [{"magic": 5}, {"magic": 4}, {"magic": 3}, {"magic": 2}], "say": "Pip's code is ready, but the pink box is empty. Make my move: walk the number of squares, then turn left. Tap the pink box, then use Repeat number.", "win": "You made a move that takes a number!"},
+  {"id": "num-3", "cols": 6, "rows": 6, "pip": [1, 5], "facing": "up", "presents": [[1, 0], [4, 0], [4, 4]], "things": [{"type": "snowman", "at": [2, 3]}, {"type": "ice", "at": [0, 0]}, {"type": "ice", "at": [5, 0]}], "blocks": ["forward", "turn-left", "turn-right", "repeat", "repeat-number", "magic-number"], "solution": [{"magic": 5}, {"magic": 3}, {"magic": 4}], "routine": [{"repeat": "number", "do": ["forward"]}, "turn-right"], "start": [{"magic": 5}, {"magic": 3}, {"magic": 4}], "start_routine": [{"repeat": 3, "do": ["forward"]}, "turn-right"], "say": "Something is wrong! Pip always walks 3 squares, so my move does not use its number. Press Go to see. Then fix the pink box.", "win": "Bug fixed! Now my move listens to its number."},
+  {"id": "num-4", "cols": 7, "rows": 5, "pip": [0, 4], "facing": "right", "presents": [[6, 4], [6, 0], [0, 0], [0, 3]], "things": [{"type": "ice", "at": [2, 2]}, {"type": "ice", "at": [3, 2]}, {"type": "ice", "at": [4, 2]}], "blocks": ["forward", "turn-left", "turn-right", "repeat", "repeat-number", "magic-number"], "solution": [{"repeat": 2, "do": [{"magic": 6}, {"magic": 4}]}], "routine": [{"repeat": "number", "do": ["forward"]}, "turn-left"], "say": "Walk all the way round the ice: a long side, a short side, a long side, a short side. Make my move for one side. Then put two moves inside a repeat.", "win": "A long side and a short side, two times. Very neat code!"},
+  {"id": "num-5", "cols": 8, "rows": 6, "pip": [4, 3], "facing": "up", "presents": [[4, 0], [7, 3], [4, 5], [0, 3]], "things": [{"type": "snowman", "at": [3, 2]}, {"type": "snowman", "at": [5, 2]}, {"type": "snowman", "at": [3, 4]}, {"type": "snowman", "at": [5, 4]}, {"type": "ice", "at": [3, 0]}, {"type": "ice", "at": [5, 0]}, {"type": "ice", "at": [7, 2]}, {"type": "ice", "at": [7, 4]}, {"type": "ice", "at": [3, 5]}, {"type": "ice", "at": [5, 5]}, {"type": "ice", "at": [0, 2]}, {"type": "ice", "at": [0, 4]}], "blocks": ["forward", "turn-left", "turn-right", "repeat", "repeat-number", "magic-number"], "solution": [{"magic": 3}, {"magic": 3}, {"magic": 2}, {"magic": 4}], "routine": [{"repeat": 2, "do": [{"repeat": "number", "do": ["forward"]}, "turn-right", "turn-right"]}, "turn-right"], "say": "Four paths start at Pip. Make a move that walks out, turns around and walks back. Then turn right, ready for the next path. How long is each path?", "win": "Out and back, four times. You counted every path!"},
+  {"id": "num-6", "cols": 8, "rows": 7, "pip": [0, 3], "facing": "right", "presents": [[3, 0], [7, 4], [5, 6]], "things": [{"type": "ice", "at": [0, 2]}, {"type": "ice", "at": [1, 1]}, {"type": "ice", "at": [2, 0]}, {"type": "ice", "at": [4, 0]}, {"type": "ice", "at": [5, 1]}, {"type": "ice", "at": [6, 2]}, {"type": "ice", "at": [7, 3]}, {"type": "snowman", "at": [2, 3]}, {"type": "snowman", "at": [3, 2]}, {"type": "snowman", "at": [4, 3]}, {"type": "snowman", "at": [5, 4]}], "blocks": ["forward", "turn-left", "turn-right", "repeat", "repeat-number", "magic-number"], "solution": [{"magic": 3}, {"magic": 4}, {"magic": 2}], "routine": [{"repeat": "number", "do": ["forward", "turn-left", "forward", "turn-right"]}, "turn-right"], "say": "These stairs have 3 steps, then 4 steps, then 2 steps. Make a move that climbs one step again and again, as many times as the number. Then turn right for the next stairs.", "win": "Your number counted steps this time, not squares. Brilliant!"},
+  {"id": "num-7", "cols": 7, "rows": 6, "pip": [3, 3], "facing": "up", "presents": [[3, 1], [6, 0], [4, 3], [5, 5], [3, 4], [1, 5]], "tree": [0, 3], "things": [{"type": "ice", "at": [4, 1]}, {"type": "ice", "at": [5, 2]}, {"type": "ice", "at": [4, 4]}, {"type": "ice", "at": [2, 4]}], "blocks": ["forward", "turn-left", "turn-right", "repeat", "repeat-number", "magic-number"], "solution": [{"magic": 3}, {"magic": 2}, {"magic": 2}, {"repeat": 3, "do": ["forward"]}], "routine": [{"repeat": 4, "do": [{"repeat": "number", "do": ["forward"]}, "turn-right"]}, "turn-right"], "say": "Big finish! Make a move that walks round a square and comes back. The number is how long each side is. Turn right for the next square, then walk to the {home}.", "win": "A square of any size! Real coders use numbers in just this way."}
+ ],
+ "grownups": {
+  "learn": "In Pip's Coding Quest children made a magic move: a set of blocks to use again and again. Now the move takes a number. \"My move 3\" and \"My move 5\" run the same blocks, but the number changes how far Pip goes. Inside the pink box, the Repeat number block uses whatever number the move was given. Programmers call this a function with a parameter. It means one piece of code can do many jobs, so there is less to write and less to fix.",
+  "words": [
+   [
+    "Function",
+    "a set of blocks with a name that you can use again and again. Here it is my move."
+   ],
+   [
+    "Parameter",
+    "the number that a function needs. In the pink box it is called number."
+   ],
+   [
+    "Call",
+    "to run a function. \"My move 5\" runs the move with the number 5."
+   ],
+   [
+    "Debug",
+    "to find and fix a mistake. In puzzle 3 the move does not use its number."
+   ]
+  ],
+  "help": [
+   "The pink box is the move. Pip's code is where you use it. Tap a box first, then tap a block to put it there.",
+   "Watch the pink box while Pip runs. It shows the number that Pip is using, such as \"number: 5\".",
+   "Tap plus or minus on a My move block to change its number. Count the squares from Pip, and do not count the square Pip is standing on.",
+   "Ask \"What is the same each time?\" That goes in the pink box. Then ask \"What is different each time?\" That is the number.",
+   "In puzzles 5, 6 and 7 the move does more than walk. Build it one block at a time and test it with one My move block first."
+  ],
+  "activity": {
+   "title": "Kangaroo Cards",
+   "need": "A few pieces of card, a pencil, some room to move and two or more people.",
+   "steps": [
+    "Write a move on a card with a gap for the number, for example: \"Kangaroo (number): jump that many times, then turn right.\"",
+    "The coder calls out the move with a number, such as \"Kangaroo 3\". The robot reads the card and does it.",
+    "Call the same move with a different number. What changes? What stays the same?",
+    "Write a short program with three calls, such as Kangaroo 4, Kangaroo 2, Kangaroo 4. Guess where the robot will stop, then test it.",
+    "Swap places. Make a new card of your own, such as \"Drum (number)\" or \"Star jump (number)\"."
+   ],
+   "why": "The card never changes, but the number does. One set of instructions can do many jobs, so nobody has to write a new card for every number."
+  }
+ }
+}
