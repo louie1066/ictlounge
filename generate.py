@@ -7033,13 +7033,26 @@ def pc_logic_practice(part):
     return pc_circuit(part.get("circuit")) + f'<div data-lb-practice="{esc(json.dumps({"logic": part["logic"], "checks": part["checks"]}))}"></div>'
 
 
+def pc_worksheet_online(section):
+    """Logic Gates: the worksheet as questions on the notes page (js/logic-course.js, initWorksheet). course.json "worksheet": {"online": "worksheet-1.json"}."""
+    ws = section.get("worksheet") or {}
+    if not ws.get("online"):
+        return ""
+    data = json.loads((ROOT / "content" / section["course"]["slug"] / ws["online"]).read_text(encoding="utf-8"))
+    return ('<section class="lesson-card pc-notes-card lb-sheet-card" id="worksheet" aria-labelledby="worksheet-title"><h2 id="worksheet-title">Worksheet</h2>'
+            '<p>Answer the questions here, then press <strong>Check my answers</strong>. Your answers are kept in this browser.</p>'
+            f'<div class="lb-sheet" data-lb-sheet="{esc(json.dumps(data))}" data-key="computelounge-logicgates-sheet-{section["course"]["slug"]}-{section["number"]}">'
+            f'<noscript><p class="tool-noscript">The questions need JavaScript. You can print the <a href="../files/{esc(ws["file"])}">worksheet (PDF)</a> instead.</p></noscript></div></section>\n')
+
+
 def pc_worksheet(section):
     """Logic Gates: the printable worksheet of a section and its answers (course.json "worksheet": {"file", "answer"}, PDF files in files/)."""
     ws = section.get("worksheet")
     if not ws:
         return ""
-    return ('<div class="xl-files"><p>Print the worksheet to practise on paper. Then check your work with the answers.</p><p class="quiz-buttons xl-files-buttons">'
-            f'<a class="quiz-button" href="../files/{esc(ws["file"])}" target="_blank" rel="noopener">Worksheet (PDF)</a>'
+    return ('<div class="xl-files"><p>Do the worksheet on this page, or print it to practise on paper.</p><p class="quiz-buttons xl-files-buttons">'
+            + ('<a class="quiz-button" href="#worksheet">Do the worksheet here</a>' if ws.get("online") else "") +
+            f'<a class="quiz-button pdf-secondary" href="../files/{esc(ws["file"])}" target="_blank" rel="noopener">Worksheet (PDF)</a>'
             f'<a class="quiz-button pdf-secondary" href="../files/{esc(ws["answer"])}" target="_blank" rel="noopener">Answers (PDF)</a></p></div>\n')
 
 
@@ -7679,6 +7692,7 @@ def pycourse_notes_content(section):
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(section["course"]["crumb"])}</a> / '
              f'<span aria-current="page">Section {section["number"]} notes</span>')
     toc = "".join(f'<li><a href="#{c["id"]}">{esc(c["title"])}</a></li>' for c in notes["concepts"])
+    toc += '<li><a href="#worksheet">Worksheet</a></li>' if (section.get("worksheet") or {}).get("online") else ""
     first = section["lessons"][0]["id"] if section["lessons"] else ""
     concepts = "\n".join(pc_notes_concept(section, c, n) for n, c in enumerate(notes["concepts"], 1))
     return (
@@ -7709,7 +7723,7 @@ def pycourse_notes_content(section):
         + pc_practice_files(section) + pc_worksheet(section) +
         f'<nav class="pc-notes-toc" aria-labelledby="pc-toc-title"><h2 id="pc-toc-title" class="pc-notes-toc-title">In these notes</h2><ul>{toc}</ul></nav>\n'
         '</section>\n'
-        f'{concepts}\n'
+        f'{concepts}\n{pc_worksheet_online(section)}'
         '</article>\n'
         f'{pc_side(section, "notes")}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>\n'

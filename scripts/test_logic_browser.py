@@ -134,7 +134,7 @@ with sync_playwright() as p:
         g.locator("[data-lb-practice] .pc-submit").first.tap(); ok(g.locator("[data-lb-practice] .pc-result.is-fail").count() == 1, name + ": an empty board fails")
         ok(not g.errs, name + ": no script errors", g.errs)
         ws = g.locator("a[href$='.pdf']")
-        ok(ws.count() == 2 and all((ROOT / "build" / ws.nth(i).get_attribute("href").replace("../", "")).exists() for i in range(2)), name + ": the worksheet links work")
+        ok(ws.count() >= 2 and all((ROOT / "build" / ws.nth(i).get_attribute("href").replace("../", "")).exists() for i in range(2)), name + ": the worksheet links work")
 
     # 4. Every screen at four widths, light and dark
     for w in (320, 390, 768, 1280):

@@ -16,6 +16,7 @@
    7. Task editor (Submit, Reset, Full screen), with the same buttons as the other courses
    8. Circuits in the lessons and notes ([data-lb-circuit]): live, predict, plain or only the truth table
    9. The truth table to fill in ([data-lb-table]), and practice tasks on notes pages ([data-lb-practice])
+   10. The worksheet on a notes page ([data-lb-sheet]): all its questions, one Check button, a score, and answers kept in the browser
 
    Content format (content/logic-course/section-N.json), for a code step:
      "logic": { "inputs": ["A", "B"], "outputs": ["X"], "gates": ["AND", "OR", "NOT"], "start": "A OR B", "answer": "A AND B" }
@@ -638,6 +639,7 @@
       var box = frame.clientWidth || 320, key = DOC.activeElement && board.contains(DOC.activeElement) ? DOC.activeElement.getAttribute("data-key") : null;
       map = layout(c, 0);
       var zoom = big ? Math.max(1, Math.min(1.6, box / (map.need + 60), (frame.clientHeight - 4) / map.h)) * zoomed : zoomed;
+      if (mode === "plain") { zoom = Math.max(0.7, Math.min(1, box / map.need)); }   // a drawing with nothing to tap can shrink a little to fit
       map = layout(c, Math.floor(box / zoom) - (big ? 1 : 0));
       map.zoom = zoom;
       if (fixed) { map.y0 = map.top; map.h = map.low - map.top; } else { map.y0 = 0; }   // a fixed circuit has no empty rows around it
@@ -1117,25 +1119,33 @@
 
   /* ---------- 9. The truth table to fill in, and practice on notes pages ---------- */
 
-  // Tap a box: empty, 0, 1, empty. kit: el and reveal (js/py-course.js). feedback: the step's feedback box
+  // A box to tap: empty, 0, 1, empty. The keys 0 and 1 work too. label: what the box is about
+  function bitBox(label, onChange) {
+    var b = button("lb-cell", "", function () { set(b.textContent === "" ? "0" : b.textContent === "0" ? "1" : ""); });
+    function set(v) { b.textContent = v; b.classList.remove("is-wrong", "is-right"); name(); if (onChange) { onChange(); } }
+    function name() { b.setAttribute("aria-label", label + (b.textContent || "empty") + ". Press to change."); }
+    b.addEventListener("keydown", function (e) { if (e.key === "0" || e.key === "1") { e.preventDefault(); set(e.key); } });
+    name();
+    b.setBit = function (v) { b.textContent = v; name(); };
+    return b;
+  }
+
+  // The truth table. kit: el and reveal (js/py-course.js). feedback: the step's feedback box
   function fillTable(box, feedback, onPass, kit) {
     var o = JSON.parse(box.getAttribute("data-lb-table")), tree = parse(o.expr), inputs = inputsIn(o.expr), cells = [], tries = 0;
     box.textContent = "";
     var tt = truthTable(inputs, function (v, k) {
       var x = LE.evaluate(tree, v), td = elx("td", "tt-out tt-first");
       if (k < (o.given || 0)) { td.textContent = x; return td; }
-      var b = button("lb-cell", "", function () { b.textContent = b.textContent === "" ? "0" : b.textContent === "0" ? "1" : ""; b.classList.remove("is-wrong"); name(); if (!check.hidden) { feedback.hidden = true; } });
-      function name() { b.setAttribute("aria-label", inputs.map(function (n) { return n + " = " + v[n]; }).join(", ") + ". X is " + (b.textContent || "empty") + ". Press to change."); }
-      name();
-      b.addEventListener("keydown", function (e) { if (e.key === "0" || e.key === "1") { e.preventDefault(); b.textContent = e.key; b.classList.remove("is-wrong"); name(); } });
-      cells.push({ b: b, want: String(x), name: name });
+      var b = bitBox(inputs.map(function (n) { return n + " = " + v[n]; }).join(", ") + ". X is ", function () { if (!check.hidden) { feedback.hidden = true; } });
+      cells.push({ b: b, want: String(x) });
       td.appendChild(b);
       return td;
     }, "Truth table to fill in");
     box.appendChild(elx("p", "lb-table-how", "Tap a box in column X. It changes from empty to 0, then to 1."));
     box.appendChild(tt.table);
     var row = elx("p", "quiz-buttons"), check = button("quiz-button", "Check", go), showBtn = button("quiz-button pdf-secondary", "Show the answers", function () {
-      cells.forEach(function (c) { c.b.textContent = c.want; c.name(); });
+      cells.forEach(function (c) { c.b.setBit(c.want); });
       done("<strong>Here are the answers.</strong> Compare them with yours, row by row.");
     });
     check.setAttribute("data-pc-action", "");
@@ -1169,7 +1179,192 @@
   }
   function initTable(step, onPass, kit) { fillTable(step.querySelector("[data-lb-table]"), step.querySelector("[data-pc-feedback]"), onPass, kit); }
 
+  /* ---------- 10. The worksheet ---------- */
+
+  // Every question is an item: { box, get() and set(value) for saved answers, right(): true or false, empty(): true or false, show(): put the answer in }
+  function initWorksheet(box) {
+    var q = JSON.parse(box.getAttribute("data-lb-sheet")), KEY = box.getAttribute("data-key"), items = [], saved = null, ready = false, n = 0;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* private browsing */ }
+    box.textContent = "";
+    function keep() { if (ready) { try { localStorage.setItem(KEY, JSON.stringify(items.map(function (i) { return i.get(); }))); } catch (e) { /* the answers last until the page closes */ } } }
+    function changed(item) { return function () { item.box.classList.remove("is-right", "is-wrong"); item.note.textContent = ""; result.hidden = true; keep(); }; }
+    function part(title, cls) {
+      box.appendChild(elx("h3", "section-divider", ++n + ". " + title));
+      var p = elx("div", "lb-q-list" + (cls ? " " + cls : ""));
+      box.appendChild(p);
+      return p;
+    }
+    function add(list, letter) {   // one question, with room for its tick or cross
+      var item = { box: elx("div", "lb-q"), note: elx("p", "lb-q-note") };
+      item.box.setAttribute("role", "group");
+      item.box.id = "q" + n + letter;
+      item.name = "question " + n + letter;
+      item.box.setAttribute("aria-label", "Question " + n + letter);
+      if (letter) { item.box.appendChild(elx("span", "lb-q-letter", letter)); }
+      item.body = elx("div", "lb-q-body");
+      item.box.appendChild(item.body);
+      item.body.appendChild(item.note);
+      item.put = function (e) { item.body.insertBefore(e, item.note); return e; };
+      item.empty = function () { return !item.get(); };
+      list.appendChild(item.box);
+      items.push(item);
+      return item;
+    }
+    function choices(item, options, right, long) {   // tap one answer. right: its text
+      var set = item.put(elx("div", long ? "lb-pick lb-pick--long" : "lb-pick")), inputs = options.map(function (t) {
+        var l = elx("label"), i = elx("input");
+        i.type = "radio";
+        i.name = item.box.id;
+        i.value = t;
+        i.addEventListener("change", changed(item));
+        l.appendChild(i);
+        l.appendChild(elx("span", null, t));
+        set.appendChild(l);
+        return i;
+      });
+      item.get = function () { return (inputs.filter(function (i) { return i.checked; })[0] || { value: "" }).value; };
+      item.set = function (v) { inputs.forEach(function (i) { i.checked = i.value === v; }); };
+      item.right = function () { return item.get() === right; };
+      item.show = function () { item.set(right); };
+    }
+    var ABC = "abcdef";
+
+    var list = part("Name each gate", "lb-q-list--three");
+    q.names.forEach(function (gate, k) {
+      var item = add(list, ABC[k]), c = item.put(elx("div", "lb-live"));
+      c.setAttribute("data-lb-circuit", JSON.stringify({ expr: gate === "NOT" ? "NOT A" : "A " + gate + " B", mode: "plain", unnamed: true }));
+      choices(item, ["AND", "OR", "NOT"], gate);
+    });
+
+    list = part("Work out the output", "lb-q-list--three");
+    q.outputs.forEach(function (o, k) {
+      var item = add(list, ABC[k]), p = item.put(elx("p", "lb-sum", o[0] + " = ")), b = bitBox(o[0] + " is ", changed(item));
+      p.appendChild(b);
+      item.get = function () { return b.textContent; };
+      item.set = b.setBit;
+      item.right = function () { return b.textContent === String(o[1]); };
+      item.show = function () { b.setBit(String(o[1])); };
+    });
+
+    list = part("Fill in column X", "lb-q-list--three");
+    q.tables.forEach(function (expr, k) {
+      var item = add(list, ABC[k]), tree = parse(expr), ins = inputsIn(expr), cells = [];
+      item.put(elx("p", "lb-sum", "X = " + expr));
+      var wrap = item.put(elx("div", "lb-fill"));
+      wrap.appendChild(truthTable(ins, function (v) {
+        var td = elx("td", "tt-out tt-first"), b = bitBox(ins.map(function (i) { return i + " = " + v[i]; }).join(", ") + ". X is ", changed(item));
+        cells.push({ b: b, want: String(LE.evaluate(tree, v)) });
+        td.appendChild(b);
+        return td;
+      }, "Truth table for X = " + expr).table);
+      item.get = function () { return cells.map(function (c) { return c.b.textContent || "-"; }).join(""); };
+      item.set = function (v) { cells.forEach(function (c, i) { c.b.setBit(/[01]/.test(String(v)[i]) ? String(v)[i] : ""); }); };
+      item.empty = function () { return /^-+$/.test(item.get()); };
+      item.right = function () { return cells.filter(function (c) { var good = c.b.textContent === c.want; c.b.classList.toggle("is-wrong", !good); c.b.classList.toggle("is-right", good); return !good; }).length === 0; };
+      item.show = function () { cells.forEach(function (c) { c.b.setBit(c.want); }); };
+    });
+
+    list = part("Finish the sentences");
+    q.words.forEach(function (w, k) {
+      var item = add(list, ABC[k]), p = item.put(elx("p", "lb-sum", w[0] + " ")), s = elx("select", "lb-select");
+      s.setAttribute("aria-label", "Choose the missing word");
+      [""].concat(w[2].slice().sort()).forEach(function (t) { var o = elx("option", null, t || "Choose"); o.value = t; s.appendChild(o); });
+      s.addEventListener("change", changed(item));
+      p.appendChild(s);
+      p.appendChild(DOC.createTextNode((/^\w/.test(w[1]) ? " " : "") + w[1]));
+      item.get = function () { return s.value; };
+      item.set = function (v) { s.value = w[2].indexOf(v) >= 0 ? v : ""; };
+      item.right = function () { return s.value === w[2][0]; };
+      item.show = function () { s.value = w[2][0]; };
+    });
+
+    list = part("Read the story. Write the expression and build the circuit");
+    q.stories.forEach(function (s, k) {
+      var ins = inputsIn(s[2]), item = add(list, ABC[k]), id = item.box.id + "-x", means = elx("ul");
+      item.put(elx("p", "lb-story", s[0]));
+      s[1].forEach(function (m) { means.appendChild(elx("li", null, m)); });
+      item.put(means);
+      var row = item.put(elx("p", "lb-sum")), label = elx("label", null, "X = "), input = elx("input", "lb-expr");
+      label.htmlFor = input.id = id;
+      input.type = "text";
+      input.maxLength = 60;
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.setAttribute("autocapitalize", "characters");
+      input.setAttribute("aria-label", "X equals. Write the expression");
+      row.appendChild(label);
+      row.appendChild(input);
+      input.addEventListener("input", changed(item));
+      item.name += ", the expression";
+      item.get = function () { return input.value; };
+      item.set = function (v) { input.value = v; };
+      item.right = function () {   // any expression that gives the same output, with "X =" or without it
+        var t;
+        try { t = parse(LE.splitName(input.value).expression); } catch (e) { return false; }
+        return LE.collect(t).inputs.every(function (i) { return ins.indexOf(i) >= 0; }) && rowsOf(ins).every(function (v) { return LE.evaluate(t, v) === LE.evaluate(parse(s[2]), v); });
+      };
+      item.show = function () { input.value = s[2]; };
+      var two = add(list, "");
+      two.box.id = item.box.id + "-circuit";
+      two.name = "question " + n + ABC[k] + ", the circuit";
+      two.box.setAttribute("aria-label", "Question " + n + ABC[k] + ", the circuit");
+      two.box.classList.add("lb-q--more");
+      var bd = buildBoard(two.put(elx("div")), { inputs: ins, outputs: ["X"], gates: ["AND", "OR", "NOT"], circuit: newCircuit(ins, ["X"]), onChange: changed(two) });
+      two.get = function () { var t = write(bd.circuit()); return t === write(newCircuit(ins, ["X"])) ? "" : t; };
+      two.set = function (v) { bd.set((v && read(v, ins, ["X"])) || newCircuit(ins, ["X"])); };
+      two.right = function () { return !looseEnd(bd.circuit()) && !wrongRow(bd.circuit(), s[2], ins, ["X"]); };
+      two.show = function () { bd.set(fromExpression(s[2], ins, ["X"])); };
+    });
+
+    list = part("Find the mistake");
+    var last = add(list, "");
+    last.put(elx("p", "lb-story", q.mistake.text));
+    choices(last, [1, 0, 2, 3].map(function (k) { return q.mistake.options[k]; }), q.mistake.options[0], true);
+
+    // Check, show the answers, start again
+    var bar = elx("p", "quiz-buttons lb-sheet-bar"), result = elx("div", "pc-result");
+    result.hidden = true;
+    result.setAttribute("role", "status");
+    var showBtn = button("quiz-button pdf-secondary", "Show the answers", function () { items.forEach(function (i) { i.show(); i.right(); mark(i, true, "Answer"); }); keep(); say("The answers are filled in. Compare them with your own work.", true); showBtn.hidden = true; });
+    var again = button("quiz-button pdf-secondary", "Start again", function () {
+      items.forEach(function (i) { i.set(""); i.box.classList.remove("is-right", "is-wrong"); i.note.textContent = ""; });
+      box.querySelectorAll(".lb-cell").forEach(function (b) { b.classList.remove("is-right", "is-wrong"); });
+      result.hidden = showBtn.hidden = true;
+      keep();
+      box.scrollIntoView({ block: "start", behavior: SMOOTH });
+    });
+    showBtn.hidden = true;
+    [button("quiz-button", "Check my answers", check), showBtn, again].forEach(function (b) { bar.appendChild(b); });
+    box.appendChild(bar);
+    box.appendChild(result);
+    var SMOOTH = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    function mark(i, good, word) { i.box.classList.toggle("is-right", good); i.box.classList.toggle("is-wrong", !good); i.note.textContent = (good ? "\u2713 " : "\u2717 ") + word; }
+    function say(text, good, first) {
+      result.hidden = false;
+      result.className = "pc-result " + (good ? "is-pass" : "is-fail");
+      result.textContent = "";
+      var p = elx("p", null, text + " ");
+      if (first) {
+        var a = elx("a", null, "Go to " + first.name);
+        a.href = "#" + first.box.id;
+        a.addEventListener("click", function (e) { e.preventDefault(); first.box.scrollIntoView({ block: "center", behavior: SMOOTH }); });
+        p.appendChild(a);
+      }
+      result.appendChild(p);
+      result.scrollIntoView({ block: "nearest", behavior: SMOOTH });
+    }
+    function check() {
+      var bad = items.filter(function (i) { var good = i.right(); mark(i, good, good ? "Right" : i.empty() ? "Not answered yet" : "Not quite. Try again."); return !good; });
+      var score = items.length - bad.length;
+      showBtn.hidden = !bad.length;
+      say("You got " + score + " out of " + items.length + "." + (bad.length ? " Fix the ones with a cross, then check again." : " Every answer is right. Well done!"), !bad.length, bad[0]);
+    }
+    if (Array.isArray(saved) && saved.length === items.length) { items.forEach(function (i, k) { i.set(typeof saved[k] === "string" ? saved[k] : ""); }); }
+    ready = true;
+  }
+
   function initPage() {
+    DOC.querySelectorAll("[data-lb-sheet]").forEach(initWorksheet);   // first, because it adds circuits of its own
     DOC.querySelectorAll("[data-lb-circuit]").forEach(initCircuit);
     var kit = { el: elx, progress: { code: {} }, saveProgress: function () {}, reveal: function (e) { e.scrollIntoView({ block: "nearest" }); } };   // notes pages: nothing is saved
     DOC.querySelectorAll("[data-lb-practice]").forEach(function (box, k) {
