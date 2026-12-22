@@ -2516,15 +2516,34 @@ def keep_hyphens(text):
     return re.sub(r"\b[A-Za-z0-9]{2,8}-[A-Za-z]{2,8}\b", r'<span class="lx-nb">\g<0></span>', text)
 
 
+# Grid cards: the category (or date) and the reading time on a line each, with a colour for each blog category.
+CARD_META = re.compile(r"^(.*), (\d+ min read)$")
+CARD_CATEGORY_CLASS = {"Computing History": "cat cat--computing", "Gaming History": "cat cat--gaming", "Top 10 Bestselling Games": "cat cat--top10"}
+
+
+def card_meta(meta):
+    match = CARD_META.match(meta)
+    if not match:
+        return f'<p class="story-meta">{esc(meta)}</p>'
+    first, minutes = match.groups()
+    name = f' class="{CARD_CATEGORY_CLASS[first]}"' if first in CARD_CATEGORY_CLASS else ""
+    return f'<p class="story-meta"><span{name}>{esc(first)}</span><span>{minutes}</span></p>'
+
+
 def story_card(href, image, alt, title, meta, text, root="", kind="card", level=3, day=None):
     """One news week or article: photo, title, one line of details, summary. The whole card is the link.
     kind: "card" (grid), "lead" (large, photo beside the text) or "row" (small photo on the left).
     A week with no photo shows its date on a slate tile instead (day)."""
     picture = (f'<img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async">' if image else
                f'<span class="story-day" aria-hidden="true"><b>{day.day}</b>{day.strftime("%B")}</span>')
+    short, tip = title, ""
+    if kind == "card":   # two lines in the grid: the long endings go, the full title stays as a tooltip
+        short = re.sub(r" of All Time$| \(US Sales\)$| in the USA$", "", title)
+        tip = f' title="{esc(title)}"'
+    details = (card_meta(meta) if kind == "card" else f'<p class="story-meta">{esc(meta)}</p>') if meta else ""
     return (f'<article class="story story--{kind}"><div class="story-pic">{picture}</div><div class="story-body">'
-            f'<h{level} class="story-title"><a href="{href}">{keep_hyphens(esc(title))}</a></h{level}>'
-            + (f'<p class="story-meta">{esc(meta)}</p>' if meta else "") + f'<p class="story-text">{esc(text)}</p></div></article>')
+            f'<h{level} class="story-title"><a href="{href}"{tip}>{keep_hyphens(esc(short))}</a></h{level}>'
+            + details + f'<p class="story-text">{esc(text)}</p></div></article>')
 
 
 def landing_band(crumb, title, intro, image="", alt="", caption="", root="../", extra="", whole=False):
@@ -4620,6 +4639,16 @@ def blog_side(current="", prefix=""):
     return f'<aside class="lesson-side" aria-label="Blog menu">\n{blog_categories_card(prefix, current, sticky=True)}</aside>\n'
 
 
+# Short texts for the cards under "Categories" on the Blog page, so that each fits three lines.
+SHELF_TEXT = {
+    "computing-history": "How computers, networks and software developed, with sources for each story.",
+    "gaming-history": "The companies, consoles and games that shaped video gaming, then and now.",
+    "video-games": "Top-10 lists of the best-selling games on classic consoles, with more on the way.",
+    "computing-history-timeline": "From a notched bone to AI: the major steps, with one short page for each.",
+    "gaming-history-timeline": "From a 1947 patent to today's consoles, with one short page for each moment.",
+}
+
+
 def blog_index_content(page_no=1):
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Blog</span>'
     sections = []   # (href, image, alt, name, count, text) for each category and timeline
@@ -4633,7 +4662,7 @@ def blog_index_content(page_no=1):
     categories = "".join(
         f'<a class="shelf" href="{href}"><img src="../{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async">'
         f'<span class="shelf-name" role="heading" aria-level="3">{esc(name)}</span><span class="story-meta">{esc(n)}</span><span class="shelf-text">{esc(text)}</span></a>'
-        for href, image, alt, name, n, text in sections)
+        for href, image, alt, name, n, text in ((h, i, a, m, c, SHELF_TEXT.get(h.split("/")[0], t)) for h, i, a, m, c, t in sections))
     hero = next((p for p in BLOG["posts"] if p["id"] == BLOG_HERO["post"]), BLOG["posts"][0])
     caption = f'Pictured: {BLOG_HERO["caption"]}, from <a href="{blog_url(hero).removeprefix("blog/")}">{esc(hero["title"])}</a>'
     return landing_page(
