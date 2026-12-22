@@ -1077,3 +1077,18 @@ document.addEventListener("click", function (event) {
   window.addEventListener("resize", queue);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
 })();
+
+
+// Landing pages: "Show more" under a grid of story cards. CSS decides how many show while the grid is closed
+// (12, or 6 on phones). Without JavaScript the button stays hidden and every card shows.
+document.querySelectorAll(".lx-more-btn").forEach(function (button) {
+  var grid = button.previousElementSibling;
+  grid.classList.add("stories--fold");
+  button.hidden = false;
+  button.addEventListener("click", function () {
+    var open = grid.classList.toggle("is-open");
+    button.setAttribute("aria-expanded", open);
+    button.textContent = open ? button.dataset.less : button.dataset.more;
+    if (!open) button.scrollIntoView({ block: "nearest" });
+  });
+});
