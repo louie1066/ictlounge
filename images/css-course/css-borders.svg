@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The parts of border: width, style and colour. Three boxes show solid, dashed and dotted lines</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of border</text>
+  <rect x="20" y="62" width="600" height="58" rx="8" fill="#0b1220"/>
+  <text x="34" y="102.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">border</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">6px solid navy</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <rect x="20" y="138" width="188" height="86" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="114" y="176" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6px</text>
+  <text x="114" y="208" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">width</text>
+  <rect x="226" y="138" width="188" height="86" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="176" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">solid</text>
+  <text x="320" y="208" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">style</text>
+  <rect x="432" y="138" width="188" height="86" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="526" y="176" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">navy</text>
+  <text x="526" y="208" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">colour</text>
+  <rect x="24" y="262" width="180" height="120" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="8" stroke-dasharray=""/>
+  <text x="114" y="330" font-size="36" text-anchor="middle" fill="#1e293b" xml:space="preserve">Aa</text>
+  <text x="114" y="424" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">solid</text>
+  <rect x="230" y="262" width="180" height="120" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="8" stroke-dasharray="18 10"/>
+  <text x="320" y="330" font-size="36" text-anchor="middle" fill="#1e293b" xml:space="preserve">Aa</text>
+  <text x="320" y="424" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">dashed</text>
+  <rect x="436" y="262" width="180" height="120" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="8" stroke-dasharray="1 14" stroke-linecap="round"/>
+  <text x="526" y="330" font-size="36" text-anchor="middle" fill="#1e293b" xml:space="preserve">Aa</text>
+  <text x="526" y="424" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">dotted</text>
+  <text x="320" y="464" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">No style means no line.</text>
+</svg>

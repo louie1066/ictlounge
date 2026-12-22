@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>With width 200px, padding 20px and border 5px, the box is 250px wide by default and 200px wide with border-box</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">box-sizing</text>
+  <text x="320" y="76" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">width: 200px; padding: 20px; border: 5px</text>
+  <text x="320" y="120" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">content-box (usual)</text>
+  <rect x="75.0" y="140" width="490" height="70" rx="0" fill="#dcfce7" stroke="#1e293b" stroke-width="10" />
+  <rect x="120.0" y="155" width="400" height="40" rx="0" fill="#ffffff" stroke="none" stroke-width="0" />
+  <text x="320" y="182" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">content</text>
+  <path d="M70.0 234H570.0" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M70.0 224v20" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M570.0 224v20" fill="none" stroke="#475569" stroke-width="4"/>
+  <text x="320" y="266" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">250px wide</text>
+  <text x="320" y="300" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">border-box</text>
+  <rect x="125.0" y="320" width="390" height="70" rx="0" fill="#dcfce7" stroke="#1e293b" stroke-width="10" />
+  <rect x="170.0" y="335" width="300" height="40" rx="0" fill="#ffffff" stroke="none" stroke-width="0" />
+  <text x="320" y="362" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">content</text>
+  <path d="M120.0 414H520.0" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M120.0 404v20" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M520.0 404v20" fill="none" stroke="#475569" stroke-width="4"/>
+  <text x="320" y="446" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">200px wide</text>
+</svg>
