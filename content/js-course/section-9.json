@@ -1,0 +1,5527 @@
+{
+ "lessons": [
+  {
+   "id": "plan-the-game",
+   "title": "Plan the Game",
+   "summary": "Decide what your quiz game needs before you write the code.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Plan before you code",
+     "html": "<p>In this section, you build a quiz game. It uses everything you have learned: arrays, functions, decisions and clicks.</p><p>Coders make a plan first. Start with what the player sees. Our game has two views, and only one is on the page at a time.</p><!--term--><p>Then list the variables. The game must know which question it is on, and how many answers were right.</p><p>To change the view, switch a class. The class <code>gone</code> hides an element.</p>",
+     "terms": [
+      {
+       "word": "Screen",
+       "say": "One view of the game, such as the question view or the end view.",
+       "eg": "id=\"end\"",
+       "mark": "id=\"end\""
+      }
+     ],
+     "image": {
+      "src": "js-course/js-quiz-plan.svg",
+      "alt": "The plan of the quiz game. The question view shows the score, a question, three answer buttons and a Next button. After the last question, the game changes to the end view, which shows the final score and a Play again button. Play again goes back to the question view.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. You see the question view. The end view is hidden.</li><li>Click <code>Finish</code>. The first view gets the class <code>gone</code>, and the end view loses it.</li><li>Open the <code>styles.css</code> tab. The rule for <code>.gone</code> has only one line: <code>display: none;</code></li></ul>",
+     "cheat": [
+      {
+       "code": "end.classList.remove(\"gone\");",
+       "say": "Shows a view that was hidden."
+      },
+      {
+       "code": "game.classList.add(\"gone\");",
+       "say": "Hides a view."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Two views</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p>The question view</p>",
+      "    <button id=\"go\">Finish</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p>The end view</p>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "function finish() {",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", finish",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Put the questions in arrays",
+     "html": "<p>Each question has a text, three answers and one right answer. We keep them in three arrays.</p><p>The arrays match: index 0 is the first question in all three.</p><!--term--><p>Each question has three answers. So each item in <code>opts</code> is an array of its own.</p><!--term--><p>Use two pairs of square brackets to get one answer out.</p>",
+     "terms": [
+      {
+       "word": "Matching arrays",
+       "say": "Arrays where the same index goes together, such as a question and its answer.",
+       "eg": "asks[0] and right[0]",
+       "mark": "[0]"
+      },
+      {
+       "word": "Array of arrays",
+       "say": "An array where each item is also an array.",
+       "eg": "opts[0][1]",
+       "mark": "opts[0][1]"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-matching-arrays.svg",
+      "alt": "Three arrays that go together. Index 0: asks[0] is Capital of Japan?, opts[0] holds Kyoto, Tokyo and Osaka, and right[0] is Tokyo. Index 1: asks[1] is How many legs has a spider?, opts[1] holds 6, 10 and 8, and right[1] is 8.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. The console shows question 1, its right answer and its first answer.</li><li>Change <code>opts[1][0]</code> to <code>opts[1][2]</code> and run it again. Now you get <code>8</code>.</li><li>The answers are strings, even <code>\"8\"</code>. The text on a button is always a string, so this makes them easy to compare.</li></ul>",
+     "cheat": [
+      {
+       "code": "asks[1]",
+       "say": "The text of question 1."
+      },
+      {
+       "code": "opts[1][0]",
+       "say": "Question 1, answer 0."
+      },
+      {
+       "code": "right[1]",
+       "say": "The right answer to question 1."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "console.log(asks[1]);",
+       "console.log(right[1]);",
+       "console.log(opts[1][0]);"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Two numbers, one answer",
+     "html": "<p>Read <code>opts[1][2]</code> from left to right.</p><p><code>opts[1]</code> is the row for question 1. It is a whole array.</p><p><code>[2]</code> then picks the item with index 2 from that row.</p><p>Remember that every index starts at 0.</p>",
+     "image": {
+      "src": "js-course/js-array-of-arrays.svg",
+      "alt": "How opts[1][2] works. The first number, 1, picks the row for question 1: 6, 10, 8. The second number, 2, picks the item with index 2 in that row, which is 8.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "opts[1]",
+       "say": "All the answers to question 1, as an array."
+      }
+     ],
+     "remember": [
+      "Plan before you code: list the questions, the variables and the screens.",
+      "Keep matching arrays in the same order. Question 0 needs answer 0.",
+      "In <code>opts[0][1]</code>, the first number picks the question and the second number picks the answer."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "asks[2] holds a question. Where is its right answer?",
+     "options": [
+      "right[2]",
+      "right[3]",
+      "opts[2]",
+      "right[0]"
+     ],
+     "answer": 0,
+     "explain": "The arrays match, so the same index goes together. opts[2] holds all three answers, not only the right one.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Then run the code to check.",
+     "options": [
+      "5, then Paris",
+      "Rome, then 7",
+      "Paris, then 5",
+      "7, then Rome"
+     ],
+     "answer": 0,
+     "explain": "The first number picks the row. Row 1, item 0 is 5. Row 0, item 1 is Paris.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let opts = [",
+       "  [\"Rome\", \"Paris\"],",
+       "  [\"5\", \"7\"],",
+       "];",
+       "console.log(opts[1][0]);",
+       "console.log(opts[0][1]);"
+      ]
+     },
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Show the first question, its right answer and its last answer.",
+     "code": [
+      "let asks = [\"2 + 2?\"];",
+      "let opts = [",
+      "  [\"3\", \"5\", \"4\"],",
+      "];",
+      "let right = [\"4\"];",
+      "let q = [[0]];",
+      "console.log(asks[q]);",
+      "console.log([[right]][q]);",
+      "let last = [[2]];",
+      "console.log(opts[q][last]);"
+     ],
+     "extra": [
+      "1",
+      "3",
+      "answer"
+     ],
+     "explain": "The first item has index 0. With three answers, the last one has index 2."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: mixed-up answers",
+     "html": "<p>The code shows each question with its right answer, but the answers do not match. Fix the array <code>right</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Red and yellow paint make orange, so orange must have index 0.",
+     "checks": [
+      {
+       "type": "output",
+       "lines": [
+        "Red and yellow make?",
+        "orange",
+        "Blue and yellow make?",
+        "green",
+        "Red and blue make?",
+        "purple"
+       ],
+       "label": "The console shows Red and yellow make?, then orange, then Blue and yellow make?, then green, then Red and blue make?, then purple",
+       "fail": "The console must show <code>Red and yellow make?</code>, then <code>orange</code>, then <code>Blue and yellow make?</code>, then <code>green</code>, then <code>Red and blue make?</code>, then <code>purple</code>, in that order."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Red and yellow make?\",",
+       "  \"Blue and yellow make?\",",
+       "  \"Red and blue make?\",",
+       "];",
+       "let right =",
+       "  [\"green\", \"purple\", \"orange\"];",
+       "for (let i = 0; i < 3; i++) {",
+       "  console.log(asks[i]);",
+       "  console.log(right[i]);",
+       "}"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Red and yellow make?\",",
+       "  \"Blue and yellow make?\",",
+       "  \"Red and blue make?\",",
+       "];",
+       "let right =",
+       "  [\"orange\", \"green\", \"purple\"];",
+       "for (let i = 0; i < 3; i++) {",
+       "  console.log(asks[i]);",
+       "  console.log(right[i]);",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add a question",
+     "html": "<p>Add a third question to the game. The question is <code>What is 5 + 4?</code>. The answers are <code>8</code>, <code>9</code> and <code>10</code>, in this order. The right answer is <code>9</code>. Write the answers as strings. The loop at the end is given. It shows every question.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Add one new line to each of the three arrays, just before the ]; that closes it. In opts, the new line is an array.",
+     "checks": [
+      {
+       "type": "output",
+       "lines": [
+        "What is 5 + 4?",
+        "8 9 10",
+        "9"
+       ],
+       "label": "The console shows What is 5 + 4?, then 8 9 10, then 9",
+       "fail": "The console must show <code>What is 5 + 4?</code>, then <code>8 9 10</code>, then <code>9</code>, in that order."
+      },
+      {
+       "type": "code_has",
+       "pattern": "[\"'`]9[\"'`]\\s*,?\\s*\\]\\s*;?\\s*(//[^\\n]*\\s*)?for",
+       "label": "The right answer is the string \"9\"",
+       "fail": "Put <code>\"9\"</code> at the end of <code>right</code>, in quote marks.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "];",
+       "let right = [",
+       "  \"Tokyo\",",
+       "  \"8\",",
+       "];",
+       "",
+       "// Given: shows every question",
+       "for (let i = 0; i < 3; i++) {",
+       "  console.log(asks[i]);",
+       "  console.log(opts[i].join(\" \"));",
+       "  console.log(right[i]);",
+       "}"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is 5 + 4?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"8\", \"9\", \"10\"],",
+       "];",
+       "let right = [",
+       "  \"Tokyo\",",
+       "  \"8\",",
+       "  \"9\",",
+       "];",
+       "",
+       "// Given: shows every question",
+       "for (let i = 0; i < 3; i++) {",
+       "  console.log(asks[i]);",
+       "  console.log(opts[i].join(\" \"));",
+       "  console.log(right[i]);",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "show-the-first-question",
+   "title": "Show the First Question",
+   "summary": "Take a question from the arrays and put it on the page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From the arrays to the page",
+     "html": "<p>Look at <code>index.html</code>. The question and the three buttons are empty. Your code fills them.</p><p>The variable <code>q</code> holds the index of the question on the page. It starts at 0.</p><!--term--><p>A button has text too, so <code>textContent</code> works for the question and for the buttons.</p>",
+     "terms": [
+      {
+       "word": "Question index",
+       "say": "A variable that says which question is on the page now.",
+       "eg": "let q = 0;",
+       "mark": "q"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-fill-question.svg",
+      "alt": "From the arrays to the page when q is 0. asks[q] goes into the question. opts[q][0], opts[q][1] and opts[q][2] go into the three answer buttons: Kyoto, Tokyo and Osaka.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. The first question and its three answers are on the page.</li><li>Change <code>let q = 0;</code> to <code>let q = 2;</code> and run it again. One small change shows a different question.</li><li>The buttons do nothing yet. That comes in the next lesson.</li></ul>",
+     "cheat": [
+      {
+       "code": "asks[q]",
+       "say": "The text of the question on the page now."
+      },
+      {
+       "code": "a.textContent = opts[q][0];",
+       "say": "Puts the first answer on button a."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "ask.textContent = asks[q];",
+       "a.textContent = opts[q][0];",
+       "b.textContent = opts[q][1];",
+       "c.textContent = opts[q][2];"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "One function for every question",
+     "html": "<p>The game shows many questions, one after another. Do not write these lines again for each one.</p><p>Put them in a function called <code>showQ</code>. It always shows question number <code>q</code>.</p><p>A function does not run until you call it. So the last line of the code is <code>showQ();</code></p>",
+     "after": "<ul><li>Try it and press Run. The page looks the same as before, but now one short line shows a question.</li><li>Put <code>//</code> in front of the last line, <code>showQ();</code>, and run it again. The page has no question and no error.</li></ul>",
+     "cheat": [
+      {
+       "code": "showQ();",
+       "say": "Shows question number q."
+      }
+     ],
+     "remember": [
+      "Put the code that shows a question in one function. Then you can use it for every question.",
+      "Call the function once at the end of your code, or the page stays empty when it loads."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "}",
+       "showQ();"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The question and the buttons are empty when the page loads. There is no error. What is the most likely reason?",
+     "options": [
+      "showQ() is never called",
+      "q starts at 0",
+      "The array has too many questions",
+      "The buttons have ids"
+     ],
+     "answer": 0,
+     "explain": "A function that is never called does nothing, and JavaScript does not see that as an error.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Then run the code to check.",
+     "options": [
+      "Two?, then Six?",
+      "One?, then Two?",
+      "Two?, then Two?",
+      "Six?, then One?"
+     ],
+     "answer": 0,
+     "explain": "q starts at 1, which is the second question. After q++, it is 2, which is the third.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks =",
+       "  [\"One?\", \"Two?\", \"Six?\"];",
+       "let q = 1;",
+       "function showQ() {",
+       "  console.log(asks[q]);",
+       "}",
+       "showQ();",
+       "q++;",
+       "showQ();"
+      ]
+     },
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Write the function that shows a question with two answers.",
+     "code": [
+      "[[function]] showQ() {",
+      "  ask.textContent = [[asks]][q];",
+      "  a.textContent = opts[q][0];",
+      "  b.[[textContent]] = [[opts]][q][1];",
+      "}",
+      "[[showQ]]();"
+     ],
+     "extra": [
+      "value",
+      "let",
+      "right"
+     ],
+     "explain": "asks holds the questions and opts holds the answers. Buttons use textContent, not value. The last line calls the function."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: strange answers",
+     "html": "<p>The buttons should say <code>Kyoto</code>, <code>Tokyo</code> and <code>Osaka</code>. Now they show answers from three different questions. Fix the three lines.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "The first number picks the question, and the second number picks the answer. Which one should be q?",
+     "checks": [
+      {
+       "type": "dom_text",
+       "selector": "#a",
+       "is": "Kyoto",
+       "label": "Button a says Kyoto",
+       "fail": "Button a must say <code>Kyoto</code>. Check the spelling."
+      },
+      {
+       "type": "dom_text",
+       "selector": "#b",
+       "is": "Tokyo",
+       "label": "Button b says Tokyo",
+       "fail": "Button b must say <code>Tokyo</code>. Check the spelling."
+      },
+      {
+       "type": "dom_text",
+       "selector": "#c",
+       "is": "Osaka",
+       "label": "Button c says Osaka",
+       "fail": "Button c must say <code>Osaka</code>. Check the spelling."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[0][q];",
+       "  b.textContent = opts[1][q];",
+       "  c.textContent = opts[2][q];",
+       "}",
+       "showQ();"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "}",
+       "showQ();"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: show the question",
+     "html": "<p>Write the function <code>showQ</code>. It shows the question and the three answers for number <code>q</code>. It also shows which question it is in the paragraph with the id <code>no</code>, like this: <code>Question 1 of 3</code>. Players count from 1, so use <code>q + 1</code>. Call the function at the end.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"no\"></p>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Make two variables first: let n = q + 1; and let all = asks.length; Then build the text with a template string.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bfunction\\s+showQ\\s*\\(\\s*\\s*\\)",
+       "label": "Makes a function called showQ",
+       "fail": "Start with <code>function showQ() {</code>. Check the capital letters.",
+       "flags": ""
+      },
+      {
+       "type": "dom_text",
+       "selector": "#no",
+       "is": "Question 1 of 3",
+       "label": "The paragraph no says Question 1 of 3",
+       "fail": "The paragraph no must say <code>Question 1 of 3</code>. Check the spelling."
+      },
+      {
+       "type": "dom_text",
+       "selector": "#ask",
+       "is": "Capital of Japan?",
+       "label": "The question says Capital of Japan?",
+       "fail": "The question must say <code>Capital of Japan?</code>. Check the spelling."
+      },
+      {
+       "type": "dom_text",
+       "selector": "#a",
+       "is": "Kyoto",
+       "label": "Button a says Kyoto",
+       "fail": "Button a must say <code>Kyoto</code>. Check the spelling."
+      },
+      {
+       "type": "dom_text",
+       "selector": "#b",
+       "is": "Tokyo",
+       "label": "Button b says Tokyo",
+       "fail": "Button b must say <code>Tokyo</code>. Check the spelling."
+      },
+      {
+       "type": "dom_text",
+       "selector": "#c",
+       "is": "Osaka",
+       "label": "Button c says Osaka",
+       "fail": "Button c must say <code>Osaka</code>. Check the spelling."
+      },
+      {
+       "type": "code_has",
+       "pattern": "asks\\s*\\[\\s*q\\s*\\]",
+       "label": "Uses asks[q]",
+       "fail": "Use <code>asks[q]</code>, so that the function works for every question.",
+       "flags": ""
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"no\"></p>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let no =",
+       "  document.querySelector(\"#no\");",
+       "",
+       "// Write showQ()",
+       "",
+       "// Call it"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let no =",
+       "  document.querySelector(\"#no\");",
+       "function showQ() {",
+       "  let n = q + 1;",
+       "  let all = asks.length;",
+       "  let msg = `Question ${n} of `;",
+       "  msg += all;",
+       "  no.textContent = msg;",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "}",
+       "showQ();"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "check-the-answer",
+   "title": "Check the Answer and Keep Score",
+   "summary": "Find out if the player is right, and count the points.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Right or wrong?",
+     "html": "<p>Each answer button has its own click. All three do the same job, so they share one function, <code>check</code>.</p><p><code>pickA</code> calls <code>check(a)</code>. This gives the function the button that was clicked.</p><p>Now compare the text on the button with the right answer. If they are the same, add a point.</p><!--term--><p>Always tell the player what happened.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Score",
+       "say": "A variable that counts the right answers.",
+       "eg": "score++;",
+       "mark": "score"
+      },
+      {
+       "word": "Feedback",
+       "say": "A short message that tells the player if the answer was right.",
+       "eg": "out.textContent = \"Correct!\";",
+       "mark": "\"Correct!\""
+      }
+     ],
+     "image": {
+      "src": "js-course/js-check-answer.svg",
+      "alt": "Checking an answer. The player clicks a button. Is the text on the button equal to right[q]? If yes, add 1 to the score and show Correct! If no, show the right answer.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Click <code>Kyoto</code>, and then click <code>Tokyo</code>.</li><li><code>ans</code> is the right answer to this question. <code>msg</code> starts as the message for a wrong answer. If the answer is right, the <code>if</code> changes it.</li><li>Click <code>Tokyo</code> again and again. The score goes up each time. That is not fair! The next step fixes it.</li></ul>",
+     "cheat": [
+      {
+       "code": "let ans = right[q];",
+       "say": "The right answer to the question on the page."
+      },
+      {
+       "code": "text === ans",
+       "say": "True if the player clicked the right answer."
+      },
+      {
+       "code": "check(a);",
+       "say": "Checks the text on button a."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"pts\">Score: 0</p>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let score = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "}",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "showQ();"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "One click is enough",
+     "html": "<p>After the first answer, the buttons should stop working. Every button has a property called <code>disabled</code>.</p><!--term--><p><code>true</code> turns the button off, and <code>false</code> turns it on again. A button that is off looks grey, and clicks do nothing.</p><p>The game has three buttons, so keep them in an array and use a loop. The function <code>lock</code> turns all of them off or on.</p>",
+     "terms": [
+      {
+       "word": ".disabled",
+       "say": "Turns a button off (true) or on again (false).",
+       "eg": "btn.disabled = true;",
+       "mark": ".disabled"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-disabled.svg",
+      "alt": "Why buttons must turn off. Without disabled, three fast clicks on the right answer give 3 points. With btn.disabled = true after the first click, the next clicks do nothing and the score stays at 1.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Click the button a few times. The number stops at 1.</li><li>Change <code>true</code> to <code>false</code> and run it again. Now every click counts.</li></ul>",
+     "cheat": [
+      {
+       "code": "btn.disabled = true;",
+       "say": "Turns the button off."
+      },
+      {
+       "code": "lock(true);",
+       "say": "Turns all the answer buttons off."
+      }
+     ],
+     "remember": [
+      "Compare the answer the player clicked with the right answer, using <code>===</code>.",
+      "Turn the answer buttons off after a click. Then nobody can score twice on one question.",
+      "Give feedback in words, not only in colour, because some people cannot see the difference."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 0;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "function add() {",
+       "  n++;",
+       "  out.textContent = n;",
+       "  btn.disabled = true;",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", add",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the game turn off all three buttons after an answer?",
+     "options": [
+      "So that the player gets only one try at each question",
+      "So that the page loads faster",
+      "So that the score goes back to 0",
+      "So that the text on the buttons changes"
+     ],
+     "answer": 0,
+     "explain": "If the buttons still work, the player can click until the answer is right, or click the right answer again for more points.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Then run the code to check.",
+     "options": [
+      "0, then 1, then 1",
+      "0, then 1, then 2",
+      "1, then 2, then 3",
+      "0, then 0, then 1"
+     ],
+     "answer": 0,
+     "explain": "The first answer is wrong. The second is right. The third is the number 8, and === says that a number and a string are not the same.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let score = 0;",
+       "let right = \"8\";",
+       "function check(text) {",
+       "  if (text === right) {",
+       "    score++;",
+       "  }",
+       "  console.log(score);",
+       "}",
+       "check(\"6\");",
+       "check(\"8\");",
+       "check(8);"
+      ]
+     },
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Add a point for a right answer, then turn the button off.",
+     "code": [
+      "function check(btn) {",
+      "  let text = btn.textContent;",
+      "  let msg = \"Wrong\";",
+      "  if (text [[===]] right[q]) {",
+      "    [[score]]++;",
+      "    msg = [[\"Correct!\"]];",
+      "  }",
+      "  out.textContent = msg;",
+      "  btn.disabled = [[true]];",
+      "}"
+     ],
+     "extra": [
+      "=",
+      "false",
+      "q"
+     ],
+     "explain": "=== compares two values. A disabled button is a button that is off, so the value is true."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: 8 is never right",
+     "html": "<p>A click on <code>8</code> should show <code>Correct!</code>, but the game says that it is wrong. Fix the line with the right answer.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"pts\">Score: 0</p>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "textContent is always a string. What type is the value in right?",
+     "checks": [
+      {
+       "type": "click_then",
+       "click": "#c",
+       "times": 1,
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Correct!"
+        }
+       ],
+       "label": "Works when the checker clicks 8: the paragraph must say Correct!",
+       "fail": "Test: the checker clicks <code>8</code>. Then the paragraph must say <code>Correct!</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "===",
+       "label": "Still uses ===",
+       "fail": "Keep <code>===</code>. Change the value in <code>right</code> instead.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"pts\">Score: 0</p>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let answers = [\"6\", \"10\", \"8\"];",
+       "let right = 8;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "ask.textContent = \"Spider legs?\";",
+       "a.textContent = answers[0];",
+       "b.textContent = answers[1];",
+       "c.textContent = answers[2];",
+       "function check() {",
+       "  let msg = \"Wrong\";",
+       "  if (c.textContent === right) {",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "c.addEventListener(",
+       "  \"click\", check",
+       ");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let answers = [\"6\", \"10\", \"8\"];",
+       "let right = \"8\";",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "ask.textContent = \"Spider legs?\";",
+       "a.textContent = answers[0];",
+       "b.textContent = answers[1];",
+       "c.textContent = answers[2];",
+       "function check() {",
+       "  let msg = \"Wrong\";",
+       "  if (c.textContent === right) {",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "}",
+       "c.addEventListener(",
+       "  \"click\", check",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check the answer",
+     "html": "<p>Write the function <code>check(btn)</code>. The clicks and the function <code>lock</code> are given.</p><ul><li>If the text on the button is the right answer, add 1 to <code>score</code> and show <code>Correct!</code> in <code>out</code>.</li><li>If not, show the right answer, like this: <code>No, it is Tokyo.</code></li><li>Show the score in <code>pts</code>, like this: <code>Score: 1</code>.</li><li>Turn all three buttons off with <code>lock(true);</code></li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"pts\">Score: 0</p>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Start with let text = btn.textContent; and compare it with right[q]. Put each message in a variable before you show it.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bfunction\\s+check\\s*\\(\\s*\\w+\\s*\\)",
+       "label": "Makes a function called check with 1 parameter",
+       "fail": "Start with <code>function check(btn) {</code>. Check the capital letters.",
+       "flags": ""
+      },
+      {
+       "type": "click_then",
+       "click": "#b",
+       "times": 1,
+       "rounds": [],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "Correct!"
+        },
+        {
+         "type": "dom_text",
+         "selector": "#pts",
+         "is": "Score: 1"
+        }
+       ],
+       "label": "Works when the checker clicks Tokyo: the page must say Correct! and Score: 1",
+       "fail": "Test: the checker clicks <code>Tokyo</code>. Then the page must say <code>Correct!</code> and <code>Score: 1</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#a",
+       "times": 1,
+       "rounds": [],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "No, it is Tokyo."
+        },
+        {
+         "type": "dom_text",
+         "selector": "#pts",
+         "is": "Score: 0"
+        }
+       ],
+       "label": "Works when the checker clicks Kyoto: the page must say No, it is Tokyo. and Score: 0",
+       "fail": "Test: the checker clicks <code>Kyoto</code>. Then the page must say <code>No, it is Tokyo.</code> and <code>Score: 0</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#b",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#b"
+        },
+        {
+         "click": "#b"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#pts",
+         "is": "Score: 1"
+        }
+       ],
+       "label": "Works when the checker clicks Tokyo three times: the page must still say Score: 1",
+       "fail": "Test: the checker clicks <code>Tokyo</code> three times. Then the page must still say <code>Score: 1</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#c",
+       "times": 1,
+       "rounds": [],
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "button:disabled",
+         "min": 3,
+         "max": 3
+        }
+       ],
+       "label": "Works when the checker clicks Osaka: all three buttons must be off",
+       "fail": "Test: the checker clicks <code>Osaka</code>. Then all three buttons must be off."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <p id=\"pts\">Score: 0</p>",
+      "  <p id=\"ask\"></p>",
+      "  <button id=\"a\"></button>",
+      "  <button id=\"b\"></button>",
+      "  <button id=\"c\"></button>",
+      "  <p id=\"out\"></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let score = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "}",
+       "",
+       "// Write check(btn)",
+       "",
+       "// Given: the clicks",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "showQ();"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let score = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "  lock(true);",
+       "}",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "showQ();"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "next-question-and-end-screen",
+   "title": "Next Question and End Screen",
+   "summary": "Move through the questions, show the final score and play again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Is there another question?",
+     "html": "<p>The Next button adds 1 to <code>q</code>. But what happens after the last question?</p><p>This quiz has 3 questions, so <code>asks.length</code> is 3. The last question has index 2.</p><!--term--><p>So test <code>q</code> before you use it. While <code>q</code> is less than <code>asks.length</code>, there is a question to show. If not, the game is over.</p>",
+     "terms": [
+      {
+       "word": "Last index",
+       "say": "The index of the last item. It is one less than the length.",
+       "eg": "asks.length - 1",
+       "mark": "asks.length - 1"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-next-question.svg",
+      "alt": "What the Next button does. First, q++ adds 1 to q. Then comes the test: is q less than asks.length? If yes, showQ() shows the next question. If no, finish() shows the end view.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Click <code>Next</code> until you see the end view.</li><li>Add a question to <code>asks</code> and run it again. The rest of the code stays the same, because it uses <code>asks.length</code> and not the number 3.</li></ul>",
+     "cheat": [
+      {
+       "code": "q < asks.length",
+       "say": "True if there is a question number q."
+      },
+      {
+       "code": "asks.length - 1",
+       "say": "The index of the last question."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Next question</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p>The end</p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "}",
+       "function finish() {",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "showQ();"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Play again",
+     "html": "<p>At the end, <code>q</code> is 3 and the player has a score. A new game must start from the beginning.</p><!--term--><p>Three things have to change: the variables, the views and the question. If you forget one, the second game goes wrong.</p><p>In the full game, <code>showQ</code> also makes the feedback empty and turns the answer buttons on again with <code>lock(false)</code>.</p>",
+     "terms": [
+      {
+       "word": "Reset",
+       "say": "To put variables back to their start values.",
+       "eg": "score = 0;",
+       "mark": "score = 0;"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-play-again.svg",
+      "alt": "Play again resets everything. Before: q is 3, score is 2 and the end view is on the page. After: q is 0, score is 0 and the question view is on the page with question 0.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Click <code>Next</code> until the end, and then click <code>Play again</code>.</li><li>Put <code>//</code> in front of <code>q = 0;</code> and run it again. After <code>Play again</code>, the question is blank, because <code>q</code> is still 3.</li></ul>",
+     "cheat": [
+      {
+       "code": "q = 0;",
+       "say": "Back to the first question."
+      },
+      {
+       "code": "again();",
+       "say": "Starts a new game."
+      }
+     ],
+     "remember": [
+      "Add 1 to <code>q</code>, then check if there is another question before you show it.",
+      "Turn the answer buttons on again for each new question.",
+      "Play again must reset everything: the question index, the score and the screens."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Next question</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p>The end</p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "}",
+       "function finish() {",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "function again() {",
+       "  q = 0;",
+       "  end.classList.add(\"gone\");",
+       "  game.classList.remove(\"gone\");",
+       "  showQ();",
+       "}",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "re.addEventListener(",
+       "  \"click\", again",
+       ");",
+       "showQ();"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A quiz has 5 questions in the array asks. What is the index of the last question?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "The first index is 0, so the last one is the length minus 1: 5 - 1 = 4.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone clicks the button three times. Predict what the console shows. Then run the code and click three times to check.",
+     "options": [
+      "Two?, then Six?, then The end",
+      "One?, then Two?, then Six?",
+      "Two?, then Six?, then undefined",
+      "One?, then Two?, then The end"
+     ],
+     "answer": 0,
+     "explain": "q changes before the test. So the clicks use 1, 2 and 3, and 3 is not less than the length.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Button</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Hello</h1>",
+      "  <button id=\"go\">Click me</button>",
+      "  <p id=\"out\">Waiting...</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let asks =",
+       "  [\"One?\", \"Two?\", \"Six?\"];",
+       "let q = 0;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    console.log(asks[q]);",
+       "  } else {",
+       "    console.log(\"The end\");",
+       "  }",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", next",
+       ");"
+      ]
+     },
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Start a new game.",
+     "code": [
+      "function again() {",
+      "  q = [[0]];",
+      "  [[score]] = 0;",
+      "  end.classList.[[add]](\"gone\");",
+      "  game.classList.remove(\"gone\");",
+      "  [[showQ]]();",
+      "}"
+     ],
+     "extra": [
+      "1",
+      "remove",
+      "finish"
+     ],
+     "explain": "The first question has index 0. The end view gets the class gone, so it is hidden. showQ puts the first question on the page."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a blank question",
+     "html": "<p>After the third question, the end view should appear. Now there is a blank question first. Fix the test in <code>next</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Next question</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p>The end</p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "When q is 3, there is no question number 3. The test must be false at that moment.",
+     "checks": [
+      {
+       "type": "click_then",
+       "click": "#nx",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#ask",
+         "is": "What is the largest planet?"
+        },
+        {
+         "type": "dom_style",
+         "selector": "#gm",
+         "prop": "display",
+         "is": "block"
+        }
+       ],
+       "label": "Works when the checker clicks Next twice: the third question must be on the page",
+       "fail": "Test: the checker clicks Next twice. Then the third question must be on the page."
+      },
+      {
+       "type": "click_then",
+       "click": "#nx",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#nx"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_style",
+         "selector": "#end",
+         "prop": "display",
+         "is": "block"
+        },
+        {
+         "type": "dom_style",
+         "selector": "#gm",
+         "prop": "display",
+         "is": "none"
+        }
+       ],
+       "label": "Works when the checker clicks Next three times: the end view must be on the page",
+       "fail": "Test: the checker clicks Next three times. Then the end view must be on the page."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Next question</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p>The end</p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "}",
+       "function finish() {",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q <= asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "showQ();"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let q = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "}",
+       "function finish() {",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "showQ();"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish the game",
+     "html": "<p>The game can show a question and check an answer. Now write the last three functions. The clicks are given.</p><ul><li><code>next()</code>: add 1 to <code>q</code>. If there is another question, call <code>showQ()</code>. If not, call <code>finish()</code>.</li><li><code>finish()</code>: show the result in <code>sum</code>, like this: <code>You got 2 out of 3.</code> Then hide <code>game</code> and show <code>end</code>.</li><li><code>again()</code>: reset <code>q</code> and <code>score</code>, and show <code>Score: 0</code> in <code>pts</code>. Then hide <code>end</code>, show <code>game</code> and call <code>showQ()</code>.</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"pts\">Score: 0</p>",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"a\"></button>",
+      "    <button id=\"b\"></button>",
+      "    <button id=\"c\"></button>",
+      "    <p id=\"out\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p id=\"sum\"></p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Write next() first and test it. In finish(), build the text in two steps: let msg = `You got ${score}`; and then msg += ` out of ${n}.`; To hide a view, add the class gone.",
+     "checks": [
+      {
+       "type": "click_then",
+       "click": "#b",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#ask",
+         "is": "How many legs has a spider?"
+        },
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": ""
+        },
+        {
+         "type": "dom_count",
+         "selector": "button:disabled",
+         "min": 0,
+         "max": 0
+        }
+       ],
+       "label": "Works when the checker answers and clicks Next: the second question must be on the page",
+       "fail": "Test: the checker answers and clicks Next. Then the second question must be on the page."
+      },
+      {
+       "type": "click_then",
+       "click": "#b",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#c"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#b"
+        },
+        {
+         "click": "#nx"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#sum",
+         "is": "You got 2 out of 3."
+        },
+        {
+         "type": "dom_style",
+         "selector": "#end",
+         "prop": "display",
+         "is": "block"
+        },
+        {
+         "type": "dom_style",
+         "selector": "#gm",
+         "prop": "display",
+         "is": "none"
+        }
+       ],
+       "label": "Works when the checker gives two right answers and one wrong one: the end view must say You got 2 out of 3.",
+       "fail": "Test: the checker gives two right answers and one wrong one. Then the end view must say <code>You got 2 out of 3.</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#b",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#c"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#re"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#ask",
+         "is": "Capital of Japan?"
+        },
+        {
+         "type": "dom_text",
+         "selector": "#pts",
+         "is": "Score: 0"
+        },
+        {
+         "type": "dom_style",
+         "selector": "#gm",
+         "prop": "display",
+         "is": "block"
+        },
+        {
+         "type": "dom_style",
+         "selector": "#end",
+         "prop": "display",
+         "is": "none"
+        },
+        {
+         "type": "dom_count",
+         "selector": "button:disabled",
+         "min": 0,
+         "max": 0
+        }
+       ],
+       "label": "Works when the checker plays to the end and clicks Play again: the first question and Score: 0 must be on the page",
+       "fail": "Test: the checker plays to the end and clicks Play again. Then the first question and <code>Score: 0</code> must be on the page."
+      },
+      {
+       "type": "click_then",
+       "click": "#b",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#c"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#re"
+        },
+        {
+         "click": "#b"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#b"
+        },
+        {
+         "click": "#nx"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#sum",
+         "is": "You got 1 out of 3."
+        },
+        {
+         "type": "dom_style",
+         "selector": "#end",
+         "prop": "display",
+         "is": "block"
+        }
+       ],
+       "label": "Works when the checker plays a second game with one right answer: the end view must say You got 1 out of 3.",
+       "fail": "Test: the checker plays a second game with one right answer. Then the end view must say <code>You got 1 out of 3.</code>."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"pts\">Score: 0</p>",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"a\"></button>",
+      "    <button id=\"b\"></button>",
+      "    <button id=\"c\"></button>",
+      "    <p id=\"out\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p id=\"sum\"></p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let score = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "let sum =",
+       "  document.querySelector(\"#sum\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "  out.textContent = \"\";",
+       "  lock(false);",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "  lock(true);",
+       "}",
+       "",
+       "// Write next()",
+       "",
+       "// Write finish()",
+       "",
+       "// Write again()",
+       "",
+       "// Given: the clicks",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "re.addEventListener(",
+       "  \"click\", again",
+       ");",
+       "showQ();"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "let q = 0;",
+       "let score = 0;",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "let sum =",
+       "  document.querySelector(\"#sum\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "  out.textContent = \"\";",
+       "  lock(false);",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "  lock(true);",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "function finish() {",
+       "  let n = asks.length;",
+       "  let msg = `You got ${score}`;",
+       "  msg += ` out of ${n}.`;",
+       "  sum.textContent = msg;",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function again() {",
+       "  q = 0;",
+       "  score = 0;",
+       "  pts.textContent = \"Score: 0\";",
+       "  end.classList.add(\"gone\");",
+       "  game.classList.remove(\"gone\");",
+       "  showQ();",
+       "}",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "re.addEventListener(",
+       "  \"click\", again",
+       ");",
+       "showQ();"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "test-your-game",
+   "title": "Test Your Game",
+   "summary": "Try to break your game, so that your players do not.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Make a test plan",
+     "html": "<p>Your game works when you play it nicely. But players do unexpected things. Test it before you share it.</p><p>Write down what you will do and what should happen. Then do it, and compare.</p><!--term--><p>The example below is the whole game. Use it to try the four tests in the picture.</p>",
+     "terms": [
+      {
+       "word": "Test plan",
+       "say": "A list of what you will try and what should happen.",
+       "eg": "Click twice: score is 1",
+       "mark": "Click twice: score is 1"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-test-plan.svg",
+      "alt": "A test plan with four tests. All answers right: 3 out of 3. All answers wrong: 0 out of 3. Click the right answer twice: the score goes up once. Play again: the score is 0 and the first question is back.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Play with all answers right: <code>Tokyo</code>, <code>8</code> and <code>Jupiter</code>. You should get 3 out of 3.</li><li>Play again with all answers wrong. You should get 0 out of 3.</li><li>Click a right answer twice. The score must go up only once.</li><li>The comments with numbers split the code into six parts. This makes a long program easier to read.</li></ul>",
+     "cheat": [
+      {
+       "code": "// 1. The questions",
+       "say": "A comment that names a part of the program."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"pts\">Score: 0</p>",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"a\"></button>",
+      "    <button id=\"b\"></button>",
+      "    <button id=\"c\"></button>",
+      "    <p id=\"out\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p id=\"sum\"></p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "// 1. The questions",
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "// 2. The variables",
+       "let q = 0;",
+       "let score = 0;",
+       "// 3. Find the elements",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "let sum =",
+       "  document.querySelector(\"#sum\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "// 4. The functions",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "  out.textContent = \"\";",
+       "  lock(false);",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "  lock(true);",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "function finish() {",
+       "  let n = asks.length;",
+       "  let msg = `You got ${score}`;",
+       "  msg += ` out of ${n}.`;",
+       "  sum.textContent = msg;",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function again() {",
+       "  q = 0;",
+       "  score = 0;",
+       "  pts.textContent = \"Score: 0\";",
+       "  end.classList.add(\"gone\");",
+       "  game.classList.remove(\"gone\");",
+       "  showQ();",
+       "}",
+       "// 5. The clicks",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "re.addEventListener(",
+       "  \"click\", again",
+       ");",
+       "// 6. Start",
+       "showQ();"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Think of the unusual",
+     "html": "<p>Some situations do not happen often, so it is easy to forget them.</p><!--term--><p>What if every answer is wrong? What if someone clicks Next without an answer? Test these too.</p><p>This function picks a message for the end view. Two edge cases get a message of their own: no points and full points.</p>",
+     "terms": [
+      {
+       "word": "Edge case",
+       "say": "An unusual situation that could break your code.",
+       "eg": "Every answer is wrong",
+       "mark": "Every answer is wrong"
+      }
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows the messages for 0, 2 and 3 points.</li><li><code>return</code> ends the function. So the last line runs only if both tests are false.</li><li>A test with only 2 points would miss two of the three messages.</li></ul>",
+     "cheat": [
+      {
+       "code": "if (n === 0)",
+       "say": "Tests for the edge case with no points."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let all = 3;",
+       "function endMsg(n) {",
+       "  if (n === 0) {",
+       "    return \"Try again!\";",
+       "  }",
+       "  if (n === all) {",
+       "    return \"Perfect!\";",
+       "  }",
+       "  return \"Well done!\";",
+       "}",
+       "console.log(endMsg(0));",
+       "console.log(endMsg(2));",
+       "console.log(endMsg(3));"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it on a small screen",
+     "html": "<p>Many people will play on a phone. Make your browser window narrow, or open the page on a real phone.</p><p>Can you read every answer? Can you tap each button without hitting the one next to it?</p><p>Here, the class <code>big</code> makes the answer buttons as wide as the page, with space between them.</p>",
+     "image": {
+      "src": "js-course/js-phone-width.svg",
+      "alt": "Answer buttons on a phone. On the left, small buttons sit close together and are hard to tap. On the right, each button is as wide as the screen with space between them, so they are easy to tap.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Click <code>Change size</code> a few times and compare the two versions.</li><li>Open the <code>styles.css</code> tab to see the rule for <code>.big button</code>. In the final project you can use the same idea with <code>classList.add</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "box.classList.add(\"big\");",
+       "say": "Gives the box the class for wide buttons."
+      }
+     ],
+     "remember": [
+      "Test with all answers right, all answers wrong and a mix.",
+      "Click fast, click twice and click Next without an answer. The game should not break.",
+      "Try the page at phone width. Every button should be easy to read and tap."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Buttons</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Capital of Japan?</h1>",
+      "  <div id=\"box\">",
+      "    <button>Kyoto</button>",
+      "    <button>Tokyo</button>",
+      "    <button>Osaka</button>",
+      "  </div>",
+      "  <p><button id=\"go\">Change size</button></p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".big button {",
+       "  display: block;",
+       "  width: 100%;",
+       "  margin: 12px 0;",
+       "}"
+      ],
+      "script.js": [
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "function change() {",
+       "  box.classList.toggle(\"big\");",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", change",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is an edge case for the quiz game?",
+     "options": [
+      "A player clicks Next before choosing an answer",
+      "A player reads the first question",
+      "The game shows three answer buttons",
+      "The score goes up after a right answer"
+     ],
+     "answer": 0,
+     "explain": "An edge case is unusual. The other three happen in every normal game.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "On a phone, two answer buttons are tiny and almost touch. What is the best fix?",
+     "options": [
+      "Make the buttons bigger, with space between them",
+      "Tell people to use a computer",
+      "Remove one of the answers",
+      "Make the text smaller"
+     ],
+     "answer": 0,
+     "explain": "Big buttons with space between them are easy to tap. Small text makes the problem worse.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Then run the code to check.",
+     "options": [
+      "Perfect, then Good",
+      "Good, then Good",
+      "Perfect, then Perfect",
+      "Good, then Perfect"
+     ],
+     "answer": 0,
+     "explain": "With 0 points, the test is false, so the message is still Good. That is an edge case that this function forgot.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let all = 3;",
+       "function endMsg(n) {",
+       "  let msg = \"Good\";",
+       "  if (n === all) {",
+       "    msg = \"Perfect\";",
+       "  }",
+       "  return msg;",
+       "}",
+       "console.log(endMsg(3));",
+       "console.log(endMsg(0));"
+      ]
+     },
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Turn off Next until there is an answer.",
+     "code": [
+      "function showQ() {",
+      "  ask.textContent = asks[q];",
+      "  nx.[[disabled]] = [[true]];",
+      "}",
+      "function check(btn) {",
+      "  lock(true);",
+      "  nx.disabled = [[false]];",
+      "}"
+     ],
+     "extra": [
+      "textContent",
+      "off",
+      "null"
+     ],
+     "explain": "A new question has no answer yet, so Next is off. After an answer, it is on again."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: two points for one question",
+     "html": "<p>A tester found a problem: click a wrong answer first and then the right one, and you still get a point. Only the clicked button turns off. Fix one line in <code>check</code>, so that all three buttons turn off.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"pts\">Score: 0</p>",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"a\"></button>",
+      "    <button id=\"b\"></button>",
+      "    <button id=\"c\"></button>",
+      "    <p id=\"out\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p id=\"sum\"></p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "The function lock is already in the code. What does lock(true) do?",
+     "checks": [
+      {
+       "type": "click_then",
+       "click": "#a",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#b"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#pts",
+         "is": "Score: 0"
+        },
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": "No, it is Tokyo."
+        }
+       ],
+       "label": "Works when the checker clicks Kyoto and then Tokyo: the page must say Score: 0",
+       "fail": "Test: the checker clicks <code>Kyoto</code> and then <code>Tokyo</code>. Then the page must say <code>Score: 0</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#b",
+       "times": 1,
+       "rounds": [],
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "#gm button:not(#nx):disabled",
+         "min": 3,
+         "max": 3
+        }
+       ],
+       "label": "Works when the checker clicks Tokyo: all three buttons must be off",
+       "fail": "Test: the checker clicks <code>Tokyo</code>. Then all three buttons must be off."
+      },
+      {
+       "type": "click_then",
+       "click": "#b",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#c"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#pts",
+         "is": "Score: 2"
+        }
+       ],
+       "label": "Works when the checker answers two questions: the page must say Score: 2",
+       "fail": "Test: the checker answers two questions. Then the page must say <code>Score: 2</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"pts\">Score: 0</p>",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"a\"></button>",
+      "    <button id=\"b\"></button>",
+      "    <button id=\"c\"></button>",
+      "    <p id=\"out\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p id=\"sum\"></p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "// 1. The questions",
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "// 2. The variables",
+       "let q = 0;",
+       "let score = 0;",
+       "// 3. Find the elements",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "let sum =",
+       "  document.querySelector(\"#sum\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "// 4. The functions",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "  out.textContent = \"\";",
+       "  lock(false);",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "  btn.disabled = true;",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "function finish() {",
+       "  let n = asks.length;",
+       "  let msg = `You got ${score}`;",
+       "  msg += ` out of ${n}.`;",
+       "  sum.textContent = msg;",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function again() {",
+       "  q = 0;",
+       "  score = 0;",
+       "  pts.textContent = \"Score: 0\";",
+       "  end.classList.add(\"gone\");",
+       "  game.classList.remove(\"gone\");",
+       "  showQ();",
+       "}",
+       "// 5. The clicks",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "re.addEventListener(",
+       "  \"click\", again",
+       ");",
+       "// 6. Start",
+       "showQ();"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "// 1. The questions",
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "// 2. The variables",
+       "let q = 0;",
+       "let score = 0;",
+       "// 3. Find the elements",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "let sum =",
+       "  document.querySelector(\"#sum\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "// 4. The functions",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "  out.textContent = \"\";",
+       "  lock(false);",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "  lock(true);",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "function finish() {",
+       "  let n = asks.length;",
+       "  let msg = `You got ${score}`;",
+       "  msg += ` out of ${n}.`;",
+       "  sum.textContent = msg;",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function again() {",
+       "  q = 0;",
+       "  score = 0;",
+       "  pts.textContent = \"Score: 0\";",
+       "  end.classList.add(\"gone\");",
+       "  game.classList.remove(\"gone\");",
+       "  showQ();",
+       "}",
+       "// 5. The clicks",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "re.addEventListener(",
+       "  \"click\", again",
+       ");",
+       "// 6. Start",
+       "showQ();"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Next must wait",
+     "html": "<p>Test the game: click Next three times without an answer. You can skip the whole quiz! Change the game, so that Next is off when a new question appears, and on again after an answer. You need one new line in <code>showQ</code> and one in <code>check</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"pts\">Score: 0</p>",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"a\"></button>",
+      "    <button id=\"b\"></button>",
+      "    <button id=\"c\"></button>",
+      "    <p id=\"out\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p id=\"sum\"></p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Next is stored in the variable nx. Use nx.disabled in both functions: once with true and once with false.",
+     "checks": [
+      {
+       "type": "dom_count",
+       "selector": "#nx:disabled",
+       "min": 1,
+       "max": 1,
+       "label": "When the page loads, Next is off",
+       "fail": "When the page loads, the button Next must be off. Add a line to <code>showQ</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#nx",
+       "times": 1,
+       "rounds": [],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#ask",
+         "is": "Capital of Japan?"
+        }
+       ],
+       "label": "Works when the checker clicks Next without an answer: the first question must still be on the page",
+       "fail": "Test: the checker clicks Next without an answer. Then the first question must still be on the page."
+      },
+      {
+       "type": "click_then",
+       "click": "#a",
+       "times": 1,
+       "rounds": [],
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "#nx:disabled",
+         "min": 0,
+         "max": 0
+        }
+       ],
+       "label": "Works when the checker clicks an answer: Next must be on",
+       "fail": "Test: the checker clicks an answer. Then Next must be on."
+      },
+      {
+       "type": "click_then",
+       "click": "#a",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#ask",
+         "is": "How many legs has a spider?"
+        },
+        {
+         "type": "dom_count",
+         "selector": "#nx:disabled",
+         "min": 1,
+         "max": 1
+        }
+       ],
+       "label": "Works when the checker answers and clicks Next: the second question must be on the page, and Next must be off again",
+       "fail": "Test: the checker answers and clicks Next. Then the second question must be on the page, and Next must be off again."
+      },
+      {
+       "type": "click_then",
+       "click": "#b",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#c"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#re"
+        },
+        {
+         "click": "#b"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#pts",
+         "is": "Score: 1"
+        },
+        {
+         "type": "dom_style",
+         "selector": "#gm",
+         "prop": "display",
+         "is": "block"
+        }
+       ],
+       "label": "Works when the checker plays to the end, clicks Play again and gives a right answer: the page must say Score: 1",
+       "fail": "Test: the checker plays to the end, clicks Play again and gives a right answer. Then the page must say <code>Score: 1</code>."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"pts\">Score: 0</p>",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"a\"></button>",
+      "    <button id=\"b\"></button>",
+      "    <button id=\"c\"></button>",
+      "    <p id=\"out\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p id=\"sum\"></p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "// 1. The questions",
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "// 2. The variables",
+       "let q = 0;",
+       "let score = 0;",
+       "// 3. Find the elements",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "let sum =",
+       "  document.querySelector(\"#sum\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "// 4. The functions",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "  out.textContent = \"\";",
+       "  lock(false);",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "  lock(true);",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "function finish() {",
+       "  let n = asks.length;",
+       "  let msg = `You got ${score}`;",
+       "  msg += ` out of ${n}.`;",
+       "  sum.textContent = msg;",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function again() {",
+       "  q = 0;",
+       "  score = 0;",
+       "  pts.textContent = \"Score: 0\";",
+       "  end.classList.add(\"gone\");",
+       "  game.classList.remove(\"gone\");",
+       "  showQ();",
+       "}",
+       "// 5. The clicks",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "re.addEventListener(",
+       "  \"click\", again",
+       ");",
+       "// 6. Start",
+       "showQ();"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "// 1. The questions",
+       "let asks = [",
+       "  \"Capital of Japan?\",",
+       "  \"How many legs has a spider?\",",
+       "  \"What is the largest planet?\",",
+       "];",
+       "let opts = [",
+       "  [\"Kyoto\", \"Tokyo\", \"Osaka\"],",
+       "  [\"6\", \"10\", \"8\"],",
+       "  [\"Jupiter\", \"Mars\", \"Earth\"],",
+       "];",
+       "let right =",
+       "  [\"Tokyo\", \"8\", \"Jupiter\"];",
+       "// 2. The variables",
+       "let q = 0;",
+       "let score = 0;",
+       "// 3. Find the elements",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "let sum =",
+       "  document.querySelector(\"#sum\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "// 4. The functions",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "  out.textContent = \"\";",
+       "  lock(false);",
+       "  nx.disabled = true;",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "  lock(true);",
+       "  nx.disabled = false;",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "function finish() {",
+       "  let n = asks.length;",
+       "  let msg = `You got ${score}`;",
+       "  msg += ` out of ${n}.`;",
+       "  sum.textContent = msg;",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function again() {",
+       "  q = 0;",
+       "  score = 0;",
+       "  pts.textContent = \"Score: 0\";",
+       "  end.classList.add(\"gone\");",
+       "  game.classList.remove(\"gone\");",
+       "  showQ();",
+       "}",
+       "// 5. The clicks",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "re.addEventListener(",
+       "  \"click\", again",
+       ");",
+       "// 6. Start",
+       "showQ();"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-9-quiz-and-project",
+   "title": "Final Quiz and Project",
+   "summary": "Check what you learned in the whole course, build your own quiz game and print your certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Final review",
+     "html": "<p>You have reached the last lesson of JavaScript Basic.</p><ol><li>Answer eight quiz questions about the whole course.</li><li>Fill in the gaps in two pieces of code.</li><li>Build the final project: your own quiz game.</li><li>If you want more, try the challenge: a to-do list.</li></ol>",
+     "image": {
+      "src": "js-course/js-quiz-plan.svg",
+      "alt": "The plan of the quiz game. The question view shows the score, a question, three answer buttons and a Next button. After the last question, the game changes to the end view, which shows the final score and a Play again button. Play again goes back to the question view.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Build one small part, test it, then build the next part.",
+      "When something goes wrong, read the error message first. Then check your variables with <code>console.log</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line makes a variable that you can change later?",
+     "options": [
+      "let score = 0;",
+      "const score = 0;",
+      "score === 0;",
+      "\"score\" = 0;"
+     ],
+     "answer": 0,
+     "explain": "let makes a variable that can change. A const keeps its value.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Then run the code to check.",
+     "options": [
+      "odd",
+      "even",
+      "1",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "7 divided by 2 leaves 1, which is not 0. So the else part runs.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 7;",
+       "if (n % 2 === 0) {",
+       "  console.log(\"even\");",
+       "} else {",
+       "  console.log(\"odd\");",
+       "}"
+      ]
+     },
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "How many times does this loop run? for (let i = 0; i < 4; i++)",
+     "options": [
+      "4 times",
+      "3 times",
+      "5 times",
+      "It never stops"
+     ],
+     "answer": 0,
+     "explain": "i is 0, 1, 2 and 3. When i is 4, the test is false.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Then run the code to check.",
+     "options": [
+      "13",
+      "12",
+      "15",
+      "undefined"
+     ],
+     "answer": 0,
+     "explain": "The function gives back 12, and then the last line adds 1.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Console</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Look at the console</h1>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}"
+      ],
+      "script.js": [
+       "function area(w, h) {",
+       "  return w * h;",
+       "}",
+       "let a = area(3, 4);",
+       "console.log(a + 1);"
+      ]
+     },
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is pets[1] if pets is [\"cat\", \"dog\", \"hen\"]?",
+     "options": [
+      "\"dog\"",
+      "\"cat\"",
+      "\"hen\"",
+      "undefined"
+     ],
+     "answer": 0,
+     "explain": "The first item has index 0, so index 1 is the second item.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line finds the element with the id out?",
+     "options": [
+      "document.querySelector(\"#out\")",
+      "document.querySelector(\"out\")",
+      "document.querySelector(\".out\")",
+      "document.querySelector(#out)"
+     ],
+     "answer": 0,
+     "explain": "An id needs a # in front, and the selector is a string in quote marks.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you get from box.value if someone types 12 in the box?",
+     "options": [
+      "The string \"12\"",
+      "The number 12",
+      "NaN",
+      "undefined"
+     ],
+     "answer": 0,
+     "explain": "An input box always gives a string. Use Number() to turn it into a number.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line runs the function hi at each click?",
+     "options": [
+      "btn.addEventListener(\"click\", hi);",
+      "btn.addEventListener(\"click\", hi());",
+      "btn.click = hi();",
+      "hi.addEventListener(\"click\", btn);"
+     ],
+     "answer": 0,
+     "explain": "The element comes first. Then the event name goes in quote marks, and the function name has no brackets.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Add up all the numbers in the array.",
+     "code": [
+      "let nums = [4, 6, 5];",
+      "let sum = [[0]];",
+      "for (let n [[of]] nums) {",
+      "  sum [[+=]] n;",
+      "}",
+      "console.log(sum);"
+     ],
+     "extra": [
+      "1",
+      "=",
+      "in"
+     ],
+     "explain": "The total starts at 0. The loop takes each number and adds it. The answer is 15."
+    },
+    {
+     "type": "fill",
+     "ask": "Check the answer in a quiz game.",
+     "code": [
+      "function check(btn) {",
+      "  let text = btn.[[textContent]];",
+      "  if (text === [[right]][q]) {",
+      "    [[score++]];",
+      "  }",
+      "  [[lock]](true);",
+      "}"
+     ],
+     "extra": [
+      "value",
+      "score",
+      "showQ"
+     ],
+     "explain": "Read the text on the button, compare it with the right answer, add a point and turn the buttons off."
+    },
+    {
+     "type": "code",
+     "title": "Final project: your own quiz game",
+     "html": "<p>Make a quiz about something you like: animals, music, sport or a school subject. Look back at Lessons 1 to 5 if you need help.</p><ul><li>Write 3 to 10 questions. Each one has three answers. Check that your facts are right.</li><li>When the page loads, show the first question and its answers.</li><li>After a click on an answer, show feedback in <code>out</code> and the score in <code>pts</code>, like this: <code>Score: 1</code>. Count the points in a variable called <code>score</code>. Turn the three answer buttons off.</li><li><strong>Next</strong> shows the next question. After the last one, show the end view with a result in <code>sum</code>, such as <code>You got 2 out of 3.</code></li><li><strong>Play again</strong> starts a new game with <code>Score: 0</code>.</li></ul><p>Build it step by step. Run your code after each part. When you press <strong>Submit</strong>, the checker plays your game. It clicks the first answer each time. It cannot check your facts, so use your test plan too.</p><p><strong>Extra challenge:</strong> show a special message for a perfect score, or give each question a time limit.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"pts\">Score: 0</p>",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"a\"></button>",
+      "    <button id=\"b\"></button>",
+      "    <button id=\"c\"></button>",
+      "    <p id=\"out\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p id=\"sum\"></p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Follow the order of the lessons: fill the arrays, write showQ, then lock and check, then next, finish and again. Test each part before you go on.",
+     "checks": [
+      {
+       "type": "dom_text",
+       "selector": "#ask",
+       "label": "When the page loads, the question has text",
+       "fail": "When the page loads, the question is empty. Call <code>showQ();</code> at the end of your code."
+      },
+      {
+       "type": "dom_text",
+       "selector": "#a",
+       "label": "When the page loads, button a has text",
+       "fail": "When the page loads, button a is empty. Call <code>showQ();</code> at the end of your code."
+      },
+      {
+       "type": "dom_text",
+       "selector": "#b",
+       "label": "When the page loads, button b has text",
+       "fail": "When the page loads, button b is empty. Call <code>showQ();</code> at the end of your code."
+      },
+      {
+       "type": "dom_text",
+       "selector": "#c",
+       "label": "When the page loads, button c has text",
+       "fail": "When the page loads, button c is empty. Call <code>showQ();</code> at the end of your code."
+      },
+      {
+       "type": "click_then",
+       "click": "#a",
+       "times": 1,
+       "rounds": [],
+       "checks": [
+        {
+         "type": "dom_text",
+         "selector": "#out"
+        },
+        {
+         "type": "dom_count",
+         "selector": "#gm button:not(#nx):disabled",
+         "min": 3,
+         "max": 3
+        },
+        {
+         "type": "dom_text",
+         "selector": "#pts",
+         "has": "Score:"
+        }
+       ],
+       "label": "Works when the checker clicks the first answer: there must be feedback, and all three answer buttons must be off",
+       "fail": "Test: the checker clicks the first answer. Then there must be feedback, and all three answer buttons must be off."
+      },
+      {
+       "type": "click_then",
+       "click": "#a",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "#gm button:not(#nx):disabled",
+         "min": 0,
+         "max": 0
+        },
+        {
+         "type": "dom_text",
+         "selector": "#out",
+         "is": ""
+        },
+        {
+         "type": "dom_style",
+         "selector": "#gm",
+         "prop": "display",
+         "is": "block"
+        }
+       ],
+       "label": "Works when the checker answers and clicks Next: the answer buttons must be on again, and the feedback must be empty",
+       "fail": "Test: the checker answers and clicks Next. Then the answer buttons must be on again, and the feedback must be empty."
+      },
+      {
+       "type": "click_then",
+       "click": "#a",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_style",
+         "selector": "#gm",
+         "prop": "display",
+         "is": "block"
+        },
+        {
+         "type": "dom_style",
+         "selector": "#end",
+         "prop": "display",
+         "is": "none"
+        },
+        {
+         "type": "dom_text",
+         "selector": "#ask"
+        },
+        {
+         "type": "dom_text",
+         "selector": "#a"
+        }
+       ],
+       "label": "Works when the checker answers two questions: there must be a third question",
+       "fail": "Test: the checker answers two questions. Then there must be a third question."
+      },
+      {
+       "type": "click_then",
+       "click": "#a",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_style",
+         "selector": "#gm",
+         "prop": "display",
+         "is": "none"
+        },
+        {
+         "type": "dom_style",
+         "selector": "#end",
+         "prop": "display",
+         "is": "block"
+        },
+        {
+         "type": "dom_text",
+         "selector": "#sum",
+         "has": "out of"
+        }
+       ],
+       "label": "Works when the checker answers all the questions: the end view must show the result, with the words out of",
+       "fail": "Test: the checker answers all the questions. Then the end view must show the result, with the words <code>out of</code>."
+      },
+      {
+       "type": "click_then",
+       "click": "#a",
+       "times": 1,
+       "rounds": [
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#a"
+        },
+        {
+         "click": "#nx"
+        },
+        {
+         "click": "#re"
+        }
+       ],
+       "checks": [
+        {
+         "type": "dom_style",
+         "selector": "#gm",
+         "prop": "display",
+         "is": "block"
+        },
+        {
+         "type": "dom_style",
+         "selector": "#end",
+         "prop": "display",
+         "is": "none"
+        },
+        {
+         "type": "dom_text",
+         "selector": "#pts",
+         "is": "Score: 0"
+        },
+        {
+         "type": "dom_count",
+         "selector": "#gm button:not(#nx):disabled",
+         "min": 0,
+         "max": 0
+        },
+        {
+         "type": "dom_text",
+         "selector": "#ask"
+        }
+       ],
+       "label": "Works when the checker clicks Play again: the question view must be back, with Score: 0 and the answer buttons on",
+       "fail": "Test: the checker clicks Play again. Then the question view must be back, with <code>Score: 0</code> and the answer buttons on."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bscore\\s*(\\+\\+|\\+=|=\\s*score\\s*\\+)|\\+\\+\\s*score\\b",
+       "label": "Adds points to score",
+       "fail": "Add 1 to <code>score</code> when the answer is right.",
+       "flags": ""
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Quiz game</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Quiz game</h1>",
+      "  <div id=\"gm\">",
+      "    <p id=\"pts\">Score: 0</p>",
+      "    <p id=\"ask\"></p>",
+      "    <button id=\"a\"></button>",
+      "    <button id=\"b\"></button>",
+      "    <button id=\"c\"></button>",
+      "    <p id=\"out\"></p>",
+      "    <button id=\"nx\">Next</button>",
+      "  </div>",
+      "  <div id=\"end\" class=\"gone\">",
+      "    <p id=\"sum\"></p>",
+      "    <button id=\"re\">Play again</button>",
+      "  </div>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "// 1. The questions",
+       "let asks = [",
+       "",
+       "];",
+       "let opts = [",
+       "",
+       "];",
+       "let right = [",
+       "",
+       "];",
+       "// 2. The variables",
+       "",
+       "// 3. Find the elements",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "let sum =",
+       "  document.querySelector(\"#sum\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "// 4. The functions",
+       "",
+       "// 5. The clicks",
+       "",
+       "// 6. Start",
+       ""
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       ".gone {",
+       "  display: none;",
+       "}"
+      ],
+      "script.js": [
+       "// 1. The questions",
+       "let asks = [",
+       "  \"Which tag makes a list?\",",
+       "  \"What does 7 % 2 give?\",",
+       "  \"Which word starts a loop?\",",
+       "  \"Which sign joins text?\",",
+       "];",
+       "let opts = [",
+       "  [\"h1\", \"ul\", \"p\"],",
+       "  [\"1\", \"3\", \"3.5\"],",
+       "  [\"if\", \"let\", \"for\"],",
+       "  [\"+\", \"=\", \"%\"],",
+       "];",
+       "let right =",
+       "  [\"ul\", \"1\", \"for\", \"+\"];",
+       "// 2. The variables",
+       "let q = 0;",
+       "let score = 0;",
+       "// 3. Find the elements",
+       "let ask =",
+       "  document.querySelector(\"#ask\");",
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "let c =",
+       "  document.querySelector(\"#c\");",
+       "let out =",
+       "  document.querySelector(\"#out\");",
+       "let pts =",
+       "  document.querySelector(\"#pts\");",
+       "let nx =",
+       "  document.querySelector(\"#nx\");",
+       "let game =",
+       "  document.querySelector(\"#gm\");",
+       "let end =",
+       "  document.querySelector(\"#end\");",
+       "let sum =",
+       "  document.querySelector(\"#sum\");",
+       "let re =",
+       "  document.querySelector(\"#re\");",
+       "// 4. The functions",
+       "let btns = [a, b, c];",
+       "function lock(off) {",
+       "  for (let btn of btns) {",
+       "    btn.disabled = off;",
+       "  }",
+       "}",
+       "function showQ() {",
+       "  ask.textContent = asks[q];",
+       "  a.textContent = opts[q][0];",
+       "  b.textContent = opts[q][1];",
+       "  c.textContent = opts[q][2];",
+       "  out.textContent = \"\";",
+       "  lock(false);",
+       "  nx.disabled = true;",
+       "}",
+       "function check(btn) {",
+       "  let text = btn.textContent;",
+       "  let ans = right[q];",
+       "  let msg = `No, it is ${ans}.`;",
+       "  if (text === ans) {",
+       "    score++;",
+       "    msg = \"Correct!\";",
+       "  }",
+       "  out.textContent = msg;",
+       "  let line = `Score: ${score}`;",
+       "  pts.textContent = line;",
+       "  lock(true);",
+       "  nx.disabled = false;",
+       "}",
+       "function next() {",
+       "  q++;",
+       "  if (q < asks.length) {",
+       "    showQ();",
+       "  } else {",
+       "    finish();",
+       "  }",
+       "}",
+       "function finish() {",
+       "  let n = asks.length;",
+       "  let msg = `You got ${score}`;",
+       "  msg += ` out of ${n}.`;",
+       "  sum.textContent = msg;",
+       "  game.classList.add(\"gone\");",
+       "  end.classList.remove(\"gone\");",
+       "}",
+       "function again() {",
+       "  q = 0;",
+       "  score = 0;",
+       "  pts.textContent = \"Score: 0\";",
+       "  end.classList.add(\"gone\");",
+       "  game.classList.remove(\"gone\");",
+       "  showQ();",
+       "}",
+       "// 5. The clicks",
+       "function pickA() {",
+       "  check(a);",
+       "}",
+       "function pickB() {",
+       "  check(b);",
+       "}",
+       "function pickC() {",
+       "  check(c);",
+       "}",
+       "a.addEventListener(",
+       "  \"click\", pickA",
+       ");",
+       "b.addEventListener(",
+       "  \"click\", pickB",
+       ");",
+       "c.addEventListener(",
+       "  \"click\", pickC",
+       ");",
+       "nx.addEventListener(",
+       "  \"click\", next",
+       ");",
+       "re.addEventListener(",
+       "  \"click\", again",
+       ");",
+       "// 6. Start",
+       "showQ();"
+      ]
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Before the challenge: remove an element",
+     "html": "<p>The challenge is a to-do list. You can add items already. To delete one, you need one new command.</p><!--term--><p>Each list item needs its own click. So the function <code>bye</code> is inside <code>add</code>. It can use the variable <code>item</code>, and each time <code>add</code> runs, it makes a new <code>item</code> and a new <code>bye</code>.</p>",
+     "terms": [
+      {
+       "word": "Remove an element",
+       "say": "<code>.remove()</code> takes an element off the page.",
+       "eg": "item.remove();",
+       "mark": ".remove()"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-remove-element.svg",
+      "alt": "A list with Milk, Eggs and Rice. The code item.remove() runs for Eggs. After that, the list has only Milk and Rice.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>Try it and press Run. Click <code>Add</code> a few times, and then click one of the new items.</li><li>Do not mix it up with <code>classList.remove()</code>. That one takes a class off an element, and the element stays.</li></ul>",
+     "cheat": [
+      {
+       "code": "item.remove();",
+       "say": "Takes the element off the page."
+      }
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Remove</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Click to remove</h1>",
+      "  <button id=\"go\">Add</button>",
+      "  <ul></ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       "li {",
+       "  margin: 10px 0;",
+       "}",
+       ".done {",
+       "  color: #166534;",
+       "  text-decoration: line-through;",
+       "}"
+      ],
+      "script.js": [
+       "let n = 0;",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let list =",
+       "  document.querySelector(\"ul\");",
+       "function add() {",
+       "  n++;",
+       "  let item =",
+       "    document.createElement(\"li\");",
+       "  item.textContent = `Item ${n}`;",
+       "  function bye() {",
+       "    item.remove();",
+       "  }",
+       "  item.addEventListener(",
+       "    \"click\", bye",
+       "  );",
+       "  list.append(item);",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", add",
+       ");"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Challenge (optional): to-do list",
+     "html": "<p>This task is extra. You can go on without it and still get your certificate.</p><ul><li>A click on <strong>Add</strong> puts the text from the box in the list as a new <code>li</code>. Then make the box empty.</li><li>If the box is empty, add nothing.</li><li>Each item has two buttons. The first says <code>Done</code>. It toggles the class <code>done</code> on the <code>li</code>, which puts a line through the text.</li><li>The second says <code>Remove</code>. It takes the item off the page.</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>To-do list</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>To-do list</h1>",
+      "  <label for=\"box\">New job</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Add</button>",
+      "  <ul></ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "hint": "Inside add(), make the li and set its text first. Then create a button, write its function, add its listener and append it to the li. Do the same for the second button. You make three elements, so a function such as make(tag, words) saves work. return; ends the function early if the text is empty.",
+     "checks": [
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Buy milk"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "ul li",
+         "min": 1,
+         "max": 1
+        },
+        {
+         "type": "dom_text",
+         "selector": "ul li",
+         "has": "Buy milk"
+        },
+        {
+         "type": "dom_count",
+         "selector": "ul li button",
+         "min": 2,
+         "max": 2
+        },
+        {
+         "type": "dom_text",
+         "selector": "#box",
+         "is": ""
+        }
+       ],
+       "label": "Works when the checker types Buy milk and clicks Add: the list must have one item with this text and two buttons, and the box must be empty",
+       "fail": "Test: the checker types <code>Buy milk</code> and clicks Add. Then the list must have one item with this text and two buttons, and the box must be empty."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": ""
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "ul li",
+         "min": 0,
+         "max": 0
+        },
+        {
+         "type": "runs"
+        }
+       ],
+       "label": "Works when the checker leaves the box empty and clicks Add: the list must have no items",
+       "fail": "Test: the checker leaves the box empty and clicks Add. Then the list must have no items."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Buy milk"
+        }
+       ],
+       "rounds": [
+        {
+         "click": "ul li button"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_class",
+         "selector": "ul li",
+         "has": "done"
+        }
+       ],
+       "label": "Works when the checker adds an item and clicks Done: the item must have the class done",
+       "fail": "Test: the checker adds an item and clicks Done. Then the item must have the class <code>done</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Buy milk"
+        }
+       ],
+       "rounds": [
+        {
+         "click": "ul li button",
+         "times": 2
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "ul li",
+         "min": 1,
+         "max": 1
+        },
+        {
+         "type": "dom_class",
+         "selector": "ul li",
+         "lacks": "done"
+        },
+        {
+         "type": "dom_count",
+         "selector": "ul li button",
+         "min": 2,
+         "max": 2
+        }
+       ],
+       "label": "Works when the checker clicks Done twice: the item must not have the class done",
+       "fail": "Test: the checker clicks Done twice. Then the item must not have the class <code>done</code>."
+      },
+      {
+       "type": "input_then",
+       "inputs": [
+        {
+         "selector": "#box",
+         "value": "Buy milk"
+        }
+       ],
+       "rounds": [
+        {
+         "inputs": [
+          {
+           "selector": "#box",
+           "value": "Call Ana"
+          }
+         ],
+         "click": "#go"
+        },
+        {
+         "click": "ul li:first-child button:last-child"
+        }
+       ],
+       "click": "#go",
+       "checks": [
+        {
+         "type": "dom_count",
+         "selector": "ul li",
+         "min": 1,
+         "max": 1
+        },
+        {
+         "type": "dom_text",
+         "selector": "ul li",
+         "has": "Call Ana"
+        }
+       ],
+       "label": "Works when the checker adds Buy milk and Call Ana, and removes the first one: only Call Ana must be in the list",
+       "fail": "Test: the checker adds <code>Buy milk</code> and <code>Call Ana</code>, and removes the first one. Then only <code>Call Ana</code> must be in the list."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>To-do list</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>To-do list</h1>",
+      "  <label for=\"box\">New job</label>",
+      "  <input id=\"box\">",
+      "  <button id=\"go\">Add</button>",
+      "  <ul></ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       "li {",
+       "  margin: 10px 0;",
+       "}",
+       ".done {",
+       "  color: #166534;",
+       "  text-decoration: line-through;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let list =",
+       "  document.querySelector(\"ul\");",
+       "",
+       "// Write add()",
+       "",
+       "// Add the listener"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       "button, input {",
+       "  font-size: 18px;",
+       "  padding: 8px 12px;",
+       "}",
+       "#out {",
+       "  font-size: 24px;",
+       "}",
+       "li {",
+       "  margin: 10px 0;",
+       "}",
+       ".done {",
+       "  color: #166534;",
+       "  text-decoration: line-through;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"#box\");",
+       "let btn =",
+       "  document.querySelector(\"#go\");",
+       "let list =",
+       "  document.querySelector(\"ul\");",
+       "function make(tag, words) {",
+       "  let part =",
+       "    document.createElement(tag);",
+       "  part.textContent = words;",
+       "  return part;",
+       "}",
+       "function add() {",
+       "  let text = box.value.trim();",
+       "  if (text === \"\") {",
+       "    return;",
+       "  }",
+       "  let item = make(\"li\", text);",
+       "  let tick =",
+       "    make(\"button\", \"Done\");",
+       "  function swap() {",
+       "    let cls = item.classList;",
+       "    cls.toggle(\"done\");",
+       "  }",
+       "  tick.addEventListener(",
+       "    \"click\", swap",
+       "  );",
+       "  item.append(tick);",
+       "  let bin =",
+       "    make(\"button\", \"Remove\");",
+       "  function bye() {",
+       "    item.remove();",
+       "  }",
+       "  bin.addEventListener(",
+       "    \"click\", bye",
+       "  );",
+       "  item.append(bin);",
+       "  list.append(item);",
+       "  box.value = \"\";",
+       "}",
+       "btn.addEventListener(",
+       "  \"click\", add",
+       ");"
+      ]
+     },
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>Well done! You finished JavaScript Basic. You can now write programs, and you can make a web page react to people.</p><ul><li>Go on to <a href=\"../python-course/index.html\">Python Basic</a> to learn a second coding language. You will see many ideas that you already know.</li><li>Use the <a href=\"../tools/html-css-js-editor.html\">HTML, CSS and JavaScript Editor</a> to build your own pages.</li></ul><p>Press <strong>Finish lesson</strong> to print your certificate.</p>"
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and built a quiz game with JavaScript."
+  }
+ ]
+}

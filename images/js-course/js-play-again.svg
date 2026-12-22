@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Play again resets everything. Before: q is 3, score is 2 and the end view is on the page. After: q is 0, score is 0 and the question view is on the page with question 0.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Play again resets everything</text>
+  <rect x="16" y="64" width="248" height="336" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="140" y="102" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">At the end</text>
+  <text x="32" y="168" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">q</text>
+  <rect x="112" y="122" width="138" height="74" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="181" y="168" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="32" y="258" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">score</text>
+  <rect x="112" y="212" width="138" height="74" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="181" y="258" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="32" y="348" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">view</text>
+  <rect x="112" y="302" width="138" height="74" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="181" y="348" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">End</text>
+  <rect x="376" y="64" width="248" height="336" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="500" y="102" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">New game</text>
+  <text x="392" y="168" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">q</text>
+  <rect x="472" y="122" width="138" height="74" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="541" y="168" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <text x="392" y="258" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">score</text>
+  <rect x="472" y="212" width="138" height="74" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="541" y="258" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <text x="392" y="348" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">view</text>
+  <rect x="472" y="302" width="138" height="74" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="541" y="348" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Question 0</text>
+  <path d="M272 236H368" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <text x="320" y="208" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">again()</text>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Forget one, and the second game goes wrong.</text>
+</svg>
