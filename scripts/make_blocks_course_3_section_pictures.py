@@ -29,4 +29,24 @@ for k, (t, col) in enumerate([("Forward 2", BLUE), ("Turn left", GREEN), ("Forwa
     p.rect(294, 52 + k * 86, 176, 66, col, 12); p.text(382, 95 + k * 86, t, 30, True)
 c.add(1, "section-1-which-way.svg", p)
 
+# 2 Keep Going Until
+p = Pic("A program that says repeat until snowman ahead, forward. It works on a short path and on a long path, because Pip stops at the snowman each time")
+p.rect(14, 14, 452, 112, AMBER, 14); p.text(34, 56, "Repeat until snowman ahead", 30, True, anchor="start")
+p.rect(60, 70, 170, 44, BLUE, 10); p.text(145, 102, "Forward", 30, True)
+
+
+def snowman(cx, cy):
+    p.circle(cx, cy + 9, 15, ("#ffffff", "#5b8fc9"), 3); p.circle(cx, cy - 13, 10, ("#ffffff", "#5b8fc9"), 3)
+    p.poly([(cx, cy - 14), (cx + 9, cy - 11), (cx, cy - 9)], ("#f97316", "#f97316"), 1)
+
+
+for y, n in ((150, 3), (246, 6)):                    # the same program on a short path and on a long path
+    S = 62
+    board(p, 14, y, 7, 1, S)
+    cy, x0, x1 = y + S / 2, 14 + S / 2, 14 + (n - 1) * S + S / 2
+    p.line(f"M{x0 + 26} {cy}H{x1 - 24}", stroke=BLUE[1])
+    p.circle(x0, cy, 21, ("#1f2937", "#0f2a44"), 3); p.poly([(x0 + 12, cy), (x0 - 7, cy - 11), (x0 - 7, cy + 11)], ("#facc15", "#facc15"), 1)
+    p.tick(x1, cy, 19); snowman(14 + n * S + S / 2, cy)
+c.add(2, "section-2-until.svg", p)
+
 c.patch()

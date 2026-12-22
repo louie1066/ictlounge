@@ -4143,6 +4143,13 @@ BC_CODE_BLOCKS |= {"count", "repeat-counter"}
 BC_CLOCK = ["up", "right", "down", "left"]
 BC_TURNS = {"turn-left": 3, "turn-right": 1}
 BC_CODE_BLOCKS |= {"forward"} | set(BC_TURNS)
+# Section 2: {"until": "snowman", "do": [...]} asks, does the inside and asks again until the answer is yes: a snowman ahead,
+# the edge of the snow ahead, or Pip is at the tree (palette blocks "until-snowman", "until-edge", "until-tree").
+# In turning puzzles an if block looks ahead and has an else: {"if": "ahead", "see": "snowman", "do": [...], "else": [...]}.
+BC_UNTIL_SEE = {"snowman", "edge", "tree"}
+BC_AHEAD_SEE = BC_IF_SEE | {"edge"}
+BC_CODE_BLOCKS |= {"until-" + s for s in BC_UNTIL_SEE} | {"if-edge"}
+BC_MOST_CHECKS = 1000      # repeat until: more questions than this in one run counts as "never stops" (MOST_CHECKS in the JS)
 # Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
@@ -4153,12 +4160,19 @@ BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal",
                "turn", "flag", "fork", "dial", "power", "mountain"}     # Pip's Polar Expedition
 
 
+def bc_kids(block):
+    """Every block inside a box: an if / else has two lists."""
+    return block["do"] + block.get("else", [])
+
+
 def bc_flatten(program, routine=None):
     """The blocks in the order they run: a repeat block runs its inside n times; a magic block runs the routine."""
     out = []
     for block in program:
         if isinstance(block, dict) and "if" in block:    # static view (blocks used): the if block, then its inside once
-            out += ["if-" + block["see"]] + bc_flatten(block["do"], routine)
+            out += ["if-" + block["see"]] + bc_flatten(bc_kids(block), routine)
+        elif isinstance(block, dict) and "until" in block:
+            out += ["until-" + block["until"]] + bc_flatten(block["do"], routine)
         elif isinstance(block, dict) and block["repeat"] == "counter":    # static view: the block, then its inside once
             out += ["repeat-counter"] + bc_flatten(block["do"], routine)
         elif isinstance(block, dict):
@@ -4171,13 +4185,18 @@ def bc_flatten(program, routine=None):
     return out
 
 
+def bc_dicts(program):
+    """Every box (repeat, repeat until, if) in a program, inner ones too."""
+    return [d for b in program if isinstance(b, dict) for d in [b] + bc_dicts(bc_kids(b))]
+
+
 def bc_uses_magic(program):
-    return any(bc_uses_magic(b["do"]) if isinstance(b, dict) else b == "magic" for b in program)
+    return any(bc_uses_magic(bc_kids(b)) if isinstance(b, dict) else b == "magic" for b in program)
 
 
 def bc_uses_if(program):
-    """True for programs that run block by block: with an if block or a repeat counter block (Section 5)."""
-    return any(isinstance(b, dict) and ("if" in b or b["repeat"] == "counter" or bc_uses_if(b["do"])) for b in program)
+    """True for programs that run block by block: with an if, a repeat until or a repeat counter block (Section 5)."""
+    return any(isinstance(b, dict) and ("if" in b or "until" in b or b["repeat"] == "counter" or bc_uses_if(b["do"])) for b in program)
 
 
 def bc_used(program):
@@ -4185,7 +4204,8 @@ def bc_used(program):
     out = set()
     for b in program:
         if isinstance(b, dict):
-            out |= {"if-" + b["see"] if "if" in b else "repeat-counter" if b["repeat"] == "counter" else "repeat"} | bc_used(b["do"])
+            out |= {"if-" + b["see"] if "if" in b else "until-" + b["until"] if "until" in b
+                    else "repeat-counter" if b["repeat"] == "counter" else "repeat"} | bc_used(bc_kids(b))
         else:
             out.add(b)
     return out
@@ -4202,7 +4222,7 @@ def bc_boards(puzzle):
 
 def bc_count(program):
     """How many blocks a child placed (a repeat block counts as one, plus the blocks inside it)."""
-    return sum(1 + bc_count(b["do"]) if isinstance(b, dict) else 1 for b in program)
+    return sum(1 + bc_count(bc_kids(b)) if isinstance(b, dict) else 1 for b in program)
 
 
 def bc_simulate(puzzle, program, routine=None):
@@ -4243,14 +4263,42 @@ def bc_simulate(puzzle, program, routine=None):
         return ""
 
     snowmen = {tuple(t["at"]) for t in puzzle.get("things", []) if t["type"] == "snowman"}
+    checks = 0
+
+    def sees(see, look):
+        """One question about a square ("tree" asks about Pip's own square)."""
+        if see == "edge":
+            return not (0 <= look[0] < cols and 0 <= look[1] < rows)
+        if see == "tree":
+            return bool(puzzle.get("tree")) and (x, y) == tuple(puzzle["tree"])
+        return look in snowmen if see == "snowman" else look in presents and look not in got
+
+    def until(b):
+        """Repeat until: back in the same place, facing the same way with nothing new, means it can never stop."""
+        nonlocal checks
+        seen = set()
+        while not sees(b["until"], (x + BC_MOVES[face][0], y + BC_MOVES[face][1])):
+            now = (x, y, face, len(got), counter)
+            if now in seen:
+                return "forever"
+            checks += 1
+            if checks > BC_MOST_CHECKS:
+                return "forever"
+            seen.add(now)
+            why = walk(b["do"])
+            if why:
+                return why
+        return ""
 
     def walk(prog):
         """Programs with "if" run block by block, because the answer depends on where Pip is at that moment."""
         for b in prog:
             if isinstance(b, dict) and "if" in b:
-                look = (x + BC_MOVES[b["if"]][0], y + BC_MOVES[b["if"]][1])
-                seen = look in snowmen if b["see"] == "snowman" else look in presents and look not in got
-                why = walk(b["do"]) if seen else ""
+                way = face if b["if"] == "ahead" else b["if"]
+                look = (x + BC_MOVES[way][0], y + BC_MOVES[way][1])
+                why = walk(b["do"] if sees(b["see"], look) else b.get("else", []))
+            elif isinstance(b, dict) and "until" in b:
+                why = until(b)
             elif isinstance(b, dict):
                 times = counter if b["repeat"] == "counter" else b["repeat"]     # the counter is read when the repeat starts
                 why = next((w for _ in range(times) for w in [walk(b["do"])] if w), "")
@@ -4287,7 +4335,15 @@ def bc_program(raw, where, depth=1, routine=False):
     repeats go inside each other (the course's "nest"; 0 = no limit). A routine cannot hold a magic block (no loops)."""
     out, most, nest = [], BC_RULES["repeat_max"], BC_RULES["nest"]
     for block in raw:
-        if isinstance(block, dict) and "if" in block:     # an if block sits inside others like a repeat (same nest limit)
+        if isinstance(block, dict) and ("until" in block or block.get("if") == "ahead"):     # turning puzzles (Pip's Polar Expedition)
+            if "until" in block and (set(block) != {"until", "do"} or block["until"] not in BC_UNTIL_SEE):
+                raise SystemExit(f"{where}: a repeat until block needs \"until\" ({sorted(BC_UNTIL_SEE)}) and \"do\"")
+            if "if" in block and (set(block) != {"if", "see", "do", "else"} or block["see"] not in BC_AHEAD_SEE):
+                raise SystemExit(f"{where}: an if / else block needs \"if\": \"ahead\", \"see\" ({sorted(BC_AHEAD_SEE)}), \"do\" and \"else\"")
+            if nest and depth > nest:
+                raise SystemExit(f"{where}: blocks go only {nest} deep inside each other")
+            out.append({**block, **{k: bc_program(block[k], where, depth + 1, routine) for k in ("do", "else") if k in block}})
+        elif isinstance(block, dict) and "if" in block:     # an if block sits inside others like a repeat (same nest limit)
             if set(block) != {"if", "see", "do"} or block["if"] not in BC_MOVES or block["see"] not in BC_IF_SEE:
                 raise SystemExit(f"{where}: an if block needs \"if\" (up, down, left or right), \"see\" ({sorted(BC_IF_SEE)}) and \"do\"")
             if nest and depth > nest:
@@ -4301,7 +4357,7 @@ def bc_program(raw, where, depth=1, routine=False):
             out.append({"repeat": block["repeat"], "do": bc_program(block["do"], where, depth + 1, routine)})
         elif routine and block == "magic":
             raise SystemExit(f"{where}: the magic move cannot use itself")
-        elif block in BC_BLOCKS - {"repeat", "repeat-counter"} - {"if-" + s for s in BC_IF_SEE}:
+        elif block in BC_BLOCKS - {"repeat", "repeat-counter"} - {b for b in BC_CODE_BLOCKS if b.startswith(("if-", "until-"))}:
             out.append(block)
         else:
             raise SystemExit(f"{where}: unknown block {block!r}")
@@ -4403,10 +4459,15 @@ def bc_check_puzzle(puzzle, where, need_present=True):
     if "boards" in puzzle:
         if kind != "code" or not 2 <= len(puzzle["boards"]) <= 3 or any(k in puzzle for k in ("presents", "things", "tree")):
             raise SystemExit(f"{where}: \"boards\" holds 2 or 3 maps, and the maps hold the presents, things and tree")
-        if any(not set(b) <= {"presents", "things", "tree"} for b in puzzle["boards"]):
-            raise SystemExit(f"{where}: a map can only have presents, things and a tree")
-    elif any(b.startswith("if-") for b in puzzle.get("blocks", [])):
-        raise SystemExit(f"{where}: an if block puzzle needs \"boards\" (one program for 2 or 3 maps)")
+        own = {"presents", "things", "tree"} | ({"pip", "facing"} if puzzle.get("facing") else set())     # turning puzzles: Pip can start in another place on each map
+        if any(not set(b) <= own for b in puzzle["boards"]):
+            raise SystemExit(f"{where}: a map can only have {sorted(own)}")
+        if any(b.get("facing", "up") not in BC_CLOCK for b in puzzle["boards"]):
+            raise SystemExit(f"{where}: a map's \"facing\" is up, right, down or left")
+        if "until-tree" in puzzle["blocks"] and not all(b.get("tree") for b in puzzle["boards"]):
+            raise SystemExit(f"{where}: the until tree block needs a tree on every map")
+    elif any(b.startswith(("if-", "until-")) for b in puzzle.get("blocks", [])):
+        raise SystemExit(f"{where}: an if or repeat until puzzle needs \"boards\" (one program for 2 or 3 maps)")
     maps = bc_boards(puzzle)
     for n, board in enumerate(maps, 1):
         at = f"{where}{f' map {n}' if len(maps) > 1 else ''}"
@@ -4427,12 +4488,12 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
     if any(b not in BC_CODE_BLOCKS for b in puzzle["blocks"]):
         raise SystemExit(f"{where}: unknown block in \"blocks\" (action blocks are only for event puzzles)")
-    turning = {"forward"} | set(BC_TURNS)
+    turning = {"forward", "if-edge"} | set(BC_TURNS) | {"until-" + s for s in BC_UNTIL_SEE}
     if puzzle.get("facing"):
         if puzzle["facing"] not in BC_CLOCK or "forward" not in puzzle["blocks"] or set(puzzle["blocks"]) & set(BC_MOVES):
             raise SystemExit(f"{where}: \"facing\" is up, right, down or left, with the forward block and no arrow blocks")
     elif set(puzzle["blocks"]) & turning:
-        raise SystemExit(f"{where}: forward and turn blocks need \"facing\" (the way Pip looks at the start)")
+        raise SystemExit(f"{where}: forward, turn and repeat until blocks need \"facing\" (the way Pip looks at the start)")
     solution = bc_program(puzzle["solution"], where)
     start = bc_program(puzzle.get("start", []), where)
     # Magic move puzzles: "routine" is the move in the solution, "start_routine" the move the child starts with
@@ -4444,6 +4505,9 @@ def bc_check_puzzle(puzzle, where, need_present=True):
     if magic and (not routine or bc_flatten(solution, ["*"]).count("*") < 2):
         raise SystemExit(f"{where}: a magic move puzzle needs a \"routine\" that the solution uses at least twice")
 
+    ifs = [b for p in (solution, start, routine, start_routine) for b in bc_dicts(p) if "if" in b]
+    if any((b["if"] == "ahead") != bool(puzzle.get("facing")) for b in ifs):
+        raise SystemExit(f"{where}: an if block looks \"ahead\" in puzzles with \"facing\", and up, down, left or right in the others")
     used = bc_used(solution) | bc_used(routine)
     if not used <= set(puzzle["blocks"]):
         raise SystemExit(f"{where}: the solution uses a block the child does not have")

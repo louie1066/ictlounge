@@ -8760,6 +8760,28 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .bc-block-word { font-size: .82rem; }
 }
 @media (prefers-reduced-motion: reduce) { .bc-way { transition: none; } }
+/* Section 2: repeat until blocks (orange like repeat, a little wider for the longer name), the picture of what Pip looks for
+   (.bc-asks) and the if / else box: blocks for yes, the word "else", blocks for no. */
+.bc-block--until-snowman, .bc-block--until-edge, .bc-block--until-tree { background: var(--bc-repeat); box-shadow: 0 5px 0 var(--bc-repeat-edge); color: #3b1d00; border-radius: 16px 16px 16px 4px; }
+.bc-block--until-snowman:active, .bc-block--until-edge:active, .bc-block--until-tree:active { box-shadow: 0 2px 0 var(--bc-repeat-edge); }
+.bc-app--words .bc-block[class*="bc-block--until-"]:not(.bc-block--mini) { width: 112px; }
+.bc-app--words .bc-block[class*="bc-block--if"]:not(.bc-block--mini) { width: 92px; }
+.bc-block--if-edge { background: var(--bc-if); box-shadow: 0 5px 0 var(--bc-if-edge); border-radius: 8px 24px 8px 24px; }
+.bc-block--if-edge:active { box-shadow: 0 2px 0 var(--bc-if-edge); }
+.bc-asks { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 84px; min-height: 44px; margin-top: 4px; padding: 3px 8px; border: 2px solid var(--bc-if);
+  border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; touch-action: manipulation; }
+.bc-asks--until { border-color: var(--bc-repeat); }
+.bc-asks:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bc-asks-pic { flex: none; width: 28px; height: 28px; }
+.bc-asks-pic svg { display: block; width: 100%; height: 100%; }
+.bc-if-bodies { display: flex; flex: 1 1 auto; flex-direction: column; gap: 4px; min-width: 0; }
+.bc-if-bodies > .bc-loop-body { border-color: var(--bc-if); }
+.bc-if-bodies > .bc-loop-body > .bc-loop-hint { color: var(--bc-if); border-color: var(--bc-if); }
+:root:not([data-theme="light"]) .bc-if-bodies > .bc-loop-body > .bc-loop-hint { color: #67e8f9; }
+.bc-else-word { font-weight: 700; color: var(--text); }
+.bc-loop.bc-if--else.is-target { box-shadow: none; }
+.bc-if--else.is-target > .bc-if-bodies > .bc-loop-body:first-child, .bc-else-body.is-target { border-style: solid; box-shadow: 0 0 0 4px rgba(14, 116, 144, .4); }
+@media (max-width: 420px) { .bc-app--words .bc-block[class*="bc-block--until-"]:not(.bc-block--mini) { width: 104px; } .bc-app--words .bc-block[class*="bc-block--if"]:not(.bc-block--mini) { width: 86px; } }
 /* Section picture on a course page: right of the text, desktop only (like .pc-section-pic) */
 .bc-section-pic { display: none; }
 @media (min-width: 1024px) {

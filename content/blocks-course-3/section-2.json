@@ -1,0 +1,88 @@
+{
+ "puzzles": [
+  {"id": "until-1", "cols": 7, "rows": 3, "pip": [0, 1], "facing": "right",
+   "boards": [
+    {"presents": [[3, 1]], "things": [{"type": "snowman", "at": [4, 1]}]},
+    {"presents": [[5, 1]], "things": [{"type": "snowman", "at": [6, 1]}]},
+    {"presents": [[2, 1]], "things": [{"type": "snowman", "at": [3, 1]}]}],
+   "blocks": ["forward", "until-snowman"],
+   "solution": [{"until": "snowman", "do": ["forward"]}],
+   "say": "The new block says until snowman. Pip repeats the blocks inside until there is a snowman ahead. One program must work on all 3 maps!",
+   "win": "Pip kept going until there was a snowman ahead. No counting needed!"},
+  {"id": "until-2", "cols": 7, "rows": 5, "pip": [2, 4], "facing": "right",
+   "boards": [
+    {"presents": [[6, 2]], "things": [{"type": "ice", "at": [6, 1]}]},
+    {"pip": [4, 4], "presents": [[6, 2]], "things": [{"type": "ice", "at": [6, 1]}]},
+    {"pip": [0, 4], "presents": [[6, 2]], "things": [{"type": "ice", "at": [6, 1]}]}],
+   "blocks": ["forward", "turn-left", "turn-right", "repeat", "until-edge"],
+   "start": [{"repeat": 4, "do": ["forward"]}, "turn-left", "forward", "forward"],
+   "solution": [{"until": "edge", "do": ["forward"]}, "turn-left", "forward", "forward"],
+   "say": "Pip starts in a different place on each map. Press Go: counting to 4 only works on map 1. Swap the repeat for until edge.",
+   "win": "Until edge works from any starting place. Great fix!"},
+  {"id": "until-3", "cols": 7, "rows": 7, "pip": [0, 6], "facing": "right",
+   "boards": [
+    {"presents": [[3, 0]], "things": [{"type": "snowman", "at": [4, 6]}, {"type": "ice", "at": [0, 3]}]},
+    {"presents": [[5, 0]], "things": [{"type": "snowman", "at": [6, 6]}, {"type": "ice", "at": [0, 3]}]},
+    {"presents": [[2, 0]], "things": [{"type": "snowman", "at": [3, 6]}, {"type": "ice", "at": [0, 3]}]}],
+   "blocks": ["forward", "turn-left", "turn-right", "repeat", "until-snowman", "until-edge"],
+   "solution": [{"until": "snowman", "do": ["forward"]}, "turn-left", {"until": "edge", "do": ["forward"]}],
+   "say": "There are two walks and one turn. What is ahead of Pip at the end of the first walk? What is ahead at the end of the second walk?",
+   "win": "You chose the right thing to look for each time. Clever thinking!"},
+  {"id": "until-4", "cols": 6, "rows": 5, "pip": [2, 4], "facing": "right",
+   "boards": [
+    {"presents": [[5, 2], [2, 0], [0, 2]], "things": [{"type": "ice", "at": [2, 2]}, {"type": "ice", "at": [3, 2]}]},
+    {"pip": [4, 4], "presents": [[5, 1], [3, 0], [0, 3]], "things": [{"type": "ice", "at": [2, 2]}, {"type": "ice", "at": [3, 2]}]}],
+   "blocks": ["forward", "turn-left", "turn-right", "repeat", "until-edge"],
+   "solution": [{"repeat": 4, "do": [{"until": "edge", "do": ["forward"]}, "turn-left"]}],
+   "say": "Walk along the edge of the snow and collect every {gift}.",
+   "win": "A loop inside a loop took Pip all the way round. Brilliant!"},
+  {"id": "until-5", "cols": 7, "rows": 7, "pip": [0, 6], "facing": "up",
+   "boards": [{"tree": [3, 3]}, {"tree": [5, 1]}, {"tree": [2, 4]}],
+   "blocks": ["forward", "turn-left", "turn-right", "repeat", "until-tree"],
+   "start": [{"until": "tree", "do": ["forward", "turn-right"]}],
+   "solution": [{"until": "tree", "do": ["forward", "turn-right", "forward", "turn-left"]}],
+   "say": "Climb the stairs until Pip is at the {home}. Press Go first: Pip goes round and round! Add the missing blocks, so Pip faces up again after each stair.",
+   "win": "Tall stairs or short stairs, Pip stops at the {home}. Super debugging!"},
+  {"id": "until-6", "cols": 8, "rows": 7, "pip": [0, 6], "facing": "up",
+   "boards": [
+    {"tree": [5, 1], "presents": [[0, 4], [3, 1]],
+     "things": [{"type": "snowman", "at": [0, 3]}, {"type": "snowman", "at": [4, 4]}, {"type": "snowman", "at": [3, 0]}, {"type": "snowman", "at": [6, 1]}]},
+    {"tree": [6, 1], "presents": [[0, 1]],
+     "things": [{"type": "snowman", "at": [0, 0]}, {"type": "snowman", "at": [7, 1]}]},
+    {"tree": [6, 1], "presents": [[2, 5], [3, 3]],
+     "things": [{"type": "snowman", "at": [0, 4]}, {"type": "snowman", "at": [3, 5]}, {"type": "snowman", "at": [2, 2]}, {"type": "snowman", "at": [4, 3]}, {"type": "snowman", "at": [3, 0]}, {"type": "snowman", "at": [7, 1]}]}],
+   "blocks": ["forward", "turn-left", "turn-right", "repeat", "until-snowman", "until-tree"],
+   "solution": [{"until": "tree", "do": [{"until": "snowman", "do": ["forward"]}, "turn-right", {"until": "snowman", "do": ["forward"]}, "turn-left"]}],
+   "say": "Now every stair is a different size! A snowman stands at the end of each walk. Collect every {gift} on the way to the {home}.",
+   "win": "One short program for three very different maps. You are thinking like a real coder!"}
+ ],
+ "grownups": {
+  "learn": "In the first section Pip repeated blocks a set number of times. Now Pip can repeat until something happens, for example until there is a snowman ahead. Your child does not count the squares any more, so the same program works on short and long paths. Every puzzle has two or three maps, and one program must work on all of them. Programmers call this a condition-controlled loop. Robot vacuum cleaners and automatic doors use the same idea.",
+  "words": [
+    ["Repeat until", "do the blocks inside again and again, and stop when something is true."],
+    ["Condition", "a question with a yes or no answer, such as \"Is there a snowman ahead?\""],
+    ["Ahead", "the next square in the way Pip is facing."],
+    ["Endless loop", "a loop that never stops, because the answer is never yes."]
+  ],
+  "help": [
+    "Pip asks the question first, then does the blocks inside, then asks again. Watch the ring on the snow: a green ring with a tick means yes, so the loop stops.",
+    "Ask \"What is ahead of Pip when this walk should stop?\" That tells your child which block to choose.",
+    "If the code works on map 1 but not on map 2, look for a part where your child counted the squares.",
+    "In puzzle 5, let the endless loop run and ask \"Will Pip ever get there?\" Then check which way Pip faces after one time round the loop.",
+    "In puzzle 6, start with one stair: two walks and two turns. Then put all of that inside one more loop."
+  ],
+  "activity": {
+   "title": "Until I Say Stop",
+   "need": "A room or playground with some space, a soft toy, paper and a pencil, and two or more people.",
+   "steps": [
+    "Put the toy on the floor. One person is the robot and stands a few steps away, facing the toy.",
+    "The coder writes: repeat until the toy is ahead, step forward.",
+    "Before every step the robot says the question out loud: \"Is the toy ahead?\" If the answer is no, take one step and ask again. If it is yes, stop.",
+    "Move the robot further away and use the same program. Does it still work? Now try \"take 4 steps\" from both places.",
+    "Change the program to: repeat until a wall is ahead, step forward. Add a turn, then another walk.",
+    "Write a program that never stops, such as: repeat until the toy is ahead, turn left, turn right. Start with the toy behind the robot, and agree on a word that switches the robot off!"
+   ],
+   "why": "A counted program works from one place only. A program that asks a question before every step works from many places. An endless loop shows why the question must become yes at some point."
+  }
+ }
+}
