@@ -1077,3 +1077,11 @@ document.addEventListener("click", function (event) {
   window.addEventListener("resize", queue);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
 })();
+
+/* Section tabs on the news and blog landing pages (phones): the row scrolls sideways, so bring the current tab into view. */
+(function () {
+  var tab = document.querySelector(".lx-tab[aria-current]");
+  if (!tab) return;
+  var over = tab.getBoundingClientRect().right - document.documentElement.clientWidth + 16;   // how far it runs off the right edge
+  if (over > 0) tab.parentNode.scrollLeft = over;
+})();
