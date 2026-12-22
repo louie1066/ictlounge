@@ -406,6 +406,31 @@ def section_4():
     write("row-rule-dollar.svg", svg("Two rules on the same row. With =$D2=\"Late\" all four cells are red, because every cell looks at column D. With =D2=\"Late\" only the first cell is red", parts))
 
 
+def section_4b():
+    """Lesson Colour a Whole Row, added to Section 4 later. Run: python3 scripts/make_excel_advanced_diagrams.py 4b"""
+    cf = {"red": ("#FFC7CE", "#9C0006"), "yellow": ("#FFEB9C", "#9C5700"), "green": ("#C6EFCE", "#006100")}
+
+    def tint(cb, key, s, align="left", style="red", size=20, bold=True):
+        """A cell coloured by a formatting rule, drawn over the grid."""
+        x, y, w, h = cb(key)
+        tx = x + 8 if align == "left" else x + w - 8
+        return (f'<rect x="{x + 1}" y="{y + 1}" width="{w - 2}" height="{h - 2}" fill="{cf[style][0]}"/>'
+                + text(tx, y + h / 2 + 7, s, size=size, bold=bold, anchor="start" if align == "left" else "end", fill=cf[style][1]))
+
+    def table_(x, y, heads, rows, hot, **kw):
+        """A small sheet with coloured cells. hot: {"C3": "red"}"""
+        cells = {f"{'ABCDE'[c]}1": t(h, "left" if c == 0 else "right", True) for c, h in enumerate(heads)}
+        cells |= {f"{'ABCDE'[c]}{r}": t(v, "left" if c == 0 else "right") for r, row in enumerate(rows, 2) for c, v in enumerate(row)}
+        g, cb = grid(x, y, len(heads), len(rows) + 1, cells={k: v for k, v in cells.items() if k not in hot}, **kw)
+        return g + [tint(cb, k, cells[k][0], cells[k][1], c, size=kw.get("size", 20)) for k, c in hot.items()], cb
+
+    # The whole-row rule
+    parts = [text(320, 62, "=$D2<5", size=52, bold=True, mono=True), text(222, 100, "$ locks column D", size=22, bold=True), text(456, 100, "the row can change", size=22, bold=True)]
+    g, cb = table_(48, 128, ["Item", "Shelf", "Price", "Left"], [["Pens", "A1", "2", "24"], ["Glue", "A2", "3", "4"], ["Paper", "B1", "6", "11"]], {k: "red" for k in ("A3", "B3", "C3", "D3")}, cw=122, rh=50, hw=44, hh=34, size=23)
+    parts += [*g, box(24, 384, 592, 74, AMBER, sw=2), text(320, 415, "Every cell in row 3 checks D3.", size=24, bold=True), text(320, 445, "D3 is below 5, so the whole row is red.", size=22)]
+    write("whole-row-rule.svg", svg("The rule =$D2<5 on A2:D4. In row 3 every cell checks D3, which holds 4, so the whole row is red. The dollar sign locks column D and the row number is free to change", parts))
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b"]:
         globals()[f"section_{n}"]()

@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_excel_advanced_section1 import XC, col  # noqa: E402
 from make_excel_advanced_notes1 import solve  # noqa: E402
-from make_excel_advanced_section4 import T, REM, IFS_BOX, MAXIFS_BOX, MAXA_BOX, IFERROR_BOX, ISERROR_BOX, RULE_BOX, table, filled, down  # noqa: E402
+from make_excel_advanced_section4 import T, REM, IFS_BOX, MAXIFS_BOX, MAXA_BOX, IFERROR_BOX, ISERROR_BOX, RULE_BOX, MANAGE_BOX, table, filled, down  # noqa: E402
 
 LESSONS = {les["id"]: les for les in json.loads((XC / "section-4.json").read_text(encoding="utf-8"))["lessons"]}
 BLANK_BOX = {"exam": True, "title": "Exam tip: read the edges", "note": "\u201c50 or more\u201d is <strong>&gt;=50</strong>, but \u201cmore than 50\u201d is <strong>&gt;50</strong>. Check the row that holds exactly 50."}
@@ -122,6 +122,18 @@ CONCEPTS = [
             [task("Challenge", "Overdue bills", "<p>Make one <strong>red</strong> rule for <strong>A2:C5</strong>. Colour the whole row if the bill is over <strong>100</strong> and it is not paid (<strong>No</strong>).</p>",
                   sh(["Name", "Bill", "Paid?"], [["Abel", "140", "Yes"], ["Bea", "215", "No"], ["Chen", "60", "No"], ["Dora", "101", "No"]], [f"{c}{r}" for r in range(2, 6) for c in "ABC"], **RULES), ['Highlight A2:C5: formula =AND($B2>100,$C2="No") (red)'],
                   "<p>The rule is <strong>=AND($B2&gt;100,$C2=\"No\")</strong>. Bea and Dora are red.</p>", {"B3": "215"})], (18, 19, 20)),
+    concept("colour-a-whole-row", "Colour a whole row",
+            "<p>One cell can decide the colour of its whole row. You need one dollar sign, before the column letter.</p>",
+            ["Row rule"],
+            ["Select every column of the data, without the headings.", "Find the column that decides the colour.", "Write the test with $ before that letter, such as =$D2&lt;5.", "For a limit in one cell, use both dollar signs, such as $B$8.", "Change one value and check that its row changes."],
+            MANAGE_BOX,
+            ("Savings goal", "<p>The goal is in B6. The rows of the people who have reached it are green.</p>",
+             ex(["Name", "Saved"], [["Ali", "80"], ["Bea", "45"], ["Cal", "60"]], ["Highlight A2:B4: formula =$B2>=$B$6 (green)"], {"B6": "60"}, {"A6": "Goal", "B6": "60"}, **RULES),
+             ["The rule on A2:B4 is =$B2&gt;=$B$6.", "Cal has exactly 60, and &gt;= includes 60."]),
+            [("=$B2>=$B6", "The goal moves down with each row, to empty cells.", "=$B2>=$B$6"), ("Selecting only column B", "The rule can colour only the cells you selected.", "Select A2:B4")],
+            [task("Challenge", "Hot and dry days", "<p>Colour the whole row <strong>red</strong> when the temperature is <strong>more than 30</strong> and the rain is <strong>0</strong>. Use one rule for <strong>A2:C6</strong>.</p>",
+                  sh(["Day", "Degrees", "Rain"], [["Mon", "32", "0"], ["Tue", "33", "4"], ["Wed", "28", "0"], ["Thu", "31", "0"], ["Fri", "30", "0"]], [f"{c}{r}" for r in range(2, 7) for c in "ABC"], **RULES), ["Highlight A2:C6: formula =AND($B2>30,$C2=0) (red)"],
+                  "<p>The rule is <strong>=AND($B2&gt;30,$C2=0)</strong>. Monday and Thursday pass both tests.</p>", {"B2": "32"})], (21, 22)),
 ]
 
 
