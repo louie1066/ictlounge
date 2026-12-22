@@ -37,7 +37,7 @@
   --lx-line: #334155;
 }
 main:has(> .lx) { max-width: none; padding: 0; }
-main:has(> .lx) > .lesson-layout { max-width: var(--page-max); margin: 0 auto; padding: 16px var(--pad) 24px; }
+main:has(> .lx) > .lesson-layout { max-width: var(--page-max); margin: 0 auto; padding: 12px var(--pad) 24px; }
 main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--pad); }
 .lx-in { max-width: var(--page-max); margin: 0 auto; padding-inline: var(--pad); }
 
@@ -264,7 +264,6 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .lx-main .lx-sec + .lx-sec { border-top: 1px solid var(--lx-line); }
 .lx-layout--blog > .lesson-side { display: none; }
 @media (min-width: 1024px) {
-  main:has(> .lx) > .lesson-layout { padding-top: 24px; }
   .lx-layout--blog > .lesson-side { display: block; }
   .lx-main .lx-sec, .lx-main .lx-foot { margin-bottom: 16px; padding: 24px; border: 1px solid #d0d1d5; border-radius: 4px; background: var(--surface); }
   .lx-main .lx-sec + .lx-sec { border-top: 1px solid #d0d1d5; }
@@ -286,15 +285,13 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .week-lead .story-meta { margin-top: 8px; }
 .headlines { list-style: none; margin: 16px 0 0; padding: 0; }
 .headlines li { margin: 0 !important; border-top: 1px solid var(--lx-line); }
-.lx .headlines a { position: relative; display: block; padding: 11px 6px 11px 24px; font-weight: 600; line-height: 1.4; color: var(--lx-ink); transition: background-color 0.15s ease; }
+.lx .headlines a { position: relative; display: block; padding: 11px 6px 11px 0; font-weight: 600; line-height: 1.4; color: var(--lx-ink); transition: background-color 0.15s ease; }
 .lx .headlines a:is(:hover, :active) { background: var(--lx-tint); }
-/* Small gold arrow (--accent-yellow): nudges three times when the page opens, and keeps moving on hover, focus and press. */
-.headlines a::before { content: ""; position: absolute; left: 3px; top: calc(11px + 0.7em - 6px); width: 14px; height: 12px; background: var(--accent-yellow);
-  -webkit-mask: var(--headline-arrow) center / contain no-repeat; mask: var(--headline-arrow) center / contain no-repeat; animation: headline-nudge 1.2s ease-in-out 3; }
+/* Small gold arrow (--accent-yellow) in the space left of the headline, shown only on mouse over, keyboard focus or press. The text does not move. */
+.headlines a::before { content: ""; position: absolute; left: -16px; top: calc(11px + 0.7em - 6px); width: 14px; height: 12px; background: var(--accent-yellow);
+  -webkit-mask: var(--headline-arrow) center / contain no-repeat; mask: var(--headline-arrow) center / contain no-repeat; opacity: 0; }
 .headlines { --headline-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 6h10M7.5 1.5 12 6l-4.5 4.5'/%3E%3C/svg%3E"); }
-.headlines a:is(:hover, :focus-visible, :active)::before { animation: headline-go 0.7s ease-in-out infinite; }
-@keyframes headline-nudge { 50% { transform: translateX(4px); } }
-@keyframes headline-go { 50% { transform: translateX(4px); } }
+.headlines a:is(:hover, :focus-visible, :active)::before { opacity: 1; }
 
 /* Blog: categories, timeline link, about */
 #categories { scroll-margin-top: 130px; }   /* the header menu rows jump here */
