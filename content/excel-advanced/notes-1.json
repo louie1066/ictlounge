@@ -1,0 +1,2133 @@
+{
+ "title": "Section 1 Notes: Bigger Workbooks",
+ "summary": "Notes for Excel Advanced Section 1: mixed references, formulas across sheets, freeze panes, comments and notes, protection and design, with practice tasks.",
+ "concepts": [
+  {
+   "id": "mixed-references",
+   "lesson": "mixed-references",
+   "title": "Mixed references",
+   "intro": "<p>When you copy a formula, Excel changes its cell references. Two $ signs stop all changes. One $ sign stops half of them, which is exactly what a grid needs.</p>",
+   "terms": [
+    {
+     "term": "Mixed reference",
+     "say": "A reference with one $ sign. It locks the column or the row, but not both.",
+     "eg": "$A3 or B$2",
+     "mark": "$"
+    },
+    {
+     "term": "Locked column",
+     "say": "The $ is before the letter. The column stays the same when you copy the formula.",
+     "eg": "$A3",
+     "mark": "$A"
+    },
+    {
+     "term": "Locked row",
+     "say": "The $ is before the number. The row stays the same when you copy the formula.",
+     "eg": "B$2",
+     "mark": "$2"
+    }
+   ],
+   "steps": [
+    "Type the formula for the first cell of the grid without any $ signs.",
+    "Look at the side headings. They stay in one column, so put $ before that column letter.",
+    "Look at the top headings. They stay in one row, so put $ before that row number.",
+    "Fill the formula right, then down.",
+    "Check the last cell of the grid by hand."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/mixed-reference-locks.svg",
+     "alt": "Two mixed references. In $A3 the dollar sign is before the letter, so column A is locked and the row can change. In B$2 the dollar sign is before the number, so row 2 is locked and the column can change",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "win": "F4",
+    "mac": "Command + T",
+    "note": "While you type a formula, put the cursor beside a reference and press the key. Each press moves on: <strong>B2</strong>, <strong>$B$2</strong>, <strong>B$2</strong>, <strong>$B2</strong>, then back to <strong>B2</strong>. On some laptops you hold <kbd>Fn</kbd> as well. On this page you can also use the <strong>$ (F4)</strong> button above the sheet."
+   },
+   "example": {
+    "title": "A times table",
+    "intro": "<p>Every cell uses the number at the side and the number at the top.</p>",
+    "sheet": {
+     "cells": {
+      "B1": "3",
+      "C1": "4",
+      "D1": "5",
+      "A2": "6",
+      "A3": "7",
+      "A4": "8",
+      "B2": "=$A2*B$1",
+      "C2": "=$A2*C$1",
+      "D2": "=$A2*D$1",
+      "B3": "=$A3*B$1",
+      "C3": "=$A3*C$1",
+      "D3": "=$A3*D$1",
+      "B4": "=$A4*B$1",
+      "C4": "=$A4*C$1",
+      "D4": "=$A4*D$1"
+     },
+     "cols": 5,
+     "rows": 5,
+     "bold": [
+      "B1",
+      "C1",
+      "D1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "B2 holds =$A2*B$1, which is 6 × 3 = 18.",
+     "D4 holds =$A4*D$1, which is 8 × 5 = 40.",
+     "Column A and row 1 never change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=A$2*$B1",
+     "why": "The $ signs are on the wrong halves: the row of the side heading and the column of the top heading are locked.",
+     "right": "=$A2*B$1"
+    },
+    {
+     "wrong": "=$A$2*$B$1",
+     "why": "Nothing can move, so every cell shows the same answer.",
+     "right": "=$A2*B$1"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Photo prints",
+     "task": "<p>Column A has the price of one print and row 2 has the number of prints. Fill <strong>B3:D5</strong> with one formula.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Photo prints",
+       "A2": "One print",
+       "B2": "5",
+       "C2": "10",
+       "D2": "25",
+       "A3": "0.5",
+       "A4": "2",
+       "A5": "4"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "A2",
+       "B2",
+       "C2",
+       "D2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 112
+      },
+      "target": [
+       "B3",
+       "C3",
+       "D3",
+       "B4",
+       "C4",
+       "D4",
+       "B5",
+       "C5",
+       "D5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Photo prints",
+       "A2": "One print",
+       "B2": "5",
+       "C2": "10",
+       "D2": "25",
+       "A3": "0.5",
+       "A4": "2",
+       "A5": "4",
+       "B3": "=$A3*B$2",
+       "C3": "=$A3*C$2",
+       "D3": "=$A3*D$2",
+       "B4": "=$A4*B$2",
+       "C4": "=$A4*C$2",
+       "D4": "=$A4*D$2",
+       "B5": "=$A5*B$2",
+       "C5": "=$A5*C$2",
+       "D5": "=$A5*D$2"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "A2",
+       "B2",
+       "C2",
+       "D2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 112
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>B3 is =$A3*B$2. The last cell, D5, should show 100 (4 × 25).</p>"
+    }
+   ],
+   "remember": [
+    "The $ locks the part that comes straight after it.",
+    "$A3 locks the column. B$2 locks the row.",
+    "One mixed formula can fill a whole grid: =$A3*B$2."
+   ]
+  },
+  {
+   "id": "formulas-across-sheets",
+   "lesson": "formulas-across-sheets",
+   "title": "Formulas across sheets",
+   "intro": "<p>A formula can use cells from any sheet in the workbook, and even from another file. You only have to say where the cell is.</p>",
+   "terms": [
+    {
+     "term": "Sheet reference",
+     "say": "The sheet name and a ! before the cell, to use a cell on another sheet.",
+     "eg": "=Prices!B2",
+     "mark": "Prices!"
+    },
+    {
+     "term": "Workbook name",
+     "say": "A named cell or range that works on every sheet in the workbook.",
+     "eg": "=B2*Tax_rate",
+     "mark": "Tax_rate"
+    },
+    {
+     "term": "External reference",
+     "say": "A reference to a cell in a different workbook.",
+     "eg": "=[Costs.xlsx]May!B2",
+     "mark": "[Costs.xlsx]"
+    }
+   ],
+   "steps": [
+    "Type = and the start of your formula.",
+    "Click the tab of the other sheet, then click the cell.",
+    "Finish the formula and press Enter. Excel takes you back.",
+    "If you use the same cell many times, give it a name instead."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/sheet-reference-parts.svg",
+     "alt": "The formula =Prices!B2 split into three parts: the sheet name Prices, an exclamation mark, and the cell B2. An arrow goes from cell C2 on the Orders sheet to cell B2 on the Prices sheet",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "type <strong>=</strong>, click the other sheet’s tab, click the cell, then press Enter.",
+    "note": "Excel writes the sheet name for you, with single quotes if they are needed."
+   },
+   "example": {
+    "title": "Seeds on two sheets",
+    "intro": "<p>The packets are on <strong>Garden</strong> and the prices are on <strong>Seed list</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Seed",
+      "B1": "Packets",
+      "C1": "Cost",
+      "A2": "Bean",
+      "B2": "6",
+      "A3": "Pea",
+      "B3": "4",
+      "C2": "=B2*'Seed list'!B2",
+      "C3": "=B3*'Seed list'!B3"
+     },
+     "cols": 4,
+     "rows": 5,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "other": {
+      "tab": "Garden",
+      "name": "Seed list",
+      "edit": true,
+      "cells": {
+       "A1": "Seed",
+       "B1": "Each",
+       "A2": "Bean",
+       "B2": "1.5",
+       "A3": "Pea",
+       "B3": "2"
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "dv": [],
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {}
+      }
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "C2 holds =B2*'Seed list'!B2, which is 6 × 1.5 = 9.",
+     "The sheet name has a space, so it is in single quotes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=Seed list!B2",
+     "why": "The space makes Excel think the name ends after Seed.",
+     "right": "='Seed list'!B2"
+    },
+    {
+     "wrong": "=B2!Prices",
+     "why": "The parts are the wrong way round.",
+     "right": "=Prices!B2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "A tip for every meal",
+     "task": "<p>Name <strong>B1</strong> on the <strong>Rates</strong> sheet as <strong>Tip</strong>. Then in <strong>C2:C3</strong> on Menu, work out the price with the tip added.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Meal",
+       "B1": "Price",
+       "C1": "With tip",
+       "A2": "Soup",
+       "B2": "40",
+       "A3": "Curry",
+       "B3": "70"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "names": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "C2",
+       "C3"
+      ],
+      "other": {
+       "tab": "Menu",
+       "name": "Rates",
+       "edit": true,
+       "cells": {
+        "A1": "Tip rate",
+        "B1": "0.1"
+       },
+       "bold": [
+        "A1"
+       ],
+       "target": [
+        "B1"
+       ]
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Meal",
+       "B1": "Price",
+       "C1": "With tip",
+       "A2": "Soup",
+       "B2": "40",
+       "A3": "Curry",
+       "B3": "70",
+       "C2": "=B2*(1+Tip)",
+       "C3": "=B3*(1+Tip)"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "names": true,
+      "adv": [
+       "f4"
+      ],
+      "other": {
+       "tab": "Menu",
+       "name": "Rates",
+       "edit": true,
+       "cells": {
+        "A1": "Tip rate",
+        "B1": "0.1"
+       },
+       "bold": [
+        "A1"
+       ],
+       "dv": [],
+       "state": {
+        "fz": "",
+        "unlocked": [],
+        "prot": false,
+        "notes": {}
+       }
+      },
+      "dv": [],
+      "named": {
+       "Tip": "Rates!B1"
+      },
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>=B2*(1+Tip) gives 44, and C3 gives 77. The name works on both sheets, so there is no Rates! in the formula.</p>"
+    }
+   ],
+   "remember": [
+    "Write the sheet name, then !, then the cell: =Prices!B2.",
+    "If the sheet name has a space, put it in single quotes: ='Price list'!B2.",
+    "A workbook name works on every sheet, so you do not need the sheet name."
+   ]
+  },
+  {
+   "id": "freeze-panes",
+   "lesson": "freeze-panes",
+   "title": "Freeze panes",
+   "intro": "<p>In a long table the headings soon scroll off the screen. Freezing keeps them in view.</p>",
+   "terms": [
+    {
+     "term": "Freeze Panes",
+     "say": "Keeps chosen rows and columns on the screen while you scroll.",
+     "eg": "View > Freeze Panes"
+    },
+    {
+     "term": "Unfreeze Panes",
+     "say": "Lets all the rows and columns scroll again.",
+     "eg": "View > Freeze Panes > Unfreeze Panes"
+    }
+   ],
+   "steps": [
+    "Decide which rows and columns must stay.",
+    "Click the cell just below those rows and just to the right of those columns.",
+    "Choose Freeze Panes.",
+    "Scroll both ways to check.",
+    "To change it, choose Unfreeze Panes first."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/freeze-panes-split.svg",
+     "alt": "A sheet with cell B2 selected. Row 1 is above B2 and column A is to the left of B2, and both are shaded to show they are frozen. The rest of the sheet scrolls",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "View > Freeze Panes > Freeze Panes",
+    "note": "The same menu has <strong>Freeze Top Row</strong> and <strong>Freeze First Column</strong>. When something is frozen, the first choice changes to <strong>Unfreeze Panes</strong>."
+   },
+   "example": {
+    "title": "Bus passengers",
+    "intro": "<p>This table is frozen at <strong>B2</strong>. Scroll down and to the right.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Stop",
+      "B1": "Zone",
+      "C1": "Mon",
+      "D1": "Tue",
+      "E1": "Wed",
+      "F1": "Thu",
+      "G1": "Fri",
+      "H1": "Sat",
+      "I1": "Sun",
+      "J1": "Total",
+      "A2": "Harbour Gate",
+      "B2": "1",
+      "J2": "=SUM(C2:I2)",
+      "C2": "20",
+      "D2": "43",
+      "E2": "66",
+      "F2": "89",
+      "G2": "22",
+      "H2": "45",
+      "I2": "68",
+      "A3": "Mill Lane",
+      "B3": "2",
+      "J3": "=SUM(C3:I3)",
+      "C3": "57",
+      "D3": "85",
+      "E3": "23",
+      "F3": "51",
+      "G3": "79",
+      "H3": "107",
+      "I3": "45",
+      "A4": "Castle Hill",
+      "B4": "3",
+      "J4": "=SUM(C4:I4)",
+      "C4": "94",
+      "D4": "37",
+      "E4": "70",
+      "F4": "103",
+      "G4": "46",
+      "H4": "79",
+      "I4": "22",
+      "A5": "Fern Road",
+      "B5": "4",
+      "J5": "=SUM(C5:I5)",
+      "C5": "41",
+      "D5": "79",
+      "E5": "27",
+      "F5": "65",
+      "G5": "103",
+      "H5": "51",
+      "I5": "89",
+      "A6": "Museum",
+      "B6": "1",
+      "J6": "=SUM(C6:I6)",
+      "C6": "78",
+      "D6": "31",
+      "E6": "74",
+      "F6": "27",
+      "G6": "70",
+      "H6": "23",
+      "I6": "66",
+      "A7": "Old Pier",
+      "B7": "2",
+      "J7": "=SUM(C7:I7)",
+      "C7": "25",
+      "D7": "73",
+      "E7": "31",
+      "F7": "79",
+      "G7": "37",
+      "H7": "85",
+      "I7": "43",
+      "A8": "Park North",
+      "B8": "3",
+      "J8": "=SUM(C8:I8)",
+      "C8": "62",
+      "D8": "25",
+      "E8": "78",
+      "F8": "41",
+      "G8": "94",
+      "H8": "57",
+      "I8": "20",
+      "A9": "Park South",
+      "B9": "4",
+      "J9": "=SUM(C9:I9)",
+      "C9": "99",
+      "D9": "67",
+      "E9": "35",
+      "F9": "93",
+      "G9": "61",
+      "H9": "29",
+      "I9": "87",
+      "A10": "Station",
+      "B10": "1",
+      "J10": "=SUM(C10:I10)",
+      "C10": "46",
+      "D10": "109",
+      "E10": "82",
+      "F10": "55",
+      "G10": "28",
+      "H10": "91",
+      "I10": "64",
+      "A11": "Hospital",
+      "B11": "2",
+      "J11": "=SUM(C11:I11)",
+      "C11": "83",
+      "D11": "61",
+      "E11": "39",
+      "F11": "107",
+      "G11": "85",
+      "H11": "63",
+      "I11": "41",
+      "A12": "Library",
+      "B12": "3",
+      "J12": "=SUM(C12:I12)",
+      "C12": "30",
+      "D12": "103",
+      "E12": "86",
+      "F12": "69",
+      "G12": "52",
+      "H12": "35",
+      "I12": "108",
+      "A13": "Stadium",
+      "B13": "4",
+      "J13": "=SUM(C13:I13)",
+      "C13": "67",
+      "D13": "55",
+      "E13": "43",
+      "F13": "31",
+      "G13": "109",
+      "H13": "97",
+      "I13": "85",
+      "A14": "Lakeside",
+      "B14": "1",
+      "J14": "=SUM(C14:I14)",
+      "C14": "104",
+      "D14": "97",
+      "E14": "90",
+      "F14": "83",
+      "G14": "76",
+      "H14": "69",
+      "I14": "62",
+      "A15": "Maple Road",
+      "B15": "2",
+      "J15": "=SUM(C15:I15)",
+      "C15": "51",
+      "D15": "49",
+      "E15": "47",
+      "F15": "45",
+      "G15": "43",
+      "H15": "41",
+      "I15": "39",
+      "A16": "City Hall",
+      "B16": "3",
+      "J16": "=SUM(C16:I16)",
+      "C16": "88",
+      "D16": "91",
+      "E16": "94",
+      "F16": "97",
+      "G16": "100",
+      "H16": "103",
+      "I16": "106",
+      "A17": "Rose Street",
+      "B17": "4",
+      "J17": "=SUM(C17:I17)",
+      "C17": "35",
+      "D17": "43",
+      "E17": "51",
+      "F17": "59",
+      "G17": "67",
+      "H17": "75",
+      "I17": "83",
+      "A18": "College",
+      "B18": "1",
+      "J18": "=SUM(C18:I18)",
+      "C18": "72",
+      "D18": "85",
+      "E18": "98",
+      "F18": "21",
+      "G18": "34",
+      "H18": "47",
+      "I18": "60",
+      "A19": "Fish Market",
+      "B19": "2",
+      "J19": "=SUM(C19:I19)",
+      "C19": "109",
+      "D19": "37",
+      "E19": "55",
+      "F19": "73",
+      "G19": "91",
+      "H19": "109",
+      "I19": "37",
+      "A20": "Bridge End",
+      "B20": "3",
+      "J20": "=SUM(C20:I20)",
+      "C20": "56",
+      "D20": "79",
+      "E20": "102",
+      "F20": "35",
+      "G20": "58",
+      "H20": "81",
+      "I20": "104",
+      "A21": "Airport",
+      "B21": "4",
+      "J21": "=SUM(C21:I21)",
+      "C21": "93",
+      "D21": "31",
+      "E21": "59",
+      "F21": "87",
+      "G21": "25",
+      "H21": "53",
+      "I21": "81",
+      "A22": "Windmill",
+      "B22": "1",
+      "J22": "=SUM(C22:I22)",
+      "C22": "40",
+      "D22": "73",
+      "E22": "106",
+      "F22": "49",
+      "G22": "82",
+      "H22": "25",
+      "I22": "58",
+      "A23": "Cliff Top",
+      "B23": "2",
+      "J23": "=SUM(C23:I23)",
+      "C23": "77",
+      "D23": "25",
+      "E23": "63",
+      "F23": "101",
+      "G23": "49",
+      "H23": "87",
+      "I23": "35",
+      "A24": "Town Farm",
+      "B24": "3",
+      "J24": "=SUM(C24:I24)",
+      "C24": "24",
+      "D24": "67",
+      "E24": "20",
+      "F24": "63",
+      "G24": "106",
+      "H24": "59",
+      "I24": "102",
+      "A25": "Beach Road",
+      "B25": "4",
+      "J25": "=SUM(C25:I25)",
+      "C25": "61",
+      "D25": "109",
+      "E25": "67",
+      "F25": "25",
+      "G25": "73",
+      "H25": "31",
+      "I25": "79"
+     },
+     "cols": 10,
+     "rows": 25,
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1",
+      "F1",
+      "G1",
+      "H1",
+      "I1",
+      "J1"
+     ],
+     "widths": {
+      "A": 136,
+      "B": 56,
+      "C": 60,
+      "D": 60,
+      "E": 60,
+      "F": 60,
+      "G": 60,
+      "H": 60,
+      "I": 60,
+      "J": 68
+     },
+     "adv": [
+      "freeze"
+     ],
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "B2",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "Row 1 is above B2, so the days stay.",
+     "Column A is to the left of B2, so the stops stay."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Selecting row 1, then Freeze Panes",
+     "why": "Excel freezes what is above the selection, and nothing is above row 1.",
+     "right": "Click A2, or choose Freeze Top Row"
+    },
+    {
+     "wrong": "Freezing to repeat headings on paper",
+     "why": "Freezing only changes the screen.",
+     "right": "Page Layout > Print Titles"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Only the headings",
+     "task": "<p>Freeze <strong>row 1</strong> and no columns.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Stop",
+       "B1": "Zone",
+       "C1": "Mon",
+       "D1": "Tue",
+       "E1": "Wed",
+       "F1": "Thu",
+       "G1": "Fri",
+       "H1": "Sat",
+       "I1": "Sun",
+       "J1": "Total",
+       "A2": "Harbour Gate",
+       "B2": "1",
+       "J2": "=SUM(C2:I2)",
+       "C2": "20",
+       "D2": "43",
+       "E2": "66",
+       "F2": "89",
+       "G2": "22",
+       "H2": "45",
+       "I2": "68",
+       "A3": "Mill Lane",
+       "B3": "2",
+       "J3": "=SUM(C3:I3)",
+       "C3": "57",
+       "D3": "85",
+       "E3": "23",
+       "F3": "51",
+       "G3": "79",
+       "H3": "107",
+       "I3": "45",
+       "A4": "Castle Hill",
+       "B4": "3",
+       "J4": "=SUM(C4:I4)",
+       "C4": "94",
+       "D4": "37",
+       "E4": "70",
+       "F4": "103",
+       "G4": "46",
+       "H4": "79",
+       "I4": "22",
+       "A5": "Fern Road",
+       "B5": "4",
+       "J5": "=SUM(C5:I5)",
+       "C5": "41",
+       "D5": "79",
+       "E5": "27",
+       "F5": "65",
+       "G5": "103",
+       "H5": "51",
+       "I5": "89",
+       "A6": "Museum",
+       "B6": "1",
+       "J6": "=SUM(C6:I6)",
+       "C6": "78",
+       "D6": "31",
+       "E6": "74",
+       "F6": "27",
+       "G6": "70",
+       "H6": "23",
+       "I6": "66",
+       "A7": "Old Pier",
+       "B7": "2",
+       "J7": "=SUM(C7:I7)",
+       "C7": "25",
+       "D7": "73",
+       "E7": "31",
+       "F7": "79",
+       "G7": "37",
+       "H7": "85",
+       "I7": "43",
+       "A8": "Park North",
+       "B8": "3",
+       "J8": "=SUM(C8:I8)",
+       "C8": "62",
+       "D8": "25",
+       "E8": "78",
+       "F8": "41",
+       "G8": "94",
+       "H8": "57",
+       "I8": "20",
+       "A9": "Park South",
+       "B9": "4",
+       "J9": "=SUM(C9:I9)",
+       "C9": "99",
+       "D9": "67",
+       "E9": "35",
+       "F9": "93",
+       "G9": "61",
+       "H9": "29",
+       "I9": "87",
+       "A10": "Station",
+       "B10": "1",
+       "J10": "=SUM(C10:I10)",
+       "C10": "46",
+       "D10": "109",
+       "E10": "82",
+       "F10": "55",
+       "G10": "28",
+       "H10": "91",
+       "I10": "64",
+       "A11": "Hospital",
+       "B11": "2",
+       "J11": "=SUM(C11:I11)",
+       "C11": "83",
+       "D11": "61",
+       "E11": "39",
+       "F11": "107",
+       "G11": "85",
+       "H11": "63",
+       "I11": "41",
+       "A12": "Library",
+       "B12": "3",
+       "J12": "=SUM(C12:I12)",
+       "C12": "30",
+       "D12": "103",
+       "E12": "86",
+       "F12": "69",
+       "G12": "52",
+       "H12": "35",
+       "I12": "108",
+       "A13": "Stadium",
+       "B13": "4",
+       "J13": "=SUM(C13:I13)",
+       "C13": "67",
+       "D13": "55",
+       "E13": "43",
+       "F13": "31",
+       "G13": "109",
+       "H13": "97",
+       "I13": "85",
+       "A14": "Lakeside",
+       "B14": "1",
+       "J14": "=SUM(C14:I14)",
+       "C14": "104",
+       "D14": "97",
+       "E14": "90",
+       "F14": "83",
+       "G14": "76",
+       "H14": "69",
+       "I14": "62",
+       "A15": "Maple Road",
+       "B15": "2",
+       "J15": "=SUM(C15:I15)",
+       "C15": "51",
+       "D15": "49",
+       "E15": "47",
+       "F15": "45",
+       "G15": "43",
+       "H15": "41",
+       "I15": "39",
+       "A16": "City Hall",
+       "B16": "3",
+       "J16": "=SUM(C16:I16)",
+       "C16": "88",
+       "D16": "91",
+       "E16": "94",
+       "F16": "97",
+       "G16": "100",
+       "H16": "103",
+       "I16": "106",
+       "A17": "Rose Street",
+       "B17": "4",
+       "J17": "=SUM(C17:I17)",
+       "C17": "35",
+       "D17": "43",
+       "E17": "51",
+       "F17": "59",
+       "G17": "67",
+       "H17": "75",
+       "I17": "83",
+       "A18": "College",
+       "B18": "1",
+       "J18": "=SUM(C18:I18)",
+       "C18": "72",
+       "D18": "85",
+       "E18": "98",
+       "F18": "21",
+       "G18": "34",
+       "H18": "47",
+       "I18": "60",
+       "A19": "Fish Market",
+       "B19": "2",
+       "J19": "=SUM(C19:I19)",
+       "C19": "109",
+       "D19": "37",
+       "E19": "55",
+       "F19": "73",
+       "G19": "91",
+       "H19": "109",
+       "I19": "37",
+       "A20": "Bridge End",
+       "B20": "3",
+       "J20": "=SUM(C20:I20)",
+       "C20": "56",
+       "D20": "79",
+       "E20": "102",
+       "F20": "35",
+       "G20": "58",
+       "H20": "81",
+       "I20": "104",
+       "A21": "Airport",
+       "B21": "4",
+       "J21": "=SUM(C21:I21)",
+       "C21": "93",
+       "D21": "31",
+       "E21": "59",
+       "F21": "87",
+       "G21": "25",
+       "H21": "53",
+       "I21": "81",
+       "A22": "Windmill",
+       "B22": "1",
+       "J22": "=SUM(C22:I22)",
+       "C22": "40",
+       "D22": "73",
+       "E22": "106",
+       "F22": "49",
+       "G22": "82",
+       "H22": "25",
+       "I22": "58",
+       "A23": "Cliff Top",
+       "B23": "2",
+       "J23": "=SUM(C23:I23)",
+       "C23": "77",
+       "D23": "25",
+       "E23": "63",
+       "F23": "101",
+       "G23": "49",
+       "H23": "87",
+       "I23": "35",
+       "A24": "Town Farm",
+       "B24": "3",
+       "J24": "=SUM(C24:I24)",
+       "C24": "24",
+       "D24": "67",
+       "E24": "20",
+       "F24": "63",
+       "G24": "106",
+       "H24": "59",
+       "I24": "102",
+       "A25": "Beach Road",
+       "B25": "4",
+       "J25": "=SUM(C25:I25)",
+       "C25": "61",
+       "D25": "109",
+       "E25": "67",
+       "F25": "25",
+       "G25": "73",
+       "H25": "31",
+       "I25": "79"
+      },
+      "cols": 10,
+      "rows": 25,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1",
+       "I1",
+       "J1"
+      ],
+      "widths": {
+       "A": 136,
+       "B": 56,
+       "C": 60,
+       "D": 60,
+       "E": 60,
+       "F": 60,
+       "G": 60,
+       "H": 60,
+       "I": 60,
+       "J": 68
+      },
+      "adv": [
+       "freeze"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Stop",
+       "B1": "Zone",
+       "C1": "Mon",
+       "D1": "Tue",
+       "E1": "Wed",
+       "F1": "Thu",
+       "G1": "Fri",
+       "H1": "Sat",
+       "I1": "Sun",
+       "J1": "Total",
+       "A2": "Harbour Gate",
+       "B2": "1",
+       "J2": "=SUM(C2:I2)",
+       "C2": "20",
+       "D2": "43",
+       "E2": "66",
+       "F2": "89",
+       "G2": "22",
+       "H2": "45",
+       "I2": "68",
+       "A3": "Mill Lane",
+       "B3": "2",
+       "J3": "=SUM(C3:I3)",
+       "C3": "57",
+       "D3": "85",
+       "E3": "23",
+       "F3": "51",
+       "G3": "79",
+       "H3": "107",
+       "I3": "45",
+       "A4": "Castle Hill",
+       "B4": "3",
+       "J4": "=SUM(C4:I4)",
+       "C4": "94",
+       "D4": "37",
+       "E4": "70",
+       "F4": "103",
+       "G4": "46",
+       "H4": "79",
+       "I4": "22",
+       "A5": "Fern Road",
+       "B5": "4",
+       "J5": "=SUM(C5:I5)",
+       "C5": "41",
+       "D5": "79",
+       "E5": "27",
+       "F5": "65",
+       "G5": "103",
+       "H5": "51",
+       "I5": "89",
+       "A6": "Museum",
+       "B6": "1",
+       "J6": "=SUM(C6:I6)",
+       "C6": "78",
+       "D6": "31",
+       "E6": "74",
+       "F6": "27",
+       "G6": "70",
+       "H6": "23",
+       "I6": "66",
+       "A7": "Old Pier",
+       "B7": "2",
+       "J7": "=SUM(C7:I7)",
+       "C7": "25",
+       "D7": "73",
+       "E7": "31",
+       "F7": "79",
+       "G7": "37",
+       "H7": "85",
+       "I7": "43",
+       "A8": "Park North",
+       "B8": "3",
+       "J8": "=SUM(C8:I8)",
+       "C8": "62",
+       "D8": "25",
+       "E8": "78",
+       "F8": "41",
+       "G8": "94",
+       "H8": "57",
+       "I8": "20",
+       "A9": "Park South",
+       "B9": "4",
+       "J9": "=SUM(C9:I9)",
+       "C9": "99",
+       "D9": "67",
+       "E9": "35",
+       "F9": "93",
+       "G9": "61",
+       "H9": "29",
+       "I9": "87",
+       "A10": "Station",
+       "B10": "1",
+       "J10": "=SUM(C10:I10)",
+       "C10": "46",
+       "D10": "109",
+       "E10": "82",
+       "F10": "55",
+       "G10": "28",
+       "H10": "91",
+       "I10": "64",
+       "A11": "Hospital",
+       "B11": "2",
+       "J11": "=SUM(C11:I11)",
+       "C11": "83",
+       "D11": "61",
+       "E11": "39",
+       "F11": "107",
+       "G11": "85",
+       "H11": "63",
+       "I11": "41",
+       "A12": "Library",
+       "B12": "3",
+       "J12": "=SUM(C12:I12)",
+       "C12": "30",
+       "D12": "103",
+       "E12": "86",
+       "F12": "69",
+       "G12": "52",
+       "H12": "35",
+       "I12": "108",
+       "A13": "Stadium",
+       "B13": "4",
+       "J13": "=SUM(C13:I13)",
+       "C13": "67",
+       "D13": "55",
+       "E13": "43",
+       "F13": "31",
+       "G13": "109",
+       "H13": "97",
+       "I13": "85",
+       "A14": "Lakeside",
+       "B14": "1",
+       "J14": "=SUM(C14:I14)",
+       "C14": "104",
+       "D14": "97",
+       "E14": "90",
+       "F14": "83",
+       "G14": "76",
+       "H14": "69",
+       "I14": "62",
+       "A15": "Maple Road",
+       "B15": "2",
+       "J15": "=SUM(C15:I15)",
+       "C15": "51",
+       "D15": "49",
+       "E15": "47",
+       "F15": "45",
+       "G15": "43",
+       "H15": "41",
+       "I15": "39",
+       "A16": "City Hall",
+       "B16": "3",
+       "J16": "=SUM(C16:I16)",
+       "C16": "88",
+       "D16": "91",
+       "E16": "94",
+       "F16": "97",
+       "G16": "100",
+       "H16": "103",
+       "I16": "106",
+       "A17": "Rose Street",
+       "B17": "4",
+       "J17": "=SUM(C17:I17)",
+       "C17": "35",
+       "D17": "43",
+       "E17": "51",
+       "F17": "59",
+       "G17": "67",
+       "H17": "75",
+       "I17": "83",
+       "A18": "College",
+       "B18": "1",
+       "J18": "=SUM(C18:I18)",
+       "C18": "72",
+       "D18": "85",
+       "E18": "98",
+       "F18": "21",
+       "G18": "34",
+       "H18": "47",
+       "I18": "60",
+       "A19": "Fish Market",
+       "B19": "2",
+       "J19": "=SUM(C19:I19)",
+       "C19": "109",
+       "D19": "37",
+       "E19": "55",
+       "F19": "73",
+       "G19": "91",
+       "H19": "109",
+       "I19": "37",
+       "A20": "Bridge End",
+       "B20": "3",
+       "J20": "=SUM(C20:I20)",
+       "C20": "56",
+       "D20": "79",
+       "E20": "102",
+       "F20": "35",
+       "G20": "58",
+       "H20": "81",
+       "I20": "104",
+       "A21": "Airport",
+       "B21": "4",
+       "J21": "=SUM(C21:I21)",
+       "C21": "93",
+       "D21": "31",
+       "E21": "59",
+       "F21": "87",
+       "G21": "25",
+       "H21": "53",
+       "I21": "81",
+       "A22": "Windmill",
+       "B22": "1",
+       "J22": "=SUM(C22:I22)",
+       "C22": "40",
+       "D22": "73",
+       "E22": "106",
+       "F22": "49",
+       "G22": "82",
+       "H22": "25",
+       "I22": "58",
+       "A23": "Cliff Top",
+       "B23": "2",
+       "J23": "=SUM(C23:I23)",
+       "C23": "77",
+       "D23": "25",
+       "E23": "63",
+       "F23": "101",
+       "G23": "49",
+       "H23": "87",
+       "I23": "35",
+       "A24": "Town Farm",
+       "B24": "3",
+       "J24": "=SUM(C24:I24)",
+       "C24": "24",
+       "D24": "67",
+       "E24": "20",
+       "F24": "63",
+       "G24": "106",
+       "H24": "59",
+       "I24": "102",
+       "A25": "Beach Road",
+       "B25": "4",
+       "J25": "=SUM(C25:I25)",
+       "C25": "61",
+       "D25": "109",
+       "E25": "67",
+       "F25": "25",
+       "G25": "73",
+       "H25": "31",
+       "I25": "79"
+      },
+      "cols": 10,
+      "rows": 25,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1",
+       "I1",
+       "J1"
+      ],
+      "widths": {
+       "A": 136,
+       "B": 56,
+       "C": 60,
+       "D": 60,
+       "E": 60,
+       "F": 60,
+       "G": 60,
+       "H": 60,
+       "I": 60,
+       "J": 68
+      },
+      "adv": [
+       "freeze"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "A2",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Choose Freeze Top Row. Clicking A2 and choosing Freeze Panes does the same thing.</p>"
+    }
+   ],
+   "remember": [
+    "Click the cell below the rows and to the right of the columns you want to keep on screen.",
+    "To freeze row 1 and column A, click B2 first.",
+    "Freezing changes what you see on screen, not the data or the printout."
+   ]
+  },
+  {
+   "id": "comments-and-notes",
+   "lesson": "comments-and-notes",
+   "title": "Comments and notes",
+   "intro": "<p>Both attach words to a cell. The difference is whether you want an answer.</p>",
+   "terms": [
+    {
+     "term": "Comment",
+     "say": "A message attached to a cell. Other people can reply to it.",
+     "eg": "“Is this price correct?”"
+    },
+    {
+     "term": "Note",
+     "say": "A short reminder attached to a cell. It has no reply box.",
+     "eg": "“Prices include tax”"
+    }
+   ],
+   "steps": [
+    "Select the cell.",
+    "Choose New Comment to ask or discuss, or New Note to explain.",
+    "Type your words. Say something the sheet does not show.",
+    "To remove it, select the cell and choose Delete."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/comment-or-note.svg",
+     "alt": "Two cells side by side. The comment asks a question and has a reply under it. The note is a short yellow reminder with no reply box",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Review > New Comment",
+    "win": "Ctrl + Shift + F2",
+    "note": "You can also right-click the cell and choose <strong>New Comment</strong>. Your name is shown on the comment."
+   },
+   "example": {
+    "title": "A strange measurement",
+    "intro": "<p>Click <strong>B4</strong> to read the comment and its reply, and <strong>B1</strong> to read the note.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Height",
+      "A2": "1",
+      "B2": "4",
+      "A3": "5",
+      "B3": "6",
+      "A4": "9",
+      "B4": "31"
+     },
+     "cols": 3,
+     "rows": 5,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "adv": [
+      "notes"
+     ],
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {
+       "B1": {
+        "t": "note",
+        "says": [
+         "Height in centimetres, from the soil to the top leaf."
+        ]
+       },
+       "B4": {
+        "t": "comment",
+        "says": [
+         "Is 31 correct? It was 6 last time.",
+         "No, it should be 13."
+        ]
+       }
+      },
+      "wprot": false
+     }
+    },
+    "explain": [
+     "The note gives the unit.",
+     "The comment asks a question, so it needs a reply.",
+     "The value in B4 is still 31. Someone must change it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using a note to ask a question",
+     "why": "A note has no reply box, so the answer has nowhere to go.",
+     "right": "Use a comment"
+    },
+    {
+     "wrong": "“This is the height”",
+     "why": "The heading already says so.",
+     "right": "“Height in centimetres”"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say where it came from",
+     "task": "<p>Add a <strong>note</strong> to <strong>A1</strong> that says day 1 is the day the seed was planted.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Height",
+       "A2": "1",
+       "B2": "4",
+       "A3": "5",
+       "B3": "6",
+       "A4": "9",
+       "B4": "31"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "notes"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Height",
+       "A2": "1",
+       "B2": "4",
+       "A3": "5",
+       "B3": "6",
+       "A4": "9",
+       "B4": "31"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "notes"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {
+        "A1": {
+         "t": "note",
+         "says": [
+          "Day 1 is the day the seed was planted."
+         ]
+        }
+       },
+       "wprot": false
+      }
+     },
+     "explain": "<p>Click A1, choose New Note and type the words. Click A1 again to read it.</p>"
+    }
+   ],
+   "remember": [
+    "Use a comment to discuss a cell. Use a note to explain it.",
+    "A comment or note does not change the value in the cell."
+   ]
+  },
+  {
+   "id": "protect-cells-and-sheets",
+   "lesson": "protect-cells-and-sheets",
+   "title": "Protect cells and sheets",
+   "intro": "<p>Protection works in two parts: a <strong>Locked</strong> setting on each cell, and <strong>Protect Sheet</strong>, which switches the locks on.</p>",
+   "terms": [
+    {
+     "term": "Locked cell",
+     "say": "A cell that cannot be changed once the sheet is protected.",
+     "eg": "Format Cells > Protection"
+    },
+    {
+     "term": "Unlocked cell",
+     "say": "A cell people can still change on a protected sheet.",
+     "eg": "An input cell"
+    },
+    {
+     "term": "Protect Sheet",
+     "say": "Turns on the locks for one sheet.",
+     "eg": "Review > Protect Sheet"
+    }
+   ],
+   "steps": [
+    "Select the cells people should type in.",
+    "Open Format Cells, choose the Protection tab and untick Locked.",
+    "Choose Review > Protect Sheet and click OK.",
+    "Test it: type in an input cell, then in a formula cell."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/lock-then-protect.svg",
+     "alt": "Three steps in order. Step 1: select the input cells. Step 2: untick Locked. Step 3: protect the sheet. The input cells can still be changed and the formula cannot",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Format > Format Cells > Protection",
+    "win": "Ctrl + 1",
+    "mac": "Command + 1",
+    "note": "Untick <strong>Locked</strong> for the input cells and click <strong>OK</strong>. Then choose <strong>Review &gt; Protect Sheet</strong>."
+   },
+   "example": {
+    "title": "A protected paint calculator",
+    "intro": "<p>Only <strong>B3</strong> and <strong>B4</strong> are unlocked.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Paint calculator",
+      "A3": "Wall area (m2)",
+      "B3": "36",
+      "A4": "Coats",
+      "B4": "2",
+      "A6": "Litres",
+      "B6": "=B3*B4/12"
+     },
+     "cols": 3,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "A6"
+     ],
+     "widths": {
+      "A": 138
+     },
+     "adv": [
+      "protect"
+     ],
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [
+       "B3",
+       "B4"
+      ],
+      "prot": true,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "The wall area and coats can be changed.",
+     "The formula in B6 cannot."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Protecting the sheet and nothing else",
+     "why": "Every cell starts locked, so nobody can type anywhere.",
+     "right": "Unlock the inputs first"
+    },
+    {
+     "wrong": "Protecting a sheet to hide data",
+     "why": "People can still read it and copy it.",
+     "right": "Use a password to open the file"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Safe calculator",
+     "task": "<p>Unlock only <strong>B3:B4</strong>, then protect the sheet.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Paint calculator",
+       "A3": "Wall area (m2)",
+       "B3": "36",
+       "A4": "Coats",
+       "B4": "2",
+       "A6": "Litres",
+       "B6": "=B3*B4/12"
+      },
+      "cols": 3,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "A6"
+      ],
+      "widths": {
+       "A": 138
+      },
+      "adv": [
+       "protect"
+      ],
+      "open": [
+       "B3",
+       "B4"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Paint calculator",
+       "A3": "Wall area (m2)",
+       "B3": "36",
+       "A4": "Coats",
+       "B4": "2",
+       "A6": "Litres",
+       "B6": "=B3*B4/12"
+      },
+      "cols": 3,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "A6"
+      ],
+      "widths": {
+       "A": 138
+      },
+      "adv": [
+       "protect"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [
+        "B3",
+        "B4"
+       ],
+       "prot": true,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Unlock first. Once the sheet is protected, the Protection box cannot be used.</p>"
+    }
+   ],
+   "remember": [
+    "Every cell starts locked, but the lock does nothing until you protect the sheet.",
+    "Unlock the input cells first, then protect the sheet.",
+    "Sheet protection stops mistakes. It does not keep data secret."
+   ]
+  },
+  {
+   "id": "protect-a-workbook",
+   "lesson": "protect-a-workbook",
+   "title": "Protect a workbook",
+   "intro": "<p>There are three kinds of protection. Choose the one that fits the problem.</p><ul><li><strong>Protect Sheet:</strong> the cells on one sheet.</li><li><strong>Protect Workbook:</strong> the sheet tabs.</li><li><strong>A password to open:</strong> the whole file.</li></ul>",
+   "terms": [
+    {
+     "term": "Protect Workbook",
+     "say": "Stops people adding, deleting, moving or renaming sheets.",
+     "eg": "Review > Protect Workbook"
+    },
+    {
+     "term": "Password to open",
+     "say": "A password needed before the file will open.",
+     "eg": "File > Info"
+    }
+   ],
+   "steps": [
+    "Give every sheet a clear name first.",
+    "Choose Review > Protect Workbook and click OK.",
+    "If the data is private, also add a password to open the file.",
+    "Keep the password somewhere safe."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/three-kinds-of-protection.svg",
+     "alt": "Three kinds of protection. Protect Sheet guards the cells. Protect Workbook guards the sheet tabs. A password to open guards the whole file",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Review > Protect Workbook",
+    "note": "Leave <strong>Structure</strong> ticked and click <strong>OK</strong>. A password is optional. Click the same button again to take the protection off."
+   },
+   "example": {
+    "title": "Reading goals",
+    "intro": "<p>The workbook is protected, so the sheets cannot be renamed. You can still read both sheets.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Reader",
+      "B1": "Pages",
+      "C1": "Days",
+      "A2": "Finn",
+      "B2": "240",
+      "C2": "=B2/Goal!B1"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "adv": [
+      "book"
+     ],
+     "other": {
+      "tab": "Books",
+      "name": "Goal",
+      "edit": true,
+      "cells": {
+       "A1": "Pages a day",
+       "B1": "30"
+      },
+      "bold": [
+       "A1"
+      ],
+      "widths": {
+       "A": 110
+      },
+      "dv": [],
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {}
+      }
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": true
+     }
+    },
+    "explain": [
+     "C2 uses B1 on the Goal sheet: 240 ÷ 30 = 8 days.",
+     "If someone could delete Goal, C2 would show #REF!."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Protect Workbook to stop people reading",
+     "why": "It guards only the sheet tabs. Anyone can open the file.",
+     "right": "A password to open"
+    },
+    {
+     "wrong": "Protect Workbook to guard a formula",
+     "why": "The cells can still be changed.",
+     "right": "Protect Sheet"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "A clearer name",
+     "task": "<p>Rename the <strong>Goal</strong> sheet to <strong>Daily goal</strong>, then protect the workbook.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Reader",
+       "B1": "Pages",
+       "C1": "Days",
+       "A2": "Finn",
+       "B2": "240",
+       "C2": "=B2/Goal!B1"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "adv": [
+       "book"
+      ],
+      "other": {
+       "tab": "Books",
+       "name": "Goal",
+       "edit": true,
+       "cells": {
+        "A1": "Pages a day",
+        "B1": "30"
+       },
+       "bold": [
+        "A1"
+       ],
+       "widths": {
+        "A": 110
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Reader",
+       "B1": "Pages",
+       "C1": "Days",
+       "A2": "Finn",
+       "B2": "240",
+       "C2": "=B2/'Daily goal'!B1"
+      },
+      "cols": 4,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "adv": [
+       "book"
+      ],
+      "other": {
+       "tab": "Books",
+       "name": "Daily goal",
+       "edit": true,
+       "cells": {
+        "A1": "Pages a day",
+        "B1": "30"
+       },
+       "bold": [
+        "A1"
+       ],
+       "widths": {
+        "A": 110
+       },
+       "dv": [],
+       "state": {
+        "fz": "",
+        "unlocked": [],
+        "prot": false,
+        "notes": {}
+       }
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": true
+      }
+     },
+     "explain": "<p>Excel changes the formula in C2 to =B2/'Daily goal'!B1 for you, with quotes because of the space.</p>"
+    }
+   ],
+   "remember": [
+    "Protect Sheet guards the cells. Protect Workbook guards the sheet tabs.",
+    "Only a password to open stops other people reading the file.",
+    "Keep passwords safe: Excel cannot tell you a lost one."
+   ]
+  },
+  {
+   "id": "design-for-the-user",
+   "lesson": "design-for-the-user",
+   "title": "Design for the user",
+   "intro": "<p>A good spreadsheet is easy for <strong>someone else</strong> to use. Plan it around them.</p>",
+   "terms": [
+    {
+     "term": "Audience",
+     "say": "The people who will use the spreadsheet.",
+     "eg": "Shop staff, scientists, young children"
+    },
+    {
+     "term": "Input message",
+     "say": "A hint that appears when someone selects a cell.",
+     "eg": "“Type a number from 1 to 10”"
+    }
+   ],
+   "steps": [
+    "Ask who will use it, and what they need to do.",
+    "Make separate areas for inputs, calculations and results.",
+    "Add an input message and a validation rule to each input.",
+    "Unlock the inputs and protect the sheet.",
+    "Ask a real user to try it."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/inputs-calculations-results.svg",
+     "alt": "A sheet split into three labelled areas: inputs that the user types, calculations that hold the formulas, and results that show the answer. An arrow goes from each area to the next",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Data Validation > Input Message",
+    "note": "Type a short <strong>Title</strong> and the <strong>Input message</strong>. The <strong>Settings</strong> tab holds the rule and the <strong>Error Alert</strong> tab holds the message for wrong data."
+   },
+   "example": {
+    "title": "A dog walk planner",
+    "intro": "<p>Click <strong>B3</strong> to see the input message. The sheet is protected.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Dog walk planner",
+      "A3": "Walks each day",
+      "B3": "2",
+      "A4": "Minutes each",
+      "B4": "25",
+      "A6": "Minutes a week",
+      "B6": "=B3*B4*7"
+     },
+     "cols": 4,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "A6"
+     ],
+     "widths": {
+      "A": 138
+     },
+     "valid": true,
+     "adv": [
+      "input",
+      "protect"
+     ],
+     "dv": [
+      {
+       "range": "B3",
+       "type": "whole",
+       "op": "between",
+       "a": 1,
+       "b": 5,
+       "style": "stop",
+       "title": "",
+       "msg": "Type a whole number from 1 to 5.",
+       "ititle": "Walks",
+       "imsg": "How many walks? Type 1 to 5."
+      }
+     ],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [
+       "B3",
+       "B4"
+      ],
+      "prot": true,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "The message appears when you select the cell.",
+     "Typing 9 brings up the error alert.",
+     "The formula in B6 is safe."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Inputs mixed in with formulas",
+     "why": "Users cannot tell where to type.",
+     "right": "Put all the inputs in one labelled area"
+    },
+    {
+     "wrong": "An error alert that says “Wrong”",
+     "why": "It does not help the user to fix it.",
+     "right": "“Type a whole number from 1 to 5.”"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Challenge",
+     "title": "Ready to share",
+     "task": "<p>Give <strong>B4</strong> a rule (a <strong>whole number</strong> between <strong>5</strong> and <strong>120</strong>) and an input message. Then unlock <strong>B3:B4</strong> and protect the sheet.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Dog walk planner",
+       "A3": "Walks each day",
+       "B3": "2",
+       "A4": "Minutes each",
+       "B4": "25",
+       "A6": "Minutes a week",
+       "B6": "=B3*B4*7"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "A6"
+      ],
+      "widths": {
+       "A": 138
+      },
+      "valid": true,
+      "adv": [
+       "input",
+       "protect"
+      ],
+      "open": [
+       "B3",
+       "B4"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Dog walk planner",
+       "A3": "Walks each day",
+       "B3": "2",
+       "A4": "Minutes each",
+       "B4": "25",
+       "A6": "Minutes a week",
+       "B6": "=B3*B4*7"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "A6"
+      ],
+      "widths": {
+       "A": 138
+      },
+      "valid": true,
+      "adv": [
+       "input",
+       "protect"
+      ],
+      "dv": [
+       {
+        "range": "B4",
+        "type": "whole",
+        "op": "between",
+        "a": 5,
+        "b": 120,
+        "style": "stop",
+        "title": "",
+        "msg": "",
+        "ititle": "Minutes",
+        "imsg": "Type a whole number from 5 to 120."
+       }
+      ],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [
+        "B3",
+        "B4"
+       ],
+       "prot": true,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Add the rule and the message first. You cannot change them after the sheet is protected.</p>"
+    }
+   ],
+   "remember": [
+    "Ask who will use the sheet and what they need to do.",
+    "Keep inputs, calculations and results in separate, labelled areas.",
+    "Use an input message to help before typing, and an error alert to stop wrong data.",
+    "Protect the formulas and leave only the input cells open."
+   ]
+  }
+ ]
+}

@@ -43,4 +43,17 @@ for k, (v, col) in enumerate((("order 3", BLUE), ("Quinn", GREEN))):
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "INNER JOIN: match two tables", 21, True)
 c.add(2, "section-2-joining.svg", p)
 
+# 3 Joining More Tables
+p = Pic("Four boxes in a chain, customers, orders, order_items and games, joined by three arrows. Below, a LEFT JOIN result shows Jack with NULL for his order")
+for k, (name, col) in enumerate((("customers", BLUE), ("orders", GREEN), ("order_items", AMBER), ("games", PURPLE))):
+    x, y = (20 if k in (0, 3) else 270), (20 if k < 2 else 86)
+    p.rect(x, y, 190, 42, col); p.text(x + 95, y + 28, name, 20, True)
+p.line("M216 41H262"); p.line("M365 66V80"); p.line("M264 107H218")
+for r, (a, b) in enumerate((("name", "order"), ("Vera", "1"), ("Vera", "58"), ("Jack", "NULL"))):
+    for k, v in enumerate((a, b)):
+        p.rect(140 + k * 100, 146 + r * 30, 100, 30, GREY if r == 0 else AMBER if r == 3 else WHITE, 0, 2)
+        p.text(190 + k * 100, 168 + r * 30, v, 18, bold=(r in (0, 3)))
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "LEFT JOIN: keep every row", 21, True)
+c.add(3, "section-3-more-tables.svg", p)
+
 c.patch()

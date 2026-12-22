@@ -1833,52 +1833,35 @@ html.js .print-btn {
 }
 
 /* ---------- Previous and Next buttons ----------
-   Two compact buttons side by side at every width (Mark, 22 Dec 2026). Resting: the card colour with a thin accent outline.
-   Mouse over, keyboard focus or a press on a touch screen: the accent colour sweeps across from the arrow, the text turns
-   to the opposite colour and the arrow stretches in its own direction. Accent = --accent-cyan: slate blue in light mode, teal in dark mode. */
+   Two solid buttons of the same size, side by side at every width (Mark, 22 Dec 2026). Resting: raised on a drop shadow.
+   Mouse over, keyboard focus or a press on a touch screen: the shadow goes and the button sinks into the page.
+   Long titles are shortened by generate.py (nav_title). */
 
 .guide-nav {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
-  margin: 28px 0 8px;
+  gap: 12px;
+  margin: 28px 0 14px;
 }
 
 .guide-nav-link {
-  --nav-fill: var(--accent-cyan);
-  --nav-on: #ffffff;                /* text on the filled button: 7.3:1 in light mode */
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  --nav-fill: #2f4f6f;
+  --nav-fill-on: #243d57;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   column-gap: 10px;
   align-items: center;
   align-content: start;
   padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--accent-cyan) 55%, var(--surface));
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--text);
+  border-radius: 8px;
+  background: var(--nav-fill);
+  box-shadow: 0 4px 0 rgba(15, 30, 48, 0.18), 0 8px 18px rgba(15, 30, 48, 0.28);
   text-decoration: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
 }
-:root:not([data-theme="light"]) .guide-nav-link { --nav-on: #0b2728; }
-
-/* The colour that sweeps across. It starts at the arrow's side. */
-.guide-nav-link::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--nav-fill);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.guide-nav-next::before { transform-origin: right; }
+:root:not([data-theme="light"]) .guide-nav-link { --nav-fill: #17525a; --nav-fill-on: #104047; }
 
 .guide-nav-next {
   grid-column: 2;                   /* a lone Next button keeps its place on the right */
@@ -1895,56 +1878,52 @@ html.js .print-btn {
   width: 20px;
   height: 20px;
   fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
+  stroke: #fbbf24;
+  stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
   overflow: visible;
-  color: var(--accent-cyan);
-  transition: color 0.18s ease;
 }
 .arrow-stem, .arrow-head { transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .guide-nav-prev .arrow-stem { transform-origin: 20px 12px; }
 .guide-nav-next .arrow-stem { transform-origin: 4px 12px; }
 
-.guide-nav-label { font-size: 0.85rem; line-height: 1.35; color: var(--text-muted); transition: color 0.18s ease; }
+/* Colours are set on the text itself, so link colours from other stylesheets cannot override them. */
+.guide-nav-label { font-size: 0.85rem; line-height: 1.35; color: #d3dde7; }
 .guide-nav-title {
   margin-top: 4px;
+  min-height: 2.6em;                /* two lines, so the buttons are the same height on every page */
+  color: #fff;
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.3;
-  display: -webkit-box;             /* four lines at most, so a long title cannot make the buttons tall */
+  display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 2;
   overflow: hidden;
   overflow-wrap: break-word;
 }
 
 .guide-nav-link:active,
-.guide-nav-link:focus-visible { color: var(--nav-on); border-color: var(--nav-fill); }
-.guide-nav-link:active::before,
-.guide-nav-link:focus-visible::before { transform: none; }
-.guide-nav-link:is(:active, :focus-visible) :is(.guide-nav-label, .guide-nav-arrow) { color: inherit; }
-.guide-nav-link:active::before { transition-duration: 0.12s; }   /* a press answers at once */
-.guide-nav-link:active { transform: scale(0.985); }
+.guide-nav-link:focus-visible { background: var(--nav-fill-on); box-shadow: 0 0 0 rgba(15, 30, 48, 0); transform: translateY(4px); }
 .guide-nav-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-
 @media (hover: hover) {
-  .guide-nav-link:hover { color: var(--nav-on); border-color: var(--nav-fill); }
-  .guide-nav-link:hover::before { transform: none; }
-  .guide-nav-link:hover :is(.guide-nav-label, .guide-nav-arrow) { color: inherit; }
+  .guide-nav-link:hover { background: var(--nav-fill-on); box-shadow: 0 0 0 rgba(15, 30, 48, 0); transform: translateY(4px); }
 }
 
-/* Tablet and up: the arrow sits beside both lines, and each button is only as wide as its text needs. */
+/* Phones: smaller titles, and a third line on the narrowest screens, so shortened titles are never cut off. */
+@media (max-width: 767.98px) { .guide-nav-link { padding-inline: 10px; } .guide-nav-title { font-size: 0.875rem; } }
+@media (max-width: 359.98px) { .guide-nav-title { min-height: 3.9em; -webkit-line-clamp: 3; } }
+
+/* Tablet and up: the arrow sits beside both lines, and the two buttons share one fixed width. */
 @media (min-width: 768px) {
-  .guide-nav { gap: 16px; }
-  .guide-nav-link { justify-self: start; column-gap: 14px; min-width: 200px; max-width: 100%; padding: 9px 16px 10px; }
-  .guide-nav-next { justify-self: end; }
+  .guide-nav { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: space-between; gap: 16px; }
+  .guide-nav-link { column-gap: 14px; padding: 10px 16px; }
   .guide-nav-arrow { grid-row: 1 / span 2; }
   .guide-nav-prev :is(.guide-nav-label, .guide-nav-title) { grid-column: 2; }
   .guide-nav-next :is(.guide-nav-label, .guide-nav-title) { grid-column: 1; }
   .guide-nav-next .guide-nav-arrow { grid-column: 2; }
-  .guide-nav-title { margin-top: 0; }
+  .guide-nav-title { margin-top: 0; min-height: 0; -webkit-line-clamp: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1959,8 +1938,7 @@ html.js .print-btn {
   .guide-nav-next:hover .arrow-head { transform: translateX(5px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .guide-nav-link, .guide-nav-link::before { transition: none; }
-  .guide-nav-link:active { transform: none; }
+  .guide-nav-link { transition: none; }
 }
 
 @media print {
@@ -8428,6 +8406,31 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-static-name { margin: 16px 0 -14px; font-weight: 700; color: var(--title); }
 .xl-example.is-live .xl-static-name { display: none; }
 .xl-know { margin-bottom: 1rem; }
+/* Excel Advanced (js/excel-advanced.js): frozen panes, comment and note marks, the note box, input messages */
+.xl-rb-adv, .xl-rb-f4 { font-size: 0.85rem; }
+.xl-rb-f4 { font-weight: 700; }
+.xl-cell.is-frozen { position: sticky; z-index: 1; }
+.xl-cell.is-frozen2, .xl-grid .xl-rowhead.is-frozen2 { z-index: 2; }
+.xl-grid thead .xl-colhead.is-frozen3 { z-index: 3; }
+.xl-grid thead .xl-corner { z-index: 4; }
+.xl-cell.is-fzrow { border-bottom-color: #595959; }
+.xl-cell.is-fzcol { border-right-color: #595959; }
+.xl-cell.is-frozen.is-sel, .xl-cell.is-frozen.is-inrange, .xl-cell.is-frozen.is-refsel { background-color: color-mix(in srgb, var(--xl-green) 10%, var(--surface)); }   /* solid, so nothing shows through while scrolling */
+.xl-cell.has-note::before, .xl-cell.has-comment::before { content: ""; position: absolute; top: 0; right: 0; border: 5px solid; border-color: #d00000 #d00000 transparent transparent; pointer-events: none; }
+.xl-cell.has-comment::before { width: 9px; height: 8px; border: 0; background: #7c3aed; clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 70%, 0 70%); }
+.xl-callout { max-width: 30rem; margin: 8px 0 0; padding: 8px 12px; color: #1f1f1f; border: 1px solid #a08a2c; border-radius: 4px; background: #fffbd6; }
+.xl-callout--comment { background: #ffffff; border-color: #7c3aed; }
+.xl-callout[hidden], .xl-intip[hidden] { display: none; }
+.xl-callout p { margin: 0 0 4px; color: #1f1f1f; overflow-wrap: anywhere; }
+.xl-callout .xl-callout-title { font-weight: 700; }
+.xl-callout .xl-callout-reply { padding-left: 14px; border-left: 3px solid #7c3aed; }
+.xl-callout-row { display: flex; gap: 8px; margin-top: 6px; }
+.xl-callout-row .xl-dv-in { flex: 1 1 auto; min-width: 0; min-height: 40px; color: #1f1f1f; background: #ffffff; }
+.xl-intip { position: absolute; z-index: 5; box-sizing: border-box; max-width: 13rem; padding: 5px 8px; font-size: 0.85rem; line-height: 1.35; color: #1f1f1f; background: #fffbd6; border: 1px solid #a08a2c;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); pointer-events: none; }
+.xl-intip strong { display: block; }
+.xl-note-text { resize: vertical; min-height: 60px; }
+.xl-notebox .xl-panel-field { margin: 0 0 8px; }
 .xl-inexcel.xl-exam { border-color: #b45309; background: color-mix(in srgb, #f59e0b 12%, var(--surface)); }
 .xl-exam-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #b45309; color: #fff; font-weight: 800; flex: 0 0 auto; }
 .xl-sc-list { margin: 0 0 1rem; padding-left: 1.4rem; }
