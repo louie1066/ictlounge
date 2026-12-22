@@ -5020,11 +5020,37 @@
   /* "Check what you know" on the Excel Intermediate and Advanced start pages ([data-xl-selfcheck], made by generate.py pc_before_you_start).
      One click marks every question like the unit tests: the right option goes green, a wrong choice goes red, and each wrong answer links to
      the lesson that teaches the skill. The score line links to the first wrong answer, and the button becomes Try again. Answers are not
-     saved, and the quiz starts closed on every page load. */
+     saved, and the quiz starts closed on every page load. The options are shuffled on every page load and every Try again. */
+  function mixed(list) {   // a shuffled copy (Fisher-Yates)
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // The place (0 = A) of the right answer in each of n questions: every letter is used about equally, and never twice in a row
+  function answerPlaces(n) {
+    var out;
+    do {
+      out = [];
+      while (out.length < n) { out = out.concat(mixed([0, 1, 2, 3])); }
+      out = out.slice(0, n);
+    } while (out.some(function (v, i) { return i && v === out[i - 1]; }));
+    return out;
+  }
+  function shuffleOptions(qs) {   // moves the options and letters them A to D again; each option keeps its value, so marking does not change
+    var places = answerPlaces(qs.length);
+    qs.forEach(function (q, n) {
+      var ul = q.querySelector(".quiz-options"), answer = q.getAttribute("data-answer"), right = null, rest = [];
+      Array.prototype.forEach.call(ul.children, function (li) { if (li.querySelector("input").value === answer) { right = li; } else { rest.push(li); } });
+      rest = mixed(rest);
+      rest.splice(Math.min(places[n], rest.length), 0, right);
+      rest.forEach(function (li, k) { li.querySelector(".quiz-letter").textContent = "ABCD".charAt(k); ul.appendChild(li); });
+    });
+  }
   function initSelfCheck() {
     Array.prototype.forEach.call(DOC.querySelectorAll("[data-xl-selfcheck]"), function (box) {
       var btn = box.querySelector("[data-xl-sc-check]"), out = box.querySelector(".xl-sc-result"), qs = Array.prototype.slice.call(box.querySelectorAll(".xl-sc-q"));
       var done = false;
+      shuffleOptions(qs);
       box.querySelector("[data-xl-sc-hide]").addEventListener("click", function () {   // the Hide link under the quiz
         var head = box.querySelector("summary");
         box.open = false;
@@ -5069,6 +5095,7 @@
           done = false;
           btn.textContent = "Check my answers";
           qs.forEach(function (q) { clear(q); q.querySelectorAll("input").forEach(function (i) { i.checked = false; }); });
+          shuffleOptions(qs);
           goTo(qs[0]);
           return;
         }

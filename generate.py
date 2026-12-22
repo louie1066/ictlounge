@@ -6837,7 +6837,7 @@ def pc_device_note(course):
     return f'<p class="xl-device-note">{note}</p>\n' if note else ""
 
 
-SELFCHECK_POS = [1, 3, 0, 2, 3, 1, 2, 0]   # the place (0 = A) of the right answer in each "Check what you know" question, so no letter is favoured
+SELFCHECK_POS = [1, 3, 0, 2, 3, 1, 2, 0]   # the place (0 = A) of the right answer in each "Check what you know" question, so no letter is favoured. js/excel-course.js shuffles them again on every visit; this order shows when scripts are off
 
 
 def pc_before_you_start(course):
