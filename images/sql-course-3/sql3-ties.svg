@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three ways to number the Sport games. Turbo Club sold 10 and is 1 in all three columns. Candy League and Garden Club both sold 8: ROW_NUMBER gives 2 and 3, RANK gives 2 and 2, and DENSE_RANK gives 2 and 2. Jungle Club sold 6: it gets 4, 4 and 3. Jungle League sold 2: it gets 5, 5 and 4.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What happens to a tie?</text>
+  <text x="312" y="80" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ROW_</text>
+  <text x="312" y="102" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NUMBER</text>
+  <text x="428" y="102" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RANK</text>
+  <text x="552" y="80" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DENSE_</text>
+  <text x="552" y="102" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RANK</text>
+  <rect x="16" y="112" width="606" height="264" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="113" width="604" height="43" fill="#f1f5f9"/>
+  <text x="24" y="141.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="184" y="141.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">sold</text>
+  <text x="258" y="141.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="382" y="141.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="490" y="141.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="24" y="185.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Turbo Club</text>
+  <text x="184" y="185.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">10</text>
+  <text x="258" y="185.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="382" y="185.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="490" y="185.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="24" y="229.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Candy League</text>
+  <rect x="178" y="202" width="70" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="184" y="229.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">8</text>
+  <rect x="252" y="202" width="120" height="40" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="258" y="229.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="376" y="202" width="104" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="382" y="229.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="484" y="202" width="136" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="490" y="229.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="24" y="273.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Garden Club</text>
+  <rect x="178" y="246" width="70" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="184" y="273.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">8</text>
+  <rect x="252" y="246" width="120" height="40" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="258" y="273.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="376" y="246" width="104" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="382" y="273.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="484" y="246" width="136" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="490" y="273.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="24" y="317.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Jungle Club</text>
+  <text x="184" y="317.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">6</text>
+  <text x="258" y="317.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="376" y="290" width="104" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="382" y="317.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="484" y="290" width="136" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="490" y="317.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="24" y="361.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Jungle League</text>
+  <text x="184" y="361.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="258" y="361.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="382" y="361.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="490" y="361.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <path d="M176 112V376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M250 112V376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M374 112V376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M482 112V376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 156H622" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 200H622" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 244H622" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 288H622" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 332H622" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="312" y="398" font-size="18" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">tie is split</text>
+  <text x="428" y="398" font-size="18" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">gap: no 3</text>
+  <text x="552" y="398" font-size="18" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">no gap</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Decide what a tie should do, then choose.</text>
+</svg>

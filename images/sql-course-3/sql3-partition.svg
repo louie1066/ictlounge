@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One window for each genre. The Adventure rows are one partition, and each has the average 22.74. The Music row is a partition on its own, with the average 29.99. The Sport rows are one partition, and each has the average 28.99.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each genre has its own window</text>
+  <rect x="16" y="58" width="508" height="341" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="59" width="506" height="30" fill="#f1f5f9"/>
+  <text x="24" y="79.08" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <text x="154" y="79.08" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="332" y="79.08" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="422" y="79.08" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">average</text>
+  <rect x="18" y="91" width="126" height="27" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="24" y="110.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Adventure</text>
+  <text x="154" y="110.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Moon Quest</text>
+  <text x="332" y="110.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">49.99</text>
+  <rect x="416" y="91" width="106" height="27" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="422" y="110.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">22.74</text>
+  <rect x="18" y="122" width="126" height="27" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="24" y="141.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Adventure</text>
+  <text x="154" y="141.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Comet Explorers</text>
+  <text x="332" y="141.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">24.99</text>
+  <rect x="416" y="122" width="106" height="27" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="422" y="141.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">22.74</text>
+  <rect x="18" y="153" width="126" height="27" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="24" y="172.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Adventure</text>
+  <text x="154" y="172.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Garden Rescue</text>
+  <text x="332" y="172.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">7.99</text>
+  <rect x="416" y="153" width="106" height="27" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="422" y="172.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">22.74</text>
+  <rect x="18" y="184" width="126" height="27" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="24" y="203.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Adventure</text>
+  <text x="154" y="203.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Tiny Quest</text>
+  <text x="332" y="203.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">7.99</text>
+  <rect x="416" y="184" width="106" height="27" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="422" y="203.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">22.74</text>
+  <rect x="18" y="215" width="126" height="27" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="24" y="234.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Music</text>
+  <text x="154" y="234.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Drum Planet</text>
+  <text x="332" y="234.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <rect x="416" y="215" width="106" height="27" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="422" y="234.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <rect x="18" y="246" width="126" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="265.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <text x="154" y="265.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Garden Club</text>
+  <text x="332" y="265.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">49.99</text>
+  <rect x="416" y="246" width="106" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="422" y="265.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">28.99</text>
+  <rect x="18" y="277" width="126" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="296.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <text x="154" y="296.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Turbo Club</text>
+  <text x="332" y="296.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <rect x="416" y="277" width="106" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="422" y="296.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">28.99</text>
+  <rect x="18" y="308" width="126" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="327.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <text x="154" y="327.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Jungle League</text>
+  <text x="332" y="327.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">24.99</text>
+  <rect x="416" y="308" width="106" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="422" y="327.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">28.99</text>
+  <rect x="18" y="339" width="126" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="358.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <text x="154" y="358.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Candy League</text>
+  <text x="332" y="358.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">19.99</text>
+  <rect x="416" y="339" width="106" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="422" y="358.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">28.99</text>
+  <rect x="18" y="370" width="126" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="389.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <text x="154" y="389.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Jungle Club</text>
+  <text x="332" y="389.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">19.99</text>
+  <rect x="416" y="370" width="106" height="27" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="422" y="389.08" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">28.99</text>
+  <path d="M146 58V399" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M324 58V399" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M414 58V399" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 89H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 120H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 151H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 182H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 213H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 244H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 275H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 306H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 337H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 368H524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M534 94H544V208H534" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="552" y="158.0" font-size="19" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">4 games</text>
+  <path d="M534 218H544V239H534" fill="none" stroke="#6d28d9" stroke-width="3"/>
+  <text x="552" y="235.5" font-size="19" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">1 game</text>
+  <path d="M534 249H544V394H534" fill="none" stroke="#15803d" stroke-width="3"/>
+  <text x="552" y="328.5" font-size="19" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">5 games</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">PARTITION BY genre starts again for each genre.</text>
+</svg>

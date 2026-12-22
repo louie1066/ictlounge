@@ -364,6 +364,52 @@
     return null;
   }
 
+  // Help for windows (SQL Advanced, Section 3). windowSyntax: patterns that are always a syntax error. windowMessage: SQLite's own messages.
+  // stmt: the statement with text and comments blanked. Both return { at, html }, or null when the mistake is something else.
+  function windowSyntax(stmt) {
+    var m, x, ranks = "(ROW_NUMBER|DENSE_RANK|RANK)";
+    if ((m = /\b(ROW|DENSE)\s+(NUMBER|RANK)\s*\(/i.exec(stmt))) { return { at: m.index, html: "This name is one word, with an underscore: " + code((m[1] + "_" + m[2]).toUpperCase() + "()") + "." }; }
+    if ((m = new RegExp("\\b" + ranks + "\\s+OVER\\b", "i").exec(stmt))) { return { at: m.index, html: code(m[1].toUpperCase()) + " needs empty brackets after its name: " + code(m[1].toUpperCase() + "() OVER (...)") + "." }; }
+    if ((m = /\bOVER\s+(PARTITION|ORDER)\b/i.exec(stmt))) { return { at: m.index, html: "Put round brackets after OVER, around " + code(m[1].toUpperCase() + " BY") + ": " + code("OVER (" + m[1].toUpperCase() + " BY ...)") + "." }; }
+    if ((m = /\)\s*\(\s*(?:PARTITION|ORDER)\s+BY\b/i.exec(stmt))) { return { at: m.index, html: "The word " + code("OVER") + " is missing. Write it before the second bracket: " + code("OVER (...)") + "." }; }
+    if ((m = /\)\s*([A-Za-z]+)\s*\(\s*(?:\w+\s+BY\b|\))/i.exec(stmt)) && !KW_SET[m[1].toUpperCase()] && closest(m[1].toUpperCase(), ["OVER"])) { return { at: m.index + 1, html: "Is " + code(m[1]) + " a spelling mistake? Did you mean " + code("OVER") + "?" }; }
+    if (!/\bOVER\b/i.test(stmt)) { return null; }
+    if ((m = /\bOVER\s*\(\s*([A-Za-z]+)\s+BY\b/i.exec(stmt)) && !KW_SET[m[1].toUpperCase()] && (x = closest(m[1].toUpperCase(), ["PARTITION", "ORDER"]))) { return { at: m.index + m[0].search(/\(/) + 1, html: "Is " + code(m[1]) + " a spelling mistake? Did you mean " + code(x + " BY") + "?" }; }
+    if ((m = /\bPARTITION\s+(?!BY\b)\w+/i.exec(stmt))) { return { at: m.index, html: code("PARTITION BY") + " is two words. Add " + code("BY") + " after PARTITION." }; }
+    if ((m = /\bOVER\s*\(\s*GROUP\s+BY\b/i.exec(stmt))) { return { at: m.index + m[0].search(/GROUP/i), html: "A window uses " + code("PARTITION BY") + ", not GROUP BY. GROUP BY goes after FROM." }; }
+    if ((m = /\bOVER\s*\(\s*ORDER\s+BY\b[^()]*\bPARTITION\b/i.exec(stmt))) { return { at: m.index + m[0].length - 1, html: "Inside OVER, " + code("PARTITION BY") + " comes first, then " + code("ORDER BY") + "." }; }
+    if ((m = /\b(PARTITION|ORDER)\s+BY\s*\)/i.exec(stmt))) { return { at: m.index, html: "Write a column name after " + code(m[1].toUpperCase() + " BY") + "." }; }
+    return null;
+  }
+  function windowMessage(msg, stmt) {
+    var m, x, fn, inWhere = function (word) {   // the clause that cannot use a window
+      return [["WHERE", /\bWHERE\b/gi], ["HAVING", /\bHAVING\b/gi]].map(function (c) {
+        var hit, found = null;
+        while ((hit = c[1].exec(stmt))) { if (new RegExp("^[^;]*?\\b" + word + "\\b", "i").test(stmt.slice(hit.index).replace(/\b(GROUP|ORDER)\s+BY[\s\S]*$/i, ""))) { found = { name: c[0], at: hit.index }; } }
+        return found;
+      }).filter(Boolean)[0];
+    };
+    if ((m = /misuse of aliased window function (\w+)/i.exec(msg))) {
+      x = inWhere(m[1]);
+      return x ? { at: x.at, html: code(x.name) + " runs before the window, so it cannot see " + code(m[1]) + " yet. Put this query in a named step with " + code("WITH") + ", then use WHERE on that step." }
+        : { at: stmt.search(new RegExp("\\b" + m[1] + "\\b", "i")), html: code(m[1]) + " comes from a window, so it is not ready to use here. Make it in a named step first." };
+    }
+    if ((m = /misuse of window function (\w+)/i.exec(msg))) {
+      fn = m[1].toUpperCase();
+      x = new RegExp("\\b" + fn + "\\s*\\([^()]*\\)(?!\\s*OVER\\b)", "i").exec(stmt);
+      if (x && /^(ROW_NUMBER|RANK|DENSE_RANK|LAG|LEAD)$/.test(fn)) { return { at: x.index, html: code(fn + "()") + " works only with " + code("OVER") + ". Write " + code(fn + "() OVER (ORDER BY ...)") + "." }; }
+      x = inWhere(fn);
+      return x ? { at: x.at, html: code(x.name) + " runs before the window, so it cannot use " + code(fn) + " with OVER. Make the value in a named step with " + code("WITH") + ", then use WHERE on that step." }
+        : { at: Math.max(0, stmt.search(new RegExp("\\b" + fn + "\\b", "i"))), html: "A window function cannot go here. Make its value in a named step first, then use it in the main query." };
+    }
+    if ((m = /no such window: (\w+)/i.exec(msg))) { return { at: stmt.search(new RegExp("\\bOVER\\s*\\(?\\s*" + m[1] + "\\b", "i")), html: "Say what to do with " + code(m[1]) + ". Write " + code("OVER (PARTITION BY " + m[1] + ")") + " for groups, or " + code("OVER (ORDER BY " + m[1] + ")") + " for places." }; }
+    if ((m = /(\w+)\(\) may not be used as a window function/i.exec(msg))) { return { at: stmt.search(new RegExp("\\b" + m[1] + "\\b", "i")), html: code("OVER") + " goes straight after the function that reads many rows, such as AVG or SUM, not after " + code(m[1]) + ". " + (/^ROUND$/i.test(m[1]) ? "Write " + code("ROUND(AVG(price) OVER (), 2)") + "." : "Move it inside the brackets.") }; }
+    if ((m = /wrong number of arguments to function (SUM|AVG)\(\)/i.exec(msg)) && new RegExp("\\b" + m[1] + "\\s*\\(\\s*\\)", "i").test(stmt)) { return { at: stmt.search(new RegExp("\\b" + m[1] + "\\s*\\(", "i")), html: "Put a column name inside the brackets of " + code(m[1].toUpperCase() + "()") + "." }; }
+    if ((m = /wrong number of arguments to function (ROW_NUMBER|RANK|DENSE_RANK)\b/i.exec(msg))) { return { at: stmt.search(new RegExp("\\b" + m[1] + "\\b", "i")), html: "Leave the brackets of " + code(m[1].toUpperCase() + "()") + " empty. The column goes in ORDER BY, inside OVER." }; }
+    if (/DISTINCT is not supported for window functions/i.test(msg)) { return { at: stmt.search(/\bDISTINCT\b/i), html: code("DISTINCT") + " does not work in a function that has OVER. Take it out, or count in a named step first." }; }
+    return null;
+  }
+
   // Help for a column that the main query wants from a named step. sql: the statement. "" if the main query does not read from a step
   function stepColumnHelp(name, sql, schema) {
     var steps = stepsIn(sql), col = name.split(".").pop(), like = function (a) { return function (b) { return String(b).toLowerCase() === a.toLowerCase(); }; };
@@ -423,6 +469,8 @@
       var dotted = dottedHelp(m[1], steps.length && lineOfIndex(sql.slice(at), m[1], steps.end) > -1 ? sql.slice(at + steps.end) : sql.slice(at), schema, tables);
       if (dotted) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: dotted }; }
       var name = m[1].replace(/^\w+\./, ""), c = closest(name, columns);
+      // SELECT AVG(price) OVER () AS average, price - average: a new column's name does not work inside the same SELECT
+      if (/\bOVER\b/i.test(blank(sql).slice(at)) && new RegExp("\\bAS\\s+" + name + "\\b", "i").test(blank(sql).slice(at))) { return { line: lineOfWord(sql, name, at) || stmtLine, html: "The name " + code(name) + " is made in this SELECT, so you cannot use it here yet. Write the whole function again, or make " + code(name) + " in a named step first." }; }
       if (/^NU+L*$/i.test(name)) { return { line: lineOfWord(sql, name, at) || stmtLine, html: "There is no column called " + code(name) + ". Did you mean " + code("NULL") + "?" }; }
       var isWord = /^[A-Za-z]+$/.test(name) && !c;
       return { line: lineOfWord(sql, name, at) || stmtLine, html: "There is no column called " + code(name) + "." +
@@ -436,7 +484,7 @@
       var word = m[1], kw = /^[A-Za-z]+$/.test(word) && !KW_SET[word.toUpperCase()] ? closest(word.toUpperCase(), KEYWORDS) : "";
       var line = lineOfWord(sql, word, at) || stmtLine;
       var pre = blank(sql).slice(0, lineOfIndex(sql, word, at));
-      var pattern = withHelp(blank(sql).slice(at), word) || ruleHelp(blank(sql).slice(at), word) || patternHelp(blank(sql).slice(at), word);
+      var pattern = windowSyntax(blank(sql).slice(at)) || withHelp(blank(sql).slice(at), word) || ruleHelp(blank(sql).slice(at), word) || patternHelp(blank(sql).slice(at), word);
       if (pattern) { return { line: lineAt(sql, at + pattern.at), html: pattern.html }; }
       // SQLite names only the word it got stuck at. If that word is also in the SELECT line, the first one is the wrong place to look,
       // so mistakes after GROUP or BY are found by their own pattern
@@ -566,6 +614,8 @@
     if ((m = /no such (view|index): (\w+)/i.exec(msg))) {
       return { line: lineOfWord(sql, m[2], at) || stmtLine, html: "There is no " + m[1] + " called " + code(m[2]) + ". Check the spelling in the Tables panel." };
     }
+    var win = windowMessage(msg, blank(sql).slice(at));
+    if (win) { return { line: lineAt(sql, at + Math.max(0, win.at)), html: win.html }; }
     if (/row value misused/i.test(msg)) {
       return { line: stmtLine, html: "One value is compared with several columns. Ask for one column after the " + code("SELECT") + " in brackets." };
     }

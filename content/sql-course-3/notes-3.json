@@ -1,0 +1,708 @@
+{
+ "title": "Section 3 notes: Ranking with Windows",
+ "summary": "Step-by-step notes for Section 3: OVER and shares, PARTITION BY, ROW_NUMBER, RANK and DENSE_RANK, and the top 3 in each group, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "keep-every-row-with-over",
+   "lesson": "keep-every-row-with-over",
+   "title": "OVER and shares",
+   "intro": "<p>A <strong>window function</strong> finds a total, an average or a count, and keeps every row. To make one, write <strong>OVER ()</strong> after the function. You can then compare each row with the total, or work out its <strong>share</strong>.</p>",
+   "terms": [
+    {
+     "term": "Window function",
+     "say": "Works out a value from many rows, but keeps every row."
+    },
+    {
+     "term": "OVER ()",
+     "say": "Empty brackets mean: use all the rows."
+    },
+    {
+     "term": "Share of the total",
+     "say": "One part divided by the whole, as a percentage."
+    }
+   ],
+   "steps": [
+    "Write the columns you want to see.",
+    "Add a function, such as SUM(stock) or AVG(price).",
+    "Write OVER () straight after it, and give the column a name with AS.",
+    "For a share, multiply the part by 100.0 and divide by SUM(...) OVER ().",
+    "Use ROUND to tidy the answer."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-over.svg",
+     "alt": "GROUP BY or OVER. The shop has 4 Adventure games: Moon Quest 49.99, Comet Explorers 24.99, Garden Rescue 7.99 and Tiny Quest 7.99. GROUP BY gives one row, with the average price 22.74. OVER keeps all 4 rows, and puts the average 22.74 beside each one."
+    },
+    {
+     "src": "sql-course-3/sql3-share.svg",
+     "alt": "Share of the total stock. The shop has 876 games in stock. Racing has 232, which is 26.5%. Puzzle has 165, 18.8%. Platform has 148, 16.9%. Strategy has 122, 13.9%. Adventure has 103, 11.8%. Sport has 101, 11.5%. Music has 5, 0.6%."
+    }
+   ],
+   "example": {
+    "title": "each Puzzle game beside the Puzzle total",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change Puzzle to Sport.</p>",
+    "code": [
+     "SELECT title, stock,",
+     "  SUM(stock) OVER ()",
+     "    AS total",
+     "FROM games",
+     "WHERE genre = 'Puzzle';"
+    ],
+    "explain": [
+     "WHERE runs first, so the window has only the 6 Puzzle games.",
+     "Every row shows the same total, 165."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ROUND(AVG(price), 2) OVER ()",
+     "why": "OVER must come straight after AVG(price), not after ROUND.",
+     "right": "ROUND(AVG(price) OVER (), 2)"
+    },
+    {
+     "wrong": "total * 100\n  / SUM(total) OVER ()",
+     "why": "Whole numbers lose their decimals in SQLite.",
+     "right": "total * 100.0\n  / SUM(total) OVER ()"
+    }
+   ],
+   "remember": [
+    "GROUP BY gives one row for each group. A window function keeps every row.",
+    "Empty brackets, <code>OVER ()</code>, use all the rows.",
+    "Multiply by <code>100.0</code>, not <code>100</code>, or SQLite cuts off the decimals."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The biggest stock",
+     "task": "<p>Change this query, so that it shows the <strong>biggest</strong> stock beside each game, not the total.</p>",
+     "starter": [
+      "SELECT title, stock,",
+      "  SUM(stock) OVER ()",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title, stock,",
+      "  MAX(stock) OVER ()",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the name of the function changes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "OVER in the wrong place",
+     "task": "<p>This query should show the average price beside each game. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT title, price,",
+      "  ROUND(AVG(price), 2)",
+      "    OVER () AS average",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title, price,",
+      "  ROUND(AVG(price) OVER (), 2)",
+      "    AS average",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>OVER belongs to AVG, so it goes inside the brackets of ROUND.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Share of the customers",
+     "task": "<p>Show each <strong>city</strong>, and its <strong>share</strong> of the customers who have a city. Show a percentage rounded to 1 decimal place.</p>",
+     "starter": [
+      "-- Share of the customers"
+     ],
+     "solution": [
+      "-- Share of the customers",
+      "WITH cities AS (",
+      "  SELECT city,",
+      "    COUNT(*) AS total",
+      "  FROM customers",
+      "  WHERE city IS NOT NULL",
+      "  GROUP BY city)",
+      "SELECT city,",
+      "  ROUND(total * 100.0",
+      "    / SUM(total) OVER (), 1)",
+      "    AS share",
+      "FROM cities;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Count the customers for each city in a step.</li><li>Leave out the customers with no city in WHERE.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "a-window-for-each-group",
+   "lesson": "a-window-for-each-group",
+   "title": "PARTITION BY",
+   "intro": "<p><strong>PARTITION BY</strong> splits the window into groups. Each group is a <strong>partition</strong>, and the function starts again for each one. Use it to compare a row with the other rows in its own group.</p>",
+   "terms": [
+    {
+     "term": "PARTITION BY",
+     "say": "Splits the rows into groups for the window, but keeps every row."
+    },
+    {
+     "term": "Partition",
+     "say": "One group of rows inside a window."
+    }
+   ],
+   "steps": [
+    "Write the function, then OVER and an opening bracket.",
+    "Inside the bracket, write PARTITION BY and the column that makes the groups.",
+    "Close the bracket, and name the column with AS.",
+    "Sort by the same column, so that each group stays together."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-partition.svg",
+     "alt": "One window for each genre. The Adventure rows are one partition, and each has the average 22.74. The Music row is a partition on its own, with the average 29.99. The Sport rows are one partition, and each has the average 28.99."
+    }
+   ],
+   "example": {
+    "title": "games on the same platform",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change platform to genre in all three places.</p>",
+    "code": [
+     "SELECT platform, title,",
+     "  COUNT(*) OVER (",
+     "    PARTITION BY platform)",
+     "    AS games",
+     "FROM games",
+     "ORDER BY platform, title;"
+    ],
+    "explain": [
+     "Every Console row shows 10, and every PC row shows 7.",
+     "All 40 games are still in the list."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "AVG(price) OVER ()\n  PARTITION BY genre",
+     "why": "PARTITION BY is outside the brackets.",
+     "right": "AVG(price) OVER (\n  PARTITION BY genre)"
+    },
+    {
+     "wrong": "AVG(price) OVER (\n  GROUP BY genre)",
+     "why": "A window does not use GROUP BY.",
+     "right": "AVG(price) OVER (\n  PARTITION BY genre)"
+    }
+   ],
+   "remember": [
+    "PARTITION BY starts again for each group.",
+    "Use it to compare one row with its own group, such as a price with the average for its genre.",
+    "Put PARTITION BY inside the brackets after OVER."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Cheapest in the genre",
+     "task": "<p>Change this query, so that it shows the <strong>cheapest</strong> price in each genre, not the dearest.</p>",
+     "starter": [
+      "SELECT title, genre,",
+      "  MAX(price) OVER (",
+      "    PARTITION BY genre)",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title, genre,",
+      "  MIN(price) OVER (",
+      "    PARTITION BY genre)",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>MIN finds the smallest value.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The brackets are missing",
+     "task": "<p>This query should show the total stock for each genre beside every game. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT title, genre,",
+      "  SUM(stock) OVER",
+      "    PARTITION BY genre",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title, genre,",
+      "  SUM(stock) OVER (",
+      "    PARTITION BY genre)",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put round brackets around PARTITION BY genre.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Dearest in its genre",
+     "task": "<p>Show the <strong>genre</strong>, <strong>title</strong> and <strong>price</strong> of every game that has the <strong>highest price in its genre</strong>. Find the highest price with a window in a named step.</p>",
+     "starter": [
+      "-- Dearest in its genre"
+     ],
+     "solution": [
+      "-- Dearest in its genre",
+      "WITH prices AS (",
+      "  SELECT genre, title, price,",
+      "    MAX(price) OVER (",
+      "      PARTITION BY genre)",
+      "      AS highest",
+      "  FROM games)",
+      "SELECT genre, title, price",
+      "FROM prices",
+      "WHERE price = highest;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>In the step, put the highest price beside every game.</li><li>In the main query, keep the rows where the two prices are equal.</li><li>8 games: Strategy has two at 59.99.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "number-the-rows",
+   "lesson": "number-the-rows",
+   "title": "ROW_NUMBER",
+   "intro": "<p><strong>ROW_NUMBER()</strong> numbers the rows 1, 2, 3 and never repeats a number. The <strong>ORDER BY in OVER</strong> decides which row is number 1. A <strong>tie-breaker</strong> decides the order of equal rows.</p>",
+   "terms": [
+    {
+     "term": "ROW_NUMBER()",
+     "say": "Numbers the rows 1, 2, 3, and never repeats a number."
+    },
+    {
+     "term": "ORDER BY in OVER",
+     "say": "Decides which row gets number 1."
+    },
+    {
+     "term": "Tie-breaker",
+     "say": "A second column that decides the order of equal rows."
+    }
+   ],
+   "steps": [
+    "Write ROW_NUMBER() with empty brackets.",
+    "Write OVER and an opening bracket.",
+    "To start again for each group, write PARTITION BY and a column.",
+    "Write ORDER BY, the column that decides the order, and a tie-breaker.",
+    "At the end of the query, add an ORDER BY to sort the result."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-row-number.svg",
+     "alt": "Number the rows. Five games cost 59.99: Cloud Run, Lava Builder, Neon Tactics, Ocean Maze and Tiny Dash. ORDER BY price DESC, title puts them in A to Z order, so they get the numbers 1 to 5. Garden Club costs 49.99 and gets number 6."
+    }
+   ],
+   "example": {
+    "title": "number the PC games by price",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then take out DESC, and the cheapest game is number 1.</p>",
+    "code": [
+     "SELECT title, price,",
+     "  ROW_NUMBER() OVER (",
+     "    ORDER BY price DESC,",
+     "      title)",
+     "    AS place",
+     "FROM games",
+     "WHERE platform = 'PC'",
+     "ORDER BY place;"
+    ],
+    "explain": [
+     "WHERE keeps the 7 PC games, and then they are numbered.",
+     "The last line sorts the result by the numbers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ROW_NUMBER OVER (\n  ORDER BY price)",
+     "why": "The empty brackets are missing.",
+     "right": "ROW_NUMBER() OVER (\n  ORDER BY price)"
+    },
+    {
+     "wrong": "OVER (ORDER BY price\n  PARTITION BY genre)",
+     "why": "PARTITION BY must come first.",
+     "right": "OVER (PARTITION BY genre\n  ORDER BY price)"
+    }
+   ],
+   "remember": [
+    "ROW_NUMBER never repeats a number, even for a tie.",
+    "Add a tie-breaker, so the numbers are the same every time.",
+    "The ORDER BY in OVER gives the numbers. Add another ORDER BY at the end to sort the result."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Number by stock",
+     "task": "<p>Change this query, so that the game with the most <strong>stock</strong> is number 1. Keep title as the tie-breaker.</p>",
+     "starter": [
+      "SELECT title, stock,",
+      "  ROW_NUMBER() OVER (",
+      "    ORDER BY price DESC,",
+      "      title)",
+      "    AS place",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title, stock,",
+      "  ROW_NUMBER() OVER (",
+      "    ORDER BY stock DESC,",
+      "      title)",
+      "    AS place",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change price to stock inside OVER.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Brackets after the name",
+     "task": "<p>This query should number the customers in A to Z order of first name. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT first_name,",
+      "  ROW_NUMBER OVER (",
+      "    ORDER BY first_name)",
+      "FROM customers;"
+     ],
+     "solution": [
+      "SELECT first_name,",
+      "  ROW_NUMBER() OVER (",
+      "    ORDER BY first_name)",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>ROW_NUMBER is a function, so it needs brackets, even empty ones.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Newest order first",
+     "task": "<p>Number the orders of <strong>each customer</strong>, with their <strong>newest</strong> order as number 1. Show the customer_id, the order_date and the number.</p>",
+     "starter": [
+      "-- Newest order first"
+     ],
+     "solution": [
+      "-- Newest order first",
+      "SELECT customer_id,",
+      "  order_date,",
+      "  ROW_NUMBER() OVER (",
+      "    PARTITION BY customer_id",
+      "    ORDER BY order_date DESC)",
+      "    AS place",
+      "FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start again for each customer with PARTITION BY.</li><li>Use DESC to put the newest date first.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "ranks-and-ties",
+   "lesson": "ranks-and-ties",
+   "title": "RANK and DENSE_RANK",
+   "intro": "<p>When two rows are equal, it is a <strong>tie</strong>. <strong>RANK()</strong> and <strong>DENSE_RANK()</strong> give equal rows the same place. After a tie, RANK leaves a <strong>gap</strong>. DENSE_RANK does not.</p>",
+   "terms": [
+    {
+     "term": "Tie",
+     "say": "Two or more rows with the same value."
+    },
+    {
+     "term": "RANK()",
+     "say": "Gives equal rows the same place, then skips places."
+    },
+    {
+     "term": "DENSE_RANK()",
+     "say": "Gives equal rows the same place, and skips nothing."
+    },
+    {
+     "term": "Gap",
+     "say": "A place that nobody gets, because of a tie."
+    }
+   ],
+   "steps": [
+    "Decide what should happen to equal rows.",
+    "For different numbers, use ROW_NUMBER with a tie-breaker.",
+    "For places like a race (1, 2, 2, 4), use RANK.",
+    "For levels with no gaps (1, 2, 2, 3), use DENSE_RANK.",
+    "With RANK and DENSE_RANK, do not add a tie-breaker, because it splits the tie."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-ties.svg",
+     "alt": "Three ways to number the Sport games. Turbo Club sold 10 and is 1 in all three columns. Candy League and Garden Club both sold 8: ROW_NUMBER gives 2 and 3, RANK gives 2 and 2, and DENSE_RANK gives 2 and 2. Jungle Club sold 6: it gets 4, 4 and 3. Jungle League sold 2: it gets 5, 5 and 4."
+    }
+   ],
+   "example": {
+    "title": "the Puzzle chart",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change RANK to DENSE_RANK, and compare the places after the tie.</p>",
+    "code": [
+     "WITH sales AS (",
+     "  SELECT g.title, g.genre,",
+     "    SUM(i.quantity) AS sold",
+     "  FROM order_items AS i",
+     "  INNER JOIN games AS g",
+     "  ON i.game_id = g.game_id",
+     "  GROUP BY g.game_id,",
+     "    g.title, g.genre)",
+     "SELECT title, sold,",
+     "  RANK() OVER (",
+     "    ORDER BY sold DESC)",
+     "    AS place",
+     "FROM sales",
+     "WHERE genre = 'Puzzle';"
+    ],
+    "explain": [
+     "Bubble Tower and Frost Bakery both sold 9, so they share place 2.",
+     "There is no place 3."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "RANK() OVER ()",
+     "why": "With no ORDER BY, every row gets place 1.",
+     "right": "RANK() OVER (\n  ORDER BY sold DESC)"
+    },
+    {
+     "wrong": "RANK(sold) OVER (\n  ORDER BY sold DESC)",
+     "why": "The brackets of RANK stay empty. The column goes in ORDER BY.",
+     "right": "RANK() OVER (\n  ORDER BY sold DESC)"
+    }
+   ],
+   "remember": [
+    "ROW_NUMBER gives 1, 2, 3, 4. RANK gives 1, 2, 2, 4. DENSE_RANK gives 1, 2, 2, 3.",
+    "Use RANK for a competition, where two people can share second place.",
+    "RANK and DENSE_RANK need ORDER BY in OVER. Without it, every row gets place 1."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No gaps, please",
+     "task": "<p>Change this query, so that there are <strong>no gaps</strong> in the places.</p>",
+     "starter": [
+      "SELECT title, price,",
+      "  RANK() OVER (",
+      "    ORDER BY price DESC)",
+      "    AS place",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title, price,",
+      "  DENSE_RANK() OVER (",
+      "    ORDER BY price DESC)",
+      "    AS place",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change only the name of the function.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Everyone is first",
+     "task": "<p>This query should rank the PC games by stock, with the most stock first. Every game is place 1. Fix it.</p>",
+     "starter": [
+      "SELECT title, stock,",
+      "  RANK() OVER () AS place",
+      "FROM games",
+      "WHERE platform = 'PC';"
+     ],
+     "solution": [
+      "SELECT title, stock,",
+      "  RANK() OVER (",
+      "    ORDER BY stock DESC)",
+      "    AS place",
+      "FROM games",
+      "WHERE platform = 'PC';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The window does not say what to rank by.</li><li>Put ORDER BY stock DESC in the brackets after OVER.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Rank inside the genre",
+     "task": "<p>Rank the games by price <strong>inside each genre</strong>, with the dearest as place 1. Equal prices share a place, as in a race. Show the genre, title, price and place.</p>",
+     "starter": [
+      "-- Rank inside the genre"
+     ],
+     "solution": [
+      "-- Rank inside the genre",
+      "SELECT genre, title, price,",
+      "  RANK() OVER (",
+      "    PARTITION BY genre",
+      "    ORDER BY price DESC)",
+      "    AS place",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>As in a race means RANK.</li><li>Use PARTITION BY genre, then ORDER BY price DESC.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "top-3-in-every-genre",
+   "lesson": "top-3-in-every-genre",
+   "title": "The top 3 in each group",
+   "db": "shop-large",
+   "intro": "<p>WHERE runs before the window, so it cannot test a place. Rank the rows in a named step, then <strong>filter the step</strong>. With PARTITION BY in the step, you get the <strong>top 3 per group</strong>.</p>",
+   "terms": [
+    {
+     "term": "Filter a step",
+     "say": "Put the ranking in a named step, then use WHERE on that step."
+    },
+    {
+     "term": "Top 3 per group",
+     "say": "The best three rows from each group, not from the whole table."
+    }
+   ],
+   "steps": [
+    "If you need totals first, make a step for them, such as sales.",
+    "Make a step called ranked, with the place in it.",
+    "Use PARTITION BY for the group, and ORDER BY for the best first.",
+    "In the main query, read from ranked.",
+    "Write WHERE place <= 3."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-filter-step.svg",
+     "alt": "Why WHERE cannot see the place. In one query, SQL does FROM first, then WHERE, then OVER, so the place does not exist yet when WHERE runs. With a named step, the step called ranked makes the place first. Then the main query reads from ranked, and WHERE place is less than or equal to 3 works."
+    },
+    {
+     "src": "sql-course-3/sql3-top-3.svg",
+     "alt": "The top 3 in three genres. Racing has 3 rows: Ocean Dash 379, River Pilots 374 and Puppy Pilots 373. Sport has 4 rows, because of ties: Planet League and Volcano Club share place 1 with 367, and Garden League and Laser Club 2 share place 3 with 361. Music has 1 row, Drum Planet with 290, because it has only one game."
+    }
+   ],
+   "example": {
+    "title": "the best seller in each genre",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change <code>= 1</code> to <code>&lt;= 2</code>.</p>",
+    "code": [
+     "WITH sales AS (",
+     "  SELECT g.title, g.genre,",
+     "    SUM(i.quantity) AS sold",
+     "  FROM order_items AS i",
+     "  INNER JOIN games AS g",
+     "  ON i.game_id = g.game_id",
+     "  GROUP BY g.game_id,",
+     "    g.title, g.genre),",
+     "ranked AS (",
+     "  SELECT genre, title,",
+     "    sold,",
+     "    RANK() OVER (",
+     "      PARTITION BY genre",
+     "      ORDER BY sold DESC)",
+     "      AS place",
+     "  FROM sales)",
+     "SELECT genre, place,",
+     "  title, sold",
+     "FROM ranked",
+     "WHERE place = 1",
+     "ORDER BY genre, place,",
+     "  title;"
+    ],
+    "explain": [
+     "The step sales counts the copies, and the step ranked gives the places.",
+     "There are 8 rows, because two Sport games share place 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT title,\n  RANK() OVER (\n    ORDER BY price DESC)\n    AS place\nFROM games\nWHERE place <= 3;",
+     "why": "WHERE runs before the place is made.",
+     "right": "WITH ranked AS (\n  SELECT title,\n    RANK() OVER (\n      ORDER BY price DESC)\n      AS place\n  FROM games)\nSELECT * FROM ranked\nWHERE place <= 3;"
+    },
+    {
+     "wrong": "ORDER BY sold DESC\nLIMIT 3",
+     "why": "This gives 3 rows in all, not 3 for each genre.",
+     "right": "PARTITION BY genre\nORDER BY sold DESC"
+    }
+   ],
+   "remember": [
+    "WHERE cannot use a window function, so rank in a named step first.",
+    "Then write <code>WHERE place &lt;= 3</code> in the main query.",
+    "With RANK, a tie can give you more than 3 rows in a group."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The top 5",
+     "task": "<p>Change this query, so that it shows places 1 to <strong>5</strong> in each genre.</p>",
+     "starter": [
+      "WITH sales AS (",
+      "  SELECT g.title, g.genre,",
+      "    SUM(i.quantity) AS sold",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY g.game_id,",
+      "    g.title, g.genre),",
+      "ranked AS (",
+      "  SELECT genre, title,",
+      "    sold,",
+      "    RANK() OVER (",
+      "      PARTITION BY genre",
+      "      ORDER BY sold DESC)",
+      "      AS place",
+      "  FROM sales)",
+      "SELECT genre, place,",
+      "  title, sold",
+      "FROM ranked",
+      "WHERE place <= 3",
+      "ORDER BY genre, place,",
+      "  title;"
+     ],
+     "solution": [
+      "WITH sales AS (",
+      "  SELECT g.title, g.genre,",
+      "    SUM(i.quantity) AS sold",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY g.game_id,",
+      "    g.title, g.genre),",
+      "ranked AS (",
+      "  SELECT genre, title,",
+      "    sold,",
+      "    RANK() OVER (",
+      "      PARTITION BY genre",
+      "      ORDER BY sold DESC)",
+      "      AS place",
+      "  FROM sales)",
+      "SELECT genre, place,",
+      "  title, sold",
+      "FROM ranked",
+      "WHERE place <= 5",
+      "ORDER BY genre, place,",
+      "  title;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change only the number in WHERE.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "WHERE is too early",
+     "task": "<p>This query should show the 5 games with the most stock. It stops with an error. Fix it with a named step.</p>",
+     "starter": [
+      "SELECT title, stock,",
+      "  ROW_NUMBER() OVER (",
+      "    ORDER BY stock DESC,",
+      "      title)",
+      "    AS place",
+      "FROM games",
+      "WHERE place <= 5;"
+     ],
+     "solution": [
+      "WITH ranked AS (",
+      "  SELECT title, stock,",
+      "    ROW_NUMBER() OVER (",
+      "      ORDER BY stock DESC,",
+      "        title)",
+      "      AS place",
+      "  FROM games)",
+      "SELECT * FROM ranked",
+      "WHERE place <= 5;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put everything above the WHERE line in WITH ranked AS ( ... ).</li><li>The main query is SELECT * FROM ranked, with the WHERE line.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The cheapest in each genre",
+     "task": "<p>Show <strong>one</strong> game for each genre: the <strong>cheapest</strong>. If prices are equal, take the first title in A to Z order. Show the genre, title and price.</p>",
+     "starter": [
+      "-- The cheapest in each genre"
+     ],
+     "solution": [
+      "-- The cheapest in each genre",
+      "WITH ranked AS (",
+      "  SELECT genre, title, price,",
+      "    ROW_NUMBER() OVER (",
+      "      PARTITION BY genre",
+      "      ORDER BY price, title)",
+      "      AS place",
+      "  FROM games)",
+      "SELECT genre, title, price",
+      "FROM ranked",
+      "WHERE place = 1;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Exactly one for each genre means ROW_NUMBER with a tie-breaker.</li><li>Cheapest first means no DESC.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
