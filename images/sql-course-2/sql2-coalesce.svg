@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>COALESCE fills in a NULL. Quinn's city is Stonehaven, so COALESCE(city, 'Not given') gives Stonehaven. Dev's city is NULL, so it gives the fallback value, Not given. The table itself does not change.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fill in a NULL</text>
+  <text x="130" y="78" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">In the table</text>
+  <rect x="20" y="90" width="224" height="144" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="21" y="91" width="222" height="47" fill="#f1f5f9"/>
+  <text x="28" y="122.64" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first</text>
+  <text x="118" y="122.64" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">city</text>
+  <text x="28" y="170.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Quinn</text>
+  <text x="118" y="170.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Stonehaven</text>
+  <text x="28" y="218.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dev</text>
+  <rect x="112" y="188" width="130" height="44" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="118" y="218.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">NULL</text>
+  <path d="M110 90V234" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 138H244" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 186H244" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="500" y="78" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">In the result</text>
+  <rect x="386" y="90" width="234" height="144" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="387" y="91" width="232" height="47" fill="#f1f5f9"/>
+  <text x="394" y="122.64" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first</text>
+  <text x="484" y="122.64" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">city</text>
+  <text x="394" y="170.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Quinn</text>
+  <text x="484" y="170.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Stonehaven</text>
+  <text x="394" y="218.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dev</text>
+  <rect x="478" y="188" width="140" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="484" y="218.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Not given</text>
+  <path d="M476 90V234" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M386 138H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M386 186H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M256 162H374" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M256 210H374" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="90" y="262" width="460" height="50" rx="10" fill="#0b1220"/>
+  <text x="110" y="294.0" font-size="23" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COALESCE</text>
+  <text x="220.39999999999998" y="294.0" font-size="23" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(city, </text>
+  <text x="317.0" y="294.0" font-size="23" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'Not given'</text>
+  <text x="468.79999999999995" y="294.0" font-size="23" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
+  <text x="320" y="350" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is the city NULL?</text>
+  <text x="320" y="380" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">No: use the city.    Yes: use the fallback value.</text>
+  <rect x="16" y="408" width="608" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">It changes what you see, not what is stored.</text>
+</svg>

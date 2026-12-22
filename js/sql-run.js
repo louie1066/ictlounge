@@ -175,6 +175,50 @@
     return home ? "The " + code(own.table) + " table has no column called " + code(part[1]) + ". It is in " + code(home.table) + ", so write " + code(home.as + "." + part[1]) + "." : "";
   }
 
+  // The first subquery in FROM (or JOIN): its short name, the column names it gives with AS, and where its brackets are. null if there is none
+  function derivedTable(sql) {
+    var text = blank(sql), m = /\b(?:FROM|JOIN)\s*\(\s*SELECT\b/i.exec(text), depth = 0, i;
+    if (!m) { return null; }
+    var open = m.index + m[0].indexOf("(");
+    for (i = open; i < text.length; i++) {
+      if (text[i] === "(") { depth++; } else if (text[i] === ")" && --depth === 0) { break; }
+    }
+    var as = /^\)\s*(?:AS\s+)?([A-Za-z_]\w*)/i.exec(text.slice(i)), names = [], n, re = /\bAS\s+([A-Za-z_]\w*)/gi, inside = text.slice(open, i);
+    while ((n = re.exec(inside))) { names.push(n[1]); }
+    return { as: as && !KW_SET[as[1].toUpperCase()] ? as[1] : "", names: names, outside: text.slice(0, open) + " " + text.slice(i) };
+  }
+
+  // Help for a column that the outer query wants from a subquery in FROM. "" if the name is not used outside the brackets
+  function derivedHelp(name, sql) {
+    var d = derivedTable(sql), part = name.split("."), col = part[part.length - 1];
+    if (!d || !new RegExp("\\b" + name.replace(".", "\\s*\\.\\s*") + "\\b", "i").test(d.outside)) { return ""; }
+    if (part.length === 2 && d.as && part[0].toLowerCase() !== d.as.toLowerCase()) { return "The subquery in FROM is called " + code(d.as) + ", so write " + code(d.as + "." + col) + "."; }
+    var near = closest(col, d.names);
+    return "The subquery in FROM has no column called " + code(col) + "." + (near ? " Did you mean " + code(near) + "?" : " Inside its brackets, give the column that name with AS, like " + code("COUNT(*) AS " + col) + ".");
+  }
+
+  // Help for a mistake in a CASE or a subquery, found by its pattern (SQLite names only the word it got stuck at). stmt is the statement
+  // with quoted text blanked out. Returns { at, html } or null
+  function patternHelp(stmt, word) {
+    var m, count = function (re) { return (stmt.match(re) || []).length; };
+    if (/^SELECT$/i.test(word) && (m = /(?:[=<>]|\b(?:IN|FROM))\s+SELECT\b/i.exec(stmt))) { return { at: m.index, html: "Put the subquery in round brackets, like " + code("(SELECT ...)") + "." }; }
+    if (word === "(" && (m = /\bNOT\s*\(\s*SELECT\b/i.exec(stmt))) { return { at: m.index, html: "The word " + code("IN") + " is missing. Write " + code("NOT IN") + " before the bracket." }; }
+    if (/^AS$/i.test(word) && /\bFROM\s*\(\s*SELECT\b/i.test(stmt) && count(/\(/g) > count(/\)/g) && (m = /\bAS\b(?!([\s\S]*\bAS\b))/i.exec(stmt))) {
+      return { at: m.index, html: "The bracket of the subquery is not closed. Put " + code(")") + " just before this " + code("AS") + "." };
+    }
+    if (word === ";" && (m = /;\s*\)/.exec(stmt))) { return { at: m.index, html: "Take out the semicolon inside the brackets. The semicolon goes at the very end." }; }
+    if (!/\b(CASE|WHEN)\b/i.test(stmt)) { return null; }
+    if (!/\bCASE\b/i.test(stmt)) { return { at: stmt.search(/\bWHEN\b/i), html: "Write " + code("CASE") + " before the first " + code("WHEN") + "." }; }
+    if (word === "," && (m = /,\s*(WHEN|ELSE|END)\b/i.exec(stmt))) { return { at: m.index, html: "Take out the comma before " + code(m[1].toUpperCase()) + ". There are no commas inside a CASE." }; }
+    if ((m = /\bWHEN\b(?:(?!\b(?:THEN|WHEN|ELSE|END)\b)[\s\S])*\b(?:WHEN|ELSE|END)\b/i.exec(stmt))) { return { at: m.index, html: "This " + code("WHEN") + " has no " + code("THEN") + ". Write " + code("THEN") + " and the value to show." }; }
+    if (/^THEN$/i.test(word) && count(/\bWHEN\b/gi) < count(/\bTHEN\b/gi)) { return { at: stmt.search(/\bTHEN\b/i), html: "Write " + code("WHEN") + " before the test." }; }
+    if (/^(AS|FROM|,|;)$/i.test(word) && count(/\bCASE\b/gi) > count(/\bEND\b/gi)) {
+      m = new RegExp((/^\w/.test(word) ? "\\b" : "") + word + (/^\w/.test(word) ? "\\b" : ""), "i").exec(stmt.slice(stmt.search(/\bCASE\b/i)));
+      return { at: stmt.search(/\bCASE\b/i) + (m ? m.index : 0), html: "The CASE is not finished. Write " + code("END") + " after the last value, then " + code("AS") + " and a name." };
+    }
+    return null;
+  }
+
   /* One plain sentence for an SQLite error. err: { message, at } (at: where the statement that failed starts in the code).
      schema: { tables: [{ name, columns: [{ name }] }] }. Returns { line, html }. */
   function explain(err, sql, schema) {
@@ -197,6 +241,8 @@
         (t ? " Did you mean " + code(t) + "?" : " Check the spelling in the Tables panel.") };
     }
     if ((m = /no such column: ([\w.]+)/i.exec(msg))) {
+      var derived = derivedHelp(m[1], sql.slice(at));
+      if (derived) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: derived }; }
       var dotted = dottedHelp(m[1], sql.slice(at), schema, tables);
       if (dotted) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: dotted }; }
       var name = m[1].replace(/^\w+\./, ""), c = closest(name, columns);
@@ -213,6 +259,8 @@
       var word = m[1], kw = /^[A-Za-z]+$/.test(word) && !KW_SET[word.toUpperCase()] ? closest(word.toUpperCase(), KEYWORDS) : "";
       var line = lineOfWord(sql, word, at) || stmtLine;
       var pre = blank(sql).slice(0, lineOfIndex(sql, word, at));
+      var pattern = patternHelp(blank(sql).slice(at), word);
+      if (pattern) { return { line: lineAt(sql, at + pattern.at), html: pattern.html }; }
       // SQLite names only the word it got stuck at. If that word is also in the SELECT line, the first one is the wrong place to look,
       // so mistakes after GROUP or BY are found by their own pattern
       if (/^[A-Za-z_]\w*$/.test(word) && !KW_SET[word.toUpperCase()]) {
@@ -347,7 +395,20 @@
       var ambName = (namesInQuery(sql.slice(at), tables).filter(function (u) { return u.table === ambTable; })[0] || { as: ambTable }).as;   // its short name, if it has one
       return { line: lineOfWord(sql, amb, at) || stmtLine, html: "Two tables have a column called " + code(amb) + ". Put the table name in front, like " + code(ambName + "." + amb) + "." };
     }
+    if ((m = /no such function: (\w+)/i.exec(msg))) {
+      var fn = closest(m[1].toUpperCase(), Object.keys(FUNCS));
+      return { line: lineOfWord(sql, m[1], at) || stmtLine, html: "SQL has no function called " + code(m[1]) + "." + (fn ? " Did you mean " + code(fn) + "?" : " Check the spelling.") };
+    }
+    if (/wrong number of arguments to function COALESCE/i.test(msg)) {
+      return { line: lineOfWord(sql, "COALESCE", at) || stmtLine, html: code("COALESCE") + " needs at least two values: the column, a comma, then what to show in place of NULL." };
+    }
     if (/misuse of aggregate/i.test(msg)) {
+      var inner = /\b(?:AVG|SUM|MIN|MAX|COUNT)\s*\(\s*(?:AVG|SUM|MIN|MAX|COUNT)\s*\(/i.exec(blank(sql).slice(at));
+      if (inner) { return { line: lineAt(sql, at + inner.index), html: "One total cannot go inside another. Work out the inside one first, in a subquery in " + code("FROM") + "." }; }
+      var compared = /[=<>]\s*((?:AVG|SUM|MIN|MAX|COUNT)\s*\([^)]*\))/i.exec(blank(sql).slice(at));
+      if (compared && /sql-course-2/.test(G.location && G.location.pathname || "")) {   // subqueries are not taught in SQL Basic
+        return { line: lineAt(sql, at + compared.index), html: code(compared[1]) + " cannot go straight into WHERE. Put it in a subquery, like " + code("(SELECT " + compared[1] + " FROM ...)") + "." };
+      }
       return { line: lineOfWord(sql, "WHERE", at) || stmtLine, html: "A total such as COUNT or SUM cannot go in WHERE. " + (/\bGROUP\s+BY\b/i.test(blank(sql)) ? "To test each group, use " + code("HAVING") + " after GROUP BY." : "Use it after SELECT instead.") };
     }
     if (/readonly|read-only/i.test(msg)) {

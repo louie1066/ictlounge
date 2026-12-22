@@ -1,0 +1,766 @@
+{
+ "title": "Section 4 notes: Subqueries and CASE",
+ "summary": "Step-by-step notes for Section 4: subqueries that give one value or a list, NOT IN and the NULL trap, a subquery in FROM, CASE WHEN and COALESCE, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "subquery-one-value",
+   "lesson": "subquery-one-value",
+   "title": "One value from a subquery",
+   "intro": "<p>A <strong>subquery</strong> is a query in brackets inside another query. SQL works it out first, then the <strong>outer query</strong> uses the answer. After =, &gt; or &lt; the subquery should give a <strong>single value</strong>, such as an average or a biggest number.</p>",
+   "terms": [
+    {
+     "term": "Subquery",
+     "say": "A query in brackets inside another query."
+    },
+    {
+     "term": "Outer query",
+     "say": "The main query. It uses the subquery's answer."
+    },
+    {
+     "term": "Single value",
+     "say": "One row and one column, so you can compare with it."
+    }
+   ],
+   "steps": [
+    "Write the subquery first, and run it on its own.",
+    "Check that it gives one row and one column.",
+    "Write the outer query, up to the sign: =, &gt; or &lt;.",
+    "Put the subquery after the sign, in round brackets."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-subquery.svg",
+     "alt": "How a subquery works. The outer query is SELECT title FROM games WHERE price is greater than the subquery. The subquery SELECT AVG(price) FROM games runs first and gives one value, 26.34. SQL puts that value in its place, so the outer query keeps games with a price over 26.34: 15 games."
+    }
+   ],
+   "example": {
+    "title": "games with the least stock",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change MIN to MAX.</p>",
+    "code": [
+     "SELECT title, stock",
+     "FROM games",
+     "WHERE stock = (",
+     "  SELECT MIN(stock)",
+     "  FROM games);"
+    ],
+    "explain": [
+     "The subquery gives 1, the smallest number in stock.",
+     "The outer query finds the game with that stock: Turbo Club."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE price > AVG(price)",
+     "why": "WHERE tests one row at a time, so it cannot work out an average of all the rows.",
+     "right": "WHERE price > (\n  SELECT AVG(price)\n  FROM games)"
+    },
+    {
+     "wrong": "WHERE price >\n  SELECT AVG(price)\n  FROM games",
+     "why": "The subquery has no brackets, so this is an error.",
+     "right": "WHERE price > (\n  SELECT AVG(price)\n  FROM games)"
+    }
+   ],
+   "remember": [
+    "Put the subquery in round brackets.",
+    "After =, &gt; or &lt;, the subquery should give one value.",
+    "<code>WHERE price &gt; AVG(price)</code> is an error. Use a subquery to get the average."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The cheapest games",
+     "task": "<p>Show the title and price of every game that has the lowest price. Use a subquery.</p>",
+     "starter": [
+      "-- The cheapest games"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price = (",
+      "  SELECT MIN(price)",
+      "  FROM games);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1 row: Rocket Maze, at 4.99.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The same price",
+     "task": "<p>Show the title of every game that costs the same as Comet Explorers. Do not type the price.</p>",
+     "starter": [
+      "-- The same price"
+     ],
+     "solution": [
+      "SELECT title",
+      "FROM games",
+      "WHERE price = (",
+      "  SELECT price",
+      "  FROM games",
+      "  WHERE title",
+      "    = 'Comet Explorers');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>6 rows, and Comet Explorers is one of them.</li><li>The title is there only once, so the subquery gives one value.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Dearer than the average Puzzle game",
+     "task": "<p>This query should show the Sport games that cost more than the average Puzzle game. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE genre = 'Sport'",
+      "AND price >",
+      "  SELECT AVG(price)",
+      "  FROM games",
+      "  WHERE genre = 'Puzzle';"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE genre = 'Sport'",
+      "AND price > (",
+      "  SELECT AVG(price)",
+      "  FROM games",
+      "  WHERE genre = 'Puzzle');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The subquery needs round brackets.</li><li>3 rows: the average Puzzle game costs 21.82.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "subquery-with-in",
+   "lesson": "subquery-with-in",
+   "title": "Subqueries with IN",
+   "intro": "<p>A <strong>list subquery</strong> gives one column with many rows. <code>IN</code> checks whether a value is in that list. Each row of the outer query is tested once, so nothing is shown twice. Use a join instead if you want to show columns from both tables.</p>",
+   "terms": [
+    {
+     "term": "List subquery",
+     "say": "A subquery that gives one column with many rows."
+    }
+   ],
+   "steps": [
+    "Ask which table has the rows you want to show. That is the outer query.",
+    "Find the key that both tables share, such as customer_id.",
+    "Write a subquery that gives a list of that key, and only that column.",
+    "Join the two with <code>WHERE</code>, the key and <code>IN</code>."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-list-subquery.svg",
+     "alt": "A list subquery. The subquery finds the customer_id for each order in November 2026: 8, 16, 22 and 22. The outer query keeps a customer if their customer_id is in the list. Sofia is 8, Vera is 16 and Ben is 22, so each is shown once: 3 rows."
+    }
+   ],
+   "example": {
+    "title": "customers with an order in October 2025",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change the month.</p>",
+    "code": [
+     "SELECT first_name, city",
+     "FROM customers",
+     "WHERE customer_id IN (",
+     "  SELECT customer_id",
+     "  FROM orders",
+     "  WHERE order_date",
+     "    LIKE '2025-10%');"
+    ],
+    "explain": [
+     "The date is in orders, but it is only a test, so no join is needed.",
+     "Both sides use customer_id."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE customer_id = (\n  SELECT customer_id\n  FROM orders)",
+     "why": "The subquery gives a list, but = checks only one value. SQLite uses the first one and gives no error.",
+     "right": "WHERE customer_id IN (\n  SELECT customer_id\n  FROM orders)"
+    },
+    {
+     "wrong": "IN (\n  SELECT order_id,\n    customer_id\n  FROM orders)",
+     "why": "The list must have only one column.",
+     "right": "IN (\n  SELECT customer_id\n  FROM orders)"
+    }
+   ],
+   "remember": [
+    "Use IN when the subquery can give more than one row.",
+    "The subquery must give only one column.",
+    "A subquery only tests rows. To show columns from both tables, use a join."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Order lines for PC games",
+     "task": "<p>Show every column of order_items for games on the PC platform. Use a subquery on games.</p>",
+     "starter": [
+      "-- Order lines for PC games"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM order_items",
+      "WHERE game_id IN (",
+      "  SELECT game_id",
+      "  FROM games",
+      "  WHERE platform = 'PC');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>22 rows.</li><li>The platform is in games, and game_id links the two tables.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the list",
+     "task": "<p>This query should show the title of every game in order 33, but it shows only one. Fix it.</p>",
+     "starter": [
+      "SELECT title",
+      "FROM games",
+      "WHERE game_id = (",
+      "  SELECT game_id",
+      "  FROM order_items",
+      "  WHERE order_id = 33);"
+     ],
+     "solution": [
+      "SELECT title",
+      "FROM games",
+      "WHERE game_id IN (",
+      "  SELECT game_id",
+      "  FROM order_items",
+      "  WHERE order_id = 33);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change = to IN, because the subquery gives a list.</li><li>6 rows.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Owen's games",
+     "task": "<p>Show the title of every game that the customer called Owen has bought. Use subqueries only, with no joins.</p>",
+     "starter": [
+      "-- Owen's games"
+     ],
+     "solution": [
+      "SELECT title",
+      "FROM games",
+      "WHERE game_id IN (",
+      "  SELECT game_id",
+      "  FROM order_items",
+      "  WHERE order_id IN (",
+      "    SELECT order_id",
+      "    FROM orders",
+      "    WHERE customer_id = 7));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Owen's customer_id is 7. You can use one more subquery to find it: SELECT customer_id FROM customers WHERE first_name = 'Owen'.</li><li>12 rows. He bought two of the games twice, and each one is shown once.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "not-in-and-null",
+   "lesson": "not-in-and-null",
+   "title": "NOT IN and the NULL trap",
+   "intro": "<p><strong>NOT IN</strong> keeps the rows whose value is not in the list. It is a quick way to find things that never happened. But NULL means \"not known\". If the list has one NULL in it, SQL can never be sure that a value is not in the list, so it shows no rows. This is the <strong>NULL trap</strong>.</p>",
+   "terms": [
+    {
+     "term": "NOT IN",
+     "say": "Keeps rows whose value is not in the list."
+    },
+    {
+     "term": "NULL trap",
+     "say": "One NULL in the list makes NOT IN show no rows."
+    }
+   ],
+   "steps": [
+    "Write the subquery that gives the list, and run it on its own.",
+    "Look for NULL in the list.",
+    "If the column can be empty, add <code>IS NOT NULL</code> inside the brackets.",
+    "Write the outer query with NOT IN."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-null-trap.svg",
+     "alt": "The NULL trap. The list has Seaview, Oakport, Millbridge and NULL. Is Hillcrest not in the list? It is not Seaview, not Oakport and not Millbridge, but SQL cannot tell if it is different from NULL. The answer is not known, so the row is not shown. With NULL taken out of the list, the answer is yes and the row is shown."
+    }
+   ],
+   "example": {
+    "title": "cities with nobody who joined in 2022",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take out the IS NOT NULL line, and watch the rows disappear. Remember to keep the closing bracket.</p>",
+    "code": [
+     "SELECT DISTINCT city",
+     "FROM customers",
+     "WHERE city NOT IN (",
+     "  SELECT city",
+     "  FROM customers",
+     "  WHERE joined LIKE '2022%'",
+     "  AND city IS NOT NULL",
+     ");"
+    ],
+    "explain": [
+     "4 cities are left: Stonehaven, Lakeside, Hillcrest and Brookfield.",
+     "Dev and Kai joined in 2022 with no city, so the list has a NULL without the last test."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE city NOT IN (\n  SELECT city\n  FROM customers)",
+     "why": "The city column has NULLs in it, so this shows no rows.",
+     "right": "WHERE city NOT IN (\n  SELECT city\n  FROM customers\n  WHERE city IS NOT NULL)"
+    },
+    {
+     "wrong": "WHERE game_id NOT (\n  SELECT game_id\n  FROM order_items)",
+     "why": "The word IN is missing, so this is an error.",
+     "right": "WHERE game_id NOT IN (\n  SELECT game_id\n  FROM order_items)"
+    }
+   ],
+   "remember": [
+    "NOT IN finds rows with no match, such as games never sold.",
+    "If the list has a NULL in it, NOT IN shows no rows, and there is no error.",
+    "Add WHERE ... IS NOT NULL inside the subquery to be safe."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Never sold",
+     "task": "<p>Show the title and price of every game that has never been sold. Use NOT IN.</p>",
+     "starter": [
+      "-- Never sold"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE game_id NOT IN (",
+      "  SELECT game_id",
+      "  FROM order_items);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1 row: Lava Builder.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Quiet since 2025",
+     "task": "<p>Show the first_name and last_name of every customer with no order in 2026.</p>",
+     "starter": [
+      "-- Quiet since 2025"
+     ],
+     "solution": [
+      "SELECT first_name, last_name",
+      "FROM customers",
+      "WHERE customer_id NOT IN (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "    >= '2026-01-01');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>4 rows. Jack is one of them, because he has never ordered.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Out of the trap",
+     "task": "<p>This query should show customers from cities with no orders in July 2025. It shows no rows. Fix it.</p>",
+     "starter": [
+      "SELECT first_name, city",
+      "FROM customers",
+      "WHERE city NOT IN (",
+      "  SELECT city",
+      "  FROM customers",
+      "  WHERE customer_id IN (",
+      "    SELECT customer_id",
+      "    FROM orders",
+      "    WHERE order_date",
+      "      LIKE '2025-07%')",
+      ");"
+     ],
+     "solution": [
+      "SELECT first_name, city",
+      "FROM customers",
+      "WHERE city NOT IN (",
+      "  SELECT city",
+      "  FROM customers",
+      "  WHERE customer_id IN (",
+      "    SELECT customer_id",
+      "    FROM orders",
+      "    WHERE order_date",
+      "      LIKE '2025-07%')",
+      "  AND city IS NOT NULL",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Dev and Kai ordered in July 2025, and they have no city.</li><li>11 rows.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "subquery-in-from",
+   "lesson": "subquery-in-from",
+   "title": "A subquery in FROM",
+   "intro": "<p>The answer to a query is a table, so you can put a query in FROM and use its answer as a table. This is a <strong>derived table</strong>. It lets you do a <strong>two-step sum</strong>, such as the average of a set of totals.</p>",
+   "terms": [
+    {
+     "term": "Derived table",
+     "say": "A subquery in FROM, used like a table."
+    },
+    {
+     "term": "Two-step sum",
+     "say": "Work out each group first, then use those answers."
+    }
+   ],
+   "steps": [
+    "Write the inside query. It gives one row for each group.",
+    "Give its worked-out column a name with AS.",
+    "Put it in FROM, in brackets, and give it a short name such as t.",
+    "Write the outer SELECT, using the names from inside."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-derived-table.svg",
+     "alt": "A subquery in FROM. Step 1: the subquery counts the orders for each customer and makes a small table called t, with a total for each customer: 4, 2 and more rows, 24 in all. Step 2: the outer query works out AVG(total) from that table. The answer is 2.5."
+    }
+   ],
+   "example": {
+    "title": "the most copies of one game",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change MAX to AVG.</p>",
+    "code": [
+     "SELECT MAX(copies)",
+     "FROM (",
+     "  SELECT SUM(quantity)",
+     "    AS copies",
+     "  FROM order_items",
+     "  GROUP BY game_id",
+     ") AS t;"
+    ],
+    "explain": [
+     "Inside: the copies sold for each game.",
+     "Outside: the biggest of those totals, 14."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT AVG(COUNT(*))",
+     "why": "SQL cannot work out an average of counts in one step.",
+     "right": "SELECT AVG(total)\nFROM (\n  SELECT COUNT(*) AS total\n  ...\n) AS t"
+    },
+    {
+     "wrong": "SELECT AVG(total)\nFROM (\n  SELECT COUNT(*)\n  ...\n) AS t",
+     "why": "The count has no name, so there is no column called total.",
+     "right": "SELECT AVG(total)\nFROM (\n  SELECT COUNT(*) AS total\n  ...\n) AS t"
+    }
+   ],
+   "remember": [
+    "A subquery in FROM works like a table.",
+    "Give it a short name with AS, and give its worked-out columns names too.",
+    "Use it for a sum of a sum, such as the average number of orders per customer."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The most orders",
+     "task": "<p>What is the most orders that one customer has placed? Show one number.</p>",
+     "starter": [
+      "-- The most orders"
+     ],
+     "solution": [
+      "SELECT MAX(total)",
+      "FROM (",
+      "  SELECT COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY customer_id",
+      ") AS t;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>5</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Customers in each city",
+     "task": "<p>How many customers live in each city, on average? Leave out customers with no city, and round to 1 decimal place.</p>",
+     "starter": [
+      "-- Customers in each city"
+     ],
+     "solution": [
+      "SELECT ROUND(AVG(people), 1)",
+      "FROM (",
+      "  SELECT COUNT(*) AS people",
+      "  FROM customers",
+      "  WHERE city IS NOT NULL",
+      "  GROUP BY city",
+      ") AS t;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3.3</li><li>23 customers live in 7 cities.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Big orders",
+     "task": "<p>How many orders come to more than 200, at today's prices? Work out the money for each order inside, then count outside.</p>",
+     "starter": [
+      "-- Big orders"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM (",
+      "  SELECT SUM(g.price",
+      "    * i.quantity) AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY i.order_id",
+      ") AS t",
+      "WHERE money > 200;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>7</li><li>The outer query can have its own WHERE line, after AS t.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "case-when",
+   "lesson": "case-when",
+   "title": "CASE WHEN",
+   "intro": "<p><strong>CASE</strong> chooses a value for each row. Each <strong>WHEN</strong> has a test, and <strong>THEN</strong> gives the value to use if it is true. <strong>ELSE</strong> covers every other row. Use CASE to put numbers or dates into <strong>bands</strong>.</p>",
+   "terms": [
+    {
+     "term": "CASE",
+     "say": "Chooses a value for each row. It finishes with END."
+    },
+    {
+     "term": "WHEN ... THEN",
+     "say": "A test, and the value to show if it is true."
+    },
+    {
+     "term": "ELSE",
+     "say": "The value to show if no test is true."
+    },
+    {
+     "term": "Band",
+     "say": "A named range of values."
+    }
+   ],
+   "steps": [
+    "Put a comma after the last column in SELECT, then write CASE.",
+    "Write a WHEN and a THEN for each test, in the right order. Do not put commas between them.",
+    "Write ELSE with the value for all the other rows.",
+    "Finish with END, AS and a name."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-case.svg",
+     "alt": "How CASE chooses a band. Test 1: is the price under 10? If yes, the band is Budget. If no, test 2: is the price under 40? If yes, the band is Standard. If no, ELSE gives Premium. A game at 7.99 stops at test 1, a game at 19.99 stops at test 2, and a game at 59.99 reaches ELSE."
+    }
+   ],
+   "example": {
+    "title": "customers by when they joined",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add a line that counts each group.</p>",
+    "code": [
+     "SELECT first_name, joined,",
+     "  CASE",
+     "    WHEN joined < '2023-01-01'",
+     "      THEN 'Old friend'",
+     "    WHEN joined < '2025-01-01'",
+     "      THEN 'Regular'",
+     "    ELSE 'New'",
+     "  END AS kind",
+     "FROM customers;"
+    ],
+    "explain": [
+     "The oldest date is tested first.",
+     "Dates are stored as year-month-day, so &lt; means earlier."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "CASE\n  WHEN price < 40\n    THEN 'Standard'\n  WHEN price < 10\n    THEN 'Budget'\nEND",
+     "why": "Every price under 10 is also under 40, so SQL never gets to Budget.",
+     "right": "CASE\n  WHEN price < 10\n    THEN 'Budget'\n  WHEN price < 40\n    THEN 'Standard'\nEND"
+    },
+    {
+     "wrong": "THEN Budget",
+     "why": "Budget is text, so it needs single quotes. Without them, SQL looks for a column called Budget.",
+     "right": "THEN 'Budget'"
+    }
+   ],
+   "remember": [
+    "SQL checks the WHEN lines from top to bottom and stops at the first true one.",
+    "With no ELSE, rows that match nothing get NULL.",
+    "Every CASE needs an END."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Big or small screen",
+     "task": "<p>Show the title and a column called screen. Console and PC games are <code>Big</code>, and the rest are <code>Small</code>.</p>",
+     "starter": [
+      "-- Big or small screen"
+     ],
+     "solution": [
+      "SELECT title,",
+      "  CASE",
+      "    WHEN platform",
+      "      IN ('Console', 'PC')",
+      "      THEN 'Big'",
+      "    ELSE 'Small'",
+      "  END AS screen",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>40 rows.</li><li>A WHEN test can use IN, AND and OR, just like WHERE.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Put the tests in order",
+     "task": "<p>This query should give 8 games the label <code>Low</code>, but it gives none. Fix it.</p>",
+     "starter": [
+      "SELECT title, stock,",
+      "  CASE",
+      "    WHEN stock < 30",
+      "      THEN 'Fine'",
+      "    WHEN stock < 10",
+      "      THEN 'Low'",
+      "    ELSE 'Lots'",
+      "  END AS level",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title, stock,",
+      "  CASE",
+      "    WHEN stock < 10",
+      "      THEN 'Low'",
+      "    WHEN stock < 30",
+      "      THEN 'Fine'",
+      "    ELSE 'Lots'",
+      "  END AS level",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Test for under 10 first.</li><li>The first true test wins.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Average stock in each band",
+     "task": "<p>Use the Budget, Standard and Premium bands from the lesson. Show each band and its average stock, with 1 decimal place.</p>",
+     "starter": [
+      "-- Average stock in each band"
+     ],
+     "solution": [
+      "SELECT",
+      "  CASE",
+      "    WHEN price < 10",
+      "      THEN 'Budget'",
+      "    WHEN price < 40",
+      "      THEN 'Standard'",
+      "    ELSE 'Premium'",
+      "  END AS band,",
+      "  ROUND(AVG(stock), 1)",
+      "FROM games",
+      "GROUP BY band;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3 rows, one for each band.</li><li>AVG works out one answer for each group.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "coalesce",
+   "lesson": "coalesce",
+   "title": "COALESCE",
+   "intro": "<p><strong>COALESCE</strong> takes a list of values and gives the first one that is not NULL. Use it to show a <strong>fallback value</strong> in a report, such as <code>Not given</code> or 0. The table itself does not change.</p>",
+   "terms": [
+    {
+     "term": "COALESCE",
+     "say": "Gives the first value that is not NULL."
+    },
+    {
+     "term": "Fallback value",
+     "say": "What to show in place of NULL."
+    }
+   ],
+   "steps": [
+    "Find the column that can be NULL.",
+    "Write COALESCE, a bracket and the column.",
+    "Write a comma and the fallback value, then close the bracket.",
+    "Name the new column with AS."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-coalesce.svg",
+     "alt": "COALESCE fills in a NULL. Quinn's city is Stonehaven, so COALESCE(city, 'Not given') gives Stonehaven. Dev's city is NULL, so it gives the fallback value, Not given. The table itself does not change."
+    }
+   ],
+   "example": {
+    "title": "copies sold for each PC game",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change PC to Console, and find the 0.</p>",
+    "code": [
+     "SELECT g.title,",
+     "  COALESCE(SUM(i.quantity), 0)",
+     "    AS copies",
+     "FROM games AS g",
+     "LEFT JOIN order_items AS i",
+     "ON g.game_id = i.game_id",
+     "WHERE g.platform = 'PC'",
+     "GROUP BY g.game_id, g.title;"
+    ],
+    "explain": [
+     "Every PC game has been sold, so the 0 is not needed here.",
+     "For Console games, Lava Builder shows 0 in place of NULL."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "COALESCE(city)",
+     "why": "There is no fallback value, so this is an error. COALESCE needs at least two values.",
+     "right": "COALESCE(city, 'Not given')"
+    },
+    {
+     "wrong": "COALESCE('Not given', city)",
+     "why": "The fallback is first and is never NULL, so every row says Not given.",
+     "right": "COALESCE(city, 'Not given')"
+    }
+   ],
+   "remember": [
+    "COALESCE gives the first value that is not NULL.",
+    "It changes what you see, not what is stored.",
+    "Use <code>COALESCE(SUM(...), 0)</code> to show 0 when nothing was sold."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Swap them round",
+     "task": "<p>This query says Unknown for every customer. Fix it, so that it shows the city if there is one.</p>",
+     "starter": [
+      "SELECT first_name,",
+      "  COALESCE('Unknown', city)",
+      "FROM customers;"
+     ],
+     "solution": [
+      "SELECT first_name,",
+      "  COALESCE(city, 'Unknown')",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put the column first and the fallback second.</li><li>Only Dev and Kai are Unknown.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The last order",
+     "task": "<p>Show each customer's first_name and the date of their newest order. If they have no orders, show <code>Never</code>.</p>",
+     "starter": [
+      "-- The last order"
+     ],
+     "solution": [
+      "SELECT c.first_name,",
+      "  COALESCE(MAX(o.order_date),",
+      "    'Never') AS last_order",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "GROUP BY c.customer_id,",
+      "  c.first_name;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>25 rows.</li><li>Jack shows Never. MAX finds the newest date for everyone else.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Orders by city",
+     "task": "<p>Show each city and its number of orders, biggest first. Show <code>Not given</code> for customers with no city, and keep cities with no orders.</p>",
+     "starter": [
+      "-- Orders by city"
+     ],
+     "solution": [
+      "SELECT",
+      "  COALESCE(c.city,",
+      "    'Not given') AS town,",
+      "  COUNT(o.order_id) AS total",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "GROUP BY town",
+      "ORDER BY total DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>8 rows.</li><li>Brookfield has 0. COUNT gives a true zero, so it does not need COALESCE.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
