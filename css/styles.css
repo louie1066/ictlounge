@@ -8605,3 +8605,19 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 
 /* Coding courses: "If you know Python" tip box */
 .pc-python { border: 1px solid var(--border); border-left: 4px solid var(--accent-cyan); border-radius: 8px; padding: 8px 12px; overflow-wrap: anywhere; }
+
+/* Excel for IGCSE ICT Section 8: page setup buttons and Print Preview */
+.xl-rb-pg { white-space: nowrap; }
+.xl-rs-pg .xl-rsel { min-height: 36px; }
+.xl-preview { margin: 0 0 8px; padding: 10px 12px; border: 2px solid var(--xl-green); border-radius: 6px; background: var(--surface); }
+.xl-preview[hidden] { display: none; }
+.xl-preview-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+.xl-preview-bar .quiz-button { margin: 0; }
+.xl-preview-info { margin: 0 0 8px; font-size: 0.95rem; }
+.xl-preview-pages { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-height: 560px; overflow: auto; padding: 10px; background: var(--table-head); border-radius: 6px; }
+.xl-preview-page { margin: 0; flex: 0 1 340px; max-width: 100%; text-align: center; font-size: 0.85rem; }
+.xl-preview-pages.is-landscape .xl-preview-page { flex-basis: 480px; }
+.xl-preview-pages.is-zoomed { justify-content: flex-start; flex-wrap: nowrap; flex-direction: column; }
+.xl-preview-pages.is-zoomed .xl-preview-page { flex: 0 0 auto; width: 794px; max-width: none; }
+.xl-preview-pages.is-zoomed.is-landscape .xl-preview-page { width: 1123px; }
+.xl-page { display: block; width: 100%; height: auto; border: 1px solid #888; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
