@@ -222,7 +222,19 @@
   {
    "number": 6,
    "title": "Lookups",
-   "summary": "Find a value in a table with VLOOKUP, HLOOKUP and XLOOKUP."
+   "summary": "Find a value in a table with VLOOKUP, HLOOKUP and XLOOKUP, skip empty rows with IF, and use a table on another sheet or in a CSV file.",
+   "picture": {
+    "src": "excel-igcse/section-6-lookups.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A price table with the code MUG found in the first column and its price 4 read from the third column by a VLOOKUP formula"
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "practice": {
+    "file": "excel-igcse/section-6-practice.xlsx",
+    "answer": "excel-igcse/section-6-model-answer.xlsx"
+   }
   },
   {
    "number": 7,

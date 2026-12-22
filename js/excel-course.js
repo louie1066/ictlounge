@@ -28,6 +28,9 @@
    "names": true adds the Formulas group (Define Name, Name Manager) and an Undo button, and lets the Name Box name the selected cells: type
    Sold and press Enter. "named": {"Sold": "B2:B9"} starts with names (see 3b). Names work in formulas, such as =SUM(Sold). Solution lines like
    "Name B2:B9 as Sold" and "Delete name Sold" are applied in order with the cell lines (check named_range, uses_name).
+   "other": {"name": "Prices", "tab": "Orders", "cells": {...}, "cols": 3, "rows": 6} adds a second sheet to look things up in (read only), with
+   sheet tabs under the grid ("tab" names the first one). A name that ends in .csv, such as "prices.csv", is another open file. Formulas
+   use it as Prices!$A$2:$C$6 or prices.csv!$A$2:$C$6, and a click or drag on it while typing a formula puts the reference in.
    "sort": true adds the Sort & Filter group (A to Z, Z to A, Sort, Filter, Clear) and an Undo button, and "filter": {"box": "A1:D9",
    "crit": {}} starts with filter arrows (see 4c). Solution lines like "Sort A2:D9 by C: Smallest to Largest" sort and filter. A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
 (function () {
@@ -110,7 +113,17 @@
   /* ---------- 3. Formula engine ---------- */
 
   function SyntaxErr(msg) { this.msg = msg; }
-  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK", "AND", "OR", "NOT"];
+  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK", "AND", "OR", "NOT", "VLOOKUP", "HLOOKUP", "XLOOKUP"];
+
+  /* A reference to another sheet or file: Prices!A2, 'Price list'!A2, prices.csv!A2 or [prices.csv]prices!A2. The key of such a cell is
+     the sheet's name in capitals, ! and the cell: PRICES!A2. */
+  var SHEET_NAME = /^(?:'(?:[^']|'')+'|\[[^\]]+\][A-Za-z0-9_.]*|[A-Za-z_][A-Za-z0-9_.]*)!/;
+  function sheetKey(text) {
+    var t = String(text).replace(/!$/, "").replace(/^'|'$/g, "").replace(/''/g, "'"), file = /^\[([^\]]+)\]/.exec(t);
+    return (file ? file[1] : t).toUpperCase();
+  }
+  function keyRef(key) { return parseRef(key.slice(key.lastIndexOf("!") + 1)); }   // "PRICES!A2" or "A2" -> {col: 1, row: 2}
+  function nodeKey(node, col, row) { return (node.sheet ? node.sheet + "!" : "") + refKey(col, row); }
 
   function tokenize(src) {
     var tokens = [], i = 0, m;
@@ -132,7 +145,8 @@
         tokens.push({ t: "str", v: str });
         i = j + 1;
         continue;
-      } else if ((m = /^\$?[A-Za-z]{1,3}\$?\d+(?![A-Za-z_(])/.exec(rest)) && parseRef(m[0])) { tokens.push({ t: "ref", v: m[0].toUpperCase() }); }
+      } else if ((m = SHEET_NAME.exec(rest))) { tokens.push({ t: "sheet", v: sheetKey(m[0]) }); }
+      else if ((m = /^\$?[A-Za-z]{1,3}\$?\d+(?![A-Za-z_(])/.exec(rest)) && parseRef(m[0])) { tokens.push({ t: "ref", v: m[0].toUpperCase() }); }
       else if ((m = /^[A-Za-z_][A-Za-z0-9_.]*/.exec(rest))) { tokens.push({ t: "id", v: m[0].toUpperCase() }); }
       else if ((m = /^(<>|<=|>=)/.exec(rest))) { tokens.push({ t: m[0] }); }
       else if ("+-*/^&=<>(),:%".indexOf(ch) !== -1) { tokens.push({ t: ch }); m = [ch]; }
@@ -177,6 +191,12 @@
     if (t.t === "str") { p.pos++; return { type: "str", v: t.v }; }
     if (t.t === "err") { p.pos++; return { type: "err", v: t.v }; }   // a reference that was copied off the sheet
     if (t.t === "(") { p.pos++; var inner = cmp(p); take(p, ")"); return inner; }
+    var sheet = "";
+    if (t.t === "sheet") {
+      sheet = t.v;
+      t = p.tokens[++p.pos];
+      if (!t || t.t !== "ref") { throw new SyntaxErr("A cell or range must come after the ! sign, like Prices!A2:B6."); }
+    }
     if (t.t === "ref") {
       p.pos++;
       var from = parseRef(t.v);
@@ -185,9 +205,9 @@
         var nt = p.tokens[p.pos];
         if (!nt || nt.t !== "ref") { throw new SyntaxErr("A range needs a cell on both sides of the colon, like B2:B6."); }
         p.pos++;
-        return { type: "range", from: from, to: parseRef(nt.v) };
+        return { type: "range", from: from, to: parseRef(nt.v), sheet: sheet };
       }
-      return { type: "ref", ref: from };
+      return { type: "ref", ref: from, sheet: sheet };
     }
     if (t.t === "id") {
       p.pos++;
@@ -256,7 +276,7 @@
     var c1 = Math.min(node.from.col, node.to.col), c2 = Math.max(node.from.col, node.to.col);
     var r1 = Math.min(node.from.row, node.to.row), r2 = Math.max(node.from.row, node.to.row);
     if ((c2 - c1 + 1) * (r2 - r1 + 1) > 20000) { throw new XlError("#VALUE!"); }   // far bigger than any practice sheet
-    for (var r = r1; r <= r2; r++) { for (var c = c1; c <= c2; c++) { out.push(refKey(c, r)); } }
+    for (var r = r1; r <= r2; r++) { for (var c = c1; c <= c2; c++) { out.push(nodeKey(node, c, r)); } }
     return out;
   }
 
@@ -288,7 +308,7 @@
       case "blank": return null;
       case "err": throw new XlError(node.v);
       case "name": throw new XlError("#NAME?");
-      case "ref": return get(refKey(node.ref.col, node.ref.row));
+      case "ref": return get(nodeKey(node, node.ref.col, node.ref.row));
       case "range": throw new XlError("#VALUE!");   // a range on its own, outside a function
       case "neg": return -toNum(evalNode(node.a, get));
       case "pct": return toNum(evalNode(node.a, get)) / 100;
@@ -318,7 +338,7 @@
   // The values of one function argument: a range gives every cell in it; anything else gives one value
   function argValues(arg, get) {
     if (arg.type === "range") { return { range: true, values: rangeCells(arg).map(get) }; }
-    if (arg.type === "ref") { return { range: true, values: [get(refKey(arg.ref.col, arg.ref.row))] }; }
+    if (arg.type === "ref") { return { range: true, values: [get(nodeKey(arg, arg.ref.col, arg.ref.row))] }; }
     return { range: false, values: [evalNode(arg, get)] };
   }
   function numbersOf(args, get) {
@@ -339,7 +359,7 @@
   // Ranges for the *IF and *IFS functions: the cell keys of a range or single cell, and its top-left corner
   function rangeKeysOf(arg) {
     if (arg.type === "range") { return rangeCells(arg); }
-    if (arg.type === "ref") { return [refKey(arg.ref.col, arg.ref.row)]; }
+    if (arg.type === "ref") { return [nodeKey(arg, arg.ref.col, arg.ref.row)]; }
     throw new XlError("#VALUE!");
   }
   function cornerOf(arg) {
@@ -348,7 +368,7 @@
   // The cells of `other` that sit at the same place as each of `keys`, which start at the corner of `base`
   function alignedKeys(keys, base, other) {
     var b = cornerOf(base), o = cornerOf(other);
-    return keys.map(function (k) { var r = parseRef(k); return refKey(o.col + r.col - b.col, o.row + r.row - b.row); });
+    return keys.map(function (k) { var r = keyRef(k); return nodeKey(other, o.col + r.col - b.col, o.row + r.row - b.row); });
   }
   // SUMIFS, COUNTIFS, AVERAGEIFS: every pair of range and criteria must be true. Each range is the same size as the first.
   function ifsRows(first, pairArgs, get) {
@@ -367,6 +387,60 @@
       if (ok) { rows.push(idx); }
     });
     return { base: base, rows: rows };
+  }
+  /* Lookups. exactAt: the first place in vals that equals want (numbers only match numbers, text only text, capitals do not matter; with
+     wild, * and ? in the text stand for other letters). nearAt: Excel's approximate match, a binary search for the last value that is not
+     bigger than want, so it is only right when vals is sorted from smallest to largest. Both give -1 when nothing fits. */
+  function exactAt(vals, want, wild) {
+    var re = wild && typeof want === "string" && /[*?]/.test(want) ? matcher(want) : null;
+    for (var i = 0; i < vals.length; i++) {
+      if (vals[i] === null || isErr(vals[i]) || typeof vals[i] !== typeof want) { continue; }
+      if (re ? re(vals[i]) : compare(vals[i], want) === 0) { return i; }
+    }
+    return -1;
+  }
+  function nearAt(vals, want) {
+    var list = vals.map(function (v, i) { return { v: v, i: i }; }).filter(function (x) { return x.v !== null && !isErr(x.v) && typeof x.v === typeof want; });
+    var lo = 0, hi = list.length - 1, best = -1;
+    while (lo <= hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (compare(list[mid].v, want) <= 0) { best = list[mid].i; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return best;
+  }
+  function wantOf(arg, get) { var v = evalNode(arg, get); if (isErr(v)) { throw v; } return v === null ? 0 : v; }   // an empty cell is looked up as 0, as in Excel
+  // VLOOKUP (down the first column) and HLOOKUP (across the top row)
+  function tableLookup(node, get, down) {
+    needArgs(node, 3, 4);
+    var a = node.args, want = wantOf(a[0], get), keys = rangeKeysOf(a[1]), at = cornerOf(a[1]);
+    var last = keyRef(keys[keys.length - 1]), wide = last.col - at.col + 1, tall = last.row - at.row + 1;
+    var index = Math.trunc(toNum(evalNode(a[2], get)));
+    if (index < 1) { throw new XlError("#VALUE!"); }
+    if (index > (down ? wide : tall)) { throw new XlError("#REF!"); }
+    var near = a.length < 4 ? true : toBool(evalNode(a[3], get)), vals = [], n = down ? tall : wide;
+    for (var i = 0; i < n; i++) { vals.push(get(nodeKey(a[1], at.col + (down ? 0 : i), at.row + (down ? i : 0)))); }
+    var hit = near ? nearAt(vals, want) : exactAt(vals, want, true);
+    if (hit < 0) { throw new XlError("#N/A"); }
+    return get(nodeKey(a[1], at.col + (down ? index - 1 : hit), at.row + (down ? hit : index - 1)));
+  }
+  // XLOOKUP(lookup value, lookup array, return array, [if not found], [match mode], [search mode]); it gives one cell here
+  function xlookup(node, get) {
+    needArgs(node, 3, 6);
+    var a = node.args, want = wantOf(a[0], get), from = rangeKeysOf(a[1]), to = rangeKeysOf(a[2]);
+    if (from.length !== to.length) { throw new XlError("#VALUE!"); }
+    var mode = a[4] ? toNum(evalNode(a[4], get)) : 0, back = a[5] && toNum(evalNode(a[5], get)) === -1;
+    if ([0, -1, 1, 2].indexOf(mode) === -1) { throw new XlError("#VALUE!"); }
+    if (back) { from.reverse(); to.reverse(); }
+    var vals = from.map(get), hit = exactAt(vals, want, mode === 2);
+    if (hit < 0 && (mode === 1 || mode === -1)) {   // the next smaller (-1) or next larger (1) value
+      vals.forEach(function (v, i) {
+        if (v === null || isErr(v) || typeof v !== typeof want || compare(v, want) * mode < 0) { return; }
+        if (hit < 0 || compare(v, vals[hit]) * mode < 0) { hit = i; }
+      });
+    }
+    if (hit >= 0) { return get(to[hit]); }
+    if (a[3] && a[3].type !== "blank") { return evalNode(a[3], get); }
+    throw new XlError("#N/A");
   }
   function callFn(node, get) {
     var name = node.name, args = node.args;
@@ -421,6 +495,9 @@
         });
         if (!tests.length) { throw new XlError("#VALUE!"); }
         return name === "AND" ? tests.every(Boolean) : tests.some(Boolean);
+      case "VLOOKUP": return tableLookup(node, get, true);
+      case "HLOOKUP": return tableLookup(node, get, false);
+      case "XLOOKUP": return xlookup(node, get);
       case "NOT":
         needArgs(node, 1, 1);
         return !toBool(evalNode(args[0], get));
@@ -462,7 +539,7 @@
       case "SUMIF":
         needArgs(node, 2, name === "COUNTIF" ? 2 : 3);
         if (args[0].type !== "range" && args[0].type !== "ref") { throw new XlError("#VALUE!"); }
-        var keys = args[0].type === "range" ? rangeCells(args[0]) : [refKey(args[0].ref.col, args[0].ref.row)];
+        var keys = args[0].type === "range" ? rangeCells(args[0]) : [nodeKey(args[0], args[0].ref.col, args[0].ref.row)];
         var crit = evalNode(args[1], get);
         if (isErr(crit)) { throw crit; }
         var test = matcher(crit);
@@ -473,7 +550,7 @@
           var start = args[2].type === "range" ? { col: Math.min(args[2].from.col, args[2].to.col), row: Math.min(args[2].from.row, args[2].to.row) } : args[2].ref;
           var c0 = Math.min(args[0].type === "range" ? Math.min(args[0].from.col, args[0].to.col) : args[0].ref.col);
           var r0 = Math.min(args[0].type === "range" ? Math.min(args[0].from.row, args[0].to.row) : args[0].ref.row);
-          sumKeys = keys.map(function (k) { var r = parseRef(k); return refKey(start.col + r.col - c0, start.row + r.row - r0); });
+          sumKeys = keys.map(function (k) { var r = keyRef(k); return nodeKey(args[2], start.col + r.col - c0, start.row + r.row - r0); });
         }
         total = 0;
         keys.forEach(function (k, i) {
@@ -492,11 +569,17 @@
 
   /* cells: { "B2": "raw text as typed" }. Returns { value(key), info(key) }: value is null, a number, text, true/false or an
      XlError; info(key).syntax holds a message when a formula cannot be read; info(key).circular is true for a loop. */
-  function makeSheet(cells, names) {
+  function makeSheet(cells, names, other) {   // other: the second sheet, { key: "PRICES", cells } (only typed values, no formulas)
     var cache = {}, busy = {}, notes = {};
     var hasNames = !!names && Object.keys(names).length > 0;
     function value(key) {
       key = normKey(key) || key;
+      if (key.indexOf("!") !== -1) {   // a cell on another sheet
+        var bang = key.lastIndexOf("!"), on = key.slice(0, bang), cell = key.slice(bang + 1);
+        if (other && on === other.key) { return typedValue(other.cells[cell]); }
+        if (on === (other ? other.tab.toUpperCase() : "SHEET1")) { return value(cell); }   // this sheet's own name
+        throw new XlError("#REF!");
+      }
       if (Object.prototype.hasOwnProperty.call(cache, key)) { return cache[key]; }
       var raw = cells[key];
       var v;
@@ -1488,6 +1571,7 @@
      uses_function: the cell's formula uses the function "name" (such as SUM).
      uses_refs: the cell holds a formula with at least "min" (1) cell references and no typed numbers ("allow": numbers that may be typed).
      absolute_ref: the cell's formula uses the reference "ref" with both $ signs, such as $E$1 (and never the same cell without them).
+       With "sheet": "Prices" the reference is on the second sheet: Prices!$A$2.
      text: the cell holds this text as typed ("is"; "" means empty) or contains it ("has"); capitals and extra spaces do not matter.
      format: every cell in "cell" (B2 or A1:D1) has the formats in "is" (see checkFormat); fmts are the sheet's formats.
      sorted and filtered (Section 6): see checkSorted and checkFiltered. chart (Section 7): see checkChart.
@@ -1496,7 +1580,7 @@
      ex: { start: {cells, fmts} (the starting sheet), filter, chart, cf (the conditional formatting rules) }. */
   function runChecks(checks, cells, fmts, ex) {
     ex = ex || {};
-    var sheet = makeSheet(cells, ex.names);
+    var sheet = makeSheet(cells, ex.names, ex.other);
     fmts = fmts || {};
     return (checks || []).map(function (c) {
       if (c.type === "named_range") {   // the name "name" exists and refers to exactly the cells in "refers" (B2:B9, or B1 for one cell)
@@ -1553,9 +1637,13 @@
         case "absolute_ref":
           if (isFormula(raw)) {
             try {
-              var want = normKey(c.ref), abs = false, loose1 = false;
-              tokenize(raw.slice(1)).forEach(function (t) {
-                if (t.t !== "ref" || normKey(t.v) !== want) { return; }
+              var want = normKey(c.ref), abs = false, loose1 = false, on = c.sheet ? sheetKey(c.sheet) : "", at = "";
+              tokenize(raw.slice(1)).forEach(function (t, i, all) {
+                if (t.t === "sheet") { at = t.v; return; }
+                if (t.t !== "ref") { if (t.t !== ":") { at = ""; } return; }
+                var here = at;   // the sheet this reference is on ("" for the sheet itself): Prices!$A$2:$C$6 covers both ends
+                if (!(all[i + 1] && all[i + 1].t === ":")) { at = ""; }
+                if (here !== on || normKey(t.v) !== want) { return; }
                 if (/^\$[A-Z]+\$\d+$/.test(t.v)) { abs = true; } else { loose1 = true; }
               });
               ok = abs && !loose1;
@@ -1627,7 +1715,16 @@
              bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill,
              fmt: startFmts(sheet), ribbon: !!sheet.ribbon, sort: !!sheet.sort, flt: startFilter(sheet),
              charts: !!sheet.charts, chart: startChart(sheet), cond: !!sheet.cond, cf: startCf(sheet),
-             insdel: !!sheet.insdel, csv: sheet.csv ? String(sheet.csv) : "", names: !!sheet.names, named: startNames(sheet) };
+             insdel: !!sheet.insdel, csv: sheet.csv ? String(sheet.csv) : "", names: !!sheet.names, named: startNames(sheet), other: startOther(sheet) };
+  }
+  // The second sheet: "other": {name, tab, cells, cols, rows, bold, widths} -> { key, name, tab, file, cells, cols, rows, bold, widths }, or null
+  function startOther(sheet) {
+    var x = sheet && sheet.other;
+    if (!x || !x.name) { return null; }
+    var cells = {}, maxC = x.cols || 1, maxR = x.rows || 1;
+    Object.keys(x.cells || {}).forEach(function (k) { var ref = parseRef(k); if (ref) { cells[refKey(ref.col, ref.row)] = String(x.cells[k]); maxC = Math.max(maxC, ref.col); maxR = Math.max(maxR, ref.row); } });
+    return { key: String(x.name).toUpperCase(), name: String(x.name), tab: String(x.tab || "Sheet1"), file: /\.csv$/i.test(x.name), cells: cells,
+             cols: Math.min(maxC, 26), rows: Math.min(maxR, 60), bold: x.bold || [], widths: x.widths || {} };
   }
   // The starting names of a sheet: "named": {"Sold": "B2:B9"} -> {Sold: "B2:B9"}
   function startNames(sheet) {
@@ -1850,6 +1947,10 @@
     if (cfg.csv) {
       help.textContent += " This sheet is a CSV file that has just been opened. Click Save As .xlsx above the sheet to save it as an Excel workbook.";
     }
+    if (cfg.other) {
+      help.textContent += " " + cfg.other.name + " is " + (cfg.other.file ? "another open file" : "a second sheet") + ": use the tabs under the sheet to look at it. To use it in a formula, type up to the table part, "
+        + (coarse ? "tap" : "click") + " its tab, then drag across the table.";
+    }
     if (cfg.fill) {
       help.textContent += coarse ? " Use Copy and Paste, or Fill down and Fill right, to copy a formula."
         : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
@@ -1894,6 +1995,7 @@
     root.appendChild(top);
     root.appendChild(panel);
     root.appendChild(scroll);
+    var second = cfg.other ? makeSecond() : null;
     // The chart sits under the grid (in Excel it floats over the sheet). Its + button is Excel's Chart Elements button.
     var chartBox = null, chartEl = null, chartPlus = null;
     if (cfg.charts || cfg.chart) {
@@ -1938,7 +2040,7 @@
           cleared = rest.filter(function (k) { return (cells[k] || "") !== ""; });
         }
       }
-      if (op.dp) { op.from = shownDecimals(makeSheet(cells, names).value(selKey()), fmts[selKey()], cells[selKey()] || ""); op.cells = cells; }
+      if (op.dp) { op.from = shownDecimals(makeSheet(cells, names, cfg.other).value(selKey()), fmts[selKey()], cells[selKey()] || ""); op.cells = cells; }
       applyOp(fmts, b, op);
       var group = [], all = {};
       Object.keys(before).concat(Object.keys(fmts)).forEach(function (k) { all[k] = 1; });
@@ -2238,7 +2340,7 @@
         var t = inp.value.trim();
         if (t === "") { say("Type a value in the box first, such as 5.", true); inp.focus(); return; }
         if (t.charAt(0) === "=") { say("Type a number or a word in the box. This page does not take a formula or a cell reference there.", true); inp.focus(); return; }
-        var rule = { range: where, op: op, v: cfCrit(t), style: s.value }, sh = makeSheet(cells, names), hits = 0;
+        var rule = { range: where, op: op, v: cfCrit(t), style: s.value }, sh = makeSheet(cells, names, cfg.other), hits = 0;
         boxKeys(b).forEach(function (k) { if (cfPass(rule, (cells[k] || "") === "" ? null : sh.value(k))) { hits++; } });
         closePanel();
         setCf([rule].concat(cf), "New rule on " + where + ": " + cfWords(rule) + ". " + (hits === 1 ? "1 cell meets" : hits + " cells meet") + " the rule now.");
@@ -2401,7 +2503,7 @@
     }
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closePanel(); say("Cancelled. Nothing changed."); } });
     function colType(col, r1, r2) {   // "date", "number" or "text": what most of the column holds (for the words on the sort buttons)
-      var sh = makeSheet(cells, names), nums = 0, dates = 0, texts = 0;
+      var sh = makeSheet(cells, names, cfg.other), nums = 0, dates = 0, texts = 0;
       for (var r = r1; r <= r2; r++) {
         var k = refKey(col, r), raw = cells[k] || "";
         if (raw === "") { continue; }
@@ -2411,7 +2513,7 @@
       return nums > texts ? (dates > nums / 2 ? "date" : "number") : "text";
     }
     var ORDER = { text: ["A to Z", "Z to A"], number: ["Smallest to Largest", "Largest to Smallest"], date: ["Oldest to Newest", "Newest to Oldest"] };
-    function headName(col, row) { var t = display(makeSheet(cells, names).value(refKey(col, row))); return t ? "\u201c" + t + "\u201d" : "column " + numToCol(col); }
+    function headName(col, row) { var t = display(makeSheet(cells, names, cfg.other).value(refKey(col, row))); return t ? "\u201c" + t + "\u201d" : "column " + numToCol(col); }
     function visibleRows(b) { return rowsOf(b).filter(function (r) { return !hidden[r]; }); }
     /* Sorts box b by column col. header: the top row stays where it is. Every row moves as a whole, with its formats. */
     function sortIn(b, col, desc, header) {
@@ -2542,7 +2644,7 @@
       if (!flt) { return; }
       if (cfg.lockAll) { say("This sheet is a solution to look at. Try the filter in the practice sheet."); return; }
       var fb = boxOf(flt.box), L = numToCol(col), name = headName(col, fb.r1), crit = flt.crit[L] || null;
-      var type = colType(col, fb.r1 + 1, fb.r2), sh = makeSheet(cells, names);
+      var type = colType(col, fb.r1 + 1, fb.r2), sh = makeSheet(cells, names, cfg.other);
       panelOpen("Filter arrow: column " + L + " (" + name + ")", "xl-panel--filter");
       var sorts = elx("div", "xl-panel-row");
       ORDER[type].forEach(function (w, i) {
@@ -2632,7 +2734,7 @@
     }
     function paint() {
       paintFile();
-      var sh = makeSheet(cells, names);
+      var sh = makeSheet(cells, names, cfg.other);
       var anyCirc = false;
       Object.keys(tds).forEach(function (key) {
         var td = tds[key], raw = cells[key] || "";
@@ -2673,6 +2775,116 @@
       if (editing) { placeInput(); }
     }
     var circSaid = false;
+
+    /* --- The second sheet (cfg.other): a read-only grid and the tabs under it. While a formula is typed, a tab click keeps the typing in the
+       formula bar, and a click or drag on the second sheet puts in a reference such as Prices!A2:C6. Another file gets $ signs, as in Excel. */
+    function makeSecond() {
+      var ot = cfg.other, wrap = elx("div", "xl-scroll xl-second"), tb = elx("table", "xl-grid"), cells2 = {}, width = 44;
+      wrap.tabIndex = 0;
+      wrap.hidden = true;
+      wrap.setAttribute("role", "region");
+      wrap.setAttribute("aria-label", ot.name + ": the table to look things up in. It cannot be changed here.");
+      var cg = elx("colgroup"), h = elx("tr"), th0 = elx("th", "xl-corner");
+      cg.appendChild(elx("col", "xl-col-head"));
+      th0.setAttribute("aria-hidden", "true");
+      h.appendChild(th0);
+      for (var c = 1; c <= ot.cols; c++) {
+        var L = numToCol(c), cl = elx("col"), w = Number(ot.widths[L]) || COL_W, hc = elx("th", "xl-colhead", L);
+        cl.style.width = w + "px";
+        width += w;
+        hc.scope = "col";
+        cg.appendChild(cl);
+        h.appendChild(hc);
+      }
+      tb.style.width = width + "px";
+      var hd = elx("thead"), bd = elx("tbody");
+      hd.appendChild(h);
+      for (var r = 1; r <= ot.rows; r++) {
+        var tr = elx("tr"), rh2 = elx("th", "xl-rowhead", String(r));
+        rh2.scope = "row";
+        tr.appendChild(rh2);
+        for (var c2 = 1; c2 <= ot.cols; c2++) {
+          var k = refKey(c2, r), v = typedValue(ot.cells[k]), td = elx("td", "xl-cell is-given xl-k-" + kindOf(v));
+          td.setAttribute("data-key2", k);
+          td.classList.toggle("is-bold", ot.bold.indexOf(k) !== -1);
+          td.appendChild(elx("span", "xl-v", display(v)));
+          cells2[k] = td;
+          tr.appendChild(td);
+        }
+        bd.appendChild(tr);
+      }
+      tb.appendChild(cg); tb.appendChild(hd); tb.appendChild(bd);
+      wrap.appendChild(tb);
+      root.appendChild(wrap);
+      var tabs = elx("div", "xl-tabs"), btns = [ot.tab, ot.name].map(function (name, i) {
+        var bt = elx("button", "xl-tab", name);
+        bt.type = "button";
+        bt.addEventListener("mousedown", function (e) { if (editing) { e.preventDefault(); } });   // keep the typing going
+        bt.addEventListener("click", function () { show(i === 1); });
+        tabs.appendChild(bt);
+        return bt;
+      });
+      tabs.setAttribute("role", "group");
+      tabs.setAttribute("aria-label", ot.file ? "Open files" : "Sheet tabs");
+      root.appendChild(tabs);
+      function show(on) {
+        if (on === !wrap.hidden) { return; }
+        if (editing && on) {
+          var p = refSpot(), from = editing.from === "bar" ? bar : cellIn, caret = from.selectionStart;
+          if (!p && !commit()) { return; }   // not at a place for a reference: the entry is finished first
+          if (editing) {
+            bar.value = current();
+            if (editing.from === "cell") { bar.focus({ preventScroll: true }); editing.from = "bar"; editing.mode = "edit"; cellIn.hidden = true; }
+            try { bar.setSelectionRange(caret, caret); } catch (e) { /* ignore */ }
+          }
+        }
+        wrap.hidden = !on;
+        scroll.hidden = on;
+        btns.forEach(function (bt, i) { bt.classList.toggle("is-on", (i === 1) === on); bt.setAttribute("aria-pressed", (i === 1) === on ? "true" : "false"); });
+        if (on) { say(editing ? "Now " + (coarse ? "tap a cell or drag" : "click a cell or drag") + " across the table on " + ot.name + ". Then finish the formula in the formula bar." : ot.name + " is the table to look things up in. Go back to " + ot.tab + " to type."); }
+        else { markSel(); if (editing) { bar.focus({ preventScroll: true }); } }
+        syncRef();
+        if (on && editing) { liftAboveKeyboard(); }   // phones: the two sheets differ in height, so bring the formula bar and the table back into view
+      }
+      function at2(x, y) { var el = DOC.elementFromPoint(x, y), td = el && el.closest && el.closest("td.xl-cell"), k = td && td.getAttribute("data-key2"); return k && cells2[k] === td ? parseRef(k) : null; }
+      function name2() { return (/^[A-Za-z_][A-Za-z0-9_.]*$/.test(ot.name) ? ot.name : "'" + ot.name.replace(/'/g, "''") + "'") + "!"; }
+      function put(b) {
+        var t = ot.file ? boxText(b).replace(/([A-Z]+)(\d+)/g, "$$$1$$$2") : boxText(b);
+        putRef(name2() + t, refSpot(), null);
+        mark(b);
+        say(name2() + t + " is in the formula.");
+      }
+      function mark(b) { Object.keys(cells2).forEach(function (k) { cells2[k].classList.toggle("is-refsel", !!b && inBox(b, k)); }); }
+      wrap.addEventListener("mousedown", function (e) { if (editing && e.target.closest("td.xl-cell")) { e.preventDefault(); } });
+      wrap.addEventListener("contextmenu", function (e) { if (coarse && refSpot()) { e.preventDefault(); } });
+      wrap.addEventListener("pointerdown", function (e) {
+        var start = e.button === 0 && e.isPrimary !== false ? at2(e.clientX, e.clientY) : null;
+        if (!start) { return; }
+        if (!refSpot()) { say(ot.name + " cannot be changed here. " + (editing ? "Finish the formula in the formula bar." : "Go back to " + ot.tab + " to type."), !editing); return; }
+        var last = start;
+        put({ c1: start.col, c2: start.col, r1: start.row, r2: start.row });
+        function mv(ev) {
+          if (ev.pointerId !== e.pointerId) { return; }
+          var a = editing && refSpot() ? at2(ev.clientX, ev.clientY) : null;
+          if (!a || (a.col === last.col && a.row === last.row)) { return; }
+          last = a;
+          put({ c1: Math.min(start.col, a.col), c2: Math.max(start.col, a.col), r1: Math.min(start.row, a.row), r2: Math.max(start.row, a.row) });
+        }
+        function up(ev) {
+          if (ev.pointerId !== e.pointerId) { return; }
+          DOC.removeEventListener("pointermove", mv);
+          DOC.removeEventListener("pointerup", up);
+          DOC.removeEventListener("pointercancel", up);
+        }
+        DOC.addEventListener("pointermove", mv);
+        DOC.addEventListener("pointerup", up);
+        DOC.addEventListener("pointercancel", up);
+      });
+      btns[0].classList.add("is-on");
+      btns[0].setAttribute("aria-pressed", "true");
+      btns[1].setAttribute("aria-pressed", "false");
+      return { show: show, mark: mark };
+    }
     // Rows the filter hides are taken out of the grid (their row numbers are skipped); the other row numbers in the table turn blue
     // while a filter is on, and each header cell gets a filter arrow (a funnel when that column is filtered), as in Excel
     function paintFilter() {
@@ -2946,10 +3158,11 @@
       editing = null;
       cellIn.hidden = true;
       root.classList.remove("is-editing");
+      if (second) { second.show(false); }   // as in Excel: Enter goes back to the sheet with the formula
       syncRef();
       setCell(key, raw);
       bar.value = cells[selKey()] || "";
-      var v = makeSheet(cells, names).value(key);
+      var v = makeSheet(cells, names, cfg.other).value(key);
       if (raw !== "") { say(key + " now shows " + (display(v) || "nothing") + (isFormula(raw) ? " (formula " + raw + ")" : "") + "."); }
       return true;
     }
@@ -2958,6 +3171,7 @@
       editing = null;
       cellIn.hidden = true;
       root.classList.remove("is-editing");
+      if (second) { second.show(false); }
       syncRef();
       bar.value = cells[selKey()] || "";
       placeHandle();
@@ -2999,7 +3213,8 @@
       try { box.setSelectionRange(p, p); } catch (e) { /* ignore */ }
       if (box === cellIn) { bar.value = box.value; } else if (!cellIn.hidden) { cellIn.value = box.value; }
       lastRef = { a: spot.a, p: p, value: box.value };
-      Object.keys(tds).forEach(function (k) { tds[k].classList.toggle("is-refsel", inBox(b, k)); });
+      Object.keys(tds).forEach(function (k) { tds[k].classList.toggle("is-refsel", !!b && inBox(b, k)); });
+      if (second) { second.mark(null); }
       syncRef();
     }
     // Keeps the marked cells and the "is-pointing" class (a finger drags a range instead of scrolling) in step with the typing
@@ -3008,6 +3223,7 @@
       if (lastRef && (!editing || current() !== lastRef.value)) {
         lastRef = null;
         Object.keys(tds).forEach(function (k) { tds[k].classList.remove("is-refsel"); });
+        if (second) { second.mark(null); }
       }
       root.classList.toggle("is-pointing", !!spot);
     }
@@ -3029,6 +3245,7 @@
         var vv = window.visualViewport, head = DOC.querySelector(".site-header");
         var top = Math.max(vv ? vv.offsetTop : 0, head ? head.getBoundingClientRect().bottom : 0) + 12;
         var bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+        if (head && bar.getBoundingClientRect().top < top - 8) { top = Math.max(top, head.offsetHeight + 12); }   // scrolling up brings the hidden header back, so leave room for it
         var move = bar.getBoundingClientRect().top - top;
         if (box === cellIn) {
           var c = cellIn.getBoundingClientRect();
@@ -3284,6 +3501,7 @@
     bar.addEventListener("focus", function () {
       if (editing && editing.from === "cell") { editing.from = "bar"; editing.mode = "edit"; cellIn.hidden = true; return; }
       if (!editing) {
+        if (second) { second.show(false); }
         if (locked(selKey())) { lockedMsg(selKey()); return; }
         editing = { key: selKey(), mode: "edit", from: "bar", before: cells[selKey()] || "" };
         root.classList.add("is-editing");
@@ -3316,6 +3534,7 @@
         if (!nb) { say("Type a cell reference such as B3, or a range such as A1:D1, then press Enter.", true); return; }
         if (nb.c2 > cfg.cols || nb.r2 > cfg.rows) { say("This practice sheet only goes up to " + refKey(cfg.cols, cfg.rows) + ".", true); return; }
         if (editing && !commit()) { return; }
+        if (second) { second.show(false); }
         select(nb.c1, nb.r1);
         if (nb.c2 > nb.c1 || nb.r2 > nb.r1) { extendTo(nb.c2, nb.r2); nameBox.value = boxText(nb); } else { say("Moved to " + selKey() + "."); }
         focusGrid();
@@ -3512,7 +3731,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), file: sh.file(), names: sh.names() });
+      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), file: sh.file(), names: sh.names(), other: normSheet(task.sheet).other });
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");

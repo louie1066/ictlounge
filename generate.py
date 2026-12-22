@@ -5472,7 +5472,8 @@ EXCELCOURSE = {}
 # Excel for IGCSE ICT "Exam-style spreadsheets" (/excel-igcse/, 22 Dec 2026): the same lesson player and spreadsheet engine as Excel Basic
 # ("lang" "sheet"), with original data and tasks in the style of the IGCSE ICT (0417) spreadsheet exam. A sheet can also have "insdel": true
 # (Insert and Delete Row and Column buttons), "csv": "NAME.CSV" (a CSV file just opened, with Save As .xlsx; check file_type) or
-# "names": true (named cells and ranges, see SHEET_CHECK_TYPES).
+# "names": true (named cells and ranges, see SHEET_CHECK_TYPES). "other": {"name": "Prices", "tab": "Orders", "cells": ...} adds a second
+# sheet (or, with a name that ends in .csv, another file) to look things up in, as Prices!$A$2:$C$5.
 EXCELCOURSE2 = {}
 # SQL Basic "Ask Questions of Data" (/sql-course/): the HTML course editor (js/html-course.js) in SQL mode, with "lang" "sql".
 # Queries run in SQLite (sql.js, js/vendor/sqljs) inside a Web Worker (js/sql-worker.js, js/sql-run.js), on a copy of a shop
@@ -6103,6 +6104,11 @@ def pc_sheet_table(sheet, caption=""):
         body += f'<tr><th scope="row" class="xl-rowhead">{r}</th>{tds}</tr>'
     cap = f'<caption class="visually-hidden">{esc(caption)}</caption>' if caption else ""
     paper = " xl--paper" if fmt or sheet.get("ribbon") else ""
+    if sheet.get("other"):   # Excel for IGCSE ICT Section 6: the second sheet goes under the first, each with its name
+        ot = sheet["other"]
+        first = pc_sheet_table({k: v for k, v in sheet.items() if k != "other"}, caption)
+        return (f'<p class="xl-static-name">{esc(ot.get("tab", "Sheet1"))}</p>{first}'
+                f'<p class="xl-static-name">{esc(ot["name"])}</p>{pc_sheet_table({k: v for k, v in ot.items() if k in ("cells", "cols", "rows", "bold")}, ot["name"])}')
     return (f'<div class="xl-static{paper}"><div class="xl-scroll"><table class="xl-grid">{cap}<thead><tr>{head}</tr></thead>'
             f'<tbody>{body}</tbody></table></div></div>')
 

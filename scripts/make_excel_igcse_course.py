@@ -1,6 +1,6 @@
 """Writes content/excel-igcse/course.json (Excel for IGCSE ICT: course page text, the "before you start" box, the self-check quiz and the section list).
 Run: python3 scripts/make_excel_igcse_course.py
-Sections 1 and 2 have lessons so far. The other sections show as "Coming soon" on the course page until their pull requests are merged.
+Sections 1 to 6 have lessons so far. The other sections show as "Coming soon" on the course page until their pull requests are merged.
 The "Check what you know" questions use Excel Basic lessons for their links; the right answer is always listed first (generate.py places it)."""
 import json
 from pathlib import Path
@@ -73,7 +73,11 @@ COURSE = {
                      "alt": "IF asks whether B2 is 10 or more. True leads to Award and false leads to Keep going"},
          "file": "section-5.json", "notes": "notes-5.json",
          "practice": {"file": "excel-igcse/section-5-practice.xlsx", "answer": "excel-igcse/section-5-model-answer.xlsx"}},
-        {"number": 6, "title": "Lookups", "summary": "Find a value in a table with VLOOKUP, HLOOKUP and XLOOKUP."},
+        {"number": 6, "title": "Lookups", "summary": "Find a value in a table with VLOOKUP, HLOOKUP and XLOOKUP, skip empty rows with IF, and use a table on another sheet or in a CSV file.",
+         "picture": {"src": "excel-igcse/section-6-lookups.svg", "width": 480, "height": 340,
+                     "alt": "A price table with the code MUG found in the first column and its price 4 read from the third column by a VLOOKUP formula"},
+         "file": "section-6.json", "notes": "notes-6.json",
+         "practice": {"file": "excel-igcse/section-6-practice.xlsx", "answer": "excel-igcse/section-6-model-answer.xlsx"}},
         {"number": 7, "title": "Interrogating and Checking Data", "summary": "Filter and sort data, use data validation, and plan tests with normal, extreme and abnormal data."},
         {"number": 8, "title": "Presenting and Printing", "summary": "Format a sheet for printing, set up the page, and print values and formulas."},
     ],

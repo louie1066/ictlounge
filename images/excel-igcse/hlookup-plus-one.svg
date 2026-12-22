@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table with the heading Lake in row 1 and the activities Kayak, Swim and Fish in rows 2, 3 and 4. Item 1 is in row 2, item 2 is in row 3 and item 3 is in row 4, so the row number is the item number plus 1</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Item number + 1 = row number</text>
+  <text x="112" y="92" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Item</text>
+  <text x="330" y="92" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+ 1</text>
+  <text x="500" y="92" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Table</text>
+  <text x="372" y="145" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 1</text>
+  <rect x="420" y="108" width="180" height="56" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="510.0" y="143.33333333333334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lake</text>
+  <text x="372" y="213" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 2</text>
+  <rect x="420" y="176" width="180" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="510.0" y="211.33333333333334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kayak</text>
+  <rect x="62" y="176" width="100" height="56" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="112.0" y="212.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <path d="M168 204H322" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="372" y="281" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 3</text>
+  <rect x="420" y="244" width="180" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="510.0" y="279.3333333333333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Swim</text>
+  <rect x="62" y="244" width="100" height="56" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="112.0" y="280.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <path d="M168 272H322" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="372" y="349" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 4</text>
+  <rect x="420" y="312" width="180" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="510.0" y="347.3333333333333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fish</text>
+  <rect x="62" y="312" width="100" height="56" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="112.0" y="348.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <path d="M168 340H322" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="204" y="144" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">heading: not an item</text>
+  <rect x="24" y="392" width="592" height="66" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="432.6666666666667" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=HLOOKUP($B$1,$D$1:$F$6,A4+1,FALSE)</text>
+</svg>
