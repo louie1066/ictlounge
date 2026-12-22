@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Comparisons give true or false. === means equal, !== means not equal, &gt; means greater than, &lt; means less than, &gt;= means greater than or equal to, &lt;= means less than or equal to. 5 === 5 is true, but 5 === "5" is false because a number is not a string.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Comparisons give true or false</text>
+  <rect x="20" y="62" width="192" height="146" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="116" y="104" font-size="32" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">===</text>
+  <text x="116" y="134" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">equal</text>
+  <text x="116" y="166" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5 === 5</text>
+  <text x="116" y="194" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">true</text>
+  <rect x="224" y="62" width="192" height="146" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="104" font-size="32" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">!==</text>
+  <text x="320" y="134" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">not equal</text>
+  <text x="320" y="166" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5 !== 8</text>
+  <text x="320" y="194" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">true</text>
+  <rect x="428" y="62" width="192" height="146" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="524" y="104" font-size="32" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&gt;</text>
+  <text x="524" y="134" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">greater than</text>
+  <text x="524" y="166" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7 &gt; 9</text>
+  <text x="524" y="194" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">false</text>
+  <rect x="20" y="220" width="192" height="146" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="116" y="262" font-size="32" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;</text>
+  <text x="116" y="292" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">less than</text>
+  <text x="116" y="324" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3 &lt; 9</text>
+  <text x="116" y="352" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">true</text>
+  <rect x="224" y="220" width="192" height="146" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="262" font-size="32" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&gt;=</text>
+  <text x="320" y="292" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">greater or equal</text>
+  <text x="320" y="324" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7 &gt;= 7</text>
+  <text x="320" y="352" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">true</text>
+  <rect x="428" y="220" width="192" height="146" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="524" y="262" font-size="32" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;=</text>
+  <text x="524" y="292" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">less or equal</text>
+  <text x="524" y="324" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">8 &lt;= 7</text>
+  <text x="524" y="352" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">false</text>
+  <rect x="20" y="380" width="600" height="82" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="414" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5 === "5" is false</text>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">A number is not the same as a string.</text>
+</svg>
