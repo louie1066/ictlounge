@@ -4620,6 +4620,8 @@ def bc_check_lesson(puzzle, where):
     lesson = puzzle["lesson"]
     if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3 and lesson.get("facing") in BC_CLOCK):
         raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards and facing")
+    if lesson.get("tell") not in (None, "turns", "repeat", "until"):
+        raise SystemExit(f"{where}: a lesson's \"tell\" is turns, repeat or until")
     program = bc_program(lesson["program"], where)
     maps = bc_boards({**lesson, "blocks": sorted(bc_used(program))})
     for n, step in enumerate(lesson["steps"], 1):

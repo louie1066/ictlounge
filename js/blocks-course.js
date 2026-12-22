@@ -2080,13 +2080,26 @@
     return ask + (step.yes ? " Yes! Pip does the yes box" : " No. Pip does the else box") + (box.length ? ": " + planWords(box) + "." : ". It is empty, so Pip does nothing.");
   };
 
-  // The part of the code a step points at: "0" is the block at path 0, "0:ask" its question, "0:yes" and "0:no" its boxes.
+  // What Pip says at a turn, a repeat or a repeat until block, for a lesson with "tell": "turns", "repeat" or
+  // "until" (one repeat or until block, not one inside another). "" = say nothing. time: how many times the first block of the repeat has started.
+  Game.prototype.stepTell = function (step, time) {
+    var tell = this.lesson && this.lesson.tell;
+    if (tell === "turns" && TURNS[step.op]) return BLOCK_NAME[step.op] + ". Now Pip is facing " + step.face + ".";
+    if (tell === "repeat" && time) return "Time " + time + " of " + this.program[+step.path.split(".")[0]].n + ".";
+    if (tell === "until" && step.op === "until") {
+      var see = this.program[+step.path].see;
+      return (see === "tree" ? "At the {home}? " : see === "edge" ? "Edge ahead? " : "Snowman ahead? ") + (step.yes ? "Yes! Stop repeating." : "No. Pip does the box.");
+    }
+    return "";
+  };
+
+  // The part of the code a step points at: "0" is the block at path 0, "0:ask" its question, "0:times" its number, "0:yes" and "0:no" its boxes.
   Game.prototype.point = function (where) {
     var g = this;
     g.strip.querySelectorAll(".bc-point").forEach(function (n) { n.classList.remove("bc-point"); });
     if (!where) return;
     var bit = where.split(":"), box = g.strip.querySelector('[data-path="' + bit[0] + '"]');
-    var part = { ask: ".bc-asks", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
+    var part = { ask: ".bc-asks", times: ".bc-loop-count", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
     if (box && part) box = box.querySelector(part);
     if (box) box.classList.add("bc-point");
   };
@@ -2260,11 +2273,13 @@
     var g = this, id = g.runId;
     g.placePip(p.pip, true);
     g.setCounter(p.power || 0);
-    var chain = g.pause(250), from = p.pip;
+    var chain = g.pause(250), from = p.pip, times = 0;
     result.steps.forEach(function (step) {
       chain = chain.then(function () {
         if (id !== g.runId) return;              // stopped
         g.light(step);
+        var told = g.stepTell(step, /^\d+\.0$/.test(step.path) ? ++times : 0), heard = null;      // a lesson: Pip says what this block does
+        if (told) { g.lessonTell(told); heard = g.read(told); }
         if (step.count !== undefined) {          // Section 5: the counter goes up (or the power goes up or down) and Pip says the number
           g.setCounter(step.count); g.counter.classList.add("is-pop"); SOUND.yes(); speak(String(step.count));
           return g.pause(g.power ? 450 : 700).then(function () { g.counter.classList.remove("is-pop"); });
@@ -2285,9 +2300,9 @@
         }
         if (step.op === "until") {               // repeat until: a quick look before each go, and a longer one when it is time to stop
           g.look(step);
-          return g.pause(step.yes ? 700 : step.power ? 450 : 220).then(function () { g.look(null); });
+          return (heard || g.pause(step.yes ? 700 : step.power ? 450 : 220)).then(function () { g.look(null); });
         }
-        if (TURNS[step.op]) { g.turnPip(step.face); SOUND.turn(); return g.pause(600); }     // turn on the spot
+        if (TURNS[step.op]) { g.turnPip(step.face); SOUND.turn(); return heard || g.pause(600); }     // turn on the spot
         if (step.fail === "edge" || step.fail === "bump") {
           g.pip.style.setProperty("--x", step.x + (step.tx - step.x) * 0.3);
           g.pip.style.setProperty("--y", step.y + (step.ty - step.y) * 0.3);
@@ -2306,7 +2321,7 @@
           if (t) t.classList.add("is-taken");
           setTimeout(SOUND.pick, 250);
         }
-        return g.pause(600);
+        return heard || g.pause(600);
       });
     });
     return chain;
