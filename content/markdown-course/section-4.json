@@ -1,0 +1,1568 @@
+{
+ "lessons": [
+  {
+   "id": "code-in-a-sentence",
+   "title": "Code in a Sentence",
+   "summary": "Use backticks to show a key, a command or a piece of code exactly as you type it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Show it as typed",
+     "html": "<p>Sometimes a sentence needs a key to press, a file name or a small piece of code. <strong>Inline code</strong> makes it stand out from the other words.</p><!--term--><p>Put a <strong>backtick</strong> at both ends. The backticks do not show on the page.</p><!--term--><p>Markdown does not read marks inside code. So you can use code to show people a mark, such as <code>**</code>.</p>",
+     "terms": [
+      {
+       "word": "Inline code",
+       "say": "Code inside a sentence. It shows exactly as you type it.",
+       "eg": "Press `Esc` to stop.",
+       "mark": "`Esc`"
+      },
+      {
+       "word": "Backtick",
+       "say": "The mark at both ends of inline code. On many keyboards, it is under Esc.",
+       "eg": "Press `Esc` to stop.",
+       "mark": [
+        "`",
+        "`"
+       ]
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-inline-code.svg",
+      "alt": "Inline code. You type: Press `Esc` to stop. The two backticks around Esc are yellow. The page shows Press Esc to stop. with Esc in a typewriter-style font on a grey background. The backticks do not show.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Game Keys",
+      "",
+      "Press `Esc` to stop.",
+      "",
+      "Type `**bold**` for bold."
+     ],
+     "after": "<ul><li>Try it. Code has its own font and a grey background. The stars stay on the page.</li><li>Take out the backticks around <code>**bold**</code> and press Run. Now the stars make bold text.</li></ul>",
+     "cheat": [
+      {
+       "code": "Press `Esc` to stop.",
+       "say": "Code in a sentence: one backtick at both ends."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one shows Esc as code?",
+     "options": [
+      "`Esc`",
+      "'Esc'",
+      "**Esc**",
+      "(Esc)"
+     ],
+     "answer": 0,
+     "explain": "Code has a backtick at both ends. The other marks are apostrophes, stars and round brackets.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Backtick or apostrophe?",
+     "html": "<p>A backtick looks like an apostrophe, but it is a different key. An apostrophe does not make code.</p><ul><li>On many keyboards, the backtick is under <strong>Esc</strong>, next to 1.</li><li>On a phone, look on the symbols keyboard, or hold down the apostrophe key.</li></ul><p>If you forget one of the two backticks, the other one shows on the page.</p>",
+     "image": {
+      "src": "markdown-course/md-backtick-key.svg",
+      "alt": "The top left corner of a keyboard. The backtick key is under Esc and to the left of 1. Below it, a backtick, which slopes down to the right, is marked right for code. An apostrophe, which is straight, is marked wrong for code.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "Press 'Tab' for the map.",
+      "",
+      "Press `Enter to start."
+     ],
+     "after": "<ul><li>Try it. The first line has apostrophes, so <strong>Tab</strong> is normal text. The second line has only one backtick.</li><li>Fix both lines and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "`Tab` not 'Tab'",
+       "say": "Use backticks, not apostrophes."
+      }
+     ],
+     "remember": [
+      "Put one backtick at both ends.",
+      "Marks such as <code>**</code> do nothing inside code.",
+      "A backtick is not the same as an apostrophe."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "*hi* as code, with its stars showing",
+      "hi as code, in italic text",
+      "hi in italic text, with no code",
+      "`*hi*` with its backticks showing"
+     ],
+     "answer": 0,
+     "explain": "Marks do nothing inside code, so the stars stay on the page.",
+     "predict": true,
+     "code": [
+      "Type `*hi*` to begin."
+     ],
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentence so that Space shows as code.",
+     "code": [
+      "Press [[`]]Space[[`]] to jump."
+     ],
+     "extra": [
+      "'",
+      "*",
+      "\""
+     ],
+     "explain": "One backtick goes before Space and one goes after it."
+    },
+    {
+     "type": "quiz",
+     "ask": "You can use ** inside backticks to make code bold.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Marks do nothing inside code. The stars would show on the page."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: keys that are not code",
+     "html": "<p><strong>Tab</strong> and <strong>Enter</strong> should both show as code. Press Run to see what is wrong, then fix both lines.</p>",
+     "starter": [
+      "# Robot Race",
+      "",
+      "Press 'Tab' for the map.",
+      "",
+      "Press `Enter to start."
+     ],
+     "hint": "On line 3, change both apostrophes to backticks. On line 5, add a backtick straight after Enter.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": ":not(pre) > code",
+       "min": 1,
+       "label": "Tab shows as code",
+       "fail": "Put a backtick at both ends of Tab, in place of the apostrophes.",
+       "text": "Tab"
+      },
+      {
+       "type": "count",
+       "selector": ":not(pre) > code",
+       "min": 1,
+       "label": "Enter shows as code",
+       "fail": "Put a backtick straight after Enter.",
+       "text": "Enter"
+      },
+      {
+       "type": "has",
+       "selector": "p",
+       "text": "to start.",
+       "label": "The words to start. are not code",
+       "fail": "Put the second backtick straight after Enter, not at the end of the line."
+      },
+      {
+       "type": "count",
+       "selector": ":not(pre) > code",
+       "min": 2,
+       "label": "Only the two keys are code",
+       "fail": "Put backticks around Tab and Enter only.",
+       "max": 2
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Robot Race",
+      "",
+      "Press `Tab` for the map.",
+      "",
+      "Press `Enter` to start."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my shortcuts",
+     "html": "<p>Finish this page:</p><ul><li>Write two sentences about keys that save you time. You can use Ctrl+C (copy) and Ctrl+V (paste), or your own.</li><li>Show the keys as code in both sentences.</li><li>Leave a blank line between the sentences.</li></ul>",
+     "starter": [
+      "# My Shortcuts",
+      ""
+     ],
+     "hint": "For example: Press `Ctrl+C` to copy. Then leave a blank line and write the next sentence.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "p",
+       "min": 2,
+       "label": "Has two sentences with a blank line between them",
+       "fail": "Write two sentences and leave a blank line between them."
+      },
+      {
+       "type": "count",
+       "selector": "p:has(> code)",
+       "min": 2,
+       "label": "Both sentences have code",
+       "fail": "Put a backtick at both ends of the keys in each sentence."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Shortcuts",
+      "",
+      "Press `Ctrl+C` to copy.",
+      "",
+      "Press `Ctrl+V` to paste."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-blocks",
+   "title": "Code Blocks",
+   "summary": "Put lines of code in a box of their own, and learn what happens when you forget to close it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A box for code",
+     "html": "<p>For more than a few words of code, use a <strong>code block</strong>. It keeps every space and every new line.</p><!--term--><p>Type three backticks on a line of their own above the code, and three more below it. Each of these lines is called a <strong>fence</strong>.</p><!--term--><p>Markdown does not read marks inside the block, so a <code>#</code> stays a <code>#</code>.</p>",
+     "terms": [
+      {
+       "word": "Code block",
+       "say": "One or more lines of code in their own box. Spaces and new lines stay as you type them.",
+       "eg": "```\nJUMP\nRUN\n```",
+       "mark": [
+        "```",
+        "JUMP",
+        "RUN",
+        "```"
+       ]
+      },
+      {
+       "word": "Fence",
+       "say": "A line of three backticks. One opens the code block and one closes it.",
+       "eg": "```\nJUMP\nRUN\n```",
+       "mark": [
+        "```",
+        "```"
+       ]
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-code-block.svg",
+      "alt": "A code block. You type three backticks, then JUMP, then two spaces and RUN, then # FLY, then three backticks. The first line of backticks is labelled open and the last is labelled close. The page shows the three lines in a grey box, with the spaces and the # just as you typed them.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Cheat Codes",
+      "",
+      "```",
+      "JUMP",
+      "  RUN",
+      "# FLY",
+      "```"
+     ],
+     "after": "<ul><li>Try it. The two spaces before <code>RUN</code> stay, and <code># FLY</code> is not a heading.</li><li>Add another code on a new line inside the block and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "```\nJUMP\nRUN\n```",
+       "say": "A code block: three backticks above and below."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line closes a code block?",
+     "options": [
+      "```",
+      "'''",
+      "---",
+      "``"
+     ],
+     "answer": 0,
+     "explain": "The closing line has three backticks, just like the opening line. Two are not enough.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Close the block",
+     "html": "<p>If you forget the closing fence, Markdown thinks that <strong>everything</strong> after it is code. Headings and paragraphs all go into the box.</p><p>The closing fence needs its own line. Do not type anything after it.</p>",
+     "image": {
+      "src": "markdown-course/md-open-block.svg",
+      "alt": "Two code blocks. On the left, the block has no closing backticks, so the page shows JUMP, ## Rules and Play fair. all in one grey box. On the right, the block is closed after JUMP, so the page shows JUMP in a grey box, then Rules as a heading and Play fair. as normal text.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "```",
+      "JUMP",
+      "",
+      "## Rules",
+      "",
+      "Play fair."
+     ],
+     "after": "<ul><li>Try it. The heading and the sentence are in the box too.</li><li>Type three backticks on a new line under <code>JUMP</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "```",
+       "say": "Close the block, or the rest of the page is code."
+      }
+     ],
+     "remember": [
+      "Put three backticks on their own line above and below the code.",
+      "If you forget to close the block, the rest of the page shows as code."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "**GO** in a box, with its stars showing",
+      "GO in a box, in bold text",
+      "GO in bold text, with no box",
+      "The backticks and **GO** as normal text"
+     ],
+     "answer": 0,
+     "explain": "A code block shows its text as you type it, so the stars stay.",
+     "predict": true,
+     "code": [
+      "```",
+      "**GO**",
+      "```"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code block.",
+     "code": [
+      "[[```]]",
+      "UP UP DOWN",
+      "[[```]]"
+     ],
+     "extra": [
+      "'''",
+      "---",
+      "``"
+     ],
+     "explain": "A line of three backticks opens the block, and the same line closes it."
+    },
+    {
+     "type": "quiz",
+     "ask": "In a code block, each line you type stays on its own line.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "A code block keeps every new line and every space. In a normal paragraph, you need a line break."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: two broken blocks",
+     "html": "<p>This page should have <strong>two</strong> code blocks, then a section called Rules. Press Run to see what is wrong, then fix it.</p>",
+     "starter": [
+      "# Secret Codes",
+      "",
+      "'''",
+      "STAR",
+      "MOON",
+      "'''",
+      "",
+      "```",
+      "COMET",
+      "",
+      "## Rules",
+      "",
+      "Play fair."
+     ],
+     "hint": "Lines 3 and 6 have the wrong marks. The second block needs three backticks on a line of their own under COMET.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "pre",
+       "min": 1,
+       "label": "STAR is in a code block",
+       "fail": "Change both lines of quote marks to three backticks.",
+       "text": "STAR"
+      },
+      {
+       "type": "count",
+       "selector": "pre",
+       "min": 1,
+       "label": "COMET is in a code block",
+       "fail": "Keep the three backticks above COMET.",
+       "text": "COMET"
+      },
+      {
+       "type": "count",
+       "selector": "pre",
+       "min": 2,
+       "label": "Has two code blocks",
+       "fail": "Close the first block before you open the second one.",
+       "max": 2
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Rules",
+       "label": "Rules is a heading",
+       "fail": "Type three backticks on a new line under COMET."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Secret Codes",
+      "",
+      "```",
+      "STAR",
+      "MOON",
+      "```",
+      "",
+      "```",
+      "COMET",
+      "```",
+      "",
+      "## Rules",
+      "",
+      "Play fair."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: draw with letters",
+     "html": "<p>Code blocks keep every space, so you can draw with letters and symbols. Finish this page:</p><ul><li>Add a code block.</li><li>Inside it, draw something small, such as a house or a robot. Use at least <strong>three</strong> lines.</li><li>Under the block, write one sentence about your drawing.</li></ul>",
+     "starter": [
+      "# My Drawing",
+      ""
+     ],
+     "hint": "Open the block with three backticks. Draw on the next lines, then close the block with three more. Leave a blank line and write your sentence.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "pre",
+       "min": 1,
+       "label": "Has a code block",
+       "fail": "Type three backticks on a line of their own above and below your drawing."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}(?:`{3,}|~{3,})[ \\t]*[^`\\n]*[ \\t]*\\n(?:(?! {0,3}(?:`{3,}|~{3,})).*\\n){3,} {0,3}(?:`{3,}|~{3,})[ \\t]*(?:\\n|$)",
+       "flags": "im",
+       "label": "The block has at least three lines and is closed",
+       "fail": "Draw on three lines or more, then type three backticks on a line of their own."
+      },
+      {
+       "type": "count",
+       "selector": "pre ~ p",
+       "min": 1,
+       "label": "Has a sentence under the block",
+       "fail": "Leave a blank line under the closing backticks, then write a sentence."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Drawing",
+      "",
+      "```",
+      "   /\\",
+      "  /__\\",
+      "  |__|",
+      "```",
+      "",
+      "This is my tiny house."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "name-the-language",
+   "title": "Name the Language",
+   "summary": "Tell the app which language your code is in, so that it can add colours.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One word after the backticks",
+     "html": "<p>Python and HTML are two languages for writing code. You can tell the app which one you used. Type the <strong>language name</strong> straight after the opening fence.</p><!--term--><p>Some apps, such as GitHub, use the name to add <strong>code colours</strong>.</p><!--term--><p>The preview in this course does not add colours. The picture shows what you see in an app that does.</p>",
+     "terms": [
+      {
+       "word": "Language name",
+       "say": "A word after the opening fence. It says which language the code is in.",
+       "eg": "```python\nprint(\"Hi\")\n```",
+       "mark": "python"
+      },
+      {
+       "word": "Code colours",
+       "say": "Colours that some apps add to make code easier to read.",
+       "eg": "```python\nprint(\"Hi\")\n```",
+       "mark": "print(\"Hi\")"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-language-name.svg",
+      "alt": "Two code blocks in an app that adds colours. The first has no language name, and its code, print(\"Hi\"), is all one colour. The second starts with three backticks and the word python, and its code has print in blue and \"Hi\" in green.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "```python",
+      "print(\"Hi\")",
+      "```"
+     ],
+     "after": "<ul><li>Try it. The word <code>python</code> does not show in the box.</li><li>Change the name to <code>html</code> and the code to <code>&lt;h1&gt;Zoo&lt;/h1&gt;</code>, then press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "```python\nprint(\"Hi\")\n```",
+       "say": "The language name goes after the opening backticks."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line opens a block of Python code?",
+     "options": [
+      "```python",
+      "python```",
+      "'''python",
+      "```, python"
+     ],
+     "answer": 0,
+     "explain": "The three backticks come first. The name follows straight after them, with no other marks.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "The right line for the name",
+     "html": "<p>Two mistakes are easy to make:</p><ul><li>If the name is on the <strong>next</strong> line, it shows as part of the code.</li><li>If the code is on the <strong>same</strong> line as the backticks, it does not show at all.</li></ul><p>Only the language name goes beside the opening backticks. The code starts on the next line.</p>",
+     "code": [
+      "```",
+      "html",
+      "<h1>Zoo</h1>",
+      "```",
+      "",
+      "```print(\"Hi\")",
+      "```"
+     ],
+     "after": "<ul><li>Try it. The word <code>html</code> is in the first box, and the second box is empty.</li><li>Fix both blocks. Give the second one the name <code>python</code>, then press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "```html\n<h1>Zoo</h1>\n```",
+       "say": "Name on the first line, code on the next."
+      }
+     ],
+     "remember": [
+      "Type the language name straight after the opening backticks, in small letters.",
+      "The name does not show in the code.",
+      "Not every app adds colours."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "<b>Hi</b> in a box, with its tags showing",
+      "Hi in a box, in bold text",
+      "The word html, then Hi in bold text",
+      "An empty box"
+     ],
+     "answer": 0,
+     "explain": "Code shows as you type it, so the HTML tags stay on the page. The language name does not show.",
+     "predict": true,
+     "code": [
+      "```html",
+      "<b>Hi</b>",
+      "```"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the block of HTML code.",
+     "code": [
+      "```[[html]]",
+      "<p>I like cats.</p>",
+      "[[```]]"
+     ],
+     "extra": [
+      "python",
+      "'''",
+      "code"
+     ],
+     "explain": "The code has HTML tags, so the name is html. Three backticks close the block."
+    },
+    {
+     "type": "quiz",
+     "ask": "Every app adds colours to your code.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Some apps add colours and some do not. The code still shows in a box, so the name does no harm."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: names and code mixed up",
+     "html": "<p>The first block should be named <code>python</code>. The second block should be named <code>html</code> and show its code. Fix both blocks.</p>",
+     "starter": [
+      "# My Code",
+      "",
+      "```",
+      "python",
+      "print(\"Hi\")",
+      "```",
+      "",
+      "```<h1>Zoo</h1>",
+      "```"
+     ],
+     "hint": "Move python up, so that it is straight after the first three backticks. In the second block, move the code to a new line and type html in its place.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "pre > code[class=\"language-python\" i]",
+       "min": 1,
+       "label": "The first block is named python",
+       "fail": "Type <code>python</code> straight after the opening backticks.",
+       "text": "print"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "^python\\s*$",
+       "flags": "im",
+       "label": "The word python is not part of the code",
+       "fail": "Delete the line that says only <code>python</code>."
+      },
+      {
+       "type": "count",
+       "selector": "pre > code[class=\"language-html\" i]",
+       "min": 1,
+       "label": "The second block is named html and shows its code",
+       "fail": "Type <code>html</code> after the backticks, and put the code on the next line.",
+       "text": "Zoo"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Code",
+      "",
+      "```python",
+      "print(\"Hi\")",
+      "```",
+      "",
+      "```html",
+      "<h1>Zoo</h1>",
+      "```"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two languages",
+     "html": "<p>This page has one line of Python and one line of HTML. Put each line in its own code block, and name the language of each block.</p><p>The Python line starts with <code>print</code>. The HTML line has tags.</p>",
+     "starter": [
+      "# Two Languages",
+      "",
+      "print(\"Go!\")",
+      "",
+      "<h2>Go!</h2>"
+     ],
+     "hint": "Above the first line of code, type three backticks and python. Below it, type three backticks. Do the same for the other line, with the name html.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "pre > code[class=\"language-python\" i]",
+       "min": 1,
+       "label": "The Python line is in a block named python",
+       "fail": "Open the block with three backticks and <code>python</code>.",
+       "text": "print(\"Go!\")"
+      },
+      {
+       "type": "count",
+       "selector": "pre > code[class=\"language-html\" i]",
+       "min": 1,
+       "label": "The HTML line is in a block named html",
+       "fail": "Open the block with three backticks and <code>html</code>.",
+       "text": "<h2>Go!</h2>"
+      },
+      {
+       "type": "count",
+       "selector": "pre",
+       "min": 2,
+       "label": "Has two code blocks",
+       "fail": "Close the first block before you open the second one.",
+       "max": 2
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Two Languages",
+      "",
+      "```python",
+      "print(\"Go!\")",
+      "```",
+      "",
+      "```html",
+      "<h2>Go!</h2>",
+      "```"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "title": "Tables",
+   "summary": "Set out facts in rows and columns with pipes and a row of dashes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Pipes and dashes",
+     "html": "<p>A <strong>table</strong> makes facts easy to find.</p><!--term--><p>Type each row on its own line. Put a <strong>pipe</strong> between the columns, and one at each end.</p><!--term--><p>The first row holds the headings. Straight under it comes the <strong>dash row</strong>, with three dashes for each column.</p><!--term--><p>Each box in the table is a <strong>cell</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Table",
+       "say": "Facts set out in rows and columns.",
+       "eg": "| Key | Action |\n|---|---|\n| A | Jump |",
+       "mark": [
+        "| Key | Action |",
+        "|---|---|",
+        "| A | Jump |"
+       ]
+      },
+      {
+       "word": "Pipe",
+       "say": "The | mark. It goes between columns.",
+       "eg": "| Key | Action |",
+       "mark": [
+        "|",
+        "|",
+        "|"
+       ]
+      },
+      {
+       "word": "Dash row",
+       "say": "The row under the headings. It turns the text into a table.",
+       "eg": "| Key | Action |\n|---|---|\n| A | Jump |",
+       "mark": "|---|---|"
+      },
+      {
+       "word": "Cell",
+       "say": "One box in a table.",
+       "eg": "| A | Jump |",
+       "mark": "Jump"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-table-parts.svg",
+      "alt": "The parts of a table. The first row, Key and Action, holds the headings. The second row, |---|---|, is the dash row. Then come the rows A, Jump and D, Duck. A pipe goes between columns. The page shows a table with Key and Action as bold headings and two rows under them. The box with Jump is labelled cell.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Controls",
+      "",
+      "| Key | Action |",
+      "|---|---|",
+      "| A | Jump |",
+      "| D | Duck |"
+     ],
+     "after": "<ul><li>Try it. The headings are bold, and the dashes do not show.</li><li>Add a row for the key <code>S</code> with the action <code>Slide</code>, then press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "| Key | Action |\n|---|---|\n| A | Jump |",
+       "say": "A table: headings, dash row, then the other rows."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which row goes straight under the headings of a table with two columns?",
+     "options": [
+      "|---|---|",
+      "|---|",
+      "|===|===|",
+      "| | |"
+     ],
+     "answer": 0,
+     "explain": "The dash row has three dashes for each column. Two columns need two sets of dashes.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "When a table goes wrong",
+     "html": "<p>Check three things:</p><ul><li>Is the <strong>dash row</strong> straight under the headings?</li><li>Is there a <strong>blank line</strong> inside the table? If so, delete it.</li><li>Is there a blank line <strong>above and below</strong> the table? Without one below, the next sentence becomes a row. Without one above, some apps do not show the table.</li></ul><p>The pipes do not have to line up neatly. The table looks the same on the page.</p>",
+     "image": {
+      "src": "markdown-course/md-table-mistakes.svg",
+      "alt": "Three mistakes in tables. 1, no dash row under the headings: the table stays as text with pipes. 2, a blank line inside the table: the rows under it are left out. 3, no blank line under the table: the next sentence becomes a row.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "| Pet | Food |",
+      "| Cat | Fish |",
+      "",
+      "| Day | Club |",
+      "|---|---|",
+      "| Monday | Chess |",
+      "Bring a snack."
+     ],
+     "after": "<ul><li>Try it. The first table shows its pipes. In the second one, the last sentence is a row.</li><li>Read the yellow box, then fix both and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "|---|---|",
+       "say": "One set of dashes for each column."
+      }
+     ],
+     "remember": [
+      "Put the dash row straight under the headings.",
+      "Give every row the same number of cells.",
+      "Leave a blank line above and below the table."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "A table with two headings and one row under them",
+      "A table with two headings and two rows under them",
+      "Three lines of text with their pipes showing",
+      "A table with one heading and three rows under it"
+     ],
+     "answer": 0,
+     "explain": "Pet and Food are the headings. The dash row does not show, so there is one more row: Dog and Meat.",
+     "predict": true,
+     "code": [
+      "| Pet | Food |",
+      "|---|---|",
+      "| Dog | Meat |"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the table.",
+     "code": [
+      "| Day | Club |",
+      "[[|---|---|]]",
+      "| Monday [[|]] Chess |"
+     ],
+     "extra": [
+      "|---|",
+      "/",
+      "***"
+     ],
+     "explain": "The dash row has one set of dashes for each of the two columns. A pipe goes between the cells."
+    },
+    {
+     "type": "quiz",
+     "ask": "The pipes must line up neatly, or the table does not work.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Neat pipes are easier for you to read, but the table looks the same on the page."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: two broken tables",
+     "html": "<p>This page should have <strong>two</strong> tables: bus times and prices. Press Run to see what is wrong, then fix both.</p>",
+     "starter": [
+      "# Town Bus",
+      "",
+      "| Bus | Time |",
+      "| 12 | 8:05 |",
+      "| 14 | 8:20 |",
+      "",
+      "| Day | Price |",
+      "|---|---|",
+      "",
+      "| Saturday | £1 |"
+     ],
+     "hint": "The first table needs a dash row under Bus and Time. The second table has a blank line that should not be there.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "table",
+       "min": 2,
+       "label": "Has two tables",
+       "fail": "Add the row <code>|---|---|</code> under Bus and Time.",
+       "max": 2
+      },
+      {
+       "type": "has",
+       "selector": "th",
+       "text": "Bus",
+       "label": "Bus is a heading in a table",
+       "fail": "Put the dash row straight under Bus and Time."
+      },
+      {
+       "type": "has",
+       "selector": "td",
+       "text": "14",
+       "label": "Both buses are in the table",
+       "fail": "Keep the rows for bus 12 and bus 14."
+      },
+      {
+       "type": "has",
+       "selector": "td",
+       "text": "£1",
+       "label": "The price is in the table",
+       "fail": "Delete the blank line above Saturday."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Town Bus",
+      "",
+      "| Bus | Time |",
+      "|---|---|",
+      "| 12 | 8:05 |",
+      "| 14 | 8:20 |",
+      "",
+      "| Day | Price |",
+      "|---|---|",
+      "| Saturday | £1 |"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my week",
+     "html": "<p>Make a table of your week:</p><ul><li>Use the headings <strong>Day</strong> and <strong>Plan</strong>.</li><li>Under them, add at least <strong>three</strong> rows.</li><li>Put something in every cell.</li></ul>",
+     "starter": [
+      "# My Week",
+      ""
+     ],
+     "hint": "Start with | Day | Plan | and put |---|---| on the next line. Then add a row such as | Monday | Swimming |",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "has",
+       "selector": "th",
+       "text": "Day",
+       "label": "Has the heading Day",
+       "fail": "Make the first row <code>| Day | Plan |</code>, with a dash row under it."
+      },
+      {
+       "type": "has",
+       "selector": "th",
+       "text": "Plan",
+       "label": "Has the heading Plan",
+       "fail": "Make the first row <code>| Day | Plan |</code>, with a dash row under it."
+      },
+      {
+       "type": "count",
+       "selector": "tbody tr",
+       "min": 3,
+       "label": "Has at least three rows under the headings",
+       "fail": "Add more rows, such as <code>| Monday | Swimming |</code>."
+      },
+      {
+       "type": "count",
+       "selector": "td:empty",
+       "min": 0,
+       "label": "Every cell has something in it",
+       "fail": "Fill in the empty cells.",
+       "max": 0
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Week",
+      "",
+      "| Day | Plan |",
+      "|---|---|",
+      "| Monday | Swimming |",
+      "| Wednesday | Art club |",
+      "| Saturday | See Gran |"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line-up-columns",
+   "title": "Line Up Columns",
+   "summary": "Use a colon in the dash row to put a column on the left, in the centre or on the right.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Add a colon",
+     "html": "<p>To <strong>align</strong> a column, add a colon to its dashes. You only change the dash row.</p><!--term--><ul><li><code>:---</code> puts the text on the left.</li><li><code>:---:</code> puts it in the centre.</li><li><code>---:</code> puts it on the right.</li></ul><!--term--><!--term--><p>With no colon, the app chooses. In this course, headings are then in the centre and the other cells are on the left.</p>",
+     "terms": [
+      {
+       "word": "Align",
+       "say": "To line up the text in a column: left, centre or right.",
+       "eg": "|:---|:---:|---:|",
+       "mark": "|:---|:---:|---:|"
+      },
+      {
+       "word": "Centred",
+       "say": "In the middle of the column. Put a colon at both ends of the dashes.",
+       "eg": "|---|:---:|",
+       "mark": ":---:"
+      },
+      {
+       "word": "Right-aligned",
+       "say": "Lined up on the right, which is good for numbers. Put a colon after the dashes.",
+       "eg": "|---|---:|",
+       "mark": "---:"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-align.svg",
+      "alt": "The three ways to line up a column. A colon before the dashes, :---, puts the text on the left. A colon at both ends, :---:, puts it in the centre. A colon after the dashes, ---:, puts it on the right.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "| Player | Lives | Score |",
+      "|:---|:---:|---:|",
+      "| Zed | 3 | 950 |",
+      "| Kit | 1 | 1200 |"
+     ],
+     "after": "<ul><li>Try it. Look at where the text sits in each column.</li><li>Change <code>:---:</code> to <code>---:</code> and press Run. The Lives column moves to the right.</li></ul>",
+     "cheat": [
+      {
+       "code": "|:---|:---:|---:|",
+       "say": "Left, centre, right."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which dashes put a column on the right?",
+     "options": [
+      "---:",
+      ":---",
+      ":---:",
+      "---"
+     ],
+     "answer": 0,
+     "explain": "The colon is on the right, so the text goes to the right.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Choose the best side",
+     "html": "<p>Numbers are easiest to compare on the <strong>right</strong>, because the ones, tens and hundreds line up. Words are easiest to read on the left.</p><p>Put the colon only at the <strong>end</strong> of the dashes, with no space. If the dash row has a mistake, such as <code>---;</code>, you get no table.</p>",
+     "image": {
+      "src": "markdown-course/md-align-numbers.svg",
+      "alt": "The scores 950, 1200 and 85 in two columns. On the left side of the column, the digits do not line up. On the right side, the ones, tens and hundreds line up, so the biggest number is easy to see.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "| Game | Points |",
+      "|:---|---|",
+      "| Chess | 85 |",
+      "| Darts | 1200 |"
+     ],
+     "after": "<ul><li>Try it. The points are on the left, so they are hard to compare.</li><li>Put the Points column on the right and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "|:---|---:|",
+       "say": "Words on the left, numbers on the right."
+      }
+     ],
+     "remember": [
+      "The colon shows the side: <code>:---</code> left, <code>---:</code> right, <code>:---:</code> centre.",
+      "Line up numbers on the right."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "Only the Lives column is centred",
+      "Only the Name column is centred",
+      "Both columns are on the right",
+      "Only the Lives column is on the right"
+     ],
+     "answer": 0,
+     "explain": "The second set of dashes has a colon at both ends, so the second column is centred.",
+     "predict": true,
+     "code": [
+      "| Name | Lives |",
+      "|:---|:---:|",
+      "| Kit | 3 |"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Put Item on the left and Price on the right.",
+     "code": [
+      "| Item | Price |",
+      "|[[:---]]|[[---:]]|",
+      "| Pen | 40 |",
+      "| Bag | 1500 |"
+     ],
+     "extra": [
+      ":---:",
+      "---;",
+      "::"
+     ],
+     "explain": "The colon is on the side where you want the text."
+    },
+    {
+     "type": "quiz",
+     "ask": "Lining up numbers on the right makes them easier to compare.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The ones, tens and hundreds are under each other, so you can see which number is bigger."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: colons",
+     "html": "<p>Fix both tables:</p><ul><li>In the first table, the <strong>Price</strong> column should be on the right.</li><li>In the second table, the <strong>Wins</strong> column should be in the centre.</li></ul>",
+     "starter": [
+      "# School Fair",
+      "",
+      "| Snack | Price |",
+      "|---|---;|",
+      "| Apple | 40 |",
+      "| Cake | 120 |",
+      "",
+      "| Team | Wins |",
+      "|---|-:-|",
+      "| Red | 3 |"
+     ],
+     "hint": "On line 4, one mark is not a colon. On line 9, the colon is in the middle. For the centre, put a colon at both ends of the dashes.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "th[style*=\"right\"]",
+       "min": 1,
+       "label": "The Price column is on the right",
+       "fail": "Write <code>---:</code> in the dash row under Price.",
+       "text": "Price"
+      },
+      {
+       "type": "count",
+       "selector": "th[style*=\"center\"]",
+       "min": 1,
+       "label": "The Wins column is in the centre",
+       "fail": "Write <code>:---:</code> in the dash row under Wins.",
+       "text": "Wins"
+      },
+      {
+       "type": "has",
+       "selector": "td",
+       "text": "120",
+       "label": "Both snacks are still there",
+       "fail": "Keep the rows for Apple and Cake."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# School Fair",
+      "",
+      "| Snack | Price |",
+      "|---|---:|",
+      "| Apple | 40 |",
+      "| Cake | 120 |",
+      "",
+      "| Team | Wins |",
+      "|---|:---:|",
+      "| Red | 3 |"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: match results",
+     "html": "<p>Finish this table:</p><ul><li>Put <strong>Team</strong> on the left, <strong>Day</strong> in the centre and <strong>Goals</strong> on the right.</li><li>Add one more team, with a day and a number of goals.</li></ul>",
+     "starter": [
+      "# Match Results",
+      "",
+      "| Team | Day | Goals |",
+      "|---|---|---|",
+      "| Foxes | Monday | 9 |",
+      "| Bears | Friday | 12 |"
+     ],
+     "hint": "Change only the dash row to line up the columns. Then add a row at the bottom, such as | Owls | Sunday | 7 |",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "th[style*=\"left\"]",
+       "min": 1,
+       "label": "Team is on the left",
+       "fail": "Write <code>:---</code> under Team.",
+       "text": "Team"
+      },
+      {
+       "type": "count",
+       "selector": "th[style*=\"center\"]",
+       "min": 1,
+       "label": "Day is in the centre",
+       "fail": "Write <code>:---:</code> under Day.",
+       "text": "Day"
+      },
+      {
+       "type": "count",
+       "selector": "th[style*=\"right\"]",
+       "min": 1,
+       "label": "Goals is on the right",
+       "fail": "Write <code>---:</code> under Goals.",
+       "text": "Goals"
+      },
+      {
+       "type": "count",
+       "selector": "tbody tr",
+       "min": 3,
+       "label": "Has at least three teams",
+       "fail": "Add a row for one more team."
+      },
+      {
+       "type": "count",
+       "selector": "td:empty",
+       "min": 0,
+       "label": "Every cell has something in it",
+       "fail": "Fill in the empty cells.",
+       "max": 0
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Match Results",
+      "",
+      "| Team | Day | Goals |",
+      "|:---|:---:|---:|",
+      "| Foxes | Monday | 9 |",
+      "| Bears | Friday | 12 |",
+      "| Owls | Sunday | 7 |"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Quiz and Project: Game Guide",
+   "summary": "Check what you know about code and tables, then write a guide to a game.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which one shows Tab as code in a sentence?",
+     "options": [
+      "Press `Tab` now.",
+      "Press 'Tab' now.",
+      "Press `Tab now.",
+      "Press (Tab) now."
+     ],
+     "answer": 0,
+     "explain": "Code in a sentence has a backtick at both ends.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Everything after your code block is in the grey box. What is wrong?",
+     "options": [
+      "The block has no closing fence",
+      "The block has no language name",
+      "The code has too many lines",
+      "There is no blank line above the block"
+     ],
+     "answer": 0,
+     "explain": "Type three backticks on a line of their own where the code ends.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the language name go?",
+     "options": [
+      "Straight after the opening backticks",
+      "On the line under the opening backticks",
+      "Straight after the closing backticks",
+      "On the line above the opening backticks"
+     ],
+     "answer": 0,
+     "explain": "The name goes on the same line as the opening backticks, such as ```python",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Your table shows as text with its pipes. What do you check first?",
+     "options": [
+      "The dash row under the headings",
+      "The number of rows in the table",
+      "The spaces between the words",
+      "The spelling of the headings"
+     ],
+     "answer": 0,
+     "explain": "With no dash row straight under the headings, Markdown does not make a table.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which dash row puts the second column on the right?",
+     "options": [
+      "|---|---:|",
+      "|---:|---|",
+      "|---|:---|",
+      "|---|:---:|"
+     ],
+     "answer": 0,
+     "explain": "The second set of dashes has its colon on the right.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Stars inside a code block make the text bold.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Marks do nothing inside code. The stars show on the page."
+    },
+    {
+     "type": "learn",
+     "title": "Plan your game guide",
+     "html": "<p>Your project is a <strong>guide to a game</strong>. The game can be real or made up. The guide needs two tables and two code blocks.</p><p>The last section has one line of Python. You do not need to know Python: just copy the line.</p><p><strong>Stay safe:</strong> use made-up player names, not real full names.</p>",
+     "image": {
+      "src": "markdown-course/md-game-plan.svg",
+      "alt": "The plan for the game guide. At the top is the title. Then ## Controls, with a table of keys and actions. Then ## Cheat codes, with a sentence and a code block. Then ## High scores, with a table that has scores on the right. Then ## Code it, with a python code block.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Use a table for facts and a code block for code.",
+      "If a table does not appear, check the dash row first."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project: Game guide",
+     "project": true,
+     "html": "<p>Write the guide. Do one job at a time, and press Run after each one.</p><ol><li>Make the name of your game part of the title. Add four sections, in this order: <strong>Controls</strong>, <strong>Cheat codes</strong>, <strong>High scores</strong> and <strong>Code it</strong>.</li><li>In Controls, make a table with the headings <strong>Key</strong> and <strong>Action</strong>. Add at least <strong>three</strong> rows under them.</li><li>Show each key in that table as code, such as <code>`Space`</code>.</li><li>In Cheat codes, write a sentence with one code in backticks. Under it, add a code block with at least <strong>two</strong> codes, each on its own line.</li><li>In High scores, make a table with the headings <strong>Player</strong> and <strong>Score</strong>, and at least <strong>two</strong> players. Put the scores on the right.</li><li>In Code it, add a code block named <code>python</code> that holds this line: <code>print(\"Game over\")</code></li></ol>",
+     "starter": [
+      "Name of my game"
+     ],
+     "hint": "Copy the shape of a table: | Key | Action | then |---|---| then | `A` | Jump |. For scores on the right, the dash row is |---|---:|. Open the last block with three backticks and python.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Job 1: Has one title",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "name of my game",
+       "flags": "im",
+       "label": "Job 1: The title has the name of your game",
+       "fail": "Change <code>Name of my game</code> to a title such as <code># Star Jump Guide</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Controls",
+       "label": "Job 1: Has a section called Controls",
+       "fail": "Add the line <code>## Controls</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Cheat codes",
+       "label": "Job 1: Has a section called Cheat codes",
+       "fail": "Add the line <code>## Cheat codes</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "High scores",
+       "label": "Job 1: Has a section called High scores",
+       "fail": "Add the line <code>## High scores</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Code it",
+       "label": "Job 1: Has a section called Code it",
+       "fail": "Add the line <code>## Code it</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Controls.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*\\|?[ \\t]*Key[ \\t]*\\|[ \\t]*Action[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?[ \\t]*:?-+:?[ \\t]*\\|[ \\t]*:?-+:?[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)[ \\t]*\\|?[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)[ \\t]*\\|?[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)",
+       "flags": "im",
+       "label": "Job 2: Controls has a Key and Action table with at least three rows",
+       "fail": "Under <code>## Controls</code>, write <code>| Key | Action |</code>, then <code>|---|---|</code>, then three rows."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Controls.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*\\|?[ \\t]*Key[ \\t]*\\|[ \\t]*Action[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?[ \\t]*:?-+:?[ \\t]*\\|[ \\t]*:?-+:?[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?[ \\t]*`+[^`\\n]+`+[^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)[ \\t]*\\|?[ \\t]*`+[^`\\n]+`+[^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)[ \\t]*\\|?[ \\t]*`+[^`\\n]+`+[^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)",
+       "flags": "im",
+       "label": "Job 3: The keys in the table are code",
+       "fail": "Put a backtick at both ends of each key, like <code>| `A` | Jump |</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Cheat codes.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?(?! {0,3}(?:`{3,}|~{3,}))(?:.*[^`\\n])?`[^`\\n]+`(?!`)",
+       "flags": "im",
+       "label": "Job 4: A sentence in Cheat codes has code in it",
+       "fail": "Write a sentence such as <code>Type `BIGJUMP` to jump higher.</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Cheat codes.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*? {0,3}(?:`{3,}|~{3,})[ \\t]*[^`\\n]*[ \\t]*\\n(?:(?! {0,3}(?:`{3,}|~{3,})).*\\n){2,} {0,3}(?:`{3,}|~{3,})[ \\t]*(?:\\n|$)",
+       "flags": "im",
+       "label": "Job 4: Cheat codes has a code block with at least two lines",
+       "fail": "Type three backticks on a line of their own above and below your codes."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+High scores.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*\\|?[ \\t]*Player[ \\t]*\\|[ \\t]*Score[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?[ \\t]*:?-+:?[ \\t]*\\|[ \\t]*:?-+:?[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)[ \\t]*\\|?[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)",
+       "flags": "im",
+       "label": "Job 5: High scores has a Player and Score table with at least two players",
+       "fail": "Under <code>## High scores</code>, write <code>| Player | Score |</code>, then the dash row, then two rows."
+      },
+      {
+       "type": "count",
+       "selector": "th[style*=\"right\"]",
+       "min": 1,
+       "label": "Job 5: The scores are on the right",
+       "fail": "In the dash row, write <code>---:</code> under Score.",
+       "text": "Score"
+      },
+      {
+       "type": "count",
+       "selector": "h2 ~ pre > code[class=\"language-python\" i]",
+       "min": 1,
+       "label": "Job 6: Has a code block named python with the line print(\"Game over\")",
+       "fail": "Open the block with three backticks and <code>python</code>, then copy the line exactly.",
+       "text": "print(\"Game over\")"
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Code it.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*? {0,3}(?:`{3,}|~{3,})[ \\t]*python",
+       "flags": "im",
+       "label": "Job 6: The python block is in Code it",
+       "fail": "Put the block under <code>## Code it</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Star Jump Guide",
+      "",
+      "## Controls",
+      "",
+      "| Key | Action |",
+      "|---|---|",
+      "| `A` | Move left |",
+      "| `D` | Move right |",
+      "| `Space` | Jump |",
+      "",
+      "## Cheat codes",
+      "",
+      "Type `BIGJUMP` to jump higher.",
+      "",
+      "```",
+      "BIGJUMP",
+      "MOONWALK",
+      "```",
+      "",
+      "## High scores",
+      "",
+      "| Player | Score |",
+      "|:---|---:|",
+      "| Zed | 950 |",
+      "| Kit | 1200 |",
+      "",
+      "## Code it",
+      "",
+      "```python",
+      "print(\"Game over\")",
+      "```"
+     ]
+    }
+   ]
+  }
+ ]
+}

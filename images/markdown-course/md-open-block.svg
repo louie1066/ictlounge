@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two code blocks. On the left, the block has no closing backticks, so the page shows JUMP, ## Rules and Play fair. all in one grey box. On the right, the block is closed after JUMP, so the page shows JUMP in a grey box, then Rules as a heading and Play fair. as normal text.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Remember to close the block</text>
+  <rect x="20" y="58" width="290" height="366" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="52" cy="86" r="15" fill="#b91c1c"/><path d="M46 80l12 12M58 80l-12 12" stroke="#ffffff" stroke-width="4"/>
+  <text x="78" y="94" font-size="23" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Not closed</text>
+  <rect x="36" y="110" width="258" height="162.0" rx="8" fill="#0b1220"/>
+  <text x="52.0" y="145.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">`</text>
+  <text x="64.6" y="145.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">`</text>
+  <text x="77.2" y="145.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">`</text>
+  <text x="52.0" y="180.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">J</text>
+  <text x="64.6" y="180.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">U</text>
+  <text x="77.2" y="180.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">M</text>
+  <text x="89.8" y="180.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">P</text>
+  <text x="52.0" y="215.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">#</text>
+  <text x="64.6" y="215.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">#</text>
+  <text x="89.8" y="215.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">R</text>
+  <text x="102.4" y="215.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">u</text>
+  <text x="115.0" y="215.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">l</text>
+  <text x="127.6" y="215.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">e</text>
+  <text x="140.2" y="215.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">s</text>
+  <text x="52.0" y="250.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">P</text>
+  <text x="64.6" y="250.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">l</text>
+  <text x="77.2" y="250.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">a</text>
+  <text x="89.8" y="250.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">y</text>
+  <text x="115.0" y="250.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">f</text>
+  <text x="127.6" y="250.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">a</text>
+  <text x="140.2" y="250.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">i</text>
+  <text x="152.8" y="250.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">r</text>
+  <text x="165.4" y="250.6" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">.</text>
+  <text x="165" y="292" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">The page shows</text>
+  <rect x="36" y="302" width="258" height="110" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="330" y="58" width="290" height="366" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="362" cy="86" r="15" fill="#15803d"/><path d="M355 86l5 6l9-11" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <text x="388" y="94" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Closed</text>
+  <rect x="346" y="110" width="258" height="162.0" rx="8" fill="#0b1220"/>
+  <text x="362.0" y="142.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">`</text>
+  <text x="374.6" y="142.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">`</text>
+  <text x="387.2" y="142.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">`</text>
+  <text x="362.0" y="170.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">J</text>
+  <text x="374.6" y="170.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">U</text>
+  <text x="387.2" y="170.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">M</text>
+  <text x="399.8" y="170.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">P</text>
+  <text x="362.0" y="198.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">`</text>
+  <text x="374.6" y="198.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">`</text>
+  <text x="387.2" y="198.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">`</text>
+  <text x="362.0" y="226.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">#</text>
+  <text x="374.6" y="226.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">#</text>
+  <text x="399.8" y="226.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">R</text>
+  <text x="412.4" y="226.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">u</text>
+  <text x="425.0" y="226.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">l</text>
+  <text x="437.6" y="226.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">e</text>
+  <text x="450.2" y="226.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">s</text>
+  <text x="362.0" y="254.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">P</text>
+  <text x="374.6" y="254.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">l</text>
+  <text x="387.2" y="254.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">a</text>
+  <text x="399.8" y="254.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">y</text>
+  <text x="425.0" y="254.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">f</text>
+  <text x="437.6" y="254.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">a</text>
+  <text x="450.2" y="254.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">i</text>
+  <text x="462.8" y="254.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">r</text>
+  <text x="475.4" y="254.1" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">.</text>
+  <text x="475" y="292" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">The page shows</text>
+  <rect x="346" y="302" width="258" height="110" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="44" y="309" width="242" height="95" rx="6" fill="#e2e8f0"/>
+  <text x="56.0" y="337.96" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">JUMP</text>
+  <text x="56.0" y="362.96" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">## Rules</text>
+  <text x="56.0" y="387.96" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Play fair.</text>
+  <rect x="354" y="309" width="242" height="36" rx="6" fill="#e2e8f0"/>
+  <text x="366.0" y="333.46" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">JUMP</text>
+  <text x="358" y="374" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Rules</text>
+  <text x="358" y="401" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Play fair.</text>
+  <text x="320" y="456" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">No closing fence? Everything is code.</text>
+</svg>

@@ -1,0 +1,619 @@
+{
+ "title": "Section 4 Notes: Code and Tables",
+ "summary": "Detailed notes for Section 4 of Markdown Basic: inline code, code blocks, naming the language, tables and lining up columns, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "code-in-a-sentence",
+   "lesson": "code-in-a-sentence",
+   "title": "Code in a sentence",
+   "intro": "<p><strong>Inline code</strong> shows a key, a file name or a small piece of code inside a sentence. Put a <strong>backtick</strong> at both ends. The page shows the words in a typewriter-style font, exactly as you type them. Marks such as <code>**</code> do nothing inside code, so you can use code to talk about the marks.</p>",
+   "terms": [
+    {
+     "term": "Inline code",
+     "say": "Code inside a sentence. It shows exactly as you type it."
+    },
+    {
+     "term": "Backtick",
+     "say": "The mark at both ends of inline code. On many keyboards, it is under Esc."
+    }
+   ],
+   "steps": [
+    "Find the backtick key. On many keyboards, it is under Esc.",
+    "Type one backtick, then the code, such as <code>Esc</code>.",
+    "Type another backtick straight after it.",
+    "Press Run. If you see a backtick on the page, one of the two is missing."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-inline-code.svg",
+     "alt": "Inline code. You type: Press `Esc` to stop. The two backticks around Esc are yellow. The page shows Press Esc to stop. with Esc in a typewriter-style font on a grey background. The backticks do not show."
+    },
+    {
+     "src": "markdown-course/md-backtick-key.svg",
+     "alt": "The top left corner of a keyboard. The backtick key is under Esc and to the left of 1. Below it, a backtick, which slopes down to the right, is marked right for code. An apostrophe, which is straight, is marked wrong for code."
+    }
+   ],
+   "example": {
+    "title": "a key and a file name",
+    "intro": "<p>Click <strong>Try it</strong>. Add a sentence with another key, and show the key as code.</p>",
+    "code": [
+     "Open `notes.md` first.",
+     "",
+     "Press `F5` to load it."
+    ],
+    "explain": [
+     "The file name and the key are easy to see in the sentence.",
+     "The full stop is after the second backtick, so it is not code."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Press 'Esc' to stop.",
+     "why": "These are apostrophes, so Esc is normal text.",
+     "right": "Press `Esc` to stop."
+    },
+    {
+     "wrong": "Press `Esc to stop.",
+     "why": "The second backtick is missing, so the first one shows on the page.",
+     "right": "Press `Esc` to stop."
+    },
+    {
+     "wrong": "Press `Esc to stop.`",
+     "why": "The second backtick is in the wrong place, so the whole end of the sentence is code.",
+     "right": "Press `Esc` to stop."
+    }
+   ],
+   "remember": [
+    "Put one backtick at both ends.",
+    "Marks such as <code>**</code> do nothing inside code.",
+    "A backtick is not the same as an apostrophe."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show the key",
+     "task": "<p>Show <strong>Home</strong> as code.</p>",
+     "starter": [
+      "Press Home to go back."
+     ],
+     "solution": [
+      "Press `Home` to go back."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One backtick goes before Home and one goes after it.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix two keys",
+     "task": "<p>Show <strong>Up</strong> and <strong>Down</strong> as code. Fix the mistakes.</p>",
+     "starter": [
+      "Press 'Up' to climb.",
+      "",
+      "Press Down` to duck."
+     ],
+     "solution": [
+      "Press `Up` to climb.",
+      "",
+      "Press `Down` to duck."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first line had apostrophes.</li><li>The second line had only one backtick.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Show the stars",
+     "task": "<p>Make the page show the stars. The word <strong>loud</strong> should not be bold.</p>",
+     "starter": [
+      "Type **loud** for bold."
+     ],
+     "solution": [
+      "Type `**loud**` for bold."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Markdown does not read the stars inside code, so they stay on the page.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "code-blocks",
+   "lesson": "code-blocks",
+   "title": "Code blocks",
+   "intro": "<p>A <strong>code block</strong> shows lines of code in a box of their own. It keeps every space and every new line. Type three backticks on a line above the code and on a line below it. Each of these lines is called a <strong>fence</strong>. If you forget the closing one, the rest of the page goes into the box.</p>",
+   "terms": [
+    {
+     "term": "Code block",
+     "say": "One or more lines of code in their own box. Spaces and new lines stay as you type them."
+    },
+    {
+     "term": "Fence",
+     "say": "A line of three backticks. One opens the code block and one closes it."
+    }
+   ],
+   "steps": [
+    "Type three backticks on a line of their own.",
+    "Type the code on the next lines.",
+    "Under the code, type three backticks on a line of their own.",
+    "Press Run. Check that the text after the block is not in the box."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-code-block.svg",
+     "alt": "A code block. You type three backticks, then JUMP, then two spaces and RUN, then # FLY, then three backticks. The first line of backticks is labelled open and the last is labelled close. The page shows the three lines in a grey box, with the spaces and the # just as you typed them."
+    },
+    {
+     "src": "markdown-course/md-open-block.svg",
+     "alt": "Two code blocks. On the left, the block has no closing backticks, so the page shows JUMP, ## Rules and Play fair. all in one grey box. On the right, the block is closed after JUMP, so the page shows JUMP in a grey box, then Rules as a heading and Play fair. as normal text."
+    }
+   ],
+   "example": {
+    "title": "a map made of letters",
+    "intro": "<p>Click <strong>Try it</strong>. Add one more line to the map and press Run.</p>",
+    "code": [
+     "## Map",
+     "",
+     "```",
+     "HOME",
+     "  |",
+     "SHOP -- PARK",
+     "```",
+     "",
+     "Start at HOME."
+    ],
+    "explain": [
+     "The spaces before <code>|</code> stay, so the map lines up.",
+     "The last sentence is after the closing fence, so it is normal text."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "```\nJUMP\n\nHave fun!",
+     "why": "There is no closing fence, so Have fun! is in the box too.",
+     "right": "```\nJUMP\n```\n\nHave fun!"
+    },
+    {
+     "wrong": "'''\nJUMP\n'''",
+     "why": "These are apostrophes. Use backticks.",
+     "right": "```\nJUMP\n```"
+    },
+    {
+     "wrong": "```\nJUMP\n``` Have fun!",
+     "why": "There is text after the closing backticks, so the block does not close.",
+     "right": "```\nJUMP\n```\n\nHave fun!"
+    }
+   ],
+   "remember": [
+    "Put three backticks on their own line above and below the code.",
+    "If you forget to close the block, the rest of the page shows as code."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make a box",
+     "task": "<p>Put both lines into one code block.</p>",
+     "starter": [
+      "LEFT",
+      "RIGHT"
+     ],
+     "solution": [
+      "```",
+      "LEFT",
+      "RIGHT",
+      "```"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Three backticks go on a line above the code and on a line below it.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Close the block",
+     "task": "<p>The heading <strong>Tips</strong> should not be in the box. Fix the page.</p>",
+     "starter": [
+      "```",
+      "FLY",
+      "",
+      "## Tips"
+     ],
+     "solution": [
+      "```",
+      "FLY",
+      "```",
+      "",
+      "## Tips"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The closing fence goes straight under FLY.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Show a code block",
+     "task": "<p>Can you show the backticks of a code block on the page? Try four backticks above and below these lines.</p>",
+     "starter": [
+      "```",
+      "JUMP",
+      "```"
+     ],
+     "solution": [
+      "````",
+      "```",
+      "JUMP",
+      "```",
+      "````"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A block that opens with four backticks closes with four, so the lines of three stay on the page as text.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "name-the-language",
+   "lesson": "name-the-language",
+   "title": "Naming the language",
+   "intro": "<p>Type a <strong>language name</strong>, such as <code>python</code> or <code>html</code>, straight after the opening backticks. Some apps use it to add <strong>code colours</strong>, which make code easier to read. The name does not show in the code. The preview in this course does not add colours.</p>",
+   "terms": [
+    {
+     "term": "Language name",
+     "say": "A word after the opening fence. It says which language the code is in."
+    },
+    {
+     "term": "Code colours",
+     "say": "Colours that some apps add to make code easier to read."
+    }
+   ],
+   "steps": [
+    "Type three backticks.",
+    "Straight after them, type the language name in small letters.",
+    "Type the code on the next line.",
+    "Close the block with three backticks. Do not add the name here."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-language-name.svg",
+     "alt": "Two code blocks in an app that adds colours. The first has no language name, and its code, print(\"Hi\"), is all one colour. The second starts with three backticks and the word python, and its code has print in blue and \"Hi\" in green."
+    }
+   ],
+   "example": {
+    "title": "two lines of Python",
+    "intro": "<p>Click <strong>Try it</strong>. Press <strong>See the HTML</strong> to find the language name.</p>",
+    "code": [
+     "```python",
+     "name = \"Kit\"",
+     "print(name)",
+     "```"
+    ],
+    "explain": [
+     "The box shows only the two lines of code.",
+     "In the HTML, the name is <code>language-python</code>. An app can use it to choose the colours."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "```\npython\nprint(5)\n```",
+     "why": "The name is on the next line, so it shows as part of the code.",
+     "right": "```python\nprint(5)\n```"
+    },
+    {
+     "wrong": "```print(5)\n```",
+     "why": "The code is beside the opening backticks, so it does not show.",
+     "right": "```python\nprint(5)\n```"
+    },
+    {
+     "wrong": "```python\nprint(5)\n```python",
+     "why": "The name is on the closing line too, so the block does not close.",
+     "right": "```python\nprint(5)\n```"
+    }
+   ],
+   "remember": [
+    "Type the language name straight after the opening backticks, in small letters.",
+    "The name does not show in the code.",
+    "Not every app adds colours."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name the block",
+     "task": "<p>This is Python code. Name the language.</p>",
+     "starter": [
+      "```",
+      "print(7)",
+      "```"
+     ],
+     "solution": [
+      "```python",
+      "print(7)",
+      "```"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The name goes straight after the opening backticks.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Where is the code?",
+     "task": "<p>The HTML code does not show. Fix the block and name the language.</p>",
+     "starter": [
+      "```<b>Sale</b>",
+      "```"
+     ],
+     "solution": [
+      "```html",
+      "<b>Sale</b>",
+      "```"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The code moves to its own line, and the name takes its place.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Python, then HTML",
+     "task": "<p>Put the first line in a block named <strong>python</strong> and the second line in a block named <strong>html</strong>.</p>",
+     "starter": [
+      "print(3)",
+      "",
+      "<i>Three</i>"
+     ],
+     "solution": [
+      "```python",
+      "print(3)",
+      "```",
+      "",
+      "```html",
+      "<i>Three</i>",
+      "```"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Close the first block before you open the second one.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "lesson": "tables",
+   "title": "Tables",
+   "intro": "<p>A <strong>table</strong> sets out facts in rows and columns. Put a <strong>pipe</strong> between the columns. The first row holds the headings, and the <strong>dash row</strong> goes straight under it. With no dash row, there is no table. Each box is a <strong>cell</strong>. You can use bold text, links and inline code in a cell.</p>",
+   "terms": [
+    {
+     "term": "Table",
+     "say": "Facts set out in rows and columns."
+    },
+    {
+     "term": "Pipe",
+     "say": "The | mark. It goes between columns."
+    },
+    {
+     "term": "Dash row",
+     "say": "The row under the headings. It turns the text into a table."
+    },
+    {
+     "term": "Cell",
+     "say": "One box in a table."
+    }
+   ],
+   "steps": [
+    "Leave a blank line, then type the headings with a pipe between them and at both ends.",
+    "On the next line, type three dashes for each column, such as <code>|---|---|</code>.",
+    "Type the other rows, one on each line.",
+    "Leave a blank line under the table."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-table-parts.svg",
+     "alt": "The parts of a table. The first row, Key and Action, holds the headings. The second row, |---|---|, is the dash row. Then come the rows A, Jump and D, Duck. A pipe goes between columns. The page shows a table with Key and Action as bold headings and two rows under them. The box with Jump is labelled cell."
+    },
+    {
+     "src": "markdown-course/md-table-mistakes.svg",
+     "alt": "Three mistakes in tables. 1, no dash row under the headings: the table stays as text with pipes. 2, a blank line inside the table: the rows under it are left out. 3, no blank line under the table: the next sentence becomes a row."
+    }
+   ],
+   "example": {
+    "title": "a table with code and bold text",
+    "intro": "<p>Click <strong>Try it</strong>. Add a third column called Used, with a cell for each row.</p>",
+    "code": [
+     "| Key | Action |",
+     "|---|---|",
+     "| `A` | Jump |",
+     "| `P` | **Pause** |"
+    ],
+    "explain": [
+     "The first row holds the headings, so it is bold.",
+     "The keys are inline code, and Pause is bold."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "| Key | Action |\n| A | Jump |",
+     "why": "There is no dash row, so the pipes show on the page.",
+     "right": "| Key | Action |\n|---|---|\n| A | Jump |"
+    },
+    {
+     "wrong": "| Key | Action |\n|---|\n| A | Jump |",
+     "why": "The dash row has one column, but there are two headings.",
+     "right": "| Key | Action |\n|---|---|\n| A | Jump |"
+    },
+    {
+     "wrong": "| Key | Action |\n|---|---|\n| A | Jump |\nHave fun!",
+     "why": "There is no blank line under the table, so Have fun! becomes a row.",
+     "right": "| Key | Action |\n|---|---|\n| A | Jump |\n\nHave fun!"
+    }
+   ],
+   "remember": [
+    "Put the dash row straight under the headings.",
+    "Give every row the same number of cells.",
+    "Leave a blank line above and below the table."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the dash row",
+     "task": "<p>Make this text into a table.</p>",
+     "starter": [
+      "| Pet | Legs |",
+      "| Bird | 2 |",
+      "| Cat | 4 |"
+     ],
+     "solution": [
+      "| Pet | Legs |",
+      "|---|---|",
+      "| Bird | 2 |",
+      "| Cat | 4 |"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two headings need two sets of dashes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "One table, not two",
+     "task": "<p>Both days should be in the table, and the last sentence should be under it. Fix the page.</p>",
+     "starter": [
+      "| Day | Club |",
+      "|---|---|",
+      "| Monday | Art |",
+      "",
+      "| Friday | Chess |",
+      "Clubs start at 3:30."
+     ],
+     "solution": [
+      "| Day | Club |",
+      "|---|---|",
+      "| Monday | Art |",
+      "| Friday | Chess |",
+      "",
+      "Clubs start at 3:30."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A blank line ends a table, so it goes after the last row.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A pipe in a cell",
+     "task": "<p>The second row should show <strong>|</strong> under Mark. Type <code>\\</code> before the pipe that you want to show.</p>",
+     "starter": [
+      "| Mark | Name |",
+      "|---|---|",
+      "| | | Pipe |"
+     ],
+     "solution": [
+      "| Mark | Name |",
+      "|---|---|",
+      "| \\| | Pipe |"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The backslash tells Markdown to show the pipe, not to start a new cell.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "line-up-columns",
+   "lesson": "line-up-columns",
+   "title": "Lining up columns",
+   "intro": "<p>To <strong>align</strong> a column, add a colon to its dashes. The colon shows the side: <code>:---</code> is left and <code>---:</code> is right. A colon at both ends, <code>:---:</code>, makes the column <strong>centred</strong>. Make columns of numbers <strong>right-aligned</strong>, so that the digits line up. You only change the dash row.</p>",
+   "terms": [
+    {
+     "term": "Align",
+     "say": "To line up the text in a column: left, centre or right."
+    },
+    {
+     "term": "Centred",
+     "say": "In the middle of the column. Put a colon at both ends of the dashes."
+    },
+    {
+     "term": "Right-aligned",
+     "say": "Lined up on the right, which is good for numbers. Put a colon after the dashes."
+    }
+   ],
+   "steps": [
+    "Find the dash row, under the headings.",
+    "Choose a side for each column: words on the left, numbers on the right.",
+    "Add a colon at that end of the dashes, with no space.",
+    "Press Run and check each column."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-align.svg",
+     "alt": "The three ways to line up a column. A colon before the dashes, :---, puts the text on the left. A colon at both ends, :---:, puts it in the centre. A colon after the dashes, ---:, puts it on the right."
+    },
+    {
+     "src": "markdown-course/md-align-numbers.svg",
+     "alt": "The scores 950, 1200 and 85 in two columns. On the left side of the column, the digits do not line up. On the right side, the ones, tens and hundreds line up, so the biggest number is easy to see."
+    }
+   ],
+   "example": {
+    "title": "all three sides",
+    "intro": "<p>Click <strong>Try it</strong>. Move the Size column to the left and press Run.</p>",
+    "code": [
+     "| Drink | Size | Price |",
+     "|:---|:---:|---:|",
+     "| Water | M | 80 |",
+     "| Juice | L | 150 |"
+    ],
+    "explain": [
+     "Drink is on the left, because it holds words.",
+     "Size is centred.",
+     "Price is on the right, so 80 and 150 line up."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "| Name | Score |\n|---|---;|\n| Kit | 90 |",
+     "why": "There is a ; in the dash row, so there is no table.",
+     "right": "| Name | Score |\n|---|---:|\n| Kit | 90 |"
+    },
+    {
+     "wrong": "| Name | Score |\n|---|--- :|\n| Kit | 90 |",
+     "why": "There is a space before the colon, so there is no table.",
+     "right": "| Name | Score |\n|---|---:|\n| Kit | 90 |"
+    },
+    {
+     "wrong": "| Name | Score |\n|---|:---|\n| Kit | 90 |",
+     "why": "The colon is on the left, so the numbers are on the left too.",
+     "right": "| Name | Score |\n|---|---:|\n| Kit | 90 |"
+    }
+   ],
+   "remember": [
+    "The colon shows the side: <code>:---</code> left, <code>---:</code> right, <code>:---:</code> centre.",
+    "Line up numbers on the right."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Numbers on the right",
+     "task": "<p>Put the <strong>Steps</strong> column on the right.</p>",
+     "starter": [
+      "| Day | Steps |",
+      "|---|---|",
+      "| Monday | 950 |",
+      "| Tuesday | 8200 |"
+     ],
+     "solution": [
+      "| Day | Steps |",
+      "|---|---:|",
+      "| Monday | 950 |",
+      "| Tuesday | 8200 |"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The colon goes at the right end of the second set of dashes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Swap the sides",
+     "task": "<p>The words are on the right and the numbers are on the left. Swap them.</p>",
+     "starter": [
+      "| City | Buses |",
+      "|---:|:---|",
+      "| Oakby | 12 |",
+      "| Milton | 105 |"
+     ],
+     "solution": [
+      "| City | Buses |",
+      "|:---|---:|",
+      "| Oakby | 12 |",
+      "| Milton | 105 |"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You only need to change the dash row.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three columns",
+     "task": "<p>Add a dash row. Put Name on the left, Group in the centre and Points on the right.</p>",
+     "starter": [
+      "| Name | Group | Points |",
+      "| Zed | A | 90 |",
+      "| Kit | B | 1100 |"
+     ],
+     "solution": [
+      "| Name | Group | Points |",
+      "|:---|:---:|---:|",
+      "| Zed | A | 90 |",
+      "| Kit | B | 1100 |"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each column has its own set of dashes, so each one can have its own side.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
