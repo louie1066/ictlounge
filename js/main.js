@@ -386,7 +386,7 @@
 //     full-screen viewer. On a phone the picture fits the screen (v296); pinch to zoom in to read small text in a diagram.
 //     Tap the picture area, press Escape or use the Close button to go back.
 (function () {
-  var pictures = document.querySelectorAll(".step-figure img, .hero-figure img, .lesson-figure img, .unit-hero img");
+  var pictures = document.querySelectorAll(".step-figure img, .hero-figure img, .lesson-figure img, .unit-hero img, .pc-section-pic img, .bc-section-pic img");
   // Unit overview pages: the "View the syllabus extract" link opens its image in the same viewer (the plain link still works without JavaScript).
   var extracts = document.querySelectorAll("a.syl-extract");
   if (!pictures.length && !extracts.length) return;
@@ -423,6 +423,7 @@
 
   function open(img) {
     opener = img;
+    viewer.classList.toggle("viewer-section", !!img.closest(".pc-section-pic, .bc-section-pic")); // small SVGs: enlarge past their own 480px
     viewer.classList.toggle("viewer-tall", img.tagName === "A"); // syllabus extracts are tall pages: fit the width and scroll down
     big.src = img.currentSrc || img.src || img.href;
     big.alt = img.alt || img.getAttribute("data-alt") || "";

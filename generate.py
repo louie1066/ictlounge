@@ -4618,11 +4618,13 @@ def blocks_index_content(course):
                 f'<span class="bc-section-text"><span class="bc-section-title">Section {s["number"]}: {esc(s["title"])}</span>'
                 f'<span class="bc-section-summary">{esc(s["summary"])}</span>{status}</span>')
         pic = s.get("picture")        # optional section picture, right of the text on desktop only (css .bc-section-pic)
+        figure = ""
         if pic:
-            head += (f'<span class="bc-section-pic"><img src="../images/{esc(pic["src"])}" alt="{esc(pic["alt"])}" '
+            figure = (f'<span class="bc-section-pic"><img src="../images/{esc(pic["src"])}" alt="{esc(pic["alt"])}" '
                      f'width="{pic["width"]}" height="{pic["height"]}" loading="lazy" decoding="async"></span>')
-        cards.append(f'<li><a class="bc-section-card" href="{s["id"]}.html">{head}</a></li>' if count
-                     else f'<li><div class="bc-section-card bc-section-card--soon">{head}</div></li>')
+        card = (f'<a class="bc-section-card" href="{s["id"]}.html">{head}</a>' if count
+                else f'<div class="bc-section-card bc-section-card--soon">{head}</div>')
+        cards.append(f'<li class="bc-has-pic">{card}{figure}</li>' if figure else f'<li>{card}</li>')
     how = "".join(f"<li>{item}</li>" for item in course["how"])
     return (
         f'{bc_page_open(course)}\n'
@@ -6907,7 +6909,7 @@ def pycourse_index_content(course):
                 f'<span class="pc-lesson-name">{esc(lesson["title"])}</span></a></li>' for lesson in section["lessons"])
             body = f'<ol class="pc-lesson-list">{rows}</ol>'
             # Optional section picture (course.json "picture": {"src", "alt", "width", "height"}): on desktop the lesson
-            # links take the left half of the card and the picture the right half. Hidden on phones and tablets (CSS).
+            # links take four fifths of the card and the picture one fifth. Hidden on phones and tablets (CSS).
             pic = section.get("picture")
             if pic:
                 body = (f'<div class="pc-section-body">{body}<figure class="pc-section-pic"><img src="../images/{esc(pic["src"])}" '
