@@ -4641,6 +4641,10 @@ def blog_side(current="", prefix=""):
 
 
 # Short texts for the cards under "Categories" on the Blog page, so that each fits three lines.
+# Blog page category names use the same colours as the tags on the article cards.
+SHELF_CLASS = {"Computing History": "cat--computing", "Computing History Timeline": "cat--computing",
+               "Gaming History": "cat--gaming", "Gaming History Timeline": "cat--gaming",
+               "Video Game Articles": "cat--top10"}
 SHELF_TEXT = {
     "computing-history": "How computers, networks and software developed, with sources for each story.",
     "gaming-history": "The companies, consoles and games that shaped video gaming, then and now.",
@@ -4662,7 +4666,7 @@ def blog_index_content(page_no=1):
         sections.append((f'{tl["slug"]}/index.html', pic["image"], pic["image_alt"], tl["title"], plural(len(tl["entries"]), "development"), tl["summary"]))
     categories = "".join(
         f'<a class="shelf" href="{href}"><span class="story-pic"><img src="../{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async"></span>'
-        f'<span class="shelf-name" role="heading" aria-level="3">{esc(name)}</span><span class="story-meta">{esc(n)}</span><span class="shelf-text">{esc(text)}</span></a>'
+        f'<span class="shelf-name" role="heading" aria-level="3"><span class="cat {SHELF_CLASS.get(name, 'cat--computing')}">{esc(name)}</span></span><span class="story-meta">{esc(n)}</span><span class="shelf-text">{esc(text)}</span></a>'
         for href, image, alt, name, n, text in ((h, i, a, m, c, SHELF_TEXT.get(h.split("/")[0], t)) for h, i, a, m, c, t in sections))
     hero = next((p for p in BLOG["posts"] if p["id"] == BLOG_HERO["post"]), BLOG["posts"][0])
     caption = f'Pictured: {BLOG_HERO["caption"]}, from <a href="{blog_url(hero).removeprefix("blog/")}">{esc(hero["title"])}</a>'

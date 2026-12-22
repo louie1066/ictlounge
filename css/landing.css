@@ -204,7 +204,8 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .cat--computing { background: #0f766e; }
 .cat--gaming { background: #6d28d9; }
 .cat--top10 { background: #a34708; }
-:root:not([data-theme="light"]) .story-meta .cat { color: #0b2728; }
+.shelf-name .cat { padding: 2px 8px; border-radius: 3px; font-size: 0.95rem; line-height: 1.7; color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+:root:not([data-theme="light"]) :is(.story-meta, .shelf-name) .cat { color: #0b2728; }
 :root:not([data-theme="light"]) .cat--computing { background: #5eead4; }
 :root:not([data-theme="light"]) .cat--gaming { background: #c4b5fd; }
 :root:not([data-theme="light"]) .cat--top10 { background: #fbbf24; }
