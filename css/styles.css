@@ -2095,6 +2095,16 @@ html.js .print-btn {
     max-height: calc(75dvh - var(--brand-h) - 34px);
   }
 
+  /* The filter buttons wrap onto a second line, so none is cut off (a mouse cannot swipe the row sideways). */
+  .search-panel-inner .search-chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  /* Tighter buttons, so they all fit on one line until the result numbers appear. */
+  .search-panel-inner .search-chip { padding: 4px 12px; }
+  .search-panel-inner .search-chip-count:empty { display: none; }
+
   .search-panel-inner .search-chips,
   .search-panel-inner .search-unit,
   .search-panel-inner .search-status {
