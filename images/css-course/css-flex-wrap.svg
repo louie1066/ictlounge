@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Six boxes squashed into one row, then wrapped onto two lines with flex-wrap</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">When the row is full</text>
+  <text x="320" y="84" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no wrap: squashed</text>
+  <rect x="130" y="98" width="380" height="84" rx="0" fill="#f1f5f9" stroke="#475569" stroke-width="3" />
+  <rect x="138" y="108" width="57" height="64" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="166.5" y="148.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="199" y="108" width="57" height="64" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="227.5" y="148.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="260" y="108" width="57" height="64" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="288.5" y="148.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <rect x="321" y="108" width="57" height="64" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="349.5" y="148.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D</text>
+  <rect x="382" y="108" width="57" height="64" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="410.5" y="148.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">E</text>
+  <rect x="443" y="108" width="57" height="64" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="471.5" y="148.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">F</text>
+  <text x="320" y="228" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">flex-wrap: wrap</text>
+  <rect x="130" y="242" width="380" height="166" rx="0" fill="#f1f5f9" stroke="#475569" stroke-width="3" />
+  <rect x="140" y="252" width="114" height="68" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="197.0" y="294.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="262" y="252" width="114" height="68" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="319.0" y="294.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="384" y="252" width="114" height="68" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="441.0" y="294.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <rect x="140" y="328" width="114" height="68" rx="0" fill="#7dd3fc" stroke="#1e293b" stroke-width="3" /><text x="197.0" y="370.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D</text>
+  <rect x="262" y="328" width="114" height="68" rx="0" fill="#7dd3fc" stroke="#1e293b" stroke-width="3" /><text x="319.0" y="370.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">E</text>
+  <rect x="384" y="328" width="114" height="68" rx="0" fill="#7dd3fc" stroke="#1e293b" stroke-width="3" /><text x="441.0" y="370.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">F</text>
+  <text x="320" y="446" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D, E and F move to a new line.</text>
+</svg>

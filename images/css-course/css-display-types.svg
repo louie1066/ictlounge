@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>display block, inline, inline-block and none</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four display values</text>
+  <rect x="20" y="62" width="290" height="124" rx="0" fill="#f1f5f9" stroke="#475569" stroke-width="3" />
+  <text x="165" y="216" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">block</text>
+  <text x="165" y="242" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">fills the whole line</text>
+  <rect x="32" y="76" width="266" height="42" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="165.0" y="105.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="32" y="130" width="266" height="42" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="165.0" y="159.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="330" y="62" width="290" height="124" rx="0" fill="#f1f5f9" stroke="#475569" stroke-width="3" />
+  <text x="475" y="216" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">inline</text>
+  <text x="475" y="242" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">as wide as the word</text>
+  <rect x="342" y="106" width="34" height="34" rx="0" fill="#7dd3fc" stroke="#1e293b" stroke-width="3" /><text x="359.0" y="131.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="384" y="106" width="34" height="34" rx="0" fill="#7dd3fc" stroke="#1e293b" stroke-width="3" /><text x="401.0" y="131.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="428" y="131" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">and more text</text>
+  <rect x="20" y="270" width="290" height="124" rx="0" fill="#f1f5f9" stroke="#475569" stroke-width="3" />
+  <text x="165" y="424" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">inline-block</text>
+  <text x="165" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">side by side, with a size</text>
+  <rect x="32" y="292" width="110" height="80" rx="0" fill="#7dd3fc" stroke="#1e293b" stroke-width="3" /><text x="87.0" y="340.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="154" y="292" width="110" height="80" rx="0" fill="#7dd3fc" stroke="#1e293b" stroke-width="3" /><text x="209.0" y="340.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="330" y="270" width="290" height="124" rx="0" fill="#f1f5f9" stroke="#475569" stroke-width="3" />
+  <text x="475" y="424" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">none</text>
+  <text x="475" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">B is hidden, C moves up</text>
+  <rect x="342" y="284" width="266" height="42" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="475.0" y="313.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="342" y="338" width="266" height="42" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="475.0" y="367.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+</svg>
