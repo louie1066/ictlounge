@@ -37,7 +37,7 @@
   --lx-line: #334155;
 }
 main:has(> .lx) { max-width: none; padding: 0; }
-main:has(> .lx) > .lesson-layout { max-width: var(--page-max); margin: 0 auto; padding: 16px var(--pad) 24px; }
+main:has(> .lx) > .lesson-layout { max-width: var(--page-max); margin: 0 auto; padding: 12px var(--pad) 24px; }
 main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--pad); }
 .lx-in { max-width: var(--page-max); margin: 0 auto; padding-inline: var(--pad); }
 
@@ -264,7 +264,6 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .lx-main .lx-sec + .lx-sec { border-top: 1px solid var(--lx-line); }
 .lx-layout--blog > .lesson-side { display: none; }
 @media (min-width: 1024px) {
-  main:has(> .lx) > .lesson-layout { padding-top: 24px; }
   .lx-layout--blog > .lesson-side { display: block; }
   .lx-main .lx-sec, .lx-main .lx-foot { margin-bottom: 16px; padding: 24px; border: 1px solid #d0d1d5; border-radius: 4px; background: var(--surface); }
   .lx-main .lx-sec + .lx-sec { border-top: 1px solid #d0d1d5; }
