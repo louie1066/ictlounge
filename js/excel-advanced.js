@@ -8,15 +8,18 @@
                     "protect"  Format Cells > Protection (locked or unlocked) and Review > Protect Sheet
                     "book"     Review > Protect Workbook, and Rename Sheet
                     "input"    the Input Message part of the Data Validation box (the sheet also needs "valid": true)
+                    "dates"    a Number Format list with Short date, Long date, Time and Custom; a cell with =DATE(...), =TIME(...) or a sum with
+                               a date in it gets a date or time format when it is typed, as in Excel
      "state": {"fz": "B2", "unlocked": ["B4:B8"], "prot": true, "notes": {"B2": {"t": "note", "says": ["Text"]}}, "wprot": true}: how the sheet starts
      "other": {..., "edit": true}: the second sheet can be changed too. It takes "cells", "open", "target", "bold", "fmt", "dv", "widths" and "state".
               Names keep their sheet: "named": {"Rate": "Prices!B1"}.
 
    Solution lines: "Go to Prices", "Freeze panes at B2", "Freeze top row", "Freeze first column", "Unfreeze panes", "Unlock B4:B8", "Lock B4:B8",
      "Protect sheet", "Unprotect sheet", "Protect workbook", "Unprotect workbook", "Rename sheet Sheet2 to Prices", "Note on B2: text",
-     "Comment on B2: text", "Reply on B2: text", "Delete note B2", "Input message B4:B8: Title | Text".
+     "Comment on B2: text", "Reply on B2: text", "Delete note B2", "Input message B4:B8: Title | Text", "Format B2:B5: Custom dddd", "Format B2:B5: Time".
    Checks ("on": 2 looks at the second sheet): uses_ref ("refs": ["$A3", "B$2"] all appear, typed exactly so), uses_sheet ("sheet": "Prices"),
-     values ("cell": "B4:D8", "is": rows of results, "formula": true, "exact": true if spaces and capitals must match), frozen ("at": "B2", or "" for none), note ("kind": "note" or "comment", "has", "replies"), no_note,
+     values ("cell": "B4:D8", "is": rows of results, "formula": true, "exact": true if spaces and capitals must match, "show": "dd/mm/yyyy" to write dates and times in messages), shown ("cell": "B2:B5", "is": rows of
+     what the cells must look like, such as [["Sunday"]]; the cells must still hold numbers), frozen ("at": "B2", or "" for none), note ("kind": "note" or "comment", "has", "replies"), no_note,
      unlocked ("cell": the only cells that are unlocked, such as "B4:B8"), sheet_protected, workbook_protected, sheet_name ("n": 1 or 2, "is"),
      input_message ("cell": every cell in the range shows a message).
 
@@ -114,6 +117,7 @@
     }
     return "";
   }
+  var DATE_FMTS = [["general", "General"], ["number", "Number"], ["currency", "Currency"], ["percent", "Percentage"], ["shortdate", "Short date"], ["longdate", "Long date"], ["time", "Time"], ["custom", "Custom"]];
   var PROTECTED = "The cell you're trying to change is on a protected sheet. To make a change, unprotect the sheet.";
 
   /* ---------- 2. Solution lines ---------- */
@@ -152,6 +156,8 @@
       } else if (f.length) { X.applyFormatOps(s.fmts, f); }
       else if (m) {
         if (s.prot && !s.un[m[1].toUpperCase()]) { throw new Error(line + ": " + PROTECTED); }
+        var auto = s.start.adv.indexOf("dates") === -1 ? null : entryFmt(m[1].toUpperCase(), m[2], s.cells, s.fmts);
+        if (auto) { s.fmts[m[1].toUpperCase()] = auto; }
         if (m[2] === "") { delete s.cells[m[1].toUpperCase()]; } else { s.cells[m[1].toUpperCase()] = m[2]; }
       } else { throw new Error("Not read: " + line); }
     });
@@ -160,7 +166,7 @@
 
   /* ---------- 3. Checks ---------- */
 
-  var CHECKS = ["uses_ref", "uses_sheet", "values", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message"];
+  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message"];
   // Marks a task: runs the checks on the first sheet ("on": 2 runs one on the second)
   function mark(checks, doc) {
     var ex = doc.sheets.map(function (s, i) {
@@ -185,13 +191,26 @@
       for (var r = b.r1; r <= b.r2 && !got; r++) {
         for (var col = b.c1; col <= b.c2 && !got; col++) {
           var k = X.refKey(col, r), v = sh.value(k), want = c.is[r - b.r1][col - b.c1];
-          if (!X.sameValue(v, want, 1e-9)) { got = k + " shows " + (X.display(v) || "nothing") + " but should show " + want; }
+          var as = function (x) { return c.show && typeof x === "number" ? X.fmtValue(x, { nf: "custom", code: c.show }, "") : X.display(x); };
+          if (!X.sameValue(v, want, 1e-9)) {
+            got = k + (as(v) === as(want) ? " holds text, not a " + (c.show ? "date or time" : "number") : " shows " + (as(v) || "nothing") + " but should show " + as(want));
+            if (typeof v === "number" && as(v) === as(want)) { got = k + " is not exactly " + as(want); }
+          }
           else if (c.exact && typeof want === "string" && v !== want) {   // the letters match, so it is a space or a capital letter
             got = k + (v.toLowerCase() === want.toLowerCase() ? " has different capital letters from \"" : " has an extra space. It should be \"") + want + "\"";
           }
           else if (c.formula && !X.isFormula(cells[k] || "")) { got = k + " is typed, not a formula"; }
         }
       }
+      return { ok: !got, got: got };
+    }
+    if (c.type === "shown") {   // how the cells look; words typed over the dates do not count
+      X.boxKeys(X.boxOf(c.cell)).some(function (k4, i4) {
+        var v4 = sh.value(k4), look = X.fmtValue(v4, s.fmts[k4], cells[k4] || ""), want4 = c.is[Math.floor(i4 / c.is[0].length)][i4 % c.is[0].length];
+        if (typeof v4 !== "number") { got = k4 + (v4 === null ? " is empty" : " does not hold a number now"); }
+        else if (look !== want4) { got = k4 + " shows " + look + " but should show " + want4; }
+        return !!got;
+      });
       return { ok: !got, got: got };
     }
     if (c.type === "frozen") { return { ok: s.fz === (c.at || ""), got: s.fz ? frozenWords(s.fz) + " frozen now" : "Nothing is frozen now" }; }
@@ -223,6 +242,30 @@
     var r = X.parseRef(fz), rows = r.row > 1 ? (r.row === 2 ? "row 1" : "rows 1 to " + (r.row - 1)) : "", cols = r.col > 1 ? (r.col === 2 ? "column A" : "columns A to " + X.numToCol(r.col - 1)) : "";
     var t = rows && cols ? rows + " and " + cols : rows || cols;
     return t.charAt(0).toUpperCase() + t.slice(1) + (rows && cols || r.row > 2 || r.col > 2 ? " are" : " is");
+  }
+
+  /* The format Excel gives a cell with no format of its own when a formula is typed: =DATE(...) a short date, =TIME(...) h:mm AM/PM, and a sum
+     takes the format of the date or time in it (a date minus a date is an ordinary number). Returns the cell's new formats, or null. */
+  function entryFmt(key, raw, cells, fmts) {
+    var f = fmts[key] || {}, node;
+    if (!X.isFormula(raw) || f.nf) { return null; }
+    var of = function (r) { var k = X.refKey(r.col, r.row), e = X.effFmt(fmts[k], cells[k] || ""); return X.dateKind(e) ? e : null; };
+    var look = function (n) {
+      if (!n) { return null; }
+      if (n.type === "ref") { return n.sheet ? null : of(n.ref); }
+      if (n.type === "range") { return n.sheet ? null : of(n.from); }
+      if (n.type === "bin" && (n.op === "+" || n.op === "-")) {
+        var a = look(n.l), b = look(n.r);
+        return n.op === "-" && a && b && X.dateKind(a) === "date" && X.dateKind(b) === "date" ? null : a || b;
+      }
+      if (n.type !== "call") { return null; }
+      if (n.name === "DATE") { return { nf: "shortdate" }; }
+      if (n.name === "TIME") { return { nf: "custom", code: "h:mm AM/PM" }; }
+      if (n.name === "IF") { return look(n.args[1]) || look(n.args[2]); }
+      return /^(SUM|MIN|MAX|AVERAGE)$/.test(n.name) ? look(n.args[0]) : null;
+    };
+    try { node = look(X.parseFormula(raw.slice(1))); } catch (e) { return null; }
+    return node ? Object.assign({}, f, node.code ? { nf: node.nf, code: node.code } : { nf: node.nf }) : null;
   }
 
   // F4: the reference at the caret goes A1 -> $A$1 -> A$1 -> $A1 -> A1, as in Excel. Returns { text, at } or null when there is no reference there
@@ -294,8 +337,13 @@
     }
 
     // --- Buttons ---
-    function ribbon(group, btn) {
+    function ribbon(group, btn, pick) {
       var g;
+      if (on.dates) {
+        g = group("Home > Number");
+        ctl.nf = pick(g, "xl-rs-nf", "Number format", DATE_FMTS, function (v) { if (v === "custom") { openCustom(); } else { c.format({ set: "nf", value: v }, DATE_FMTS.filter(function (x) { return x[0] === v; })[0][1] + " format"); } });
+        btn(g, "xl-rb-adv", "Custom\u2026", "Format Cells > Number > Custom: build your own date or time format", function () { openCustom(); });
+      }
       if (on.f4) {
         g = group("Formula");
         ctl.f4 = btn(g, "xl-rb-f4", "$ (F4)", "While you type a formula: change the cell reference at the cursor from A1 to $A$1, A$1, $A1 and back (F4)", function () { f4(); });
@@ -329,6 +377,7 @@
     }
     function refresh() {
       var s = cur(), k = key();
+      if (ctl.nf) { ctl.nf.value = X.effFmt(s.fmts[k], c.get().cells[k] || "").nf; }
       if (ctl.fz) { ctl.fz.textContent = s.fz ? "Unfreeze Panes" : "Freeze Panes"; ctl.fz.title = s.fz ? "Let every row and column scroll again" : "Freeze the rows above and the columns to the left of the selected cell"; }
       if (ctl.prot) { ctl.prot.textContent = s.prot ? "Unprotect Sheet" : "Protect Sheet"; }
       if (ctl.wprot) { ctl.wprot.setAttribute("aria-pressed", doc.wprot ? "true" : "false"); }
@@ -337,6 +386,35 @@
       if (ctl.ren) { ctl.ren.disabled = doc.wprot; }
     }
     function key() { var a = c.sel(); return X.refKey(a.col, a.row); }
+
+    // --- Custom formats: a code such as dddd, with a sample of the selected cell ---
+    function openCustom() {
+      if (c.editing() && !c.commit()) { return; }
+      if (stops("format")) { return; }
+      var k = key(), g = c.get(), b = X.boxText(c.box()), v = X.makeSheet(g.cells, g.names, c.cfg.other).value(k), e = X.effFmt(g.fmts[k], g.cells[k] || "");
+      c.panelOpen("Format Cells: Custom (" + b + ")", "xl-custombox");
+      var lab = elx("label", "xl-panel-field"), inp = elx("input", "xl-dv-in"), sample = elx("p", "xl-ce-note");
+      inp.type = "text"; inp.maxLength = 40; inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "none"); inp.spellcheck = false;
+      inp.value = { custom: e.code, shortdate: "dd/mm/yyyy", longdate: "d mmmm yyyy", time: "hh:mm:ss" }[e.nf] || "";
+      sample.setAttribute("role", "status");
+      lab.appendChild(elx("span", null, "Type (the code)")); lab.appendChild(inp);
+      c.panel().appendChild(lab); c.panel().appendChild(sample);
+      function show() {
+        var code = inp.value.trim();
+        sample.textContent = !code ? "Type a code, such as dddd or dd/mm/yyyy." : !X.codeParts(code) ? "This page can use d, m, y, h, s, [h] and AM/PM. Put other words in quotes." : typeof v !== "number" ? k + " does not hold a number, so its look will not change." : "Sample: " + X.fmtValue(v, { nf: "custom", code: code }, "");
+      }
+      function ok() {
+        var code = inp.value.trim();
+        if (!code || !X.codeParts(code)) { show(); inp.focus(); return; }
+        c.closePanel(false);
+        c.format({ custom: code }, "format " + code);
+        c.focusGrid();
+      }
+      inp.addEventListener("input", show);
+      inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); ok(); } });
+      c.panelButtons("OK", ok);
+      show(); inp.focus(); inp.select();
+    }
 
     // --- F4 ---
     function f4() {
@@ -511,7 +589,8 @@
 
     aim();
     return {
-      active: function () { return doc.active; }, tabs: function () { return doc.tabs; }, go: go, run: run, rename: rename, f4: f4, blocks: blocks, stops: stops,
+      active: function () { return doc.active; }, tabs: function () { return doc.tabs; }, go: go, run: run, rename: rename,
+      entryFmt: function (k, raw) { var g = c.get(); return on.dates ? entryFmt(k, raw, g.cells, g.fmts) : null; }, f4: f4, blocks: blocks, stops: stops,
       goTab: function (t) { go(tabNamed(doc, t), true); },
       prefix: function () { return prefix(doc, doc.active); },
       readTab: function (t) { var i = t.indexOf("!") === -1 ? -1 : tabNamed(doc, t.slice(0, t.lastIndexOf("!"))); return two && i >= 0 ? doc.tabs[i] + "!" : ""; },
@@ -568,6 +647,7 @@
         var t = c.coarse ? "tap" : "click", h = "";
         if (on.f4) { h += c.coarse ? " While you type a formula, the $ (F4) button changes the reference at the cursor." : " While you type a formula, F4 or the $ (F4) button changes the reference at the cursor."; }
         if (two) { h += " There are two sheets: use the tabs under the grid. While you type a formula, " + t + " the other tab, then a cell, to use it."; }
+        if (on.dates) { h += " Date and time formats: pick the cells, then choose from the Number format list or click the Custom button."; }
         if (on.freeze) { h += " Freeze Panes: " + t + " the cell below and to the right of what you want to keep, then " + t + " the button."; }
         if (on.notes) { h += " Comments and notes: pick a cell, then a button above the sheet. A small mark shows in the corner of the cell."; }
         if (on.protect) { h += " Protection: pick the cells, open Protection\u2026 and untick Locked, then " + t + " Protect Sheet."; }

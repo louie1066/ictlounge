@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A night shift from 22:00 to 06:00 across midnight: 2 hours before midnight and 6 hours after it, 8 hours in all. The formula adds 1 to the finish time because it is on the next day</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A shift that passes midnight</text>
+  <rect x="24" y="116" width="296" height="96" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="320" y="116" width="296" height="96" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="24" y="96" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">today</text>
+  <text x="616" y="96" font-size="24" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">tomorrow</text>
+  <text x="320" y="96" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">midnight</text>
+  <rect x="246" y="140" width="296" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="283" y="172" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 h</text>
+  <text x="431" y="172" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6 hours</text>
+  <path d="M320 104V224" stroke="#1e293b" stroke-width="4" stroke-dasharray="8 6"/>
+  <text x="246" y="250" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">22:00</text>
+  <text x="542" y="250" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">06:00</text>
+  <text x="320" y="312" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=IF(C2&lt;B2,C2+1,C2)-B2</text>
+  <rect x="24" y="340" width="592" height="112" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="382" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">06:00 is on the next day, so add 1.</text>
+  <text x="320" y="424" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">The shift lasts 8 hours.</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two rows of day numbers. With WEEKDAY(A2), Sunday is 1 and Saturday is 7. With WEEKDAY(A2,2), Monday is 1, Saturday is 6 and Sunday is 7</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which day is number 1?</text>
+  <text x="24" y="96" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=WEEKDAY(A2)</text>
+  <text x="616" y="96" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Sunday is 1</text>
+  <rect x="24" y="114" width="80" height="104" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="64" y="148" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sun</text>
+  <text x="64" y="200" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="109" y="114" width="80" height="104" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="149" y="148" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Mon</text>
+  <text x="149" y="200" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="194" y="114" width="80" height="104" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="234" y="148" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tue</text>
+  <text x="234" y="200" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="279" y="114" width="80" height="104" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="319" y="148" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Wed</text>
+  <text x="319" y="200" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="364" y="114" width="80" height="104" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="404" y="148" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Thu</text>
+  <text x="404" y="200" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="449" y="114" width="80" height="104" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="489" y="148" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fri</text>
+  <text x="489" y="200" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <rect x="534" y="114" width="80" height="104" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="574" y="148" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sat</text>
+  <text x="574" y="200" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7</text>
+  <text x="24" y="288" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=WEEKDAY(A2,2)</text>
+  <text x="616" y="288" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Monday is 1</text>
+  <rect x="24" y="306" width="80" height="104" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="64" y="340" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Mon</text>
+  <text x="64" y="392" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="109" y="306" width="80" height="104" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="149" y="340" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tue</text>
+  <text x="149" y="392" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="194" y="306" width="80" height="104" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="234" y="340" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Wed</text>
+  <text x="234" y="392" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="279" y="306" width="80" height="104" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="319" y="340" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Thu</text>
+  <text x="319" y="392" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="364" y="306" width="80" height="104" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="404" y="340" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fri</text>
+  <text x="404" y="392" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="449" y="306" width="80" height="104" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="489" y="340" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sat</text>
+  <text x="489" y="392" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <rect x="534" y="306" width="80" height="104" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="574" y="340" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sun</text>
+  <text x="574" y="392" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7</text>
+  <text x="320" y="446" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With 2, the weekend is 6 and 7: above 5.</text>
+</svg>

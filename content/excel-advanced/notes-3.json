@@ -1,0 +1,1603 @@
+{
+ "title": "Section 3 Notes: Dates and Times",
+ "summary": "Notes for Excel Advanced Section 3: how Excel stores dates and times, DATE, DAY, MONTH, YEAR, WEEKDAY and TIME, custom formats and hours worked, with practice tasks.",
+ "concepts": [
+  {
+   "id": "how-excel-stores-dates",
+   "lesson": "how-excel-stores-dates",
+   "title": "How Excel stores dates",
+   "intro": "<p>Excel keeps each date as a whole number and counts up by 1 each day. That is why you can calculate with dates.</p>",
+   "terms": [
+    {
+     "term": "Serial number",
+     "say": "The number Excel stores for a date. It goes up by 1 each day.",
+     "eg": "14/03/2027 is 46460",
+     "mark": "46460"
+    },
+    {
+     "term": "Text date",
+     "say": "A date that Excel treats as text, so it cannot calculate with it.",
+     "eg": "“14th March 2027”"
+    }
+   ],
+   "steps": [
+    "Type the date with slashes, such as 14/03/2027.",
+    "Check that it sits on the right side of the cell.",
+    "To move on, add a number of days.",
+    "To count days, subtract the earlier date from the later one.",
+    "Add 1 if both the first and the last day count."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/date-serial-numbers.svg",
+     "alt": "Three days in a row with their serial numbers. 13 March 2027 is 46459, 14 March 2027 is 46460 and 15 March 2027 is 46461. Each day adds 1",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Windows: Settings > Time & language > Language & region",
+    "note": "This page reads dates day first: 14/03/2027 is 14 March. Your computer’s region settings decide the order in Excel. With US settings, type the month first."
+   },
+   "example": {
+    "title": "A seed diary",
+    "intro": "<p>The seeds need 60 days to grow. The last column shows how many days there really were.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Planted",
+      "B1": "Ready by",
+      "C1": "Picked",
+      "D1": "Days",
+      "A2": "01/03/2027",
+      "C2": "05/05/2027",
+      "A3": "10/11/2027",
+      "C3": "08/01/2028",
+      "B2": "=A2+60",
+      "B3": "=A3+60",
+      "D2": "=C2-A2",
+      "D3": "=C3-A3"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4",
+      "dates"
+     ],
+     "widths": {
+      "A": 104,
+      "B": 104,
+      "C": 104,
+      "D": 104
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      },
+      "B2": {
+       "nf": "shortdate"
+      },
+      "B3": {
+       "nf": "shortdate"
+      }
+     }
+    },
+    "explain": [
+     "=A2+60 moves on 60 days, over the end of March.",
+     "=C2-A2 counts the days between planting and picking."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing 3rd May 2027",
+     "why": "Excel cannot read 3rd, so the cell holds text.",
+     "right": "Type 03/05/2027"
+    },
+    {
+     "wrong": "=A2-B2 with the later date in B2",
+     "why": "The answer is below zero.",
+     "right": "=B2-A2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Hotel nights and days",
+     "task": "<p>In <strong>C2:C4</strong>, work out the number of <strong>nights</strong>. In <strong>D2:D4</strong>, work out the number of <strong>days</strong>, with the first and the last day included.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Arrive",
+       "B1": "Leave",
+       "C1": "Nights",
+       "D1": "Days",
+       "A2": "09/04/2027",
+       "B2": "12/04/2027",
+       "A3": "28/05/2027",
+       "B3": "04/06/2027",
+       "A4": "30/12/2027",
+       "B4": "02/01/2028"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104,
+       "D": 104
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Arrive",
+       "B1": "Leave",
+       "C1": "Nights",
+       "D1": "Days",
+       "A2": "09/04/2027",
+       "B2": "12/04/2027",
+       "A3": "28/05/2027",
+       "B3": "04/06/2027",
+       "A4": "30/12/2027",
+       "B4": "02/01/2028",
+       "C2": "=B2-A2",
+       "C3": "=B3-A3",
+       "C4": "=B4-A4",
+       "D2": "=B2-A2+1",
+       "D3": "=B3-A3+1",
+       "D4": "=B4-A4+1"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104,
+       "D": 104
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>There is always one day more than there are nights.</p>"
+    }
+   ],
+   "remember": [
+    "A date is a number, so you can add days to it or subtract one date from another.",
+    "End date minus start date leaves out the first day. Add 1 to count both days.",
+    "If DAY, MONTH or YEAR shows #VALUE!, check whether the date is text."
+   ]
+  },
+  {
+   "id": "day-month-and-year",
+   "lesson": "day-month-and-year",
+   "title": "DAY, MONTH and YEAR",
+   "intro": "<p>These three functions take a date apart. Use them when you want to count, sort or compare by month or year.</p>",
+   "terms": [
+    {
+     "term": "DAY",
+     "say": "Gives the day of the month, from 1 to 31.",
+     "eg": "=DAY(A2) gives 14",
+     "mark": "DAY"
+    },
+    {
+     "term": "MONTH",
+     "say": "Gives the month as a number, from 1 to 12.",
+     "eg": "=MONTH(A2) gives 3",
+     "mark": "MONTH"
+    },
+    {
+     "term": "YEAR",
+     "say": "Gives the year as four digits.",
+     "eg": "=YEAR(A2) gives 2027",
+     "mark": "YEAR"
+    }
+   ],
+   "steps": [
+    "Choose the part that you need.",
+    "Type the function with the cell inside the brackets, such as =MONTH(A2).",
+    "Fill it down.",
+    "If you see a date in 1900, change the format to General."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/day-month-year.svg",
+     "alt": "The date 14/03/2027 in cell A2 split into three numbers: DAY gives 14, MONTH gives 3 and YEAR gives 2027",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Date & Time",
+    "note": "This menu lists every date and time function. <strong>TODAY()</strong> gives today’s date. Its answer changes each day, so this course does not use it in tasks."
+   },
+   "example": {
+    "title": "Club members",
+    "intro": "<p>Each member joined on a different date.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Joined",
+      "B1": "Month",
+      "C1": "Year",
+      "A2": "17/09/2025",
+      "A3": "02/01/2027",
+      "B2": "=MONTH(A2)",
+      "B3": "=MONTH(A3)",
+      "C2": "=YEAR(A2)",
+      "C3": "=YEAR(A3)"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4",
+      "dates"
+     ],
+     "widths": {
+      "A": 104,
+      "B": 104,
+      "C": 104
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     }
+    },
+    "explain": [
+     "September is month 9.",
+     "YEAR gives all four digits."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=RIGHT(A2,4) for the year",
+     "why": "The cell holds a number such as 46460, so you get 6460.",
+     "right": "=YEAR(A2)"
+    },
+    {
+     "wrong": "=MONTH(3)",
+     "why": "MONTH reads a date. The number 3 is 3 January 1900, so the answer is 1.",
+     "right": "=MONTH(A2)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Summer or not?",
+     "task": "<p>In <strong>B2:B4</strong>, show <strong>Summer</strong> if the month is after May and before September. Show <strong>Other</strong> if it is not. Use one formula.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Trip",
+       "B1": "Season",
+       "A2": "12/06/2027",
+       "A3": "31/05/2027",
+       "A4": "04/08/2027"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Trip",
+       "B1": "Season",
+       "A2": "12/06/2027",
+       "A3": "31/05/2027",
+       "A4": "04/08/2027",
+       "B2": "=IF(AND(MONTH(A2)>5,MONTH(A2)<9),\"Summer\",\"Other\")",
+       "B3": "=IF(AND(MONTH(A3)>5,MONTH(A3)<9),\"Summer\",\"Other\")",
+       "B4": "=IF(AND(MONTH(A4)>5,MONTH(A4)<9),\"Summer\",\"Other\")"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>June, July and August are months 6, 7 and 8. In countries south of the equator, summer is at a different time of year.</p>"
+    }
+   ],
+   "remember": [
+    "DAY, MONTH and YEAR give ordinary numbers, not dates.",
+    "If the answer looks like a date in 1900, change the cell’s format to General."
+   ]
+  },
+  {
+   "id": "date-build-a-date",
+   "lesson": "date-build-a-date",
+   "title": "DATE: build a date",
+   "intro": "<p>DATE makes a real date from three numbers. The numbers can come from cells, from other functions or from you.</p>",
+   "terms": [
+    {
+     "term": "DATE",
+     "say": "Makes a date from a year, a month and a day.",
+     "eg": "=DATE(2027,3,14)",
+     "mark": "DATE"
+    },
+    {
+     "term": "Roll over",
+     "say": "When a month or day is too big, Excel moves on to the next year or month.",
+     "eg": "=DATE(2027,14,1) gives 01/02/2028",
+     "mark": "14"
+    }
+   ],
+   "steps": [
+    "Write the year first, then the month, then the day.",
+    "To change one part, use YEAR, MONTH and DAY and add to that part.",
+    "For the 1st of the month, use 1 for the day.",
+    "For the last day of the month, add 1 to the month and use 0 for the day."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/date-roll-over.svg",
+     "alt": "The formula DATE(2027,14,1). Month 12 is December 2027, month 13 is January 2028 and month 14 is February 2028, so the answer is 01/02/2028",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Date & Time > DATE",
+    "note": "The box calls the three parts <strong>Year</strong>, <strong>Month</strong> and <strong>Day</strong>. Always type the year with four digits."
+   },
+   "example": {
+    "title": "Rent days",
+    "intro": "<p>Rent is paid on the 1st of the next month. Column C shows the last day of this month.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Moved in",
+      "B1": "First rent",
+      "C1": "Month ends",
+      "A2": "18/04/2027",
+      "A3": "05/12/2027",
+      "B2": "=DATE(YEAR(A2),MONTH(A2)+1,1)",
+      "B3": "=DATE(YEAR(A3),MONTH(A3)+1,1)",
+      "C2": "=DATE(YEAR(A2),MONTH(A2)+1,0)",
+      "C3": "=DATE(YEAR(A3),MONTH(A3)+1,0)"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4",
+      "dates"
+     ],
+     "widths": {
+      "A": 104,
+      "B": 104,
+      "C": 104
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "B2": {
+       "nf": "shortdate"
+      },
+      "B3": {
+       "nf": "shortdate"
+      },
+      "C2": {
+       "nf": "shortdate"
+      },
+      "C3": {
+       "nf": "shortdate"
+      }
+     }
+    },
+    "explain": [
+     "In row 3 the month is 13, so Excel moves on to January 2028.",
+     "Day 0 is one day before the 1st."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=DATE(14,3,2027)",
+     "why": "The parts are in the wrong order.",
+     "right": "=DATE(2027,3,14)"
+    },
+    {
+     "wrong": "=A2+30 for the same day next month",
+     "why": "Months have 28 to 31 days, so the day changes.",
+     "right": "=DATE(YEAR(A2),MONTH(A2)+1,DAY(A2))"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Challenge",
+     "title": "Dentist visits",
+     "task": "<p>The next visit is <strong>6 months</strong> after the last one, on the same day of the month. Work it out in <strong>B2:B4</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Last visit",
+       "B1": "Next visit",
+       "A2": "11/02/2027",
+       "A3": "25/08/2027",
+       "A4": "07/12/2027"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Last visit",
+       "B1": "Next visit",
+       "A2": "11/02/2027",
+       "A3": "25/08/2027",
+       "A4": "07/12/2027",
+       "B2": "=DATE(YEAR(A2),MONTH(A2)+6,DAY(A2))",
+       "B3": "=DATE(YEAR(A3),MONTH(A3)+6,DAY(A3))",
+       "B4": "=DATE(YEAR(A4),MONTH(A4)+6,DAY(A4))"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "B2": {
+        "nf": "shortdate"
+       },
+       "B3": {
+        "nf": "shortdate"
+       },
+       "B4": {
+        "nf": "shortdate"
+       }
+      }
+     },
+     "explain": "<p>August is month 8, and 8 + 6 = 14. Month 14 is February of the next year.</p>"
+    }
+   ],
+   "remember": [
+    "The order in DATE is always year, month, day.",
+    "To move to the next month, add 1 to the month inside DATE.",
+    "Day 0 gives the last day of the month before."
+   ]
+  },
+  {
+   "id": "weekday-which-day-is-it",
+   "lesson": "weekday-which-day-is-it",
+   "title": "WEEKDAY: which day is it?",
+   "intro": "<p>WEEKDAY turns a date into a number from 1 to 7. Put it inside an IF to treat some days differently.</p>",
+   "terms": [
+    {
+     "term": "WEEKDAY",
+     "say": "Gives the day of the week as a number.",
+     "eg": "=WEEKDAY(A2)",
+     "mark": "WEEKDAY"
+    },
+    {
+     "term": "Return type",
+     "say": "The part of WEEKDAY that sets which day is number 1.",
+     "eg": "=WEEKDAY(A2,2)",
+     "mark": ",2"
+    }
+   ],
+   "steps": [
+    "Type =WEEKDAY( and the cell with the date.",
+    "Add ,2 to make Monday number 1.",
+    "Test the number: above 5 is the weekend.",
+    "Check one row with a real calendar."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/weekday-numbers.svg",
+     "alt": "Two rows of day numbers. With WEEKDAY(A2), Sunday is 1 and Saturday is 7. With WEEKDAY(A2,2), Monday is 1, Saturday is 6 and Sunday is 7",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Date & Time > WEEKDAY",
+    "note": "When you type the comma after the date, Excel shows a list of return types. Choose <strong>2</strong> for Monday to Sunday."
+   },
+   "example": {
+    "title": "Bus times",
+    "intro": "<p>The bus has a different timetable at the weekend.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Date",
+      "B1": "Day number",
+      "C1": "Timetable",
+      "A2": "01/10/2027",
+      "A3": "02/10/2027",
+      "B2": "=WEEKDAY(A2,2)",
+      "B3": "=WEEKDAY(A3,2)",
+      "C2": "=IF(B2>5,\"Weekend\",\"Weekday\")",
+      "C3": "=IF(B3>5,\"Weekend\",\"Weekday\")"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4",
+      "dates"
+     ],
+     "widths": {
+      "A": 104,
+      "B": 104,
+      "C": 104
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     }
+    },
+    "explain": [
+     "1 October 2027 is a Friday, so it is day 5.",
+     "2 October is a Saturday, so it is day 6."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=WEEKDAY(A2)=\"Sunday\"",
+     "why": "WEEKDAY gives a number, not a name.",
+     "right": "=WEEKDAY(A2)=1"
+    },
+    {
+     "wrong": "=WEEKDAY(A2)>5 for the weekend",
+     "why": "Sunday is 1 here, so it is missed, and Friday is 6.",
+     "right": "=WEEKDAY(A2,2)>5"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Market day",
+     "task": "<p>A market opens only on <strong>Wednesdays</strong>. In <strong>B2:B5</strong>, show <strong>Open</strong> or <strong>Closed</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Market",
+       "A2": "06/04/2027",
+       "A3": "07/04/2027",
+       "A4": "11/04/2027",
+       "A5": "14/04/2027"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Market",
+       "A2": "06/04/2027",
+       "A3": "07/04/2027",
+       "A4": "11/04/2027",
+       "A5": "14/04/2027",
+       "B2": "=IF(WEEKDAY(A2,2)=3,\"Open\",\"Closed\")",
+       "B3": "=IF(WEEKDAY(A3,2)=3,\"Open\",\"Closed\")",
+       "B4": "=IF(WEEKDAY(A4,2)=3,\"Open\",\"Closed\")",
+       "B5": "=IF(WEEKDAY(A5,2)=3,\"Open\",\"Closed\")"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>With return type 2, Wednesday is number 3. =WEEKDAY(A2)=4 is right too.</p>"
+    }
+   ],
+   "remember": [
+    "WEEKDAY counts Sunday as 1 unless you add a return type.",
+    "With return type 2, Monday is 1 and Sunday is 7.",
+    "With return type 2, a number above 5 means the weekend."
+   ]
+  },
+  {
+   "id": "date-formats",
+   "lesson": "date-formats",
+   "title": "Date formats",
+   "intro": "<p>A custom format decides how a date looks. The date in the cell does not change.</p>",
+   "terms": [
+    {
+     "term": "Custom format",
+     "say": "A format you build yourself from code letters.",
+     "eg": "dd/mm/yyyy"
+    },
+    {
+     "term": "dddd",
+     "say": "Shows the full name of the day.",
+     "eg": "Sunday"
+    },
+    {
+     "term": "mmm",
+     "say": "Shows the first three letters of the month.",
+     "eg": "Mar"
+    }
+   ],
+   "steps": [
+    "Select the cells.",
+    "Open the Custom format box.",
+    "Type the code letters, with the spaces and slashes you want.",
+    "Look at the sample before you click OK."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/date-format-codes.svg",
+     "alt": "The code letters for Friday 5 March 2027. d gives 5, dd gives 05, ddd gives Fri and dddd gives Friday. m gives 3, mm gives 03, mmm gives Mar and mmmm gives March",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Number > More Number Formats > Custom",
+    "win": "Ctrl + 1",
+    "mac": "Command + 1",
+    "note": "Type the code in the <strong>Type</strong> box and look at the <strong>Sample</strong>. Then click <strong>OK</strong>."
+   },
+   "example": {
+    "title": "One date, three looks",
+    "intro": "<p>Every cell in a row holds the same number.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Date",
+      "B1": "Day",
+      "C1": "Short",
+      "A2": "28/08/2027",
+      "A3": "01/02/2028",
+      "B2": "=A2",
+      "B3": "=A3",
+      "C2": "=A2",
+      "C3": "=A3"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4",
+      "dates"
+     ],
+     "widths": {
+      "A": 104,
+      "B": 104,
+      "C": 104
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "B2": {
+       "nf": "custom",
+       "code": "dddd"
+      },
+      "B3": {
+       "nf": "custom",
+       "code": "dddd"
+      },
+      "C2": {
+       "nf": "custom",
+       "code": "d mmm yy"
+      },
+      "C3": {
+       "nf": "custom",
+       "code": "d mmm yy"
+      }
+     }
+    },
+    "explain": [
+     "dddd gives the full name of the day.",
+     "d mmm yy gives a short date with a month name."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing Sunday over the date",
+     "why": "The date is lost, so you cannot sort or calculate with it.",
+     "right": "Keep the date and use dddd"
+    },
+    {
+     "wrong": "Using mmmm to get Mar",
+     "why": "Four letters give the full name: March.",
+     "right": "mmm"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Diary headings",
+     "task": "<p>Column B holds a copy of each date. Format <strong>B2:B4</strong> to look like <strong>Tue 09/11</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Heading",
+       "A2": "09/11/2027",
+       "A3": "10/11/2027",
+       "A4": "04/12/2027",
+       "B2": "=A2",
+       "B3": "=A3",
+       "B4": "=A4"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104
+      },
+      "fmt": {
+       "B2": {
+        "nf": "shortdate"
+       },
+       "B3": {
+        "nf": "shortdate"
+       },
+       "B4": {
+        "nf": "shortdate"
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Heading",
+       "A2": "09/11/2027",
+       "A3": "10/11/2027",
+       "A4": "04/12/2027",
+       "B2": "=A2",
+       "B3": "=A3",
+       "B4": "=A4"
+      },
+      "cols": 3,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104
+      },
+      "fmt": {
+       "B2": {
+        "nf": "custom",
+        "code": "ddd dd/mm"
+       },
+       "B3": {
+        "nf": "custom",
+        "code": "ddd dd/mm"
+       },
+       "B4": {
+        "nf": "custom",
+        "code": "ddd dd/mm"
+       },
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>The code is <strong>ddd dd/mm</strong>. Three letters give Tue, and two letters keep the 0 in 09.</p>"
+    }
+   ],
+   "remember": [
+    "A format changes how a date looks. It does not change the number stored.",
+    "d shows 5, dd shows 05, ddd shows Fri and dddd shows Friday."
+   ]
+  },
+  {
+   "id": "times-and-the-time-function",
+   "lesson": "times-and-the-time-function",
+   "title": "Times and the TIME function",
+   "intro": "<p>A time is part of a day, so 12:00 is 0.5. TIME makes a time from hours, minutes and seconds.</p>",
+   "terms": [
+    {
+     "term": "Time value",
+     "say": "A time stored as part of a day.",
+     "eg": "12:00 is 0.5",
+     "mark": "0.5"
+    },
+    {
+     "term": "TIME",
+     "say": "Makes a time from hours, minutes and seconds.",
+     "eg": "=TIME(9,30,0)",
+     "mark": "TIME"
+    }
+   ],
+   "steps": [
+    "Type times with a colon, such as 9:30.",
+    "To build a time, type =TIME(hours,minutes,seconds).",
+    "To move on or back, add or subtract a TIME.",
+    "If you see a decimal such as 0.4, change the format to Time or hh:mm."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/time-part-of-a-day.svg",
+     "alt": "A bar that shows one whole day. 00:00 is 0, 06:00 is 0.25, 12:00 is 0.5, 18:00 is 0.75 and the end of the day is 1",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Date & Time > TIME",
+    "note": "The same menu has <strong>HOUR</strong> and <strong>MINUTE</strong>, which take a time apart, and <strong>NOW()</strong>, which gives the date and time now."
+   },
+   "example": {
+    "title": "Baking bread",
+    "intro": "<p>The bread needs 1 hour and 20 minutes in the oven.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "In the oven",
+      "B1": "Ready",
+      "A2": "09:50",
+      "A3": "15:15",
+      "B2": "=A2+TIME(1,20,0)",
+      "B3": "=A3+TIME(1,20,0)"
+     },
+     "cols": 3,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4",
+      "dates"
+     ],
+     "widths": {
+      "A": 104,
+      "B": 104
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     },
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "B2": {
+       "nf": "custom",
+       "code": "hh:mm"
+      },
+      "B3": {
+       "nf": "custom",
+       "code": "hh:mm"
+      }
+     }
+    },
+    "explain": [
+     "TIME(1,20,0) is 1 hour, 20 minutes and 0 seconds.",
+     "9:50 plus 1:20 is 11:10."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing 9.30",
+     "why": "That is the number 9.3, which is more than 9 days.",
+     "right": "Type 9:30"
+    },
+    {
+     "wrong": "=A2+20 for 20 minutes",
+     "why": "This adds 20 days.",
+     "right": "=A2+TIME(0,20,0)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Train delays",
+     "task": "<p>Column B shows how many minutes late each train is. In <strong>C2:C4</strong>, work out the new time.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Due",
+       "B1": "Minutes late",
+       "C1": "New time",
+       "A2": "07:55",
+       "B2": "12",
+       "A3": "10:20",
+       "B3": "5",
+       "A4": "16:48",
+       "B4": "75"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Due",
+       "B1": "Minutes late",
+       "C1": "New time",
+       "A2": "07:55",
+       "B2": "12",
+       "A3": "10:20",
+       "B3": "5",
+       "A4": "16:48",
+       "B4": "75",
+       "C2": "=A2+TIME(0,B2,0)",
+       "C3": "=A3+TIME(0,B3,0)",
+       "C4": "=A4+TIME(0,B4,0)"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "C2": {
+        "nf": "custom",
+        "code": "hh:mm"
+       },
+       "C3": {
+        "nf": "custom",
+        "code": "hh:mm"
+       },
+       "C4": {
+        "nf": "custom",
+        "code": "hh:mm"
+       }
+      }
+     },
+     "explain": "<p>TIME can take 75 minutes. It works out that this is 1 hour and 15 minutes.</p>"
+    }
+   ],
+   "remember": [
+    "One whole day is 1, so one hour is 1/24.",
+    "Type a colon in a time: 9:30, not 9.30.",
+    "To add 45 minutes, add TIME(0,45,0)."
+   ]
+  },
+  {
+   "id": "hours-worked",
+   "lesson": "hours-worked",
+   "title": "Hours worked",
+   "intro": "<p>Subtract the start time from the finish time. Then multiply by 24 if you need an ordinary number for pay.</p>",
+   "terms": [
+    {
+     "term": "Duration",
+     "say": "How long something lasts.",
+     "eg": "09:00 to 16:30 is 7:30",
+     "mark": "7:30"
+    },
+    {
+     "term": "Decimal hours",
+     "say": "Hours written as an ordinary number.",
+     "eg": "7:30 is 7.5 hours",
+     "mark": "7.5"
+    },
+    {
+     "term": "[h]:mm",
+     "say": "A format that shows totals of more than 24 hours.",
+     "eg": "37:30"
+    },
+    {
+     "term": "Night shift",
+     "say": "Work that starts on one day and ends on the next.",
+     "eg": "22:00 to 06:00"
+    }
+   ],
+   "steps": [
+    "Subtract: finish minus start.",
+    "If a shift can pass midnight, use IF to add 1 to the finish time.",
+    "Multiply by 24 to get decimal hours.",
+    "Multiply by the pay for one hour.",
+    "For a long total, use the format [h]:mm."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/time-to-decimal-hours.svg",
+     "alt": "Finish 16:30 minus start 09:00 gives 7:30, which Excel stores as 0.3125 of a day. Multiplied by 24 it is 7.5 hours. 7.5 hours at $12 an hour is $90",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-advanced/night-shift.svg",
+     "alt": "A night shift from 22:00 to 06:00 across midnight: 2 hours before midnight and 6 hours after it, 8 hours in all. The formula adds 1 to the finish time because it is on the next day",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: check one row by hand",
+    "note": "If someone works 8 hours at $10 an hour, the pay must be $80. If your answer is about $3, you forgot to multiply by 24."
+   },
+   "example": {
+    "title": "Security guards",
+    "intro": "<p>The first guard works in the day and the second works at night.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Start",
+      "B1": "Finish",
+      "C1": "Hours",
+      "D1": "Pay at $11",
+      "A2": "08:30",
+      "B2": "17:00",
+      "A3": "20:15",
+      "B3": "04:15",
+      "C2": "=(IF(B2<A2,B2+1,B2)-A2)*24",
+      "C3": "=(IF(B3<A3,B3+1,B3)-A3)*24",
+      "D2": "=C2*11",
+      "D3": "=C3*11"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4",
+      "dates"
+     ],
+     "widths": {
+      "A": 104,
+      "B": 104,
+      "C": 104,
+      "D": 104
+     },
+     "fmt": {
+      "C2": {
+       "nf": "number"
+      },
+      "C3": {
+       "nf": "number"
+      },
+      "D2": {
+       "nf": "currency"
+      },
+      "D3": {
+       "nf": "currency"
+      },
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      }
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "In row 3 the finish is smaller than the start, so IF adds 1 day.",
+     "The IF is in brackets, so Excel subtracts before it multiplies by 24."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "7:30 × $12 gives $3.75",
+     "why": "7:30 is stored as 0.3125 of a day.",
+     "right": "Multiply by 24 as well: $90"
+    },
+    {
+     "wrong": "A total of 30 hours shows as 6:00",
+     "why": "The format h:mm starts again after 24 hours.",
+     "right": "Use [h]:mm"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Challenge",
+     "title": "Piano practice",
+     "task": "<p>In <strong>C2:C4</strong>, work out how long each practice lasted. In <strong>C5</strong>, add up the times and format the total so that it can go above 24 hours.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Start",
+       "B1": "Finish",
+       "C1": "Time",
+       "A2": "08:00",
+       "B2": "17:30",
+       "A3": "09:15",
+       "B3": "18:00",
+       "A4": "10:30",
+       "B4": "19:45",
+       "A5": "Total"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "fmt": {
+       "C2": {
+        "nf": "custom",
+        "code": "h:mm"
+       },
+       "C3": {
+        "nf": "custom",
+        "code": "h:mm"
+       },
+       "C4": {
+        "nf": "custom",
+        "code": "h:mm"
+       },
+       "C5": {
+        "nf": "custom",
+        "code": "h:mm"
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Start",
+       "B1": "Finish",
+       "C1": "Time",
+       "A2": "08:00",
+       "B2": "17:30",
+       "A3": "09:15",
+       "B3": "18:00",
+       "A4": "10:30",
+       "B4": "19:45",
+       "A5": "Total",
+       "C2": "=B2-A2",
+       "C3": "=B3-A3",
+       "C4": "=B4-A4",
+       "C5": "=SUM(C2:C4)"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "dates"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "fmt": {
+       "C2": {
+        "nf": "custom",
+        "code": "h:mm"
+       },
+       "C3": {
+        "nf": "custom",
+        "code": "h:mm"
+       },
+       "C4": {
+        "nf": "custom",
+        "code": "h:mm"
+       },
+       "C5": {
+        "nf": "custom",
+        "code": "[h]:mm"
+       },
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>The times are 9:30, 8:45 and 9:15. The total is 27:30. With h:mm it would show 3:30.</p>"
+    }
+   ],
+   "remember": [
+    "Finish time minus start time gives the hours worked.",
+    "Multiply by 24 to turn a time into decimal hours before you work out pay.",
+    "If a shift passes midnight, add 1 to the finish time.",
+    "Use [h]:mm for a total of more than 24 hours."
+   ]
+  }
+ ]
+}

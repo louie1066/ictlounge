@@ -92,6 +92,8 @@
     }
     var ds = parseDate(t);
     if (ds !== null) { return ds; }
+    var tm = parseTime(t);
+    if (tm) { return tm.v; }
     return s;
   }
 
@@ -118,13 +120,33 @@
     }
     return null;
   }
+  /* Times: Excel stores a time as a part of one day (12:00 is 0.5). Reads 9:30, 09:30:15, 9:30 PM, 37:30 (a length of time) and a date with
+     a time (14/03/2027 22:00). Returns { v: the number, code: the format Excel gives the cell } or null if t is not a time. */
+  function parseTime(t) {
+    var m = /^(?:(\S+(?:[ ][A-Za-z]{3,9}[ ]\d{2,4})?)[ ]+)?(\d{1,4}):([0-5]?\d)(?::([0-5]?\d))?(?:[ ]([AaPp])[Mm]?)?$/.exec(t);
+    if (!m) { return null; }
+    var day = m[1] ? parseDate(m[1]) : 0, h = +m[2], pm = m[5] ? m[5].toUpperCase() : "";
+    if (day === null || (pm && h > 12) || (m[1] && h > 23)) { return null; }
+    if (pm) { h = h % 12 + (pm === "P" ? 12 : 0); }
+    var code = pm ? "h:mm" + (m[4] ? ":ss" : "") + " AM/PM" : h > 23 ? "[h]:mm:ss" : "hh:mm" + (m[4] ? ":ss" : "");
+    return { v: day + (h * 3600 + m[3] * 60 + (+m[4] || 0)) / 86400, code: (m[1] ? "dd/mm/yyyy " : "") + code };
+  }
+  // The day, month and year of a serial number. Excel starts with day 0 of January 1900 and has a 29 February 1900 that never happened (60).
+  function ymd(serial) {
+    var n = Math.floor(serial);
+    if (n === 0) { return { d: 0, m: 1, y: 1900, w: 6 }; }
+    if (n === 60) { return { d: 29, m: 2, y: 1900, w: 3 }; }
+    var dt = new Date(DAY0 + n * DAYMS + (n < 60 ? DAYMS : 0));
+    return { d: dt.getUTCDate(), m: dt.getUTCMonth() + 1, y: dt.getUTCFullYear(), w: (n - 1) % 7 };   // w: 0 is Sunday
+  }
   function isFormula(raw) { return typeof raw === "string" && raw.charAt(0) === "=" && raw.length > 1; }
 
   /* ---------- 3. Formula engine ---------- */
 
   function SyntaxErr(msg) { this.msg = msg; }
   var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK", "AND", "OR", "NOT", "VLOOKUP", "HLOOKUP", "XLOOKUP",
-    "LEFT", "RIGHT", "MID", "FIND", "LEN", "TRIM", "VALUE"];   // the last line: Excel Advanced, Section 2
+    "LEFT", "RIGHT", "MID", "FIND", "LEN", "TRIM", "VALUE",   // this line: Excel Advanced, Section 2
+    "DATE", "DAY", "MONTH", "YEAR", "WEEKDAY", "TIME"];   // Excel Advanced, Section 3
 
   /* A reference to another sheet or file: Prices!A2, 'Price list'!A2, prices.csv!A2 or [prices.csv]prices!A2. The key of such a cell is
      the sheet's name in capitals, ! and the cell: PRICES!A2. */
@@ -486,12 +508,47 @@
         return toNum(v);
     }
   }
+  /* Date and time functions (Excel Advanced, Section 3). DATE and TIME make a number; DAY, MONTH, YEAR and WEEKDAY read one. Months, days,
+     hours and minutes that are too big or too small move on to the next (or back to the last) year, month, day or hour, as in Excel. */
+  function dateFn(node, get) {
+    var name = node.name, a = node.args, n;
+    var whole = function (i) { return Math.trunc(toNum(evalNode(a[i], get))); };
+    var bad = function () { return new XlError("#NUM!"); };
+    if (name === "DATE") {
+      needArgs(node, 3, 3);
+      var y = whole(0), mo = whole(1), d = whole(2);
+      if (y >= 0 && y < 1900) { y += 1900; }
+      if (y < 0 || y > 9999) { throw bad(); }
+      n = Math.round((Date.UTC(y, mo - 1, d) - DAY0) / DAYMS);
+      if (n < 61) { n--; }
+      if (!(n >= 0 && n < 2958466)) { throw bad(); }
+      return n;
+    }
+    if (name === "TIME") {
+      needArgs(node, 3, 3);
+      var part = [whole(0), whole(1), whole(2)];
+      n = part[0] * 3600 + part[1] * 60 + part[2];
+      if (n < 0 || part.some(function (x) { return x > 32767; })) { throw bad(); }
+      return n % 86400 / 86400;
+    }
+    needArgs(node, 1, name === "WEEKDAY" ? 2 : 1);
+    n = toNum(evalNode(a[0], get));
+    if (n < 0 || n >= 2958466) { throw bad(); }
+    var p = ymd(n);
+    if (name !== "WEEKDAY") { return name === "DAY" ? p.d : name === "MONTH" ? p.m : p.y; }
+    var type = a.length > 1 ? whole(1) : 1;
+    if (type === 3) { return (p.w + 6) % 7; }   // Monday is 0
+    var first = type === 1 ? 0 : type === 2 ? 1 : type >= 11 && type <= 17 ? (type - 10) % 7 : -1;   // the day that is number 1 (0: Sunday)
+    if (first < 0) { throw bad(); }
+    return (p.w - first + 7) % 7 + 1;
+  }
   function callFn(node, get) {
     var name = node.name, args = node.args;
     if (FUNCS.indexOf(name) === -1) { throw new XlError("#NAME?"); }
     var nums, total;
     switch (name) {
       case "LEFT": case "RIGHT": case "MID": case "FIND": case "LEN": case "TRIM": case "VALUE": return textFn(node, get);
+      case "DATE": case "DAY": case "MONTH": case "YEAR": case "WEEKDAY": case "TIME": return dateFn(node, get);
       case "SUM": needArgs(node, 1, 255); return numbersOf(args, get).reduce(function (s, x) { return s + x; }, 0);
       case "AVERAGE":
         needArgs(node, 1, 255);
@@ -821,7 +878,7 @@
 
   /* ---------- 4b. Cell formats (Section 5) ----------
      A sheet's formats: { "A1": { b: true, i: true, sz: 14, fc: "#C00000", bg: "#FFF2CC", bd: "tblr", al: "left"|"center"|"right",
-     wr: true, mg: "A1:D1" (on the top-left cell of merged cells), nf: "general"|"number"|"currency"|"percent"|"shortdate"|"longdate",
+     wr: true, mg: "A1:D1" (on the top-left cell of merged cells), nf: "general"|"number"|"currency"|"percent"|"shortdate"|"longdate"|"time"|"custom" (with code: "dddd"),
      dp: 2 } }. A cell with no entry looks like a new Excel cell. Formats change how a cell looks, never its value. */
   var COLOURS = [   // [name, hex, for font colour, for fill colour]
     ["Automatic", "", 1, 0], ["No fill", "", 0, 1], ["Black", "#000000", 1, 0], ["White", "#FFFFFF", 1, 0], ["Dark red", "#C00000", 1, 0],
@@ -866,25 +923,81 @@
       if (/,/.test(t)) { return { nf: "number", dp: decimalsOf(t), sep: true }; }
       return null;
     }
-    return parseDate(t) !== null ? { nf: "shortdate" } : null;
+    if (parseDate(t) !== null) { return { nf: "shortdate" }; }
+    var tm = parseTime(t);
+    return tm ? { nf: "custom", code: tm.code } : null;
   }
   // The number format a cell really has: { nf, dp, sym, sep }
   function effFmt(f, raw) {
     f = f || {};
+    if (f.nf === "custom") { return { nf: "custom", code: f.code || "" }; }
     if (f.nf && f.nf !== "general") { return { nf: f.nf, dp: f.dp != null ? f.dp : DEFAULT_DP[f.nf], sym: f.sym || "$", sep: f.nf === "currency" || !!f.sep }; }
     if (f.nf === "general") { return { nf: "general" }; }
     var a = autoFmt(raw);
     if (!a) { return { nf: "general" }; }
+    if (a.nf === "custom") { return a; }
     return { nf: a.nf, dp: f.dp != null ? f.dp : a.dp, sym: a.sym || "$", sep: a.nf === "currency" || !!a.sep };
   }
   function grouped(s) { var p = s.split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return p.join("."); }
   function fixed(n, dp) { var r = roundHalfAway(n, dp); return (Object.is(r, -0) ? 0 : r).toFixed(dp); }
   function fmtDate(serial, long) {
-    if (serial < 1 || serial >= 2958466) { return "#######"; }   // Excel fills the cell with # when a number is not a date it can show
-    var dt = new Date(DAY0 + Math.floor(serial) * DAYMS + (serial < 61 ? DAYMS : 0));
-    var d = dt.getUTCDate(), m = dt.getUTCMonth(), y = dt.getUTCFullYear();
-    if (long) { return d + " " + MONTHS[m].charAt(0).toUpperCase() + MONTHS[m].slice(1) + " " + y; }
-    return (d < 10 ? "0" : "") + d + "/" + (m < 9 ? "0" : "") + (m + 1) + "/" + y;
+    if (serial < 0 || serial >= 2958466) { return "#######"; }   // Excel fills the cell with # when a number is not a date it can show
+    var p = ymd(serial), name = MONTHS[p.m - 1];
+    if (long) { return p.d + " " + name.charAt(0).toUpperCase() + name.slice(1) + " " + p.y; }
+    return two(p.d) + "/" + two(p.m) + "/" + p.y;
+  }
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  /* Custom formats (Excel Advanced, Section 3): d dd ddd dddd, m mm mmm mmmm, yy yyyy, h hh, mm (minutes when it is beside h or s), s ss,
+     [h] and [mm] (not cut off at 24 hours or 60 minutes), AM/PM, "words" and signs. A code with only 0 # , . is a number format. */
+  var DAYNAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function codeParts(code) {   // -> [{k: "d"|"m"|"y"|"h"|"n" (minutes)|"s"|"H"|"N" ([h], [mm])|"a" (AM/PM)|"t" (text)|"0" (number) , n: letters, t}] or null
+    var out = [], re = /"([^"]*)"|\[(h+|m+)\]|(AM\/PM)|(d+|m+|y+|h+|s+)|([#0][#0,.]*)|([\s/:.,()\-])|([\s\S])/gi, m, ok = true;
+    var src = String(code).split(";")[0];
+    while ((m = re.exec(src))) {
+      if (m[1] !== undefined) { out.push({ k: "t", t: m[1] }); }
+      else if (m[2]) { out.push({ k: m[2].charAt(0).toLowerCase() === "h" ? "H" : "N", n: m[2].length }); }
+      else if (m[3]) { out.push({ k: "a" }); }
+      else if (m[4]) { out.push({ k: m[4].charAt(0).toLowerCase(), n: m[4].length }); }
+      else if (m[5]) { out.push({ k: "0", t: m[5] }); }
+      else if (m[6]) { out.push({ k: "t", t: m[6] }); }
+      else { ok = false; }
+    }
+    var real = out.filter(function (x) { return x.k !== "t"; });
+    real.forEach(function (x, i) { if (x.k === "m" && x.n < 3 && (i && /[hH]/.test(real[i - 1].k) || real[i + 1] && real[i + 1].k === "s")) { x.k = "n"; } });
+    var nums = real.filter(function (x) { return x.k === "0"; }).length;
+    return ok && real.length && (!nums || nums === real.length && nums === 1) ? out : null;
+  }
+  function fmtCustom(v, code) {
+    var parts = codeParts(code);
+    if (!parts) { return fmtNumber(v); }
+    if (parts.some(function (x) { return x.k === "0"; })) {
+      return parts.map(function (x) { if (x.k !== "0") { return x.t; } var t = fixed(v, (x.t.split(".")[1] || "").length); return x.t.indexOf(",") === -1 ? t : grouped(t); }).join("");
+    }
+    if (v < 0 || v >= 2958466) { return "#######"; }   // no date or time is below 0
+    var secs = Math.round(v * 86400), p = ymd(Math.floor(secs / 86400)), left = secs % 86400, h = Math.floor(left / 3600), mi = Math.floor(left % 3600 / 60);
+    var half = parts.some(function (x) { return x.k === "a"; }), h12 = half ? h % 12 || 12 : h, pad = function (x, n) { return x.n > 1 ? two(n) : String(n); };
+    var name = MONTHS[p.m - 1].charAt(0).toUpperCase() + MONTHS[p.m - 1].slice(1);
+    return parts.map(function (x) {
+      switch (x.k) {
+        case "d": return x.n > 3 ? DAYNAMES[p.w] : x.n === 3 ? DAYNAMES[p.w].slice(0, 3) : pad(x, p.d);
+        case "m": return x.n === 5 ? name.charAt(0) : x.n > 3 ? name : x.n === 3 ? name.slice(0, 3) : pad(x, p.m);
+        case "y": return x.n > 2 ? String(p.y) : two(p.y % 100);
+        case "h": return pad(x, h12);
+        case "n": return pad(x, mi);
+        case "s": return pad(x, left % 60);
+        case "H": return pad(x, Math.floor(secs / 3600));
+        case "N": return pad(x, Math.floor(secs / 60));
+        case "a": return h < 12 ? "AM" : "PM";
+        default: return x.t;
+      }
+    }).join("");
+  }
+  // "date", "time" or "": what kind of value the format e (from effFmt) shows
+  function dateKind(e) {
+    if (/date$/.test(e.nf)) { return "date"; }
+    if (e.nf === "time") { return "time"; }
+    var ps = e.nf === "custom" ? codeParts(e.code) || [] : [];
+    return ps.some(function (x) { return /[dmy]/.test(x.k); }) ? "date" : ps.some(function (x) { return /[hnsHN]/.test(x.k); }) ? "time" : "";
   }
   // What a cell shows: its value in its number format (f: the cell's formats, raw: what was typed)
   function fmtValue(v, f, raw) {
@@ -896,6 +1009,8 @@
       case "percent": return fixed(v * 100, e.dp) + "%";
       case "shortdate": return fmtDate(v, false);
       case "longdate": return fmtDate(v, true);
+      case "time": return fmtCustom(v, "hh:mm:ss");
+      case "custom": return fmtCustom(v, e.code);
       default: return fmtNumber(v);
     }
   }
@@ -940,10 +1055,12 @@
     var keys = boxKeys(b), covered = [];
     if (op.set === "mop") {
       keys.forEach(function (k) { fmtPatch(fmts, k, { nf: "currency", sym: "MOP$", dp: null, sep: null }); });
+    } else if (op.custom) {
+      keys.forEach(function (k) { fmtPatch(fmts, k, { nf: "custom", code: op.custom, dp: null, sep: null, sym: null }); });
     } else if (op.set) {
       var patch = {};
       patch[op.set] = op.value;
-      if (op.set === "nf") { patch.dp = null; patch.sep = null; patch.sym = null; }
+      if (op.set === "nf") { patch.dp = null; patch.sep = null; patch.sym = null; patch.code = null; }
       keys.forEach(function (k) { fmtPatch(fmts, k, patch); });
     } else if (op.border) {
       keys.forEach(function (k) {
@@ -971,6 +1088,7 @@
       var n = Math.max(0, Math.min(10, (op.from || 0) + op.dp));
       keys.forEach(function (k) {
         var f = fmts[k] || {}, e = effFmt(f, (op.cells || {})[k] || "");
+        if (dateKind(e) && !/date$/.test(e.nf)) { return; }   // a time has no decimal places
         fmtPatch(fmts, k, { dp: n, nf: e.nf !== "general" ? e.nf : "number", sym: e.nf === "currency" ? e.sym : null, sep: e.nf === "number" ? e.sep : null });
       });
     }
@@ -986,6 +1104,8 @@
       "unmerge": { unmerge: true }, "no fill": { set: "bg", value: null } };
     if (plain[p]) { return plain[p]; }
     if (p === "currency mop$") { return { set: "mop" }; }
+    if (p === "time") { return { set: "nf", value: "time" }; }
+    if ((m = /^\s*custom (.+?)\s*$/i.exec(phrase))) { return codeParts(m[1]) ? { custom: m[1] } : null; }   // "Custom dddd"
     for (var k = 0; k < NUMFMTS.length; k++) { if (NUMFMTS[k][1].toLowerCase() === p) { return { set: "nf", value: NUMFMTS[k][0] }; } }
     if ((m = /^size (\d+)$/.exec(p))) { return { set: "sz", value: +m[1] }; }
     if ((m = /^(\d+) decimal places?$/.exec(p))) { return { set: "dp", value: +m[1] }; }
@@ -1019,7 +1139,7 @@
      "center", "right"), wrap, merge (true: the box is one merged cell), number ("general", "number", "currency", "percent",
      "shortdate", "longdate", or "date" for either date), decimals, border ("all", "outside", "bottom", "any") }. Every cell in
      the box must match. Returns {ok, got}: got describes the first cell that does not match. */
-  var NF_WORD = { general: "General", number: "Number", currency: "Currency", percent: "Percentage", shortdate: "Short date", longdate: "Long date" };
+  var NF_WORD = { general: "General", number: "Number", currency: "Currency", percent: "Percentage", shortdate: "Short date", longdate: "Long date", time: "Time", custom: "Custom" };
   function checkFormat(fmts, cells, b, is) {
     var keys = boxKeys(b), bad = null;
     var colourOk = function (have, want) { return want === "any" ? !!have : want === "none" ? !have : !!have && have.toLowerCase() === String(colourHex(want) || want).toLowerCase(); };
@@ -2435,7 +2555,7 @@
         cfg: cfg, sheet: o.sheet, n: n, coarse: coarse, root: root, scroll: scroll, tds: tds, colHeads: colHeads, rowHeads: rowHeads, cellIn: cellIn, bar: bar, elx: elx,
         get: function () { return { cells: cells, fmts: fmts, dv: dv, names: names, w: widths }; },
         setNames: function (v) { names = v; }, setDv: function (v) { dv = v; }, use: useSheet, given: given,
-        sel: function () { return { col: sel.col, row: sel.row }; }, box: box, select: select, commit: commit, editing: function () { return editing; },
+        sel: function () { return { col: sel.col, row: sel.row }; }, box: box, select: select, commit: commit, format: format, editing: function () { return editing; },
         pushUndo: function (g) { undo.push(g); if (undo.length > 100) { undo.shift(); } }, clearUndo: function () { undo = newUndo(); }, clearClip: function () { clip = null; },
         changed: function () { paint(); if (o.onChange) { o.onChange(edits()); } }, second: function () { return second; },
         paint: paint, markSel: markSel, say: say, panel: function () { return panel; }, panelOpen: panelOpen, panelButtons: panelButtons, closePanel: closePanel, focusGrid: focusGrid
@@ -2646,7 +2766,7 @@
         });
         ctl.cfclear = pick(cfg2, "xl-rs-cfclear", "Clear Rules", [["", "Clear Rules\u2026"], ["sel", "From Selected Cells"], ["all", "From Entire Sheet"]], function (v) { if (v) { clearCf(v === "all"); } });
       }
-      if (adv) { adv.ribbon(group, btn); }
+      if (adv) { adv.ribbon(group, btn, pick); }
       function refreshData() {
         if (adv) { adv.refresh(); }
         if (ctl.orient) {
@@ -2706,6 +2826,7 @@
         ctl.fc.value = f.fc || "";
         ctl.bg.value = f.bg || "";
         ctl.bd.value = "";
+        if (effFmt(f, cells[k] || "").nf === "custom" && !ctl.nf.querySelector('[value="custom"]')) { var cu = elx("option", null, "Custom"); cu.value = "custom"; cu.disabled = true; ctl.nf.appendChild(cu); }   // a typed time
         ctl.nf.value = effFmt(f, cells[k] || "").sym === "MOP$" ? "mop" : effFmt(f, cells[k] || "").nf;
         ctl.fcSw.style.borderBottomColor = f.fc || "#000";
         ctl.bgSw.style.backgroundColor = f.bg || "transparent";
@@ -3036,7 +3157,7 @@
         var k = refKey(col, r), raw = cells[k] || "";
         if (raw === "") { continue; }
         var v = sh.value(k);
-        if (typeof v === "number") { nums++; if (/date$/.test(effFmt(fmts[k], raw).nf)) { dates++; } } else { texts++; }
+        if (typeof v === "number") { nums++; if (dateKind(effFmt(fmts[k], raw))) { dates++; } } else { texts++; }
       }
       return nums > texts ? (dates > nums / 2 ? "date" : "number") : "text";
     }
@@ -4088,15 +4209,17 @@
         var trySh = makeSheet(tryCells, names, cfg.other);
         if (!dvPass(rule, trySh.value(key), trySh)) { openAlert(rule, key, raw); return false; }
       }
+      var editing0 = editing.before;
       editing = null;
       cellIn.hidden = true;
       root.classList.remove("is-editing");
       if (second) { second.show(false); }   // as in Excel: Enter goes back to the sheet with the formula
       syncRef();
-      setCell(key, raw);
+      var auto = adv && raw !== editing0 ? adv.entryFmt(key, raw) : null;   // =DATE(...) makes the cell a date, as in Excel
+      if (auto) { setMany([[key, raw, auto]]); } else { setCell(key, raw); }
       bar.value = cells[selKey()] || "";
       var v = makeSheet(cells, names, cfg.other).value(key);
-      if (raw !== "") { say(key + " now shows " + (display(v) || "nothing") + (isFormula(raw) ? " (formula " + raw + ")" : "") + "."); }
+      if (raw !== "") { say(key + " now shows " + ((dateKind(effFmt(fmts[key], raw)) ? fmtValue(v, fmts[key], raw) : display(v)) || "nothing") + (isFormula(raw) ? " (formula " + raw + ")" : "") + "."); }
       return true;
     }
     function cancel() {
@@ -4869,7 +4992,7 @@
 
   if (ADV()) {
     ADV().use({ parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
-      startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, isFormula: isFormula, sheetKey: sheetKey,
+      startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey,
       quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr,
       parseDataOps: parseDataOps, applyDataOps: applyDataOps, parseFormatOps: parseFormatOps, applyFormatOps: applyFormatOps });
   }

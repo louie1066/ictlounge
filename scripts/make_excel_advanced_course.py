@@ -8,7 +8,6 @@ XC = Path(__file__).resolve().parent.parent / "content" / "excel-advanced"
 B, M = "../excel-course/", "../excel-igcse/"
 
 SOON = [
-    ("Dates and Times", "See how Excel stores dates, pull out the day, month and year, and work out hours worked."),
     ("Smarter Decisions and Errors", "Use IFS, MAXIFS, MINIFS and MAXA, and replace error codes with clear messages."),
     ("Advanced Lookups", "Find any value with MATCH and INDEX, look up in two directions, and turn a table round."),
     ("Cleaning and Combining Data", "Import text files, split and join fields, remove duplicates and bring two sources together."),
@@ -64,7 +63,12 @@ COURSE = {
                      "alt": "The code LIS-0450-X split into three parts: LEFT gives LIS, MID gives 450 and RIGHT gives X. Under it is a formula that joins text"},
          "file": "section-2.json", "notes": "notes-2.json",
          "practice": {"file": "excel-advanced/section-2-practice.xlsx", "answer": "excel-advanced/section-2-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 3)],
+        {"number": 3, "title": "Dates and Times", "summary": "See how Excel stores dates and times, take dates apart, build new ones, and work out hours and pay.",
+         "picture": {"src": "excel-advanced/section-3-dates-and-times.svg", "width": 480, "height": 340,
+                     "alt": "A calendar page for Sunday 14 March 2027 with its serial number 46460, and a clock at 9:30. Under them is a formula that works out decimal hours"},
+         "file": "section-3.json", "notes": "notes-3.json",
+         "practice": {"file": "excel-advanced/section-3-practice.xlsx", "answer": "excel-advanced/section-3-model-answer.xlsx"}},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 4)],
 }
 
 

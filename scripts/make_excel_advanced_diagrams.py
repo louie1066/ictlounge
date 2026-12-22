@@ -4,11 +4,12 @@ Run:  python3 scripts/make_excel_advanced_diagrams.py
 Same look as the other Excel courses: white background, Arial text, thick lines, 640 x 480 (section pictures 480 x 340), text 17px or larger.
 Pictures of Excel are drawn, not screenshots. Add each new section as a new function. New file names only.
 """
+import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_html_diagrams import LINE, BLUE, GREEN, AMBER, RED, svg, text, box, arrow  # noqa: E402
+from make_html_diagrams import INK, LINE, BLUE, GREEN, AMBER, RED, svg, text, box, arrow  # noqa: E402
 from make_excel_diagrams import grid, t, XL, GREY_BOX, WHITE_BOX  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "excel-advanced"
@@ -214,6 +215,97 @@ def section_2():
     write("text-to-number.svg", svg("The code JAM-0340 goes through RIGHT, which gives 0340 as text on the left of the cell. Then VALUE turns it into the number 340 on the right of the cell, and SUM can use it", parts))
 
 
+def section_3():
+    def calendar(x, y, w, top, day, foot, c=BLUE):
+        """One page of a calendar: the month, a big day number and a line under it."""
+        return [box(x, y, w, w * 0.96, WHITE_BOX, rx=10, sw=3), box(x, y, w, w * 0.25, c, rx=10, sw=3), text(x + w / 2, y + w * 0.18, top, size=round(w * 0.13), bold=True),
+                text(x + w / 2, y + w * 0.63, day, size=round(w * 0.36), bold=True), text(x + w / 2, y + w * 0.86, foot, size=round(w * 0.135), bold=True)]
+
+    # Course page picture: a calendar page, a clock and the hours formula
+    parts = [*calendar(28, 20, 212, "March 2027", "14", "Sunday"), text(134, 254, "= 46460", size=26, bold=True, mono=True),
+             f'<circle cx="352" cy="122" r="98" fill="#ffffff" stroke="{GREEN[1]}" stroke-width="5"/>']
+    for k in range(12):   # the hour marks
+        a = math.radians(k * 30)
+        parts.append(f'<path d="M{352 + 80 * math.sin(a):.1f} {122 - 80 * math.cos(a):.1f}L{352 + 90 * math.sin(a):.1f} {122 - 90 * math.cos(a):.1f}" stroke="{INK}" stroke-width="4"/>')
+    a = math.radians(9.5 * 30)
+    parts += [f'<path d="M352 122L{352 + 48 * math.sin(a):.1f} {122 - 48 * math.cos(a):.1f}" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>', f'<path d="M352 122V192" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>',
+              f'<circle cx="352" cy="122" r="7" fill="{INK}"/>', text(352, 254, "9:30", size=26, bold=True, mono=True),
+              box(20, 274, 440, 48, PURPLE, rx=10, sw=2), text(240, 306, "=(C2-B2)*24", size=26, bold=True, mono=True)]
+    write("section-3-dates-and-times.svg", svg("A calendar page for Sunday 14 March 2027 with its serial number 46460, and a clock at 9:30. Under them is the formula =(C2-B2)*24, which gives decimal hours", parts, h=340, w=480))
+
+    # 1. Serial numbers
+    parts = [text(320, 42, "Every date is a number", size=26, bold=True)]
+    for k, (day, name, n) in enumerate((("13", "Saturday", "46459"), ("14", "Sunday", "46460"), ("15", "Monday", "46461"))):
+        x = 24 + k * 208
+        parts += [*calendar(x, 70, 176, "March 2027", day, name), arrow(f"M{x + 88} 246V282"), box(x, 290, 176, 62, GREEN if k == 1 else GREY_BOX, sw=2), text(x + 88, 332, n, size=30, bold=True, mono=True)]
+    parts += [text(216, 384, "+1", size=26, bold=True), text(424, 384, "+1", size=26, bold=True), box(24, 404, 592, 54, AMBER, sw=2), text(320, 439, "Day 1 was 1 January 1900.", size=22, bold=True)]
+    write("date-serial-numbers.svg", svg("Three days in a row with their serial numbers. 13 March 2027 is 46459, 14 March 2027 is 46460 and 15 March 2027 is 46461. Each day adds 1", parts))
+
+    # 2. DAY, MONTH and YEAR
+    parts = [text(320, 42, "Take a date apart", size=26, bold=True), box(140, 66, 360, 86, WHITE_BOX, sw=3), text(320, 126, "14/03/2027", size=48, bold=True, mono=True), text(84, 120, "A2", size=30, bold=True)]
+    for x, x0, f, got, why, c in ((24, 190, "=DAY(A2)", "14", "the day", BLUE), (226, 290, "=MONTH(A2)", "3", "the month", GREEN), (428, 420, "=YEAR(A2)", "2027", "the year", AMBER)):
+        parts += [arrow(f"M{x0} 160L{x + 94} 208"), box(x, 216, 188, 160, c), text(x + 94, 254, f, size=24, bold=True, mono=True), text(x + 94, 316, got, size=46, bold=True, mono=True), text(x + 94, 356, why, size=22)]
+    parts += [box(24, 400, 592, 56, GREY_BOX, sw=2), text(320, 436, "All three answers are ordinary numbers.", size=22, bold=True)]
+    write("day-month-year.svg", svg("The date 14/03/2027 in cell A2 split into three numbers: DAY gives 14, MONTH gives 3 and YEAR gives 2027", parts))
+
+    # 3. DATE rolls over
+    parts = [text(320, 42, "Month 14 rolls over to the next year", size=26, bold=True), text(320, 104, "=DATE(2027,14,1)", size=42, bold=True, mono=True)]
+    for k, (n, a, b, c) in enumerate((("12", "December", "2027", BLUE), ("13", "January", "2028", GREEN), ("14", "February", "2028", GREEN))):
+        x = 24 + k * 208
+        parts += [box(x, 150, 176, 160, c), text(x + 88, 190, f"month {n}", size=22), text(x + 88, 238, a, size=30, bold=True), text(x + 88, 284, b, size=30, bold=True)]
+        if k:
+            parts.append(arrow(f"M{x - 28} 230H{x - 6}"))
+    parts += [box(24, 340, 592, 110, AMBER, sw=3), text(320, 384, "The answer is 01/02/2028", size=30, bold=True), text(320, 426, "2027 has only 12 months, so Excel keeps counting.", size=21)]
+    write("date-roll-over.svg", svg("The formula DATE(2027,14,1). Month 12 is December 2027, month 13 is January 2028 and month 14 is February 2028, so the answer is 01/02/2028", parts))
+
+    # 4. WEEKDAY numbers
+    parts = [text(320, 42, "Which day is number 1?", size=26, bold=True)]
+    for y, f, days, c, why in ((70, "=WEEKDAY(A2)", "Sun Mon Tue Wed Thu Fri Sat", BLUE, "Sunday is 1"), (262, "=WEEKDAY(A2,2)", "Mon Tue Wed Thu Fri Sat Sun", GREEN, "Monday is 1")):
+        parts += [text(24, y + 26, f, size=27, bold=True, mono=True, anchor="start"), text(616, y + 26, why, size=23, bold=True, anchor="end")]
+        for k, d in enumerate(days.split()):
+            x = 24 + k * 85
+            parts += [box(x, y + 44, 80, 104, AMBER if d[0] == "S" else c, sw=3, rx=8), text(x + 40, y + 78, d, size=24, bold=True), text(x + 40, y + 130, str(k + 1), size=36, bold=True, mono=True)]
+    parts += [text(320, 446, "With 2, the weekend is 6 and 7: above 5.", size=23, bold=True)]
+    write("weekday-numbers.svg", svg("Two rows of day numbers. With WEEKDAY(A2), Sunday is 1 and Saturday is 7. With WEEKDAY(A2,2), Monday is 1, Saturday is 6 and Sunday is 7", parts))
+
+    # 5. Format codes
+    parts = [text(320, 42, "Friday 5 March 2027", size=28, bold=True)]
+    for x, head, c, rows in ((24, "Day", BLUE, (("d", "5"), ("dd", "05"), ("ddd", "Fri"), ("dddd", "Friday"))), (328, "Month", GREEN, (("m", "3"), ("mm", "03"), ("mmm", "Mar"), ("mmmm", "March")))):
+        parts += [box(x, 64, 288, 322, c), text(x + 144, 102, head, size=26, bold=True)]
+        for k, (code, got) in enumerate(rows):
+            y = 118 + k * 65
+            parts += [box(x + 16, y, 256, 56, WHITE_BOX, sw=2, rx=6), text(x + 32, y + 38, code, size=28, bold=True, mono=True, anchor="start"), text(x + 256, y + 38, got, size=28, bold=True, anchor="end")]
+    parts += [box(24, 404, 592, 54, AMBER, sw=2), text(320, 439, "yy shows 27 and yyyy shows 2027.", size=23, bold=True)]
+    write("date-format-codes.svg", svg("The code letters for Friday 5 March 2027. d gives 5, dd gives 05, ddd gives Fri and dddd gives Friday. m gives 3, mm gives 03, mmm gives Mar and mmmm gives March", parts))
+
+    # 6. A time is part of a day
+    parts = [text(320, 42, "One whole day is 1", size=28, bold=True)]
+    for k, (a, c) in enumerate((("night", GREY_BOX), ("morning", AMBER), ("afternoon", AMBER), ("evening", GREY_BOX))):
+        parts += [box(40 + k * 140, 150, 140, 84, c, rx=0, sw=3), text(110 + k * 140, 202, a, size=23, bold=True)]
+    for k, (t, n) in enumerate((("00:00", "0"), ("06:00", "0.25"), ("12:00", "0.5"), ("18:00", "0.75"), ("24:00", "1"))):
+        x = 40 + k * 140
+        parts += [text(max(48, min(592, x)), 128, t, size=25, bold=True, mono=True), text(max(48, min(592, x)), 284, n, size=28, bold=True, mono=True)]
+    parts += [box(24, 316, 592, 134, GREEN, sw=3), text(320, 360, "12:00 is half a day, so it is 0.5", size=26, bold=True), text(320, 400, "One hour is 1/24 of a day.", size=23), text(320, 432, "One minute is 1/1440 of a day.", size=23)]
+    write("time-part-of-a-day.svg", svg("A bar that shows one whole day. 00:00 is 0, 06:00 is 0.25, 12:00 is 0.5, 18:00 is 0.75 and the end of the day is 1", parts))
+
+    # 7. Decimal hours
+    parts = [text(320, 42, "From a time to pay", size=28, bold=True)]
+    for y, f, got, why, c in ((66, "16:30 \u2212 09:00", "7:30", "stored as 0.3125 of a day", BLUE), (194, "\u00d7 24", "7.5", "decimal hours", GREEN), (322, "\u00d7 $12", "$90", "the pay", AMBER)):
+        parts += [box(24, y, 592, 94, c, sw=3), text(48, y + 58, f, size=32, bold=True, mono=True, anchor="start"), text(592, y + 46, got, size=36, bold=True, mono=True, anchor="end"), text(592, y + 78, why, size=21, anchor="end")]
+        if y < 300:
+            parts.append(arrow(f"M320 {y + 98}V{y + 122}"))
+    parts += [text(320, 450, "There are 24 hours in a day.", size=23, bold=True)]
+    write("time-to-decimal-hours.svg", svg("Finish 16:30 minus start 09:00 gives 7:30, which Excel stores as 0.3125 of a day. Multiplied by 24 it is 7.5 hours. 7.5 hours at $12 an hour is $90", parts))
+
+    # 8. Night shift
+    parts = [text(320, 42, "A shift that passes midnight", size=28, bold=True), box(24, 116, 296, 96, BLUE, rx=0, sw=3), box(320, 116, 296, 96, AMBER, rx=0, sw=3), text(24, 96, "today", size=24, bold=True, anchor="start"), text(616, 96, "tomorrow", size=24, bold=True, anchor="end"),
+             text(320, 96, "midnight", size=23, bold=True), box(246, 140, 296, 48, GREEN, rx=8, sw=3), text(283, 172, "2 h", size=23, bold=True), text(431, 172, "6 hours", size=23, bold=True),
+             f'<path d="M320 104V224" stroke="{INK}" stroke-width="4" stroke-dasharray="8 6"/>', text(246, 250, "22:00", size=26, bold=True, mono=True), text(542, 250, "06:00", size=26, bold=True, mono=True),
+             text(320, 312, "=IF(C2<B2,C2+1,C2)-B2", size=36, bold=True, mono=True),
+             box(24, 340, 592, 112, GREY_BOX, sw=2), text(320, 382, "06:00 is on the next day, so add 1.", size=25, bold=True), text(320, 424, "The shift lasts 8 hours.", size=25)]
+    write("night-shift.svg", svg("A night shift from 22:00 to 06:00 across midnight: 2 hours before midnight and 6 hours after it, 8 hours in all. The formula adds 1 to the finish time because it is on the next day", parts))
+
+
 if __name__ == "__main__":
-    section_1()
-    section_2()
+    for n in sys.argv[1:] or ["1", "2", "3"]:
+        globals()[f"section_{n}"]()

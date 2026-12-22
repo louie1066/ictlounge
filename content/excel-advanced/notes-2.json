@@ -543,14 +543,14 @@
    },
    "example": {
     "title": "Football scores",
-    "intro": "<p>Each score has a colon between the goals.</p>",
+    "intro": "<p>Each score has a colon between the goals. The ' at the start keeps the score as text. Without it, Excel reads 3:1 as a time.</p>",
     "sheet": {
      "cells": {
       "A1": "Score",
       "B1": "Home",
       "C1": "Away",
-      "A2": "3:1",
-      "A3": "12:10",
+      "A2": "'3:1",
+      "A3": "'12:10",
       "B2": "=LEFT(A2,FIND(\":\",A2)-1)",
       "B3": "=LEFT(A3,FIND(\":\",A3)-1)",
       "C2": "=MID(A2,FIND(\":\",A2)+1,50)",
