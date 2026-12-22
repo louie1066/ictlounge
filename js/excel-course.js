@@ -5218,6 +5218,7 @@
           out.appendChild(DOC.createTextNode(" "));
           out.appendChild(go);
         }
+        out.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });   // bring the score into view
       });
     });
   }
