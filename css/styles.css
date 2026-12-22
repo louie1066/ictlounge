@@ -9587,3 +9587,49 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 @media (min-width: 1024px) { .pc-editor--html .hc-mdhtml { height: var(--ce-h); } }
 .hc-full .hc-mdhtml { height: var(--ce-h); }
 .hc-md .hc-help-list code { display: inline-block; max-width: 100%; }   /* a short example such as "- item" stays on one line */
+
+/* Logic Gates courses (js/logic-course.js): the build board. Switches, gates, lamps and wires share the colours of the Logic Gate Simulator (.lg-...). */
+.lb { margin: 14px 0 0; }
+.lb-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.lb-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 0 1 8rem; min-width: 0; min-height: 48px; padding: 2px 10px; font: inherit; font-weight: 700;
+  color: var(--text); background: var(--surface); border: 2px solid var(--accent-cyan); border-radius: 6px; cursor: pointer; }
+.lb-add:hover { background: var(--current-row); }
+.lb-add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lb-add svg { flex: none; width: 47px; height: 38px; }
+.lb-tip { display: flex; align-items: center; min-height: 3em; margin: 8px 0 !important; line-height: 1.4; }   /* always two lines high, so the board does not jump */
+.lb-tip.is-bad { color: var(--ce-err); font-weight: 700; }
+.lb-frame { overflow-x: auto; overflow-y: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.lb-board { min-width: 0; min-height: 0; background-size: 18px 18px; }
+.lb-part { cursor: default; touch-action: manipulation; }
+.lb-part--gate { cursor: grab; touch-action: none; }
+.lb-part--in, .lb-part--in .lg-switch { cursor: pointer; }
+.lb-body, .lb-hit { fill: transparent; }
+.lb-label { font: 700 12px Consolas, monospace; fill: var(--text); text-anchor: middle; pointer-events: none; }
+.lb-part:focus-visible :is(.lb-body, .lg-select-box) { fill: none; stroke: var(--focus); stroke-width: 3; stroke-dasharray: none; }
+.lb-red { fill: none; stroke: #dc2626; stroke-width: 2.5; }
+:root[data-theme="dark"] .lb-red { stroke: #f87171; }
+.lb-wire.lg-on { stroke-width: 4.5; }   /* a 1 is thicker as well as green */
+.lb-wire.lb-picked { stroke: #2563eb; stroke-width: 5; stroke-dasharray: 8 6; }
+:root[data-theme="dark"] .lb-wire.lb-picked { stroke: #60a5fa; }
+.lb-join { fill: #64748b; pointer-events: none; }
+.lb-join.lg-on { fill: #15803d; }
+:root[data-theme="dark"] .lb-join { fill: #94a3b8; }
+:root[data-theme="dark"] .lb-join.lg-on { fill: #4ade80; }
+.lb-dot { cursor: crosshair; touch-action: none; outline: none; }
+.lb-dot circle { fill: var(--text); stroke: var(--text); stroke-width: 2; pointer-events: none; }
+.lb-dot.is-free circle { fill: var(--surface); }
+.lb-from .lb-dot--in circle, .lb-to .lb-dot--out circle { fill: #bfdbfe; stroke: #2563eb; stroke-width: 3; }
+.lb-dot.is-now circle { fill: #2563eb; stroke: #2563eb; }
+.lb-dot:focus-visible circle { stroke: #ea580c; stroke-width: 4; }
+:root[data-theme="dark"] :is(.lb-from .lb-dot--in, .lb-to .lb-dot--out) circle { fill: #1e3a8a; stroke: #60a5fa; }
+:root[data-theme="dark"] .lb-dot.is-now circle { fill: #60a5fa; stroke: #60a5fa; }
+.lb-rubber { fill: none; stroke: #2563eb; stroke-width: 3; stroke-dasharray: 6 5; pointer-events: none; }
+:root[data-theme="dark"] .lb-rubber { stroke: #60a5fa; }
+.lb-swipe { margin: 6px 0 0 !important; font-size: 0.92rem; color: var(--text-muted); }
+.lb-edit { margin: 10px 0; }
+.lb-edit .quiz-button { min-width: 5.5rem; min-height: 44px; }
+.lb-proof { margin-top: 10px; }
+.lb-proof .lesson-table { width: auto; min-width: 0; margin: 8px 0 0; }
+.lb-proof :is(th, td) { width: 3.2rem; padding: 6px 8px; text-align: center; }
+.lb--full .lb-frame { height: calc(100dvh - 21rem); min-height: 230px; overflow: auto; }
+@media (max-width: 767.98px) { .lb-add { flex: 1 1 0; padding: 2px 4px; gap: 3px; font-size: 0.95rem; } .lb-tools .pc-submit { flex: 1 1 auto; } }

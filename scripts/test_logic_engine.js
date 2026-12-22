@@ -1,0 +1,98 @@
+/* Logic Gates courses: tests js/logic-course.js without a browser. Values are worked out a second way, and every wire on the board is
+   followed as a drawing, to make sure that no two signals lie on top of each other or cross a part. Run: node scripts/test_logic_engine.js */
+"use strict";
+global.window = {};
+require("../js/logic-expression.js");
+const L = require("../js/logic-course.js");
+let bad = 0, n = 0;
+function ok(good, label) { n++; if (!good) { bad++; console.log("FAIL", label); } }
+
+// --- 1. Every circuit in the plan, against a second way of working it out (JavaScript's own operators on true and false)
+const PLAN = [["NOT A", "10"], ["A AND B", "0001"], ["A OR B", "0111"], ["NOT (A AND B)", "1110"], ["(NOT A) AND B", "0100"], ["NOT (A OR B)", "1000"], ["A OR (NOT B)", "1011"],
+  ["(A AND B) AND C", "00000001"], ["(A AND B) OR C", "01010111"], ["A AND (B OR C)", "00000111"], ["(A OR B) AND (NOT C)", "00101010"], ["(A AND B) OR (NOT C)", "10101011"],
+  ["(NOT A) AND (NOT B)", "1000"], ["(A OR B) AND (NOT (A AND B))", "0110"], ["((A OR B) AND C) OR (NOT A)", "11110101"], ["((A AND B) OR (B AND C)) OR (A AND C)", "00010111"],
+  ["((A XOR B) NAND C) XOR (NOT B)", "00100111"], ["(A NAND (A NAND B)) NAND (B NAND (A NAND B))", "0110"], ["(A NOR B) NAND (A XOR C)", "10111111"]];
+const inputsOf = t => ["A", "B", "C"].filter(x => new RegExp("\\b" + x + "\\b").test(t));
+function second(tree, v) {
+  if (tree.input) { return !!v[tree.input]; }
+  const a = second(tree.a, v), b = tree.b ? second(tree.b, v) : null;
+  return { NOT: () => !a, AND: () => a && b, OR: () => a || b, XOR: () => a !== b, NAND: () => !(a && b), NOR: () => !(a || b) }[tree.op]();
+}
+const parse = t => window.LogicExpression.parse(window.LogicExpression.tokenise(t));
+
+// --- 2. The drawing: lines of one signal may touch, lines of two signals may only cross
+function lines(d) {
+  let x, y; const out = [];
+  d.replace(/([MHV])([\d. ]+)/g, (m, k, r) => {
+    const a = r.trim().split(" ").map(Number);
+    if (k === "M") { [x, y] = a; } else if (k === "H") { out.push([x, y, a[0], y]); x = a[0]; } else { out.push([x, y, x, a[0]]); y = a[0]; }
+  });
+  return out.filter(l => l[0] !== l[2] || l[1] !== l[3]);
+}
+function drawingIsGood(c, label) {
+  const m = L.layout(c, 0), all = [];
+  m.wires.forEach(w => lines(w.d).forEach(l => all.push({ from: w.from, l })));
+  ok(m.wires.length === c.wires.length, label + ": every wire is drawn");
+  for (const a of all) {
+    const [x1, y1, x2, y2] = a.l, flat = y1 === y2;
+    ok([x1, y1, x2, y2].every(v => v >= 0) && Math.max(x1, x2) <= m.w && Math.max(y1, y2) <= m.h, label + ": a wire leaves the board");
+    for (const p of c.parts) {
+      const px = m.x[p.id], w = p.type === "in" ? 50 : p.type === "out" ? 48 : 74, py = 38 + p.row * 36;
+      const hit = Math.max(x1, x2) > px + 1 && Math.min(x1, x2) < px + w - 1 && Math.max(y1, y2) > py - 29 && Math.min(y1, y2) < py + 29;
+      ok(!hit, label + ": a wire goes through " + p.type + " " + p.id);
+    }
+    for (const b of all) {
+      if (a.from === b.from) { continue; }
+      const [u1, v1, u2, v2] = b.l;
+      if (flat !== (v1 === v2)) { continue; }
+      const near = flat ? Math.abs(y1 - v1) < 5 : Math.abs(x1 - u1) < 5;
+      const over = flat ? Math.min(Math.max(x1, x2), Math.max(u1, u2)) - Math.max(Math.min(x1, x2), Math.min(u1, u2)) : Math.min(Math.max(y1, y2), Math.max(v1, v2)) - Math.max(Math.min(y1, y2), Math.min(v1, v2));
+      ok(!(near && over > 0.5), label + ": two signals lie on top of each other, " + a.l + " and " + b.l + " " + L.write(c));
+    }
+  }
+  return m;
+}
+
+PLAN.forEach(([t, want]) => {
+  const ins = inputsOf(t), c = L.fromExpression(t, ins, ["X"]);
+  ok(L.rowsOf(ins).map(v => L.valueOf(c, "X", v)).join("") === want, t + ": the engine gives the output in the plan");
+  ok(L.rowsOf(ins).map(v => Number(second(parse(t), v))).join("") === want, t + ": the second way gives the output in the plan");
+  ok(L.expression(L.treeOf(c, "X"), false) === t, t + ": written back as " + L.expression(L.treeOf(c, "X"), false));
+  ok(L.write(L.read(L.write(c), ins, ["X"])) === L.write(c), t + ": saved and read back");
+  ok(!L.looseEnd(c), t + ": no loose ends");
+  drawingIsGood(c, t);
+});
+
+// --- 3. Marking
+const T = { inputs: ["A", "B"], outputs: ["X"], answer: "A AND B" }, K = [{ type: "joined" }, { type: "output" }, { type: "gates", max: 1 }, { type: "given" }];
+const res = (c, t) => L.runChecks(K, c, t || T), oks = r => r.map(x => Number(x.ok)).join("");
+ok(oks(res(L.newCircuit(["A", "B"], ["X"]))) === "0010", "an empty board fails");
+ok(oks(res(L.fromExpression("A AND B", ["A", "B"], ["X"]))) === "1111", "the answer passes");
+ok(oks(res(L.fromExpression("B AND A", ["A", "B"], ["X"]))) === "1111", "swapped inputs pass");
+const orr = res(L.fromExpression("A OR B", ["A", "B"], ["X"]));
+ok(oks(orr) === "1010" && orr[1].message.startsWith("When A = 0 and B = 1, X should be 0. Yours gives 1."), "OR fails, and the first wrong row is named: " + orr[1].message);
+ok(oks(res(L.fromExpression("NOT ((NOT A) OR (NOT B))", ["A", "B"], ["X"]))) === "1100", "a different circuit with the same output passes output, but not given");
+const loose = L.fromExpression("A AND B", ["A", "B"], ["X"]);
+L.addGate(loose, "OR"); L.settle(loose);
+ok(oks(res(loose)) === "0000" && /OR gate has no wires/.test(res(loose)[0].message), "a loose gate is found: " + res(loose)[0].message);
+ok(L.join(L.fromExpression("(A AND B) OR C", ["A", "B", "C"], ["X"]), "g2", "g1", 0) !== "", "a loop is refused");
+["", "{}", "[]", '{"g":[["g1","AND",1,2]],"w":[["g1","g1",0]]}', '{"g":[["x","AND",1,2]],"w":[]}', '{"g":[],"w":[["A","Z",0]]}', '{"g":[],"w":[["X","X",0]]}'].forEach(s => ok(L.read(s, ["A", "B"], ["X"]) === null, "bad saved work is refused: " + s));
+
+// --- 4. 4000 circuits built at random, as a learner might: gates added, joined, moved and deleted in any order
+let seed = 7;
+const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % k; };
+for (let t = 0; t < 4000; t++) {
+  const ins = ["A", "B", "C"].slice(0, 1 + rnd(3)), c = L.newCircuit(ins, ["X"]), size = 1 + rnd(5);
+  for (let k = 0; k < size; k++) { L.addGate(c, ["AND", "OR", "NOT", "XOR"][rnd(4)]); L.settle(c); }
+  for (let k = 0; k < 14; k++) {
+    const from = c.parts.filter(p => p.type !== "out"), to = c.parts.filter(p => p.type !== "in"), a = from[rnd(from.length)], b = to[rnd(to.length)];
+    L.join(c, a.id, b.id, b.type === "out" || b.type === "NOT" ? 0 : rnd(2));
+    if (rnd(12) === 0) { const g = c.parts.filter(p => /^g/.test(p.id)); if (g.length > 1) { L.removePart(c, g[rnd(g.length)].id); } }
+  }
+  const cells = c.parts.filter(p => p.type !== "in").map(p => [p.col, p.row]);
+  ok(cells.every((a, i) => cells.every((b, j) => i === j || a[0] !== b[0] || Math.abs(a[1] - b[1]) >= 2)), "two parts overlap " + L.write(c));
+  ok(c.wires.every(w => c.parts.find(p => p.id === w.from).col < c.parts.find(p => p.id === w.to).col), "a wire goes backwards " + L.write(c));
+  drawingIsGood(c, "random " + t);
+}
+console.log(n + " tests, " + bad + " failed");
+process.exit(bad ? 1 : 0);
