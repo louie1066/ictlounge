@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>From a long list to a pivot table. The long list has one row for each genre and year: Racing 2025 has 29, Racing 2026 has 22, Sport 2025 has 13 and Sport 2026 has 21. The pivot table has one row for each genre and one column for each year: Racing has 29 and 22, and Sport has 13 and 21.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Turn a long list on its side</text>
+  <text x="146" y="78" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Long list</text>
+  <text x="486" y="78" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pivot table</text>
+  <rect x="16" y="92" width="260" height="260" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="93" width="258" height="51" fill="#f1f5f9"/>
+  <text x="24" y="127.36" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <text x="124" y="127.36" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">year</text>
+  <text x="208" y="127.36" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">sold</text>
+  <text x="24" y="179.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="124" y="179.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2025</text>
+  <rect x="202" y="146" width="72" height="48" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="208" y="179.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">29</text>
+  <text x="24" y="231.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="124" y="231.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2026</text>
+  <rect x="202" y="198" width="72" height="48" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="208" y="231.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">22</text>
+  <text x="24" y="283.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <text x="124" y="283.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2025</text>
+  <rect x="202" y="250" width="72" height="48" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="208" y="283.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">13</text>
+  <text x="24" y="335.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <text x="124" y="335.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2026</text>
+  <rect x="202" y="302" width="72" height="48" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="208" y="335.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">21</text>
+  <path d="M116 92V352" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M200 92V352" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 144H276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 196H276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 248H276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 300H276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M286 222H338" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="144" width="274" height="156" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="351" y="145" width="272" height="51" fill="#f1f5f9"/>
+  <text x="358" y="179.36" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <rect x="458" y="146" width="80" height="48" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="464" y="179.36" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2025</text>
+  <rect x="542" y="146" width="80" height="48" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="548" y="179.36" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2026</text>
+  <text x="358" y="231.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <rect x="458" y="198" width="80" height="48" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="464" y="231.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">29</text>
+  <rect x="542" y="198" width="80" height="48" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="548" y="231.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">22</text>
+  <text x="358" y="283.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Sport</text>
+  <rect x="458" y="250" width="80" height="48" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="464" y="283.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">13</text>
+  <rect x="542" y="250" width="80" height="48" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="548" y="283.36" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">21</text>
+  <path d="M456 144V300" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M540 144V300" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M350 196H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M350 248H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="146" y="382" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a row for each year</text>
+  <text x="486" y="340" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a column for each year</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GROUP BY makes rows. CASE makes columns.</text>
+</svg>

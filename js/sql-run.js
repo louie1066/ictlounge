@@ -64,9 +64,9 @@
   var KW_SET = {};
   KEYWORDS.forEach(function (k) { KW_SET[k] = true; });
   // Coloured as keywords, but never offered as "did you mean": ALL is too close to every short word
-  ["ALL", "ROWS", "PRECEDING", "FOLLOWING"].forEach(function (k) { KW_SET[k] = true; });
+  ["ALL", "ROWS", "PRECEDING", "FOLLOWING", "CURRENT", "ROW"].forEach(function (k) { KW_SET[k] = true; });
   var FUNCS = { COUNT: 1, SUM: 1, AVG: 1, MIN: 1, MAX: 1, ROUND: 1, LENGTH: 1, UPPER: 1, LOWER: 1, STRFTIME: 1, COALESCE: 1,
-    DATE: 1, ROW_NUMBER: 1, RANK: 1, DENSE_RANK: 1, LAG: 1, LEAD: 1 };   // SQL Advanced
+    DATE: 1, ROW_NUMBER: 1, RANK: 1, DENSE_RANK: 1, LAG: 1, LEAD: 1, JULIANDAY: 1 };   // SQL Advanced
 
   function esc(text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -373,13 +373,28 @@
     if ((m = /\bOVER\s+(PARTITION|ORDER)\b/i.exec(stmt))) { return { at: m.index, html: "Put round brackets after OVER, around " + code(m[1].toUpperCase() + " BY") + ": " + code("OVER (" + m[1].toUpperCase() + " BY ...)") + "." }; }
     if ((m = /\)\s*\(\s*(?:PARTITION|ORDER)\s+BY\b/i.exec(stmt))) { return { at: m.index, html: "The word " + code("OVER") + " is missing. Write it before the second bracket: " + code("OVER (...)") + "." }; }
     if ((m = /\)\s*([A-Za-z]+)\s*\(\s*(?:\w+\s+BY\b|\))/i.exec(stmt)) && !KW_SET[m[1].toUpperCase()] && closest(m[1].toUpperCase(), ["OVER"])) { return { at: m.index + 1, html: "Is " + code(m[1]) + " a spelling mistake? Did you mean " + code("OVER") + "?" }; }
+    // Section 4: LAG, LEAD and the frame (ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
+    if ((m = /\b(LAG|LEAD)\s+OVER\b/i.exec(stmt))) { return { at: m.index, html: code(m[1].toUpperCase()) + " needs a column in brackets after its name, like " + code(m[1].toUpperCase() + "(orders) OVER (...)") + "." }; }
     if (!/\bOVER\b/i.test(stmt)) { return null; }
+    if ((m = /\)\s*ROWS?\s+BETWEEN\b/i.exec(stmt))) { return { at: m.index + m[0].search(/ROW/i), html: "The " + code("ROWS BETWEEN") + " part goes inside the brackets of OVER, after ORDER BY." }; }
+    if ((m = /\bROW\s+BETWEEN\b/i.exec(stmt))) { return { at: m.index, html: "Write " + code("ROWS BETWEEN") + ", with an S." }; }
+    if ((m = /\bROWS\s+BETWEEN\b[^()]*\b(ORDER|PARTITION)\s+BY\b/i.exec(stmt))) { return { at: m.index, html: "Inside OVER, " + code("ROWS BETWEEN") + " comes last. Put " + code(m[1].toUpperCase() + " BY") + " before it." }; }
+    if ((m = /\bROWS\s+BETWEEN\s+(PRECEDING|FOLLOWING)\s+(\d+)/i.exec(stmt))) { return { at: m.index, html: "The number comes first: " + code(m[2] + " " + m[1].toUpperCase()) + "." }; }
+    if ((m = /\bROWS\s+BETWEEN\s+(\d+)\s+([A-Za-z]+)/i.exec(stmt)) && !KW_SET[m[2].toUpperCase()] && closest(m[2].toUpperCase(), ["PRECEDING"])) { return { at: m.index, html: "Is " + code(m[2]) + " a spelling mistake? Did you mean " + code("PRECEDING") + "?" }; }
+    if ((m = /\bROWS\s+BETWEEN\s+\d+\s+PRECEDING\s+(?!AND\b)\S/i.exec(stmt))) { return { at: m.index + m[0].length - 1, html: "BETWEEN needs AND. Write " + code("AND CURRENT ROW") + " after PRECEDING." }; }
+    if ((m = /\bAND\s+CURRENT\s*\)/i.exec(stmt))) { return { at: m.index, html: "Write " + code("CURRENT ROW") + ". It is two words." }; }
     if ((m = /\bOVER\s*\(\s*([A-Za-z]+)\s+BY\b/i.exec(stmt)) && !KW_SET[m[1].toUpperCase()] && (x = closest(m[1].toUpperCase(), ["PARTITION", "ORDER"]))) { return { at: m.index + m[0].search(/\(/) + 1, html: "Is " + code(m[1]) + " a spelling mistake? Did you mean " + code(x + " BY") + "?" }; }
     if ((m = /\bPARTITION\s+(?!BY\b)\w+/i.exec(stmt))) { return { at: m.index, html: code("PARTITION BY") + " is two words. Add " + code("BY") + " after PARTITION." }; }
     if ((m = /\bOVER\s*\(\s*GROUP\s+BY\b/i.exec(stmt))) { return { at: m.index + m[0].search(/GROUP/i), html: "A window uses " + code("PARTITION BY") + ", not GROUP BY. GROUP BY goes after FROM." }; }
     if ((m = /\bOVER\s*\(\s*ORDER\s+BY\b[^()]*\bPARTITION\b/i.exec(stmt))) { return { at: m.index + m[0].length - 1, html: "Inside OVER, " + code("PARTITION BY") + " comes first, then " + code("ORDER BY") + "." }; }
     if ((m = /\b(PARTITION|ORDER)\s+BY\s*\)/i.exec(stmt))) { return { at: m.index, html: "Write a column name after " + code(m[1].toUpperCase() + " BY") + "." }; }
     return null;
+  }
+  // A CASE with no END (pivot tables). Used only when no other help fits
+  function caseHelp(stmt) {
+    stmt = stmt.split(";")[0];
+    if ((stmt.match(/\bCASE\b/gi) || []).length <= (stmt.match(/\bEND\b/gi) || []).length) { return null; }
+    return { at: stmt.search(/\bCASE\b/i), html: "Every " + code("CASE") + " needs " + code("END") + ". Write it after the last value, before the bracket: " + code("ELSE 0 END)") + "." };
   }
   function windowMessage(msg, stmt) {
     var m, x, fn, inWhere = function (word) {   // the clause that cannot use a window
@@ -397,7 +412,8 @@
     if ((m = /misuse of window function (\w+)/i.exec(msg))) {
       fn = m[1].toUpperCase();
       x = new RegExp("\\b" + fn + "\\s*\\([^()]*\\)(?!\\s*OVER\\b)", "i").exec(stmt);
-      if (x && /^(ROW_NUMBER|RANK|DENSE_RANK|LAG|LEAD)$/.test(fn)) { return { at: x.index, html: code(fn + "()") + " works only with " + code("OVER") + ". Write " + code(fn + "() OVER (ORDER BY ...)") + "." }; }
+      if (x && /^(LAG|LEAD)$/.test(fn)) { return { at: x.index, html: code(fn) + " works only with " + code("OVER") + ". Write " + code(x[0] + " OVER (ORDER BY ...)") + "." }; }
+      if (x && /^(ROW_NUMBER|RANK|DENSE_RANK)$/.test(fn)) { return { at: x.index, html: code(fn + "()") + " works only with " + code("OVER") + ". Write " + code(fn + "() OVER (ORDER BY ...)") + "." }; }
       x = inWhere(fn);
       return x ? { at: x.at, html: code(x.name) + " runs before the window, so it cannot use " + code(fn) + " with OVER. Make the value in a named step with " + code("WITH") + ", then use WHERE on that step." }
         : { at: Math.max(0, stmt.search(new RegExp("\\b" + fn + "\\b", "i"))), html: "A window function cannot go here. Make its value in a named step first, then use it in the main query." };
@@ -406,6 +422,8 @@
     if ((m = /(\w+)\(\) may not be used as a window function/i.exec(msg))) { return { at: stmt.search(new RegExp("\\b" + m[1] + "\\b", "i")), html: code("OVER") + " goes straight after the function that reads many rows, such as AVG or SUM, not after " + code(m[1]) + ". " + (/^ROUND$/i.test(m[1]) ? "Write " + code("ROUND(AVG(price) OVER (), 2)") + "." : "Move it inside the brackets.") }; }
     if ((m = /wrong number of arguments to function (SUM|AVG)\(\)/i.exec(msg)) && new RegExp("\\b" + m[1] + "\\s*\\(\\s*\\)", "i").test(stmt)) { return { at: stmt.search(new RegExp("\\b" + m[1] + "\\s*\\(", "i")), html: "Put a column name inside the brackets of " + code(m[1].toUpperCase() + "()") + "." }; }
     if ((m = /wrong number of arguments to function (ROW_NUMBER|RANK|DENSE_RANK)\b/i.exec(msg))) { return { at: stmt.search(new RegExp("\\b" + m[1] + "\\b", "i")), html: "Leave the brackets of " + code(m[1].toUpperCase() + "()") + " empty. The column goes in ORDER BY, inside OVER." }; }
+    if ((m = /wrong number of arguments to function (LAG|LEAD)\b/i.exec(msg))) { return { at: stmt.search(new RegExp("\\b" + m[1] + "\\b", "i")), html: "Put a column name in the brackets, like " + code(m[1].toUpperCase() + "(orders)") + ". You can add how many rows to go, like " + code(m[1].toUpperCase() + "(orders, 12)") + "." }; }
+    if (/unsupported frame specification/i.test(msg)) { return { at: Math.max(0, stmt.search(/\bROWS\b/i)), html: "The frame is the wrong way round. The earlier row comes first: " + code("ROWS BETWEEN 2 PRECEDING AND CURRENT ROW") + "." }; }
     if (/DISTINCT is not supported for window functions/i.test(msg)) { return { at: stmt.search(/\bDISTINCT\b/i), html: code("DISTINCT") + " does not work in a function that has OVER. Take it out, or count in a named step first." }; }
     return null;
   }
@@ -484,7 +502,7 @@
       var word = m[1], kw = /^[A-Za-z]+$/.test(word) && !KW_SET[word.toUpperCase()] ? closest(word.toUpperCase(), KEYWORDS) : "";
       var line = lineOfWord(sql, word, at) || stmtLine;
       var pre = blank(sql).slice(0, lineOfIndex(sql, word, at));
-      var pattern = windowSyntax(blank(sql).slice(at)) || withHelp(blank(sql).slice(at), word) || ruleHelp(blank(sql).slice(at), word) || patternHelp(blank(sql).slice(at), word);
+      var pattern = windowSyntax(blank(sql).slice(at)) || withHelp(blank(sql).slice(at), word) || ruleHelp(blank(sql).slice(at), word) || patternHelp(blank(sql).slice(at), word) || caseHelp(blank(sql).slice(at));
       if (pattern) { return { line: lineAt(sql, at + pattern.at), html: pattern.html }; }
       // SQLite names only the word it got stuck at. If that word is also in the SELECT line, the first one is the wrong place to look,
       // so mistakes after GROUP or BY are found by their own pattern

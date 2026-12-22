@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A running total of orders. January 2025 has 2 orders and the running total is 2. February has 2, and 2 + 2 is 4. March has 5, and 4 + 5 is 9. April has 1, and 9 + 1 is 10.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each row adds to the total</text>
+  <text x="110" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">month</text>
+  <text x="300" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">orders</text>
+  <text x="520" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">running total</text>
+  <rect x="16" y="98" width="190" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="110" y="133" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">January</text>
+  <rect x="250" y="98" width="100" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="300" y="134" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <path d="M356 124H458" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="406" y="116" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+ 2</text>
+  <rect x="466" y="98" width="108" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="520" y="134" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <path d="M520 152V174" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="176" width="190" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="110" y="211" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">February</text>
+  <rect x="250" y="176" width="100" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="300" y="212" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <path d="M356 202H458" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="406" y="194" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+ 2</text>
+  <rect x="466" y="176" width="108" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="520" y="212" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <path d="M520 230V252" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="254" width="190" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="110" y="289" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">March</text>
+  <rect x="250" y="254" width="100" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="300" y="290" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <path d="M356 280H458" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="406" y="272" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+ 5</text>
+  <rect x="466" y="254" width="108" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="520" y="290" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <path d="M520 308V330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="332" width="190" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="110" y="367" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">April</text>
+  <rect x="250" y="332" width="100" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="300" y="368" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <path d="M356 358H458" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="406" y="350" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+ 1</text>
+  <rect x="466" y="332" width="108" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="520" y="368" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">ORDER BY month goes inside OVER.</text>
+</svg>
