@@ -1833,8 +1833,8 @@ html.js .print-btn {
 }
 
 /* ---------- Previous and Next buttons ----------
-   Two solid buttons of the same size, side by side at every width (Mark, 22 Dec 2026). No shadow or movement.
-   Mouse over, keyboard focus or a press on a touch screen: a slightly lighter fill, and the arrow stretches.
+   Two solid buttons of the same size, side by side at every width (Mark, 22 Dec 2026). A slight shadow, no movement.
+   Mouse over, keyboard focus or a press on a touch screen: the shadow goes, the fill changes to teal, and the arrow stretches.
    Long titles are shortened by generate.py (nav_title). */
 
 .guide-nav {
@@ -1846,7 +1846,7 @@ html.js .print-btn {
 
 .guide-nav-link {
   --nav-fill: #2f4f6f;
-  --nav-fill-on: #3a5d80;
+  --nav-fill-on: #0f766e;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   column-gap: 10px;
@@ -1858,9 +1858,10 @@ html.js .print-btn {
   text-decoration: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.18s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
 }
-:root:not([data-theme="light"]) .guide-nav-link { --nav-fill: #17525a; --nav-fill-on: #1d626b; }
+:root:not([data-theme="light"]) .guide-nav-link { --nav-fill: #2f4f6f; --nav-fill-on: #0f766e; }
 
 .guide-nav-next {
   grid-column: 2;                   /* a lone Next button keeps its place on the right */
@@ -1904,10 +1905,10 @@ html.js .print-btn {
 }
 
 .guide-nav-link:active,
-.guide-nav-link:focus-visible { background: var(--nav-fill-on); }
+.guide-nav-link:focus-visible { background: var(--nav-fill-on); box-shadow: none; }
 .guide-nav-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (hover: hover) {
-  .guide-nav-link:hover { background: var(--nav-fill-on); }
+  .guide-nav-link:hover { background: var(--nav-fill-on); box-shadow: none; }
 }
 
 /* Phones: smaller titles, and a third line on the narrowest screens, so shortened titles are never cut off. */
