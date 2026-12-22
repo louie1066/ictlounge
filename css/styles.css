@@ -1230,6 +1230,7 @@ html.js .print-btn {
 
 .form button {
   justify-self: start;
+  margin-top: -10px; /* sits closer to the message box; the counter row above already leaves space */
   padding: 10px 18px;
   /* Same colours as the solid buttons on the landing pages: slate blue in light mode, mint in dark mode. */
   border: 2px solid var(--accent-cyan);
