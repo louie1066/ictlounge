@@ -3818,9 +3818,9 @@ def vga_landing_content():
         f'{blog_tabs(VGA_LANDING["slug"], "../")}',
         '<section class="lx-sec" aria-labelledby="vga-series"><div class="lx-in"><div class="series">'
         f'<a class="series-pic" href="{top10}index.html" tabindex="-1" aria-hidden="true"><img src="../../{category["image"]}" alt="" width="720" height="540"></a>'
-        f'<div class="series-body"><h2 id="vga-series"><a href="{top10}index.html">{esc(category["label"])}</a></h2>'
-        f'<p class="story-meta">{plural(len(posts), "article")}</p>{about}'
-        f'<a class="lx-btn lx-btn--solid" href="{top10}index.html">See every console</a></div></div></div></section>',
+        f'<div class="series-body"><p class="story-meta"><span class="cat cat--top10">Article series</span></p><h2 id="vga-series"><a href="{top10}index.html">{esc(category["label"])}</a></h2>'
+        f'<p class="story-meta">A series of {plural(len(posts), "article")}, one for each console</p>{about}'
+        f'<a class="lx-btn lx-btn--solid" href="{top10}index.html">See the whole series</a></div></div></div></section>',
         blog_side(VGA_LANDING["slug"], "../"), side_class=" lx-layout--blog"
     )
 
