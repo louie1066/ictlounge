@@ -4698,7 +4698,7 @@ def bc_sticker_slots(course, cls="bc-stickers", label="Sticker book"):
 
 def bc_grownups_menu():
     """Settings for grown-ups (voice, sounds, Christmas extras) and the progress file buttons, filled by js/blocks-course.js."""
-    return ('<details class="bc-grownups" data-bc-grownups><summary>Grown-ups: settings and progress</summary>'
+    return ('<details class="xl-selfcheck bc-grownups" data-bc-grownups><summary><h3>Grown-ups: settings and progress</h3></summary>'
             '<div class="bc-grownups-body"></div></details>')
 
 
@@ -4765,9 +4765,9 @@ def blocks_index_content(course):
         '<aside class="callout callout-red pc-progress-warning"><p><strong>Progress:</strong> stars, stickers and where your child got to are saved automatically in this web browser, on this device. '
         'Use <strong>Save progress</strong> below to keep a copy, and <strong>Load progress</strong> to carry on using another device.</p></aside>'
         f'{bc_grownups_menu()}'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
         '</div>\n</article>\n'
-        f'{bc_side(course)}</div>\n</div>\n'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+        f'{bc_side(course)}</div>\n</div>')
 
 
 def bc_page_open(course):
@@ -4811,17 +4811,17 @@ def blocks_section_content(course, section):
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (
         f'{bc_page_open(course)}\n'
-        '<div class="course-card course-card--split bc-head">'
+        '<div class="course-card course-card--split bc-one">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         f'<h1>Section {section["number"]}: {esc(section["title"])}</h1>'
-        f'<p class="lead">{esc(section["summary"])}</p></div>\n'
+        f'<p class="lead">{esc(section["summary"])}</p>\n'
         f'<div class="bc-app" data-bc-app><script type="application/json" data-bc-data>{payload}</script>'
         '<noscript><p>This game needs JavaScript. Please turn it on in your browser.</p></noscript></div>\n'
         f'{bc_certificate(section, course)}'
         f'{bc_grownups_menu()}\n'
         f'{bc_grownup_corner(section)}\n'
-        '</div>\n'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+        '</div>\n</div>')
 
 
 def bc_certificate(section, course=None):
