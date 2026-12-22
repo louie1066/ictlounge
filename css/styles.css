@@ -331,8 +331,8 @@ main td a:hover,   /* table links (at-a-glance tables) match breadcrumbs */
    it will switch to: a sun while the site is dark, a moon while it is light. */
 .header-icon {
   display: block;
-  width: 24px;   /* same as the drawing's own 24 x 24 grid, so lines land on whole pixels and stay sharp */
-  height: 24px;
+  width: 28px;
+  height: 28px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -1349,7 +1349,7 @@ html.js .print-btn {
   /* The search field slides out to the left over the hamburger and brand (they stay where they are
      underneath and show again when it closes). It stops at the left edge of the page column. */
   .search-box.is-open {
-    width: calc(100vw - 2 * var(--gutter) - 90px);   /* 90px = search and menu buttons, less the 10px overhang */
+    width: calc(100vw - 2 * var(--gutter) - 92px);   /* 92px = search and menu buttons, less the 8px overhang */
   }
 
   html.js .drawer {
@@ -2749,7 +2749,7 @@ ol li::marker { color: #EF5D15; }
 .header-tools {
   --tool: #e0f2fe;
   gap: 4px;
-  margin-right: -10px;   /* the icon itself, not its 44px touch area, lines up with the page edge */
+  margin-right: -8px;   /* the icon itself, not its 44px touch area, lines up with the page edge */
 }
 .header-tools .icon-btn {
   border: 0;
@@ -2759,7 +2759,8 @@ ol li::marker { color: #EF5D15; }
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.header-tools .bars .bar { stroke-width: 2; }   /* same line thickness as the other icons */
+.header-tools .header-icon,
+.header-tools .bars .bar { stroke-width: 1.72; }   /* drawn on a 24px grid and shown at 28px, so lines are 2px thick on screen */
 @media (hover: hover) {
   .header-tools .icon-btn:hover { background: rgba(255, 255, 255, 0.13); color: #ffffff; }
 }
