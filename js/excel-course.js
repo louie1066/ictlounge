@@ -4785,37 +4785,77 @@
     return { focus: sh.focus };
   }
 
-  /* "Check what you know" on the Excel for IGCSE ICT start page ([data-xl-selfcheck], made by generate.py pc_before_you_start). One click
-     marks every question and links each wrong answer to the Excel Basic lesson that teaches the skill. Nothing is saved. */
+  /* "Check what you know" on the Excel Intermediate and Advanced start pages ([data-xl-selfcheck], made by generate.py pc_before_you_start).
+     One click marks every question like the unit tests: the right option goes green, a wrong choice goes red, and each wrong answer links to
+     the lesson that teaches the skill. The score line links to the first wrong answer, and the button becomes Try again. Answers are not
+     saved; only whether the quiz is folded away is (the visitor's choice, in this browser). */
   function initSelfCheck() {
     Array.prototype.forEach.call(DOC.querySelectorAll("[data-xl-selfcheck]"), function (box) {
-      var btn = box.querySelector("[data-xl-sc-check]"), out = box.querySelector(".xl-sc-result"), qs = box.querySelectorAll(".xl-sc-q");
-      btn.addEventListener("click", function () {
-        var right = 0, blank = 0, total = qs.length;
-        Array.prototype.forEach.call(qs, function (q) {
-          var picked = q.querySelector("input:checked"), fb = q.querySelector(".xl-sc-fb");
-          q.classList.remove("is-right", "is-wrong");
-          fb.hidden = true;
-          fb.textContent = "";
-          if (!picked) { blank++; return; }
-          fb.hidden = false;
-          if (picked.value === q.getAttribute("data-answer")) {
-            right++;
-            q.classList.add("is-right");
-            fb.textContent = "Correct.";
-          } else {
-            q.classList.add("is-wrong");
-            fb.appendChild(DOC.createTextNode("Not quite. Review: "));
-            var a = DOC.createElement("a");
-            a.href = q.getAttribute("data-href");
-            a.textContent = q.getAttribute("data-skill");
-            fb.appendChild(a);
-            fb.appendChild(DOC.createTextNode(/excel-igcse/.test(q.getAttribute("data-href") || "") ? " in Excel Intermediate." : " in Excel Basic."));
-          }
+      var btn = box.querySelector("[data-xl-sc-check]"), out = box.querySelector(".xl-sc-result"), qs = Array.prototype.slice.call(box.querySelectorAll(".xl-sc-q"));
+      var key = "lc-selfcheck-" + box.getAttribute("data-xl-selfcheck"), done = false;
+      try { if (localStorage.getItem(key) === "closed") { box.open = false; } } catch (e) { /* storage may be off */ }
+      box.addEventListener("toggle", function () { try { localStorage.setItem(key, box.open ? "open" : "closed"); } catch (e) { /* ignore */ } });
+      function goTo(q) {
+        q.setAttribute("tabindex", "-1");
+        q.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        q.focus({ preventScroll: true });
+      }
+      function clear(q) {
+        q.classList.remove("is-right", "is-wrong", "is-unanswered");
+        q.querySelectorAll(".quiz-option").forEach(function (l) { l.classList.remove("is-answer", "is-picked-wrong"); });
+        q.querySelectorAll("input").forEach(function (i) { i.disabled = false; });
+        var fb = q.querySelector(".xl-sc-fb");
+        fb.hidden = true;
+        fb.textContent = "";
+      }
+      function markOne(q) {   // true when the answer is right
+        var picked = q.querySelector("input:checked"), fb = q.querySelector(".xl-sc-fb"), answer = q.getAttribute("data-answer"), ok = picked.value === answer;
+        q.classList.add(ok ? "is-right" : "is-wrong");
+        q.querySelectorAll("input").forEach(function (i) {
+          i.disabled = true;
+          if (i.value === answer) { i.closest(".quiz-option").classList.add("is-answer"); } else if (i.checked) { i.closest(".quiz-option").classList.add("is-picked-wrong"); }
         });
-        if (blank) { out.textContent = "Answer every question first. " + blank + (blank === 1 ? " question is" : " questions are") + " still empty."; return; }
+        fb.hidden = false;
+        fb.appendChild(elx("strong", "", ok ? "Correct." : "Incorrect."));
+        if (!ok) {
+          var a = elx("a", "", q.getAttribute("data-skill"));
+          a.href = q.getAttribute("data-href");
+          fb.appendChild(DOC.createTextNode(" Review: "));
+          fb.appendChild(a);
+          fb.appendChild(DOC.createTextNode(/excel-igcse/.test(a.getAttribute("href") || "") ? " in Excel Intermediate." : " in Excel Basic."));
+        }
+        return ok;
+      }
+      box.addEventListener("change", function (e) { var q = e.target.closest(".xl-sc-q"); if (q) { q.classList.remove("is-unanswered"); } });
+      btn.addEventListener("click", function () {
+        out.textContent = "";
+        if (done) {   // Try again
+          done = false;
+          btn.textContent = "Check my answers";
+          qs.forEach(function (q) { clear(q); q.querySelectorAll("input").forEach(function (i) { i.checked = false; }); });
+          goTo(qs[0]);
+          return;
+        }
+        var blank = qs.filter(function (q) { return !q.querySelector("input:checked"); }), total = qs.length;
+        qs.forEach(clear);
+        if (blank.length) {
+          blank.forEach(function (q) { q.classList.add("is-unanswered"); });
+          out.textContent = "Answer every question first. " + blank.length + (blank.length === 1 ? " question is" : " questions are") + " still empty.";
+          return;
+        }
+        var wrong = qs.filter(function (q) { return !markOne(q); }), right = total - wrong.length;
+        done = true;
+        btn.textContent = "Try again";
         out.textContent = "You got " + right + " out of " + total + ". " + (right >= total - 1 ? "You are ready for this course." : right >= total - 3
           ? "Nearly there. Use the links above to review the ones you missed, then start the course." : "Do the lessons linked above first. This course builds on them.");
+        if (wrong.length) {
+          var go = elx("a", "", wrong.length === 1 ? "Go to your wrong answer" : "Go to your first wrong answer");
+          if (!wrong[0].id) { wrong[0].id = "check-question-" + (qs.indexOf(wrong[0]) + 1); }
+          go.href = "#" + wrong[0].id;
+          go.addEventListener("click", function (e) { e.preventDefault(); goTo(wrong[0]); });
+          out.appendChild(DOC.createTextNode(" "));
+          out.appendChild(go);
+        }
       });
     });
   }

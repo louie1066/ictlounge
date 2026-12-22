@@ -8438,13 +8438,23 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-inexcel.xl-exam { border-color: #b45309; background: color-mix(in srgb, #f59e0b 12%, var(--surface)); }
 .xl-exam-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #b45309; color: #fff; font-weight: 800; flex: 0 0 auto; }
 .xl-sc-list { margin: 0 0 1rem; padding-left: 1.4rem; }
-.xl-sc-q { margin: 0 0 1.1rem; padding: 0.2rem 0 0.2rem 0.4rem; border-left: 4px solid transparent; }
-.xl-sc-q.is-right { border-left-color: #107c41; }
-.xl-sc-q.is-wrong { border-left-color: #c00000; }
-.xl-sc-fb { margin: 0.4rem 0 0; font-weight: 600; }
-.xl-sc-q.is-wrong .xl-sc-fb { color: #c00000; }
-.xl-sc-q.is-right .xl-sc-fb { color: #0b6b37; }
+.xl-sc-q { margin: 0 0 1.1rem; padding: 0.2rem 0 0.2rem 0.4rem; scroll-margin-top: 140px; }   /* the "first wrong answer" link stops clear of the header */
+.xl-sc-q:focus { outline: none; }
+.xl-sc-q.is-unanswered { background: var(--panel-yellow-bg); }
+.xl-sc-q.is-right .quiz-option, .xl-sc-q.is-wrong .quiz-option { cursor: default; }
+.xl-sc-q.is-wrong .xl-sc-fb { background: var(--panel-red-bg); }   /* green comes from .quiz-feedback */
+.lesson .xl-selfcheck ul.quiz-options { list-style: none; margin: 8px 0 0; padding: 0; }   /* no list squares beside the option boxes */
 .xl-sc-result { font-weight: 700; }
+/* The quiz folds away: open at first, with an arrow and Hide or Show beside the heading */
+.xl-selfcheck { margin: 24px 0; padding-top: 20px; border-top: 1px solid var(--border); }
+.xl-selfcheck > summary { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; list-style: none; }
+.xl-selfcheck > summary::-webkit-details-marker { display: none; }
+.xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; }
+.xl-selfcheck > summary::before { content: "\25B8"; font-size: 1.2rem; color: var(--link); }
+.xl-selfcheck[open] > summary::before { content: "\25BE"; }
+.xl-selfcheck > summary::after { content: "Show"; margin-left: auto; font-weight: 700; color: var(--link); text-decoration: underline; }
+.xl-selfcheck[open] > summary::after { content: "Hide"; }
+.xl-selfcheck > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Computer Skills menu: a course that is not built yet */
 .nav-tool--soon { opacity: 0.7; cursor: default; }
