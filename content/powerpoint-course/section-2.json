@@ -1,0 +1,2499 @@
+{
+ "lessons": [
+  {
+   "id": "slide-layouts",
+   "title": "Slide Layouts",
+   "summary": "Meet five slide layouts, find out what each one is for, and add a new slide with the layout you want.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Boxes in the right places",
+     "html": "<p>In Section 1, each new slide had a title and one big box. That is only one way to set out a slide.</p><p>A <strong>layout</strong> tells PowerPoint which boxes a slide has and where they go.</p><!--term--><p>The layout you know already is <strong>Title and Content</strong>. The first slide of a talk has the layout <strong>Title Slide</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Layout",
+       "say": "The way the placeholders are arranged on a slide."
+      },
+      {
+       "word": "Title and Content",
+       "say": "A layout with a title and one big box under it. You will use this one most."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/slide-layouts.svg",
+      "alt": "Five slide layouts. Title Slide has a title in the middle with a small box under it. Title and Content has a title and one big box. Two Content has a title and two boxes side by side. Section Header has a large title low on the slide with a small box under it. Title Only has just a title",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>You do not have to learn all the names today. Look at the shapes: how many boxes are there, and where are they?</p>",
+     "cheat": [
+      {
+       "code": "Layout",
+       "say": "Which boxes a slide has, and where they go"
+      },
+      {
+       "code": "Title and Content",
+       "say": "A title and one big box"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a layout decide?",
+     "options": [
+      "Where the boxes go on a slide",
+      "How many slides you have",
+      "What the file is called",
+      "How fast the slide show runs"
+     ],
+     "answer": 0,
+     "explain": "A layout is about the boxes: which ones a slide has, and where they are.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Two boxes to compare two things",
+     "html": "<p>Do you want to compare a bus and a bike? One long list is hard to follow. Two short lists, side by side, are easy.</p><p>The layout <strong>Two Content</strong> has a box on the left and a box on the right.</p><!--term--><p>Try it: click the small arrow next to <strong>New Slide</strong> and choose <strong>Two Content</strong>. Then type in both boxes.</p>",
+     "terms": [
+      {
+       "word": "Two Content",
+       "say": "A layout with a title and two boxes side by side. It is good for comparing two things."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Getting to School",
+        "subtitle": "By Mina"
+       },
+       {
+        "layout": "two",
+        "title": "Bus or bike?",
+        "body": [
+         "Dry in the rain",
+         "You can read a book"
+        ],
+        "body2": [
+         "You keep fit",
+         "No waiting"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "layout"
+      ],
+      "at": 2
+     },
+     "after": "<p>If you click <strong>New Slide</strong> itself, the new slide has the same layout as the slide that is open. After a Title Slide, you get Title and Content.</p>",
+     "powerpoint": {
+      "path": "Home > New Slide (the small arrow)",
+      "note": "Click the arrow on the New Slide button, not the picture on it. Then click the layout you want. PowerPoint has more layouts than the five here, such as Comparison and Blank. A Blank slide has no title box, so use it only when you really need it."
+     },
+     "cheat": [
+      {
+       "code": "New Slide arrow",
+       "say": "Add a slide and choose its layout"
+      },
+      {
+       "code": "Two Content",
+       "say": "A title and two boxes, side by side"
+      }
+     ],
+     "remember": [
+      "A layout decides where the placeholders go.",
+      "Pick the one that fits what you want to show."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "This slide is open. You click New Slide, but not its arrow. What does the new slide look like?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Town or village?",
+        "body": [
+         "More shops"
+        ],
+        "body2": [
+         "Less noise"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "A title and two boxes side by side",
+      "A title and one big box",
+      "A title in the middle, with a small box under it",
+      "No boxes at all"
+     ],
+     "answer": 0,
+     "explain": "The new slide has the same layout as the slide that is open. This one is Two Content.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about layouts.",
+     "code": [
+      "To compare two things, use",
+      "[[Two Content]].",
+      "For a title and one big box,",
+      "use [[Title and Content]]."
+     ],
+     "extra": [
+      "Title Slide",
+      "Slide show"
+     ],
+     "explain": "Two Content has two boxes side by side. Title and Content has one."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a point on the wrong side",
+     "html": "<p>The left box is about <strong>summer</strong> and the right box is about <strong>winter</strong>. One point is on the wrong side.</p><ul><li>Delete <strong>Snow</strong> from the left box.</li><li>Type <strong>Snow</strong> as the second point in the right box.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Summer and winter",
+        "body": [
+         "Long days",
+         "Snow"
+        ],
+        "body2": [
+         "Long nights"
+        ],
+        "lock": [
+         "title"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "hint": "Click after the w in Snow and press Backspace until the line has gone. Then click at the end of Long nights, press Enter and type Snow.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "The left box has one point",
+       "fail": "The left box should have only one point: Long days. It has {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": 1
+      },
+      {
+       "type": "text",
+       "label": "Long days is still on the left",
+       "fail": "On slide 1, the left box should say: Long days. It is {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": "Long days"
+      },
+      {
+       "type": "text",
+       "label": "Snow is the second point on the right",
+       "fail": "The second point in the right box should be Snow. It is {got}.",
+       "slide": 1,
+       "box": "body2",
+       "line": 2,
+       "is": "Snow"
+      },
+      {
+       "type": "text",
+       "label": "Long nights is still on the right",
+       "fail": "The first point in the right box should be Long nights. It is {got}.",
+       "slide": 1,
+       "box": "body2",
+       "line": 1,
+       "is": "Long nights"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Two Content",
+      "Title: Summer and winter",
+      "- Long days",
+      "Right box:",
+      "- Long nights",
+      "- Snow"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tea or juice?",
+     "html": "<p>Add a slide to this talk that compares two drinks.</p><ul><li>Add slide 2 with the layout <strong>Two Content</strong>.</li><li>Title: <strong>Tea or juice?</strong></li><li>Left box: <strong>Tea is hot</strong></li><li>Right box: <strong>Juice is sweet</strong></li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Drinks for the Party",
+        "subtitle": "By Omar",
+        "lock": true
+       }
+      ],
+      "tools": [
+       "new",
+       "layout"
+      ]
+     },
+     "hint": "Click the small arrow beside New Slide, then click Two Content. If the new slide has the wrong layout, press Ctrl + Z and try again.",
+     "checks": [
+      {
+       "type": "slides",
+       "label": "There are two slides",
+       "fail": "Your presentation should have two slides. It has {got}.",
+       "is": 2
+      },
+      {
+       "type": "layout",
+       "label": "Slide 2 has the layout Two Content",
+       "fail": "Slide 2 should have the layout Two Content. It has {got}.",
+       "slide": 2,
+       "is": "two"
+      },
+      {
+       "type": "text",
+       "label": "Slide 2: the title says Tea or juice?",
+       "fail": "On slide 2, the title should say: Tea or juice?. It is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "Tea or juice?"
+      },
+      {
+       "type": "text",
+       "label": "Slide 2: the left box says Tea is hot",
+       "fail": "On slide 2, the left box should say: Tea is hot. It is {got}.",
+       "slide": 2,
+       "box": "body",
+       "is": "Tea is hot"
+      },
+      {
+       "type": "text",
+       "label": "Slide 2: the right box says Juice is sweet",
+       "fail": "On slide 2, the right box should say: Juice is sweet. It is {got}.",
+       "slide": 2,
+       "box": "body2",
+       "is": "Juice is sweet"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Drinks for the Party",
+      "Subtitle: By Omar",
+      "Slide 2",
+      "Layout: Two Content",
+      "Title: Tea or juice?",
+      "- Tea is hot",
+      "Right box:",
+      "- Juice is sweet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "changing-the-layout",
+   "title": "Changing the Layout of a Slide",
+   "summary": "Give a finished slide another layout without typing it again, and meet Section Header and Title Only.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "You can change your mind",
+     "html": "<p>You have typed a slide, and now you see that it needs two boxes. Do not start again. Click <strong>Layout</strong> and choose another one.</p><p>Try it: change slide 1 to <strong>Two Content</strong>. The points about cats stay. Then type a point about dogs in the new box.</p>",
+     "image": {
+      "src": "powerpoint-course/change-the-layout.svg",
+      "alt": "Before: a slide called Cats or dogs? has the layout Title and Content, with two points about cats in one big box. After: the layout is Two Content. The points about cats are in the left box, and the right box is empty and says Click to add text",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Cats or dogs?",
+        "body": [
+         "Quiet cats",
+         "Clean cats"
+        ]
+       }
+      ],
+      "tools": [
+       "layout"
+      ]
+     },
+     "after": "<p>You can go through all five layouts. Your title is always there.</p>",
+     "powerpoint": {
+      "path": "Home > Layout",
+      "note": "Click the thumbnail of the slide first, so that you change the right one."
+     },
+     "cheat": [
+      {
+       "code": "Home > Layout",
+       "say": "Give this slide another layout"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You change a slide from Title and Content to Two Content. What happens to the points you typed?",
+     "options": [
+      "They stay on the slide",
+      "They are deleted",
+      "They move to a new slide",
+      "They go into the notes"
+     ],
+     "answer": 0,
+     "explain": "Your words stay. The slide gets one more box, and it is empty.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Two more layouts",
+     "html": "<p>A long talk can have parts, like the chapters of a book. A <strong>Section Header</strong> slide has large words that say which part comes next.</p><!--term--><p><strong>Title Only</strong> has just a title. Use it when a picture or a chart will fill the rest of the slide.</p><!--term--><p>Try it: look at the slides here. Then change slide 2 to <strong>Title and Content</strong> and see what happens.</p>",
+     "terms": [
+      {
+       "word": "Section Header",
+       "say": "A layout that tells people a new part of the talk is starting."
+      },
+      {
+       "word": "Title Only",
+       "say": "A layout with a title and an empty space under it, ready for a picture or a chart."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Town",
+        "subtitle": "By Class 7"
+       },
+       {
+        "layout": "section",
+        "title": "Part 1: Long ago",
+        "body": "How the town began"
+       },
+       {
+        "layout": "content",
+        "title": "The first houses",
+        "body": [
+         "Made of wood",
+         "Close to the river"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "A map of the old town"
+       }
+      ],
+      "tools": [
+       "layout"
+      ],
+      "at": 2
+     },
+     "powerpoint": {
+      "path": "Home > Layout > Section Header"
+     },
+     "cheat": [
+      {
+       "code": "Section Header",
+       "say": "Starts a new part of the talk"
+      },
+      {
+       "code": "Title Only",
+       "say": "A title, and space for a picture or a chart"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What if the new layout has fewer boxes?",
+     "html": "<p>Two Content has two boxes. Title Only has none under the title. Are your words lost?</p><p>No. A box with words <strong>stays on the slide</strong>. An empty box goes away.</p><p>Try it: change this slide to <strong>Title Only</strong>.</p>",
+     "image": {
+      "src": "powerpoint-course/a-box-that-stays.svg",
+      "alt": "A Two Content slide about tea and juice is changed to Title Only. Title Only has no boxes under the title, but both boxes with words are still on the slide",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Tea or juice?",
+        "body": [
+         "Hot"
+        ],
+        "body2": [
+         "Cold"
+        ]
+       }
+      ],
+      "tools": [
+       "layout"
+      ]
+     },
+     "after": "<p>This keeps your work safe. But a box that stays can sit on top of another one. If that happens, choose a layout with more boxes, or delete the words you do not need before you change the layout.</p>",
+     "powerpoint": {
+      "path": "Home > Layout",
+      "note": "Click the thumbnail of the slide first, so that you change the right one."
+     },
+     "cheat": [
+      {
+       "code": "Fewer boxes",
+       "say": "A box with words stays on the slide"
+      }
+     ],
+     "remember": [
+      "Click Home > Layout to change the layout of a slide.",
+      "Your words stay on the slide."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You give this slide the layout Two Content. What is in the box on the right?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "My two pets",
+        "body": [
+         "Coco is a rabbit",
+         "Rex is a dog"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Nothing yet",
+      "Rex is a dog",
+      "Coco is a rabbit",
+      "My two pets"
+     ],
+     "answer": 0,
+     "explain": "All the points stay together in the left box. PowerPoint does not share them out for you. You type in the right box, or move a point there.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about changing a layout.",
+     "code": [
+      "Click Home, then [[Layout]].",
+      "To start a new part, choose",
+      "[[Section Header]]."
+     ],
+     "extra": [
+      "New Slide",
+      "Title Only"
+     ],
+     "explain": "Layout is on the Home tab. A Section Header tells people that a new part is starting."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong layout",
+     "html": "<p>Slide 2 has the layout <strong>Title Slide</strong>, so its points look like a line under a title. Slide 2 is not the first slide of the talk.</p><p>Give slide 2 the layout <strong>Title and Content</strong>. You do not need to type anything.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Beach Clean-Up",
+        "subtitle": "By Lin",
+        "lock": true
+       },
+       {
+        "layout": "title",
+        "title": "What to bring",
+        "subtitle": "Gloves\nA big bag\nA hat",
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Where to meet",
+        "body": [
+         "At the red boat"
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [
+       "layout"
+      ]
+     },
+     "hint": "Click the thumbnail of slide 2 first. Then click Layout and choose Title and Content.",
+     "checks": [
+      {
+       "type": "layout",
+       "label": "Slide 2 has the layout Title and Content",
+       "fail": "Slide 2 should have the layout Title and Content. It has {got}.",
+       "slide": 2,
+       "is": "content"
+      },
+      {
+       "type": "layout",
+       "label": "Slide 1 still has the layout Title Slide",
+       "fail": "Slide 1 should keep the layout Title Slide. It has {got}. Press Ctrl + Z.",
+       "slide": 1,
+       "is": "title"
+      },
+      {
+       "type": "layout",
+       "label": "Slide 3 still has the layout Title and Content",
+       "fail": "Slide 3 should keep the layout Title and Content. It has {got}. Press Ctrl + Z.",
+       "slide": 3,
+       "is": "content"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Beach Clean-Up",
+      "Subtitle: By Lin",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What to bring",
+      "- Gloves",
+      "- A big bag",
+      "- A hat",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Where to meet",
+      "- At the red boat"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two layouts to change",
+     "html": "<p>Make this talk about a school play easier to follow.</p><ul><li>Give slide 2 the layout <strong>Section Header</strong>. It starts part 1 of the talk.</li><li>Give slide 3 the layout <strong>Two Content</strong>. Then type <strong>Paint the sets</strong> in the right box.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The School Play",
+        "subtitle": "By Ines",
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Part 1: Getting ready",
+        "body": [],
+        "lock": [
+         "title"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Actors or helpers?",
+        "body": [
+         "Learn your lines"
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [
+       "layout"
+      ]
+     },
+     "hint": "Open slide 2 and click Layout. Then open slide 3 and click Layout again. The right box is empty until you type in it.",
+     "checks": [
+      {
+       "type": "layout",
+       "label": "Slide 2 has the layout Section Header",
+       "fail": "Slide 2 should have the layout Section Header. It has {got}.",
+       "slide": 2,
+       "is": "section"
+      },
+      {
+       "type": "layout",
+       "label": "Slide 3 has the layout Two Content",
+       "fail": "Slide 3 should have the layout Two Content. It has {got}.",
+       "slide": 3,
+       "is": "two"
+      },
+      {
+       "type": "text",
+       "label": "Slide 3: the right box says Paint the sets",
+       "fail": "On slide 3, the right box should say: Paint the sets. It is {got}.",
+       "slide": 3,
+       "box": "body2",
+       "is": "Paint the sets"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: The School Play",
+      "Subtitle: By Ines",
+      "Slide 2",
+      "Layout: Section Header",
+      "Title: Part 1: Getting ready",
+      "Slide 3",
+      "Layout: Two Content",
+      "Title: Actors or helpers?",
+      "- Learn your lines",
+      "Right box:",
+      "- Paint the sets"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duplicating-and-deleting-slides",
+   "title": "Duplicating and Deleting Slides",
+   "summary": "Copy a slide to save time, take out a slide you do not need, and get it back if you change your mind.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Copy a slide to save time",
+     "html": "<p>You have a good slide about the chess club. The slide about the art club will look the same, with other words. So <strong>duplicate</strong> it and change the words in the copy.</p><!--term--><p>Try it: <strong>right-click</strong> the thumbnail of slide 2. That means pressing the right mouse button. Click <strong>Duplicate Slide</strong>, then change the copy to <strong>Art club</strong>.</p><p>On a phone or tablet, use the <strong>Duplicate</strong> button above the slides.</p>",
+     "terms": [
+      {
+       "word": "Duplicate",
+       "say": "Makes a copy of a slide. The copy goes just after the first one."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "After-School Clubs",
+        "subtitle": "By Tom"
+       },
+       {
+        "layout": "content",
+        "title": "Chess club",
+        "body": [
+         "Room 4",
+         "Mondays"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come along!",
+        "body": [
+         "All clubs are free"
+        ]
+       }
+      ],
+      "tools": [
+       "duplicate"
+      ],
+      "at": 2
+     },
+     "after": "<p>The copy is a slide of its own. When you change it, the first slide stays as it was.</p>",
+     "powerpoint": {
+      "mouse": "right-click the thumbnail, then click <strong>Duplicate Slide</strong>.",
+      "note": "On a Mac, hold <kbd>Control</kbd> and click if your mouse has only one button."
+     },
+     "cheat": [
+      {
+       "code": "Duplicate Slide",
+       "say": "Right-click a thumbnail to copy its slide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Slide 2 of 5 is open and you duplicate it. Where is the copy?",
+     "options": [
+      "It is slide 3",
+      "It is slide 6",
+      "It is slide 1",
+      "It is in a new file"
+     ],
+     "answer": 0,
+     "explain": "The copy goes just after the first one. The slides under it all move down by one.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Take a slide out",
+     "html": "<p>A slide that does not help your audience only makes the talk longer. You can <strong>delete</strong> it.</p><!--term--><p>Try it: right-click slide 3, then click <strong>Delete Slide</strong>. Press <kbd>Ctrl</kbd> + <kbd>Z</kbd> to bring it back.</p>",
+     "terms": [
+      {
+       "word": "Delete",
+       "say": "Takes a slide out of your presentation."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/duplicate-and-delete.svg",
+      "alt": "A talk has three slides: Title, Monday and The end. After Duplicate on slide 2, a copy of Monday is slide 3 and The end is slide 4. After Delete on slide 2 of the first talk, only Title and The end are left, and The end is slide 2",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "My Kite",
+        "subtitle": "By Aya"
+       },
+       {
+        "layout": "content",
+        "title": "How I made it",
+        "body": [
+         "Paper",
+         "Two sticks",
+         "String"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "My lunch today",
+        "body": [
+         "Rice",
+         "An apple"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Where I fly it",
+        "body": [
+         "On the hill"
+        ]
+       }
+      ],
+      "tools": [
+       "duplicate",
+       "delete"
+      ],
+      "at": 3
+     },
+     "after": "<p>Look at the slide numbers when a slide goes. The slides after it move up, so slide 4 becomes slide 3.</p>",
+     "powerpoint": {
+      "mouse": "right-click the thumbnail, then click <strong>Delete Slide</strong>.",
+      "note": "To delete more than one slide, hold <kbd>Ctrl</kbd> and click each thumbnail. Then right-click one of them."
+     },
+     "cheat": [
+      {
+       "code": "Delete Slide",
+       "say": "Right-click a thumbnail to take its slide out"
+      },
+      {
+       "code": "Ctrl + Z",
+       "say": "Brings back a slide you deleted"
+      }
+     ],
+     "remember": [
+      "Right-click a thumbnail to duplicate or delete its slide.",
+      "Press Ctrl + Z if you delete the wrong one."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You delete slide 2 of this presentation. Then you press Ctrl + Z. How many slides are there?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Snails",
+        "subtitle": "By Jon"
+       },
+       {
+        "layout": "content",
+        "title": "What they eat",
+        "body": [
+         "Leaves"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How they move",
+        "body": [
+         "On one foot"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "After you delete one, there are two. Undo brings it back, so there are three again.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about copying and deleting.",
+     "code": [
+      "[[Duplicate]] copies a slide.",
+      "[[Delete]] takes it out.",
+      "Ctrl + [[Z]] brings it back."
+     ],
+     "extra": [
+      "Layout",
+      "M"
+     ],
+     "explain": "Duplicate makes a copy. Delete takes a slide out, and Undo brings it back."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the same slide twice",
+     "html": "<p>Run through the slides. One of them is there <strong>twice</strong>, so the audience would hear the same thing two times.</p><p>Delete one of the two. There should be four slides left.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How We Make Honey Cakes",
+        "subtitle": "By Dara"
+       },
+       {
+        "layout": "content",
+        "title": "What we need",
+        "body": [
+         "Honey",
+         "Flour",
+         "Eggs"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Mix and bake",
+        "body": [
+         "Mix it well",
+         "Bake until it is gold"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What we need",
+        "body": [
+         "Honey",
+         "Flour",
+         "Eggs"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Try one!",
+        "body": [
+         "Free after the talk"
+        ]
+       }
+      ],
+      "tools": [
+       "duplicate",
+       "delete"
+      ]
+     },
+     "hint": "Look for two slides with the same title. The one in the wrong place comes after Mix and bake. Right-click its thumbnail, or open it and click Delete.",
+     "checks": [
+      {
+       "type": "slides",
+       "label": "There are four slides",
+       "fail": "There should be four slides. There are {got}.",
+       "is": 4
+      },
+      {
+       "type": "order",
+       "label": "The four different slides are still there, in order",
+       "fail": "The order is not right yet. {got}.",
+       "is": [
+        "How We Make Honey Cakes",
+        "What we need",
+        "Mix and bake",
+        "Try one!"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: How We Make Honey Cakes",
+      "Subtitle: By Dara",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What we need",
+      "- Honey",
+      "- Flour",
+      "- Eggs",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Mix and bake",
+      "- Mix it well",
+      "- Bake until it is gold",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Try one!",
+      "- Free after the talk"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: copy, then change",
+     "html": "<p>Make a slide for Tuesday from the slide for Monday.</p><ol><li>Duplicate slide 2.</li><li>On the copy, change the title to <strong>Tuesday lunch</strong>.</li><li>Change <strong>Soup</strong> to <strong>Pasta</strong>. Leave the other points as they are.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "School Lunches",
+        "subtitle": "This week",
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Monday lunch",
+        "body": [
+         "Soup",
+         "Fresh fruit",
+         "Served at noon"
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [
+       "duplicate",
+       "delete"
+      ]
+     },
+     "hint": "Open slide 2 before you duplicate it. The copy is slide 3. You can type on the copy, but the slides that came with the question are locked.",
+     "checks": [
+      {
+       "type": "slides",
+       "label": "There are three slides",
+       "fail": "There should be three slides. There are {got}.",
+       "is": 3
+      },
+      {
+       "type": "text",
+       "label": "Slide 2 is still Monday lunch",
+       "fail": "On slide 2, the title should say: Monday lunch. It is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "Monday lunch"
+      },
+      {
+       "type": "text",
+       "label": "Slide 3 is Tuesday lunch",
+       "fail": "On slide 3, the title should say: Tuesday lunch. It is {got}.",
+       "slide": 3,
+       "box": "title",
+       "is": "Tuesday lunch"
+      },
+      {
+       "type": "text",
+       "label": "The first point on slide 3 is Pasta",
+       "fail": "The first point on slide 3 should be Pasta. It is {got}.",
+       "slide": 3,
+       "box": "body",
+       "line": 1,
+       "is": "Pasta"
+      },
+      {
+       "type": "text",
+       "label": "The third point on slide 3 is still Served at noon",
+       "fail": "The third point on slide 3 should be Served at noon. It is {got}. Duplicate the slide so that you do not have to type it.",
+       "slide": 3,
+       "box": "body",
+       "line": 3,
+       "is": "Served at noon"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: School Lunches",
+      "Subtitle: This week",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Monday lunch",
+      "- Soup",
+      "- Fresh fruit",
+      "- Served at noon",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Tuesday lunch",
+      "- Pasta",
+      "- Fresh fruit",
+      "- Served at noon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moving-a-slide",
+   "title": "Moving a Slide",
+   "summary": "Put your slides in a better order with the mouse, the keyboard or the Move buttons.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Drag it to a new place",
+     "html": "<p>You eat a cake after you bake it. So the slide <strong>Eat</strong> should come last. You can move it. There is no need to type it again.</p><p><strong>Drag</strong> its thumbnail to the new place.</p><!--term--><p>Try it: drag slide 1 to the end. A coloured line shows where the slide will go when you let go.</p><p>On a phone or tablet, open the slide and tap <strong>Move down</strong> or <strong>Move up</strong>.</p>",
+     "terms": [
+      {
+       "word": "Drag",
+       "say": "Hold down the mouse button, move the mouse, then let go."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/move-a-slide.svg",
+      "alt": "Before: slide 1 is Eat, slide 2 is Mix and slide 3 is Bake. An arrow shows Eat being dragged down to a line under Bake. After: slide 1 is Mix, slide 2 is Bake and slide 3 is Eat",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Eat",
+        "body": [
+         "Cut a big slice"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Mix",
+        "body": [
+         "Flour, eggs and sugar"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Bake",
+        "body": [
+         "Thirty minutes"
+        ]
+       }
+      ],
+      "tools": [
+       "move"
+      ]
+     },
+     "powerpoint": {
+      "mouse": "drag the thumbnail to its new place."
+     },
+     "cheat": [
+      {
+       "code": "Drag a thumbnail",
+       "say": "Moves its slide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You drag slide 4 and let go between slide 1 and slide 2. What number does it have now?",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "It comes just after slide 1, so it is slide 2. The old slides 2 and 3 move down.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Move it with the keys",
+     "html": "<p>When a slide has to move only one or two places, the keys are quick and exact.</p><ul><li><kbd>Ctrl</kbd> + <kbd>Up arrow</kbd> moves the slide up one place.</li><li><kbd>Ctrl</kbd> + <kbd>Down arrow</kbd> moves it down one place.</li></ul><p>Try it: click the thumbnail of <strong>Breakfast</strong>, then press <kbd>Ctrl</kbd> + <kbd>Up arrow</kbd> until it is slide 2.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "My Saturday",
+        "subtitle": "By Nils"
+       },
+       {
+        "layout": "content",
+        "title": "Lunch",
+        "body": [
+         "Noodles"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Football",
+        "body": [
+         "With my cousins"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Breakfast",
+        "body": [
+         "Eggs and toast"
+        ]
+       }
+      ],
+      "tools": [
+       "move"
+      ],
+      "at": 4
+     },
+     "after": "<p>Breakfast, lunch, football: now the talk goes from morning to afternoon. Slides that tell a story should follow the order in which things happened.</p>",
+     "powerpoint": {
+      "mouse": "drag the thumbnail to its new place.",
+      "win": "Ctrl + Up arrow (or Ctrl + Down arrow)",
+      "note": "Click the thumbnail before you use the keys. If the cursor is in some text, the keys do not move the slide."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + Up arrow",
+       "say": "Moves the slide up one place"
+      },
+      {
+       "code": "Ctrl + Down arrow",
+       "say": "Moves the slide down one place"
+      }
+     ],
+     "remember": [
+      "Drag a thumbnail up or down to move its slide.",
+      "You can also click it and press Ctrl + Up arrow or Ctrl + Down arrow."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You click the thumbnail of slide 1 and press Ctrl + Down arrow two times. What is the order now?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Red",
+        "body": []
+       },
+       {
+        "layout": "content",
+        "title": "Blue",
+        "body": []
+       },
+       {
+        "layout": "content",
+        "title": "Green",
+        "body": []
+       }
+      ]
+     },
+     "options": [
+      "Blue, Green, Red",
+      "Blue, Red, Green",
+      "Green, Blue, Red",
+      "Red, Blue, Green"
+     ],
+     "answer": 0,
+     "explain": "The first press puts Red after Blue. The second press puts Red after Green.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about moving slides.",
+     "code": [
+      "[[Drag]] a thumbnail to move",
+      "its slide.",
+      "Ctrl + [[Up arrow]] moves",
+      "the slide up one place."
+     ],
+     "extra": [
+      "Double-click",
+      "Page Up"
+     ],
+     "explain": "Page Up only opens the slide before. With Ctrl and an arrow key, the slide itself moves."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too early",
+     "html": "<p>This talk tells people how to grow a bean. One slide comes too early: you cannot water a seed before you plant it.</p><p>Move <strong>one</strong> slide so that the steps are in order.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Grow a Bean",
+        "subtitle": "By Kim",
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "A pot",
+         "Soil",
+         "A bean"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Water it",
+        "body": [
+         "A little each day"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Plant it",
+        "body": [
+         "Push it into the soil"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Watch it grow",
+        "body": [
+         "Keep it in the light"
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [
+       "move"
+      ]
+     },
+     "hint": "Water it should come just after Plant it. Click its thumbnail and press Ctrl + Down arrow once.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The steps are in order",
+       "fail": "The order is not right yet. {got}.",
+       "is": [
+        "Grow a Bean",
+        "What you need",
+        "Plant it",
+        "Water it",
+        "Watch it grow"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Grow a Bean",
+      "Subtitle: By Kim",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What you need",
+      "- A pot",
+      "- Soil",
+      "- A bean",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Plant it",
+      "- Push it into the soil",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Water it",
+      "- A little each day",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Watch it grow",
+      "- Keep it in the light"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: put the day in order",
+     "html": "<p>This talk is about one day at the zoo. Each title starts with a time. Put the slides in order, from the <strong>earliest</strong> time to the latest.</p><p>The title slide stays first.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Day at the Zoo",
+        "subtitle": "By Class 6",
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "2:00 Feeding the seals",
+        "body": [
+         "Bring a towel"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "9:00 Meet at the gate",
+        "body": [
+         "Do not be late"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "12:00 Lunch",
+        "body": [
+         "By the lake"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "10:30 The monkey house",
+        "body": [
+         "Stay together"
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [
+       "move"
+      ]
+     },
+     "hint": "2:00 is in the afternoon, so it is the last one. Move it to the end first. Then look at 12:00 and 10:30.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The slides go from the earliest time to the latest",
+       "fail": "The order is not right yet. {got}.",
+       "is": [
+        "Our Day at the Zoo",
+        "9:00 Meet at the gate",
+        "10:30 The monkey house",
+        "12:00 Lunch",
+        "2:00 Feeding the seals"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Our Day at the Zoo",
+      "Subtitle: By Class 6",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: 9:00 Meet at the gate",
+      "- Do not be late",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: 10:30 The monkey house",
+      "- Stay together",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: 12:00 Lunch",
+      "- By the lake",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: 2:00 Feeding the seals",
+      "- Bring a towel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-sorter",
+   "title": "Slide Sorter: See All Your Slides at Once",
+   "summary": "Look at your whole talk in one view, check the order and move slides that are far apart.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A view for the whole talk",
+     "html": "<p>With twenty slides, you cannot see all the thumbnails at the same time. It is hard to check the order.</p><p><strong>Slide Sorter</strong> shows the slides in rows, like photos on a table.</p><!--term--><p>The view you have used until now is <strong>Normal view</strong>.</p><!--term--><p>Try it: click <strong>Slide Sorter</strong>, then click <strong>Normal</strong> to go back.</p>",
+     "terms": [
+      {
+       "word": "Slide Sorter",
+       "say": "A view that shows all your slides at once as small pictures."
+      },
+      {
+       "word": "Normal view",
+       "say": "The view with one big slide, where you type and make changes."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/normal-view-and-slide-sorter.svg",
+      "alt": "Two views of the same presentation. Normal view shows thumbnails on the left and one big slide, for typing and changing things. Slide Sorter shows all the slides as small pictures in rows, for checking the order and moving slides",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our School Band",
+        "subtitle": "By Pia"
+       },
+       {
+        "layout": "content",
+        "title": "How we began",
+        "body": [
+         "Three friends",
+         "One old drum"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Who plays now",
+        "body": [
+         "Twelve of us"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our first show",
+        "body": [
+         "In the hall",
+         "We were so nervous!"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "New songs",
+        "body": [
+         "We write our own"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The next show",
+        "body": [
+         "On Friday the tenth"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Join us",
+        "body": [
+         "No lessons needed"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Any questions?"
+        ]
+       }
+      ],
+      "tools": [
+       "sorter"
+      ]
+     },
+     "after": "<p>Changing the view does not change your slides. It is only another way to look at them.</p>",
+     "powerpoint": {
+      "path": "View > Slide Sorter",
+      "note": "To go back, click <strong>View</strong>, then <strong>Normal</strong>. There are also small buttons for the views at the bottom right of the window."
+     },
+     "cheat": [
+      {
+       "code": "View > Slide Sorter",
+       "say": "All your slides at once"
+      },
+      {
+       "code": "View > Normal",
+       "say": "One big slide, for typing"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to fix a spelling slip in a title. Which view do you need?",
+     "options": [
+      "Normal view",
+      "Slide Sorter",
+      "The slide show",
+      "The Save As box"
+     ],
+     "answer": 0,
+     "explain": "You type and make changes in Normal view. In Slide Sorter you can see the slides and move them, but you cannot type on them.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Move and open slides",
+     "html": "<p>In Slide Sorter you can drag a slide a long way, because all the places are on the screen.</p><p>Try it: open Slide Sorter. The slide <strong>Our first show</strong> should come before <strong>Who plays now</strong>, so drag it there. Then <strong>double-click</strong> a slide. That means two quick clicks. It opens in Normal view.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our School Band",
+        "subtitle": "By Pia"
+       },
+       {
+        "layout": "content",
+        "title": "How we began",
+        "body": [
+         "Three friends",
+         "One old drum"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Who plays now",
+        "body": [
+         "Twelve of us"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our first show",
+        "body": [
+         "In the hall",
+         "We were so nervous!"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "New songs",
+        "body": [
+         "We write our own"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The next show",
+        "body": [
+         "On Friday the tenth"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Join us",
+        "body": [
+         "No lessons needed"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Any questions?"
+        ]
+       }
+      ],
+      "tools": [
+       "move",
+       "delete",
+       "duplicate",
+       "sorter"
+      ]
+     },
+     "after": "<p>You can duplicate and delete here too. Read the titles in order, from left to right and then the next row. Do they tell the story of your talk?</p>",
+     "powerpoint": {
+      "mouse": "drag a slide to move it. Double-click a slide to open it in Normal view."
+     },
+     "cheat": [
+      {
+       "code": "Double-click",
+       "say": "Opens a slide from Slide Sorter in Normal view"
+      }
+     ],
+     "remember": [
+      "Use Slide Sorter to check the order of your whole talk.",
+      "Double-click a slide to open it in Normal view."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You are in Slide Sorter and you double-click slide 3. What happens?",
+     "options": [
+      "Slide 3 opens in Normal view",
+      "Slide 3 is deleted",
+      "Slide 3 moves to the start",
+      "The slide show starts"
+     ],
+     "answer": 0,
+     "explain": "A double-click opens the slide in Normal view, so that you can work on it.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about the views.",
+     "code": [
+      "[[Slide Sorter]] shows all",
+      "your slides at once.",
+      "[[Normal]] view shows one",
+      "big slide."
+     ],
+     "extra": [
+      "Slide show",
+      "Layout"
+     ],
+     "explain": "Check the order in Slide Sorter. Type and make changes in Normal view."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a planet out of place",
+     "html": "<p>These slides go through the planets, from the closest to the Sun to the farthest. <strong>One</strong> planet is a long way from its place.</p><p>The right order is: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.</p><p>Open <strong>Slide Sorter</strong>, find the planet and move it.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The Planets",
+        "subtitle": "From the Sun outwards",
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Neptune",
+        "body": [
+         "The farthest from the Sun"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Mercury",
+        "body": [
+         "The closest to the Sun"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Venus",
+        "body": [
+         "The hottest planet"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Earth",
+        "body": [
+         "Our home"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Mars",
+        "body": [
+         "The red planet"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Jupiter",
+        "body": [
+         "The biggest planet"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Saturn",
+        "body": [
+         "Famous for its rings"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Uranus",
+        "body": [
+         "Spins on its side"
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [
+       "move",
+       "sorter"
+      ]
+     },
+     "hint": "Read the titles in Slide Sorter. Neptune comes first, but it is the farthest from the Sun. Drag it to the end, or use Move down.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The planets are in the right order",
+       "fail": "The order is not right yet. {got}.",
+       "is": [
+        "The Planets",
+        "Mercury",
+        "Venus",
+        "Earth",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: The Planets",
+      "Subtitle: From the Sun outwards",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Mercury",
+      "- The closest to the Sun",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Venus",
+      "- The hottest planet",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Earth",
+      "- Our home",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Mars",
+      "- The red planet",
+      "Slide 6",
+      "Layout: Title and Content",
+      "Title: Jupiter",
+      "- The biggest planet",
+      "Slide 7",
+      "Layout: Title and Content",
+      "Title: Saturn",
+      "- Famous for its rings",
+      "Slide 8",
+      "Layout: Title and Content",
+      "Title: Uranus",
+      "- Spins on its side",
+      "Slide 9",
+      "Layout: Title and Content",
+      "Title: Neptune",
+      "- The farthest from the Sun"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check, tidy up and open",
+     "html": "<p>Use Slide Sorter to finish this talk about the band.</p><ol><li><strong>Thank you</strong> is in the middle. Move it to the end.</li><li><strong>New songs</strong> is there twice. Delete one of the two.</li><li>Double-click <strong>The next show</strong> to open it in Normal view. Change <strong>Friday</strong> to <strong>Saturday</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our School Band",
+        "subtitle": "By Pia"
+       },
+       {
+        "layout": "content",
+        "title": "How we began",
+        "body": [
+         "Three friends",
+         "One old drum"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Any questions?"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Who plays now",
+        "body": [
+         "Twelve of us"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "New songs",
+        "body": [
+         "We write our own"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "New songs",
+        "body": [
+         "We write our own"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The next show",
+        "body": [
+         "On Friday the tenth"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Join us",
+        "body": [
+         "No lessons needed"
+        ]
+       }
+      ],
+      "tools": [
+       "move",
+       "delete",
+       "duplicate",
+       "sorter"
+      ]
+     },
+     "hint": "Do the steps one at a time. If a slide goes to the wrong place, press Ctrl + Z. On a phone, use the Move, Delete and Normal buttons.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "There are seven slides, in the right order",
+       "fail": "The order is not right yet. {got}.",
+       "is": [
+        "Our School Band",
+        "How we began",
+        "Who plays now",
+        "New songs",
+        "The next show",
+        "Join us",
+        "Thank you"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "The next show is on Saturday the tenth",
+       "fail": "The slide The next show should say: On Saturday the tenth. Slide 5 says {got}.",
+       "slide": 5,
+       "box": "body",
+       "is": "On Saturday the tenth"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Our School Band",
+      "Subtitle: By Pia",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: How we began",
+      "- Three friends",
+      "- One old drum",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Who plays now",
+      "- Twelve of us",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: New songs",
+      "- We write our own",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: The next show",
+      "- On Saturday the tenth",
+      "Slide 6",
+      "Layout: Title and Content",
+      "Title: Join us",
+      "- No lessons needed",
+      "Slide 7",
+      "Layout: Title and Content",
+      "Title: Thank you",
+      "- Any questions?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "planning-a-talk",
+   "title": "Planning a Talk",
+   "summary": "Plan before you open PowerPoint: one idea on each slide, with a start, a middle and an end.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Start with a plan, not with slides",
+     "html": "<p>If you make slides first, it is easy to forget something or to say it twice. Write a <strong>plan</strong> first. A piece of paper is fine.</p><!--term--><ul><li>Who is your audience?</li><li>What is the one thing they should remember?</li><li>What do they need to hear first, next and last?</li></ul><p>Then write one line for each slide. If a line has two ideas in it, make it two slides.</p>",
+     "terms": [
+      {
+       "word": "Plan",
+       "say": "A short list of what each slide will be about. Write it before you make the slides."
+      }
+     ],
+     "after": "<p>Here is a plan for a talk about a pond:</p><ol><li>Title: Save Our Pond</li><li>What this talk is about</li><li>What lives there</li><li>What went wrong</li><li>What you can do</li><li>Remember</li></ol>",
+     "cheat": [
+      {
+       "code": "Plan",
+       "say": "One line for each slide, before you make the slides"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "One line of your plan says: What frogs eat, and how to clean the pond. What should you do?",
+     "options": [
+      "Make it two slides",
+      "Make it one slide with tiny text",
+      "Take both ideas out",
+      "Put it on the title slide"
+     ],
+     "answer": 0,
+     "explain": "These are two ideas, so each one needs its own slide.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Start, middle and end",
+     "html": "<p>Good talks have three parts.</p><ul><li><strong>Start:</strong> the <strong>introduction</strong>. Say what you will talk about.</li><li><strong>Middle:</strong> the main part. Take one idea at a time.</li><li><strong>End:</strong> the <strong>conclusion</strong>. Say the main points once more.</li></ul><!--term--><!--term--><p>Try it: look at the pond talk in Slide Sorter. Which slides are the start, the middle and the end?</p>",
+     "terms": [
+      {
+       "word": "Introduction",
+       "say": "The start of a talk. It tells people what the talk is about."
+      },
+      {
+       "word": "Conclusion",
+       "say": "The end of a talk. It reminds people of the main points."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/start-middle-end.svg",
+      "alt": "The three parts of a talk about a pond. The start, or introduction, is one slide that says what the talk is about. The middle has one slide each for frogs, ducks and fish. The end, or conclusion, is a slide that says Help us and reminds people of the main points",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Save Our Pond",
+        "subtitle": "By the Nature Club"
+       },
+       {
+        "layout": "content",
+        "title": "What this talk is about",
+        "body": [
+         "Our pond needs help"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What lives there",
+        "body": [
+         "Frogs",
+         "Ducks",
+         "Tiny fish"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What went wrong",
+        "body": [
+         "Rubbish in the water"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What you can do",
+        "body": [
+         "Come on Sunday",
+         "Bring gloves"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Remember",
+        "body": [
+         "The pond is their home",
+         "One hour can help"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "sorter"
+      ]
+     },
+     "after": "<p>Slides 1 and 2 are the start. Slides 3, 4 and 5 are the middle. Slide 6 is the end. Do not put new ideas in the conclusion. People should hear the main points again.</p>",
+     "cheat": [
+      {
+       "code": "Introduction",
+       "say": "The start: what the talk is about"
+      },
+      {
+       "code": "Conclusion",
+       "say": "The end: the main points once more"
+      }
+     ],
+     "remember": [
+      "Put one idea on each slide.",
+      "Give every talk a start, a middle and an end."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "This talk has no conclusion. What will the audience most likely think at the end?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Learn to Skate",
+        "subtitle": "By Ada"
+       },
+       {
+        "layout": "content",
+        "title": "What you will learn",
+        "body": [
+         "How to start and stop"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How to start",
+        "body": [
+         "Bend your knees"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How to stop",
+        "body": [
+         "Turn one foot"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Is that the end?",
+      "That was too long",
+      "I know the main points well",
+      "The title was wrong"
+     ],
+     "answer": 0,
+     "explain": "The talk just stops. A last slide that repeats the main points tells people that the talk is ending, and helps them remember.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about the parts of a talk.",
+     "code": [
+      "The [[introduction]] says what",
+      "the talk is about.",
+      "The [[conclusion]] repeats",
+      "the main points."
+     ],
+     "extra": [
+      "layout",
+      "thumbnail"
+     ],
+     "explain": "The introduction is the start and the conclusion is the end. The middle has one idea on each slide."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the end is not at the end",
+     "html": "<p>This talk about a bake sale has all its slides, but the order is wrong. The introduction and the conclusion have changed places.</p><p>Move them so that the talk has a start, a middle and an end. The two middle slides should be in this order: <strong>What we will sell</strong>, then <strong>How you can help</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The Big Bake Sale",
+        "subtitle": "By Class 9",
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "Remember",
+        "body": [
+         "Friday at three",
+         "Bring a friend"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "What we will sell",
+        "body": [
+         "Cakes",
+         "Bread"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "How you can help",
+        "body": [
+         "Bake something",
+         "Run a table"
+        ],
+        "lock": true
+       },
+       {
+        "layout": "content",
+        "title": "What this talk is about",
+        "body": [
+         "Our plan for Friday"
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [
+       "move",
+       "sorter"
+      ]
+     },
+     "hint": "Slide 2 should be What this talk is about. The last slide should be Remember. Slide Sorter makes this easier.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The talk has a start, a middle and an end",
+       "fail": "The order is not right yet. {got}.",
+       "is": [
+        "The Big Bake Sale",
+        "What this talk is about",
+        "What we will sell",
+        "How you can help",
+        "Remember"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: The Big Bake Sale",
+      "Subtitle: By Class 9",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What this talk is about",
+      "- Our plan for Friday",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: What we will sell",
+      "- Cakes",
+      "- Bread",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: How you can help",
+      "- Bake something",
+      "- Run a table",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Remember",
+      "- Friday at three",
+      "- Bring a friend"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: from a plan to slides",
+     "html": "<p>Here is a plan for a short talk. Slide 1 is ready. Make the other three slides. Use these titles, and write <strong>one or two points</strong> of your own on each slide.</p><ol><li>Walk to School Week</li><li><strong>What this talk is about</strong></li><li><strong>Why walking is good</strong></li><li><strong>Remember</strong></li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Walk to School Week",
+        "subtitle": "By the School Council",
+        "lock": true
+       }
+      ],
+      "tools": "all"
+     },
+     "hint": "Open the last slide and press Ctrl + M for each new slide. Type short points, such as You wake up on the way. The words are your choice.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "There are four slides, with the titles from the plan",
+       "fail": "The order is not right yet. {got}.",
+       "is": [
+        "Walk to School Week",
+        "What this talk is about",
+        "Why walking is good",
+        "Remember"
+       ]
+      },
+      {
+       "type": "lines",
+       "label": "Slide 2 has one or two points",
+       "fail": "Slide 2 should have one or two points. It has {got}.",
+       "slide": 2,
+       "box": "body",
+       "min": 1,
+       "max": 2
+      },
+      {
+       "type": "lines",
+       "label": "Slide 3 has one or two points",
+       "fail": "Slide 3 should have one or two points. It has {got}.",
+       "slide": 3,
+       "box": "body",
+       "min": 1,
+       "max": 2
+      },
+      {
+       "type": "lines",
+       "label": "Slide 4 has one or two points",
+       "fail": "Slide 4 should have one or two points. It has {got}.",
+       "slide": 4,
+       "box": "body",
+       "min": 1,
+       "max": 2
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Walk to School Week",
+      "Subtitle: By the School Council",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What this talk is about",
+      "- A week without cars",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Why walking is good",
+      "- You wake up on the way",
+      "- You can talk to friends",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Remember",
+      "- It starts on Monday"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Check what you know, then put a mixed-up talk in order, here and in PowerPoint.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first six lessons of this section. Now you can:</p><ul><li>choose a layout for a new slide, and change it later</li><li>duplicate and delete slides</li><li>move a slide with the mouse, the keys or the buttons</li><li>see your whole talk in Slide Sorter</li><li>plan a talk with a start, a middle and an end</li></ul><p>This lesson has a short quiz and a project. You can open the cheat sheet at any time.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which layout is best for comparing city life with life on a farm?",
+     "options": [
+      "Two Content",
+      "Title Slide",
+      "Section Header",
+      "Title Only"
+     ],
+     "answer": 0,
+     "explain": "Two Content has two boxes side by side, one for the city and one for the farm.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "When you change the layout of a slide, you have to type your words again.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Your words stay on the slide."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your slides for Monday and Tuesday are almost the same. What is the quickest way to make the one for Tuesday?",
+     "options": [
+      "Duplicate the Monday slide and change the words",
+      "Add an empty slide and type everything again",
+      "Change the Monday slide to Tuesday",
+      "Start a new presentation"
+     ],
+     "answer": 0,
+     "explain": "The copy already has the right layout and most of the words. You only change what is different.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You deleted the wrong slide. What should you do first?",
+     "options": [
+      "Press Ctrl + Z",
+      "Type the slide again",
+      "Close PowerPoint",
+      "Press Ctrl + S"
+     ],
+     "answer": 0,
+     "explain": "Ctrl + Z brings the slide back, with all its words.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Slide 6 should be slide 2. Where can you see all the slides at once while you drag it?",
+     "options": [
+      "In Slide Sorter",
+      "In the slide show",
+      "In the notes pane",
+      "In the Layout list"
+     ],
+     "answer": 0,
+     "explain": "Slide Sorter shows the slides in rows, so both places are on the screen.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A conclusion reminds people of the main points.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It comes at the end, and it has no new ideas."
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do before you make the first slide?",
+     "options": [
+      "Write a plan",
+      "Run the slide show",
+      "Choose a file name",
+      "Delete the title slide"
+     ],
+     "answer": 0,
+     "explain": "With a plan, you know what each slide is for before you start.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about slides.",
+     "code": [
+      "Ctrl + [[Down arrow]] moves",
+      "a slide down one place.",
+      "Put one [[idea]] on each",
+      "slide."
+     ],
+     "extra": [
+      "Page Down",
+      "layout"
+     ],
+     "explain": "Click the thumbnail first, then use the keys. One idea on each slide keeps a talk clear."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Put the talk in order",
+     "html": "<p>Someone mixed up the slides for a talk about a class camping trip. Here is the plan:</p><ol><li>Our Class Camping Trip</li><li>What this talk is about</li><li>What to pack</li><li>What we will do</li><li>Remember</li></ol><p>Your jobs:</p><ol><li>One slide is there <strong>twice</strong>. Delete one of the two.</li><li>Put the slides in the order of the plan.</li><li>Give <strong>What to pack</strong> the layout <strong>Two Content</strong>. Type <strong>A torch</strong> and <strong>A water bottle</strong> in the right box.</li><li>Run the slide show from slide 1 to the last slide.</li><li>Save it as <strong>camping-trip</strong> in the <strong>Talks</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "What to pack",
+        "body": [
+         "A warm coat",
+         "Strong shoes"
+        ]
+       },
+       {
+        "layout": "title",
+        "title": "Our Class Camping Trip",
+        "subtitle": "By Class 8"
+       },
+       {
+        "layout": "content",
+        "title": "Remember",
+        "body": [
+         "Be at school at eight",
+         "Bring your form"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What we will do",
+        "body": [
+         "Walk in the woods",
+         "Cook on a fire"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What this talk is about",
+        "body": [
+         "Three days at Green Hill Farm"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What we will do",
+        "body": [
+         "Walk in the woods",
+         "Cook on a fire"
+        ]
+       }
+      ],
+      "tools": "all",
+      "save": {
+       "folders": [
+        "Documents",
+        "Homework",
+        "Talks"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Slide Sorter helps with the first two jobs. Then double-click What to pack, or open it and click Normal. Save last: if you change a slide after saving, save it again.",
+     "checks": [
+      {
+       "type": "slides",
+       "label": "There are five slides",
+       "fail": "There should be five slides. There are {got}.",
+       "is": 5
+      },
+      {
+       "type": "order",
+       "label": "The slides are in the order of the plan",
+       "fail": "The order is not right yet. {got}.",
+       "is": [
+        "Our Class Camping Trip",
+        "What this talk is about",
+        "What to pack",
+        "What we will do",
+        "Remember"
+       ]
+      },
+      {
+       "type": "layout",
+       "label": "Slide 3 has the layout Two Content",
+       "fail": "Slide 3 should be What to pack, with the layout Two Content. Slide 3 has {got}.",
+       "slide": 3,
+       "is": "two"
+      },
+      {
+       "type": "text",
+       "label": "A warm coat is still in the left box",
+       "fail": "The left box on slide 3 should still have: A warm coat. It is {got}.",
+       "slide": 3,
+       "box": "body",
+       "has": "A warm coat"
+      },
+      {
+       "type": "text",
+       "label": "A torch is in the right box",
+       "fail": "The first point in the right box on slide 3 should be: A torch. It is {got}.",
+       "slide": 3,
+       "box": "body2",
+       "line": 1,
+       "is": [
+        "A torch",
+        "A flashlight"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "A water bottle is in the right box",
+       "fail": "The second point in the right box on slide 3 should be: A water bottle. It is {got}.",
+       "slide": 3,
+       "box": "body2",
+       "line": 2,
+       "is": "A water bottle"
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as camping-trip in the Talks folder",
+       "fail": "Save the presentation as camping-trip in the Talks folder. Now the file {got}.",
+       "name": "camping-trip",
+       "folder": "Talks"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Our Class Camping Trip",
+      "Subtitle: By Class 8",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What this talk is about",
+      "- Three days at Green Hill Farm",
+      "Slide 3",
+      "Layout: Two Content",
+      "Title: What to pack",
+      "- A warm coat",
+      "- Strong shoes",
+      "Right box:",
+      "- A torch",
+      "- A water bottle",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: What we will do",
+      "- Walk in the woods",
+      "- Cook on a fire",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Remember",
+      "- Be at school at eight",
+      "- Bring your form",
+      "[Run the slide show from slide 1]",
+      "[Save as camping-trip in Talks]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "practice": true,
+     "html": "<p>Do the same kind of job in the real program. The practice file has another mixed-up talk. It is about starting a book club.</p><ol><li>Download the practice file and open it in PowerPoint. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Click <strong>View</strong>, then <strong>Slide Sorter</strong>. Read all the titles.</li><li>One slide is there twice. Right-click one of the two and click <strong>Delete Slide</strong>.</li><li>Put the slides in this order: Start a Book Club, What this talk is about, Why read together?, Paper books or e-books?, Our first meeting, Remember.</li><li>Double-click <strong>Paper books or e-books?</strong> and give it the layout <strong>Two Content</strong>. In the right box, type two good things about e-books.</li><li>Press <kbd>F5</kbd> and go through the whole show. Then save the file with a clear name.</li></ol>",
+     "after": "<p>Compare your slides with the model answer. Your points about e-books can be different.</p>"
+    }
+   ]
+  }
+ ]
+}

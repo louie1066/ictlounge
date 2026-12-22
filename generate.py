@@ -6075,9 +6075,10 @@ SQL_DBS = {"shop-small", "shop-large", "shop-small-fk", "shop-visits"}   # files
 PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is written: every editor in it starts from that file
 # PowerPoint Basic tasks (js/powerpoint-course.js, runChecks): slides (how many: "is", "min", "max"), text (the "box" of slide "slide", or line "line" of
 # it, "is", "has" or "lacks"; with no "slide", the whole presentation), lines (how many lines a box has), titles (every slide has its own title),
+# layout (the layout of slide "slide"), order (the titles of all the slides in order: "is", and "or" for a second right order),
 # no_empty (no slide without words), current (slide "slide" is open), show (the slide show ran from slide "from" to the last one) and saved (as in Word Basic).
-SLIDE_CHECK_TYPES = {"slides", "text", "lines", "titles", "no_empty", "current", "show", "saved"}
-PPT_LAYOUTS = {"title": ("title", "subtitle"), "content": ("title", "body")}   # the boxes of each layout, as LAYOUTS in js/powerpoint-course.js
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved"}
+PPT_LAYOUTS = {"title": ("title", "subtitle"), "content": ("title", "body"), "section": ("title", "body"), "two": ("title", "body", "body2"), "only": ("title",)}   # the boxes of each layout, as LAYOUTS in js/powerpoint-course.js
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides"}
 PC_LANG_LABEL = {"html": "HTML", "logo": "Logo", "js": "JavaScript", "sql": "SQL"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
@@ -6919,7 +6920,7 @@ def pc_practice_files(section, intro=True):
     if not pr:
         return ""
     ext = pr["file"].rsplit(".", 1)[-1]
-    text = (f'<p>Download the practice file and open it in {"Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Excel"}. It has the same task as the project, so you can try it in the real program. '
+    text = (f'<p>Download the practice file and open it in {"Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Excel"}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
     more = f'<a class="quiz-button" href="../files/{esc(pr["data"])}" download>Text file ({esc(pr["data"].rsplit("/", 1)[-1])})</a>' if pr.get("data") else ""   # a file to import (Excel Advanced, Section 6)
     return (f'<div class="xl-files">{text}<p class="quiz-buttons xl-files-buttons">'

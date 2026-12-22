@@ -7,7 +7,8 @@ from pathlib import Path
 from make_powerpoint_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "powerpoint-course"
-BUILT = {1: "section-1-meet-powerpoint"}   # section number -> its picture
+BUILT = {1: "section-1-meet-powerpoint", 2: "section-2-working-with-slides"}   # section number -> its picture
+PRACTICE_TEXT = {2: "It has another mixed-up talk, about starting a book club, so you can do the same jobs in the real program."}   # when the practice file is not the project
 SECTIONS = [
     ("Meet PowerPoint", "Find out what slides are for, find your way around the PowerPoint window, type on slides, add new ones, run the slide show and save."),
     ("Working with Slides", "Choose slide layouts, copy, delete and move slides, and plan a talk with one idea on each slide."),
@@ -52,6 +53,8 @@ for n, (title, summary) in enumerate(SECTIONS, 1):
         sec.update({"picture": {"src": f"powerpoint-course/{BUILT[n]}.svg", "width": 480, "height": 340, "alt": ALT[BUILT[n]]},
                     "file": f"section-{n}.json", "notes": f"notes-{n}.json",
                     "practice": {"file": f"powerpoint-course/section-{n}-practice.pptx", "answer": f"powerpoint-course/section-{n}-model-answer.pptx"}})
+    if n in PRACTICE_TEXT:
+        sec["practice"]["text"] = PRACTICE_TEXT[n]
     course["sections"].append(sec)
 (PC / "course.json").write_text(json.dumps(course, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 print("wrote course.json,", len(BUILT), "of", len(SECTIONS), "sections built")

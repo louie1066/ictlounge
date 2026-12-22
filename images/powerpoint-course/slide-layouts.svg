@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Five slide layouts. Title Slide has a title in the middle with a small box under it. Title and Content has a title and one big box. Two Content has a title and two boxes side by side. Section Header has a large title low on the slide with a small box under it. Title Only has just a title</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Slide layouts</text>
+  <rect x="22" y="62" width="180" height="101" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="44.5" y="78.6" width="135.0" height="35.2" fill="#fbd5ca" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="44.5" y="116.7" width="135.0" height="22.3" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/>
+  <text x="112" y="190" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Title Slide</text>
+  <rect x="230" y="62" width="180" height="101" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="242.4" y="68.1" width="155.2" height="19.2" fill="#fbd5ca" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="242.4" y="91.4" width="155.2" height="61.8" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/>
+  <text x="320" y="190" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Title and Content</text>
+  <rect x="438" y="62" width="180" height="101" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="450.4" y="68.1" width="155.2" height="19.2" fill="#fbd5ca" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="450.4" y="91.4" width="73.8" height="61.8" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="531.6" y="91.4" width="73.8" height="61.8" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/>
+  <text x="528" y="190" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two Content</text>
+  <rect x="126" y="222" width="180" height="101" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="138.4" y="247.3" width="155.2" height="40.5" fill="#fbd5ca" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="138.4" y="291.9" width="155.2" height="21.3" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/>
+  <text x="216" y="350" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Section Header</text>
+  <rect x="334" y="222" width="180" height="101" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="346.4" y="228.1" width="155.2" height="19.2" fill="#fbd5ca" stroke="#64748b" stroke-width="1.5"/>
+  <text x="424" y="350" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Title Only</text>
+  <rect x="70" y="386" width="30" height="22" fill="#fbd5ca" stroke="#64748b" stroke-width="1.5"/>
+  <text x="112" y="404" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a box for the title</text>
+  <rect x="334" y="386" width="30" height="22" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/>
+  <text x="376" y="404" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a box for words or a picture</text>
+  <text x="320" y="448" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A layout decides where the boxes go</text>
+</svg>
