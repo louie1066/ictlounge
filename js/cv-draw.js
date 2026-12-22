@@ -27,7 +27,16 @@
     { id: "columns", name: "Two columns", text: "Plain, with a side column", simple: false, head: "left", hs: "top", skills: "stack", photo: "square", split: 158 }
   ];
   var SIDE = ["skills", "languages", "certificates", "awards", "interests", "personal"];   // sections that go in the panel or second column
-  var COLOURS = [["Navy", "#1f3a5f"], ["Blue", "#1d4ed8"], ["Teal", "#0f766e"], ["Green", "#166534"], ["Purple", "#5b21b6"], ["Burgundy", "#8a1c3b"], ["Brown", "#8a3a12"], ["Charcoal", "#374151"]];
+  // Each colour in three shades: lighter, medium, darker. Every shade has a contrast of 4.5 or more with white and with its own pale tint (WCAG AA),
+  // so headings, panels and white text on the colour are always readable. Check this before adding a colour.
+  var COLOURS = [
+    ["Navy", "#3869ad", "#1f3a5f", "#162842"], ["Blue", "#2e5de3", "#1d4ed8", "#13328b"], ["Ocean", "#19718d", "#155e75", "#0e3c4b"],
+    ["Teal", "#0f766e", "#0c5c56", "#083d39"], ["Green", "#1a783e", "#166534", "#0e4122"], ["Olive", "#5d7024", "#4d5d1e", "#313c13"],
+    ["Gold", "#9a5910", "#854d0e", "#553109"], ["Brown", "#af4a17", "#8a3a12", "#5a260c"], ["Red", "#b91c1c", "#a21919", "#6d1111"],
+    ["Burgundy", "#c52854", "#8a1c3b", "#5d1328"], ["Pink", "#be185d", "#9f144e", "#6b0e35"], ["Plum", "#b121bc", "#86198f", "#591160"],
+    ["Purple", "#8045dd", "#5b21b6", "#3e167b"], ["Charcoal", "#596a83", "#374151", "#262c37"], ["Grey", "#686868", "#595959", "#393939"],
+    ["Black", "#404040", "#262626", "#000000"]
+  ];
   // k evens out the fonts, because the same size looks bigger in some fonts than in others. word: the matching font in Word.
   var FONTS = {
     clean: { family: "CV Clean", word: "Calibri", back: "Calibri, sans-serif", k: 1.05 },
