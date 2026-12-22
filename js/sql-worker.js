@@ -1,4 +1,4 @@
-/* SQL Basic and SQL Intermediate courses: runs SQLite (sql.js, js/vendor/sqljs, WebAssembly) in this Web Worker, so a slow query never freezes the page.
+/* SQL Basic, SQL Intermediate and SQL Advanced courses: runs SQLite (sql.js, js/vendor/sqljs, WebAssembly) in this Web Worker, so a slow query never freezes the page.
    Each editor has its own database here, made from a copy of a shop file (files/sql-course/<name>.db) and kept between runs until
    Reset database. Nothing is saved or sent anywhere: the databases live only in this worker's memory.
    The page (js/sql-run.js) ends this worker with terminate() on Stop or after its time limit; the page then starts a new one.
@@ -12,15 +12,24 @@
    - "shop-visits" is not a file: one visits table made here, 1,000,000 rows (the page asks for fewer on phones, "size"). It is made
      on the first run and shared by every editor on the page, so it is in memory once. Marking uses a small copy (MARK_ROWS).
 
+   SQL Advanced teaches recursive queries, and one with no stopping rule never ends. Run keeps only the first rows and stops at the
+   time limit. Marking keeps every row, so it stops at MARK_CAP rows, and SQLite itself may use at most HEAP bytes.
+
    Messages in: { id, op: "run" | "reset" | "schema" | "mark", key, db, sql, cap, solution, checks }. Each gets one reply with the same id. */
 importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + self.location.search);
 (function () {
   "use strict";
+  var MARK_CAP = 250000, HEAP = 268435456;   // rows kept when marking; 256 MB for SQLite (the 1,000,000-row table needs far less)
   var SR = self.SqlRun, ready = null, files = {}, dbs = {}, shared = {}, sharedSchema = {};
 
   function engine() {
     if (!ready) {
-      ready = self.initSqlJs({ locateFile: function (f) { return "vendor/sqljs/" + f + self.location.search; } });
+      ready = self.initSqlJs({ locateFile: function (f) { return "vendor/sqljs/" + f + self.location.search; } }).then(function (SQL) {
+        var db = new SQL.Database();   // the limit is for the whole engine, not for this one empty database
+        db.exec("PRAGMA hard_heap_limit = " + HEAP);
+        db.close();
+        return SQL;
+      });
     }
     return ready;
   }
@@ -86,7 +95,7 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
     });
   }
 
-  // Runs every statement in sql. Keeps the first "cap" rows of each result table (cap 0: every row) and the exact row count.
+  // Runs every statement in sql. Keeps the first "cap" rows of each result table (cap 0: every row, up to MARK_CAP) and the exact row count.
   // Returns { sets: [{ columns, rows, total, at }], changes, error: { message, at } }
   function runAll(db, sql, cap) {
     var sets = [], changes = 0, at = 0, it;
@@ -104,6 +113,7 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
         var stmt = step.value, cols = stmt.getColumnNames(), rows = [], total = 0;
         while (stmt.step()) {
           total++;
+          if (!cap && total > MARK_CAP) { stmt.free(); return { sets: [], changes: changes, error: { kind: "rows", message: "more than " + MARK_CAP + " rows", at: at } }; }
           if (!cap || rows.length < cap) { rows.push(stmt.get()); }
         }
         if (cols.length) { sets.push({ columns: cols, rows: rows, total: total, at: at }); }
