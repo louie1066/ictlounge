@@ -8698,7 +8698,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .lesson .wd-page .wd-p, .lesson .wd-static-page .wd-p, .wd-page .wd-p, .wd-static-page .wd-p { position: relative; margin: var(--wd-sb, 0) 0 var(--wd-sa, 0.5rem) var(--wd-in, 0); padding: 0; max-width: none; color: inherit; font-size: inherit; line-height: var(--wd-ls, inherit); white-space: pre-wrap; }
 /* Word Basic Section 4: paragraph formats ("f" in js/word-course.js). --wd-cm is 1 cm of a 16 cm wide text area, so tab stops and indents shrink with the page */
 .wd-page, .wd-static-page { container-type: inline-size; }
-.wd-p { --wd-cm: calc(100cqw / 16); tab-size: calc(1.27 * var(--wd-cm)); }
+.wd-p { --wd-cm: calc(100cqw / var(--wd-tw, 16)); tab-size: calc(1.27 * var(--wd-cm)); }
 .wd-al-center { text-align: center; } .wd-al-right { text-align: right; } .wd-al-justify { text-align: justify; }
 .wd-ls-1 { --wd-ls: 1.22; } .wd-ls-1-5 { --wd-ls: 1.83; } .wd-ls-2 { --wd-ls: 2.43; } .wd-ls-2-5 { --wd-ls: 3.04; } .wd-ls-3 { --wd-ls: 3.65; }
 .wd-sb-6 { --wd-sb: 0.375rem; } .wd-sb-8 { --wd-sb: 0.5rem; } .wd-sb-12 { --wd-sb: 0.75rem; } .wd-sb-18 { --wd-sb: 1.125rem; } .wd-sb-24 { --wd-sb: 1.5rem; }
@@ -8879,6 +8879,56 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .hc-full.wd-full .wd-desk, .hc-full.wd-full .wd-nav { max-height: calc(100dvh - 17rem); }
 .hc-full.wd-full .wd-page { min-height: 24rem; font-size: 1.2rem; }
 .hc-full.wd-full .wd-page.has-table { max-width: 47.2rem; }   /* the text is 1.2 times as big, so the columns are too */
+/* Pages (Section 8): .wd-paper is the paper, .wd-sheets the white sheets behind the words, .wd-strip the row of small pages, .wd-mini one small page in its true shape */
+.wd-pgbars { display: flex; flex-wrap: wrap; background: var(--surface); border-bottom: 1px solid var(--wd-line); }
+.wd-pgbars .wd-ribbon { flex: 0 1 auto; border-bottom: 0; }
+.wd-pgbars .wd-ribbon[aria-label="Header & Footer"] { flex: 1 0 100%; border-top: 1px solid var(--wd-line); background: var(--table-head); }
+.wd-pgbars .wd-ribbon[hidden] { display: none; }
+.wd-strip { position: relative; display: flex; gap: 10px; padding: 8px 12px; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--wd-line); }
+.wd-thumb { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding: 4px; font: inherit; font-size: 0.82rem; color: var(--text); background: none; border: 2px solid transparent; border-radius: 4px; cursor: pointer; }
+.wd-thumb:hover { background: var(--table-head); }
+.wd-thumb.is-here { border-color: var(--wd-blue); font-weight: 700; }
+.wd-thumb:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.wd-mini { position: relative; overflow: hidden; background: #ffffff; box-shadow: 0 0 0 1px #8b95a3; text-align: left; font-weight: 400; }
+.wd-mini-in { position: absolute; left: 0; top: 0; box-sizing: border-box; transform-origin: 0 0; font-family: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.4; color: #1f1f1f; }
+.wd-mini-in .wd-mini-text { max-width: none; min-height: 0; margin: 0; padding: 0; font-size: 16px; border: 0; box-shadow: none; }
+.wd-mini-in .wd-p { --wd-cm: 1cm; }
+.wd-mini-in .wd-p:first-child { margin-top: 0; }
+.wd-mini .wd-toc-dots { height: 0.8em; background: none; border-bottom: 2px dotted #1f1f1f; }
+.wd-mini-hf { position: absolute; left: var(--wd-l); right: var(--wd-r); }
+.is-paged .wd-desk { max-height: 34rem; }
+.wd-paper { position: relative; margin: 0 auto; }
+.wd-page.is-paged { position: relative; max-width: none; min-height: 0; background: none; border: 0; box-shadow: none; font-size: 1rem; }
+.wd-sheet { position: absolute; left: 0; right: 0; box-sizing: border-box; background: #ffffff; box-shadow: 0 0 0 1px #b8bec7, 0 2px 8px rgba(0, 0, 0, 0.18); }
+.wd-hf { position: absolute; font-family: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 1rem; line-height: 26px; color: #5f6b7a; overflow-wrap: anywhere; }
+.wd-hf-h { top: 10px; } .wd-hf-f { bottom: 10px; }
+.wd-hf-input { position: absolute; z-index: 3; box-sizing: border-box; height: 34px; padding: 2px 4px; font-family: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 1rem; color: #1f1f1f; background: #ffffff; border: 2px dashed #185abd; border-radius: 3px; }
+.wd-hf-input:focus { outline: 0; border-style: solid; }
+.wd-hf-input[hidden] { display: none; }
+.wd-page.is-dim .wd-p { opacity: 0.5; }
+.wd-brk { display: none; }
+.wd-page.has-marks .wd-brk { display: inline-block; width: calc(100% - 2em); height: 0.75em; border-top: 2px dotted #185abd; position: relative; vertical-align: -0.35em; }
+.wd-page.has-marks .wd-brk::after { content: "Page Break"; position: absolute; left: 50%; top: -0.85em; transform: translateX(-50%); padding: 0 6px; font-size: 0.86em; line-height: 1.5; color: #185abd; background: #ffffff; white-space: nowrap; }
+.wd-page.has-marks .wd-p.wd-brkline::after { position: absolute; right: 0; top: 0; }
+.wd-st-toc1, .wd-st-toc2 { display: flex; align-items: baseline; cursor: pointer; }
+.wd-toc-t { min-width: 0; }
+.wd-toc-dots { flex: 1 1 1.5em; min-width: 1.5em; height: 1em; margin: 0 4px; overflow: hidden; background: radial-gradient(circle, currentColor 0.9px, transparent 1.2px) left bottom 2px / 6px 4px repeat-x; }
+.wd-print { display: flex; flex-wrap: wrap; gap: 14px 24px; }
+.wd-print-side { flex: 1 1 13rem; }
+.wd-print-side .wd-field { display: flex; margin-right: 0; } .wd-print-side .wd-field input { width: 100%; max-width: 13rem; flex: none; }
+.lesson .wd-print-note, .wd-print-note { margin: 0 0 8px; font-size: 0.92rem; color: var(--text-muted); }
+.wd-print-view { flex: 2 1 16rem; min-width: 0; }
+.wd-print-sheet { display: flex; justify-content: center; padding: 2px; }
+.lesson .wd-print-nav, .wd-print-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0 0; }
+.wd-print-nav .wd-key { flex: none; } .wd-print-nav .wd-key:disabled { opacity: 0.45; cursor: default; }
+.hc-full.wd-full .is-paged .wd-desk { max-height: calc(100dvh - 24rem); min-height: 16rem; }
+.hc-full.wd-full .wd-page.is-paged { min-height: 0; font-size: 1rem; }
+.wd-static-page + .wd-static-page { margin-top: 14px; }
+.wd-static-page.is-page { max-width: 28rem; min-height: 11rem; display: flow-root; position: relative; padding-top: 2.6rem; padding-bottom: 2.6rem; }
+.wd-static-page.is-page.is-land { max-width: 40rem; }
+.wd-static-hf { position: absolute; left: 1.4rem; right: 1.4rem; color: #5f6b7a; font-size: 0.94rem; }
+.wd-static-hf.is-head { top: 0.6rem; } .wd-static-hf.is-foot { bottom: 0.6rem; }
+.lesson .wd-static-info, .wd-static-info { margin: 0 0 8px; text-align: center; font-size: 0.92rem; color: var(--text); }
 @media print { .wd-ribbon, .wd-keys, .wd-keynote, .wd-tools, .wd-status { display: none; } }
 
 /* ---------- Pip's Polar Expedition (/blocks-course-3/): Pip can turn, and blocks show their name (js/blocks-course.js) ----------
