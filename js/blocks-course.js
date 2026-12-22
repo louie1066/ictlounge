@@ -2017,7 +2017,7 @@
         g.light(step);
         if (step.count !== undefined) {          // Section 5: the counter goes up (or the power goes up or down) and Pip says the number
           g.setCounter(step.count); g.counter.classList.add("is-pop"); SOUND.yes(); speak(String(step.count));
-          return g.pause(700).then(function () { g.counter.classList.remove("is-pop"); });
+          return g.pause(g.power ? 450 : 700).then(function () { g.counter.classList.remove("is-pop"); });
         }
         if (step.op === "call") {                // my move starts: its number goes into the pink card, and Pip says it
           g.setNumber(step.n); SOUND.yes(); speak("My move " + step.n);
