@@ -1,4 +1,4 @@
-/* SQL Basic (/sql-course/) and SQL Intermediate (/sql-course-2/): reading SQL, explaining SQLite errors, marking tasks, and talking to the SQL worker.
+/* SQL Basic (/sql-course/), SQL Intermediate (/sql-course-2/) and SQL Advanced (/sql-course-3/): reading SQL, explaining SQLite errors, marking tasks, and talking to the SQL worker.
    window.SqlRun (in the page) and self.SqlRun (in js/sql-worker.js, which loads this file too).
 
    Parts of this file:
@@ -58,10 +58,15 @@
     "COUNT", "SUM", "AVG", "MIN", "MAX", "ROUND", "LENGTH", "UPPER", "LOWER", "STRFTIME", "TRUE", "FALSE",
     // SQL Intermediate. Last in the list, so on a tie "did you mean" still picks the words above
     "BEGIN", "COMMIT", "ROLLBACK", "TRANSACTION", "VIEW", "INDEX", "WITH", "RECURSIVE", "UNION", "OUTER", "CASCADE", "RESTRICT",
-    "CONSTRAINT", "EXPLAIN", "COALESCE", "USING"];
+    "CONSTRAINT", "EXPLAIN", "COALESCE", "USING",
+    // SQL Advanced
+    "OVER", "PARTITION", "CROSS", "INTERSECT", "EXCEPT", "TRIGGER", "CONFLICT"];
   var KW_SET = {};
   KEYWORDS.forEach(function (k) { KW_SET[k] = true; });
-  var FUNCS = { COUNT: 1, SUM: 1, AVG: 1, MIN: 1, MAX: 1, ROUND: 1, LENGTH: 1, UPPER: 1, LOWER: 1, STRFTIME: 1, COALESCE: 1 };
+  // Coloured as keywords, but never offered as "did you mean": ALL is too close to every short word
+  ["ALL", "ROWS", "PRECEDING", "FOLLOWING"].forEach(function (k) { KW_SET[k] = true; });
+  var FUNCS = { COUNT: 1, SUM: 1, AVG: 1, MIN: 1, MAX: 1, ROUND: 1, LENGTH: 1, UPPER: 1, LOWER: 1, STRFTIME: 1, COALESCE: 1,
+    DATE: 1, ROW_NUMBER: 1, RANK: 1, DENSE_RANK: 1, LAG: 1, LEAD: 1 };   // SQL Advanced
 
   function esc(text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -265,6 +270,110 @@
     return null;
   }
 
+  /* ---------- Named steps (WITH), SQL Advanced ---------- */
+
+  // Where the bracket that opens at "open" closes; the end of the text if it never does
+  function closing(text, open) {
+    for (var i = open, depth = 0; i < text.length; i++) {
+      if (text[i] === "(") { depth++; } else if (text[i] === ")" && --depth === 0) { return i; }
+    }
+    return text.length;
+  }
+  // The column names a SELECT gives: the word after AS, or the column itself. "*" for every column
+  function selectNames(body) {
+    var from = body.search(/\bSELECT\b/i), depth = 0, item = "", items = [], i;
+    if (from === -1) { return []; }
+    for (i = from + 6; i < body.length; i++) {
+      if (!depth && /^(FROM|WHERE|UNION|GROUP|ORDER|LIMIT)\b/i.test(body.slice(i)) && /\W/.test(body[i - 1])) { break; }
+      if (body[i] === "(") { depth++; } else if (body[i] === ")") { depth--; }
+      if (body[i] === "," && !depth) { items.push(item); item = ""; } else { item += body[i]; }
+    }
+    return items.concat(item).map(function (t) { var m = /(\*|[A-Za-z_]\w*)\s*$/.exec(t); return m ? m[1] : ""; }).filter(Boolean);
+  }
+  // The named steps of one statement, in order: [{ name, body, at (where the body starts), closed, cols, recursive }], with "end": where the
+  // main query starts. Empty if there is no WITH
+  function stepsIn(sql) {
+    var text = blank(sql), out = [], w = /\bWITH\s+(?:RECURSIVE\s+)?/i.exec(text), at, m;
+    out.end = 0;
+    if (!w) { return out; }
+    at = w.index + w[0].length;
+    while ((m = /^\s*([A-Za-z_]\w*)\s*(?:\(([^()]*)\)\s*)?AS\s*\(/i.exec(text.slice(at)))) {
+      var open = at + m[0].length - 1, shut = closing(text, open), body = text.slice(open + 1, shut);
+      out.push({ name: m[1], body: body, at: open + 1, closed: shut < text.length, cols: m[2] ? m[2].split(",").map(function (c) { return c.trim(); }) : selectNames(body),
+        recursive: new RegExp("\\b(?:FROM|JOIN|,)\\s+" + m[1] + "\\b", "i").test(body) });
+      at = out.end = Math.min(text.length, shut + 1);
+      m = /^\s*,/.exec(text.slice(at));
+      if (!m) { break; }
+      at += m[0].length;
+    }
+    return out;
+  }
+  // A recursive step with nothing to stop it ("none": no WHERE, LIMIT or ON in its second SELECT) or a rule that may be wrong ("rule").
+  // { name, kind, at } or null if no step is recursive
+  function endless(sql) {
+    var s = stepsIn(sql).filter(function (x) { return x.recursive; })[0];
+    if (!s) { return null; }
+    var second = s.body.search(/\bUNION\b/i);
+    if (second === -1) { second = 0; }
+    var select = s.body.slice(second).search(/\bSELECT\b/i);
+    return { name: s.name, kind: /\b(WHERE|LIMIT|ON)\b/i.test(s.body.slice(second)) ? "rule" : "none", at: s.at + second + Math.max(0, select) };
+  }
+  function endlessHelp(sql) {
+    var e = endless(sql);
+    if (!e) { return null; }
+    return { line: lineAt(sql, e.at), html: "The step " + code(e.name) + " never stops. " + (e.kind === "none" ? "It has no stopping rule. Add a " + code("WHERE") + " line to its second SELECT, like " + code("WHERE n < 10") + "."
+      : "Check two things in its second SELECT: it must change the value, like " + code("n + 1") + ", and the test in WHERE must become false in the end.") };
+  }
+
+  // Mistakes in the shape of a WITH query. stmt: the statement with quoted text blanked out; word: where SQL got stuck. { at, html } or null
+  function withHelp(stmt, word) {
+    var w = word.toUpperCase(), m, lead = "(?:\\bWITH\\s+(?:RECURSIVE\\s+)?|\\)\\s*,\\s*)";
+    var find = function (tail) { return new RegExp(lead + tail, "i").exec(stmt); }, end = function (x) { return x.index + x[0].length - 1; };
+    if ((m = /^[\s;]*([A-Za-z_]\w*)\s+AS\s*\(\s*SELECT\b/i.exec(stmt)) && m[1].toUpperCase() === w) { return { at: stmt.search(/\w/), html: "Write " + code("WITH") + " before the name of the first step: " + code("WITH " + m[1] + " AS (") + "." }; }
+    if (/^(DAY|MONTH|YEAR)S?$/.test(w) && (m = new RegExp("[+-]\\s*\\d+\\s+" + word + "\\b", "i").exec(stmt))) { return { at: m.index, html: "Put the date step in single quotes: " + code("'" + m[0] + "'") + "." }; }
+    if (!/\bWITH\b/i.test(stmt)) { return null; }
+    if (w === "SELECT" && (m = find("([A-Za-z_]\\w*)\\s*\\(\\s*SELECT\\b"))) { return { at: end(m), html: "The word " + code("AS") + " is missing. Write " + code(m[1] + " AS (") + "." }; }
+    if (w === "SELECT" && (m = find("([A-Za-z_]\\w*)\\s+AS\\s+SELECT\\b"))) { return { at: end(m), html: "Put the step in round brackets: " + code(m[1] + " AS (SELECT ...)") + "." }; }
+    if (w === "SELECT" && (m = /\)\s*,\s*SELECT\b/i.exec(stmt))) { return { at: m.index, html: "Take out the comma after the last step. The main query comes straight after the bracket." }; }
+    if ((m = /\)\s*,?\s*WITH\b(?:\s+(\w+))?/i.exec(stmt)) && (w === "WITH" || w === String(m[1]).toUpperCase())) { return { at: end(m), html: "Write " + code("WITH") + " only once, at the start. Put a comma between the steps." }; }
+    if (w === "AS" && (m = /\bWITH\s+(?:RECURSIVE\s+)?AS\b/i.exec(stmt))) { return { at: m.index, html: "Give the step a name before " + code("AS") + ", like " + code("WITH totals AS (") + "." }; }
+    if ((m = /\)\s*([A-Za-z_]\w*)\s+AS\s*\(/i.exec(stmt)) && m[1].toUpperCase() === w && !KW_SET[w]) { return { at: m.index, html: "Put a comma after this bracket, before the next step, " + code(m[1]) + "." }; }
+    if ((m = find("([A-Za-z_]\\w*)\\s+([A-Za-z_]\\w*)")) && m[2].toUpperCase() === w && w !== "AS") {
+      if (closest(m[1].toUpperCase(), ["RECURSIVE"])) { return { at: end(m), html: "Is " + code(m[1]) + " a spelling mistake? Did you mean " + code("RECURSIVE") + "?" }; }
+      if (!KW_SET[w]) { return { at: end(m), html: "The name of a step is one word. Join the words with an underscore, like " + code(m[1] + "_" + m[2]) + "." }; }
+    }
+    var steps = stepsIn(stmt), last = steps[steps.length - 1];
+    if (!last) { return null; }
+    if (w === "SELECT") {   // a second SELECT inside a step, with nothing to join it on
+      var two = /\bSELECT\b/gi, first = true, before;
+      while ((m = two.exec(last.body))) {
+        before = last.body.slice(0, m.index).replace(/\s+$/, "");
+        if (!first && !/(\(|\bUNION|\bALL|\bEXCEPT|\bINTERSECT)$/i.test(before)) {
+          return { at: last.at + m.index, html: last.closed ? "Put " + code("UNION ALL") + " between the two SELECTs of the step " + code(last.name) + "." : "The bracket of the step " + code(last.name) + " is not closed. Put " + code(")") + " before this SELECT." };
+        }
+        first = false;
+      }
+    }
+    if (!KW_SET[w] && (w === "UNIONALL" || closest(w, ["UNION"]))) { m = new RegExp("\\b" + word + "\\b", "i").exec(stmt); return { at: m ? m.index : 0, html: "Is " + code(word) + " a spelling mistake? Did you mean " + code("UNION ALL") + ", with a space?" }; }
+    if (last.closed && (m = /^\s*(\w+|;|$)/.exec(stmt.slice(steps.end))) && m[1].toUpperCase() === w && !/^(SELECT|INSERT|UPDATE|DELETE)$/.test(w)) {
+      if (w === ";" && /\S/.test(stmt.slice(steps.end + m[0].length))) { return { at: steps.end + m[0].length - 1, html: "Take out this semicolon. The steps and the main query are one query, so the semicolon goes at the very end." }; }
+      if (w === ";" || !w) { return { at: steps.end - 1, html: "The steps are ready, but the main query is missing. Add one at the end, like " + code("SELECT * FROM " + last.name + ";") }; }
+      if (KW_SET[w]) { return { at: steps.end + m[0].length - 1, html: "The main query is missing its first line. After the last step, start with " + code("SELECT") + "." }; }
+    }
+    return null;
+  }
+
+  // Help for a column that the main query wants from a named step. sql: the statement. "" if the main query does not read from a step
+  function stepColumnHelp(name, sql, schema) {
+    var steps = stepsIn(sql), col = name.split(".").pop(), like = function (a) { return function (b) { return String(b).toLowerCase() === a.toLowerCase(); }; };
+    if (!steps.length || name.indexOf(".") !== -1) { return ""; }
+    var main = blank(sql).slice(steps.end), s = steps.filter(function (x) { return new RegExp("\\b(?:FROM|JOIN)\\s+" + x.name + "\\b", "i").test(main); })[0];
+    if (!s || !new RegExp("\\b" + col + "\\b", "i").test(main) || s.cols.some(like(col)) || s.cols.indexOf("*") !== -1) { return ""; }
+    var near = closest(col, s.cols), real = (schema && schema.tables || []).some(function (t) { return t.columns.some(function (c) { return like(col)(c.name); }); });
+    return "The step " + code(s.name) + " has no column called " + code(col) + "." + (near && !real ? " Did you mean " + code(near) + "?"
+      : real ? " Add " + code(col) + " after SELECT inside the step, so the main query can use it." : " Inside the step, give a column that name with AS, like " + code("COUNT(*) AS " + col) + ".");
+  }
+
   /* One plain sentence for an SQLite error. err: { message, at } (at: where the statement that failed starts in the code).
      schema: { tables: [{ name, columns: [{ name }] }] }. Returns { line, html }. */
   function explain(err, sql, schema) {
@@ -274,7 +383,22 @@
     var columns = [];
     views.forEach(function (v) { v.columns.forEach(function (c) { if (columns.indexOf(c.name) === -1) { columns.push(c.name); } }); });
     (schema && schema.tables || []).forEach(function (t) { t.columns.forEach(function (c) { if (columns.indexOf(c.name) === -1) { columns.push(c.name); } }); });
-    var stmtLine = lineAt(sql, at);
+    var stmtLine = lineAt(sql, at), steps = stepsIn(sql.slice(at)), never = err && /^(time|rows)$/.test(err.kind) || /out of memory/i.test(msg) ? endlessHelp(sql) : null;
+    // Each named step counts as a table with its own columns ("SELECT *" gives those of the table it reads)
+    var real = tables;
+    if (steps.length) {
+      var made = steps.map(function (s) {
+        var from = /\bFROM\s+(\w+)/i.exec(s.body), src = from && (schema && schema.tables || []).filter(function (t) { return t.name.toLowerCase() === from[1].toLowerCase(); })[0], names = [];
+        s.cols.forEach(function (c) { if (c === "*") { (src ? src.columns : []).forEach(function (x) { names.push(x.name); }); } else { names.push(c); } });
+        return { name: s.name, columns: names.map(function (c) { return { name: c }; }) };
+      });
+      schema = { tables: made.concat(schema && schema.tables || []), views: views };
+      tables = made.map(function (t) { return t.name; }).concat(tables);
+      made.forEach(function (t) { t.columns.forEach(function (c) { if (columns.indexOf(c.name) === -1) { columns.push(c.name); } }); });
+    }
+    if (never) { return { line: never.line, html: never.html + (err.kind === "time" ? " The database was reset." : "") }; }
+    if (err && err.kind === "rows") { return { line: 0, html: "Your query makes more than 250,000 rows, so it was stopped. Look for a join with no ON line, or a test that is missing." }; }
+    if (/out of memory/i.test(msg)) { return { line: 0, html: "Your query needed too much memory, so it was stopped. Look for a mistake that makes it far too big, then press Reset database." }; }
     if (err && err.kind === "time") {
       return { line: 0, html: "Your query took too long, so it was stopped. Check for a mistake that makes it far too big, then run it again. The database was reset." };
     }
@@ -282,14 +406,20 @@
       return { line: lineOfWord(sql, err.word), html: code(err.word) + " is not used in this course, so it is switched off here. Take it out and run again." };
     }
     if ((m = /no such table: (?:main\.)?([\w.]+)/i.exec(msg))) {
-      var t = closest(m[1], tables);
+      var t = closest(m[1], tables), old = stepsIn(sql.slice(0, at)).some(function (s) { return s.name.toLowerCase() === m[1].toLowerCase(); });
+      if (old) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: "The step " + code(m[1]) + " worked only in the query above, which ended at its semicolon. Write the step again in this query." }; }
+      if (!t && /sql-course-3/.test(G.location && G.location.pathname || "")) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: "There is no table or step called " + code(m[1]) + ". A step works only in the query that has its " + code("WITH") + ". For a table, check the Tables panel." }; }
       return { line: lineOfWord(sql, m[1], at) || stmtLine, html: "There is no table called " + code(m[1]) + "." +
         (t ? " Did you mean " + code(t) + "?" : " Check the spelling in the Tables panel.") };
     }
     if ((m = /no such column: ([\w.]+)/i.exec(msg))) {
+      var fromStep = stepColumnHelp(m[1], sql.slice(at), { tables: (schema && schema.tables || []).slice(steps.length) });
+      if (fromStep) { return { line: lineAt(sql, at + Math.max(steps.end, lineOfIndex(sql.slice(at), m[1], steps.end))), html: fromStep }; }
       var derived = derivedHelp(m[1], sql.slice(at));
       if (derived) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: derived }; }
-      var dotted = dottedHelp(m[1], sql.slice(at), schema, tables);
+      var inStep = steps.filter(function (s) { return s.recursive && s.cols.indexOf(m[1]) === -1 && new RegExp("\\bUNION\\b[\\s\\S]*\\b" + m[1].replace(".", "\\.") + "\\b", "i").test(s.body); })[0];
+      if (inStep && /^[A-Za-z]\w*$/.test(m[1])) { return { line: lineAt(sql, at + inStep.at + inStep.body.search(/\bSELECT\b/i)), html: "The step " + code(inStep.name) + " has no column called " + code(m[1]) + ". Name it in the first SELECT with AS, like " + code("SELECT 1 AS " + m[1]) + "." }; }
+      var dotted = dottedHelp(m[1], steps.length && lineOfIndex(sql.slice(at), m[1], steps.end) > -1 ? sql.slice(at + steps.end) : sql.slice(at), schema, tables);
       if (dotted) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: dotted }; }
       var name = m[1].replace(/^\w+\./, ""), c = closest(name, columns);
       if (/^NU+L*$/i.test(name)) { return { line: lineOfWord(sql, name, at) || stmtLine, html: "There is no column called " + code(name) + ". Did you mean " + code("NULL") + "?" }; }
@@ -305,7 +435,7 @@
       var word = m[1], kw = /^[A-Za-z]+$/.test(word) && !KW_SET[word.toUpperCase()] ? closest(word.toUpperCase(), KEYWORDS) : "";
       var line = lineOfWord(sql, word, at) || stmtLine;
       var pre = blank(sql).slice(0, lineOfIndex(sql, word, at));
-      var pattern = ruleHelp(blank(sql).slice(at), word) || patternHelp(blank(sql).slice(at), word);
+      var pattern = withHelp(blank(sql).slice(at), word) || ruleHelp(blank(sql).slice(at), word) || patternHelp(blank(sql).slice(at), word);
       if (pattern) { return { line: lineAt(sql, at + pattern.at), html: pattern.html }; }
       // SQLite names only the word it got stuck at. If that word is also in the SELECT line, the first one is the wrong place to look,
       // so mistakes after GROUP or BY are found by their own pattern
@@ -361,6 +491,8 @@
     }
     if (/incomplete input/i.test(msg)) {
       var lines = sql.replace(/\s+$/, "").split("\n").length;
+      var early = steps.length && steps[steps.length - 1].closed && withHelp(blank(sql).slice(at).replace(/\s+$/, ""), "");
+      if (early) { return { line: lineAt(sql, at + early.at), html: early.html }; }
       return { line: lines, html: "Your query ends too soon. Check for a missing closing quote mark " + code("'") + " or bracket " + code(")") + ", or an unfinished line." };
     }
     if (/unrecognized token: "?(.)/i.test(msg)) {
@@ -392,6 +524,23 @@
     }
     if ((m = /CHECK constraint failed: (.+)$/i.exec(msg))) {
       return { line: stmtLine, html: "The value breaks this table's rule: " + code(m[1]) + ". Use a value that passes the CHECK." };
+    }
+    if ((m = /circular reference: (\w+)/i.exec(msg))) {
+      return { line: lineOfWord(sql, m[1], at) || stmtLine, html: real.some(function (t) { return t.toLowerCase() === m[1].toLowerCase(); }) ? "The step has the same name as the table " + code(m[1]) + ". Give the step a name of its own."
+        : steps.some(function (s) { return s.name.toLowerCase() === m[1].toLowerCase() && /\bUNION\b/i.test(s.body); }) ? "The second SELECT can use the name " + code(m[1]) + " only once, straight after " + code("FROM") + " or " + code("JOIN") + ", and not in a subquery."
+        : "The step " + code(m[1]) + " reads from itself, but it has no starting row. Write a first SELECT, then " + code("UNION ALL") + ", then the SELECT that uses " + code(m[1]) + "." };
+    }
+    if ((m = /duplicate WITH table name: (\w+)/i.exec(msg))) {
+      return { line: lineOfWord(sql, m[1], at) || stmtLine, html: "Two steps are both called " + code(m[1]) + ". Give each step its own name." };
+    }
+    if (/SELECTs to the left and right of (.+) do not have the same number of result columns/i.test(msg)) {
+      return { line: lineOfWord(sql, "UNION", at) || stmtLine, html: "The two SELECTs around " + code("UNION ALL") + " must give the same number of columns." };
+    }
+    if (/recursive aggregate queries not supported/i.test(msg)) {
+      return { line: stmtLine, html: "A total such as COUNT or SUM cannot go inside the recursive part. Finish the step first, then use the total in the main query." };
+    }
+    if ((m = /(?:recursive reference in a subquery|multiple (?:recursive )?references to recursive table|multiple recursive references): (\w+)/i.exec(msg))) {
+      return { line: stmtLine, html: "The second SELECT can use the name " + code(m[1]) + " only once, straight after " + code("FROM") + " or " + code("JOIN") + ", and not in a subquery." };
     }
     if (/within a transaction/i.test(msg)) {
       return { line: stmtLine, html: "A transaction is already open. End it with " + code("COMMIT") + " or " + code("ROLLBACK") + " before you " + code("BEGIN") + " another." };
@@ -473,7 +622,7 @@
       var inner = /\b(?:AVG|SUM|MIN|MAX|COUNT)\s*\(\s*(?:AVG|SUM|MIN|MAX|COUNT)\s*\(/i.exec(blank(sql).slice(at));
       if (inner) { return { line: lineAt(sql, at + inner.index), html: "One total cannot go inside another. Work out the inside one first, in a subquery in " + code("FROM") + "." }; }
       var compared = /[=<>]\s*((?:AVG|SUM|MIN|MAX|COUNT)\s*\([^)]*\))/i.exec(blank(sql).slice(at));
-      if (compared && /sql-course-2/.test(G.location && G.location.pathname || "")) {   // subqueries are not taught in SQL Basic
+      if (compared && /sql-course-[23]/.test(G.location && G.location.pathname || "")) {   // subqueries are not taught in SQL Basic
         return { line: lineAt(sql, at + compared.index), html: code(compared[1]) + " cannot go straight into WHERE. Put it in a subquery, like " + code("(SELECT " + compared[1] + " FROM ...)") + "." };
       }
       return { line: lineOfWord(sql, "WHERE", at) || stmtLine, html: "A total such as COUNT or SUM cannot go in WHERE. " + (/\bGROUP\s+BY\b/i.test(blank(sql)) ? "To test each group, use " + code("HAVING") + " after GROUP BY." : "Use it after SELECT instead.") };
@@ -488,6 +637,8 @@
   function errorText(err) {
     if (err && err.kind === "time") { return "Stopped: the query took too long."; }
     if (err && err.kind === "stopped") { return "Stopped."; }
+    if (err && err.kind === "rows") { return "Stopped: the query makes more than 250,000 rows."; }
+    if (err && /out of memory/i.test(String(err.message))) { return "Stopped: the query needed too much memory."; }
     if (err && err.kind === "blocked") { return err.word + " is switched off in this course."; }
   if (err && err.kind === "data") { return String(err.message); }
   if (err && /readonly|read-only|query_only/i.test(String(err.message))) { return "The big data set is read only: you can search it, but not change it."; }
@@ -540,7 +691,9 @@
      { error, last: { columns, rows } (every row of the last result table, or null), after: { query: rows } (table_state queries), tries: { statement: error or "" } (refuses),
        tables and views: { name: [columns] }, indexes: [{ table, columns }] (for schema_has, view_has and index_has) }. Returns [{ ok, message }] in the order of checks. */
   function mark(checks, sql, mine, goal) {
-    var failed = mine.error ? "Your code stopped with an error, so this could not be checked. Read the yellow box under your code." : "";
+    var tooBig = mine.error && (mine.error.kind === "rows" || /out of memory/i.test(mine.error.message));
+    var failed = tooBig ? "Your query makes far too many rows, so it was stopped. " + (endless(sql) ? "A recursive query needs a stopping rule, such as WHERE n < 10." : "Look for a join with no ON line, or a test that is missing.")
+      : mine.error ? "Your code stopped with an error, so this could not be checked. Read the yellow box under your code." : "";
     return checks.map(function (c) {
       var ok = false, message = c.fail, got = mine.last, want = goal.last;
       switch (c.type) {
@@ -607,7 +760,7 @@
   }
 
   var api = { blank: blank, colour: colour, blocked: blocked, countUses: countUses, explain: explain, errorText: errorText,
-    problems: problems, mark: mark, sameRows: sameRows, closest: closest, KEYWORDS: KEYWORDS, CAP: 100 };
+    problems: problems, mark: mark, sameRows: sameRows, closest: closest, endless: endless, stepsIn: stepsIn, KEYWORDS: KEYWORDS, CAP: 100 };
 
   /* ---------- 4. The page side ---------- */
 
