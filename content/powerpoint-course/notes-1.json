@@ -1,0 +1,982 @@
+{
+ "title": "Section 1 Notes: Meet PowerPoint",
+ "summary": "Detailed notes for PowerPoint Basic Section 1: what a presentation is, the PowerPoint window, placeholders, undo and redo, adding slides, the slide show, and saving, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-presentation-is",
+   "lesson": "what-a-presentation-is",
+   "title": "What a presentation is",
+   "intro": "<p>A presentation is a talk with slides. The slides show the main points and pictures. The speaker explains them.</p><p>Microsoft PowerPoint is a program for making slides and showing them on a big screen.</p>",
+   "terms": [
+    {
+     "term": "Presentation",
+     "say": "A set of slides that helps you explain something to people."
+    },
+    {
+     "term": "Slide",
+     "say": "One page of a presentation."
+    },
+    {
+     "term": "Audience",
+     "say": "The people who watch and listen to your presentation."
+    }
+   ],
+   "steps": [
+    "Think about who will watch. What do they need to know?",
+    "Choose a few main ideas.",
+    "Give each idea its own slide, with only a few words.",
+    "Practise what you will say for each slide."
+   ],
+   "images": [
+    {
+     "src": "powerpoint-course/what-a-presentation-is.svg",
+     "alt": "A speaker stands beside a big screen that shows one slide. The audience sits in front, looking at the speaker and the slide. Labels name the speaker, the slide and the audience",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Words on the slide, words you say",
+    "intro": "<p>Look at both slides. Then add one more short point to slide 2.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Our Street Party",
+       "subtitle": "By Elif"
+      },
+      {
+       "layout": "content",
+       "title": "What we need",
+       "body": [
+        "Tables",
+        "Music"
+       ]
+      }
+     ],
+     "tools": []
+    },
+    "explain": [
+     "Slide 2 has single words, not long sentences.",
+     "Elif can say who will bring the tables. She does not need to write it.",
+     "The audience can read the slide in a few seconds and then listen to her."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The whole talk typed on the slides",
+     "why": "People read ahead and stop listening to you.",
+     "right": "A few short points on each slide"
+    },
+    {
+     "wrong": "Reading the slide out word for word",
+     "why": "The audience can read it without you.",
+     "right": "Say more than the slide says"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change the animal",
+     "task": "<p>The talk is about parrots. Change <strong>hamsters</strong> to <strong>parrots</strong> in the title.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "All about hamsters",
+        "subtitle": "By Ravi"
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "All about parrots",
+        "subtitle": "By Ravi"
+       }
+      ]
+     },
+     "explain": "<p>Click after the last s in hamsters, press Backspace eight times and type parrots.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Shorter points",
+     "task": "<p>The first point is too long. Change it to <strong>Bring a torch</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Night walk",
+        "body": [
+         "Please do not forget that everyone should bring a torch",
+         "Wear warm socks"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Night walk",
+        "body": [
+         "Bring a torch",
+         "Wear warm socks"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Three words are enough for the slide. You can say the rest.</p>"
+    }
+   ],
+   "remember": [
+    "Slides help people follow your talk.",
+    "You are the one who explains it."
+   ]
+  },
+  {
+   "id": "the-powerpoint-window",
+   "lesson": "the-powerpoint-window",
+   "title": "The PowerPoint window",
+   "intro": "<p>You work on one slide at a time, in the middle of the window.</p><ul><li>The <strong>ribbon</strong> at the top holds buttons, sorted into tabs such as Home and Insert.</li><li>The <strong>thumbnails</strong> on the left show all your slides in order.</li><li>The <strong>notes pane</strong> under the slide is for words that help the speaker.</li></ul>",
+   "terms": [
+    {
+     "term": "Ribbon",
+     "say": "The strip of tabs and buttons across the top of PowerPoint."
+    },
+    {
+     "term": "Thumbnail",
+     "say": "A small picture of a slide. Click it to go to that slide."
+    },
+    {
+     "term": "Notes pane",
+     "say": "The space under the slide where you type notes to help you speak."
+    }
+   ],
+   "steps": [
+    "Find the tabs at the top. Home has the tools you use most.",
+    "Look at the thumbnails. The open slide has a coloured line around it.",
+    "Click another thumbnail to open that slide.",
+    "Click Notes at the bottom if you cannot see the notes pane."
+   ],
+   "powerpoint": {
+    "mouse": "click <strong>Notes</strong> on the status bar at the bottom of the window. It shows or hides the notes pane.",
+    "note": "The Normal view has the thumbnails, the slide and the notes together. If your window looks different, click <strong>View</strong>, then <strong>Normal</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/powerpoint-window.svg",
+     "alt": "A drawing of the PowerPoint window with labels: the ribbon across the top, the thumbnails of three slides on the left, the big slide in the middle, and the notes pane under it with words for the speaker",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Find a slide",
+    "intro": "<p>Use the thumbnails to find the slide about food. Then look at the bottom bar to see its number.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Sports Day",
+       "subtitle": "Class 9"
+      },
+      {
+       "layout": "content",
+       "title": "Races",
+       "body": [
+        "Sack race",
+        "Long run"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Food",
+       "body": [
+        "Fruit",
+        "Sandwiches"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Prizes",
+       "body": [
+        "A cup for the winners"
+       ]
+      }
+     ],
+     "tools": []
+    },
+    "explain": [
+     "Food is slide 3.",
+     "The big slide changed when you clicked, but nothing on the slides changed.",
+     "Clicking a thumbnail is safe. It only opens the slide."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Notes for yourself typed on the slide",
+     "why": "Everyone in the room will read them.",
+     "right": "Notes for yourself typed in the notes pane"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix the last slide",
+     "task": "<p>The last slide should say <strong>Friday</strong>, not Thursday. Find it and change it.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Book Swap",
+        "subtitle": "By Hana"
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "Two books"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "When",
+        "body": [
+         "Thursday at noon"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Book Swap",
+        "subtitle": "By Hana"
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "Two books"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "When",
+        "body": [
+         "Friday at noon"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is slide 3. Click its thumbnail first, then change the word.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Clean up the slides",
+     "task": "<p>Two slides have a note that is only for the speaker. Find both notes and delete them.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "My town",
+        "body": [
+         "A river",
+         "Wait for quiet first"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "My street",
+        "body": [
+         "Ten houses",
+         "Show them the photo now"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "My town",
+        "body": [
+         "A river"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "My street",
+        "body": [
+         "Ten houses"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The notes are <strong>Wait for quiet first</strong> and <strong>Show them the photo now</strong>. In PowerPoint they belong in the notes pane.</p>"
+    }
+   ],
+   "remember": [
+    "The big slide in the middle is the one you are working on.",
+    "The thumbnails show all your slides."
+   ]
+  },
+  {
+   "id": "typing-in-placeholders",
+   "lesson": "typing-in-placeholders",
+   "title": "Placeholders, Undo and Redo",
+   "intro": "<p>A new slide has boxes with grey words such as <strong>Click to add title</strong>. These boxes are <strong>placeholders</strong>. Each one already has a good size and place for its text.</p><p>If something goes wrong, <strong>Undo</strong> takes you one step back.</p>",
+   "terms": [
+    {
+     "term": "Placeholder",
+     "say": "A box on a slide that is ready for your text or a picture."
+    },
+    {
+     "term": "Title slide",
+     "say": "The first slide. It tells people what the presentation is about."
+    },
+    {
+     "term": "Undo",
+     "say": "Takes back the last thing you did."
+    }
+   ],
+   "steps": [
+    "Click a placeholder. The grey words go away.",
+    "Type your text.",
+    "In the box for points, press <kbd>Enter</kbd> after each point.",
+    "Made a mistake? Press <kbd>Ctrl</kbd> + <kbd>Z</kbd>.",
+    "Went back too far? Press <kbd>Ctrl</kbd> + <kbd>Y</kbd>."
+   ],
+   "powerpoint": {
+    "win": "Ctrl + Z",
+    "mac": "Command + Z",
+    "mouse": "click <strong>Undo</strong>, the curved arrow near the top of the window.",
+    "note": "For Redo, press <kbd>Ctrl</kbd> + <kbd>Y</kbd> (Mac: <kbd>Command</kbd> + <kbd>Y</kbd>)."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/placeholders.svg",
+     "alt": "The same slide twice. Before typing, the title box says Click to add title and the text box says Click to add text. After typing, the boxes say Pancakes, Mix the flour and milk, and Cook both sides",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/undo-and-redo-slides.svg",
+     "alt": "Three steps of a slide about pets: the title Pets, then the point Cats added, then the point Dogs added. Undo, Ctrl and Z, goes back one step at a time. Redo, Ctrl and Y, goes forward again",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Title and points",
+    "intro": "<p>Type a title. Then add a third point, undo it and redo it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "",
+       "body": [
+        "Pack your bag",
+        "Set the alarm"
+       ]
+      }
+     ],
+     "tools": []
+    },
+    "explain": [
+     "The title box is the wide one at the top.",
+     "Each time you press Enter in the lower box, a new point starts with its own dot.",
+     "One Undo works for the title and for the points."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The title typed in the box for the points",
+     "why": "PowerPoint then thinks that the slide has no title. A screen reader, which reads slides aloud for people who cannot see them, needs the title too.",
+     "right": "The title typed in the title placeholder"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A title slide",
+     "task": "<p>Type the title <strong>Life in a Pond</strong> and the subtitle <strong>By Kofi</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "",
+        "subtitle": ""
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Life in a Pond",
+        "subtitle": "By Kofi"
+       }
+      ]
+     },
+     "explain": "<p>Click each box and type. The grey words go away by themselves.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Undo to the right place",
+     "task": "<p>Someone deleted a point and then changed the title. Click <strong>Undo</strong> until the slide has the title <strong>Fruit salad</strong> and three points.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Salad",
+        "body": [
+         "Apples",
+         "Grapes"
+        ]
+       }
+      ],
+      "tools": [],
+      "history": [
+       [
+        {
+         "layout": "content",
+         "title": "Fruit salad",
+         "body": [
+          "Apples",
+          "Grapes",
+          "Pears"
+         ]
+        }
+       ],
+       [
+        {
+         "layout": "content",
+         "title": "Fruit salad",
+         "body": [
+          "Apples",
+          "Grapes"
+         ]
+        }
+       ]
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Fruit salad",
+        "body": [
+         "Apples",
+         "Grapes",
+         "Pears"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click Undo twice. The first click brings back the title, and the second click brings back Pears.</p>"
+    }
+   ],
+   "remember": [
+    "Click a placeholder, then type.",
+    "Press Ctrl + Z to undo a mistake and Ctrl + Y to redo it."
+   ]
+  },
+  {
+   "id": "adding-slides",
+   "lesson": "adding-slides",
+   "title": "Adding slides and moving between them",
+   "intro": "<p>Give each idea its own slide. A new slide goes after the slide that is open, so open the right slide first.</p>",
+   "terms": [],
+   "steps": [
+    "Click the thumbnail of the slide that should come before the new one.",
+    "Press <kbd>Ctrl</kbd> + <kbd>M</kbd>.",
+    "Type the title and the points.",
+    "Click a thumbnail, or press <kbd>Page Up</kbd> and <kbd>Page Down</kbd>, to go to other slides."
+   ],
+   "powerpoint": {
+    "path": "Home > New Slide",
+    "win": "Ctrl + M",
+    "mac": "Command + Shift + N",
+    "note": "Use the Mac keys in PowerPoint itself. In some web browsers they open a private window."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/where-a-new-slide-goes.svg",
+     "alt": "Before: slide 1 is Pets and slide 2 is Dogs, and slide 1 is open. After pressing Ctrl and M: slide 1 is Pets, slide 2 is a new slide, and Dogs has moved down to slide 3",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Before the last slide",
+    "intro": "<p>Open slide 2 and add a slide. It should come before <strong>The end</strong>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "A Day at Sea",
+       "subtitle": "By Finn"
+      },
+      {
+       "layout": "content",
+       "title": "Morning",
+       "body": [
+        "We saw dolphins"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "The end",
+       "body": [
+        "Thank you"
+       ]
+      }
+     ],
+     "tools": [
+      "new"
+     ]
+    },
+    "explain": [
+     "Slide 2 was open, so the new slide is slide 3.",
+     "The end has moved down to slide 4.",
+     "If the slide is in the wrong place, press <kbd>Ctrl</kbd> + <kbd>Z</kbd> and try again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Adding a slide without looking which one is open",
+     "why": "The new slide can land in the wrong place.",
+     "right": "Click the slide that comes before it, then add"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more at the end",
+     "task": "<p>Add a slide at the end with the title <strong>Thank you</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "My New Bike",
+        "subtitle": "By Lea"
+       },
+       {
+        "layout": "content",
+        "title": "What it is like",
+        "body": [
+         "Blue",
+         "Fast"
+        ]
+       }
+      ],
+      "tools": [
+       "new"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "My New Bike",
+        "subtitle": "By Lea"
+       },
+       {
+        "layout": "content",
+        "title": "What it is like",
+        "body": [
+         "Blue",
+         "Fast"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": []
+       }
+      ]
+     },
+     "explain": "<p>Open slide 2 first, then press Ctrl + M. Slide 3 has only a title, and that is fine.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Split the slide",
+     "task": "<p>Slide 1 has two ideas. Give <strong>What it drinks</strong> its own slide, with the point <strong>Clean water</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "What it eats",
+        "body": [
+         "Seeds",
+         "What it drinks",
+         "Clean water"
+        ]
+       }
+      ],
+      "tools": [
+       "new"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "What it eats",
+        "body": [
+         "Seeds"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it drinks",
+        "body": [
+         "Clean water"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Delete the last two lines, add a slide and type them there. The first line becomes the title.</p>"
+    }
+   ],
+   "remember": [
+    "Press Ctrl + M to add a new slide.",
+    "Click a thumbnail to go to a slide."
+   ]
+  },
+  {
+   "id": "running-the-slide-show",
+   "lesson": "running-the-slide-show",
+   "title": "Running the slide show",
+   "intro": "<p>The slide show is what your audience sees. The slide fills the screen, and the ribbon and thumbnails are hidden.</p>",
+   "terms": [
+    {
+     "term": "Slide show",
+     "say": "Your slides shown one at a time on the full screen."
+    }
+   ],
+   "steps": [
+    "Press <kbd>F5</kbd> to start from the first slide, or <kbd>Shift</kbd> + <kbd>F5</kbd> to start from the slide that is open.",
+    "Click, or press the <kbd>Right arrow</kbd> or the space bar, for the next slide.",
+    "Press the <kbd>Left arrow</kbd> to go back.",
+    "Press <kbd>Esc</kbd> to end the show."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > From Beginning",
+    "win": "F5",
+    "mac": "Command + Shift + Return",
+    "note": "On some laptops you hold the <kbd>Fn</kbd> key and press <kbd>F5</kbd>. To end the show, press <kbd>Esc</kbd>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/slide-show.svg",
+     "alt": "On the left, the PowerPoint window with the ribbon, thumbnails and a slide. On the right, the slide show, where only the slide fills the screen. F5 starts the show from the first slide, Shift and F5 starts it from the slide that is open, and Esc ends it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try all the keys",
+    "intro": "<p>Click the slide and press <kbd>F5</kbd>. Go forward, go back and end the show. Then open slide 3 and press <kbd>Shift</kbd> + <kbd>F5</kbd>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Lost Umbrellas",
+       "subtitle": "A short talk"
+      },
+      {
+       "layout": "content",
+       "title": "Where we find them",
+       "body": [
+        "On the bus",
+        "In the hall"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "What to do",
+       "body": [
+        "Ask at the office"
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "F5 started with Lost Umbrellas.",
+     "Shift + F5 started with slide 3.",
+     "After the last slide there is a black screen. One more click ends the show."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Giving a talk while the ribbon and thumbnails are showing",
+     "why": "The slide is small, and everyone can see what comes next.",
+     "right": "Start the slide show before you begin"
+    },
+    {
+     "wrong": "Running the show for the first time in front of the audience",
+     "why": "You may find an empty slide or a slip when it is too late to fix it.",
+     "right": "Run the whole show before the day"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Spot the slip",
+     "task": "<p>Run the show and look for a spelling slip. End the show and fix it.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Trip to the Lake",
+        "subtitle": "By Yuki"
+       },
+       {
+        "layout": "content",
+        "title": "What we saw",
+        "body": [
+         "Ducks",
+         "A sailing baot"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Trip to the Lake",
+        "subtitle": "By Yuki"
+       },
+       {
+        "layout": "content",
+        "title": "What we saw",
+        "body": [
+         "Ducks",
+         "A sailing boat"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>On slide 2, <strong>baot</strong> should be <strong>boat</strong>. Big slides make slips easy to see.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The empty slide",
+     "task": "<p>Run the show and find the empty slide. Give it the title <strong>What it costs</strong> and the point <strong>It is free</strong>. Then run the show again.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess Club",
+        "subtitle": "By Eli"
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": []
+       },
+       {
+        "layout": "content",
+        "title": "When",
+        "body": [
+         "Tuesdays at four"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess Club",
+        "subtitle": "By Eli"
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "It is free"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "When",
+        "body": [
+         "Tuesdays at four"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The empty slide was slide 2.</p>"
+    }
+   ],
+   "remember": [
+    "Press F5 to start the show from the first slide.",
+    "Press Esc to end it."
+   ]
+  },
+  {
+   "id": "saving-a-presentation",
+   "lesson": "saving-a-presentation",
+   "title": "Saving a presentation",
+   "intro": "<p>Saving keeps your slides so you can open them again. Choose a clear name and a sensible folder the first time. After that, save often.</p><p>For a file kept in OneDrive, AutoSave can do this for you.</p>",
+   "terms": [
+    {
+     "term": ".pptx",
+     "say": "The ending of a normal PowerPoint file name."
+    },
+    {
+     "term": "AutoSave",
+     "say": "Saves your changes for you while you work on a file kept online in OneDrive."
+    }
+   ],
+   "steps": [
+    "Press <kbd>Ctrl</kbd> + <kbd>S</kbd>.",
+    "Type a name that says what is in the file.",
+    "Choose the folder it belongs in.",
+    "Click Save. PowerPoint adds .pptx for you.",
+    "Press <kbd>Ctrl</kbd> + <kbd>S</kbd> again after each bit of work."
+   ],
+   "powerpoint": {
+    "path": "File > Save As",
+    "win": "Ctrl + S",
+    "mac": "Command + S",
+    "note": "The first time you save, PowerPoint asks for a name and a place. After that, <kbd>Ctrl</kbd> + <kbd>S</kbd> saves the same file again. For a file in OneDrive, the menu says <strong>Save a Copy</strong> in place of Save As."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/pptx-file-name.svg",
+     "alt": "A Documents folder with two folders inside it, School and Home. The file garden-talk.pptx is in the School folder. The name garden-talk says what is in the file, and the ending .pptx shows it is a PowerPoint file",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/autosave-slides.svg",
+     "alt": "Two ways a presentation is saved. For a file on this computer, you save your changes with Ctrl and S. For a file in OneDrive, AutoSave is on and PowerPoint saves for you every few seconds",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Save, change, save again",
+    "intro": "<p>Save these slides in Documents. Then add a word and look at the red bar at the top. Save again.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Picnic Plan",
+       "subtitle": "Saturday"
+      }
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "OneDrive - Home"
+      ],
+      "name": "Presentation1"
+     }
+    },
+    "explain": [
+     "After the first save, the bar shows the file name.",
+     "When you type, it says <strong>Changes not saved</strong> until you save again.",
+     "Use <strong>Save As</strong> to choose the OneDrive folder. Then your changes are saved for you."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Presentation1",
+     "why": "This name does not say what is in the file.",
+     "right": "picnic-plan"
+    },
+    {
+     "wrong": "talk 3/4",
+     "why": "A file name on Windows cannot have a / in it.",
+     "right": "talk-3-april"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A clear name",
+     "task": "<p>Save this presentation with a name that says what is in it, in the <strong>Science</strong> folder.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How Magnets Work",
+        "subtitle": "By Tara"
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Science"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How Magnets Work",
+        "subtitle": "By Tara"
+       }
+      ]
+     },
+     "explain": "<p>The slide stays the same. A good name is <strong>magnets-talk</strong>. The red bar should say <strong>Saved to Science</strong>.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Change it and save again",
+     "task": "<p>Save the presentation as <strong>bus-trip</strong> in Documents. Then change <strong>8:10</strong> to <strong>8:25</strong> and save again.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Bus trip",
+        "body": [
+         "We leave at 8:10"
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "School"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Bus trip",
+        "body": [
+         "We leave at 8:25"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The second time, Ctrl + S saves straight away and does not ask for a name. The red bar should not say <strong>Changes not saved</strong>.</p>"
+    }
+   ],
+   "remember": [
+    "Press Ctrl + S to save.",
+    "Give each file a name that says what is in it."
+   ]
+  }
+ ]
+}
