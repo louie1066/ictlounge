@@ -1,5 +1,5 @@
 /* Video Converter (content/tools/video-converter.html).
-   Re-encodes old videos (AVI, MPEG, WMV, FLV, MOV ...) to H.264 or H.265 in an MP4 file, using FFmpeg compiled to
+   Switches videos between MP4, MKV, MOV, WebM, AVI, WMV and MPEG (see FORMATS), using FFmpeg compiled to
    WebAssembly (ffmpeg.wasm, multi-thread build, in js/vendor/ffmpeg/, see LICENSE.md there). Nothing is uploaded: the video
    is read straight from the visitor's file (WORKERFS), converted in web workers, and the new file is offered as a download.
    The multi-thread build needs SharedArrayBuffer, so the page must be "cross-origin isolated". GitHub Pages cannot send the
@@ -19,6 +19,27 @@
   var MAX_BYTES = 2 * 1024 * 1024 * 1024;
   // codec: [ffmpeg encoder, name in the FFmpeg log, default CRF, preset for Faster, preset for Slower]
   var CODECS = { h264: ["libx264", "h264", 23, "veryfast", "medium"], h265: ["libx265", "hevc", 28, "ultrafast", "fast"] };
+  // Formats. video/audio: codecs that belong in this kind of file. copy: they can be moved into it without converting them again.
+  // choose: the visitor can pick H.264 or H.265. enc: the video encoder if not. sound: the audio encoder.
+  // max2: the audio encoder only does mono and stereo.
+  var FORMATS = {
+    mp4: { name: "MP4", exts: ["mp4", "m4v"], mime: "video/mp4", copy: true, choose: true, video: ["h264", "hevc", "av1"], audio: ["aac", "mp3"],
+           sound: ["aac"], extra: ["-movflags", "+faststart"] },   // faststart: starts playing before it has fully downloaded
+    mkv: { name: "MKV", exts: ["mkv"], mime: "video/x-matroska", copy: true, choose: true, video: ["h264", "hevc", "av1", "vp8", "vp9", "mpeg2video"],
+           audio: ["aac", "mp3", "ac3", "eac3", "dts", "flac", "opus", "vorbis"], sound: ["aac"], extra: [] },
+    mov: { name: "MOV", exts: ["mov", "qt"], mime: "video/quicktime", copy: true, choose: true, video: ["h264", "hevc", "prores"], audio: ["aac", "mp3"],
+           sound: ["aac"], extra: ["-movflags", "+faststart"] },
+    webm: { name: "WebM", exts: ["webm"], mime: "video/webm", copy: true, video: ["vp8", "vp9", "av1"], audio: ["opus", "vorbis"],
+            enc: "vp8", sound: ["libvorbis", "-ar", "48000"], max2: true, extra: [] },
+    avi: { name: "AVI", exts: ["avi", "divx"], mime: "video/x-msvideo", video: ["mpeg4", "msmpeg4v3", "mjpeg"], audio: ["mp3"],
+           enc: "mpeg4", sound: ["libmp3lame", "-ar", "48000"], max2: true, extra: ["-vtag", "XVID"] },
+    wmv: { name: "WMV", exts: ["wmv", "asf"], mime: "video/x-ms-wmv", video: ["wmv1", "wmv2", "wmv3", "vc1"], audio: ["wmav1", "wmav2", "wmapro"],
+           enc: "wmv2", sound: ["wmav2", "-ar", "44100"], max2: true, extra: ["-f", "asf"] },
+    mpg: { name: "MPEG", exts: ["mpg", "mpeg", "vob"], mime: "video/mpeg", video: ["mpeg1video", "mpeg2video"], audio: ["mp2", "ac3"],
+           enc: "mpeg2video", sound: ["mp2", "-ar", "48000"], max2: true, extra: ["-f", "vob"] }
+  };
+  var QSCALE = { small: "7", balanced: "4", high: "2" };  // picture quality for the older encoders (lower is better)
+  var VP8 = { small: ["20", 0.06], balanced: ["12", 0.1], high: ["6", 0.18] };   // CRF and the most bits per pixel
   var QUALITY = { small: 4, balanced: 0, high: -4 };      // added to the CRF (a lower CRF means a better picture)
 
   // Threads: more threads than this crash x264 in ffmpeg.wasm (its worker pool has 32 workers)
@@ -36,7 +57,8 @@
   }
 
   var q = function (sel) { return root.querySelector(sel); };
-  var fileInput = q("[data-file]"), codecSel = q("[data-codec]"), qualitySel = q("[data-quality]");
+  var fileInput = q("[data-file]"), formatSel = q("[data-format]"), codecSel = q("[data-codec]"), qualitySel = q("[data-quality]");
+  var codecBox = q("[data-codec-box]");
   var sizeSel = q("[data-size]"), speedSel = q("[data-speed]");
   var startBtn = q("[data-start]"), stopBtn = q("[data-stop]"), resetBtn = q("[data-reset]");
   var message = q("[data-message]"), progress = q("[data-progress]"), bar = q("[data-bar]");
@@ -143,7 +165,7 @@
     onLog = function (m) { lines.push(m); };
     return ffmpeg.exec(["-hide_banner", "-i", path]).then(function () {
       onLog = null;
-      var text = lines.join("\n"), info = { duration: 0, vcodec: null, interlaced: false, w: 0, h: 0, acodec: null, channels: 2 };
+      var text = lines.join("\n"), info = { duration: 0, vcodec: null, interlaced: false, w: 0, h: 0, fps: 25, turned: false, acodecs: [], channels: 2 };
       var d = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(text);
       if (d) { info.duration = Number(d[1]) * 3600 + Number(d[2]) * 60 + Number(d[3]); }
       lines.forEach(function (line) {
@@ -153,10 +175,13 @@
           info.interlaced = /(top|bottom)( coded)? first/.test(v[2]);
           var s = /\s(\d{2,5})x(\d{2,5})[\s,]/.exec(v[2]);
           if (s) { info.w = Number(s[1]); info.h = Number(s[2]); }
+          var f = /,\s*([\d.]+) fps/.exec(v[2]);
+          if (f) { info.fps = Math.min(60, Number(f[1])) || 25; }
         }
         var a = /Stream #.*?Audio:\s*([A-Za-z0-9_]+)(.*)/.exec(line);
-        if (a && !info.acodec) {
-          info.acodec = a[1];
+        if (/displaymatrix: rotation of/.test(line) && !/rotation of -?0(\.0+)? /.test(line)) { info.turned = true; }
+        if (a) { info.acodecs.push(a[1]); }
+        if (a && info.acodecs.length === 1) {
           var ch = /,\s*(mono|stereo|[\d.]+(?:\(side\))?|\d+ channels)\s*,/.exec(a[2]);
           info.channels = !ch ? 2 : ch[1] === "mono" ? 1 : ch[1] === "stereo" ? 2 : parseFloat(ch[1]) > 2 ? 6 : 2;
         }
@@ -168,27 +193,62 @@
 
   // ---------- The FFmpeg command ----------
 
-  function buildArgs(input, output, info) {
-    var c = CODECS[codecSel.value];
-    var crf = c[2] + QUALITY[qualitySel.value];
-    var preset = speedSel.value === "small" ? c[4] : c[3];
-    var vf = [];
-    // Interlaced video (DVD, TV, camcorder) has stripes on moving things: yadif removes them from flagged frames only
-    if (info.interlaced || info.vcodec === "mpeg2video" || info.vcodec === "dvvideo") { vf.push("yadif=mode=0:deint=interlaced"); }
-    var maxH = Number(sizeSel.value);
-    if (maxH && info.h > maxH) { vf.push("scale=-2:" + maxH); }
-    else { vf.push("scale=trunc(iw/2)*2:trunc(ih/2)*2"); }   // the yuv420p picture format needs an even width and height
-    var args = ["-hide_banner", "-filter_threads", "1", "-threads", "2", "-fflags", "+genpts", "-i", input, "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "0",
-                "-vf", vf.join(","), "-c:v", c[0], "-crf", String(crf), "-preset", preset, "-pix_fmt", "yuv420p"];
-    if (codecSel.value === "h265") {   // hvc1: plays on Apple devices
-      args.push("-x265-params", "log-level=error:pools=" + CORES + ":frame-threads=" + (CORES > 2 ? 2 : 1), "-tag:v", "hvc1");
-    } else {
-      args.push("-threads", String(CORES));
+  function extOf(name) { return (/\.([^.]+)$/.exec(name) || ["", ""])[1].toLowerCase(); }
+
+  // What to do with a video: "same" (it is already what was asked for), "copy" (move the picture into the new kind of file
+  // without converting it again: quick, no quality lost) or "encode" (make the picture again).
+  function plan(info, ext) {
+    var f = FORMATS[formatSel.value], maxH = Number(sizeSel.value);
+    var wanted = f.choose && codecSel.value !== "auto" ? [CODECS[codecSel.value][1]] : f.video;
+    if (wanted.indexOf(info.vcodec) < 0 || (maxH && info.h > maxH) || qualitySel.value === "small") { return "encode"; }
+    var soundFits = info.acodecs.every(function (a) { return f.audio.indexOf(a) >= 0; });
+    if (f.exts.indexOf(ext) >= 0 && soundFits) { return "same"; }
+    // AVI and MPEG files have poor timing information, so their pictures are not copied. This FFmpeg cannot store
+    // "turn the picture" (phone videos) in an MKV file, so those are converted. Striped (interlaced) video is cleaned up.
+    var oldFile = FORMATS.avi.exts.concat(FORMATS.mpg.exts).indexOf(ext) >= 0;
+    return f.copy && !oldFile && !info.interlaced && !(info.turned && !/^(mp4|mov)$/.test(formatSel.value)) ? "copy" : "encode";
+  }
+
+  function videoArgs(info) {
+    var f = FORMATS[formatSel.value];
+    if (!f.choose) {
+      if (f.enc === "vp8") {
+        var v = VP8[qualitySel.value], maxH = Number(sizeSel.value), k = maxH && info.h > maxH ? maxH / info.h : 1;
+        var rate = Math.max(300000, Math.round(info.w * info.h * k * k * info.fps * v[1]));
+        return ["-c:v", "libvpx", "-crf", v[0], "-b:v", String(rate), "-deadline", speedSel.value === "small" ? "good" : "realtime",
+                "-cpu-used", speedSel.value === "small" ? "3" : "8", "-threads", String(CORES), "-fpsmax", "60"];
+      }
+      return ["-c:v", f.enc, "-q:v", QSCALE[qualitySel.value], "-fpsmax", "60"];   // old formats cannot store odd phone frame rates
     }
-    if (info.acodec === "aac") { args.push("-c:a", "copy"); }
-    else if (info.acodec) { args.push("-c:a", "aac", "-b:a", info.channels > 2 ? "384k" : "160k"); }
-    args.push("-movflags", "+faststart", output);   // faststart: the video starts playing before it has fully downloaded
-    return args;
+    var h265 = codecSel.value === "h265", c = CODECS[h265 ? "h265" : "h264"];
+    var args = ["-c:v", c[0], "-crf", String(c[2] + QUALITY[qualitySel.value]), "-preset", speedSel.value === "small" ? c[4] : c[3]];
+    return args.concat(h265 ? ["-x265-params", "log-level=error:pools=" + CORES + ":frame-threads=" + (CORES > 2 ? 2 : 1)] : ["-threads", String(CORES)]);
+  }
+
+  function buildArgs(input, output, info, how) {
+    var f = FORMATS[formatSel.value];
+    var args = ["-hide_banner", "-filter_threads", "1", "-threads", "2", "-fflags", "+genpts", "-i", input, "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "0"];
+    if (how === "copy") { args.push("-c:v", "copy"); }
+    else {
+      var vf = [], maxH = Number(sizeSel.value);
+      // Interlaced video (DVD, TV, camcorder) has stripes on moving things: yadif removes them from flagged frames only
+      if (info.interlaced || info.vcodec === "mpeg2video" || info.vcodec === "dvvideo") { vf.push("yadif=mode=0:deint=interlaced"); }
+      if (maxH && info.h > maxH) { vf.push("scale=-2:" + maxH); }
+      else { vf.push("scale=trunc(iw/2)*2:trunc(ih/2)*2"); }   // the yuv420p picture format needs an even width and height
+      args = args.concat(["-vf", vf.join(",")], videoArgs(info), ["-pix_fmt", "yuv420p"]);
+    }
+    if (/^(mp4|mov)$/.test(formatSel.value) && (how === "copy" ? info.vcodec === "hevc" : codecSel.value === "h265")) {
+      args.push("-tag:v", "hvc1");   // plays on Apple devices
+    }
+    if (info.acodecs.length) {
+      if (info.acodecs.every(function (a) { return f.audio.indexOf(a) >= 0; })) { args.push("-c:a", "copy"); }
+      else {
+        args.push("-c:a"); args = args.concat(f.sound);
+        args.push("-b:a", info.channels > 2 && !f.max2 ? "384k" : "160k");
+        if (f.max2) { args.push("-ac", info.channels === 1 ? "1" : "2"); }
+      }
+    }
+    return args.concat(f.extra, [output]);
   }
 
   // ---------- The list of videos ----------
@@ -217,10 +277,10 @@
   // ---------- Converting ----------
 
   function convertOne(it, index) {
-    var file = it.file, c = CODECS[codecSel.value];
+    var file = it.file, f = FORMATS[formatSel.value], ext = extOf(file.name), how;
     var label = "Video " + (index + 1) + " of " + items.length + ": " + file.name;
     if (file.size > MAX_BYTES) { return Promise.resolve(); }
-    var out = "/out.mp4", started = Date.now();
+    var out = "/out." + formatSel.value, started = Date.now();
     cell(it.row, 3, "Reading...");
     setBar(0, label + " - reading the video");
     return ffmpeg.createDir("/in").catch(function () { return null; }).then(function () {
@@ -228,11 +288,12 @@
     }).then(function () {
       return probe("/in/" + file.name);
     }).then(function (info) {
-      if (info.vcodec === c[1]) {
-        cell(it.row, 3, "Already " + (codecSel.value === "h265" ? "H.265" : "H.264") + ", not changed");
+      how = plan(info, ext);
+      if (how === "same") {
+        cell(it.row, 3, "Already " + f.name + ", not changed");
         return null;
       }
-      cell(it.row, 3, "Converting...");
+      cell(it.row, 3, how === "copy" ? "Switching..." : "Converting...");
       onLog = function (m) {
         var t = /time=\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(m);
         if (!t || !info.duration) { return; }
@@ -241,14 +302,19 @@
         var left = done > 0.02 ? spent / done - spent : 0;
         setBar(done, label + " - " + Math.round(Math.min(done, 1) * 100) + "%" + (left ? ", about " + timeText(left) + " left" : ""));
       };
-      return ffmpeg.exec(buildArgs("/in/" + file.name, out, info)).then(function (code) {
+      return ffmpeg.exec(buildArgs("/in/" + file.name, out, info, how)).then(function (code) {
+        if (code === 0 || how !== "copy") { return code; }
+        how = "encode";            // the picture could not be moved as it is, so convert it instead
+        cell(it.row, 3, "Converting...");
+        return ffmpeg.exec(buildArgs("/in/" + file.name, out, info, how));
+      }).then(function (code) {
         onLog = null;
         if (code !== 0) { throw new Error("FFmpeg could not convert this video."); }
         return ffmpeg.readFile(out);
       }).then(function (data) {
         ffmpeg.deleteFile(out).catch(function () { return null; });
-        var blob = new Blob([data], { type: "video/mp4" });
-        var name = (file.name.replace(/\.[^.]+$/, "") || "video") + "_" + codecSel.value + ".mp4";
+        var blob = new Blob([data], { type: f.mime });
+        var name = (file.name.replace(/\.[^.]+$/, "") || "video") + (ext === formatSel.value ? "_new." : ".") + formatSel.value;
         it.url = URL.createObjectURL(blob);
         cell(it.row, 2, bytesText(blob.size) + " (" + Math.round(blob.size / file.size * 100) + "%)");
         it.row.cells[3].textContent = "";
@@ -259,15 +325,17 @@
         a.textContent = "Download";
         a.setAttribute("aria-label", "Download " + name);
         it.row.cells[3].appendChild(a);
-        it.row.cells[3].appendChild(document.createTextNode(" " + timeText((Date.now() - started) / 1000)));
+        it.row.cells[3].appendChild(document.createTextNode(" " + timeText((Date.now() - started) / 1000) +
+          (how === "copy" ? ", same picture quality" : "")));
       });
     }).catch(function (err) {
       onLog = null;
       if (stopped) { throw err; }
-      cell(it.row, 3, "Failed: " + (err && err.message ? err.message : "unknown error") + " (see the technical details)");
+      cell(it.row, 3, "Failed: " + (err && err.message ? err.message : "the converter stopped unexpectedly") + " (see the technical details)");
       showLog();
     }).then(function () {
-      if (ffmpeg && !stopped) { return ffmpeg.unmount("/in").catch(function () { return null; }); }
+      // Each video gets a fresh converter: one that is used again and again runs out of memory and crashes
+      if (ffmpeg && !stopped) { ffmpeg.terminate(); ffmpeg = null; }
     });
   }
 
@@ -280,7 +348,7 @@
     busy = on;
     startBtn.hidden = on;
     stopBtn.hidden = !on;
-    [fileInput, codecSel, qualitySel, sizeSel, speedSel].forEach(function (el) { el.disabled = on; });
+    [fileInput, formatSel, codecSel, qualitySel, sizeSel, speedSel].forEach(function (el) { el.disabled = on; });
     progress.hidden = !on;
   }
 
@@ -295,8 +363,11 @@
     setMessage("");
     progress.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
     setBar(0, coreUrls ? "Starting the converter..." : "Getting the converter ready (about 10 MB, only the first time)...");
-    var chain = loadFFmpeg();
-    items.forEach(function (it, i) { chain = chain.then(function () { if (!stopped) { return convertOne(it, i); } }); });
+    var chain = Promise.resolve();
+    items.forEach(function (it, i) {
+      chain = chain.then(function () { if (!stopped) { return loadFFmpeg(); } })
+        .then(function () { if (!stopped) { return convertOne(it, i); } });
+    });
     chain.then(function () {
       setBusy(false);
       var ok = items.filter(function (it) { return it.url; }).length;
@@ -328,6 +399,10 @@
     setMessage(!items.length ? "" : big ? "Videos over 2 GB are too big for a browser and will be skipped."
       : items.length + (items.length === 1 ? " video" : " videos") + " ready. Choose the settings, then click Convert.", big);
   });
+  // Only MP4, MKV and MOV have a choice of codec
+  function showCodec() { codecBox.hidden = !FORMATS[formatSel.value].choose; }
+  formatSel.addEventListener("change", showCodec);
+  showCodec();
   startBtn.addEventListener("click", start);
   stopBtn.addEventListener("click", stop);
   resetBtn.addEventListener("click", function () {
@@ -335,7 +410,7 @@
     clearDownloads();
     items = [];
     fileInput.value = "";
-    codecSel.value = "h264"; qualitySel.value = "balanced"; sizeSel.value = "0"; speedSel.value = "fast";
+    formatSel.value = "mp4"; codecSel.value = "auto"; showCodec(); qualitySel.value = "balanced"; sizeSel.value = "0"; speedSel.value = "fast";
     showList();
     details.hidden = true;
     startBtn.disabled = true;

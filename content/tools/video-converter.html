@@ -3,8 +3,10 @@
 <div class="nt-controls">
 <div class="nt-wide"><label for="vc-file">Choose one or more videos (AVI, MPEG, MP4, MOV, WMV, FLV, MKV and more)</label>
 <input type="file" id="vc-file" class="pdf-text" data-file multiple accept="video/*,.avi,.mpg,.mpeg,.vob,.wmv,.asf,.flv,.f4v,.3gp,.divx,.mkv,.mov,.m4v,.ts,.mts,.m2ts,.rm,.rmvb,.ogv,.dv,.webm"></div>
-<div><label for="vc-codec">Convert to</label>
-<select id="vc-codec" class="pdf-text" data-codec><option value="h264" selected>H.264 MP4 (plays almost everywhere)</option><option value="h265">H.265 MP4 (smaller file, slower)</option></select></div>
+<div><label for="vc-format">Change to</label>
+<select id="vc-format" class="pdf-text" data-format><option value="mp4" selected>MP4 (plays almost everywhere)</option><option value="mkv">MKV</option><option value="mov">MOV (Apple QuickTime)</option><option value="webm">WebM (for web pages)</option><option value="avi">AVI (older Windows)</option><option value="wmv">WMV (Windows Media)</option><option value="mpg">MPEG (.mpg)</option></select></div>
+<div data-codec-box><label for="vc-codec">Video codec</label>
+<select id="vc-codec" class="pdf-text" data-codec><option value="auto" selected>Automatic (quickest)</option><option value="h264">H.264 (plays anywhere)</option><option value="h265">H.265 (smaller, slower)</option></select></div>
 <div><label for="vc-quality">Quality</label>
 <select id="vc-quality" class="pdf-text" data-quality><option value="small">Smaller file</option><option value="balanced" selected>Balanced</option><option value="high">Better picture</option></select></div>
 <div><label for="vc-size">Picture size</label>
@@ -29,12 +31,27 @@
 <h2>How to convert a video</h2>
 <ol>
 <li>Click <strong>Choose one or more videos</strong> and pick the files from your device.</li>
-<li>Choose <strong>H.264</strong> or <strong>H.265</strong>. If you are not sure, choose H.264.</li>
-<li>Choose the quality, the picture size and the speed, or leave them as they are.</li>
+<li>Under <strong>Change to</strong>, choose the format you want. If you are not sure, choose MP4.</li>
+<li>Leave the other settings as they are, or change the codec, quality, picture size and speed.</li>
 <li>Click <strong>Convert</strong>. The first time, the tool downloads its converter (about 10 MB). After that it starts straight away.</li>
 <li>When a video is ready, click <strong>Download</strong> next to it.</li>
 </ol>
 <p>Your videos are converted inside your own browser. They are never uploaded.</p>
+
+<h2>Which video format should I choose?</h2>
+<p>A video <strong>format</strong> is the kind of file that holds the picture and the sound together. You can tell the format from the letters at the end of the file name, such as .mp4 or .avi.</p>
+<div class="table-wrap"><table class="lesson-table">
+<thead><tr><th scope="col">Format</th><th scope="col">Good for</th></tr></thead>
+<tbody>
+<tr><td>MP4</td><td>Almost everything: phones, computers, TVs, websites and PowerPoint.</td></tr>
+<tr><td>MKV</td><td>Storing films on a computer. Some phones, TVs and programs cannot open it.</td></tr>
+<tr><td>MOV</td><td>Apple devices and Apple video editing programs.</td></tr>
+<tr><td>WebM</td><td>Videos on web pages. It is free for anyone to use.</td></tr>
+<tr><td>AVI</td><td>Older Windows programs and older players.</td></tr>
+<tr><td>WMV</td><td>Older Windows programs, such as old versions of PowerPoint.</td></tr>
+<tr><td>MPEG</td><td>Older players and DVD programs.</td></tr>
+</tbody>
+</table></div>
 
 <h2>H.264 or H.265?</h2>
 <p>A <strong>codec</strong> is the method a computer uses to squeeze a video into a smaller file. Old videos often use codecs such as DivX, Xvid, MPEG-2 or Windows Media Video, which many new phones and TVs cannot play.</p>
@@ -46,15 +63,18 @@
 <tr><td>Bigger files.</td><td>Smaller files, often close to half the size, for the same picture quality.</td></tr>
 </tbody>
 </table></div>
+<p><strong>Automatic</strong> keeps the picture exactly as it is when the new format allows it. This takes seconds and no quality is lost. If the picture has to be converted for MP4, MKV or MOV, Automatic uses H.264. If a new MP4 will not play on an older device, convert the original again and choose H.264.</p>
 <p>x264 and x265 are the free programs that make H.264 and H.265 videos. This tool uses them.</p>
 
 <h2>Good to know</h2>
 <ul>
 <li>Converting a video is hard work for a computer. A browser is slower than a desktop program, so a long video can take a long time. Keep this page open until it finishes.</li>
-<li>To make it faster, choose <strong>H.264</strong>, <strong>Faster</strong> and a smaller picture size.</li>
+<li>To make it faster, choose <strong>Automatic</strong>, <strong>Faster</strong> and a smaller picture size.</li>
 <li>It works best on a laptop or desktop computer. Phones may run out of memory with big videos.</li>
 <li>Videos bigger than 2 GB are too big for a browser. Use a desktop program such as HandBrake for those.</li>
 <li>Old interlaced video (from DVDs, TV recordings and camcorders) has thin stripes when things move. The tool removes them for you.</li>
-<li>Sound is kept. If it is not AAC sound, it is changed to AAC so it plays everywhere.</li>
-<li>Your original files are not changed. Each new video gets <em>_h264</em> or <em>_h265</em> added to its name.</li>
+<li>Sound is kept. It is changed only if the new format needs a different kind of sound. Subtitles that can be switched on and off are not kept.</li>
+<li>AVI, WMV and MPEG are older formats. New files in these formats are often two to three times bigger than an MP4.</li>
+<li>If a video is already in the format you chose, the tool leaves it alone. To make it smaller, set the quality to <strong>Smaller file</strong> or choose a smaller picture size.</li>
+<li>Your original files are not changed. The new video has the same name with a new ending, such as .mkv.</li>
 </ul>
