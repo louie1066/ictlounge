@@ -51,4 +51,15 @@ p.text(350, 50, "3-month average", 20, True); p.path("M232 44H262", stroke=AMBER
 p.rect(14, 282, 452, 46, GREEN); p.text(240, 314, "What is the trend?", 21, True)
 c.add(4, "section-4-trend.svg", p)
 
+# 5 Combining and Cleaning Data
+p = Pic("Two messy emails, one in capital letters and one with spaces, become one clean row: ben.hughes with a tick")
+for y, t, col in ((22, "  BEN.HUGHES  ", RED), (84, "Ben.Hughes ", RED)):
+    p.rect(70, y, 340, 48, col); p.text(240, y + 32, t.strip(), 24, True, mono=True)
+p.line("M240 140V172"); p.text(262, 164, "TRIM and LOWER", 18, True, anchor="start")
+p.rect(70, 180, 340, 56, GREEN, sw=4); p.text(226, 217, "ben.hughes", 27, True, mono=True)
+p.path("M346 208L358 222L384 192", stroke=GREEN[1], sw=6)
+p.text(240, 262, "2 rows, but only 1 person", 19, True)
+p.rect(14, 282, 452, 46, BLUE); p.text(240, 314, "Clean it, then count it", 21, True)
+c.add(5, "section-5-clean.svg", p)
+
 c.patch()

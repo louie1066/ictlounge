@@ -38,7 +38,12 @@
    "file": "section-4.json",
    "notes": "notes-4.json",
    "db": "shop-small"},
-  {"number": 5, "title": "Combining and Cleaning Data", "summary": "Put lists together, find who came back and who left, and tidy a messy customer list."},
+  {"number": 5,
+     "picture": {"src": "sql-course-3/section-5-clean.svg", "width": 480, "height": 340,
+                 "alt": "Two messy emails, one in capital letters and one with spaces, become one clean row: ben.hughes with a tick"}, "title": "Combining and Cleaning Data", "summary": "Put lists together, find who came back and who left, and tidy a messy customer list.",
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "db": "shop-extra"},
   {"number": 6, "title": "Rules That Run Themselves", "summary": "Let the database change the stock for you when something is sold, with triggers."},
   {"number": 7, "title": "Faster Queries", "summary": "Read a longer query plan, and rewrite a slow query so that it runs much faster."},
   {"number": 8, "title": "Final Project: Shop Analyst", "summary": "Plan and write two full reports for the shop, and build a table that looks after itself."}
