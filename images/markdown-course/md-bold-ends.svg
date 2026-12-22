@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Marks go at both ends and touch the words. **Stop!** works and shows Stop! in bold. ** Stop!** has a space just inside the first marks, and **Stop! has no marks at the end. Both of these show the stars on the page.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Marks touch the words, at both ends</text>
+  <rect x="20" y="62" width="600" height="110" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="48" cy="112" r="15" fill="#15803d"/><path d="M41 112l5 6l9-11" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <rect x="76" y="76" width="230" height="70" rx="8" fill="#0b1220"/>
+  <text x="94.0" y="119.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <text x="109.0" y="119.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <text x="124.0" y="119.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">S</text>
+  <text x="139.0" y="119.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">t</text>
+  <text x="154.0" y="119.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">o</text>
+  <text x="169.0" y="119.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">p</text>
+  <text x="184.0" y="119.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">!</text>
+  <text x="199.0" y="119.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <text x="214.0" y="119.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <path d="M316 111H358" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="370" y="76" width="232" height="70" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="392" y="120" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Stop!</text>
+  <text x="191" y="165" font-size="18" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">both ends, no space</text>
+  <rect x="20" y="184" width="600" height="110" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="48" cy="234" r="15" fill="#b91c1c"/><path d="M42 228l12 12M54 228l-12 12" stroke="#ffffff" stroke-width="4"/>
+  <rect x="76" y="198" width="230" height="70" rx="8" fill="#0b1220"/>
+  <rect x="124.0" y="211" width="13.0" height="44" rx="3" fill="none" stroke="#fca5a5" stroke-width="3"/>
+  <text x="94.0" y="241.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <text x="109.0" y="241.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <text x="139.0" y="241.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">S</text>
+  <text x="154.0" y="241.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">t</text>
+  <text x="169.0" y="241.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">o</text>
+  <text x="184.0" y="241.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">p</text>
+  <text x="199.0" y="241.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">!</text>
+  <text x="214.0" y="241.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <text x="229.0" y="241.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <path d="M316 233H358" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="370" y="198" width="232" height="70" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="392" y="242" font-size="26" text-anchor="start" fill="#1e293b" xml:space="preserve">** Stop!**</text>
+  <text x="191" y="287" font-size="18" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">a space after the first marks</text>
+  <rect x="20" y="306" width="600" height="110" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="48" cy="356" r="15" fill="#b91c1c"/><path d="M42 350l12 12M54 350l-12 12" stroke="#ffffff" stroke-width="4"/>
+  <rect x="76" y="320" width="230" height="70" rx="8" fill="#0b1220"/>
+  <rect x="199.0" y="333" width="28.0" height="44" rx="3" fill="none" stroke="#fca5a5" stroke-width="3"/>
+  <text x="94.0" y="363.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <text x="109.0" y="363.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">*</text>
+  <text x="124.0" y="363.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">S</text>
+  <text x="139.0" y="363.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">t</text>
+  <text x="154.0" y="363.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">o</text>
+  <text x="169.0" y="363.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">p</text>
+  <text x="184.0" y="363.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">!</text>
+  <path d="M316 355H358" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="370" y="320" width="232" height="70" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="392" y="364" font-size="26" text-anchor="start" fill="#1e293b" xml:space="preserve">**Stop!</text>
+  <text x="191" y="409" font-size="18" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no marks at the end</text>
+  <text x="320" y="456" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Stars on the page? Check both ends.</text>
+</svg>

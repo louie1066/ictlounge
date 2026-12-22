@@ -1,0 +1,681 @@
+{
+ "title": "Section 2 Notes: Text and Lists",
+ "summary": "Detailed notes for Section 2 of Markdown Basic: bold and italic text, crossed-out text, showing marks, bullet lists, numbered lists, lists inside lists, quotes and dividing lines, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "bold-and-italic",
+   "lesson": "bold-and-italic",
+   "title": "Bold and italic",
+   "intro": "<p><strong>Bold</strong> text is thick and dark, and makes important words stand out. <strong>Italic</strong> text slopes, and is often used for the titles of books and films. Put stars at both ends of the words: two for bold, one for italic and three for both. Do not leave a space just inside the marks.</p>",
+   "terms": [
+    {
+     "term": "Bold",
+     "say": "Thick, dark text for important words. Put ** at both ends."
+    },
+    {
+     "term": "Italic",
+     "say": "Sloping text, often used for titles of books and films. Put * at both ends."
+    }
+   ],
+   "steps": [
+    "Find the words you want to change.",
+    "Type <code>**</code>, <code>*</code> or <code>***</code> straight before the first word.",
+    "Type the same marks straight after the last word.",
+    "Press <strong>Run</strong>. If you can see stars on the page, check both ends."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-bold-italic.svg",
+     "alt": "Three ways to mark text. Two stars at each end, **Stop!**, make bold text. One star at each end, *Moon Cat*, makes italic text. Three stars at each end, ***Very hot***, make text that is both bold and italic."
+    },
+    {
+     "src": "markdown-course/md-bold-ends.svg",
+     "alt": "Marks go at both ends and touch the words. **Stop!** works and shows Stop! in bold. ** Stop!** has a space just inside the first marks, and **Stop! has no marks at the end. Both of these show the stars on the page."
+    }
+   ],
+   "example": {
+    "title": "a warning and a film",
+    "intro": "<p>Click <strong>Try it</strong>. Make the word ice bold and italic, then press Run.</p>",
+    "code": [
+     "**Slow down!** There is ice.",
+     "",
+     "We saw *Sea Dogs* on Friday."
+    ],
+    "explain": [
+     "<code>**</code> at both ends makes Slow down! bold.",
+     "<code>*</code> at both ends puts Sea Dogs in italics."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "** Slow down!**",
+     "why": "There is a space after the first two stars, so the stars show on the page.",
+     "right": "**Slow down!**"
+    },
+    {
+     "wrong": "**Slow down!",
+     "why": "There are no marks at the end, so nothing is bold.",
+     "right": "**Slow down!**"
+    },
+    {
+     "wrong": "**Slow* down!",
+     "why": "Two stars at the start need two stars at the end.",
+     "right": "**Slow** down!"
+    }
+   ],
+   "remember": [
+    "Use <code>**</code> for bold, <code>*</code> for italic and <code>***</code> for both.",
+    "Put the same marks at both ends, with no space just inside them."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make it bold",
+     "task": "<p>Make the word <strong>now</strong> bold.</p>",
+     "starter": [
+      "Shut the door now."
+     ],
+     "solution": [
+      "Shut the door **now**."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The full stop goes after the marks, because it is not part of the bold word.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix both lines",
+     "task": "<p>Stars show on the page. Fix both lines.</p>",
+     "starter": [
+      "** Free** cake!",
+      "",
+      "I love *Star Boy."
+     ],
+     "solution": [
+      "**Free** cake!",
+      "",
+      "I love *Star Boy*."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 1 had a space just inside the marks.</li><li>Line 3 had no star at the end.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "All three",
+     "task": "<p>Write three sentences: one with bold text, one with italic text and one with both.</p>",
+     "starter": [
+      "# My Day"
+     ],
+     "solution": [
+      "# My Day",
+      "",
+      "I got up **early**.",
+      "",
+      "I read *Moon Cat*.",
+      "",
+      "It was ***so good***."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your sentences can be different.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "crossed-out-and-escape",
+   "lesson": "crossed-out-and-escape",
+   "title": "Crossed-out text and showing marks",
+   "intro": "<p><strong>Crossed-out text</strong> has a line through it, to show that something has changed. Put two <code>~</code> signs at both ends. To show a mark on the page, <strong>escape</strong> it: type a backslash <code>\\</code> straight before it. The mark shows and the backslash does not.</p>",
+   "terms": [
+    {
+     "term": "Crossed-out text",
+     "say": "Text with a line through it, to show it has changed. Put ~~ at both ends."
+    },
+    {
+     "term": "Escape",
+     "say": "To type \\ before a mark, so the mark shows on the page."
+    }
+   ],
+   "steps": [
+    "To cross out words, type <code>~~</code> before the first word and after the last word.",
+    "To show a mark, type <code>\\</code> straight before it.",
+    "If you want to show two marks, such as a pair of stars, type a <code>\\</code> before each one.",
+    "Press Run and check that the right words have changed."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-crossed-out.svg",
+     "alt": "A price that has changed. You type ~~£10~~ £8. The page shows £10 with a line through it, then £8."
+    },
+    {
+     "src": "markdown-course/md-escape.svg",
+     "alt": "What a backslash does before a mark. # is called hash makes a big heading that says is called hash. With a backslash before the #, the page shows # is called hash as normal text. The backslash is not on the page."
+    }
+   ],
+   "example": {
+    "title": "a new time and a hash",
+    "intro": "<p>Click <strong>Try it</strong>. Delete the <code>\\</code> on the last line and press Run to see what it does.</p>",
+    "code": [
+     "Swimming: ~~Monday~~ Tuesday",
+     "",
+     "\\# is called hash."
+    ],
+    "explain": [
+     "Monday has <code>~~</code> at both ends, so it is crossed out.",
+     "The <code>\\</code> stops the <code>#</code> from making a heading."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "~Monday~ Tuesday",
+     "why": "There is only one ~ at each end. Use two.",
+     "right": "~~Monday~~ Tuesday"
+    },
+    {
+     "wrong": "~~Monday Tuesday",
+     "why": "There are no marks after Monday, so nothing is crossed out.",
+     "right": "~~Monday~~ Tuesday"
+    },
+    {
+     "wrong": "/# is called hash.",
+     "why": "This is a forward slash, so it shows on the page. Use a backslash.",
+     "right": "\\# is called hash."
+    }
+   ],
+   "remember": [
+    "Put <code>~~</code> at both ends to cross out text.",
+    "Type <code>\\</code> before a mark to show the mark on the page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Old price",
+     "task": "<p>Cross out <strong>£5</strong>.</p>",
+     "starter": [
+      "Cake: £5 £3"
+     ],
+     "solution": [
+      "Cake: ~~£5~~ £3"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the old price is between the marks.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Show the stars",
+     "task": "<p>Make the page show <strong>*smiles*</strong> with its stars, not in italics.</p>",
+     "starter": [
+      "Ana says: *smiles* Hello!"
+     ],
+     "solution": [
+      "Ana says: \\*smiles\\* Hello!"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each star needs its own backslash.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A year at the start",
+     "task": "<p>This line should say 2026. A great year! but it has turned into a numbered list. Make it normal text.</p>",
+     "starter": [
+      "2026. A great year!"
+     ],
+     "solution": [
+      "2026\\. A great year!"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A number, a full stop and a space at the start of a line make a list.</li><li>The <code>\\</code> before the full stop stops this.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "bullet-lists",
+   "lesson": "bullet-lists",
+   "title": "Bullet lists",
+   "intro": "<p>Use a <strong>bullet list</strong> for things that can go in any order. Each <strong>list item</strong> goes on its own line and starts with a dash and a space. You can use <code>*</code> or <code>+</code> instead of a dash, but use the same mark for the whole list. Leave a blank line after the list.</p>",
+   "terms": [
+    {
+     "term": "Bullet list",
+     "say": "A list where the order does not matter. Start each line with - and a space."
+    },
+    {
+     "term": "List item",
+     "say": "One thing in a list. Each item has its own line."
+    }
+   ],
+   "steps": [
+    "Leave a blank line before the list.",
+    "Type <code>-</code>, a space, then the first item.",
+    "Press Enter once and do the same for the next item.",
+    "After the last item, press Enter twice before you write more text."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-bullet-list.svg",
+     "alt": "A bullet list. You type - Eggs, - Milk and - Bread on three lines. The page shows the three words with a round dot before each one. A label points to the space after the first dash."
+    }
+   ],
+   "example": {
+    "title": "a packing list",
+    "intro": "<p>Click <strong>Try it</strong>. Add one more thing to pack.</p>",
+    "code": [
+     "For the beach:",
+     "",
+     "- Towel",
+     "- Hat",
+     "- Water",
+     "",
+     "The bus leaves at 10."
+    ],
+    "explain": [
+     "Each line that starts with <code>- </code> is one bullet.",
+     "The blank line keeps the last sentence out of the list."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "-Towel\n-Hat",
+     "why": "There is no space after the dash, so there is no list.",
+     "right": "- Towel\n- Hat"
+    },
+    {
+     "wrong": "- Towel\n- Hat\nWe leave at 10.",
+     "why": "There is no blank line after the list, so the sentence joins the last item.",
+     "right": "- Towel\n- Hat\n\nWe leave at 10."
+    },
+    {
+     "wrong": "- Towel\n* Hat",
+     "why": "The mark changes, so Markdown starts a second list.",
+     "right": "- Towel\n- Hat"
+    }
+   ],
+   "remember": [
+    "Start each item with <code>-</code>, then a space.",
+    "Use the same mark for the whole list."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make a list",
+     "task": "<p>Turn the three animals into a bullet list.</p>",
+     "starter": [
+      "Cat",
+      "Dog",
+      "Fish"
+     ],
+     "solution": [
+      "- Cat",
+      "- Dog",
+      "- Fish"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each line needs a dash and a space.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Out of the list",
+     "task": "<p>Move <strong>See you there!</strong> out of the list.</p>",
+     "starter": [
+      "- Games",
+      "- Music",
+      "See you there!"
+     ],
+     "solution": [
+      "- Games",
+      "- Music",
+      "",
+      "See you there!"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The blank line ends the list.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Bold in a list",
+     "task": "<p>Write a list of three party foods. Make the first one bold.</p>",
+     "starter": [
+      "# Party Food"
+     ],
+     "solution": [
+      "# Party Food",
+      "",
+      "- **Pizza**",
+      "- Grapes",
+      "- Cake"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Bold and italic marks work inside a list item.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "numbered-lists",
+   "lesson": "numbered-lists",
+   "title": "Numbered lists",
+   "intro": "<p>Use a <strong>numbered list</strong> when the order matters, such as steps or a top ten. Start each line with a number, a full stop and a space. The first number sets the start. After that, Markdown counts up by one, whatever numbers you type.</p>",
+   "terms": [
+    {
+     "term": "Numbered list",
+     "say": "A list where the order matters, such as steps. Start each line with a number, a full stop and a space."
+    }
+   ],
+   "steps": [
+    "Leave a blank line before the list.",
+    "Type <code>1.</code>, a space, then the first step.",
+    "Press Enter once and type <code>2.</code>, a space and the next step.",
+    "Press Run and check that the numbers are right."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-numbered-start.svg",
+     "alt": "Markdown counts for you. On the left, a list typed as 1, 1, 1 shows on the page as 1, 2, 3. On the right, a list typed as 5, 6, 9 shows on the page as 5, 6, 7. The first number sets the start."
+    }
+   ],
+   "example": {
+    "title": "plant a seed",
+    "intro": "<p>Click <strong>Try it</strong>. Add a new step between 1 and 2. Do not change the other numbers. The page still counts correctly.</p>",
+    "code": [
+     "1. Fill a pot with soil.",
+     "2. Push in the seed.",
+     "3. Add water."
+    ],
+    "explain": [
+     "The steps have numbers because they must be done in order.",
+     "The first number is 1, so the list starts at 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "1.Fill a pot.\n2.Add water.",
+     "why": "There is no space after the full stop, so there is no list.",
+     "right": "1. Fill a pot.\n2. Add water."
+    },
+    {
+     "wrong": "2. Fill a pot.\n3. Add water.",
+     "why": "The first number is 2, so the list starts at 2.",
+     "right": "1. Fill a pot.\n2. Add water."
+    },
+    {
+     "wrong": "1: Fill a pot.\n2: Add water.",
+     "why": "A colon does not make a list. Use a full stop.",
+     "right": "1. Fill a pot.\n2. Add water."
+    }
+   ],
+   "remember": [
+    "Use numbers when the order matters.",
+    "The first number sets the start. Markdown counts up from there."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix the spaces",
+     "task": "<p>Fix the list so that it shows two steps.</p>",
+     "starter": [
+      "1.Sit down.",
+      "2.Listen."
+     ],
+     "solution": [
+      "1. Sit down.",
+      "2. Listen."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The space goes after the full stop.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Start at 4",
+     "task": "<p>This is the second half of a list. Make it start at <strong>4</strong>.</p>",
+     "starter": [
+      "1. Turn left.",
+      "2. Cross the road."
+     ],
+     "solution": [
+      "4. Turn left.",
+      "5. Cross the road."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first number sets the start.</li><li>Typing 5 on the next line is not needed, but it makes the text easier to read.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "My top three",
+     "task": "<p>Write a title and your top three songs, films or games, in order.</p>",
+     "starter": [
+      "# My Top Three"
+     ],
+     "solution": [
+      "# My Top Three",
+      "",
+      "1. Space Race",
+      "2. Farm Life",
+      "3. Word Hunt"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your list can be different.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "lists-inside-lists",
+   "lesson": "lists-inside-lists",
+   "title": "Lists inside lists",
+   "intro": "<p>A <strong>nested list</strong> is a list inside another list. <strong>Indent</strong> the inner items with spaces. Line up the inner mark with the first letter of the item above it. That is two spaces under <code>-</code> and three spaces under <code>1.</code> Press <strong>Show spaces</strong> to count them.</p>",
+   "terms": [
+    {
+     "term": "Nested list",
+     "say": "A list inside another list."
+    },
+    {
+     "term": "Indent",
+     "say": "To put spaces at the start of a line, which moves the text to the right."
+    }
+   ],
+   "steps": [
+    "Type the main item, such as <code>- Fruit</code>.",
+    "On the next line, type spaces until you are under the F of Fruit.",
+    "Type <code>-</code>, a space, then the inner item.",
+    "To go back to the main list, start the next line with no spaces."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-nested-list.svg",
+     "alt": "A list inside a list. You type - Fruit, then - Apples and - Pears with two spaces before each dash, then - Bread. The page shows Apples and Pears moved to the right, under Fruit. Bread is back at the left."
+    },
+    {
+     "src": "markdown-course/md-indent-line-up.svg",
+     "alt": "How far to indent. Under - Fruit, the inner dash needs two spaces, so it lines up with the F of Fruit. Under 1. Mix, the inner dash needs three spaces, so it lines up with the M of Mix."
+    }
+   ],
+   "example": {
+    "title": "tools for each step",
+    "intro": "<p>Click <strong>Try it</strong>. Add a bullet inside step 2, such as <code>- a brush</code>.</p>",
+    "code": [
+     "1. Draw the plan. Use:",
+     "   - paper",
+     "   - a pencil",
+     "2. Paint it."
+    ],
+    "explain": [
+     "The bullets have three spaces before the dash, so they are inside step 1.",
+     "The numbers stay in one list: 1, then 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "1. Draw\n  - paper",
+     "why": "Two spaces are not enough under a number, so the bullet starts a new list.",
+     "right": "1. Draw\n   - paper"
+    },
+    {
+     "wrong": "- Fruit\n - Apples",
+     "why": "One space is not enough. Both items stay at the same level.",
+     "right": "- Fruit\n  - Apples"
+    },
+    {
+     "wrong": "- Fruit\n      - Apples",
+     "why": "Six spaces are too many, so the dash shows as text.",
+     "right": "- Fruit\n  - Apples"
+    }
+   ],
+   "remember": [
+    "Line up the inner mark with the first letter of the item above.",
+    "That is two spaces under <code>-</code> and three spaces under <code>1.</code>"
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Put it inside",
+     "task": "<p>Put <strong>Football</strong> and <strong>Tennis</strong> inside Sport.</p>",
+     "starter": [
+      "- Sport",
+      "- Football",
+      "- Tennis"
+     ],
+     "solution": [
+      "- Sport",
+      "  - Football",
+      "  - Tennis"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each inner item has two spaces before the dash.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Under a number",
+     "task": "<p>The bullets are outside step 1. Put them inside it.</p>",
+     "starter": [
+      "1. Pack:",
+      "  - water",
+      "  - a map",
+      "2. Start walking."
+     ],
+     "solution": [
+      "1. Pack:",
+      "   - water",
+      "   - a map",
+      "2. Start walking."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Under <code>1.</code> you need three spaces.</li><li>Steps 1 and 2 are now in the same list.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three levels",
+     "task": "<p>Make a list with three levels: <strong>Animals</strong>, then <strong>Birds</strong> inside it, then <strong>Owl</strong> inside Birds.</p>",
+     "starter": [
+      "- Animals"
+     ],
+     "solution": [
+      "- Animals",
+      "  - Birds",
+      "    - Owl"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Owl lines up with the B of Birds, so it needs four spaces.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "quotes-and-lines",
+   "lesson": "quotes-and-lines",
+   "title": "Quotes and dividing lines",
+   "intro": "<p>A <strong>quote</strong> shows words that someone else said or wrote. Start the line with <code>&gt;</code>. A <strong>dividing line</strong> goes across the page between two parts. Type <code>---</code> on its own line, with a blank line above it. Without the blank line, the text above turns into a heading.</p>",
+   "terms": [
+    {
+     "term": "Quote",
+     "say": "Words that someone said or wrote, set apart from your own. Start the line with &gt;."
+    },
+    {
+     "term": "Dividing line",
+     "say": "A line across the page between two parts. Type --- on its own line."
+    }
+   ],
+   "steps": [
+    "For a quote, type <code>&gt;</code>, a space, then the words.",
+    "If the quote has more lines, start each one with <code>&gt;</code>.",
+    "For a dividing line, press Enter twice, then type <code>---</code>.",
+    "Press Enter twice again and carry on."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-quote.svg",
+     "alt": "A quote. You type a > sign, a space, then Well done, team! The page shows the words moved in a little, with a grey bar on the left."
+    },
+    {
+     "src": "markdown-course/md-dividing-line.svg",
+     "alt": "Why the blank line matters. On the left, there is a blank line between Part one and ---, so the page shows Part one with a line under it. On the right, --- is straight under Part one, so Part one becomes a big heading and there is no dividing line."
+    }
+   ],
+   "example": {
+    "title": "a review and a line",
+    "intro": "<p>Click <strong>Try it</strong>. Delete the blank line above <code>---</code> and press Run to see what happens.</p>",
+    "code": [
+     "> The best park in town!",
+     "",
+     "It opens at 9.",
+     "",
+     "---",
+     "",
+     "Dogs are welcome."
+    ],
+    "explain": [
+     "The <code>&gt;</code> makes the first line a quote.",
+     "The blank line above <code>---</code> keeps It opens at 9. as normal text."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "It opens at 9.\n---",
+     "why": "There is no blank line above the dashes, so the text turns into a heading.",
+     "right": "It opens at 9.\n\n---"
+    },
+    {
+     "wrong": "It opens at 9.\n\n--",
+     "why": "Two dashes are not enough. Type three.",
+     "right": "It opens at 9.\n\n---"
+    },
+    {
+     "wrong": "< The best park!",
+     "why": "The sign points the wrong way. Use &gt;.",
+     "right": "> The best park!"
+    }
+   ],
+   "remember": [
+    "Start a quote with <code>&gt;</code>.",
+    "Leave a blank line above <code>---</code>, or the text above it becomes a heading."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make a quote",
+     "task": "<p>Turn the second sentence into a quote.</p>",
+     "starter": [
+      "My friend said:",
+      "",
+      "This game is great!"
+     ],
+     "solution": [
+      "My friend said:",
+      "",
+      "> This game is great!"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The <code>&gt;</code> goes at the start of the line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Get the line back",
+     "task": "<p>Lunch should be normal text with a line under it. Fix it.</p>",
+     "starter": [
+      "Lunch is at 12.",
+      "---",
+      "Art is at 1."
+     ],
+     "solution": [
+      "Lunch is at 12.",
+      "",
+      "---",
+      "",
+      "Art is at 1."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The blank line above <code>---</code> stops the heading.</li><li>The blank line below it is not needed, but it makes the text easier to read.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A quote with two lines",
+     "task": "<p>Write a quote with two lines: the words, then who said them. Use a line break, so that the name is on a new line.</p>",
+     "starter": [
+      "> Never stop asking why."
+     ],
+     "solution": [
+      "> Never stop asking why.\\",
+      "> Sam Star"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both lines start with <code>&gt;</code>.</li><li>The <code>\\</code> makes the line break, as in Section 1.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

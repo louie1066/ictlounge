@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_html_diagrams import INK, LINE, BLUE, PURPLE, GREEN, AMBER, RED, C_TEXT, svg, text, box, arrow, code_panel   # noqa: E402
 from make_md_section1 import ALT   # noqa: E402
+from make_md_section2 import ALT as ALT2   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "markdown-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -164,5 +165,135 @@ def section_1():
     write("md-project-plan", ALT["plan"], parts)
 
 
+def dark(x, y, w, rows, size=24, gap=36, pad=20, lit=()):
+    """A dark code box on an exact letter grid. rows: strings; {x} shows x as a mark (yellow). lit: (row, column, columns, colour) boxes
+    around letters or spaces."""
+    cw, h = size * .6, len(rows) * gap + 22
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#0b1220"/>']
+    for r, c, n, col in lit:
+        out.append(f'<rect x="{x + pad + c * cw:.1f}" y="{y + 11 + r * gap + 2}" width="{n * cw - 2:.1f}" height="{gap - 4}" rx="3" fill="none" stroke="{col}" stroke-width="3"/>')
+    for r, row in enumerate(rows):
+        c, on, base = 0, False, y + 11 + r * gap + gap / 2 + size * .34
+        for ch in row:
+            if ch in "{}":
+                on = ch == "{"
+                continue
+            if ch != " ":
+                esc = {"&": "&amp;", "<": "&lt;", ">": "&gt;"}.get(ch, ch)
+                out.append(f'<text x="{x + pad + c * cw:.1f}" y="{base:.1f}" font-size="{size}" font-family="Consolas, \'DejaVu Sans Mono\', monospace" fill="{MARK if on else C_TEXT}">{esc}</text>')
+            c += 1
+    return out
+
+
+def dot(x, y, words, size=23, ring=False):
+    """A bullet and its words, as on the page."""
+    shape = f'<circle cx="{x}" cy="{y - size * .32:.1f}" r="5" ' + (f'fill="none" stroke="{INK}" stroke-width="2"/>' if ring else f'fill="{INK}"/>')
+    return [shape, text(x + 16, y, words, size=size, anchor="start")]
+
+
+def rich(x, y, words, size, bold=False, italic=False):
+    return text(x, y, words, size=size, bold=bold, italic=italic, anchor="start")
+
+
+def section_2():
+    note = lambda s, y=450: text(320, y, s, size=22, bold=True, fill=PURPLE[1])
+    pair = lambda: [text(155, 86, "You type", size=21, bold=True, fill=BLUE[1]), text(490, 86, "The page shows", size=21, bold=True, fill=GREEN[1])]
+
+    # 1. Bold, italic, both
+    parts = [head("Stars change the text"), *pair()]
+    for k, (code, words, b, i, label) in enumerate((("{**}Stop!{**}", "Stop!", True, False, "bold"), ("{*}Moon Cat{*}", "Moon Cat", False, True, "italic"), ("{***}Very hot{***}", "Very hot", True, True, "bold and italic"))):
+        y = 102 + k * 106
+        parts += [*dark(20, y, 270, [code], size=25, gap=52, pad=18), arrow(f"M300 {y + 37}H348", width=5), box(360, y, 260, 74, PAPER, rx=8),
+                  rich(380, y + 47, words, 28, b, i), text(490, y + 96, label, size=19, fill=LINE)]
+    write("md-bold-italic", ALT2["bold"], parts + [note("The same stars go at both ends.", 454)])
+
+    # 2. Both ends, no space
+    parts = [head("Marks touch the words, at both ends")]
+    for k, (col, sign, code, shown, why, lit) in enumerate(((GREEN, tick, "{**}Stop!{**}", None, "both ends, no space", ()), (RED, cross, "{**} Stop!{**}", "** Stop!**", "a space after the first marks", ((0, 2, 1, "#fca5a5"),)), (RED, cross, "{**}Stop!", "**Stop!", "no marks at the end", ((0, 7, 2, "#fca5a5"),)))):
+        y = 62 + k * 122
+        parts += [box(20, y, 600, 110, col), sign(48, y + 50), *dark(76, y + 14, 230, [code], size=25, gap=48, pad=18, lit=lit), arrow(f"M316 {y + 49}H358", width=5),
+                  box(370, y + 14, 232, 70, PAPER, rx=8), rich(392, y + 58, shown or "Stop!", 26, not shown), text(191, y + 103, why, size=18, bold=True, fill=col[1])]
+    write("md-bold-ends", ALT2["ends"], parts + [note("Stars on the page? Check both ends.", 456)])
+
+    # 3. Crossed out
+    write("md-crossed-out", ALT2["strike"], [
+        head("Cross out what has changed"), *pair(), *dark(20, 104, 270, ["{~~}£10{~~} £8"], size=29, gap=84, pad=24), arrow("M302 157H348", width=5),
+        box(360, 104, 260, 106, PAPER, rx=8), text(394, 170, "£10", size=36, anchor="start"), f'<path d="M388 158H460" stroke="{RED[1]}" stroke-width="4"/>', text(486, 170, "£8", size=36, anchor="start"),
+        box(20, 260, 290, 140, AMBER), text(165, 304, "~~ at both ends", size=23, bold=True, fill=AMBER[1]), text(165, 342, "The ~ sign is called", size=20), text(165, 370, "a tilde. Type two.", size=20),
+        box(330, 260, 290, 140, GREEN), text(475, 304, "Old and new", size=23, bold=True, fill=GREEN[1]), text(475, 342, "Readers can see what", size=20), text(475, 370, "the price was before.", size=20),
+        note("Only the words between the marks change.")])
+
+    # 4. Escape
+    parts = [head("A backslash shows the mark")]
+    for y, col, code, label in ((66, AMBER, "{#} is called hash", "No backslash: # makes a heading"), (250, GREEN, "{\\}# is called hash", "Backslash first: # is normal text")):
+        parts += [box(20, y, 600, 166, col), text(40, y + 34, label, size=22, bold=True, anchor="start", fill=col[1]), *dark(38, y + 56, 280, [code], size=23, gap=62, pad=16),
+                  arrow(f"M326 {y + 98}H356", width=5), box(366, y + 56, 238, 84, PAPER, rx=8)]
+    parts += [text(380, 174, "is called hash", size=31, bold=True, anchor="start"), text(380, 355, "# is called hash", size=22, anchor="start"), note("The backslash does not show on the page.", 454)]
+    write("md-escape", ALT2["escape"], parts)
+
+    # 5. Bullets
+    parts = [head("A dash and a space for each item"), *pair(), *dark(20, 104, 270, ["{-} Eggs", "{-} Milk", "{-} Bread"], size=28, gap=50, pad=28, lit=((0, 1, 1, "#86efac"),)), arrow("M302 190H348", width=5), box(360, 104, 260, 172, PAPER, rx=8)]
+    for k, w in enumerate(("Eggs", "Milk", "Bread")):
+        parts += dot(396, 150 + k * 50, w, 27)
+    parts += [box(20, 320, 270, 92, GREEN), text(155, 358, "Leave a space here", size=22, bold=True, fill=GREEN[1]), text(155, 390, "after every dash", size=20),
+              box(360, 320, 260, 92, BLUE), text(490, 358, "Any order is fine", size=22, bold=True, fill=BLUE[1]), text(490, 390, "so use bullets", size=20),
+              '<path d="M73 318V166" stroke="#86efac" stroke-width="3" stroke-dasharray="6 5"/>', note("One item on each line.")]
+    write("md-bullet-list", ALT2["bullets"], parts)
+
+    # 6. Counting
+    parts = [head("The first number sets the start")]
+    for x, col, typed_, shown in ((20, BLUE, (1, 1, 1), (1, 2, 3)), (330, GREEN, (5, 6, 9), (5, 6, 7))):
+        parts += [box(x, 62, 290, 350, col), text(x + 145, 94, "You type", size=20, bold=True, fill=col[1]),
+                  *dark(x + 20, 106, 250, ["{%d.} %s" % (n, w) for n, w in zip(typed_, ("Red", "Blue", "Green"))], size=24, gap=34, pad=22, lit=((0, 0, 2, "#86efac"),)),
+                  arrow(f"M{x + 145} 236V262", width=5), text(x + 250, 256, "page", size=20, bold=True, fill=col[1], anchor="end"), box(x + 20, 272, 250, 124, PAPER, rx=8)]
+        for k, (n, w) in enumerate(zip(shown, ("Red", "Blue", "Green"))):
+            parts.append(text(x + 46, 306 + k * 36, f"{n}. {w}", size=24, anchor="start"))
+    write("md-numbered-start", ALT2["numbers"], parts + [note("After the first number, Markdown counts up.")])
+
+    # 7. Nested
+    parts = [head("A list inside a list"), *pair(), *dark(20, 104, 270, ["{-} Fruit", "  {-} Apples", "  {-} Pears", "{-} Bread"], size=26, gap=50, pad=24, lit=((1, 0, 2, "#86efac"), (2, 0, 2, "#86efac"))),
+             arrow("M302 215H348", width=5), box(360, 104, 260, 222, PAPER, rx=8), f'<rect x="398" y="164" width="206" height="98" rx="8" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="2"/>',
+             *dot(388, 146, "Fruit", 26), *dot(420, 198, "Apples", 26, True), *dot(420, 246, "Pears", 26, True), *dot(388, 300, "Bread", 26),
+             box(20, 350, 600, 66, GREEN), text(320, 391, "Two spaces put Apples and Pears inside Fruit.", size=22, bold=True, fill=GREEN[1]), note("No spaces: Bread is back at the left.", 454)]
+    write("md-nested-list", ALT2["nested"], parts)
+
+    # 8. Line up
+    parts = [head("Line up with the first letter")]
+    for x, rows, n, title, target in ((20, ["{-} Fruit", "  {-} Apples"], 2, "Under a bullet: 2", "F"), (330, ["{1.} Mix", "   {-} eggs"], 3, "Under a number: 3", "M")):
+        cx = x + 16 + 24 + (n + .5) * 28 * .6
+        parts += [box(x, 64, 290, 334, BLUE), text(x + 145, 102, title, size=23, bold=True, fill=BLUE[1]), *dark(x + 16, 122, 258, rows, size=28, gap=60, pad=24, lit=((1, 0, n, "#86efac"),)),
+                  f'<path d="M{cx:.1f} 178V212" stroke="#fb923c" stroke-width="3" stroke-dasharray="6 4"/>',
+                  text(x + 145, 332, f"The dash is under the {target},", size=20), text(x + 145, 360, f"after {'two' if n == 2 else 'three'} spaces.", size=20)]
+    write("md-indent-line-up", ALT2["lineup"], parts + [note("The green box shows the spaces.")])
+
+    # 9. Quote
+    write("md-quote", ALT2["quote"], [
+        head("Show that the words are not yours"), text(320, 90, "You type", size=21, bold=True, fill=BLUE[1]), *dark(110, 104, 420, ["{>} Well done, team!"], size=29, gap=58, pad=30), arrow("M320 194V228", width=5),
+        text(320, 258, "The page shows", size=21, bold=True, fill=GREEN[1]), box(110, 272, 420, 100, PAPER, rx=8), '<rect x="140" y="292" width="7" height="60" fill="#94a3b8"/>', text(166, 332, "Well done, team!", size=27, anchor="start", fill="#475569"),
+        text(320, 410, "The bar tells readers that someone else said this.", size=21), note("One > at the start of the line.", 452)])
+
+    # 10. Dividing line or heading
+    parts = [head("Leave a blank line above ---")]
+    for x, col, sign, label, rows in ((20, GREEN, tick, "Blank line", ["Part one", "", "{---}"]), (330, RED, cross, "No blank line", ["Part one", "{---}"])):
+        parts += [box(x, 62, 290, 350, col), sign(x + 34, 94), text(x + 60, 102, label, size=23, bold=True, anchor="start", fill=col[1]), *dark(x + 20, 124, 250, rows, size=25, gap=36 if len(rows) == 3 else 54, pad=20),
+                  arrow(f"M{x + 145} 262V288", width=5), box(x + 20, 298, 250, 96, PAPER, rx=8)]
+    parts += ['<rect x="44" y="170" width="222" height="34" rx="4" fill="#14532d" stroke="#86efac" stroke-width="2"/>', text(155, 194, "blank line", size=18, fill="#dcfce7"),
+              text(60, 336, "Part one", size=22, anchor="start"), '<path d="M56 366H254" stroke="#94a3b8" stroke-width="5"/>', text(368, 358, "Part one", size=35, bold=True, anchor="start"),
+              text(165, 446, "A dividing line", size=22, bold=True, fill=GREEN[1]), text(475, 446, "A big heading", size=22, bold=True, fill=RED[1])]
+    write("md-dividing-line", ALT2["line"], parts)
+
+    # 11. Recipe card plan
+    parts = [head("Plan: Recipe card"), box(20, 58, 600, 406, PAPER), text(44, 98, "# Fruit Pancakes", size=25, bold=True, mono=True, anchor="start", fill=BLUE[1]), text(596, 98, "title", size=20, anchor="end", fill=LINE),
+             text(44, 128, "one line with bold and italic text", size=20, anchor="start")]
+    for y, h, col, s, a, b_ in ((144, 104, GREEN, "## You need", "- three or more bullets", "  - two or more inside one bullet"), (258, 80, AMBER, "## Steps", "1. three or more steps", None)):
+        parts += [box(40, y, 560, h, col), text(60, y + 33, s, size=22, bold=True, mono=True, anchor="start", fill=col[1]), text(60, y + 62, a, size=20, anchor="start")]
+        if b_:
+            parts.append(text(92, y + 90, b_.strip(), size=20, anchor="start"))
+    parts += [box(40, 350, 560, 98, PURPLE), text(60, 384, "---", size=24, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(140, 384, "a dividing line", size=20, anchor="start"),
+              text(60, 428, ">", size=24, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(140, 428, "a quote about the food", size=20, anchor="start")]
+    write("md-recipe-plan", ALT2["recipe"], parts)
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()

@@ -19,4 +19,22 @@ p.text(286, y0 + 144, "Hobbies", 25, True, anchor="start")
 p.text(286, y0 + 182, "I paint.", 19, anchor="start")
 c.add(1, "section-1-meet-markdown.svg", p)
 
+# 2 Text and Lists: bold and italic text, bullets, numbers and a quote on one page
+p = Pic("A finished page with a line of bold and italic text, a bullet list, a numbered list and a quote with a bar beside it, next to the marks **, *, -, 1. and > that make them")
+p.rect(14, 40, 92, 266, ("#0b1220", "#334155"), 8, 2)
+for y, mark in ((90, "** *"), (142, "-"), (208, "1."), (274, ">")):
+    p.text(60, y, mark, 23, True, mono=True, fill="#fcd34d")
+    p.line(f"M112 {y - 8}H140")
+y0 = p.window(150, 40, 316, 266)
+p.text(170, 92, "Bold", 22, True, anchor="start")
+p.text(232, 92, "and italic", 22, anchor="start", extra=' font-style="italic"')
+for y, words in ((132, "Eggs"), (160, "Milk")):
+    p.rect(176, y - 11, 9, 9, ("#1e293b", "#1e293b"), 4, 1)
+    p.text(198, y, words, 20, anchor="start")
+for y, words in ((200, "1. Mix"), (228, "2. Bake")):
+    p.text(172, y, words, 20, anchor="start")
+p.rect(172, 252, 6, 36, ("#94a3b8", "#94a3b8"), 0, 1)
+p.text(192, 277, "Best cake ever!", 20, anchor="start")
+c.add(2, "section-2-text-and-lists.svg", p)
+
 c.patch()
