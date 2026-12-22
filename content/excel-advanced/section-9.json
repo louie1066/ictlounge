@@ -1,0 +1,1956 @@
+{
+ "lessons": [
+  {
+   "id": "building-a-model",
+   "title": "Building a Model",
+   "summary": "Turn a plan into a model with clear inputs, two kinds of cost and a profit that updates by itself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Start with what you know",
+     "html": "<p>Lin wants to paint faces at a summer fair. Will she make money? A <strong>model</strong> can tell her before she spends anything.</p><p>First she lists her <strong>inputs</strong>. She knows the rent. But she can only guess how many people will come.</p><!--term--><ol><li>Click <strong>B3</strong>, type <strong>60</strong> and press <kbd>Enter</kbd>.</li><li>Look at column C. It tells you which numbers are sure.</li></ol>",
+     "terms": [
+      {
+       "word": "Assumption",
+       "say": "A number that you expect, but cannot be sure of, such as how many people will come.",
+       "eg": "40 customers"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Face painting table",
+       "A3": "Customers",
+       "B3": "40",
+       "A4": "Price for each face ($)",
+       "B4": "3",
+       "A5": "Paint for each face ($)",
+       "B5": "0.5",
+       "A6": "Table rent ($)",
+       "B6": "25",
+       "C3": "A guess",
+       "C4": "I choose",
+       "C5": "Shop price",
+       "C6": "Fair price"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 170,
+       "B": 46,
+       "C": 88
+      },
+      "target": [
+       "B3"
+      ],
+      "open": [
+       "B3"
+      ],
+      "bold": [
+       "A1"
+      ]
+     },
+     "excel": {
+      "path": "Home > Fill Color",
+      "note": "Give the inputs their own colour, such as pale yellow. Then everyone can see which cells they may change. You can also add an <strong>input message</strong> and protect the other cells (Section 1)."
+     },
+     "after": "<p>Nothing else changed, because the model has no formulas yet. They come next.</p>",
+     "remember": [
+      "Give every input its own cell, with a label and a unit.",
+      "Write your assumptions next to the model, so that other people can check them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A café plans a new menu. Which number is an assumption?",
+     "options": [
+      "How many people will buy soup each day",
+      "The rent in the signed contract",
+      "The number of tables in the room",
+      "The price printed on the menu"
+     ],
+     "answer": 0,
+     "explain": "Nobody can know how many people will buy soup. The café can only make a sensible guess.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Two kinds of cost",
+     "html": "<p>Lin pays for the table once. She pays for paint <strong>every time</strong> she paints a face.</p><!--term--><!--term--><!--term--><ol><li>Type <strong>80</strong> in <strong>B3</strong>. Which cost changes? Which one stays the same?</li><li>Type <strong>8</strong> in <strong>B3</strong>. What happens to the profit?</li></ol>",
+     "terms": [
+      {
+       "word": "Fixed cost",
+       "say": "A cost that stays the same, however many you sell.",
+       "eg": "Table rent: $25"
+      },
+      {
+       "word": "Variable cost",
+       "say": "A cost that goes up with every one you sell.",
+       "eg": "Paint: $0.50 for each face"
+      },
+      {
+       "word": "Profit",
+       "say": "The money left when you take all the costs away from the income.",
+       "eg": "120 − 20 − 25 = 75",
+       "mark": "75"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/income-costs-profit.svg",
+      "alt": "Income of 120 dollars is a long green bar. Under it, the same length is split into variable costs of 20 dollars, fixed costs of 25 dollars and a profit of 75 dollars",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Face painting table",
+       "A3": "Customers",
+       "B3": "40",
+       "A4": "Price for each face ($)",
+       "B4": "3",
+       "A5": "Paint for each face ($)",
+       "B5": "0.5",
+       "A6": "Table rent ($)",
+       "B6": "25",
+       "A8": "Income ($)",
+       "B8": "=B3*B4",
+       "A9": "Variable costs ($)",
+       "B9": "=B3*B5",
+       "A10": "Fixed costs ($)",
+       "B10": "=B6",
+       "A11": "Profit ($)",
+       "B11": "=B8-B9-B10"
+      },
+      "cols": 2,
+      "rows": 11,
+      "widths": {
+       "A": 168,
+       "B": 84
+      },
+      "target": [
+       "B3"
+      ],
+      "open": [
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "bold": [
+       "A1",
+       "A11",
+       "B11"
+      ]
+     },
+     "after": "<p>With 80 customers, the variable costs double to 40, but the fixed costs stay at 25. With only 8 customers, Lin <strong>loses</strong> 5 dollars, so the profit is <strong>-5</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=B3*B5",
+       "say": "Variable costs: number sold × cost of each one"
+      },
+      {
+       "code": "=B8-B9-B10",
+       "say": "Profit: income minus all the costs"
+      }
+     ],
+     "remember": [
+      "Profit = income − fixed costs − variable costs. A negative profit is a loss."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A baker sells 50 pies for $6 each. Each pie costs $2 to make. The oven rent is $80. What is the profit?",
+     "options": [
+      "$120",
+      "$200",
+      "$300",
+      "$220"
+     ],
+     "answer": 0,
+     "explain": "Income is 50 × 6 = 300. Variable costs are 50 × 2 = 100. Fixed costs are 80. 300 − 100 − 80 = 120.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Keep the numbers out of the formulas",
+     "html": "<p>This model looks right, but it has a hidden problem.</p><!--term--><ol><li>Change the price in <strong>B4</strong> to <strong>5</strong>. The income should go up. Does it?</li><li>Click <strong>B8</strong> and look at the formula bar.</li><li>Change B8 to <strong>=B3*B4</strong>. Now try another price.</li></ol>",
+     "terms": [
+      {
+       "word": "Hard-coded number",
+       "say": "A number typed inside a formula instead of in its own cell.",
+       "eg": "=B4*3",
+       "mark": "3"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Face painting table",
+       "A3": "Customers",
+       "B3": "40",
+       "A4": "Price for each face ($)",
+       "B4": "3",
+       "A5": "Paint for each face ($)",
+       "B5": "0.5",
+       "A6": "Table rent ($)",
+       "B6": "25",
+       "A8": "Income ($)",
+       "B8": "=B3*3",
+       "A9": "Variable costs ($)",
+       "B9": "=B3*B5",
+       "A10": "Fixed costs ($)",
+       "B10": "=B6",
+       "A11": "Profit ($)",
+       "B11": "=B8-B9-B10"
+      },
+      "cols": 2,
+      "rows": 11,
+      "widths": {
+       "A": 168,
+       "B": 84
+      },
+      "target": [
+       "B4",
+       "B8"
+      ],
+      "open": [
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B8"
+      ],
+      "bold": [
+       "A1",
+       "A11",
+       "B11"
+      ]
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: use the cell",
+      "note": "If the price is in B4, a formula with B4 in it earns the marks. A formula with the number typed in it often does not, even when the answer is right."
+     },
+     "after": "<p>The 3 was typed inside the formula, so the new price in B4 did nothing. With <strong>=B3*B4</strong>, the income always uses the price that you see.</p>",
+     "remember": [
+      "Do not type an input inside a formula. Use its cell reference."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "B3 holds the number of guests, B4 the price of a ticket, B5 the food for each guest and B6 the hall rent. Complete the formula for the profit.",
+     "code": [
+      "=[[B3]]*[[B4]]-B3*[[B5]]-[[B6]]"
+     ],
+     "extra": [
+      "B7",
+      "100"
+     ],
+     "explain": "Income is guests × price. Then take away the food for every guest and the rent, which you pay only once."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a dog walking service",
+     "html": "<p>Sam walks dogs in the school holidays. Finish the model.</p><ol><li><strong>B8</strong>: income.</li><li><strong>B9</strong>: variable costs.</li><li><strong>B10</strong>: fixed costs.</li><li><strong>B11</strong>: profit.</li></ol><p>Use cell references only. Do not type numbers in the formulas.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Dog walking",
+       "A3": "Walks",
+       "B3": "30",
+       "A4": "Price for each walk ($)",
+       "B4": "8",
+       "A5": "Treats for each ($)",
+       "B5": "0.75",
+       "A6": "Leads and bags ($)",
+       "B6": "40",
+       "A8": "Income ($)",
+       "A9": "Variable costs ($)",
+       "A10": "Fixed costs ($)",
+       "A11": "Profit ($)"
+      },
+      "cols": 2,
+      "rows": 11,
+      "widths": {
+       "A": 168,
+       "B": 84
+      },
+      "target": [
+       "B8",
+       "B9",
+       "B10",
+       "B11"
+      ],
+      "open": [],
+      "bold": [
+       "A1",
+       "A11"
+      ],
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Income is walks × price. Treats are the variable cost, because every walk needs them. Leads and bags are bought once.",
+     "checks": [
+      {
+       "type": "uses_ref",
+       "cell": "B8",
+       "label": "B8 uses B3 and B4",
+       "fail": "B8 should use B3 and B4. It has {got}.",
+       "refs": [
+        "B3",
+        "B4"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B8",
+       "label": "B8 shows 240",
+       "fail": "B8 should show 240. It shows {got}.",
+       "is": 240
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B9",
+       "label": "B9 uses B3 and B5",
+       "fail": "B9 should use B3 and B5. It has {got}.",
+       "refs": [
+        "B3",
+        "B5"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B9",
+       "label": "B9 shows 22.5",
+       "fail": "B9 should show 22.5. It shows {got}.",
+       "is": 22.5
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B10",
+       "label": "B10 uses B6",
+       "fail": "B10 should use B6. It has {got}.",
+       "refs": [
+        "B6"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B10",
+       "label": "B10 shows 40",
+       "fail": "B10 should show 40. It shows {got}.",
+       "is": 40
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B11",
+       "label": "B11 uses B8 and B9 and B10",
+       "fail": "B11 should use B8 and B9 and B10. It has {got}.",
+       "refs": [
+        "B8",
+        "B9",
+        "B10"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B11",
+       "label": "B11 shows 177.5",
+       "fail": "B11 should show 177.5. It shows {got}.",
+       "is": 177.5
+      }
+     ],
+     "solution": [
+      "B8: =B3*B4",
+      "B9: =B3*B5",
+      "B10: =B6",
+      "B11: =B8-B9-B10"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a hidden number",
+     "html": "<p>The car wash changed its soap to one that costs <strong>$1.20</strong> for each car, but the profit did not change.</p><ol><li>Find the formula with a hard-coded number and fix it.</li><li>The profit should be <strong>174</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Car wash",
+       "A3": "Cars",
+       "B3": "45",
+       "A4": "Price for each car ($)",
+       "B4": "7",
+       "A5": "Soap for each car ($)",
+       "B5": "1.2",
+       "A6": "Water and hoses ($)",
+       "B6": "87",
+       "A8": "Income ($)",
+       "B8": "=B3*B4",
+       "A9": "Variable costs ($)",
+       "B9": "=B3*0.8",
+       "A10": "Fixed costs ($)",
+       "B10": "=B6",
+       "A11": "Profit ($)",
+       "B11": "=B8-B9-B10"
+      },
+      "cols": 2,
+      "rows": 11,
+      "widths": {
+       "A": 168,
+       "B": 84
+      },
+      "target": [
+       "B8",
+       "B9",
+       "B10",
+       "B11"
+      ],
+      "open": [
+       "B8",
+       "B9",
+       "B10",
+       "B11"
+      ],
+      "bold": [
+       "A1",
+       "A11",
+       "B11"
+      ],
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Click each formula and look for a typed number. The soap price is in B5.",
+     "checks": [
+      {
+       "type": "uses_ref",
+       "cell": "B9",
+       "label": "B9 uses B3 and B5",
+       "fail": "B9 should use B3 and B5. It has {got}.",
+       "refs": [
+        "B3",
+        "B5"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B9",
+       "label": "B9 shows 54",
+       "fail": "B9 should show 54. It shows {got}.",
+       "is": 54
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B11",
+       "label": "B11 uses B8 and B9 and B10",
+       "fail": "B11 should use B8 and B9 and B10. It has {got}.",
+       "refs": [
+        "B8",
+        "B9",
+        "B10"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B11",
+       "label": "B11 shows 174",
+       "fail": "B11 should show 174. It shows {got}.",
+       "is": 174
+      }
+     ],
+     "solution": [
+      "B9: =B3*B5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scenarios",
+   "title": "Scenarios",
+   "summary": "Compare a bad day, a normal day and a great day, then switch between them with one click.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What if it rains?",
+     "html": "<p>A noodle van goes to a festival. The number of customers depends on the weather, so one answer is not enough. The owner makes one column for each kind of day.</p><!--term--><!--term--><!--term--><ol><li>Compare the three profits in row 8.</li><li>Change the customers on a rainy day in <strong>B4</strong> to <strong>120</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Scenario",
+       "say": "A set of input values for one possible situation.",
+       "eg": "Rainy day: 80 customers"
+      },
+      {
+       "word": "Worst case",
+       "say": "The scenario where things go as badly as you can expect.",
+       "eg": "Rainy: 80 customers"
+      },
+      {
+       "word": "Best case",
+       "say": "The scenario where things go as well as you can expect.",
+       "eg": "Sunny: 320 customers"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/three-scenarios.svg",
+      "alt": "Three cards for the noodle van. Rainy, the worst case: 80 customers and a loss of 120 dollars. Cloudy, the most likely case: 200 customers and a profit of 240 dollars. Sunny, the best case: 320 customers and a profit of 600 dollars",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Noodle van",
+       "A3": "Input",
+       "A4": "Customers",
+       "A5": "Spends ($)",
+       "A6": "Food each ($)",
+       "A7": "Pitch fee ($)",
+       "A8": "Profit ($)",
+       "B3": "Rainy",
+       "B4": "80",
+       "B5": "5",
+       "B6": "2",
+       "B7": "360",
+       "B8": "=B4*(B5-B6)-B7",
+       "C3": "Cloudy",
+       "C4": "200",
+       "C5": "5",
+       "C6": "2",
+       "C7": "360",
+       "C8": "=C4*(C5-C6)-C7",
+       "D3": "Sunny",
+       "D4": "320",
+       "D5": "5",
+       "D6": "2",
+       "D7": "360",
+       "D8": "=D4*(D5-D6)-D7"
+      },
+      "cols": 4,
+      "rows": 8,
+      "widths": {
+       "A": 118,
+       "B": 62,
+       "C": 66,
+       "D": 60
+      },
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "A8",
+       "B8",
+       "C8",
+       "D8"
+      ],
+      "open": [
+       "B4",
+       "C4",
+       "D4"
+      ],
+      "target": [
+       "B4"
+      ]
+     },
+     "excel": {
+      "path": "Data > Forecast > What-If Analysis > Scenario Manager",
+      "note": "Excel can also save scenarios for you. You give each one a name and its input values, then click <strong>Show</strong>. You do not need this tool here: scenarios in columns are easier to see and to check."
+     },
+     "after": "<p>With 120 customers on a rainy day, the profit is <strong>0</strong>. The formula in B8 did not change. Only the input did.</p>",
+     "remember": [
+      "A scenario changes the inputs. The formulas stay the same.",
+      "Try at least three scenarios: the worst case, the most likely case and the best case."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is different in the best case and the worst case of the same model?",
+     "options": [
+      "The input values",
+      "The formulas",
+      "The labels",
+      "The number of sheets"
+     ],
+     "answer": 0,
+     "explain": "Each scenario puts other numbers into the same formulas. That is why you can compare the results.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Pick a scenario from a list",
+     "html": "<p>Now the model shows only one scenario. A list in <strong>B1</strong> decides which one.</p><!--term--><ol><li>Click <strong>B1</strong> and choose <strong>Sunny</strong> from the list.</li><li>Click <strong>B2</strong> and read the formula. MATCH finds the column, and INDEX brings back the number.</li><li>Choose <strong>Cloudy</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Scenario picker",
+       "say": "A drop-down list that puts one scenario's numbers into the model.",
+       "eg": "Choose Sunny in B1"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/scenario-picker.svg",
+      "alt": "The word Sunny is chosen in a drop-down list. In the table under it, the Sunny column is coloured. An arrow takes its number, 320 customers, into the model",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Scenario",
+       "A2": "Customers",
+       "A5": "Input",
+       "A6": "Customers",
+       "B1": "Rainy",
+       "B2": "=INDEX($B$6:$D$6,MATCH($B$1,$B$5:$D$5,0))",
+       "B5": "Rainy",
+       "B6": "80",
+       "C5": "Cloudy",
+       "C6": "200",
+       "D5": "Sunny",
+       "D6": "320",
+       "A7": "Spends ($)",
+       "B7": "5",
+       "C7": "5",
+       "D7": "6",
+       "A8": "Food each ($)",
+       "B8": "2",
+       "A9": "Pitch fee ($)",
+       "B9": "360",
+       "A3": "Spends ($)",
+       "B3": "=INDEX($B$7:$D$7,MATCH($B$1,$B$5:$D$5,0))",
+       "A4": "Profit ($)",
+       "B4": "=B2*(B3-$B$8)-$B$9",
+       "C8": "2",
+       "D8": "2",
+       "C9": "360",
+       "D9": "360"
+      },
+      "cols": 4,
+      "rows": 9,
+      "widths": {
+       "A": 118,
+       "B": 62,
+       "C": 66,
+       "D": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A4",
+       "B4",
+       "A5",
+       "B5",
+       "C5",
+       "D5"
+      ],
+      "open": [
+       "B1"
+      ],
+      "target": [
+       "B1"
+      ],
+      "dv": [
+       {
+        "range": "B1",
+        "type": "list",
+        "source": "Rainy, Cloudy, Sunny"
+       }
+      ]
+     },
+     "after": "<p>On a sunny day people buy a drink too, so each one spends 6. One choice in B1 changes <strong>both</strong> inputs, and the profit is 920.</p>",
+     "cheat": [
+      {
+       "code": "=INDEX($B$6:$D$6,MATCH($B$1,$B$5:$D$5,0))",
+       "say": "Take the number from the column of the chosen scenario"
+      }
+     ],
+     "remember": [
+      "The names in the picker must match the scenario headings, or MATCH gives #N/A."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The list has the word Sunny, but someone changed the heading in the table to “Hot”. You choose Sunny. What do the formulas show?",
+     "options": [
+      "#N/A",
+      "0",
+      "The Rainy numbers",
+      "The last scenario"
+     ],
+     "answer": 0,
+     "explain": "MATCH looks for Sunny in the headings and cannot find it. #N/A means “not available”.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Two inputs at the same time",
+     "html": "<p>A school plans a quiz night. The price <strong>and</strong> the number of guests can change. One grid shows all nine results.</p><!--term--><ol><li>Click <strong>B7</strong>, then <strong>D9</strong>. Compare the two formulas.</li><li>Change the hall rent in <strong>B3</strong> to <strong>200</strong>. Every cell in the grid changes.</li></ol>",
+     "terms": [
+      {
+       "word": "What-if table",
+       "say": "A grid that shows the result for many pairs of inputs.",
+       "eg": "3 prices × 3 numbers of guests"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Quiz night",
+       "A2": "Food each ($)",
+       "A3": "Hall rent ($)",
+       "A5": "Profit ($)",
+       "A6": "Guests",
+       "A7": "40",
+       "A8": "60",
+       "A9": "80",
+       "B2": "1",
+       "B3": "120",
+       "B6": "4",
+       "B7": "=$A7*(B$6-$B$2)-$B$3",
+       "B8": "=$A8*(B$6-$B$2)-$B$3",
+       "B9": "=$A9*(B$6-$B$2)-$B$3",
+       "C6": "5",
+       "C7": "=$A7*(C$6-$B$2)-$B$3",
+       "C8": "=$A8*(C$6-$B$2)-$B$3",
+       "C9": "=$A9*(C$6-$B$2)-$B$3",
+       "D6": "6",
+       "D7": "=$A7*(D$6-$B$2)-$B$3",
+       "D8": "=$A8*(D$6-$B$2)-$B$3",
+       "D9": "=$A9*(D$6-$B$2)-$B$3"
+      },
+      "cols": 4,
+      "rows": 9,
+      "widths": {
+       "A": 120,
+       "B": 62,
+       "C": 62,
+       "D": 62
+      },
+      "bold": [
+       "A1",
+       "A5",
+       "A6",
+       "B6",
+       "C6",
+       "D6"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B6",
+       "C6",
+       "D6",
+       "A7",
+       "A8",
+       "A9"
+      ],
+      "target": [
+       "B3"
+      ]
+     },
+     "excel": {
+      "path": "Data > Forecast > What-If Analysis > Data Table",
+      "note": "“Scenario picker” and “what-if table” are our own simple names. Excel has a tool called <strong>Data Table</strong> that fills a grid like this one, but one formula with mixed references does the same job."
+     },
+     "after": "<p>With a rent of 200, a price of 4 needs more than 60 guests, because 60 guests give a loss of 20. The grid shows this at once.</p>",
+     "cheat": [
+      {
+       "code": "=$A7*(B$6-$B$2)-$B$3",
+       "say": "One formula for the whole grid"
+      }
+     ],
+     "remember": [
+      "In a what-if table, lock the column of the left input ($A9) and the row of the top input (B$8)."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "The numbers of guests are in A9:A11 and the prices are in B8:D8. The rent is in B2. Complete the formula in B9, so that you can copy it to the whole grid.",
+     "code": [
+      "=[[$A9]]*[[B$8]]-[[$B$2]]"
+     ],
+     "extra": [
+      "A$9",
+      "$B8",
+      "B2"
+     ],
+     "explain": "Guests are in column A, so lock the A. Prices are in row 8, so lock the 8. The rent is one cell, so lock both parts."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the kite shop",
+     "html": "<p>A kite shop sells more on windy days. Make the scenario picker work.</p><ol><li>In <strong>B2</strong>, show the number of <strong>kites</strong> for the scenario in B1. Use INDEX and MATCH.</li><li>In <strong>B3</strong>, do the same for the <strong>price</strong>.</li><li>In <strong>B4</strong>, work out the income.</li><li>Choose <strong>Windy</strong> in <strong>B1</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Scenario",
+       "A2": "Kites",
+       "A3": "Price ($)",
+       "A4": "Income ($)",
+       "A6": "Input",
+       "A7": "Kites",
+       "A8": "Price ($)",
+       "B1": "Calm",
+       "B6": "Calm",
+       "B7": "15",
+       "B8": "12",
+       "C6": "Breezy",
+       "C7": "40",
+       "C8": "14",
+       "D6": "Windy",
+       "D7": "70",
+       "D8": "15"
+      },
+      "cols": 4,
+      "rows": 8,
+      "widths": {
+       "A": 90,
+       "B": 74,
+       "C": 72,
+       "D": 70
+      },
+      "bold": [
+       "A1",
+       "A6",
+       "B6",
+       "C6",
+       "D6"
+      ],
+      "open": [
+       "B1"
+      ],
+      "target": [
+       "B1",
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "dv": [
+       {
+        "range": "B1",
+        "type": "list",
+        "source": "Calm, Breezy, Windy"
+       }
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The headings are in $B$6:$D$6. INDEX takes the row with the numbers: $B$7:$D$7 for the kites and $B$8:$D$8 for the price.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses INDEX and MATCH",
+       "fail": "B2 should use INDEX with MATCH. It shows {got}.",
+       "name": "INDEX"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses MATCH to find the column",
+       "fail": "B2 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "uses_function",
+       "cell": "B3",
+       "label": "B3 uses INDEX",
+       "fail": "B3 should use INDEX with MATCH. It shows {got}.",
+       "name": "INDEX"
+      },
+      {
+       "type": "text",
+       "cell": "B1",
+       "label": "B1 says Windy",
+       "fail": "B1 should say Windy. It has {got}.",
+       "is": "Windy"
+      },
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 70",
+       "fail": "B2 should show 70. It shows {got}.",
+       "is": 70
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows 15",
+       "fail": "B3 should show 15. It shows {got}.",
+       "is": 15
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B4",
+       "label": "B4 uses B2 and B3",
+       "fail": "B4 should use B2 and B3. It has {got}.",
+       "refs": [
+        "B2",
+        "B3"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows 1050",
+       "fail": "B4 should show 1050. It shows {got}.",
+       "is": 1050
+      }
+     ],
+     "solution": [
+      "B2: =INDEX($B$7:$D$7,MATCH($B$1,$B$6:$D$6,0))",
+      "B3: =INDEX($B$8:$D$8,MATCH($B$1,$B$6:$D$6,0))",
+      "B4: =B2*B3",
+      "B1: Windy"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a what-if table",
+     "html": "<p>Mia makes bracelets. Each one costs her <strong>$2</strong>, and the market table costs <strong>$30</strong>. In <strong>B7:D9</strong>, show the profit for every number of bracelets and every price.</p><p>Type one formula in <strong>B7</strong>. Then copy it across and down.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Bracelets",
+       "A2": "Cost each ($)",
+       "A3": "Market table ($)",
+       "A5": "Profit ($)",
+       "A6": "Number sold",
+       "A7": "10",
+       "A8": "20",
+       "A9": "30",
+       "B2": "2",
+       "B3": "30",
+       "B6": "5",
+       "C6": "6",
+       "D6": "8"
+      },
+      "cols": 4,
+      "rows": 9,
+      "widths": {
+       "A": 120,
+       "B": 62,
+       "C": 62,
+       "D": 62
+      },
+      "bold": [
+       "A1",
+       "A5",
+       "A6",
+       "B6",
+       "C6",
+       "D6"
+      ],
+      "target": [
+       "B7",
+       "C7",
+       "D7",
+       "B8",
+       "C8",
+       "D8",
+       "B9",
+       "C9",
+       "D9"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Profit is number sold × (price − cost) − market table. The number is in column A, and the price is in row 6.",
+     "checks": [
+      {
+       "type": "uses_ref",
+       "cell": "B7",
+       "label": "B7 uses $A7 and B$6",
+       "fail": "B7 should use $A7 and B$6. It has {got}.",
+       "refs": [
+        "$A7",
+        "B$6"
+       ]
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B7",
+       "label": "B7 uses $B$2 and $B$3",
+       "fail": "B7 should use $B$2 and $B$3. It has {got}.",
+       "refs": [
+        "$B$2",
+        "$B$3"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "B7:D9",
+       "label": "Every cell in B7:D9 holds a formula with the right answer",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         0,
+         10,
+         30
+        ],
+        [
+         30,
+         50,
+         90
+        ],
+        [
+         60,
+         90,
+         150
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "B7: =$A7*(B$6-$B$2)-$B$3",
+      "C7: =$A7*(C$6-$B$2)-$B$3",
+      "D7: =$A7*(D$6-$B$2)-$B$3",
+      "B8: =$A8*(B$6-$B$2)-$B$3",
+      "C8: =$A8*(C$6-$B$2)-$B$3",
+      "D8: =$A8*(D$6-$B$2)-$B$3",
+      "B9: =$A9*(B$6-$B$2)-$B$3",
+      "C9: =$A9*(C$6-$B$2)-$B$3",
+      "D9: =$A9*(D$6-$B$2)-$B$3"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: #N/A",
+     "html": "<p>The picker works for Quiet and Normal, but <strong>Busy</strong> gives <strong>#N/A</strong>. The formulas are right. Find the cell with the mistake and fix it. The visitors should be <strong>300</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Scenario",
+       "A2": "Visitors",
+       "A4": "Input",
+       "A5": "Visitors",
+       "B1": "Busy",
+       "B2": "=INDEX($B$5:$D$5,MATCH($B$1,$B$4:$D$4,0))",
+       "B4": "Quiet",
+       "B5": "60",
+       "C4": "Normal",
+       "C5": "150",
+       "D4": "Buzy",
+       "D5": "300"
+      },
+      "cols": 4,
+      "rows": 6,
+      "widths": {
+       "A": 80,
+       "B": 76,
+       "C": 76,
+       "D": 74
+      },
+      "bold": [
+       "A1",
+       "A4",
+       "B4",
+       "C4",
+       "D4"
+      ],
+      "open": [
+       "B1",
+       "B4",
+       "C4",
+       "D4"
+      ],
+      "target": [
+       "B4",
+       "C4",
+       "D4"
+      ],
+      "dv": [
+       {
+        "range": "B1",
+        "type": "list",
+        "source": "Quiet, Normal, Busy"
+       }
+      ]
+     },
+     "hint": "Compare the words in the list with the headings in row 4, letter by letter.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "D4",
+       "label": "D4 says Busy",
+       "fail": "D4 should say Busy. It has {got}.",
+       "is": "Busy"
+      },
+      {
+       "type": "text",
+       "cell": "B1",
+       "label": "B1 says Busy",
+       "fail": "B1 should say Busy. It has {got}.",
+       "is": "Busy"
+      },
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 300",
+       "fail": "B2 should show 300. It shows {got}.",
+       "is": 300
+      }
+     ],
+     "solution": [
+      "D4: Busy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goal-seek",
+   "title": "Goal Seek",
+   "summary": "Start with the answer you want, and let Excel find the input that gives it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Work backwards",
+     "html": "<p>A clay workshop has 12 places. At a price of $15, the profit is only $30. Which price gives a profit of <strong>$150</strong>? You could try many prices. Or you can ask Excel.</p><!--term--><!--term--><!--term--><!--term--><ol><li>Click <strong>B9</strong>, the profit. Then click <strong>Goal Seek…</strong> above the sheet.</li><li>Set cell: <strong>B9</strong>. To value: <strong>150</strong>. By changing cell: <strong>B4</strong>.</li><li>Click <strong>OK</strong>. Read the answer, then click <strong>OK</strong> again.</li></ol>",
+     "terms": [
+      {
+       "word": "Goal Seek",
+       "say": "An Excel tool that finds the input you need to get the result you want.",
+       "eg": "Data > What-If Analysis > Goal Seek",
+       "mark": "Goal Seek"
+      },
+      {
+       "word": "Set cell",
+       "say": "The cell with the result you want to reach. It must hold a formula.",
+       "eg": "Set cell: B9",
+       "mark": "B9"
+      },
+      {
+       "word": "To value",
+       "say": "The result you want, typed as a number.",
+       "eg": "To value: 150",
+       "mark": "150"
+      },
+      {
+       "word": "By changing cell",
+       "say": "The one input that Goal Seek may change.",
+       "eg": "By changing cell: B4",
+       "mark": "B4"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/goal-seek-three-boxes.svg",
+      "alt": "The three boxes of Goal Seek. Set cell, B9: which result? To value, 150: how much do I want? By changing cell, B4: which input may change?",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Clay workshop",
+       "A3": "Places",
+       "B3": "12",
+       "A4": "Price for each place ($)",
+       "B4": "15",
+       "A5": "Clay for each place ($)",
+       "B5": "5",
+       "A6": "Room ($)",
+       "B6": "90",
+       "A8": "Total costs ($)",
+       "B8": "=B3*B5+B6",
+       "A9": "Profit ($)",
+       "B9": "=B3*B4-B8"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 176,
+       "B": 84
+      },
+      "target": [
+       "B4"
+      ],
+      "open": [
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "bold": [
+       "A1",
+       "A9",
+       "B9"
+      ],
+      "adv": [
+       "goalseek"
+      ]
+     },
+     "excel": {
+      "path": "Data > Forecast > What-If Analysis > Goal Seek",
+      "note": "When you click OK, Excel shows the new numbers on the sheet straight away. Click <strong>OK</strong> again to keep them, or <strong>Cancel</strong> to get the old input back. Goal Seek is in Excel for Windows and Mac, but not in Excel for the web."
+     },
+     "after": "<p>The price must be <strong>$25</strong>. Check it: 12 × 25 = 300, and 300 − 150 of costs leaves 150.</p>",
+     "cheat": [
+      {
+       "code": "Data > What-If Analysis > Goal Seek",
+       "say": "Find the input for the result you want"
+      }
+     ],
+     "remember": [
+      "The Set cell must hold a formula. The By changing cell must hold a typed number.",
+      "Goal Seek can change only one input at a time."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "B3 holds the number of cakes, B4 the price and B7 the formula for the profit. You want to know how many cakes give a profit of $200. What do you type?",
+     "options": [
+      "Set cell B7, To value 200, By changing cell B3",
+      "Set cell B3, To value 200, By changing cell B7",
+      "Set cell B7, To value 200, By changing cell B4",
+      "Set cell B4, To value 200, By changing cell B3"
+     ],
+     "answer": 0,
+     "explain": "The profit in B7 is the result you want. The number of cakes in B3 is the input that may change.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "When do you stop losing money?",
+     "html": "<p>Ana sells soap at a market. She wants to know the smallest number of bars that covers her costs.</p><!--term--><ol><li>Click <strong>B9</strong> and open <strong>Goal Seek…</strong>.</li><li>To value: <strong>0</strong>. By changing cell: <strong>B3</strong>. Click <strong>OK</strong> twice.</li><li>Now change the market table in <strong>B6</strong> to <strong>150</strong>. The answer is old now, so the profit is not 0.</li><li>Run Goal Seek again. Then change the price in <strong>B4</strong> to <strong>9</strong> and run it one more time.</li></ol>",
+     "terms": [
+      {
+       "word": "Break-even point",
+       "say": "Where income and costs are the same, so the profit is 0.",
+       "eg": "$150 in, $150 out"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/break-even-lines.svg",
+      "alt": "Two lines on a chart of soap bars and dollars. The costs start at 140 dollars and rise slowly. The income starts at 0 and rises faster. They cross at 28 bars, the break-even point",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Handmade soap",
+       "A3": "Bars sold",
+       "B3": "50",
+       "A4": "Price for each bar ($)",
+       "B4": "8",
+       "A5": "Cost of each bar ($)",
+       "B5": "3",
+       "A6": "Market table ($)",
+       "B6": "140",
+       "A8": "Total costs ($)",
+       "B8": "=B3*B5+B6",
+       "A9": "Profit ($)",
+       "B9": "=B3*B4-B8"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 176,
+       "B": 84
+      },
+      "target": [
+       "B3"
+      ],
+      "open": [
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "bold": [
+       "A1",
+       "A9",
+       "B9"
+      ],
+      "adv": [
+       "goalseek"
+      ]
+     },
+     "excel": {
+      "mouse": "Click the cell that changed and read the exact number in the formula bar.",
+      "note": "Excel stops when it is very close to the target, so you may see an answer such as <strong>27.9998</strong>. Check it, then type the sensible number, such as 28."
+     },
+     "after": "<p>The answers are 28 bars, then 30, then <strong>25</strong>. Goal Seek typed each number in B3. It did not write a formula there, so you must run it again after every change.</p>",
+     "remember": [
+      "Goal Seek replaces the old input. Click Cancel if you want to keep it.",
+      "If another input changes later, run Goal Seek again. It does not update by itself."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A show has a break-even point of 61.2 tickets. How many tickets must it sell to cover its costs?",
+     "options": [
+      "62",
+      "61",
+      "61.2",
+      "60"
+     ],
+     "answer": 0,
+     "explain": "With 61 tickets there is still a small loss. The first whole number that covers all the costs is 62.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "A gym wants to know the monthly fee (B4) that leaves $500 after all its costs. The money left is worked out in B10. Fill in the boxes.",
+     "code": [
+      "Set cell: [[B10]]",
+      "To value: [[500]]",
+      "By changing cell: [[B4]]"
+     ],
+     "extra": [
+      "=B10",
+      "0"
+     ],
+     "explain": "B10 holds the formula, 500 is the target, and the fee in B4 is the input that may change.",
+     "remember": [
+      "You cannot sell part of a ticket. To break even, round the answer up."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the swimming club",
+     "html": "<p>A swimming club has 50 members. It wants <strong>$250</strong> left each month to save for new goggles. Use <strong>Goal Seek</strong> to find the monthly fee.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Swimming club",
+       "A3": "Members",
+       "B3": "50",
+       "A4": "Monthly fee ($)",
+       "B4": "20",
+       "A5": "Pool hire ($)",
+       "B5": "900",
+       "A6": "Coach ($)",
+       "B6": "350",
+       "A8": "Money in ($)",
+       "B8": "=B3*B4",
+       "A9": "Money left ($)",
+       "B9": "=B8-B5-B6"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 168,
+       "B": 84
+      },
+      "target": [
+       "B4"
+      ],
+      "open": [
+       "B4"
+      ],
+      "bold": [
+       "A1",
+       "A9",
+       "B9"
+      ],
+      "adv": [
+       "goalseek"
+      ]
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: show all three boxes",
+      "note": "If the question asks for evidence of Goal Seek, take the screenshot while the three boxes are filled in, before you click OK."
+     },
+     "hint": "The result you want is the money left, in B9. The fee is in B4.",
+     "checks": [
+      {
+       "type": "goal_seek",
+       "cell": "B9",
+       "label": "Goal Seek is used on B9, to 250, by changing B4",
+       "fail": "{got}.",
+       "to": 250,
+       "by": "B4"
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 holds the fee that you need",
+       "fail": "B4 should show 30. It shows {got}.",
+       "is": 30
+      }
+     ],
+     "solution": [
+      "Goal Seek: B9 to 250 by changing B4"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how many badges?",
+     "html": "<p>A club bought a badge machine for $75. It sells each badge for $2.50.</p><ol><li>Use <strong>Goal Seek</strong> to find how many badges it must sell to <strong>break even</strong>.</li><li>You cannot sell part of a badge. Type the smallest <strong>whole number</strong> that covers all the costs in <strong>B11</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Badges",
+       "A3": "Badges sold",
+       "B3": "20",
+       "A4": "Price for each badge ($)",
+       "B4": "2.5",
+       "A5": "Metal for each ($)",
+       "B5": "0.9",
+       "A6": "Badge machine ($)",
+       "B6": "75",
+       "A8": "Total costs ($)",
+       "B8": "=B3*B5+B6",
+       "A9": "Profit ($)",
+       "B9": "=B3*B4-B8",
+       "A11": "Badges to sell"
+      },
+      "cols": 2,
+      "rows": 11,
+      "widths": {
+       "A": 176,
+       "B": 84
+      },
+      "target": [
+       "B3",
+       "B11"
+      ],
+      "open": [
+       "B3"
+      ],
+      "bold": [
+       "A1",
+       "A9",
+       "B9",
+       "A11"
+      ],
+      "adv": [
+       "goalseek"
+      ]
+     },
+     "hint": "Break even means a profit of 0. Then round the answer in B3 up, not down.",
+     "checks": [
+      {
+       "type": "goal_seek",
+       "cell": "B9",
+       "label": "Goal Seek is used on B9, to 0, by changing B3",
+       "fail": "{got}.",
+       "to": 0,
+       "by": "B3"
+      },
+      {
+       "type": "value",
+       "cell": "B11",
+       "label": "B11 holds the smallest whole number that covers the costs",
+       "fail": "B11 should show 47. It shows {got}.",
+       "is": 47
+      }
+     ],
+     "solution": [
+      "Goal Seek: B9 to 0 by changing B3",
+      "B11: 47"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Goal Seek says no",
+     "html": "<p>Try Goal Seek on the profit in <strong>B9</strong>. It does not work, because someone typed a number there.</p><ol><li>Put the right <strong>formula</strong> in <strong>B9</strong>: money in minus total costs.</li><li>Use <strong>Goal Seek</strong> to find the price for a profit of <strong>$100</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Photo prints",
+       "A3": "Prints",
+       "B3": "80",
+       "A4": "Price for each print ($)",
+       "B4": "2",
+       "A5": "Paper for each ($)",
+       "B5": "0.5",
+       "A6": "Frame for the stand ($)",
+       "B6": "60",
+       "A8": "Total costs ($)",
+       "B8": "=B3*B5+B6",
+       "A9": "Profit ($)",
+       "B9": "60"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 184,
+       "B": 84
+      },
+      "target": [
+       "B4",
+       "B9"
+      ],
+      "open": [
+       "B4",
+       "B9"
+      ],
+      "bold": [
+       "A1",
+       "A9",
+       "B9"
+      ],
+      "adv": [
+       "goalseek"
+      ]
+     },
+     "hint": "Money in is B3*B4, and the total costs are in B8. After that, the By changing cell is B4.",
+     "checks": [
+      {
+       "type": "uses_ref",
+       "cell": "B9",
+       "label": "B9 uses B3 and B4 and B8",
+       "fail": "B9 should use B3 and B4 and B8. It has {got}.",
+       "refs": [
+        "B3",
+        "B4",
+        "B8"
+       ]
+      },
+      {
+       "type": "goal_seek",
+       "cell": "B9",
+       "label": "Goal Seek is used on B9, to 100, by changing B4",
+       "fail": "{got}.",
+       "to": 100,
+       "by": "B4"
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 holds the price that you need",
+       "fail": "B4 should show 2.5. It shows {got}.",
+       "is": 2.5
+      }
+     ],
+     "solution": [
+      "B9: =B3*B4-B8",
+      "Goal Seek: B9 to 100 by changing B4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "testing-a-model",
+   "title": "Testing a Model",
+   "summary": "Check that a model gives the right answers, find a mistake that Excel cannot see, and know what a model cannot tell you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Is the answer right?",
+     "html": "<p>A shop sends parcels for $4 each. If you send <strong>20 or more</strong>, you get a 10% discount. Before anyone uses the model, the shop tests it.</p><!--term--><!--term--><ol><li>How much should <strong>10</strong> parcels cost? Work it out on paper first.</li><li>Type <strong>10</strong> in <strong>B3</strong>.</li><li>Compare your answer with <strong>B9</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Expected result",
+       "say": "The answer that a test should give. You work it out before the test.",
+       "eg": "10 parcels × $4 = 40",
+       "mark": "40"
+      },
+      {
+       "word": "Actual result",
+       "say": "The answer that the model really gives.",
+       "eg": "B9 shows 40",
+       "mark": "40"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/test-a-model.svg",
+      "alt": "The steps of a test. 1: choose the data, 10 parcels. 2: work out the expected result, 40. 3: run the model and read the actual result, 40. 4: compare them. They are the same, so the test passes",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Parcel prices",
+       "A3": "Parcels",
+       "B3": "5",
+       "A4": "Price for each ($)",
+       "B4": "4",
+       "A5": "Discount for 20 or more",
+       "B5": "10%",
+       "A7": "Full price ($)",
+       "B7": "=B3*B4",
+       "A8": "Discount ($)",
+       "B8": "=IF(B3>20,B7*B5,0)",
+       "A9": "To pay ($)",
+       "B9": "=B7-B8"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 180,
+       "B": 84
+      },
+      "target": [
+       "B3"
+      ],
+      "open": [
+       "B3"
+      ],
+      "bold": [
+       "A1",
+       "A9",
+       "B9"
+      ]
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: write the number",
+      "note": "In a test plan, “it works” is not an expected result. Write the exact answer, such as <strong>72</strong>."
+     },
+     "after": "<p>10 × 4 = <strong>40</strong>, and the model shows 40 too. This test passes. But one test is not enough.</p>",
+     "remember": [
+      "Work out the expected result yourself before you look at the model."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you work out the expected result before you look at the model?",
+     "options": [
+      "You will not just agree with the model’s answer",
+      "The model works faster",
+      "Excel needs it for the formula",
+      "It makes the sheet smaller"
+     ],
+     "answer": 0,
+     "explain": "If you see the model’s answer first, it is easy to believe it. Your own answer is a fair check.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "A mistake with no error message",
+     "html": "<p>Now test the number where the discount starts.</p><!--term--><ol><li>Work it out: 20 parcels cost 80. Take off 10%, and you pay <strong>72</strong>.</li><li>Type <strong>20</strong> in <strong>B3</strong>. What does B9 show?</li><li>Click <strong>B8</strong>. Change <strong>&gt;</strong> to <strong>&gt;=</strong> and look again.</li></ol>",
+     "terms": [
+      {
+       "word": "Logic error",
+       "say": "A formula that works but gives the wrong answer. Excel shows no error message.",
+       "eg": "> where you need >="
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Parcel prices",
+       "A3": "Parcels",
+       "B3": "5",
+       "A4": "Price for each ($)",
+       "B4": "4",
+       "A5": "Discount for 20 or more",
+       "B5": "10%",
+       "A7": "Full price ($)",
+       "B7": "=B3*B4",
+       "A8": "Discount ($)",
+       "B8": "=IF(B3>20,B7*B5,0)",
+       "A9": "To pay ($)",
+       "B9": "=B7-B8"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 180,
+       "B": 84
+      },
+      "target": [
+       "B3",
+       "B8"
+      ],
+      "open": [
+       "B3",
+       "B8"
+      ],
+      "bold": [
+       "A1",
+       "A9",
+       "B9"
+      ]
+     },
+     "after": "<p>The model showed 80, not 72, because <strong>B3&gt;20</strong> means “21 or more”. Excel showed no message, because the formula was allowed. Only the test found it.</p>",
+     "remember": [
+      "No error message does not mean that the answer is right.",
+      "Test with normal, extreme and abnormal data."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Visitors under 12 pay a child price. Which ages are the best ones to test?",
+     "options": [
+      "11 and 12",
+      "5 and 6",
+      "30 and 40",
+      "12 and 60"
+     ],
+     "answer": 0,
+     "explain": "The price changes between 11 and 12. Mistakes with < and <= hide exactly there.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What a model cannot tell you",
+     "html": "<p>Even a model with no mistakes can be wrong about real life.</p><!--term--><ul><li>It uses assumptions, and they can be wrong.</li><li>It leaves things out. The clay workshop model does not know that a higher price may bring fewer people.</li><li>It can get old. Prices change.</li></ul><p>Try it: raise the price in <strong>B4</strong> to <strong>100</strong>. The model says the profit is great. Would 12 people really pay that?</p>",
+     "terms": [
+      {
+       "word": "Simplified",
+       "say": "A model leaves out some parts of real life to keep it easy to use.",
+       "eg": "No bad weather in the model"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Clay workshop",
+       "A3": "Places",
+       "B3": "12",
+       "A4": "Price for each place ($)",
+       "B4": "15",
+       "A5": "Clay for each place ($)",
+       "B5": "5",
+       "A6": "Room ($)",
+       "B6": "90",
+       "A8": "Total costs ($)",
+       "B8": "=B3*B5+B6",
+       "A9": "Profit ($)",
+       "B9": "=B3*B4-B8"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 176,
+       "B": 84
+      },
+      "target": [
+       "B4"
+      ],
+      "open": [
+       "B3",
+       "B4"
+      ],
+      "bold": [
+       "A1",
+       "A9",
+       "B9"
+      ]
+     },
+     "after": "<p>The model shows a profit of <strong>1050</strong>, because the 12 places stay full whatever the price is. In real life, change the number of people too, and ask if it makes sense.</p>",
+     "remember": [
+      "Change one input at a time, so you know what caused the change.",
+      "A model gives a forecast, not a fact. It is only as good as its inputs and formulas."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about testing.",
+     "code": [
+      "You work out the [[expected]] result.",
+      "The model gives the [[actual]] result.",
+      "A [[logic]] error shows no message."
+     ],
+     "extra": [
+      "syntax",
+      "random"
+     ],
+     "explain": "Compare the expected and the actual result. If they are different, look for a logic error."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: test the car park",
+     "html": "<p>A car park costs <strong>$3 an hour</strong>, but you never pay more than the limit of <strong>$20</strong> a day. The model’s answers are in column C.</p><ol><li>In <strong>B6:B8</strong>, type the <strong>expected</strong> result for each number of hours. Work it out yourself.</li><li>In <strong>D6:D8</strong>, use a formula that shows <strong>Pass</strong> if B and C are the same, or <strong>Fail</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Each hour ($)",
+       "B1": "3",
+       "A2": "Limit ($)",
+       "B2": "20",
+       "A5": "Hours",
+       "B5": "Expected",
+       "C5": "Actual",
+       "D5": "Result",
+       "A6": "2",
+       "A7": "7",
+       "A8": "10",
+       "C6": "=IF(A6*$B$1>25,$B$2,A6*$B$1)",
+       "C7": "=IF(A7*$B$1>25,$B$2,A7*$B$1)",
+       "C8": "=IF(A8*$B$1>25,$B$2,A8*$B$1)"
+      },
+      "cols": 4,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 82,
+       "C": 62,
+       "D": 60
+      },
+      "bold": [
+       "A5",
+       "B5",
+       "C5",
+       "D5"
+      ],
+      "target": [
+       "B6",
+       "B7",
+       "B8",
+       "D6",
+       "D7",
+       "D8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "7 hours × 3 is 21, but nobody pays more than 20. The formula in D6 starts with =IF(B6=C6,",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 holds the right expected result",
+       "fail": "B6 should show 6. It shows {got}.",
+       "is": 6
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "B7 holds the right expected result",
+       "fail": "B7 should show 20. It shows {got}.",
+       "is": 20
+      },
+      {
+       "type": "value",
+       "cell": "B8",
+       "label": "B8 holds the right expected result",
+       "fail": "B8 should show 20. It shows {got}.",
+       "is": 20
+      },
+      {
+       "type": "uses_function",
+       "cell": "D6",
+       "label": "D6 uses IF",
+       "fail": "D6 should use IF. It shows {got}.",
+       "name": "IF"
+      },
+      {
+       "type": "values",
+       "cell": "D6:D8",
+       "label": "D6:D8 holds formulas that show Pass or Fail",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         "Pass"
+        ],
+        [
+         "Fail"
+        ],
+        [
+         "Pass"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "B6: 6",
+      "B7: 20",
+      "B8: 20",
+      "D6: =IF(B6=C6,\"Pass\",\"Fail\")",
+      "D7: =IF(B7=C7,\"Pass\",\"Fail\")",
+      "D8: =IF(B8=C8,\"Pass\",\"Fail\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: fix the logic error",
+     "html": "<p>The test with <strong>7 hours</strong> fails. The model must never show more than the limit in <strong>B2</strong>.</p><ol><li>Fix the formula in <strong>C6</strong>.</li><li>Copy it down to <strong>C8</strong>. All three tests should pass.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Each hour ($)",
+       "B1": "3",
+       "A2": "Limit ($)",
+       "B2": "20",
+       "A5": "Hours",
+       "B5": "Expected",
+       "C5": "Actual",
+       "D5": "Result",
+       "A6": "2",
+       "A7": "7",
+       "A8": "10",
+       "C6": "=IF(A6*$B$1>25,$B$2,A6*$B$1)",
+       "C7": "=IF(A7*$B$1>25,$B$2,A7*$B$1)",
+       "C8": "=IF(A8*$B$1>25,$B$2,A8*$B$1)",
+       "B6": "6",
+       "B7": "20",
+       "B8": "20",
+       "D6": "=IF(B6=C6,\"Pass\",\"Fail\")",
+       "D7": "=IF(B7=C7,\"Pass\",\"Fail\")",
+       "D8": "=IF(B8=C8,\"Pass\",\"Fail\")"
+      },
+      "cols": 4,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 82,
+       "C": 62,
+       "D": 60
+      },
+      "bold": [
+       "A5",
+       "B5",
+       "C5",
+       "D5"
+      ],
+      "open": [
+       "C6",
+       "C7",
+       "C8"
+      ],
+      "target": [
+       "C6",
+       "C7",
+       "C8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "There is a hard-coded number in the formula. Compare with $B$2, not with 25. MIN works too.",
+     "checks": [
+      {
+       "type": "uses_ref",
+       "cell": "C6",
+       "label": "C6 uses $B$1 and $B$2",
+       "fail": "C6 should use $B$1 and $B$2. It has {got}.",
+       "refs": [
+        "$B$1",
+        "$B$2"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C6:C8",
+       "label": "Every cell in C6:C8 holds a formula with the right answer",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         6
+        ],
+        [
+         20
+        ],
+        [
+         20
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D6:D8",
+       "label": "All three tests show Pass",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Pass"
+        ],
+        [
+         "Pass"
+        ],
+        [
+         "Pass"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C6: =MIN(A6*$B$1,$B$2)",
+      "C7: =MIN(A7*$B$1,$B$2)",
+      "C8: =MIN(A8*$B$1,$B$2)"
+     ]
+    }
+   ]
+  }
+ ]
+}
