@@ -5881,8 +5881,12 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 # the words; capitals, extra spaces and curly quotes do not matter unless "exact": true), paragraphs and words (how many: "is", "min", "max"),
 # no_blank_lines (no empty paragraphs between text), no_space_padding (no rows of spaces used to move text) and saved (Save was used: "name" or
 # "has" for the file name, "folder", and nothing changed since). Section 2: no_extra_spaces (no double spaces), plain_look (no text with a look
-# of its own, such as pasted web text) and selected ("is": the words that must be selected).
-WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected"}
+# of its own, such as pasted web text) and selected ("is": the words that must be selected). Section 3: format (the "words" (first place, or "every":
+# true, "part" for a piece of them such as the 2 in H2O), paragraph "para" or the whole page has the formats in "is": see WORD_FORMAT_KEYS), only (nothing outside "words", a list, has the format
+# "key"), contrast (all text has at least 4.5 to 1 against the colour behind it) and fonts (no more than "max" different fonts).
+WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected",
+                    "format", "only", "contrast", "fonts"}
+WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "size_max", "colour", "highlight", "script"}   # names and colours as on the buttons
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
 # this order, or any order with "order": false; capitals ignored), row_count ("is", "min", "max"), uses (the code uses "word", such
@@ -5958,6 +5962,12 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a {check['type']} check needs is, min or max")
                         if check["type"] == "saved" and not (step.get("doc") or {}).get("save"):
                             sys.exit(f"{where}: a saved check needs a doc with \"save\"")
+                        if check["type"] == "format" and not (check.get("is") and set(check["is"]) <= WORD_FORMAT_KEYS):
+                            sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(WORD_FORMAT_KEYS))}")
+                        if check["type"] == "only" and check.get("key") not in WORD_FORMAT_KEYS:
+                            sys.exit(f"{where}: an \"only\" check needs a \"key\" from {', '.join(sorted(WORD_FORMAT_KEYS))}")
+                        if check["type"] == "fonts" and not check.get("max"):
+                            sys.exit(f"{where}: a fonts check needs \"max\"")
                         continue
                     if course["lang"] == "sql":
                         if check["type"] == "uses" and not (check.get("word") or check.get("any")):
@@ -6486,9 +6496,15 @@ def pc_sheet_solution(sheet):
 
 def pc_doc_static(doc, caption=""):
     """A Word Basic page as plain HTML: one <p> for each paragraph. Used for "Predict" questions, solutions, and examples when scripts are off."""
-    def one(p):   # a paragraph with a "look" (js/word-course.js LOOKS) keeps it here
-        t = esc(p if isinstance(p, str) else p["t"]) or "<br>"
-        return f'<p class="wd-p"><span class="wd-look wd-look-{esc(p["look"])}">{t}</span></p>' if isinstance(p, dict) and p.get("look") else f'<p class="wd-p">{t}</p>'
+    def one(p):   # a paragraph with a "look", or an "m" list of looks (js/word-course.js), keeps them here
+        t = p if isinstance(p, str) else p["t"]
+        looks = [] if isinstance(p, str) else [[len(t), p["look"]]] if p.get("look") else p.get("m") or []
+        out, at = "", 0
+        for n, look in looks:
+            cls = " ".join(f"wd-look wd-look-{w}" if w in ("web", "poster", "note") else "wd-" + w.replace(":", "-") for w in look.split())
+            out += f'<span class="{esc(cls)}">{esc(t[at:at + n])}</span>' if cls else esc(t[at:at + n])
+            at += n
+        return f'<p class="wd-p">{out + esc(t[at:]) or "<br>"}</p>'
     paras = "".join(one(p) for p in doc["paras"])
     label = f' role="group" aria-label="{esc(caption)}"' if caption else ""
     return f'<div class="wd-static"{label}><div class="wd-static-page">{paras}</div></div>'

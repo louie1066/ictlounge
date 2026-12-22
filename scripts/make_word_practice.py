@@ -2,12 +2,15 @@
 Give the section number, so files of older sections are not written again. Needs python-docx.
 Every file uses real Word features (the Normal style and its spacing), not empty lines or rows of spaces."""
 import datetime
+import json
+import subprocess
 import sys
 from pathlib import Path
 
 from docx import Document
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
+from docx.enum.text import WD_COLOR_INDEX
+from docx.shared import Cm, Pt, RGBColor
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "word-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -57,6 +60,53 @@ def section_2():
         d = new_document(title)
         for t in paras:
             d.add_paragraph(t)
+        save(d, name)
+
+
+def solved(step):
+    """The finished page of a task, with its formats: [{"t", "m"}]. js/word-course.js reads the solution lines, so Word and the page always agree."""
+    js = 'const W=require("./js/word-course.js"),s=JSON.parse(require("fs").readFileSync(0));console.log(JSON.stringify([s.doc.paras,W.parseSolution(s.solution,W.startParas(s.doc)).paras].map(l=>W.startParas({paras:l}))))'
+    return json.loads(subprocess.run(["node", "-e", js], input=json.dumps(step), text=True, capture_output=True, check=True, cwd=OUT.parent.parent).stdout)
+
+
+FONTS = {"arial": "Arial", "calibri": "Calibri", "comic": "Comic Sans MS", "georgia": "Georgia", "impact": "Impact", "times": "Times New Roman", "verdana": "Verdana"}
+COLOURS = {"darkred": "C00000", "red": "FF0000", "orange": "FFC000", "yellow": "FFFF00", "lightgreen": "92D050", "green": "00B050", "lightblue": "00B0F0", "blue": "0070C0",
+           "darkblue": "002060", "purple": "7030A0", "lightgrey": "BFBFBF"}
+HIGHLIGHTS = {"yellow": WD_COLOR_INDEX.YELLOW, "brightgreen": WD_COLOR_INDEX.BRIGHT_GREEN, "turquoise": WD_COLOR_INDEX.TURQUOISE, "pink": WD_COLOR_INDEX.PINK}
+
+
+def add_formatted(d, para):
+    """One paragraph with real Word formats, from the looks in js/word-course.js ("b s:16 c:darkblue")."""
+    p, at = d.add_paragraph(), 0
+    for n, look in para.get("m") or [[len(para["t"]), ""]]:
+        r = p.add_run(para["t"][at:at + n])
+        at += n
+        for w in look.split():
+            k, _, v = w.partition(":")
+            if k in ("b", "i", "u"):
+                setattr(r, {"b": "bold", "i": "italic", "u": "underline"}[k], True)
+            elif k == "f":
+                r.font.name = FONTS[v]
+            elif k == "s":
+                r.font.size = Pt(int(v))
+            elif k == "c":
+                r.font.color.rgb = RGBColor.from_string(COLOURS[v])
+            elif k == "h":
+                r.font.highlight_color = HIGHLIGHTS[v]
+            elif k in ("sup", "sub"):
+                setattr(r.font, "superscript" if k == "sup" else "subscript", True)
+            else:
+                raise ValueError(w)
+
+
+def section_3():
+    """The club notice from the project (scripts/make_word_section3.py), before and after."""
+    from make_word_section3 import lessons
+    step = next(s for s in lessons()[-1]["steps"] if s.get("project"))
+    for name, title, paras in zip(("section-3-practice.docx", "section-3-model-answer.docx"), ("Club notice (practice)", "Club notice (model answer)"), solved(step)):
+        d = new_document(title)
+        for p in paras:
+            add_formatted(d, p)
         save(d, name)
 
 
