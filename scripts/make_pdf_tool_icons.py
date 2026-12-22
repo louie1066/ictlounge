@@ -493,6 +493,28 @@ def _(i):
     ])
 
 
+@tool("ebook-converter")              # an e-reader with lines of text and a green arrow going into it
+def _(i):
+    art(i, [
+        "................",
+        "......KKKKKKKKK.",
+        "......KWWWWWWWK.",
+        "......KWGGGGGWK.",
+        "......KWWWWWWWK.",
+        "...N..KWGGGGWWK.",
+        "...NN.KWWWWWWWK.",
+        ".NNNNNKWGGGGGWK.",
+        ".NNNNNKWWWWWWWK.",
+        "...NN.KWGGGWWWK.",
+        "...N..KWWWWWWWK.",
+        "......KWWWWWWWK.",
+        "......KKKKKKKKK.",
+        "......KKKKDKKKK.",
+        "......KKKKKKKKK.",
+        "................",
+    ])
+
+
 @tool("qr-code-generator")            # a small QR code: three finder squares and a scatter of data squares
 def _(i):
     art(i, [

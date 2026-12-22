@@ -4677,6 +4677,7 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 .pdf-progress[data-kind="toimg"] .pdf-anim--toimg,
 .pdf-progress[data-kind="booklet"] .pdf-anim--booklet,
 .pdf-progress[data-kind="video"] .pdf-anim--video,
+.pdf-progress[data-kind="ebook"] .pdf-anim--ebook,
 .pdf-progress[data-kind="split"] .pdf-anim--split { display: block; }
 .pdf-anim .pg rect { fill: var(--surface); stroke: var(--title); stroke-width: 2; }
 .pdf-anim .pg path { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
@@ -8949,3 +8950,37 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 html.js .pc-section-pic img, html.js .bc-section-pic img { cursor: zoom-in; }
 html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .image-viewer.viewer-section .image-viewer-img { width: min(100%, 960px); }
+
+/* ---------- E-book Converter (tools/ebook-converter.html, js/ebook-converter.js) ---------- */
+/* The animation: the open book turns a page, the page flies across, and lines of text fill the e-reader (one turn takes 3.2 s).
+   The still picture (reduced motion) shows the open book and the full e-reader. */
+.pdf-anim .eb-cover, .pdf-anim .eb-leaf { fill: var(--surface); stroke: var(--title); stroke-width: 2; stroke-linejoin: round; }
+.pdf-anim .eb-text { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
+.pdf-anim .eb-leaf { transform-box: view-box; transform-origin: 44px 45px; animation: eb-turn 3.2s ease-in-out infinite; }
+.pdf-anim .eb-fly { opacity: 0; animation: eb-fly 3.2s ease-in-out infinite; }
+.pdf-anim .eb-device { fill: var(--panel-green-bg); stroke: #16a34a; stroke-width: 2.5; }
+.pdf-anim .eb-dot { fill: #16a34a; }
+.pdf-anim .eb-line { fill: none; stroke: #16a34a; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 24; animation: eb-write 3.2s ease-out infinite; }
+.pdf-anim .eb-line:nth-of-type(2) { animation-name: eb-write2; }
+.pdf-anim .eb-line:nth-of-type(3) { animation-name: eb-write3; }
+@keyframes eb-turn { 0%, 5% { transform: scaleX(1); } 35%, 100% { transform: scaleX(-1); } }
+@keyframes eb-fly { 0%, 20% { opacity: 0; transform: translate(0, 0) rotate(0deg); } 28% { opacity: 1; } 52% { opacity: 1; transform: translate(74px, 0) rotate(0deg); } 58%, 100% { opacity: 0; transform: translate(80px, 0); } }
+@keyframes eb-write { 0%, 54% { stroke-dashoffset: 24; opacity: 0; } 55% { opacity: 1; } 64%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes eb-write2 { 0%, 63% { stroke-dashoffset: 24; opacity: 0; } 64% { opacity: 1; } 73%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes eb-write3 { 0%, 72% { stroke-dashoffset: 24; opacity: 0; } 73% { opacity: 1; } 82%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pdf-anim .eb-leaf, .pdf-anim .eb-fly, .pdf-anim .eb-line { animation: none; } }
+.eb-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 16px; margin: 16px 0 0; }
+@media (min-width: 640px) { .eb-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.eb-fields[hidden], .eb-fields > [hidden], .eb-done[hidden], .eb-send[hidden] { display: none; }
+.eb-fields label { display: block; margin-bottom: 4px; font-weight: 700; }
+.eb-fields .pdf-text { max-width: none; }
+.eb-own { margin: 14px 0 0; }
+.eb-done { scroll-margin: 140px 0 24px; margin: 16px 0 0; padding: 14px 16px 16px; border: 1px solid #16a34a; border-radius: 8px; background: var(--surface); }
+.eb-done h3 { margin: 0 0 6px; }
+.eb-done p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.eb-ways { list-style: none; margin: 0; padding: 0; }
+.eb-ways li { padding: 12px 0; border-top: 1px solid var(--border); }
+.eb-ways li[hidden] { display: none; }
+.eb-ways p { margin: 0 0 8px; }
+.eb-done a.quiz-button, .eb-done a.quiz-button:visited { display: inline-block; text-decoration: none; }
+.eb-done a.quiz-button:not(.pdf-secondary), .eb-done a.quiz-button:not(.pdf-secondary):visited { color: #14532d; }
