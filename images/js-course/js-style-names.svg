@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>CSS names in JavaScript. font-size becomes fontSize. background-color becomes backgroundColor. border-radius becomes borderRadius. Take out the dash and make the next letter a capital.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">CSS names in JavaScript</text>
+  <text x="160" y="88" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">In CSS</text>
+  <text x="480" y="88" font-size="23" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">In JavaScript</text>
+  <rect x="20" y="104" width="270" height="64" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="155" y="145" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">font-size</text>
+  <path d="M298 136H336" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="350" y="104" width="270" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="485" y="145" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">fontSize</text>
+  <rect x="20" y="186" width="270" height="64" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="155" y="227" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">background-color</text>
+  <path d="M298 218H336" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="350" y="186" width="270" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="485" y="227" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">backgroundColor</text>
+  <rect x="20" y="268" width="270" height="64" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="155" y="309" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">border-radius</text>
+  <path d="M298 300H336" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="350" y="268" width="270" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="485" y="309" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">borderRadius</text>
+  <rect x="70" y="362" width="500" height="60" rx="10" fill="#0b1220"/>
+  <text y="400.4" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="104.0 118.4 132.8 147.2 161.6" fill="#f8fafc">title</tspan><tspan x="176.0" fill="#e2e8f0">.</tspan><tspan x="190.4 204.8 219.2 233.6 248.0" fill="#93c5fd">style</tspan><tspan x="262.4" fill="#e2e8f0">.</tspan><tspan x="276.8 291.2 305.6 320.0 334.4 348.8 363.2 377.6" fill="#93c5fd">fontSize</tspan><tspan x="392.0 406.4 420.8" fill="#e2e8f0"> = </tspan><tspan x="435.2 449.6 464.0 478.4 492.8 507.2" fill="#86efac">"40px"</tspan><tspan x="521.6" fill="#e2e8f0">;</tspan></text>
+  <text x="320" y="460" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">No dash. The next letter is a capital.</text>
+</svg>

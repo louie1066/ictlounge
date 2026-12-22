@@ -6202,6 +6202,10 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 
 /* Fill in the gaps: the code keeps its line spacing with a button in each gap; the words are buttons underneath. */
 .pc-fillcode { line-height: 2.3; }
+/* JavaScript Basic, page mode (Section 7 on): document.querySelector lines are long, so examples are a little smaller on phones */
+@media (max-width: 479px) {
+  .pc-example--jspage .pc-code { font-size: 15px; }
+}
 .pc-gap {
   display: inline-block; min-height: 1.8em; margin: 0 2px; padding: 0 6px; vertical-align: baseline; cursor: pointer;
   font: inherit; color: var(--ce-text); background: rgba(148, 163, 184, 0.18); border: 0; border-bottom: 2px dashed var(--ce-gutter-text); border-radius: 4px 4px 0 0;

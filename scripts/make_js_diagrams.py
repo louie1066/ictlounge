@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_html_diagrams import (INK, LINE, BLUE, PURPLE, GREEN, AMBER, RED, C_TAG, C_TEXT, MONO,  # noqa: E402
-                                svg, text, box, arrow, code_panel)
+from make_html_diagrams import (INK, LINE, GREY, BLUE, PURPLE, GREEN, AMBER, RED, C_TAG, C_TEXT, MONO,  # noqa: E402
+                                svg, text, box, arrow, code_panel, browser)
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "js-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -724,15 +724,113 @@ def section_6(alt):
     draw("js-array-sort.svg", alt["sort"], parts)
 
 
+def section_7(alt):
+    white = ("#ffffff", LINE)
+    find = lambda sel: [("document", C_TEXT), (".", PUN), ("querySelector", FN), ("(", PUN), (sel, STR), (")", PUN)]
+    red = ("#b91c1c", "#7f1d1d")
+
+    def node(x, y, name, col, w=130, h=56):
+        return [box(x - w / 2, y, w, h, col, rx=12), text(x, y + 37, name, size=25, bold=True, mono=True)]
+
+    def shown(x, y, w, h, label, hot=False):
+        """A box as the page shows it: plain, or with the class hot."""
+        return [box(x, y, w, h, red if hot else white, rx=8), text(x + w / 2, y + h / 2 + 8, label, size=22, bold=True, fill="#ffffff" if hot else INK)]
+
+    parts = title("The page as a tree")
+    parts += [text(152, 100, "document", size=23, bold=True, mono=True, fill=PURPLE[1]), arrow("M214 93H246", color=PURPLE[1], width=4), *node(320, 66, "body", GREY),
+              arrow("M320 124V146M190 176V146H450V176", head=False), *node(190, 176, "h1", BLUE), *node(450, 176, "ul", AMBER),
+              arrow("M450 234V256M370 286V256H530V286", head=False), *node(370, 286, "li", GREEN, 120), *node(530, 286, "li", GREEN, 120),
+              text(536, 212, "parent", size=21, bold=True, anchor="start", fill=AMBER[1]), text(450, 376, "children of ul", size=21, bold=True, fill=GREEN[1]),
+              note(428, "body is the parent of h1 and ul."), note(460, "ul is the parent of two li elements.")]
+    draw("js-dom-tree.svg", alt["tree"], parts)
+
+    parts = title("Three kinds of selector")
+    for n, (sel, what, tag, col) in enumerate([('"h1"', "no sign: a tag", "<h1>Shop</h1>", BLUE), ('"#hi"', "# means an id", '<p id="hi">Hello!</p>', PURPLE), ('".hot"', ". means a class", '<p class="hot">Big sale</p>', RED)]):
+        y = 64 + n * 124
+        parts += [box(20, y, 600, 110, col, rx=14), *dark(36, y + 14, 130, [(sel, STR)], 25, 50), text(36, y + 94, what, size=20, bold=True, anchor="start", fill=col[1]),
+                  arrow(f"M176 {y + 39}H212", width=5), box(222, y + 14, 384, 50, white, rx=8), text(414, y + 46, tag.replace("&", "&amp;"), size=21, mono=True)]
+    parts.append(note(460, "querySelector uses the same selectors as CSS."))
+    draw("js-query-selector.svg", alt["select"], parts)
+
+    parts = title("The first match, or null")
+    parts += [box(20, 62, 250, 176, white, rx=10), text(145, 94, "The page", size=20, bold=True, fill=LINE),
+              box(40, 108, 210, 52, GREEN, rx=8), text(145, 142, "li: Ant", size=22, bold=True), box(40, 172, 210, 52, white, rx=8), text(145, 206, "li: Bee", size=22),
+              arrow("M390 134H262", color=GREEN[1], width=5), text(400, 128, "first match", size=22, bold=True, anchor="start", fill=GREEN[1]), text(400, 156, "it stops here", size=20, anchor="start")]
+    for y, sel, res, col in [(262, '"li"', "li: Ant", GREEN), (344, '"#no"', "null", RED)]:
+        parts += [*dark(20, y, 390, find(sel), 21, 62), arrow(f"M418 {y + 31}H456", width=5), box(468, y, 152, 62, col, rx=12), text(544, y + 40, res, size=24, bold=True, mono=res == "null")]
+    parts.append(note(456, "null means: nothing on the page matches."))
+    draw("js-query-null.svg", alt["null"], parts)
+
+    parts = title("Changing the text of an element")
+    for x, head, words, col in [(20, "Before", "Old title", BLUE), (340, "After", "New title", GREEN)]:
+        win, top = browser(x, 66, 280, 210, tab="My page", url="index.html")
+        parts += [*win, box(x + 26, top + 28, 228, 62, col, rx=8), text(x + 140, top + 69, words, size=30, bold=True)]
+    parts += [text(160, 304, "Before", size=22, bold=True, fill=BLUE[1]), text(480, 304, "After", size=22, bold=True, fill=GREEN[1]),
+              *dark(60, 326, 520, [("title", C_TEXT), (".", PUN), ("textContent", FN), (" = ", PUN), ('"New title"', STR), (";", PUN)], 24, 64),
+              note(424, "The page in the browser changes."), note(458, "The file index.html does not.")]
+    draw("js-text-content.svg", alt["text"], parts)
+
+    parts = title("CSS names in JavaScript")
+    parts += [text(160, 88, "In CSS", size=23, bold=True, fill=BLUE[1]), text(480, 88, "In JavaScript", size=23, bold=True, fill=AMBER[1])]
+    for n, (a, b) in enumerate([("font-size", "fontSize"), ("background-color", "backgroundColor"), ("border-radius", "borderRadius")]):
+        y = 104 + n * 82
+        parts += [box(20, y, 270, 64, BLUE, rx=12), text(155, y + 41, a, size=24, bold=True, mono=True), arrow(f"M298 {y + 32}H336", width=5), box(350, y, 270, 64, AMBER, rx=12), text(485, y + 41, b, size=24, bold=True, mono=True)]
+    parts += [*dark(70, 362, 500, [("title", C_TEXT), (".", PUN), ("style", FN), (".", PUN), ("fontSize", FN), (" = ", PUN), ('"40px"', STR), (";", PUN)], 24, 60), note(460, "No dash. The next letter is a capital.")]
+    draw("js-style-names.svg", alt["style"], parts)
+
+    parts = title("Classes switch styles on and off")
+    parts += [*code_panel(135, 60, 370, 128, [[(".hot", FN), (" {", PUN)], [("  background-color", C_TEXT), (": ", PUN), ("#b91c1c", NUM), (";", PUN)], [("  color", C_TEXT), (": ", PUN), ("white", NUM), ("; }", PUN)]], size=19, pad=18)]
+    for y, fn, a, b in [(212, "add", False, True), (322, "remove", True, False)]:
+        parts += [*shown(20, y + 34, 104, 56, "Box", a), arrow(f"M132 {y + 62}H500", width=5), *dark(144, y, 344, [("box", C_TEXT), (".", PUN), ("classList", FN), (".", PUN), (fn, FN), ("(", PUN), ('"hot"', STR), (")", PUN)], 19, 48), *shown(516, y + 34, 104, 56, "Box", b)]
+    parts.append(note(460, "One class can change many styles at once."))
+    draw("js-class-list.svg", alt["classes"], parts)
+
+    parts = title("toggle works like a light switch")
+    parts += [*dark(120, 62, 400, [("box", C_TEXT), (".", PUN), ("classList", FN), (".", PUN), ("toggle", FN), ("(", PUN), ('"hot"', STR), (")", PUN)], 21, 56)]
+    for n, (head, hot, sub) in enumerate([("Start", False, "no class"), ("After toggle 1", True, 'class "hot"'), ("After toggle 2", False, "no class")]):
+        x = 20 + n * 220
+        parts += [text(x + 80, 176, head, size=22, bold=True), *shown(x, 194, 160, 100, "Box", hot), text(x + 80, 330, sub, size=21)]
+        if n:
+            parts.append(arrow(f"M{x - 54} 244H{x - 8}", width=5))
+    parts += [note(396, "Missing? toggle adds it."), note(430, "There already? toggle removes it.")]
+    draw("js-class-toggle.svg", alt["toggle"], parts)
+
+    parts = title("Making a new element")
+    rows = [("1. Create", [("document", C_TEXT), (".", PUN), ("createElement", FN), ("(", PUN), ('"li"', STR), (")", PUN)], BLUE), ("2. Give it text", [("item", C_TEXT), (".", PUN), ("textContent", FN), (" = ", PUN), ('"Eggs"', STR), (";", PUN)], AMBER), ("3. Append", [("list", C_TEXT), (".", PUN), ("append", FN), ("(item);", PUN)], GREEN)]
+    for n, (head, code, col) in enumerate(rows):
+        y = 58 + n * 120
+        parts += [box(20, y, 400, 108, col, rx=14), text(36, y + 34, head, size=22, bold=True, anchor="start", fill=col[1]), *dark(34, y + 46, 372, code, 19, 48)]
+    parts += [box(476, 92, 110, 48, white, rx=8), text(531, 172, "empty li", size=20), arrow("M426 114H466", width=4),
+              box(476, 206, 110, 48, white, rx=8), text(531, 239, "Eggs", size=22, bold=True), text(531, 282, "not on the page", size=19), arrow("M426 230H466", width=4),
+              box(466, 302, 154, 114, white, rx=8), text(484, 334, "ul", size=19, anchor="start", fill=LINE, mono=True), text(484, 364, "• Milk", size=22, anchor="start"), box(478, 374, 130, 36, GREEN, rx=6), text(484, 400, "• Eggs", size=22, bold=True, anchor="start"), arrow("M426 352H458", width=4),
+              note(460, "It is on the page only after step 3.")]
+    draw("js-create-append.svg", alt["create"], parts)
+
+    parts = title("From an array to the page")
+    parts += [text(70, 100, "pets", size=24, bold=True, mono=True), *cells(120, 62, 140, ['"cat"', '"dog"', '"hen"'], [BLUE, AMBER, GREEN], h=60, index=False), arrow("M320 130V160", width=5),
+              box(20, 170, 350, 224, PURPLE, rx=14), text(195, 206, "The loop: 3 turns", size=22, bold=True, fill=PURPLE[1])]
+    for n, line in enumerate(["1. Create an li", "2. Give it text", "3. Append it"]):
+        parts += [box(44, 222 + n * 56, 302, 46, white, rx=8), text(60, 253 + n * 56, line, size=22, anchor="start")]
+    parts += [arrow("M378 282H412", width=5)]
+    win, top = browser(422, 170, 198, 224, tab="Pets", url="index.html")
+    parts += win
+    for n, (v, col) in enumerate([("cat", BLUE), ("dog", AMBER), ("hen", GREEN)]):
+        parts += [box(442, top + 8 + n * 42, 158, 36, col, rx=6), text(456, top + 34 + n * 42, "• " + v, size=22, bold=True, anchor="start")]
+    parts.append(note(450, "Each turn makes a new li."))
+    draw("js-append-loop.svg", alt["append"], parts)
+
+
 if __name__ == "__main__":
     from make_js_section2 import ALT as ALT2   # noqa: E402
     from make_js_section3 import ALT as ALT3   # noqa: E402 (after Section 2: section 3 swaps in its own ALT)
     from make_js_section4 import ALT as ALT4   # noqa: E402
     from make_js_section5 import ALT as ALT5   # noqa: E402
     from make_js_section6 import ALT as ALT6   # noqa: E402
+    from make_js_section7 import ALT as ALT7   # noqa: E402
     section_1()
     section_2(ALT2)
     section_3(ALT3)
     section_4(ALT4)
     section_5(ALT5)
     section_6(ALT6)
+    section_7(ALT7)

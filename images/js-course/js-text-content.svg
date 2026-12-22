@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Changing text. Before, the page has a heading that says Old title. The line title.textContent = "New title"; runs. After, the same heading says New title.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Changing the text of an element</text>
+  <rect x="20" y="66" width="280" height="210" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M34 108V82a6 6 0 0 1 6-6h200a6 6 0 0 1 6 6V108" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="100" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">My page</text>
+  <rect x="32" y="116" width="256" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="48" y="136" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">index.html</text>
+  <rect x="28" y="152" width="264" height="116" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="46" y="180" width="228" height="62" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="160" y="221" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Old title</text>
+  <rect x="340" y="66" width="280" height="210" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M354 108V82a6 6 0 0 1 6-6h200a6 6 0 0 1 6 6V108" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="366" y="100" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">My page</text>
+  <rect x="352" y="116" width="256" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="368" y="136" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">index.html</text>
+  <rect x="348" y="152" width="264" height="116" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="366" y="180" width="228" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="480" y="221" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">New title</text>
+  <text x="160" y="304" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Before</text>
+  <text x="480" y="304" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">After</text>
+  <rect x="60" y="326" width="520" height="64" rx="10" fill="#0b1220"/>
+  <text y="366.4" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="89.6 104.0 118.4 132.8 147.2" fill="#f8fafc">title</tspan><tspan x="161.6" fill="#e2e8f0">.</tspan><tspan x="176.0 190.4 204.8 219.2 233.6 248.0 262.4 276.8 291.2 305.6 320.0" fill="#93c5fd">textContent</tspan><tspan x="334.4 348.8 363.2" fill="#e2e8f0"> = </tspan><tspan x="377.6 392.0 406.4 420.8 435.2 449.6 464.0 478.4 492.8 507.2 521.6" fill="#86efac">"New title"</tspan><tspan x="536.0" fill="#e2e8f0">;</tspan></text>
+  <text x="320" y="424" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">The page in the browser changes.</text>
+  <text x="320" y="458" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">The file index.html does not.</text>
+</svg>

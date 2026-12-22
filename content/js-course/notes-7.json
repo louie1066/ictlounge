@@ -1,0 +1,1810 @@
+{
+ "title": "Section 7 notes: Talking to the Page",
+ "summary": "Step-by-step notes for Section 7: the page as a tree, finding elements with querySelector, changing text, style and classes, and making new elements.",
+ "concepts": [
+  {
+   "id": "page-as-a-tree",
+   "lesson": "page-as-a-tree",
+   "title": "The page as a tree",
+   "intro": "<p>The browser reads your HTML and builds a tree of elements. This tree is the DOM. Your code reaches it through <code>document</code>.</p>",
+   "terms": [
+    {
+     "term": "DOM",
+     "say": "The browser's copy of your page, stored as a tree that JavaScript can change."
+    },
+    {
+     "term": "document",
+     "say": "The name JavaScript uses for the whole page."
+    },
+    {
+     "term": "Element",
+     "say": "One part of the page, such as a heading, a paragraph or a list."
+    },
+    {
+     "term": "Parent",
+     "say": "An element that has other elements inside it."
+    },
+    {
+     "term": "Child",
+     "say": "An element directly inside another element."
+    }
+   ],
+   "steps": [
+    "Start with <code>document.body</code>.",
+    "Use <code>.children</code> to get the elements inside it.",
+    "Pick one with an index, such as <code>kids[0]</code>.",
+    "Use <code>.children</code> again to go one level down."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-dom-tree.svg",
+     "alt": "The page as a tree. body is at the top. It is the parent of h1 and ul. ul is the parent of two li elements. Each li is a child of ul. The word document is the way in to the whole tree."
+    }
+   ],
+   "example": {
+    "title": "walking down the tree",
+    "intro": "<p>Press Try it and Run. Then change the last index to 2.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Zoo</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Zoo</h1>",
+     "  <p>Open today</p>",
+     "  <ul>",
+     "    <li>Lion</li>",
+     "    <li>Bear</li>",
+     "    <li>Seal</li>",
+     "  </ul>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "The list is the third element in the body, so its index is 2.",
+     "Its first child is the <code>&lt;li&gt;</code> that says Lion. <code>.textContent</code> gives its text."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}"
+     ],
+     "script.js": [
+      "let kids =",
+      "  document.body.children;",
+      "let list = kids[2];",
+      "let item = list.children[0];",
+      "console.log(list);",
+      "console.log(item.textContent);"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "Document.body",
+     "why": "The name starts with a small d.",
+     "right": "document.body"
+    },
+    {
+     "wrong": "document.body.child[0]",
+     "why": "The name is children, because there can be many.",
+     "right": "document.body.children[0]"
+    }
+   ],
+   "remember": [
+    "The browser turns your HTML into a tree of elements called the DOM.",
+    "JavaScript changes the page you see. It does not change your HTML file.",
+    "Start with <code>document</code> to reach anything on the page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "What is it called?",
+     "task": "<p>Show the title of the page in the console.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows Zoo.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "// The title"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "console.log(document.title);"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Second in line",
+     "task": "<p>Show the second element in the body.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The second element has index 1. The console shows <code>&lt;p&gt;</code>.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let kids =",
+       "  document.body.children;"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let kids =",
+       "  document.body.children;",
+       "console.log(kids[1]);"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "How many animals?",
+     "task": "<p>Count the items in the list. Show <code>3 animals</code> in the console.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The list is at index 2. Its <code>.children.length</code> is 3.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let kids =",
+       "  document.body.children;"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let kids =",
+       "  document.body.children;",
+       "let list = kids[2];",
+       "let n = list.children.length;",
+       "console.log(`${n} animals`);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "finding-an-element",
+   "lesson": "finding-an-element",
+   "title": "Finding an element",
+   "intro": "<p><code>document.querySelector</code> finds the first element that matches a selector. The selector is a string, and it works just as in CSS. If nothing matches, you get <code>null</code>.</p>",
+   "terms": [
+    {
+     "term": ".querySelector()",
+     "say": "Finds the first element that matches a selector."
+    },
+    {
+     "term": "Selector",
+     "say": "Text that says which element you want, just like in CSS."
+    },
+    {
+     "term": "null",
+     "say": "Means nothing was found."
+    }
+   ],
+   "steps": [
+    "Look at the HTML and choose the element.",
+    "Choose the selector: a tag, <code>#</code> and an id, or <code>.</code> and a class.",
+    "Write <code>document.querySelector( )</code> with the selector in quote marks.",
+    "Store the result in a variable.",
+    "If you get <code>null</code>, check the selector."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-query-selector.svg",
+     "alt": "Three selectors and what they find. \"h1\" has no sign in front and finds a tag: the h1 heading. \"#hi\" starts with a hash sign and finds an id: the paragraph with id hi. \".hot\" starts with a dot and finds a class: the paragraph with class hot."
+    }
+   ],
+   "example": {
+    "title": "finding by id",
+    "intro": "<p>Press Try it and Run. Then find the element with the class hot.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Club</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Art club</h1>",
+     "  <p id=\"day\">Monday</p>",
+     "  <p class=\"hot\">Room 4</p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "<code>#day</code> finds the element with the id day.",
+     "The console shows the element, and then the text inside it."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}",
+      ".hot {",
+      "  background-color: #b91c1c;",
+      "  color: white;",
+      "  padding: 10px;",
+      "}"
+     ],
+     "script.js": [
+      "let day =",
+      "  document.querySelector(\"#day\");",
+      "console.log(day);",
+      "console.log(day.textContent);"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "document.querySelector(h1)",
+     "why": "Without quote marks, JavaScript looks for a variable called h1.",
+     "right": "document.querySelector(\"h1\")"
+    },
+    {
+     "wrong": "document.querySelector(\"day\")",
+     "why": "day is an id, so it needs a # in front.",
+     "right": "document.querySelector(\"#day\")"
+    },
+    {
+     "wrong": "document.queryselector(\"h1\")",
+     "why": "The S in the middle is a capital.",
+     "right": "document.querySelector(\"h1\")"
+    }
+   ],
+   "remember": [
+    "Use <code>\"h1\"</code> for a tag, <code>\"#hi\"</code> for an id and <code>\".hot\"</code> for a class.",
+    "<code>querySelector</code> gives you only the first match.",
+    "If you get <code>null</code>, check the spelling and the <code>#</code> or <code>.</code> in your selector."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the heading",
+     "task": "<p>Find the <code>h1</code> and show it in the console.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Club</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Art club</h1>",
+      "  <p id=\"day\">Monday</p>",
+      "  <p class=\"hot\">Room 4</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Club</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Art club</h1>",
+      "  <p id=\"day\">Monday</p>",
+      "  <p class=\"hot\">Room 4</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A tag name needs no sign in front.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "// Find the h1"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let title =",
+       "  document.querySelector(\"h1\");",
+       "console.log(title);"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Find by class",
+     "task": "<p>Find the element with the class <code>hot</code>. Show its text.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Club</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Art club</h1>",
+      "  <p id=\"day\">Monday</p>",
+      "  <p class=\"hot\">Room 4</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Club</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Art club</h1>",
+      "  <p id=\"day\">Monday</p>",
+      "  <p class=\"hot\">Room 4</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows Room 4.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "// Find .hot"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "let room =",
+       "  document.querySelector(\".hot\");",
+       "console.log(room.textContent);"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Is it there?",
+     "task": "<p>Look for an element with the id <code>map</code>. If you get <code>null</code>, show <code>No map</code>. If not, show <code>Map found</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Club</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Art club</h1>",
+      "  <p id=\"day\">Monday</p>",
+      "  <p class=\"hot\">Room 4</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Club</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Art club</h1>",
+      "  <p id=\"day\">Monday</p>",
+      "  <p class=\"hot\">Room 4</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The page has no element with the id map, so the console shows No map.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "// Look for #map"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let map =",
+       "  document.querySelector(\"#map\");",
+       "if (map === null) {",
+       "  console.log(\"No map\");",
+       "} else {",
+       "  console.log(\"Map found\");",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "changing-text",
+   "lesson": "changing-text",
+   "title": "Changing text",
+   "intro": "<p><code>textContent</code> is the text inside an element. Read it to find out what the page says. Give it a new value to change what the page says.</p>",
+   "terms": [
+    {
+     "term": ".textContent",
+     "say": "The text inside an element. You can read it or change it."
+    }
+   ],
+   "steps": [
+    "Find the element and store it.",
+    "To read the text, use <code>box.textContent</code>.",
+    "To change it, write <code>box.textContent = newText;</code>.",
+    "To show a variable, build the text with a template string first."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-text-content.svg",
+     "alt": "Changing text. Before, the page has a heading that says Old title. The line title.textContent = \"New title\"; runs. After, the same heading says New title."
+    }
+   ],
+   "example": {
+    "title": "a birthday message",
+    "intro": "<p>Press Try it and Run. Then change the name.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Party</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Hello</h1>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "The template string builds the message first.",
+     "The last line replaces Hello with the message."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}"
+     ],
+     "script.js": [
+      "let name = \"Mia\";",
+      "let msg = `Happy day, ${name}!`;",
+      "let title =",
+      "  document.querySelector(\"h1\");",
+      "title.textContent = msg;"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "title = \"Hi\";",
+     "why": "This changes the variable, not the page.",
+     "right": "title.textContent = \"Hi\";"
+    },
+    {
+     "wrong": "title.textContent(\"Hi\");",
+     "why": "textContent is not a function. Use = to change it.",
+     "right": "title.textContent = \"Hi\";"
+    },
+    {
+     "wrong": "title.textcontent = \"Hi\";",
+     "why": "The C is a capital. With a small c, nothing changes and there is no error.",
+     "right": "title.textContent = \"Hi\";"
+    }
+   ],
+   "remember": [
+    "<code>title.textContent</code> reads the text. Add <code>=</code> and a new value to change it.",
+    "New text replaces everything inside the element, even other elements.",
+    "HTML tags in <code>textContent</code> show up as plain text."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New heading",
+     "task": "<p>Change the heading to <code>My zoo</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Find the heading first, then change its text.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "// Change the h1"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let title =",
+       "  document.querySelector(\"h1\");",
+       "title.textContent = \"My zoo\";"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Show the answer",
+     "task": "<p>Work out 12 * 12 and show the answer in the paragraph.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Maths</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>12 x 12</h1>",
+      "  <p>?</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Maths</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>12 x 12</h1>",
+      "  <p>?</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The paragraph shows 144. A number is changed to text for you.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let answer = 12 * 12;"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let answer = 12 * 12;",
+       "let box =",
+       "  document.querySelector(\"p\");",
+       "box.textContent = answer;"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Shout it",
+     "task": "<p>Read the text in the heading, change it to capital letters and put it back.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>.toUpperCase()</code> makes a new string. The heading shows ZOO.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "// Read, change, put back"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let title =",
+       "  document.querySelector(\"h1\");",
+       "let t = title.textContent;",
+       "let big = t.toUpperCase();",
+       "title.textContent = big;"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "changing-style",
+   "lesson": "changing-style",
+   "title": "Changing style",
+   "intro": "<p><code>.style</code> sets a CSS style on one element. Write the CSS name in camelCase and put the value in quote marks. This is useful when your code must work out the value.</p>",
+   "terms": [
+    {
+     "term": ".style",
+     "say": "Sets a CSS style on one element."
+    },
+    {
+     "term": "Style property",
+     "say": "A CSS name written in camelCase, with no dash."
+    }
+   ],
+   "steps": [
+    "Find the element and store it.",
+    "Write <code>.style</code> and a dot.",
+    "Write the CSS name without the dash.",
+    "Give it a string, with a unit if it is a size."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-style-names.svg",
+     "alt": "CSS names in JavaScript. font-size becomes fontSize. background-color becomes backgroundColor. border-radius becomes borderRadius. Take out the dash and make the next letter a capital."
+    }
+   ],
+   "example": {
+    "title": "a size from a variable",
+    "intro": "<p>Press Try it and Run. Then change the size.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>A box</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>My box</h1>",
+     "  <p>I am a box.</p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "size is a number, so the template string adds the unit.",
+     "The value becomes <code>40px</code>."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}"
+     ],
+     "script.js": [
+      "let size = 40;",
+      "let box =",
+      "  document.querySelector(\"p\");",
+      "let px = `${size}px`;",
+      "box.style.fontSize = px;"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "box.style.font-size = \"40px\";",
+     "why": "The dash is read as a minus sign, so this is an error.",
+     "right": "box.style.fontSize = \"40px\";"
+    },
+    {
+     "wrong": "box.style.fontSize = 40;",
+     "why": "The unit is missing, so nothing happens.",
+     "right": "box.style.fontSize = \"40px\";"
+    },
+    {
+     "wrong": "box.color = \"red\";",
+     "why": "The word style is missing, so the colour does not change.",
+     "right": "box.style.color = \"red\";"
+    }
+   ],
+   "remember": [
+    "Write CSS names in camelCase: <code>background-color</code> becomes <code>backgroundColor</code>.",
+    "Put the value in quote marks, and give sizes a unit: <code>\"40px\"</code>.",
+    "If the value is wrong, nothing changes and you do not get an error."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Green text",
+     "task": "<p>Make the text of the paragraph <code>green</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use the name <code>color</code>, with the American spelling.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "// Find the p"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"p\");",
+       "box.style.color = \"green\";"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Draw a frame",
+     "task": "<p>Give the paragraph a border of <code>4px solid red</code> and a padding of <code>12px</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>border</code> has no dash, so the name is the same as in CSS.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "// Find the p"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"p\");",
+       "let line = \"4px solid red\";",
+       "box.style.border = line;",
+       "box.style.padding = \"12px\";"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Hot or cold",
+     "task": "<p>Show the temperature in the paragraph. Make the text <code>red</code> if it is over 25, or <code>blue</code> if it is not.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>31 is over 25, so the text is red. Test your code with 10 as well.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let temp = 31;"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let temp = 31;",
+       "let box =",
+       "  document.querySelector(\"p\");",
+       "box.textContent = temp;",
+       "if (temp > 25) {",
+       "  box.style.color = \"red\";",
+       "} else {",
+       "  box.style.color = \"blue\";",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "switching-classes",
+   "lesson": "switching-classes",
+   "title": "Switching classes",
+   "intro": "<p>Put your styles in a CSS class. Then use <code>classList</code> to put the class on an element, take it off, or toggle it.</p>",
+   "terms": [
+    {
+     "term": ".classList",
+     "say": "The list of classes on an element."
+    },
+    {
+     "term": ".add()",
+     "say": "Puts a class on an element."
+    },
+    {
+     "term": ".remove()",
+     "say": "Takes a class off an element."
+    },
+    {
+     "term": ".toggle()",
+     "say": "Adds the class if it is missing, or removes it if it is there."
+    }
+   ],
+   "steps": [
+    "Write the class in <code>styles.css</code>, such as <code>.hot</code>.",
+    "Find the element and store it.",
+    "Use <code>add</code> to put the class on.",
+    "Use <code>remove</code> to take it off.",
+    "Use <code>toggle</code> to switch it."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-class-list.svg",
+     "alt": "Classes switch styles on and off. The CSS rule for .hot sets a red background and white text. box.classList.add(\"hot\") turns a plain box into a red box. box.classList.remove(\"hot\") turns the red box back into a plain box."
+    }
+   ],
+   "example": {
+    "title": "mark a winner",
+    "intro": "<p>Press Try it and Run. Then change score to 40.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>A box</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>My box</h1>",
+     "  <p>I am a box.</p>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "The score is more than 50, so the class is added.",
+     "The <code>.hot</code> rule in <code>styles.css</code> makes the box red."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}",
+      ".hot {",
+      "  background-color: #b91c1c;",
+      "  color: white;",
+      "  padding: 10px;",
+      "}"
+     ],
+     "script.js": [
+      "let score = 90;",
+      "let box =",
+      "  document.querySelector(\"p\");",
+      "if (score > 50) {",
+      "  box.classList.add(\"hot\");",
+      "}"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "box.classList.add(\".hot\");",
+     "why": "The dot is only for CSS and selectors.",
+     "right": "box.classList.add(\"hot\");"
+    },
+    {
+     "wrong": "box.classlist.add(\"hot\");",
+     "why": "The L is a capital. This is a TypeError.",
+     "right": "box.classList.add(\"hot\");"
+    }
+   ],
+   "remember": [
+    "Do not put a dot in <code>classList.add(\"hot\")</code>. The dot is only for selectors.",
+    "Toggle a class twice and you are back where you started.",
+    "Keep the looks in your CSS. Let JavaScript switch the class on and off."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Turn it red",
+     "task": "<p>Add the class <code>hot</code> to the heading.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The heading gets every style in the <code>.hot</code> rule.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "// Find the h1"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "let title =",
+       "  document.querySelector(\"h1\");",
+       "title.classList.add(\"hot\");"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Swap them",
+     "task": "<p>The first paragraph has the class <code>hot</code>. Take it off, and put it on the second one.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Swap</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <p id=\"a\" class=\"hot\">One</p>",
+      "  <p id=\"b\">Two</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Swap</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <p id=\"a\" class=\"hot\">One</p>",
+      "  <p id=\"b\">Two</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>remove</code> changes the first one and <code>add</code> changes the second one.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "// Find #a and #b"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "let a =",
+       "  document.querySelector(\"#a\");",
+       "let b =",
+       "  document.querySelector(\"#b\");",
+       "a.classList.remove(\"hot\");",
+       "b.classList.add(\"hot\");"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Odd or even?",
+     "task": "<p>Use a loop to toggle the class <code>hot</code> on the paragraph 7 times. First, predict: will it be red at the end?</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>A box</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>My box</h1>",
+      "  <p>I am a box.</p>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>7 is odd, so the class is on at the end and the box is red. After an even number of toggles, it would be off.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "// Find the p, then loop"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "let box =",
+       "  document.querySelector(\"p\");",
+       "for (let i = 1; i <= 7; i++) {",
+       "  box.classList.toggle(\"hot\");",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "making-new-elements",
+   "lesson": "making-new-elements",
+   "title": "Making new elements",
+   "intro": "<p><code>createElement</code> makes a new element, and <code>append</code> puts it on the page. With a loop, you can turn a whole array into a list on the page.</p>",
+   "terms": [
+    {
+     "term": ".createElement()",
+     "say": "Makes a new element. It is not on the page yet."
+    },
+    {
+     "term": ".append()",
+     "say": "Puts an element inside another one, at the end."
+    }
+   ],
+   "steps": [
+    "Find the element that will be the parent.",
+    "Create the new element.",
+    "Give it text.",
+    "Append it to the parent.",
+    "For an array, do steps 2 to 4 inside a loop."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-create-append.svg",
+     "alt": "Making a new element in three steps. Step 1, create: document.createElement(\"li\") makes an empty li. Step 2, give it text: item.textContent = \"Eggs\"; Step 3, append: list.append(item); puts it at the end of the list, under Milk. Only after step 3 is it on the page."
+    }
+   ],
+   "example": {
+    "title": "add a note",
+    "intro": "<p>Press Try it and Run. Then add a second note.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html lang=\"en\">",
+     "<head>",
+     "  <meta charset=\"utf-8\">",
+     "  <title>Notes</title>",
+     "  <link rel=\"stylesheet\" href=\"styles.css\">",
+     "</head>",
+     "<body>",
+     "  <h1>Notes</h1>",
+     "  <script src=\"script.js\"></script>",
+     "</body>",
+     "</html>"
+    ],
+    "explain": [
+     "The new paragraph is a child of the body.",
+     "<code>append</code> puts it at the end of the page."
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  margin: 16px;",
+      "}"
+     ],
+     "script.js": [
+      "let note =",
+      "  document.createElement(\"p\");",
+      "note.textContent = \"Buy milk\";",
+      "document.body.append(note);"
+     ]
+    }
+   },
+   "mistakes": [
+    {
+     "wrong": "list.append(\"item\");",
+     "why": "With quote marks, this adds the word item. Use the variable.",
+     "right": "list.append(item);"
+    },
+    {
+     "wrong": "item.append(list);",
+     "why": "This is the wrong way round. The parent comes first.",
+     "right": "list.append(item);"
+    },
+    {
+     "wrong": "document.createElement(\"<li>\")",
+     "why": "Write only the tag name.",
+     "right": "document.createElement(\"li\")"
+    }
+   ],
+   "remember": [
+    "Follow three steps: create the element, give it text, then append it.",
+    "You cannot see a new element until you append it to the page.",
+    "In a loop, create a new element each time. Appending the same one again only moves it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more animal",
+     "task": "<p>Add <code>Wolf</code> to the end of the list.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Zoo</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Zoo</h1>",
+      "  <p>Open today</p>",
+      "  <ul>",
+      "    <li>Lion</li>",
+      "    <li>Bear</li>",
+      "    <li>Seal</li>",
+      "  </ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Wolf is now the fourth item.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let list =",
+       "  document.querySelector(\"ul\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let list =",
+       "  document.querySelector(\"ul\");",
+       "let item =",
+       "  document.createElement(\"li\");",
+       "item.textContent = \"Wolf\";",
+       "list.append(item);"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Count to five",
+     "task": "<p>Use a loop to put the numbers 1 to 5 in the list.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>List</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>List</h1>",
+      "  <ul></ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>List</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>List</h1>",
+      "  <ul></ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The loop makes a new <code>li</code> in each turn.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let list =",
+       "  document.querySelector(\"ul\");"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}"
+      ],
+      "script.js": [
+       "let list =",
+       "  document.querySelector(\"ul\");",
+       "for (let i = 1; i <= 5; i++) {",
+       "  let item =",
+       "    document.createElement(\"li\");",
+       "  item.textContent = i;",
+       "  list.append(item);",
+       "}"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Passes in red",
+     "task": "<p>Show every mark in the list. Add the class <code>hot</code> to each item that is 50 or more.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>List</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>List</h1>",
+      "  <ul></ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>List</title>",
+      "  <link rel=\"stylesheet\" href=\"styles.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>List</h1>",
+      "  <ul></ul>",
+      "  <script src=\"script.js\"></script>",
+      "</body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>70 and 50 are red. You can add a class before the element is on the page.</li></ul>",
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "let marks = [45, 70, 50];"
+      ]
+     },
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  margin: 16px;",
+       "}",
+       ".hot {",
+       "  background-color: #b91c1c;",
+       "  color: white;",
+       "  padding: 10px;",
+       "}"
+      ],
+      "script.js": [
+       "let marks = [45, 70, 50];",
+       "let list =",
+       "  document.querySelector(\"ul\");",
+       "for (let m of marks) {",
+       "  let item =",
+       "    document.createElement(\"li\");",
+       "  item.textContent = m;",
+       "  if (m >= 50) {",
+       "    item.classList.add(\"hot\");",
+       "  }",
+       "  list.append(item);",
+       "}"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

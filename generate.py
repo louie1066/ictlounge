@@ -6377,7 +6377,7 @@ def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=Fal
     if PC_JS_FIRST[0] and "script.js" in data:   # JavaScript Basic: script.js first; index.html and styles.css under it, folded away
         given = "".join(f'<div class="pc-file-block"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code"><code'
                         f'{" data-css" if name.endswith(".css") else ""}>{esc(text)}</code></pre></div>' for name, text in data.items() if name != "script.js")
-        return (f'<div class="ce pc-example pc-example--files pc-example--cssfirst"{attrs} data-files="{esc(json.dumps(data))}">'
+        return (f'<div class="ce pc-example pc-example--files pc-example--cssfirst pc-example--jspage"{attrs} data-files="{esc(json.dumps(data))}">'
                 f'<div class="pc-file-block"><p class="pc-file-label">script.js</p><pre class="pc-code"><code>{esc(data["script.js"])}</code></pre></div>'
                 f'<details class="pc-given-html"><summary>index.html and styles.css (given: you do not need to change these)</summary>'
                 f'<p class="pc-file-label">index.html</p><pre class="pc-code"><code data-html>{esc(code)}</code></pre>{given}</details></div>\n')
@@ -7291,7 +7291,7 @@ def pc_notes_concept(section, concept, number):
                 f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
                 f'{pc_code(task["solution"], tryit=True, files=task.get("solution_files"))}{task.get("explain", "")}</details></div>')
         out.append('<h3 class="section-divider">Practice tasks</h3>'
-                   f'<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor {"that shows the turtle\'s drawing" if section["course"]["lang"] == "logo" else "with a console" if section["course"]["lang"] == "js" else "that shows the result table" if section["course"]["lang"] == "sql" else "with a live preview"}. '
+                   f'<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor {"that shows the turtle\'s drawing" if section["course"]["lang"] == "logo" else "with a live preview and a console" if section["course"]["lang"] == "js" and any(t.get("files") for t in concept["practice"]) else "with a console" if section["course"]["lang"] == "js" else "that shows the result table" if section["course"]["lang"] == "sql" else "with a live preview"}. '
                    'Try it yourself before you look at the solution.</p>' + "".join(tasks))
     elif concept.get("practice"):
         tasks = []
