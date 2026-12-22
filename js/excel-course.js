@@ -4795,6 +4795,12 @@
       var key = "lc-selfcheck-" + box.getAttribute("data-xl-selfcheck"), done = false;
       try { if (localStorage.getItem(key) === "closed") { box.open = false; } } catch (e) { /* storage may be off */ }
       box.addEventListener("toggle", function () { try { localStorage.setItem(key, box.open ? "open" : "closed"); } catch (e) { /* ignore */ } });
+      box.querySelector("[data-xl-sc-hide]").addEventListener("click", function () {   // the Hide link under the quiz
+        var head = box.querySelector("summary");
+        box.open = false;
+        head.scrollIntoView({ block: "center" });   // the closed title stays on screen, clear of the sticky header
+        head.focus({ preventScroll: true });
+      });
       function goTo(q) {
         q.setAttribute("tabindex", "-1");
         q.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });

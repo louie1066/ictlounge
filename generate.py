@@ -596,6 +596,53 @@ def nav_chip(href, label, active):
     return f'<a class="nav-chip" href="{href}"{current}>{esc(label)}</a>'
 
 
+# Tooltips for the header menu buttons and the rows down the left of each menu panel (Mark, 22 Dec 2026).
+# Keyed by the words on the link. A new menu or row needs a line here, or it has no tooltip.
+HEADER_TIPS = {
+    "Courses": "School lessons for KS3, IGCSE ICT and IGCSE Computer Science",
+    "Coding Courses": "Step by step coding courses, from block coding to Python",
+    "Computer Skills": "Spreadsheet courses now, with other Office courses coming soon",
+    "News": "Weekly technology and gaming news",
+    "Blog": "Articles on computing history, gaming history and best-selling games",
+    "Tools": "Free online tools for PDFs, numbers, code, images, video and colour",
+    "Game Vault": "Open source games you can play in your browser",
+    "KS3": "KS3 ICT lessons for younger secondary students",
+    "IGCSE ICT": "IGCSE ICT lessons, unit by unit",
+    "IGCSE Computer Science": "IGCSE Computer Science lessons, unit by unit",
+    "Starter Coding": "First steps in coding: block coding and Logo",
+    "Web Coding": "Build web pages with HTML, CSS and JavaScript",
+    "Programming": "Learn to program with Python",
+    "Spreadsheets": "Excel courses from beginner to advanced",
+    "Word Processing": "Word courses, coming soon",
+    "Presentations": "PowerPoint courses, coming soon",
+    "Databases": "Access courses, coming soon",
+    "All Blog Posts": "Every blog article, grouped by category",
+    "Computer and Gaming History": "Stories of the computers, companies and games that made history",
+    "Historical Timelines": "Computing and gaming history, shown in date order",
+    "Video Game Articles": "Top 10 best-selling games and other game articles",
+    "PDF Tools": "Merge, split, edit, compress, convert and protect PDF files",
+    "Number conversion": "Number bases, two's complement, text to binary and file sizes",
+    "Coding tools": "Editors for HTML, CSS, JavaScript and Python",
+    "Image tools": "Convert images and make QR codes",
+    "Video tools": "Convert video files",
+    "Colour tools": "Convert colours and find accessible colour combinations",
+    "Teacher tools": "Name picker, group maker and past paper question builder",
+    "Codes and ciphers": "Caesar cipher, Morse code and Base64",
+    "Logic tools": "Truth table generator and logic gate simulator",
+}
+HEADER_TIP_LINK = re.compile(r'<(a|button) (class="(?:nav-chip nav-group-btn|nav-split-tab)[^"]*"[^>]*)>(.*?)</\1>', re.S)
+
+
+def header_tips(nav_html):
+    """Adds a title (tooltip) to each menu button and left-hand row that has a line in HEADER_TIPS."""
+    def add(match):
+        tag, attrs, inner = match.groups()
+        label = " ".join(html.unescape(re.sub(r"<svg.*?</svg>|<[^>]+>", " ", inner, flags=re.S)).split())
+        tip = HEADER_TIPS.get(label)
+        return f'<{tag} {attrs} title="{esc(tip)}">{inner}</{tag}>' if tip else match.group(0)
+    return HEADER_TIP_LINK.sub(add, nav_html)
+
+
 def drawer_link(href, label, active, extra=""):
     """One link in the phone slide-in menu. extra adds a class, e.g. " drawer-sub" for a link inside a group."""
     current = ' aria-current="page"' if active else ""
@@ -725,6 +772,8 @@ PYTHON_CARDS = [
      "M3 6h8v5H3zM13 6h8v5h-8zM3 13h8v5H3zM14 15.5h6M17 12.5v6"),
     ("blocks-course-2", "Pip's Coding Quest", "Block coding for ages 6 to 7",
      "M3 4h8v5H3zM6 9v3h9M15 9h6v6h-6zM6 12v4h3M9 15h6v5H9z"),
+    ("blocks-course-3", "Pip's Polar Expedition", "Block coding for ages 8 to 9",
+     "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7l3 8-3-2-3 2z"),
     ("logo-course", "Logo Basic", "Draw shapes and patterns with the turtle",
      "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5"),
     ("logo-course-2", "Logo Intermediate", "Algorithms, logic, lists and games",
@@ -750,14 +799,14 @@ PYTHON_CARDS = [
 
 def python_courses():
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "logo-course": LOGOCOURSE,
-             "logo-course-2": LOGOCOURSE2, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2}
+             "logo-course-2": LOGOCOURSE2, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
 
 # The Coding Courses menu is split into three headings, each with its two courses.
 # Each heading has sub-headings (like the PDF Tools groups in the Tools menu), shown on the right of the desktop panel.
 COURSE_SUBGROUPS = [
-    ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2")), ("Logo", ("logo-course", "logo-course-2"))]),
+    ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2", "blocks-course-3")), ("Logo", ("logo-course", "logo-course-2"))]),
     ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("JavaScript", ("js-course",)), ("Databases", ("sql-course", "sql-course-2"))]),
     ("Programming", [("Python", ("python-course", "python-course-2"))]),
 ]
@@ -1206,7 +1255,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
         "{{title}}": esc(search_title(title)),
         "{{description}}": esc(description),
         "{{head_extra}}": head,
-        "{{nav}}": "\n      ".join(nav),
+        "{{nav}}": header_tips("\n      ".join(nav)),
         "{{year}}": str(date.today().year),
         "{{content}}": content,  # last, so nothing inside the content gets replaced
     }
@@ -2306,6 +2355,7 @@ HOME_FAQ = (
 HOME_COURSE_LINES = {
     "blocks-course": "Tap picture blocks to guide Pip the Penguin. Every instruction is spoken. Ages 4 to 5.",
     "blocks-course-2": "Bigger snowy maps with repeats, choices and counting. Ages 6 to 7.",
+    "blocks-course-3": "Turn Pip left and right and steer across the ice, one step closer to typed code. Ages 8 to 9.",
     "logo-course": "Type simple commands, watch the turtle draw, and build up to stars and spirals.",
     "logo-course-2": "Algorithms, flowcharts, decisions and loops, for ages 10 to 14 and adults.",
     "html-course": "Build your own web pages from the first tag, with a live preview.",
@@ -2386,7 +2436,7 @@ def home_content(lessons=(), news=()):
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "logo-course": LOGOCOURSE,
                "logo-course-2": LOGOCOURSE2, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "word-course": WORDCOURSE}
-    puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2}
+    puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
     labels.update({key: plural(sum(len(s["puzzles"]) for s in course["sections"]), "puzzle") for key, course in puzzles.items() if course})
@@ -2647,6 +2697,7 @@ FOOTER_EXPLORE = [
     ("IGCSE Computer Science", "igcse-cs/index.html"),
     ("Code with Pip", "blocks-course/index.html"),
     ("Pip's Coding Quest", "blocks-course-2/index.html"),
+    ("Pip's Polar Expedition", "blocks-course-3/index.html"),
     ("Logo Basic", "logo-course/index.html"),
     ("Logo Intermediate", "logo-course-2/index.html"),
     ("HTML Basic", "html-course/index.html"),
@@ -2745,7 +2796,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             + "".join(f'<li><a href="{course["slug"]}/{l["id"]}.html">{esc(l["title"])}</a></li>' for l in sec["lessons"]) + '</ul></li>'
             for sec in course["sections"] if sec["lessons"])
         sections.append(f'<li><a href="{course["slug"]}/index.html">{esc(course["crumb"])}</a><ul>{groups}</ul></li>')
-    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2):
+    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3):
         if not bc:
             continue
         items = "".join(f'<li><a href="{bc["slug"]}/{s["id"]}.html">Section {s["number"]}: {esc(s["title"])}</a></li>' for s in bc_built(bc))
@@ -2892,7 +2943,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
                                       section["notes_data"]["summary"], unit=f"{where}Section {section['number']}: {section['title']}",
                                       body=pycourse_notes_content(section)))
     # Code with Pip: the landing page and each section page (spoken instructions and the Grown-up corner).
-    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2):
+    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3):
         if not bc:
             continue
         records.append(record("Course", "python-course", bc["crumb"], f'{bc["slug"]}/index.html', bc["intro"]))
@@ -4072,6 +4123,7 @@ def game_scripts(game):
 # must reach the goal and its starter blocks must not (bc_simulate is the same rules as simulate() in js/blocks-course.js).
 BLOCKSCOURSE = {}
 BLOCKSCOURSE2 = {}     # Pip's Coding Quest (/blocks-course-2/), ages 6 to 7: same engine, limits from its course.json
+BLOCKSCOURSE3 = {}     # Pip's Polar Expedition (/blocks-course-3/), ages 8 to 9: same engine; Pip turns ("facing" puzzles)
 BC_DIR = ROOT / "content" / "blocks-course"
 # Limits a course can raise in its course.json ("max_grid", "repeat_max", "nest", "max_blocks"). Code with Pip uses these.
 BC_DEFAULTS = {"max_grid": 6, "repeat_max": 9, "nest": 0, "max_blocks": 14}
@@ -4086,13 +4138,19 @@ BC_CODE_BLOCKS |= {"if-" + s for s in BC_IF_SEE}
 # many times as the counter says (palette block "repeat-counter"). A puzzle with "count": "gift" also needs the counter
 # to match the presents Pip picked up at the end.
 BC_CODE_BLOCKS |= {"count", "repeat-counter"}
+# Pip's Polar Expedition: a puzzle with "facing" (up, right, down or left) is a turning puzzle. "forward" goes one square
+# the way Pip faces; the turn blocks turn Pip a quarter turn on the spot. Such a puzzle has no up/down/left/right blocks.
+BC_CLOCK = ["up", "right", "down", "left"]
+BC_TURNS = {"turn-left": 3, "turn-right": 1}
+BC_CODE_BLOCKS |= {"forward"} | set(BC_TURNS)
 # Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
 BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS)
 BC_THINGS = {"snowman", "ice", "star", "bell"}       # snowman and ice block the way; a star is a bonus; a bell is for events
 BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal",
-               "compass", "loops", "magic", "signpost", "abacus", "sleigh"}     # last six: Pip's Coding Quest
+               "compass", "loops", "magic", "signpost", "abacus", "sleigh",     # Pip's Coding Quest
+               "turn", "flag", "fork", "dial", "power", "mountain"}     # Pip's Polar Expedition
 
 
 def bc_flatten(program, routine=None):
@@ -4157,16 +4215,20 @@ def bc_simulate(puzzle, program, routine=None):
     autopick = "gift" not in puzzle["blocks"]
     got = set()
     counter = 0
+    face = puzzle.get("facing")
     if bc_uses_magic(program) and not routine:
         return False, "nomagic"
 
     def step(op):
         """Do one block; "" when it worked, else why Pip stopped."""
-        nonlocal x, y, counter
+        nonlocal x, y, counter, face
         if op == "count":
             counter += 1
-        elif op in BC_MOVES:
-            nx, ny = x + BC_MOVES[op][0], y + BC_MOVES[op][1]
+        elif op in BC_TURNS:
+            face = BC_CLOCK[(BC_CLOCK.index(face) + BC_TURNS[op]) % 4]
+        elif op in BC_MOVES or op == "forward":
+            way = face if op == "forward" else op
+            nx, ny = x + BC_MOVES[way][0], y + BC_MOVES[way][1]
             if not (0 <= nx < cols and 0 <= ny < rows):
                 return "edge"
             if (nx, ny) in blocked:
@@ -4365,6 +4427,12 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
     if any(b not in BC_CODE_BLOCKS for b in puzzle["blocks"]):
         raise SystemExit(f"{where}: unknown block in \"blocks\" (action blocks are only for event puzzles)")
+    turning = {"forward"} | set(BC_TURNS)
+    if puzzle.get("facing"):
+        if puzzle["facing"] not in BC_CLOCK or "forward" not in puzzle["blocks"] or set(puzzle["blocks"]) & set(BC_MOVES):
+            raise SystemExit(f"{where}: \"facing\" is up, right, down or left, with the forward block and no arrow blocks")
+    elif set(puzzle["blocks"]) & turning:
+        raise SystemExit(f"{where}: forward and turn blocks need \"facing\" (the way Pip looks at the start)")
     solution = bc_program(puzzle["solution"], where)
     start = bc_program(puzzle.get("start", []), where)
     # Magic move puzzles: "routine" is the move in the solution, "start_routine" the move the child starts with
@@ -4485,6 +4553,10 @@ def blocks_index_content(course):
         head = (f'<span class="bc-section-num" aria-hidden="true">{s["number"]}</span>'
                 f'<span class="bc-section-text"><span class="bc-section-title">Section {s["number"]}: {esc(s["title"])}</span>'
                 f'<span class="bc-section-summary">{esc(s["summary"])}</span>{status}</span>')
+        pic = s.get("picture")        # optional section picture, right of the text on desktop only (css .bc-section-pic)
+        if pic:
+            head += (f'<span class="bc-section-pic"><img src="../images/{esc(pic["src"])}" alt="{esc(pic["alt"])}" '
+                     f'width="{pic["width"]}" height="{pic["height"]}" loading="lazy" decoding="async"></span>')
         cards.append(f'<li><a class="bc-section-card" href="{s["id"]}.html">{head}</a></li>' if count
                      else f'<li><div class="bc-section-card bc-section-card--soon">{head}</div></li>')
     how = "".join(f"<li>{item}</li>" for item in course["how"])
@@ -4547,7 +4619,7 @@ def blocks_section_content(course, section):
     data = {"course": course["slug"], "section": section["number"], "title": section["title"], "sticker": section["sticker"],
             "next": f'{later[0]["id"]}.html' if later else "", "home": "index.html", "puzzles": section["puzzles"],
             "certificate": bool(section.get("certificate"))}
-    for k in ("repeat_max", "nest", "max_blocks", "reorder", "scroll_to_board", "help", "calm_snow"):     # a course's own limits and settings for the game (Code with Pip has none)
+    for k in ("repeat_max", "nest", "max_blocks", "reorder", "scroll_to_board", "help", "calm_snow", "words"):     # a course's own limits and settings for the game (Code with Pip has none)
         if k in course:
             data[k] = course[k]
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -6449,7 +6521,8 @@ def pc_before_you_start(course):
         # Open until the visitor closes it; js/excel-course.js remembers the choice in this browser
         out += (f'<details class="xl-selfcheck" data-xl-selfcheck="{esc(course["slug"])}" open><summary><h3>Check what you know</h3></summary><p>{check["intro"]}</p>'
                 f'<ol class="xl-sc-list">{qs}</ol><p class="quiz-buttons"><button type="button" class="quiz-button" data-xl-sc-check>Check my answers</button></p>'
-                '<div class="xl-sc-result" role="status" aria-live="polite"></div></details>')
+                '<div class="xl-sc-result" role="status" aria-live="polite"></div>'
+                '<p class="xl-sc-foot"><button type="button" class="xl-sc-hide" data-xl-sc-hide>Hide</button></p></details>')
     return out
 
 
@@ -7056,7 +7129,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('word-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('word-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -7117,6 +7190,7 @@ def main():
     LOGOCOURSE2.update(load_pycourse("logo-course-2"))
     BLOCKSCOURSE.update(load_blocks_course("blocks-course"))
     BLOCKSCOURSE2.update(load_blocks_course("blocks-course-2"))
+    BLOCKSCOURSE3.update(load_blocks_course("blocks-course-3"))
     NAV_TARGETS.update(topic_targets(lessons, preview))
     OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
     UNIT_LESSON_COUNT.clear()
@@ -7331,7 +7405,7 @@ def main():
             page_count += 1
 
     # Code with Pip and Pip's Coding Quest: the landing page and one page per built section (content/<slug>).
-    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2):
+    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3):
         if not bc:
             continue
         slug = bc["slug"]

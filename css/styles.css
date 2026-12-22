@@ -8452,8 +8452,12 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-sc-q.is-wrong .xl-sc-fb { background: var(--panel-red-bg); }   /* green comes from .quiz-feedback */
 .lesson .xl-selfcheck ul.quiz-options { list-style: none; margin: 8px 0 0; padding: 0; }   /* no list squares beside the option boxes */
 .xl-sc-result { font-weight: 700; }
+.xl-sc-foot { margin: 8px 0 0; text-align: right; }
+.xl-sc-hide { padding: 6px 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--link); text-decoration: underline; cursor: pointer; }
 /* The quiz folds away: open at first, with an arrow and Hide or Show beside the heading */
-.xl-selfcheck { margin: 24px 0; padding-top: 20px; border-top: 1px solid var(--border); }
+/* A purple panel so the quiz stands out from the rest of the page (Mark, 22 Dec 2026). :where keeps the green, red and chosen answers on top. */
+.xl-selfcheck { margin: 24px 0; padding: 12px 16px; background: var(--panel-purple-bg); border: 2px solid var(--panel-purple-border); border-left-width: 8px; border-radius: 12px; }
+:where(.xl-selfcheck) .quiz-option { background: var(--surface); }
 .xl-selfcheck > summary { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; list-style: none; }
 .xl-selfcheck > summary::-webkit-details-marker { display: none; }
 .xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; }
@@ -8709,3 +8713,32 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .hc-full.wd-full .wd-desk { max-height: calc(100dvh - 17rem); }
 .hc-full.wd-full .wd-page { min-height: 24rem; font-size: 1.2rem; }
 @media print { .wd-ribbon, .wd-keys, .wd-keynote, .wd-tools, .wd-status { display: none; } }
+
+/* ---------- Pip's Polar Expedition (/blocks-course-3/): Pip can turn, and blocks show their name (js/blocks-course.js) ----------
+   .bc-way is a box the size of Pip's square with an arrowhead at its top edge; turning the box points the arrowhead the
+   way Pip faces (turnPip). .bc-app--words: the block's name under its picture ("words" in the course's course.json). */
+.bc-page { --bc-turn: #0f766e; --bc-turn-edge: #134e4a; }
+.bc-way { position: absolute; inset: 0; pointer-events: none; transform: rotate(var(--turn, 0deg)); transition: transform .35s ease; }
+.bc-no-move .bc-way { transition: none; }
+.bc-pip .bc-way svg { position: absolute; top: 1%; left: 33%; width: 34%; height: 22%; fill: #facc15; stroke: #0f2a44; stroke-width: 3.5; stroke-linejoin: round; }
+.bc-block--turn-left, .bc-block--turn-right { background: var(--bc-turn); box-shadow: 0 5px 0 var(--bc-turn-edge); }
+.bc-block--turn-left { border-radius: 30px 12px 12px 12px; }
+.bc-block--turn-right { border-radius: 12px 30px 12px 12px; }
+.bc-block--turn-left:active, .bc-block--turn-right:active { box-shadow: 0 2px 0 var(--bc-turn-edge); }
+.bc-app--words .bc-block:not(.bc-block--mini) { flex-direction: column; gap: 3px; width: 84px; height: 78px; padding: 7px 3px 6px; }
+.bc-app--words .bc-block:not(.bc-block--mini) .bc-block-ico { flex: 1 1 0; min-height: 0; width: auto; aspect-ratio: 1; }
+.bc-app--words .bc-strip, .bc-app--words .bc-loop-body { row-gap: 12px; }     /* room for the blocks' 5px edge */
+.bc-block-word { font-size: .88rem; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+@media (max-width: 420px) {
+  .bc-app--words .bc-block:not(.bc-block--mini) { width: 76px; height: 70px; }
+  .bc-block-word { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bc-way { transition: none; } }
+/* Section picture on a course page: right of the text, desktop only (like .pc-section-pic) */
+.bc-section-pic { display: none; }
+@media (min-width: 1024px) {
+  .bc-section-text { flex: 1 1 auto; }
+  .bc-section-pic { flex: none; display: block; width: 270px; padding: 6px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; }
+  .bc-section-pic img { display: block; width: 100%; height: auto; }
+  :root[data-theme="dark"] .bc-section-pic { background: #d9e2ec; }
+}

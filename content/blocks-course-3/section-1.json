@@ -1,0 +1,71 @@
+{
+ "puzzles": [
+  {"id": "turn-1", "cols": 5, "rows": 3, "pip": [0, 1], "facing": "right", "presents": [[3, 1]],
+   "blocks": ["forward", "turn-left", "turn-right"], "solution": ["forward", "forward", "forward"],
+   "say": "Welcome to the polar expedition! Pip can turn now. The arrowhead shows which way Pip is facing. Forward moves Pip one square that way. Go to the {gift}.",
+   "win": "Forward, forward, forward! The expedition has begun!"},
+  {"id": "turn-2", "cols": 5, "rows": 4, "pip": [0, 3], "facing": "right", "presents": [[2, 1]],
+   "blocks": ["forward", "turn-left", "turn-right"], "solution": ["forward", "forward", "turn-left", "forward", "forward"],
+   "say": "A turn block does not move Pip to a new square. Pip just turns on the spot. Go forward, turn, then go forward again.",
+   "win": "Forward, turn, forward. You can steer!"},
+  {"id": "turn-3", "cols": 5, "rows": 4, "pip": [3, 0], "facing": "down", "presents": [[1, 2]],
+   "blocks": ["forward", "turn-left", "turn-right"],
+   "start": ["forward", "forward", "turn-left", "forward", "forward"],
+   "solution": ["forward", "forward", "turn-right", "forward", "forward"],
+   "say": "Pip is walking towards you, so Pip's left is not your left. Press Go and watch. Then find the wrong turn and fix it.",
+   "win": "You thought like Pip and fixed the turn. Good debugging!"},
+  {"id": "turn-4", "cols": 7, "rows": 8, "pip": [0, 7], "facing": "up", "presents": [[6, 0]],
+   "blocks": ["forward", "turn-left", "turn-right", "repeat"],
+   "solution": [{"repeat": 7, "do": ["forward"]}, "turn-right", {"repeat": 6, "do": ["forward"]}],
+   "say": "It is a long way to the {gift}. Use repeat for the forward blocks, and one turn at the corner. Count the squares!",
+   "win": "Two long walks and one turn. Super steering!"},
+  {"id": "turn-5", "cols": 7, "rows": 7, "pip": [1, 5], "facing": "up", "presents": [[1, 3], [3, 1], [5, 3], [3, 5]],
+   "things": [{"type": "ice", "at": [3, 3]}],
+   "blocks": ["forward", "turn-left", "turn-right", "repeat"],
+   "solution": [{"repeat": 4, "do": [{"repeat": 4, "do": ["forward"]}, "turn-right"]}],
+   "say": "Walk in a big square around the ice hole. There is a {gift} on every side. Each side is 4 squares long. What does Pip do at each corner?",
+   "win": "Four sides and four turns make a square. Brilliant!"},
+  {"id": "turn-6", "cols": 7, "rows": 7, "pip": [0, 6], "facing": "up", "presents": [[6, 0]],
+   "things": [{"type": "snowman", "at": [0, 3]}, {"type": "snowman", "at": [3, 6]}, {"type": "snowman", "at": [2, 1]}, {"type": "snowman", "at": [5, 4]}],
+   "blocks": ["forward", "turn-left", "turn-right", "repeat"],
+   "start": [{"repeat": 6, "do": ["forward", "turn-right", "forward"]}],
+   "solution": [{"repeat": 6, "do": ["forward", "turn-right", "forward", "turn-left"]}],
+   "say": "Pip wants to climb the icy stairs, but one block is missing. After each step, Pip must face up again. Press Go, then fix the code.",
+   "win": "One more turn and Pip reached the top. Great fix!"},
+  {"id": "turn-7", "cols": 8, "rows": 6, "pip": [0, 5], "facing": "right", "presents": [[3, 3], [6, 1]], "tree": [7, 1],
+   "things": [{"type": "snowman", "at": [1, 3]}, {"type": "snowman", "at": [5, 5]}, {"type": "ice", "at": [3, 1]}, {"type": "snowman", "at": [6, 4]}],
+   "blocks": ["forward", "turn-left", "turn-right", "gift", "repeat"],
+   "solution": [{"repeat": 2, "do": [{"repeat": 3, "do": ["forward"]}, "turn-left", "forward", "forward", "gift", "turn-right"]}, "forward"],
+   "say": "Reach the first camp! Pick up each {gift}, then go to the {home}. Look for a pattern that happens two times.",
+   "win": "You steered all the way to camp. You are a real explorer!"}
+ ],
+ "grownups": {
+  "learn": "In the first two courses Pip moved up, down, left and right on the screen. Now Pip has a front. Forward always means the way Pip is facing, and a turn changes that way without moving Pip to a new square. Your child has to imagine being Pip, because Pip's left is not always the left of the screen. This is how real robots move, and how the turtle moves in Logo and Python.",
+  "words": [
+    ["Forward", "one square the way Pip is facing."],
+    ["Turn", "face a new way without moving to a new square. Each turn here is a quarter turn (90 degrees)."],
+    ["Direction", "the way Pip is facing: up, right, down or left on the map."],
+    ["Debug", "find the mistake in the code and fix it."]
+  ],
+  "help": [
+    "If left and right get mixed up, ask your child to stand up, face the same way as Pip and turn for real.",
+    "Before pressing Go, ask \"Which way will Pip be facing at the end of this line?\"",
+    "If Pip walks the wrong way, look at the arrowhead beside Pip just before the mistake.",
+    "In puzzle 6, ask \"Is Pip facing the same way at the end of the repeat as at the start?\" If not, the pattern will not work the second time.",
+    "For 3 stars, look for a part of the walk that happens again and put it in a repeat."
+  ],
+  "activity": {
+   "title": "Human Robot",
+   "need": "A room or playground with some space, paper and a pencil, a toy to find, and two or more people.",
+   "steps": [
+    "Put the toy somewhere in the room. One person is the robot and stands facing a wall.",
+    "The coder writes a program with only three commands: forward (one step), turn left and turn right.",
+    "Read the commands out loud, one at a time. The robot does exactly what each one says, and nothing else.",
+    "If the robot misses the toy, find the first command that went wrong, change it and start again.",
+    "Now start the robot facing a different wall. Does the same program still work? Talk about why.",
+    "Swap places, and try to use the word repeat to make the program shorter."
+   ],
+   "why": "The same commands lead to a different place when the robot starts facing another way. That is why coders always need to know the direction as well as the position."
+  }
+ }
+}
