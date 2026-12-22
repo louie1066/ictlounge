@@ -6891,7 +6891,7 @@ def pycourse_index_content(course):
                 f'<span class="pc-lesson-name">{esc(lesson["title"])}</span></a></li>' for lesson in section["lessons"])
             body = f'<ol class="pc-lesson-list">{rows}</ol>'
             # Optional section picture (course.json "picture": {"src", "alt", "width", "height"}): on desktop the lesson
-            # links take the left half of the card and the picture the right half. Hidden on phones and tablets (CSS).
+            # links take four fifths of the card and the picture one fifth. Hidden on phones and tablets (CSS).
             pic = section.get("picture")
             if pic:
                 body = (f'<div class="pc-section-body">{body}<figure class="pc-section-pic"><img src="../images/{esc(pic["src"])}" '

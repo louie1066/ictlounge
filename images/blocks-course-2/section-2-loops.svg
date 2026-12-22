@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A small repeat symbol inside a big repeat symbol</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <circle cx="240" cy="170" r="158" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <path d="M283.8 49.7A128 128 0 0 1 283.8 290.3" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M196.2 290.3A128 128 0 0 1 196.2 49.7" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <circle cx="240" cy="170" r="80" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M257.8 121.1A52 52 0 0 1 257.8 218.9" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M222.2 218.9A52 52 0 0 1 222.2 121.1" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <g transform="translate(240.0 170.0) scale(0.580)"><path d="M-20 44h-14l8 8h14zM20 44h14l-8 8h-14z" fill="#f97316"/><ellipse cx="-34" cy="10" rx="9" ry="24" transform="rotate(22 -34 10)" fill="#1f2937"/><ellipse cx="34" cy="10" rx="9" ry="24" transform="rotate(-22 34 10)" fill="#1f2937"/><ellipse cx="0" cy="0" rx="34" ry="48" fill="#1f2937"/><ellipse cx="0" cy="12" rx="24" ry="33" fill="#ffffff"/><circle cx="-11" cy="-22" r="10" fill="#ffffff"/><circle cx="11" cy="-22" r="10" fill="#ffffff"/><circle cx="-9" cy="-21" r="4.5" fill="#0f172a"/><circle cx="9" cy="-21" r="4.5" fill="#0f172a"/><path d="M-10 -10h20L0 3z" fill="#f97316"/></g>
+</svg>
