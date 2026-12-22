@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A page in a Word window with a few lines of text, a red cursor after the last word, and a status bar that shows the word count</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="40" y="24" width="400" height="292" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <path d="M40 60V34a10 10 0 0 1 10-10h380a10 10 0 0 1 10 10v26z" fill="#185abd"/>
+  <text x="60" y="50" font-size="19" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Document1 - Word</text>
+  <rect x="92" y="82" width="296" height="186" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="114" y="122" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Dear Mr Okoro,</text>
+  <text x="114" y="160" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Thank you for</text>
+  <text x="114" y="198" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">helping me.</text>
+  <rect x="242" y="173" width="4" height="30" fill="#dc2626"/>
+  <text x="60" y="300" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Page 1 of 1</text>
+  <text x="420" y="300" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">8 words</text>
+</svg>
