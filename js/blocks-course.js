@@ -597,6 +597,26 @@
     "until-snowman": "Until snowman", "until-edge": "Until edge", "until-tree": "Until {place}", "if-edge": "If edge",
     "magic-number": "My move", "repeat-number": "Repeat number",
     "power-up": "Power up", "power-down": "Power down", "until-zero": "Until power", "if-zero": "If power" };
+  // "What do these blocks do?" ("guide" in the course's course.json): one plain sentence or two for each block.
+  var BLOCK_HELP = {
+    forward: "Pip walks one square, the way Pip is facing.",
+    "turn-left": "Pip turns left on the spot. Pip stays on the same square.",
+    "turn-right": "Pip turns right on the spot. Pip stays on the same square.",
+    gift: "Pip picks up the {gift} on Pip's square.",
+    repeat: "Pip does the blocks inside again and again. You choose how many times.",
+    "until-snowman": "Pip does the blocks inside again and again, and stops when there is a snowman ahead.",
+    "until-edge": "Pip does the blocks inside again and again, and stops when the edge of the snow is ahead.",
+    "until-tree": "Pip does the blocks inside again and again, and stops at the {home}.",
+    "if-snowman": "Pip looks one square ahead. Is there a snowman? If yes, Pip does the yes box. If no, Pip does the else box.",
+    "if-gift": "Pip looks one square ahead. Is there a {gift}? If yes, Pip does the yes box. If no, Pip does the else box.",
+    "if-edge": "Pip looks ahead. Is it the edge of the snow? If yes, Pip does the yes box. If no, Pip does the else box.",
+    "magic-number": "Pip does all the blocks in the pink box. The number tells the pink box how many.",
+    "repeat-number": "This goes in the pink box. It repeats as many times as the number you give my move.",
+    "power-up": "The power goes up by one.",
+    "power-down": "The power goes down by one.",
+    "until-zero": "Pip does the blocks inside again and again, and stops when the power is 0.",
+    "if-zero": "Pip checks the power. Is it 0? If yes, Pip does the yes box. If no, Pip does the else box."
+  };
   // Section 6 free path: Pip's footprints (two little three-toed feet), turned to the way Pip walked.
   var FOOT = '<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="#5b8fc9">' +
     '<path d="M17 46 L11 33 L17 36 L19 27 L22 36 L28 33 L23 46Z"/><path d="M37 33 L31 20 L37 23 L39 14 L42 23 L48 20 L43 33Z"/></g></svg>';
@@ -835,6 +855,12 @@
     g.hintBox = el("div", "bc-hintbox");
     g.hintBox.hidden = true;
     if (g.data.help) g.code.appendChild(g.hintBox);
+    if (g.data.guide) {     // a small button above the blocks: what each block does, and the lessons again
+      g.guideBtn = el("button", "bc-guide-btn", "What do these blocks do?");
+      g.guideBtn.type = "button";
+      g.guideBtn.addEventListener("click", function () { g.guide(); });
+      g.code.appendChild(g.guideBtn);
+    }
     var row = el("div", "bc-controls");
     row.appendChild(g.palette);
     row.appendChild(g.go);
@@ -864,12 +890,16 @@
     if (g.back) g.root.appendChild(g.back);
     g.root.appendChild(g.dots);
     g.root.appendChild(g.top);
+    g.teach = el("div", "bc-teach");         // a "Watch Pip" lesson: its buttons, between the words and the snow
+    g.teach.hidden = true;
+    g.root.appendChild(g.teach);
     g.root.appendChild(g.play);
     g.root.appendChild(g.overlay);
 
     // First screen: one big button, so the voice and sounds may start (browsers need a tap first).
     var first = 0, last = state.last;
-    if (last && last.page === pageName() && last.index < g.data.puzzles.length) first = last.index;   // carry on where the child was
+    var at = last && last.id ? g.data.puzzles.map(function (q) { return q.id; }).indexOf(last.id) : last ? last.index : -1;     // by name, so new puzzles do not move the child
+    if (last && last.page === pageName() && g.data.puzzles[at]) first = at;   // carry on where the child was
     else for (var i = 0; i < g.data.puzzles.length; i++) { if (!state.puzzles[g.data.puzzles[i].id]) { first = i; break; } }
     g.splash(first);
   };
@@ -889,7 +919,7 @@
     else if (this.event) state.code[p.id] = this.scripts;
     else if (this.magic) state.code[p.id] = { main: this.program, routine: this.routine };
     else if (p.kind !== "hello") state.code[p.id] = this.program;
-    state.last = { page: pageName(), index: this.index };
+    state.last = { page: pageName(), index: this.index, id: p.id };
     save();
     if (Object.keys(this.mapsDone).length) { this.mapsDone = {}; this.drawMaps(); }   // the code changed: run it again
   };
@@ -914,8 +944,9 @@
   };
 
   // A build-your-own puzzle plays the child's own copy (this.custom), with their present and snowmen.
-  Game.prototype.puzzle = function () { return this.custom || boardOf(this.data.puzzles[this.index], this.map); };
-  Game.prototype.instruction = function () { return this.custom && !this.making ? this.puzzle().solve : this.puzzle().say; };
+  // During a lesson the board shows the lesson's own little map.
+  Game.prototype.puzzle = function () { return this.lesson ? boardOf(this.lesson, this.map) : this.custom || boardOf(this.data.puzzles[this.index], this.map); };
+  Game.prototype.instruction = function () { return this.lesson ? this.lessonSay : this.custom && !this.making ? this.puzzle().solve : this.puzzle().say; };
 
   Game.prototype.splash = function (first) {
     var g = this;
@@ -930,8 +961,15 @@
       unlockAudio(); SOUND.tap();
       g.started = true;
       g.hideOverlay();
-      speak(g.puzzle().say);
+      g.begin();
     });
+  };
+
+  // A puzzle opens: its lesson first, if it has one the child has not seen, else the instruction out loud.
+  Game.prototype.begin = function () {
+    var p = this.data.puzzles[this.index];
+    if (p.lesson && !(state.lessons || {})[p.id]) this.startLesson(this.index);
+    else speak(this.instruction());
   };
 
   Game.prototype.drawDots = function () {
@@ -947,7 +985,7 @@
       if (i === g.index) b.setAttribute("aria-current", "step");
       b.addEventListener("click", function () {
         if (g.running) return;
-        SOUND.tap(); g.load(i); speak(g.puzzle().say);
+        SOUND.tap(); g.load(i); g.begin();
       });
       li.appendChild(b);
       g.dots.appendChild(li);
@@ -956,6 +994,7 @@
 
   Game.prototype.load = function (i, quiet) {
     var g = this, p;
+    if (g.lesson) g.closeLesson();
     g.index = i;
     g.custom = null;
     g.map = 0; g.mapsDone = {};
@@ -965,7 +1004,7 @@
     g.making = p.kind === "build";
     if (p.kind === "build") g.custom = Object.assign({}, p, { presents: [], things: [] });
     g.tool = "gift";
-    g.hintLevel = 0; g.shown = false;
+    g.hintLevel = 0; g.shown = false; g.tipped = false;
     g.hintBox.hidden = true; g.hintBox.innerHTML = "";
     if (g.hintBtn) g.hintBtn.hidden = !(p.solution && !p.kind);       // only puzzles with a worked answer (not the hello, free path and build puzzles)
     g.program = fromJSON(p.start);
@@ -985,7 +1024,7 @@
     var saved = state.code[p.id];           // the code the child left in this puzzle
     if (saved) g.restore(saved);
     if (g.reveal) g.useMine(p);
-    state.last = { page: pageName(), index: i };
+    state.last = { page: pageName(), index: i, id: p.id };
     save();
     g.root.classList.toggle("bc-app--event", g.event);
     g.code.querySelector(".bc-code-label").textContent = g.event || g.magic ? "My code" : "Pip's code";
@@ -1088,7 +1127,7 @@
   // Section 4: one button per map. Tap one to look at that map; Go runs every map, one after the other.
   Game.prototype.mapCount = function () {
     var p = this.data.puzzles[this.index];
-    return p.boards && !this.custom ? p.boards.length : 1;
+    return p.boards && !this.custom && !this.lesson ? p.boards.length : 1;
   };
   Game.prototype.drawMaps = function () {
     var g = this, n = g.mapCount();
@@ -1567,7 +1606,7 @@
   Game.prototype.asks = function (b) {
     var g = this, until = b.op === "until", home = b.see === "tree";
     var pic = home ? (xmasOn() ? ART.tree : ART.igloo) : b.see === "gift" ? (xmasOn() ? ART.present : ART.fish) : ART[b.see];
-    var say = until ? "Repeat until " + UNTIL_SAY[b.see] + "." : "If " + ifSay(b) + ", do the first blocks. Else, do the other blocks.";
+    var say = until ? "Repeat until " + UNTIL_SAY[b.see] + "." : "If " + ifSay(b) + ", do the yes box. If not, do the else box.";
     var btn = el("button", "bc-asks" + (until ? " bc-asks--until" : ""), '<span class="bc-asks-pic">' + pic + '</span><span class="bc-loop-word">' + (home ? "here" : b.see === "zero" ? "is 0" : "ahead") + '</span>');
     btn.type = "button";
     btn.setAttribute("aria-label", words(say));
@@ -1886,6 +1925,25 @@
     return wrap;
   }
 
+  // The first box whose blocks are not right yet, in words ("" when every box is right).
+  function boxHint(have, list) {
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i], h = have[i];
+      if (!b.body || !h || !sameKind(h, b)) continue;
+      var pairs = [[h.body, b.body, b.not ? "the yes box of the " : "the "]].concat(b.not ? [[h.not.body, b.not.body, "the else box of the "]] : []);
+      for (var j = 0; j < pairs.length; j++) {
+        var got = pairs[j][0], want = pairs[j][1], k = 0;
+        while (k < got.length && k < want.length && sameKind(got[k], want[k])) k++;
+        var box = pairs[j][2] + words(BLOCK_NAME[paletteOp(b)]) + " block";
+        if (k < want.length) return "Look in " + box + ". " + (k < got.length ? "Block " + (k + 1) + " in there is not right yet." : "It needs the " + words(BLOCK_NAME[paletteOp(want[k])]) + " block" + (k ? " next." : "."));
+        if (got.length > want.length) return "Look in " + box + ". There are too many blocks in there.";
+        var deeper = boxHint(got, want);
+        if (deeper) return deeper;
+      }
+    }
+    return "";
+  }
+
   // The answer in short spoken words, e.g. "Repeat 3 times: right, up. Then pick up."
   function planWords(list) {
     return list.map(function (b) {
@@ -1906,8 +1964,17 @@
     var list = own ? mine : answer, have = own ? g.routine : g.program, k = 0;
     SOUND.tap();
     if (g.running) return;
-    g.hintLevel = Math.min(g.hintLevel + 1, 2);
     g.hintBox.innerHTML = "";
+    if (p.tip && !g.tipped) {                // a puzzle with a "tip": the idea first (why, not which block)
+      g.tipped = true;
+      g.hintBox.appendChild(el("p", "bc-hint-text", words(p.tip)));
+      g.hintBox.appendChild(el("p", "bc-hint-small", "Still stuck? Tap Hint again."));
+      g.tell(p.tip);
+      g.hintBox.hidden = false;
+      g.showHint();
+      return;
+    }
+    g.hintLevel = Math.min(g.hintLevel + 1, 2);
     if (g.hintLevel === 1) {
       var wrong = null;
       while (k < have.length && k < list.length && sameKind(have[k], list[k])) {
@@ -1916,9 +1983,10 @@
       }
       var next = list[Math.min(k, list.length - 1)], msg;
       if (wrong) { msg = "Good start! Change the " + (wrong.op === "magic" ? "My move" : "Repeat") + " number to " + wrong.n + "."; next = wrong; }
+      else if (k >= list.length && g.data.guide && (msg = boxHint(have, list))) next = null;      // the big blocks are right: name the box to look in
       else if (k >= list.length) msg = "All the big blocks are there. Check the numbers and the blocks inside, then tap Go.";
-      else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" ? "If" : next.op === "until" || next.n === "number" || next.n && next.op === "magic" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
-        (next.n && next.n !== "counter" && next.n !== "number" ? " Make it " + next.n + "." : "") + (next.op !== "if" ? "" : next.see === "zero" ? " It asks if the power is 0." : " Pip looks " + WAY[next.dir] + ".");
+      else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" && !g.data.guide ? "If" : next.op === "if" || next.op === "until" || next.n === "number" || next.n && next.op === "magic" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
+        (next.n && next.n !== "counter" && next.n !== "number" ? " Make it " + next.n + "." : "") + (next.op !== "if" || g.data.guide ? "" : next.see === "zero" ? " It asks if the power is 0." : " Pip looks " + WAY[next.dir] + ".");
       if (own) msg = "First make your own move. " + msg;
       g.hintBox.appendChild(el("p", "bc-hint-text", msg));
       g.tell(msg);
@@ -1938,6 +2006,183 @@
     }
     g.hintBox.hidden = false;
     g.showHint();
+  };
+
+  // ---------- "Watch Pip" lessons and the block guide ----------
+  // A puzzle's "lesson" is shown before the puzzle the first time: a small map, a finished program and some steps. Each step says
+  // something and can point at a part of the code ("point"), run the program on one of the lesson's maps ("run") or ask what Pip
+  // will do ("ask", with the answers, then Pip shows it). It uses the same board and code box as the puzzles; the code is not tappable.
+  Game.prototype.startLesson = function (i) {
+    var g = this;
+    g.load(i, true);
+    g.lesson = Object.assign({ blocks: [] }, g.data.puzzles[i].lesson);
+    g.root.classList.add("bc-app--lesson");
+    g.strip.setAttribute("inert", "");
+    g.teach.hidden = false;
+    g.magic = g.event = g.path = g.reveal = false;
+    g.target = null;
+    g.program = fromJSON(g.lesson.program);
+    g.code.hidden = false;
+    g.code.querySelector(".bc-code-label").textContent = "Pip's code";
+    g.drawMaps();
+    g.drawStrip();
+    g.lessonStep(0);
+    g.root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  // Leaves the lesson screen. load() then puts the puzzle and the child's own code back.
+  Game.prototype.closeLesson = function () {
+    var g = this;
+    g.quiet();
+    g.lesson = null;
+    g.root.classList.remove("bc-app--lesson");
+    g.strip.removeAttribute("inert");
+    g.teach.hidden = true;
+    g.teach.innerHTML = "";
+  };
+  Game.prototype.endLesson = function () {
+    var g = this;
+    state.lessons = state.lessons || {};
+    state.lessons[g.data.puzzles[g.index].id] = true;
+    g.load(g.index);                         // saves too
+    speak(g.puzzle().say);
+  };
+
+  // Stops whatever the lesson is doing (a run or a pause), so a tap on Next is never slow.
+  Game.prototype.quiet = function () {
+    this.runId++;
+    this.sleepers.slice().forEach(function (wake) { wake(); });
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+    this.light(null);
+    this.look(null);
+  };
+
+  Game.prototype.lessonTell = function (msg) { this.lessonSay = msg; this.tell(msg); };
+  // Long enough to hear or read the words. Not shortened by "reduce motion", because it is reading time.
+  Game.prototype.read = function (msg) {
+    var g = this;
+    return new Promise(function (resolve) {
+      var t = setTimeout(done, 1000 + words(msg).length * 62);
+      function done() { clearTimeout(t); var i = g.sleepers.indexOf(done); if (i >= 0) g.sleepers.splice(i, 1); resolve(); }
+      g.sleepers.push(done);
+    });
+  };
+
+  // What Pip decides at an if / else block, in words: the question, the answer and the box Pip does.
+  Game.prototype.ifTell = function (step) {
+    var list = this.program, b = null, parts = step.path.split(".");
+    for (var k = 0; k < parts.length; k++) {
+      if (parts[k] === "e") list = b.not.body; else { b = list[+parts[k]]; list = b.body || []; }
+    }
+    var box = step.yes ? b.body : b.not.body;
+    if (this.lesson.brief) return (b.see === "gift" ? "{gift}" : b.see === "edge" ? "Edge" : "Snowman") + " ahead? " + (step.yes ? "Yes! " : "No. ") + (box.length ? "So " + planWords(box) + "." : "");
+    var ask = b.see === "zero" ? "Is the power 0?" : b.see === "edge" ? "Is the edge ahead?" : "Is there a " + SEE_WORD[b.see] + " ahead?";
+    return ask + (step.yes ? " Yes! Pip does the yes box" : " No. Pip does the else box") + (box.length ? ": " + planWords(box) + "." : ". It is empty, so Pip does nothing.");
+  };
+
+  // The part of the code a step points at: "0" is the block at path 0, "0:ask" its question, "0:yes" and "0:no" its boxes.
+  Game.prototype.point = function (where) {
+    var g = this;
+    g.strip.querySelectorAll(".bc-point").forEach(function (n) { n.classList.remove("bc-point"); });
+    if (!where) return;
+    var bit = where.split(":"), box = g.strip.querySelector('[data-path="' + bit[0] + '"]');
+    var part = { ask: ".bc-asks", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
+    if (box && part) box = box.querySelector(part);
+    if (box) box.classList.add("bc-point");
+  };
+
+  Game.prototype.lessonStep = function (n) {
+    var g = this, L = g.lesson, s = L.steps[n], last = n === L.steps.length - 1;
+    g.quiet();
+    g.map = s.map || 0;
+    g.drawBoard();
+    g.setCounter(g.puzzle().power || 0);
+    g.point(s.point);
+    g.teach.innerHTML = "";
+    g.teach.appendChild(el("p", "bc-teach-title", "Watch Pip: " + words(L.title) + ' <span class="bc-teach-count">' + (n + 1) + " of " + L.steps.length + "</span>"));
+    var answers = el("div", "bc-teach-answers"), row = el("div", "bc-teach-row");
+    function button(cls, label, then) {
+      var b = el("button", cls, label);
+      b.type = "button";
+      b.addEventListener("click", function () { unlockAudio(); SOUND.tap(); then(b); });
+      return b;
+    }
+    var next = button("bc-big-button bc-teach-next", last ? "Let's try!" : "Next", function () { if (last) g.endLesson(); else g.lessonStep(n + 1); });
+    if (n) row.appendChild(button("bc-small-button", "Back", function () { g.lessonStep(n - 1); }));
+    if (s.run) row.appendChild(button("bc-small-button", "Again", function () { show(s.say); }));
+    if (!last) row.appendChild(button("bc-small-button", "Skip", function () { g.endLesson(); }));
+    row.appendChild(next);
+    // Say the words, then Pip runs the program on this step's map.
+    function show(msg, after) {
+      g.quiet();
+      g.point(s.point);
+      g.placePip(g.puzzle().pip, true);
+      g.lessonTell(msg);
+      var id = g.runId, p = g.puzzle();
+      return g.read(msg).then(function () {
+        if (id !== g.runId) return;
+        g.point("");
+        return g.animate(p, simulate(p, g.program, []));
+      }).then(function () {
+        if (id !== g.runId) return;
+        g.light(null);
+        SOUND.pick();
+        if (after || s.end) g.lessonTell(after || s.end);
+      });
+    }
+    if (s.ask) {
+      next.hidden = true;
+      s.ask.forEach(function (label, k) {
+        answers.appendChild(button("bc-small-button bc-teach-answer", words(label), function (b) {
+          if (k !== s.right) {
+            b.disabled = true;
+            SOUND.oops();
+            g.lessonTell(s.no);
+            return;
+          }
+          answers.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+          b.classList.add("is-right");
+          next.hidden = false;
+          show(s.yes);
+        }));
+      });
+      g.teach.appendChild(answers);
+      g.lessonTell(s.say);
+    } else if (s.run) show(s.say);
+    else g.lessonTell(s.say);
+    g.teach.appendChild(row);
+    if (!next.hidden) next.focus({ preventScroll: true });
+  };
+
+  // "What do these blocks do?": every block of this puzzle with its meaning (tap one to hear it), and the lessons so far.
+  Game.prototype.guide = function () {
+    var g = this;
+    if (g.running) return;
+    SOUND.tap();
+    g.showOverlay('<p class="bc-overlay-title">What the blocks do</p><ul class="bc-guide"></ul><p class="bc-overlay-buttons"><button type="button" class="bc-big-button">Got it</button></p>');
+    g.overlay.firstChild.classList.add("bc-overlay-card--guide");
+    var list = g.overlay.querySelector(".bc-guide"), buttons = g.overlay.querySelector(".bc-overlay-buttons");
+    g.data.puzzles[g.index].blocks.forEach(function (op) {
+      var li = el("li"), b = el("button", "bc-guide-row", '<span class="bc-block bc-block--mini bc-block--' + op + '" aria-hidden="true">' + blockIcon(op) + '</span>' +
+        '<span><strong>' + words(BLOCK_NAME[op]) + ':</strong> ' + words(BLOCK_HELP[op]) + '</span>');
+      b.type = "button";
+      b.addEventListener("click", function () { speak(BLOCK_NAME[op] + ". " + BLOCK_HELP[op]); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    g.data.puzzles.forEach(function (q, i) {
+      if (!q.lesson || i > g.index) return;
+      var b = el("button", "bc-small-button", "Watch Pip: " + words(q.lesson.title));
+      b.type = "button";
+      b.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.startLesson(i); });
+      buttons.insertBefore(b, buttons.lastChild);
+    });
+    g.root.style.minHeight = g.overlay.firstChild.offsetHeight + 72 + "px";      // a long list may be taller than the game (hideOverlay puts it back)
+    g.overlay.querySelector(".bc-big-button").addEventListener("click", function () {
+      SOUND.tap(); g.hideOverlay();
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+      g.guideBtn.focus({ preventScroll: true });
+    });
   };
 
   // Smooth scroll to the hint box, just under the header (nothing happens if it is already in view).
@@ -2035,6 +2280,7 @@
         }
         if (step.op === "if") {                  // Section 4: show where Pip looks, and what Pip sees
           g.look(step);
+          if (g.lesson) { var why = g.ifTell(step); g.lessonTell(why); return g.read(why).then(function () { g.look(null); }); }
           return g.pause(700).then(function () { g.look(null); });
         }
         if (step.op === "until") {               // repeat until: a quick look before each go, and a longer one when it is time to stop
@@ -2230,7 +2476,7 @@
         if (!state.puzzles[g.data.puzzles[n].id]) { next = n; break; }
       }
       g.load(next);
-      speak(g.puzzle().say);
+      g.begin();
     });
   };
 
@@ -2253,7 +2499,7 @@
       speak(CERT_SAY);
     });
     var replay = g.overlay.querySelector("[data-bc-replay]");
-    if (replay) replay.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.load(0); speak(g.puzzle().say); });
+    if (replay) replay.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.load(0); g.begin(); });
   };
 
   Game.prototype.showOverlay = function (html) {
@@ -2269,6 +2515,7 @@
   Game.prototype.hideOverlay = function () {
     this.overlay.hidden = true;
     this.overlay.innerHTML = "";
+    this.root.style.minHeight = "";
     this.play.removeAttribute("inert");
     this.dots.removeAttribute("inert");
     if (this.back) this.back.removeAttribute("inert");
