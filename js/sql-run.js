@@ -164,10 +164,14 @@
     var own = used.filter(function (u) { return same(u.as, part[0]); })[0];
     var renamed = used.filter(function (u) { return same(u.table, part[0]) && !same(u.as, part[0]); })[0];
     if (!own && renamed) { return "In this query the " + code(renamed.table) + " table is called " + code(renamed.as) + ", so write " + code(renamed.as + "." + part[1]) + "."; }
-    if (!own) { return "No table in this query is called " + code(part[0]) + ". Use one of these names before the dot: " + used.map(function (u) { return code(u.as); }).join(", ") + "."; }
+    if (!own) { return "No table in this query is called " + code(part[0]) + ". Use one of these names before the dot: " + used.map(function (u) { return code(u.as); }).join(", ") + ". If a table is missing from the query, add its JOIN and ON lines first."; }
     var home = used.filter(function (u) {
       return (schema && schema.tables || []).some(function (t) { return t.name === u.table && t.columns.some(function (c) { return same(c.name, part[1]); }); });
     })[0];
+    // Already comparing with that column (ON o.game_id = g.game_id): the two tables share no key, so a table between them is missing
+    if (home && home.as !== own.as && new RegExp("\\b" + home.as + "\\s*\\.\\s*" + part[1] + "\\b", "i").test(blank(sql))) {
+      return "The " + code(own.table) + " table has no column called " + code(part[1]) + ", so it cannot be linked to " + code(home.table) + " with it. Use a column that both tables have, or join the table that links them first.";
+    }
     return home ? "The " + code(own.table) + " table has no column called " + code(part[1]) + ". It is in " + code(home.table) + ", so write " + code(home.as + "." + part[1]) + "." : "";
   }
 
@@ -196,6 +200,7 @@
       var dotted = dottedHelp(m[1], sql.slice(at), schema, tables);
       if (dotted) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: dotted }; }
       var name = m[1].replace(/^\w+\./, ""), c = closest(name, columns);
+      if (/^NU+L*$/i.test(name)) { return { line: lineOfWord(sql, name, at) || stmtLine, html: "There is no column called " + code(name) + ". Did you mean " + code("NULL") + "?" }; }
       var isWord = /^[A-Za-z]+$/.test(name) && !c;
       return { line: lineOfWord(sql, name, at) || stmtLine, html: "There is no column called " + code(name) + "." +
         (c ? " Did you mean " + code(c) + "?" : isWord ? " If it is text, put it in single quotes, like " + code("'" + name + "'") + ". If it is a column, check the Tables panel." : " Check the spelling in the Tables panel.") };
@@ -222,6 +227,8 @@
         if (meant) { return { line: line, html: "SQL got stuck at " + code(by[1]) + ". Did you mean " + code(meant + " BY") + "?" }; }
       }
       if (word === "-") { return { line: line, html: "A comment starts with two dashes, " + code("--") + ". One dash is a minus sign, so SQL got stuck at it." }; }
+      var side = /^(AS|ON)$/i.test(word) && /\b(LEFT|INNER)\s+(?!JOIN\b|OUTER\b)\w+\s+(?:\w+\s+)?(?:AS|ON)\b/i.exec(blank(sql).slice(at));   // LEFT orders, or a misspelt JOIN
+      if (side) { return { line: lineAt(sql, at + side.index), html: code(side[1].toUpperCase()) + " must be followed by " + code("JOIN") + ". Write " + code(side[1].toUpperCase() + " JOIN") + ", then the table name." }; }
       if (/^[A-Za-z_]\w*$/.test(word) && /\bAS\s+\w+\s*$/i.test(pre)) { return { line: line, html: "An alias is one word, but SQL got stuck at " + code(word) + ". Join the words with an underscore, like " + code("game_name") + "." }; }
       if (/^FROM$/i.test(word) && /\bLIMIT\b/i.test(pre)) { return { line: lineOfWord(sql, "LIMIT") || line, html: code("LIMIT") + " must come after " + code("FROM") + ". It is the last line of the query." }; }
       var late;   // JOIN, GROUP BY, WHERE and HAVING written after a clause that must come later
@@ -252,8 +259,8 @@
         return { line: line, html: "SQL got stuck at " + code(word) + ". Is " + code("FROM") + " missing before it?" };
       }
       if (word === ",") { return { line: line, html: "SQL got stuck at a comma. Check for a comma that should not be there, such as one just before FROM." }; }
-      if (/^FROM$/i.test(word) && (pre.slice(at).match(/\(/g) || []).length > (pre.slice(at).match(/\)/g) || []).length) {
-        return { line: line, html: "A bracket is not closed before " + code("FROM") + ". Every opening bracket " + code("(") + " needs a closing bracket " + code(")") + "." };
+      if ((/^FROM$/i.test(word) || (/^AS$/i.test(word) && !/\bFROM\b/i.test(pre.slice(at)))) && (pre.slice(at).match(/\(/g) || []).length > (pre.slice(at).match(/\)/g) || []).length) {
+        return { line: line, html: "A bracket is not closed before " + code(word.toUpperCase()) + ". Every opening bracket " + code("(") + " needs a closing bracket " + code(")") + "." };
       }
       if (word === "FROM" || word === "from") { return { line: line, html: "SQL got stuck at " + code("FROM") + ". Check the line before it: a comma at the end of the column list, or a missing column name, causes this." }; }
       return { line: line, html: "SQL got stuck at " + code(word) + ". Check that word and the one just before it: a missing comma, a missing quote mark or a misspelt keyword causes this." };

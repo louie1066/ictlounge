@@ -1,0 +1,579 @@
+/* Excel Advanced (for A-Level IT): the extra spreadsheet parts that only the excel-advanced/ pages load, before js/excel-course.js.
+   The ordinary sheet stays in js/excel-course.js; it calls this file (window.ExcelAdvanced) when a sheet has an "adv" list.
+
+   A sheet's options (content/excel-advanced/section-N.json):
+     "adv": any of  "f4"       the $ button and the F4 key: change A1 to $A$1, A$1, $A1 and back
+                    "freeze"   View > Freeze Panes, Freeze Top Row, Freeze First Column, Unfreeze Panes
+                    "notes"    Review > New Comment, New Note, Delete
+                    "protect"  Format Cells > Protection (locked or unlocked) and Review > Protect Sheet
+                    "book"     Review > Protect Workbook, and Rename Sheet
+                    "input"    the Input Message part of the Data Validation box (the sheet also needs "valid": true)
+     "state": {"fz": "B2", "unlocked": ["B4:B8"], "prot": true, "notes": {"B2": {"t": "note", "says": ["Text"]}}, "wprot": true}: how the sheet starts
+     "other": {..., "edit": true}: the second sheet can be changed too. It takes "cells", "open", "target", "bold", "fmt", "dv", "widths" and "state".
+              Names keep their sheet: "named": {"Rate": "Prices!B1"}.
+
+   Solution lines: "Go to Prices", "Freeze panes at B2", "Freeze top row", "Freeze first column", "Unfreeze panes", "Unlock B4:B8", "Lock B4:B8",
+     "Protect sheet", "Unprotect sheet", "Protect workbook", "Unprotect workbook", "Rename sheet Sheet2 to Prices", "Note on B2: text",
+     "Comment on B2: text", "Reply on B2: text", "Delete note B2", "Input message B4:B8: Title | Text".
+   Checks ("on": 2 looks at the second sheet): uses_ref ("refs": ["$A3", "B$2"] all appear, typed exactly so), uses_sheet ("sheet": "Prices"),
+     values ("cell": "B4:D8", "is": rows of results, "formula": true), frozen ("at": "B2", or "" for none), note ("kind": "note" or "comment", "has", "replies"), no_note,
+     unlocked ("cell": the only cells that are unlocked, such as "B4:B8"), sheet_protected, workbook_protected, sheet_name ("n": 1 or 2, "is"),
+     input_message ("cell": every cell in the range shows a message).
+
+   Parts: 1. State of the sheets   2. Solution lines   3. Checks   4. The sheet on the page */
+(function () {
+  "use strict";
+  var X = null;   // the helpers of js/excel-course.js
+  function copy(v) { return JSON.parse(JSON.stringify(v)); }
+
+  /* ---------- 1. State ----------
+     doc: { tabs: ["Bookings", "Prices"], wprot, names, active (0 or 1), sheets: [{ cells, fmts, dv, fz, open (unlocked cells), prot, notes, w }] }
+     fz is the cell below and to the right of the frozen part ("B2" freezes row 1 and column A), or "". */
+
+  function startState(st) {
+    st = st || {};
+    var un = {}, notes = {};
+    (st.unlocked || []).forEach(function (r) { X.boxKeys(X.boxOf(r)).forEach(function (k) { un[k] = true; }); });
+    Object.keys(st.notes || {}).forEach(function (k) { notes[k] = { t: st.notes[k].t === "comment" ? "comment" : "note", says: (st.notes[k].says || []).slice() }; });
+    return { fz: st.fz || "", un: un, prot: !!st.prot, notes: notes };
+  }
+  // How each sheet starts, in the form js/excel-course.js uses
+  function parts(sheet) {
+    var out = [X.normSheet(sheet)];
+    if (sheet.other && sheet.other.edit) { out.push(X.normSheet(Object.assign({ cols: 1, rows: 1 }, sheet.other))); }
+    var cols = Math.max.apply(null, out.map(function (p) { return p.cols; })), rows = Math.max.apply(null, out.map(function (p) { return p.rows; }));
+    out.forEach(function (p) { p.cols = cols; p.rows = rows; });
+    return out;
+  }
+  function start(sheet) {
+    var ps = parts(sheet), ot = sheet.other;
+    return {
+      tabs: ps.length > 1 ? [String(ot.tab || "Sheet1"), String(ot.name)] : [String((ot && ot.tab) || "Sheet1")], wprot: !!(sheet.state && sheet.state.wprot), names: copy(ps[0].named), active: 0,
+      sheets: ps.map(function (p, i) { return Object.assign({ cells: copy(p.cells), fmts: copy(p.fmt), dv: copy(p.dv), start: p }, startState(i ? ot.state : sheet.state)); }),
+      fixed: ps.length > 1 ? null : ps[0].other
+    };
+  }
+  // The other sheet, as makeSheet wants it (seen from sheet i)
+  function otherOf(doc, i) {
+    if (doc.sheets.length < 2) { return doc.fixed; }
+    var o = doc.sheets[1 - i];
+    return { key: doc.tabs[1 - i].toUpperCase(), name: doc.tabs[1 - i], tab: doc.tabs[i], file: false, live: true, cells: o.cells, fmts: o.fmts };
+  }
+  function prefix(doc, i) { return doc.sheets.length > 1 ? doc.tabs[i] + "!" : ""; }
+  function tabNamed(doc, text) { var u = String(text).replace(/^'|'$/g, "").replace(/''/g, "'").toUpperCase(), hit = -1; doc.tabs.forEach(function (t, i) { if (t.toUpperCase() === u) { hit = i; } }); return hit; }
+
+  // A sheet name in every formula and name changes with the sheet, as in Excel
+  function renameIn(raw, from, to) {
+    if (!X.isFormula(raw)) { return raw; }
+    return raw.split(/("(?:[^"]|"")*")/).map(function (part, i) {
+      return i % 2 ? part : part.replace(/('(?:[^']|'')+'|[A-Za-z_][A-Za-z0-9_.]*)!/g, function (all) { return X.sheetKey(all) === from.toUpperCase() ? X.quoteSheet(to) + "!" : all; });
+    }).join("");
+  }
+  function sheetNameProblem(doc, i, text) {
+    if (!text) { return "Type a name for the sheet."; }
+    if (text.length > 31) { return "A sheet name can be at most 31 characters long."; }
+    if (/[\\/?*[\]:]/.test(text)) { return "A sheet name cannot use any of these: \\ / ? * [ ] :"; }
+    if (/^'|'$/.test(text)) { return "A sheet name cannot start or end with an apostrophe."; }
+    if (doc.tabs.some(function (t, k) { return k !== i && t.toUpperCase() === text.toUpperCase(); })) { return "That name is already used. Each sheet needs a different name."; }
+    return "";
+  }
+
+  /* Applies one change to doc. Returns "" or a sentence that says why Excel would not do it. */
+  function applyOp(doc, op) {
+    var s = doc.sheets[doc.active], i;
+    if ("go" in op) { i = tabNamed(doc, op.go); if (i < 0) { return "There is no sheet called " + op.go + "."; } doc.active = i; return ""; }
+    if ("fz" in op) { s.fz = op.fz; return ""; }
+    if ("wprot" in op) { doc.wprot = op.wprot; return ""; }
+    if (op.rename) {
+      if (doc.wprot) { return "Workbook is protected and cannot be changed."; }
+      i = tabNamed(doc, op.rename.from);
+      var why = i < 0 ? "There is no sheet called " + op.rename.from + "." : sheetNameProblem(doc, i, op.rename.to);
+      if (why) { return why; }
+      var old = doc.tabs[i];
+      doc.sheets.forEach(function (sh) { Object.keys(sh.cells).forEach(function (k) { sh.cells[k] = renameIn(sh.cells[k], old, op.rename.to); }); });
+      Object.keys(doc.names).forEach(function (k) { var p = X.nameParts(doc.names[k]); if (p.sheet && p.sheet.toUpperCase() === old.toUpperCase()) { doc.names[k] = op.rename.to + "!" + p.box; } });
+      doc.tabs[i] = op.rename.to;
+      return "";
+    }
+    if ("prot" in op) { s.prot = op.prot; return ""; }
+    if (s.prot) { return PROTECTED; }
+    if (op.lock) { X.boxKeys(X.boxOf(op.lock.box)).forEach(function (k) { if (op.lock.on) { delete s.un[k]; } else { s.un[k] = true; } }); return ""; }
+    if (op.note) {
+      if (op.note.reply) {
+        if (!s.notes[op.note.at] || s.notes[op.note.at].t !== "comment") { return "Only a comment can have a reply."; }
+        s.notes[op.note.at].says.push(op.note.text);
+      } else { s.notes[op.note.at] = { t: op.note.t, says: [op.note.text] }; }
+      return "";
+    }
+    if (op.unnote) { delete s.notes[op.unnote]; return ""; }
+    if (op.input) {
+      var have = null;
+      s.dv.forEach(function (r) { if (r.range === op.input.range) { have = r; } });
+      s.dv = X.dvPut(s.dv, Object.assign({}, have || { range: op.input.range, type: "any" }, { ititle: op.input.title, imsg: op.input.text }));
+      return "";
+    }
+    return "";
+  }
+  var PROTECTED = "The cell you're trying to change is on a protected sheet. To make a change, unprotect the sheet.";
+
+  /* ---------- 2. Solution lines ---------- */
+
+  // An op, null (a line of this kind with a mistake in it) or undefined (not one of these lines)
+  function parseLine(line) {
+    var m, t = String(line).trim(), R = "([A-Za-z]{1,3}\\d+(?::[A-Za-z]{1,3}\\d+)?)";
+    var box = function (r) { var b = X.boxOf(r.toUpperCase()); return b ? X.boxText(b) : ""; };
+    if ((m = /^Go to (.+)$/i.exec(t))) { return { go: m[1] }; }
+    if ((m = /^Freeze panes at ([A-Za-z]{1,3}\d+)$/i.exec(t))) { return X.parseRef(m[1]) && m[1].toUpperCase() !== "A1" ? { fz: m[1].toUpperCase() } : null; }
+    if (/^Freeze top row$/i.test(t)) { return { fz: "A2" }; }
+    if (/^Freeze first column$/i.test(t)) { return { fz: "B1" }; }
+    if (/^Unfreeze panes$/i.test(t)) { return { fz: "" }; }
+    if (/^Freeze\s/i.test(t)) { return null; }
+    if ((m = new RegExp("^(Lock|Unlock) " + R + "$", "i").exec(t))) { return box(m[2]) ? { lock: { box: box(m[2]), on: /^l/i.test(m[1]) } } : null; }
+    if ((m = /^(Protect|Unprotect) (sheet|workbook)$/i.exec(t))) { var on = /^p/i.test(m[1]); return /^s/i.test(m[2]) ? { prot: on } : { wprot: on }; }
+    if ((m = /^Rename sheet (.+?) to (.+)$/i.exec(t))) { return { rename: { from: m[1], to: m[2] } }; }
+    if ((m = /^(Note|Comment|Reply) on ([A-Za-z]{1,3}\d+): (.+)$/i.exec(t))) { return { note: { at: m[2].toUpperCase(), t: m[1].toLowerCase() === "note" ? "note" : "comment", reply: /^r/i.test(m[1]), text: m[3] } }; }
+    if ((m = /^Delete (?:note|comment) ([A-Za-z]{1,3}\d+)$/i.exec(t))) { return { unnote: m[1].toUpperCase() }; }
+    if ((m = new RegExp("^Input message " + R + ": (?:(.*?) \\| )?(.+)$", "i").exec(t))) { return box(m[1]) ? { input: { range: box(m[1]), title: m[2] || "", text: m[3] } } : null; }
+    return undefined;
+  }
+  // The sheets after a task's solution lines, in order (used by scripts/test_excel_tasks.js and the notes scripts)
+  function solve(sheet, lines) {
+    var doc = start(sheet);
+    lines.forEach(function (line) {
+      var s = doc.sheets[doc.active], ops = X.parseDataOps(line), f = X.parseFormatOps(line), m = /^\s*([A-Za-z]{1,3}\d+)\s*:\s?(.*)$/.exec(line);
+      if (ops.length) {
+        ops.forEach(function (op) {
+          if (!op) { throw new Error("Not read: " + line); }
+          if (op.adv) { var why = applyOp(doc, op.adv); if (why) { throw new Error(line + ": " + why); } return; }
+          var st = { cells: s.cells, fmts: s.fmts, dv: s.dv, names: doc.names, tab: prefix(doc, doc.active).slice(0, -1), pg: X.startPage() };
+          X.applyDataOps(st, [op]);
+          s.dv = st.dv; doc.names = st.names;
+        });
+      } else if (f.length) { X.applyFormatOps(s.fmts, f); }
+      else if (m) {
+        if (s.prot && !s.un[m[1].toUpperCase()]) { throw new Error(line + ": " + PROTECTED); }
+        if (m[2] === "") { delete s.cells[m[1].toUpperCase()]; } else { s.cells[m[1].toUpperCase()] = m[2]; }
+      } else { throw new Error("Not read: " + line); }
+    });
+    return doc;
+  }
+
+  /* ---------- 3. Checks ---------- */
+
+  var CHECKS = ["uses_ref", "uses_sheet", "values", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message"];
+  // Marks a task: runs the checks on the first sheet ("on": 2 runs one on the second)
+  function mark(checks, doc) {
+    var ex = doc.sheets.map(function (s, i) {
+      return { start: { cells: s.start.cells, fmts: s.start.fmt }, dv: s.dv, cf: [], pg: X.startPage(), widths: {}, names: doc.names, other: otherOf(doc, i), doc: doc, at: i, cells: s.cells, fmts: s.fmts };
+    });
+    if (ex[1]) { ex[0].second = ex[1]; }
+    return X.runChecks(checks, ex[0].cells, ex[0].fmts, ex[0]);
+  }
+  function words(list) { return list.length > 4 ? list.slice(0, 4).join(", ") + " and " + (list.length - 4) + " more" : list.join(", "); }
+  function check(c, cells, ex, sh) {
+    var doc = ex.doc, s = doc && doc.sheets[ex.at], got = "";
+    if (!doc) { return { ok: false, got: "" }; }
+    if (c.type === "uses_ref" || c.type === "uses_sheet") {
+      var raw = cells[c.cell] || "", toks = [];
+      if (!X.isFormula(raw)) { return { ok: false, got: raw === "" ? "nothing" : raw }; }
+      try { toks = X.tokenize(raw.slice(1)); } catch (e) { return { ok: false, got: raw }; }
+      if (c.type === "uses_sheet") { return { ok: toks.some(function (t) { return t.t === "sheet" && t.v === X.sheetKey(c.sheet); }), got: raw }; }
+      return { ok: c.refs.every(function (r) { return toks.some(function (t) { return t.t === "ref" && t.v === r; }); }), got: raw };
+    }
+    if (c.type === "values") {   // the first cell that is wrong is named in {got}
+      var b = X.boxOf(c.cell);
+      for (var r = b.r1; r <= b.r2 && !got; r++) {
+        for (var col = b.c1; col <= b.c2 && !got; col++) {
+          var k = X.refKey(col, r), v = sh.value(k), want = c.is[r - b.r1][col - b.c1];
+          if (!X.sameValue(v, want, 1e-9)) { got = k + " shows " + (X.display(v) || "nothing") + " but should show " + want; }
+          else if (c.formula && !X.isFormula(cells[k] || "")) { got = k + " is typed, not a formula"; }
+        }
+      }
+      return { ok: !got, got: got };
+    }
+    if (c.type === "frozen") { return { ok: s.fz === (c.at || ""), got: s.fz ? frozenWords(s.fz) + " frozen now" : "Nothing is frozen now" }; }
+    if (c.type === "note") {
+      var nt = s.notes[c.cell];
+      if (!nt) { return { ok: false, got: c.cell + " has no " + (c.kind || "note") + " yet" }; }
+      if (c.kind && nt.t !== c.kind) { return { ok: false, got: c.cell + " has a " + nt.t + ", not a " + c.kind }; }
+      if (c.has && !nt.says.some(function (t) { return X.loose(t).indexOf(X.loose(c.has)) !== -1; })) { return { ok: false, got: c.cell + " says: " + nt.says[0] }; }
+      return { ok: nt.says.length > (c.replies || 0), got: c.cell + " has no reply yet" };
+    }
+    if (c.type === "no_note") { return { ok: !s.notes[c.cell], got: c.cell + " still has a note" }; }
+    if (c.type === "unlocked") {
+      var keep = {}, still = [], extra = [];
+      String(c.cell).split(",").forEach(function (t) { X.boxKeys(X.boxOf(t.trim())).forEach(function (k2) { keep[k2] = true; if (!s.un[k2]) { still.push(k2); } }); });
+      Object.keys(s.un).forEach(function (k2) { if (!keep[k2]) { extra.push(k2); } });
+      return { ok: !still.length && !extra.length, got: still.length ? words(still) + (still.length > 1 ? " are" : " is") + " still locked" : words(extra) + " should stay locked" };
+    }
+    if (c.type === "sheet_protected") { return { ok: s.prot === (c.is !== false), got: s.prot ? "The sheet is protected" : "The sheet is not protected yet" }; }
+    if (c.type === "workbook_protected") { return { ok: doc.wprot === (c.is !== false), got: doc.wprot ? "The workbook is protected" : "The workbook is not protected yet" }; }
+    if (c.type === "sheet_name") { return { ok: X.loose(doc.tabs[c.n - 1]) === X.loose(c.is), got: "The sheet is called " + doc.tabs[c.n - 1] }; }
+    if (c.type === "input_message") {
+      var none = X.boxKeys(X.boxOf(c.cell)).filter(function (k3) { return !inputAt(s.dv, k3); });
+      return { ok: !none.length, got: words(none) + (none.length > 1 ? " have" : " has") + " no input message" };
+    }
+    return { ok: false, got: "" };
+  }
+  function inputAt(dv, key) { var hit = null; (dv || []).some(function (r) { if (X.inBox(X.boxOf(r.range), key)) { hit = r; return true; } return false; }); return hit && hit.imsg ? hit : null; }
+  function frozenWords(fz) {   // "B2" -> "Row 1 and column A are"
+    var r = X.parseRef(fz), rows = r.row > 1 ? (r.row === 2 ? "row 1" : "rows 1 to " + (r.row - 1)) : "", cols = r.col > 1 ? (r.col === 2 ? "column A" : "columns A to " + X.numToCol(r.col - 1)) : "";
+    var t = rows && cols ? rows + " and " + cols : rows || cols;
+    return t.charAt(0).toUpperCase() + t.slice(1) + (rows && cols || r.row > 2 || r.col > 2 ? " are" : " is");
+  }
+
+  // F4: the reference at the caret goes A1 -> $A$1 -> A$1 -> $A1 -> A1, as in Excel. Returns { text, at } or null when there is no reference there
+  function cycle(text, caret) {
+    if (text.charAt(0) !== "=") { return null; }
+    var re = /"(?:[^"]|"")*"|(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7})(?![A-Za-z0-9_(!.])/g, m;
+    while ((m = re.exec(text))) {
+      var end = m.index + m[0].length;
+      if (m[2] === undefined || caret < m.index || caret > end) { continue; }
+      if (/[A-Za-z0-9_.]/.test(text.charAt(m.index - 1)) || !X.parseRef(m[0])) { continue; }
+      var now = (m[1] ? 2 : 0) + (m[3] ? 1 : 0);   // 0 none, 3 both, 1 row, 2 column
+      var next = { 0: ["$", "$"], 3: ["", "$"], 1: ["$", ""], 2: ["", ""] }[now], ref = next[0] + m[2].toUpperCase() + next[1] + m[4];
+      return { text: text.slice(0, m.index) + ref + text.slice(end), at: m.index + ref.length, ref: ref };
+    }
+    return null;
+  }
+
+  /* ---------- 4. The sheet on the page ----------
+     c: what js/excel-course.js lets this file read and change (see ADV().attach there). While a sheet is on show its cells live in
+     js/excel-course.js; pull() copies them into doc, and use() puts another sheet's cells in their place. */
+  function attach(c) {
+    var on = {}, first = start(c.sheet), ps = first.sheets.map(function (s) { return s.start; }), doc = start(c.sheet), ctl = {}, elx = c.elx, callout = null, tip = null, sizes = { h: 0, w: 0 };
+    c.cfg.adv.forEach(function (k) { on[k] = true; });
+    var two = ps.length > 1, ot = two ? c.cfg.other : null;
+    c.cfg.cols = ps[0].cols; c.cfg.rows = ps[0].rows;
+    if (ot) { ot.cols = ps[0].cols; ot.rows = ps[0].rows; }
+
+    function cur() { return doc.sheets[doc.active]; }
+    function pull() { var g = c.get(), s = cur(); s.cells = g.cells; s.fmts = g.fmts; s.dv = g.dv; s.w = g.w; doc.names = g.names; }
+    function aim() { if (two) { Object.assign(ot, otherOf(doc, doc.active), { widths: doc.sheets[1 - doc.active].w || ps[1 - doc.active].widths }); } }   // the other sheet, for formulas and the second grid
+    function show(i) { pull(); doc.active = i; c.use(ps[i], cur()); aim(); }
+    function tint() {   // which cells are part of the task and where to type
+      Object.keys(c.tds).forEach(function (k) {
+        c.tds[k].classList.toggle("is-given", c.given(k));
+        c.tds[k].classList.toggle("is-target", c.cfg.target.indexOf(k) !== -1);
+      });
+    }
+    function go(i, quiet) {
+      if (!two || i === doc.active || i == null) { return; }
+      cur().at = c.sel();
+      show(i);
+      c.clearClip();
+      tint();
+      if (c.second()) { c.second().sync(); }
+      c.panel().hidden = true;
+      c.paint();
+      var at = cur().at || { col: 1, row: 1 };
+      c.select(at.col, at.row, true);
+      if (!quiet) { c.say("You are now on the " + doc.tabs[i] + " sheet."); }
+    }
+    function meta(d) { return { tabs: d.tabs, wprot: d.wprot, s: d.sheets.map(function (s) { return { fz: s.fz, un: Object.keys(s.un).sort(), prot: s.prot, notes: s.notes }; }) }; }
+    function setMeta(m) {
+      doc.tabs = m.tabs.slice(); doc.wprot = !!m.wprot;
+      m.s.forEach(function (x, i) { var s = doc.sheets[i]; if (!s) { return; } s.fz = x.fz; s.un = {}; x.un.forEach(function (k) { s.un[k] = true; }); s.prot = x.prot; s.notes = copy(x.notes); });
+    }
+
+    // One change from a button or a solution line. what: words for Undo (only locks, notes and messages can be undone, as in Excel)
+    function run(op, said, what) {
+      pull();
+      if ("go" in op) { var t = tabNamed(doc, op.go); if (t >= 0) { go(t, true); } return true; }
+      var before = copy(meta(doc)), dv0 = copy(cur().dv), why = applyOp(doc, op);
+      if (why) { c.say(why, true); return false; }
+      if (op.input) { c.pushUndo([{ dv: true, before: dv0 }]); c.setDv(cur().dv); }
+      else if (what) { var u = [{ adv0: before, what: what }]; c.pushUndo(u); }
+      if (op.rename) { c.setNames(doc.names); c.clearUndo(); aim(); if (c.second()) { c.second().sync(); } }   // Excel cannot undo a new sheet name either
+      c.changed();
+      if (said) { c.say(said); }
+      return true;
+    }
+
+    // --- Buttons ---
+    function ribbon(group, btn) {
+      var g;
+      if (on.f4) {
+        g = group("Formula");
+        ctl.f4 = btn(g, "xl-rb-f4", "$ (F4)", "While you type a formula: change the cell reference at the cursor from A1 to $A$1, A$1, $A1 and back (F4)", function () { f4(); });
+        ["pointerdown", "mousedown"].forEach(function (ev) { ctl.f4.addEventListener(ev, function (e) { e.preventDefault(); }); });   // keep the typing going
+      }
+      if (on.freeze) {
+        g = group("View > Freeze Panes");
+        ctl.fz = btn(g, "xl-rb-adv", "Freeze Panes", "Freeze the rows above and the columns to the left of the selected cell", function () { freezePanes(); });
+        btn(g, "xl-rb-adv", "Freeze Top Row", "Keep row 1 on the screen while you scroll down", function () { setFreeze("A2"); });
+        btn(g, "xl-rb-adv", "Freeze First Column", "Keep column A on the screen while you scroll across", function () { setFreeze("B1"); });
+      }
+      if (on.notes) {
+        g = group("Review > Comments and Notes");
+        ctl.com = btn(g, "xl-rb-adv", "New Comment", "New Comment: start a message that other people can reply to", function () { openNote("comment"); });
+        ctl.note = btn(g, "xl-rb-adv", "New Note", "Notes > New Note: add a short reminder to the selected cell", function () { openNote("note"); });
+        ctl.del = btn(g, "xl-rb-adv", "Delete", "Delete the comment or note on the selected cell", function () { var k = key(); run({ unnote: k }, "The " + cur().notes[k].t + " on " + k + " is deleted.", "the comment or note is back"); });
+      }
+      if (on.protect) {
+        g = group("Home > Format Cells");
+        ctl.lock = btn(g, "xl-rb-adv", "Protection\u2026", "Format Cells > Protection: choose if the selected cells are locked", function () { openLock(); });
+      }
+      if (on.protect || on.book) {
+        g = group("Review > Protect");
+        if (on.protect) { ctl.prot = btn(g, "xl-rb-adv", "Protect Sheet", "Protect Sheet: turn on the locks", function () { protect("sheet"); }); }
+        if (on.book) { ctl.wprot = btn(g, "xl-rb-adv", "Protect Workbook", "Protect Workbook: stop people adding, deleting, moving or renaming sheets", function () { protect("workbook"); }, true); }
+      }
+      if (on.book) {
+        g = group("Sheet tab");
+        ctl.ren = btn(g, "xl-rb-adv", "Rename Sheet", "Rename the sheet you are on (in Excel, double-click its tab)", function () { rename(); });
+      }
+    }
+    function refresh() {
+      var s = cur(), k = key();
+      if (ctl.fz) { ctl.fz.textContent = s.fz ? "Unfreeze Panes" : "Freeze Panes"; ctl.fz.title = s.fz ? "Let every row and column scroll again" : "Freeze the rows above and the columns to the left of the selected cell"; }
+      if (ctl.prot) { ctl.prot.textContent = s.prot ? "Unprotect Sheet" : "Protect Sheet"; }
+      if (ctl.wprot) { ctl.wprot.setAttribute("aria-pressed", doc.wprot ? "true" : "false"); }
+      if (ctl.del) { ctl.del.disabled = !s.notes[k] || s.prot; ctl.com.disabled = ctl.note.disabled = s.prot; }
+      if (ctl.lock) { ctl.lock.disabled = s.prot; }
+      if (ctl.ren) { ctl.ren.disabled = doc.wprot; }
+    }
+    function key() { var a = c.sel(); return X.refKey(a.col, a.row); }
+
+    // --- F4 ---
+    function f4() {
+      var ed = c.editing(), field = ed && (ed.from === "bar" ? c.bar : c.cellIn);
+      var hit = field ? cycle(field.value, field.selectionStart == null ? field.value.length : field.selectionStart) : null;
+      if (!hit) { c.say(ed ? "Put the cursor beside a cell reference in the formula, such as B2, then press F4." : "Edit a formula first, put the cursor beside a cell reference, then press F4.", !ed); return; }
+      field.value = hit.text;
+      field.focus({ preventScroll: true });
+      try { field.setSelectionRange(hit.at, hit.at); } catch (e) { /* ignore */ }
+      if (field === c.cellIn) { c.bar.value = hit.text; }
+      c.say("The reference is now " + hit.ref + ".");
+    }
+
+    // --- Freeze panes ---
+    function setFreeze(fz) { if (c.editing() && !c.commit()) { return; } run({ fz: fz }, fz ? frozenWords(fz) + " frozen. Scroll the sheet to see it stay in place." : "Nothing is frozen now."); c.scroll.scrollTop = 0; c.scroll.scrollLeft = 0; }
+    function freezePanes() {
+      if (cur().fz) { setFreeze(""); return; }
+      var k = key(), r = X.parseRef(k);
+      if (k === "A1") { c.say("Click the cell below the rows and to the right of the columns you want to keep, such as B2. There is nothing above or to the left of A1.", true); return; }
+      var td = c.tds[k], h = td.offsetTop, w = td.offsetLeft;
+      if (r.row > 1 && h > c.scroll.clientHeight * 0.7 || r.col > 1 && w > c.scroll.clientWidth * 0.8) { c.say("That would freeze most of the screen, so there would be no room to scroll. Click a cell nearer the top left.", true); return; }
+      setFreeze(k);
+    }
+    // Frozen cells use position: sticky. Their places are measured, so this runs after each paint and when the sheet comes into view
+    function freeze() {
+      if (!on.freeze) { return; }
+      var r = X.parseRef(cur().fz || "A1"), top = {}, left = {}, y = 0, x = 0, i;
+      var hd = c.colHeads.A.offsetHeight, side = c.rowHeads[1].offsetWidth;
+      for (i = 1; i < r.row; i++) { top[i] = hd + y; y += c.rowHeads[i].offsetHeight; }
+      for (i = 1; i < r.col; i++) { left[i] = side + x; x += c.colHeads[X.numToCol(i)].offsetWidth; }
+      sizes = { h: y, w: x };
+      Object.keys(c.tds).forEach(function (k) {
+        var p = X.parseRef(k), td = c.tds[k], fr = p.row < r.row, fc = p.col < r.col;
+        td.classList.toggle("is-frozen", fr || fc);
+        td.classList.toggle("is-frozen2", fr && fc);
+        td.classList.toggle("is-fzrow", p.row === r.row - 1);
+        td.classList.toggle("is-fzcol", p.col === r.col - 1);
+        td.style.top = fr ? top[p.row] + "px" : "";
+        td.style.left = fc ? left[p.col] + "px" : "";
+      });
+      Object.keys(c.rowHeads).forEach(function (n) { c.rowHeads[n].classList.toggle("is-frozen2", n < r.row); c.rowHeads[n].style.top = n < r.row ? top[n] + "px" : ""; });
+      Object.keys(c.colHeads).forEach(function (L) { var n = X.parseRef(L + "1").col; c.colHeads[L].classList.toggle("is-frozen3", n < r.col); c.colHeads[L].style.left = n < r.col ? left[n] + "px" : ""; });
+    }
+    // A sheet in a later step is made while it is hidden, so its places are measured again when it shows
+    if (typeof ResizeObserver !== "undefined") { new ResizeObserver(function () { freeze(); if (!c.editing()) { c.markSel(); } }).observe(c.scroll); }
+
+    // --- Comments and notes: a corner mark on the cell, and the text in a box under the sheet when the cell is selected ---
+    function openNote(kind) {
+      if (c.editing() && !c.commit()) { return; }
+      var k = key(), have = cur().notes[k];
+      if (have) { c.say(k + " already has a " + have.t + ". Delete it first.", true); return; }
+      c.panelOpen((kind === "note" ? "New note on " : "New comment on ") + k, "xl-notebox");
+      var area = elx("textarea", "xl-dv-in xl-note-text"), lab = elx("label", "xl-panel-field");
+      area.rows = 2; area.maxLength = 300;
+      lab.appendChild(elx("span", null, kind === "note" ? "Note (a reminder, with no replies)" : "Comment (other people can reply)"));
+      lab.appendChild(area);
+      c.panel().appendChild(lab);
+      c.panelButtons(kind === "note" ? "Add note" : "Post comment", function () {
+        var t = area.value.trim().replace(/\s+/g, " ");
+        if (!t) { c.say("Type some words first.", true); area.focus(); return; }
+        c.closePanel(false);
+        run({ note: { at: k, t: kind, text: t } }, "Added a " + kind + " to " + k + ". The value in the cell has not changed.", "the " + kind + " is taken away");
+        c.focusGrid();
+      });
+      area.focus();
+    }
+    function paintCallout() {
+      if (!callout) { return; }
+      var k = key(), nt = cur().notes[k];
+      callout.hidden = !nt;
+      if (!nt) { return; }
+      callout.textContent = "";
+      callout.className = "xl-callout xl-callout--" + nt.t;
+      callout.appendChild(elx("p", "xl-callout-title", (nt.t === "note" ? "Note on " : "Comment on ") + k));
+      nt.says.forEach(function (t, i) { callout.appendChild(elx("p", i ? "xl-callout-reply" : null, (i ? "Reply: " : "") + t)); });
+      if (nt.t === "comment" && on.notes && !cur().prot && !c.cfg.lockAll) {
+        var row = elx("div", "xl-callout-row"), inp = elx("input", "xl-dv-in"), bt = elx("button", "quiz-button pdf-secondary", "Reply");
+        inp.type = "text"; inp.maxLength = 300; inp.setAttribute("aria-label", "Reply to the comment on " + k); inp.setAttribute("autocomplete", "off");
+        bt.type = "button";
+        var send = function () { var t = inp.value.trim(); if (!t) { inp.focus(); return; } run({ note: { at: k, reply: true, text: t } }, "Your reply is under the comment.", "the reply is taken away"); };
+        bt.addEventListener("click", send);
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); send(); } });
+        row.appendChild(inp); row.appendChild(bt);
+        callout.appendChild(row);
+      }
+    }
+
+    // --- Input messages: a yellow box beside the selected cell ---
+    function paintTip() {
+      var r = inputAt(c.get().dv, key()), td = c.tds[key()];
+      if (!r) { if (tip) { tip.hidden = true; } return; }
+      if (!tip) { tip = elx("div", "xl-intip"); tip.setAttribute("role", "note"); c.scroll.appendChild(tip); }
+      tip.textContent = "";
+      if (r.ititle) { tip.appendChild(elx("strong", null, r.ititle)); }
+      tip.appendChild(elx("span", null, r.imsg));
+      tip.hidden = false;
+      var y = td.offsetTop + td.offsetHeight + 4, x = td.offsetLeft + 12, room = c.scroll.scrollLeft + c.scroll.clientWidth - tip.offsetWidth - 6;
+      if (y + tip.offsetHeight > c.scroll.scrollTop + c.scroll.clientHeight && td.offsetTop - tip.offsetHeight - 4 > 0) { y = td.offsetTop - tip.offsetHeight - 4; }
+      tip.style.left = Math.max(c.scroll.scrollLeft + 46, Math.min(x, room)) + "px";
+      tip.style.top = y + "px";
+    }
+    function inputFields(k, labelled, textBox) {   // the Input Message part of the Data Validation box
+      if (!on.input) { return null; }
+      var old = inputAt(c.get().dv, k) || {}, set = elx("fieldset", "xl-panel-set"), row = elx("div", "xl-panel-row");
+      var a = textBox("xl-in-title", old.ititle || ""), b = textBox("xl-in-msg", old.imsg || "");
+      set.appendChild(elx("legend", null, "Input Message (shows when the cell is selected)"));
+      row.appendChild(labelled("Title", a)); row.appendChild(labelled("Input message", b, "xl-dv-wide"));
+      set.appendChild(row);
+      return { el: set, read: function (rule) { if (b.value.trim()) { rule.ititle = a.value.trim(); rule.imsg = b.value.trim(); } } };
+    }
+
+    // --- Protection ---
+    function blocks(k) { var s = cur(); return !!s && s.prot && !s.un[k]; }
+    function stops(what) {   // formats and validation rules cannot change on a protected sheet
+      if (!cur().prot) { return false; }
+      c.say("This sheet is protected, so " + (what === "validate" ? "its rules" : "its formats") + " cannot be changed. Unprotect the sheet first.", true);
+      return true;
+    }
+    function openLock() {
+      if (c.editing() && !c.commit()) { return; }
+      var b = X.boxText(c.box()), k = key();
+      c.panelOpen("Format Cells: Protection (" + b + ")", "xl-lockbox");
+      var lab = elx("label", "xl-panel-choice"), inp = elx("input");
+      inp.type = "checkbox"; inp.checked = !cur().un[k];
+      lab.appendChild(inp); lab.appendChild(elx("span", null, "Locked"));
+      c.panel().appendChild(lab);
+      c.panel().appendChild(elx("p", "xl-ce-note", "Locking cells has no effect until you protect the sheet (Review > Protect Sheet)."));
+      c.panelButtons("OK", function () {
+        var lock = inp.checked;
+        c.closePanel(false);
+        run({ lock: { box: b, on: lock } }, b + (b.indexOf(":") === -1 ? " is" : " are") + " now " + (lock ? "locked" : "unlocked") + ". This starts to work when you protect the sheet.", "the Locked setting is back as it was");
+        c.focusGrid();
+      });
+      inp.focus();
+    }
+    function protect(what) {
+      if (c.editing() && !c.commit()) { return; }
+      var sheet = what === "sheet", is = sheet ? cur().prot : doc.wprot;
+      if (is) { run(sheet ? { prot: false } : { wprot: false }, sheet ? "The sheet is not protected now. Every cell can be changed." : "The workbook is not protected now. Sheets can be renamed again."); return; }
+      c.panelOpen(sheet ? "Protect Sheet" : "Protect Workbook: Structure", "xl-protbox");
+      c.panel().appendChild(elx("p", null, sheet ? "People can select every cell, but they can change only the unlocked cells." : "People cannot add, delete, move, hide or rename sheets. They can still change cells."));
+      c.panel().appendChild(elx("p", "xl-ce-note", "In Excel you can type a password here. This practice sheet does not use one, so anyone can take the protection off."));
+      c.panelButtons("OK", function () {
+        c.closePanel(false);
+        run(sheet ? { prot: true } : { wprot: true }, sheet ? "The sheet is protected. Try to change a locked cell, then an unlocked one." : "The workbook is protected. Rename Sheet does not work now.");
+        c.focusGrid();
+      });
+      var ok = c.panel().querySelector(".xl-panel-ok");
+      if (ok) { ok.focus(); }
+    }
+
+    // --- Sheet names ---
+    function rename() {
+      if (!on.book) { return; }
+      if (c.editing() && !c.commit()) { return; }
+      if (doc.wprot) { c.say("Workbook is protected and cannot be changed.", true); return; }
+      var from = doc.tabs[doc.active];
+      c.panelOpen("Rename the sheet " + from, "xl-renbox");
+      var lab = elx("label", "xl-panel-field"), inp = elx("input", "xl-dv-in");
+      inp.type = "text"; inp.value = from; inp.maxLength = 31; inp.setAttribute("autocomplete", "off");
+      lab.appendChild(elx("span", null, "New name")); lab.appendChild(inp);
+      c.panel().appendChild(lab);
+      function ok() {
+        var to = inp.value.trim();
+        if (to === from) { c.closePanel(); return; }
+        if (run({ rename: { from: from, to: to } }, "The sheet is now called " + to + ". Formulas that used the old name have changed too.")) { c.closePanel(); } else { inp.focus(); }
+      }
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } });
+      c.panelButtons("OK", ok);
+      inp.focus(); inp.select();
+    }
+
+    aim();
+    return {
+      active: function () { return doc.active; }, tabs: function () { return doc.tabs; }, go: go, run: run, rename: rename, f4: f4, blocks: blocks, stops: stops,
+      goTab: function (t) { go(tabNamed(doc, t), true); },
+      prefix: function () { return prefix(doc, doc.active); },
+      readTab: function (t) { var i = t.indexOf("!") === -1 ? -1 : tabNamed(doc, t.slice(0, t.lastIndexOf("!"))); return two && i >= 0 ? doc.tabs[i] + "!" : ""; },
+      blockedMsg: function () { c.say(PROTECTED, true); },
+      first: function () { if (doc.active) { show(0); tint(); } },   // before a reset
+      // After a reset: the first sheet's cells are in place already. Saved work has "_adv" (locks, notes and so on) and "_s2" (the second sheet)
+      load: function (e) {
+        doc = start(c.sheet);
+        if (e._adv && e._adv.s && e._adv.s.length === doc.sheets.length) { setMeta(e._adv); }
+        if (two && e._s2) {
+          var s = doc.sheets[1];
+          Object.keys(e._s2.cells || {}).forEach(function (k) { if (e._s2.cells[k] === "") { delete s.cells[k]; } else { s.cells[k] = String(e._s2.cells[k]); } });
+          if (e._s2.fmts) { s.fmts = copy(e._s2.fmts); }
+          if (e._s2.dv) { s.dv = X.normDv(e._s2.dv); }
+        }
+        pull();
+        aim();
+        if (c.second()) { c.second().sync(); }
+      },
+      edits: function (first1) {
+        pull();
+        var i = doc.active, out;
+        if (i) { show(0); }
+        out = first1();
+        if (i) { show(i); }
+        if (JSON.stringify(meta(doc)) !== JSON.stringify(meta(first))) { out._adv = copy(meta(doc)); }
+        if (two) {
+          var s = doc.sheets[1], p = ps[1], d = {}, x = {};
+          Object.keys(Object.assign({}, s.cells, p.cells)).forEach(function (k) { if ((s.cells[k] || "") !== (p.cells[k] || "")) { d[k] = s.cells[k] || ""; } });
+          if (Object.keys(d).length) { x.cells = d; }
+          if (JSON.stringify(s.fmts) !== JSON.stringify(p.fmt)) { x.fmts = copy(s.fmts); }
+          if (JSON.stringify(s.dv) !== JSON.stringify(p.dv)) { x.dv = copy(s.dv); }
+          if (Object.keys(x).length) { out._s2 = x; }
+        }
+        return out;
+      },
+      restore: function (m) { setMeta(m); },
+      doc: function () { pull(); return doc; },
+      ribbon: ribbon, refresh: refresh, inputFields: inputFields, freeze: freeze,
+      frozen: function (k) { var r = X.parseRef(cur().fz || "A1"), p = X.parseRef(k); return { h: sizes.h, w: sizes.w, row: p.row < r.row, col: p.col < r.col }; },
+      place: function () { callout = elx("div", "xl-callout"); callout.hidden = true; callout.setAttribute("role", "note"); c.root.appendChild(callout); },
+      onSel: function () { paintCallout(); paintTip(); },
+      paint: function () {
+        var s = cur();
+        Object.keys(c.tds).forEach(function (k) {
+          var nt = s.notes[k], td = c.tds[k];
+          td.classList.toggle("has-note", !!nt && nt.t === "note");
+          td.classList.toggle("has-comment", !!nt && nt.t === "comment");
+          if (nt || s.un[k]) { td.setAttribute("aria-label", td.getAttribute("aria-label") + (nt ? ", has a " + nt.t : "") + (s.un[k] ? ", unlocked" : "")); }
+        });
+        c.root.classList.toggle("is-protected", s.prot);
+      },
+      help: function () {
+        var t = c.coarse ? "tap" : "click", h = "";
+        if (on.f4) { h += c.coarse ? " While you type a formula, the $ (F4) button changes the reference at the cursor." : " While you type a formula, F4 or the $ (F4) button changes the reference at the cursor."; }
+        if (two) { h += " There are two sheets: use the tabs under the grid. While you type a formula, " + t + " the other tab, then a cell, to use it."; }
+        if (on.freeze) { h += " Freeze Panes: " + t + " the cell below and to the right of what you want to keep, then " + t + " the button."; }
+        if (on.notes) { h += " Comments and notes: pick a cell, then a button above the sheet. A small mark shows in the corner of the cell."; }
+        if (on.protect) { h += " Protection: pick the cells, open Protection\u2026 and untick Locked, then " + t + " Protect Sheet."; }
+        return h;
+      }
+    };
+  }
+
+  var api = { use: function (lib) { X = lib; }, parseLine: parseLine, applyOp: applyOp, start: start, solve: solve, mark: mark, check: check, checks: CHECKS, cycle: cycle, attach: attach, otherOf: otherOf };
+  if (typeof window !== "undefined") { window.ExcelAdvanced = api; }
+  if (typeof module !== "undefined" && module.exports) { module.exports = api; }
+}());

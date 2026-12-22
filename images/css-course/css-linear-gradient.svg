@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three gradients from red to gold: top to bottom, left to right and corner to corner</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">linear-gradient: a straight line</text>
+  <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="gold"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="gold"/></linearGradient><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="gold"/></linearGradient></defs>
+  <rect x="20" y="80" width="188" height="180" rx="0" fill="url(#lg1)" stroke="#1e293b" stroke-width="4"/>
+  <path d="M114 120V220" fill="none" stroke="#1e293b" stroke-width="6" marker-end="url(#a)"/>
+  <text x="114" y="292" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no direction</text>
+  <rect x="226" y="80" width="188" height="180" rx="0" fill="url(#lg2)" stroke="#1e293b" stroke-width="4"/>
+  <path d="M276 170H358" fill="none" stroke="#1e293b" stroke-width="6" marker-end="url(#a)"/>
+  <text x="320" y="292" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">to right</text>
+  <rect x="432" y="80" width="188" height="180" rx="0" fill="url(#lg3)" stroke="#1e293b" stroke-width="4"/>
+  <path d="M482 125L564 215" fill="none" stroke="#1e293b" stroke-width="6" marker-end="url(#a)"/>
+  <text x="526" y="292" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">to bottom right</text>
+  <rect x="20" y="320" width="600" height="92" rx="8" fill="#0b1220"/>
+  <text x="34" y="356.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">background-image</tspan><tspan fill="#e2e8f0">:</tspan></text>
+  <text x="34" y="387.9" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fca5a5">  linear-gradient(to right, red, gold)</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="320" y="452" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Direction first, then the colours.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Double counting. Owen Khan has 3 orders: order 14 with 4 lines, order 24 with 4 lines and order 33 with 6 lines. After the join there are 14 rows. COUNT(*) gives 14, which is wrong for orders. COUNT(DISTINCT o.order_id) gives 3, which is right.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Owen Khan: 14 rows, 3 orders</text>
+  <rect x="16" y="62" width="150" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="91" y="95" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">order 14</text>
+  <path d="M170 87H198" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="206" y="66" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="237" y="93" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="276" y="66" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="307" y="93" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="346" y="66" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="377" y="93" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="416" y="66" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="447" y="93" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="16" y="124" width="150" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="91" y="157" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">order 24</text>
+  <path d="M170 149H198" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="206" y="128" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="237" y="155" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="276" y="128" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="307" y="155" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="346" y="128" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="377" y="155" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="416" y="128" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="447" y="155" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="16" y="186" width="150" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="91" y="219" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">order 33</text>
+  <path d="M170 211H198" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="206" y="190" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="237" y="217" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="276" y="190" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="307" y="217" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="346" y="190" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="377" y="217" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="416" y="190" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="447" y="217" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="486" y="190" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="517" y="217" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <rect x="556" y="190" width="62" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="587" y="217" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row</text>
+  <text x="320" y="266" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The join gives one row for each order line.</text>
+  <rect x="16" y="284" width="296" height="112" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="164" y="316" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT(*)</text>
+  <text x="164" y="350" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">14</text>
+  <text x="164" y="382" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">order lines, not orders</text>
+  <rect x="328" y="284" width="296" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="316" font-size="17" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT(DISTINCT o.order_id)</text>
+  <text x="476" y="350" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="476" y="382" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">each order counted once</text>
+  <rect x="16" y="414" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ask what one row is before you count.</text>
+</svg>

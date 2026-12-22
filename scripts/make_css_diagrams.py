@@ -577,6 +577,102 @@ def section_5():
     write("css-profile-card.svg", svg("A profile card with a round photo, a name and two lines of text in one box with rounded corners and a shadow", parts))
 
 
+def section_6():
+    """Section 6, Backgrounds (new files css-background-image.svg and so on)."""
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    def rect(x, y, w, h, fill, stroke="none", sw=0, rx=0):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+
+    def photo(x, y, w, h):
+        """The sample picture: a sun over two hills, 3 wide by 2 tall, drawn to fit w by h."""
+        return (f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 150 100" preserveAspectRatio="none"><rect width="150" height="100" fill="#7dd3fc"/>'
+                '<circle cx="75" cy="38" r="20" fill="#fde047"/><path d="M0 72Q38 44 82 100H0z" fill="#16a34a"/><path d="M50 100Q104 46 150 74V100z" fill="#15803d"/></svg>')
+
+    def window(x, y, w, h, *inside):
+        """A box that cuts off whatever sticks out of it (a nested svg clips its content), with a frame on top."""
+        return f'<svg x="{x}" y="{y}" width="{w}" height="{h}">' + "".join(inside) + "</svg>" + rect(x, y, w, h, "none", INK, 4)
+
+    def stops(gid, kind, attrs, *pairs):
+        return f'<{kind}Gradient id="{gid}" {attrs}>' + "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in pairs) + f"</{kind}Gradient>"
+
+    def cap(x, y, s, size=20, mono=True):
+        return text(x, y, s, size=size, bold=mono, mono=mono)
+
+    # 1. A picture behind the content
+    parts = [head("A picture behind the content"), rect(20, 90, 170, 140, "#ffffff", INK, 4), text(105, 170, "Hello", size=34, bold=True),
+             text(212, 172, "+", size=40, bold=True), window(234, 90, 170, 140, photo(-20, 0, 210, 140)), text(427, 172, "=", size=40, bold=True),
+             window(450, 90, 170, 140, photo(-20, 0, 210, 140)), text(535, 170, "Hello", size=34, bold=True),
+             text(105, 264, "content", size=22), text(319, 264, "picture", size=22), text(535, 264, "picture behind", size=22),
+             *code_panel(20, 300, 600, 92, [[("background-image", PROP), (":", PUN)], [('  url("hills.jpg")', VAL), (";", PUN)]], size=24),
+             text(320, 440, "The file name goes inside url( ).", size=22, bold=True)]
+    write("css-background-image.svg", svg("A box with the word Hello plus a picture gives the word Hello with the picture behind it", parts))
+
+    # 2. Repeat, no-repeat, cover and contain
+    parts = [head("The same picture, four ways"),
+             window(30, 66, 270, 130, *[photo(i * 75, j * 50, 75, 50) for i in range(4) for j in range(3)]),
+             window(340, 66, 270, 130, photo(0, 0, 75, 50)),
+             window(30, 270, 270, 130, photo(0, -25, 270, 180)), window(340, 270, 270, 130, photo(37, 0, 195, 130)),
+             cap(165, 226, "repeat"), text(165, 250, "fills the box with tiles", size=20), cap(475, 226, "no-repeat"), text(475, 250, "shows once", size=20),
+             cap(165, 430, "cover"), text(165, 456, "full box, parts cut off", size=20), cap(475, 430, "contain"), text(475, 456, "whole picture, gaps", size=20)]
+    write("css-background-size.svg", svg("The same picture repeated, shown once, with cover and with contain", parts))
+
+    # 3. Linear gradients
+    rg = [(0, "red"), (1, "gold")]
+    parts = [head("linear-gradient: a straight line"),
+             "<defs>" + stops("lg1", "linear", 'x1="0" y1="0" x2="0" y2="1"', *rg) + stops("lg2", "linear", 'x1="0" y1="0" x2="1" y2="0"', *rg)
+             + stops("lg3", "linear", 'x1="0" y1="0" x2="1" y2="1"', *rg) + "</defs>"]
+    for i, (name, a) in enumerate([("no direction", "M{c} 120V220"), ("to right", "M{l} 170H{r}"), ("to bottom right", "M{l} 125L{r} 215")]):
+        x = 20 + i * 206
+        parts += [rect(x, 80, 188, 180, f"url(#lg{i + 1})", INK, 4), arrow(a.format(c=x + 94, l=x + 50, r=x + 132), color=INK, width=6), text(x + 94, 292, name, size=21, bold=True)]
+    parts += [*code_panel(20, 320, 600, 92, [[("background-image", PROP), (":", PUN)], [("  linear-gradient(to right, red, gold)", VAL), (";", PUN)]], size=22),
+              text(320, 452, "Direction first, then the colours.", size=22, bold=True)]
+    write("css-linear-gradient.svg", svg("Three gradients from red to gold: top to bottom, left to right and corner to corner", parts))
+
+    # 4. Radial gradients. Each reaches the corner of its box, as CSS does (farthest-corner)
+    parts = [head("radial-gradient: from the middle"),
+             "<defs>" + stops("rg1", "radial", 'cx="0.5" cy="0.5" r="0.707"', (0, "gold"), (1, "red"))
+             + stops("rg2", "radial", 'gradientUnits="userSpaceOnUse" cx="320" cy="160" r="111"', (0, "gold"), (1, "red"))
+             + stops("rg3", "radial", 'gradientUnits="userSpaceOnUse" cx="526" cy="160" r="111"', (0.5, "gold"), (1, "red")) + "</defs>"]
+    for i, (a, b) in enumerate([("gold, red", "oval"), ("circle, gold, red", "round"), ("circle, gold 50%, red", "bigger middle")]):
+        x = 20 + i * 206
+        parts += [rect(x, 100, 188, 120, f"url(#rg{i + 1})", INK, 4), text(x + 94, 254, b, size=22, bold=True)]
+    parts += [*code_panel(20, 286, 600, 92, [[("background-image", PROP), (":", PUN)], [("  radial-gradient(circle, gold 50%, red)", VAL), (";", PUN)]], size=22),
+              text(320, 418, "First colour: the middle. Last colour: the edge.", size=22, bold=True),
+              text(320, 452, "50% keeps gold up to halfway out.", size=20)]
+    write("css-radial-gradient.svg", svg("Three radial gradients from gold to red: an oval, a circle and a circle with a bigger gold middle", parts))
+
+    # 5. Text on a picture
+    parts = [head("Text on a picture")]
+    for y, fill, name in [(200, None, "3. picture"), (136, "#000000", "2. overlay"), (72, "#ffffff", "1. text")]:
+        shape = f"M40 {y + 50}L110 {y}H330L260 {y + 50}z"
+        parts += [f'<path d="{shape}" fill="{fill or "#7dd3fc"}" fill-opacity="{0.6 if y == 136 else 1}" stroke="{INK}" stroke-width="3"/>', text(360, y + 34, name, size=22, anchor="start", bold=True)]
+        if fill is None:
+            parts.append(f'<circle cx="190" cy="{y + 24}" r="14" fill="#fde047"/>')
+    parts += [text(185, 106, "Beach", size=24, bold=True), text(500, 106, "on top", size=20, anchor="start"), text(500, 234, "at the back", size=20, anchor="start"),
+              window(30, 290, 270, 120, photo(0, -30, 270, 180)), text(165, 362, "Beach", size=40, bold=True, fill="#ffffff"),
+              window(340, 290, 270, 120, photo(0, -30, 270, 180), '<rect width="270" height="120" fill="#000000" fill-opacity="0.6"/>'),
+              text(475, 362, "Beach", size=40, bold=True, fill="#ffffff"),
+              text(165, 444, "Hard to read", size=22, bold=True, fill=RED[1]), text(475, 444, "Easy to read", size=22, bold=True, fill=GREEN[1])]
+    write("css-text-on-picture.svg", svg("Three layers, text, overlay and picture. White text is easier to read with a dark overlay", parts))
+
+    # 6. Event banner
+    parts = [head("An event banner"), "<defs>" + stops("eb", "linear", 'x1="0" y1="0" x2="0" y2="1"', (0, "lightyellow"), (1, "gold")) + "</defs>",
+             window(150, 66, 460, 210, photo(0, -45, 460, 307), '<rect width="460" height="210" fill="#000000" fill-opacity="0.6"/>'),
+             text(380, 166, "Summer Fair", size=48, bold=True, fill="#ffffff"), text(380, 214, "Saturday 10am", size=28, fill="#ffffff"),
+             rect(150, 276, 460, 110, "url(#eb)", INK, 4), text(380, 341, "Games and food", size=28)]
+    def light(y, x):   # a label line that turns white, with a white head, where it crosses the dark picture
+        return (f'<path d="M136 {y}H150" stroke="{LINE}" stroke-width="4"/><path d="M150 {y}H{x - 12}" stroke="#ffffff" stroke-width="4"/>'
+                f'<path d="M{x - 14} {y - 9}L{x} {y}L{x - 14} {y + 9}z" fill="#ffffff"/>')
+
+    parts += [text(130, 100, "picture and", size=20, bold=True, anchor="end"), text(130, 124, "overlay", size=20, bold=True, anchor="end"), light(104, 184),
+              text(130, 157, "text", size=20, bold=True, anchor="end"), light(150, 224),
+              text(130, 338, "gradient", size=20, bold=True, anchor="end"), arrow("M136 331H184", width=4)]
+    parts += [text(320, 440, "Big words, a dark picture and a clear message.", size=22, bold=True)]
+    write("css-event-banner.svg", svg("An event banner with white words on a darkened picture, above a box with a pale yellow gradient", parts))
+
+
 def web_layers():
     """The three layers of a web page (new file css-web-layers.svg): JavaScript on top, CSS in the middle, HTML at the bottom."""
     rows = [(70, AMBER, "JavaScript", "behaviour: what the page does", "A button that adds to a score"),
@@ -624,5 +720,6 @@ if __name__ == "__main__":
     section_3()
     section_4()
     section_5()
+    section_6()
     web_layers()
     colour_names()
