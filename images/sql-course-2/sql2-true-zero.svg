@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Counting after a LEFT JOIN. Jack Rossi has one row, and its order_id is NULL. COUNT(*) counts the row and gives 1, which is a false 1. COUNT(o.order_id) skips the NULL and gives 0, which is a true zero. Vera Ito has two orders, and both ways of counting give 2.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is it 1 or 0?</text>
+  <text x="320" y="74" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After the LEFT JOIN</text>
+  <rect x="210" y="86" width="220" height="144" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="211" y="87" width="218" height="35" fill="#f1f5f9"/>
+  <text x="218" y="110.48" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first</text>
+  <text x="318" y="110.48" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="218" y="146.48" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Vera</text>
+  <text x="318" y="146.48" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="218" y="182.48" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Vera</text>
+  <text x="318" y="182.48" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">58</text>
+  <rect x="212" y="196" width="96" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="218" y="218.48" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Jack</text>
+  <rect x="312" y="196" width="116" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="318" y="218.48" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">NULL</text>
+  <path d="M310 86V230" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M210 122H430" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M210 158H430" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M210 194H430" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M250 236L180 262" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M390 236L460 262" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="12" y="268" width="302" height="134" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="163" y="300" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT(*)</text>
+  <text x="163" y="326" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">counts rows</text>
+  <text x="163" y="356" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Vera 2</text>
+  <text x="163" y="386" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Jack 1: a false 1</text>
+  <rect x="326" y="268" width="302" height="134" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="477" y="300" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT(o.order_id)</text>
+  <text x="477" y="326" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">skips NULL</text>
+  <text x="477" y="356" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Vera 2</text>
+  <text x="477" y="386" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Jack 0: a true zero</text>
+  <rect x="12" y="416" width="616" height="52" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="449" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Count the right table's key.</text>
+</svg>

@@ -9,6 +9,7 @@ from make_sql_diagrams import (LINE, BLUE, PURPLE, AMBER, RED, svg, text, box, a
                                grid, panel, code_lines, KW, NAME, STR, NUM, PUN, GRN2)
 from make_sql2_section1 import ALT1  # noqa: E402
 from make_sql2_section2 import ALT2  # noqa: E402
+from make_sql2_section3 import ALT3  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-2"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -226,6 +227,99 @@ def section_2():
         box(12, 412, 616, 54, AMBER, rx=10), text(320, 446, "Names can repeat. Primary keys cannot.", size=21, bold=True)])
 
 
+def section_3():
+    """Section 3 Joining More Tables. Numbers are real values from the small shop file (FACTS_SMALL in make_sql2_section3.py)."""
+    # 1. a chain of three tables
+    write("sql2-join-chain.svg", ALT3["chain"], [
+        text(320, 38, "Three tables, two joins", size=26, bold=True),
+        text(16, 78, "orders", size=20, bold=True, mono=True, anchor="start", fill=BLUE[1]),
+        *grid(16, 88, ["order_id", "order_date"], [["7", "2025-03-10"]], [100, 122], size=17, rh=38, hl={(0, 0): AMBER, (0, 1): BLUE}),
+        text(418, 78, "games", size=20, bold=True, mono=True, anchor="start", fill=PURPLE[1]),
+        *grid(418, 88, ["game_id", "title"], [["37", "Lava Pilots"], ["4", "Garden Club"]], [92, 114], size=17, rh=38, hl={(0, 0): PURPLE, (1, 0): PURPLE}),
+        text(222, 210, "order_items", size=20, bold=True, mono=True, anchor="start", fill=GRN2[1]),
+        *grid(222, 218, ["order_id", "game_id"], [["7", "37"], ["7", "4"]], [100, 92], size=17, rh=34, hl={(0, 0): AMBER, (1, 0): AMBER, (0, 1): PURPLE, (1, 1): PURPLE}),
+        arrow("M66 168V268H216"), arrow("M420 268H464V208"),
+        text(84, 256, "ON order_id", size=18, bold=True, anchor="start", fill=AMBER[1]), text(478, 256, "ON game_id", size=18, bold=True, anchor="start", fill=PURPLE[1]),
+        text(150, 384, "Result", size=20, bold=True, anchor="end"),
+        *grid(170, 330, ["order_date", "title"], [["2025-03-10", "Lava Pilots"], ["2025-03-10", "Garden Club"]], [144, 146], size=19, rh=29, hl={(0, 0): BLUE, (1, 0): BLUE, (0, 1): PURPLE, (1, 1): PURPLE}),
+        box(16, 424, 608, 44, GRN2, rx=10), text(320, 453, "order_items is the middle table: it holds both keys.", size=20, bold=True)])
+
+    # 2. line totals, then SUM
+    write("sql2-money.svg", ALT3["money"], [
+        text(320, 38, "Money taken in for order 7", size=26, bold=True),
+        *grid(24, 64, ["title", "price", "quantity", "line total"], [["Lava Pilots", "39.99", "3", "119.97"], ["Garden Club", "49.99", "2", "99.98"]], [176, 116, 130, 170], size=20, rh=48,
+              hl={(0, 1): BLUE, (1, 1): BLUE, (0, 2): PURPLE, (1, 2): PURPLE, (0, 3): GRN2, (1, 3): GRN2}),
+        text(320, 242, "price x quantity = line total", size=22, bold=True),
+        arrow("M531 214V274"),
+        text(400, 312, "SUM", size=24, bold=True, mono=True), arrow("M428 304H448"),
+        box(456, 280, 150, 48, AMBER, rx=10), text(531, 312, "219.95", size=24, bold=True),
+        text(184, 300, "119.97 + 99.98", size=22), text(184, 328, "add the line totals", size=19),
+        panel(70, 348, 500, 48), *code_lines(92, 379, [[("SUM", KW), ("(g.price * i.quantity)", NAME)]], size=22),
+        box(16, 414, 608, 54, AMBER, rx=10), text(320, 448, "Multiply each line first, then add them up.", size=21, bold=True)])
+
+    # 3. the join path
+    parts = [text(320, 38, "The path from customer to game", size=26, bold=True)]
+    path = [("customers", "name, city", BLUE, "customer_id"), ("orders", "order_date", GRN2, "order_id"), ("order_items", "quantity", AMBER, "game_id"), ("games", "title, price", PURPLE, None)]
+    for k, (name, has, col, key) in enumerate(path):
+        y = 60 + k * 92
+        parts += [box(60, y, 520, 50, col, rx=10), text(84, y + 33, name, size=23, bold=True, mono=True, anchor="start", fill=col[1]), text(556, y + 33, has, size=20, anchor="end")]
+        if key:
+            parts += [arrow(f"M200 {y + 54}V{y + 86}"), text(222, y + 78, f"ON {key}", size=20, bold=True, mono=True, anchor="start")]
+    parts += [box(16, 414, 608, 54, BLUE, rx=10), text(320, 448, "Four tables, three joins, three keys.", size=21, bold=True)]
+    write("sql2-join-path.svg", ALT3["path"], parts)
+
+    # 4. double counting
+    parts = [text(320, 38, "Owen Khan: 14 rows, 3 orders", size=26, bold=True)]
+    for k, (order, n) in enumerate(((14, 4), (24, 4), (33, 6))):
+        y = 62 + k * 62
+        parts += [box(16, y, 150, 50, BLUE, rx=8), text(91, y + 33, f"order {order}", size=21, bold=True), arrow(f"M170 {y + 25}H198")]
+        for j in range(n):
+            parts.append(box(206 + j * 70, y + 4, 62, 42, GRN2, rx=6, sw=2))
+            parts.append(text(237 + j * 70, y + 31, "row", size=18))
+    parts += [text(320, 266, "The join gives one row for each order line.", size=20),
+              box(16, 284, 296, 112, RED, rx=12), text(164, 316, "COUNT(*)", size=20, bold=True, mono=True, fill=RED[1]), text(164, 350, "14", size=28, bold=True), text(164, 382, "order lines, not orders", size=19),
+              box(328, 284, 296, 112, GRN2, rx=12), text(476, 316, "COUNT(DISTINCT o.order_id)", size=17, bold=True, mono=True, fill=GRN2[1]), text(476, 350, "3", size=28, bold=True), text(476, 382, "each order counted once", size=19),
+              box(16, 414, 608, 54, AMBER, rx=10), text(320, 448, "Ask what one row is before you count.", size=21, bold=True)]
+    write("sql2-double-count.svg", ALT3["double"], parts)
+
+    # 5. INNER JOIN and LEFT JOIN
+    write("sql2-left-join.svg", ALT3["left"], [
+        text(320, 38, "INNER JOIN and LEFT JOIN", size=26, bold=True),
+        text(162, 78, "customers (left table)", size=19, bold=True, fill=PURPLE[1]), *grid(60, 90, ["customer_id", "first"], [["16", "Vera"], ["13", "Jack"]], [130, 74], size=17, rh=34, hl={(1, 0): AMBER, (1, 1): AMBER}),
+        text(478, 78, "orders", size=19, bold=True, fill=BLUE[1]), *grid(363, 90, ["order_id", "customer_id"], [["1", "16"], ["58", "16"]], [100, 130], size=17, rh=34),
+        arrow("M164 200V222"), arrow("M476 200V222"),
+        box(12, 228, 302, 174, BLUE, rx=12), text(163, 258, "INNER JOIN", size=21, bold=True, mono=True, fill=BLUE[1]),
+        *grid(63, 270, ["first", "order_id"], [["Vera", "1"], ["Vera", "58"]], [90, 110], size=18, rh=31), text(163, 390, "Jack is left out", size=19, bold=True),
+        box(326, 228, 302, 174, GRN2, rx=12), text(477, 258, "LEFT JOIN", size=21, bold=True, mono=True, fill=GRN2[1]),
+        *grid(377, 270, ["first", "order_id"], [["Vera", "1"], ["Vera", "58"], ["Jack", "NULL"]], [90, 110], size=18, rh=31, hl={(2, 0): AMBER, (2, 1): AMBER}),
+        box(12, 416, 616, 52, AMBER, rx=10), text(320, 449, "LEFT JOIN keeps every row from the left table.", size=21, bold=True)])
+
+    # 6. rows with no match
+    write("sql2-no-match.svg", ALT3["nomatch"], [
+        text(320, 38, "Find the game never sold", size=26, bold=True),
+        text(16, 78, "1. Keep every game", size=21, bold=True, anchor="start", fill=BLUE[1]),
+        panel(16, 90, 608, 44), *code_lines(32, 119, [[("FROM ", KW), ("games ", NAME), ("AS ", KW), ("g ", NAME), ("LEFT JOIN ", KW), ("order_items ", NAME), ("AS ", KW), ("i", NAME)]], size=19),
+        *grid(190, 146, ["title", "item_id"], [["Garden Club", "15"], ["Lava Builder", "NULL"]], [150, 110], size=19, rh=36, hl={(1, 0): AMBER, (1, 1): AMBER}),
+        text(16, 290, "2. Keep only the rows with NULL", size=21, bold=True, anchor="start", fill=PURPLE[1]),
+        panel(16, 302, 608, 44), *code_lines(32, 331, [[("WHERE ", KW), ("i.item_id ", NAME), ("IS NULL", KW)]], size=20),
+        arrow("M320 350V370"),
+        box(200, 374, 240, 36, GRN2, rx=8), text(320, 399, "Lava Builder", size=21, bold=True),
+        box(16, 422, 608, 46, AMBER, rx=10), text(320, 452, "NULL in the right table's key means no match.", size=20, bold=True)])
+
+    # 7. a true zero
+    write("sql2-true-zero.svg", ALT3["zero"], [
+        text(320, 38, "Is it 1 or 0?", size=26, bold=True),
+        text(320, 74, "After the LEFT JOIN", size=20, bold=True),
+        *grid(210, 86, ["first", "order_id"], [["Vera", "1"], ["Vera", "58"], ["Jack", "NULL"]], [100, 120], size=20, rh=36, hl={(2, 0): AMBER, (2, 1): AMBER}),
+        arrow("M250 236L180 262"), arrow("M390 236L460 262"),
+        box(12, 268, 302, 134, RED, rx=12), text(163, 300, "COUNT(*)", size=20, bold=True, mono=True, fill=RED[1]), text(163, 326, "counts rows", size=19),
+        text(163, 356, "Vera 2", size=21), text(163, 386, "Jack 1: a false 1", size=21, bold=True, fill=RED[1]),
+        box(326, 268, 302, 134, GRN2, rx=12), text(477, 300, "COUNT(o.order_id)", size=20, bold=True, mono=True, fill=GRN2[1]), text(477, 326, "skips NULL", size=19),
+        text(477, 356, "Vera 2", size=21), text(477, 386, "Jack 0: a true zero", size=21, bold=True, fill=GRN2[1]),
+        box(12, 416, 616, 52, AMBER, rx=10), text(320, 449, "Count the right table's key.", size=21, bold=True)])
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()
