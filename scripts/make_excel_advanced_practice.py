@@ -391,8 +391,23 @@ def section_7():
         else:
             put(sub, table(CAMP_HEAD, CAMP), heads)
         info.column_dimensions["A"].width = 130
-        for r, line in enumerate(["Model answer: compare it with your own work. The pivot tables and the pivot chart are on the last two sheets."] if answer else steps, 1):
+        for r, line in enumerate(["Model answer: compare it with your own work. The answers are on the other sheets: click a name below, or use the tabs at the bottom."] if answer else steps, 1):
             info.cell(row=r, column=1, value=line).font = NOTE if answer or r not in (1, 3, 10) else BOLD
+        if answer:   # a list of the sheets with links, so that the first sheet does not look empty
+            guide = [("Sheet", "What it shows", "Answer to look for"),
+                     ("Filter", "Part 1, steps 1 to 3: SUBTOTAL with the filter on Art", f"Fees {sum(camp(5, camp='Art'))}, bookings {len(camp(5, camp='Art'))}"),
+                     ("Subtotals", "Part 1, steps 4 to 6: a total for each camp, at outline level 2. Click 3 to see every row", f"Grand total {sum(camp(5))}"),
+                     ("Bookings", "The list that the pivot tables use, and step 11 in H2", f"Highest average: {best}"),
+                     ("Camps and weeks", "Part 2, steps 7 to 9: the pivot table and the pivot chart", f"Grand total for Junior {sum(camp(5, age='Junior'))}"),
+                     ("Average fee", "Part 2, step 10: the average fee for each camp", f"Grand total {avg(camp(5)):.2f}")]
+            for r, line in enumerate(guide, 3):
+                for c, v in enumerate(line, 1):
+                    info.cell(row=r, column=c, value=v).font = BOLD if r == 3 else Font()
+                if r > 3:
+                    info.cell(row=r, column=1).hyperlink = f"#'{line[0]}'!A1"
+                    info.cell(row=r, column=1).font = Font(color="0563C1", underline="single")
+            for c, w in zip("ABC", (20, 84, 32)):
+                info.column_dimensions[c].width = w
         for ws in (flt, sub, book):
             for c, w in zip("ABCDEFGH", (13, 10, 15, 10, 10, 9, 4, 12)):
                 ws.column_dimensions[c].width = w
