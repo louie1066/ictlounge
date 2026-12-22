@@ -673,6 +673,106 @@ def section_6():
     write("css-event-banner.svg", svg("An event banner with white words on a darkened picture, above a box with a pale yellow gradient", parts))
 
 
+def section_7():
+    """Section 7, Hover and Simple Effects (new files css-hover-state.svg and so on)."""
+    NAVY, ORANGE = "#000080", "#ffa500"
+
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    def btn(cx, cy, s, fill=NAVY, ink="#ffffff", w=150, h=60, more="", size=26):
+        return (f'<g {more}><rect x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" rx="8" fill="{fill}"/>'
+                + text(cx, cy + size * 0.35, s, size=size, bold=True, fill=ink) + "</g>")
+
+    def ptr(x, y, k=1.0):
+        """The arrow mouse pointer. Its tip is at x, y."""
+        return f'<path transform="translate({x} {y}) scale({k})" d="M0 0V34L8 27L14 40L21 37L15 24H26z" fill="#ffffff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+
+    def hand(x, y, k=1.0):
+        """The hand pointer. The fingertip is at x, y."""
+        return (f'<path transform="translate({x} {y}) scale({k})" d="M-5 5a5 5 0 0 1 10 0V22a5 5 0 0 1 9 1a5 5 0 0 1 9 2a5 5 0 0 1 8 4V42Q31 58 18 58H6Q-2 58 -7 48L-17 33a5 5 0 0 1 8 -6L-5 32z" '
+                f'fill="#ffffff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+
+    # 1. Normal and hover
+    parts = [head("Normal and hover"), btn(165, 140, "Play", w=190, h=80, size=32), btn(475, 140, "Play", ORANGE, "#000000", w=190, h=80, size=32), arrow("M280 140H360", width=6),
+             ptr(530, 152), text(165, 220, "normal", size=24, bold=True), text(475, 244, "mouse over it", size=24, bold=True),
+             *code_panel(90, 274, 460, 126, [css_line("button:hover"), css_line(prop="background-color", val="orange", indent="  "), [("}", PUN)]], size=24),
+             text(320, 446, "Used only while the mouse is over the button.", size=22, bold=True)]
+    write("css-hover-state.svg", svg("A navy button turns orange while the mouse is over it", parts))
+
+    # 2. Focus
+    parts = [head("Focus: where am I on the page?")]
+    for i, w in enumerate(["Home", "Games", "Help"]):
+        parts.append(btn(120 + i * 200, 180, w))
+    parts += [f'<rect x="237" y="142" width="166" height="76" rx="13" fill="none" stroke="{ORANGE}" stroke-width="7"/>',
+              arrow("M130 132Q220 74 304 126", width=5), arrow("M336 126Q420 74 508 132", width=5),
+              *[f'<rect x="{x - 34}" y="70" width="68" height="36" rx="6" fill="#f1f5f9" stroke="{INK}" stroke-width="3"/>' + text(x, 95, "Tab", size=20, bold=True) for x in (220, 420)],
+              text(320, 254, "selected", size=24, bold=True),
+              *code_panel(90, 282, 460, 126, [css_line("button:focus"), css_line(prop="outline", val="3px solid orange", indent="  "), [("}", PUN)]], size=24),
+              text(320, 450, "The Tab key moves the focus to the next button.", size=22, bold=True)]
+    write("css-focus-outline.svg", svg("Three buttons. The Tab key moves the focus, and the selected button has an orange outline", parts))
+
+    # 3. first-child and nth-child
+    parts = [head("Pick by place")]
+    for i, (a, b, on) in enumerate([("li:", "first-child", {1}), ("li:", "nth-child(3)", {3}), ("li:", "nth-child(even)", {2, 4, 6})]):
+        x = 20 + i * 206
+        parts += [text(x + 94, 82, a, size=20, bold=True, mono=True), text(x + 94, 106, b, size=20, bold=True, mono=True)]
+        for n in range(1, 7):
+            y = 122 + (n - 1) * 46
+            parts += [f'<rect x="{x}" y="{y}" width="188" height="42" rx="4" fill="{"#fcd34d" if n in on else "#f1f5f9"}" stroke="{INK if n in on else "#94a3b8"}" stroke-width="{3 if n in on else 2}"/>',
+                      text(x + 94, y + 29, f"item {n}", size=22, bold=n in on)]
+    parts.append(text(320, 442, "Counting starts at 1. Even is 2, 4, 6. Odd is 1, 3, 5.", size=22, bold=True))
+    write("css-nth-child.svg", svg("Three lists. first-child picks item 1, nth-child(3) picks item 3 and nth-child(even) picks items 2, 4 and 6", parts))
+
+    # 4. Cursor shapes
+    parts = [head("Cursor shapes")]
+    shapes = [("default", "the normal arrow", ptr(142, 82, 1.7)), ("pointer", "you can click", hand(466, 78, 1.35)),
+              ("help", "extra information", ptr(128, 272, 1.7) + text(198, 322, "?", size=52, bold=True)),
+              ("not-allowed", "you cannot use it", f'<circle cx="475" cy="306" r="32" fill="#ffffff" stroke="{RED[1]}" stroke-width="9"/><path d="M453 284L497 328" stroke="{RED[1]}" stroke-width="9"/>')]
+    for i, (a, b, art) in enumerate(shapes):
+        x, y = 20 + (i % 2) * 310, 62 + (i // 2) * 190
+        parts += [f'<rect x="{x}" y="{y}" width="290" height="176" rx="12" fill="#f8fafc" stroke="{BLUE[1]}" stroke-width="3"/>', art,
+                  text(x + 145, y + 132, a, size=24, bold=True, mono=True), text(x + 145, y + 160, b, size=20)]
+    parts.append(text(320, 464, "The shape is a clue. It does not make a link.", size=22, bold=True))
+    write("css-cursor-shapes.svg", svg("Four cursor shapes: default arrow, pointer hand, help question mark and not-allowed circle", parts))
+
+    # 5. Transition over time
+    mix = lambda t: "#" + "".join(f"{round(a + (b - a) * t):02x}" for a, b in zip((0, 0, 128), (255, 165, 0)))
+    parts = [head("Jump or smooth change?"), text(20, 88, "No transition", size=22, bold=True, anchor="start"), text(20, 224, "transition: 0.3s", size=22, bold=True, anchor="start", mono=True)]
+    for y, vals in [(104, [0, 1, 1, 1, 1]), (240, [0, 0.25, 0.5, 0.75, 1])]:
+        for i, t in enumerate(vals):
+            parts.append(f'<rect x="{20 + i * 122}" y="{y}" width="112" height="60" rx="8" fill="{mix(t)}" stroke="{INK}" stroke-width="2"/>')
+    parts += [arrow("M20 330H616", width=5), text(20, 364, "0s", size=22, anchor="start", bold=True), text(320, 364, "time", size=22), text(620, 364, "0.3s", size=22, anchor="end", bold=True),
+              text(320, 416, "The browser fills in the colours in between.", size=22, bold=True), text(320, 448, "The mouse is over the button from 0s.", size=20)]
+    write("css-transition-time.svg", svg("Without a transition a button jumps from navy to orange. With a transition it changes step by step in 0.3 seconds", parts))
+
+    # 6. Transforms
+    parts = [head("transform: size, angle and place")]
+    for i, (a, b, t) in enumerate([("normal", "no change", ""), ("scale(1.3)", "bigger", "scale(1.3)"), ("rotate(20deg)", "turned", "rotate(20)"), ("translate(20px, 20px)", "moved right and down", "translate(20 20)")]):
+        cx, cy = 165 + (i % 2) * 310, 124 + (i // 2) * 190
+        parts += [f'<g transform="translate({cx} {cy}) {t}"><rect x="-40" y="-40" width="80" height="80" fill="#ffd700" stroke="{INK}" stroke-width="3"/>' + text(0, 10, "Hi", size=28, bold=True) + "</g>"]
+        if t:
+            parts.append(f'<rect x="{cx - 40}" y="{cy - 40}" width="80" height="80" fill="none" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="7 5"/>')
+        parts += [text(cx, cy + 90, a, size=22, bold=True, mono=True), text(cx, cy + 116, b, size=20)]
+    parts.append(text(320, 466, "The dashed line shows where the box started.", size=20, bold=True))
+    write("css-transform-types.svg", svg("A box that is normal, scaled bigger, rotated and moved with translate", parts))
+
+    # 7. Button collection
+    parts = [head("A button collection"), text(262, 78, "normal", size=22, bold=True), text(500, 78, "mouse over it", size=22, bold=True)]
+    rows = [("Play", "colour", dict(fill="#dc143c")), ("Grow", "scale", None), ("Tilt", "rotate", None), ("Jump", "translate", None), ("Glow", "box-shadow", None)]
+    for i, (w, fx, _) in enumerate(rows):
+        y = 118 + i * 70
+        parts += [text(20, y + 8, fx, size=22, anchor="start", bold=True), btn(262, y, w, w=120, h=46, size=22), arrow(f"M340 {y}H400", width=5)]
+        if w == "Glow":
+            parts += [f'<rect x="{500 - 60 - k}" y="{y - 23 - k}" width="{120 + 2 * k}" height="{46 + 2 * k}" rx="{8 + k}" fill="{ORANGE}" fill-opacity="0.3"/>' for k in (9, 6, 3)]
+        spin = {"Grow": f"translate(500 {y}) scale(1.2) translate(-500 {-y})", "Tilt": f"rotate(-8 500 {y})", "Jump": "translate(0 -9)"}.get(w)
+        parts.append(btn(500, y, w, "#dc143c" if w == "Play" else NAVY, w=120, h=46, size=22, more=f'transform="{spin}"' if spin else ""))
+        if w == "Jump":
+            parts.append(f'<rect x="440" y="{y - 23}" width="120" height="46" rx="8" fill="none" stroke="{RED[1]}" stroke-width="2" stroke-dasharray="6 4"/>')
+    parts.append(text(320, 458, "Each button gives its own feedback.", size=22, bold=True))
+    write("css-button-collection.svg", svg("Five buttons with five hover effects: colour, scale, rotate, translate and box-shadow", parts))
+
+
 def web_layers():
     """The three layers of a web page (new file css-web-layers.svg): JavaScript on top, CSS in the middle, HTML at the bottom."""
     rows = [(70, AMBER, "JavaScript", "behaviour: what the page does", "A button that adds to a score"),
@@ -721,5 +821,6 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()
     web_layers()
     colour_names()

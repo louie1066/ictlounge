@@ -309,6 +309,9 @@
     if (CSS_SIZES.test(name) && val.split(/\s+/).some(function (w) { return /^\d*\.?\d+$/.test(w) && parseFloat(w) !== 0; })) {
       add(at + lead, "A size needs a unit after the number, like <code>" + name + ": " + (val.match(/\d*\.?\d+/) || ["20"])[0] + "px;</code>");
     }
+    if (/^transition(-duration)?$/.test(name) && /(^|[\s,])\d*\.?\d+(?=[\s,]|$)/.test(val.replace(/\([^)]*\)/g, "")) && !/\d(s|ms)\b/i.test(val)) {
+      add(at + lead, "A time needs a unit after the number: <code>0.3s</code>, not <code>0.3</code>. The <code>s</code> means seconds.");
+    }
   }
   function cssProblems(css, add) {
     var open = [], buf = "", bufAt = 0, i = 0, n = css.length;
@@ -338,6 +341,7 @@
         }
         if (!sel) { add(i, "There is a <code>{</code> here with no selector before it. Write the selector first, like <code>h1 {</code>."); }
         else if (/\.\s*\./.test(sel) || /^#\s/.test(sel)) { add(bufAt, "Check the selector <code>" + escapeHtml(sel) + "</code>. A class starts with one dot and an id with one #, with no space after it."); }
+        else if (/:\s+(hover|focus|active|visited|(first|last|nth)-child)\b/i.test(sel)) { add(bufAt, "There is a space after the colon in <code>" + escapeHtml(sel) + "</code>. Write it with no space, like <code>button:hover</code>."); }
         open.push({ rule: !/^@(media|supports|container|layer)\b/i.test(sel), at: bufAt });
         buf = "";
         bufAt = i + 1;
@@ -756,6 +760,8 @@
   /* The CSS of a page as a list of rules: { selectors: ["h1", "h2"], decls: { color: "red" }, media: "(max-width: 600px)" or "" }.
      It reads every <style> block and every linked stylesheet that is one of the files. */
   function squashCss(text) { return String(text).replace(/\s+/g, " ").replace(/\s*([,>+~(:)])\s*/g, "$1").trim().toLowerCase(); }
+  // Selectors keep the spaces around a colon: "button :hover" and "button: hover" are not "button:hover"
+  function squashSel(text) { return String(text).replace(/\s+/g, " ").replace(/\s*([,>+~()])\s*/g, "$1").trim().toLowerCase(); }
   function cssRules(css) {
     var rules = [], media = [];
     css = css.replace(/\/\*[\s\S]*?(\*\/|$)/g, " ");
@@ -770,7 +776,7 @@
             var k = d.indexOf(":");
             if (k > 0) { decls[d.slice(0, k).trim().toLowerCase()] = d.slice(k + 1).replace(/!important/i, "").trim(); }
           });
-          rules.push({ selectors: sel.split(",").map(squashCss).filter(Boolean), decls: decls, media: media.join(" and ") });
+          rules.push({ selectors: sel.split(",").map(squashSel).filter(Boolean), decls: decls, media: media.join(" and ") });
           body = null;
         } else { depth.pop(); media.pop(); }
         last = re.lastIndex;
@@ -863,7 +869,7 @@
         ok = !!d && !!d[k];
       } else if (c.type === "css_rule" || c.type === "hover_rule") {   // hover_rule (CSS Basic): the same, on selector:hover
         var css = c.file && files ? (has(files, c.file) ? files[c.file] : "") : pageCss(textFor(c), files);
-        var wantSel = squashCss(c.type === "hover_rule" ? c.selector + ":hover" : c.selector), wantProp = String(c.prop).toLowerCase();
+        var wantSel = squashSel(c.type === "hover_rule" ? c.selector + ":hover" : c.selector), wantProp = String(c.prop).toLowerCase();
         ok = cssRules(css).some(function (r) {
           if (r.selectors.indexOf(wantSel) === -1 || !has(r.decls, wantProp)) { return false; }
           if (c.media != null && squashCss(r.media).indexOf(squashCss(c.media)) === -1) { return false; }
@@ -1311,13 +1317,15 @@
       goalHead.appendChild(goalBtn);
       goalBox.appendChild(goalHead);
       var goalWrap = el("div", "hc-goalwrap");
-      var goalFrame = el("iframe", "hc-preview hc-goalframe");
+      var goalHover = (opts.task.checks || []).some(function (c) { return c.type === "hover_rule"; });
+      var goalFrame = el("iframe", "hc-preview hc-goalframe" + (goalHover ? " is-live" : ""));
       goalFrame.title = "Goal: how your page should look when the task is done";
       goalFrame.setAttribute("sandbox", "");
       goalFrame.setAttribute("tabindex", "-1");
       goalFrame.srcdoc = buildPreview(goalSite[mainName], goalSite, {});
       goalWrap.appendChild(goalFrame);
-      goalWrap.appendChild(el("p", "hc-goalnote", "Make your preview look like this. The goal cannot be changed."));
+      goalWrap.appendChild(el("p", "hc-goalnote", "Make your preview look like this. The goal cannot be changed." +
+        (goalHover ? (kit.COARSE ? " Tap it" : " Move your mouse over it") + " to see the hover style." : "")));
       goalBox.appendChild(goalWrap);
       goalBtn.id = "hc-goalbtn-" + n;
       goalWrap.id = "hc-goal-" + n;

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A navy button turns orange while the mouse is over it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Normal and hover</text>
+  <g ><rect x="70.0" y="100.0" width="190" height="80" rx="8" fill="#000080"/><text x="165" y="151.2" font-size="32" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Play</text></g>
+  <g ><rect x="380.0" y="100.0" width="190" height="80" rx="8" fill="#ffa500"/><text x="475" y="151.2" font-size="32" text-anchor="middle" fill="#000000" font-weight="700" xml:space="preserve">Play</text></g>
+  <path d="M280 140H360" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <path transform="translate(530 152) scale(1.0)" d="M0 0V34L8 27L14 40L21 37L15 24H26z" fill="#ffffff" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <text x="165" y="220" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">normal</text>
+  <text x="475" y="244" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">mouse over it</text>
+  <rect x="90" y="274" width="460" height="126" rx="8" fill="#0b1220"/>
+  <text x="104" y="312.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">button:hover</tspan><tspan fill="#e2e8f0"> {</tspan></text>
+  <text x="104" y="346.8" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  background-color</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">orange</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="104" y="381.6" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">}</tspan></text>
+  <text x="320" y="446" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Used only while the mouse is over the button.</text>
+</svg>

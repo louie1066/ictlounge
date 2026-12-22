@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Five buttons with five hover effects: colour, scale, rotate, translate and box-shadow</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A button collection</text>
+  <text x="262" y="78" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">normal</text>
+  <text x="500" y="78" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">mouse over it</text>
+  <text x="20" y="126" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">colour</text>
+  <g ><rect x="202.0" y="95.0" width="120" height="46" rx="8" fill="#000080"/><text x="262" y="125.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Play</text></g>
+  <path d="M340 118H400" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <g ><rect x="440.0" y="95.0" width="120" height="46" rx="8" fill="#dc143c"/><text x="500" y="125.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Play</text></g>
+  <text x="20" y="196" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">scale</text>
+  <g ><rect x="202.0" y="165.0" width="120" height="46" rx="8" fill="#000080"/><text x="262" y="195.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Grow</text></g>
+  <path d="M340 188H400" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <g transform="translate(500 188) scale(1.2) translate(-500 -188)"><rect x="440.0" y="165.0" width="120" height="46" rx="8" fill="#000080"/><text x="500" y="195.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Grow</text></g>
+  <text x="20" y="266" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">rotate</text>
+  <g ><rect x="202.0" y="235.0" width="120" height="46" rx="8" fill="#000080"/><text x="262" y="265.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Tilt</text></g>
+  <path d="M340 258H400" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <g transform="rotate(-8 500 258)"><rect x="440.0" y="235.0" width="120" height="46" rx="8" fill="#000080"/><text x="500" y="265.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Tilt</text></g>
+  <text x="20" y="336" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">translate</text>
+  <g ><rect x="202.0" y="305.0" width="120" height="46" rx="8" fill="#000080"/><text x="262" y="335.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Jump</text></g>
+  <path d="M340 328H400" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <g transform="translate(0 -9)"><rect x="440.0" y="305.0" width="120" height="46" rx="8" fill="#000080"/><text x="500" y="335.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Jump</text></g>
+  <rect x="440" y="305" width="120" height="46" rx="8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="20" y="406" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">box-shadow</text>
+  <g ><rect x="202.0" y="375.0" width="120" height="46" rx="8" fill="#000080"/><text x="262" y="405.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Glow</text></g>
+  <path d="M340 398H400" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="431" y="366" width="138" height="64" rx="17" fill="#ffa500" fill-opacity="0.3"/>
+  <rect x="434" y="369" width="132" height="58" rx="14" fill="#ffa500" fill-opacity="0.3"/>
+  <rect x="437" y="372" width="126" height="52" rx="11" fill="#ffa500" fill-opacity="0.3"/>
+  <g ><rect x="440.0" y="375.0" width="120" height="46" rx="8" fill="#000080"/><text x="500" y="405.7" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Glow</text></g>
+  <text x="320" y="458" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each button gives its own feedback.</text>
+</svg>
