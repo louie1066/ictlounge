@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four checks for a page: contrast, phone width, hover and focus</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four checks for every page</text>
+  <rect x="20" y="60" width="290" height="192" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="94" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Contrast</text>
+  <text x="165" y="238" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">easy to read</text>
+  <rect x="40" y="116" width="118" height="60" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="99" y="156" font-size="28" text-anchor="middle" fill="#d1d5db" font-weight="700" xml:space="preserve">Hello</text>
+  <text x="99" y="205" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="172" y="116" width="118" height="60" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="231" y="156" font-size="28" text-anchor="middle" fill="#000080" font-weight="700" xml:space="preserve">Hello</text>
+  <text x="231" y="205" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="330" y="60" width="290" height="192" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="94" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Phone width</text>
+  <text x="475" y="238" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">nothing squashed</text>
+  <rect x="430" y="108" width="90" height="104" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <rect x="440" y="118" width="32" height="36" rx="4" fill="#ffd700" stroke="#1e293b" stroke-width="2"/>
+  <rect x="477" y="118" width="32" height="36" rx="4" fill="#ffd700" stroke="#1e293b" stroke-width="2"/>
+  <rect x="440" y="160" width="32" height="36" rx="4" fill="#ffd700" stroke="#1e293b" stroke-width="2"/>
+  <rect x="20" y="268" width="290" height="192" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="302" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Hover</text>
+  <text x="165" y="446" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">changes under the mouse</text>
+  <rect x="40" y="336" width="110" height="52" rx="6" fill="#ffd700" stroke="#1e293b" stroke-width="2"/>
+  <text x="95" y="370" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Join</text>
+  <rect x="180" y="336" width="110" height="52" rx="6" fill="#fb923c" stroke="#1e293b" stroke-width="2"/>
+  <text x="235" y="370" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Join</text>
+  <path transform="translate(266 368) scale(1.5)" d="M0 0V24L6 18L10 28L15 26L11 16H19Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <rect x="330" y="268" width="290" height="192" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="302" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4. Focus</text>
+  <text x="475" y="446" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Tab shows an outline</text>
+  <rect x="350" y="336" width="110" height="52" rx="6" fill="#ffd700" stroke="#1e293b" stroke-width="2"/>
+  <text x="405" y="370" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Join</text>
+  <rect x="480" y="326" width="130" height="72" rx="8" fill="none" stroke="#c2410c" stroke-width="6"/>
+  <rect x="490" y="336" width="110" height="52" rx="6" fill="#ffd700" stroke="#1e293b" stroke-width="2"/>
+  <text x="545" y="370" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Help</text>
+</svg>
