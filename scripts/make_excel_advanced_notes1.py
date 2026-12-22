@@ -13,13 +13,14 @@ ROOT = Path(__file__).resolve().parent.parent
 LESSONS = {les["id"]: les for les in json.loads((XC / "section-1.json").read_text(encoding="utf-8"))["lessons"]}
 JS = """const A=globalThis.ExcelAdvanced=require(process.argv[1]);const X=require(process.argv[2]);const i=JSON.parse(require('fs').readFileSync(0,'utf8'));
 const d=A.solve(i.sheet,i.lines),st=s=>({fz:s.fz,unlocked:Object.keys(s.un),prot:s.prot,notes:s.notes});
-const vals=d.sheets.map((s,k)=>{const h=X.makeSheet(s.cells,d.names,A.otherOf(d,k)),o={};Object.keys(s.cells).forEach(c=>{o[c]=X.display(h.value(c))});return o});
-console.log(JSON.stringify({tabs:d.tabs,names:d.names,wprot:d.wprot,sheets:d.sheets.map(s=>({cells:s.cells,dv:s.dv,state:st(s)})),vals}))"""
+const vals=d.sheets.map((s,k)=>{const h=X.makeSheet(s.cells,d.names,A.otherOf(d,k)),o={};Object.keys(s.cells).forEach(c=>{o[c]=i.look?X.fmtValue(h.value(c),s.fmts[c],s.cells[c]):X.display(h.value(c))});return o});
+console.log(JSON.stringify({tabs:d.tabs,names:d.names,wprot:d.wprot,sheets:d.sheets.map(s=>({cells:s.cells,fmts:s.fmts,dv:s.dv,state:st(s)})),vals}))"""
 
 
 def solve(sheet, lines, shows=None):
     """The starter after its solution lines. shows: {"C2": "12"} results that must come out (B2 on the second sheet is "2!B2")."""
-    run = subprocess.run(["node", "-e", JS, str(ROOT / "js" / "excel-advanced.js"), str(ROOT / "js" / "excel-course.js")], input=json.dumps({"sheet": sheet, "lines": lines}), capture_output=True, text=True)
+    look = "dates" in sheet.get("adv", [])   # Section 3: results are written as the cells show them (15/03/2027), and formats that the solution adds are kept
+    run = subprocess.run(["node", "-e", JS, str(ROOT / "js" / "excel-advanced.js"), str(ROOT / "js" / "excel-course.js")], input=json.dumps({"sheet": sheet, "lines": lines, "look": look}), capture_output=True, text=True)
     if run.returncode:
         raise SystemExit(run.stderr)
     got = json.loads(run.stdout)
@@ -28,6 +29,8 @@ def solve(sheet, lines, shows=None):
         assert got["vals"][k].get(c) == want, (key, got["vals"][k].get(c), want)
     out = {k: v for k, v in sheet.items() if k not in ("open", "target")} | {"cells": got["sheets"][0]["cells"], "dv": got["sheets"][0]["dv"], "named": got["names"],
                                                                             "state": got["sheets"][0]["state"] | {"wprot": got["wprot"]}}
+    if look:
+        out["fmt"] = got["sheets"][0]["fmts"]
     if len(got["sheets"]) > 1:
         out["other"] = {k: v for k, v in sheet["other"].items() if k not in ("open", "target")} | {"tab": got["tabs"][0], "name": got["tabs"][1], "cells": got["sheets"][1]["cells"], "dv": got["sheets"][1]["dv"],
                                                                                                     "state": got["sheets"][1]["state"]}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Finish 16:30 minus start 09:00 gives 7:30, which Excel stores as 0.3125 of a day. Multiplied by 24 it is 7.5 hours. 7.5 hours at $12 an hour is $90</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From a time to pay</text>
+  <rect x="24" y="66" width="592" height="94" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="48" y="124" font-size="32" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">16:30 − 09:00</text>
+  <text x="592" y="112" font-size="36" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7:30</text>
+  <text x="592" y="144" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">stored as 0.3125 of a day</text>
+  <path d="M320 164V188" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="194" width="592" height="94" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="48" y="252" font-size="32" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">× 24</text>
+  <text x="592" y="240" font-size="36" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7.5</text>
+  <text x="592" y="272" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">decimal hours</text>
+  <path d="M320 292V316" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="322" width="592" height="94" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="48" y="380" font-size="32" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">× $12</text>
+  <text x="592" y="368" font-size="36" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$90</text>
+  <text x="592" y="400" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">the pay</text>
+  <text x="320" y="450" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">There are 24 hours in a day.</text>
+</svg>

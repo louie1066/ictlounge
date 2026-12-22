@@ -8446,6 +8446,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-cell.has-comment::before { width: 9px; height: 8px; border: 0; background: #7c3aed; clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 70%, 0 70%); }
 .xl-callout { max-width: 30rem; margin: 8px 0 0; padding: 8px 12px; color: #1f1f1f; border: 1px solid #a08a2c; border-radius: 4px; background: #fffbd6; }
 .xl-callout--comment { background: #ffffff; border-color: #7c3aed; }
+.xl-custombox .xl-ce-note { margin-top: 10px; }   /* keeps the sample clear of the focus ring */
 .xl-callout[hidden], .xl-intip[hidden] { display: none; }
 .xl-callout p { margin: 0 0 4px; color: #1f1f1f; overflow-wrap: anywhere; }
 .xl-callout .xl-callout-title { font-weight: 700; }

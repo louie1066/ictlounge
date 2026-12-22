@@ -5899,7 +5899,7 @@ EXCELCOURSE = {}
 # sheet (or, with a name that ends in .csv, another file) to look things up in, as Prices!$A$2:$C$5.
 EXCELCOURSE2 = {}
 # Excel Advanced "for A-Level IT" (/excel-advanced/, 22 Dec 2026): the same player and engine, for Cambridge 9626 and adults. Its pages also load
-# js/excel-advanced.js, which adds the sheet options "adv" (f4, freeze, notes, protect, book, input), "state" and a second sheet that can be
+# js/excel-advanced.js, which adds the sheet options "adv" (f4, freeze, notes, protect, book, input, dates), "state" and a second sheet that can be
 # changed ("other" with "edit": true). The options, solution lines and checks are listed at the top of that file.
 EXCELCOURSE3 = {}
 # Word Basic "Word Processing for Beginners" (/word-course/, 22 Dec 2026): the same lesson player with "lang" "word". Code steps are pages to
@@ -6013,8 +6013,8 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # validation checks them ("is": {"type": "list", "items": [...]} or {"type": "whole", "op": "between", "a": 1, "b": 8}, with "style" and "msg": true).
 SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type",
                      "named_range", "uses_name", "validation", "page", "layout", "readable", "printed"}
-SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message"}
-SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input"}   # Excel Advanced: see js/excel-advanced.js
+SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message"}
+SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates"}   # Excel Advanced: see js/excel-advanced.js
 SHEET_CHECK_TYPES |= SHEET_ADV_CHECKS
 SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
@@ -6164,7 +6164,7 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
-                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation", "values", "unlocked", "input_message") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
+                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation", "values", "shown", "unlocked", "input_message") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
                                if check["type"] in ("sorted", "filtered") else r"[A-Z]{1,2}[1-9]\d?")
                     if check["type"] == "chart":
                         kinds = [check["kind"]] if isinstance(check.get("kind"), str) else check.get("kind", [])
@@ -6181,8 +6181,8 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters; a format check can take a range such as A1:D1)")
                     if course["lang"] == "sheet" and check["type"] in SHEET_ADV_CHECKS and not (step.get("sheet") or {}).get("adv"):
                         sys.exit(f"{where}: a {check['type']} check needs a sheet with an \"adv\" list")
-                    if check["type"] == "values" and not (isinstance(check.get("is"), list) and check["is"] and all(isinstance(row, list) for row in check["is"])):
-                        sys.exit(f"{where}: a values check needs \"is\": a list of rows of results")
+                    if check["type"] in ("values", "shown") and not (isinstance(check.get("is"), list) and check["is"] and all(isinstance(row, list) for row in check["is"])):
+                        sys.exit(f"{where}: a {check['type']} check needs \"is\": a list of rows of results")
                     if check.get("on") and not (check["on"] == 2 and ((step.get("sheet") or {}).get("other") or {}).get("edit")):
                         sys.exit(f"{where}: \"on\" is 2 (the second sheet), and the sheet needs \"other\" with \"edit\": true")
                     if check["type"] == "cond_format" and not (check.get("rule") in ("gt", "lt", "eq") and isinstance(check.get("value"), (int, float, str)) and str(check.get("value")) != ""

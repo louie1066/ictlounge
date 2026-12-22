@@ -99,7 +99,56 @@ def section_2():
         print("wrote", OUT / name)
 
 
+def section_3():
+    """Dates and times are typed as real dates and times, and formula cells start with the formats the page uses."""
+    from datetime import datetime, time
+    from openpyxl.utils import get_column_letter
+    from make_excel_advanced_section3 import rota, R_BOLD, LAST, TOT, WK, WE
+    steps = ["Exam task: Ice Rink Rota",
+             "The Rota sheet shows the date on which each shift starts. The dates are written with the day first.",
+             "Part 1: days and pay dates",
+             f"1. On the Rota sheet, in E4:E{LAST}, enter a formula that copies the date from column B. Format the cells to show only the full name of the day.",
+             f"2. In F4:F{LAST}, use a formula to show Yes if the date is a Saturday or a Sunday, and No if it is not.",
+             f"3. Staff are paid on the 5th of the next month. In G4:G{LAST}, use a formula to work out the pay date.",
+             "Part 2: hours and pay",
+             f"The rates are in B{WK} and B{WE}. The day on which a shift starts decides the rate. Some shifts end after midnight.",
+             f"4. In H4:H{LAST}, work out the decimal hours. One formula must work for every row. If the cells look like times, change the format to Number.",
+             f"5. In I4:I{LAST}, use column F and absolute references to show the correct rate.",
+             f"6. In J4:J{LAST}, work out the pay.",
+             f"7. In H{TOT} and J{TOT}, add up the hours and the pay.",
+             "8. Save your work: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        info, ws = wb.active, wb.create_sheet("Rota")
+        info.title = "Task"
+        cells = rota(answer, answer)
+        put(ws, {k: v for k, v in cells.items() if k[0] not in "BCD" or int(k[1:]) > LAST or int(k[1:]) < 4}, R_BOLD)
+        for r in range(4, LAST + 1):
+            ws[f"B{r}"] = datetime.strptime(cells[f"B{r}"], "%d/%m/%Y")
+            ws[f"B{r}"].number_format = "dd/mm/yyyy"
+            for c in "CD":
+                h, m = cells[f"{c}{r}"].split(":")
+                ws[f"{c}{r}"] = time(int(h), int(m))
+                ws[f"{c}{r}"].number_format = "hh:mm"
+            if answer:
+                for c, code in (("E", "dddd"), ("G", "dd/mm/yyyy"), ("H", "0.00"), ("I", '"$"#,##0.00'), ("J", '"$"#,##0.00')):
+                    ws[f"{c}{r}"].number_format = code
+        for k in (f"B{WK}", f"B{WE}") + ((f"J{TOT}",) if answer else ()):
+            ws[k].number_format = '"$"#,##0.00'
+        if answer:
+            ws[f"H{TOT}"].number_format = "0.00"
+        info.column_dimensions["A"].width = 130
+        for r, line in enumerate(["Model answer: compare it with your own work. Your formulas can be different if they give the same results."] if answer else steps, 1):
+            info.cell(row=r, column=1, value=line).font = NOTE if answer or r not in (1, 3, 7) else BOLD
+        for n, w in enumerate((15, 13, 9, 9, 13, 11, 13, 9, 10, 11), 1):
+            ws.column_dimensions[get_column_letter(n)].width = w
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-3-model-answer.xlsx" if answer else "section-3-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
-    want = sys.argv[1:] or ["1", "2"]
+    want = sys.argv[1:] or ["1", "2", "3"]
     for n in want:
         globals()[f"section_{n}"]()

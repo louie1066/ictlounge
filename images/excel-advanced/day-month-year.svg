@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The date 14/03/2027 in cell A2 split into three numbers: DAY gives 14, MONTH gives 3 and YEAR gives 2027</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Take a date apart</text>
+  <rect x="140" y="66" width="360" height="86" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="126" font-size="48" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">14/03/2027</text>
+  <text x="84" y="120" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A2</text>
+  <path d="M190 160L118 208" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="216" width="188" height="160" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="118" y="254" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=DAY(A2)</text>
+  <text x="118" y="316" font-size="46" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">14</text>
+  <text x="118" y="356" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">the day</text>
+  <path d="M290 160L320 208" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="226" y="216" width="188" height="160" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="254" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=MONTH(A2)</text>
+  <text x="320" y="316" font-size="46" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <text x="320" y="356" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">the month</text>
+  <path d="M420 160L522 208" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="428" y="216" width="188" height="160" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="522" y="254" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=YEAR(A2)</text>
+  <text x="522" y="316" font-size="46" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2027</text>
+  <text x="522" y="356" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">the year</text>
+  <rect x="24" y="400" width="592" height="56" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="436" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">All three answers are ordinary numbers.</text>
+</svg>

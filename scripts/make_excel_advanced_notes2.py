@@ -76,7 +76,7 @@ CONCEPTS = [
             ["Separator", "Function inside a function"],
             ["Find the character that splits the parts.", "First part: LEFT, with FIND minus 1.", "Second part: MID, starting at FIND plus 1, with a big number at the end.", "Check a short row and a long row."],
             EXAM_FIND,
-            ("Football scores", "<p>Each score has a colon between the goals.</p>", ex(["Score", "Home", "Away"], [["3:1"], ["12:10"]], down("B", '=LEFT(A{r},FIND(":",A{r})-1)', 2, 3) + down("C", '=MID(A{r},FIND(":",A{r})+1,50)', 2, 3), {"B2": "3", "C2": "1", "B3": "12", "C3": "10"}),
+            ("Football scores", "<p>Each score has a colon between the goals. The ' at the start keeps the score as text. Without it, Excel reads 3:1 as a time.</p>", ex(["Score", "Home", "Away"], [["'3:1"], ["'12:10"]], down("B", '=LEFT(A{r},FIND(":",A{r})-1)', 2, 3) + down("C", '=MID(A{r},FIND(":",A{r})+1,50)', 2, 3), {"B2": "3", "C2": "1", "B3": "12", "C3": "10"}),
              ["In 12:10 the colon is character 3.", "LEFT takes 3 \u2212 1 = 2 characters: 12.", "MID starts at 3 + 1 = 4: 10."]),
             [('=LEFT(A2,FIND(":",A2))', "The colon is part of the answer.", '=LEFT(A2,FIND(":",A2)-1)'), ('=MID(A2,FIND(":",A2),50)', "The answer starts with the colon.", '=MID(A2,FIND(":",A2)+1,50)')],
             [task("Challenge", "Song and singer", "<p>Each line has a song, a slash and a singer. Show the song in <strong>B2:B4</strong> and the singer in <strong>C2:C4</strong>.</p>",
