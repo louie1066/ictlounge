@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>IFS gives Gold, Silver or Bronze from three tests. IFERROR turns the error #DIV/0! into the message No laps. A red box holds the rule =$E4="No laps"</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <text x="240" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Smarter decisions</text>
+  <rect x="24" y="58" width="90" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="69" y="91" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">≥ 50</text>
+  <path d="M118 82H138" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="144" y="58" width="104" height="48" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="196" y="90" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Gold</text>
+  <rect x="24" y="116" width="90" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="69" y="149" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">≥ 30</text>
+  <path d="M118 140H138" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="144" y="116" width="104" height="48" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="196" y="148" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Silver</text>
+  <rect x="24" y="174" width="90" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="69" y="207" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TRUE</text>
+  <path d="M118 198H138" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="144" y="174" width="104" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="196" y="206" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Bronze</text>
+  <rect x="284" y="58" width="172" height="48" rx="8" fill="#FFC7CE" stroke="#9C0006" stroke-width="2"/>
+  <text x="370" y="91" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">#DIV/0!</text>
+  <path d="M370 112V166" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="284" y="174" width="172" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="370" y="206" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No laps</text>
+  <text x="382" y="146" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">IFERROR</text>
+  <rect x="24" y="250" width="432" height="70" rx="10" fill="#FFC7CE" stroke="#9C0006" stroke-width="2"/>
+  <text x="240" y="294" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=$E4="No laps"</text>
+</svg>

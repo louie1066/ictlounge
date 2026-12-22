@@ -148,7 +148,44 @@ def section_3():
         print("wrote", OUT / name)
 
 
+def section_4():
+    from openpyxl.formatting.rule import FormulaRule
+    from openpyxl.styles import PatternFill
+    from make_excel_advanced_section4 import karts, K_BOLD, K_RULE, LAST, JR, SR
+    steps = ["Exam task: Kart Race Night",
+             "The Race sheet shows the laps and the total time, in seconds, of eight drivers. Two of them did not complete a lap.",
+             "Part 1: averages and awards",
+             f"1. On the Race sheet, in E4:E{LAST}, work out the average lap: total time divided by laps. If there is an error, show: No laps",
+             f"2. In F4:F{LAST}, use IFS to show the award. No laps: None. 32 seconds or less: Gold. 36 seconds or less: Silver. Any other time: Finisher.",
+             "Part 2: best results",
+             f"3. In B{JR}:B{SR}, find the most laps for each group. Use one formula with absolute references and copy it down.",
+             f"4. In C{JR}:C{SR}, find the fastest average lap for each group. Use one formula and copy it down.",
+             f"5. Select A4:F{LAST}. Make a conditional formatting rule with a formula that colours the whole row of each driver with no laps.",
+             "6. Save your work: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        info, ws = wb.active, wb.create_sheet("Race")
+        info.title = "Task"
+        cells = karts(answer, answer)
+        for name in ("MAXIFS(", "MINIFS(", "IFS("):   # Excel's files mark functions that came after 2007
+            cells = {k: v.replace("=" + name, "=_xlfn." + name) for k, v in cells.items()}
+        put(ws, cells, K_BOLD)
+        for k in [f"E{r}" for r in range(4, LAST + 1)] + [f"C{JR}", f"C{SR}"]:
+            ws[k].number_format = "0.00"
+        if answer:
+            ws.conditional_formatting.add(f"A4:F{LAST}", FormulaRule(formula=[K_RULE[1:]], fill=PatternFill(bgColor="FFC7CE"), font=Font(color="9C0006")))
+        info.column_dimensions["A"].width = 130
+        for r, line in enumerate(["Model answer: compare it with your own work. Your formulas can be different if they give the same results."] if answer else steps, 1):
+            info.cell(row=r, column=1, value=line).font = NOTE if answer or r not in (1, 3, 6) else BOLD
+        for c, w in zip("ABCDEF", (12, 12, 17, 12, 14, 11)):
+            ws.column_dimensions[c].width = w
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-4-model-answer.xlsx" if answer else "section-4-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
-    want = sys.argv[1:] or ["1", "2", "3"]
+    want = sys.argv[1:] or ["1", "2", "3", "4"]
     for n in want:
         globals()[f"section_{n}"]()

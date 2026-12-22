@@ -1,0 +1,1412 @@
+{
+ "title": "Section 4 Notes: Smarter Decisions and Errors",
+ "summary": "Notes for Excel Advanced Section 4: IFS, MAXIFS, MINIFS, MAXA, IFERROR, ISERROR and conditional formatting with a formula, with examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "ifs-many-answers",
+   "lesson": "ifs-many-answers",
+   "title": "IFS: many answers, one function",
+   "intro": "<p>IFS replaces a long nested IF. You write pairs: a test, then the answer for that test.</p>",
+   "terms": [
+    {
+     "term": "IFS",
+     "say": "Checks several tests in order and gives the answer for the first true one.",
+     "eg": "=IFS(B2>=50,\"Gold\",B2>=30,\"Silver\")",
+     "mark": "IFS"
+    },
+    {
+     "term": "Pair",
+     "say": "A test and the answer that goes with it.",
+     "eg": "B2>=50,\"Gold\""
+    },
+    {
+     "term": "Catch-all",
+     "say": "A last pair that gives an answer when no other test is true.",
+     "eg": "TRUE,\"Bronze\"",
+     "mark": "TRUE"
+    }
+   ],
+   "steps": [
+    "Write down every answer that you need.",
+    "Put the tests in order: with &gt;=, start with the biggest number.",
+    "Type each test with its answer after it.",
+    "End with TRUE and the last answer.",
+    "Count: each test must have an answer."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/ifs-pairs.svg",
+     "alt": "The formula IFS split into three pairs. B2>=50 gives Gold, B2>=30 gives Silver and TRUE gives Bronze. Excel reads the pairs in order and stops at the first true test",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Logical > IFS",
+    "note": "IFS is in Microsoft 365, and in Excel 2019 and later. Older versions show <strong>#NAME?</strong>, so use a nested IF there."
+   },
+   "example": {
+    "title": "Coffee cups",
+    "intro": "<p>A café names each cup by its size in ml.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Size (ml)",
+      "B1": "Name",
+      "A2": "450",
+      "A3": "350",
+      "A4": "200",
+      "B2": "=IFS(A2>=400,\"Large\",A2>=300,\"Medium\",TRUE,\"Small\")",
+      "B3": "=IFS(A3>=400,\"Large\",A3>=300,\"Medium\",TRUE,\"Small\")",
+      "B4": "=IFS(A4>=400,\"Large\",A4>=300,\"Medium\",TRUE,\"Small\")"
+     },
+     "cols": 3,
+     "rows": 5,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "A": 100,
+      "B": 100
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "450 passes the first test, so Excel stops there.",
+     "200 fails both tests, so TRUE gives Small."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IFS(B2>=50,\"Pass\",\"Fail\")",
+     "why": "The last answer has no test in front of it.",
+     "right": "=IFS(B2>=50,\"Pass\",TRUE,\"Fail\")"
+    },
+    {
+     "wrong": "=IFS(B2>=10,\"C\",B2>=20,\"B\")",
+     "why": "20 is also more than 10, so nobody gets B.",
+     "right": "=IFS(B2>=20,\"B\",B2>=10,\"C\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Reading badges",
+     "task": "<p>In <strong>B2:B5</strong>, show <strong>Star</strong> for 20 books or more, <strong>Fan</strong> for 10 or more, and <strong>Starter</strong> for fewer.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Books",
+       "B1": "Badge",
+       "A2": "10",
+       "A3": "26",
+       "A4": "4",
+       "A5": "19"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Books",
+       "B1": "Badge",
+       "A2": "10",
+       "A3": "26",
+       "A4": "4",
+       "A5": "19",
+       "B2": "=IFS(A2>=20,\"Star\",A2>=10,\"Fan\",TRUE,\"Starter\")",
+       "B3": "=IFS(A3>=20,\"Star\",A3>=10,\"Fan\",TRUE,\"Starter\")",
+       "B4": "=IFS(A4>=20,\"Star\",A4>=10,\"Fan\",TRUE,\"Starter\")",
+       "B5": "=IFS(A5>=20,\"Star\",A5>=10,\"Fan\",TRUE,\"Starter\")"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>10 is exactly 10, so it gets Fan.</p>"
+    }
+   ],
+   "remember": [
+    "IFS works in pairs: a test, then its answer.",
+    "Excel stops at the first test that is true, so with &gt;= test the biggest number first.",
+    "If no test is true, IFS shows #N/A.",
+    "End with TRUE and an answer to catch everything that is left."
+   ]
+  },
+  {
+   "id": "ifs-bands-and-blanks",
+   "lesson": "ifs-bands-and-blanks",
+   "title": "IFS with bands and blanks",
+   "intro": "<p>Use IFS to sort numbers into bands. Look after the empty cells first.</p>",
+   "terms": [
+    {
+     "term": "Band",
+     "say": "A group of values that all get the same answer.",
+     "eg": "30 to 49 is Silver"
+    }
+   ],
+   "steps": [
+    "Draw the bands on a number line.",
+    "If a cell may be empty, start with a test for \"\".",
+    "Write one test for the edge of each band.",
+    "Use AND or OR when one test is not enough.",
+    "Try the numbers on the edges."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/ifs-bands.svg",
+     "alt": "A temperature line with four bands. Below 5 is Cold, 5 to below 15 is Cool, 15 to below 25 is Warm, and 25 or more is Hot",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: read the edges",
+    "note": "“50 or more” is <strong>&gt;=50</strong>, but “more than 50” is <strong>&gt;50</strong>. Check the row that holds exactly 50."
+   },
+   "example": {
+    "title": "Battery levels",
+    "intro": "<p>One phone has not been checked yet.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Battery (%)",
+      "B1": "Action",
+      "A2": "8",
+      "A4": "74",
+      "B2": "=IFS(A2=\"\",\"Not checked\",A2<20,\"Charge now\",A2<50,\"Charge soon\",TRUE,\"Fine\")",
+      "B3": "=IFS(A3=\"\",\"Not checked\",A3<20,\"Charge now\",A3<50,\"Charge soon\",TRUE,\"Fine\")",
+      "B4": "=IFS(A4=\"\",\"Not checked\",A4<20,\"Charge now\",A4<50,\"Charge soon\",TRUE,\"Fine\")"
+     },
+     "cols": 3,
+     "rows": 5,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "A": 100,
+      "B": 100
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "The test for an empty cell comes first, so row 3 is right.",
+     "74 fails every test, so TRUE gives Fine."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IFS(5<=B2<15,\"Cool\",TRUE,\"Other\")",
+     "why": "Excel cannot read two signs like this.",
+     "right": "=IFS(AND(B2>=5,B2<15),\"Cool\",TRUE,\"Other\")"
+    },
+    {
+     "wrong": "=IFS(B2<5,\"Low\",B2=\"\",\"Empty\")",
+     "why": "An empty cell counts as 0, so it is Low before Excel reaches the second test.",
+     "right": "=IFS(B2=\"\",\"Empty\",B2<5,\"Low\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Museum tickets",
+     "task": "<p>People under <strong>6</strong> go in free. A <strong>student</strong> of any other age pays 5. Everyone else pays 9. In <strong>C2:C5</strong>, show <strong>0</strong>, <strong>5</strong> or <strong>9</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Age",
+       "B1": "Student?",
+       "C1": "Price",
+       "A2": "4",
+       "B2": "No",
+       "A3": "15",
+       "B3": "Yes",
+       "A4": "41",
+       "B4": "No",
+       "A5": "22",
+       "B5": "Yes"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Age",
+       "B1": "Student?",
+       "C1": "Price",
+       "A2": "4",
+       "B2": "No",
+       "A3": "15",
+       "B3": "Yes",
+       "A4": "41",
+       "B4": "No",
+       "A5": "22",
+       "B5": "Yes",
+       "C2": "=IFS(A2<6,0,B2=\"Yes\",5,TRUE,9)",
+       "C3": "=IFS(A3<6,0,B3=\"Yes\",5,TRUE,9)",
+       "C4": "=IFS(A4<6,0,B4=\"Yes\",5,TRUE,9)",
+       "C5": "=IFS(A5<6,0,B5=\"Yes\",5,TRUE,9)"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>A test in IFS can look at any column. Here the first test uses the age and the second uses column B.</p>"
+    }
+   ],
+   "remember": [
+    "An empty cell counts as 0 in a number test, so test for blank first.",
+    "You can use AND or OR as a test inside IFS."
+   ]
+  },
+  {
+   "id": "maxifs-and-minifs",
+   "lesson": "maxifs-and-minifs",
+   "title": "MAXIFS and MINIFS",
+   "intro": "<p>These functions look only at the rows that meet your conditions. Then they give the largest or the smallest number.</p>",
+   "terms": [
+    {
+     "term": "MAXIFS",
+     "say": "Finds the largest number in the rows that meet your conditions.",
+     "eg": "=MAXIFS(C2:C9,B2:B9,\"Junior\")",
+     "mark": "MAXIFS"
+    },
+    {
+     "term": "MINIFS",
+     "say": "Finds the smallest number in the rows that meet your conditions.",
+     "eg": "=MINIFS(C2:C9,B2:B9,\"Junior\")",
+     "mark": "MINIFS"
+    },
+    {
+     "term": "Answer range",
+     "say": "The cells that hold the numbers you want to find.",
+     "eg": "C2:C9"
+    }
+   ],
+   "steps": [
+    "Type the answer range first: the numbers you want to find.",
+    "Type the range to test, then the condition.",
+    "Add another range and condition if you need them.",
+    "Check that all the ranges start and end on the same rows.",
+    "If the answer is 0, look for a spelling mistake in the condition."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/maxifs-parts.svg",
+     "alt": "The formula MAXIFS(C2:C6,B2:B6,\"Junior\") with its three parts: the answer range C2:C6, the range to test B2:B6, and the condition Junior. The Junior rows are marked and the largest of them is 437",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > More Functions > Statistical > MAXIFS",
+    "note": "<strong>MINIFS</strong> is in the same list. Both are in Microsoft 365, and in Excel 2019 and later."
+   },
+   "example": {
+    "title": "Flats to rent",
+    "intro": "<p>The condition is in A7, so the formula uses the cell and not the word.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Town",
+      "B1": "Rent",
+      "A2": "York",
+      "B2": "720",
+      "A3": "Bath",
+      "B3": "980",
+      "A4": "York",
+      "B4": "655",
+      "A5": "Bath",
+      "B5": "890",
+      "A7": "York",
+      "A8": "Bath",
+      "B7": "=MINIFS(B2:B5,A2:A5,A7)",
+      "B8": "=MAXIFS(B2:B5,A2:A5,A8)"
+     },
+     "cols": 3,
+     "rows": 9,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "A": 100,
+      "B": 100
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "B7 finds the lowest rent in York.",
+     "B8 finds the highest rent in Bath."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=MAXIFS(A2:A9,\"York\",B2:B9)",
+     "why": "The parts are in the wrong order.",
+     "right": "=MAXIFS(B2:B9,A2:A9,\"York\")"
+    },
+    {
+     "wrong": "=MAXIF(B2:B9,A2:A9,\"York\")",
+     "why": "Excel has no function with this name, so it shows #NAME?.",
+     "right": "=MAXIFS(B2:B9,A2:A9,\"York\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Challenge",
+     "title": "Cheap and quick",
+     "task": "<p>In <strong>C8</strong>, find the lowest price of a <strong>Train</strong> ticket. In <strong>C9</strong>, find the lowest price of a trip that takes <strong>less than 3</strong> hours.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Travel by",
+       "B1": "Hours",
+       "C1": "Price",
+       "A2": "Bus",
+       "B2": "5",
+       "C2": "18",
+       "A3": "Train",
+       "B3": "2",
+       "C3": "44",
+       "A4": "Train",
+       "B4": "4",
+       "C4": "29",
+       "A5": "Plane",
+       "B5": "1",
+       "C5": "85",
+       "A6": "Bus",
+       "B6": "6",
+       "C6": "14",
+       "A8": "Train",
+       "A9": "Quick"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "C8",
+       "C9"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Travel by",
+       "B1": "Hours",
+       "C1": "Price",
+       "A2": "Bus",
+       "B2": "5",
+       "C2": "18",
+       "A3": "Train",
+       "B3": "2",
+       "C3": "44",
+       "A4": "Train",
+       "B4": "4",
+       "C4": "29",
+       "A5": "Plane",
+       "B5": "1",
+       "C5": "85",
+       "A6": "Bus",
+       "B6": "6",
+       "C6": "14",
+       "A8": "Train",
+       "A9": "Quick",
+       "C8": "=MINIFS(C2:C6,A2:A6,\"Train\")",
+       "C9": "=MINIFS(C2:C6,B2:B6,\"<3\")"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>The Train tickets cost 44 and 29. The trips under 3 hours cost 44 and 85.</p>"
+    }
+   ],
+   "remember": [
+    "MAXIFS and MINIFS start with the answer range, like SUMIFS.",
+    "All the ranges must be the same size.",
+    "If no row matches, the answer is 0, so check that a 0 is real.",
+    "The syllabus says MAXIF and MINIF. In Excel, type MAXIFS and MINIFS."
+   ]
+  },
+  {
+   "id": "maxa",
+   "lesson": "maxa",
+   "title": "MAXA",
+   "intro": "<p>MAXA works like MAX, but it also counts TRUE and FALSE. Use it to find out if anything in a list is TRUE.</p>",
+   "terms": [
+    {
+     "term": "Logical value",
+     "say": "TRUE or FALSE stored in a cell.",
+     "eg": "TRUE"
+    },
+    {
+     "term": "MAXA",
+     "say": "Finds the largest value and counts TRUE as 1 and FALSE as 0.",
+     "eg": "=MAXA(B2:B9)",
+     "mark": "MAXA"
+    }
+   ],
+   "steps": [
+    "Check what the cells hold: numbers, or TRUE and FALSE.",
+    "For ordinary numbers, use MAX.",
+    "For TRUE and FALSE, use MAXA.",
+    "Put MAXA inside IF to show words in place of 1 and 0."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/max-and-maxa.svg",
+     "alt": "The same three cells, TRUE, FALSE and TRUE, read by two functions. MAX ignores them and gives 0. MAXA counts them as 1, 0 and 1 and gives 1",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > More Functions > Statistical > MAXA",
+    "note": "<strong>MINA</strong> and <strong>AVERAGEA</strong> are in the same list. They count TRUE as 1 and FALSE as 0 too."
+   },
+   "example": {
+    "title": "Homework in?",
+    "intro": "<p>TRUE means that the student has handed in the work.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Student",
+      "B1": "Handed in",
+      "A2": "Yusuf",
+      "B2": "FALSE",
+      "A3": "Zara",
+      "B3": "TRUE",
+      "A5": "MAX",
+      "A6": "MAXA",
+      "B5": "=MAX(B2:B3)",
+      "B6": "=MAXA(B2:B3)"
+     },
+     "cols": 3,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "A": 100,
+      "B": 100
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "MAX ignores both cells.",
+     "MAXA counts TRUE as 1, so you know that someone has handed in the work."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=MAX(B2:B9)=1 to look for TRUE",
+     "why": "MAX ignores TRUE, so this is always FALSE.",
+     "right": "=MAXA(B2:B9)=1"
+    },
+    {
+     "wrong": "Typing \"TRUE\" with quotes in a formula",
+     "why": "In quotes it is text, not a logical value.",
+     "right": "TRUE"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Free seats",
+     "task": "<p>TRUE means that a seat is free. In <strong>D2:D4</strong>, show <strong>Book now</strong> if at least one seat in the row is free, and <strong>Full</strong> if not.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Row",
+       "B1": "Seat 1",
+       "C1": "Seat 2",
+       "D1": "Message",
+       "A2": "A",
+       "B2": "FALSE",
+       "C2": "FALSE",
+       "A3": "B",
+       "B3": "TRUE",
+       "C3": "FALSE",
+       "A4": "C",
+       "B4": "TRUE",
+       "C4": "TRUE"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100,
+       "D": 100
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Row",
+       "B1": "Seat 1",
+       "C1": "Seat 2",
+       "D1": "Message",
+       "A2": "A",
+       "B2": "FALSE",
+       "C2": "FALSE",
+       "A3": "B",
+       "B3": "TRUE",
+       "C3": "FALSE",
+       "A4": "C",
+       "B4": "TRUE",
+       "C4": "TRUE",
+       "D2": "=IF(MAXA(B2:C2)=1,\"Book now\",\"Full\")",
+       "D3": "=IF(MAXA(B3:C3)=1,\"Book now\",\"Full\")",
+       "D4": "=IF(MAXA(B4:C4)=1,\"Book now\",\"Full\")"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100,
+       "D": 100
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>In row C both seats are free, but the largest value is still 1.</p>"
+    }
+   ],
+   "remember": [
+    "MAX ignores TRUE and FALSE in cells. MAXA counts them as 1 and 0.",
+    "If a range holds only TRUE and FALSE, MAXA gives 1 when at least one cell is TRUE."
+   ]
+  },
+  {
+   "id": "iferror",
+   "lesson": "iferror",
+   "title": "IFERROR: clear messages",
+   "intro": "<p>IFERROR shows the ordinary answer when a formula works, and your own message when it does not.</p>",
+   "terms": [
+    {
+     "term": "Error value",
+     "say": "A code that Excel shows when a formula cannot give an answer.",
+     "eg": "#DIV/0!"
+    },
+    {
+     "term": "IFERROR",
+     "say": "Shows your own message or value in place of an error.",
+     "eg": "=IFERROR(B2/C2,\"No laps\")",
+     "mark": "IFERROR"
+    },
+    {
+     "term": "Value if error",
+     "say": "The part of IFERROR that shows when there is an error.",
+     "eg": "\"No laps\""
+    }
+   ],
+   "steps": [
+    "Write the formula without IFERROR and test it.",
+    "Find out why each error appears.",
+    "If the error comes from missing data, put the formula inside IFERROR.",
+    "Add a comma and a short message in quotes."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/iferror-two-paths.svg",
+     "alt": "The formula IFERROR(B2/C2,\"No rides\") has two paths. 84 divided by 4 works, so it shows 21. 0 divided by 0 gives an error, so it shows No rides",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Logical > IFERROR",
+    "note": "The box calls the two parts <strong>Value</strong> and <strong>Value_if_error</strong>."
+   },
+   "example": {
+    "title": "Goals in each game",
+    "intro": "<p>One player has not played yet.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Player",
+      "B1": "Goals",
+      "C1": "Games",
+      "D1": "Average",
+      "A2": "Ivo",
+      "B2": "9",
+      "C2": "6",
+      "A3": "June",
+      "B3": "0",
+      "C3": "0",
+      "D2": "=IFERROR(B2/C2,\"Not played\")",
+      "D3": "=IFERROR(B3/C3,\"Not played\")"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "A": 100,
+      "B": 100,
+      "C": 100,
+      "D": 100
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "9 divided by 6 works, so the answer shows.",
+     "0 divided by 0 gives #DIV/0!, so the message shows."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IFERROR(B2/C2,No data)",
+     "why": "Text needs quotes.",
+     "right": "=IFERROR(B2/C2,\"No data\")"
+    },
+    {
+     "wrong": "=IFERROR(\"No data\",B2/C2)",
+     "why": "The message is first, so it always shows.",
+     "right": "=IFERROR(B2/C2,\"No data\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Bus numbers",
+     "task": "<p>In <strong>B2:B4</strong>, look up the bus for each stop in <strong>D1:E4</strong>. If the stop is not there, show <strong>No bus</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Stop",
+       "B1": "Bus",
+       "A2": "Pier",
+       "A3": "Zoo",
+       "A4": "Mill",
+       "D1": "Stop",
+       "E1": "Bus",
+       "D2": "Mill",
+       "E2": "7",
+       "D3": "Pier",
+       "E3": "12",
+       "D4": "Park",
+       "E4": "3"
+      },
+      "cols": 5,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 84,
+       "C": 32,
+       "D": 72,
+       "E": 60
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Stop",
+       "B1": "Bus",
+       "A2": "Pier",
+       "A3": "Zoo",
+       "A4": "Mill",
+       "D1": "Stop",
+       "E1": "Bus",
+       "D2": "Mill",
+       "E2": "7",
+       "D3": "Pier",
+       "E3": "12",
+       "D4": "Park",
+       "E4": "3",
+       "B2": "=IFERROR(VLOOKUP(A2,$D$2:$E$4,2,FALSE),\"No bus\")",
+       "B3": "=IFERROR(VLOOKUP(A3,$D$2:$E$4,2,FALSE),\"No bus\")",
+       "B4": "=IFERROR(VLOOKUP(A4,$D$2:$E$4,2,FALSE),\"No bus\")"
+      },
+      "cols": 5,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 84,
+       "C": 32,
+       "D": 72,
+       "E": 60
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Zoo is not in the list. The lookup gives #N/A, so IFERROR shows the message.</p>"
+    }
+   ],
+   "remember": [
+    "IFERROR has two parts: the formula, then what to show if there is an error.",
+    "IFERROR hides every error, even a misspelt function name. Get the formula working first.",
+    "Show a message, not 0. A false 0 changes an average."
+   ]
+  },
+  {
+   "id": "iserror",
+   "lesson": "iserror",
+   "title": "ISERROR: check for an error",
+   "intro": "<p>ISERROR asks one question: does this cell or formula give an error? The answer is TRUE or FALSE.</p>",
+   "terms": [
+    {
+     "term": "ISERROR",
+     "say": "Checks for an error and gives TRUE or FALSE.",
+     "eg": "=ISERROR(D2)",
+     "mark": "ISERROR"
+    },
+    {
+     "term": "Error check",
+     "say": "ISERROR inside IF, so you choose both answers.",
+     "eg": "=IF(ISERROR(D2),\"Check\",\"OK\")",
+     "mark": "ISERROR(D2)"
+    }
+   ],
+   "steps": [
+    "Type =ISERROR( and the cell to check.",
+    "To show words, put it inside IF.",
+    "Write the message for an error first, because ISERROR is TRUE then.",
+    "To count errors, use COUNTIF on the TRUE and FALSE column."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/iferror-or-iserror.svg",
+     "alt": "IFERROR and IF with ISERROR side by side. When D2 is 12, IFERROR shows 12 and the error check shows OK. When D2 is an error, both show the word Check",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > More Functions > Information > ISERROR",
+    "note": "The same list has <strong>ISBLANK</strong>, <strong>ISNUMBER</strong> and <strong>ISTEXT</strong>. They also give TRUE or FALSE."
+   },
+   "example": {
+    "title": "Typed numbers",
+    "intro": "<p>Column B doubles each number. One of them was typed as a word.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Typed",
+      "B1": "Double",
+      "C1": "Message",
+      "A2": "25",
+      "A3": "ten",
+      "B2": "=A2*2",
+      "B3": "=A3*2",
+      "C2": "=IF(ISERROR(B2),\"Type digits\",\"Thank you\")",
+      "C3": "=IF(ISERROR(B3),\"Type digits\",\"Thank you\")"
+     },
+     "cols": 4,
+     "rows": 4,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4"
+     ],
+     "widths": {
+      "A": 100,
+      "B": 100,
+      "C": 100
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "Row 2 has no error, so the second message shows.",
+     "A word times 2 gives #VALUE!, so the first message shows."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=ISERROR(D2,\"Check\")",
+     "why": "ISERROR takes only one part.",
+     "right": "=IF(ISERROR(D2),\"Check\",\"OK\")"
+    },
+    {
+     "wrong": "=IF(D2=\"#N/A\",\"Check\",\"OK\")",
+     "why": "An error is not text, so the formula shows the error too.",
+     "right": "=IF(ISERROR(D2),\"Check\",\"OK\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Speed checks",
+     "task": "<p>Column C works out km ÷ hours. In <strong>D2:D4</strong>, show <strong>Add hours</strong> if C holds an error, and <strong>Complete</strong> if it does not.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Km",
+       "B1": "Hours",
+       "C1": "Speed",
+       "D1": "Note",
+       "A2": "120",
+       "B2": "2",
+       "A3": "90",
+       "A4": "210",
+       "B4": "3",
+       "C2": "=A2/B2",
+       "C3": "=A3/B3",
+       "C4": "=A4/B4"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100,
+       "D": 100
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Km",
+       "B1": "Hours",
+       "C1": "Speed",
+       "D1": "Note",
+       "A2": "120",
+       "B2": "2",
+       "A3": "90",
+       "A4": "210",
+       "B4": "3",
+       "C2": "=A2/B2",
+       "C3": "=A3/B3",
+       "C4": "=A4/B4",
+       "D2": "=IF(ISERROR(C2),\"Add hours\",\"Complete\")",
+       "D3": "=IF(ISERROR(C3),\"Add hours\",\"Complete\")",
+       "D4": "=IF(ISERROR(C4),\"Add hours\",\"Complete\")"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100,
+       "D": 100
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>An empty cell counts as 0, and Excel cannot divide by 0.</p>"
+    }
+   ],
+   "remember": [
+    "ISERROR gives only TRUE or FALSE. Put it inside IF to show a message.",
+    "IFERROR changes only the errors. IF with ISERROR lets you choose the other answer too."
+   ]
+  },
+  {
+   "id": "colour-cells-with-a-formula",
+   "lesson": "colour-cells-with-a-formula",
+   "title": "Colour cells with a formula",
+   "intro": "<p>A formula rule can compare cells with each other and can colour a whole row.</p>",
+   "terms": [
+    {
+     "term": "Formula rule",
+     "say": "A conditional formatting rule that uses your own formula.",
+     "eg": "=C2>B2"
+    },
+    {
+     "term": "Top-left cell",
+     "say": "The first cell of the range you select. You write the rule for this cell.",
+     "eg": "A2 in A2:D9",
+     "mark": "A2"
+    },
+    {
+     "term": "Row rule",
+     "say": "A formula rule that colours the whole row.",
+     "eg": "=$D2=\"Late\"",
+     "mark": "$D"
+    }
+   ],
+   "steps": [
+    "Select all the cells that the rule may colour.",
+    "Open New Rule and choose the formula option.",
+    "Write a test for the top-left cell. Start with =.",
+    "To colour whole rows, put $ before the column letter.",
+    "Choose a colour, then check one row that should change and one that should not."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/formula-rule-moves.svg",
+     "alt": "The rule =C2>B2 is written for C2. Excel uses =C3>B3 for C3 and =C4>B4 for C4. The two cells where the test is TRUE are red",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-advanced/row-rule-dollar.svg",
+     "alt": "Two copies of a table. With =$D2=\"Late\" the whole Tiles row is red, because every cell looks at column D. With =D2=\"Late\" only the first cell is red, because the next cells look at columns E, F and G",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Conditional Formatting > New Rule > Use a formula to determine which cells to format",
+    "note": "Type the formula, click <strong>Format</strong>, choose a colour on the <strong>Fill</strong> tab, then click <strong>OK</strong>. On a Mac, first choose <strong>Classic</strong> in the <strong>Style</strong> box. If you click a cell while you type the rule, Excel adds two $ signs. Take away the ones you do not need."
+   },
+   "example": {
+    "title": "Low stock",
+    "intro": "<p>The rule on A2:C4 is =$B2&lt;$C2. It colours each row where the stock is below the minimum.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Item",
+      "B1": "Stock",
+      "C1": "Minimum",
+      "A2": "Pens",
+      "B2": "40",
+      "C2": "25",
+      "A3": "Glue",
+      "B3": "6",
+      "C3": "10",
+      "A4": "Tape",
+      "B4": "9",
+      "C4": "9"
+     },
+     "cols": 4,
+     "rows": 5,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "adv": [
+      "f4",
+      "rules"
+     ],
+     "widths": {
+      "A": 100,
+      "B": 100,
+      "C": 100
+     },
+     "cond": true,
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     },
+     "cf": [
+      {
+       "range": "A2:C4",
+       "op": "formula",
+       "v": "=$B2<$C2",
+       "style": "red"
+      }
+     ]
+    },
+    "explain": [
+     "Glue has 6 and needs 10, so the whole row is red.",
+     "Tape has exactly 9, and 9 is not less than 9."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IF($D2=\"Late\",\"Red\")",
+     "why": "The rule needs TRUE or FALSE. The colour comes from the Format button.",
+     "right": "=$D2=\"Late\""
+    },
+    {
+     "wrong": "=$D$2=\"Late\"",
+     "why": "Every row looks at D2, so all the rows change together.",
+     "right": "=$D2=\"Late\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Challenge",
+     "title": "Overdue bills",
+     "task": "<p>Make one <strong>red</strong> rule for <strong>A2:C5</strong>. Colour the whole row if the bill is over <strong>100</strong> and it is not paid (<strong>No</strong>).</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Bill",
+       "C1": "Paid?",
+       "A2": "Abel",
+       "B2": "140",
+       "C2": "Yes",
+       "A3": "Bea",
+       "B3": "215",
+       "C3": "No",
+       "A4": "Chen",
+       "B4": "60",
+       "C4": "No",
+       "A5": "Dora",
+       "B5": "101",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "rules"
+      ],
+      "target": [
+       "A2",
+       "B2",
+       "C2",
+       "A3",
+       "B3",
+       "C3",
+       "A4",
+       "B4",
+       "C4",
+       "A5",
+       "B5",
+       "C5"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100
+      },
+      "cond": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Bill",
+       "C1": "Paid?",
+       "A2": "Abel",
+       "B2": "140",
+       "C2": "Yes",
+       "A3": "Bea",
+       "B3": "215",
+       "C3": "No",
+       "A4": "Chen",
+       "B4": "60",
+       "C4": "No",
+       "A5": "Dora",
+       "B5": "101",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "rules"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 100,
+       "C": 100
+      },
+      "cond": true,
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      },
+      "cf": [
+       {
+        "range": "A2:C5",
+        "op": "formula",
+        "v": "=AND($B2>100,$C2=\"No\")",
+        "style": "red"
+       }
+      ]
+     },
+     "explain": "<p>The rule is <strong>=AND($B2&gt;100,$C2=\"No\")</strong>. Bea and Dora are red.</p>"
+    }
+   ],
+   "remember": [
+    "A formula rule starts with = and gives TRUE or FALSE. It does not need IF.",
+    "Write the rule for the top-left cell. Excel adjusts it for the other cells.",
+    "To colour the whole row, put $ before the column letter only: =$D2=\"Late\"."
+   ]
+  }
+ ]
+}

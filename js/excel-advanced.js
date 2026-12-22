@@ -10,13 +10,15 @@
                     "input"    the Input Message part of the Data Validation box (the sheet also needs "valid": true)
                     "dates"    a Number Format list with Short date, Long date, Time and Custom; a cell with =DATE(...), =TIME(...) or a sum with
                                a date in it gets a date or time format when it is typed, as in Excel
+                    "rules"    Conditional Formatting > New Rule > Use a formula (the sheet also needs "cond": true; one sheet only)
      "state": {"fz": "B2", "unlocked": ["B4:B8"], "prot": true, "notes": {"B2": {"t": "note", "says": ["Text"]}}, "wprot": true}: how the sheet starts
      "other": {..., "edit": true}: the second sheet can be changed too. It takes "cells", "open", "target", "bold", "fmt", "dv", "widths" and "state".
               Names keep their sheet: "named": {"Rate": "Prices!B1"}.
 
    Solution lines: "Go to Prices", "Freeze panes at B2", "Freeze top row", "Freeze first column", "Unfreeze panes", "Unlock B4:B8", "Lock B4:B8",
      "Protect sheet", "Unprotect sheet", "Protect workbook", "Unprotect workbook", "Rename sheet Sheet2 to Prices", "Note on B2: text",
-     "Comment on B2: text", "Reply on B2: text", "Delete note B2", "Input message B4:B8: Title | Text", "Format B2:B5: Custom dddd", "Format B2:B5: Time".
+     "Comment on B2: text", "Reply on B2: text", "Delete note B2", "Input message B4:B8: Title | Text", "Format B2:B5: Custom dddd", "Format B2:B5: Time",
+     "Highlight A2:D9: formula =$D2="Late" (red)".
    Checks ("on": 2 looks at the second sheet): uses_ref ("refs": ["$A3", "B$2"] all appear, typed exactly so), uses_sheet ("sheet": "Prices"),
      values ("cell": "B4:D8", "is": rows of results, "formula": true, "exact": true if spaces and capitals must match, "show": "dd/mm/yyyy" to write dates and times in messages), shown ("cell": "B2:B5", "is": rows of
      what the cells must look like, such as [["Sunday"]]; the cells must still hold numbers), frozen ("at": "B2", or "" for none), note ("kind": "note" or "comment", "has", "replies"), no_note,
@@ -51,7 +53,7 @@
   function start(sheet) {
     var ps = parts(sheet), ot = sheet.other;
     return {
-      tabs: ps.length > 1 ? [String(ot.tab || "Sheet1"), String(ot.name)] : [String((ot && ot.tab) || "Sheet1")], wprot: !!(sheet.state && sheet.state.wprot), names: copy(ps[0].named), active: 0,
+      tabs: ps.length > 1 ? [String(ot.tab || "Sheet1"), String(ot.name)] : [String((ot && ot.tab) || "Sheet1")], wprot: !!(sheet.state && sheet.state.wprot), cf: X.startCf(sheet), names: copy(ps[0].named), active: 0,
       sheets: ps.map(function (p, i) { return Object.assign({ cells: copy(p.cells), fmts: copy(p.fmt), dv: copy(p.dv), start: p }, startState(i ? ot.state : sheet.state)); }),
       fixed: ps.length > 1 ? null : ps[0].other
     };
@@ -149,9 +151,9 @@
         ops.forEach(function (op) {
           if (!op) { throw new Error("Not read: " + line); }
           if (op.adv) { var why = applyOp(doc, op.adv); if (why) { throw new Error(line + ": " + why); } return; }
-          var st = { cells: s.cells, fmts: s.fmts, dv: s.dv, names: doc.names, tab: prefix(doc, doc.active).slice(0, -1), pg: X.startPage() };
+          var st = { cells: s.cells, fmts: s.fmts, dv: s.dv, cf: doc.cf, names: doc.names, tab: prefix(doc, doc.active).slice(0, -1), pg: X.startPage() };
           X.applyDataOps(st, [op]);
-          s.dv = st.dv; doc.names = st.names;
+          s.dv = st.dv; doc.cf = st.cf; doc.names = st.names;
         });
       } else if (f.length) { X.applyFormatOps(s.fmts, f); }
       else if (m) {
@@ -170,7 +172,7 @@
   // Marks a task: runs the checks on the first sheet ("on": 2 runs one on the second)
   function mark(checks, doc) {
     var ex = doc.sheets.map(function (s, i) {
-      return { start: { cells: s.start.cells, fmts: s.start.fmt }, dv: s.dv, cf: [], pg: X.startPage(), widths: {}, names: doc.names, other: otherOf(doc, i), doc: doc, at: i, cells: s.cells, fmts: s.fmts };
+      return { start: { cells: s.start.cells, fmts: s.start.fmt }, dv: s.dv, cf: i ? [] : doc.cf, pg: X.startPage(), widths: {}, names: doc.names, other: otherOf(doc, i), doc: doc, at: i, cells: s.cells, fmts: s.fmts };
     });
     if (ex[1]) { ex[0].second = ex[1]; }
     return X.runChecks(checks, ex[0].cells, ex[0].fmts, ex[0]);
@@ -294,7 +296,7 @@
     if (ot) { ot.cols = ps[0].cols; ot.rows = ps[0].rows; }
 
     function cur() { return doc.sheets[doc.active]; }
-    function pull() { var g = c.get(), s = cur(); s.cells = g.cells; s.fmts = g.fmts; s.dv = g.dv; s.w = g.w; doc.names = g.names; }
+    function pull() { var g = c.get(), s = cur(); s.cells = g.cells; s.fmts = g.fmts; s.dv = g.dv; s.w = g.w; doc.cf = g.cf; doc.names = g.names; }
     function aim() { if (two) { Object.assign(ot, otherOf(doc, doc.active), { widths: doc.sheets[1 - doc.active].w || ps[1 - doc.active].widths }); } }   // the other sheet, for formulas and the second grid
     function show(i) { pull(); doc.active = i; c.use(ps[i], cur()); aim(); }
     function tint() {   // which cells are part of the task and where to type
@@ -648,6 +650,7 @@
         if (on.f4) { h += c.coarse ? " While you type a formula, the $ (F4) button changes the reference at the cursor." : " While you type a formula, F4 or the $ (F4) button changes the reference at the cursor."; }
         if (two) { h += " There are two sheets: use the tabs under the grid. While you type a formula, " + t + " the other tab, then a cell, to use it."; }
         if (on.dates) { h += " Date and time formats: pick the cells, then choose from the Number format list or click the Custom button."; }
+        if (on.rules) { h += " New Rule colours cells with your own formula. Write it for the top-left cell of the cells you select."; }
         if (on.freeze) { h += " Freeze Panes: " + t + " the cell below and to the right of what you want to keep, then " + t + " the button."; }
         if (on.notes) { h += " Comments and notes: pick a cell, then a button above the sheet. A small mark shows in the corner of the cell."; }
         if (on.protect) { h += " Protection: pick the cells, open Protection\u2026 and untick Locked, then " + t + " Protect Sheet."; }

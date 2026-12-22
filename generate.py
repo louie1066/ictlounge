@@ -6002,6 +6002,7 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # Section 8: cond_format (the range "cell", such as C2:C7, has a Highlight Cells Rule: "rule" gt, lt or eq, "value" a number or text,
 # "style" red, yellow or green if it matters, "only": true when the range must have no other rule). A "sheet" with "cond": true shows the
 # Conditional Formatting group, "cf" starts with rules, and lines like "Highlight C2:C7: less than 5 (red)" or "Clear rules" make them.
+# Excel Advanced, Section 4: "adv": ["rules"] adds New Rule; a cond_format check with "rule": "formula" takes the model formula in "value" and changes to test in "try".
 # Excel for IGCSE ICT: file_type ("is": "xlsx": a "csv" sheet was saved with Save As .xlsx); named_range (the name "name" refers to exactly
 # the cells in "refers", such as B2:B9) and uses_name (the formula in "cell" uses the name "name"). A sheet with "names": true shows Define Name,
 # Name Manager and Undo and lets the Name Box name cells, "named": {"Sold": "B2:B9"} starts with names, and solution lines like
@@ -6014,7 +6015,7 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type",
                      "named_range", "uses_name", "validation", "page", "layout", "readable", "printed"}
 SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message"}
-SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates"}   # Excel Advanced: see js/excel-advanced.js
+SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules"}   # Excel Advanced: see js/excel-advanced.js
 SHEET_CHECK_TYPES |= SHEET_ADV_CHECKS
 SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
@@ -6193,9 +6194,9 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a {check['type']} check needs \"is\": a list of rows of results")
                     if check.get("on") and not (check["on"] == 2 and ((step.get("sheet") or {}).get("other") or {}).get("edit")):
                         sys.exit(f"{where}: \"on\" is 2 (the second sheet), and the sheet needs \"other\" with \"edit\": true")
-                    if check["type"] == "cond_format" and not (check.get("rule") in ("gt", "lt", "eq") and isinstance(check.get("value"), (int, float, str)) and str(check.get("value")) != ""
+                    if check["type"] == "cond_format" and not (check.get("rule") in ("gt", "lt", "eq", "formula") and isinstance(check.get("value"), (int, float, str)) and str(check.get("value")) != ""
                                                                 and check.get("style", "red") in ("red", "yellow", "green") and (step.get("sheet") or {}).get("cond")):
-                        sys.exit(f"{where}: a cond_format check needs \"rule\" (gt, lt or eq), a \"value\", \"style\" red, yellow or green if given, and a sheet with \"cond\": true")
+                        sys.exit(f"{where}: a cond_format check needs \"rule\" (gt, lt, eq or formula), a \"value\", \"style\" red, yellow or green if given, and a sheet with \"cond\": true")
                     if check["type"] == "validation" and not ((step.get("sheet") or {}).get("valid") and isinstance(check.get("is"), dict) and
                                                               (check["is"].get("type") == "list" and check["is"].get("items") or check["is"].get("type") in ("whole", "decimal") and check["is"].get("op") and "a" in check["is"])):
                         sys.exit(f"{where}: a validation check needs a sheet with \"valid\": true and \"is\" with type list and items, or type whole or decimal with op, a and b")
@@ -6661,7 +6662,7 @@ def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
     if sheet.get("adv"):   # Excel Advanced: the locked sheet also shows notes, frozen rows and both sheets
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "valid": False, "names": False, "fill": False})
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "valid": False, "names": False, "fill": False, "cond": False})
     if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf") or sheet.get("dv") or sheet.get("setup"):
         return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "valid": False, "insdel": False, "names": False, "page": bool(sheet.get("setup")), "csv": ""})
     return pc_sheet_table(sheet, "Solution")
