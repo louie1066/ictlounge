@@ -41,7 +41,7 @@ main:has(> .lx) > .lesson-layout { max-width: var(--page-max); margin: 0 auto; p
 main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--pad); }
 .lx-in { max-width: var(--page-max); margin: 0 auto; padding-inline: var(--pad); }
 
-.lx h1, .lx h2, .lx h3, .lx .story-title, .lx .photo-tile-title, .lx .shelf-name, .lx .console-name, .lx .timeline-link-name {
+.lx h1, .lx h2, .lx h3, .lx .story-title, .lx .photo-tile-title, .lx .shelf-name, .lx .timeline-link-name {
   font-family: "Lounge Display", system-ui, sans-serif;
   letter-spacing: -0.012em;
   text-transform: none;
@@ -167,7 +167,7 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .lx .story:hover .story-title a, .week-lead .story-title a:hover, .series h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .photo-tile:hover img { filter: brightness(1.06); }
 /* Article and console pictures fade on mouse over, press or keyboard focus. White backgrounds stay white, so no colour shows through. */
-.story-pic img, .week-lead-pic img, .series-pic img, .timeline-link img, .console img { transition: filter 0.2s ease; }
+.story-pic img, .week-lead-pic img, .series-pic img, .timeline-link img { transition: filter 0.2s ease; }
 :is(.story, .shelf):is(:hover, :active, :focus-within, :focus-visible) .story-pic img,
 :is(.week-lead-pic, .series-pic):is(:hover, :active) img,
 .week-lead:has(.story-title a:is(:hover, :focus-visible)) .week-lead-pic img,
@@ -188,7 +188,7 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .lx .story--row .story-text { display: none; }
 .stories-side .story:last-child { border-bottom: 1px solid var(--lx-line); }
 .stories--grid { row-gap: 44px; margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--lx-line); }
-.lx-sec h2 + .story--lead, .lx-sec h2 + .week-lead, .lx-sec h2 + .shelves, .lx-sec h2 + .consoles { margin-top: 24px; }
+.lx-sec h2 + .story--lead, .lx-sec h2 + .week-lead, .lx-sec h2 + .shelves { margin-top: 24px; }
 .section-links { display: grid; grid-template-columns: 1fr; margin-top: 36px; border-top: 1px solid var(--lx-line); }
 .lx a.section-link { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 4px; border-bottom: 1px solid var(--lx-line); color: var(--lx-ink); font-weight: 700; transition: background-color 0.15s ease; }
 .section-link small { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); white-space: nowrap; }
@@ -337,12 +337,6 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .series-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .series-body p { margin-top: 10px; max-width: 60ch; }
 .series-body .lx-btn { margin-top: 20px; }
-.consoles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.lx a.console { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--lx-line); border-radius: 4px; background: var(--lx-paper); color: var(--lx-ink); transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
-.console img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 10px; background: #fff; }
-.console-name { flex: 1; padding: 11px 14px 12px; border-top: 1px solid var(--lx-line); font-size: 1.02rem; font-weight: 700; line-height: 1.25; }
-.lx a.console:is(:hover, :active) { background: var(--lx-accent); border-color: var(--lx-accent); color: #fff; }
-:root:not([data-theme="light"]) .lx a.console:is(:hover, :active) { color: #0b2728; }
 
 /* Phones: buttons fill the row, so stacked buttons share one width. */
 @media (max-width: 389px) { .bits-out dt { font-size: 0.72rem; } .bits-out > div + div { padding-left: 8px; } }
@@ -368,7 +362,6 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
   .lx a.shelf { display: block; }
   .shelf-name { display: block; margin-top: 12px; }
   .shelf .story-meta, .shelf-text { display: block; }
-  .consoles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .series { grid-template-columns: 2fr 3fr; gap: 32px; align-items: center; }
   .week-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; align-items: start; }   /* picture: one third */
   .lx a.timeline-link { grid-template-columns: 280px 1fr; }
