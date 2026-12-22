@@ -4169,6 +4169,13 @@ BC_MOST_CHECKS = 1000      # repeat until: more questions than this in one run c
 # in the move repeats that many times (palette blocks "magic-number" and "repeat-number", always together).
 BC_CODE_BLOCKS |= {"magic-number", "repeat-number"}
 BC_MOST_NUMBER = 8         # the biggest number a move can be given (mostFor in the JS)
+# Section 5: a puzzle (or each of its maps) with "power": 3 has a power number that starts at 3 (0 to 9). power-up adds one, power-down
+# takes one away; {"until": "zero"} and {"if": "ahead", "see": "zero"} ask if the power is 0 (palette blocks "until-zero" and "if-zero").
+BC_POWER = {"power-up": 1, "power-down": -1}
+BC_MOST_POWER = 9          # MOST_POWER in the JS
+BC_UNTIL_SEE |= {"zero"}
+BC_AHEAD_SEE |= {"zero"}
+BC_CODE_BLOCKS |= set(BC_POWER) | {"until-zero", "if-zero"}
 # Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
@@ -4256,7 +4263,7 @@ def bc_simulate(puzzle, program, routine=None):
     blocked = {tuple(t["at"]) for t in puzzle.get("things", []) if t["type"] in ("snowman", "ice")}
     autopick = "gift" not in puzzle["blocks"]
     got = set()
-    counter = num = 0        # num: the number the magic move was given
+    counter, num = puzzle.get("power", 0), 0        # num: the number the magic move was given
     face = puzzle.get("facing")
     if bc_uses_magic(program) and not routine:
         return False, "nomagic"
@@ -4266,6 +4273,10 @@ def bc_simulate(puzzle, program, routine=None):
         nonlocal x, y, counter, face
         if op == "count":
             counter += 1
+        elif op in BC_POWER:
+            if not 0 <= counter + BC_POWER[op] <= BC_MOST_POWER:
+                return "full" if counter else "nopower"
+            counter += BC_POWER[op]
         elif op in BC_TURNS:
             face = BC_CLOCK[(BC_CLOCK.index(face) + BC_TURNS[op]) % 4]
         elif op in BC_MOVES or op == "forward":
@@ -4291,6 +4302,8 @@ def bc_simulate(puzzle, program, routine=None):
         """One question about a square ("tree" asks about Pip's own square)."""
         if see == "edge":
             return not (0 <= look[0] < cols and 0 <= look[1] < rows)
+        if see == "zero":
+            return counter == 0
         if see == "tree":
             return bool(puzzle.get("tree")) and (x, y) == tuple(puzzle["tree"])
         return look in snowmen if see == "snowman" else look in presents and look not in got
@@ -4489,7 +4502,7 @@ def bc_check_puzzle(puzzle, where, need_present=True):
     if "boards" in puzzle:
         if kind != "code" or not 2 <= len(puzzle["boards"]) <= 3 or any(k in puzzle for k in ("presents", "things", "tree")):
             raise SystemExit(f"{where}: \"boards\" holds 2 or 3 maps, and the maps hold the presents, things and tree")
-        own = {"presents", "things", "tree"} | ({"pip", "facing"} if puzzle.get("facing") else set())     # turning puzzles: Pip can start in another place on each map
+        own = {"presents", "things", "tree"} | ({"pip", "facing", "power"} if puzzle.get("facing") else set())     # turning puzzles: Pip can start in another place on each map
         if any(not set(b) <= own for b in puzzle["boards"]):
             raise SystemExit(f"{where}: a map can only have {sorted(own)}")
         if any(b.get("facing", "up") not in BC_CLOCK for b in puzzle["boards"]):
@@ -4510,6 +4523,10 @@ def bc_check_puzzle(puzzle, where, need_present=True):
             raise SystemExit(f"{at}: things can be {sorted(BC_THINGS)}")
         if len(maps) > 1 and not board.get("presents") and not board.get("tree"):
             raise SystemExit(f"{at}: every map needs a present or a tree to go to")
+    powers = [board.get("power") for board in maps]
+    if any(b in BC_POWER or b.endswith("-zero") for b in puzzle.get("blocks", [])) != any(n is not None for n in powers) \
+            or any(n is not None for n in powers) and not all(isinstance(n, int) and 0 <= n <= BC_MOST_POWER for n in powers):
+        raise SystemExit(f"{where}: power blocks need \"power\" (0 to {BC_MOST_POWER}) in the puzzle or on every map, and the other way round")
     if kind == "event":
         return bc_check_event_puzzle(puzzle, where)
     if need_present and len(maps) == 1 and not puzzle.get("presents"):
@@ -4518,7 +4535,7 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
     if any(b not in BC_CODE_BLOCKS for b in puzzle["blocks"]):
         raise SystemExit(f"{where}: unknown block in \"blocks\" (action blocks are only for event puzzles)")
-    turning = {"forward", "if-edge"} | set(BC_TURNS) | {"until-" + s for s in BC_UNTIL_SEE}
+    turning = {"forward", "if-edge", "if-zero"} | set(BC_POWER) | set(BC_TURNS) | {"until-" + s for s in BC_UNTIL_SEE}
     if puzzle.get("facing"):
         if puzzle["facing"] not in BC_CLOCK or "forward" not in puzzle["blocks"] or set(puzzle["blocks"]) & set(BC_MOVES):
             raise SystemExit(f"{where}: \"facing\" is up, right, down or left, with the forward block and no arrow blocks")

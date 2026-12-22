@@ -82,4 +82,21 @@ for y, n in ((156, 2), (252, 5)):                    # the same move with two di
     p.tick(x1, cy, 19)
 c.add(4, "section-4-number.svg", p)
 
+# 5 Pip's Snow Power
+p = Pic("A program that says repeat until power is 0, forward, power down. Pip starts with power 3 and walks three squares while the power goes down to 0")
+VIOLET = ("#ede9fe", "#6d28d9")
+p.rect(14, 14, 452, 126, AMBER, 14); p.text(34, 54, "Repeat until power is 0", 30, True, anchor="start")
+p.rect(34, 72, 186, 56, BLUE, 10); p.text(127, 109, "Forward", 30, True)
+p.rect(234, 72, 214, 56, VIOLET, 10); p.text(341, 109, "Power down", 30, True)
+S = 113
+board(p, 14, 216, 4, 1, S)
+for k in range(4):                                   # the power on each square of the walk: 3, 2, 1, 0
+    cx = 14 + k * S + S / 2
+    p.rect(cx - 32, 154, 64, 54, VIOLET if k < 3 else GREEN, 12); p.text(cx, 195, str(3 - k), 40, True)
+cy, x0, x1 = 216 + S / 2, 14 + S / 2, 14 + 3.5 * S
+p.line(f"M{x0 + 38} {cy}H{x1 - 36}", stroke=BLUE[1])
+p.circle(x0, cy, 32, ("#1f2937", "#0f2a44"), 3); p.poly([(x0 + 18, cy), (x0 - 11, cy - 17), (x0 - 11, cy + 17)], ("#facc15", "#facc15"), 1)
+p.tick(x1, cy, 28)
+c.add(5, "section-5-power.svg", p)
+
 c.patch()

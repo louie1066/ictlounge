@@ -8874,6 +8874,17 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .bc-app--words .bc-magic-card .bc-event-pic { width: 32px; height: 32px; }
   .bc-app--words .bc-magic-card .bc-event-when { font-size: .95rem; }
 }
+/* Section 5: power up and power down (purple like the counter), the two questions about the power, and the power box (the counter
+   box of Pip's Coding Quest, with a bolt), which turns green when the answer is yes. */
+.bc-block--power-up, .bc-block--power-down { background: var(--bc-count); box-shadow: 0 5px 0 var(--bc-count-edge); border-radius: 30px; }
+.bc-block--power-up:active, .bc-block--power-down:active { box-shadow: 0 2px 0 var(--bc-count-edge); }
+.bc-app--words .bc-block--power-up:not(.bc-block--mini), .bc-app--words .bc-block--power-down:not(.bc-block--mini) { width: 96px; }
+.bc-block--until-zero { background: var(--bc-repeat); box-shadow: 0 5px 0 var(--bc-repeat-edge); color: #3b1d00; border-radius: 16px 16px 16px 4px; }
+.bc-block--until-zero:active { box-shadow: 0 2px 0 var(--bc-repeat-edge); }
+.bc-block--if-zero { background: var(--bc-if); box-shadow: 0 5px 0 var(--bc-if-edge); border-radius: 8px 24px 8px 24px; }
+.bc-block--if-zero:active { box-shadow: 0 2px 0 var(--bc-if-edge); }
+.bc-counter--power .bc-counter-label { min-width: 5.8rem; text-align: center; }     /* room for "Is it 0? Yes", so the box keeps its size */
+.bc-counter.is-yes { border-color: #15803d; box-shadow: 0 0 0 5px rgba(21, 128, 61, .45); }
 /* Section picture on a course page: right of the text, desktop only (like .pc-section-pic) */
 .bc-section-pic { display: none; }
 @media (min-width: 1024px) {
