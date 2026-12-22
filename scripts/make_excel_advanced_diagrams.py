@@ -431,6 +431,105 @@ def section_4b():
     write("whole-row-rule.svg", svg("The rule =$D2<5 on A2:D4. In row 3 every cell checks D3, which holds 4, so the whole row is red. The dollar sign locks column D and the row number is free to change", parts))
 
 
+def section_5():
+    """Advanced Lookups. Run: python3 scripts/make_excel_advanced_diagrams.py 5"""
+    boats = [("Route", "Foot", "Bike", "Car"), ("Bay", "6", "9", "24"), ("Cove", "8", "12", "31"), ("Reef", "11", "15", "40")]
+
+    def sheet_(x, y, rows, tint=None, size=22, **kw):
+        """A small sheet. tint: {"B3": BLUE} colours a cell and makes its text bold."""
+        cells = {f"{'ABCDEFG'[c]}{r}": t(v, "right" if v.replace(".", "").isdigit() else "left", r == 1) for r, row in enumerate(rows, 1) for c, v in enumerate(row) if v}
+        tint = tint or {}
+        g, cb = grid(x, y, len(rows[0]), len(rows), size=size, cells={k: v for k, v in cells.items() if k not in tint}, **kw)
+        for k, c in tint.items():
+            bx, by, w, h = cb(k)
+            v, al, _ = cells[k]
+            g += [f'<rect x="{bx + 1}" y="{by + 1}" width="{w - 2}" height="{h - 2}" fill="{c[0]}" stroke="{c[1]}" stroke-width="2"/>', text(bx + 8 if al == "left" else bx + w - 8, by + h / 2 + 7, v, size=size, bold=True, anchor="start" if al == "left" else "end")]
+        return g, cb
+
+    def strong(cb, key, c=AMBER):
+        x, y, w, h = cb(key)
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{c[1]}" stroke-width="5"/>'
+
+    # Course page picture: the Cove row and the Car column meet
+    g, cb = sheet_(24, 56, boats, {"A3": BLUE, "B3": BLUE, "C3": BLUE, "D1": GREEN, "D2": GREEN, "D3": AMBER}, cw=97, rh=42, hw=44, hh=30, size=21)
+    parts = [text(240, 38, "Advanced lookups", size=26, bold=True), *g, strong(cb, "D3"), box(24, 268, 432, 52, AMBER, sw=2), text(240, 302, "=INDEX(\u2026,MATCH,MATCH)", size=25, bold=True, mono=True)]
+    write("section-5-advanced-lookups.svg", svg("A price table with the Cove row and the Car column coloured. They meet at 31. Under it is the formula INDEX with two MATCH functions", parts, h=340, w=480))
+
+    # 1. MATCH gives a position
+    g, cb = sheet_(40, 86, [r[:2] for r in boats], {"A2": GREY_BOX, "A3": AMBER, "A4": GREY_BOX}, cw=118, rh=62, hw=48, hh=34, size=25)
+    parts = [text(320, 50, '=MATCH("Cove",A2:A4,0)', size=33, bold=True, mono=True), *g, strong(cb, "A3")]
+    for k, (r, c) in enumerate(((2, WHITE_BOX), (3, AMBER), (4, WHITE_BOX)), 1):
+        y = cb(f"A{r}")[1]
+        parts += [arrow(f"M378 {y + 31}H338"), box(384, y + 6, 60, 50, c, sw=4 if k == 2 else 2), text(414, y + 42, str(k), size=30, bold=True, mono=True)]
+    parts += [text(456, cb("A3")[1] + 41, "the answer", size=25, bold=True, anchor="start"), text(456, cb("A2")[1] + 39, "start here", size=22, anchor="start"),
+              box(24, 388, 592, 70, GREY_BOX, sw=2), text(320, 418, "Cove is in row 3 of the sheet,", size=24, bold=True), text(320, 447, "but it is number 2 in the range A2:A4.", size=24, bold=True)]
+    write("match-position.svg", svg("=MATCH(\"Cove\",A2:A4,0) looks down A2:A4. Bay is 1, Cove is 2 and Reef is 3, so the answer is 2, even though Cove is in row 3 of the sheet", parts))
+
+    # 2. Nearest match on a number line
+    parts = [text(320, 46, "=MATCH(12,A2:A4,1)", size=33, bold=True, mono=True)]
+    for x, w, n, k, c in ((24, 128, "0", 1, BLUE), (152, 244, "5", 2, AMBER), (396, 220, "20", 3, GREEN)):
+        parts += [box(x, 176, w, 92, c, rx=0, sw=4 if k == 2 else 3), text(x + w / 2, 234, f"position {k}", size=23, bold=True), f'<path d="M{x} 166V282" stroke="{INK}" stroke-width="5"/>', text(x + (6 if k == 1 else 0), 312, n, size=30, bold=True, mono=True)]
+    parts += [box(238, 82, 84, 50, WHITE_BOX), text(280, 117, "12", size=30, bold=True, mono=True), arrow("M280 136V170"), box(24, 340, 592, 114, GREY_BOX, sw=2),
+              text(320, 376, "20 is too big. 5 is the largest value", size=24, bold=True), text(320, 406, "that is not bigger than 12.", size=24, bold=True), text(320, 440, "5 is in position 2, so the answer is 2.", size=23)]
+    write("match-nearest.svg", svg("A number line with bands that start at 0, 5 and 20. The value 12 is between 5 and 20. The largest value that is not bigger than 12 is 5, which is in position 2", parts))
+
+    # 3. INDEX goes down, then across
+    g, cb = sheet_(24, 78, boats, {k: BLUE for k in ("B2", "C2", "D2", "B3", "C3", "B4", "C4", "D4")} | {"D3": AMBER}, cw=100, rh=62, hw=46, hh=34, size=25)
+    yb = cb("D3")[1]
+    parts = [text(320, 50, "=INDEX(B2:D4,2,3)", size=35, bold=True, mono=True), *g, strong(cb, "D3")]
+    parts += [box(488, 92, 128, 84, GREEN), text(552, 126, "row 2", size=25, bold=True), text(552, 158, "go down", size=21), box(488, 190, 128, 84, PURPLE), text(552, 224, "column 3", size=25, bold=True), text(552, 256, "go across", size=21),
+              box(488, 288, 128, 74, AMBER), text(552, 338, "31", size=38, bold=True, mono=True), box(24, 388, 592, 70, GREY_BOX, sw=2), text(320, 418, "Count inside the blue range B2:D4.", size=24, bold=True), text(320, 447, "Its first row is row 2 of the sheet.", size=23)]
+    write("index-down-across.svg", svg("=INDEX(B2:D4,2,3). Inside the range B2:D4, go down to the second row and across to the third column. The cell there is D3 and it holds 31", parts))
+
+    # 4. INDEX with MATCH, answer on the left
+    g, cb = sheet_(110, 92, [("Name", "Town", "Card"), ("Amal", "Ely", "4417"), ("Boris", "Bath", "2096"), ("Carla", "Ely", "5530"), ("Dilip", "York", "3182")],
+                   {"C2": BLUE, "C3": BLUE, "C4": BLUE, "A4": AMBER}, cw=124, rh=48, hw=46, hh=32, size=23)
+    y = cb("A4")[1] + 24
+    parts = [text(320, 40, "=INDEX(A2:A5,", size=29, bold=True, mono=True), text(320, 74, "MATCH(5530,C2:C5,0))", size=29, bold=True, mono=True), *g, strong(cb, "C4", BLUE), strong(cb, "A4"),
+             text(536, 152, "1. MATCH", size=19, bold=True, anchor="start", fill=BLUE[1]), text(536, 178, "goes", size=20, anchor="start"), text(536, 202, "down", size=20, anchor="start"), arrow("M600 162V230", color=BLUE[1]),
+             text(16, 152, "2. INDEX", size=20, bold=True, anchor="start", fill=AMBER[1]), text(16, 176, "answers", size=19, anchor="start"),
+             box(24, 384, 288, 74, BLUE, sw=2), text(168, 415, "MATCH finds 5530", size=23, bold=True), text(168, 445, "in position 3.", size=23), box(328, 384, 288, 74, AMBER, sw=2), text(472, 415, "INDEX takes the", size=23), text(472, 445, "3rd name: Carla.", size=23, bold=True)]
+    write("index-match-left.svg", svg("MATCH goes down the Card column and finds 5530 in position 3. INDEX then takes the third value of the Name column, which is Carla. The answer is to the left of the search column", parts))
+
+    # 5. Two-way lookup
+    g, cb = sheet_(24, 60, boats, {"A3": BLUE, "B3": BLUE, "C3": BLUE, "D1": GREEN, "D2": GREEN, "D3": AMBER}, cw=98, rh=56, hw=44, hh=34, size=25)
+    parts = [text(320, 40, "Where do Cove and Car meet?", size=27, bold=True), *g, strong(cb, "D3"),
+             box(476, 66, 140, 74, GREEN), text(546, 98, "MATCH Car", size=19, bold=True), text(546, 128, "column 3", size=22), box(476, 152, 140, 74, BLUE), text(546, 184, "MATCH Cove", size=19, bold=True), text(546, 214, "row 2", size=22), box(476, 238, 140, 80, AMBER), text(546, 292, "31", size=42, bold=True, mono=True),
+             box(24, 340, 592, 118, GREY_BOX, sw=2), text(44, 376, "=INDEX(B2:D4,", size=25, bold=True, mono=True, anchor="start"), text(44, 410, "  MATCH(\"Cove\",A2:A4,0),", size=25, bold=True, mono=True, anchor="start", fill=BLUE[1]), text(44, 444, "  MATCH(\"Car\",B1:D1,0))", size=25, bold=True, mono=True, anchor="start", fill=GREEN[1]),
+             text(604, 410, "row", size=23, bold=True, anchor="end", fill=BLUE[1]), text(604, 444, "column", size=23, bold=True, anchor="end", fill=GREEN[1])]
+    parts = [p.replace("  MATCH", "\u00a0\u00a0MATCH") for p in parts]
+    write("two-way-lookup.svg", svg("The first MATCH finds Cove in row 2 of the range. The second MATCH finds Car in column 3. INDEX takes the value where they meet, which is 31", parts))
+
+    # 6. LOOKUP: two lists
+    parts = [text(320, 46, "=LOOKUP(24,A2:A4,B2:B4)", size=33, bold=True, mono=True), text(262, 92, "list to search", size=22, bold=True), text(498, 92, "result range", size=22, bold=True)]
+    for k, (a, b) in enumerate((("1", "0%"), ("10", "5%"), ("50", "12%"))):
+        y, hot = 104 + k * 82, k == 1
+        parts += [box(174, y, 176, 68, AMBER if hot else WHITE_BOX, sw=4 if hot else 2), text(262, y + 47, a, size=33, bold=True, mono=True), box(410, y, 176, 68, AMBER if hot else WHITE_BOX, sw=4 if hot else 2), text(498, y + 47, b, size=33, bold=True, mono=True)]
+        if hot:
+            parts += [arrow(f"M356 {y + 34}H402"), box(24, y + 4, 90, 60, BLUE), text(69, y + 46, "24", size=33, bold=True, mono=True), arrow(f"M120 {y + 34}H166")]
+    parts += [box(24, 362, 592, 94, GREY_BOX, sw=2), text(320, 400, "24 is not in the list. 50 is too big, so use 10.", size=24, bold=True), text(320, 436, "The answer is beside it: 5%.", size=24)]
+    write("lookup-two-lists.svg", svg("LOOKUP searches the list 1, 10, 50 for 24. The largest value that is not bigger is 10. It gives the answer from the same place in the second list, which is 5%", parts))
+
+    # 7. TRANSPOSE spills
+    g1, _ = sheet_(24, 78, [("Month", "Sales"), ("Jan", "120"), ("Feb", "95"), ("Mar", "140")], {"A1": BLUE, "A2": BLUE, "A3": BLUE, "A4": BLUE, "B1": GREEN, "B2": GREEN, "B3": GREEN, "B4": GREEN}, cw=88, rh=48, hw=40, hh=30, size=21)
+    parts = [text(132, 58, "4 rows, 2 columns", size=22, bold=True), *g1, arrow("M252 190H298"), text(462, 98, "2 rows, 4 columns", size=22, bold=True)]
+    for r, (row, c) in enumerate(((("Month", "Jan", "Feb", "Mar"), BLUE), (("Sales", "120", "95", "140"), GREEN))):
+        for k, v in enumerate(row):
+            w = 90 if k == 0 else 72
+            x = 308 + (0 if k == 0 else 90 + (k - 1) * 72)
+            parts += [box(x, 114 + r * 62, w, 62, c, rx=0, sw=2), text(x + w / 2, 153 + r * 62, v, size=22, bold=k == 0)]
+    parts += [f'<rect x="308" y="114" width="90" height="62" fill="none" stroke="{AMBER[1]}" stroke-width="6"/>', text(308, 272, "\u2191 The formula is only here.", size=22, bold=True, anchor="start", fill=AMBER[1]),
+              text(320, 362, "=TRANSPOSE(A1:B4)", size=35, bold=True, mono=True), box(24, 386, 592, 72, GREY_BOX, sw=2), text(320, 416, "One formula fills all eight cells.", size=24, bold=True), text(320, 446, "They must be empty, or you see #SPILL!", size=23)]
+    write("transpose-spill.svg", svg("The table A1:B4 has 4 rows and 2 columns. TRANSPOSE typed in one cell fills 2 rows and 4 columns: Month, Jan, Feb, Mar and Sales, 120, 95, 140", parts))
+
+    # 8. Which lookup?
+    parts = [text(320, 42, "Which lookup do I need?", size=28, bold=True)]
+    for k, (a, b, f1, f2, c) in enumerate((("One exact answer", "a code, a name", "XLOOKUP", "or INDEX with MATCH", BLUE), ("A row and a column", "a price table", "INDEX", "with two MATCH functions", GREEN), ("A band", "a grade, a discount", "LOOKUP", "or MATCH with 1", AMBER))):
+        y = 66 + k * 132
+        parts += [box(24, y, 254, 116, c), text(151, y + 52, a, size=25, bold=True), text(151, y + 86, b, size=21), arrow(f"M284 {y + 58}H326"), box(334, y, 282, 116, WHITE_BOX), text(475, y + 54, f1, size=33, bold=True, mono=True), text(475, y + 90, f2, size=20, bold=True)]
+    write("choose-a-lookup.svg", svg("Three jobs and the function for each. One exact answer: XLOOKUP, or INDEX with MATCH. A row and a column: INDEX with two MATCH functions. A band: LOOKUP, or MATCH with 1", parts))
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5"]:
         globals()[f"section_{n}"]()

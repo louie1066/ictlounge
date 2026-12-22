@@ -201,7 +201,7 @@
           else if (c.exact && typeof want === "string" && v !== want) {   // the letters match, so it is a space or a capital letter
             got = k + (v.toLowerCase() === want.toLowerCase() ? " has different capital letters from \"" : " has an extra space. It should be \"") + want + "\"";
           }
-          else if (c.formula && !X.isFormula(cells[k] || "")) { got = k + " is typed, not a formula"; }
+          else if (c.formula && !X.isFormula(cells[k] || "") && !sh.spill(k)) { got = k + " is typed, not a formula"; }
         }
       }
       return { ok: !got, got: got };

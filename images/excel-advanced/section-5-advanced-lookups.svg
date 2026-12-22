@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A price table with the Cove row and the Car column coloured. They meet at 31. Under it is the formula INDEX with two MATCH functions</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <text x="240" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Advanced lookups</text>
+  <rect x="24" y="56" width="432" height="198" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="56" width="432" height="30" fill="#e5e7eb"/>
+  <rect x="24" y="56" width="44" height="198" fill="#e5e7eb"/>
+  <path d="M68 56V254" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M165 56V254" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M262 56V254" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M359 56V254" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M456 56V254" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 86H456" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 128H456" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 170H456" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 212H456" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 254H456" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="116.5" y="77" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="213.5" y="77" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="310.5" y="77" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="407.5" y="77" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D</text>
+  <text x="46.0" y="114.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="46.0" y="156.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="46.0" y="198.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="46.0" y="240.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="76" y="114.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Route</text>
+  <text x="173" y="114.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Foot</text>
+  <text x="270" y="114.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Bike</text>
+  <text x="76" y="156.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Bay</text>
+  <text x="254" y="156.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">6</text>
+  <text x="351" y="156.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">9</text>
+  <text x="76" y="240.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Reef</text>
+  <text x="254" y="240.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">11</text>
+  <text x="351" y="240.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">15</text>
+  <text x="448" y="240.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">40</text>
+  <rect x="69" y="171" width="95" height="40" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="76" y="198.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Cove</text>
+  <rect x="166" y="171" width="95" height="40" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="254" y="198.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <rect x="263" y="171" width="95" height="40" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="351" y="198.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <rect x="360" y="87" width="95" height="40" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="367" y="114.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Car</text>
+  <rect x="360" y="129" width="95" height="40" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="448" y="156.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">24</text>
+  <rect x="360" y="171" width="95" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="448" y="198.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">31</text>
+  <rect x="359" y="170" width="97" height="42" fill="none" stroke="#b45309" stroke-width="5"/>
+  <rect x="24" y="268" width="432" height="52" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="240" y="302" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=INDEX(…,MATCH,MATCH)</text>
+</svg>
