@@ -1,0 +1,3331 @@
+{
+ "lessons": [
+  {
+   "id": "import-a-text-file",
+   "title": "Import a Text File",
+   "summary": "Open a .txt file in Excel and put each field in its own column.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From a text file to a sheet",
+     "html": "<p>Many programs can save their data as a text file. This one counts the visitors to a museum. Each line is one day.</p><!--term--><!--term--><!--term--><ol><li>Look at the file above the sheet. A tab separates the fields.</li><li>Click <strong>Open visits.txt</strong>.</li><li><strong>Tab</strong> is already ticked. Check the preview, then click <strong>Finish</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Text file (.txt)",
+       "say": "A file that holds plain text only, with no colours and no formulas.",
+       "eg": "visits.txt"
+      },
+      {
+       "word": "Field",
+       "say": "One kind of fact, such as a name or a date. Each field gets its own column.",
+       "eg": "Name, Joined, Level"
+      },
+      {
+       "word": "Text Import Wizard",
+       "say": "The steps Excel shows when you open a .txt file.",
+       "eg": "delimiter, column types, Finish"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/text-file-to-columns.svg",
+      "alt": "A text file with the line 0041;Ana;Expert. Each semicolon starts a new field, so 0041, Ana and Expert go in three columns",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {},
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 84,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "visits.txt",
+       "lines": [
+        "Day\tVisitors\tShop",
+        "Mon\t84\t310",
+        "Tue\t67\t255",
+        "Wed\t120\t480",
+        "Thu\t95\t362"
+       ]
+      }
+     },
+     "excel": {
+      "path": "File > Open > Browse",
+      "note": "Change the file type from <strong>All Excel Files</strong> to <strong>Text Files</strong>, then choose the .txt file. Excel shows the wizard in <strong>three steps</strong>. This page puts them in one box."
+     },
+     "after": "<p>Each tab started a new column. The three fields are <strong>Day</strong>, <strong>Visitors</strong> and <strong>Shop</strong>.</p>",
+     "cheat": [
+      {
+       "code": "File > Open > visits.txt",
+       "say": "Starts the Text Import Wizard"
+      }
+     ],
+     "remember": [
+      "Look at the file first to see which delimiter it uses."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Another delimiter",
+     "html": "<p>Not every file uses tabs. Look between the fields in this one.</p><!--term--><ol><li>Click <strong>Open plants.txt</strong>. The preview shows one column.</li><li>Take the tick off <strong>Tab</strong> and tick <strong>Semicolon</strong>. Now there are three columns.</li><li>Click <strong>Finish</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Delimiter",
+       "say": "The character that separates the fields, such as a tab, comma or semicolon.",
+       "eg": "0041;Ana;Expert",
+       "mark": ";"
+      }
+     ],
+     "sheet": {
+      "cells": {},
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 72,
+       "C": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "plants.txt",
+       "lines": [
+        "Plant;Height;Water",
+        "Fern;40;Daily",
+        "Cactus;15;Monthly",
+        "Ivy;90;Weekly",
+        "Orchid;35;Weekly"
+       ]
+      }
+     },
+     "after": "<p>The preview shows the result before you click Finish, so you can try different delimiters safely.</p>",
+     "remember": [
+      "Check the preview. If everything is in one column, you chose the wrong delimiter."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A line in a file is: Lamp/12/9.50. Which delimiter does the file use?",
+     "options": [
+      "/",
+      ".",
+      "A space",
+      "A tab"
+     ],
+     "answer": 0,
+     "explain": "The fields are Lamp, 12 and 9.50. The / is between them. The dot is part of the price.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A comma inside a name",
+     "html": "<p>This file uses commas, but there is a comma <strong>inside</strong> each name too. The file has double quotes round the names.</p><ol><li>Click <strong>Open guests.txt</strong>.</li><li>Choose only <strong>Comma</strong>, then click <strong>Finish</strong>.</li></ol>",
+     "sheet": {
+      "cells": {},
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 108,
+       "B": 60,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "guests.txt",
+       "lines": [
+        "Guest,Table,Meal",
+        "\"Reyes, Ana\",4,Fish",
+        "\"Silva, Bo\",2,Pasta",
+        "\"Novak, Dana\",4,Pasta"
+       ]
+      }
+     },
+     "after": "<p>“Reyes, Ana” stays in one cell. Excel keeps everything between the quotes together, and it does not show the quotes.</p>",
+     "excel": {
+      "path": "File > Save As > Excel Workbook (*.xlsx)",
+      "note": "After you import a .txt file, it is still a text file. The name at the top of the window ends in <strong>.txt</strong>."
+     },
+     "remember": [
+      "Save the file as .xlsx after you import it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A file uses semicolons, and there are no commas in it. You tick only Comma. How many columns does the preview show?",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "One for each semicolon"
+     ],
+     "answer": 0,
+     "explain": "Excel finds no commas, so it cannot split the lines. Everything stays in one column.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps to import a file with the line Ben;14;Judo.",
+     "code": [
+      "1. Look at the [[file]]",
+      "2. Choose the [[semicolon]] as the delimiter",
+      "3. Check the [[preview]]",
+      "4. Click [[Finish]]"
+     ],
+     "extra": [
+      "comma",
+      "formula"
+     ],
+     "explain": "Look first, choose, check, then finish."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the bike shop",
+     "html": "<p>Import <strong>parts.txt</strong>, so that each field is in its own column. The delimiter is not in the list, so type it in the <strong>Other</strong> box.</p>",
+     "sheet": {
+      "cells": {},
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 64,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "parts.txt",
+       "lines": [
+        "Part|Size|Stock",
+        "Tyre|26|14",
+        "Chain|9|30",
+        "Pedal|10|8",
+        "Saddle|7|5"
+       ]
+      }
+     },
+     "hint": "The delimiter is the line |. You can copy it from the file. Take the tick off Tab.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A1:C5",
+       "label": "A1:C5 shows the three fields in three columns",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Part",
+         "Size",
+         "Stock"
+        ],
+        [
+         "Tyre",
+         26,
+         14
+        ],
+        [
+         "Chain",
+         9,
+         30
+        ],
+        [
+         "Pedal",
+         10,
+         8
+        ],
+        [
+         "Saddle",
+         7,
+         5
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Import: Other |"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one wide column",
+     "html": "<p>Someone imported <strong>pets.txt</strong> with the wrong delimiter, so all the data is in column A. Import the file again and get it right.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Pet;Type;Age",
+       "A2": "Rolo;Dog;4",
+       "A3": "Misty;Cat;9",
+       "A4": "Bean;Rabbit;2"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 116,
+       "B": 72,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "pets.txt",
+       "lines": [
+        "Pet;Type;Age",
+        "Rolo;Dog;4",
+        "Misty;Cat;9",
+        "Bean;Rabbit;2"
+       ]
+      }
+     },
+     "hint": "What is between Rolo and Dog in the file?",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A1:C4",
+       "label": "A1:C4 shows the three fields in three columns",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Pet",
+         "Type",
+         "Age"
+        ],
+        [
+         "Rolo",
+         "Dog",
+         4
+        ],
+        [
+         "Misty",
+         "Cat",
+         9
+        ],
+        [
+         "Bean",
+         "Rabbit",
+         2
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Import: Semicolon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choose-the-column-types",
+   "title": "Choose the Column Types",
+   "summary": "Keep the zeros in codes and get the day and month right when you import a file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where did the zeros go?",
+     "html": "<p>The codes in this file start with zeros. Excel thinks that they are numbers, and a number does not need zeros at the start.</p><!--term--><!--term--><ol><li>Click <strong>Open clubs.txt</strong>, then <strong>Finish</strong>. Look at column A: 0041 is now 41.</li><li>Open the file again. Above the first and third columns of the preview, choose <strong>Text</strong>. Click <strong>Finish</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Column data format",
+       "say": "Tells Excel to treat a column as General, Text or Date.",
+       "eg": "Date: DMY"
+      },
+      {
+       "word": "Leading zero",
+       "say": "A zero at the start of a code, such as 0041.",
+       "eg": "0041",
+       "mark": "00"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/column-types.svg",
+      "alt": "The code 0041 imported in two ways. As General it becomes the number 41. As Text it stays 0041",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {},
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 84,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "clubs.txt",
+       "lines": [
+        "Code\tClub\tPhone",
+        "0041\tChess\t020555",
+        "0107\tDrama\t020871",
+        "0230\tRobotics\t020449"
+       ]
+      }
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: plan the columns",
+      "note": "Before you click <strong>Finish</strong>, look at every column. Codes and phone numbers are <strong>Text</strong>. Dates need the order that is in the file."
+     },
+     "after": "<p>Now the codes and the phone numbers have their zeros. They are on the <strong>left</strong> of their cells, because Excel treats them as text. You never add up codes, so text is the right type.</p>",
+     "cheat": [
+      {
+       "code": "Column data format: Text",
+       "say": "Keeps the zeros in 0041"
+      },
+      {
+       "code": "Do not import (skip)",
+       "say": "Leaves a column out"
+      }
+     ],
+     "remember": [
+      "Import codes and phone numbers as Text, or Excel removes the leading zeros."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Day first or month first?",
+     "html": "<p>This file comes from the USA, where the <strong>month</strong> comes first. The last trip shows it: 09/25/2027 cannot be day 9 of month 25.</p><ol><li>Click <strong>Open trips.txt</strong> and choose <strong>Semicolon</strong>.</li><li>Above the second column, choose <strong>Date: MDY</strong> (month, day, year). Click <strong>Finish</strong>.</li></ol>",
+     "sheet": {
+      "cells": {},
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 96,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "trips.txt",
+       "lines": [
+        "Trip;Date;Seats",
+        "Castle;03/04/2027;40",
+        "Aquarium;05/11/2027;32",
+        "Theatre;09/25/2027;28"
+       ]
+      }
+     },
+     "after": "<p>This sheet shows the day first, so the castle trip is now <strong>04/03/2027</strong>, which is 4 March. With <strong>DMY</strong> it would be 3 April, and you would miss the trip.</p>",
+     "cheat": [
+      {
+       "code": "Date: DMY",
+       "say": "The file has the day first"
+      },
+      {
+       "code": "Date: MDY",
+       "say": "The file has the month first"
+      }
+     ],
+     "remember": [
+      "Choose the date order that the file uses, such as DMY. The wrong order can swap the day and the month."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A file has the day first. It holds 07/08/2027, which is 7 August. You choose MDY by mistake. Which date does Excel store?",
+     "options": [
+      "8 July 2027",
+      "7 August 2027",
+      "It stays as text",
+      "7 July 2027"
+     ],
+     "answer": 0,
+     "explain": "MDY reads 07 as the month and 08 as the day. There is no warning, because 8 July is a real date.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What about a CSV file?",
+     "html": "<p>Excel opens a <strong>.csv</strong> file at once. It splits the fields at the commas and chooses every type itself. That is quick, but 0041 becomes 41.</p><p>If a .csv file holds codes or phone numbers, import it another way.</p>",
+     "excel": {
+      "path": "Data > Get & Transform Data > From Text/CSV",
+      "note": "This newer way uses a tool called <strong>Power Query</strong>. It works for .txt and .csv files. To use the wizard with a .csv file, change the end of its name to <strong>.txt</strong> first."
+     },
+     "remember": [
+      "A .csv file opens without the wizard, so you cannot choose the column types."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A file has the fields Phone, Age, Height and Score. Which field must you import as Text?",
+     "options": [
+      "Phone",
+      "Age",
+      "Height",
+      "Score"
+     ],
+     "answer": 0,
+     "explain": "A phone number can start with 0, and you never do maths with it. The other three are real numbers.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Choose the type for each field.",
+     "code": [
+      "0093 (a member number): [[Text]]",
+      "25/12/2027: [[Date: DMY]]",
+      "12/25/2027: [[Date: MDY]]",
+      "14.5 (a weight): [[General]]"
+     ],
+     "extra": [
+      "Date: YMD"
+     ],
+     "explain": "There is no month 25, so 25 must be the day. A weight is an ordinary number."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the staff list",
+     "html": "<p>Import <strong>staff.txt</strong>. Keep the zeros in the <strong>ID</strong>. The dates in the file have the <strong>day first</strong>.</p>",
+     "sheet": {
+      "cells": {},
+      "cols": 5,
+      "rows": 5,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 56,
+       "B": 72,
+       "C": 96,
+       "D": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "txt": {
+       "name": "staff.txt",
+       "lines": [
+        "ID;Name;Started;Hours",
+        "007;Ruth;05/01/2026;20",
+        "012;Omar;12/03/2026;35",
+        "031;Lena;28/06/2026;16"
+       ]
+      }
+     },
+     "hint": "Choose Semicolon first. Then set the first column to Text and the third to Date: DMY.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:A4",
+       "label": "The IDs have their zeros",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "007"
+        ],
+        [
+         "012"
+        ],
+        [
+         "031"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C2:C4",
+       "label": "The dates have the right day and month",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         46027
+        ],
+        [
+         46093
+        ],
+        [
+         46201
+        ]
+       ],
+       "show": "dd/mm/yyyy"
+      },
+      {
+       "type": "values",
+       "cell": "D1:D4",
+       "label": "The hours are numbers in column D",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Hours"
+        ],
+        [
+         20
+        ],
+        [
+         35
+        ],
+        [
+         16
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Import: Semicolon, 1 Text, 3 Date DMY"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: lost zeros, swapped dates",
+     "html": "<p>Someone imported <strong>keys.txt</strong> in a hurry. The key numbers lost their zeros, and the first key was cut on <strong>2 August</strong>, not 8 February. Import the file again with the right types.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Key",
+       "B1": "Room",
+       "C1": "Cut on",
+       "A2": "16",
+       "B2": "Office",
+       "C2": "08/02/2026",
+       "A3": "9",
+       "B3": "Kitchen",
+       "C3": "'14/08/2026",
+       "A4": "120",
+       "B4": "Garage",
+       "C4": "09/07/2026"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 80,
+       "C": 96
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "keys.txt",
+       "lines": [
+        "Key;Room;Cut on",
+        "0016;Office;02/08/2026",
+        "0009;Kitchen;14/08/2026",
+        "0120;Garage;07/09/2026"
+       ]
+      }
+     },
+     "hint": "Column 1 is a code. In the file, is the first number of 14/08/2026 a day or a month?",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:A4",
+       "label": "The key numbers have their zeros",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "0016"
+        ],
+        [
+         "0009"
+        ],
+        [
+         "0120"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C2:C4",
+       "label": "The dates have the right day and month",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         46236
+        ],
+        [
+         46248
+        ],
+        [
+         46272
+        ]
+       ],
+       "show": "dd/mm/yyyy"
+      }
+     ],
+     "solution": [
+      "Import: Semicolon, 1 Text, 3 Date DMY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "split-into-fields",
+   "title": "Split into Fields",
+   "summary": "Use Text to Columns to split one column into several, at a space, a comma or a set position.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two fields in one cell",
+     "html": "<p>These names hold two fields: a first name and a surname. In Section 2 you used formulas to take text apart. This tool is quicker when you need it only once.</p><!--term--><!--term--><ol><li>Select <strong>A2:A5</strong> and click <strong>Text to Columns</strong>.</li><li>Take the tick off <strong>Tab</strong> and tick <strong>Space</strong>.</li><li>Change the <strong>Destination</strong> to <strong>B2</strong>. Click <strong>Finish</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Text to Columns",
+       "say": "Splits the text in one column into several columns.",
+       "eg": "Ana Reyes becomes Ana and Reyes"
+      },
+      {
+       "word": "Destination",
+       "say": "The first cell where the split data will go.",
+       "eg": "B2"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/text-to-columns.svg",
+      "alt": "Ana Reyes is in A2. Text to Columns splits it at the space. With the Destination B2, Ana goes in B2 and Reyes in C2, and A2 does not change",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "First name",
+       "C1": "Surname",
+       "A2": "Ana Reyes",
+       "A3": "Bo Silva",
+       "A4": "Dana Novak",
+       "A5": "Kofi Mensah"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 108,
+       "B": 92,
+       "C": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "excel": {
+      "path": "Data > Data Tools > Text to Columns",
+      "note": "Step 1 asks for <strong>Delimited</strong> or <strong>Fixed width</strong>. The <strong>Destination</strong> box is in step 3."
+     },
+     "after": "<p>The first names start in B2, the surnames are beside them, and column A is still there.</p>",
+     "cheat": [
+      {
+       "code": "Data > Text to Columns",
+       "say": "Split one column into several"
+      }
+     ],
+     "remember": [
+      "Text to Columns replaces the original column unless you change the Destination."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Something in the way",
+     "html": "<p>Column A holds a size and a colour. Column B already holds the prices.</p><ol><li>Select <strong>A2:A4</strong> and click <strong>Text to Columns</strong>. Take the tick off <strong>Tab</strong> and type <strong>-</strong> in the <strong>Other</strong> box. Do not change the Destination.</li><li>Click <strong>Finish</strong> and read the warning. Click <strong>Cancel</strong>.</li><li>Do it again with the Destination <strong>D2</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "T-shirt",
+       "B1": "Price",
+       "A2": "M-Red",
+       "B2": "12",
+       "A3": "L-Blue",
+       "B3": "14",
+       "A4": "S-Green",
+       "B4": "11"
+      },
+      "cols": 6,
+      "rows": 5,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 60,
+       "C": 40,
+       "D": 72,
+       "E": 72
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "after": "<p>If you click OK at the warning, the colours replace the prices. <kbd>Ctrl</kbd> + <kbd>Z</kbd> or the <strong>Undo</strong> button brings them back.</p>",
+     "remember": [
+      "Leave enough empty columns on the right, or the split data can replace what is there."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "No delimiter at all",
+     "html": "<p>Each flight code has <strong>two letters</strong>, then a number. There is nothing between them, but the split is always in the same place.</p><!--term--><ol><li>Select <strong>A2:A4</strong>, click <strong>Text to Columns</strong> and choose <strong>Fixed width</strong>.</li><li>Type <strong>2</strong>, because the split comes after character 2.</li><li>Set the second column to <strong>Text</strong> and the Destination to <strong>B2</strong>. Click <strong>Finish</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Fixed width",
+       "say": "Splits the text at set positions, not at a delimiter.",
+       "eg": "LX0417 becomes LX and 0417"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Flight",
+       "B1": "Airline",
+       "C1": "Number",
+       "A2": "LX0417",
+       "A3": "BR0902",
+       "A4": "KM1160"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 72,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "excel": {
+      "path": "Data > Data Tools > Text to Columns > Fixed width",
+      "note": "Click in the preview to add a line where the text must split. Double-click a line to remove it."
+     },
+     "after": "<p>The airline is in B and the number is in C. You chose Text, so 0417 kept its zero.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2 holds Silva, Bo with a space after the comma. You split it with only Comma ticked. What is in the second cell?",
+     "options": [
+      "Bo with a space before it",
+      "Bo with no spaces",
+      "Silva",
+      "A comma, then Bo"
+     ],
+     "answer": 0,
+     "explain": "Excel splits at the comma and keeps the space. Tick Comma and Space together, and tick Treat consecutive delimiters as one, to get a clean Bo.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "A tool or a formula?",
+     "html": "<p>B2 and C2 came from Text to Columns. <strong>D2</strong> holds a formula that takes the city out of A2.</p><p>Change <strong>A2</strong> to <strong>Rome-IT</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Airport",
+       "B1": "City",
+       "C1": "Country",
+       "D1": "City (formula)",
+       "A2": "Paris-FR",
+       "B2": "Paris",
+       "C2": "FR",
+       "D2": "=LEFT(A2,FIND(\"-\",A2)-1)"
+      },
+      "cols": 4,
+      "rows": 4,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 72,
+       "C": 76,
+       "D": 116
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "target": [
+       "A2"
+      ]
+     },
+     "after": "<p>D2 shows <strong>Rome</strong>, but B2 still shows <strong>Paris</strong>. Use a formula if the data will change. Use Text to Columns for a job you do once.</p>",
+     "remember": [
+      "Text to Columns does not update. If the original text changes, split it again."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Choose the setting for each column of data.",
+     "code": [
+      "Oslo/NO: Delimited, Other [[/]]",
+      "Ana Reyes: Delimited, [[Space]]",
+      "AB1234: [[Fixed width]]"
+     ],
+     "extra": [
+      "Comma",
+      "Tab"
+     ],
+     "explain": "AB1234 has no delimiter, so split it at a set position."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the team list",
+     "html": "<p>Split the names in <strong>A2:A6</strong>. The surnames go in column B and the first names in column C. There must be no extra spaces, and the teams in column D must not change.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Surname",
+       "C1": "First name",
+       "D1": "Team",
+       "A2": "Haddad, Elias",
+       "D2": "Red",
+       "A3": "Moreau, Fleur",
+       "D3": "Blue",
+       "A4": "Okoro, Chidi",
+       "D4": "Blue",
+       "A5": "Tan, Mei",
+       "D5": "Red",
+       "A6": "Lund, Piet",
+       "D6": "Green"
+      },
+      "cols": 5,
+      "rows": 7,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 116,
+       "B": 84,
+       "C": 92,
+       "D": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "hint": "Tick Comma and Space, and Treat consecutive delimiters as one. The Destination is B2.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:C6",
+       "label": "B2:C6 shows the surnames and first names with no extra spaces",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Haddad",
+         "Elias"
+        ],
+        [
+         "Moreau",
+         "Fleur"
+        ],
+        [
+         "Okoro",
+         "Chidi"
+        ],
+        [
+         "Tan",
+         "Mei"
+        ],
+        [
+         "Lund",
+         "Piet"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "The teams have not changed",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Red"
+        ],
+        [
+         "Blue"
+        ],
+        [
+         "Blue"
+        ],
+        [
+         "Red"
+        ],
+        [
+         "Green"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Split A2:A6 by Comma and Space, one, to B2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the short seat numbers",
+     "html": "<p>Each ticket code is a <strong>one-letter</strong> block and a <strong>three-digit</strong> seat. After the split, seat 007 became 7. Split <strong>A2:A5</strong> again, so that column C keeps the zeros.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Ticket",
+       "B1": "Block",
+       "C1": "Seat",
+       "A2": "C007",
+       "B2": "C",
+       "C2": "7",
+       "A3": "A112",
+       "B3": "A",
+       "C3": "112",
+       "A4": "B034",
+       "B4": "B",
+       "C4": "34",
+       "A5": "A005",
+       "B5": "A",
+       "C5": "5"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "hint": "Choose Fixed width and split after character 1. What type must the second column be? This time you do want to replace the old data.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:C5",
+       "label": "B2:C5 shows the block and the three-digit seat",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "C",
+         "007"
+        ],
+        [
+         "A",
+         "112"
+        ],
+        [
+         "B",
+         "034"
+        ],
+        [
+         "A",
+         "005"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A2:A5",
+       "label": "The ticket codes in column A have not changed",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "C007"
+        ],
+        [
+         "A112"
+        ],
+        [
+         "B034"
+        ],
+        [
+         "A005"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Split A2:A5 at 1 to B2, 2 Text"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combine-fields",
+   "title": "Combine Fields",
+   "summary": "Join two fields into one, then keep the answers and remove the columns you do not need.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Join two columns",
+     "html": "<p>A badge printer needs the full name in one column. You know how to join text with &amp;.</p><!--term--><p>In <strong>C2</strong>, type <strong>=A2&amp;\" \"&amp;B2</strong>. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "Helper column",
+       "say": "An extra column that holds a formula while you work.",
+       "eg": "=B2&\" \"&A2"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "First name",
+       "B1": "Surname",
+       "C1": "Full name",
+       "A2": "Ana",
+       "B2": "Reyes",
+       "A3": "Bo",
+       "B3": "Silva",
+       "A4": "Mei",
+       "B4": "Tan"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 80,
+       "C": 112
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true,
+      "insdel": true
+     },
+     "after": "<p>Column C is a helper column. It shows the full names, but its formulas still need columns A and B.</p>",
+     "cheat": [
+      {
+       "code": "=A2&\" \"&B2",
+       "say": "Join two fields with a space between them"
+      }
+     ],
+     "remember": [
+      "Use &amp; to combine fields, and add the space or dash yourself."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keep the answers, lose the formulas",
+     "html": "<p>Now you want only the full names.</p><!--term--><ol><li>Select <strong>C2:C4</strong> and copy it.</li><li>Leave the same cells selected and click <strong>Paste Values</strong>. Look at the formula bar: C2 now holds the name.</li><li>Click <strong>A1</strong>, then click <strong>Delete Column</strong> two times.</li></ol>",
+     "terms": [
+      {
+       "word": "Paste Values",
+       "say": "Pastes the answers without the formulas.",
+       "eg": "Ana Reyes, not =A2&\" \"&B2"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/paste-values.svg",
+      "alt": "Before Paste Values, C2 holds a formula that needs A2 and B2. After it, C2 holds the text Ana Reyes, so columns A and B can be deleted",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "First name",
+       "B1": "Surname",
+       "C1": "Full name",
+       "A2": "Ana",
+       "B2": "Reyes",
+       "A3": "Bo",
+       "B3": "Silva",
+       "A4": "Mei",
+       "B4": "Tan",
+       "C2": "=A2&\" \"&B2",
+       "C3": "=A3&\" \"&B3",
+       "C4": "=A4&\" \"&B4"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 112,
+       "B": 80,
+       "C": 112
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "insdel": true
+     },
+     "excel": {
+      "path": "Home > Paste > Values",
+      "win": "Ctrl + Shift + V",
+      "note": "In <strong>older Excel</strong>, use <strong>Paste Special > Values</strong>. On a Mac, press <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>V</kbd> to open Paste Special."
+     },
+     "after": "<p>The full names are now in column A, and nothing is broken. Press <strong>Undo</strong> until the formulas are back, then delete the columns <strong>without</strong> Paste Values. Every name turns into <strong>#REF!</strong>.</p>",
+     "cheat": [
+      {
+       "code": "Paste Values",
+       "say": "Keep the answers, not the formulas"
+      }
+     ],
+     "remember": [
+      "Paste the values before you delete the original columns, or the formulas show #REF!."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "D2 holds =B2&C2. You delete column B. What does D2 show? (It is in column C now.)",
+     "options": [
+      "#REF!",
+      "The same text as before",
+      "#VALUE!",
+      "Only the text from the other column"
+     ],
+     "answer": 0,
+     "explain": "The formula needs a cell that is gone. Paste the values first, and the text stays.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "A2 holds Oslo and B2 holds Norway. Make: Oslo, Norway",
+     "code": [
+      "=[[A2]][[&]][[\", \"]][[&]][[B2]]"
+     ],
+     "extra": [
+      "\",\"",
+      "+"
+     ],
+     "explain": "The comma and the space go inside quotes. Without the space you get Oslo,Norway."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: locker labels",
+     "html": "<p>In <strong>C2:C5</strong>, combine the block and the number with a dash, such as <strong>N-07</strong>. Then turn the formulas in <strong>C2:C5</strong> into values.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Block",
+       "B1": "Number",
+       "C1": "Label",
+       "A2": "N",
+       "B2": "'07",
+       "A3": "N",
+       "B3": "'18",
+       "A4": "S",
+       "B4": "'03",
+       "A5": "E",
+       "B5": "'22"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 76,
+       "C": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "fill": true
+     },
+     "hint": "Start with =A2&\"-\"&B2 and fill it down. Then copy C2:C5 and paste the values into the same cells.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "C2:C5",
+       "label": "C2:C5 shows the labels",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "N-07"
+        ],
+        [
+         "N-18"
+        ],
+        [
+         "S-03"
+        ],
+        [
+         "E-22"
+        ]
+       ]
+      },
+      {
+       "type": "no_formulas",
+       "cell": "C2:C5",
+       "label": "C2:C5 holds values, not formulas",
+       "fail": "{got}."
+      }
+     ],
+     "solution": [
+      "C2: =A2&\"-\"&B2",
+      "C3: =A3&\"-\"&B3",
+      "C4: =A4&\"-\"&B4",
+      "C5: =A5&\"-\"&B5",
+      "Paste values C2:C5 to C2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: broken file names",
+     "html": "<p>Column C should show file names such as <strong>plan v2.docx</strong>, with a space before the v. Fix the formulas in <strong>C2:C4</strong>. Do not change them into values.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "File",
+       "B1": "Version",
+       "C1": "File name",
+       "A2": "plan",
+       "B2": "2",
+       "A3": "poster",
+       "B3": "1",
+       "A4": "budget",
+       "B4": "4",
+       "C2": "=A2&\"v\"&B2&\"docx\"",
+       "C3": "=A3&\"v\"&B3&\"docx\"",
+       "C4": "=A4&\"v\"&B4&\"docx\""
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 120
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true
+     },
+     "hint": "Look inside the quotes. Two characters are missing: a space and a dot.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "C2:C4",
+       "label": "C2:C4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "plan v2.docx"
+        ],
+        [
+         "poster v1.docx"
+        ],
+        [
+         "budget v4.docx"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =A2&\" v\"&B2&\".docx\"",
+      "C3: =A3&\" v\"&B3&\".docx\"",
+      "C4: =A4&\" v\"&B4&\".docx\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-and-fix-mistakes",
+   "title": "Find and Fix Mistakes",
+   "summary": "Spot words that are written in different ways, then fix them all at once.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "See every spelling",
+     "html": "<p>A club wants to order T-shirts. People typed their own size, so there are several ways to write <strong>Medium</strong>.</p><!--term--><!--term--><p>Click the arrow in <strong>B1</strong> and look at the list. Then click <strong>Cancel</strong>.</p>",
+     "terms": [
+      {
+       "word": "Data cleaning",
+       "say": "Finding and fixing mistakes in data before you use it.",
+       "eg": "Med becomes Medium"
+      },
+      {
+       "word": "Inconsistent data",
+       "say": "The same thing written in different ways, such as Yes, Y and yes.",
+       "eg": "Medium, Med, M"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Size",
+       "A2": "Ana",
+       "B2": "Medium",
+       "A3": "Bo",
+       "B3": "Med",
+       "A4": "Chidi",
+       "B4": "Large",
+       "A5": "Dana",
+       "B5": "Medium",
+       "A6": "Elias",
+       "B6": "M",
+       "A7": "Fleur",
+       "B7": "Large",
+       "A8": "Kofi",
+       "B8": "Med"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "replace"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 92
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": true,
+      "filter": {
+       "box": "A1:B8",
+       "crit": {}
+      }
+     },
+     "excel": {
+      "mouse": "Right-click the sheet tab, then choose Move or Copy. Tick Create a copy.",
+      "note": "Clean the copy. If something goes wrong, the original is still there."
+     },
+     "after": "<p>The list shows <strong>Large</strong>, <strong>M</strong>, <strong>Med</strong> and <strong>Medium</strong>. The last three mean the same size. COUNTIF would count them separately, so the shop would send the wrong number of shirts.</p>",
+     "remember": [
+      "Keep a copy of the original data before you clean it.",
+      "Use a filter list to see every different spelling in a column."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Change them all",
+     "html": "<p>Do not change the cells one by one.</p><!--term--><ol><li>Select <strong>B2:B8</strong> and click <strong>Replace…</strong></li><li>Find <strong>Med</strong> and replace it with <strong>Medium</strong>. Click <strong>Replace All</strong>. Look at Ana: her size is now Mediumium!</li><li>Click <strong>Undo</strong>. Do it again, but tick <strong>Match entire cell contents</strong>.</li><li>Now change <strong>M</strong> to <strong>Medium</strong> in the same way.</li></ol>",
+     "terms": [
+      {
+       "word": "Replace All",
+       "say": "Changes every match in one go.",
+       "eg": "Find Med, replace with Medium"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/replace-whole-cell.svg",
+      "alt": "Replace Med with Medium. Without the tick, Med becomes Medium, but Medium becomes Mediumium. With Match entire cell contents, only the cell that holds just Med changes",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Size",
+       "A2": "Ana",
+       "B2": "Medium",
+       "A3": "Bo",
+       "B3": "Med",
+       "A4": "Chidi",
+       "B4": "Large",
+       "A5": "Dana",
+       "B5": "Medium",
+       "A6": "Elias",
+       "B6": "M",
+       "A7": "Fleur",
+       "B7": "Large",
+       "A8": "Kofi",
+       "B8": "Med"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "replace"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 104
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "excel": {
+      "path": "Home > Find & Select > Replace",
+      "win": "Ctrl + H",
+      "note": "Click <strong>Options</strong> to see <strong>Match case</strong> and <strong>Match entire cell contents</strong>. On a Mac, press <kbd>Control</kbd> + <kbd>H</kbd>."
+     },
+     "after": "<p>Now there are only two sizes: Medium and Large. The first time went wrong because the word <strong>Med</strong>ium starts with Med.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl + H",
+       "say": "Replace a word everywhere"
+      }
+     ],
+     "remember": [
+      "Replace All can change part of a longer word. Tick \"Match entire cell contents\" to change whole cells only."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2 holds Catalogue. You replace cat with dog, and Match entire cell contents is off. What does A2 show?",
+     "options": [
+      "dogalogue",
+      "Catalogue",
+      "dog",
+      "Dogalogue"
+     ],
+     "answer": 0,
+     "explain": "Capital letters do not matter unless you tick Match case, so Cat is a match. Excel types dog exactly as you wrote it.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Spaces you cannot see",
+     "html": "<p>Two of these towns have extra spaces, so COUNTIF finds only one <strong>York</strong>. Use a helper column with TRIM, then put the clean text back.</p><ol><li>In <strong>B2</strong>, type <strong>=TRIM(A2)</strong>. Fill it down to B5.</li><li>Copy <strong>B2:B5</strong>. Click <strong>A2</strong>, then click <strong>Paste Values</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Clean",
+       "D1": "York",
+       "A2": " York",
+       "D2": "=COUNTIF(A2:A5,\"York\")",
+       "A3": "Leeds",
+       "A4": "York ",
+       "A5": "York"
+      },
+      "cols": 5,
+      "rows": 6,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 80,
+       "C": 32,
+       "D": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "D1"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "fill": true
+     },
+     "after": "<p>The count goes from <strong>1</strong> to <strong>3</strong>. You do not need the helper column any more, so you can empty it.</p>",
+     "cheat": [
+      {
+       "code": "=TRIM(A2)",
+       "say": "Then Paste Values over the original"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Column C should hold Yes or No. Which list shows inconsistent data?",
+     "options": [
+      "Yes, No, Y, No",
+      "Yes, No, No, Yes",
+      "No, No, No, No",
+      "Yes, Yes, Yes, No"
+     ],
+     "answer": 0,
+     "explain": "Y means Yes, but Excel sees a different word. The other lists use only the two agreed words. It is fine if every answer is No.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Change the grade B to Good in C2:C30. The word Biology is in the same column, and it must not change.",
+     "code": [
+      "1. Select [[C2:C30]]",
+      "2. Find what: [[B]]",
+      "3. Replace with: [[Good]]",
+      "4. Tick [[Match entire cell contents]]"
+     ],
+     "extra": [
+      "Match case",
+      "Biology"
+     ],
+     "explain": "Match case would still change the B in Biology. Only a cell that holds just B must change."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the lunch survey",
+     "html": "<p>The answers in <strong>B2:B9</strong> are written in different ways. Change them, so that every answer is <strong>Yes</strong> or <strong>No</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Lunch?",
+       "A2": "Ada",
+       "B2": "Yes",
+       "A3": "Ben",
+       "B3": "Y",
+       "A4": "Cleo",
+       "B4": "No",
+       "A5": "Drew",
+       "B5": "N",
+       "A6": "Eve",
+       "B6": "Y",
+       "A7": "Finn",
+       "B7": "Nope",
+       "A8": "Gita",
+       "B8": "Yes",
+       "A9": "Hugo",
+       "B9": "N"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "replace"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "hint": "Replace Y with Yes, N with No and Nope with No. Tick Match entire cell contents each time.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:B9",
+       "label": "Every answer is Yes or No, and no answer has changed its meaning",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Yes"
+        ],
+        [
+         "Yes"
+        ],
+        [
+         "No"
+        ],
+        [
+         "No"
+        ],
+        [
+         "Yes"
+        ],
+        [
+         "No"
+        ],
+        [
+         "Yes"
+        ],
+        [
+         "No"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A2:A9",
+       "label": "The names have not changed",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Ada"
+        ],
+        [
+         "Ben"
+        ],
+        [
+         "Cleo"
+        ],
+        [
+         "Drew"
+        ],
+        [
+         "Eve"
+        ],
+        [
+         "Finn"
+        ],
+        [
+         "Gita"
+        ],
+        [
+         "Hugo"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Replace \"Y\" with \"Yes\" in B2:B9 (whole cell)",
+      "Replace \"N\" with \"No\" in B2:B9 (whole cell)",
+      "Replace \"Nope\" with \"No\" in B2:B9 (whole cell)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: strange streets",
+     "html": "<p>Someone replaced <strong>St</strong> with <strong>Street</strong> everywhere. Mill Street is right, but <strong>Station Street</strong> and <strong>Stone Street</strong> are not. Repair <strong>A2:A6</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Address",
+       "A2": "Mill Street",
+       "A3": "Streetation Street",
+       "A4": "Streetone Street",
+       "A5": "Hill Street",
+       "A6": "Streetation Street"
+      },
+      "cols": 3,
+      "rows": 7,
+      "adv": [
+       "replace"
+      ],
+      "widths": {
+       "A": 156
+      },
+      "bold": [
+       "A1"
+      ]
+     },
+     "hint": "Replace Streetation with Station. Then do the same for Streetone.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:A6",
+       "label": "Every street name is right",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Mill Street"
+        ],
+        [
+         "Station Street"
+        ],
+        [
+         "Stone Street"
+        ],
+        [
+         "Hill Street"
+        ],
+        [
+         "Station Street"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Replace \"Streetation\" with \"Station\"",
+      "Replace \"Streetone\" with \"Stone\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "remove-duplicates",
+   "title": "Remove Duplicates",
+   "summary": "Delete records that are in the list twice, without losing real ones.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same record twice",
+     "html": "<p>Some people clicked <strong>Send</strong> twice, so they are in this list twice.</p><!--term--><!--term--><ol><li>Click any cell in the table, then <strong>Remove Duplicates</strong>.</li><li>Leave both columns ticked and click <strong>OK</strong>. Read the message under the sheet.</li></ol>",
+     "terms": [
+      {
+       "word": "Duplicate",
+       "say": "A record that is in the list more than once.",
+       "eg": "Ana, Art and Ana, Art"
+      },
+      {
+       "word": "Remove Duplicates",
+       "say": "Deletes repeated rows and keeps the first one.",
+       "eg": "Data > Remove Duplicates"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "A2": "Ana",
+       "B2": "Art",
+       "A3": "Bo",
+       "B3": "Judo",
+       "A4": "ANA",
+       "B4": "Art",
+       "A5": "Ana",
+       "B5": "Judo",
+       "A6": "Bo",
+       "B6": "Judo"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "dups"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "excel": {
+      "path": "Data > Data Tools > Remove Duplicates",
+      "note": "To look before you delete, use <strong>Home > Conditional Formatting > Highlight Cells Rules > Duplicate Values</strong>. It colours the repeated values."
+     },
+     "after": "<p>Two rows are gone. <strong>Ana, Judo</strong> is still there, because it is not the same as Ana, Art. The rows below moved up.</p>",
+     "cheat": [
+      {
+       "code": "Data > Remove Duplicates",
+       "say": "Keeps the first of each record"
+      }
+     ],
+     "remember": [
+      "Capital letters make no difference: ANA and Ana count as duplicates."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why is it still there?",
+     "html": "<p>Kofi is in this list twice, but one <strong>Kofi</strong> has a space after it.</p><ol><li>Click <strong>Remove Duplicates</strong>, then <strong>OK</strong>. Excel finds nothing.</li><li>Click <strong>A4</strong> and type <strong>Kofi</strong> with no space.</li><li>Try Remove Duplicates again.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Score",
+       "A2": "Kofi",
+       "B2": "8",
+       "A3": "Lena",
+       "B3": "6",
+       "A4": "Kofi ",
+       "B4": "8",
+       "A5": "Milo",
+       "B5": "9"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "dups"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 72
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "after": "<p>Now Excel removes the second Kofi. In a long list, use TRIM in a helper column to remove the spaces.</p>",
+     "remember": [
+      "Clean the data first. \"Ana\" and \"Ana \" with an extra space do not count as duplicates."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Which columns must match?",
+     "html": "<p>There are two people called <strong>Mei Tan</strong>, with different numbers. Number 14 is in the list twice, because he moved to another town.</p><!--term--><ol><li>Click <strong>A2</strong>, then <strong>Remove Duplicates</strong>. Tick only <strong>Name</strong> and click <strong>OK</strong>. One Mei Tan is lost!</li><li>Click <strong>Undo</strong>. Do it again, but tick only <strong>No</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Unique field",
+       "say": "A field that is different for every record, such as a member number.",
+       "eg": "0041, 0058, 0107"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/which-columns-match.svg",
+      "alt": "The same list compared in two ways. Compare Name only and a real person is lost, because two people are called Mei Tan. Compare No only and just the repeated member 14 is removed",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "No",
+       "B1": "Name",
+       "C1": "Town",
+       "A2": "11",
+       "B2": "Mei Tan",
+       "C2": "Ely",
+       "A3": "14",
+       "B3": "Piet Lund",
+       "C3": "Bath",
+       "A4": "17",
+       "B4": "Mei Tan",
+       "C4": "York",
+       "A5": "14",
+       "B5": "Piet Lund",
+       "C5": "Leeds"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "dups"
+      ],
+      "widths": {
+       "A": 52,
+       "B": 92,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: count the rows",
+      "note": "Write down how many rows there are before and after you clean the data. If too many rows are gone, press <kbd>Ctrl</kbd> + <kbd>Z</kbd> and look at your ticks again."
+     },
+     "after": "<p>With <strong>No</strong> ticked, both people called Mei Tan stay. Piet's first row stays, so his town is <strong>Bath</strong>. If the newest record must stay, sort the newest to the top first.</p>",
+     "remember": [
+      "Two people can have the same name. Tick a unique field, or tick every column."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A1:C9 holds Email, Name and Town. You tick only Email. What happens to a repeated email?",
+     "options": [
+      "The whole row in A:C is removed",
+      "Only the email is removed",
+      "The name and town move to the first row",
+      "The cell turns empty and the row stays"
+     ],
+     "answer": 0,
+     "explain": "The ticks choose what Excel compares. The row goes from every column of the list.",
+     "remember": [
+      "Only the columns you tick are compared, but the whole row of the list is removed."
+     ],
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A list with no heading holds Red, Blue, red and Blue. How many values are left after Remove Duplicates?",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Red and red count as the same, and so do the two Blues.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Put the jobs in a safe order.",
+     "code": [
+      "1. Keep a [[copy]] of the data",
+      "2. Remove extra [[spaces]] and fix the spelling",
+      "3. Remove [[duplicates]]",
+      "4. [[Count]] the rows to check"
+     ],
+     "extra": [
+      "headings",
+      "Sort"
+     ],
+     "explain": "If you remove duplicates before you clean the data, some repeats stay in the list."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the order list",
+     "html": "<p>Every order has its own <strong>order number</strong>. Some orders are in the list twice, and the second one has a different spelling of the name. Remove the repeated orders and keep the first of each.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Customer",
+       "C1": "Total",
+       "A2": "501",
+       "B2": "J. Smith",
+       "C2": "24",
+       "A3": "502",
+       "B3": "R. Costa",
+       "C3": "18",
+       "A4": "501",
+       "B4": "John Smith",
+       "C4": "24",
+       "A5": "503",
+       "B5": "J. Smith",
+       "C5": "24",
+       "A6": "502",
+       "B6": "Costa R.",
+       "C6": "18",
+       "A7": "504",
+       "B7": "P. Lund",
+       "C7": "9"
+      },
+      "cols": 4,
+      "rows": 8,
+      "adv": [
+       "dups"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 96,
+       "C": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "hint": "The names are different, so do not compare them. J. Smith also has two real orders. Tick only Order.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:C7",
+       "label": "Four orders are left, and each one is the first in the list",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         501,
+         "J. Smith",
+         24
+        ],
+        [
+         502,
+         "R. Costa",
+         18
+        ],
+        [
+         503,
+         "J. Smith",
+         24
+        ],
+        [
+         504,
+         "P. Lund",
+         9
+        ],
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Remove duplicates A1:C7 by A"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: hidden repeats",
+     "html": "<p>Someone used Remove Duplicates, but <strong>Oak Road</strong> is still in the list twice for the same day. One of them is written in another way. Clean column A first, then remove the duplicates.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Stop",
+       "B1": "Day",
+       "A2": "Oak Road",
+       "B2": "Mon",
+       "A3": "Pier",
+       "B3": "Mon",
+       "A4": "Oak Rd",
+       "B4": "Mon",
+       "A5": "Oak Road",
+       "B5": "Tue",
+       "A6": "Elm Rd",
+       "B6": "Tue"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "dups",
+       "replace"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 64
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "hint": "Replace Rd with Road. Then compare both columns, because Oak Road on Tuesday is a real record.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:B6",
+       "label": "Four stops are left, and every one says Road in full",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Oak Road",
+         "Mon"
+        ],
+        [
+         "Pier",
+         "Mon"
+        ],
+        [
+         "Oak Road",
+         "Tue"
+        ],
+        [
+         "Elm Road",
+         "Tue"
+        ],
+        [
+         "",
+         ""
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Replace \"Rd\" with \"Road\" in A2:A6",
+      "Remove duplicates A1:B6 by all"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bring-two-sources-together",
+   "title": "Bring Two Sources Together",
+   "summary": "Add one list under another, match records from two sheets and find what is missing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One list under the other",
+     "html": "<p>The morning and afternoon visitors are on two sheets. You need one list.</p><!--term--><ol><li>Click the <strong>Afternoon</strong> tab. Select <strong>A2:B4</strong> and copy it. Leave the headings out.</li><li>Click the <strong>Morning</strong> tab. Click <strong>A5</strong>, the first empty row, and paste.</li></ol>",
+     "terms": [
+      {
+       "word": "Append",
+       "say": "To add the records from one list under another list.",
+       "eg": "4 rows + 3 rows = 7 rows"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/two-ways-to-combine.svg",
+      "alt": "Two ways to combine lists. Append puts the rows of one list under the other. Match uses a shared field to bring in a new column",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Tickets",
+       "A2": "Ana",
+       "B2": "2",
+       "A3": "Bo",
+       "B3": "1",
+       "A4": "Chidi",
+       "B4": "4"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 76
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Afternoon",
+       "tab": "Morning",
+       "cells": {
+        "A1": "Name",
+        "B1": "Tickets",
+        "A2": "Dana",
+        "B2": "3",
+        "A3": "Elias",
+        "B3": "2",
+        "A4": "Fleur",
+        "B4": "5"
+       },
+       "cols": 4,
+       "rows": 9,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 84,
+        "B": 76
+       }
+      }
+     },
+     "excel": {
+      "path": "Data > Data Tools > Consolidate",
+      "note": "Consolidate is a different tool. It adds up the numbers from tables that have the same layout, such as one sheet for each month."
+     },
+     "after": "<p>Now there are six visitors in one list. Both sheets had the <strong>name first</strong> and then the tickets, so the columns fit.</p>",
+     "remember": [
+      "Put the columns in the same order before you append one list to another."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "List 1 has the columns Name, Age, Town. List 2 has Name, Town, Age. What do you do before you append list 2?",
+     "options": [
+      "Move the columns of list 2 into the order of list 1",
+      "Sort both lists by name",
+      "Delete the headings of list 1",
+      "Join Age and Town into one column"
+     ],
+     "answer": 0,
+     "explain": "If you do not, towns go in the Age column. Copy list 2 without its headings.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Match the records",
+     "html": "<p>The camp has a list of children. The payments are on another sheet, in a different order. The <strong>card number</strong> is in both lists.</p><!--term--><ol><li>Look at the <strong>Payments</strong> tab, then go back to <strong>Camp</strong>.</li><li>In <strong>C2</strong>, type <strong>=XLOOKUP(A2,Payments!$A$2:$A$4,Payments!$B$2:$B$4,\"Not paid\")</strong>. Fill it down to the last row.</li></ol>",
+     "terms": [
+      {
+       "word": "Shared field",
+       "say": "A field that is in both lists, used to match the records.",
+       "eg": "the member number"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Card",
+       "B1": "Name",
+       "C1": "Paid",
+       "A2": "C14",
+       "B2": "Ada",
+       "A3": "C21",
+       "B3": "Ben",
+       "A4": "C08",
+       "B4": "Cleo",
+       "A5": "C33",
+       "B5": "Drew"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "pvals",
+       "f4"
+      ],
+      "widths": {
+       "A": 60,
+       "B": 72,
+       "C": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Payments",
+       "tab": "Camp",
+       "cells": {
+        "A1": "Card",
+        "B1": "Amount",
+        "A2": "C08",
+        "B2": "60",
+        "A3": "C14",
+        "B3": "75",
+        "A4": "C40",
+        "B4": "60"
+       },
+       "cols": 4,
+       "rows": 6,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 60,
+        "B": 76
+       }
+      }
+     },
+     "after": "<p>Ada paid <strong>75</strong> and Cleo paid <strong>60</strong>. Ben and Drew are not on the Payments sheet. INDEX with MATCH inside IFERROR gives the same answers in older Excel.</p>",
+     "cheat": [
+      {
+       "code": "=XLOOKUP(A2,Payments!$A$2:$A$4,Payments!$B$2:$B$4,\"Not paid\")",
+       "say": "Bring in a field from another sheet"
+      }
+     ],
+     "remember": [
+      "Match on a unique field, not on a name."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now check the other way",
+     "html": "<p>The Camp sheet shows who did not pay. But did someone pay who is <strong>not</strong> on the camp list?</p><!--term--><p>This sheet starts with the payments. In <strong>C2</strong>, type <strong>=XLOOKUP(A2,Camp!$A$2:$A$5,Camp!$B$2:$B$5,\"Not on list\")</strong>. Fill it down.</p>",
+     "terms": [
+      {
+       "word": "Unmatched record",
+       "say": "A record that is in one list but not in the other.",
+       "eg": "Not paid"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Card",
+       "B1": "Amount",
+       "A2": "C08",
+       "B2": "60",
+       "A3": "C14",
+       "B3": "75",
+       "A4": "C40",
+       "B4": "60",
+       "C1": "Name"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "pvals",
+       "f4"
+      ],
+      "widths": {
+       "A": 60,
+       "B": 76,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Camp",
+       "tab": "Payments",
+       "cells": {
+        "A1": "Card",
+        "B1": "Name",
+        "A2": "C14",
+        "B2": "Ada",
+        "A3": "C21",
+        "B3": "Ben",
+        "A4": "C08",
+        "B4": "Cleo",
+        "A5": "C33",
+        "B5": "Drew"
+       },
+       "cols": 4,
+       "rows": 6,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 60,
+        "B": 72
+       }
+      }
+     },
+     "after": "<p>Card <strong>C40</strong> paid 60, but it is not on the camp list. Someone typed the wrong card number, or a child is missing from the list. You find this only if you check from both sides.</p>",
+     "remember": [
+      "Check both ways. Each list can have records that the other one does not."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Same number, different type",
+     "html": "<p>Number 0041 is on both sheets, but <strong>B2</strong> shows <strong>No fee</strong>. Here the number is <strong>text</strong>. On the Fees sheet it is a real number, 41.</p><p>In <strong>B2</strong>, change <strong>A2</strong> to <strong>VALUE(A2)</strong>. Fill it down.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "No",
+       "B1": "Fee",
+       "A2": "'0041",
+       "A3": "'0058",
+       "B2": "=XLOOKUP(A2,Fees!$A$2:$A$3,Fees!$B$2:$B$3,\"No fee\")",
+       "B3": "=XLOOKUP(A3,Fees!$A$2:$A$3,Fees!$B$2:$B$3,\"No fee\")"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "pvals",
+       "f4"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 76
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Fees",
+       "tab": "Members",
+       "cells": {
+        "A1": "No",
+        "B1": "Fee",
+        "A2": "58",
+        "B2": "45",
+        "A3": "41",
+        "B3": "30"
+       },
+       "cols": 4,
+       "rows": 5,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 64,
+        "B": 64
+       }
+      }
+     },
+     "after": "<p>VALUE turns the text 0041 into the number 41, so now it matches. It is even better to import both files with the same column type.</p>",
+     "remember": [
+      "The shared field must be the same type in both lists: the text 0041 does not match the number 41."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Two lists both hold Name, Birthday and Student number. Which shared field is the safest to match on?",
+     "options": [
+      "Student number",
+      "Name",
+      "Birthday",
+      "Any of them"
+     ],
+     "answer": 0,
+     "explain": "Two students can have the same name or the same birthday. Each student number belongs to one person.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Staff emails are on the Contacts sheet: IDs in A2:A9, emails in B2:B9. Show the email for the ID in A2, or None. You will fill the formula down.",
+     "code": [
+      "=XLOOKUP([[A2]],Contacts![[$A$2:$A$9]],Contacts![[$B$2:$B$9]],[[\"None\"]])"
+     ],
+     "extra": [
+      "$A$2",
+      "A2:A9"
+     ],
+     "explain": "Look for this row's ID, search the IDs, then answer from the emails. The $ signs keep both ranges in place."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two libraries",
+     "html": "<p>The two branches of a library want one book list. Append the books on the <strong>South</strong> sheet to the list on the <strong>North</strong> sheet. The headings must appear only once.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Title",
+       "C1": "Copies",
+       "A2": "B12",
+       "B2": "The Long Tide",
+       "C2": "3",
+       "A3": "B07",
+       "B3": "Paper Moons",
+       "C3": "1",
+       "A4": "B30",
+       "B4": "Night Bus",
+       "C4": "2"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 60,
+       "B": 116,
+       "C": 68
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "other": {
+       "name": "South",
+       "tab": "North",
+       "cells": {
+        "A1": "Code",
+        "B1": "Title",
+        "C1": "Copies",
+        "A2": "B44",
+        "B2": "Red Harbour",
+        "C2": "2",
+        "A3": "B51",
+        "B3": "Six Keys",
+        "C3": "4"
+       },
+       "cols": 4,
+       "rows": 9,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1",
+        "C1"
+       ],
+       "widths": {
+        "A": 60,
+        "B": 116,
+        "C": 68
+       }
+      }
+     },
+     "hint": "On the South sheet, copy A2:C3. On the North sheet, paste into A5.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A1:C6",
+       "label": "The North sheet holds all five books under one row of headings",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Code",
+         "Title",
+         "Copies"
+        ],
+        [
+         "B12",
+         "The Long Tide",
+         3
+        ],
+        [
+         "B07",
+         "Paper Moons",
+         1
+        ],
+        [
+         "B30",
+         "Night Bus",
+         2
+        ],
+        [
+         "B44",
+         "Red Harbour",
+         2
+        ],
+        [
+         "B51",
+         "Six Keys",
+         4
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A7:C7",
+       "label": "There is nothing under the last book",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Copy South!A2:C3 to A5"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong room",
+     "html": "<p>Two students are called <strong>Mei Tan</strong>, and column C gives them the same room. Change <strong>C2:C4</strong> so that the formula matches on the <strong>student number</strong>. If a student has no room, show <strong>None</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "No",
+       "B1": "Name",
+       "C1": "Room",
+       "A2": "204",
+       "B2": "Mei Tan",
+       "A3": "211",
+       "B3": "Piet Lund",
+       "A4": "236",
+       "B4": "Mei Tan",
+       "C2": "=XLOOKUP(B2,Rooms!$B$2:$B$3,Rooms!$C$2:$C$3,\"None\")",
+       "C3": "=XLOOKUP(B3,Rooms!$B$2:$B$3,Rooms!$C$2:$C$3,\"None\")",
+       "C4": "=XLOOKUP(B4,Rooms!$B$2:$B$3,Rooms!$C$2:$C$3,\"None\")"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "pvals",
+       "f4"
+      ],
+      "widths": {
+       "A": 56,
+       "B": 88,
+       "C": 68
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Rooms",
+       "tab": "Students",
+       "cells": {
+        "A1": "No",
+        "B1": "Name",
+        "C1": "Room",
+        "A2": "236",
+        "B2": "Mei Tan",
+        "C2": "R5",
+        "A3": "211",
+        "B3": "Piet Lund",
+        "C3": "R2"
+       },
+       "cols": 4,
+       "rows": 5,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1",
+        "C1"
+       ],
+       "widths": {
+        "A": 56,
+        "B": 88,
+        "C": 64
+       }
+      }
+     },
+     "hint": "Look for A2, and search Rooms!$A$2:$A$3.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "C2:C4",
+       "label": "C2:C4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "None"
+        ],
+        [
+         "R2"
+        ],
+        [
+         "R5"
+        ]
+       ]
+      },
+      {
+       "type": "uses_sheet",
+       "cell": "C2",
+       "label": "C2 uses a cell on the Rooms sheet",
+       "fail": "C2 should use a cell on the Rooms sheet, such as Rooms!B2. It has {got}.",
+       "sheet": "Rooms"
+      }
+     ],
+     "solution": [
+      "C2: =XLOOKUP(A2,Rooms!$A$2:$A$3,Rooms!$C$2:$C$3,\"None\")",
+      "C3: =XLOOKUP(A3,Rooms!$A$2:$A$3,Rooms!$C$2:$C$3,\"None\")",
+      "C4: =XLOOKUP(A4,Rooms!$A$2:$A$3,Rooms!$C$2:$C$3,\"None\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cleaning-data-exam-task",
+   "title": "Quiz and Exam Task: Climbing Centre Members",
+   "summary": "Check the whole section with a quiz, then import, clean and combine the member lists of a climbing centre.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 in a nutshell",
+     "html": "<ul><li><strong>Import:</strong> choose the delimiter, then the type of each column. Codes are Text.</li><li><strong>Split</strong> a column with Text to Columns. <strong>Combine</strong> columns with &amp;, then Paste Values.</li><li><strong>Clean:</strong> find different spellings with a filter list, then use Replace All.</li><li><strong>Remove duplicates</strong> after you clean. Compare a unique field, or every column.</li><li><strong>Two sources:</strong> append rows, or match on a shared field. Check both ways.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You import a file and the code 0072 shows as 72. What do you do?",
+     "options": [
+      "Import it again and set that column to Text",
+      "Type two zeros in front of every code",
+      "Import it again with another delimiter",
+      "Change the column to a date"
+     ],
+     "answer": 0,
+     "explain": "The file still has the zeros. The Text type keeps them.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Column A holds Ely, CB7 and column B is full. Where can you put the split data safely?",
+     "options": [
+      "In the first empty column on the right",
+      "In column A",
+      "In column B",
+      "In A1"
+     ],
+     "answer": 0,
+     "explain": "The split needs two empty columns. Change the Destination, or the data in column B is replaced.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you paste values over a helper column?",
+     "options": [
+      "So that you can delete the columns it used",
+      "So that the answers update",
+      "So that the text has no spaces",
+      "So that the numbers turn into text"
+     ],
+     "answer": 0,
+     "explain": "Values do not need other cells. But they do not update any more.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which two records does Remove Duplicates treat as the same, if every column is ticked?",
+     "options": [
+      "BATH, 12 and Bath, 12",
+      "Bath, 12 and Bath, 21",
+      "Bath, 12 and Baths, 12",
+      "12, Bath and Bath, 12"
+     ],
+     "answer": 0,
+     "explain": "Capital letters make no difference. Every other pair has a real difference.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A formula beside each member looks up their payment and shows Not paid if there is none. What can this column never show you?",
+     "options": [
+      "A payment that belongs to nobody in the member list",
+      "A member who has not paid",
+      "How much a member paid",
+      "A member whose payment is lower down the list"
+     ],
+     "answer": 0,
+     "explain": "The formula starts from the members, so it never looks at a payment with an unknown number. Start from the payments to find those.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 1: import and split",
+     "html": "<p><strong>Climbing Centre Members.</strong> The front desk saved its member list as <strong>desk.txt</strong>. The dates have the <strong>day first</strong>.</p><ol><li>Import the file. Keep the zeros in the member numbers, and make sure that the dates are right.</li><li>In <strong>E1</strong> type <strong>Surname</strong>, and in <strong>F1</strong> type <strong>First name</strong>.</li><li>Split the names in <strong>B2:B9</strong>. Put the surnames in column E and the first names in column F, with no extra spaces. Do not change column B.</li></ol>",
+     "sheet": {
+      "cells": {},
+      "cols": 7,
+      "rows": 10,
+      "adv": [
+       "import",
+       "split"
+      ],
+      "widths": {
+       "A": 60,
+       "B": 118,
+       "C": 92,
+       "D": 84,
+       "E": 84,
+       "F": 88
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "txt": {
+       "name": "desk.txt",
+       "lines": [
+        "No;Name;Joined;Level",
+        "0041;Reyes, Ana;03/04/2026;Beginner",
+        "0107;Silva, Bo;11/01/2026;Beg",
+        "0058;Okoro, Chidi;25/02/2026;Expert",
+        "0041;Reyes, Ana;03/04/2026;Beginner",
+        "0093;Novak, Dana;07/05/2026;Exp",
+        "0107;Silva, Bo;11/01/2026;Beginner",
+        "0122;Haddad, Elias;30/06/2026;Beginner",
+        "0088;Moreau, Fleur;12/03/2026;Expert"
+       ]
+      }
+     },
+     "hint": "Import: Semicolon, column 1 Text, column 3 Date: DMY. Split: Comma and Space, treated as one, with the Destination E2.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:A9",
+       "label": "The member numbers have their zeros",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "0041"
+        ],
+        [
+         "0107"
+        ],
+        [
+         "0058"
+        ],
+        [
+         "0041"
+        ],
+        [
+         "0093"
+        ],
+        [
+         "0107"
+        ],
+        [
+         "0122"
+        ],
+        [
+         "0088"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C2:C9",
+       "label": "The dates have the right day and month",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         46115
+        ],
+        [
+         46033
+        ],
+        [
+         46078
+        ],
+        [
+         46115
+        ],
+        [
+         46149
+        ],
+        [
+         46033
+        ],
+        [
+         46203
+        ],
+        [
+         46093
+        ]
+       ],
+       "show": "dd/mm/yyyy"
+      },
+      {
+       "type": "values",
+       "cell": "B2:B9",
+       "label": "The full names are still in column B",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Reyes, Ana"
+        ],
+        [
+         "Silva, Bo"
+        ],
+        [
+         "Okoro, Chidi"
+        ],
+        [
+         "Reyes, Ana"
+        ],
+        [
+         "Novak, Dana"
+        ],
+        [
+         "Silva, Bo"
+        ],
+        [
+         "Haddad, Elias"
+        ],
+        [
+         "Moreau, Fleur"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "E1:F1",
+       "label": "E1 and F1 hold the new headings",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Surname",
+         "First name"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "E2:F9",
+       "label": "Columns E and F show the two parts of each name, with no extra spaces",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Reyes",
+         "Ana"
+        ],
+        [
+         "Silva",
+         "Bo"
+        ],
+        [
+         "Okoro",
+         "Chidi"
+        ],
+        [
+         "Reyes",
+         "Ana"
+        ],
+        [
+         "Novak",
+         "Dana"
+        ],
+        [
+         "Silva",
+         "Bo"
+        ],
+        [
+         "Haddad",
+         "Elias"
+        ],
+        [
+         "Moreau",
+         "Fleur"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Import: Semicolon, 1 Text, 3 Date DMY",
+      "E1: Surname",
+      "F1: First name",
+      "Split B2:B9 by Comma and Space, one, to E2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 2: clean and combine",
+     "html": "<p>The fees that members paid on the website are on the <strong>Online</strong> sheet.</p><ol><li>In column D, change <strong>Beg</strong> to <strong>Beginner</strong> and <strong>Exp</strong> to <strong>Expert</strong>.</li><li>Remove the records that are in the list twice. 6 members should be left.</li><li>In <strong>G2:G7</strong>, use a formula to show the fee from the Online sheet. If there is no fee, show <strong>Not paid</strong>.</li><li>On the <strong>Online</strong> sheet, in <strong>C2:C5</strong>, use a formula to show the name in column B of the Desk sheet. If the number is not there, show <strong>Not in desk list</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "No",
+       "B1": "Name",
+       "C1": "Joined",
+       "D1": "Level",
+       "E1": "Surname",
+       "F1": "First name",
+       "G1": "Fee",
+       "A2": "'0041",
+       "B2": "Reyes, Ana",
+       "C2": "03/04/2026",
+       "D2": "Beginner",
+       "E2": "Reyes",
+       "F2": "Ana",
+       "A3": "'0107",
+       "B3": "Silva, Bo",
+       "C3": "11/01/2026",
+       "D3": "Beg",
+       "E3": "Silva",
+       "F3": "Bo",
+       "A4": "'0058",
+       "B4": "Okoro, Chidi",
+       "C4": "25/02/2026",
+       "D4": "Expert",
+       "E4": "Okoro",
+       "F4": "Chidi",
+       "A5": "'0041",
+       "B5": "Reyes, Ana",
+       "C5": "03/04/2026",
+       "D5": "Beginner",
+       "E5": "Reyes",
+       "F5": "Ana",
+       "A6": "'0093",
+       "B6": "Novak, Dana",
+       "C6": "07/05/2026",
+       "D6": "Exp",
+       "E6": "Novak",
+       "F6": "Dana",
+       "A7": "'0107",
+       "B7": "Silva, Bo",
+       "C7": "11/01/2026",
+       "D7": "Beginner",
+       "E7": "Silva",
+       "F7": "Bo",
+       "A8": "'0122",
+       "B8": "Haddad, Elias",
+       "C8": "30/06/2026",
+       "D8": "Beginner",
+       "E8": "Haddad",
+       "F8": "Elias",
+       "A9": "'0088",
+       "B9": "Moreau, Fleur",
+       "C9": "12/03/2026",
+       "D9": "Expert",
+       "E9": "Moreau",
+       "F9": "Fleur"
+      },
+      "cols": 7,
+      "rows": 10,
+      "adv": [
+       "split",
+       "dups",
+       "replace",
+       "pvals",
+       "f4"
+      ],
+      "widths": {
+       "A": 60,
+       "B": 118,
+       "C": 92,
+       "D": 84,
+       "E": 84,
+       "F": 88,
+       "G": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Online",
+       "tab": "Desk",
+       "cells": {
+        "A1": "No",
+        "B1": "Fee",
+        "C1": "Name",
+        "A2": "'0058",
+        "B2": "45",
+        "A3": "'0041",
+        "B3": "30",
+        "A4": "'0150",
+        "B4": "45",
+        "A5": "'0122",
+        "B5": "30"
+       },
+       "cols": 7,
+       "rows": 10,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1",
+        "C1"
+       ],
+       "widths": {
+        "A": 60,
+        "B": 60,
+        "C": 132
+       }
+      }
+     },
+     "hint": "Tick Match entire cell contents for step 1. In step 3, XLOOKUP can search Online!$A$2:$A$5. In step 4, search Desk!$A$2:$A$7.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:D7",
+       "label": "Each member is in the list once, and every level is Beginner or Expert",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "0041",
+         "Reyes, Ana",
+         46115,
+         "Beginner"
+        ],
+        [
+         "0107",
+         "Silva, Bo",
+         46033,
+         "Beginner"
+        ],
+        [
+         "0058",
+         "Okoro, Chidi",
+         46078,
+         "Expert"
+        ],
+        [
+         "0093",
+         "Novak, Dana",
+         46149,
+         "Expert"
+        ],
+        [
+         "0122",
+         "Haddad, Elias",
+         46203,
+         "Beginner"
+        ],
+        [
+         "0088",
+         "Moreau, Fleur",
+         46093,
+         "Expert"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A8:F9",
+       "label": "There are no more records under the last member",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "G2:G7",
+       "label": "G2:G7 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         30
+        ],
+        [
+         "Not paid"
+        ],
+        [
+         45
+        ],
+        [
+         "Not paid"
+        ],
+        [
+         30
+        ],
+        [
+         "Not paid"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C2:C5",
+       "label": "Online sheet: C2:C5 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Okoro, Chidi"
+        ],
+        [
+         "Reyes, Ana"
+        ],
+        [
+         "Not in desk list"
+        ],
+        [
+         "Haddad, Elias"
+        ]
+       ],
+       "on": 2
+      }
+     ],
+     "solution": [
+      "Replace \"Beg\" with \"Beginner\" in D2:D9 (whole cell)",
+      "Replace \"Exp\" with \"Expert\" in D2:D9 (whole cell)",
+      "Remove duplicates A1:G9 by A, B, C, D",
+      "G2: =XLOOKUP(A2,Online!$A$2:$A$5,Online!$B$2:$B$5,\"Not paid\")",
+      "G3: =XLOOKUP(A3,Online!$A$2:$A$5,Online!$B$2:$B$5,\"Not paid\")",
+      "G4: =XLOOKUP(A4,Online!$A$2:$A$5,Online!$B$2:$B$5,\"Not paid\")",
+      "G5: =XLOOKUP(A5,Online!$A$2:$A$5,Online!$B$2:$B$5,\"Not paid\")",
+      "G6: =XLOOKUP(A6,Online!$A$2:$A$5,Online!$B$2:$B$5,\"Not paid\")",
+      "G7: =XLOOKUP(A7,Online!$A$2:$A$5,Online!$B$2:$B$5,\"Not paid\")",
+      "Go to Online",
+      "C2: =XLOOKUP(A2,Desk!$A$2:$A$7,Desk!$B$2:$B$7,\"Not in desk list\")",
+      "C3: =XLOOKUP(A3,Desk!$A$2:$A$7,Desk!$B$2:$B$7,\"Not in desk list\")",
+      "C4: =XLOOKUP(A4,Desk!$A$2:$A$7,Desk!$B$2:$B$7,\"Not in desk list\")",
+      "C5: =XLOOKUP(A5,Desk!$A$2:$A$7,Desk!$B$2:$B$7,\"Not in desk list\")"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": true,
+     "html": "<ol><li>Download the <strong>practice file</strong> and the <strong>text file</strong> below. Open the practice file. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do both parts of the exam task again in Excel.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>), then compare with the model answer.</li></ol>"
+    }
+   ]
+  }
+ ]
+}

@@ -2725,7 +2725,7 @@
         get: function () { return { cells: cells, fmts: fmts, dv: dv, cf: cf, names: names, w: widths }; },
         setNames: function (v) { names = v; }, setDv: function (v) { dv = v; }, use: useSheet, given: given,
         sel: function () { return { col: sel.col, row: sel.row }; }, box: box, select: select, commit: commit, format: format, editing: function () { return editing; },
-        pushUndo: function (g) { undo.push(g); if (undo.length > 100) { undo.shift(); } }, clearUndo: function () { undo = newUndo(); }, clearClip: function () { clip = null; },
+        pushUndo: function (g) { undo.push(g); if (undo.length > 100) { undo.shift(); } }, clearUndo: function () { undo = newUndo(); }, clearClip: function () { clip = null; }, clip: function () { return clip; },
         changed: function () { paint(); if (o.onChange) { o.onChange(edits()); } }, second: function () { return second; },
         paint: paint, markSel: markSel, say: say, panel: function () { return panel; }, panelOpen: panelOpen, panelButtons: panelButtons, closePanel: closePanel, focusGrid: focusGrid
       });
@@ -4192,7 +4192,7 @@
       placeDvArrow();
       if (adv) { adv.onSel(); }
       var key = selKey(), b = box();
-      var cb = clip ? { c1: clip.c1, c2: clip.c1 + clip.w - 1, r1: clip.r1, r2: clip.r1 + clip.h - 1 } : null;
+      var cb = clip && (!adv || clip.s === adv.active()) ? { c1: clip.c1, c2: clip.c1 + clip.w - 1, r1: clip.r1, r2: clip.r1 + clip.h - 1 } : null;
       Object.keys(tds).forEach(function (k) {
         var on = inBox(b, k);
         tds[k].classList.toggle("is-sel", k === key);
@@ -4283,7 +4283,7 @@
         for (var c = b.c1; c <= b.c2; c++) { line.push(cells[refKey(c, r)] || ""); fl.push(fmtCopy(refKey(c, r))); }
         raws.push(line); fms.push(fl);
       }
-      clip = { c1: b.c1, r1: b.r1, w: b.c2 - b.c1 + 1, h: b.r2 - b.r1 + 1, raws: raws, fmts: fms };
+      clip = { c1: b.c1, r1: b.r1, w: b.c2 - b.c1 + 1, h: b.r2 - b.r1 + 1, raws: raws, fmts: fms, s: adv ? adv.active() : 0 };
       markSel();
       say("Copied " + boxName(b) + ". Pick where it goes, then press " + (coarse ? "Paste" : "Ctrl + V") + ".");
     }
@@ -4908,7 +4908,7 @@
         names = JSON.parse(JSON.stringify(u[0].names0 || {}));
         paint();
         if (o.onChange) { o.onChange(edits()); }
-        say("Undone: the rows and columns are back as they were.");
+        say(u[0].what ? "Undone: " + u[0].what + "." : "Undone: the rows and columns are back as they were.");
         return;
       }
       u.slice().reverse().forEach(function (x) {
@@ -5228,7 +5228,7 @@
   if (ADV()) {
     ADV().use({ startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
       startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey,
-      quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr,
+      quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr, typedValue: typedValue, currentRegion: currentRegion, shiftFormula: shiftFormula,
       parseDataOps: parseDataOps, applyDataOps: applyDataOps, parseFormatOps: parseFormatOps, applyFormatOps: applyFormatOps });
   }
 
