@@ -3783,7 +3783,7 @@ def vga_crumb_mid(key):
 
 def vga_console_cards(posts, prefix="", root="../../"):
     """One card per console, in the VGA_CONSOLES order: a photo and the console's name (no description, Mark 21 Dec 2026).
-    Used on the Top 10 Bestselling Games page and on the Video Game Articles page above it."""
+    Used on the Top 10 Bestselling Games page only (the Video Game Articles page above it lists article series, Mark 22 Dec 2026)."""
     by_id = {p["id"]: p for p in posts}
     order = [(i, n) for i, n in VGA_CONSOLES if i in by_id] + [(p["id"], p["title"]) for p in posts if p["id"] not in dict(VGA_CONSOLES)]
     cards = []
@@ -3831,8 +3831,7 @@ def vga_landing_content():
         f'<a class="series-pic" href="{top10}index.html" tabindex="-1" aria-hidden="true"><img src="../../{category["image"]}" alt="" width="720" height="540"></a>'
         f'<div class="series-body"><h2 id="vga-series"><a href="{top10}index.html">{esc(category["label"])}</a></h2>'
         f'<p class="story-meta">{plural(len(posts), "article")}</p>{about}'
-        f'<a class="lx-btn lx-btn--solid" href="{top10}index.html">See every console</a></div></div>'
-        f'{vga_console_cards(posts, top10)}</div></section>',
+        f'<a class="lx-btn lx-btn--solid" href="{top10}index.html">See every console</a></div></div></div></section>',
         blog_side(VGA_LANDING["slug"], "../"), side_class=" lx-layout--blog"
     )
 

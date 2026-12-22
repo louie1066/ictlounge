@@ -333,6 +333,7 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 
 /* Video Game Articles and Top 10 Bestselling Games */
 .series { display: grid; gap: 20px; margin-bottom: 36px; }
+.series:last-child { margin-bottom: 0; }   /* no gap under it when no cards follow */
 .series-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .series-body p { margin-top: 10px; max-width: 60ch; }
 .series-body .lx-btn { margin-top: 20px; }
