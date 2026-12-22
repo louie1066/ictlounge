@@ -1126,7 +1126,8 @@ NAV_TITLE = re.compile(r'<span class="guide-nav-title">(.*?)</span>', re.S)
 def nav_title(match):
     """Shortens a long title on a Previous / Next button. The full title stays as a tooltip."""
     full = html.unescape(match.group(1))
-    short = re.sub(r"^The (?:10 )?(?:Best-Selling|Biggest) (?:10 )?(.+?) Games(?: of All Time)?$", r"\1 Top 10", full).replace("Sega Master System", "Master System")
+    # A top 10 article is named by its console only, whatever follows "Games" ("in the USA", "(US Sales)").
+    short = re.sub(r"^The (?:10 )?(?:Best-Selling|Biggest) (?:10 )?(.+?) Games\b.*$", r"\1", full)
     if len(short) > NAV_TITLE_MAX:
         short = re.sub(r"\s*\([^)]*\)", "", short)
     test = " test" if short.endswith(": test") else ""
