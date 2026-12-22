@@ -2541,7 +2541,7 @@ def home_latest(news):
     lead = story_card(blog_url(posts[0]), posts[0]["image"], posts[0]["image_alt"], posts[0]["title"], blog_label(posts[0]), posts[0]["summary"], kind="lead") if posts else ""
     links = [(f"{key}/index.html", NEWS_SECTIONS[key]["label"], "Every week") for key, items in news if items]
     for key, category in BLOG_CATEGORIES.items():
-        if key == "highest-grossing-games":
+        if key in series_only():
             continue
         n = landing_count(key)
         if n:
@@ -2642,7 +2642,7 @@ def blog_tabs(current=None, prefix=""):
     """Tabs for the Blog pages: all articles, each category and each timeline, with the number of pages in each."""
     items = [(f"{prefix}index.html", "All articles", len(BLOG["posts"]), current is None)]
     for key, category in BLOG_CATEGORIES.items():
-        if key == "highest-grossing-games":
+        if key in series_only():
             continue
         landing = key == VGA_LANDING["category"]
         items.append((f'{prefix}{VGA_LANDING["slug"] if landing else key}/index.html', VGA_LANDING["label"] if landing else category["label"],
@@ -3803,6 +3803,11 @@ VGA_CARD_IMAGES = {
 VGA_SERIES = ("video-game-articles", "highest-grossing-games")   # series shown on the Video Game Articles page
 
 
+def series_only():
+    """Series listed only on the Video Game Articles page, not as landing pages of their own."""
+    return set(VGA_SERIES) - {VGA_LANDING["category"]}
+
+
 def vga_landing_url(root=""):
     return f'{root}blog/{VGA_LANDING["slug"]}/index.html'
 
@@ -4830,7 +4835,7 @@ def blog_categories_card(prefix="", current="", sticky=False):
     links = []
     for key, category in BLOG_CATEGORIES.items():
         landing = key == VGA_LANDING["category"]   # shown as Video Game Articles, linking to its landing page
-        if key == "highest-grossing-games":
+        if key in series_only():
             continue
         links.append((VGA_LANDING["slug"] if landing else key, VGA_LANDING["label"] if landing else category["label"],
                       landing_count(key)))
@@ -4857,7 +4862,7 @@ def blog_side(current="", prefix=""):
 # Blog page category names use the same colours as the tags on the article cards.
 def category_tag(name):
     """The coloured landing page name on an article or timeline page."""
-    return f'<span class="cat {SHELF_CLASS[name]}">{esc(name)}</span>'
+    return f'<span class="cat {SHELF_CLASS.get(name, 'cat--computing')}">{esc(name)}</span>'
 
 SHELF_CLASS = {"Computing History": "cat--computing", "Computing History Timeline": "cat--computing-tl",
                "Gaming History": "cat--gaming", "Gaming History Timeline": "cat--gaming-tl",
@@ -4927,7 +4932,7 @@ def blog_index_content(page_no=1):
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Blog</span>'
     sections = []   # (href, image, alt, name, count, text) for each category and timeline
     for key, category in BLOG_CATEGORIES.items():
-        if key == "highest-grossing-games":
+        if key in series_only():
             continue
         page = VGA_LANDING if key == VGA_LANDING["category"] else category
         n = landing_count(key)
@@ -5101,7 +5106,7 @@ def blog_picture_warnings(posts):
                            f"(needs {BLOG_FLOAT_MIN} to float right); it sits on its own row")
     return out
 
-MAGAZINE_CATEGORIES = {"video-game-articles", "highest-grossing-games"}   # blog categories whose numbered game sections get the magazine layout
+MAGAZINE_CATEGORIES = set(VGA_SERIES)   # blog categories whose numbered game sections get the magazine layout
 VGA_FACTS = ("Play it today", "Price at launch", "Music", "Speedrun record")   # the "Fast facts" box (2 x 2)
 VGA_FACT_CLASS = {"Play it today": "play", "Price at launch": "price", "Music": "music", "Speedrun record": "speed"}   # one colour each
 
@@ -5178,7 +5183,7 @@ def vga_game_nav(rank, names, table_id):
 
 
 SERIES_ORDER = {"video-game-articles": [i for i, _ in VGA_CONSOLES]}   # pager follows the console card order (Mark, 21 Dec 2026)
-STICKY_CATEGORY_CARD = {"video-game-articles", "highest-grossing-games"}   # blog categories whose article list is the sticky right-hand card
+STICKY_CATEGORY_CARD = set(VGA_SERIES)   # blog categories whose article list is the sticky right-hand card
 
 
 def blog_post_content(post):
