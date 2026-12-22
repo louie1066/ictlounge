@@ -3308,7 +3308,7 @@ NEWS_SECTIONS = {
         "description": "A short weekly summary of the main gaming stories, written in plain English, with a link to the original report for every story.",
         "intro": "A short weekly summary of the main gaming stories, written in plain English. Each week covers PC, console and mobile games, new releases and delays, gaming hardware, the games industry, esports, and retro and indie news. Every story is checked against its source, the stories that reach the most players come first, and each one links to the original report so you can read more. A new page is added every week.",
         "search": "A short weekly summary of the main gaming stories, with a link to the original source for each one.",
-        "image": "images/gaming/section-gaming-mega-drive-white.webp",
+        "image": "images/gaming/section-gaming-mega-drive-white-2.webp",
         "image_whole": True,   # white background: show the whole console
         "image_alt": "A black Sega Mega Drive games console with its controller, on a white background",
         "image_caption": 'Photo: Evan-Amos, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
