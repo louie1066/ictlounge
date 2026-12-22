@@ -3,6 +3,7 @@
    - Share: the phone's own share sheet (navigator.share), shown only if this browser can share this type of file.
    - Save to my e-reader: a "save as" window (showSaveFilePicker, Chrome and Edge on computers) to pick a folder on a plugged-in e-reader.
    - Send to Kindle: downloads the file and opens Amazon's page, for the formats that page accepts.
+   - Email to my Kindle: downloads the file and opens an email addressed to the Kindle. A web page cannot attach the file, so the user does.
    Registers the "ebook" starter in window.PdfToolStarters; js/pdf-tools.js (loaded after this file) starts it. */
 (function () {
   "use strict";
@@ -15,13 +16,14 @@
   };
   var KINDLE = ["epub", "pdf", "txt", "html"];      // what Send to Kindle takes (it stopped taking MOBI)
   var KINDLE_MAX = 200 * 1024 * 1024;
+  var EMAIL_MAX = 50 * 1024 * 1024;               // Amazon's limit for one email
 
   function start(box, h) {
     var $ = function (sel) { return box.querySelector(sel); };
     var input = $("[data-input]"), pick = $("[data-pick]"), drop = $("[data-drop]"), hint = $(".pdf-hint"), summary = $("[data-summary]"), fields = $("[data-fields]");
     var title = $("[data-title]"), author = $("[data-author]"), format = $("[data-format]"), paper = $("[data-paper]"), paperBox = $("[data-paper-box]");
     var run = $("[data-run]"), clear = $("[data-clear]"), status = $("[data-status]"), done = $("[data-done]"), made = $("[data-made]"), link = $("[data-download]"), sent = $("[data-sent]");
-    var progress = h.makeProgress(box), book = null, result = null, busy = false;
+    var progress = h.makeProgress(box), mail = $("[data-mail]"), book = null, result = null, busy = false;
 
     function way(name, show) { $('[data-way="' + name + '"]').hidden = !show; }
     function forget() { if (result) { URL.revokeObjectURL(result.url); result = null; } done.hidden = true; sent.textContent = ""; }
@@ -79,7 +81,7 @@
         var can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { /* cannot share */ }
         way("share", can); way("usb", !!window.showSaveFilePicker); way("usbhelp", !window.showSaveFilePicker);
         var kindle = KINDLE.indexOf(kind) >= 0 && file.size < KINDLE_MAX;
-        way("kindle", kindle); way("nokindle", KINDLE.indexOf(kind) < 0);
+        way("kindle", kindle); way("email", KINDLE.indexOf(kind) >= 0 && file.size < EMAIL_MAX); way("nokindle", KINDLE.indexOf(kind) < 0);
         done.hidden = false;
         status.textContent = "Finished.";
       } catch (err) {
@@ -109,6 +111,19 @@
     });
 
     $("[data-kindle]").addEventListener("click", function () { link.click(); });   // the link itself opens Amazon's page
+
+    function emailKindle() {
+      var to = mail.value.trim();
+      if (!to || !mail.checkValidity()) { sent.textContent = "Type your Kindle email address first, such as name@kindle.com."; mail.focus(); return; }
+      link.click();   // save the file first, so it is ready to attach
+      var message = "Attach this file from your Downloads folder, then send: " + result.file.name;
+      var url = "mailto:" + encodeURIComponent(to).replace(/%40/g, "@") + "?subject=" + encodeURIComponent(book.title) + "&body=" + encodeURIComponent(message);
+      sent.textContent = "Saved. Attach " + result.file.name + " to the email that opens. If no email opens, write one yourself to " + to + ".";
+      setTimeout(function () { window.location.href = url; }, 400);   // give the download a moment to start
+    }
+
+    $("[data-email]").addEventListener("click", emailKindle);
+    mail.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); emailKindle(); } });
 
     pick.addEventListener("click", function () { input.click(); });
     input.addEventListener("change", function () { openFile(input.files[0]); });

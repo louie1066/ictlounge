@@ -8982,5 +8982,8 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .eb-ways li { padding: 12px 0; border-top: 1px solid var(--border); }
 .eb-ways li[hidden] { display: none; }
 .eb-ways p { margin: 0 0 8px; }
+.eb-mail { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+.eb-mail label { flex-basis: 100%; font-weight: 700; }
+.eb-mail .pdf-text { flex: 1 1 14rem; min-width: 0; margin: 0; }
 .eb-done a.quiz-button, .eb-done a.quiz-button:visited { display: inline-block; text-decoration: none; }
 .eb-done a.quiz-button:not(.pdf-secondary), .eb-done a.quiz-button:not(.pdf-secondary):visited { color: #14532d; }
