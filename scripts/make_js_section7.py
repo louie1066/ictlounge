@@ -372,6 +372,11 @@ lessons = [
        CSS + L("button {", "  font-size: 18px;", "  padding: 10px 16px;", "}", ".dark {", "  background-color: #111827;", "  color: #f9fafb;", "}"), project=True)),
 ]
 
+# The right answer's letter for each quiz, in order: all four letters are used, and never three in a row
+QUIZZES = [s for l in lessons for s in l["steps"] if s["type"] == "quiz"]
+for s, letter in zip(QUIZZES, "ACBDCADBACDABDACB", strict=True):
+    s["pos"] = "ABCD".index(letter)
+
 
 if __name__ == "__main__":
     for l in lessons:
