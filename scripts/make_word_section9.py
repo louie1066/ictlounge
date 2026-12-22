@@ -350,7 +350,7 @@ def lessons():
             {"type": "learn", "title": "What next?",
              "html": "<p>Well done! You can now plan, write, check and share a real document. Choose what to learn next:</p>"
                      "<ul><li><a href=\"../excel-course/index.html\"><strong>Excel Basic</strong></a>: spreadsheets for beginners. Learn to add up numbers and make charts.</li><li><a href=\"../html-course/index.html\"><strong>HTML Basic</strong></a>: build your first web pages.</li>"
-                     "<li><strong>Word Intermediate (for IGCSE ICT)</strong>: <em>Coming soon.</em></li><li><strong>PowerPoint Basic</strong>: <em>Coming soon.</em></li></ul>"
+                     "<li><strong>Word Intermediate (for IGCSE ICT)</strong>: <em>Coming soon.</em></li><li><a href=\"../powerpoint-course/index.html\"><strong>PowerPoint Basic</strong></a>: presentations for beginners. Learn to make slides and run a slide show.</li></ul>"
                      "<p>Click <strong>Finish lesson</strong> to get your certificate.</p>"},
         ]})
     return out

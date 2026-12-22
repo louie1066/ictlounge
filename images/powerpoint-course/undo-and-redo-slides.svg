@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three steps of a slide about pets: the title Pets, then the point Cats added, then the point Dogs added. Undo, Ctrl and Z, goes back one step at a time. Redo, Ctrl and Y, goes forward again</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Undo steps back, Redo steps forward</text>
+  <text x="108" y="150" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Step 1</text>
+  <rect x="10" y="162" width="196" height="136" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="26" y="200" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Pets</text>
+  <text x="320" y="150" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Step 2</text>
+  <rect x="222" y="162" width="196" height="136" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="238" y="200" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Pets</text>
+  <text x="238" y="236" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">• Cats</text>
+  <text x="532" y="150" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Step 3</text>
+  <rect x="434" y="162" width="196" height="136" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="450" y="200" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Pets</text>
+  <text x="450" y="236" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">• Cats</text>
+  <text x="450" y="270" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">• Dogs</text>
+  <path d="M532 122C480 80 370 80 330 118" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M310 122C260 80 150 80 108 118" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="82" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Undo</text>
+  <path d="M108 312C150 354 260 354 310 316" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M330 312C370 354 480 354 532 316" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="366" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Redo</text>
+  <rect x="50" y="404" width="120" height="50" rx="8" fill="#b45309"/>
+  <rect x="50" y="400" width="120" height="50" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="110.0" y="432.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ctrl + Z</text>
+  <text x="186" y="432" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Undo</text>
+  <rect x="360" y="404" width="120" height="50" rx="8" fill="#1d4ed8"/>
+  <rect x="360" y="400" width="120" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="420.0" y="432.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ctrl + Y</text>
+  <text x="496" y="432" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Redo</text>
+</svg>
