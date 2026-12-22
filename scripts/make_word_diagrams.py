@@ -545,11 +545,122 @@ def section_5():
     write("heading-levels", "Two lists of headings. In good order, Cats is a Heading 1 with Food and Sleep below it as Heading 2, then Dogs with its own Food. In the other list the first heading is a Heading 2 with nothing above it, so nobody knows which animal the food is for", p)
 
 
+def section_6():
+    from make_word_pics import P, SIZES
+    left = lambda x, y, s, size=22, **kw: text(x, y, s, size=size, anchor="start", **kw)
+    bar = lambda x, y, w, col="#94a3b8", h=10: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{col}"/>'
+    tick = lambda x, y: f'<path d="M{x} {y}l8 9l15 -20" fill="none" stroke="{GREEN[1]}" stroke-width="5" stroke-linecap="round"/>'
+    cross = lambda x, y: f'<path d="M{x} {y - 10}l18 18M{x + 18} {y - 10}l-18 18" stroke="{RED[1]}" stroke-width="5" stroke-linecap="round"/>'
+
+    def pic(name, x, y, w, h=None, crop=(0, 0), op=1):   # one of our own pictures (scripts/make_word_pics.py). crop: percent hidden at the left and right
+        sw, sh = SIZES[name][0] * 100, SIZES[name][1] * 100
+        vx, vw = sw * crop[0] / 100, sw * (1 - (crop[0] + crop[1]) / 100)
+        return f'<svg x="{x}" y="{y}" width="{w}" height="{h or w * sh / vw:.0f}" viewBox="{vx:.0f} 0 {vw:.0f} {sh}" preserveAspectRatio="none" opacity="{op}">{"".join(P[name])}</svg>'
+
+    def handles(x, y, w, h, hot=()):   # the line and the eight sizing handles
+        pts = {"nw": (0, 0), "n": (.5, 0), "ne": (1, 0), "e": (1, .5), "se": (1, 1), "s": (.5, 1), "sw": (0, 1), "w": (0, .5)}
+        return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{LINE}" stroke-width="2"/>', *[f'<circle cx="{x + a * w}" cy="{y + b * h}" r="{11 if k in hot else 8}" fill="{GREEN[1] if k in hot else "#ffffff"}" stroke="{LINE}" stroke-width="3"/>' for k, (a, b) in pts.items()]]
+
+    # Course page picture
+    write("section-6-pictures", "A page about a frog. The picture is on the right with sizing handles around it, the words go around it, and a caption is below", [
+        page(60, 16, 360, 308), left(84, 66, "The Tree Frog", 32, bold=True), *[bar(84, 92 + k * 24, w) for k, w in enumerate((120, 104, 116, 120, 96, 110))], pic("frog", 222, 88, 172), *handles(222, 88, 172, 129), *[bar(84, 244 + k * 24, w) for k, w in enumerate((310, 286, 200))]], h=340, w=480)
+
+    # 1. The cursor decides where a picture goes
+    p = [text(320, 38, "The cursor decides the place", size=26, bold=True), text(166, 78, "Before", size=22, bold=True), text(476, 78, "After", size=22, bold=True)]
+    for x in (26, 336):
+        p += [page(x, 92, 280, 300), left(x + 22, 138, "Missing Cat", 28, bold=True)]
+    p += [cursor(50, 184, 32), left(66, 180, "the cursor", 20, fill=RED[1], bold=True), bar(48, 214, 230), bar(48, 236, 190), pic("cat", 400, 156, 150), bar(358, 326, 230), bar(358, 348, 190), arrow("M308 240H330", width=4),
+          box(40, 408, 560, 54, BLUE, rx=10), text(320, 443, "Click first. Then click Insert, Pictures.", size=22, bold=True)]
+    write("insert-a-picture", "Before: the cursor is on the empty line under the heading Missing Cat. After: the picture of the cat is in that place, and the text has moved down", p)
+
+    # 2. The Picture Format tab
+    p = [text(320, 38, "A tab that comes and goes", size=26, bold=True)]
+    for y, sel, note in ((58, False, "The picture is not selected."), (262, True, "The picture is selected.")):
+        tabs = ("Home", "Insert", "Layout", "View") + (("Picture Format",) if sel else ())
+        p += [f'<rect x="24" y="{y}" width="592" height="42" fill="#f1f5f9" stroke="{LINE}" stroke-width="2"/>']
+        tx = 40
+        for t in tabs:
+            w = len(t) * 10.6
+            p.append(left(tx, y + 28, t, 20, bold=t == "Picture Format", fill=WD if t == "Picture Format" else INK))
+            if t == "Picture Format":
+                p.append(f'<path d="M{tx} {y + 37}h{w + 4:.0f}" stroke="{WD}" stroke-width="4"/>')
+            tx += w + 24
+        p += [f'<rect x="24" y="{y + 42}" width="592" height="146" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>', pic("apple", 60, y + 56, 118), *(handles(60, y + 56, 118, 118) if sel else []), left(226, y + 104, note, 23, bold=True), left(226, y + 138, "The tab shows." if sel else "The tab is hidden.", 21)]
+    write("picture-format-tab", "Two views of Word. When the picture is not selected, there is no Picture Format tab. When the picture is selected, it has handles around it and the tab Picture Format shows", p)
+
+    # 3. Corner or side handle
+    p = [text(320, 38, "Which handle do you drag?", size=26, bold=True)]
+    for x, hot, head, l1, col in ((20, ("nw", "ne", "se", "sw"), "Corner", "The shape stays right", GREEN), (332, ("n", "e", "s", "w"), "Side", "The picture stretches", RED)):
+        p += [box(x, 56, 288, 330, col, rx=10, sw=2), text(x + 144, 92, f"{head} handles", size=24, bold=True), pic("frog", x + 44, 130, 200), *[h.replace(GREEN[1], col[1]) for h in handles(x + 44, 130, 200, 150, hot)], text(x + 144, 330, l1, size=21), *([tick(x + 132, 358)] if col is GREEN else [cross(x + 135, 360)])]
+    p += [box(40, 404, 560, 56, BLUE, rx=10), text(320, 440, "Drag a corner to resize a picture.", size=23, bold=True)]
+    write("corner-or-side-handles", "A selected picture has eight handles. The four corner handles keep the shape of the picture. The four side handles stretch it", p)
+
+    # 4. Proportions
+    p = [text(320, 38, "Keep the proportions", size=26, bold=True), pic("frog", 24, 84, 192, 144), text(120, 70, "First size", size=21, bold=True), text(120, 256, "8 cm wide, 6 cm high", size=18), text(290, 70, "Smaller", size=21, bold=True), pic("frog", 242, 120, 96, 72), text(290, 220, "4 cm wide,", size=18), text(290, 244, "3 cm high", size=18), tick(278, 270),
+         text(492, 70, "Stretched", size=21, bold=True), pic("frog", 368, 126, 248, 60), text(492, 214, "10 cm wide,", size=18), text(492, 238, "2.5 cm high", size=18), cross(484, 268), box(24, 300, 592, 160, GREY, rx=10, sw=2), text(320, 336, "Half the width needs half the height.", size=22, bold=True), text(320, 372, "8 to 4 is half. 6 to 3 is half.", size=21), text(320, 408, "The frog still looks like a frog.", size=21), text(320, 442, "Drag a corner and Word does this for you.", size=21)]
+    write("keep-the-proportions", "A frog picture 8 cm wide and 6 cm high. At 4 cm wide and 3 cm high it is smaller and still looks right. At 10 cm wide and 2.5 cm high it is stretched and looks flat", p)
+
+    # 5. In Line with Text
+    p = [text(320, 38, "In Line with Text", size=26, bold=True), page(40, 58, 560, 300), left(66, 100, "The harbour is old. The light", 22), left(66, 268, "is on", 22), pic("lighthouse", 122, 118, 113, 150), left(246, 268, "from sunset, every day of", 22), left(66, 306, "the year, in rain, wind and snow.", 22), f'<rect x="118" y="114" width="121" height="158" fill="none" stroke="{WD}" stroke-width="3" stroke-dasharray="8 6"/>',
+         left(264, 172, "This line is as tall", 21, fill=WD, bold=True), left(264, 200, "as the picture.", 21, fill=WD, bold=True), box(40, 378, 560, 82, AMBER, rx=10), text(320, 412, "The picture is like one very big letter.", size=22, bold=True), text(320, 442, "It leaves a big gap in the text.", size=21)]
+    write("in-line-with-text", "A picture of a lighthouse sits in the middle of a line of text, like one very big letter. The line is as tall as the picture, so there is a big gap in the text", p)
+
+    # 6. Square, or Top and Bottom
+    p = [text(320, 38, "Where do the words go?", size=26, bold=True), text(166, 78, "Square", size=23, bold=True), text(476, 78, "Top and Bottom", size=23, bold=True), page(24, 92, 284, 290), page(334, 92, 284, 290), pic("lighthouse", 46, 116, 105, 140)]
+    p += [bar(166, 122 + k * 24, w) for k, w in enumerate((118, 104, 116, 98, 118, 110))] + [bar(46, 274 + k * 24, w) for k, w in enumerate((238, 226, 238, 150))]
+    p += [bar(356, 116, 238), bar(356, 140, 180), pic("lighthouse", 356, 162, 105, 140), bar(356, 322, 238), bar(356, 346, 200), text(166, 414, "Beside the picture", size=21), text(476, 414, "Above it and below it", size=21), text(320, 454, "Square saves space on the page.", size=22, bold=True)]
+    write("square-or-top-and-bottom", "Two pages with the same picture. With Square, the words go beside the picture and then under it. With Top and Bottom, the words are only above and below the picture", p)
+
+    # 7. Crop
+    p = [text(320, 38, "Crop: hide what you do not want", size=26, bold=True), text(190, 78, "Drag the black handle", size=21, bold=True), text(500, 78, "The result", size=21, bold=True), pic("boat", 24, 96, 336, 224, op=.35), pic("boat", 128, 96, 232, 224, crop=(31, 0)),
+         f'<rect x="128" y="96" width="232" height="224" fill="none" stroke="{LINE}" stroke-width="2"/>', *[f'<path d="{d}" stroke="#111111" stroke-width="9" fill="none"/>' for d in ("M128 184v48", "M360 184v48", "M220 96h48", "M220 320h48", "M128 122V96h26", "M334 96h26v26", "M360 294v26h-26", "M154 320h-26v-26")], arrow("M40 208H116", color=RED[1], width=5),
+         pic("boat", 392, 96, 232, 224, crop=(31, 0)), text(76, 350, "hidden", size=20, fill=RED[1], bold=True), text(244, 350, "stays", size=20, fill=GREEN[1], bold=True), box(40, 374, 560, 86, BLUE, rx=10), text(320, 408, "The bin is hidden.", size=22, bold=True), text(320, 440, "The boat did not change its size or its shape.", size=21)]
+    write("crop-a-picture", "A picture of a sailing boat with a rubbish bin at the left. The black handle on the left side is dragged past the bin. In the result, only the boat and the sea show, and the boat is the same size as before", p)
+
+    # 8. Hidden, not gone
+    p = [text(320, 38, "Cropped parts are hidden, not gone", size=25, bold=True), text(166, 80, "What you see", size=22, bold=True), text(476, 80, "What is in the file", size=22, bold=True), page(24, 94, 284, 210), page(334, 94, 284, 210), pic("boat", 80, 116, 172, 166, crop=(31, 0)), pic("boat", 352, 116, 249, 166),
+         box(24, 322, 592, 138, AMBER, rx=10), text(320, 356, "Other people could bring the bin back.", size=22, bold=True), text(320, 392, "To take it out of the file for good:", size=21), text(320, 420, "Picture Format, Compress Pictures,", size=21), text(320, 446, "Delete cropped areas of pictures", size=21)]
+    write("hidden-not-gone", "On the page you see only the boat, but the file still has the whole picture with the bin. Compress Pictures, with Delete cropped areas of pictures, takes the hidden part out of the file for good", p)
+
+    # 9. What alt text does
+    wave = lambda x, y: f'<path d="M{x} {y - 7}h7l10 -9v32l-10 -9h-7z" fill="{WD}"/><path d="M{x + 24} {y - 6}a10 10 0 0 1 0 13M{x + 31} {y - 13}a19 19 0 0 1 0 27" fill="none" stroke="{WD}" stroke-width="3"/>'
+    p = [text(320, 38, "What does the listener hear?", size=26, bold=True)]
+    for y, head, l, c in ((58, "No alt text", ("\u201cPicture\u201d",), RED), (244, "With alt text", ("\u201cPicture. A tree with", "red apples on a hill\u201d"), GREEN)):
+        p += [box(20, y, 600, 170, c, rx=10, sw=2), pic("tree", 40, y + 16, 118, 138), left(182, y + 40, head, 22, bold=True), wave(184, y + 86), *[left(234, y + 93 + k * 28, t, 22, bold=True) for k, t in enumerate(l)], *([left(182, y + 146, "What is in it? Nobody knows.", 20)] if c is RED else [])]
+    p.append(text(320, 450, "The exact words depend on the program.", size=20))
+    write("what-alt-text-does", "The same picture of an apple tree. Without alt text, a screen reader can say only that there is a picture. With alt text, it says: a tree with red apples on a hill", p)
+
+    # 10. Alt text or caption
+    p = [text(320, 38, "Two texts, two jobs", size=26, bold=True), page(20, 58, 250, 330), pic("flower", 66, 80, 158, 190), *[left(40, 304 + k * 26, t, 19, italic=True, fill="#002060") for k, t in enumerate(("Figure 1 The first", "flower of the year"))]]
+    p += [box(296, 58, 324, 156, BLUE, rx=10, sw=2), left(314, 92, "Alt text", 23, bold=True), left(314, 124, "Hidden on the page", 20), left(314, 152, "Says what the picture shows:", 20), left(314, 186, "\u201cA pink flower with two leaves\u201d", 19, italic=True),
+          box(296, 232, 324, 156, GREEN, rx=10, sw=2), left(314, 266, "Caption", 23, bold=True), left(314, 298, "Shows under the picture", 20), left(314, 326, "Tells the reader more:", 20), left(314, 360, "\u201cThe first flower of the year\u201d", 19, italic=True), arrow("M296 318C280 330 262 322 240 312", color=GREEN[1], width=3), text(320, 436, "Good pages often need both.", size=23, bold=True)]
+    write("alt-text-or-caption", "A page with a picture of a flower and the caption Figure 1 The first flower of the year. The alt text is hidden and says what the picture shows: a pink flower with two leaves. The caption shows under the picture and tells the reader more", p)
+
+    # 11. Who owns a picture
+    p = [text(320, 38, "Who decides about a picture?", size=26, bold=True)]
+    for k, (n, a, b) in enumerate((("kite", "You draw it", "You decide."), ("sun", "Rosa takes it", "Rosa decides."), ("cat", "You find it online", "The maker decides."))):
+        x = 14 + k * 208
+        col = (GREEN, BLUE, AMBER)[k]
+        w = 100 if n == "kite" else 134
+        p += [box(x, 60, 196, 260, col, rx=10, sw=2), pic(n, x + 98 - w / 2, 80, w, 134), text(x + 98, 250, a, size=20, bold=True), text(x + 98, 284, b, size=20)]
+    p += [box(30, 340, 580, 118, GREY, rx=10, sw=2), text(320, 374, "This is copyright.", size=23, bold=True), text(320, 406, "It starts when the picture is made,", size=21), text(320, 436, "even if there is no \u00a9 sign.", size=21)]
+    write("who-decides-about-a-picture", "Three pictures. If you draw it, you decide who may use it. If Rosa takes a photo, Rosa decides. If you find a picture online, its maker decides. This is copyright, and it starts when the picture is made, even without a copyright sign", p)
+
+    # 12. May I use it?
+    p = [text(320, 38, "May I use this picture?", size=26, bold=True)]
+    for k, (a, b, c) in enumerate((("Your own photo or drawing", "Yes", GREEN), ("The maker says yes to you", "Yes, as you agreed", GREEN), ("Licence: CC0", "Yes, no credit needed", GREEN), ("Licence: CC BY", "Yes, with credit", BLUE), ("No licence that you can find", "No. Ask first", RED))):
+        y = 58 + k * 66
+        p += [box(20, y, 600, 56, c, rx=8, sw=2), left(38, y + 36, a, 21), text(602, y + 36, b, size=21, bold=True, anchor="end", fill=c[1])]
+    p += [text(320, 420, "A credit line:", size=20), text(320, 452, "Bicycle by Rosa Lind, CC BY 4.0", size=22, bold=True)]
+    write("may-i-use-this-picture", "Five cases. Your own photo or drawing: yes. The maker says yes to you: yes. Licence CC0: yes, and no credit is needed. Licence CC BY: yes, with credit. No licence that you can find: no, ask first. Below is a credit line: Bicycle by Rosa Lind, CC BY 4.0", p)
+
+
 section_1()
 section_2()
 section_3()
 section_4()
 section_5()
+section_6()
 
 if __name__ == "__main__":
     print(len(ALT), "diagrams written to", OUT)

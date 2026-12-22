@@ -26,7 +26,7 @@ import sys
 from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, unquote, urljoin
 
 ROOT =Path(__file__).resolve().parent
 CSV_FILE = ROOT / "guides.csv"
@@ -5974,10 +5974,13 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 # "key"), contrast (all text has at least 4.5 to 1 against the colour behind it) and fonts (no more than "max" different fonts). Section 4:
 # paragraph (paragraph "para", "paras": [first, last] or the whole page has the paragraph formats in "is": see WORD_PARA_KEYS; "tabs" counts tab characters). Section 5: the paragraph key "style" (such as "Heading 1"),
 # style_look (the "style" itself, and all text that uses it, has the formats in "is") and heading_order (no Heading 2 without a Heading 1 above it).
+# Section 6: picture (the picture "name" is as in "is": see WORD_PIC_KEYS and badPicture in js/word-course.js), pictures (how many) and caption (Insert Caption was used under "name").
 WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected",
-                    "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order"}
+                    "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order", "picture", "pictures", "caption"}
 WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level", "style"}
-WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title"}
+WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title", "Caption"}
+WORD_PIC_KEYS = {"wrap", "side", "stretched", "width_min", "width_max", "crop_left", "crop_top", "crop_right", "crop_bottom", "cropped", "alt", "decorative", "after", "align"}
+WORD_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "boat": "Sailing boat", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun"}   # as PICS in js/word-course.js
 WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "size_max", "colour", "highlight", "script"}   # names and colours as on the buttons
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
@@ -6062,6 +6065,10 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a style_look check needs a \"style\" from {', '.join(sorted(WORD_STYLES))} and \"is\" with formats")
                         if check["type"] == "only" and check.get("key") not in WORD_FORMAT_KEYS:
                             sys.exit(f"{where}: an \"only\" check needs a \"key\" from {', '.join(sorted(WORD_FORMAT_KEYS))}")
+                        if check["type"] in ("picture", "caption") and not (check.get("name") in WORD_PICS and set(check.get("is", {})) <= WORD_PIC_KEYS):
+                            sys.exit(f"{where}: a {check['type']} check needs a \"name\" from {', '.join(sorted(WORD_PICS))}, and \"is\" with some of {', '.join(sorted(WORD_PIC_KEYS))}")
+                        if check["type"] == "pictures" and not any(k in check for k in ("is", "min", "max")):
+                            sys.exit(f"{where}: a pictures check needs is, min or max")
                         if check["type"] == "fonts" and not check.get("max"):
                             sys.exit(f"{where}: a fonts check needs \"max\"")
                         continue
@@ -6609,6 +6616,16 @@ def word_list_marks(paras):
     return out
 
 
+def word_pic(look):
+    """A picture on a Word Basic page, from its look ("p:frog;8;6;line;0,0,0,0;alt"): the same HTML as picHtml() in js/word-course.js."""
+    name, w, h, wrap, crop, alt = look[2:].split(";")
+    left, top, right, bottom = (float(x) for x in crop.split(","))
+    a, b = 1 - (left + right) / 100, 1 - (top + bottom) / 100
+    alt = "" if alt == "%" else unquote(alt) or f"{WORD_PICS[name]} (this picture has no alt text)"
+    return (f'<span class="wd-pic wd-pic-{wrap}" data-pic="{name}" style="--w:{w};--h:{h}"><img src="../images/word-pics/{name}.svg" alt="{esc(alt)}" '
+            f'style="width:{100 / a:.4g}%;height:{100 / b:.4g}%;left:{-left / a:.4g}%;top:{-top / b:.4g}%"></span>')
+
+
 def pc_doc_static(doc, caption=""):
     """A Word Basic page as plain HTML: one <p> for each paragraph. Used for "Predict" questions, solutions, and examples when scripts are off."""
     marks = word_list_marks(doc["paras"])
@@ -6618,6 +6635,10 @@ def pc_doc_static(doc, caption=""):
         looks = [] if isinstance(p, str) else [[len(t), p["look"]]] if p.get("look") else p.get("m") or []
         out, at = "", 0
         for n, look in looks:
+            if look.startswith("p:"):
+                out += word_pic(look)
+                at += n
+                continue
             cls = " ".join(f"wd-look wd-look-{w}" if w in ("web", "poster", "note") else "wd-" + w.replace(":", "-") for w in look.split())
             out += f'<span class="{esc(cls)}">{esc(t[at:at + n])}</span>' if cls else esc(t[at:at + n])
             at += n

@@ -1,0 +1,2199 @@
+{
+ "lessons": [
+  {
+   "id": "insert-a-picture",
+   "title": "Insert a Picture",
+   "summary": "Put a picture in the right place on the page, select it, and take it away again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Click first, then insert",
+     "html": "<p>A poster for a missing cat needs a picture of the cat. To add one, you <strong>insert</strong> it.</p><!--term--><p>Try it:</p><ol><li>Click the empty line under <strong>Missing Cat</strong>.</li><li>Click the <strong>Pictures</strong> button.</li><li>Click <strong>Cat</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Insert",
+       "say": "To add something, such as a picture, to your document."
+      }
+     ],
+     "image": {
+      "src": "word-course/insert-a-picture.svg",
+      "alt": "Before: the cursor is on the empty line under the heading Missing Cat. After: the picture of the cat is in that place, and the text has moved down",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Missing Cat",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "",
+       "Smoky is grey and white. She has yellow eyes and a long tail.",
+       "If you see her, please call at 12 Mill Road."
+      ],
+      "tools": [
+       "pic"
+      ]
+     },
+     "after": "<p>The picture went to the place of the cursor, and the text moved down to make room for it.</p>",
+     "word": {
+      "path": "Insert > Pictures",
+      "note": "In Word for Windows you then choose where the picture is. <strong>This Device</strong> means your own computer. <strong>Stock Images</strong> are pictures from Microsoft. <strong>Online Pictures</strong> searches the web. On our page, the <strong>Pictures</strong> button has ten drawings to choose from."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Pictures",
+       "say": "Puts a picture at the cursor"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You click Insert, then Pictures, and choose a photo. Where does it go?",
+     "options": [
+      "To the place of the cursor",
+      "To the top of the page",
+      "To the end of the document",
+      "To a new page"
+     ],
+     "answer": 0,
+     "explain": "A picture goes where the cursor is, like the next letter you type. So click the right place first.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Select a picture",
+     "html": "<p>Click a picture to select it. A line and small circles show around it, and Word shows one more tab.</p><!--term--><p>Try it: click the apple. Look at the row <strong>Picture Format</strong> that comes up above the page. Then click in the text, and the row goes away. Click the apple again and press <kbd>Delete</kbd>.</p>",
+     "terms": [
+      {
+       "word": "Picture Format tab",
+       "say": "A tab of picture tools. It shows only when a picture is selected."
+      }
+     ],
+     "image": {
+      "src": "word-course/picture-format-tab.svg",
+      "alt": "Two views of Word. When the picture is not selected, there is no Picture Format tab. When the picture is selected, it has handles around it and the tab Picture Format shows",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:apple;4;4;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "An apple a day is a good idea."
+      ],
+      "tools": [
+       "size",
+       "wrap"
+      ]
+     },
+     "after": "<p>The picture is gone. If that was a mistake, <strong>Undo</strong> brings it back.</p>",
+     "word": {
+      "mouse": "click the picture to select it",
+      "win": "Delete",
+      "mac": "Delete",
+      "note": "You can cut and paste a picture too, like text."
+     },
+     "cheat": [
+      {
+       "code": "Click a picture",
+       "say": "Selects it and shows the Picture Format tab"
+      },
+      {
+       "code": "Delete",
+       "say": "Takes away the selected picture"
+      }
+     ],
+     "remember": [
+      "Put the cursor where you want the picture before you insert it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The cursor is after the word garden. You insert a picture of a flower. Where will it be?",
+     "doc": {
+      "paras": [
+       "Our garden",
+       "It is behind the school.",
+       "Come and see it."
+      ]
+     },
+     "options": [
+      "Straight after Our garden",
+      "Above Our garden",
+      "Under the last line",
+      "Between lines two and three"
+     ],
+     "answer": 0,
+     "explain": "The cursor is at the end of the first line, so the picture goes there. The other two lines move down.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. [[Click]] the right place.",
+      "2. Click the [[Insert]] tab.",
+      "3. Click [[Pictures]] and choose."
+     ],
+     "extra": [
+      "Home",
+      "Delete"
+     ],
+     "explain": "The cursor comes first. Word puts the picture where the cursor is."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong animal",
+     "html": "<p>This poster is about a cat, but it shows a frog, and the frog is at the bottom.</p><ul><li>Delete the frog.</li><li>Insert the <strong>Cat</strong> under <strong>Missing Cat</strong>.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Missing Cat",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "",
+       "Smoky is grey and white. She has yellow eyes and a long tail.",
+       "If you see her, please call at 12 Mill Road.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:frog;5;3.8;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "pic"
+      ]
+     },
+     "hint": "Click the frog and press Delete. Then click the empty line under the heading, click Pictures and click Cat.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The cat is under the heading",
+       "fail": "The cat {got}. Click the empty line under Missing Cat, then insert it.",
+       "name": "cat",
+       "is": {
+        "after": 1
+       }
+      },
+      {
+       "type": "pictures",
+       "label": "There is 1 picture on the page",
+       "fail": "The page should have 1 picture. Yours has {got}.",
+       "is": 1
+      },
+      {
+       "type": "text",
+       "label": "The words have not changed",
+       "fail": "Some words are different from the start. Your page says {got}.",
+       "is": "Missing Cat Smoky is grey and white. She has yellow eyes and a long tail. If you see her, please call at 12 Mill Road."
+      }
+     ],
+     "solution": [
+      "Missing Cat",
+      "Smoky is grey and white. She has yellow eyes and a long tail.",
+      "If you see her, please call at 12 Mill Road.",
+      "[Insert Cat under line 1]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sign for a stall",
+     "html": "<p>Add two pictures to this sign.</p><ul><li>Put the <strong>Apple</strong> under <strong>Fruit</strong>.</li><li>Put the <strong>Flower</strong> under <strong>Flowers</strong>.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Fruit",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "",
+       "Our apples come from the tree behind the hall.",
+       {
+        "t": "Flowers",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "",
+       "We pick them on Saturday morning."
+      ],
+      "tools": [
+       "pic"
+      ]
+     },
+     "hint": "Click the first empty line and insert the Apple. Then click the second empty line and insert the Flower.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The apple is under Fruit",
+       "fail": "The apple {got}. It should be right under Fruit.",
+       "name": "apple",
+       "is": {
+        "after": 1
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The flower is under Flowers",
+       "fail": "The flower {got}. It should be right under Flowers.",
+       "name": "flower",
+       "is": {
+        "after": 3
+       }
+      },
+      {
+       "type": "pictures",
+       "label": "There are 2 pictures on the page",
+       "fail": "The page should have 2 pictures. Yours has {got}.",
+       "is": 2
+      },
+      {
+       "type": "text",
+       "label": "The words have not changed",
+       "fail": "Some words are different from the start. Your page says {got}.",
+       "is": "Fruit Our apples come from the tree behind the hall. Flowers We pick them on Saturday morning."
+      }
+     ],
+     "solution": [
+      "Fruit",
+      "Our apples come from the tree behind the hall.",
+      "Flowers",
+      "We pick them on Saturday morning.",
+      "[Insert Apple under line 1]",
+      "[Insert Flower under line 3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resize-a-picture",
+   "title": "Resize From a Corner",
+   "summary": "Make a picture bigger or smaller without stretching it, and repair a picture that is stretched.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Drag a corner",
+     "html": "<p>A new picture is often too big. Click it, and you see eight small circles.</p><!--term--><p>Try it: click the frog. Drag a circle at a <strong>corner</strong> towards the middle of the picture. Then drag it out again.</p>",
+     "terms": [
+      {
+       "word": "Sizing handle",
+       "say": "A small circle on the edge of a selected picture. Drag it to change the size."
+      }
+     ],
+     "image": {
+      "src": "word-course/corner-or-side-handles.svg",
+      "alt": "A selected picture has eight handles. The four corner handles keep the shape of the picture. The four side handles stretch it",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:frog;8;6;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "Tree frogs have sticky feet."
+      ],
+      "tools": [
+       "size"
+      ]
+     },
+     "after": "<p>The frog got smaller and bigger, but it still looked like the same frog.</p>",
+     "word": {
+      "path": "Picture Format > Size",
+      "note": "The <strong>Height</strong> and <strong>Width</strong> boxes are at the right end of the tab. When you change one, Word changes the other to match."
+     },
+     "cheat": [
+      {
+       "code": "Drag a corner handle",
+       "say": "Changes the size and keeps the shape"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which handle do you drag to make a photo of a friend smaller?",
+     "options": [
+      "One at a corner",
+      "The one at the top",
+      "The one at the left",
+      "The one at the bottom"
+     ],
+     "answer": 0,
+     "explain": "A corner handle changes the width and the height together. A side handle would make your friend look too thin or too wide.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Stretched pictures",
+     "html": "<p>Every picture has its own <strong>proportions</strong>.</p><!--term--><p>If you change only the width, the proportions are wrong, and the picture looks stretched.</p><p>Try it: click the frog and drag the circle in the middle of the <strong>right side</strong>. Then click <strong>Reset Picture &amp; Size</strong>. Next, type <strong>4</strong> in the <strong>Width</strong> box and press <kbd>Enter</kbd>.</p>",
+     "terms": [
+      {
+       "word": "Proportions",
+       "say": "How wide a picture is compared with how tall it is."
+      }
+     ],
+     "image": {
+      "src": "word-course/keep-the-proportions.svg",
+      "alt": "A frog picture 8 cm wide and 6 cm high. At 4 cm wide and 3 cm high it is smaller and still looks right. At 10 cm wide and 2.5 cm high it is stretched and looks flat",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:frog;8;6;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "Tree frogs have sticky feet."
+      ],
+      "tools": [
+       "size"
+      ]
+     },
+     "after": "<p>When you typed the width, the height changed too. So the size boxes keep the proportions, as a corner does.</p>",
+     "word": {
+      "path": "Picture Format > Reset Picture > Reset Picture & Size",
+      "note": "Click the small arrow beside <strong>Reset Picture</strong> to find it. It also takes away other changes, such as cropping."
+     },
+     "cheat": [
+      {
+       "code": "Reset Picture & Size",
+       "say": "Gives a picture its first size and shape again"
+      }
+     ],
+     "remember": [
+      "Drag a corner handle to resize a picture.",
+      "Dragging a side handle can stretch it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "This picture is 8 cm wide and 6 cm high. You type 4 in the Width box. How high is it now?",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:frog;8;6;line;0,0,0,0;A%20green%20frog%20on%20a%20leaf"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "3 cm",
+      "6 cm",
+      "4 cm",
+      "2 cm"
+     ],
+     "answer": 0,
+     "explain": "4 is half of 8, so the height becomes half of 6. That is 3 cm, and the frog keeps its shape.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Drag a [[corner]] handle to",
+      "keep the [[proportions]].",
+      "A [[side]] handle can stretch",
+      "the picture."
+     ],
+     "extra": [
+      "colour",
+      "middle"
+     ],
+     "explain": "Corners change the width and the height together. Sides change only one of them."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the flat frog",
+     "html": "<p>Somebody dragged a side handle, and now the frog looks flat.</p><ul><li>Give the picture its proportions back.</li><li>Then make it about <strong>5 cm</strong> wide.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tree Frogs",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:frog;11;2.5;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "Tree frogs sleep in the day and hunt at night."
+      ],
+      "tools": [
+       "size"
+      ]
+     },
+     "hint": "Click the frog and click Reset Picture & Size. Then type 5 in the Width box and press Enter, or drag a corner.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The frog is not stretched",
+       "fail": "The frog {got}. Click it, then click Reset Picture & Size.",
+       "name": "frog",
+       "is": {
+        "stretched": false
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The frog is about 5 cm wide",
+       "fail": "The frog {got}. Make it between 4.5 and 5.5 cm wide.",
+       "name": "frog",
+       "is": {
+        "width_min": 4.5,
+        "width_max": 5.5
+       }
+      }
+     ],
+     "solution": [
+      "Tree Frogs",
+      "[Frog picture]",
+      "Tree frogs sleep in the day and hunt at night.",
+      "[Picture Frog: Not stretched, 5 cm wide]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two pictures that match",
+     "html": "<p>These two pictures have different sizes. Make both about <strong>4 cm</strong> wide, and do not stretch them.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:cat;7;7;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "Cats sleep for a large part of the day.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;2.5;1.7;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "Look under your bicycle before you ride. A cat may be sleeping there."
+      ],
+      "tools": [
+       "size"
+      ]
+     },
+     "hint": "Click the cat, type 4 in the Width box and press Enter. Do the same with the bicycle. You can also drag a corner.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The cat is about 4 cm wide",
+       "fail": "The cat {got}. Make it between 3.7 and 4.3 cm wide.",
+       "name": "cat",
+       "is": {
+        "width_min": 3.7,
+        "width_max": 4.3
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The cat is not stretched",
+       "fail": "The cat {got}. Drag a corner, not a side.",
+       "name": "cat",
+       "is": {
+        "stretched": false
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The bicycle is about 4 cm wide",
+       "fail": "The bicycle {got}. Make it between 3.7 and 4.3 cm wide.",
+       "name": "bicycle",
+       "is": {
+        "width_min": 3.7,
+        "width_max": 4.3
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The bicycle is not stretched",
+       "fail": "The bicycle {got}. Drag a corner, not a side.",
+       "name": "bicycle",
+       "is": {
+        "stretched": false
+       }
+      }
+     ],
+     "solution": [
+      "[Cat picture]",
+      "Cats sleep for a large part of the day.",
+      "[Bicycle picture]",
+      "Look under your bicycle before you ride. A cat may be sleeping there.",
+      "[Picture Cat: 4 cm wide]",
+      "[Picture Bicycle: 4 cm wide]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrap-text-around-a-picture",
+   "title": "Wrap Text Around a Picture",
+   "summary": "Choose how words and a picture share the page: in a line, beside each other, or one above the other.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A picture in a line of text",
+     "html": "<p>A new picture in Word is part of a line of text.</p><!--term--><p>That is fine for a picture on its own line. In the middle of a sentence it leaves a big gap. One button changes this.</p><!--term--><p>Try it: click the lighthouse. Click <strong>Wrap Text</strong> and choose <strong>Square, picture on the right</strong>.</p>",
+     "terms": [
+      {
+       "word": "In Line with Text",
+       "say": "The picture sits in a line of text, like one very big letter."
+      },
+      {
+       "word": "Wrap Text",
+       "say": "The button that sets how words fit around a picture."
+      }
+     ],
+     "image": {
+      "src": "word-course/in-line-with-text.svg",
+      "alt": "A picture of a lighthouse sits in the middle of a line of text, like one very big letter. The line is as tall as the picture, so there is a big gap in the text",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The lighthouse at Gull Point was built in 1874. It has 112 steps, and there is no lift. From the top you can see three islands. The light still turns every night, but now a computer looks after it.",
+        "m": [
+         [
+          1,
+          "p:lighthouse;4;5.3;line;0,0,0,0;"
+         ],
+         [
+          197,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "wrap"
+      ]
+     },
+     "after": "<p>The gap is gone. The words now fill the space beside the picture.</p>",
+     "word": {
+      "path": "Picture Format > Wrap Text",
+      "note": "You can also click the small <strong>Layout Options</strong> button beside a selected picture."
+     },
+     "cheat": [
+      {
+       "code": "Picture Format > Wrap Text",
+       "say": "Sets how words fit around a picture"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You insert a new picture. Which setting does it usually have?",
+     "options": [
+      "In Line with Text",
+      "Square",
+      "Top and Bottom",
+      "Behind Text"
+     ],
+     "answer": 0,
+     "explain": "Word starts with In Line with Text. If you want words beside the picture, you change it with Wrap Text.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Square, or Top and Bottom",
+     "html": "<p>These two are the most useful for a page with a story.</p><!--term--><!--term--><p>Try it: click the lighthouse and try each choice of <strong>Wrap Text</strong>. Watch the words, not the picture.</p>",
+     "terms": [
+      {
+       "word": "Square",
+       "say": "The words go around a box that fits around the picture."
+      },
+      {
+       "word": "Top and Bottom",
+       "say": "The words go above and below the picture, not beside it."
+      }
+     ],
+     "image": {
+      "src": "word-course/square-or-top-and-bottom.svg",
+      "alt": "Two pages with the same picture. With Square, the words go beside the picture and then under it. With Top and Bottom, the words are only above and below the picture",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The lighthouse at Gull Point was built in 1874. It has 112 steps, and there is no lift. From the top you can see three islands. The light still turns every night, but now a computer looks after it.",
+        "m": [
+         [
+          1,
+          "p:lighthouse;4;5.3;left;0,0,0,0;"
+         ],
+         [
+          197,
+          ""
+         ]
+        ]
+       },
+       "Tours start at 10:00 and at 14:00."
+      ],
+      "tools": [
+       "wrap"
+      ]
+     },
+     "after": "<p>Square is good for a small picture. Top and Bottom is good for a wide one, because there is little space left beside it.</p>",
+     "word": {
+      "path": "Picture Format > Wrap Text > Square",
+      "note": "In Word, you can drag a picture with Square to any place on the page, and the words move out of its way. On our page, you choose left or right."
+     },
+     "cheat": [
+      {
+       "code": "Square",
+       "say": "Words go beside the picture"
+      },
+      {
+       "code": "Top and Bottom",
+       "say": "Words go only above and below"
+      }
+     ],
+     "remember": [
+      "A new picture is usually In Line with Text.",
+      "Choose Square to put words beside it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You choose Square, with the picture on the right. Where will the words go?",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼Take a hat and a bottle of water. The path has no trees, so it gets very hot at noon.",
+        "m": [
+         [
+          1,
+          "p:sun;3;3;line;0,0,0,0;A%20smiling%20yellow%20sun"
+         ],
+         [
+          85,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "To the left of the picture",
+      "To the right of the picture",
+      "Only under the picture",
+      "On top of the picture"
+     ],
+     "answer": 0,
+     "explain": "The picture moves to the right side of the page. The words fill the free space at its left.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Which setting is it?",
+     "code": [
+      "Words beside the picture:",
+      "[[Square]]",
+      "Words above and below only:",
+      "[[Top and Bottom]]",
+      "Like one very big letter:",
+      "[[In Line with Text]]"
+     ],
+     "extra": [
+      "Crop"
+     ],
+     "explain": "All three are in the Wrap Text menu on the Picture Format tab."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a hole in the text",
+     "html": "<p>Somebody put the picture in the middle of a sentence. It is <strong>In Line with Text</strong>, so there is a big hole in the paragraph.</p><p>Choose <strong>Square</strong>, on the left or on the right.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The keeper of the lighthouse lived here with his family. ￼ They kept two goats and grew beans behind the wall. A boat came once a week with bread, letters and oil for the lamp.",
+        "m": [
+         [
+          57,
+          ""
+         ],
+         [
+          1,
+          "p:lighthouse;3.6;4.8;line;0,0,0,0;"
+         ],
+         [
+          118,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "wrap"
+      ]
+     },
+     "hint": "Click the lighthouse. Click Wrap Text, then click one of the two Square choices.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The lighthouse is Square",
+       "fail": "The lighthouse {got}. Click it, click Wrap Text and choose Square.",
+       "name": "lighthouse",
+       "is": {
+        "wrap": "square"
+       }
+      },
+      {
+       "type": "text",
+       "label": "The words have not changed",
+       "fail": "Some words are different from the start. Your page says {got}.",
+       "is": "The keeper of the lighthouse lived here with his family. They kept two goats and grew beans behind the wall. A boat came once a week with bread, letters and oil for the lamp."
+      }
+     ],
+     "solution": [
+      "The keeper of the lighthouse lived here with his family.  They kept two goats and grew beans behind the wall. A boat came once a week with bread, letters and oil for the lamp.",
+      "[Picture Lighthouse: Square right]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two pictures, two settings",
+     "html": "<p>Set up this page about Gull Point.</p><ul><li>The <strong>lighthouse</strong>: Square, on the <strong>right</strong>.</li><li>The <strong>sailing boat</strong>: Top and Bottom.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The lighthouse at Gull Point was built in 1874. It has 112 steps, and there is no lift. From the top you can see three islands. The light still turns every night, but now a computer looks after it.",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3.6;4.8;line;0,0,0,0;"
+         ],
+         [
+          197,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼You can also see the lighthouse from the water. Boats leave from the harbour every hour in summer.",
+        "m": [
+         [
+          1,
+          "p:boat;8;7.6;line;30,0,0,0;"
+         ],
+         [
+          98,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "wrap"
+      ]
+     },
+     "hint": "Click the lighthouse, click Wrap Text and choose Square, picture on the right. Then click the boat and choose Top and Bottom.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The lighthouse is Square, on the right",
+       "fail": "The lighthouse {got}. Choose Square, picture on the right.",
+       "name": "lighthouse",
+       "is": {
+        "side": "right"
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The boat is Top and Bottom",
+       "fail": "The boat {got}. Choose Top and Bottom.",
+       "name": "boat",
+       "is": {
+        "wrap": "top"
+       }
+      },
+      {
+       "type": "pictures",
+       "label": "There are 2 pictures on the page",
+       "fail": "The page should have 2 pictures. Yours has {got}.",
+       "is": 2
+      }
+     ],
+     "solution": [
+      "The lighthouse at Gull Point was built in 1874. It has 112 steps, and there is no lift. From the top you can see three islands. The light still turns every night, but now a computer looks after it.",
+      "You can also see the lighthouse from the water. Boats leave from the harbour every hour in summer.",
+      "[Picture Lighthouse: Square right]",
+      "[Picture Sailing boat: Top and Bottom]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crop-a-picture",
+   "title": "Crop a Picture",
+   "summary": "Hide the parts of a picture you do not want, bring them back, and know what stays in the file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Hide the bin",
+     "html": "<p>This is a good picture of a boat, but nobody wants to see the rubbish bin. You can <strong>crop</strong> the picture.</p><!--term--><ol><li>Click the picture and click <strong>Crop</strong>. Black handles show.</li><li>Drag the black handle on the <strong>left side</strong> to the right, past the bin.</li><li>Click <strong>Crop</strong> again.</li></ol>",
+     "terms": [
+      {
+       "word": "Crop",
+       "say": "To hide the parts of a picture that you do not want to show."
+      }
+     ],
+     "image": {
+      "src": "word-course/crop-a-picture.svg",
+      "alt": "A picture of a sailing boat with a rubbish bin at the left. The black handle on the left side is dragged past the bin. In the result, only the boat and the sea show, and the boat is the same size as before",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;12;8;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "The Swallow sails every day at noon."
+      ],
+      "tools": [
+       "crop"
+      ]
+     },
+     "after": "<p>The bin is hidden. The boat has the same size and shape as before.</p>",
+     "word": {
+      "path": "Picture Format > Crop",
+      "win": "Esc (to finish)",
+      "note": "Click the picture part of the Crop button. The arrow below it has more choices, such as cropping to the shape of a circle."
+     },
+     "cheat": [
+      {
+       "code": "Picture Format > Crop",
+       "say": "Drag the black handles inwards to hide parts"
+      },
+      {
+       "code": "Esc",
+       "say": "Finishes cropping"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between cropping and resizing?",
+     "options": [
+      "Cropping hides parts of the picture",
+      "Cropping makes everything smaller",
+      "Cropping changes the colours",
+      "Cropping moves the picture"
+     ],
+     "answer": 0,
+     "explain": "When you resize, you still see the whole picture. When you crop, you see only a part of it.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Hidden, not gone",
+     "html": "<p>Word keeps the parts you cropped, so you can change your mind.</p><p>Try it: click the picture and click <strong>Reset Picture &amp; Size</strong>. What was hidden at the left?</p>",
+     "image": {
+      "src": "word-course/hidden-not-gone.svg",
+      "alt": "On the page you see only the boat, but the file still has the whole picture with the bin. Compress Pictures, with Delete cropped areas of pictures, takes the hidden part out of the file for good",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;7;6.7;line;30,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "The Swallow sails every day at noon."
+      ],
+      "tools": [
+       "crop"
+      ]
+     },
+     "after": "<p>The bin came back. Other people can do the same with your file. So if you hide something private, such as an address or a face, take it out of the file for good before you share it.</p>",
+     "word": {
+      "path": "Picture Format > Compress Pictures",
+      "note": "Check that <strong>Delete cropped areas of pictures</strong> has a tick. Then click OK and save the file. After that, you cannot bring the hidden parts back. Our page does not have this button."
+     },
+     "cheat": [
+      {
+       "code": "Picture Format > Compress Pictures",
+       "say": "Can delete cropped parts for good"
+      }
+     ],
+     "remember": [
+      "Cropped parts are hidden, not gone.",
+      "They can stay in the file until you delete them with Compress Pictures."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You crop the left part of this picture to hide the bin. What happens to the boat?",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;9;6;line;0,0,0,0;A%20sailing%20boat%2C%20with%20a%20rubbish%20bin%20on%20a%20wooden%20pier%20at%20the%20left"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "It stays the same size",
+      "It gets smaller",
+      "It gets wider",
+      "It gets taller"
+     ],
+     "answer": 0,
+     "explain": "Cropping hides parts at the edges. What is left does not change its size or its shape.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "After you crop a face out of a photo, nobody who gets the file can see the face.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The hidden part usually stays in the file. Delete it with Compress Pictures before you share the file."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about cropping.",
+     "code": [
+      "Crop [[hides]] a part of the",
+      "picture. Drag the [[black]]",
+      "handles inwards. [[Reset]]",
+      "brings the hidden part back."
+     ],
+     "extra": [
+      "deletes",
+      "Print"
+     ],
+     "explain": "The hidden part is still there until you delete it with Compress Pictures."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: cropped too much",
+     "html": "<p>Somebody hid the bin, but cropped the top as well. Now the top of the sail is missing.</p><ul><li>Bring back the <strong>top</strong> of the picture, so that you see the whole sail.</li><li>Keep the bin hidden.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat Trips",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;8.4;4.4;line;30,45,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "The Swallow sails every day at noon."
+      ],
+      "tools": [
+       "crop"
+      ]
+     },
+     "hint": "Click the picture and click Crop. Drag the black handle at the top up, as far as it goes. You can also click Reset Picture & Size and crop only the left side.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The whole sail shows",
+       "fail": "The boat {got}. Click Crop and drag the top handle up.",
+       "name": "boat",
+       "is": {
+        "crop_top": [
+         0,
+         13
+        ]
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The bin is still hidden",
+       "fail": "The boat {got}. The bin should be hidden and the boat should not be cut.",
+       "name": "boat",
+       "is": {
+        "crop_left": [
+         23,
+         46
+        ]
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The right side of the boat shows",
+       "fail": "The boat {got}. Drag the right handle back.",
+       "name": "boat",
+       "is": {
+        "crop_right": [
+         0,
+         14
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Boat Trips",
+      "[Sailing boat picture]",
+      "The Swallow sails every day at noon.",
+      "[Picture Sailing boat: Crop top 0%]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a notice for a boat trip",
+     "html": "<p>Make this picture ready for the notice.</p><ol><li>Crop the <strong>left</strong> side to hide the bin and the pier it stands on.</li><li>Then make the picture about <strong>6 cm</strong> wide. Do not stretch it.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat Trips",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;12;8;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "Trips take one hour. Bring a warm coat, even in summer."
+      ],
+      "tools": [
+       "crop",
+       "size"
+      ]
+     },
+     "hint": "Click Crop and drag the left black handle past the wooden pier. Click Crop again. Then type 6 in the Width box and press Enter.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The bin and the pier are hidden",
+       "fail": "The boat {got}. The bin and the pier should be hidden, but the sail should not be cut.",
+       "name": "boat",
+       "is": {
+        "crop_left": [
+         27,
+         46
+        ]
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The rest of the boat shows",
+       "fail": "The boat {got}. Crop only the left side.",
+       "name": "boat",
+       "is": {
+        "crop_top": [
+         0,
+         13
+        ],
+        "crop_right": [
+         0,
+         14
+        ],
+        "crop_bottom": [
+         0,
+         17
+        ]
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The picture is about 6 cm wide",
+       "fail": "The boat {got}. Make it between 5.5 and 6.5 cm wide.",
+       "name": "boat",
+       "is": {
+        "width_min": 5.5,
+        "width_max": 6.5
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The boat is not stretched",
+       "fail": "The boat {got}. Drag a corner, or use the Width box.",
+       "name": "boat",
+       "is": {
+        "stretched": false
+       }
+      }
+     ],
+     "solution": [
+      "Boat Trips",
+      "[Sailing boat picture]",
+      "Trips take one hour. Bring a warm coat, even in summer.",
+      "[Picture Sailing boat: Crop left 30%, 6 cm wide]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alt-text-and-captions",
+   "title": "Alt Text and Captions",
+   "summary": "Describe a picture for people who cannot see it, and add a numbered caption for everyone.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Describe the picture",
+     "html": "<p>Some people cannot see the pictures in your document. They need words instead.</p><!--term--><p>Try it: click the tree and click <strong>Alt Text</strong>. Type <strong>A tree with red apples on a hill</strong> and click <strong>Done</strong>.</p>",
+     "terms": [
+      {
+       "word": "Alt text",
+       "say": "A short description of a picture. A screen reader reads it aloud."
+      }
+     ],
+     "image": {
+      "src": "word-course/what-alt-text-does.svg",
+      "alt": "The same picture of an apple tree. Without alt text, a screen reader can say only that there is a picture. With alt text, it says: a tree with red apples on a hill",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;5;5.8;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "The oldest tree in our garden."
+      ],
+      "tools": [
+       "alt"
+      ]
+     },
+     "after": "<p>Nothing changed on the page. Alt text is hidden, but a screen reader finds it.</p><p>Good alt text is one or two short sentences. Say what matters in the picture. Do not start with “picture of”, because the screen reader says that already.</p>",
+     "word": {
+      "path": "Picture Format > Alt Text",
+      "mouse": "Right-click the picture, then click View Alt Text",
+      "note": "Word may write alt text for you. Always read it, because it can be wrong. For a picture that is only decoration, such as a border, tick <strong>Mark as decorative</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Picture Format > Alt Text",
+       "say": "Describes a picture for people who cannot see it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is the best alt text for this picture?",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:flower;3;3.6;line;0,0,0,0;The%20picture%20for%20this%20question%3A%20a%20pink%20flower%20with%20two%20green%20leaves"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "A pink flower with two green leaves",
+      "The best picture on the whole page",
+      "IMG_2041.jpg",
+      "A picture of something in the garden"
+     ],
+     "answer": 0,
+     "explain": "It says what the picture shows, in a few words. Somebody who cannot see it now knows what is there.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Add a caption",
+     "html": "<p>A caption is different. Everybody can see it.</p><!--term--><p>Try it: click the sun and click <strong>Insert Caption</strong>. Type <strong>The weather on open day</strong> and click <strong>OK</strong>.</p>",
+     "terms": [
+      {
+       "word": "Caption",
+       "say": "A short line of text by a picture that tells the reader about it."
+      }
+     ],
+     "image": {
+      "src": "word-course/alt-text-or-caption.svg",
+      "alt": "A page with a picture of a flower and the caption Figure 1 The first flower of the year. The alt text is hidden and says what the picture shows: a pink flower with two leaves. The caption shows under the picture and tells the reader more",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Our open day was in June.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:sun;3.5;3.5;line;0,0,0,0;A%20smiling%20yellow%20sun"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "More than eighty people came."
+      ],
+      "tools": [
+       "caption"
+      ]
+     },
+     "after": "<p>Word wrote <strong>Figure 1</strong> for you. The next caption gets number 2, so you can write “Look at Figure 2” in your text.</p>",
+     "word": {
+      "path": "References > Insert Caption",
+      "mouse": "Right-click the picture, then click Insert Caption",
+      "note": "Word writes <strong>Figure 1</strong> for you and counts on by itself. If a number is wrong after you move things, select everything with <kbd>Ctrl</kbd> + <kbd>A</kbd> and press <kbd>F9</kbd>."
+     },
+     "cheat": [
+      {
+       "code": "References > Insert Caption",
+       "say": "Adds a numbered line under a picture"
+      }
+     ],
+     "remember": [
+      "Alt text is for people who cannot see the picture.",
+      "A caption is for everyone."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You give the flower at the top a caption too. What happens to the caption of the tree?",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:flower;2.5;3;line;0,0,0,0;A%20pink%20flower"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;2.5;2.9;line;0,0,0,0;A%20tree%20with%20red%20apples"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 The apple tree",
+        "look": "i s:9 c:darkblue",
+        "f": "st:caption ls:1 sa:10"
+       }
+      ]
+     },
+     "options": [
+      "It becomes Figure 2",
+      "It stays Figure 1",
+      "It goes away",
+      "It becomes Figure 0"
+     ],
+     "answer": 0,
+     "explain": "The flower comes first on the page, so its caption is Figure 1. Word gives the tree the next number.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A caption is only for people who use a screen reader.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A caption is on the page, so everyone can read it. Alt text is the one for people who cannot see the picture."
+    },
+    {
+     "type": "fill",
+     "ask": "Which one is it?",
+     "code": [
+      "[[Alt text]] is hidden. A",
+      "screen reader reads it aloud.",
+      "A [[caption]] is on the page",
+      "and starts with a [[number]]",
+      "such as Figure 1."
+     ],
+     "extra": [
+      "title",
+      "colour"
+     ],
+     "explain": "Alt text says what the picture shows. A caption tells every reader more about it."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: alt text that does not help",
+     "html": "<p>Click the flower and click <strong>Alt Text</strong>. Somebody wrote the name of the file. That does not help a listener.</p><p>Write alt text that says what the picture shows.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The School Garden",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:flower;4;4.8;line;0,0,0,0;Image%20of%20IMG_2041.jpg"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "We planted it in March."
+      ],
+      "tools": [
+       "alt"
+      ]
+     },
+     "hint": "What do you see? You could write: A pink flower with two green leaves. Then click Done.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The alt text says that it is a flower",
+       "fail": "The flower {got}. Say what the picture shows, with the word flower in it.",
+       "name": "flower",
+       "is": {
+        "alt": [
+         "flower"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "The School Garden",
+      "[Flower picture]",
+      "We planted it in March.",
+      "[Alt text Flower: A pink flower with two green leaves.]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a page for everyone",
+     "html": "<p>Make this page ready for every reader.</p><ul><li>Write alt text for the <strong>tree</strong>. Use the word <strong>tree</strong>.</li><li>Write alt text for the <strong>apple</strong>. Use the word <strong>apple</strong>.</li><li>Insert a caption for the <strong>tree</strong> that says how old it is: <strong>Our tree is 40 years old</strong>.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Apple Day",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;4;4.7;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "We pick the apples together in October.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:apple;3;3;line;0,0,0,0;"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "Last year we made 60 bottles of juice."
+      ],
+      "tools": [
+       "alt",
+       "caption"
+      ]
+     },
+     "hint": "Click the tree, then Alt Text. Click the apple, then Alt Text. Last, click the tree again, click Insert Caption and type the words after Figure 1.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The tree has good alt text",
+       "fail": "The tree {got}. Say what the picture shows, with the word tree in it.",
+       "name": "tree",
+       "is": {
+        "alt": [
+         "tree"
+        ]
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The apple has good alt text",
+       "fail": "The apple {got}. Say what the picture shows, with the word apple in it.",
+       "name": "apple",
+       "is": {
+        "alt": [
+         "apple"
+        ]
+       }
+      },
+      {
+       "type": "caption",
+       "label": "The tree has a caption that says how old it is",
+       "fail": "The tree {got}. Click it, click Insert Caption and type: Our tree is 40 years old.",
+       "name": "tree",
+       "has": [
+        "40",
+        "forty"
+       ]
+      }
+     ],
+     "solution": [
+      "Apple Day",
+      "[Tree picture]",
+      "We pick the apples together in October.",
+      "[Apple picture]",
+      "Last year we made 60 bottles of juice.",
+      "[Alt text Tree: An apple tree with red apples on a green hill.]",
+      "[Alt text Apple: A red apple with a green leaf.]",
+      "[Caption Tree: Our tree is 40 years old]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pictures-you-may-use",
+   "title": "Pictures You Are Allowed to Use",
+   "summary": "Find out who decides about a picture, what a licence says, and how to write a credit line.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who decides?",
+     "html": "<p>It is easy to copy a picture from a website. That does not mean you may use it.</p><!--term--><p>The safest pictures are your own photos and drawings. You can also ask the maker. If they say yes, keep the message.</p>",
+     "terms": [
+      {
+       "word": "Copyright",
+       "say": "The law that lets the maker of a picture decide who may copy and use it."
+      }
+     ],
+     "image": {
+      "src": "word-course/who-decides-about-a-picture.svg",
+      "alt": "Three pictures. If you draw it, you decide who may use it. If Rosa takes a photo, Rosa decides. If you find a picture online, its maker decides. This is copyright, and it starts when the picture is made, even without a copyright sign",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The exact rules are not the same in every country. Many countries have special rules for work at school. If you are not sure, ask a teacher or choose another picture.</p>",
+     "cheat": [
+      {
+       "code": "Your own photo or drawing",
+       "say": "The safest picture to use"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You find a great photo with a web search. May you put it on a poster for your club?",
+     "options": [
+      "Only if the maker or a licence allows it",
+      "Yes, everything online is free to use",
+      "Yes, if you make it smaller first",
+      "Yes, if the poster is in colour"
+     ],
+     "answer": 0,
+     "explain": "Somebody made that photo and has the copyright. Look for a licence, or ask the maker.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Licences and credit",
+     "html": "<p>Some makers say in advance what you may do with their pictures.</p><!--term--><p><strong>Creative Commons</strong> (CC) licences are well known:</p><ul><li><strong>CC0:</strong> you may use the picture, and you do not have to say who made it.</li><li><strong>CC BY:</strong> you may use it, and you must give credit.</li><li><strong>NC</strong> in the name means that you may not use it to make money.</li></ul><!--term--><p>Try it: click after the full stop, press <kbd>Enter</kbd> and type this credit line: <strong>Bicycle by Rosa Lind, CC BY 4.0</strong></p>",
+     "terms": [
+      {
+       "word": "Licence",
+       "say": "Permission that says how you may use someone’s work."
+      },
+      {
+       "word": "Credit",
+       "say": "To say who made something that you use."
+      }
+     ],
+     "image": {
+      "src": "word-course/may-i-use-this-picture.svg",
+      "alt": "Five cases. Your own photo or drawing: yes. The maker says yes to you: yes. Licence CC0: yes, and no credit is needed. Licence CC BY: yes, with credit. No licence that you can find: no, ask first. Below is a credit line: Bicycle by Rosa Lind, CC BY 4.0",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;5;3.3;line;0,0,0,0;An%20orange%20bicycle%20on%20grass"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "We ride every Sunday."
+      ],
+      "tools": [
+       "pic"
+      ]
+     },
+     "after": "<p>The credit line names the picture, the maker and the licence. Put it near the picture or at the end of the document. Add a link to the picture if you can.</p>",
+     "word": {
+      "path": "Insert > Pictures > Online Pictures",
+      "note": "This search can show only pictures with a Creative Commons licence. You still have to check the licence of each picture yourself."
+     },
+     "cheat": [
+      {
+       "code": "Name, maker, licence",
+       "say": "What goes in a credit line"
+      }
+     ],
+     "remember": [
+      "A picture you find online usually belongs to someone.",
+      "Check that you may use it, and credit the maker if the licence asks."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Somebody reads the last line of this page. What does it tell them?",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:sun;2.5;2.5;line;0,0,0,0;A%20smiling%20yellow%20sun"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "Summer school starts on 6 July.",
+       "Sun by Tomas Reyle, CC BY 4.0"
+      ]
+     },
+     "options": [
+      "Who made the picture, and its licence",
+      "Who teaches at the summer school",
+      "How big the picture is",
+      "What the picture cost"
+     ],
+     "answer": 0,
+     "explain": "Tomas Reyle made the picture. CC BY 4.0 is the licence, and BY means that you must name him.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A picture without a © sign is free for everyone to use.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. In most countries, copyright starts when the picture is made. A © sign is not needed."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "CC BY: use it, and give",
+      "[[credit]] to the maker.",
+      "[[CC0]]: no credit needed.",
+      "No licence? [[Ask]] first."
+     ],
+     "extra": [
+      "money",
+      "Print"
+     ],
+     "explain": "Always look for the licence before you use a picture you did not make."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: found on the internet",
+     "html": "<p>The last line of this poster does not say who made the picture. The page with the picture says: <em>Kite, by Tomas Reyle. Licence: CC BY 4.0.</em></p><p>Change the last line to a real credit line.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Kite Club",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:kite;3;4;line;0,0,0,0;A%20red%2C%20yellow%20and%20blue%20kite%20in%20the%20sky"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       },
+       "We meet on the hill every Saturday.",
+       "Picture from the internet"
+      ],
+      "tools": [
+       "select"
+      ]
+     },
+     "hint": "Select the last line and type: Kite by Tomas Reyle, CC BY 4.0",
+     "checks": [
+      {
+       "type": "text",
+       "label": "The maker is named",
+       "fail": "The last line should name Tomas Reyle. It says {got}.",
+       "para": 3,
+       "has": "Tomas Reyle"
+      },
+      {
+       "type": "text",
+       "label": "The licence is there",
+       "fail": "The last line should have the licence, CC BY 4.0. It says {got}.",
+       "para": 3,
+       "has": "CC BY 4.0"
+      },
+      {
+       "type": "text",
+       "label": "“from the internet” is gone",
+       "fail": "Take the words from the internet away.",
+       "lacks": "from the internet"
+      },
+      {
+       "type": "text",
+       "label": "The other line has not changed",
+       "fail": "This line should say: We meet on the hill every Saturday. It says {got}.",
+       "para": 2,
+       "is": "We meet on the hill every Saturday."
+      }
+     ],
+     "solution": [
+      "Kite Club",
+      "[Kite picture]",
+      "We meet on the hill every Saturday.",
+      "Kite by Tomas Reyle, CC BY 4.0"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a poster for the bike club",
+     "html": "<p>Finish this poster. The drawing <strong>Bicycle</strong> was made by <strong>Rosa Lind</strong>. Its licence is <strong>CC BY 4.0</strong>.</p><ol><li>Insert the <strong>Bicycle</strong> under <strong>Bike Club</strong>.</li><li>Write alt text for it.</li><li>Add a credit line at the end.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Bike Club",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "",
+       "Ride with us on Sunday at ten. Bring a helmet and some water."
+      ],
+      "tools": [
+       "pic",
+       "alt"
+      ]
+     },
+     "hint": "Click the empty line and insert the Bicycle. While it is selected, click Alt Text. Then click at the end of the last line, press Enter and type: Bicycle by Rosa Lind, CC BY 4.0",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The bicycle is under the heading",
+       "fail": "The bicycle {got}. Click the empty line under Bike Club, then insert it.",
+       "name": "bicycle",
+       "is": {
+        "after": 1
+       }
+      },
+      {
+       "type": "picture",
+       "label": "It has good alt text",
+       "fail": "The bicycle {got}. Say what the picture shows, with the word bicycle or bike in it.",
+       "name": "bicycle",
+       "is": {
+        "alt": [
+         "bicycle",
+         "bike"
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "label": "The maker is named at the end",
+       "fail": "The credit line at the end should name Rosa Lind. It says {got}.",
+       "para": 3,
+       "has": "Rosa Lind"
+      },
+      {
+       "type": "text",
+       "label": "The licence is there",
+       "fail": "The credit line should have the licence, CC BY 4.0. It says {got}.",
+       "para": 3,
+       "has": "CC BY 4.0"
+      },
+      {
+       "type": "pictures",
+       "label": "There is 1 picture on the page",
+       "fail": "The page should have 1 picture. Yours has {got}.",
+       "is": 1
+      }
+     ],
+     "solution": [
+      "Bike Club",
+      "Ride with us on Sunday at ten. Bring a helmet and some water.",
+      "Bicycle by Rosa Lind, CC BY 4.0",
+      "[Insert Bicycle under line 1]",
+      "[Alt text Bicycle: An orange bicycle on green grass.]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Quiz and Project: Newsletter Story",
+   "summary": "Check what you know about pictures, then put two pictures in a story for a newsletter.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 in a nutshell",
+     "html": "<ul><li>Click the right place first. Then <strong>Insert</strong> &gt; <strong>Pictures</strong>.</li><li>Click a picture to see the <strong>Picture Format</strong> tab.</li><li>Drag a <strong>corner</strong> to resize it.</li><li><strong>Square</strong> puts words beside a picture.</li><li><strong>Crop</strong> hides parts. They can stay in the file.</li><li><strong>Alt text</strong> is for people who cannot see the picture. A <strong>caption</strong> is for everyone.</li><li>Use only pictures you are allowed to use.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Your photo is too wide for the page. How do you make it fit without changing its shape?",
+     "options": [
+      "Drag a corner handle",
+      "Drag a side handle",
+      "Press Enter above it",
+      "Give it a caption"
+     ],
+     "answer": 0,
+     "explain": "A corner handle makes the photo smaller and keeps its proportions.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The Picture Format tab is missing. What do you do?",
+     "options": [
+      "Click a picture",
+      "Save the document",
+      "Start Word again",
+      "Click the Home tab"
+     ],
+     "answer": 0,
+     "explain": "The tab shows only when a picture is selected. Click a picture and it comes back.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a small photo with the words of your story beside it. What do you choose?",
+     "options": [
+      "Square",
+      "In Line with Text",
+      "Top and Bottom",
+      "Crop"
+     ],
+     "answer": 0,
+     "explain": "With Square, the words go around the picture. Top and Bottom keeps the space beside it empty.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A stranger stands at the edge of your photo. How do you hide them?",
+     "options": [
+      "Crop the picture",
+      "Write alt text",
+      "Choose Square",
+      "Drag a side handle"
+     ],
+     "answer": 0,
+     "explain": "Crop hides the edge of the picture. Before you share the file, delete the hidden part with Compress Pictures.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A screen reader reads the alt text of a picture aloud.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. That is how people who cannot see the picture find out what it shows."
+    },
+    {
+     "type": "quiz",
+     "ask": "A picture has the licence CC BY. What do you have to do?",
+     "options": [
+      "Name the maker",
+      "Pay the maker",
+      "Print it in colour",
+      "Make it smaller"
+     ],
+     "answer": 0,
+     "explain": "BY means that you must say who made the picture. A short credit line is enough.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A new picture goes where the",
+      "[[cursor]] is. [[Crop]] hides a",
+      "part of it. A [[caption]] tells",
+      "every reader more about it."
+     ],
+     "extra": [
+      "ribbon",
+      "Undo"
+     ],
+     "explain": "Insert, crop and explain: three jobs for nearly every picture."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Newsletter story",
+     "html": "<p>This story needs two good pictures. Follow the steps.</p><ol><li>Click at the start of <strong>On Sunday, more than fifty</strong> and insert the <strong>Kite</strong>.</li><li>Make the kite about <strong>4 cm</strong> wide.</li><li>Wrap the text: <strong>Square, picture on the right</strong>.</li><li>Write <strong>alt text</strong> for the kite.</li><li>Crop the picture of the <strong>boat</strong> so that the bin is hidden.</li><li>Insert a <strong>caption</strong> for the boat, such as <strong>Free rides on the lake</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Kite Day at the Park",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "On Sunday, more than fifty people came to Hill Park with their kites. The wind was strong, the sky was blue, and nobody wanted to go home.",
+       "Mia Duarte won the prize for the best home-made kite. She made it from an old raincoat and two thin sticks.",
+       "Down on the lake, the sailing club gave free rides all afternoon.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;9;6;line;0,0,0,0;A%20sailing%20boat%20on%20blue%20water"
+         ],
+         [
+          0,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "pic",
+       "size",
+       "crop",
+       "wrap",
+       "alt",
+       "caption"
+      ]
+     },
+     "hint": "Work on the kite first, while it is selected: Width 4, Wrap Text, Alt Text. Then click the boat, click Crop and drag the left handle past the bin. Click Crop again, then Insert Caption.",
+     "checks": [
+      {
+       "type": "picture",
+       "label": "The kite is in the first paragraph of the story",
+       "fail": "The kite {got}. Put the cursor before On Sunday, then insert it.",
+       "name": "kite",
+       "is": {
+        "after": 1
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The kite is about 4 cm wide",
+       "fail": "The kite {got}. Make it between 3.5 and 4.5 cm wide.",
+       "name": "kite",
+       "is": {
+        "width_min": 3.5,
+        "width_max": 4.5
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The kite is not stretched",
+       "fail": "The kite {got}. Click Reset Picture & Size, then drag a corner.",
+       "name": "kite",
+       "is": {
+        "stretched": false
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The words go around the kite, which is on the right",
+       "fail": "The kite {got}. Choose Square, picture on the right.",
+       "name": "kite",
+       "is": {
+        "side": "right"
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The kite has good alt text",
+       "fail": "The kite {got}. Say what the picture shows, with the word kite in it.",
+       "name": "kite",
+       "is": {
+        "alt": [
+         "kite"
+        ]
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The bin is hidden, and the whole boat shows",
+       "fail": "The boat {got}. The bin should be hidden, but not the sails.",
+       "name": "boat",
+       "is": {
+        "crop_left": [
+         23,
+         46
+        ],
+        "crop_top": [
+         0,
+         13
+        ],
+        "crop_right": [
+         0,
+         14
+        ],
+        "crop_bottom": [
+         0,
+         17
+        ]
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The boat is not stretched",
+       "fail": "The boat {got}. Click Reset Picture & Size, then crop again.",
+       "name": "boat",
+       "is": {
+        "stretched": false
+       }
+      },
+      {
+       "type": "caption",
+       "label": "The boat has a caption",
+       "fail": "The boat {got}. Click it, click Insert Caption and write about the boat, the lake or the rides.",
+       "name": "boat",
+       "has": [
+        "boat",
+        "sail",
+        "lake",
+        "ride"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "Line 1 of the text has not changed",
+       "fail": "This line should say: Kite Day at the Park It says {got}.",
+       "para": 1,
+       "is": "Kite Day at the Park"
+      },
+      {
+       "type": "text",
+       "label": "Line 2 of the text has not changed",
+       "fail": "This line should say: On Sunday, more than fifty people came to Hill Park with their kites. The wind was strong, the sky was blue, and nobody wanted to go home. It says {got}.",
+       "para": 2,
+       "is": "On Sunday, more than fifty people came to Hill Park with their kites. The wind was strong, the sky was blue, and nobody wanted to go home."
+      },
+      {
+       "type": "text",
+       "label": "Line 3 of the text has not changed",
+       "fail": "This line should say: Mia Duarte won the prize for the best home-made kite. She made it from an old raincoat and two thin sticks. It says {got}.",
+       "para": 3,
+       "is": "Mia Duarte won the prize for the best home-made kite. She made it from an old raincoat and two thin sticks."
+      },
+      {
+       "type": "text",
+       "label": "Line 4 of the text has not changed",
+       "fail": "This line should say: Down on the lake, the sailing club gave free rides all afternoon. It says {got}.",
+       "para": 4,
+       "is": "Down on the lake, the sailing club gave free rides all afternoon."
+      },
+      {
+       "type": "no_blank_lines",
+       "label": "There are no empty lines between the paragraphs",
+       "fail": "Your page has {got} empty line(s). Click on the empty line and press Backspace."
+      }
+     ],
+     "solution": [
+      "Kite Day at the Park",
+      "On Sunday, more than fifty people came to Hill Park with their kites. The wind was strong, the sky was blue, and nobody wanted to go home.",
+      "Mia Duarte won the prize for the best home-made kite. She made it from an old raincoat and two thin sticks.",
+      "Down on the lake, the sailing club gave free rides all afternoon.",
+      "[Sailing boat picture]",
+      "[Insert Kite at the start of line 2]",
+      "[Picture Kite: 4 cm wide, Square right]",
+      "[Alt text Kite: A red, yellow and blue kite high in the sky.]",
+      "[Picture Sailing boat: Crop left 30%]",
+      "[Caption Sailing boat: Free rides on the lake]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Word",
+     "practice": true,
+     "html": "<p>Open Word and finish the same story in the real program. The practice file starts like the page above.</p><ol><li>Download the practice file and open it in Word. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Save our picture of a kite on your computer: <a href=\"../files/word-course/kite-picture.png\" download>download the kite</a>.</li><li>Click before <strong>On Sunday</strong>. Click <strong>Insert</strong> &gt; <strong>Pictures</strong> &gt; <strong>This Device</strong> and choose the kite.</li><li>On the <strong>Picture Format</strong> tab, set the width to 4 cm. Click <strong>Wrap Text</strong> &gt; <strong>Square</strong>, then drag the kite to the right.</li><li>Click <strong>Alt Text</strong> and describe the kite.</li><li>Click the boat, click <strong>Crop</strong> and hide the bin. Press <kbd>Esc</kbd>.</li><li>Click <strong>References</strong> &gt; <strong>Insert Caption</strong> and write a caption for the boat.</li><li>Save the file as <strong>kite-day-story</strong>.</li></ol><p>Then open the model answer to compare. Next, write a short story about a day of your own, with a photo you took yourself.</p>"
+    }
+   ]
+  }
+ ]
+}

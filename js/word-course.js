@@ -35,6 +35,8 @@
                                    and Numbering. With "indent", "tab" or "list" the Tab key works as in Word (Esc, then Tab, leaves the page);
                                    "style" the buttons Normal, Heading 1, Heading 2 and Title; "update" the small arrow beside each one, with Update to Match
                                    Selection; "nav" the Navigation pane (it starts closed. With "navopen": true it starts open)
+                                   Section 6: "pic" the Pictures button (with "pics": ["frog"], only those drawings), "size" sizing handles and the
+                                   Height and Width boxes, "crop", "wrap" Wrap Text, "alt" Alt Text, "caption" Insert Caption. Reset comes with "size" or "crop"
      "styles": {"h1": {"l": "s:20 c:red", "f": "sb:18 sa:4"}}   styles that are different from STYLES below when the page starts
      "web": {"title": "...", "t": "..."}   a small web page above the page, with text to copy that has its own look
      "spell": {"recieve": ["receive"]}     words to mark with a red line, with suggestions. "grammar": {"dogs is": ["dogs are"]} is the same
@@ -49,7 +51,9 @@
    A task's "solution" is the finished page, one line for each paragraph, locked ones too. A last line such as
    "[Save as club-notice in School]" saves the page, and "[Select We meet at four.]" selects those words. "[Format Lost cat: Bold, 24 pt, Dark Red]"
    formats words ("line 2", "everything" and "the 2 in H2O" work too) and "[Clear line 2]" takes formats away. With one of these two, or a [Paragraph ...] line, in a solution, the other text
-   keeps the formats it has on the starting page. "[Paragraph line 1: Center, 12 pt after]" formats paragraphs ("lines 2-5" and "everything" work too): see
+   keeps the formats it has on the starting page. Pictures: "[Insert Frog under line 2]", "[Insert Frog at the start of line 2]", "[Picture Frog: 6 cm wide,
+   Crop left 30%, Square right]" (see readPicWords), "[Alt text Frog: ...]", "[Caption Frog: ...]" and, for a paragraph that is only a picture, "[Frog picture]".
+   Line numbers count paragraphs with words. "[Paragraph line 1: Center, 12 pt after]" formats paragraphs ("lines 2-5" and "everything" work too): see
    readParaWords. "[Style lines 2, 5: Heading 1]" gives paragraphs a style and "[Change Heading 1: Dark Red, 24 pt, 12 pt before]" changes a style
    everywhere. Paragraphs from the starting page always keep their paragraph formats. */
 (function () {
@@ -108,6 +112,7 @@
       else if (/^s:/.test(x) && Number(v) >= 1 && Number(v) <= 200) { o.s = Number(v); }
       else if (/^c:/.test(x) && COLOURS[v]) { o.c = v; }
       else if (/^h:/.test(x) && HIGHLIGHTS[v]) { o.h = v; }
+      else if (/^p:/.test(x) && readPic(v)) { o.pic = writePic(readPic(v)); }
     });
     return o;
   }
@@ -120,12 +125,13 @@
     if (o.c && !(own && o.c === "auto")) { out.push("c:" + o.c); }
     if (o.h && !(own && o.h === "none")) { out.push("h:" + o.h); }
     if (o.v) { out.push(o.v); }
+    if (o.pic) { out.push("p:" + o.pic); }
     return out.join(" ");
   }
   var TIDY = {};
   function tidy(l) { if (!l) { return ""; } if (!(l in TIDY)) { TIDY[l] = writeLook(readLook(l)); } return TIDY[l]; }
   function lookClass(l) {   // the classes in css/styles.css that draw a look
-    return l ? l.split(" ").map(function (x) { return LOOKS.indexOf(x) >= 0 ? "wd-look wd-look-" + x : "wd-" + x.replace(":", "-"); }).join(" ") : "";
+    return l ? l.split(" ").filter(function (x) { return x.indexOf("p:"); }).map(function (x) { return LOOKS.indexOf(x) >= 0 ? "wd-look wd-look-" + x : "wd-" + x.replace(":", "-"); }).join(" ") : "";
   }
   function formatOf(l) {   // what a look comes to: every format, with the page's own where the look says nothing
     var o = readLook(l), b = BASE[o.base] || {};
@@ -135,7 +141,7 @@
   }
   function changeLook(l, set) {   // set: {b: true, s: 16, v: ""...}. {clear: true} leaves only the highlight, as Word does
     var o = readLook(l);
-    if (set.clear) { return writeLook(o.h && o.h !== "none" ? { h: o.h } : {}); }
+    if (set.clear) { return writeLook({ h: o.h, pic: o.pic }); }
     Object.keys(set).forEach(function (k) { o[k] = set[k]; });
     return writeLook(o);
   }
@@ -148,7 +154,7 @@
       if (p.m) { q.m = p.m; }
       withPara(q, p.f);
       if (p.k || from >= to) { return q; }
-      var m = pack(unpack(p).map(function (l, n) { return n >= from && n < to ? tidy(fn(l)) : l; }));
+      var m = pack(unpack(p).map(function (l, n) { return n >= from && n < to ? tidy(keepPic(p.t.charAt(n), l, fn(l))) : l; }));
       if (m) { q.m = m; } else { delete q.m; }
       return q;
     });
@@ -202,7 +208,7 @@
       if (x === "first") { o.first = true; }
       else if (k === "st" && STYLES[v] && v !== "normal") { o.st = v; }
       else if (k === "al" && ALIGN[v] || k === "li" && (v === "bullet" || v === "number")) { o[k] = v; }
-      else if (k === "ls" && LINES.indexOf(Number(v)) >= 0 || (k === "sb" || k === "sa") && (GAPS.indexOf(Number(v)) >= 0 || v === "4") || k === "ts" && STOPS.indexOf(Number(v)) >= 0 ||
+      else if (k === "ls" && LINES.indexOf(Number(v)) >= 0 || (k === "sb" || k === "sa") && (GAPS.indexOf(Number(v)) >= 0 || v === "4" || v === "10") || k === "ts" && STOPS.indexOf(Number(v)) >= 0 ||
         k === "in" && /^[1-8]$/.test(v) || k === "lv" && Number(v) > 0 && Number(v) < LEVELS) { o[k] = Number(v); }
     });
     return o;
@@ -250,7 +256,7 @@
   /* A style is a look (l) and a paragraph format (f) with a name. These are Word's own for a new document; the ones a learner has changed are kept in
      "styles" on the list of paragraphs. Giving a paragraph a style writes the style's formats into it, so drawing and checks need nothing new. */
   var STYLES = { normal: { name: "Normal", l: "", f: "" }, h1: { name: "Heading 1", l: "s:20 c:teal", f: "sb:18 sa:4" }, h2: { name: "Heading 2", l: "s:16 c:teal", f: "sb:8 sa:4" },
-    title: { name: "Title", l: "s:28", f: "ls:1 sa:4" } };
+    title: { name: "Title", l: "s:28", f: "ls:1 sa:4" }, caption: { name: "Caption", l: "i s:9 c:darkblue", f: "ls:1 sa:10" } };
   var LOOK0 = { base: "", b: false, i: false, u: false, f: "aptos", s: 12, c: "auto", h: "none", v: "" };
   function withStyles(list, styles) {   // styles: {h1: {l, f}}, or nothing
     var keep = {};
@@ -265,7 +271,7 @@
   }
   function styleOf(p) { return readPara(p.f).st || "normal"; }
   function styleDef(paras, k) { return (paras.styles && paras.styles[k]) || STYLES[k]; }
-  function fullLook(l) { var o = readLook(l), q = {}; Object.keys(LOOK0).forEach(function (k) { q[k] = o[k] === undefined ? LOOK0[k] : o[k]; }); return q; }
+  function fullLook(l) { var o = readLook(l), q = {}; Object.keys(LOOK0).forEach(function (k) { q[k] = o[k] === undefined ? LOOK0[k] : o[k]; }); if (o.pic) { q.pic = o.pic; } return q; }
   /* Moves paragraph p from the style "from" to the style "to". What came from the old style follows. Other formats stay, but with "fresh" (a style button
      was clicked) one that covers more than half of the paragraph goes, and so do paragraph formats such as Center: Word does the same. */
   function restyle(p, from, to, key, fresh) {
@@ -293,9 +299,111 @@
   }
   function headings(paras) {   // what the Navigation pane lists: [{i: paragraph, level, t}]
     var out = [];
-    paras.forEach(function (p, i) { var s = styleOf(p); if ((s === "h1" || s === "h2") && p.t.trim()) { out.push({ i: i, level: s === "h1" ? 1 : 2, t: p.t.replace(/[\t\u000b]+/g, " ").trim() }); } });
+    paras.forEach(function (p, i) { var s = styleOf(p); if ((s === "h1" || s === "h2") && words(p.t)) { out.push({ i: i, level: s === "h1" ? 1 : 2, t: p.t.replace(/\ufffc/g, "").replace(/[\t\u000b]+/g, " ").trim() }); } });
     return out;
   }
+  /* ---------- 1e. Pictures as data ---------- */
+
+  /* A picture is one character, PIC, in the text of its paragraph, and its look says all about it: "p:frog;8;6;line;0,0,0,0;alt%20text". So copying, Undo and
+     saved work need nothing new. The parts: name; width; height (cm, as shown); wrap (WRAPS); percent cropped at the left, top, right and bottom; alt text,
+     or "%" alone for a decorative picture. PICS: the name on the button, and the size a new one has (scripts/make_word_pics.py draws them). */
+  var PIC = "\ufffc", PAGE_CM = 16, TALL_CM = 22;
+  var PICS = { cat: ["Cat", 6, 6], frog: ["Frog", 8, 6], lighthouse: ["Lighthouse", 6, 8], boat: ["Sailing boat", 12, 8], tree: ["Tree", 6, 7], flower: ["Flower", 5, 6],
+    kite: ["Kite", 6, 8], bicycle: ["Bicycle", 9, 6], apple: ["Apple", 5, 5], sun: ["Sun", 5, 5] };
+  var WRAPS = { line: "In Line with Text", left: "Square, picture on the left", right: "Square, picture on the right", top: "Top and Bottom" };
+  function words(t) { return t.replace(/\ufffc/g, "").trim(); }   // the text of a paragraph without its pictures
+  function worded(paras) { return paras.filter(function (p) { return words(p.t) !== ""; }); }
+  function cm1(n) { return Math.round(n * 10) / 10; }
+  function readPic(s) {   // -> {name, w, h, wrap, crop: [left, top, right, bottom], alt, deco} or null
+    var x = String(s).split(";"), d = PICS[x[0]], c = (x[4] || "").split(",").map(Number), alt = "";
+    if (!d) { return null; }
+    if (c.length !== 4 || c.some(function (n) { return !(n >= 0 && n < 95); }) || c[0] + c[2] > 95 || c[1] + c[3] > 95) { c = [0, 0, 0, 0]; }
+    if (x[5] && x[5] !== "%") { try { alt = decodeURIComponent(x[5]); } catch (e) { alt = ""; } }
+    return { name: x[0], w: cm1(Number(x[1]) > 0 ? Math.min(PAGE_CM, Number(x[1])) : d[1]), h: cm1(Number(x[2]) > 0 ? Math.min(TALL_CM, Number(x[2])) : d[2]), wrap: WRAPS[x[3]] ? x[3] : "line", crop: c, alt: alt, deco: x[5] === "%" };
+  }
+  function writePic(o) { return [o.name, cm1(o.w), cm1(o.h), o.wrap, o.crop.map(cm1).join(","), o.deco ? "%" : encodeURIComponent(o.alt)].join(";"); }
+  function newPic(name) { return { name: name, w: PICS[name][1], h: PICS[name][2], wrap: "line", crop: [0, 0, 0, 0], alt: "", deco: false }; }
+  function picIn(l) { var p = readLook(l).pic; return p ? readPic(p) : null; }   // a look -> its picture
+  function withPic(l, o) { return changeLook(l, { pic: o ? writePic(o) : "" }); }
+  function keepPic(c, was, now) {   // new looks never take a picture away, and text never gets one
+    var a = picIn(was), b = picIn(now);
+    return c === PIC ? (b && a && b.name === a.name || !a ? now : withPic(now, a)) : b ? withPic(now, null) : now;
+  }
+  function wholePic(o) { return { w: o.w / (1 - (o.crop[0] + o.crop[2]) / 100), h: o.h / (1 - (o.crop[1] + o.crop[3]) / 100) }; }   // its size with nothing cropped
+  function isStretched(o) { var f = wholePic(o), r = f.w / f.h / (PICS[o.name][1] / PICS[o.name][2]); return r > 1.05 || r < 0.95; }
+  function pictures(paras) {   // every picture, in order: {i: paragraph, o: place in it, pos, pic}
+    var out = [], base = 0;
+    paras.forEach(function (p, i) {
+      if (p.t.indexOf(PIC) >= 0) { unpack(p).forEach(function (l, n) { var x = p.t.charAt(n) === PIC && picIn(l); if (x) { out.push({ i: i, o: n, pos: base + n, pic: x }); } }); }
+      base += p.t.length + 1;
+    });
+    return out;
+  }
+  function picturePlace(paras, x) {   // how many paragraphs with words are above the picture, or -1 if it is in the middle of one
+    var t = paras[x.i].t, n = worded(paras.slice(0, x.i)).length, before = words(t.slice(0, x.o)), after = words(t.slice(x.o));
+    return before && after ? -1 : before ? n + 1 : n;
+  }
+  function addPicture(paras, name, line, start) {   // a new picture in its own paragraph under a line, or at the start of the line (for solutions)
+    var full = worded(paras), p = full[line - 1], look = withPic("", newPic(name));
+    if (start) { p.m = pack([look].concat(unpack(p))); p.t = PIC + p.t; } else { paras.splice(p ? paras.indexOf(p) + 1 : 0, 0, para({ t: PIC, look: look })); }
+    return paras;
+  }
+  function captionText(n, t) { t = t.trim(); return "Figure " + n + (t && !/^[.:,)]/.test(t) ? " " : "") + t; }
+  function isCaption(p) { return !!p && styleOf(p) === "caption"; }
+  function captionNumber(paras, i) { return paras.slice(0, i + 1).filter(isCaption).length + 1; }   // the number for a caption under paragraph i
+  function addCaption(paras, i, t) {   // a caption under paragraph i. As in Word, the numbers of the captions below it go up
+    var d = styleDef(paras, "caption"), out = copy(paras), n = 0;
+    out.splice(i + 1, 0, para({ t: captionText(captionNumber(paras, i), t), look: d.l, f: "st:caption " + d.f + (readPara(paras[i].f).al === "center" ? " al:center" : "") }));
+    for (var k = 0, base = 0; k < out.length; k++) {
+      var m = isCaption(out[k]) && /^Figure (\d+)/.exec(out[k].t);
+      if (isCaption(out[k])) { n++; }
+      if (m && Number(m[1]) !== n) { out = withStyles(replace(out, base + 7, base + 7 + m[1].length, String(n)) || out, paras.styles); }
+      base += out[k].t.length + 1;
+    }
+    return out;
+  }
+  /* What is wrong with a picture, in words that follow its name ("The frog is stretched"), or "". Crop: "crop_left": [30, 60] is the least and the most, in percent */
+  function badPicture(paras, x, is) {
+    var o = x.pic, bad = "", sides = ["left", "top", "right", "bottom"], f = readPara(paras[x.i].f);
+    Object.keys(is).some(function (k) {
+      var v = is[k], c = o.crop[sides.indexOf(k.slice(5))];
+      if (k === "wrap" && (o.wrap === "left" || o.wrap === "right" ? "square" : o.wrap) !== v) { bad = "is " + (o.wrap === "left" || o.wrap === "right" ? "Square" : WRAPS[o.wrap]); }
+      else if (k === "side" && o.wrap !== v) { bad = o.wrap === "left" || o.wrap === "right" ? "is on the " + o.wrap : "is " + WRAPS[o.wrap]; }
+      else if (k === "stretched" && isStretched(o) !== v) { bad = v ? "is not stretched" : "is stretched"; }
+      else if (k === "width_min" && o.w < v || k === "width_max" && o.w > v) { bad = "is " + o.w + " cm wide"; }
+      else if (/^crop_/.test(k) && c < v[0]) { bad = c < 1 ? "is not cropped at the " + k.slice(5) : "needs to lose more at the " + k.slice(5); }
+      else if (/^crop_/.test(k) && c > v[1]) { bad = "has lost too much at the " + k.slice(5); }
+      else if (k === "cropped" && o.crop.some(function (n) { return n >= 1; }) !== v) { bad = v ? "is not cropped" : "is cropped"; }
+      else if (k === "decorative" && o.deco !== v) { bad = v ? "is not marked as decorative" : "is marked as decorative"; }
+      else if (k === "alt") {   // true, or a list: the alt text needs one of these words
+        var t = loose(o.alt);
+        if (o.deco) { bad = "is marked as decorative"; } else if (!t) { bad = "has no alt text"; }
+        else if (/^(a |an |the )?(picture|image|photo|drawing) of\b/.test(t)) { bad = "has alt text that starts with \u201c" + o.alt.split(" ").slice(0, 3).join(" ") + "\u201d"; }
+        else if (t.length < 8 || Array.isArray(v) && !v.some(function (w) { return t.indexOf(loose(w)) >= 0; })) { bad = "has the alt text \u201c" + short(o.alt) + "\u201d"; }
+      }
+      else if (k === "after" && picturePlace(paras, x) !== v) { bad = "is in another place"; }
+      else if (k === "align" && f.al !== v) { bad = "is " + ALIGN[f.al][1]; }
+      return !!bad;
+    });
+    return bad;
+  }
+  function readPicWords(t, o) {   // "Not stretched, 6 cm wide, Crop left 30%, Square right, Top and Bottom, Decorative" -> changes picture o. Other words come back
+    var rest = [];
+    t.split(/, */).forEach(function (w) {
+      var x = w.toLowerCase(), m = /^([\d.]+) cm wide$/.exec(x), c = /^crop (left|top|right|bottom) (\d+)%$/.exec(x), k;
+      if (x === "not stretched" || x === "reset") { m = newPic(o.name); o.w = m.w; o.h = m.h; o.crop = m.crop; }
+      else if (m) { o.h = o.h * Number(m[1]) / o.w; o.w = Number(m[1]); }
+      else if (c) { k = ["left", "top", "right", "bottom"].indexOf(c[1]); var f = wholePic(o); o.crop[k] = Number(c[2]); o.w = f.w * (1 - (o.crop[0] + o.crop[2]) / 100); o.h = f.h * (1 - (o.crop[1] + o.crop[3]) / 100); }
+      else if (x === "square left" || x === "square right") { o.wrap = x.slice(7); } else if (x === "in line with text") { o.wrap = "line"; } else if (x === "top and bottom") { o.wrap = "top"; }
+      else if (x === "decorative") { o.deco = true; o.alt = ""; } else { rest.push(w); }
+    });
+    return rest;
+  }
+  function picStyle(o) {   // [size of the box, place of the whole picture in it]: cropping hides what is outside the box. generate.py writes the same
+    var a = 1 - (o.crop[0] + o.crop[2]) / 100, b = 1 - (o.crop[1] + o.crop[3]) / 100, n = function (x) { return String(Math.round(x * 100) / 100); };
+    return ["--w:" + o.w + ";--h:" + o.h, "width:" + n(100 / a) + "%;height:" + n(100 / b) + "%;left:" + n(-o.crop[0] / a) + "%;top:" + n(-o.crop[1] / b) + "%"];
+  }
+
   function badPara(p, is) {   // what is wrong with a paragraph, in words, or ""
     var o = readPara(p.f), out = [];
     Object.keys(is).forEach(function (k) {
@@ -318,7 +426,7 @@
   /* The part of the page a check or a solution line is about: [{p: paragraph, a, b}]. c: {para}, {words, every} or nothing for the whole page.
      "part" is a piece of the words, such as the 2 in H2O */
   function partsOf(paras, c) {
-    var full = paras.filter(function (p) { return p.t.trim() !== ""; });
+    var full = worded(paras);
     if (c.para) { return full[c.para - 1] ? [{ p: full[c.para - 1], a: 0, b: full[c.para - 1].t.length }] : []; }
     if (!c.words) { return full.map(function (p) { return { p: p, a: 0, b: p.t.length }; }); }
     var out = [];
@@ -361,12 +469,12 @@
   function replace(paras, a, b, text, looks, fs) {
     var s = find(paras, a), e = find(paras, b), i = s.i, j = e.i, k;
     for (k = i + 1; k < j; k++) { if (paras[k].k) { return null; } }
-    var put = clean(text), parts = (paras[i].t.slice(0, s.o) + put + paras[j].t.slice(e.o)).split("\n");
+    var put = looks ? clean(text) : clean(text).replace(/\ufffc/g, ""), parts = (paras[i].t.slice(0, s.o) + put + paras[j].t.slice(e.o)).split("\n");
     var made = parts.map(function (t) { return { t: t, k: false }; });
     var own = styleDef(paras, styleOf(paras[i])).l;
     if (looks || paras[i].m || paras[j].m || own) {
       var li = unpack(paras[i]), side = a < b && li[s.o] !== undefined ? li[s.o] : li[s.o - 1], was = side === undefined ? own : side, at = 0;
-      var all = li.slice(0, s.o).concat(put.split("").map(function (c, n) { return looks ? looks[n] || "" : was; }), unpack(paras[j]).slice(e.o));
+      var all = li.slice(0, s.o).concat(put.split("").map(function (c, n) { return looks ? c === PIC ? looks[n] || "" : withoutPic(looks[n]) : withoutPic(was); }), unpack(paras[j]).slice(e.o));
       made.forEach(function (p) { var m = pack(all.slice(at, at + p.t.length)); if (m) { p.m = m; } at += p.t.length + 1; });
     }
     if (paras[i].f || paras[j].f) {   // new paragraphs are like the one they came from. When whole paragraphs go, the text after them keeps its own format
@@ -386,6 +494,8 @@
     }
     return copy(paras.slice(0, i)).concat(made, copy(paras.slice(j + 1)));
   }
+
+  function withoutPic(l) { return l && l.indexOf("p:") >= 0 ? withPic(l, null) : l || ""; }
 
   /* Every place where words are found: [{a, b}]. o: {match (same capitals), whole (whole words only)}. Locked paragraphs are left out. */
   function findAll(paras, words, o) {
@@ -412,7 +522,7 @@
     return { paras: next, n: hits.length };
   }
 
-  function countWords(paras) { var m = textOf(paras).match(/[^\s\u000b]+/g); return m ? m.length : 0; }
+  function countWords(paras) { var m = textOf(paras).replace(/\ufffc/g, "").match(/[^\s\u000b]+/g); return m ? m.length : 0; }
 
   var SEG = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
   function charBefore(text, pos) {   // where the character before pos starts (an emoji can be several units long)
@@ -474,7 +584,7 @@
   /* ---------- 2. Checks for Submit ---------- */
 
   // Capital letters, curly quotes, long dashes and extra spaces do not matter, unless a check has "exact": true (then only spaces at the ends)
-  function plain(s) { return clean(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u2026/g, "..."); }
+  function plain(s) { return clean(s).replace(/\ufffc/g, "").replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u2026/g, "..."); }
   function loose(s) { return plain(s).toLowerCase().replace(/[\s\u000b]+/g, " ").replace(/ ([.,!?;:])/g, "$1").trim(); }
   function strict(s) { return plain(s).replace(/^[ \u000b]+|[ \u000b]+$/g, ""); }
   function nameKey(s) { return loose(bareName(s)).replace(/[-_ ]+/g, " "); }
@@ -485,7 +595,7 @@
   /* checks: see WORD_CHECK_TYPES in generate.py. ex.saved: {name, folder, text} or null. Returns [{ok, message}]. "{got}" in a fail message is
      what was found. */
   function runChecks(checks, paras, ex) {
-    var full = paras.filter(function (p) { return p.t.trim() !== ""; });
+    var full = worded(paras);
     var saved = (ex && ex.saved) || null;
     return checks.map(function (c) {
       var ok = false, got = "", norm = c.exact ? strict : loose;
@@ -513,7 +623,7 @@
         ok = extra === 0;
         got = String(extra);
       } else if (c.type === "plain_look") {   // no text with a look of its own, such as text pasted from a website
-        var odd = paras.filter(function (p) { return p.m && unpack(p).some(function (l, n) { return l && /\S/.test(p.t.charAt(n)); }); });
+        var odd = paras.filter(function (p) { return p.m && unpack(p).some(function (l, n) { return l && p.t.charAt(n) !== PIC && /\S/.test(p.t.charAt(n)); }); });
         ok = !odd.length;
         got = odd.length ? "\u201c" + short(odd[0].t) + "\u201d" : "";
       } else if (c.type === "format") {   // the words, paragraph or page have every format in "is"
@@ -558,6 +668,19 @@
         var heads = headings(paras);
         ok = heads.length > 0 && heads[0].level === 1;
         got = heads.length ? "\u201c" + short(heads[0].t) + "\u201d is a Heading 2 with no Heading 1 above it" : "there are no headings yet";
+      } else if (c.type === "picture") {   // the picture "name" is on the page and is as in "is": see badPicture
+        var mine = pictures(paras).filter(function (x) { return x.pic.name === c.name; });
+        mine.some(function (x, n) { var w = badPicture(paras, x, c.is || {}); if (!n || !w) { got = w; } return !w; });   // one that is right is enough
+        if (!mine.length) { got = "is not on your page"; }
+        ok = !got;
+      } else if (c.type === "pictures") {
+        var count = pictures(paras).length;
+        ok = ("is" in c ? count === c.is : true) && ("min" in c ? count >= c.min : true) && ("max" in c ? count <= c.max : true);
+        got = String(count);
+      } else if (c.type === "caption") {   // a real caption (Insert Caption) under the picture "name", with "has": one of these words
+        var under = pictures(paras).filter(function (x) { return x.pic.name === c.name; }).map(function (x) { return paras[x.i + 1]; })[0], said = isCaption(under) ? loose(under.t) : "";
+        got = !isCaption(under) ? "has no caption under it" : "has the caption \u201c" + short(under.t) + "\u201d";
+        ok = /^figure \d+/.test(said) && words(said.replace(/^figure \d+/, "")).length > 2 && (!c.has || c.has.some(function (w) { return said.indexOf(loose(w)) >= 0; }));
       } else if (c.type === "fonts") {   // how many different fonts the page uses
         var used = [];
         partsOf(paras, {}).forEach(function (x) { lettersIn(x).forEach(function (y) { var n = formatOf(y.look).font; if (used.indexOf(n) < 0) { used.push(n); } }); });
@@ -582,7 +705,7 @@
 
   function parseSolution(lines, start) {   // -> {paras, save: {name, folder} or null, select: words or null}
     if (typeof lines === "string") { lines = lines.split("\n"); }
-    var save = null, select = null, forms = [], shapes = [], styles = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
+    var save = null, select = null, forms = [], shapes = [], styles = [], pics = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
     lines.forEach(function (l) {
       var m = /^\[Save as (.+) in (.+)\]$/.exec(l);
       if (m) { save = { name: m[1], folder: m[2] }; return; }
@@ -594,6 +717,10 @@
       if (m) { shapes.push({ on: m[1], set: readParaWords(m[2]) }); return; }
       m = /^\[(Style|Change) (.+): (.+)\]$/.exec(l);
       if (m) { styles.push(m[1] === "Style" ? { on: m[2], key: keyOf(STYLES_BY_NAME, m[3].toLowerCase()) } : { key: keyOf(STYLES_BY_NAME, m[2].toLowerCase()), change: m[3] }); return; }
+      m = /^\[(Insert|Picture|Alt text|Caption) ([^:\]]+?)(?: (under|at the start of) line (\d+))?(?:: ([^]+))?\]$/.exec(l);
+      if (m && picName(m[2])) { pics.push({ job: m[1], name: picName(m[2]), start: m[3] === "at the start of", line: Number(m[4]), t: m[5] || "" }); return; }
+      m = /^\[(.+) picture\]$/.exec(l);
+      if (m && picName(m[1])) { out.push({ t: "", k: false, only: picName(m[1]) }); return; }
       var k = locked.length && locked[0] === clean(l);
       if (k) { locked.shift(); }
       out.push(k ? copy([locks.shift()])[0] : { t: clean(l), k: false });
@@ -601,7 +728,10 @@
     if (!out.length) { out.push(para("")); }
     var left = (start || []).slice();   // text that was on the starting page keeps its formats, then each format line is done in turn
     out.forEach(function (p) {
-      var k = left.map(function (q) { return q.t.toLowerCase(); }).indexOf(p.t.toLowerCase());
+      var key = function (q) { return q.t.replace(/\ufffc/g, "").toLowerCase(); }, only = p.only, k = -1;
+      left.some(function (q, n) { if (only ? !words(q.t) && pictures([q]).some(function (x) { return x.pic.name === only; }) : key(q) === p.t.toLowerCase() && (p.t || q.t.indexOf(PIC) < 0)) { k = n; } return k >= 0; });
+      delete p.only;
+      if (k >= 0 && left[k].t.indexOf(PIC) >= 0) { p.t = left[k].t; p.m = left[k].m; }
       if (k >= 0) { if ((forms.length || shapes.length || styles.length || left[k].f) && left[k].m && !p.k) { p.m = left[k].m; } if (left[k].f) { p.f = left[k].f; } left.splice(k, 1); }
     });
     withStyles(out, start && start.styles);
@@ -612,11 +742,11 @@
         out = changeStyle(out, x.key, { l: look.length ? changeLook(old.l, readFormats(look.join(", "))) : old.l, f: shape.length ? changePara(old.f, readParaWords(shape.join(", "))) : old.f });
         return;
       }
-      var nums = (x.on.match(/\d+(?:-\d+)?/g) || []).map(function (n) { return n.split("-").map(Number); }), full = out.filter(function (p) { return p.t.trim() !== ""; });
+      var nums = (x.on.match(/\d+(?:-\d+)?/g) || []).map(function (n) { return n.split("-").map(Number); }), full = worded(out);
       out = giveStyle(out, full.filter(function (p, n) { return !p.k && (x.on === "everything" || nums.some(function (r) { return n + 1 >= r[0] && n + 1 <= (r[1] || r[0]); })); }), x.key);
     });
     shapes.forEach(function (x) {
-      var m = /^lines? (\d+)(?:-(\d+))?$/.exec(x.on), full = out.filter(function (p) { return p.t.trim() !== ""; });
+      var m = /^lines? (\d+)(?:-(\d+))?$/.exec(x.on), full = worded(out);
       (m ? full.slice(m[1] - 1, m[2] || m[1]) : full).forEach(function (p) { if (p.k) { return; } var f = changePara(p.f, x.set); delete p.f; withPara(p, f); });
     });
     if (forms.length) {
@@ -630,10 +760,20 @@
         });
       });
     }
+    pics.forEach(function (x) {   // in the order they are written
+      if (x.job === "Insert") { out = addPicture(out, x.name, x.line, x.start); return; }
+      var at = pictures(out).filter(function (y) { return y.pic.name === x.name; })[0];
+      if (!at) { return; }
+      if (x.job === "Caption") { out = addCaption(out, at.i, x.t); return; }
+      if (x.job === "Alt text") { at.pic.alt = x.t; at.pic.deco = false; }
+      else { readPicWords(x.t, at.pic).forEach(function (w) { var f = changePara(out[at.i].f, readParaWords(w)); delete out[at.i].f; withPara(out[at.i], f); }); }
+      out = withStyles(reshape(out, at.pos, at.pos + 1, function (l) { return withPic(l, at.pic); }), out.styles);
+    });
     return { paras: out, save: save, select: select, forms: forms, shapes: shapes, styles: styles, missing: locked };
   }
   function keyOf(list, name) { return Object.keys(list).filter(function (k) { return (typeof list[k] === "string" ? list[k] : list[k][0]).toLowerCase() === name; })[0]; }
-  var STYLES_BY_NAME = { normal: "Normal", h1: "Heading 1", h2: "Heading 2", title: "Title" };
+  var STYLES_BY_NAME = { normal: "Normal", h1: "Heading 1", h2: "Heading 2", title: "Title", caption: "Caption" };
+  function picName(t) { return keyOf(PICS, String(t).toLowerCase()); }   // "Sailing boat" -> "boat"
   function readFormats(t) {   // "Bold, 24 pt, Arial, Dark Red, Yellow highlight, Superscript, Not bold" -> {b: true, s: 24, ...}
     var set = {};
     t.toLowerCase().split(/, */).forEach(function (w) {
@@ -668,6 +808,7 @@
   var DOC = typeof document !== "undefined" ? document : null;
   var MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || "");
   var UNDO_MAX = 100;
+  var PIC_DIR = (function () { var s = DOC && DOC.querySelector('script[src*="word-course.js"]'); return s ? s.getAttribute("src").replace(/js\/word-course\.js.*$/, "images/word-pics/") : ""; }());
 
   function elx(tag, cls, text) {
     var e = DOC.createElement(tag);
@@ -696,8 +837,10 @@
 
   // --- Reading the page: every browser keeps typed text a little differently, so positions are worked out from the text itself
   function isBreak(n) { return n.nodeType === 1 && n.nodeName === "BR"; }
+  function isPic(n) { return n.nodeType === 1 && n.hasAttribute("data-pic"); }
   function lenOf(n) {
     if (n.nodeType === 3) { return n.data.replace(/[\u200b\ufeff]/g, "").length; }
+    if (isPic(n)) { return 1; }
     if (isBreak(n)) { return n.hasAttribute("data-lb") ? 1 : 0; }
     var t = 0;
     for (var c = n.firstChild; c; c = c.nextSibling) { t += lenOf(c); }
@@ -705,6 +848,7 @@
   }
   function readNode(n) {
     if (n.nodeType === 3) { return clean(n.data); }
+    if (isPic(n)) { return PIC; }
     if (isBreak(n)) { return n.hasAttribute("data-lb") ? "\u000b" : ""; }
     var t = "";
     for (var c = n.firstChild; c; c = c.nextSibling) { t += readNode(c); }
@@ -724,6 +868,7 @@
     for (c = page.firstChild; c && !c.contains(node); c = c.nextSibling) { total += lenOf(c) + 1; }
     if (!c) { return null; }
     (function walk(n) {
+      if (isPic(n)) { if (n.contains(node)) { return true; } total += 1; return false; }
       if (n === node) {
         if (n.nodeType === 3) { total += clean(n.data.slice(0, off)).length; }
         else { for (var i = 0; i < off && i < n.childNodes.length; i++) { total += lenOf(n.childNodes[i]); } }
@@ -741,8 +886,8 @@
     (function walk(n) {
       if (hit) { return; }
       if (n.nodeType === 3) { if (rest <= n.data.length) { hit = { node: n, off: rest }; } else { rest -= n.data.length; } return; }
-      if (isBreak(n)) {
-        if (n.hasAttribute("data-lb")) {
+      if (isBreak(n) || isPic(n)) {
+        if (isPic(n) || n.hasAttribute("data-lb")) {
           if (rest === 0) { hit = { node: n.parentNode, off: Array.prototype.indexOf.call(n.parentNode.childNodes, n) }; return; }
           rest -= 1;
           if (rest === 0 && !(n.nextSibling && !isBreak(n.nextSibling))) { hit = { node: n.parentNode, off: Array.prototype.indexOf.call(n.parentNode.childNodes, n) + 1 }; }
@@ -805,7 +950,7 @@
     }
     if (has("text")) { ribbonButton("wd-rb-text", "Keep Text Only", "", "Paste, Keep Text Only (Ctrl + Shift + V)", function () { pasteButton(true); }); }
     if (has("find")) { ribbonButton("wd-rb-find", "Replace", "", "Find and Replace (Ctrl + H)", function () { if (composing) { finish(); } openFind(); }); }
-    var navBtn = null, fontBar = fontButtons();
+    var navBtn = null, fontBar = fontButtons(), boxDone = null, picTools = pictureTools();   // boxDone: finishes an open Alt Text box when the learner clicks Submit
     if (spells) { ribbonButton("wd-rb-spell", "Check spelling", "", "Check spelling and grammar (F7)", function () { if (composing) { finish(); } spellNext(sel.a, true); }); }
 
     var saveBox = elx("div", "wd-savebox");
@@ -826,12 +971,14 @@
     page.setAttribute("translate", "no");
     page.setAttribute("data-gramm", "false");   // Grammarly would change the page
     desk.appendChild(page);
+    if (picTools.bar) { picTools.listen(); }
     var bar = elx("div", "wd-statusbar"), wordsEl = elx("span", null, "");
     bar.appendChild(elx("span", null, "Page 1 of 1"));
     bar.appendChild(wordsEl);
     var navBox = elx("nav", "wd-nav"), main = has("nav") ? elx("div", "wd-main") : desk;   // the Navigation pane sits beside the page (above it on phones)
     if (has("nav")) { navBox.setAttribute("aria-label", "Navigation pane"); navBox.hidden = !cfg.navopen; main.appendChild(navBox); main.appendChild(desk); }
-    [titleBar, ribbon, saveBox, toolBox, main, bar].forEach(function (x) { app.appendChild(x); });
+    if (picTools.bar) { desk.appendChild(picTools.frame); }
+    [titleBar, ribbon, picTools.bar, saveBox, toolBox, main, bar].filter(Boolean).forEach(function (x) { app.appendChild(x); });
     if (web) { root.appendChild(web); }
     root.appendChild(app);
 
@@ -865,6 +1012,11 @@
     function text() { return textOf(paras); }
 
     // --- Drawing. Only paragraphs that look different are drawn again, so a phone keyboard is not disturbed while it is writing a word
+    var picQueue = [];
+    function picHtml(o) {
+      var s = picStyle(o), alt = (o.deco ? "" : o.alt || PICS[o.name][0] + " (this picture has no alt text)").replace(/[<>]/g, " ").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+      return '<span class="wd-pic wd-pic-' + o.wrap + '" data-pic="' + o.name + '" contenteditable="false" style="' + s[0] + '"><img src="' + PIC_DIR + o.name + '.svg" alt="' + alt + '" draggable="false" style="' + s[1] + '"></span>';
+    }
     function lineHtml(t, looks) {   // looks: a class for each character, or nothing
       var h = t.split("\u000b").map(function (bit) {
         var from = 0, out = "", cls = looks ? looks.splice(0, bit.length + 1) : null;
@@ -876,9 +1028,10 @@
         }
         return cls ? out : bitHtml(bit);
       }).join('<br data-lb="">');
-      return h === "" || /\u000b$/.test(t) ? h + "<br>" : h;
+      return h === "" || /[\u000b\ufffc]$/.test(t) ? h + "<br>" : h;
     }
-    function bitHtml(bit) { return marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
+    function bitHtml(bit) { return picTools.bar ? wordHtml(bit).replace(/\ufffc/g, function () { var o = picQueue.shift(); return o ? picHtml(o) : ""; }) : wordHtml(bit); }
+    function wordHtml(bit) { return marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
     function paint() {   // the classes for each paragraph: looks, spelling marks and found words. null where there are none
       var all = paras.map(function (p) { return p.m ? unpack(p).map(lookClass) : null; });
       var add = function (h, cls) {
@@ -897,6 +1050,7 @@
       redoBtn.disabled = !redo.length;
       drawTitle();
       fontBar.show();
+      picTools.show();
     }
     function showCount() {
       var n = countWords(paras), some = has("select") && sel.a !== sel.b ? countWords([{ t: text().slice(sel.a, sel.b) }]) : 0;
@@ -904,6 +1058,7 @@
     }
     function drawPage() {
       var cl = paint(), list = listMarks(paras);
+      picQueue = pictures(paras).map(function (x) { return x.pic; });
       paras.forEach(function (p, i) {
         var node = page.childNodes[i], want = lineHtml(p.t, cl[i]), cls = "wd-p" + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "");
         if (!node || node.nodeName !== "P") {
@@ -961,6 +1116,7 @@
       if (o.onChange) { o.onChange(writeEdits(paras, saved, start, startSaved(cfg))); }
     }
     function change(a, b, put, kind, looks, fs) {
+      if (!looks) { put = clean(put).replace(/\ufffc/g, ""); }   // a picture always comes with its look
       if (pend !== null && !looks && put && kind === "type" && a === b) { looks = clean(put).split("").map(function () { return pend; }); }   // Bold was switched on for new typing
       if (kind !== "type" || put) { pend = null; }
       var next = replace(paras, a, b, put, looks, fs), at0 = find(paras, a), head = paras[at0.i];
@@ -1047,6 +1203,7 @@
 
     page.addEventListener("beforeinput", function (e) {
       var type = e.inputType || "";
+      if (/^insert(Text|Paragraph|LineBreak)$/.test(type) && readSel() && picTools.at()) { picTools.leave(); }   // typing goes after a selected picture, not in place of it
       if (composing && !/^(insertParagraph|insertLineBreak|history)/.test(type)) { return; }
       if (type === "insertCompositionText") { return; }
       readSel();
@@ -1127,7 +1284,7 @@
       // The last paragraph has no paragraph mark of its own in the data. Taken whole, it is given one, as in Word
       if (sel.b === t.length && paras.length > 1 && (sel.a === 0 || t.charAt(sel.a - 1) === "\n")) { bit += "\n"; looks.push(""); }
       var fi = find(paras, sel.a), whole = fi.o === 0;   // whole paragraphs take their paragraph formats and styles with them
-      CLIP = { text: bit.replace(/\u000b/g, "\n"), raw: bit, looks: looks, fs: whole ? paras.slice(fi.i, fi.i + bit.split("\n").length - 1).map(function (p) { return p.f || ""; }) : null,
+      CLIP = { text: bit.replace(/\u000b/g, "\n").replace(/\ufffc/g, "[picture]"), raw: bit, looks: looks, fs: whole ? paras.slice(fi.i, fi.i + bit.split("\n").length - 1).map(function (p) { return p.f || ""; }) : null,
         smart: isLetter(bit.charAt(0)) && /\S$/.test(bit) && !isLetter(t.charAt(sel.a - 1)) && !isLetter(t.charAt(sel.b)) };
     }
     function cutOut() {   // whole words take one of the spaces beside them away too, as in Word
@@ -1138,7 +1295,7 @@
     }
     function paste(words, plain) {
       var t = text(), a = sel.a, b = sel.b, mine = CLIP && clean(words) === CLIP.text, put = mine ? CLIP.raw : clean(words), looks = mine && !plain ? CLIP.looks : null, f = find(paras, a);
-      if (plain) { var side = f.o ? unpack(paras[f.i])[f.o - 1] : ""; looks = put.split("").map(function () { return side; }); }   // the look of the text before it
+      if (plain) { put = put.replace(/\ufffc/g, ""); var side =  f.o ? unpack(paras[f.i])[f.o - 1] : ""; looks = put.split("").map(function () { return side; }); }   // the look of the text before it
       if (!put) { return; }
       if (mine && CLIP.smart) {   // a space between words that would touch
         if (isLetter(t.charAt(a - 1)) || /[.,!?;:]/.test(t.charAt(a - 1))) { put = " " + put; looks = looks && [looks[0] && plain ? looks[0] : ""].concat(looks); }
@@ -1278,9 +1435,10 @@
     }
     function ready() {   // before every button: the cursor is where the page says, and the page has the focus
       if (composing) { finish(); }
-      if (focused()) { readSel(); } else { page.focus({ preventScroll: true }); }
+      if (focused()) { readSel(); } else if (!(touchy() && picTools.at())) { page.focus({ preventScroll: true }); }   // no phone keyboard for a picture
       showSel();
     }
+    function touchy() { return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); }
     function lockedOnly(r) { if (looksIn(r.a, r.b).length) { return false; } say("That text is locked, so its look cannot change.", true); return true; }
     function applyLook(fn, done, later) {
       ready();
@@ -1449,6 +1607,307 @@
       showCount();
       fontBar.show();
       say("You are at " + h.t + ".");
+    }
+
+    // --- Pictures (Section 6). A picture is selected when the selection is just its one character. The frame with the handles lies over the page, not in it
+    function pictureTools() {
+      var any = ["pic", "size", "crop", "wrap", "alt", "caption"].some(has) || pictures(start).length > 0;
+      if (!any) { return { bar: null, show: function () {}, at: function () { return null; } }; }
+      var B = {}, open = "", cropping = false, busy = false, hBox = null, wBox = null;
+      var tab = elx("div", "wd-ribbon wd-picbar"), frame = elx("div", "wd-frame"), ghost = elx("img", "wd-ghost"), win = elx("div", "wd-win"), bright = elx("img");
+      tab.setAttribute("role", "group");
+      tab.setAttribute("aria-label", "Picture Format");
+      tab.appendChild(elx("span", "wd-picbar-name", "Picture Format"));
+      tab.hidden = true;
+      frame.hidden = true;
+      frame.setAttribute("aria-hidden", "true");   // the Height, Width and Crop buttons do the same jobs without a mouse
+      ghost.alt = bright.alt = "";
+      win.appendChild(bright);
+      frame.appendChild(ghost);
+      frame.appendChild(win);
+      ["nw", "n", "ne", "e", "se", "s", "sw", "w"].forEach(function (d) { var h = elx("span", "wd-h wd-h-" + d); h.addEventListener("pointerdown", function (e) { drag(e, d, h); }); frame.appendChild(h); });
+
+      function at() {   // the selected picture, or null
+        if (sel.b !== sel.a + 1) { return null; }
+        var f = find(paras, sel.a), p = paras[f.i];
+        return p.t.charAt(f.o) === PIC ? picIn(unpack(p)[f.o]) : null;
+      }
+      function node() { var n = pictures(paras).filter(function (x) { return x.pos < sel.a; }).length; return page.querySelectorAll("[data-pic]")[n] || null; }
+      function leave() { cropping = false; sel = { a: sel.b, b: sel.b }; showSel(); }   // the cursor goes after the picture
+      function choose(el) {   // a click or tap on a picture
+        var x = pictures(paras)[Array.prototype.indexOf.call(page.querySelectorAll("[data-pic]"), el)];
+        if (!x) { return; }
+        if (composing) { finish(); }
+        cropping = false;
+        sel = { a: x.pos, b: x.pos + 1 };
+        lastKind = "";
+        pend = null;
+        if (touchy()) { page.blur(); } else if (!focused()) { page.focus({ preventScroll: true }); }
+        showSel();
+        draw();
+        say("The picture is selected: " + PICS[x.pic.name][0] + ".");
+      }
+      function set(fn, done) {   // changes the selected picture, as one step for Undo
+        var o = at(), p = herePara();
+        if (!o) { say("Click a picture first.", true); return false; }
+        if (p.k) { say("That picture is locked, so it cannot change.", true); return false; }
+        fn(o);
+        swapKeep(reshape(paras, sel.a, sel.b, function (l) { return withPic(l, o); }));
+        draw();
+        showSel();
+        if (done) { say(done); }
+        return true;
+      }
+      function insert(name) {
+        if (at()) { leave(); }
+        var a = sel.a, look = withPic(withoutPic(lookHere()), newPic(name));
+        if (!change(a, sel.b, PIC, "", [look])) { return; }
+        sel = { a: a, b: a + 1 };
+        lastKind = "";
+        if (!touchy() && !focused()) { page.focus({ preventScroll: true }); }
+        draw();
+        showSel();
+        var n = node();
+        if (n) { n.scrollIntoView({ block: "nearest", behavior: "instant" }); }
+        layout();
+        say(PICS[name][0] + ": the picture is on your page, and it is selected.");
+      }
+      function setCrop(on) {
+        cropping = on && !!at();
+        layout();
+        if (B.crop) { B.crop.setAttribute("aria-pressed", cropping ? "true" : "false"); }
+      }
+      function add(name, cls, label, title, fn, menu) {
+        B[name] = ribbonButton(cls + (menu ? " wd-rb-menu" : ""), label, "", title, fn);
+        if (menu) { B[name].setAttribute("aria-expanded", "false"); }
+        return B[name];
+      }
+      function start1(name, title) {   // opens the box under the buttons. The same button closes it again
+        if (open === name && !toolBox.hidden) { shutTool(!touchy()); return false; }
+        if (composing) { finish(); }
+        if (focused()) { readSel(); }
+        setCrop(false);
+        toolStart(title);
+        open = name;
+        if (B[name].hasAttribute("aria-expanded")) { B[name].setAttribute("aria-expanded", "true"); }
+        return true;
+      }
+      function list(name, title, items, cls) {
+        return function (e) {
+          if (!start1(name, title)) { return; }
+          var row = elx("div", "wd-menu " + cls);
+          items().forEach(function (x) {
+            var b = elx("button", "wd-opt");
+            b.type = "button";
+            if (x.pic) { var i = elx("img"); i.src = PIC_DIR + x.pic + ".svg"; i.alt = ""; b.appendChild(i); }
+            b.appendChild(elx("span", null, x.label));
+            if ("on" in x) { b.setAttribute("aria-pressed", x.on ? "true" : "false"); }
+            b.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+            b.addEventListener("click", function () { shutTool(!touchy()); x.go(); });
+            row.appendChild(b);
+          });
+          toolBox.appendChild(row);
+          if (e.detail === 0) { (row.querySelector('[aria-pressed="true"]') || row.firstChild).focus({ preventScroll: true }); }
+        };
+      }
+      if (has("pic")) { add("pic", "wd-rb-pic", "Pictures", "Insert a picture", list("pic", "Pictures", function () { return (cfg.pics || Object.keys(PICS)).map(function (k) { return { pic: k, label: PICS[k][0], go: function () { insert(k); } }; }); }, "wd-menu-pics"), true); }
+      if (has("caption")) { add("caption", "wd-rb-caption", "Insert Caption", "Insert Caption", captionBox); }
+      if (has("wrap")) {
+        tab.appendChild(add("wrap", "wd-rb-wrap", "Wrap Text", "Wrap Text", list("wrap", "Wrap Text", function () {
+          var o = at() || {};
+          return Object.keys(WRAPS).map(function (k) { return { label: WRAPS[k], on: o.wrap === k, go: function () { set(function (p) { p.wrap = k; }, "Wrap Text: " + WRAPS[k] + "."); } }; });
+        }, "wd-menu-wrap"), true));
+      }
+      if (has("crop")) {
+        tab.appendChild(add("crop", "wd-rb-crop", "Crop", "Crop", function () {
+          if (!at()) { return; }
+          if (!toolBox.hidden) { shutTool(false); }
+          setCrop(!cropping);
+          say(cropping ? "Drag the black handles inwards. Then click Crop again, or press Esc." : "Cropping has finished. The hidden parts are still in the file.");
+        }));
+        B.crop.setAttribute("aria-pressed", "false");
+      }
+      if (has("alt")) { tab.appendChild(add("alt", "wd-rb-alt", "Alt Text", "Alt Text", altBox)); }
+      if (has("size")) {
+        var size = function (label, key, other) {
+          var l = elx("label", "wd-cmbox"), i = elx("input");
+          i.type = "number"; i.min = "1"; i.max = String(key === "w" ? PAGE_CM : TALL_CM); i.step = "0.1"; i.inputMode = "decimal";
+          l.appendChild(elx("span", null, label));
+          l.appendChild(i);
+          l.appendChild(elx("span", null, "cm"));
+          tab.appendChild(l);
+          i.addEventListener("change", function () {   // the other side follows, as Lock aspect ratio is on in Word
+            var v = Number(i.value);
+            if (!(v >= 1)) { show(); say("Type a size of 1 cm or more.", true); return; }
+            set(function (o) { var k = Math.min(v / o[key], PAGE_CM / o.w, TALL_CM / o.h); o[other] = o[other] * k; o[key] = o[key] * k; }, "The size has changed.");
+            show();
+          });
+          i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); i.blur(); } });
+          return i;
+        };
+        hBox = size("Height", "h", "w");
+        wBox = size("Width", "w", "h");
+      }
+      if (has("size") || has("crop")) {
+        tab.appendChild(add("reset", "wd-rb-reset", "Reset Picture & Size".replace("&", "&amp;"), "Reset Picture & Size", function () {
+          setCrop(false);
+          set(function (o) { var n = newPic(o.name); o.w = n.w; o.h = n.h; o.crop = n.crop; }, "The picture has its first size and shape again.");
+        }));
+      }
+
+      function altBox() {
+        var o = at();
+        if (!o || !start1("alt", "Alt Text")) { return; }
+        var l = elx("label", "wd-field wd-altfield"), t = elx("textarea"), d = elx("label", "wd-tick"), c = elx("input"), row = elx("p", "wd-savebox-buttons");
+        l.appendChild(elx("span", null, "Describe the picture for someone who cannot see it"));
+        t.rows = 2; t.maxLength = 250; t.value = o.alt;
+        l.appendChild(t);
+        c.type = "checkbox"; c.checked = o.deco;
+        d.appendChild(c);
+        d.appendChild(elx("span", null, "Mark as decorative"));
+        t.disabled = c.checked;
+        c.addEventListener("change", function () { t.disabled = c.checked; });
+        [l, d, row].forEach(function (x) { toolBox.appendChild(x); });
+        var spot = sel, keep = function () {
+          sel = spot;
+          set(function (p) { p.deco = c.checked; p.alt = c.checked ? "" : t.value.replace(/\s+/g, " ").trim(); }, c.checked ? "The picture is marked as decorative." : t.value.trim() ? "The alt text is saved with the picture." : "The picture has no alt text.");
+        };
+        toolButton(row, "Done", true, function () { boxDone = null; shutTool(false); keep(); if (!touchy()) { page.focus({ preventScroll: true }); showSel(); } });
+        toolButton(row, "Cancel", false, function () { shutTool(!touchy()); });
+        boxDone = function () { shutTool(false); keep(); };
+        t.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); row.firstChild.click(); } });
+        t.focus({ preventScroll: true });
+      }
+      function captionBox() {
+        if (focused()) { readSel(); }
+        var o = at(), i = find(paras, sel.a).i;
+        if (!o) { say("Click a picture first, then click Insert Caption.", true); return; }
+        if (isCaption(paras[i + 1])) { say("This picture has a caption already. Click in the caption to change it.", true); return; }
+        if (o.wrap === "left" || o.wrap === "right") { say("A caption needs a line of its own. Choose In Line with Text or Top and Bottom first.", true); return; }
+        if (!start1("caption", "Caption")) { return; }
+        var l = elx("label", "wd-field"), wrap = elx("span", "wd-namewrap"), t = elx("input", "wd-caption-in"), row = elx("p", "wd-savebox-buttons"), n = captionNumber(paras, i);
+        l.appendChild(elx("span", null, "Type the caption after the number"));
+        t.type = "text"; t.maxLength = 120; t.autocomplete = "off"; t.spellcheck = false;
+        wrap.appendChild(elx("span", "wd-ext", "Figure " + n));
+        wrap.appendChild(t);
+        l.appendChild(wrap);
+        toolBox.appendChild(l);
+        toolBox.appendChild(row);
+        var spot = sel;
+        toolButton(row, "OK", true, function () {
+          shutTool(false);
+          sel = spot;
+          swapKeep(addCaption(paras, i, t.value.replace(/\s+/g, " ")));
+          draw();
+          if (!touchy()) { page.focus({ preventScroll: true }); showSel(); }
+          say("The caption is under the picture: Figure " + n + ".");
+        });
+        toolButton(row, "Cancel", false, function () { shutTool(!touchy()); });
+        toolBox.appendChild(row);
+        t.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); row.firstChild.click(); } });
+        t.focus({ preventScroll: true });
+      }
+
+      // The frame: a line round the picture and its handles. With Crop on, the whole picture shows faintly behind the part that stays
+      var geo = null;   // {x, y: the top left corner of the whole picture on the desk, cm: pixels in a cm}
+      function place(o) {
+        var f = wholePic(o), px = function (e, x, y, w, h) { e.style.left = x + "px"; e.style.top = y + "px"; e.style.width = w + "px"; e.style.height = h + "px"; };
+        px(frame, geo.x + o.crop[0] / 100 * f.w * geo.cm, geo.y + o.crop[1] / 100 * f.h * geo.cm, o.w * geo.cm, o.h * geo.cm);
+        if (cropping) { [ghost, bright].forEach(function (e) { px(e, -o.crop[0] / 100 * f.w * geo.cm, -o.crop[1] / 100 * f.h * geo.cm, f.w * geo.cm, f.h * geo.cm); }); }
+      }
+      function measure(o, n) {
+        var r = n.getBoundingClientRect(), d = desk.getBoundingClientRect(), f = wholePic(o), cm = r.width / o.w;
+        geo = { cm: cm, x: r.left - d.left - desk.clientLeft + desk.scrollLeft - o.crop[0] / 100 * f.w * cm, y: r.top - d.top - desk.clientTop + desk.scrollTop - o.crop[1] / 100 * f.h * cm };
+      }
+      function layout() {
+        var o = at(), n = o && node();
+        frame.hidden = !n || !n.getBoundingClientRect().width;
+        if (frame.hidden) { return; }
+        frame.className = "wd-frame" + (cropping ? " is-crop" : has("size") && !herePara().k ? " is-size" : "");
+        if (cropping && ghost.getAttribute("src") !== PIC_DIR + o.name + ".svg") { ghost.src = bright.src = PIC_DIR + o.name + ".svg"; }
+        measure(o, n);
+        place(o);
+      }
+      function drag(e, d, h) {
+        var o = at(), n = node(), x0 = e.clientX, y0 = e.clientY;
+        if (!o || !n || e.button || herePara().k) { return; }
+        e.preventDefault();
+        e.stopPropagation();
+        measure(o, n);
+        busy = true;
+        try { h.setPointerCapture(e.pointerId); } catch (err) { /* an older browser: the drag still works over the handle */ }
+        var w0 = o.w, h0 = o.h, c0 = o.crop.slice(), whole = wholePic(o), cm = geo.cm;
+        function go(ev) {
+          var dx = (ev.clientX - x0) / cm, dy = (ev.clientY - y0) / cm;
+          if (cropping) {
+            var lim = function (v, other) { return Math.max(0, Math.min(90 - other, v)); };
+            if (/w/.test(d)) { o.crop[0] = lim(c0[0] + dx / whole.w * 100, c0[2]); }
+            if (/e/.test(d)) { o.crop[2] = lim(c0[2] - dx / whole.w * 100, c0[0]); }
+            if (/n/.test(d)) { o.crop[1] = lim(c0[1] + dy / whole.h * 100, c0[3]); }
+            if (/s/.test(d)) { o.crop[3] = lim(c0[3] - dy / whole.h * 100, c0[1]); }
+            o.w = whole.w * (1 - (o.crop[0] + o.crop[2]) / 100);
+            o.h = whole.h * (1 - (o.crop[1] + o.crop[3]) / 100);
+            place(o);
+            return;
+          }
+          var kx = (/w/.test(d) ? -dx : dx) / w0, ky = (/n/.test(d) ? -dy : dy) / h0, k;
+          if (d.length === 2) {   // a corner keeps the proportions
+            k = 1 + (Math.abs(kx) > Math.abs(ky) ? kx : ky);
+            k = Math.min(Math.max(k, 1 / w0, 1 / h0), PAGE_CM / w0, TALL_CM / h0);
+            o.w = w0 * k;
+            o.h = h0 * k;
+          } else if (d === "e" || d === "w") { o.w = Math.min(PAGE_CM, Math.max(1, w0 * (1 + kx))); } else { o.h = Math.min(TALL_CM, Math.max(1, h0 * (1 + ky))); }
+          n.style.setProperty("--w", o.w);
+          n.style.setProperty("--h", o.h);
+          measure(o, n);
+          place(o);
+        }
+        function end(ev) {
+          h.removeEventListener("pointermove", go);
+          h.removeEventListener("pointerup", end);
+          h.removeEventListener("pointercancel", end);
+          busy = false;
+          if (ev.type === "pointercancel") { draw(); return; }
+          var was = at();
+          set(function (p) { p.w = o.w; p.h = o.h; p.crop = o.crop; });
+          var now = at();
+          say(cropping ? "The faint part is hidden. Click Crop again, or press Esc, when you have finished." : isStretched(now) && !isStretched(was) ? "The picture is stretched: a side handle changes only one side." : "The picture is " + now.w + " cm wide and " + now.h + " cm high.");
+        }
+        h.addEventListener("pointermove", go);
+        h.addEventListener("pointerup", end);
+        h.addEventListener("pointercancel", end);
+      }
+
+      function show() {   // the tab shows only when a picture is selected, as in Word. The page stays where it is on the screen
+        if (busy) { return; }
+        var o = at();
+        if (!o && cropping) { setCrop(false); }
+        if (tab.children.length > 1 && tab.hidden === !!o) {
+          var y = desk.getBoundingClientRect().top, d;
+          tab.hidden = !o;
+          d = desk.getBoundingClientRect().top - y;
+          if (d && !root.closest(".hc-full") && (d < 0 || y - d > 80)) { window.scrollBy({ top: d, behavior: "instant" }); }
+        }
+        if (o && hBox) { if (DOC.activeElement !== hBox) { hBox.value = o.h; } if (DOC.activeElement !== wBox) { wBox.value = o.w; } }
+        layout();
+      }
+      function listen() {
+        var chosen = false;
+        page.addEventListener("mousedown", function (e) {
+          var el = e.target.closest && e.target.closest("[data-pic]");
+          if (!el || e.button) { return; }
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          chosen = true;
+          choose(el);
+        });
+        desk.addEventListener("click", function (e) { if (chosen) { chosen = false; e.stopImmediatePropagation(); } }, true);   // the frame came under the pointer, so this click is not one on the desk
+        root.addEventListener("keydown", function (e) { if (cropping && (e.key === "Escape" || e.key === "Enter")) { e.preventDefault(); e.stopPropagation(); setCrop(false); say("Cropping has finished. The hidden parts are still in the file."); } }, true);
+        DOC.addEventListener("mousedown", function (e) { if (cropping && !tab.contains(e.target) && !frame.contains(e.target)) { setCrop(false); } });
+        window.addEventListener("resize", layout);
+        if (window.ResizeObserver) { new ResizeObserver(function () { if (!busy) { layout(); } }).observe(page); }
+      }
+      return { bar: tab, frame: frame, show: show, at: at, leave: leave, listen: listen, closed: function () { if (open && B[open] && B[open].hasAttribute("aria-expanded")) { B[open].setAttribute("aria-expanded", "false"); } open = ""; } };
     }
 
     function clearLook() { applyLook(function (l) { return changeLook(l, { clear: true }); }, "The text has its normal look again. A highlight stays: use No Color to remove it.", "The next words you type will have the normal look."); }
@@ -1651,6 +2110,8 @@
     // --- Find and Replace, and spelling: both use the box under the buttons
     function shutTool(back) {
       if (fontBar.any) { fontBar.closed(); }
+      if (picTools.bar) { picTools.closed(); }
+      boxDone = null;
       toolBox.hidden = true;
       toolBox.textContent = "";
       hits = [];
@@ -1660,6 +2121,8 @@
     }
     function toolStart(title) {
       if (fontBar.any) { fontBar.closed(); }
+      if (picTools.bar) { picTools.closed(); }
+      boxDone = null;
       toolBox.textContent = "";
       toolBox.hidden = false;
       toolBox.setAttribute("role", "group");
@@ -1813,6 +2276,7 @@
       if (readSel() && sel.b !== was) { lastKind = ""; pend = null; }
       if (has("select")) { showCount(); }
       fontBar.show();
+      picTools.show();
     });
     page.addEventListener("focus", function () { leaving = false; app.classList.add("is-on"); setTimeout(follow, 350); });
     page.addEventListener("blur", function () { app.classList.remove("is-on"); if (composing) { finish(); } });
@@ -1901,7 +2365,7 @@
     if (marks) { markBtn.setAttribute("aria-pressed", "true"); }
 
     return {
-      root: root, tools: tools, say: say, finish: function () { if (composing) { finish(); } },
+      root: root, tools: tools, say: say, finish: function () { if (composing) { finish(); } if (boxDone) { boxDone(); } },
       paras: function () { return paras; }, saved: function () { return saved; },
       edits: function () { return writeEdits(paras, saved, start, startSaved(cfg)); }, setEdits: setAll,
       apply: function (solution) {   // the help ladder's "Copy it into my editor"
@@ -2053,7 +2517,8 @@
     countWords: countWords, parseSolution: parseSolution, readEdits: readEdits, writeEdits: writeEdits, badName: badName, charBefore: charBefore,
     charAfter: charAfter, wordBefore: wordBefore, wordAfter: wordAfter, findAll: findAll, replaceAll: replaceAll, unpack: unpack,
     tidy: tidy, formatOf: formatOf, changeLook: changeLook, reshape: reshape, caseOf: caseOf, nextCase: nextCase, contrast: contrast, looksOf: looksOf,
-    readPara: readPara, changePara: changePara, listMarks: listMarks, STYLES: STYLES, giveStyle: giveStyle, changeStyle: changeStyle, styleOf: styleOf, headings: headings };
+    readPara: readPara, changePara: changePara, listMarks: listMarks, STYLES: STYLES, giveStyle: giveStyle, changeStyle: changeStyle, styleOf: styleOf, headings: headings,
+    PIC: PIC, PICS: PICS, readPic: readPic, writePic: writePic, pictures: pictures, addCaption: addCaption, isStretched: isStretched };
   if (typeof window !== "undefined") { window.WordCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());
