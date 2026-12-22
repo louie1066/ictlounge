@@ -2914,6 +2914,8 @@ def search_records(guides, lessons=(), preview=False, news=()):
         records.append(record("Blog", "blog", "Blog", "blog/index.html", BLOG_INTRO_SHORT))
         records.append(record("Blog", "blog", VGA_LANDING["label"], vga_landing_url(), VGA_LANDING["description"],
                               unit=VGA_LANDING["label"]))
+        for heading, group_page in BLOG_GROUP_PAGES.items():
+            records.append(record("Blog", "blog", heading, blog_group_url(heading), group_page["description"], unit=heading))
         for key, category in BLOG_CATEGORIES.items():
             records.append(record("Blog", "blog", category["label"], f"blog/{key}/index.html", category["description"],
                                   unit=VGA_LANDING["label"] if key == VGA_LANDING["category"] else category["label"]))
@@ -3965,10 +3967,12 @@ def blog_nav_group(root, nav_active):
     items = [("nav-blog-all", "All Blog Posts", True, every)]
     items += [(f"nav-blog-{slug(heading)}", heading, False, group(heading, [blog_card(*link) for link in links]))
               for heading, links in rows]
-    # Each row is also a link: a row with one card goes to that page; a row with several goes to the Categories list on the Blog page
+    # Each row is also a link to its own landing page (BLOG_GROUP_PAGES, or the Video Game Articles page)
     hrefs = {"nav-blog-all": f"{root}blog/index.html"}
     for heading, links in rows:
-        hrefs[f"nav-blog-{slug(heading)}"] = links[0][0] if len(links) == 1 else f"{root}blog/index.html#categories"
+        hrefs[f"nav-blog-{slug(heading)}"] = links[0][0]
+        if heading in BLOG_GROUP_PAGES:
+            hrefs[f"nav-blog-{slug(heading)}"] = blog_group_url(heading, root)
         if heading == VGA_LANDING["label"]:   # the row on the left goes to the Video Game Articles page, its card (Top 10 Bestselling Games) to that page (Mark, 21 Dec 2026)
             hrefs[f"nav-blog-{slug(heading)}"] = vga_landing_url(root)
     return (f'<div class="nav-group nav-group--wide">'
@@ -3987,6 +3991,8 @@ def blog_drawer_group(root, nav_active):
         inner.append(f'<p class="drawer-heading">{esc(heading)}</p>')
         if heading == VGA_LANDING["label"]:   # phone menu: the Video Game Articles page first, then its card
             inner.append(drawer_link(vga_landing_url(root), VGA_LANDING["label"], False, " drawer-sub"))
+        if heading in BLOG_GROUP_PAGES:
+            inner.append(drawer_link(blog_group_url(heading, root), heading, False, " drawer-sub"))
         inner += [drawer_link(href, title, False, " drawer-sub") for href, _, title, _ in links]
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Blog</summary>'
             f'{"".join(inner)}</details>')
@@ -4795,6 +4801,58 @@ SHELF_TEXT = {
 }
 
 
+def shelf_cards(sections, root, prefix=""):
+    """The picture cards for categories and timelines: (href, image, alt, name, count, text) each."""
+    return "".join(
+        f'<a class="shelf" href="{prefix}{href}"><span class="story-pic"><img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async"></span>'
+        f'<span class="shelf-name" role="heading" aria-level="3"><span class="cat {SHELF_CLASS.get(name, 'cat--computing')}">{esc(name)}</span></span><span class="story-meta">{esc(n)}</span><span class="shelf-text">{esc(text)}</span></a>'
+        for href, image, alt, name, n, text in ((h, i, a, m, c, SHELF_TEXT.get(h.split("/")[0], t)) for h, i, a, m, c, t in sections))
+
+
+# Landing pages for the Blog menu rows that hold more than one section. Keyed by the row heading in BLOG_MENU_ROWS.
+BLOG_GROUP_PAGES = {
+    "Computer and Gaming History": {
+        "slug": "history",
+        "description": "Computing history and gaming history articles: the machines, companies and games that changed things, with sources.",
+        "intro": "Stories about how computers and video games developed. Choose computing or gaming. Every article lists its sources and the credit for every picture.",
+    },
+    "Historical Timelines": {
+        "slug": "timelines",
+        "description": "Interactive timelines of computing and gaming history, with one short page for each key development and its sources.",
+        "intro": "See the big moments in order. Each timeline has one short page for each development, with its sources and picture credit.",
+    },
+}
+
+
+def blog_group_url(heading, root=""):
+    return f'{root}blog/{BLOG_GROUP_PAGES[heading]["slug"]}/index.html'
+
+
+def blog_group_content(heading):
+    """The landing page for one Blog menu row: the band, then a picture card for each section in the row."""
+    page = BLOG_GROUP_PAGES[heading]
+    crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{heading}</span>'
+    sections, hero, whole = [], None, False
+    for key in dict(BLOG_MENU_ROWS)[heading]:
+        if key == "timelines":
+            for tl in live_timelines():
+                pic = timeline_picture(tl)
+                sections.append((f'{tl["slug"]}/index.html', pic["image"], pic["image_alt"], tl["title"], plural(len(tl["entries"]), "development"), tl["summary"]))
+                hero = hero or (pic["image"], pic["image_alt"], re.search(r"<figcaption>(.*?)</figcaption>", pic["body"], re.S).group(1))
+        else:
+            category = BLOG_CATEGORIES[key]
+            n = sum(1 for p in BLOG["posts"] if p["category"] == key)
+            sections.append((f"{key}/index.html", category["image"], category["image_alt"], category["label"], plural(n, "article"), category["description"]))
+            hero = hero or (category["image"], category["image_alt"], category["image_caption"])
+            whole = whole or category.get("image_whole", False)
+    return landing_page(
+        crumb, f'{landing_band(crumb, heading, esc(page["intro"]), *hero, "../../", whole=whole)}{blog_tabs(prefix="../")}',
+        f'<section class="lx-sec lx-sec--paper" aria-labelledby="blog-group"><div class="lx-in"><h2 id="blog-group">Choose a section</h2>'
+        f'<div class="shelves">{shelf_cards(sections, "../../", "../")}</div></div></section>',
+        blog_side(prefix="../"), side_class=" lx-layout--blog"
+    )
+
+
 def blog_index_content(page_no=1):
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Blog</span>'
     sections = []   # (href, image, alt, name, count, text) for each category and timeline
@@ -4805,10 +4863,7 @@ def blog_index_content(page_no=1):
     for tl in live_timelines():
         pic = timeline_picture(tl)
         sections.append((f'{tl["slug"]}/index.html', pic["image"], pic["image_alt"], tl["title"], plural(len(tl["entries"]), "development"), tl["summary"]))
-    categories = "".join(
-        f'<a class="shelf" href="{href}"><span class="story-pic"><img src="../{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async"></span>'
-        f'<span class="shelf-name" role="heading" aria-level="3"><span class="cat {SHELF_CLASS.get(name, 'cat--computing')}">{esc(name)}</span></span><span class="story-meta">{esc(n)}</span><span class="shelf-text">{esc(text)}</span></a>'
-        for href, image, alt, name, n, text in ((h, i, a, m, c, SHELF_TEXT.get(h.split("/")[0], t)) for h, i, a, m, c, t in sections))
+    categories = shelf_cards(sections, "../")
     hero = next((p for p in BLOG["posts"] if p["id"] == BLOG_HERO["post"]), BLOG["posts"][0])
     caption = f'Pictured: {BLOG_HERO["caption"]}, from <a href="{blog_url(hero).removeprefix("blog/")}">{esc(hero["title"])}</a>'
     return landing_page(
@@ -7414,6 +7469,13 @@ def main():
             nav_active="blog", content=vga_landing_content(), path=f"blog/{VGA_LANDING['slug']}/"))
         paths.append(f"blog/{VGA_LANDING['slug']}/")
         page_count += 1
+        for heading, group_page in BLOG_GROUP_PAGES.items():
+            path = f"blog/{group_page['slug']}/"
+            write(OUT_DIR / "blog" / group_page["slug"] / "index.html", render_page(
+                template, root="../../", title=f"{heading} | Compute Lounge", description=group_page["description"],
+                nav_active="blog", content=blog_group_content(heading), path=path))
+            paths.append(path)
+            page_count += 1
         for key, category in BLOG_CATEGORIES.items():
             posts = [p for p in BLOG["posts"] if p["category"] == key]
             for n in range(1, (1 if key == VGA_LANDING["category"] else blog_page_count(posts, lead=False)) + 1):
