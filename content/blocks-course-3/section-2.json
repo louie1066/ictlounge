@@ -1,5 +1,6 @@
 {
  "puzzles": [
+  {"id": "until-1a", "cols": 6, "rows": 3, "pip": [0, 1], "facing": "right", "boards": [{"presents": [[2, 0]], "things": [{"type": "snowman", "at": [3, 1]}]}, {"presents": [[4, 0]], "things": [{"type": "snowman", "at": [5, 1]}]}], "blocks": ["forward", "turn-left", "turn-right", "until-snowman"], "start": [{"until": "snowman", "do": []}, "turn-left", "forward"], "solution": [{"until": "snowman", "do": ["forward"]}, "turn-left", "forward"], "say": "Fill the gap! The until snowman box is empty, so Pip does not move. Tap the box, then add one block. The same code must work on both maps.", "tip": "What should Pip do again and again on the way to the snowman? Put that block in the box.", "win": "Pip walked to the snowman, turned and found the {gift}. It works on both maps!", "lesson": {"title": "Repeat until", "tell": "until", "cols": 6, "rows": 3, "pip": [0, 1], "facing": "right", "boards": [{"things": [{"type": "snowman", "at": [3, 1]}]}, {"things": [{"type": "snowman", "at": [5, 1]}]}, {"pip": [2, 1], "things": [{"type": "snowman", "at": [3, 1]}]}], "program": [{"until": "snowman", "do": ["forward"]}], "steps": [{"say": "This is a repeat until block. It has no number. It has a question instead.", "point": "0"}, {"say": "The question is: is there a snowman ahead? Ahead means the next square, the way Pip is facing.", "point": "0:ask"}, {"say": "If the answer is no, Pip does the blocks inside, then asks again.", "point": "0.0"}, {"say": "If the answer is yes, Pip stops repeating.", "point": "0:ask"}, {"say": "Watch Pip ask before every step.", "run": true, "end": "Pip stopped because there was a snowman ahead."}, {"say": "The code is the same, but the snowman is further away.", "map": 1, "run": true, "end": "It still works! Nobody had to count the squares."}, {"say": "Now the snowman is already ahead of Pip. How many squares will Pip walk?", "map": 2, "ask": ["No squares", "1 square", "2 squares"], "right": 0, "no": "Pip asks the question first, before the first step. What is the answer? Try again.", "yes": "That's right! Pip asks first, and the answer is yes straight away.", "end": "Pip did not walk at all. Now you try!"}]}},
   {"id": "until-1", "cols": 7, "rows": 3, "pip": [0, 1], "facing": "right",
    "boards": [
     {"presents": [[3, 1]], "things": [{"type": "snowman", "at": [4, 1]}]},
@@ -7,8 +8,10 @@
     {"presents": [[2, 1]], "things": [{"type": "snowman", "at": [3, 1]}]}],
    "blocks": ["forward", "until-snowman"],
    "solution": [{"until": "snowman", "do": ["forward"]}],
-   "say": "The new block says until snowman. Pip repeats the blocks inside until there is a snowman ahead. One program must work on all 3 maps!",
-   "win": "Pip kept going until there was a snowman ahead. No counting needed!"},
+   "say": "Now build it on your own. Pip must stop at the snowman on all 3 maps. Use until snowman, and put one block inside it.",
+   "win": "Pip kept going until there was a snowman ahead. No counting needed!",
+   "tip": "Do not count the squares, because every map is different. Tap until snowman first. The next block you tap goes inside it."},
+  {"id": "until-2a", "cols": 6, "rows": 4, "pip": [2, 3], "facing": "right", "boards": [{"presents": [[5, 0]]}, {"pip": [0, 2], "presents": [[5, 0]]}], "blocks": ["forward", "turn-left", "turn-right", "until-edge"], "start": [{"until": "edge", "do": ["forward"]}, "turn-left", {"until": "edge", "do": []}], "solution": [{"until": "edge", "do": ["forward"]}, "turn-left", {"until": "edge", "do": ["forward"]}], "say": "Pip walks to the edge, turns, then walks to the next edge. But the last box is empty! Tap it, then add one block.", "tip": "Look at the first until edge box. Pip needs to walk to the edge again, so the last box needs the same block.", "win": "Edge to edge without counting. Great work!", "lesson": {"title": "The edge of the snow", "brief": true, "tell": "until", "cols": 5, "rows": 4, "pip": [2, 2], "facing": "right", "boards": [{"presents": [[4, 3]]}, {"pip": [1, 2], "facing": "up", "presents": [[2, 0]]}], "program": [{"until": "edge", "do": ["forward"]}, "turn-right", "forward"], "steps": [{"say": "This until block asks a different question. Is the edge of the snow ahead?", "point": "0:ask"}, {"say": "When the edge is ahead, Pip is on the last square. Pip stops there and does not fall off.", "point": "0"}, {"say": "After the repeat, Pip goes on to the next blocks.", "point": "1"}, {"say": "Watch where Pip stops and turns.", "run": true, "end": "Pip stopped on the last square, turned right and walked on."}, {"say": "Now Pip is facing up. Where will Pip stop and turn?", "map": 1, "ask": ["At the top edge", "At the right edge"], "right": 0, "no": "Look at the arrowhead. Which edge will Pip come to first? Try again.", "yes": "That's right! Pip is facing up, so Pip comes to the top edge.", "end": "The same code works for every edge. Now you try!"}]}},
   {"id": "until-2", "cols": 7, "rows": 5, "pip": [2, 4], "facing": "right",
    "boards": [
     {"presents": [[6, 2]], "things": [{"type": "ice", "at": [6, 1]}]},
@@ -18,7 +21,8 @@
    "start": [{"repeat": 4, "do": ["forward"]}, "turn-left", "forward", "forward"],
    "solution": [{"until": "edge", "do": ["forward"]}, "turn-left", "forward", "forward"],
    "say": "Pip starts in a different place on each map. Press Go: counting to 4 only works on map 1. Swap the repeat for until edge.",
-   "win": "Until edge works from any starting place. Great fix!"},
+   "win": "Until edge works from any starting place. Great fix!",
+   "tip": "Tap the repeat to take it away. Tap until edge and put forward inside. Then drag the until block to the front of the code."},
   {"id": "until-3", "cols": 7, "rows": 7, "pip": [0, 6], "facing": "right",
    "boards": [
     {"presents": [[3, 0]], "things": [{"type": "snowman", "at": [4, 6]}, {"type": "ice", "at": [0, 3]}]},
@@ -27,22 +31,26 @@
    "blocks": ["forward", "turn-left", "turn-right", "repeat", "until-snowman", "until-edge"],
    "solution": [{"until": "snowman", "do": ["forward"]}, "turn-left", {"until": "edge", "do": ["forward"]}],
    "say": "There are two walks and one turn. What is ahead of Pip at the end of the first walk? What is ahead at the end of the second walk?",
-   "win": "You chose the right thing to look for each time. Clever thinking!"},
+   "win": "You chose the right thing to look for each time. Clever thinking!",
+   "tip": "On the first walk, a snowman stops Pip. On the second walk, there is no snowman, so what is ahead at the top of the snow?"},
   {"id": "until-4", "cols": 6, "rows": 5, "pip": [2, 4], "facing": "right",
    "boards": [
     {"presents": [[5, 2], [2, 0], [0, 2]], "things": [{"type": "ice", "at": [2, 2]}, {"type": "ice", "at": [3, 2]}]},
     {"pip": [4, 4], "presents": [[5, 1], [3, 0], [0, 3]], "things": [{"type": "ice", "at": [2, 2]}, {"type": "ice", "at": [3, 2]}]}],
    "blocks": ["forward", "turn-left", "turn-right", "repeat", "until-edge"],
    "solution": [{"repeat": 4, "do": [{"until": "edge", "do": ["forward"]}, "turn-left"]}],
-   "say": "Walk along the edge of the snow and collect every {gift}.",
-   "win": "A loop inside a loop took Pip all the way round. Brilliant!"},
+   "say": "Pip walks all the way round the snow. On each side, Pip goes to the edge and then turns left. Collect every {gift}.",
+   "win": "A loop inside a loop took Pip all the way round. Brilliant!",
+   "tip": "There are 4 sides, and each one is the same. Start with repeat 4. Put until edge inside it, then add the turn after the until box."},
+  {"id": "until-5a", "cols": 7, "rows": 5, "pip": [0, 4], "facing": "right", "boards": [{"tree": [4, 2]}, {"tree": [6, 1]}], "blocks": ["forward", "turn-left", "turn-right", "until-tree"], "start": [{"until": "tree", "do": ["forward", "forward", "turn-left", "forward"]}], "solution": [{"until": "tree", "do": ["forward", "forward", "turn-left", "forward", "turn-right"]}], "say": "Pip climbs long, low stairs to the {home}. The first stair works, but the next one goes wrong. Press Go and watch. Then add one block at the end of the box.", "tip": "Pip starts each stair facing right. After the last forward, Pip is facing up. Which turn makes Pip face right again?", "win": "Every stair starts the same way, so the pattern works again and again!", "lesson": {"title": "Until Pip is there", "brief": true, "tell": "until", "cols": 5, "rows": 4, "pip": [0, 0], "facing": "right", "boards": [{"tree": [2, 2]}, {"pip": [3, 3], "facing": "left", "tree": [3, 1]}], "program": [{"until": "tree", "do": ["forward", "forward", "turn-right"]}], "steps": [{"say": "This until block asks: is Pip at the {home}? It looks at the square Pip is on, not the square ahead.", "point": "0:ask"}, {"say": "There are three blocks inside. Pip does all three, then goes back to the top and asks again.", "point": "0"}, {"say": "Watch when Pip asks the question.", "run": true, "end": "Pip did all the blocks in the box two times, then stopped at the {home}."}, {"say": "What if Pip never gets to the {home}? Then the repeat never stops! Coders call that an endless loop.", "point": "0:ask"}, {"say": "Here the {home} is further round. How many times will Pip do the box?", "map": 1, "ask": ["1 time", "2 times", "3 times"], "right": 2, "no": "Each time, Pip walks one side and turns right. Follow the path with your finger. Try again.", "yes": "That's right! Three sides, so three times.", "end": "Then Pip was at the {home}, so the answer was yes. Now you try!"}]}},
   {"id": "until-5", "cols": 7, "rows": 7, "pip": [0, 6], "facing": "up",
    "boards": [{"tree": [3, 3]}, {"tree": [5, 1]}, {"tree": [2, 4]}],
    "blocks": ["forward", "turn-left", "turn-right", "repeat", "until-tree"],
    "start": [{"until": "tree", "do": ["forward", "turn-right"]}],
    "solution": [{"until": "tree", "do": ["forward", "turn-right", "forward", "turn-left"]}],
    "say": "Climb the stairs until Pip is at the {home}. Press Go first: Pip goes round and round! Add the missing blocks, so Pip faces up again after each stair.",
-   "win": "Tall stairs or short stairs, Pip stops at the {home}. Super debugging!"},
+   "win": "Tall stairs or short stairs, Pip stops at the {home}. Super debugging!",
+   "tip": "Pip starts each stair facing up. The box already has forward and turn right. Pip needs to walk again, then turn back to face up."},
   {"id": "until-6", "cols": 8, "rows": 7, "pip": [0, 6], "facing": "up",
    "boards": [
     {"tree": [5, 1], "presents": [[0, 4], [3, 1]],
@@ -52,9 +60,11 @@
     {"tree": [6, 1], "presents": [[2, 5], [3, 3]],
      "things": [{"type": "snowman", "at": [0, 4]}, {"type": "snowman", "at": [3, 5]}, {"type": "snowman", "at": [2, 2]}, {"type": "snowman", "at": [4, 3]}, {"type": "snowman", "at": [3, 0]}, {"type": "snowman", "at": [7, 1]}]}],
    "blocks": ["forward", "turn-left", "turn-right", "repeat", "until-snowman", "until-tree"],
+   "start": [{"until": "tree", "do": [{"until": "snowman", "do": ["forward"]}, "turn-right"]}],
    "solution": [{"until": "tree", "do": [{"until": "snowman", "do": ["forward"]}, "turn-right", {"until": "snowman", "do": ["forward"]}, "turn-left"]}],
-   "say": "Now every stair is a different size! A snowman stands at the end of each walk. Collect every {gift} on the way to the {home}.",
-   "win": "One short program for three very different maps. You are thinking like a real coder!"}
+   "say": "Now every stair is a different size! A snowman stands at the end of each walk. The first walk and turn are ready. Add the second walk and turn inside the big box.",
+   "win": "One short program for three very different maps. You are thinking like a real coder!",
+   "tip": "Going up works: walk until there is a snowman ahead, then turn right. Going along is nearly the same, but which way must Pip turn to face up again?"}
  ],
  "grownups": {
   "learn": "In the first section Pip repeated blocks a set number of times. Now Pip can repeat until something happens, for example until there is a snowman ahead. Your child does not count the squares any more, so the same program works on short and long paths. Every puzzle has two or three maps, and one program must work on all of them. Programmers call this a condition-controlled loop. Robot vacuum cleaners and automatic doors use the same idea.",
@@ -65,11 +75,12 @@
     ["Endless loop", "a loop that never stops, because the answer is never yes."]
   ],
   "help": [
+    "Watch the \"Watch Pip\" lessons together. To see one again, tap \"What do these blocks do?\" under the code.",
     "Pip asks the question first, then does the blocks inside, then asks again. Watch the ring on the snow: a green ring with a tick means yes, so the loop stops.",
     "Ask \"What is ahead of Pip when this walk should stop?\" That tells your child which block to choose.",
     "If the code works on map 1 but not on map 2, look for a part where your child counted the squares.",
-    "In puzzle 5, let the endless loop run and ask \"Will Pip ever get there?\" Then check which way Pip faces after one time round the loop.",
-    "In puzzle 6, start with one stair: two walks and two turns. Then put all of that inside one more loop."
+    "In puzzle 8, let the endless loop run and ask \"Will Pip ever get there?\" Then check which way Pip faces after one time round the loop.",
+    "In puzzle 9, look at one stair first: two walks and two turns. The big box does that stair again and again."
   ],
   "activity": {
    "title": "Until I Say Stop",
