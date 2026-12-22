@@ -1229,7 +1229,7 @@
     }
     var ABC = "abcdef";
 
-    var list = part("Name each gate", "lb-q-list--three");
+    var list = part("Name each gate", "lb-q-list--symbols");
     q.names.forEach(function (gate, k) {
       var item = add(list, ABC[k]), c = item.put(elx("div", "lb-live"));
       c.setAttribute("data-lb-circuit", JSON.stringify({ expr: gate === "NOT" ? "NOT A" : "A " + gate + " B", mode: "plain", unnamed: true }));

@@ -9697,4 +9697,6 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-sheet-bar .quiz-button { min-height: 44px; }
 .lb-sheet .quiz-button[hidden] { display: none; }
 @media (min-width: 640px) { .lb-q-list--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .lb-q-list--symbols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* narrower screens: one under the other, so the symbols stay big */
+@media (min-width: 640px) and (max-width: 1023.98px) { .lb-q-list--symbols .lb-live { max-width: 22rem; } }
 @media print { .lb-sheet-card { display: none; } }
