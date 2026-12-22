@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Which tool for the job? To fill in a missing value, use DEFAULT. For a rule about one row, use CHECK. For a total that is always right, use a view. To add a row or update it, use UPSERT. To change another table by itself, use an AFTER trigger. To say no after looking in another table, use a BEFORE trigger.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which tool for the job?</text>
+  <rect x="16" y="56" width="608" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="88" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">fill in a missing value</text>
+  <text x="606" y="88" font-size="21" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">DEFAULT</text>
+  <rect x="16" y="114" width="608" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="146" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">a rule about one row</text>
+  <text x="606" y="146" font-size="21" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">CHECK</text>
+  <rect x="16" y="172" width="608" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="204" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">a total that is always right</text>
+  <text x="606" y="204" font-size="21" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">view</text>
+  <rect x="16" y="230" width="608" height="48" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="34" y="262" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">add a row, or update it</text>
+  <text x="606" y="262" font-size="21" text-anchor="end" fill="#6d28d9" font-weight="700" xml:space="preserve">UPSERT</text>
+  <rect x="16" y="288" width="608" height="48" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="320" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">change another table by itself</text>
+  <text x="606" y="320" font-size="21" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">AFTER trigger</text>
+  <rect x="16" y="346" width="608" height="48" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="378" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">look in a table, then say no</text>
+  <text x="606" y="378" font-size="21" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">BEFORE trigger</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Try the simplest tool first.</text>
+</svg>

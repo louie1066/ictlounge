@@ -1934,6 +1934,10 @@
       (schema.indexes || []).forEach(function (x) {
         schemaList.appendChild(el("p", "hc-schema-note", "Index " + x.name + " on " + x.table + " (" + x.columns.join(", ") + ")"));
       });
+      // SQL Advanced: triggers (when each one runs, and on which table)
+      (schema.triggers || []).forEach(function (t) {
+        schemaList.appendChild(el("p", "hc-schema-note", "Trigger " + t.name + ": " + t.event + " ON " + t.table));
+      });
     }
     function insertName(name) {
       if (area.readOnly) { return; }
@@ -1981,6 +1985,8 @@
         if (!last.total) { sqlNote("is-info", "No rows matched. The query worked, but nothing in the table fits it."); }
       } else if (!r.error) {
         sqlNote("is-info", r.changes ? "Done. " + nice(r.changes) + (r.changes === 1 ? " row was changed." : " rows were changed.") + " Use SELECT to see the table."
+          : /\bCREATE\s+(TEMP\w*\s+)?TRIGGER\b/i.test(SR.blank(area.value)) ? "Done. The trigger is ready. Now it waits for a change to its table. Look at the Tables panel to see it."
+          : /\bDROP\s+TRIGGER\b/i.test(SR.blank(area.value)) ? "Done. The trigger is not there any more. Look at the Tables panel."
           : /\b(CREATE|DROP)\s+VIEW\b/i.test(SR.blank(area.value)) ? "Done. Look at the Tables panel. Use SELECT to see the rows of a view."
           : /\b(CREATE|DROP)\s+(UNIQUE\s+)?INDEX\b/i.test(SR.blank(area.value)) ? "Done. Look at the Tables panel to see the indexes."
           : /\b(CREATE|ALTER|DROP)\s+TABLE\b/i.test(SR.blank(area.value)) ? "Done. Your table change was made. Look at the Tables panel, and use SELECT to see the rows."

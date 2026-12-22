@@ -1,0 +1,1040 @@
+{
+ "title": "Section 6 notes: Rules That Run Themselves",
+ "summary": "Step-by-step notes for Section 6: UPSERT, triggers, OLD and NEW, triggers that stop a change, and when not to use one, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "upsert-add-or-update",
+   "lesson": "upsert-add-or-update",
+   "title": "UPSERT",
+   "intro": "<p>An <strong>UPSERT</strong> adds a row, or updates it if it is already there. Write a normal INSERT, and then <strong>ON CONFLICT</strong> says what to do when the key is used already.</p>",
+   "terms": [
+    {
+     "term": "UPSERT",
+     "say": "Adds a row, or updates it if it is already there."
+    },
+    {
+     "term": "ON CONFLICT",
+     "say": "Says what to do when the key is already used."
+    },
+    {
+     "term": "excluded",
+     "say": "The new row that could not be added."
+    },
+    {
+     "term": "DO NOTHING",
+     "say": "Skips the new row and keeps the old one, with no error."
+    }
+   ],
+   "steps": [
+    "Write a normal INSERT, with no semicolon at the end.",
+    "Write ON CONFLICT, and the primary key in round brackets.",
+    "To change the old row, write DO UPDATE SET.",
+    "Use excluded for the new values, such as excluded.points.",
+    "To keep the old row, write DO NOTHING.",
+    "Finish with one semicolon."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-upsert.svg",
+     "alt": "What an UPSERT does. A new row, customer 3 with 10 points, goes to the club_points table. SQL asks: is customer 3 there already? If no, the row is added. If yes, DO UPDATE adds the points, so 50 becomes 60."
+    }
+   ],
+   "example": {
+    "title": "count the same word again",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change 'maze' to 'kart'.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS",
+     "  words;",
+     "CREATE TABLE",
+     "  words (",
+     "  word TEXT PRIMARY KEY,",
+     "  times INTEGER",
+     ");",
+     "INSERT INTO words",
+     "VALUES ('maze', 1);",
+     "INSERT INTO words",
+     "VALUES ('maze', 1)",
+     "ON CONFLICT (word)",
+     "DO UPDATE SET",
+     "  times = times + 1;",
+     "SELECT * FROM words;"
+    ],
+    "explain": [
+     "The word maze is there already, so times goes from 1 to 2.",
+     "A new word gets a new row, with 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ON CONFLICT (points)\nDO UPDATE SET ...",
+     "why": "points is not a key, so many rows can have the same value. Use the primary key.",
+     "right": "ON CONFLICT (customer_id)\nDO UPDATE SET ..."
+    },
+    {
+     "wrong": "DO UPDATE SET\n  points = excluded.points",
+     "why": "This replaces the old points. To add to them, use both values.",
+     "right": "DO UPDATE SET\n  points =\n    points + excluded.points"
+    }
+   ],
+   "remember": [
+    "UPSERT is one statement: add the row, or update it if it is there.",
+    "The column after ON CONFLICT must be a PRIMARY KEY or UNIQUE.",
+    "<code>points</code> is the value in the table. <code>excluded.points</code> is the new value."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Do not change her points",
+     "task": "<p>This code changes the points of customer 3 to 0. Change it, so that customer 3 <strong>keeps</strong> her 50 points.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  club_points;",
+      "CREATE TABLE",
+      "  club_points (",
+      "  customer_id",
+      "    INTEGER PRIMARY KEY,",
+      "  points INTEGER",
+      ");",
+      "INSERT INTO club_points",
+      "VALUES (3, 50), (5, 20);",
+      "INSERT INTO club_points",
+      "VALUES (3, 0), (7, 0)",
+      "ON CONFLICT (customer_id)",
+      "DO UPDATE SET",
+      "  points = excluded.points;",
+      "SELECT * FROM club_points;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  club_points;",
+      "CREATE TABLE",
+      "  club_points (",
+      "  customer_id",
+      "    INTEGER PRIMARY KEY,",
+      "  points INTEGER",
+      ");",
+      "INSERT INTO club_points",
+      "VALUES (3, 50), (5, 20);",
+      "INSERT INTO club_points",
+      "VALUES (3, 0), (7, 0)",
+      "ON CONFLICT (customer_id)",
+      "DO NOTHING;",
+      "SELECT * FROM club_points;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>DO NOTHING keeps the row that is there.</li><li>Customer 7 is new, so that row is added.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "One word is missing",
+     "task": "<p>This code should give 10 more points to customer 5. It stops with an error. Fix it.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  club_points;",
+      "CREATE TABLE",
+      "  club_points (",
+      "  customer_id",
+      "    INTEGER PRIMARY KEY,",
+      "  points INTEGER",
+      ");",
+      "INSERT INTO club_points",
+      "VALUES (3, 50), (5, 20);",
+      "INSERT INTO club_points",
+      "VALUES (5, 10)",
+      "ON CONFLICT (customer_id)",
+      "UPDATE SET",
+      "  points =",
+      "    points + excluded.points;",
+      "SELECT * FROM club_points;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  club_points;",
+      "CREATE TABLE",
+      "  club_points (",
+      "  customer_id",
+      "    INTEGER PRIMARY KEY,",
+      "  points INTEGER",
+      ");",
+      "INSERT INTO club_points",
+      "VALUES (3, 50), (5, 20);",
+      "INSERT INTO club_points",
+      "VALUES (5, 10)",
+      "ON CONFLICT (customer_id)",
+      "DO UPDATE SET",
+      "  points =",
+      "    points + excluded.points;",
+      "SELECT * FROM club_points;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The words are DO UPDATE SET.</li><li>Customer 5 has 20 + 10 = 30 points.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The best of two scores",
+     "task": "<p>Customer 3 has 50 points and customer 5 has 20. New numbers come in: <strong>30</strong> for customer 3 and <strong>45</strong> for customer 5. Use an UPSERT that keeps the <strong>higher</strong> number for each customer. Then show the table.</p>",
+     "starter": [
+      "-- The best of two scores",
+      "DROP TABLE IF EXISTS",
+      "  club_points;",
+      "CREATE TABLE",
+      "  club_points (",
+      "  customer_id",
+      "    INTEGER PRIMARY KEY,",
+      "  points INTEGER",
+      ");",
+      "INSERT INTO club_points",
+      "VALUES (3, 50), (5, 20);"
+     ],
+     "solution": [
+      "-- The best of two scores",
+      "DROP TABLE IF EXISTS",
+      "  club_points;",
+      "CREATE TABLE",
+      "  club_points (",
+      "  customer_id",
+      "    INTEGER PRIMARY KEY,",
+      "  points INTEGER",
+      ");",
+      "INSERT INTO club_points",
+      "VALUES (3, 50), (5, 20);",
+      "INSERT INTO club_points",
+      "VALUES (3, 30), (5, 45)",
+      "ON CONFLICT (customer_id)",
+      "DO UPDATE SET points =",
+      "  MAX(points,",
+      "    excluded.points);",
+      "SELECT * FROM club_points;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>In SQLite, MAX with two values gives the bigger one.</li><li>Customer 3 keeps 50, and customer 5 gets 45.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "your-first-trigger",
+   "lesson": "your-first-trigger",
+   "title": "Triggers",
+   "intro": "<p>A <strong>trigger</strong> is SQL that is saved in the database and runs by itself when a table changes. The statements go between <strong>BEGIN</strong> and <strong>END</strong>, and <strong>NEW</strong> is the row that was just added.</p>",
+   "terms": [
+    {
+     "term": "Trigger",
+     "say": "SQL that runs by itself when a table changes."
+    },
+    {
+     "term": "AFTER INSERT ON",
+     "say": "Runs the trigger after a row is added to this table."
+    },
+    {
+     "term": "BEGIN ... END",
+     "say": "Holds the statements that the trigger runs."
+    },
+    {
+     "term": "NEW",
+     "say": "The row that was just added."
+    }
+   ],
+   "steps": [
+    "Write CREATE TRIGGER and a clear name.",
+    "Say when it runs and which table it watches, such as AFTER INSERT ON order_items.",
+    "Write BEGIN.",
+    "Write the statements, with a semicolon after each one. Use NEW for the values in the new row.",
+    "Write END and a semicolon.",
+    "Test it: add a row, then use SELECT to see what the trigger did."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-trigger-fires.svg",
+     "alt": "How a trigger works. You type one INSERT: a sale of 2 copies of game 1. The trigger sale_stock sees the new row and runs an UPDATE by itself. The stock of Space Racer goes from 12 to 10."
+    }
+   ],
+   "example": {
+    "title": "a message for each new customer",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change the message.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS",
+     "  news;",
+     "CREATE TABLE",
+     "  news (",
+     "  message TEXT",
+     ");",
+     "DROP TRIGGER IF EXISTS",
+     "  say_hello;",
+     "CREATE TRIGGER say_hello",
+     "AFTER INSERT ON customers",
+     "BEGIN",
+     "  INSERT INTO news",
+     "  VALUES ('Welcome, ' ||",
+     "    NEW.first_name);",
+     "END;",
+     "DELETE FROM customers",
+     "WHERE customer_id = 26;",
+     "INSERT INTO customers",
+     "VALUES (26, 'Lia', 'Park',",
+     "  'lia.park@example.com',",
+     "  'Seaview', '2026-12-01');",
+     "SELECT * FROM news;"
+    ],
+    "explain": [
+     "The trigger waits for a new row in customers.",
+     "It joins some text to NEW.first_name, and adds it to the table news.",
+     "The DELETE line takes out Lia, so you can run the code again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "BEGIN\n  UPDATE games\n  SET stock = stock - 1\nEND;",
+     "why": "Each statement in the trigger needs its own semicolon.",
+     "right": "BEGIN\n  UPDATE games\n  SET stock = stock - 1;\nEND;"
+    },
+    {
+     "wrong": "BEGIN\n  UPDATE games\n  SET stock = stock - 1;\nEND;",
+     "why": "There is no WHERE, so every game loses 1.",
+     "right": "BEGIN\n  UPDATE games\n  SET stock = stock - 1\n  WHERE game_id =\n    NEW.game_id;\nEND;"
+    }
+   ],
+   "remember": [
+    "You create a trigger once. Then it runs every time.",
+    "Put a semicolon after each statement inside BEGIN ... END, and one after END.",
+    "This BEGIN does not start a transaction, so there is no COMMIT."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Plus, not minus",
+     "task": "<p>The table <code>deliveries</code> is for new games that arrive. This trigger takes them away from the stock. Change it, so that it <strong>adds</strong> them.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  deliveries;",
+      "CREATE TABLE",
+      "  deliveries (",
+      "  game_id INTEGER,",
+      "  quantity INTEGER",
+      ");",
+      "DROP TRIGGER IF EXISTS",
+      "  delivery_in;",
+      "CREATE TRIGGER delivery_in",
+      "AFTER INSERT ON deliveries",
+      "BEGIN",
+      "  UPDATE games",
+      "  SET stock =",
+      "    stock - NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "INSERT INTO deliveries",
+      "VALUES (2, 3);",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id = 2;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  deliveries;",
+      "CREATE TABLE",
+      "  deliveries (",
+      "  game_id INTEGER,",
+      "  quantity INTEGER",
+      ");",
+      "DROP TRIGGER IF EXISTS",
+      "  delivery_in;",
+      "CREATE TRIGGER delivery_in",
+      "AFTER INSERT ON deliveries",
+      "BEGIN",
+      "  UPDATE games",
+      "  SET stock =",
+      "    stock + NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "INSERT INTO deliveries",
+      "VALUES (2, 3);",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id = 2;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change the minus sign to a plus sign.</li><li>Drum Planet goes from 5 to 8.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The end is not the end",
+     "task": "<p>This code should sell 2 copies of game 1 and show the stock. It stops with an error. Fix it.</p>",
+     "starter": [
+      "DROP TRIGGER IF EXISTS",
+      "  sale_stock;",
+      "CREATE TRIGGER sale_stock",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  UPDATE games",
+      "  SET stock =",
+      "    stock - NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 1, 2);",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id = 1;"
+     ],
+     "solution": [
+      "DROP TRIGGER IF EXISTS",
+      "  sale_stock;",
+      "CREATE TRIGGER sale_stock",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  UPDATE games",
+      "  SET stock =",
+      "    stock - NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 1, 2);",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id = 1;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>END needs a semicolon. Without it, SQL thinks that the next statement is part of the trigger.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Points for an order",
+     "task": "<p>Every order gives the customer <strong>5</strong> club points. Write a trigger that runs after a row is added to <code>orders</code>. If the customer is not in <code>club_points</code>, add them with 5. If they are there, add 5 to their points.</p><p>Then add order 61, for customer <strong>3</strong>, on <strong>2026-12-01</strong>, and show club_points.</p>",
+     "starter": [
+      "-- Points for an order",
+      "DROP TABLE IF EXISTS",
+      "  club_points;",
+      "CREATE TABLE",
+      "  club_points (",
+      "  customer_id",
+      "    INTEGER PRIMARY KEY,",
+      "  points INTEGER",
+      ");",
+      "INSERT INTO club_points",
+      "VALUES (3, 50), (5, 20);"
+     ],
+     "solution": [
+      "-- Points for an order",
+      "DROP TABLE IF EXISTS",
+      "  club_points;",
+      "CREATE TABLE",
+      "  club_points (",
+      "  customer_id",
+      "    INTEGER PRIMARY KEY,",
+      "  points INTEGER",
+      ");",
+      "INSERT INTO club_points",
+      "VALUES (3, 50), (5, 20);",
+      "DROP TRIGGER IF EXISTS",
+      "  order_points;",
+      "CREATE TRIGGER order_points",
+      "AFTER INSERT ON orders",
+      "BEGIN",
+      "  INSERT INTO club_points",
+      "  VALUES (NEW.customer_id, 5)",
+      "  ON CONFLICT (customer_id)",
+      "  DO UPDATE SET",
+      "    points = points + 5;",
+      "END;",
+      "INSERT INTO orders",
+      "VALUES (61, 3, '2026-12-01');",
+      "SELECT * FROM club_points;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put an UPSERT inside the trigger.</li><li>Customer 3 goes from 50 to 55.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "old-and-new",
+   "lesson": "old-and-new",
+   "title": "OLD, NEW and WHEN",
+   "intro": "<p>When a row is updated, <strong>OLD</strong> is the row before and <strong>NEW</strong> is the row after. A <strong>history table</strong> can keep the old values. <strong>WHEN</strong> gives the trigger a test, so it runs only for the changes you choose.</p>",
+   "terms": [
+    {
+     "term": "OLD",
+     "say": "The row as it was before the change."
+    },
+    {
+     "term": "AFTER UPDATE OF",
+     "say": "Runs the trigger only when this column is updated."
+    },
+    {
+     "term": "WHEN",
+     "say": "A test. The trigger runs only if it is true."
+    },
+    {
+     "term": "History table",
+     "say": "A table that keeps the old values."
+    }
+   ],
+   "steps": [
+    "Make a history table with a column for each value you want to keep.",
+    "Create a trigger with AFTER UPDATE OF and the column to watch.",
+    "Add WHEN and a test, if some changes do not matter.",
+    "In the body, INSERT the values of OLD and NEW into the history table.",
+    "For a deleted row, use AFTER DELETE and OLD."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-old-new.svg",
+     "alt": "Which words a trigger can use. INSERT has only NEW. UPDATE has OLD and NEW. DELETE has only OLD. An example of UPDATE: OLD.price is 19.99 and NEW.price is 17.99."
+    }
+   ],
+   "example": {
+    "title": "who moved to a new city?",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Ella, customer 3, lives in Oakport already. Is she in the list?</p>",
+    "code": [
+     "DROP TABLE IF EXISTS",
+     "  moves;",
+     "CREATE TABLE",
+     "  moves (",
+     "  first_name TEXT,",
+     "  old_city TEXT,",
+     "  new_city TEXT",
+     ");",
+     "DROP TRIGGER IF EXISTS",
+     "  moved;",
+     "CREATE TRIGGER moved",
+     "AFTER UPDATE OF city",
+     "  ON customers",
+     "WHEN OLD.city <> NEW.city",
+     "BEGIN",
+     "  INSERT INTO moves",
+     "  VALUES (OLD.first_name,",
+     "    OLD.city, NEW.city);",
+     "END;",
+     "UPDATE customers",
+     "SET city = 'Oakport'",
+     "WHERE customer_id IN (2, 3);",
+     "SELECT * FROM moves;"
+    ],
+    "explain": [
+     "Two rows are updated, but only Adam has a new city.",
+     "If the old city is NULL, the test is not true, so that change is not saved. For that, use <code>OLD.city IS NOT NEW.city</code>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "AFTER INSERT ON games\n...\nVALUES (OLD.price)",
+     "why": "A new row has no old version. SQL makes the trigger, but it stops with an error when it runs.",
+     "right": "AFTER INSERT ON games\n...\nVALUES (NEW.price)"
+    },
+    {
+     "wrong": "AFTER UPDATE OF price\n  ON games\nBEGIN\n  WHEN NEW.price > 10",
+     "why": "WHEN is in the wrong place. It goes before BEGIN.",
+     "right": "AFTER UPDATE OF price\n  ON games\nWHEN NEW.price > 10\nBEGIN"
+    }
+   ],
+   "remember": [
+    "INSERT has only NEW. DELETE has only OLD. UPDATE has both.",
+    "The trigger runs once for each row. Change 9 prices, and it runs 9 times.",
+    "AFTER UPDATE OF runs even if the new value is the same. Use WHEN to skip those rows."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Only real changes",
+     "task": "<p>This history has a row for a price that did not change. Add a <strong>WHEN</strong> line, so that only real changes are saved.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  price_history;",
+      "CREATE TABLE",
+      "  price_history (",
+      "  game_id INTEGER,",
+      "  old_price REAL,",
+      "  new_price REAL",
+      ");",
+      "DROP TRIGGER IF EXISTS",
+      "  price_log;",
+      "CREATE TRIGGER price_log",
+      "AFTER UPDATE OF price ON games",
+      "BEGIN",
+      "  INSERT INTO price_history",
+      "  VALUES (OLD.game_id,",
+      "    OLD.price, NEW.price);",
+      "END;",
+      "UPDATE games",
+      "SET price = 29.99",
+      "WHERE game_id = 2;",
+      "UPDATE games",
+      "SET price = 15.99",
+      "WHERE game_id = 3;",
+      "SELECT * FROM price_history;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  price_history;",
+      "CREATE TABLE",
+      "  price_history (",
+      "  game_id INTEGER,",
+      "  old_price REAL,",
+      "  new_price REAL",
+      ");",
+      "DROP TRIGGER IF EXISTS",
+      "  price_log;",
+      "CREATE TRIGGER price_log",
+      "AFTER UPDATE OF price ON games",
+      "WHEN OLD.price <> NEW.price",
+      "BEGIN",
+      "  INSERT INTO price_history",
+      "  VALUES (OLD.game_id,",
+      "    OLD.price, NEW.price);",
+      "END;",
+      "UPDATE games",
+      "SET price = 29.99",
+      "WHERE game_id = 2;",
+      "UPDATE games",
+      "SET price = 15.99",
+      "WHERE game_id = 3;",
+      "SELECT * FROM price_history;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Write WHEN OLD.price &lt;&gt; NEW.price before BEGIN.</li><li>Only game 3 is in the history, from 12.99 to 15.99.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "There is no old row",
+     "task": "<p>This trigger should save the customer_id of each new order. It stops with an error when an order is added. Fix it.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  log;",
+      "CREATE TABLE",
+      "  log (",
+      "  customer_id INTEGER",
+      ");",
+      "DROP TRIGGER IF EXISTS",
+      "  log_order;",
+      "CREATE TRIGGER log_order",
+      "AFTER INSERT ON orders",
+      "BEGIN",
+      "  INSERT INTO log",
+      "  VALUES (OLD.customer_id);",
+      "END;",
+      "INSERT INTO orders",
+      "VALUES (61, 9, '2026-12-01');",
+      "SELECT * FROM log;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  log;",
+      "CREATE TABLE",
+      "  log (",
+      "  customer_id INTEGER",
+      ");",
+      "DROP TRIGGER IF EXISTS",
+      "  log_order;",
+      "CREATE TRIGGER log_order",
+      "AFTER INSERT ON orders",
+      "BEGIN",
+      "  INSERT INTO log",
+      "  VALUES (NEW.customer_id);",
+      "END;",
+      "INSERT INTO orders",
+      "VALUES (61, 9, '2026-12-01');",
+      "SELECT * FROM log;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>After an INSERT there is only NEW.</li><li>Press Reset database before you run it again, because the order may be there already.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "When the stock goes down",
+     "task": "<p>The table <code>stock_log</code> has 3 columns: game_id, old_stock and new_stock. Write a trigger on <code>games</code> that saves these values, but only when the stock goes <strong>down</strong>.</p><p>Then set the stock of game 1 to <strong>20</strong>, then to <strong>15</strong>, and show stock_log.</p>",
+     "starter": [
+      "-- When the stock goes down",
+      "DROP TABLE IF EXISTS",
+      "  stock_log;",
+      "CREATE TABLE",
+      "  stock_log (",
+      "  game_id INTEGER,",
+      "  old_stock INTEGER,",
+      "  new_stock INTEGER",
+      ");"
+     ],
+     "solution": [
+      "-- When the stock goes down",
+      "DROP TABLE IF EXISTS",
+      "  stock_log;",
+      "CREATE TABLE",
+      "  stock_log (",
+      "  game_id INTEGER,",
+      "  old_stock INTEGER,",
+      "  new_stock INTEGER",
+      ");",
+      "DROP TRIGGER IF EXISTS",
+      "  went_down;",
+      "CREATE TRIGGER went_down",
+      "AFTER UPDATE OF stock ON games",
+      "WHEN NEW.stock < OLD.stock",
+      "BEGIN",
+      "  INSERT INTO stock_log",
+      "  VALUES (OLD.game_id,",
+      "    OLD.stock, NEW.stock);",
+      "END;",
+      "UPDATE games",
+      "SET stock = 20",
+      "WHERE game_id = 1;",
+      "UPDATE games",
+      "SET stock = 15",
+      "WHERE game_id = 1;",
+      "SELECT * FROM stock_log;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>From 12 to 20 is up, so it is not saved.</li><li>From 20 to 15 is down, so there is one row.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "a-trigger-that-says-no",
+   "lesson": "a-trigger-that-says-no",
+   "title": "A trigger that says no",
+   "intro": "<p>A <strong>BEFORE</strong> trigger runs before the change is made. If something is wrong, <strong>RAISE()</strong> stops the change and shows your message. Unlike CHECK, a trigger can <strong>look in another table</strong>.</p>",
+   "terms": [
+    {
+     "term": "BEFORE",
+     "say": "Runs the trigger before the change is made."
+    },
+    {
+     "term": "RAISE()",
+     "say": "Stops the change and shows your own message."
+    },
+    {
+     "term": "Look in another table",
+     "say": "A trigger can check a different table. CHECK cannot."
+    }
+   ],
+   "steps": [
+    "Decide what must never happen.",
+    "If CHECK can do it, use CHECK.",
+    "If not, create a BEFORE trigger on the table that changes.",
+    "In WHEN, write a test that is true for a <strong>bad</strong> change.",
+    "In the body, write SELECT RAISE(ABORT, 'your message');",
+    "Test it with a good change and a bad one."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-says-no.svg",
+     "alt": "A BEFORE trigger is like a guard at a door. Drum Planet has 5 in stock. A sale of 3 is let through and saved. A sale of 9 is stopped with the message Not enough in stock, and nothing is saved."
+    }
+   ],
+   "example": {
+    "title": "no games for free",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change 4.99 to 0. What do you see?</p>",
+    "code": [
+     "DROP TRIGGER IF EXISTS",
+     "  no_free_games;",
+     "CREATE TRIGGER no_free_games",
+     "BEFORE UPDATE OF price",
+     "  ON games",
+     "WHEN NEW.price <= 0",
+     "BEGIN",
+     "  SELECT RAISE(ABORT,",
+     "    'A price must be over 0');",
+     "END;",
+     "UPDATE games",
+     "SET price = 4.99",
+     "WHERE game_id = 5;",
+     "SELECT title, price",
+     "FROM games",
+     "WHERE game_id = 5;"
+    ],
+    "explain": [
+     "4.99 is more than 0, so the change is made.",
+     "With 0, the trigger stops the change and shows the message.",
+     "This rule is about one row, so CHECK could do it too. The trigger lets you choose the words that people see."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "BEGIN\n  RAISE(ABORT, 'No!');\nEND;",
+     "why": "RAISE cannot be on its own. Put SELECT before it.",
+     "right": "BEGIN\n  SELECT RAISE(ABORT, 'No!');\nEND;"
+    },
+    {
+     "wrong": "WHEN NEW.quantity <= 5\n...\nRAISE(ABORT, 'Too many')",
+     "why": "The test is the wrong way round. It must be true for the bad changes.",
+     "right": "WHEN NEW.quantity > 5\n...\nRAISE(ABORT, 'Too many')"
+    }
+   ],
+   "remember": [
+    "<code>RAISE(ABORT, ...)</code> stops the statement and shows your message.",
+    "If one row is refused, none of the rows in that INSERT are added.",
+    "Use CHECK for a rule about one row. Use a trigger when the rule needs another table."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A little more space",
+     "task": "<p>This trigger stops a sale of more than 2 copies, so the shop cannot sell 4. Change it, so that a sale of up to <strong>5</strong> is allowed.</p>",
+     "starter": [
+      "DROP TRIGGER IF EXISTS",
+      "  too_many;",
+      "CREATE TRIGGER too_many",
+      "BEFORE INSERT ON order_items",
+      "WHEN NEW.quantity > 2",
+      "BEGIN",
+      "  SELECT RAISE(ABORT,",
+      "    'Too many copies');",
+      "END;",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 1, 4);",
+      "SELECT COUNT(*)",
+      "FROM order_items;"
+     ],
+     "solution": [
+      "DROP TRIGGER IF EXISTS",
+      "  too_many;",
+      "CREATE TRIGGER too_many",
+      "BEFORE INSERT ON order_items",
+      "WHEN NEW.quantity > 5",
+      "BEGIN",
+      "  SELECT RAISE(ABORT,",
+      "    'Too many copies');",
+      "END;",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 1, 4);",
+      "SELECT COUNT(*)",
+      "FROM order_items;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change 2 to 5. The test is now false for 4, so the sale is saved.</li><li>There were 150 rows, and now there are 151.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "RAISE needs two things",
+     "task": "<p>This trigger should stop anyone who deletes an order. It stops with an error when you create it. Fix it. The code counts the orders, so you should see 60.</p>",
+     "starter": [
+      "DROP TRIGGER IF EXISTS",
+      "  keep_orders;",
+      "CREATE TRIGGER keep_orders",
+      "BEFORE DELETE ON orders",
+      "BEGIN",
+      "  SELECT RAISE(",
+      "    'Do not delete orders');",
+      "END;",
+      "SELECT COUNT(*) FROM orders;"
+     ],
+     "solution": [
+      "DROP TRIGGER IF EXISTS",
+      "  keep_orders;",
+      "CREATE TRIGGER keep_orders",
+      "BEFORE DELETE ON orders",
+      "BEGIN",
+      "  SELECT RAISE(ABORT,",
+      "    'Do not delete orders');",
+      "END;",
+      "SELECT COUNT(*) FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>RAISE needs to know what to do, and then the message. Add ABORT and a comma.</li><li>There is no WHEN, so it stops every delete.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "No sales to nobody",
+     "task": "<p>Write a trigger that stops a new order if its <strong>customer_id</strong> is not in <code>customers</code>. The message is <code>No such customer</code>.</p><p>Then add order 61, for customer <strong>4</strong>, on <strong>2026-12-01</strong>, and show <strong>how many orders</strong> there are. After that, try customer 99.</p>",
+     "starter": [
+      "-- No sales to nobody"
+     ],
+     "solution": [
+      "-- No sales to nobody",
+      "DROP TRIGGER IF EXISTS",
+      "  real_customer;",
+      "CREATE TRIGGER real_customer",
+      "BEFORE INSERT ON orders",
+      "WHEN NEW.customer_id",
+      "  NOT IN (",
+      "  SELECT customer_id",
+      "  FROM customers)",
+      "BEGIN",
+      "  SELECT RAISE(ABORT,",
+      "    'No such customer');",
+      "END;",
+      "INSERT INTO orders",
+      "VALUES (61, 4, '2026-12-01');",
+      "SELECT COUNT(*) FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Customer 4 is there, so the order is saved. Now there are 61.</li><li>Customer 99 is not there, so you see the message.</li><li>A foreign key does the same job, and it is simpler. Use a foreign key when you make your own tables.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "when-not-to-use-a-trigger",
+   "lesson": "when-not-to-use-a-trigger",
+   "title": "When not to use a trigger",
+   "intro": "<p>A trigger does <strong>hidden work</strong>, so people can be surprised by it. One trigger can start another in a <strong>trigger chain</strong>. If there is a simpler tool, use that. <strong>DROP TRIGGER</strong> removes one you do not need.</p>",
+   "terms": [
+    {
+     "term": "Hidden work",
+     "say": "A change you did not type, made by a trigger."
+    },
+    {
+     "term": "Trigger chain",
+     "say": "One trigger makes a change that starts another."
+    },
+    {
+     "term": "DROP TRIGGER",
+     "say": "Removes a trigger. The data stays."
+    }
+   ],
+   "steps": [
+    "Ask if DEFAULT, CHECK, a foreign key or a view can do the job.",
+    "If you use a trigger, give it a clear name.",
+    "Make sure that the app does not do the same job too.",
+    "Look at the list of triggers when a number is a surprise.",
+    "Remove a trigger with DROP TRIGGER and its name."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-double-change.svg",
+     "alt": "The stock changes twice. A sale of 2 copies is saved. The trigger takes 2 from the stock, so 12 becomes 10. Then the app takes 2 as well, so 10 becomes 8. The right answer is 10."
+    },
+    {
+     "src": "sql-course-3/sql3-trigger-chain.svg",
+     "alt": "A trigger chain. A sale of 3 copies of Drum Planet is added to order_items. The first trigger changes the stock from 5 to 2. That change starts the second trigger, which adds the game to the reorder table."
+    },
+    {
+     "src": "sql-course-3/sql3-choose-tool.svg",
+     "alt": "Which tool for the job? To fill in a missing value, use DEFAULT. For a rule about one row, use CHECK. For a total that is always right, use a view. To add a row or update it, use UPSERT. To change another table by itself, use an AFTER trigger. To say no after looking in another table, use a BEFORE trigger."
+    }
+   ],
+   "example": {
+    "title": "DEFAULT does it with no trigger",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then give Ben 10 points in the INSERT.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS",
+     "  members;",
+     "CREATE TABLE",
+     "  members (",
+     "  name TEXT,",
+     "  points INTEGER DEFAULT 100",
+     ");",
+     "INSERT INTO members (name)",
+     "VALUES ('Ada'), ('Ben');",
+     "SELECT * FROM members;"
+    ],
+    "explain": [
+     "Each new member gets 100 points, and there is no trigger.",
+     "DEFAULT is easy to see, because it is in CREATE TABLE."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "DROP sale_stock;",
+     "why": "SQL needs to know what kind of thing it is.",
+     "right": "DROP TRIGGER sale_stock;"
+    },
+    {
+     "wrong": "CREATE TRIGGER sale_stock\n... (fixed code)",
+     "why": "The old one is still there, so you get an error. Drop it first.",
+     "right": "DROP TRIGGER sale_stock;\nCREATE TRIGGER sale_stock\n... (fixed code)"
+    }
+   ],
+   "remember": [
+    "If a number changes and you do not know why, look for a trigger in the Tables panel.",
+    "If your app and a trigger both change the stock, it changes twice.",
+    "Try the simplest tool first: DEFAULT, CHECK, a foreign key or a view."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Turn it off",
+     "task": "<p>The shop wants to change the stock by hand today. Remove the trigger <code>sale_stock</code> <strong>before</strong> the sale, so that the stock stays at 12.</p>",
+     "starter": [
+      "DROP TRIGGER IF EXISTS",
+      "  sale_stock;",
+      "CREATE TRIGGER sale_stock",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  UPDATE games",
+      "  SET stock =",
+      "    stock - NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "",
+      "-- Remove it here:",
+      "",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 1, 2);",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id = 1;"
+     ],
+     "solution": [
+      "DROP TRIGGER IF EXISTS",
+      "  sale_stock;",
+      "CREATE TRIGGER sale_stock",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  UPDATE games",
+      "  SET stock =",
+      "    stock - NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "",
+      "-- Remove it here:",
+      "DROP TRIGGER sale_stock;",
+      "",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 1, 2);",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id = 1;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>DROP TRIGGER sale_stock; removes it.</li><li>The sale is saved, but the stock does not change.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The wrong name",
+     "task": "<p>This code should remove the trigger and then show the stock. It stops with an error. Fix it.</p>",
+     "starter": [
+      "DROP TRIGGER IF EXISTS",
+      "  sale_stock;",
+      "CREATE TRIGGER sale_stock",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  UPDATE games",
+      "  SET stock =",
+      "    stock - NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "DROP TRIGGER stock_sale;",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id = 2;"
+     ],
+     "solution": [
+      "DROP TRIGGER IF EXISTS",
+      "  sale_stock;",
+      "CREATE TRIGGER sale_stock",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  UPDATE games",
+      "  SET stock =",
+      "    stock - NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "DROP TRIGGER sale_stock;",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id = 2;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The names must match. Look at the Tables panel to find the right name.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A list with no trigger",
+     "task": "<p>In the lesson, a trigger put games with low stock in a table. Make a <strong>view</strong> called <code>low_games</code> that shows the <strong>title</strong> and <strong>stock</strong> of every game with fewer than <strong>5</strong> in stock. Then show the view.</p>",
+     "starter": [
+      "-- A list with no trigger"
+     ],
+     "solution": [
+      "-- A list with no trigger",
+      "DROP VIEW IF EXISTS",
+      "  low_games;",
+      "CREATE VIEW low_games AS",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE stock < 5;",
+      "SELECT * FROM low_games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The view looks at the stock each time, so it is always right.</li><li>It also shows games that were low before you made it. A trigger sees only new changes.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

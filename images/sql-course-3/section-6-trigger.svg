@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A sale of 2 copies goes to a trigger, and the trigger changes the stock from 12 to 10 by itself</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="30" width="180" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="110" y="60" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">a sale</text>
+  <text x="110" y="86" font-size="19" text-anchor="middle" fill="#1e293b">2 copies</text>
+  <path d="M206 65H258" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="266" y="30" width="194" height="70" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="363" y="74" font-size="25" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">TRIGGER</text>
+  <path d="M363 106V150" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="180" y="158" width="280" height="84" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="206" y="210" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700">stock</text>
+  <text x="318" y="212" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">12</text>
+  <path d="M344 201H386" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="420" y="212" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">10</text>
+  <text x="96" y="206" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">by itself</text>
+  <rect x="14" y="276" width="452" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="240" y="308" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">One change, two jobs done</text>
+</svg>

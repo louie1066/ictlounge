@@ -6106,9 +6106,10 @@ WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "
 # this order, or any order with "order": false; capitals ignored), row_count ("is", "min", "max"), uses (the code uses "word", such
 # as WHERE, ORDER BY, LIKE or *, or one of "any"; "min"; comments and quoted text left out), runs (no error), table_state (after
 # the code, the hidden "query" gives the same rows as after the solution), refuses (the learner's table refuses every statement in
-# "refuse" with a constraint error and accepts every one in "allow"; each is undone), schema_has ("table" exists, with "columns" if given),
+# "refuse" with a constraint error or a trigger's own message, and accepts every one in "allow"; each is undone), trigger_works (each of
+# "tries": hidden statements "do" that fire the trigger, then the query "see" gives the same rows as with the solution's trigger), schema_has ("table" exists, with "columns" if given),
 # view_has ("view" exists, with "columns" if given) and index_has (any index on "table" that starts with "columns", in that order).
-SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "refuses", "schema_has", "view_has", "index_has"}
+SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "refuses", "trigger_works", "schema_has", "view_has", "index_has"}
 SQL_DBS = {"shop-small", "shop-large", "shop-small-fk", "shop-visits", "shop-extra"}   # files/sql-course/shop-small.db, shop-large.db.gz (the big data set, read only) and shop-extra.db (scripts/make_shop_extra.py)
 PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is written: every editor in it starts from that file
 # PowerPoint Basic tasks (js/powerpoint-course.js, runChecks): slides (how many: "is", "min", "max"), text (the "box" of slide "slide", or line "line" of
@@ -6277,6 +6278,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a table_state check needs a hidden \"query\" (such as SELECT * FROM games)")
                         if check["type"] == "refuses" and not (check.get("refuse") and check.get("allow")):
                             sys.exit(f"{where}: a refuses check needs \"refuse\" and \"allow\": lists of statements")
+                        if check["type"] == "trigger_works" and not (check.get("tries") and all(t.get("do") and t.get("see") for t in check["tries"])):
+                            sys.exit(f"{where}: a trigger_works check needs \"tries\": a list of {{do, see}}")
                         if check["type"] == "schema_has" and not check.get("table"):
                             sys.exit(f"{where}: a schema_has check needs \"table\"")
                         if check["type"] == "view_has" and not check.get("view"):
