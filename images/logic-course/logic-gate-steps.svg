@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A logic gate drawn as a box with three steps inside: check the inputs, follow the rule, give the output. Inputs A and B go in on the left. Output X, which is 1 or 0, comes out on the right.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What a logic gate does</text>
+  <rect x="170" y="76" width="300" height="316" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="114" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Logic gate</text>
+  <rect x="196" y="134" width="248" height="68" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="164" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Check</text>
+  <text x="320" y="190" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the inputs</text>
+  <rect x="196" y="218" width="248" height="68" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="248" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Follow</text>
+  <text x="320" y="274" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">one rule</text>
+  <rect x="196" y="302" width="248" height="68" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="332" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Give</text>
+  <text x="320" y="358" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the output</text>
+  <path d="M66 180H160" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <path d="M66 290H160" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <text x="38" y="190" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="38" y="300" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M476 235H560" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <text x="592" y="246" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <text x="320" y="438" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">X is always 1 or 0. Nothing else is possible.</text>
+</svg>
