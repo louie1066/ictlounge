@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Boxes A, B and C under each other, then side by side in a flex container with a gap</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">display: flex makes a row</text>
+  <rect x="20" y="66" width="180" height="214" rx="0" fill="#f1f5f9" stroke="#475569" stroke-width="3" />
+  <rect x="32" y="78" width="156" height="56" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="110.0" y="114.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="32" y="144" width="156" height="56" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="110.0" y="180.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="32" y="210" width="156" height="56" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="110.0" y="246.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="110" y="310" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">before</text>
+  <path d="M212 172H262" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="276" y="116" width="344" height="112" rx="0" fill="#f1f5f9" stroke="#475569" stroke-width="3" />
+  <rect x="290" y="134" width="90" height="76" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="335.0" y="180.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="403" y="134" width="90" height="76" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="448.0" y="180.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="516" y="134" width="90" height="76" rx="0" fill="#ffd700" stroke="#1e293b" stroke-width="3" /><text x="561.0" y="180.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="448" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">flex container (the parent)</text>
+  <path d="M391 262V222" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="391" y="286" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">gap</text>
+  <path d="M561 262V214" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="561" y="286" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">flex item</text>
+  <rect x="120" y="318" width="400" height="154" rx="8" fill="#0b1220"/>
+  <text x="134" y="355.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">.row</tspan><tspan fill="#e2e8f0"> {</tspan></text>
+  <text x="134" y="388.35" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  display</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">flex</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="134" y="421.7" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  gap</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">20px</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="134" y="455.05" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">}</tspan></text>
+</svg>

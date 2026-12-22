@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four cursor shapes: default arrow, pointer hand, help question mark and not-allowed circle</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Cursor shapes</text>
+  <rect x="20" y="62" width="290" height="176" rx="12" fill="#f8fafc" stroke="#1d4ed8" stroke-width="3"/>
+  <path transform="translate(142 82) scale(1.7)" d="M0 0V34L8 27L14 40L21 37L15 24H26z" fill="#ffffff" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <text x="165" y="194" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">default</text>
+  <text x="165" y="222" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the normal arrow</text>
+  <rect x="330" y="62" width="290" height="176" rx="12" fill="#f8fafc" stroke="#1d4ed8" stroke-width="3"/>
+  <path transform="translate(466 78) scale(1.35)" d="M-5 5a5 5 0 0 1 10 0V22a5 5 0 0 1 9 1a5 5 0 0 1 9 2a5 5 0 0 1 8 4V42Q31 58 18 58H6Q-2 58 -7 48L-17 33a5 5 0 0 1 8 -6L-5 32z" fill="#ffffff" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <text x="475" y="194" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pointer</text>
+  <text x="475" y="222" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">you can click</text>
+  <rect x="20" y="252" width="290" height="176" rx="12" fill="#f8fafc" stroke="#1d4ed8" stroke-width="3"/>
+  <path transform="translate(128 272) scale(1.7)" d="M0 0V34L8 27L14 40L21 37L15 24H26z" fill="#ffffff" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/><text x="198" y="322" font-size="52" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">?</text>
+  <text x="165" y="384" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">help</text>
+  <text x="165" y="412" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">extra information</text>
+  <rect x="330" y="252" width="290" height="176" rx="12" fill="#f8fafc" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="475" cy="306" r="32" fill="#ffffff" stroke="#b91c1c" stroke-width="9"/><path d="M453 284L497 328" stroke="#b91c1c" stroke-width="9"/>
+  <text x="475" y="384" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">not-allowed</text>
+  <text x="475" y="412" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">you cannot use it</text>
+  <text x="320" y="464" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The shape is a clue. It does not make a link.</text>
+</svg>

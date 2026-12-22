@@ -1,0 +1,2841 @@
+{
+ "lessons": [
+  {
+   "id": "plan-a-style",
+   "title": "Plan a Style",
+   "summary": "Choose the colours, fonts and spacing for a page before you write any CSS.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Write a style guide",
+     "html": "<p>In this section you will give a whole page a new look. First, make a plan.</p><p>A <strong>style guide</strong> lists your choices: the colours, the fonts and the spacing. The colours together are called the <strong>palette</strong>.</p><!--term--><!--term--><p>You can keep the plan in a CSS comment at the top of styles.css.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Book Shop</h1>",
+      "    <p>Open until 6 today.</p>",
+      "    <button>See books</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "/* Style guide",
+       "   Page: ivory",
+       "   Text: maroon",
+       "   Accent: gold",
+       "   Font: Georgia",
+       "   Space: 20px */",
+       "body {",
+       "  font-family: Georgia, serif;",
+       "  color: maroon;",
+       "  background-color: ivory;",
+       "  padding: 20px;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The page follows the plan: ivory page, maroon text and the Georgia font.</li><li>Change <code>ivory</code> to <code>white</code> in the <code>body</code> rule and press Run. Does the page still match the plan?</li></ul>",
+     "cheat": [
+      {
+       "code": "/* Style guide ... */",
+       "say": "Your plan, in a comment."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Style guide",
+       "say": "A short list of the colours, fonts and spacing you will use on a page.",
+       "eg": "navy, gold, Verdana, 20px",
+       "mark": "navy, gold, Verdana, 20px"
+      },
+      {
+       "word": "Palette",
+       "say": "The small set of colours used on a page.",
+       "eg": "navy, white and gold",
+       "mark": "navy, white and gold"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-style-guide.svg",
+      "alt": "A style guide for the Pet Club page. Colours: azure for the page, navy for the text and header, and gold as the accent for buttons. Font: Verdana. Spacing: 20px. An arrow leads to a small page that uses exactly these choices.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Add an accent colour",
+     "html": "<p>An <strong>accent colour</strong> is a bright colour for the parts you want people to notice, such as a button.</p><!--term--><p>Use it in only a few places. If everything is bright, nothing stands out.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Book Shop</h1>",
+      "    <p>Open until 6 today.</p>",
+      "    <button>See books</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Georgia, serif;",
+       "  color: maroon;",
+       "  background-color: ivory;",
+       "  padding: 20px;",
+       "}",
+       "button {",
+       "  padding: 10px 20px;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Your eye goes to the gold button.</li><li>Add <code>background-color: gold;</code> to an <code>h1</code> rule and a <code>p</code> rule, then press Run. Now the button does not stand out.</li></ul>",
+     "cheat": [
+      {
+       "code": "button { background-color: gold; }",
+       "say": "An accent colour on a button."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Accent colour",
+       "say": "A bright colour used in a few places, such as buttons.",
+       "eg": "button { background-color: gold; }",
+       "mark": "gold"
+      }
+     ],
+     "remember": [
+      "Plan before you code: choose your colours, fonts and spacing first.",
+      "Use two or three main colours and one or two fonts."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you do first when you restyle a page?",
+     "explain": "A plan helps the parts of the page look good together.",
+     "options": [
+      "Choose the colours and fonts",
+      "Add a hover effect",
+      "Style the smallest button",
+      "Delete the HTML"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does an accent colour work best?",
+     "explain": "An accent stands out because it is used in only a few places.",
+     "options": [
+      "On one button",
+      "On every paragraph",
+      "On the whole page",
+      "On all the text"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The heading and the paragraph take their colour from body. The gold accent is only on the button.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Zoo</h1>",
+      "    <p>Open today.</p>",
+      "    <button>Tickets</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  color: green;",
+       "}",
+       "button {",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "options": [
+      "Green heading, green text and a gold button",
+      "Green heading, black text and a gold button",
+      "Black text on a gold page",
+      "A green button on a gold page"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the CSS to match the plan: teal text, Verdana font, orange accent.",
+     "code": [
+      "body {",
+      "  [[color]]: teal;",
+      "  [[font-family]]: Verdana;",
+      "}",
+      "button {",
+      "  background-color: [[orange]];",
+      "}"
+     ],
+     "extra": [
+      "teal",
+      "font-size",
+      "background"
+     ],
+     "explain": "The text colour and the font go on body. The accent goes on the button."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: off the plan",
+     "html": "<p>Read the style guide in the comment. Two values in the CSS do not match it. Fix them.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Smoothie Bar</h1>",
+      "    <p>",
+      "      Fresh fruit every day.",
+      "    </p>",
+      "    <button>Order</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "/* Style guide",
+       "   Text: darkgreen",
+       "   Accent: gold",
+       "   Font: Verdana */",
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: purple;",
+       "}",
+       "button {",
+       "  background-color: silver;",
+       "}"
+      ]
+     },
+     "hint": "Check the Text line and the Accent line of the plan.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "p",
+       "prop": "color",
+       "is": "darkgreen",
+       "label": "The text is darkgreen",
+       "fail": "The plan says <code>Text: darkgreen</code>. Change the <code>color</code> in the <code>body</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "background-color",
+       "is": "gold",
+       "label": "The button is gold",
+       "fail": "The plan says <code>Accent: gold</code>. Change the button's <code>background-color</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Smoothie Bar</h1>",
+      "    <p>",
+      "      Fresh fruit every day.",
+      "    </p>",
+      "    <button>Order</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "/* Style guide",
+       "   Text: darkgreen",
+       "   Accent: gold",
+       "   Font: Verdana */",
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: darkgreen;",
+       "}",
+       "button {",
+       "  background-color: gold;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: plan it, then do it",
+     "html": "<p>Choose a look for the Smoothie Bar. The Goal shows one idea. Yours can be different.</p><ul><li>Write your <strong>style guide</strong> in a CSS comment</li><li><code>body</code>: <code>font-family</code>, <code>color</code> and <code>background-color</code></li><li><code>button</code>: your accent colour as the <code>background-color</code></li></ul><p>Make sure the text is easy to read.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Smoothie Bar</h1>",
+      "    <p>",
+      "      Fresh fruit every day.",
+      "    </p>",
+      "    <button>Order</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "Start with /* Style guide */. Then write a body rule and a button rule.",
+     "checks": [
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "comments": true,
+       "pattern": "/\\*[\\s\\S]*?\\*/",
+       "label": "styles.css has a CSS comment",
+       "fail": "Add a CSS comment between <code>/*</code> and <code>*/</code>."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "font-family",
+       "label": "The body rule sets the font",
+       "fail": "In styles.css, add <code>font-family: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "color",
+       "label": "The body rule sets the text colour",
+       "fail": "In styles.css, add <code>color: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "background-color",
+       "label": "The body rule sets the page colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "background-color",
+       "label": "The button has an accent colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>button</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "p",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The text is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The button text is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Smoothie Bar</h1>",
+      "    <p>",
+      "      Fresh fruit every day.",
+      "    </p>",
+      "    <button>Order</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "/* Style guide",
+       "   Page: honeydew",
+       "   Text: darkgreen",
+       "   Accent: gold",
+       "   Font: Verdana */",
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: darkgreen;",
+       "  background-color: honeydew;",
+       "}",
+       "button {",
+       "  padding: 10px 20px;",
+       "  background-color: gold;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "makeover-1",
+   "title": "Makeover 1: Bright and Friendly",
+   "summary": "Style a plain page from top to bottom, starting with the body rule.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Start with body",
+     "html": "<p>Write the <code>body</code> rule first. These <strong>base styles</strong> set the look of the whole page.</p><p>Most text inside <code>body</code> takes the same colour and font. We say it <strong>inherits</strong> them.</p><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Book Club</h1>",
+      "    <p>We read every week.</p>",
+      "    <p>",
+      "      <a href=\"#\">Join</a>",
+      "    </p>",
+      "    <button>Sign up</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: monospace;",
+       "  color: green;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The heading and the paragraph are green, and they use the new font.</li><li>Look at the link. It has the new font but not the green colour.</li><li>Look at the button. It keeps its own font and colour.</li><li>Add the rule <code>a { color: green; }</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "body { color: green; }",
+       "say": "Text on the page inherits green."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Base styles",
+       "say": "The first rules you write. They set the look of the whole page.",
+       "eg": "body { font-family: Verdana; }",
+       "mark": "body"
+      },
+      {
+       "word": "Inherit",
+       "say": "To take a style from the parent element.",
+       "eg": "body { color: navy; }",
+       "mark": "color: navy"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-inherit.svg",
+      "alt": "The rule body color navy and font-family Verdana. The heading, the paragraph and the list text inside body take the navy colour and the font. A link keeps its own blue colour, and a button keeps its own colour and font, until you style them.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Big parts, then details",
+     "html": "<p>Next, style the big parts: the header and the cards. Do the small details last: links, buttons and corners.</p><p>Press Run after every rule. If something looks wrong, you know which rule did it.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The base styles and the big parts are done. The links, the cards and the button are not.</li><li>Add <code>nav a { color: gold; }</code> and press Run. Now you can read the links.</li></ul>",
+     "cheat": [
+      {
+       "code": "body, then header, then button",
+       "say": "A good order for a makeover."
+      }
+     ],
+     "image": {
+      "src": "css-course/css-makeover-order.svg",
+      "alt": "The order for styling a page. Step 1, base styles: body sets the font, text colour and page colour. Step 2, big parts: the header and the row of cards. Step 3, small details: links, buttons and corners. The same small page gets closer to finished at each step.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Start with <code>body</code>, then style the big parts, then the small details.",
+      "Text inherits its colour and font from <code>body</code>. Links keep their own colour, and buttons keep their own colour and font, until you style them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which rule is best to write first?",
+     "explain": "body sets the font and colours that the rest of the page inherits.",
+     "options": [
+      "The rule for body",
+      "The rule for the button",
+      "The rule for .badge",
+      "The rule for the footer"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The body rule says <code>color: red</code>. Which element is not red?",
+     "explain": "The browser gives links their own colour, so they need their own rule.",
+     "options": [
+      "A link",
+      "A heading",
+      "A paragraph",
+      "A list item"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The heading inherits brown from body. The paragraph has its own rule, so it is green.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Farm</h1>",
+      "    <p>Fresh eggs.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  color: brown;",
+       "}",
+       "p {",
+       "  color: green;",
+       "}"
+      ]
+     },
+     "options": [
+      "The heading is brown and the paragraph is green",
+      "Brown heading and brown paragraph",
+      "Green heading and green paragraph",
+      "Green heading and brown paragraph"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the CSS: base styles first, then the header.",
+     "code": [
+      "[[body]] {",
+      "  color: navy;",
+      "}",
+      "[[header]] {",
+      "  color: white;",
+      "  [[background-color]]: navy;",
+      "}"
+     ],
+     "extra": [
+      "head",
+      "color",
+      "page"
+     ],
+     "explain": "The tag is header. The head tag holds the title and is not shown on the page."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the old button font",
+     "html": "<p>The whole page should use the <code>monospace</code> font, but the button does not. Add the font to the <code>button</code> rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Book Club</h1>",
+      "    <p>We read every week.</p>",
+      "    <p>",
+      "      <a href=\"#\">Join</a>",
+      "    </p>",
+      "    <button>Sign up</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: monospace;",
+       "}",
+       "button {",
+       "  color: green;",
+       "}"
+      ]
+     },
+     "hint": "Buttons do not inherit the font from body.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "p",
+       "prop": "font-family",
+       "is": "monospace",
+       "label": "The page text uses monospace",
+       "fail": "Keep <code>font-family: monospace;</code> in the <code>body</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "font-family",
+       "is": "monospace",
+       "label": "The button uses monospace",
+       "fail": "Add <code>font-family: monospace;</code> to the <code>button</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Book Club</h1>",
+      "    <p>We read every week.</p>",
+      "    <p>",
+      "      <a href=\"#\">Join</a>",
+      "    </p>",
+      "    <button>Sign up</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: monospace;",
+       "}",
+       "button {",
+       "  color: green;",
+       "  font-family: monospace;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Makeover 1, part 1: base and header",
+     "html": "<p>The Pet Club page has no CSS yet. Start with these rules:</p><ul><li><code>body</code>: a <code>font-family</code>, <code>color</code> and <code>background-color</code></li><li><code>header</code>: <strong>padding</strong> of <code>10px</code> or more, a <code>background-color</code> and a <code>color</code></li><li><code>nav a</code>: a <code>color</code> that is easy to read</li></ul><p>Use the colours in the Goal, or choose your own.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "Write the body rule first, press Run, then write the header rule.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "font-family",
+       "label": "The body rule sets the font",
+       "fail": "In styles.css, add <code>font-family: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "color",
+       "label": "The body rule sets the text colour",
+       "fail": "In styles.css, add <code>color: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "background-color",
+       "label": "The body rule sets the page colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "header",
+       "prop": "background-color",
+       "label": "The header has a background colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>header</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "header",
+       "prop": "padding-top",
+       "min": 10,
+       "max": 200,
+       "label": "The header has 10px of padding or more",
+       "fail": "Add <code>padding: 20px;</code> to the <code>header</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "(^|[\\s},>])a\\s*[{,][^}]*[\\s;{]color\\s*:",
+       "label": "The links have their own colour",
+       "fail": "Add <code>color: gold;</code> to a <code>nav a</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The heading is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "computed",
+       "selector": "nav a",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The links are easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round).",
+       "count": 2
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Makeover 1, part 2: cards and button",
+     "html": "<p>The base and the header are ready. Finish the page:</p><ul><li><code>.cards</code>: a <strong>flex</strong> row that <strong>wraps</strong>, with a <strong>gap</strong> of <code>10px</code> or more</li><li><code>.card</code>: <strong>padding</strong> of <code>10px</code> or more, a <code>background-color</code> and rounded corners</li><li><code>button</code>: your accent colour as the <code>background-color</code></li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}"
+      ]
+     },
+     "hint": "Do .cards first, then .card, then button.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".cards",
+       "prop": "display",
+       "is": "flex",
+       "label": "The cards are in a row",
+       "fail": "Add <code>display: flex;</code> to a <code>.cards</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".cards",
+       "prop": "flex-wrap",
+       "is": "wrap",
+       "label": "The cards wrap",
+       "fail": "Add <code>flex-wrap: wrap;</code> to the <code>.cards</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".cards",
+       "prop": "column-gap",
+       "min": 10,
+       "max": 200,
+       "label": "The gap is 10px or more",
+       "fail": "Add <code>gap: 15px;</code> to the <code>.cards</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".card",
+       "prop": "padding-top",
+       "min": 10,
+       "max": 200,
+       "label": "Each card has 10px of padding or more",
+       "fail": "Add <code>padding: 15px;</code> to a <code>.card</code> rule.",
+       "count": 3
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": ".card",
+       "prop": "background-color",
+       "label": "The cards have a background colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>.card</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".card",
+       "prop": "border-top-left-radius",
+       "min": 1,
+       "max": 500,
+       "label": "The cards have rounded corners",
+       "fail": "Add <code>border-radius: 12px;</code> to the <code>.card</code> rule.",
+       "count": 3
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "background-color",
+       "label": "The button has an accent colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>button</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".card p",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The text on the cards is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round).",
+       "count": 3
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The button text is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  border-radius: 12px;",
+       "  background-color: white;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: navy;",
+       "  background-color: gold;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "makeover-2",
+   "title": "Makeover 2: Dark and Bold",
+   "summary": "Give the same page a completely different look by changing only the CSS.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Same HTML, new CSS",
+     "html": "<p>The words on the Pet Club page are fine. Only the look will change. This is a <strong>redesign</strong>.</p><!--term--><p>You do not touch index.html. You only write a new styles.css.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: monospace;",
+       "  color: white;",
+       "  background-color: black;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  background-color: indigo;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: hotpink;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  border: 2px solid hotpink;",
+       "  background-color: #222222;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: black;",
+       "  background-color: hotpink;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. It is the same page as Makeover 1, but it looks very different.</li><li>Open the index.html tab. The HTML has not changed.</li><li>Change <code>hotpink</code> to <code>lime</code> in all three places and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "same index.html, new styles.css",
+       "say": "A new look for the same page."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Redesign",
+       "say": "Giving a page a new look. The content stays the same.",
+       "eg": "same index.html, new styles.css",
+       "mark": "new styles.css"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-two-makeovers.svg",
+      "alt": "One index.html and two stylesheets. With the first styles.css the Pet Club page is bright: a pale blue page, a navy header, white cards and a gold button. With the second styles.css the same page is dark: a black page, an indigo header, dark grey cards and a pink button. The words are the same.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Colours work in pairs",
+     "html": "<p>Text and background colours are a pair. If you make the background dark, dark text gets hard to read.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Game Night</h1>",
+      "    <div class=\"card\">",
+      "      <h2>Friday</h2>",
+      "      <p>Bring a friend.</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  color: navy;",
+       "  background-color: black;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The text is there, but you can hardly see it.</li><li>Change <code>color: navy;</code> to <code>color: white;</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "color: white; background-color: black;",
+       "say": "A pair that is easy to read."
+      }
+     ],
+     "remember": [
+      "To give a page a new look, change styles.css. The HTML can stay the same.",
+      "When you change a background colour, check the text colour too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a new look for a page. Which file do you change?",
+     "explain": "The HTML holds the words. The CSS holds the look.",
+     "options": [
+      "styles.css",
+      "index.html",
+      "Both files",
+      "The picture files"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You change a white page to black. What must you check next?",
+     "explain": "Dark text on a dark page is hard to read.",
+     "options": [
+      "The text colour",
+      "The page title",
+      "The number of cards",
+      "The words in the links"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The card has its own pair of colours. The heading outside it inherits white from body.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Game Night</h1>",
+      "    <div class=\"card\">",
+      "      <h2>Friday</h2>",
+      "      <p>Bring a friend.</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  color: white;",
+       "  background-color: black;",
+       "}",
+       ".card {",
+       "  color: black;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "options": [
+      "A white heading, and a gold card with black text",
+      "A black heading, and a gold card with white text",
+      "A gold page with black text",
+      "A white heading, and a gold card with white text"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the CSS: a dark page with a light card.",
+     "code": [
+      "body {",
+      "  color: [[white]];",
+      "  background-color: [[black]];",
+      "}",
+      "[[.card]] {",
+      "  color: black;",
+      "  background-color: silver;",
+      "}"
+     ],
+     "extra": [
+      "card",
+      "navy",
+      "#card"
+     ],
+     "explain": "Each background colour has a text colour that stands out from it."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: lost text",
+     "html": "<p>The card was changed to a dark colour. Now nobody can read it. Give the <code>.card</code> rule a light text colour.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Game Night</h1>",
+      "    <div class=\"card\">",
+      "      <h2>Friday</h2>",
+      "      <p>Bring a friend.</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  color: black;",
+       "  background-color: white;",
+       "}",
+       ".card {",
+       "  padding: 15px;",
+       "  background-color: indigo;",
+       "}"
+      ]
+     },
+     "hint": "The card inherits black from body.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".card",
+       "prop": "background-color",
+       "is": "indigo",
+       "label": "The card is still indigo",
+       "fail": "Keep <code>background-color: indigo;</code> in the <code>.card</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".card h2",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The card heading is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "computed",
+       "selector": ".card p",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The card text is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The page heading is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Game Night</h1>",
+      "    <div class=\"card\">",
+      "      <h2>Friday</h2>",
+      "      <p>Bring a friend.</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  color: black;",
+       "  background-color: white;",
+       "}",
+       ".card {",
+       "  padding: 15px;",
+       "  background-color: indigo;",
+       "  color: white;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Makeover 2: a new look",
+     "html": "<p>Here is the bright Pet Club page. Redesign it. The Goal shows a dark look, but you can choose any style.</p><ul><li>Change <strong>every</strong> <code>azure</code>, <code>navy</code> and <code>gold</code> to colours from a new palette</li><li><code>body</code>: change the <code>font-family</code></li><li>Check that all the text is easy to read</li></ul><p><strong>Extra challenge:</strong> change the corners of the cards or give them a border.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  border-radius: 12px;",
+       "  background-color: white;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: navy;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "Choose the page colour first. Then choose a text colour that stands out from it.",
+     "checks": [
+      {
+       "type": "code_lacks",
+       "file": "styles.css",
+       "pattern": "\\bazure\\b",
+       "flags": "i",
+       "label": "There is no azure left",
+       "fail": "Look for <code>azure</code> in styles.css and change it."
+      },
+      {
+       "type": "code_lacks",
+       "file": "styles.css",
+       "pattern": "\\bnavy\\b",
+       "flags": "i",
+       "label": "There is no navy left",
+       "fail": "Look for <code>navy</code> in styles.css. It is used more than once."
+      },
+      {
+       "type": "code_lacks",
+       "file": "styles.css",
+       "pattern": "\\bgold\\b",
+       "flags": "i",
+       "label": "There is no gold left",
+       "fail": "Look for <code>gold</code> in styles.css. It is used more than once."
+      },
+      {
+       "type": "code_lacks",
+       "file": "styles.css",
+       "pattern": "\\bverdana\\b",
+       "flags": "i",
+       "label": "The font is not Verdana",
+       "fail": "Choose a new <code>font-family</code> in the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "font-family",
+       "label": "The body rule sets the font",
+       "fail": "In styles.css, add <code>font-family: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "background-color",
+       "label": "The body rule sets the page colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The heading is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "computed",
+       "selector": "nav a",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The links are easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round).",
+       "count": 2
+      },
+      {
+       "type": "computed",
+       "selector": ".card p",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The text on the cards is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round).",
+       "count": 3
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The button text is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: monospace;",
+       "  color: white;",
+       "  background-color: black;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  background-color: indigo;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: hotpink;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  border: 2px solid hotpink;",
+       "  background-color: #222222;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: black;",
+       "  background-color: hotpink;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "check-your-page",
+   "title": "Check Your Page",
+   "summary": "Test a page for contrast, phone width, hover and keyboard focus, then fix what you find.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Check the colours and the width",
+     "html": "<p>A page is not finished until you test it. Start with two checks:</p><ul><li><strong>Contrast:</strong> is all the text easy to read?</li><li><strong>Phone width:</strong> does the page still fit?</li></ul><p>A page that works well on every screen is <strong>responsive</strong>.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  border-radius: 12px;",
+       "  background-color: white;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Press the <strong>Phone</strong> button above the preview. The cards move to a new line.</li><li>Delete the <code>flex-wrap: wrap;</code> line and press Run. On a phone, the cards get squashed.</li></ul>",
+     "cheat": [
+      {
+       "code": "flex-wrap: wrap;",
+       "say": "Lets the cards fit a phone."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Responsive",
+       "say": "Works well on any screen, from a phone to a computer.",
+       "eg": "flex-wrap: wrap;",
+       "mark": "wrap"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-page-checks.svg",
+      "alt": "Four checks for a page. 1, contrast: the text is easy to read. 2, phone width: the cards move to new lines and nothing is cut off. 3, hover: the button changes under the mouse. 4, focus: the Tab key shows a clear outline.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Check the mouse and the keyboard",
+     "html": "<p>Now test the links and buttons:</p><ul><li><strong>Hover:</strong> move the mouse over each one. Does it change?</li><li><strong>Focus:</strong> press <strong>Tab</strong>. Can you see which one is selected?</li></ul><p>A page that everyone can use is <strong>accessible</strong>.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  border-radius: 12px;",
+       "  background-color: white;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: navy;",
+       "  background-color: gold;",
+       "}",
+       "button:hover {",
+       "  background-color: orange;",
+       "}",
+       "a:focus, button:focus {",
+       "  outline: 3px solid orange;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Move your mouse over the button (on a phone, tap it).</li><li>Click the words Pet Club in the preview, then press <strong>Tab</strong> a few times. An orange outline shows where you are.</li></ul>",
+     "cheat": [
+      {
+       "code": "a:focus, button:focus { }",
+       "say": "One rule for links and buttons."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Accessible",
+       "say": "Easy for everyone to use, including people who use a keyboard.",
+       "eg": "a:focus { outline: 3px solid; }",
+       "mark": ":focus"
+      }
+     ],
+     "remember": [
+      "Normal-size text needs a contrast ratio of at least 4.5:1.",
+      "Check the page at phone width. Nothing should be cut off or squashed.",
+      "Test every link and button with the mouse and with the Tab key."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which contrast ratio is high enough for normal-size text?",
+     "explain": "Normal-size text needs at least 4.5:1.",
+     "options": [
+      "7:1",
+      "1:1",
+      "2:1",
+      "3:1"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "How can you test a page without a mouse?",
+     "explain": "Tab moves from one link or button to the next. A focus style shows where you are.",
+     "options": [
+      "Press the Tab key",
+      "Press the Print key",
+      "Make the text bigger",
+      "Turn off the sound"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The boxes are too wide to share a line, so each one wraps to a new line.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>One</p>",
+      "      <p>Two</p>",
+      "      <p>Three</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "}",
+       "p {",
+       "  width: 800px;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "options": [
+      "Each gold box is on its own line",
+      "The boxes are squashed side by side",
+      "Only the first box shows",
+      "Two boxes share a line"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: hover and focus styles for a button.",
+     "code": [
+      "button:[[hover]] {",
+      "  background-color: orange;",
+      "}",
+      "button:[[focus]] {",
+      "  [[outline]]: 3px solid blue;",
+      "}"
+     ],
+     "extra": [
+      "tab",
+      "mouse",
+      "underline"
+     ],
+     "explain": "hover is for the mouse and focus is for the keyboard."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: contrast and phone width",
+     "html": "<p>This page fails two checks. The text on the cards is too pale, and the cards are squashed on a phone. Press <strong>Phone</strong> to see it. Fix both.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  color: silver;",
+       "  background-color: white;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: navy;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "Change one line in .card and add one line to .cards.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".card h2",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The card headings are easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round).",
+       "count": 3
+      },
+      {
+       "type": "computed",
+       "selector": ".card p",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The text on the cards is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round).",
+       "count": 3
+      },
+      {
+       "type": "computed",
+       "selector": ".cards",
+       "prop": "display",
+       "is": "flex",
+       "label": "The cards are still in a row",
+       "fail": "Keep <code>display: flex;</code> in the <code>.cards</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".cards",
+       "prop": "flex-wrap",
+       "is": "wrap",
+       "label": "The cards wrap",
+       "fail": "Add <code>flex-wrap: wrap;</code> to the <code>.cards</code> rule."
+      },
+      {
+       "type": "at_width",
+       "width": 320,
+       "selector": ".card",
+       "prop": "width",
+       "min": 100,
+       "count": 3,
+       "label": "The cards are not squashed on a phone",
+       "fail": "On a phone the cards are too thin. Let them wrap and keep their <code>width</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  color: navy;",
+       "  background-color: white;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: navy;",
+       "  background-color: gold;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: mouse and keyboard",
+     "html": "<p>The links and the button work, but they do not show it. Add:</p><ul><li><code>button:hover</code>: a new <code>background-color</code></li><li><code>button:focus</code>: an <strong>outline</strong></li><li><code>nav a:focus</code>: an <strong>outline</strong></li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  border-radius: 12px;",
+       "  background-color: white;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: navy;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "An outline needs a width, a style and a colour: outline: 3px solid orange;",
+     "checks": [
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "background-color",
+       "over": "the button",
+       "label": "The button changes colour (button:hover)",
+       "fail": "Add <code>background-color: orange;</code> to a <code>button:hover</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "button:focus",
+       "prop": "outline",
+       "label": "The selected button has an outline (button:focus)",
+       "fail": "In styles.css, add <code>outline: ...;</code> to the <code>button:focus</code> rule.",
+       "contains": "px"
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "nav a:focus",
+       "prop": "outline",
+       "label": "The selected link has an outline (nav a:focus)",
+       "fail": "In styles.css, add <code>outline: ...;</code> to the <code>nav a:focus</code> rule.",
+       "contains": "px"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Pet Club</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Pets</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <h2>Dogs</h2>",
+      "        <p>Every Monday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Cats</h2>",
+      "        <p>Every Tuesday</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <h2>Fish</h2>",
+      "        <p>Every Friday</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>Join now</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: navy;",
+       "  background-color: azure;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: gold;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  width: 110px;",
+       "  padding: 15px;",
+       "  border-radius: 12px;",
+       "  background-color: white;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: navy;",
+       "  background-color: gold;",
+       "}",
+       "button:hover {",
+       "  background-color: orange;",
+       "}",
+       "button:focus {",
+       "  outline: 3px solid orange;",
+       "}",
+       "nav a:focus {",
+       "  outline: 3px solid orange;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-9-quiz-and-project",
+   "title": "Final Quiz and Project",
+   "summary": "Check what you learned in all nine sections, give a page your own makeover, then print your certificate.",
+   "certificate": true,
+   "certificate_text": "and gave a whole web page a makeover using only CSS.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Final review",
+     "html": "<p>You have reached the last lesson of CSS Basic.</p><ol><li>Answer eight quiz questions about the whole course.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the final project: your own page makeover.</li></ol><p>For the project, use the same steps as before: plan, style, check and fix.</p>",
+     "image": {
+      "src": "css-course/css-makeover-loop.svg",
+      "alt": "The makeover steps in a loop: plan, style, check and fix. After fix, an arrow goes back to check. Change one thing at a time.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "HTML is what is on the page. CSS is how it looks.",
+      "Plan, style, check, then fix one thing at a time."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In <code>h1 { color: red; }</code>, which part is the property?",
+     "explain": "The property is what you change. The value, red, is its setting.",
+     "options": [
+      "color",
+      "h1",
+      "red",
+      "{ }"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which selector picks every element with <code>class=\"note\"</code>?",
+     "explain": "A class selector starts with a dot. An id selector starts with #.",
+     "options": [
+      ".note",
+      "#note",
+      "note",
+      "*note"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The page text is 16px. How big is <code>2rem</code>?",
+     "explain": "rem means times the size of the page text. 2 x 16px is 32px.",
+     "options": [
+      "32px",
+      "2px",
+      "16px",
+      "18px"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which property adds space inside a box, between the border and the text?",
+     "explain": "Padding is inside the border. Margin is outside it.",
+     "options": [
+      "padding",
+      "width",
+      "border",
+      "line-height"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? Pale yellow text on a white page has good contrast.",
+     "explain": "Both colours are very light, so the text is hard to read.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value makes a background picture fill the whole box?",
+     "explain": "background-size: cover fills the box. Parts of the picture may be cut off.",
+     "options": [
+      "cover",
+      "repeat",
+      "none",
+      "full"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line makes a colour change smooth?",
+     "explain": "transition sets how long the change takes.",
+     "options": [
+      "transition: 0.3s;",
+      "transform: 0.3s;",
+      "smooth: 0.3s;",
+      "cursor: 0.3s;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line puts the children of a box in a row?",
+     "explain": "display: flex goes on the parent. Its children line up side by side.",
+     "options": [
+      "display: flex;",
+      "display: block;",
+      "text-align: center;",
+      "flex: row;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the base styles and the accent.",
+     "code": [
+      "[[body]] {",
+      "  [[font-family]]: Verdana;",
+      "}",
+      "button {",
+      "  [[background-color]]: gold;",
+      "}"
+     ],
+     "extra": [
+      "header",
+      "font-size",
+      "color"
+     ],
+     "explain": "The font goes on body. The accent is the background colour of the button."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule for a row of cards that works on a phone.",
+     "code": [
+      ".cards {",
+      "  display: [[flex]];",
+      "  [[flex-wrap]]: wrap;",
+      "  [[gap]]: 15px;",
+      "}"
+     ],
+     "extra": [
+      "block",
+      "wrap",
+      "space"
+     ],
+     "explain": "The cards move to a new line when the row is full."
+    },
+    {
+     "type": "code",
+     "title": "Final project: your own makeover",
+     "html": "<p>Give the Science Fair page a makeover. The Goal shows one idea. Choose your own colours and fonts.</p><ul><li>Write your <strong>style guide</strong> in a CSS comment</li><li><code>body</code>: <code>font-family</code>, <code>color</code> and <code>background-color</code></li><li><code>header</code>: <strong>padding</strong> of <code>10px</code> or more and a <code>background-color</code></li><li><code>nav a</code>: a <code>color</code></li><li><code>.cards</code>: a <strong>flex</strong> row that <strong>wraps</strong>, with a <strong>gap</strong> of <code>10px</code> or more</li><li><code>.card</code>: <strong>padding</strong> of <code>10px</code> or more, and rounded corners</li><li><code>button</code>: a <code>background-color</code>, a new one for <code>:hover</code>, and an <strong>outline</strong> for <code>:focus</code></li></ul><p>All the text must be easy to read. Test it with the Phone button.</p><p><strong>Extra challenge:</strong> add a gradient, a shadow or a transition.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Science Fair</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Map</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <img src=\"rocket.png\"",
+      "          alt=\"A rocket\">",
+      "        <h2>Space</h2>",
+      "        <p>Launch at 2pm</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <img src=\"robot.png\"",
+      "          alt=\"A robot\">",
+      "        <h2>Robots</h2>",
+      "        <p>Meet Robo</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <img src=\"tree.png\"",
+      "          alt=\"A tree\">",
+      "        <h2>Nature</h2>",
+      "        <p>Plant a seed</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>",
+      "      Get a ticket",
+      "    </button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "img {",
+       "  width: 100px;",
+       "}"
+      ]
+     },
+     "hint": "Do one rule at a time, in this order: body, header, nav a, .cards, .card, button.",
+     "checks": [
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "comments": true,
+       "pattern": "/\\*[\\s\\S]*?\\*/",
+       "label": "Your style guide is in a CSS comment",
+       "fail": "Add a CSS comment between <code>/*</code> and <code>*/</code>."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "font-family",
+       "label": "The body rule sets the font",
+       "fail": "In styles.css, add <code>font-family: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "color",
+       "label": "The body rule sets the text colour",
+       "fail": "In styles.css, add <code>color: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "body",
+       "prop": "background-color",
+       "label": "The body rule sets the page colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>body</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "header",
+       "prop": "background-color",
+       "label": "The header has a background colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>header</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "header",
+       "prop": "padding-top",
+       "min": 10,
+       "max": 200,
+       "label": "The header has 10px of padding or more",
+       "fail": "Add <code>padding: 20px;</code> to the <code>header</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "(^|[\\s},>])a\\s*[{,][^}]*[\\s;{]color\\s*:",
+       "label": "The links have their own colour",
+       "fail": "Add <code>color: gold;</code> to a <code>nav a</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".cards",
+       "prop": "display",
+       "is": "flex",
+       "label": "The cards are in a row",
+       "fail": "Add <code>display: flex;</code> to a <code>.cards</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".cards",
+       "prop": "flex-wrap",
+       "is": "wrap",
+       "label": "The cards wrap",
+       "fail": "Add <code>flex-wrap: wrap;</code> to the <code>.cards</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".cards",
+       "prop": "column-gap",
+       "min": 10,
+       "max": 200,
+       "label": "The gap is 10px or more",
+       "fail": "Add <code>gap: 15px;</code> to the <code>.cards</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".card",
+       "prop": "padding-top",
+       "min": 10,
+       "max": 200,
+       "label": "Each card has 10px of padding or more",
+       "fail": "Add <code>padding: 15px;</code> to a <code>.card</code> rule.",
+       "count": 3
+      },
+      {
+       "type": "computed",
+       "selector": ".card",
+       "prop": "border-top-left-radius",
+       "min": 1,
+       "max": 500,
+       "label": "The cards have rounded corners",
+       "fail": "Add <code>border-radius: 12px;</code> to the <code>.card</code> rule.",
+       "count": 3
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "background-color",
+       "label": "The button has a background colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>button</code> rule."
+      },
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "background-color",
+       "over": "the button",
+       "label": "The button changes colour (button:hover)",
+       "fail": "Add <code>background-color: gold;</code> to a <code>button:hover</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "button:focus",
+       "prop": "outline",
+       "label": "The selected button has an outline (button:focus)",
+       "fail": "In styles.css, add <code>outline: ...;</code> to the <code>button:focus</code> rule.",
+       "contains": "px"
+      },
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The heading is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "computed",
+       "selector": "nav a",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The links are easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round).",
+       "count": 2
+      },
+      {
+       "type": "computed",
+       "selector": ".card p",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The text on the cards is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round).",
+       "count": 3
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The button text is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <header>",
+      "      <h1>Science Fair</h1>",
+      "      <nav>",
+      "        <a href=\"#\">Home</a>",
+      "        <a href=\"#\">Map</a>",
+      "      </nav>",
+      "    </header>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">",
+      "        <img src=\"rocket.png\"",
+      "          alt=\"A rocket\">",
+      "        <h2>Space</h2>",
+      "        <p>Launch at 2pm</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <img src=\"robot.png\"",
+      "          alt=\"A robot\">",
+      "        <h2>Robots</h2>",
+      "        <p>Meet Robo</p>",
+      "      </div>",
+      "      <div class=\"card\">",
+      "        <img src=\"tree.png\"",
+      "          alt=\"A tree\">",
+      "        <h2>Nature</h2>",
+      "        <p>Plant a seed</p>",
+      "      </div>",
+      "    </div>",
+      "    <button>",
+      "      Get a ticket",
+      "    </button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "/* Style guide",
+       "   Page: lavender",
+       "   Text: indigo",
+       "   Accent: orange",
+       "   Font: Verdana */",
+       "body {",
+       "  font-family:",
+       "    Verdana, sans-serif;",
+       "  color: indigo;",
+       "  background-color: lavender;",
+       "}",
+       "header {",
+       "  padding: 20px;",
+       "  border-radius: 12px;",
+       "  color: white;",
+       "  background-color: indigo;",
+       "}",
+       "nav a {",
+       "  margin-right: 15px;",
+       "  color: orange;",
+       "}",
+       ".cards {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 15px;",
+       "  margin: 20px 0;",
+       "}",
+       ".card {",
+       "  padding: 15px;",
+       "  border-radius: 12px;",
+       "  background-color: white;",
+       "  text-align: center;",
+       "}",
+       "img {",
+       "  width: 100px;",
+       "}",
+       "button {",
+       "  padding: 12px 24px;",
+       "  font-size: 18px;",
+       "  color: black;",
+       "  background-color: orange;",
+       "  transition: 0.3s;",
+       "}",
+       "button:hover {",
+       "  background-color: gold;",
+       "}",
+       "button:focus {",
+       "  outline: 3px solid indigo;",
+       "}"
+      ]
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>Well done! You finished CSS Basic. You can now take a plain page and give it any look you like.</p><ul><li>Go on to <a href=\"../html-course-2/index.html\">HTML and CSS Advanced</a> to build a whole website.</li><li>Use the <a href=\"../tools/html-css-js-editor.html\">HTML, CSS and JavaScript Editor</a> to make your own pages.</li></ul><p>Press <strong>Finish lesson</strong> to print your certificate.</p>"
+    }
+   ]
+  }
+ ]
+}

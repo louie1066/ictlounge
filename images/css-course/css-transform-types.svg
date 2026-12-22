@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A box that is normal, scaled bigger, rotated and moved with translate</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">transform: size, angle and place</text>
+  <g transform="translate(165 124) "><rect x="-40" y="-40" width="80" height="80" fill="#ffd700" stroke="#1e293b" stroke-width="3"/><text x="0" y="10" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hi</text></g>
+  <text x="165" y="214" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">normal</text>
+  <text x="165" y="240" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">no change</text>
+  <g transform="translate(475 124) scale(1.3)"><rect x="-40" y="-40" width="80" height="80" fill="#ffd700" stroke="#1e293b" stroke-width="3"/><text x="0" y="10" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hi</text></g>
+  <rect x="435" y="84" width="80" height="80" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="475" y="214" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">scale(1.3)</text>
+  <text x="475" y="240" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">bigger</text>
+  <g transform="translate(165 314) rotate(20)"><rect x="-40" y="-40" width="80" height="80" fill="#ffd700" stroke="#1e293b" stroke-width="3"/><text x="0" y="10" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hi</text></g>
+  <rect x="125" y="274" width="80" height="80" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="165" y="404" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rotate(20deg)</text>
+  <text x="165" y="430" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">turned</text>
+  <g transform="translate(475 314) translate(20 20)"><rect x="-40" y="-40" width="80" height="80" fill="#ffd700" stroke="#1e293b" stroke-width="3"/><text x="0" y="10" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hi</text></g>
+  <rect x="435" y="274" width="80" height="80" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="475" y="404" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">translate(20px, 20px)</text>
+  <text x="475" y="430" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">moved right and down</text>
+  <text x="320" y="466" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The dashed line shows where the box started.</text>
+</svg>

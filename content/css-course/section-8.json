@@ -1,0 +1,2819 @@
+{
+ "lessons": [
+  {
+   "id": "display-types",
+   "title": "Display Types",
+   "summary": "Find out why some elements fill a line and others sit side by side, and how to change it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Block and inline",
+     "html": "<p>Every element has a <strong>display</strong> value. It decides how the element sits on the page.</p><p>Headings and paragraphs are <strong>block</strong>. Links and spans are <strong>inline</strong>.</p><!--term--><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Pets</h2>",
+      "    <span>Cat</span>",
+      "    <span>Dog</span>",
+      "    <p>Fish</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h2, p {",
+       "  background-color: gold;",
+       "}",
+       "span {",
+       "  background-color: skyblue;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The gold elements are block. Each one fills a whole line.</li><li>The blue elements are inline. They sit side by side and are only as wide as the word.</li><li>Add <code>display: block;</code> to the span rule and press Run. Now each span fills a line too.</li></ul>",
+     "cheat": [
+      {
+       "code": "display: block;",
+       "say": "Starts on a new line and fills the width."
+      },
+      {
+       "code": "display: inline;",
+       "say": "Sits in a line of text."
+      }
+     ],
+     "terms": [
+      {
+       "word": "display",
+       "say": "Sets how an element sits on the page.",
+       "eg": "display: block;",
+       "mark": "display"
+      },
+      {
+       "word": "block",
+       "say": "Starts on a new line and fills the whole width.",
+       "eg": "h1, p, div",
+       "mark": "div"
+      },
+      {
+       "word": "inline",
+       "say": "Sits in a line of text and is only as wide as its content.",
+       "eg": "a, span, strong",
+       "mark": "span"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-display-types.svg",
+      "alt": "Four display values. With block, boxes A and B each fill a whole line. With inline, A and B sit in a line of text and are only as wide as their letters. With inline-block, A and B sit side by side and have a set width and height. With none, B is hidden and C moves up into its space.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A mix of both",
+     "html": "<p><code>inline-block</code> elements sit side by side, like words. But you can also give them a <code>width</code> and a <code>height</code>.</p><!--term--><p>It is useful for turning links into buttons.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Pets</h2>",
+      "    <span>Cat</span>",
+      "    <span>Dog</span>",
+      "    <p>Fish</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "span {",
+       "  display: inline-block;",
+       "  width: 100px;",
+       "  height: 50px;",
+       "  background-color: skyblue;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Cat and Dog are the same size, side by side.</li><li>Change <code>inline-block</code> to <code>inline</code> and press Run. The width and height stop working.</li></ul>",
+     "cheat": [
+      {
+       "code": "display: inline-block;",
+       "say": "Side by side, with a width and height."
+      }
+     ],
+     "terms": [
+      {
+       "word": "inline-block",
+       "say": "Sits in a line, but can have a width and height.",
+       "eg": "display: inline-block;",
+       "mark": "inline-block"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Hide something",
+     "html": "<p><code>display: none</code> hides an element. The page looks as if the element is not there, but it is still in the HTML.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Pets</h2>",
+      "    <span>Cat</span>",
+      "    <span>Dog</span>",
+      "    <p>Fish</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h2, p {",
+       "  background-color: gold;",
+       "}",
+       "span {",
+       "  background-color: skyblue;",
+       "}",
+       "h2 {",
+       "  display: none;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The heading is gone, and there is no gap.</li><li>Delete the <code>display: none;</code> line and press Run. The heading comes back.</li></ul>",
+     "cheat": [
+      {
+       "code": "display: none;",
+       "say": "Hides the element and its space."
+      }
+     ],
+     "terms": [
+      {
+       "word": "display: none",
+       "say": "Hides an element and takes away its space.",
+       "eg": ".ad { display: none; }",
+       "mark": "none"
+      }
+     ],
+     "remember": [
+      "An <code>inline</code> element ignores <code>width</code> and <code>height</code>. Use <code>inline-block</code> if you need them.",
+      "<code>display: none</code> leaves no gap. The next element moves into the space."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value lets elements sit side by side and have a width?",
+     "explain": "inline ignores the width and block starts a new line. inline-block does both jobs.",
+     "options": [
+      "inline-block",
+      "inline",
+      "block",
+      "none"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You add <code>display: none</code> to a paragraph. What happens to its space?",
+     "explain": "The element takes up no space at all.",
+     "options": [
+      "The next element moves into it",
+      "It stays as an empty gap",
+      "It turns white",
+      "It gets twice as big"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "display: block makes each span start on a new line and fill the width.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <span>One</span>",
+      "    <span>Two</span>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "span {",
+       "  display: block;",
+       "  margin: 5px;",
+       "  background-color: pink;",
+       "}"
+      ]
+     },
+     "options": [
+      "Two pink bars, one under the other",
+      "Two pink words side by side",
+      "One pink bar with both words",
+      "Nothing, because both are hidden"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: links that look like buttons, and a hidden note.",
+     "code": [
+      "a {",
+      "  [[display]]: [[inline-block]];",
+      "  width: 120px;",
+      "}",
+      ".note {",
+      "  display: [[none]];",
+      "}"
+     ],
+     "extra": [
+      "position",
+      "inline",
+      "hidden"
+     ],
+     "explain": "inline-block lets the links have a width. none hides the note."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the width does nothing",
+     "html": "<p>Both words should be <code>120px</code> wide and still sit side by side. The width does not work. Fix the <code>display</code> value.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Pets</h2>",
+      "    <span>Cat</span>",
+      "    <span>Dog</span>",
+      "    <p>Fish</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "span {",
+       "  display: inline;",
+       "  width: 120px;",
+       "  background-color: skyblue;",
+       "}"
+      ]
+     },
+     "hint": "An inline element ignores width.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "span",
+       "prop": "display",
+       "is": "inline-block",
+       "label": "Both words are inline-block",
+       "fail": "Change <code>inline</code> to <code>inline-block</code>.",
+       "count": 2
+      },
+      {
+       "type": "computed",
+       "selector": "span",
+       "prop": "width",
+       "is": "120px",
+       "label": "Both words are 120px wide",
+       "fail": "Keep <code>width: 120px;</code> in the span rule.",
+       "count": 2
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Pets</h2>",
+      "    <span>Cat</span>",
+      "    <span>Dog</span>",
+      "    <p>Fish</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "span {",
+       "  display: inline-block;",
+       "  width: 120px;",
+       "  background-color: skyblue;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy the menu",
+     "html": "<p>Make this page better:</p><ul><li><code>a</code>: show the links as <code>inline-block</code> with a <strong>width</strong> of <code>80px</code> or more</li><li><code>.ad</code>: hide the advert</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <a href=\"#\">Home</a>",
+      "    <a href=\"#\">Games</a>",
+      "    <p class=\"ad\">Buy now!</p>",
+      "    <p>Welcome!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "a {",
+       "  padding: 10px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}"
+      ]
+     },
+     "hint": "Add two lines to the a rule, then start a new rule: .ad { }.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "a",
+       "prop": "display",
+       "is": "inline-block",
+       "label": "The links are inline-block",
+       "fail": "Add <code>display: inline-block;</code> to the <code>a</code> rule.",
+       "count": 2
+      },
+      {
+       "type": "computed",
+       "selector": "a",
+       "prop": "width",
+       "min": 80,
+       "max": 400,
+       "label": "Each link is 80px wide or more",
+       "fail": "Add <code>width: 100px;</code> to the <code>a</code> rule.",
+       "count": 2
+      },
+      {
+       "type": "computed",
+       "selector": ".ad",
+       "prop": "display",
+       "is": "none",
+       "label": "The advert is hidden",
+       "fail": "Add <code>display: none;</code> to an <code>.ad</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <a href=\"#\">Home</a>",
+      "    <a href=\"#\">Games</a>",
+      "    <p class=\"ad\">Buy now!</p>",
+      "    <p>Welcome!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "a {",
+       "  padding: 10px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  display: inline-block;",
+       "  width: 100px;",
+       "}",
+       ".ad {",
+       "  display: none;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "centring-things",
+   "title": "Centring Things",
+   "summary": "Put text, boxes and pictures in the middle of the page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Text and boxes",
+     "html": "<p>There are two ways to put things in the middle. The right one depends on <strong>what</strong> you are centring.</p><!--term--><ul><li><strong>Text</strong> inside an element: <code>text-align: center</code></li><li><strong>A box</strong>: give it a <code>width</code>, then use <code>margin: 0 auto</code></li></ul>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Library</h1>",
+      "    <p class=\"box\">",
+      "      Open today",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  text-align: center;",
+       "}",
+       ".box {",
+       "  width: 150px;",
+       "  margin: 0 auto;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The heading text and the gold box are both in the middle.</li><li>The words in the gold box are still on the left. Add <code>text-align: center;</code> to <code>.box</code> and press Run.</li><li>Delete the <code>width</code> line and press Run. Now the box fills the whole width.</li></ul>",
+     "cheat": [
+      {
+       "code": "text-align: center;",
+       "say": "Centres the text inside an element."
+      },
+      {
+       "code": "margin: 0 auto;",
+       "say": "Centres a box that has a width."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Centring",
+       "say": "Putting something in the middle of the space around it.",
+       "eg": "margin: 0 auto;",
+       "mark": "auto"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-centring-ways.svg",
+      "alt": "Three ways to centre. Text: text-align center puts the words in the middle of the line. A box: a width and margin 0 auto give equal space on the left and right. A picture: display block, then margin 0 auto.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Pictures",
+     "html": "<p>A picture is an inline element, so <code>margin: 0 auto</code> does not move it. Change it to a block first.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>My Tree</h1>",
+      "    <img src=\"tree.png\"",
+      "      alt=\"A green tree\">",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  text-align: center;",
+       "}",
+       "img {",
+       "  display: block;",
+       "  width: 120px;",
+       "  margin: 0 auto;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The tree is in the middle.</li><li>Delete the <code>display: block;</code> line and press Run. The tree jumps to the left.</li></ul>",
+     "cheat": [
+      {
+       "code": "img { display: block; margin: 0 auto; }",
+       "say": "Centres a picture."
+      }
+     ],
+     "remember": [
+      "Text: use <code>text-align: center</code>. A box: give it a width and use <code>margin: 0 auto</code>.",
+      "A picture is inline, so add <code>display: block</code> before <code>margin: 0 auto</code> can centre it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line puts the words of a heading in the middle?",
+     "explain": "text-align moves the text inside an element.",
+     "options": [
+      "text-align: center;",
+      "margin: center;",
+      "align: middle;",
+      "display: center;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does a box need a width before <code>margin: 0 auto</code> can centre it?",
+     "explain": "A block fills the whole width, so there is no spare space to share.",
+     "options": [
+      "Without one, it fills the whole line",
+      "Without one, it is hidden",
+      "Without one, it has no colour",
+      "Without one, the page stops loading"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "margin: 0 auto moves the box. The text inside it needs text-align.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Hello</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  width: 200px;",
+       "  margin: 0 auto;",
+       "  background-color: pink;",
+       "}"
+      ]
+     },
+     "options": [
+      "The pink box is in the middle, with Hello on its left side",
+      "The box and the word are both in the middle",
+      "The pink box fills the whole width",
+      "The pink box is on the right of the page"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: a picture in the middle.",
+     "code": [
+      "img {",
+      "  display: [[block]];",
+      "  [[margin]]: 0 [[auto]];",
+      "}"
+     ],
+     "extra": [
+      "inline",
+      "padding",
+      "center"
+     ],
+     "explain": "Make the picture a block, then let auto share the space."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: stuck on the left",
+     "html": "<p>The gold box should be in the middle, but it stays on the left. Fix the <code>margin</code> value.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Library</h1>",
+      "    <p class=\"box\">",
+      "      Open today",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".box {",
+       "  width: 150px;",
+       "  margin: auto 0;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "The first value is top and bottom. The second is left and right.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".box",
+       "prop": "margin-left",
+       "min": 100,
+       "max": 395,
+       "label": "The gold box is in the middle",
+       "fail": "Swap the two values: <code>margin: 0 auto;</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Library</h1>",
+      "    <p class=\"box\">",
+      "      Open today",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".box {",
+       "  width: 150px;",
+       "  margin: 0 auto;",
+       "  background-color: gold;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a centred poster",
+     "html": "<p>Put all three parts in the middle:</p><ul><li><code>h1</code>: centre the text</li><li><code>img</code>: centre the picture</li><li><code>.box</code>: centre the box <strong>and</strong> the text inside it</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Rocket Day</h1>",
+      "    <img src=\"rocket.png\"",
+      "      alt=\"A rocket\">",
+      "    <p class=\"box\">",
+      "      Friday 2pm",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "img {",
+       "  width: 120px;",
+       "}",
+       ".box {",
+       "  width: 200px;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "Text needs text-align. The picture and the box need margin: 0 auto.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "text-align",
+       "is": "center",
+       "label": "The heading text is in the middle",
+       "fail": "Add <code>text-align: center;</code> to an <code>h1</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "img",
+       "prop": "display",
+       "is": "block",
+       "label": "The picture is a block",
+       "fail": "Add <code>display: block;</code> to the <code>img</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "img",
+       "prop": "margin-left",
+       "min": 100,
+       "max": 395,
+       "label": "The picture is in the middle",
+       "fail": "Add <code>margin: 0 auto;</code> to the <code>img</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".box",
+       "prop": "margin-left",
+       "min": 100,
+       "max": 395,
+       "label": "The box is in the middle",
+       "fail": "Add <code>margin: 0 auto;</code> to the <code>.box</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".box",
+       "prop": "text-align",
+       "is": "center",
+       "label": "The text in the box is in the middle",
+       "fail": "Add <code>text-align: center;</code> to the <code>.box</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Rocket Day</h1>",
+      "    <img src=\"rocket.png\"",
+      "      alt=\"A rocket\">",
+      "    <p class=\"box\">",
+      "      Friday 2pm",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  text-align: center;",
+       "}",
+       "img {",
+       "  width: 120px;",
+       "  display: block;",
+       "  margin: 0 auto;",
+       "}",
+       ".box {",
+       "  width: 200px;",
+       "  background-color: gold;",
+       "  margin: 0 auto;",
+       "  text-align: center;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-row-of-boxes",
+   "title": "A Row of Boxes",
+   "summary": "Put boxes side by side with flexbox, and add space between them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Side by side",
+     "html": "<p>Paragraphs and divs are block elements, so they sit under each other. <strong>Flexbox</strong> puts them in a row.</p><p>Write <code>display: flex</code> on the <strong>parent</strong>. Its children line up side by side.</p><!--term--><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "}",
+       "p {",
+       "  padding: 20px;",
+       "  border: 1px solid;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. A, B and C are in a row.</li><li>Delete the <code>display: flex;</code> line and press Run. The boxes go back under each other.</li></ul>",
+     "cheat": [
+      {
+       "code": ".row { display: flex; }",
+       "say": "Puts the children of .row in a row."
+      }
+     ],
+     "terms": [
+      {
+       "word": "display: flex",
+       "say": "Puts the children of a box side by side in a row.",
+       "eg": ".row { display: flex; }",
+       "mark": "display: flex"
+      },
+      {
+       "word": "Flex container",
+       "say": "The parent box that has display: flex.",
+       "eg": "<div class=\"row\">",
+       "mark": "class=\"row\""
+      },
+      {
+       "word": "Flex item",
+       "say": "Each child directly inside a flex container.",
+       "eg": "<p>A</p><p>B</p>",
+       "mark": "<p>A</p>"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-flex-row.svg",
+      "alt": "Before and after display: flex. Before, boxes A, B and C are under each other. After, the parent box is the flex container and A, B and C are flex items side by side, with a gap of 20 pixels between them.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Space between the boxes",
+     "html": "<p><code>gap</code> adds the same space between all the items. Write it on the parent too.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  gap: 20px;",
+       "  background-color: silver;",
+       "}",
+       "p {",
+       "  padding: 20px;",
+       "  border: 1px solid;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. There are 20px between the boxes.</li><li>Look at the grey parent. There is no gap before A.</li><li>Change <code>20px</code> to <code>60px</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "gap: 20px;",
+       "say": "20px between the flex items."
+      }
+     ],
+     "terms": [
+      {
+       "word": "gap",
+       "say": "The space between the items.",
+       "eg": "gap: 20px;",
+       "mark": "20px"
+      }
+     ],
+     "remember": [
+      "Write <code>display: flex</code> on the parent, not on the boxes inside it.",
+      "<code>gap</code> only adds space between the items, not around the outside."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want three cards in a row. Where does <code>display: flex</code> go?",
+     "explain": "display: flex goes on the parent. The cards become flex items.",
+     "options": [
+      "On the box around the cards",
+      "On every card",
+      "On the first card",
+      "On the text in the cards"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A row has four items and <code>gap: 10px</code>. How much gap space is there in total?",
+     "explain": "Four items have three gaps between them. 3 x 10px is 30px.",
+     "options": [
+      "30px",
+      "40px",
+      "10px",
+      "50px"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "display: flex is on the paragraphs, not on their parent, so the paragraphs do not make a row.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  display: flex;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "options": [
+      "A, B and C are under each other",
+      "A, B and C are side by side",
+      "Only A shows",
+      "A and B are side by side, with C below"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: a row of photos with 15px between them.",
+     "code": [
+      ".photos {",
+      "  [[display]]: [[flex]];",
+      "  [[gap]]: 15px;",
+      "}"
+     ],
+     "extra": [
+      "row",
+      "margin",
+      "inline"
+     ],
+     "explain": "display: flex makes the row and gap adds the space."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: not in a row",
+     "html": "<p>A, B and C should be side by side. The <code>display</code> line is in the wrong rule. Move it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  gap: 10px;",
+       "}",
+       "p {",
+       "  display: flex;",
+       "  padding: 20px;",
+       "  border: 1px solid;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "Flex goes on the parent.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".row",
+       "prop": "display",
+       "is": "flex",
+       "label": "The parent (.row) is a flex container",
+       "fail": "Move <code>display: flex;</code> to the <code>.row</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  gap: 10px;",
+       "}",
+       "p {",
+       "  padding: 20px;",
+       "  border: 1px solid;",
+       "  background-color: gold;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a team row",
+     "html": "<p>Put the team in a row:</p><ul><li><code>.team</code>: a flex row with a <strong>gap</strong> of <code>10px</code> or more</li><li><code>p</code>: a <strong>background-color</strong> and some <strong>padding</strong></li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"team\">",
+      "      <p>Ann</p>",
+      "      <p>Ben</p>",
+      "      <p>Cal</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "You need two rules: .team { } and p { }.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".team",
+       "prop": "display",
+       "is": "flex",
+       "label": "The team is in a row",
+       "fail": "Add <code>display: flex;</code> to a <code>.team</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".team",
+       "prop": "column-gap",
+       "min": 10,
+       "max": 200,
+       "label": "The gap is 10px or more",
+       "fail": "Add <code>gap: 20px;</code> to the <code>.team</code> rule."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "p",
+       "prop": "background-color",
+       "label": "Each name has a background colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>p</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".team p",
+       "prop": "padding-left",
+       "min": 1,
+       "max": 200,
+       "label": "Each name has padding",
+       "fail": "Add <code>padding: 20px;</code> to the <code>p</code> rule.",
+       "count": 3
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"team\">",
+      "      <p>Ann</p>",
+      "      <p>Ben</p>",
+      "      <p>Cal</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".team {",
+       "  display: flex;",
+       "  gap: 20px;",
+       "}",
+       "p {",
+       "  padding: 20px;",
+       "  background-color: skyblue;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "lining-up-boxes",
+   "title": "Lining Up Boxes",
+   "summary": "Choose where the boxes sit in a row, from left to right and from top to bottom.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Left to right",
+     "html": "<p>A flex row often has spare space. <code>justify-content</code> decides where the items go along the row.</p><ul><li><code>flex-start</code>: at the start (this is normal)</li><li><code>center</code>: in the middle</li><li><code>flex-end</code>: at the end</li><li><code>space-between</code>: spread from end to end</li></ul><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  background-color: silver;",
+       "  justify-content: center;",
+       "}",
+       "p {",
+       "  padding: 20px;",
+       "  border: 1px solid;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The boxes are in the middle of the grey bar.</li><li>Change <code>center</code> to <code>flex-end</code> and press Run.</li><li>Change it to <code>space-between</code> and press Run. A and C go to the ends.</li></ul>",
+     "cheat": [
+      {
+       "code": "justify-content: center;",
+       "say": "Puts the items in the middle of the row."
+      },
+      {
+       "code": "justify-content: space-between;",
+       "say": "Spreads the items from end to end."
+      }
+     ],
+     "terms": [
+      {
+       "word": "justify-content",
+       "say": "Places the items along the row.",
+       "eg": "justify-content: center;",
+       "mark": "justify-content"
+      },
+      {
+       "word": "space-between",
+       "say": "Puts the first and last items at the ends and shares the space between the items.",
+       "eg": "justify-content: space-between;",
+       "mark": "space-between"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-flex-align.svg",
+      "alt": "justify-content places three boxes along the row: flex-start puts them on the left, center in the middle, flex-end on the right, and space-between spreads them from end to end. align-items works from top to bottom: flex-start at the top, center in the middle, flex-end at the bottom.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Top to bottom",
+     "html": "<p><code>align-items</code> lines the items up from top to bottom. It uses <code>flex-start</code>, <code>center</code> and <code>flex-end</code> too.</p><!--term--><p>If you do not set it, the items stretch to the height of the row.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  background-color: silver;",
+       "  height: 200px;",
+       "  align-items: center;",
+       "}",
+       "p {",
+       "  padding: 20px;",
+       "  border: 1px solid;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The boxes are half way down the grey bar.</li><li>Delete the <code>align-items</code> line and press Run. The boxes stretch and look taller.</li><li>Put it back and add <code>justify-content: center;</code>. Now the boxes are in the exact middle.</li></ul>",
+     "cheat": [
+      {
+       "code": "align-items: center;",
+       "say": "Half way between the top and the bottom."
+      }
+     ],
+     "terms": [
+      {
+       "word": "align-items",
+       "say": "Lines the items up from top to bottom.",
+       "eg": "align-items: center;",
+       "mark": "align-items"
+      }
+     ],
+     "remember": [
+      "In a row, <code>justify-content</code> works from left to right and <code>align-items</code> works from top to bottom.",
+      "To centre items from top to bottom, the container must be taller than the items."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value puts the first and last items at the two ends of the row?",
+     "explain": "space-between shares all the spare space between the items.",
+     "options": [
+      "space-between",
+      "center",
+      "flex-end",
+      "space-ends"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does <code>align-items: flex-end</code> do in a row?",
+     "explain": "In a row, align-items works from top to bottom, so the end is the bottom.",
+     "options": [
+      "Moves the items to the bottom",
+      "Moves the items to the right",
+      "Hides the last item",
+      "Moves the items to the top"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "flex-end moves the whole group to the end of the row. The order stays the same.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  background-color: silver;",
+       "  justify-content: flex-end;",
+       "}",
+       "p {",
+       "  padding: 10px;",
+       "}"
+      ]
+     },
+     "options": [
+      "A, B and C are together on the right",
+      "A, B and C are together on the left",
+      "A, B and C are in the middle",
+      "A is on the left and C is on the right"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: one box in the exact middle.",
+     "code": [
+      ".hero {",
+      "  display: flex;",
+      "  height: 200px;",
+      "  [[justify-content]]: center;",
+      "  [[align-items]]: [[center]];",
+      "}"
+     ],
+     "extra": [
+      "text-align",
+      "middle",
+      "gap"
+     ],
+     "explain": "One property works from left to right and the other from top to bottom."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: wrong direction",
+     "html": "<p>The boxes should be in the middle from <strong>left to right</strong>. They are still on the left. Change the property.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  background-color: silver;",
+       "  align-items: center;",
+       "}",
+       "p {",
+       "  padding: 20px;",
+       "  border: 1px solid;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "align-items works from top to bottom. Which property works from left to right?",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".row",
+       "prop": "justify-content",
+       "is": "center",
+       "label": "The boxes are in the middle from left to right",
+       "fail": "Use <code>justify-content: center;</code> in the <code>.row</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  background-color: silver;",
+       "  justify-content: center;",
+       "}",
+       "p {",
+       "  padding: 20px;",
+       "  border: 1px solid;",
+       "  background-color: gold;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a page header",
+     "html": "<p>Finish the top of this website. In the <code>.top</code> rule:</p><ul><li>make a flex row</li><li>put the name at one end and the button at the <strong>other end</strong></li><li>line them up in the <strong>middle</strong> from top to bottom</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"top\">",
+      "      <h2>Zoo</h2>",
+      "      <button>Join</button>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".top {",
+       "  padding: 10px;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "You need display, justify-content and align-items.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".top",
+       "prop": "display",
+       "is": "flex",
+       "label": "The header is a flex row",
+       "fail": "Add <code>display: flex;</code> to the <code>.top</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".top",
+       "prop": "justify-content",
+       "is": "space-between",
+       "label": "The name and the button are at the two ends",
+       "fail": "Add <code>justify-content: space-between;</code> to the <code>.top</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".top",
+       "prop": "align-items",
+       "is": "center",
+       "label": "They line up in the middle from top to bottom",
+       "fail": "Add <code>align-items: center;</code> to the <code>.top</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"top\">",
+      "      <h2>Zoo</h2>",
+      "      <button>Join</button>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".top {",
+       "  padding: 10px;",
+       "  background-color: gold;",
+       "  display: flex;",
+       "  justify-content:",
+       "    space-between;",
+       "  align-items: center;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "boxes-that-wrap",
+   "title": "Boxes that Wrap",
+   "summary": "Let boxes move to a new line, so your page works on a phone.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "When the row is full",
+     "html": "<p>A flex row keeps all its items on <strong>one</strong> line. If there are too many, they get squashed.</p><p><code>flex-wrap: wrap</code> lets the items keep their width. The ones that do not fit move to a new line.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "      <p>D</p>",
+      "      <p>E</p>",
+      "      <p>F</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  gap: 10px;",
+       "  flex-wrap: wrap;",
+       "}",
+       "p {",
+       "  width: 120px;",
+       "  margin: 0;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Each box is 120px wide, and some boxes are on a new line.</li><li>Delete the <code>flex-wrap</code> line and press Run. All six boxes are squashed into one row.</li></ul>",
+     "cheat": [
+      {
+       "code": "flex-wrap: wrap;",
+       "say": "Items move to a new line when the row is full."
+      }
+     ],
+     "terms": [
+      {
+       "word": "flex-wrap",
+       "say": "Lets items move to a new line when the row is full.",
+       "eg": "flex-wrap: wrap;",
+       "mark": "wrap"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-flex-wrap.svg",
+      "alt": "Six boxes in a flex row. With no wrap, all six are squashed into one thin row. With flex-wrap: wrap, A, B and C keep their width on the first line and D, E and F move to a second line.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Test it like a phone",
+     "html": "<p>A phone screen is narrow, so wrapping is very useful there. Use the <strong>Phone</strong>, <strong>Tablet</strong> and <strong>Desktop</strong> buttons above the preview to test your page.</p><p>The <code>gap</code> works between the lines too, not only from left to right.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "      <p>D</p>",
+      "      <p>E</p>",
+      "      <p>F</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  gap: 20px;",
+       "  flex-wrap: wrap;",
+       "}",
+       "p {",
+       "  width: 140px;",
+       "  margin: 0;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Press <strong>Phone</strong>, then <strong>Tablet</strong>. Count the boxes on each line.</li><li>You write the CSS once and it works on every screen.</li></ul>",
+     "cheat": [
+      {
+       "code": "gap: 20px;",
+       "say": "Space between the items and between the lines."
+      }
+     ],
+     "remember": [
+      "Without <code>flex-wrap: wrap</code>, the items stay in one row and get squashed."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A flex row has ten wide boxes and no <code>flex-wrap</code>. What happens on a phone?",
+     "explain": "Without wrap, all the items stay on one line.",
+     "options": [
+      "They squash into one row",
+      "The boxes move to new lines",
+      "The boxes go under each other",
+      "The text gets smaller"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which rule lets items move to a new line?",
+     "explain": "The property is flex-wrap and the value is wrap.",
+     "options": [
+      ".row { flex-wrap: wrap; }",
+      ".row { wrap: flex; }",
+      ".row { flex-wrap: yes; }",
+      ".row { flex: new-line; }"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "The row is 220px wide, so two boxes of 100px and one gap fit on each line.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "      <p>D</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 10px;",
+       "  width: 220px;",
+       "}",
+       "p {",
+       "  width: 100px;",
+       "  margin: 0;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "options": [
+      "A and B on the first line, C and D on the second",
+      "All four boxes on one line",
+      "Each box on its own line",
+      "A, B and C on the first line, D on the second"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: cards that wrap on a phone.",
+     "code": [
+      ".cards {",
+      "  display: [[flex]];",
+      "  [[flex-wrap]]: [[wrap]];",
+      "  gap: 10px;",
+      "}"
+     ],
+     "extra": [
+      "block",
+      "new-line",
+      "text-wrap"
+     ],
+     "explain": "Start with display: flex, then let the items wrap."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no row at all",
+     "html": "<p>The boxes should sit side by side and wrap, but each one is on its own line. One line is missing from the <code>.row</code> rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "      <p>D</p>",
+      "      <p>E</p>",
+      "      <p>F</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  flex-wrap: wrap;",
+       "  gap: 10px;",
+       "}",
+       "p {",
+       "  width: 120px;",
+       "  margin: 0;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "flex-wrap only works in a flex container.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".row",
+       "prop": "display",
+       "is": "flex",
+       "label": "The .row box is a flex container",
+       "fail": "Add <code>display: flex;</code> to the <code>.row</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".row",
+       "prop": "flex-wrap",
+       "is": "wrap",
+       "label": "The boxes can wrap",
+       "fail": "Keep <code>flex-wrap: wrap;</code> in the <code>.row</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "      <p>D</p>",
+      "      <p>E</p>",
+      "      <p>F</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 10px;",
+       "}",
+       "p {",
+       "  width: 120px;",
+       "  margin: 0;",
+       "  background-color: gold;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: cards for every screen",
+     "html": "<p>Make six cards that work on every screen:</p><ul><li><code>.row</code>: a flex row that <strong>wraps</strong>, with a <strong>gap</strong> of <code>10px</code> or more</li><li><code>p</code>: a <strong>width</strong> from <code>100px</code> to <code>200px</code></li></ul><p>Run it, then test it with the Phone button.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "      <p>D</p>",
+      "      <p>E</p>",
+      "      <p>F</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  padding: 10px;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "The .row rule needs three lines. The p rule needs a width.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".row",
+       "prop": "display",
+       "is": "flex",
+       "label": "The cards are in a row",
+       "fail": "Add <code>display: flex;</code> to a <code>.row</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".row",
+       "prop": "flex-wrap",
+       "is": "wrap",
+       "label": "The cards wrap",
+       "fail": "Add <code>flex-wrap: wrap;</code> to the <code>.row</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".row",
+       "prop": "column-gap",
+       "min": 10,
+       "max": 200,
+       "label": "The gap is 10px or more",
+       "fail": "Add <code>gap: 10px;</code> to the <code>.row</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "p",
+       "prop": "width",
+       "min": 100,
+       "max": 200,
+       "label": "Each card is 100px to 200px wide",
+       "fail": "Add <code>width: 140px;</code> to the <code>p</code> rule.",
+       "count": 6
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "      <p>D</p>",
+      "      <p>E</p>",
+      "      <p>F</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  gap: 10px;",
+       "}",
+       "p {",
+       "  padding: 10px;",
+       "  background-color: gold;",
+       "  width: 140px;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "position-and-badges",
+   "title": "Position and Badges",
+   "summary": "Move an element, put a badge on a picture, and make a menu that stays on the screen.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Move from the normal place",
+     "html": "<p><code>position: relative</code> lets you move an element. Use <code>top</code>, <code>right</code>, <code>bottom</code> or <code>left</code> to say how far.</p><p><code>top: 20px</code> means 20px <strong>away from</strong> the top, so the element moves down.</p><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p>A</p>",
+      "    <p class=\"b\">B</p>",
+      "    <p>C</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".b {",
+       "  position: relative;",
+       "  top: 20px;",
+       "  left: 40px;",
+       "  width: 80px;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. B moves down and to the right.</li><li>A and C do not move. The old space of B is still there.</li><li>Change <code>20px</code> to <code>-20px</code> and press Run. B moves up.</li></ul>",
+     "cheat": [
+      {
+       "code": "position: relative;",
+       "say": "Moves from the normal place, with top and left."
+      }
+     ],
+     "terms": [
+      {
+       "word": "position",
+       "say": "Chooses how an element is placed on the page.",
+       "eg": "position: relative;",
+       "mark": "position"
+      },
+      {
+       "word": "relative",
+       "say": "Moves an element from its normal place. Its old space stays.",
+       "eg": "position: relative; top: 10px;",
+       "mark": "relative"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-position-types.svg",
+      "alt": "Three position values. relative: a box moves right and down from its normal place, and its old space stays empty. absolute: a New badge sits in the top right corner of a picture. sticky: a menu stays at the top while the page scrolls under it.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A badge on a picture",
+     "html": "<p><code>position: absolute</code> puts an element at an exact spot, on top of other things.</p><!--term--><p>The spot is measured from the nearest parent that has a <code>position</code>. So give the parent <code>position: relative</code>.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"photo\">",
+      "      <img src=\"sunset.jpg\"",
+      "        alt=\"A sunset\">",
+      "      <span>New</span>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".photo {",
+       "  position: relative;",
+       "  width: 200px;",
+       "}",
+       "img {",
+       "  width: 200px;",
+       "}",
+       "span {",
+       "  position: absolute;",
+       "  top: 10px;",
+       "  right: 10px;",
+       "  padding: 5px;",
+       "  color: white;",
+       "  background-color: crimson;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The badge is in the top right corner of the picture.</li><li>Change <code>right</code> to <code>left</code> and press Run.</li><li>Delete <code>position: relative;</code> and press Run. The badge now uses the whole page, not the picture.</li></ul>",
+     "cheat": [
+      {
+       "code": "position: absolute; top: 0; right: 0;",
+       "say": "The top right corner of the parent."
+      }
+     ],
+     "terms": [
+      {
+       "word": "absolute",
+       "say": "Places an element at an exact spot. It takes up no space.",
+       "eg": "position: absolute; top: 0;",
+       "mark": "absolute"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A menu that stays",
+     "html": "<p>A <code>sticky</code> element scrolls with the page. When it reaches the place you set, it stays there.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>Menu</nav>",
+      "    <h2>Our trip</h2>",
+      "    <p class=\"tall\">Day 1</p>",
+      "    <p class=\"tall\">Day 2</p>",
+      "    <p class=\"tall\">Day 3</p>",
+      "    <p class=\"tall\">Day 4</p>",
+      "    <p class=\"tall\">Day 5</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "nav {",
+       "  position: sticky;",
+       "  top: 0;",
+       "  padding: 10px;",
+       "  background-color: gold;",
+       "}",
+       ".tall {",
+       "  height: 100px;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Scroll down inside the preview. The menu stays at the top.</li><li>Delete <code>top: 0;</code> and press Run. Now the menu scrolls away.</li></ul>",
+     "cheat": [
+      {
+       "code": "position: sticky; top: 0;",
+       "say": "Stays at the top when you scroll."
+      }
+     ],
+     "terms": [
+      {
+       "word": "sticky",
+       "say": "Scrolls with the page, then sticks when it reaches a set place.",
+       "eg": "position: sticky; top: 0;",
+       "mark": "sticky"
+      }
+     ],
+     "remember": [
+      "To put a badge on a picture, use <code>position: relative</code> on the parent and <code>position: absolute</code> on the badge.",
+      "<code>sticky</code> needs a place to stick, such as <code>top: 0</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value keeps a menu on the screen while the page scrolls?",
+     "explain": "sticky scrolls first, then stays when it reaches the place you set.",
+     "options": [
+      "sticky",
+      "relative",
+      "inline",
+      "flex"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A badge should sit in the corner of a card. What does the card need?",
+     "explain": "The card is the parent. With position: relative, the badge is measured from the card.",
+     "options": [
+      "position: relative",
+      "position: absolute",
+      "position: sticky",
+      "display: none"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "An absolute element takes up no space, so C moves into the old place of B.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p>A</p>",
+      "    <p class=\"b\">B</p>",
+      "    <p>C</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".b {",
+       "  position: absolute;",
+       "  top: 0;",
+       "  right: 0;",
+       "}"
+      ]
+     },
+     "options": [
+      "B is in the top right corner and C moves up",
+      "B is in the top right corner and leaves a gap",
+      "B is hidden and C moves up",
+      "A, B and C are on the right"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: a badge in the corner of a card.",
+     "code": [
+      ".card {",
+      "  position: [[relative]];",
+      "}",
+      ".badge {",
+      "  position: [[absolute]];",
+      "  [[top]]: 0;",
+      "  right: 0;",
+      "}"
+     ],
+     "extra": [
+      "sticky",
+      "flex",
+      "margin"
+     ],
+     "explain": "relative goes on the parent and absolute goes on the badge."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the menu scrolls away",
+     "html": "<p>The menu should stay at the top when you scroll down in the preview. One line is missing from the <code>nav</code> rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>Menu</nav>",
+      "    <h2>Our trip</h2>",
+      "    <p class=\"tall\">Day 1</p>",
+      "    <p class=\"tall\">Day 2</p>",
+      "    <p class=\"tall\">Day 3</p>",
+      "    <p class=\"tall\">Day 4</p>",
+      "    <p class=\"tall\">Day 5</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "nav {",
+       "  position: sticky;",
+       "  padding: 10px;",
+       "  background-color: gold;",
+       "}",
+       ".tall {",
+       "  height: 100px;",
+       "}"
+      ]
+     },
+     "hint": "Sticky needs to know where to stick.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "nav",
+       "prop": "position",
+       "is": "sticky",
+       "label": "The menu is sticky",
+       "fail": "Keep <code>position: sticky;</code> in the <code>nav</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "nav",
+       "prop": "top",
+       "min": 0,
+       "max": 50,
+       "label": "The menu has a place to stick",
+       "fail": "Add <code>top: 0;</code> to the <code>nav</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>Menu</nav>",
+      "    <h2>Our trip</h2>",
+      "    <p class=\"tall\">Day 1</p>",
+      "    <p class=\"tall\">Day 2</p>",
+      "    <p class=\"tall\">Day 3</p>",
+      "    <p class=\"tall\">Day 4</p>",
+      "    <p class=\"tall\">Day 5</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "nav {",
+       "  position: sticky;",
+       "  top: 0;",
+       "  padding: 10px;",
+       "  background-color: gold;",
+       "}",
+       ".tall {",
+       "  height: 100px;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add the badge",
+     "html": "<p>Put the word New in a corner of the picture. You choose the corner.</p><ul><li><code>.photo</code>: <code>position: relative</code></li><li><code>span</code>: <code>position: absolute</code></li><li><code>span</code>: <code>top</code> or <code>bottom</code>, and <code>left</code> or <code>right</code></li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"photo\">",
+      "      <img src=\"sunset.jpg\"",
+      "        alt=\"A sunset\">",
+      "      <span>New</span>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".photo {",
+       "  width: 200px;",
+       "}",
+       "img {",
+       "  width: 200px;",
+       "}",
+       "span {",
+       "  padding: 5px;",
+       "  color: white;",
+       "  background-color: crimson;",
+       "}"
+      ]
+     },
+     "hint": "The parent is relative and the badge is absolute.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": ".photo",
+       "prop": "position",
+       "is": "relative",
+       "label": "The photo box is relative",
+       "fail": "Add <code>position: relative;</code> to the <code>.photo</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "span",
+       "prop": "position",
+       "is": "absolute",
+       "label": "The badge is absolute",
+       "fail": "Add <code>position: absolute;</code> to the <code>span</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "(^|[\\s}])span\\s*\\{([^}]*;)?\\s*(top|bottom)\\s*:\\s*-?\\d",
+       "label": "The badge has a top or bottom",
+       "fail": "Add <code>top: 10px;</code> to the <code>span</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "(^|[\\s}])span\\s*\\{([^}]*;)?\\s*(left|right)\\s*:\\s*-?\\d",
+       "label": "The badge has a left or right",
+       "fail": "Add <code>right: 10px;</code> to the <code>span</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"photo\">",
+      "      <img src=\"sunset.jpg\"",
+      "        alt=\"A sunset\">",
+      "      <span>New</span>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".photo {",
+       "  width: 200px;",
+       "  position: relative;",
+       "}",
+       "img {",
+       "  width: 200px;",
+       "}",
+       "span {",
+       "  padding: 5px;",
+       "  color: white;",
+       "  background-color: crimson;",
+       "  position: absolute;",
+       "  top: 10px;",
+       "  right: 10px;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Check what you know about layout, then build a photo gallery.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 8 review",
+     "html": "<p>Time to check what you have learned in Section 8.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a photo gallery.</li></ol><p>Your gallery will use most of this section: centring, a flex row, wrapping and a badge.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Gallery",
+       "say": "A set of pictures shown together on a page.",
+       "eg": "<div class=\"gallery\">",
+       "mark": "gallery"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-photo-gallery.svg",
+      "alt": "A photo gallery at two widths. On a wide screen four photos sit in one row. On a phone they wrap into two rows of two. The first photo has a New badge in its corner.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Use flexbox for rows of boxes. Use <code>position</code> for small things that sit on top, such as a badge.",
+      "Check your page at phone width as well as on a wide screen."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is an inline element?",
+     "explain": "span and a are inline. Headings, paragraphs and divs are block.",
+     "options": [
+      "span",
+      "h1",
+      "p",
+      "div"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? <code>display: flex</code> goes on each box in the row.",
+     "explain": "It goes on the parent of the boxes.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line centres a box that is 300px wide?",
+     "explain": "auto shares the spare space on the left and right.",
+     "options": [
+      "margin: 0 auto;",
+      "text-align: center;",
+      "margin: auto 0;",
+      "padding: 0 auto;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which property moves flex items up and down in a row?",
+     "explain": "align-items works from top to bottom. justify-content works from left to right.",
+     "options": [
+      "align-items",
+      "justify-content",
+      "text-align",
+      "gap"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The boxes in a row are too thin on a phone. Which line helps?",
+     "explain": "With wrap, the boxes keep their width and move to a new line.",
+     "options": [
+      "flex-wrap: wrap;",
+      "display: none;",
+      "gap: 0;",
+      "justify-content: center;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "explain": "space-between puts the first and last items at the ends and shares the space between.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"row\">",
+      "      <p>A</p>",
+      "      <p>B</p>",
+      "      <p>C</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".row {",
+       "  display: flex;",
+       "  justify-content:",
+       "    space-between;",
+       "}",
+       "p {",
+       "  width: 50px;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "options": [
+      "A on the left, B in the middle and C on the right",
+      "A, B and C together in the middle",
+      "A, B and C under each other",
+      "Three wide boxes that fill the row"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule for a row of cards in the middle of the page.",
+     "code": [
+      ".cards {",
+      "  display: [[flex]];",
+      "  [[justify-content]]: center;",
+      "  [[gap]]: 20px;",
+      "}"
+     ],
+     "extra": [
+      "block",
+      "align-items",
+      "space"
+     ],
+     "explain": "justify-content places the cards along the row and gap adds the space between them."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: a sticky menu and a hidden advert.",
+     "code": [
+      "nav {",
+      "  position: [[sticky]];",
+      "  [[top]]: 0;",
+      "}",
+      ".ad {",
+      "  [[display]]: none;",
+      "}"
+     ],
+     "extra": [
+      "absolute",
+      "margin",
+      "position"
+     ],
+     "explain": "sticky needs a place to stick. display: none hides the advert."
+    },
+    {
+     "type": "code",
+     "title": "Project: photo gallery",
+     "html": "<p>Turn this list of pictures into a gallery. The <code>img</code> rule is ready. In it, <code>object-fit: cover</code> stops the pictures from being stretched.</p><ul><li><code>h1</code>: centre the text</li><li><code>.gallery</code>: a flex row that <strong>wraps</strong>, with a <strong>gap</strong> of <code>10px</code> or more</li><li><code>.gallery</code>: put the photos in the <strong>middle</strong> with <code>justify-content</code></li><li><code>.photo</code> and <code>span</code>: put the badge in a corner of the first photo</li></ul><p>Test it with the Phone button.</p><p><strong>Extra challenge:</strong> make the photos grow a little when the mouse is over them.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>My Photos</h1>",
+      "    <div class=\"gallery\">",
+      "      <div class=\"photo\">",
+      "        <img src=\"sunset.jpg\"",
+      "          alt=\"A sunset\">",
+      "        <span>New</span>",
+      "      </div>",
+      "      <div class=\"photo\">",
+      "        <img src=\"robot.png\"",
+      "          alt=\"A robot\">",
+      "      </div>",
+      "      <div class=\"photo\">",
+      "        <img src=\"tree.png\"",
+      "          alt=\"A tree\">",
+      "      </div>",
+      "      <div class=\"photo\">",
+      "        <img src=\"rocket.png\"",
+      "          alt=\"A rocket\">",
+      "      </div>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "img {",
+       "  display: block;",
+       "  width: 140px;",
+       "  height: 140px;",
+       "  object-fit: cover;",
+       "}",
+       "span {",
+       "  padding: 5px 10px;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "hint": "Do one rule at a time: h1, then .gallery, then .photo, then span.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "h1",
+       "prop": "text-align",
+       "is": "center",
+       "label": "The heading is in the middle",
+       "fail": "Add <code>text-align: center;</code> to an <code>h1</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".gallery",
+       "prop": "display",
+       "is": "flex",
+       "label": "The photos are in a row",
+       "fail": "Add <code>display: flex;</code> to a <code>.gallery</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".gallery",
+       "prop": "flex-wrap",
+       "is": "wrap",
+       "label": "The photos wrap",
+       "fail": "Add <code>flex-wrap: wrap;</code> to the <code>.gallery</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".gallery",
+       "prop": "column-gap",
+       "min": 10,
+       "max": 200,
+       "label": "The gap is 10px or more",
+       "fail": "Add <code>gap: 15px;</code> to the <code>.gallery</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".gallery",
+       "prop": "justify-content",
+       "is": "center",
+       "label": "The photos are in the middle",
+       "fail": "Add <code>justify-content: center;</code> to the <code>.gallery</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".photo",
+       "prop": "position",
+       "is": "relative",
+       "label": "The photo boxes are relative",
+       "fail": "Add <code>position: relative;</code> to a <code>.photo</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "span",
+       "prop": "position",
+       "is": "absolute",
+       "label": "The badge is absolute",
+       "fail": "Add <code>position: absolute;</code> to the <code>span</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "(^|[\\s}])span\\s*\\{([^}]*;)?\\s*(top|bottom)\\s*:\\s*-?\\d",
+       "label": "The badge has a top or bottom",
+       "fail": "Add <code>top: 10px;</code> to the <code>span</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "(^|[\\s}])span\\s*\\{([^}]*;)?\\s*(left|right)\\s*:\\s*-?\\d",
+       "label": "The badge has a left or right",
+       "fail": "Add <code>right: 10px;</code> to the <code>span</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "span",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The badge is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>My Photos</h1>",
+      "    <div class=\"gallery\">",
+      "      <div class=\"photo\">",
+      "        <img src=\"sunset.jpg\"",
+      "          alt=\"A sunset\">",
+      "        <span>New</span>",
+      "      </div>",
+      "      <div class=\"photo\">",
+      "        <img src=\"robot.png\"",
+      "          alt=\"A robot\">",
+      "      </div>",
+      "      <div class=\"photo\">",
+      "        <img src=\"tree.png\"",
+      "          alt=\"A tree\">",
+      "      </div>",
+      "      <div class=\"photo\">",
+      "        <img src=\"rocket.png\"",
+      "          alt=\"A rocket\">",
+      "      </div>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  text-align: center;",
+       "}",
+       ".gallery {",
+       "  display: flex;",
+       "  flex-wrap: wrap;",
+       "  justify-content: center;",
+       "  gap: 15px;",
+       "}",
+       ".photo {",
+       "  position: relative;",
+       "}",
+       "img {",
+       "  display: block;",
+       "  width: 140px;",
+       "  height: 140px;",
+       "  object-fit: cover;",
+       "}",
+       "span {",
+       "  padding: 5px 10px;",
+       "  background-color: gold;",
+       "  position: absolute;",
+       "  top: 10px;",
+       "  right: 10px;",
+       "}"
+      ]
+     },
+     "project": true
+    }
+   ]
+  }
+ ]
+}

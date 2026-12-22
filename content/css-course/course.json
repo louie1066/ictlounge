@@ -19,8 +19,6 @@
    "number": 1,
      "picture": {"src": "css-course/section-1-meet-css.svg", "width": 480, "height": 340,
                  "alt": "A CSS rule, h1 { color: blue; }, with the selector h1, the property color and the value blue each marked, and the blue heading it makes"},
-     "picture": {"src": "css-course/section-1-meet-css.svg", "width": 480, "height": 340,
-                 "alt": "A CSS rule, h1 { color: blue; }, with the selector h1, the property color and the value blue each marked, and the blue heading it makes"},
    "title": "Meet CSS",
    "summary": "Find out what CSS does, write your first rule, learn the parts of a rule, see the three places CSS can live, and add comments.",
    "file": "section-1.json",
@@ -76,21 +74,27 @@
      "picture": {"src": "css-course/section-7-hover.svg", "width": 480, "height": 340,
                  "alt": "A button in its normal state and the same button when the mouse is over it, darker with a shadow and a pointer on top, with the code button:hover"},
    "title": "Hover and Simple Effects",
-   "summary": "Change a button when the mouse is over it, help keyboard users with focus, stripe a list, and add smooth transitions and transforms."
+   "summary": "Change a button when the mouse is over it, help keyboard users with focus, stripe a list, and add smooth transitions and transforms.",
+   "file": "section-7.json",
+   "notes": "notes-7.json"
   },
   {
    "number": 8,
      "picture": {"src": "css-course/section-8-layout.svg", "width": 480, "height": 340,
                  "alt": "Three boxes in a row with display flex, and the same boxes wrapping onto a second row on a narrow screen with flex-wrap"},
    "title": "Simple Layout",
-   "summary": "Use display, centre things, put boxes in a row with flexbox, let them wrap on a phone, and pin a badge with position."
+   "summary": "Use display, centre things, put boxes in a row with flexbox, let them wrap on a phone, and pin a badge with position.",
+   "file": "section-8.json",
+   "notes": "notes-8.json"
   },
   {
    "number": 9,
      "picture": {"src": "css-course/section-9-makeover.svg", "width": 480, "height": 340,
                  "alt": "The same web page twice: on the left plain and unstyled, on the right with a blue header and coloured cards after the CSS makeover"},
    "title": "Final Project: Page Makeover",
-   "summary": "Plan a style, give the same page two complete makeovers using only CSS, check them, and print your certificate."
+   "summary": "Plan a style, give the same page two complete makeovers using only CSS, check them, and print your certificate.",
+   "file": "section-9.json",
+   "notes": "notes-9.json"
   }
  ],
  "next_course": {

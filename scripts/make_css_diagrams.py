@@ -673,6 +673,306 @@ def section_6():
     write("css-event-banner.svg", svg("An event banner with white words on a darkened picture, above a box with a pale yellow gradient", parts))
 
 
+def section_7():
+    """Section 7, Hover and Simple Effects (new files css-hover-state.svg and so on)."""
+    NAVY, ORANGE = "#000080", "#ffa500"
+
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    def btn(cx, cy, s, fill=NAVY, ink="#ffffff", w=150, h=60, more="", size=26):
+        return (f'<g {more}><rect x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" rx="8" fill="{fill}"/>'
+                + text(cx, cy + size * 0.35, s, size=size, bold=True, fill=ink) + "</g>")
+
+    def ptr(x, y, k=1.0):
+        """The arrow mouse pointer. Its tip is at x, y."""
+        return f'<path transform="translate({x} {y}) scale({k})" d="M0 0V34L8 27L14 40L21 37L15 24H26z" fill="#ffffff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+
+    def hand(x, y, k=1.0):
+        """The hand pointer. The fingertip is at x, y."""
+        return (f'<path transform="translate({x} {y}) scale({k})" d="M-5 5a5 5 0 0 1 10 0V22a5 5 0 0 1 9 1a5 5 0 0 1 9 2a5 5 0 0 1 8 4V42Q31 58 18 58H6Q-2 58 -7 48L-17 33a5 5 0 0 1 8 -6L-5 32z" '
+                f'fill="#ffffff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+
+    # 1. Normal and hover
+    parts = [head("Normal and hover"), btn(165, 140, "Play", w=190, h=80, size=32), btn(475, 140, "Play", ORANGE, "#000000", w=190, h=80, size=32), arrow("M280 140H360", width=6),
+             ptr(530, 152), text(165, 220, "normal", size=24, bold=True), text(475, 244, "mouse over it", size=24, bold=True),
+             *code_panel(90, 274, 460, 126, [css_line("button:hover"), css_line(prop="background-color", val="orange", indent="  "), [("}", PUN)]], size=24),
+             text(320, 446, "Used only while the mouse is over the button.", size=22, bold=True)]
+    write("css-hover-state.svg", svg("A navy button turns orange while the mouse is over it", parts))
+
+    # 2. Focus
+    parts = [head("Focus: where am I on the page?")]
+    for i, w in enumerate(["Home", "Games", "Help"]):
+        parts.append(btn(120 + i * 200, 180, w))
+    parts += [f'<rect x="237" y="142" width="166" height="76" rx="13" fill="none" stroke="{ORANGE}" stroke-width="7"/>',
+              arrow("M130 132Q220 74 304 126", width=5), arrow("M336 126Q420 74 508 132", width=5),
+              *[f'<rect x="{x - 34}" y="70" width="68" height="36" rx="6" fill="#f1f5f9" stroke="{INK}" stroke-width="3"/>' + text(x, 95, "Tab", size=20, bold=True) for x in (220, 420)],
+              text(320, 254, "selected", size=24, bold=True),
+              *code_panel(90, 282, 460, 126, [css_line("button:focus"), css_line(prop="outline", val="3px solid orange", indent="  "), [("}", PUN)]], size=24),
+              text(320, 450, "The Tab key moves the focus to the next button.", size=22, bold=True)]
+    write("css-focus-outline.svg", svg("Three buttons. The Tab key moves the focus, and the selected button has an orange outline", parts))
+
+    # 3. first-child and nth-child
+    parts = [head("Pick by place")]
+    for i, (a, b, on) in enumerate([("li:", "first-child", {1}), ("li:", "nth-child(3)", {3}), ("li:", "nth-child(even)", {2, 4, 6})]):
+        x = 20 + i * 206
+        parts += [text(x + 94, 82, a, size=20, bold=True, mono=True), text(x + 94, 106, b, size=20, bold=True, mono=True)]
+        for n in range(1, 7):
+            y = 122 + (n - 1) * 46
+            parts += [f'<rect x="{x}" y="{y}" width="188" height="42" rx="4" fill="{"#fcd34d" if n in on else "#f1f5f9"}" stroke="{INK if n in on else "#94a3b8"}" stroke-width="{3 if n in on else 2}"/>',
+                      text(x + 94, y + 29, f"item {n}", size=22, bold=n in on)]
+    parts.append(text(320, 442, "Counting starts at 1. Even is 2, 4, 6. Odd is 1, 3, 5.", size=22, bold=True))
+    write("css-nth-child.svg", svg("Three lists. first-child picks item 1, nth-child(3) picks item 3 and nth-child(even) picks items 2, 4 and 6", parts))
+
+    # 4. Cursor shapes
+    parts = [head("Cursor shapes")]
+    shapes = [("default", "the normal arrow", ptr(142, 82, 1.7)), ("pointer", "you can click", hand(466, 78, 1.35)),
+              ("help", "extra information", ptr(128, 272, 1.7) + text(198, 322, "?", size=52, bold=True)),
+              ("not-allowed", "you cannot use it", f'<circle cx="475" cy="306" r="32" fill="#ffffff" stroke="{RED[1]}" stroke-width="9"/><path d="M453 284L497 328" stroke="{RED[1]}" stroke-width="9"/>')]
+    for i, (a, b, art) in enumerate(shapes):
+        x, y = 20 + (i % 2) * 310, 62 + (i // 2) * 190
+        parts += [f'<rect x="{x}" y="{y}" width="290" height="176" rx="12" fill="#f8fafc" stroke="{BLUE[1]}" stroke-width="3"/>', art,
+                  text(x + 145, y + 132, a, size=24, bold=True, mono=True), text(x + 145, y + 160, b, size=20)]
+    parts.append(text(320, 464, "The shape is a clue. It does not make a link.", size=22, bold=True))
+    write("css-cursor-shapes.svg", svg("Four cursor shapes: default arrow, pointer hand, help question mark and not-allowed circle", parts))
+
+    # 5. Transition over time
+    mix = lambda t: "#" + "".join(f"{round(a + (b - a) * t):02x}" for a, b in zip((0, 0, 128), (255, 165, 0)))
+    parts = [head("Jump or smooth change?"), text(20, 88, "No transition", size=22, bold=True, anchor="start"), text(20, 224, "transition: 0.3s", size=22, bold=True, anchor="start", mono=True)]
+    for y, vals in [(104, [0, 1, 1, 1, 1]), (240, [0, 0.25, 0.5, 0.75, 1])]:
+        for i, t in enumerate(vals):
+            parts.append(f'<rect x="{20 + i * 122}" y="{y}" width="112" height="60" rx="8" fill="{mix(t)}" stroke="{INK}" stroke-width="2"/>')
+    parts += [arrow("M20 330H616", width=5), text(20, 364, "0s", size=22, anchor="start", bold=True), text(320, 364, "time", size=22), text(620, 364, "0.3s", size=22, anchor="end", bold=True),
+              text(320, 416, "The browser fills in the colours in between.", size=22, bold=True), text(320, 448, "The mouse is over the button from 0s.", size=20)]
+    write("css-transition-time.svg", svg("Without a transition a button jumps from navy to orange. With a transition it changes step by step in 0.3 seconds", parts))
+
+    # 6. Transforms
+    parts = [head("transform: size, angle and place")]
+    for i, (a, b, t) in enumerate([("normal", "no change", ""), ("scale(1.3)", "bigger", "scale(1.3)"), ("rotate(20deg)", "turned", "rotate(20)"), ("translate(20px, 20px)", "moved right and down", "translate(20 20)")]):
+        cx, cy = 165 + (i % 2) * 310, 124 + (i // 2) * 190
+        parts += [f'<g transform="translate({cx} {cy}) {t}"><rect x="-40" y="-40" width="80" height="80" fill="#ffd700" stroke="{INK}" stroke-width="3"/>' + text(0, 10, "Hi", size=28, bold=True) + "</g>"]
+        if t:
+            parts.append(f'<rect x="{cx - 40}" y="{cy - 40}" width="80" height="80" fill="none" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="7 5"/>')
+        parts += [text(cx, cy + 90, a, size=22, bold=True, mono=True), text(cx, cy + 116, b, size=20)]
+    parts.append(text(320, 466, "The dashed line shows where the box started.", size=20, bold=True))
+    write("css-transform-types.svg", svg("A box that is normal, scaled bigger, rotated and moved with translate", parts))
+
+    # 7. Button collection
+    parts = [head("A button collection"), text(262, 78, "normal", size=22, bold=True), text(500, 78, "mouse over it", size=22, bold=True)]
+    rows = [("Play", "colour", dict(fill="#dc143c")), ("Grow", "scale", None), ("Tilt", "rotate", None), ("Jump", "translate", None), ("Glow", "box-shadow", None)]
+    for i, (w, fx, _) in enumerate(rows):
+        y = 118 + i * 70
+        parts += [text(20, y + 8, fx, size=22, anchor="start", bold=True), btn(262, y, w, w=120, h=46, size=22), arrow(f"M340 {y}H400", width=5)]
+        if w == "Glow":
+            parts += [f'<rect x="{500 - 60 - k}" y="{y - 23 - k}" width="{120 + 2 * k}" height="{46 + 2 * k}" rx="{8 + k}" fill="{ORANGE}" fill-opacity="0.3"/>' for k in (9, 6, 3)]
+        spin = {"Grow": f"translate(500 {y}) scale(1.2) translate(-500 {-y})", "Tilt": f"rotate(-8 500 {y})", "Jump": "translate(0 -9)"}.get(w)
+        parts.append(btn(500, y, w, "#dc143c" if w == "Play" else NAVY, w=120, h=46, size=22, more=f'transform="{spin}"' if spin else ""))
+        if w == "Jump":
+            parts.append(f'<rect x="440" y="{y - 23}" width="120" height="46" rx="8" fill="none" stroke="{RED[1]}" stroke-width="2" stroke-dasharray="6 4"/>')
+    parts.append(text(320, 458, "Each button gives its own feedback.", size=22, bold=True))
+    write("css-button-collection.svg", svg("Five buttons with five hover effects: colour, scale, rotate, translate and box-shadow", parts))
+
+
+def section_8():
+    """Section 8, Simple Layout (new files css-display-types.svg and so on)."""
+    GOLD, SKY = "#ffd700", "#7dd3fc"
+
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    def rect(x, y, w, h, fill, stroke=INK, sw=3, rx=0, extra=""):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" {extra}/>'
+
+    def tile(x, y, w, h, s, fill=GOLD, size=24):
+        return rect(x, y, w, h, fill) + text(x + w / 2, y + h / 2 + size * 0.35, s, size=size, bold=True)
+
+    def ghost(x, y, w, h):
+        return rect(x, y, w, h, "none", RED[1], 3, extra='stroke-dasharray="7 5"')
+
+    def frame(x, y, w, h):
+        return rect(x, y, w, h, "#f1f5f9", "#475569", 3)
+
+    def hill(x, y, w, h):
+        """A small picture: a sun over two hills."""
+        return (f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 150 100" preserveAspectRatio="none"><rect width="150" height="100" fill="#7dd3fc"/>'
+                '<circle cx="60" cy="38" r="18" fill="#fde047"/><path d="M0 72Q38 44 82 100H0z" fill="#16a34a"/><path d="M50 100Q104 46 150 74V100z" fill="#15803d"/></svg>' + rect(x, y, w, h, "none"))
+
+    def badge(x, y, w=62, h=30, size=20):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#be123c"/>' + text(x + w / 2, y + h / 2 + size * 0.35, "New", size=size, bold=True, fill="#ffffff")
+
+    # 1. Display values
+    parts = [head("Four display values")]
+    for i, (name, note) in enumerate([("block", "fills the whole line"), ("inline", "as wide as the word"), ("inline-block", "side by side, with a size"), ("none", "B is hidden, C moves up")]):
+        x, y = 20 + (i % 2) * 310, 62 + (i // 2) * 208
+        parts += [frame(x, y, 290, 124), text(x + 145, y + 154, name, size=24, bold=True, mono=True), text(x + 145, y + 180, note, size=20)]
+        if name == "block":
+            parts += [tile(x + 12, y + 14, 266, 42, "A"), tile(x + 12, y + 68, 266, 42, "B")]
+        elif name == "inline":
+            parts += [tile(x + 12, y + 44, 34, 34, "A", SKY), tile(x + 54, y + 44, 34, 34, "B", SKY), text(x + 98, y + 69, "and more text", size=22, anchor="start")]
+        elif name == "inline-block":
+            parts += [tile(x + 12, y + 22, 110, 80, "A", SKY), tile(x + 134, y + 22, 110, 80, "B", SKY)]
+        else:
+            parts += [tile(x + 12, y + 14, 266, 42, "A"), tile(x + 12, y + 68, 266, 42, "C")]
+    write("css-display-types.svg", svg("display block, inline, inline-block and none", parts))
+
+    # 2. Centring
+    parts = [head("Three things to centre")]
+    rows = [("Text", ["text-align: center;"]), ("A box", ["width: 100px;", "margin: 0 auto;"]), ("A picture", ["display: block;", "margin: 0 auto;"])]
+    for i, (name, code) in enumerate(rows):
+        y = 58 + i * 130
+        parts += [frame(20, y, 290, 118), text(334, y + 26, name, size=24, bold=True, anchor="start")]
+        parts += code_panel(330, y + 38, 290, 80, [css_line(prop=c.split(": ")[0], val=c.split(": ")[1][:-1]) for c in code], size=21, pad=10)
+        if i == 0:
+            parts += [text(165, y + 68, "Hello", size=30, bold=True)]
+        else:
+            parts += [tile(115, y + 24, 100, 70, "Box") if i == 1 else hill(115, y + 24, 100, 70),
+                      arrow(f"M106 {y + 59}H34", width=4), arrow(f"M224 {y + 59}H296", width=4)]
+    parts.append(text(320, 468, "auto makes the space on both sides the same.", size=22, bold=True))
+    write("css-centring-ways.svg", svg("Text is centred with text-align. A box and a picture are centred with margin 0 auto", parts))
+
+    # 3. Flex row
+    parts = [head("display: flex makes a row"), frame(20, 66, 180, 214)]
+    parts += [tile(32, 78 + i * 66, 156, 56, c) for i, c in enumerate("ABC")]
+    parts += [text(110, 310, "before", size=22, bold=True), arrow("M212 172H262", width=6), frame(276, 116, 344, 112)]
+    parts += [tile(290 + i * 113, 134, 90, 76, c) for i, c in enumerate("ABC")]
+    parts += [text(448, 100, "flex container (the parent)", size=22, bold=True), arrow("M391 262V222", width=4), text(391, 286, "gap", size=22, bold=True),
+              arrow("M561 262V214", width=4), text(561, 286, "flex item", size=22, bold=True),
+              *code_panel(120, 318, 400, 154, [css_line(".row"), css_line(prop="display", val="flex", indent="  "), css_line(prop="gap", val="20px", indent="  "), [("}", PUN)]], size=23)]
+    write("css-flex-row.svg", svg("Boxes A, B and C under each other, then side by side in a flex container with a gap", parts))
+
+    # 4. justify-content and align-items
+    parts = [text(320, 32, "justify-content: left to right", size=24, bold=True)]
+    for i, (name, xs) in enumerate([("flex-start", (0, 48, 96)), ("center", (92, 140, 188)), ("flex-end", (184, 232, 280)), ("space-between", (0, 140, 280))]):
+        y = 46 + i * 54
+        parts += [text(20, y + 30, name, size=21, anchor="start", bold=True, mono=True), frame(284, y, 336, 44)]
+        parts += [tile(288 + x, y + 5, 44, 34, c, size=20) for x, c in zip(xs, "ABC")]
+    parts.append(text(320, 296, "align-items: top to bottom", size=24, bold=True))
+    for i, (name, dy) in enumerate([("flex-start", 6), ("center", 44), ("flex-end", 82)]):
+        x = 20 + i * 206
+        parts += [frame(x, 310, 188, 122), text(x + 94, 460, name, size=21, bold=True, mono=True)]
+        parts += [tile(x + 14 + k * 56, 310 + dy, 48, 34, c, size=20) for k, c in enumerate("ABC")]
+    write("css-flex-align.svg", svg("justify-content places items from left to right and align-items lines them up from top to bottom", parts))
+
+    # 5. flex-wrap
+    parts = [head("When the row is full"), text(320, 84, "no wrap: squashed", size=24, bold=True), frame(130, 98, 380, 84)]
+    parts += [tile(138 + i * 61, 108, 57, 64, c) for i, c in enumerate("ABCDEF")]
+    parts += [text(320, 228, "flex-wrap: wrap", size=24, bold=True, mono=True), frame(130, 242, 380, 166)]
+    parts += [tile(140 + (i % 3) * 122, 252 + (i // 3) * 76, 114, 68, c, GOLD if i < 3 else SKY) for i, c in enumerate("ABCDEF")]
+    parts.append(text(320, 446, "D, E and F move to a new line.", size=22, bold=True))
+    write("css-flex-wrap.svg", svg("Six boxes squashed into one row, then wrapped onto two lines with flex-wrap", parts))
+
+    # 6. Position
+    parts = [head("Three position values")]
+    for i, (name, a, b) in enumerate([("relative", "moves from its", "normal place"), ("absolute", "an exact spot", "on the parent"), ("sticky", "stays at the top", "as you scroll")]):
+        x = 20 + i * 206
+        parts += [frame(x, 66, 188, 270), text(x + 94, 372, name, size=24, bold=True, mono=True), text(x + 94, 404, a, size=21), text(x + 94, 430, b, size=21)]
+    parts += [tile(34, 84, 90, 50, "A"), ghost(34, 150, 90, 50), tile(34, 216, 90, 50, "C"), tile(104, 164, 90, 50, "B", SKY),
+              hill(240, 126, 160, 120), badge(330, 134),
+              *[rect(446, y, w, 14, "#cbd5e1", "none", 0) for y, w in [(140, 150), (168, 120), (196, 150), (224, 100), (252, 150), (280, 130)]],
+              rect(434, 68, 184, 46, GOLD), text(526, 99, "Menu", size=24, bold=True), arrow("M604 312V150", width=5),
+              text(320, 466, "The dashed line shows the old space of B.", size=20, bold=True)]
+    write("css-position-types.svg", svg("relative moves a box, absolute puts a badge on a picture, sticky keeps a menu at the top", parts))
+
+    # 7. Photo gallery at two widths
+    parts = [head("One gallery, two screens"), frame(20, 104, 400, 190), text(220, 146, "My Photos", size=26, bold=True), frame(460, 72, 160, 310), text(540, 112, "My Photos", size=22, bold=True)]
+    parts += [hill(35 + i * 95, 176, 85, 85) for i in range(4)] + [badge(66, 180, 50, 25, 18)]
+    parts += [hill(474 + (i % 2) * 70, 136 + (i // 2) * 74, 62, 62) for i in range(4)] + [badge(492, 139, 41, 22, 16)]
+    parts += [text(220, 332, "wide screen: one row", size=22, bold=True), text(540, 414, "phone: two rows", size=20, bold=True), text(320, 458, "The CSS is the same. The photos wrap.", size=22, bold=True)]
+    write("css-photo-gallery.svg", svg("A photo gallery with four photos in one row on a wide screen and two rows on a phone", parts))
+
+
+def section_9():
+    """Section 9, Final Project: Page Makeover (new files css-style-guide.svg and so on)."""
+    ICE, NAVY, GOLD, INDIGO, HOT = "#f0ffff", "#000080", "#ffd700", "#4b0082", "#ff69b4"
+    BRIGHT = {"page": ICE, "text": NAVY, "head": NAVY, "title": "#ffffff", "link": GOLD, "card": "#ffffff", "line": "#94a3b8", "btn": GOLD, "ink": NAVY, "rx": 10}
+    DARK = {"page": "#000000", "text": "#ffffff", "head": INDIGO, "title": "#ffffff", "link": HOT, "card": "#222222", "line": HOT, "btn": HOT, "ink": "#000000", "rx": 0}
+    PLAIN = {"page": "#ffffff", "text": "#000000", "head": "none", "title": "#000000", "link": "#0000ee", "card": "none", "line": "none", "btn": "#e5e7eb", "ink": "#000000", "rx": 0}
+
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    def rect(x, y, w, h, fill, stroke="none", sw=0, rx=0):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+
+    def club(x, y, w, k, bodyk=None, mono=False):
+        """A small Pet Club page, w wide and w * 1.05 high. k: the colours of the parts."""
+        h, cw = w * 1.05, (w - 40) / 3
+        fs = max(20, w * 0.1)
+        out = [rect(x, y, w, h, k["page"], INK, 3), rect(x + 2, y + 2, w - 4, h * 0.36, k["head"]),
+               text(x + 12, y + h * 0.17, "Pet Club", size=fs, bold=True, anchor="start", fill=k["title"], mono=mono),
+               text(x + 12, y + h * 0.31, "Home  Pets", size=20, anchor="start", fill=k["link"], mono=mono)]
+        for i, n in enumerate(("Dog", "Cat", "Fish")):
+            cx = x + 10 + i * (cw + 10)
+            out += [rect(cx, y + h * 0.43, cw, h * 0.26, k["card"], k["line"], 2, k["rx"]), text(cx + cw / 2, y + h * 0.43 + h * 0.13 + 7, n, size=20, bold=True, fill=k["text"], mono=mono)]
+        return out + [rect(x + 10, y + h * 0.77, w * 0.4, h * 0.17, k["btn"], INK if k is PLAIN else "none", 1, k["rx"] / 2), text(x + 10 + w * 0.2, y + h * 0.77 + h * 0.085 + 7, "Join", size=20, bold=True, fill=k["ink"], mono=mono)]
+
+    # 1. Style guide
+    parts = [head("Plan first, then style"), rect(20, 64, 290, 366, "#fffbeb", "#b45309", 3, 12), text(165, 100, "Style guide", size=26, bold=True)]
+    for i, (c, n, use) in enumerate([(ICE, "azure", "page"), (NAVY, "navy", "text, header"), (GOLD, "gold", "accent")]):
+        y = 118 + i * 62
+        parts += [rect(38, y, 50, 50, c, INK, 2, 8), text(102, y + 22, n, size=22, bold=True, anchor="start"), text(102, y + 46, use, size=20, anchor="start", fill=LINE)]
+    parts += [text(38, 336, "Font:", size=22, bold=True, anchor="start"), f'<text x="110" y="336" font-size="22" font-family="Verdana, \'DejaVu Sans\', sans-serif" fill="{INK}">Verdana</text>',
+              text(38, 376, "Spacing:", size=22, bold=True, anchor="start"), text(146, 376, "20px", size=22, anchor="start"), rect(38, 392, 60, 10, "#b45309"),
+              arrow("M320 240H352", width=6), *club(366, 110, 254, BRIGHT), text(493, 412, "The page follows it", size=22, bold=True),
+              text(320, 466, "Few colours, one font, the same spacing.", size=22, bold=True)]
+    write("css-style-guide.svg", svg("A style guide with three colours, a font and a spacing, and the page that follows it", parts))
+
+    # 2. Inherit
+    parts = [head("What inherits from body?"), *code_panel(20, 62, 600, 92, [css_line("body", "color", "navy"), css_line("body", "font-family", "Verdana")], size=23, pad=12)]
+    parts += [arrow("M165 160V188", width=5), rect(20, 196, 290, 200, "#ecfdf5", GREEN[1], 3, 12), text(165, 228, "Inherit the style", size=22, bold=True, fill=GREEN[1])]
+    parts += [text(165, 272, "Heading", size=30, bold=True, fill=NAVY), text(165, 314, "Paragraph text", size=22, fill=NAVY), text(165, 354, "List item", size=22, fill=NAVY)]
+    parts += [rect(330, 196, 290, 200, "#fff7ed", AMBER[1], 3, 12), text(475, 228, "Keep their own", size=22, bold=True, fill=AMBER[1]),
+              '<text x="475" y="282" font-size="24" font-family="Arial, sans-serif" text-anchor="middle" fill="#0000ee" text-decoration="underline">A link</text>',
+              rect(415, 312, 120, 48, "#e5e7eb", "#475569", 2, 5), text(475, 343, "A button", size=20, fill="#000000")]
+    parts += [text(320, 432, "Give links and buttons their own rules.", size=22, bold=True), text(320, 462, "A link takes the font, but keeps its own colour.", size=20, fill=LINE)]
+    write("css-inherit.svg", svg("Headings, paragraphs and list items inherit the colour of body. Links and buttons need their own rules", parts))
+
+    # 3. Order of a makeover
+    parts = [head("Style a page in this order")]
+    one = {**PLAIN, "page": ICE, "text": NAVY, "title": NAVY}
+    two = {**one, "head": NAVY, "title": "#ffffff", "link": GOLD, "card": "#ffffff", "line": "#94a3b8"}
+    for i, (k, n, a, b) in enumerate([(one, "1. Base", "body: font", "and colours"), (two, "2. Big parts", "header", "and cards"), (BRIGHT, "3. Details", "links, button", "and corners")]):
+        x = 14 + i * 212
+        kk = {**k, "link": "#0000ee"} if i == 0 else ({**k, "link": "#6b7cff"} if i == 1 else k)
+        parts += [*club(x, 76, 188, kk), text(x + 94, 318, n, size=24, bold=True), text(x + 94, 350, a, size=21), text(x + 94, 376, b, size=21)]
+        if i < 2:
+            parts.append(arrow(f"M{x + 189} 175H{x + 209}", width=5))
+    parts.append(text(320, 440, "Press Run after every rule.", size=24, bold=True))
+    write("css-makeover-order.svg", svg("Style a page in three steps: base styles, big parts, small details", parts))
+
+    # 4. One HTML, two stylesheets
+    parts = [head("One HTML page, two looks"), box(210, 58, 220, 48, BLUE, rx=8), text(320, 90, "index.html", size=24, bold=True, mono=True),
+             arrow("M250 110L185 142", width=5), arrow("M390 110L455 142", width=5), *club(34, 152, 252, BRIGHT), *club(354, 152, 252, DARK, mono=True),
+             text(160, 446, "bright styles.css", size=22, bold=True), text(480, 446, "dark styles.css", size=22, bold=True)]
+    write("css-two-makeovers.svg", svg("The same HTML page with a bright stylesheet and with a dark stylesheet", parts))
+
+    # 5. Four checks
+    parts = [head("Four checks for every page")]
+    for i, (n, note) in enumerate([("1. Contrast", "easy to read"), ("2. Phone width", "nothing squashed"), ("3. Hover", "changes under the mouse"), ("4. Focus", "Tab shows an outline")]):
+        x, y = 20 + (i % 2) * 310, 60 + (i // 2) * 208
+        parts += [rect(x, y, 290, 192, "#f1f5f9", "#475569", 3, 12), text(x + 145, y + 34, n, size=24, bold=True), text(x + 145, y + 178, note, size=21)]
+        if i == 0:
+            parts += [rect(x + 20, y + 56, 118, 60, "#ffffff", INK, 2, 6), text(x + 79, y + 96, "Hello", size=28, bold=True, fill="#d1d5db"), text(x + 79, y + 145, "no", size=22, bold=True, fill=RED[1]),
+                      rect(x + 152, y + 56, 118, 60, "#ffffff", INK, 2, 6), text(x + 211, y + 96, "Hello", size=28, bold=True, fill=NAVY), text(x + 211, y + 145, "yes", size=22, bold=True, fill=GREEN[1])]
+        elif i == 1:
+            parts += [rect(x + 100, y + 48, 90, 104, "#ffffff", INK, 4, 10)] + [rect(x + 110 + (j % 2) * 37, y + 58 + (j // 2) * 42, 32, 36, GOLD, INK, 2, 4) for j in range(3)]
+        elif i == 2:
+            parts += [rect(x + 20, y + 68, 110, 52, GOLD, INK, 2, 6), text(x + 75, y + 102, "Join", size=24, bold=True), rect(x + 160, y + 68, 110, 52, "#fb923c", INK, 2, 6), text(x + 215, y + 102, "Join", size=24, bold=True),
+                      f'<path transform="translate({x + 246} {y + 100}) scale(1.5)" d="M0 0V24L6 18L10 28L15 26L11 16H19Z" fill="#ffffff" stroke="{INK}" stroke-width="2"/>']
+        else:
+            parts += [rect(x + 20, y + 68, 110, 52, GOLD, INK, 2, 6), text(x + 75, y + 102, "Join", size=24, bold=True), rect(x + 150, y + 58, 130, 72, "none", "#c2410c", 6, 8), rect(x + 160, y + 68, 110, 52, GOLD, INK, 2, 6), text(x + 215, y + 102, "Help", size=24, bold=True)]
+    write("css-page-checks.svg", svg("Four checks for a page: contrast, phone width, hover and focus", parts))
+
+    # 6. The makeover steps
+    parts = [head("The makeover steps")]
+    for i, (n, note, col) in enumerate([("Plan", "write a style guide", BLUE), ("Style", "body, big parts, details", PURPLE), ("Check", "contrast, phone, Tab", GREEN), ("Fix", "one thing at a time", AMBER)]):
+        x, y = [(20, 80), (340, 80), (340, 280), (20, 280)][i]
+        parts += [box(x, y, 280, 116, col, rx=14, sw=4), text(x + 140, y + 48, f"{i + 1}. {n}", size=30, bold=True, fill=col[1]), text(x + 140, y + 86, note, size=22)]
+    parts += [arrow("M302 138H336", width=6), arrow("M480 200V274", width=6), arrow("M338 316H304", width=6), arrow("M302 362H336", width=6),
+              text(320, 446, "After a fix, check the page again.", size=24, bold=True)]
+    write("css-makeover-loop.svg", svg("Plan, style, check and fix. After a fix, check again", parts))
+
+
 def web_layers():
     """The three layers of a web page (new file css-web-layers.svg): JavaScript on top, CSS in the middle, HTML at the bottom."""
     rows = [(70, AMBER, "JavaScript", "behaviour: what the page does", "A button that adds to a score"),
@@ -721,5 +1021,8 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()
+    section_8()
+    section_9()
     web_layers()
     colour_names()

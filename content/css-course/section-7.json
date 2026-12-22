@@ -1,0 +1,2501 @@
+{
+ "lessons": [
+  {
+   "id": "hover-styles",
+   "title": "Hover Styles",
+   "summary": "Change how something looks while the mouse is over it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Change on hover",
+     "html": "<p>Many buttons change when your mouse moves over them. This is called <strong>hover</strong>. It shows that the button works.</p><p>Write the selector, then <code>:hover</code>. This second rule is only used while the mouse is over the element.</p><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "button:hover {",
+       "  background-color: orange;",
+       "  color: black;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Move your mouse over the button (on a phone, tap it). It turns orange.</li><li>Move the mouse away. The button is navy again.</li><li>Change <code>orange</code> to <code>gold</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "button:hover { color: red; }",
+       "say": "Red text while the mouse is over the button."
+      }
+     ],
+     "terms": [
+      {
+       "word": ":hover",
+       "say": "Styles an element while the mouse is over it.",
+       "eg": "button:hover { color: red; }",
+       "mark": ":hover"
+      },
+      {
+       "word": "Pseudo-class",
+       "say": "A word after a colon that says when or where a style is used.",
+       "eg": "a:hover",
+       "mark": ":hover"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-hover-state.svg",
+      "alt": "The same button twice. On the left, the normal state: a navy Play button. On the right, the hover state: a mouse pointer is over the button and it is now orange. The code is button:hover with background-color: orange.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Hover on anything",
+     "html": "<p>You can use <code>:hover</code> with any selector, such as a class. Only the element under the mouse changes.</p><p>You only write what is <strong>different</strong>. All the other styles stay the same.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"card\">Cats</p>",
+      "    <p class=\"card\">Dogs</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".card {",
+       "  padding: 20px;",
+       "  border: 3px solid teal;",
+       "}",
+       ".card:hover {",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Move the mouse over each card. Only one card is gold at a time.</li><li>The border and padding do not change.</li><li>Add <code>border-color: red;</code> to the hover rule and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": ".card:hover { ... }",
+       "say": "Styles for a card while the mouse is over it."
+      }
+     ],
+     "remember": [
+      "Do not put a space before or after the colon: <code>button:hover</code>.",
+      "Phones have no mouse, so never hide important information behind a hover."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which selector styles a link while the mouse is over it?",
+     "explain": "Write the tag, a colon and hover, with no spaces.",
+     "options": [
+      "a:hover",
+      "a.hover",
+      "a :hover",
+      "hover:a"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "When is the <code>button:hover</code> rule used?",
+     "explain": "The hover rule stops as soon as the mouse moves away.",
+     "options": [
+      "While the mouse is over the button",
+      "When the page opens",
+      "After the button is clicked",
+      "Only on phones"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what happens when the mouse is over the button. Choose your answer, then run it and try.",
+     "explain": "The hover rule only changes the text colour. The background stays the same.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "button:hover {",
+       "  color: gold;",
+       "}"
+      ]
+     },
+     "options": [
+      "The text turns gold and the button stays navy",
+      "The whole button turns gold",
+      "The text turns gold and the button turns white",
+      "The text gets bigger"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: a card turns pink while the mouse is over it.",
+     "code": [
+      ".card[[:hover]] {",
+      "  [[background-color]]: pink;",
+      "}"
+     ],
+     "extra": [
+      ".hover",
+      "color",
+      "#hover"
+     ],
+     "explain": "Use :hover after the class, and background-color for the box."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no change",
+     "html": "<p>The button should turn green when the mouse is over it, but nothing happens. Look closely at the second selector.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "button :hover {",
+       "  background-color: green;",
+       "}"
+      ]
+     },
+     "hint": "There is one space too many.",
+     "checks": [
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "background-color",
+       "over": "the button",
+       "label": "button:hover sets background-color",
+       "fail": "There must be no space before the colon. Write <code>button:hover</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "button:hover {",
+       "  background-color: green;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a hover button",
+     "html": "<p>Add a <code>button:hover</code> rule:</p><ul><li>a new <strong>background-color</strong></li><li>a new text <strong>color</strong></li></ul><p>Run it, then move your mouse over your button and over the Goal.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}"
+      ]
+     },
+     "hint": "Start a new rule under the first one: button:hover { }.",
+     "checks": [
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "background-color",
+       "over": "the button",
+       "label": "button:hover sets background-color",
+       "fail": "Add <code>background-color</code> to a <code>button:hover</code> rule."
+      },
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "color",
+       "over": "the button",
+       "label": "button:hover sets color",
+       "fail": "Add <code>color</code> to the <code>button:hover</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}",
+       "button:hover {",
+       "  background-color: gold;",
+       "  color: black;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "keyboard-focus",
+   "title": "Keyboard Focus",
+   "summary": "Show keyboard users which button or box is selected.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where am I?",
+     "html": "<p>Not everyone uses a mouse. Some people press the <strong>Tab</strong> key to move from one button or link to the next. The selected one has the <strong>focus</strong>.</p><p>Use <code>:focus</code> to make it easy to see. An <code>outline</code> works well.</p><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Menu</h2>",
+      "    <button>Home</button>",
+      "    <button>Games</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 20px;",
+       "  padding: 10px;",
+       "}",
+       "button:focus {",
+       "  outline: 3px solid orange;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Click the word Menu in the preview, then press <strong>Tab</strong>. The first button gets an orange outline.</li><li>Press Tab again. The outline moves to the next button.</li><li>Change <code>3px</code> to <code>6px</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "button:focus { ... }",
+       "say": "Styles for the selected button."
+      },
+      {
+       "code": "outline: 3px solid orange;",
+       "say": "A line around the outside."
+      }
+     ],
+     "terms": [
+      {
+       "word": ":focus",
+       "say": "Styles the element that is selected, for example with the Tab key.",
+       "eg": "button:focus",
+       "mark": ":focus"
+      },
+      {
+       "word": "outline",
+       "say": "A line around the outside of an element. It takes up no space.",
+       "eg": "outline: 3px solid orange;",
+       "mark": "outline"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-focus-outline.svg",
+      "alt": "Three buttons, Home, Games and Help. The Tab key moves from one button to the next. The Games button has a thick orange outline, so you can see it is selected. The code is button:focus with outline: 3px solid orange.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "One rule for both",
+     "html": "<p>Use a comma to give hover and focus the same style. Then mouse users and keyboard users both see the change.</p><p>Text boxes can have a focus style too.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Join us</h2>",
+      "    <input aria-label=\"Name\">",
+      "    <button>Send</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 20px;",
+       "  padding: 10px;",
+       "}",
+       "button:hover, button:focus {",
+       "  background-color: gold;",
+       "}",
+       "input:focus {",
+       "  outline: 3px solid orange;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Click or tap the text box. It gets an outline.</li><li>Press Tab to go to the button. It turns gold.</li><li>Move the mouse over the button. It turns gold too.</li></ul>",
+     "cheat": [
+      {
+       "code": "button:hover, button:focus { }",
+       "say": "One rule for mouse and keyboard."
+      }
+     ],
+     "remember": [
+      "Some people use the Tab key, not a mouse. They need to see where they are on the page.",
+      "Never remove the outline unless you add another clear focus style."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which key moves the focus to the next button?",
+     "explain": "Tab goes forward. Shift and Tab together go back.",
+     "options": [
+      "Tab",
+      "Shift",
+      "Escape",
+      "Caps Lock"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is <code>button:focus { outline: none; }</code> a bad idea on its own?",
+     "explain": "Without the outline, nothing shows which button is selected.",
+     "options": [
+      "Keyboard users cannot see where they are",
+      "The button stops working",
+      "The page loads more slowly",
+      "The button gets smaller"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You click the word Menu, then press Tab once. Predict what you see. Choose your answer, then run it and try.",
+     "explain": "The first Tab selects the first button. Only one element can have the focus.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Menu</h2>",
+      "    <button>Home</button>",
+      "    <button>Games</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 20px;",
+       "  padding: 10px;",
+       "}",
+       "button:focus {",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "options": [
+      "Only the Home button is gold",
+      "Both buttons are gold",
+      "Only the Games button is gold",
+      "The word Menu is gold"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: a blue line around the selected link.",
+     "code": [
+      "a[[:focus]] {",
+      "  [[outline]]: [[3px]] solid blue;",
+      "}"
+     ],
+     "extra": [
+      ":hover",
+      "underline",
+      "3"
+     ],
+     "explain": "Use :focus for the keyboard, and give the outline a size with a unit."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the lost outline",
+     "html": "<p>Keyboard users cannot see which button is selected. Fix the <code>outline</code>: make it a <code>3px</code> solid line in any colour.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Menu</h2>",
+      "    <button>Home</button>",
+      "    <button>Games</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 20px;",
+       "  padding: 10px;",
+       "}",
+       "button:focus {",
+       "  outline: none;",
+       "}"
+      ]
+     },
+     "hint": "Write a size, solid and a colour, as you do for a border.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "button:focus",
+       "prop": "outline",
+       "label": "The button:focus rule has a 3px solid outline",
+       "fail": "In styles.css, add <code>outline: ...;</code> to the <code>button:focus</code> rule.",
+       "contains": "3px solid"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Menu</h2>",
+      "    <button>Home</button>",
+      "    <button>Games</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 20px;",
+       "  padding: 10px;",
+       "}",
+       "button:focus {",
+       "  outline: 3px solid orange;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: mouse and keyboard",
+     "html": "<p>Help everyone who uses this menu:</p><ul><li><code>button:hover</code>: a new <strong>background-color</strong></li><li><code>button:focus</code>: an <strong>outline</strong> of <code>3px</code> or more</li></ul><p>Test it with the mouse, then with the Tab key.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Menu</h2>",
+      "    <button>Home</button>",
+      "    <button>Games</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 20px;",
+       "  padding: 10px;",
+       "}"
+      ]
+     },
+     "hint": "You need two rules: button:hover { } and button:focus { }.",
+     "checks": [
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "background-color",
+       "over": "a button",
+       "label": "button:hover sets background-color",
+       "fail": "Add <code>background-color</code> to a <code>button:hover</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "button:focus\\b[^{}]*\\{[^}]*outline\\s*:[^;}]*\\b([3-9]|\\d\\d)px",
+       "label": "button:focus has an outline of 3px or more",
+       "fail": "Add <code>outline: 3px solid orange;</code> to a <code>button:focus</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "button:focus\\b[^{}]*\\{[^}]*outline\\s*:[^;}]*\\b(solid|dashed|dotted|double)\\b",
+       "label": "The outline has a line style, such as solid",
+       "fail": "An outline needs a style. Write <code>solid</code> after the size."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h2>Menu</h2>",
+      "    <button>Home</button>",
+      "    <button>Games</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 20px;",
+       "  padding: 10px;",
+       "}",
+       "button:hover {",
+       "  background-color: gold;",
+       "}",
+       "button:focus {",
+       "  outline: 3px solid orange;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "first-and-nth-child",
+   "title": "First and Nth Child",
+   "summary": "Style elements by their place, and make a striped list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The first one",
+     "html": "<p>A list is a <strong>parent</strong>. The items inside it are its <strong>children</strong>.</p><p><code>li:first-child</code> picks an <code>li</code> that comes first in its list. You do not need to add a class to the HTML.</p><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <ul>",
+      "      <li>Ann</li>",
+      "      <li>Ben</li>",
+      "      <li>Cal</li>",
+      "      <li>Dee</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "li {",
+       "  padding: 8px;",
+       "}",
+       "li:first-child {",
+       "  font-weight: bold;",
+       "  background-color: gold;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Only Ann is bold and gold.</li><li>Change <code>first-child</code> to <code>last-child</code> and press Run. Now it is Dee.</li></ul>",
+     "cheat": [
+      {
+       "code": "li:first-child",
+       "say": "The first item in its list."
+      },
+      {
+       "code": "li:last-child",
+       "say": "The last item in its list."
+      }
+     ],
+     "terms": [
+      {
+       "word": ":first-child",
+       "say": "Picks an element that comes first inside its parent.",
+       "eg": "li:first-child",
+       "mark": ":first-child"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-nth-child.svg",
+      "alt": "Three lists of six rows. With first-child only row 1 is coloured. With nth-child(3) only row 3 is coloured. With nth-child(even) rows 2, 4 and 6 are coloured.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Stripes",
+     "html": "<p>Put a number inside <code>:nth-child()</code> to pick one place. Put <code>even</code> or <code>odd</code> inside to pick every second one.</p><!--term--><!--term--><p>Striped rows are easier to follow in long lists and tables.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <ul>",
+      "      <li>Ann</li>",
+      "      <li>Ben</li>",
+      "      <li>Cal</li>",
+      "      <li>Dee</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "li {",
+       "  padding: 8px;",
+       "}",
+       "li:nth-child(even) {",
+       "  background-color: skyblue;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Ben (2) and Dee (4) are blue.</li><li>Change <code>even</code> to <code>odd</code> and press Run.</li><li>Change it to <code>3</code> and press Run. Only Cal is blue.</li></ul>",
+     "cheat": [
+      {
+       "code": "li:nth-child(3)",
+       "say": "The third item."
+      },
+      {
+       "code": "li:nth-child(even)",
+       "say": "Items 2, 4, 6 and so on."
+      }
+     ],
+     "terms": [
+      {
+       "word": ":nth-child()",
+       "say": "Picks elements by their place in the parent.",
+       "eg": "li:nth-child(3)",
+       "mark": ":nth-child(3)"
+      },
+      {
+       "word": "even and odd",
+       "say": "Pick every second element. Even is 2, 4, 6 and odd is 1, 3, 5.",
+       "eg": "li:nth-child(even)",
+       "mark": "even"
+      }
+     ],
+     "remember": [
+      "<code>:nth-child()</code> counts every element in the parent, not only one kind of tag.",
+      "<code>p:first-child</code> only works if the <code>p</code> is the very first element in its parent."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A list has six items. Which ones does <code>li:nth-child(odd)</code> pick?",
+     "explain": "Odd numbers are 1, 3 and 5. Counting starts at 1.",
+     "options": [
+      "1, 3 and 5",
+      "2, 4 and 6",
+      "Only 1",
+      "1, 2 and 3"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which selector picks only the second item in a list?",
+     "explain": "A number inside nth-child picks one place.",
+     "options": [
+      "li:nth-child(2)",
+      "li:nth-child(even)",
+      "li:second-child",
+      "li:first-child(2)"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict which words are red. Choose your answer, then run it to check.",
+     "explain": "The first child of the div is the h2. No p comes first, so the rule picks nothing.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div>",
+      "      <h2>Pets</h2>",
+      "      <p>Cat</p>",
+      "      <p>Dog</p>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p:first-child {",
+       "  color: red;",
+       "}"
+      ]
+     },
+     "options": [
+      "No words are red",
+      "Only Cat is red",
+      "Only Pets is red",
+      "Cat and Dog are red"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: a bold first item and grey stripes.",
+     "code": [
+      "li:[[first-child]] {",
+      "  font-weight: bold;",
+      "}",
+      "li:[[nth-child]]([[even]]) {",
+      "  background-color: silver;",
+      "}"
+     ],
+     "extra": [
+      "first",
+      "second",
+      "child"
+     ],
+     "explain": "first-child picks item 1. nth-child(even) picks items 2, 4, 6 and so on."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no stripes",
+     "html": "<p>Every <strong>even</strong> row should be pink, but there are no stripes. Fix the selector.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <ul>",
+      "      <li>Ann</li>",
+      "      <li>Ben</li>",
+      "      <li>Cal</li>",
+      "      <li>Dee</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "li {",
+       "  padding: 8px;",
+       "}",
+       "li nth-child(even) {",
+       "  background-color: pink;",
+       "}"
+      ]
+     },
+     "hint": "Something is missing between li and nth-child.",
+     "checks": [
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "li:nth-child(even)",
+       "prop": "background-color",
+       "label": "The even rows have a background colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>li:nth-child(even)</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <ul>",
+      "      <li>Ann</li>",
+      "      <li>Ben</li>",
+      "      <li>Cal</li>",
+      "      <li>Dee</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "li {",
+       "  padding: 8px;",
+       "}",
+       "li:nth-child(even) {",
+       "  background-color: pink;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a team list",
+     "html": "<p>Style the list with two rules:</p><ul><li>the <strong>first</strong> item: bold</li><li>the <strong>even</strong> items: a <strong>background-color</strong></li></ul><p>Do not change the HTML.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <ul>",
+      "      <li>Ann</li>",
+      "      <li>Ben</li>",
+      "      <li>Cal</li>",
+      "      <li>Dee</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "li {",
+       "  padding: 8px;",
+       "}"
+      ]
+     },
+     "hint": "Use li:first-child and li:nth-child(even).",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "li:first-child",
+       "prop": "font-weight",
+       "is": "bold",
+       "label": "The first item is bold",
+       "fail": "Add <code>font-weight: bold;</code> to an <code>li:first-child</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "li:last-child",
+       "prop": "font-weight",
+       "is": "normal",
+       "label": "The other items are not bold",
+       "fail": "Only the first item should be bold. Use <code>li:first-child</code>."
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "li:nth-child(even)",
+       "prop": "background-color",
+       "label": "The even items have a background colour",
+       "fail": "In styles.css, add <code>background-color: ...;</code> to the <code>li:nth-child(even)</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <ul>",
+      "      <li>Ann</li>",
+      "      <li>Ben</li>",
+      "      <li>Cal</li>",
+      "      <li>Dee</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "li {",
+       "  padding: 8px;",
+       "}",
+       "li:first-child {",
+       "  font-weight: bold;",
+       "}",
+       "li:nth-child(even) {",
+       "  background-color: skyblue;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-cursor",
+   "title": "The Cursor",
+   "summary": "Change the shape of the mouse pointer to show what people can do.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Change the pointer",
+     "html": "<p>The mouse pointer is also called the <strong>cursor</strong>. Its shape gives people a clue. A hand means you can click.</p><p>Links have a hand already. Buttons do not, so many websites add it.</p><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Buy</button>",
+      "    <p class=\"info\">",
+      "      What is this?",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  cursor: pointer;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Move the mouse over the button to see the hand. You need a mouse for this. A phone has no pointer.</li><li>Delete the <code>cursor</code> line and press Run. The hand is gone.</li></ul>",
+     "cheat": [
+      {
+       "code": "cursor: pointer;",
+       "say": "Shows a hand, for things you can click."
+      }
+     ],
+     "terms": [
+      {
+       "word": "cursor",
+       "say": "Sets how the mouse pointer looks over an element.",
+       "eg": "cursor: help;",
+       "mark": "cursor"
+      },
+      {
+       "word": "pointer",
+       "say": "The hand shape that shows you can click.",
+       "eg": "cursor: pointer;",
+       "mark": "pointer"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-cursor-shapes.svg",
+      "alt": "Four cursor shapes. default is an arrow. pointer is a hand, for things you can click. help is an arrow with a question mark. not-allowed is a circle with a line through it.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Other shapes",
+     "html": "<p>Here are some more values:</p><ul><li><code>help</code>: there is extra information</li><li><code>not-allowed</code>: you cannot use this now</li><li><code>wait</code>: the page is busy</li><li><code>zoom-in</code>: click to make it bigger</li></ul>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Buy</button>",
+      "    <p class=\"info\">",
+      "      What is this?",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  cursor: not-allowed;",
+       "}",
+       ".info {",
+       "  cursor: help;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Move the mouse over the button, then over the question.</li><li>Change <code>help</code> to <code>zoom-in</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "cursor: help;",
+       "say": "Shows a question mark."
+      },
+      {
+       "code": "cursor: not-allowed;",
+       "say": "Shows that you cannot click."
+      }
+     ],
+     "remember": [
+      "<code>cursor</code> only changes how the pointer looks. It does not make an element clickable.",
+      "Use <code>pointer</code> only on things people can click."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value shows a hand?",
+     "explain": "The value is pointer, even though the picture is a hand.",
+     "options": [
+      "pointer",
+      "click",
+      "finger",
+      "link"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A button is switched off for now. Which cursor fits best?",
+     "explain": "not-allowed tells people that they cannot use the button.",
+     "options": [
+      "not-allowed",
+      "pointer",
+      "zoom-in",
+      "help"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what happens when you move the mouse over the words and click. Choose your answer, then run it and try.",
+     "explain": "cursor only changes the shape of the pointer. It does not make the words a link.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"a\">Hello</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  font-size: 30px;",
+       "  cursor: pointer;",
+       "}"
+      ]
+     },
+     "options": [
+      "A hand shows, but the click does nothing",
+      "A new page opens",
+      "The arrow stays and nothing happens",
+      "The words turn blue"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules: a hand on buttons and a question mark on tips.",
+     "code": [
+      "button {",
+      "  [[cursor]]: [[pointer]];",
+      "}",
+      ".tip {",
+      "  cursor: [[help]];",
+      "}"
+     ],
+     "extra": [
+      "mouse",
+      "hand",
+      "question"
+     ],
+     "explain": "The property is cursor. pointer is the hand and help is the question mark."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no hand",
+     "html": "<p>The button should show a hand, but it shows the arrow. Fix the value.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Buy</button>",
+      "    <p class=\"info\">",
+      "      What is this?",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  cursor: hand;",
+       "}"
+      ]
+     },
+     "hint": "The value is not called hand.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "cursor",
+       "is": "pointer",
+       "label": "The button shows a hand",
+       "fail": "No hand yet. The value is <code>pointer</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Buy</button>",
+      "    <p class=\"info\">",
+      "      What is this?",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  cursor: pointer;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: useful cursors",
+     "html": "<p>Choose the right cursor for each part:</p><ul><li><code>button</code>: the hand</li><li><code>.info</code>: the question mark</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Buy</button>",
+      "    <p class=\"info\">",
+      "      What is this?",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "hint": "You need two rules, with the values pointer and help.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "cursor",
+       "is": "pointer",
+       "label": "The button shows a hand",
+       "fail": "Add <code>cursor: pointer;</code> to a <code>button</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": ".info",
+       "prop": "cursor",
+       "is": "help",
+       "label": "The question shows a question mark",
+       "fail": "Add <code>cursor: help;</code> to an <code>.info</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Buy</button>",
+      "    <p class=\"info\">",
+      "      What is this?",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  cursor: pointer;",
+       "}",
+       ".info {",
+       "  cursor: help;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "smooth-changes",
+   "title": "Smooth Changes",
+   "summary": "Make hover effects change smoothly with transition.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Slow it down",
+     "html": "<p>A hover style normally changes at once. <code>transition</code> makes it change <strong>smoothly</strong>.</p><p>Write the property to change, then the time in seconds. The <code>s</code> means seconds.</p><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  transition:",
+       "    background-color 1s;",
+       "}",
+       "button:hover {",
+       "  background-color: orange;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Move your mouse over the button (on a phone, tap it). The colour changes slowly.</li><li>Change <code>1s</code> to <code>0.3s</code> and press Run. It is quicker, but still smooth.</li></ul>",
+     "cheat": [
+      {
+       "code": "transition: color 0.3s;",
+       "say": "The text colour takes 0.3 seconds to change."
+      }
+     ],
+     "terms": [
+      {
+       "word": "transition",
+       "say": "Makes a style change smoothly, not all at once.",
+       "eg": "transition: color 0.3s;",
+       "mark": "transition"
+      },
+      {
+       "word": "Duration",
+       "say": "How long the change takes, in seconds.",
+       "eg": "0.3s",
+       "mark": "0.3s"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-transition-time.svg",
+      "alt": "A button that changes from navy to orange. With no transition it jumps from navy to orange at once. With transition 0.3s it goes through the colours in between, from 0 seconds to 0.3 seconds.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Change everything",
+     "html": "<p>If you write only a time, <strong>every</strong> style that can change smoothly will do so.</p><p>Put <code>transition</code> in the normal rule. Then it works when the mouse arrives <strong>and</strong> when it leaves.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  transition: 0.5s;",
+       "}",
+       "button:hover {",
+       "  background-color: orange;",
+       "  color: black;",
+       "  padding: 12px 48px;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Move your mouse over the button (on a phone, tap it). The colours and the size change together.</li><li>Move the <code>transition</code> line into the hover rule and press Run. Now the button jumps back when the mouse leaves.</li></ul>",
+     "cheat": [
+      {
+       "code": "transition: 0.5s;",
+       "say": "Every change takes half a second."
+      }
+     ],
+     "remember": [
+      "Write <code>transition</code> in the normal rule, not the <code>:hover</code> rule, so the change is smooth both ways.",
+      "The time needs a unit: <code>0.3s</code>, not <code>0.3</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the <code>0.3s</code> in <code>transition: color 0.3s;</code> mean?",
+     "explain": "This time is the duration: how long the change takes.",
+     "options": [
+      "The change takes 0.3 seconds",
+      "The change starts after 0.3 seconds",
+      "The text is 0.3 times as big",
+      "The change happens three times"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where should you write <code>transition</code>?",
+     "explain": "In the normal rule, it works when the mouse arrives and when it leaves.",
+     "options": [
+      "In the normal rule",
+      "In the hover rule only",
+      "In index.html",
+      "In the body rule"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what happens when the mouse is over the button. Choose your answer, then run it and try.",
+     "explain": "The transition only names color, so only the text changes slowly. The background jumps.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  transition: color 2s;",
+       "}",
+       "button:hover {",
+       "  background-color: green;",
+       "  color: yellow;",
+       "}"
+      ]
+     },
+     "options": [
+      "Green at once, then the text slowly turns yellow",
+      "Everything changes slowly",
+      "Everything changes at once",
+      "The text is yellow at once, then slowly green behind"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: the text colour changes in half a second.",
+     "code": [
+      "a {",
+      "  color: navy;",
+      "  [[transition]]: [[color]] [[0.5s]];",
+      "}",
+      "a:hover {",
+      "  color: red;",
+      "}"
+     ],
+     "extra": [
+      "transform",
+      "0.5",
+      "hover"
+     ],
+     "explain": "Write the property that changes, then the time with its unit."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: still jumping",
+     "html": "<p>The colour should change smoothly in half a second, but it jumps. Fix the <code>transition</code> value.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  transition: 0.5;",
+       "}",
+       "button:hover {",
+       "  background-color: orange;",
+       "}"
+      ]
+     },
+     "hint": "A time needs a unit.",
+     "checks": [
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "transition-duration",
+       "min": 0.5,
+       "max": 0.5,
+       "label": "The change takes 0.5 seconds",
+       "fail": "Add the unit for seconds: <code>0.5s</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  transition: 0.5s;",
+       "}",
+       "button:hover {",
+       "  background-color: orange;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a smooth button",
+     "html": "<p>Make this button feel smooth:</p><ul><li><code>button:hover</code>: a new <strong>background-color</strong></li><li><code>button</code>: a <strong>transition</strong> that takes between <code>0.2s</code> and <code>1s</code></li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}"
+      ]
+     },
+     "hint": "Put transition: 0.3s; in the button rule, and add a button:hover rule.",
+     "checks": [
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "background-color",
+       "over": "the button",
+       "label": "button:hover sets background-color",
+       "fail": "Add <code>background-color</code> to a <code>button:hover</code> rule."
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "transition-duration",
+       "min": 0.2,
+       "max": 1,
+       "label": "The button rule has a transition of 0.2s to 1s",
+       "fail": "Add <code>transition: 0.3s;</code> to the <code>button</code> rule, not the hover rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  transition:",
+       "    background-color 0.3s;",
+       "}",
+       "button:hover {",
+       "  background-color: orange;",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "transforms",
+   "title": "Transforms",
+   "summary": "Make things bigger, turn them and move them with transform.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Bigger and smaller",
+     "html": "<p><code>transform</code> changes the size, angle or place of an element. Start with <code>scale()</code>, which changes the size.</p><!--term--><!--term--><p><code>scale(2)</code> is twice as big and <code>scale(0.5)</code> is half as big.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\">Hi</div>",
+      "    <p>I stay here.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  width: 100px;",
+       "  margin: 40px;",
+       "  padding: 20px;",
+       "  background-color: gold;",
+       "  transition: 0.3s;",
+       "}",
+       ".a:hover {",
+       "  transform: scale(1.3);",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. Move your mouse over the box (on a phone, tap it). It grows.</li><li>The words under the box do not move.</li><li>Change <code>1.3</code> to <code>0.5</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "transform: scale(1.1);",
+       "say": "A little bigger than normal."
+      }
+     ],
+     "terms": [
+      {
+       "word": "transform",
+       "say": "Changes the size, angle or place of an element.",
+       "eg": "transform: scale(1.1);",
+       "mark": "transform"
+      },
+      {
+       "word": "scale()",
+       "say": "Makes an element bigger or smaller. 1 is the normal size.",
+       "eg": "scale(1.2)",
+       "mark": "scale"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-transform-types.svg",
+      "alt": "Four boxes. The first is normal. scale(1.3) makes the box bigger. rotate(20deg) turns it. translate(20px, 20px) moves it right and down. A dashed line shows where each box started.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Turn and move",
+     "html": "<p><code>rotate()</code> turns an element. <code>deg</code> means degrees, and a full turn is <code>360deg</code>.</p><p><code>translate()</code> moves an element. The first number moves it right and the second moves it down. Use a minus sign to go left or up.</p><!--term--><!--term-->",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\">Hi</div>",
+      "    <p>I stay here.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  width: 100px;",
+       "  margin: 40px;",
+       "  padding: 20px;",
+       "  background-color: gold;",
+       "  transition: 0.3s;",
+       "}",
+       ".a:hover {",
+       "  transform:",
+       "    translate(0, -10px)",
+       "    rotate(10deg);",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The box moves up and turns.</li><li>Two changes go in <strong>one</strong> <code>transform</code>, with a space between them.</li><li>Change <code>10deg</code> to <code>-10deg</code> and press Run. It turns the other way.</li></ul>",
+     "cheat": [
+      {
+       "code": "transform: rotate(10deg);",
+       "say": "Turns to the right (clockwise)."
+      },
+      {
+       "code": "transform: translate(0, -5px);",
+       "say": "Moves up 5px."
+      }
+     ],
+     "terms": [
+      {
+       "word": "rotate()",
+       "say": "Turns an element. The angle is in degrees.",
+       "eg": "rotate(10deg)",
+       "mark": "rotate"
+      },
+      {
+       "word": "translate()",
+       "say": "Moves an element across, then down.",
+       "eg": "translate(0, -5px)",
+       "mark": "translate"
+      }
+     ],
+     "remember": [
+      "A transform does not push other elements away.",
+      "Put all the changes in one <code>transform</code> line. A second <code>transform</code> line replaces the first."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value makes an element twice as big?",
+     "explain": "1 is the normal size, so 2 is twice as big.",
+     "options": [
+      "scale(2)",
+      "scale(200)",
+      "size(2)",
+      "rotate(2)"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does <code>translate(0, -10px)</code> do?",
+     "explain": "The second number moves down, so a minus number moves up.",
+     "options": [
+      "It moves the element up",
+      "It moves the element down",
+      "It moves the element left",
+      "It makes the element smaller"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict how the gold box looks. Choose your answer, then run it to check.",
+     "explain": "The second transform line replaces the first one, so the box is only turned.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\">Hi</div>",
+      "    <p>I stay here.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  width: 100px;",
+       "  margin: 40px;",
+       "  padding: 20px;",
+       "  background-color: gold;",
+       "  transform: scale(2);",
+       "  transform: rotate(10deg);",
+       "}"
+      ]
+     },
+     "options": [
+      "Turned a little, at its normal size",
+      "Twice as big and turned",
+      "Twice as big and not turned",
+      "Not changed at all"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rule: the picture turns a little and grows a little.",
+     "code": [
+      "img:hover {",
+      "  [[transform]]:",
+      "    [[rotate]](5deg)",
+      "    [[scale]](1.1);",
+      "}"
+     ],
+     "extra": [
+      "transition",
+      "turn",
+      "size"
+     ],
+     "explain": "Both changes go in one transform property."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: only half works",
+     "html": "<p>The box should be bigger <strong>and</strong> turned when the mouse is over it, but it only turns. Fix the hover rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\">Hi</div>",
+      "    <p>I stay here.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".a {",
+       "  width: 100px;",
+       "  margin: 40px;",
+       "  padding: 20px;",
+       "  background-color: gold;",
+       "}",
+       ".a:hover {",
+       "  transform: scale(1.3);",
+       "  transform: rotate(10deg);",
+       "}"
+      ]
+     },
+     "hint": "Put both changes in one transform, with a space between them.",
+     "checks": [
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": ".a",
+       "prop": "transform",
+       "over": "the box",
+       "label": "The box grows",
+       "fail": "Put <code>scale(1.3)</code> in the last <code>transform</code> line.",
+       "contains": "scale(1.3)"
+      },
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": ".a",
+       "prop": "transform",
+       "over": "the box",
+       "label": "The box turns",
+       "fail": "Put <code>rotate(10deg)</code> in the last <code>transform</code> line.",
+       "contains": "rotate(10deg)"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <div class=\"a\">Hi</div>",
+      "    <p>I stay here.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".a {",
+       "  width: 100px;",
+       "  margin: 40px;",
+       "  padding: 20px;",
+       "  background-color: gold;",
+       "}",
+       ".a:hover {",
+       "  transform:",
+       "    scale(1.3)",
+       "    rotate(10deg);",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a lift button",
+     "html": "<p>Make the button lift up when the mouse is over it:</p><ul><li><code>button:hover</code>: use <code>translate</code> to move it <strong>up</strong> by any number of <code>px</code></li><li><code>button</code>: a <strong>transition</strong> of <code>0.1s</code> to <code>1s</code></li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  margin: 20px;",
+       "}"
+      ]
+     },
+     "hint": "Up needs a minus sign on the second number: translate(0, -5px).",
+     "checks": [
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": "button",
+       "prop": "transform",
+       "over": "the button",
+       "label": "button:hover sets transform",
+       "fail": "Add <code>transform</code> to a <code>button:hover</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "button:hover\\b[^{}]*\\{[^}]*transform\\s*:[^;}]*(translate\\(\\s*-?[\\d.]+(px)?\\s*,\\s*-[\\d.]+px\\s*\\)|translateY\\(\\s*-[\\d.]+px\\s*\\))",
+       "label": "The button moves up",
+       "fail": "Write <code>translate(0, -5px)</code>. Check the minus sign, the comma and the <code>px</code>."
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "transition-duration",
+       "min": 0.1,
+       "max": 1,
+       "label": "The button rule has a transition of 0.1s to 1s",
+       "fail": "Add <code>transition: 0.3s;</code> to the <code>button</code> rule."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  padding: 12px 24px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  margin: 20px;",
+       "  transition: 0.3s;",
+       "}",
+       "button:hover {",
+       "  transform:",
+       "    translate(0, -5px);",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Check what you know about hover and effects, then build a button collection.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 review",
+     "html": "<p>Time to check what you have learned in Section 7.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a button collection.</li></ol><p>Good buttons give <strong>feedback</strong>. When the mouse or the Tab key reaches them, something changes.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Feedback",
+       "say": "A change that shows the page has noticed what you did.",
+       "eg": "button:hover",
+       "mark": ":hover"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-button-collection.svg",
+      "alt": "Five buttons, each shown in its normal state and with the mouse over it. Play changes colour, Grow gets bigger, Tilt turns, Jump moves up and Glow gets a shadow.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Give every button a <code>:hover</code> style and a <code>:focus</code> style.",
+      "Keep effects small and quick, so they do not distract the reader."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which selector helps people who use the Tab key?",
+     "explain": "The Tab key moves the focus, so use :focus.",
+     "options": [
+      "button:focus",
+      "button:hover",
+      "button:tab",
+      "button:first-child"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? <code>cursor: pointer</code> turns a paragraph into a link.",
+     "explain": "It only changes the shape of the pointer.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which selector gives a list stripes?",
+     "explain": "even picks items 2, 4, 6 and so on.",
+     "options": [
+      "li:nth-child(even)",
+      "li:first-child",
+      "li:nth-child(1)",
+      "li:hover"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line makes a change take a quarter of a second?",
+     "explain": "The property is transition, and the time needs the unit s.",
+     "options": [
+      "transition: 0.25s;",
+      "transform: 0.25s;",
+      "duration: 0.25s;",
+      "transition: 4s;"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value turns an element?",
+     "explain": "rotate uses degrees: deg.",
+     "options": [
+      "rotate(15deg)",
+      "scale(15)",
+      "translate(15px, 0)",
+      "turn(15)"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what happens when the mouse is over Play. Choose your answer, then run it and try.",
+     "explain": "Only the button under the mouse changes, and a transform does not push other elements away.",
+     "predict": true,
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Guess</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button>Play</button>",
+      "    <button>Stop</button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 24px;",
+       "  margin: 20px;",
+       "  transition: 1s;",
+       "}",
+       "button:hover {",
+       "  transform: scale(1.5);",
+       "}"
+      ]
+     },
+     "options": [
+      "Play grows slowly and Stop does not move",
+      "Both buttons grow slowly",
+      "Play grows at once and Stop does not move",
+      "Play grows and pushes Stop away"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules for a smooth link.",
+     "code": [
+      "a {",
+      "  color: navy;",
+      "  [[transition]]: color [[0.3s]];",
+      "}",
+      "a[[:hover]] {",
+      "  color: crimson;",
+      "}"
+     ],
+     "extra": [
+      "transform",
+      "0.3",
+      ".hover"
+     ],
+     "explain": "The transition goes in the normal rule, and the new colour goes in the hover rule."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules for a table with stripes and a clear focus.",
+     "code": [
+      "tr:[[nth-child]](odd) {",
+      "  background-color: silver;",
+      "}",
+      "a:[[focus]] {",
+      "  [[outline]]: 3px solid blue;",
+      "}"
+     ],
+     "extra": [
+      "first-child",
+      "tab",
+      "underline"
+     ],
+     "explain": "nth-child(odd) makes stripes. An outline shows the selected link."
+    },
+    {
+     "type": "code",
+     "title": "Project: button collection",
+     "html": "<p>Give each button its own hover effect. Move your mouse over the Goal to see one idea. Yours can be different.</p><ul><li><code>.a:hover</code>: a new <strong>background-color</strong></li><li><code>.b:hover</code>: gets bigger or smaller (<code>scale</code>)</li><li><code>.c:hover</code>: turns (<code>rotate</code>)</li><li><code>.d:hover</code>: moves (<code>translate</code>)</li><li><code>.e:hover</code>: a <strong>box-shadow</strong></li><li><code>button</code>: a hand <strong>cursor</strong> and a <strong>transition</strong> of <code>0.1s</code> to <code>1s</code></li><li><code>button:focus</code>: an <strong>outline</strong></li></ul><p><strong>Extra challenge:</strong> give one button two effects at the same time.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button class=\"a\">",
+      "      Play",
+      "    </button>",
+      "    <button class=\"b\">",
+      "      Grow",
+      "    </button>",
+      "    <button class=\"c\">",
+      "      Tilt",
+      "    </button>",
+      "    <button class=\"d\">",
+      "      Jump",
+      "    </button>",
+      "    <button class=\"e\">",
+      "      Glow",
+      "    </button>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 20px;",
+       "  padding: 12px 20px;",
+       "  margin: 10px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "}"
+      ]
+     },
+     "hint": "Do one button at a time. Press Run and test it before you start the next one.",
+     "checks": [
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": ".a",
+       "prop": "background-color",
+       "over": "each button",
+       "label": "Play changes colour (.a:hover)",
+       "fail": "Add <code>background-color</code> to an <code>.a:hover</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "\\.b:hover\\b[^{}]*\\{[^}]*transform\\s*:[^;}]*scale\\(\\s*[\\d.]+\\s*\\)",
+       "label": "Grow changes size (.b:hover)",
+       "fail": "Add <code>transform: scale(1.2);</code> to a <code>.b:hover</code> rule."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "\\.c:hover\\b[^{}]*\\{[^}]*transform\\s*:[^;}]*rotate\\(\\s*-?[\\d.]+(deg|turn)\\s*\\)",
+       "label": "Tilt turns (.c:hover)",
+       "fail": "Add <code>transform: rotate(8deg);</code> to a <code>.c:hover</code> rule. Remember <code>deg</code>."
+      },
+      {
+       "type": "code_has",
+       "file": "styles.css",
+       "pattern": "\\.d:hover\\b[^{}]*\\{[^}]*transform\\s*:[^;}]*translate[XY]?\\([^)]*\\d(px|em|rem|%)",
+       "label": "Jump moves (.d:hover)",
+       "fail": "Add <code>transform: translate(0, -5px);</code> to a <code>.d:hover</code> rule."
+      },
+      {
+       "type": "hover_rule",
+       "file": "styles.css",
+       "selector": ".e",
+       "prop": "box-shadow",
+       "over": "each button",
+       "label": "Glow gets a shadow (.e:hover)",
+       "fail": "Add <code>box-shadow: 0 0 16px orange;</code> to an <code>.e:hover</code> rule.",
+       "contains": "px"
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "cursor",
+       "is": "pointer",
+       "label": "All five buttons show a hand",
+       "fail": "Add <code>cursor: pointer;</code> to the <code>button</code> rule.",
+       "count": 5
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "transition-duration",
+       "min": 0.1,
+       "max": 1,
+       "label": "All five buttons change smoothly (0.1s to 1s)",
+       "fail": "Add <code>transition: 0.3s;</code> to the <code>button</code> rule.",
+       "count": 5
+      },
+      {
+       "type": "css_rule",
+       "file": "styles.css",
+       "selector": "button:focus",
+       "prop": "outline",
+       "label": "The selected button has an outline (button:focus)",
+       "fail": "In styles.css, add <code>outline: ...;</code> to the <code>button:focus</code> rule.",
+       "contains": "px"
+      },
+      {
+       "type": "computed",
+       "selector": "button",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The text on the buttons is easy to read (4.5:1)",
+       "fail": "The contrast is below 4.5:1. Make the text darker or the background lighter (or the other way round).",
+       "count": 5
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My page</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <button class=\"a\">",
+      "      Play",
+      "    </button>",
+      "    <button class=\"b\">",
+      "      Grow",
+      "    </button>",
+      "    <button class=\"c\">",
+      "      Tilt",
+      "    </button>",
+      "    <button class=\"d\">",
+      "      Jump",
+      "    </button>",
+      "    <button class=\"e\">",
+      "      Glow",
+      "    </button>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "button {",
+       "  font-size: 20px;",
+       "  padding: 12px 20px;",
+       "  margin: 10px;",
+       "  color: white;",
+       "  background-color: navy;",
+       "  cursor: pointer;",
+       "  transition: 0.3s;",
+       "}",
+       "button:focus {",
+       "  outline: 3px solid orange;",
+       "}",
+       ".a:hover {",
+       "  background-color: crimson;",
+       "}",
+       ".b:hover {",
+       "  transform: scale(1.2);",
+       "}",
+       ".c:hover {",
+       "  transform: rotate(-8deg);",
+       "}",
+       ".d:hover {",
+       "  transform:",
+       "    translate(0, -5px);",
+       "}",
+       ".e:hover {",
+       "  box-shadow:",
+       "    0 0 16px orange;",
+       "}"
+      ]
+     },
+     "project": true
+    }
+   ]
+  }
+ ]
+}

@@ -450,7 +450,7 @@ main {
   width: 100%;
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: 24px var(--pad) 48px;
+  padding: 12px var(--pad) 48px;   /* 12px under the header at every width (Mark, 22 Dec 2026) */
 }
 
 h1 {
@@ -1833,8 +1833,8 @@ html.js .print-btn {
 }
 
 /* ---------- Previous and Next buttons ----------
-   Two solid buttons of the same size, side by side at every width (Mark, 22 Dec 2026). Resting: raised on a drop shadow.
-   Mouse over, keyboard focus or a press on a touch screen: the shadow goes and the button sinks into the page.
+   Two solid buttons of the same size, side by side at every width (Mark, 22 Dec 2026). A slight shadow, no movement.
+   Mouse over, keyboard focus or a press on a touch screen: the shadow goes, the fill turns a clearly lighter slate, and the arrow stretches.
    Long titles are shortened by generate.py (nav_title). */
 
 .guide-nav {
@@ -1846,7 +1846,7 @@ html.js .print-btn {
 
 .guide-nav-link {
   --nav-fill: #2f4f6f;
-  --nav-fill-on: #243d57;
+  --nav-fill-on: #41729f;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   column-gap: 10px;
@@ -1855,13 +1855,13 @@ html.js .print-btn {
   padding: 10px 12px;
   border-radius: 8px;
   background: var(--nav-fill);
-  box-shadow: 0 4px 0 rgba(15, 30, 48, 0.18), 0 8px 18px rgba(15, 30, 48, 0.28);
   text-decoration: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: box-shadow 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
 }
-:root:not([data-theme="light"]) .guide-nav-link { --nav-fill: #17525a; --nav-fill-on: #104047; }
+:root:not([data-theme="light"]) .guide-nav-link { --nav-fill: #2f4f6f; --nav-fill-on: #41729f; }
 
 .guide-nav-next {
   grid-column: 2;                   /* a lone Next button keeps its place on the right */
@@ -1905,10 +1905,12 @@ html.js .print-btn {
 }
 
 .guide-nav-link:active,
-.guide-nav-link:focus-visible { background: var(--nav-fill-on); box-shadow: 0 0 0 rgba(15, 30, 48, 0); transform: translateY(4px); }
+.guide-nav-link:focus-visible { background: var(--nav-fill-on); box-shadow: none; }
+.guide-nav-link:is(:active, :focus-visible) .guide-nav-label { color: #fff; }
 .guide-nav-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (hover: hover) {
-  .guide-nav-link:hover { background: var(--nav-fill-on); box-shadow: 0 0 0 rgba(15, 30, 48, 0); transform: translateY(4px); }
+  .guide-nav-link:hover { background: var(--nav-fill-on); box-shadow: none; }
+  .guide-nav-link:hover .guide-nav-label { color: #fff; }
 }
 
 /* Phones: smaller titles, and a third line on the narrowest screens, so shortened titles are never cut off. */
@@ -7096,6 +7098,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .hc-goalbtn:focus-visible { outline: 3px solid #1d5fa6; outline-offset: 2px; }
 .hc-goalwrap[hidden] { display: none; }
 .hc-goalframe { height: 180px; border-style: dashed; pointer-events: none; }
+.hc-goalframe.is-live { pointer-events: auto; }   /* a task with a hover check: the Goal shows its hover style */
 @media (min-width: 1024px) { .hc-goalframe { height: 200px; } }
 .hc-full .hc-goalframe { height: 160px; }
 .hc-goalnote { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted, var(--text)); }
@@ -8196,6 +8199,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-grip:hover::after { background: var(--xl-green); }
 .xl-cell { position: relative; overflow: hidden; white-space: nowrap; text-overflow: clip; color: var(--text); background: var(--surface); cursor: cell; }
 .xl-cell .xl-v { display: block; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.xl-cell.xl-sp .xl-v { white-space: pre; }   /* text with extra spaces (Excel Advanced, Section 2) */
 .xl-k-number .xl-v { text-align: right; font-variant-numeric: tabular-nums; }
 .xl-k-bool .xl-v, .xl-k-error .xl-v { text-align: center; }
 .xl-k-error { color: #dc2626; font-weight: 700; }

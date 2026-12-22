@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Without a transition a button jumps from navy to orange. With a transition it changes step by step in 0.3 seconds</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Jump or smooth change?</text>
+  <text x="20" y="88" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">No transition</text>
+  <text x="20" y="224" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">transition: 0.3s</text>
+  <rect x="20" y="104" width="112" height="60" rx="8" fill="#000080" stroke="#1e293b" stroke-width="2"/>
+  <rect x="142" y="104" width="112" height="60" rx="8" fill="#ffa500" stroke="#1e293b" stroke-width="2"/>
+  <rect x="264" y="104" width="112" height="60" rx="8" fill="#ffa500" stroke="#1e293b" stroke-width="2"/>
+  <rect x="386" y="104" width="112" height="60" rx="8" fill="#ffa500" stroke="#1e293b" stroke-width="2"/>
+  <rect x="508" y="104" width="112" height="60" rx="8" fill="#ffa500" stroke="#1e293b" stroke-width="2"/>
+  <rect x="20" y="240" width="112" height="60" rx="8" fill="#000080" stroke="#1e293b" stroke-width="2"/>
+  <rect x="142" y="240" width="112" height="60" rx="8" fill="#402960" stroke="#1e293b" stroke-width="2"/>
+  <rect x="264" y="240" width="112" height="60" rx="8" fill="#805240" stroke="#1e293b" stroke-width="2"/>
+  <rect x="386" y="240" width="112" height="60" rx="8" fill="#bf7c20" stroke="#1e293b" stroke-width="2"/>
+  <rect x="508" y="240" width="112" height="60" rx="8" fill="#ffa500" stroke="#1e293b" stroke-width="2"/>
+  <path d="M20 330H616" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="20" y="364" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">0s</text>
+  <text x="320" y="364" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">time</text>
+  <text x="620" y="364" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">0.3s</text>
+  <text x="320" y="416" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The browser fills in the colours in between.</text>
+  <text x="320" y="448" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The mouse is over the button from 0s.</text>
+</svg>
