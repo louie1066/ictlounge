@@ -881,6 +881,98 @@ def section_8():
     write("css-photo-gallery.svg", svg("A photo gallery with four photos in one row on a wide screen and two rows on a phone", parts))
 
 
+def section_9():
+    """Section 9, Final Project: Page Makeover (new files css-style-guide.svg and so on)."""
+    ICE, NAVY, GOLD, INDIGO, HOT = "#f0ffff", "#000080", "#ffd700", "#4b0082", "#ff69b4"
+    BRIGHT = {"page": ICE, "text": NAVY, "head": NAVY, "title": "#ffffff", "link": GOLD, "card": "#ffffff", "line": "#94a3b8", "btn": GOLD, "ink": NAVY, "rx": 10}
+    DARK = {"page": "#000000", "text": "#ffffff", "head": INDIGO, "title": "#ffffff", "link": HOT, "card": "#222222", "line": HOT, "btn": HOT, "ink": "#000000", "rx": 0}
+    PLAIN = {"page": "#ffffff", "text": "#000000", "head": "none", "title": "#000000", "link": "#0000ee", "card": "none", "line": "none", "btn": "#e5e7eb", "ink": "#000000", "rx": 0}
+
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    def rect(x, y, w, h, fill, stroke="none", sw=0, rx=0):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+
+    def club(x, y, w, k, bodyk=None, mono=False):
+        """A small Pet Club page, w wide and w * 1.05 high. k: the colours of the parts."""
+        h, cw = w * 1.05, (w - 40) / 3
+        fs = max(20, w * 0.1)
+        out = [rect(x, y, w, h, k["page"], INK, 3), rect(x + 2, y + 2, w - 4, h * 0.36, k["head"]),
+               text(x + 12, y + h * 0.17, "Pet Club", size=fs, bold=True, anchor="start", fill=k["title"], mono=mono),
+               text(x + 12, y + h * 0.31, "Home  Pets", size=20, anchor="start", fill=k["link"], mono=mono)]
+        for i, n in enumerate(("Dog", "Cat", "Fish")):
+            cx = x + 10 + i * (cw + 10)
+            out += [rect(cx, y + h * 0.43, cw, h * 0.26, k["card"], k["line"], 2, k["rx"]), text(cx + cw / 2, y + h * 0.43 + h * 0.13 + 7, n, size=20, bold=True, fill=k["text"], mono=mono)]
+        return out + [rect(x + 10, y + h * 0.77, w * 0.4, h * 0.17, k["btn"], INK if k is PLAIN else "none", 1, k["rx"] / 2), text(x + 10 + w * 0.2, y + h * 0.77 + h * 0.085 + 7, "Join", size=20, bold=True, fill=k["ink"], mono=mono)]
+
+    # 1. Style guide
+    parts = [head("Plan first, then style"), rect(20, 64, 290, 366, "#fffbeb", "#b45309", 3, 12), text(165, 100, "Style guide", size=26, bold=True)]
+    for i, (c, n, use) in enumerate([(ICE, "azure", "page"), (NAVY, "navy", "text, header"), (GOLD, "gold", "accent")]):
+        y = 118 + i * 62
+        parts += [rect(38, y, 50, 50, c, INK, 2, 8), text(102, y + 22, n, size=22, bold=True, anchor="start"), text(102, y + 46, use, size=20, anchor="start", fill=LINE)]
+    parts += [text(38, 336, "Font:", size=22, bold=True, anchor="start"), f'<text x="110" y="336" font-size="22" font-family="Verdana, \'DejaVu Sans\', sans-serif" fill="{INK}">Verdana</text>',
+              text(38, 376, "Spacing:", size=22, bold=True, anchor="start"), text(146, 376, "20px", size=22, anchor="start"), rect(38, 392, 60, 10, "#b45309"),
+              arrow("M320 240H352", width=6), *club(366, 110, 254, BRIGHT), text(493, 412, "The page follows it", size=22, bold=True),
+              text(320, 466, "Few colours, one font, the same spacing.", size=22, bold=True)]
+    write("css-style-guide.svg", svg("A style guide with three colours, a font and a spacing, and the page that follows it", parts))
+
+    # 2. Inherit
+    parts = [head("What inherits from body?"), *code_panel(20, 62, 600, 92, [css_line("body", "color", "navy"), css_line("body", "font-family", "Verdana")], size=23, pad=12)]
+    parts += [arrow("M165 160V188", width=5), rect(20, 196, 290, 200, "#ecfdf5", GREEN[1], 3, 12), text(165, 228, "Inherit the style", size=22, bold=True, fill=GREEN[1])]
+    parts += [text(165, 272, "Heading", size=30, bold=True, fill=NAVY), text(165, 314, "Paragraph text", size=22, fill=NAVY), text(165, 354, "List item", size=22, fill=NAVY)]
+    parts += [rect(330, 196, 290, 200, "#fff7ed", AMBER[1], 3, 12), text(475, 228, "Keep their own", size=22, bold=True, fill=AMBER[1]),
+              '<text x="475" y="282" font-size="24" font-family="Arial, sans-serif" text-anchor="middle" fill="#0000ee" text-decoration="underline">A link</text>',
+              rect(415, 312, 120, 48, "#e5e7eb", "#475569", 2, 5), text(475, 343, "A button", size=20, fill="#000000")]
+    parts += [text(320, 432, "Give links and buttons their own rules.", size=22, bold=True), text(320, 462, "A link takes the font, but keeps its own colour.", size=20, fill=LINE)]
+    write("css-inherit.svg", svg("Headings, paragraphs and list items inherit the colour of body. Links and buttons need their own rules", parts))
+
+    # 3. Order of a makeover
+    parts = [head("Style a page in this order")]
+    one = {**PLAIN, "page": ICE, "text": NAVY, "title": NAVY}
+    two = {**one, "head": NAVY, "title": "#ffffff", "link": GOLD, "card": "#ffffff", "line": "#94a3b8"}
+    for i, (k, n, a, b) in enumerate([(one, "1. Base", "body: font", "and colours"), (two, "2. Big parts", "header", "and cards"), (BRIGHT, "3. Details", "links, button", "and corners")]):
+        x = 14 + i * 212
+        kk = {**k, "link": "#0000ee"} if i == 0 else ({**k, "link": "#6b7cff"} if i == 1 else k)
+        parts += [*club(x, 76, 188, kk), text(x + 94, 318, n, size=24, bold=True), text(x + 94, 350, a, size=21), text(x + 94, 376, b, size=21)]
+        if i < 2:
+            parts.append(arrow(f"M{x + 189} 175H{x + 209}", width=5))
+    parts.append(text(320, 440, "Press Run after every rule.", size=24, bold=True))
+    write("css-makeover-order.svg", svg("Style a page in three steps: base styles, big parts, small details", parts))
+
+    # 4. One HTML, two stylesheets
+    parts = [head("One HTML page, two looks"), box(210, 58, 220, 48, BLUE, rx=8), text(320, 90, "index.html", size=24, bold=True, mono=True),
+             arrow("M250 110L185 142", width=5), arrow("M390 110L455 142", width=5), *club(34, 152, 252, BRIGHT), *club(354, 152, 252, DARK, mono=True),
+             text(160, 446, "bright styles.css", size=22, bold=True), text(480, 446, "dark styles.css", size=22, bold=True)]
+    write("css-two-makeovers.svg", svg("The same HTML page with a bright stylesheet and with a dark stylesheet", parts))
+
+    # 5. Four checks
+    parts = [head("Four checks for every page")]
+    for i, (n, note) in enumerate([("1. Contrast", "easy to read"), ("2. Phone width", "nothing squashed"), ("3. Hover", "changes under the mouse"), ("4. Focus", "Tab shows an outline")]):
+        x, y = 20 + (i % 2) * 310, 60 + (i // 2) * 208
+        parts += [rect(x, y, 290, 192, "#f1f5f9", "#475569", 3, 12), text(x + 145, y + 34, n, size=24, bold=True), text(x + 145, y + 178, note, size=21)]
+        if i == 0:
+            parts += [rect(x + 20, y + 56, 118, 60, "#ffffff", INK, 2, 6), text(x + 79, y + 96, "Hello", size=28, bold=True, fill="#d1d5db"), text(x + 79, y + 145, "no", size=22, bold=True, fill=RED[1]),
+                      rect(x + 152, y + 56, 118, 60, "#ffffff", INK, 2, 6), text(x + 211, y + 96, "Hello", size=28, bold=True, fill=NAVY), text(x + 211, y + 145, "yes", size=22, bold=True, fill=GREEN[1])]
+        elif i == 1:
+            parts += [rect(x + 100, y + 48, 90, 104, "#ffffff", INK, 4, 10)] + [rect(x + 110 + (j % 2) * 37, y + 58 + (j // 2) * 42, 32, 36, GOLD, INK, 2, 4) for j in range(3)]
+        elif i == 2:
+            parts += [rect(x + 20, y + 68, 110, 52, GOLD, INK, 2, 6), text(x + 75, y + 102, "Join", size=24, bold=True), rect(x + 160, y + 68, 110, 52, "#fb923c", INK, 2, 6), text(x + 215, y + 102, "Join", size=24, bold=True),
+                      f'<path transform="translate({x + 246} {y + 100}) scale(1.5)" d="M0 0V24L6 18L10 28L15 26L11 16H19Z" fill="#ffffff" stroke="{INK}" stroke-width="2"/>']
+        else:
+            parts += [rect(x + 20, y + 68, 110, 52, GOLD, INK, 2, 6), text(x + 75, y + 102, "Join", size=24, bold=True), rect(x + 150, y + 58, 130, 72, "none", "#c2410c", 6, 8), rect(x + 160, y + 68, 110, 52, GOLD, INK, 2, 6), text(x + 215, y + 102, "Help", size=24, bold=True)]
+    write("css-page-checks.svg", svg("Four checks for a page: contrast, phone width, hover and focus", parts))
+
+    # 6. The makeover steps
+    parts = [head("The makeover steps")]
+    for i, (n, note, col) in enumerate([("Plan", "write a style guide", BLUE), ("Style", "body, big parts, details", PURPLE), ("Check", "contrast, phone, Tab", GREEN), ("Fix", "one thing at a time", AMBER)]):
+        x, y = [(20, 80), (340, 80), (340, 280), (20, 280)][i]
+        parts += [box(x, y, 280, 116, col, rx=14, sw=4), text(x + 140, y + 48, f"{i + 1}. {n}", size=30, bold=True, fill=col[1]), text(x + 140, y + 86, note, size=22)]
+    parts += [arrow("M302 138H336", width=6), arrow("M480 200V274", width=6), arrow("M338 316H304", width=6), arrow("M302 362H336", width=6),
+              text(320, 446, "After a fix, check the page again.", size=24, bold=True)]
+    write("css-makeover-loop.svg", svg("Plan, style, check and fix. After a fix, check again", parts))
+
+
 def web_layers():
     """The three layers of a web page (new file css-web-layers.svg): JavaScript on top, CSS in the middle, HTML at the bottom."""
     rows = [(70, AMBER, "JavaScript", "behaviour: what the page does", "A button that adds to a score"),
@@ -931,5 +1023,6 @@ if __name__ == "__main__":
     section_6()
     section_7()
     section_8()
+    section_9()
     web_layers()
     colour_names()
