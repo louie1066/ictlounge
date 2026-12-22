@@ -4575,14 +4575,15 @@ def blog_index_content():
 BLOG_HERO = {"post": "the-bbc-micro-and-the-zx-spectrum", "image": "images/blog/bbc-spectrum-keys.webp",
              "alt": "The keyboard of a BBC Micro home computer, with black keys and a row of red function keys along the top",
              "caption": "a BBC Micro"}
-BLOG_VISIBLE = 9   # article cards shown under the lead article before the "Show more articles" fold
+BLOG_VISIBLE = 12   # article cards shown before the "Show more articles" fold (12 fills rows of 4 or 3)
 
 
-def blog_stories(posts, root, href, meta=None):
-    """The newest article large, then the others as cards."""
+def blog_stories(posts, root, href, meta=None, lead=True):
+    """The newest article large (lead), then the others as cards. lead=False: every article is a card."""
     meta = meta or blog_label
     card = lambda p, kind: story_card(href(p), p["image"], p["image_alt"], p["title"], meta(p), p["summary"], root, kind)
-    return card(posts[0], "lead") + (story_grid([card(p, "card") for p in posts[1:]], BLOG_VISIBLE, "Show more articles", "Show fewer articles") if posts[1:] else "")
+    top, rest = (card(posts[0], "lead"), posts[1:]) if lead else ("", posts)
+    return top + (story_grid([card(p, "card") for p in rest], BLOG_VISIBLE, "Show more articles", "Show fewer articles") if rest else "")
 
 
 def blog_category_content(key):
@@ -4595,7 +4596,7 @@ def blog_category_content(key):
     elif top10:
         listing = vga_console_cards(posts)
     else:
-        listing = blog_stories(posts, "../../", lambda p: f'{p["id"]}.html', lambda p: f'{long_date(p["published"])}, {p["minutes"]} min read')
+        listing = blog_stories(posts, "../../", lambda p: f'{p["id"]}.html', lambda p: f'{long_date(p["published"])}, {p["minutes"]} min read', lead=False)
     timeline = next((tl for tl in live_timelines() if tl["slug"] == category.get("timeline")), None)
     link = ""
     if timeline:
