@@ -3783,19 +3783,6 @@ def vga_crumb_mid(key):
     return f'<a href="../{VGA_LANDING["slug"]}/index.html">{VGA_LANDING["label"]}</a> / ' if key == VGA_LANDING["category"] else ""
 
 
-def vga_console_cards(posts, prefix="", root="../../"):
-    """One card per console, in the VGA_CONSOLES order: a photo and the console's name (no description, Mark 21 Dec 2026).
-    Used on the Top 10 Bestselling Games page only (the Video Game Articles page above it lists article series, Mark 22 Dec 2026)."""
-    by_id = {p["id"]: p for p in posts}
-    order = [(i, n) for i, n in VGA_CONSOLES if i in by_id] + [(p["id"], p["title"]) for p in posts if p["id"] not in dict(VGA_CONSOLES)]
-    cards = []
-    for pid, name in order:
-        image, alt = VGA_CARD_IMAGES.get(pid, (by_id[pid]["image"], by_id[pid]["image_alt"]))
-        cards.append(f'<a class="console" href="{prefix}{pid}.html"><img src="{root}{image}" alt="{esc(alt)}" width="400" height="300" loading="lazy" decoding="async">'
-                     f'<span class="console-name" role="heading" aria-level="3">{esc(name)}</span></a>')
-    return f'<div class="consoles">{"".join(cards)}</div>'
-
-
 # Previous / Next on the section landing pages, in header menu order: (rel, label, title, href from that page).
 NEWS_PAGERS = {
     "news": [("prev", "Previous", "Home", "../index.html"), ("next", "Next", "Gaming News", "../gaming/index.html")],
@@ -4908,9 +4895,9 @@ def blog_category_content(key, page=1):
     top10 = key == VGA_LANDING["category"]
     if not posts:
         listing = '<p class="lx-note">The first article in this category is coming soon.</p>'
-    elif top10:
-        listing = vga_console_cards(posts)
     else:
+        if top10:   # the Mega Drive card keeps its own picture
+            posts = [dict(x, image=VGA_CARD_IMAGES[x["id"]][0], image_alt=VGA_CARD_IMAGES[x["id"]][1]) if x["id"] in VGA_CARD_IMAGES else x for x in posts]
         listing = blog_stories(posts, "../../", lambda p: f'{p["id"]}.html', lambda p: f'{long_date(p["published"])}, {p["minutes"]} min read', lead=False, page=page)
     timeline = next((tl for tl in live_timelines() if tl["slug"] == category.get("timeline")), None)
     link = ""
