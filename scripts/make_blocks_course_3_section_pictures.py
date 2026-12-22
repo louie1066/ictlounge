@@ -66,4 +66,20 @@ for y, snow in ((190, True), (264, False)):          # a snowman ahead means tur
         p.line(f"M{x0 + 26} {cy}H{x0 + 2 * S - 8}", stroke=BLUE[1]); p.rect(294, y + 4, 172, 54, BLUE, 12); p.text(380, y + 41, "Walk", 30, True)
 c.add(3, "section-3-this-or-that.svg", p)
 
+# 4 Moves with a Number
+p = Pic("A move that says repeat number, forward, then turn right. My move 2 walks two squares and my move 5 walks five squares")
+PINK = ("#fce7f3", "#be185d")
+p.rect(14, 14, 452, 122, PINK, 14); p.text(34, 52, "My move (number)", 30, True, anchor="start")
+p.rect(34, 68, 262, 56, AMBER, 10); p.text(165, 105, "Repeat number", 30, True)
+p.rect(308, 68, 146, 56, GREEN, 10); p.text(381, 105, "Turn right", 28, True)
+S = 62
+for y, n in ((156, 2), (252, 5)):                    # the same move with two different numbers
+    p.rect(14, y, 72, 62, PINK, 12); p.text(50, y + 45, str(n), 40, True)
+    board(p, 94, y, 6, 1, S)
+    cy, x0, x1 = y + S / 2, 94 + S / 2, 94 + n * S + S / 2
+    p.line(f"M{x0 + 26} {cy}H{x1 - 24}", stroke=BLUE[1])
+    p.circle(x0, cy, 21, ("#1f2937", "#0f2a44"), 3); p.poly([(x0 + 12, cy), (x0 - 7, cy - 11), (x0 - 7, cy + 11)], ("#facc15", "#facc15"), 1)
+    p.tick(x1, cy, 19)
+c.add(4, "section-4-number.svg", p)
+
 c.patch()
