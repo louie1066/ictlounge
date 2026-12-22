@@ -5565,8 +5565,14 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # the cells in "refers", such as B2:B9) and uses_name (the formula in "cell" uses the name "name"). A sheet with "names": true shows Define Name,
 # Name Manager and Undo and lets the Name Box name cells, "named": {"Sold": "B2:B9"} starts with names, and solution lines like
 # "Name B2:B9 as Sold" or "Delete name Sold" make them.
+# Section 7: a sheet with "sort" and "custom": true has Text Filters, two tests joined by And or Or, and Add Level in the Sort box ("Filter A1:E9 by D:
+# between 10 and 20", "Filter A1:E9 by B: begins with K", "Sort A2:E9 by B: A to Z, then by D: Largest to Smallest"); a sorted check takes "then":
+# [{"by", "order"}] and a filtered check's "where" takes "join", "op2" and "value2", or a list of tests that must all pass. "valid": true adds the Data
+# Tools group, "dv" starts with rules, lines like "Validate C2:C7: whole number between 1 and 8" and "Error alert C2:C7 (stop): ..." make them, and
+# validation checks them ("is": {"type": "list", "items": [...]} or {"type": "whole", "op": "between", "a": 1, "b": 8}, with "style" and "msg": true).
 SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type",
-                     "named_range", "uses_name"}
+                     "named_range", "uses_name", "validation"}
+SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
 SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
@@ -5656,7 +5662,7 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
-                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
+                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
                                if check["type"] in ("sorted", "filtered") else r"[A-Z]{1,2}[1-9]\d?")
                     if check["type"] == "chart":
                         kinds = [check["kind"]] if isinstance(check.get("kind"), str) else check.get("kind", [])
@@ -5671,12 +5677,16 @@ def load_pycourse(slug):
                     if check["type"] == "cond_format" and not (check.get("rule") in ("gt", "lt", "eq") and isinstance(check.get("value"), (int, float, str)) and str(check.get("value")) != ""
                                                                 and check.get("style", "red") in ("red", "yellow", "green") and (step.get("sheet") or {}).get("cond")):
                         sys.exit(f"{where}: a cond_format check needs \"rule\" (gt, lt or eq), a \"value\", \"style\" red, yellow or green if given, and a sheet with \"cond\": true")
+                    if check["type"] == "validation" and not ((step.get("sheet") or {}).get("valid") and isinstance(check.get("is"), dict) and
+                                                              (check["is"].get("type") == "list" and check["is"].get("items") or check["is"].get("type") in ("whole", "decimal") and check["is"].get("op") and "a" in check["is"])):
+                        sys.exit(f"{where}: a validation check needs a sheet with \"valid\": true and \"is\" with type list and items, or type whole or decimal with op, a and b")
                     if check["type"] == "format" and not (isinstance(check.get("is"), dict) and check["is"] and set(check["is"]) <= SHEET_FORMAT_KEYS):
                         sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(SHEET_FORMAT_KEYS))}")
                     if check["type"] == "sorted" and not (re.fullmatch(r"[A-Z]", str(check.get("by", ""))) and check.get("order") in ("asc", "desc")):
                         sys.exit(f"{where}: a sorted check needs \"by\" (a column letter) and \"order\" (\"asc\" or \"desc\")")
-                    if check["type"] == "filtered" and "where" in check and not (check["where"] == "all" or isinstance(check["where"], dict) and re.fullmatch(r"[A-Z]", str(check["where"].get("col", "")))
-                                                                               and (isinstance(check["where"].get("in"), list) or check["where"].get("op") in ("=", "<>", ">", ">=", "<", "<=") and isinstance(check["where"].get("value"), (int, float)))):
+                    if check["type"] == "filtered" and "where" in check and check["where"] != "all" and not all(
+                            isinstance(w, dict) and re.fullmatch(r"[A-Z]", str(w.get("col", ""))) and (isinstance(w.get("in"), list) or w.get("op") in SHEET_FILTER_OPS and isinstance(w.get("value"), (int, float, str)))
+                            for w in (check["where"] if isinstance(check["where"], list) else [check["where"]])):
                         sys.exit(f"{where}: a filtered check's \"where\" is \"all\", {{\"col\", \"in\": [values]}} or {{\"col\", \"op\", \"value\"}}")
                     if check["type"] in ("sorted", "filtered") and not (step.get("sheet") or {}).get("sort"):
                         sys.exit(f"{where}: a {check['type']} check needs a sheet with \"sort\": true")
@@ -6122,8 +6132,8 @@ def pc_sheet(sheet):
 def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
-    if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf"):
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "insdel": False, "names": False, "csv": ""})
+    if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf") or sheet.get("dv"):
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "valid": False, "insdel": False, "names": False, "csv": ""})
     return pc_sheet_table(sheet, "Solution")
 
 

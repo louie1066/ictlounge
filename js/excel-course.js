@@ -11,6 +11,8 @@
    4c. Sorting and filtering: Excel's sort order, whole rows move with their formats, filter arrows and hidden rows
    5. Checks for Submit: value, uses_function, uses_refs, absolute_ref, text, format, sorted, filtered
    6. Colours for formulas in code boxes and the cheat sheet
+   4f. Data validation rules and Custom Filters (Excel for IGCSE ICT, Section 7): a sheet with "custom": true (and "sort": true) has Text
+   Filters, And / Or and Add Level; "valid": true adds the Data Tools group; "dv" gives starting rules. Check: validation.
    7. The spreadsheet on the page: Name Box, formula bar, grid, typing in cells, Show formulas, column widths,
       selecting a range, copy and paste, the fill handle, Fill down and Fill right (references change as in Excel)
    8. Task editor (Submit, Reset, Undo reset) and examples on the page ([data-xl-sheet])
@@ -1008,11 +1010,15 @@
   function rowsOf(b) { var out = []; for (var r = b.r1; r <= b.r2; r++) { out.push(r); } return out; }
   /* The changes that sort the rows of box b (data only, no header) by column col: [[key, raw, formats]]. rows: the rows that take part
      (the rows a filter shows; all of b if left out). Equal values keep their order. Formulas move as if copied to their new row. */
-  function sortChanges(cells, fmts, b, col, desc, rows) {
+  function sortChanges(cells, fmts, b, col, desc, rows, more) {   // more: the levels under the first one, [{col, desc}] ("Then by" in the Sort box)
     var sh = makeSheet(cells);
     rows = rows || rowsOf(b);
-    var items = rows.map(function (r, i) { var k = refKey(col, r); return { r: r, i: i, v: (cells[k] || "") === "" ? null : sh.value(k) }; });
-    items.sort(function (x, y) { return sortCmp(x.v, y.v, desc) || x.i - y.i; });
+    var levels = [{ col: col, desc: desc }].concat(more || []);
+    var items = rows.map(function (r, i) { return { r: r, i: i, v: levels.map(function (lv) { var k = refKey(lv.col, r); return (cells[k] || "") === "" ? null : sh.value(k); }) }; });
+    items.sort(function (x, y) {   // a level only decides when every level above it is equal
+      for (var q = 0; q < levels.length; q++) { var c = sortCmp(x.v[q], y.v[q], levels[q].desc); if (c) { return c; } }
+      return x.i - y.i;
+    });
     var out = [];
     items.forEach(function (it, n) {
       var to = rows[n];
@@ -1054,14 +1060,29 @@
     return styled || typeof sh.value(refKey(col, b.r1 + 1)) === "number";
   }
   var NUM_OPS = [["=", "equals"], ["<>", "does not equal"], [">", "greater than"], [">=", "greater than or equal to"], ["<", "less than"], ["<=", "less than or equal to"]];
-  function opWords(op) { var w = ""; NUM_OPS.forEach(function (x) { if (x[0] === op) { w = x[1]; } }); return w; }
+  var TEXT_OPS = [["=", "equals"], ["<>", "does not equal"], ["begins", "begins with"], ["ends", "ends with"], ["has", "contains"], ["hasnot", "does not contain"]];
+  function opWords(op) { var w = ""; NUM_OPS.concat(TEXT_OPS).forEach(function (x) { if (x[0] === op) { w = x[1]; } }); return w; }
+  /* One test of a filter on a cell value v. want is a number, or text that may hold the wildcards * (any number of characters) and
+     ? (exactly one). Text tests never match a number, as in Excel, and "does not" tests also pass for numbers and empty cells. */
+  function opPass(op, want, v) {
+    if (typeof want === "number") {
+      if (typeof v !== "number") { return op === "<>"; }
+      return op === "=" ? v === want : op === "<>" ? v !== want : op === ">" ? v > want : op === ">=" ? v >= want : op === "<" ? v < want : op === "<=" ? v <= want : false;
+    }
+    var pat = String(want), not = op === "<>" || op === "hasnot";
+    if (op === "begins" || op === "has" || op === "hasnot") { pat += "*"; }
+    if (op === "ends" || op === "has" || op === "hasnot") { pat = "*" + pat; }
+    var hit = typeof v === "string" && new RegExp("^" + pat.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[\\s\\S]*").replace(/\?/g, "[\\s\\S]") + "$", "i").test(v);
+    return not ? !hit : hit;
+  }
   function critPass(crit, v, shown) {
     if (!crit) { return true; }
     if (crit.vals) { return crit.vals.indexOf(loose(shown)) !== -1; }
-    if (crit.op) {
-      if (typeof v !== "number") { return false; }
-      var t = Number(crit.v), op = crit.op;
-      return op === "=" ? v === t : op === "<>" ? v !== t : op === ">" ? v > t : op === ">=" ? v >= t : op === "<" ? v < t : v <= t;
+    if (crit.op) {   // a Custom Filter: one test, or two joined with "and" or "or"
+      var one = opPass(crit.op, crit.v, v);
+      if (!crit.op2) { return one; }
+      var two = opPass(crit.op2, crit.v2, v);
+      return crit.join === "or" ? one || two : one && two;
     }
     return true;
   }
@@ -1083,6 +1104,26 @@
        "Filter A1:D9" (filter arrows on the header row A1:D1), "Filter A1:D9 by B: Comedy, Drama" (show only these values),
        "Filter A1:D9 by D: greater than 7" (a Number Filter), "Clear filter" (every row shows, the arrows stay), "No filter" (arrows off).
      Returns [{sort: {box, col, desc}} | {filter: {box, col, crit}} | {nofilter: true} | null (words not known)]. */
+  /* What a filter line asks for: "greater than 7", "between 10 and 20", "begins with K", "equals S*", "less than 3 or greater than 9".
+     Returns the crit, null (a test with a bad value), or false when the words are not a test (so they are values to tick). */
+  function parseCrit(what) {
+    var bt = /^between\s+(\S+)\s+and\s+(\S+)$/i.exec(what);
+    if (bt) { var lo = typedValue(bt[1]), hi = typedValue(bt[2]); return typeof lo === "number" && typeof hi === "number" ? { op: ">=", v: lo, join: "and", op2: "<=", v2: hi } : null; }
+    var ops = NUM_OPS.concat(TEXT_OPS.slice(2)).sort(function (a, b) { return b[1].length - a[1].length; });
+    var one = function (t) {
+      var got = false;
+      ops.forEach(function (x) {
+        if (got !== false || t.toLowerCase().indexOf(x[1] + " ") !== 0) { return; }
+        var n = typedValue(t.slice(x[1].length + 1).trim());
+        got = typeof n !== "number" && /^[<>]=?$/.test(x[0]) ? null : { op: x[0], v: typeof n === "number" && /^[<>=]/.test(x[0]) ? n : String(n) };
+      });
+      return got;
+    };
+    var cut = new RegExp("^(.+?)\\s+(and|or)\\s+((?:" + ops.map(function (x) { return x[1]; }).join("|") + ")\\s.+)$", "i").exec(what);
+    if (!cut) { return one(what); }
+    var a = one(cut[1]), z = one(cut[3]);
+    return a && z ? { op: a.op, v: a.v, join: cut[2].toLowerCase(), op2: z.op, v2: z.v } : null;
+  }
   var ORDER_WORDS = { "a to z": false, "smallest to largest": false, "oldest to newest": false, "z to a": true, "largest to smallest": true, "newest to oldest": true };
   function parseDataOps(lines) {
     var out = [];
@@ -1106,6 +1147,9 @@
       // Charts (Section 7): "Chart A1:B8: Line", "Change chart type: Column", "Chart title: Rain this week" ("none" removes it),
       // "Horizontal axis title: Day", "Vertical axis title: Rain (mm)", "Legend: off", "Data labels: on", "No chart"
       if (/^\s*No chart\s*$/i.test(line)) { out.push({ nochart: true }); return; }
+      // Data validation (Excel for IGCSE ICT, Section 7): "Validate B2:B7: list Kayak, Canoe", "Validate C2:C7: whole number between 1 and 8",
+      // "Error alert C2:C7 (stop): Enter a whole number from 1 to 8" and "Clear validation C2:C7"
+      if (/^\s*(Validate|Error alert|Clear validation)\s/i.test(line)) { out.push(parseDvLine(line)); return; }
       // Conditional formatting (Section 8): "Highlight C2:C7: less than 5 (red)" (greater than, less than, equal to; red, yellow or
       // green, red if left out), "Clear rules C2:C7" (the rules on those cells), "Clear rules" (every rule on the sheet)
       if ((m = /^\s*Clear rules(?:\s+([A-Za-z]{1,3}\d+(?::[A-Za-z]{1,3}\d+)?))?\s*$/i.exec(line))) { out.push({ cfclear: m[1] ? boxText(boxOf(m[1].toUpperCase())) : null }); return; }
@@ -1136,27 +1180,27 @@
         return;
       }
       if ((m = new RegExp("^\\s*Sort\\s+" + R + "\\s+by\\s+([A-Za-z]{1,3})\\s*:\\s*(.+?)\\s*$", "i").exec(line))) {
-        var o = m[3].toLowerCase().replace(/\s+/g, " ");
-        out.push(o in ORDER_WORDS ? { sort: { box: m[1].toUpperCase(), col: colToNum(m[2].toUpperCase()), desc: ORDER_WORDS[o] } } : null);
+        var lv = (m[2] + ": " + m[3]).split(/\s*,\s*then by\s+/i).map(function (t) {   // "B: A to Z, then by D: Largest to Smallest"
+          var q = /^([A-Za-z]{1,3})\s*:\s*(.+)$/.exec(t), o = q && q[2].toLowerCase().replace(/\s+/g, " ");
+          return q && o in ORDER_WORDS ? { col: colToNum(q[1].toUpperCase()), desc: ORDER_WORDS[o] } : null;
+        });
+        out.push(lv.every(Boolean) ? { sort: { box: m[1].toUpperCase(), col: lv[0].col, desc: lv[0].desc, more: lv.slice(1) } } : null);
         return;
       }
       if ((m = new RegExp("^\\s*Filter\\s+" + R + "(?:\\s+by\\s+([A-Za-z]{1,3})\\s*:\\s*(.+?))?\\s*$", "i").exec(line))) {
         var f = { box: m[1].toUpperCase() };
         if (m[2]) {
-          var what = m[3].trim(), op = null, n;
-          NUM_OPS.slice().sort(function (a, b) { return b[1].length - a[1].length; }).forEach(function (x) {
-            if (!op && what.toLowerCase().indexOf(x[1] + " ") === 0) { n = typedValue(what.slice(x[1].length + 1).trim()); op = x[0]; }
-          });
-          if (op && typeof n !== "number") { out.push(null); return; }
+          var what = m[3].trim(), test = parseCrit(what);
+          if (test === null) { out.push(null); return; }
           f.col = m[2].toUpperCase();
-          f.crit = op ? { op: op, v: n } : { vals: what.split(/\s*,\s*/).map(loose) };
+          f.crit = test || { vals: what.split(/\s*,\s*/).map(loose) };
         }
         out.push({ filter: f });
       }
     });
     return out;
   }
-  function isDataLine(line) { return /^\s*(Insert\s+(row|column)\s|Delete\s+(row|column)\s|Delete\s+name\s|Name\s+[A-Za-z]{1,3}\d+(:[A-Za-z]{1,3}\d+)?\s+as\s|Save as\s|Sort\s|Filter\s|Highlight\s+[A-Za-z]{1,3}\d+|Clear rules\b|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
+  function isDataLine(line) { return /^\s*(Insert\s+(row|column)\s|Delete\s+(row|column)\s|Delete\s+name\s|Name\s+[A-Za-z]{1,3}\d+(:[A-Za-z]{1,3}\d+)?\s+as\s|Save as\s|Sort\s|Filter\s|Highlight\s+[A-Za-z]{1,3}\d+|Clear rules\b|(Validate|Error alert|Clear validation)\s+[A-Za-z]{1,3}\d+|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
   /* Applies data ops to st = {cells, fmts, flt, chart, names} (changed in place). A sort takes part only in the rows the filter shows, as in Excel. */
   function applyDataOps(st, list) {
     (list || []).forEach(function (op) {
@@ -1173,6 +1217,8 @@
       if (op.nochart) { st.chart = null; return; }
       if (op.cf) { st.cf = [Object.assign({}, op.cf)].concat(st.cf || []); return; }
       if ("cfclear" in op) { var clb = op.cfclear && boxOf(op.cfclear); st.cf = clb ? (st.cf || []).filter(function (r) { return !boxesMeet(boxOf(r.range), clb); }) : []; return; }
+      if (op.dv) { st.dv = dvPut(st.dv || [], op.dv); return; }
+      if (op.dvalert) { st.dv = (st.dv || []).map(function (r) { return r.range === op.dvalert.range ? Object.assign({}, r, { style: op.dvalert.style, msg: op.dvalert.msg }) : r; }); return; }
       if (op.chart) { st.chart = chartFrom(st.cells, st.fmts, op.chart.range, op.chart.type); return; }
       if (op.ctype) { if (st.chart) { st.chart = chartRetype(st.chart, op.ctype, st.cells, st.fmts); } return; }
       if (op.cset) {
@@ -1190,7 +1236,7 @@
         return;
       }
       var b = boxOf(op.sort.box), hid = hiddenRows(st.cells, st.fmts, st.flt);
-      sortChanges(st.cells, st.fmts, b, op.sort.col, op.sort.desc, rowsOf(b).filter(function (r) { return !hid[r]; })).forEach(function (ch) {
+      sortChanges(st.cells, st.fmts, b, op.sort.col, op.sort.desc, rowsOf(b).filter(function (r) { return !hid[r]; }), op.sort.more).forEach(function (ch) {
         if (ch[1] === "") { delete st.cells[ch[0]]; } else { st.cells[ch[0]] = ch[1]; }
         if (Object.keys(ch[2]).length) { st.fmts[ch[0]] = ch[2]; } else { delete st.fmts[ch[0]]; }
       });
@@ -1244,16 +1290,24 @@
     }
     var hid = hiddenRows(cells, fmts, ex.filter), desc = c.order === "desc", prev = null;
     var shown = function (v) { return v === null ? "empty" : display(v); };
-    rowsOf(b).filter(function (r) { return !hid[r]; }).some(function (r) {
-      var k = refKey(col, r), v = (cells[k] || "") === "" ? null : sh.value(k);
-      if (prev && sortCmp(prev.v, v, desc) > 0) { bad = prev.k + " (" + shown(prev.v) + ") is above " + k + " (" + shown(v) + ")"; return true; }
-      prev = { k: k, v: v };
+    var levels = [{ col: col, desc: desc }].concat((c.then || []).map(function (t) { return { col: colToNum(String(t.by).toUpperCase()), desc: t.order === "desc" }; }));
+    rowsOf(b).filter(function (r) { return !hid[r]; }).some(function (r) {   // "then": the lower sort levels, which only count when the levels above are equal
+      var now = levels.map(function (lv) { var k = refKey(lv.col, r); return { k: k, v: (cells[k] || "") === "" ? null : sh.value(k) }; });
+      if (prev) {
+        for (var q = 0; q < levels.length; q++) {
+          var d = sortCmp(prev[q].v, now[q].v, levels[q].desc);
+          if (d > 0) { bad = prev[q].k + " (" + shown(prev[q].v) + ") is above " + now[q].k + " (" + shown(now[q].v) + ")"; return true; }
+          if (d < 0) { break; }
+        }
+      }
+      prev = now;
       return false;
     });
     return bad ? { ok: false, got: bad } : { ok: true, got: "" };
   }
   /* The filtered check: the filter arrows are on the top row of "cell" (such as A1:D9), and, with "where", the rows that show are
-     exactly the rows that match it: {"col": "B", "in": ["Comedy"]}, {"col": "D", "op": ">", "value": 7}, or "all" (every row shows). */
+     exactly the rows that match it: {"col": "B", "in": ["Comedy"]}, {"col": "D", "op": ">", "value": 7}, or "all" (every row shows).
+     A test can have a second part, "join": "or", "op2": "<", "value2": 3, and "where" can be a list of tests that must all pass. */
   function checkFiltered(c, cells, fmts, ex) {
     var b = boxOf(c.cell), f = ex.filter, fb = f && boxOf(f.box);
     if (!fb && c.where === "all") { return { ok: true, got: "" }; }   // no filter at all: every row shows too
@@ -1266,8 +1320,10 @@
     rowsOf({ r1: b.r1 + 1, r2: b.r2 }).some(function (r) {
       var want = true;
       if (w !== "all") {
-        var k = String(w.col).toUpperCase() + r, raw = cells[k] || "", v = raw === "" ? null : sh.value(k);
-        want = w.in ? w.in.map(loose).indexOf(loose(fmtValue(v, fmts[k], raw))) !== -1 : critPass({ op: w.op, v: w.value }, v, "");
+        want = [].concat(w).every(function (one) {   // a list of tests on different columns: a row must pass them all
+          var k = String(one.col).toUpperCase() + r, raw = cells[k] || "", v = raw === "" ? null : sh.value(k);
+          return one.in ? one.in.map(loose).indexOf(loose(fmtValue(v, fmts[k], raw))) !== -1 : critPass({ op: one.op, v: one.value, join: one.join, op2: one.op2, v2: one.value2 }, v, "");
+        });
       }
       if (want && hid[r]) { bad = label(r) + " is hidden but should show"; return true; }
       if (!want && !hid[r]) { bad = label(r) + " shows but should be hidden"; return true; }
@@ -1546,6 +1602,84 @@
     return { ok: true, got: "" };
   }
 
+  /* ---------- 4f. Data validation (Excel for IGCSE ICT, Section 7): Data > Data Validation ----------
+     A rule is { range: "C2:C7", type: "whole" | "decimal" | "list", op: "between", a: 1, b: 8 (numbers), source: "Kayak, Canoe" or
+     "=F2:F4" (a list), style: "stop" | "warning" | "information", title: "", msg: "" }. Newest first; type "any" takes a rule off.
+     Rules are only used when something is typed, as in Excel: a paste, a fill or data already in the cell is not checked. */
+  var DV_OPS = [["between", "between"], ["notbetween", "not between"], ["=", "equal to"], ["<>", "not equal to"], [">", "greater than"], ["<", "less than"],
+                [">=", "greater than or equal to"], ["<=", "less than or equal to"]];
+  var DV_TYPES = { whole: "whole number", decimal: "decimal", list: "list" };
+  var DV_STYLES = { stop: "Stop", warning: "Warning", information: "Information" };
+  var DV_MSG = "This value doesn't match the data validation restrictions defined for this cell.";   // Excel's own words when no message is typed
+  function dvTwo(op) { return op === "between" || op === "notbetween"; }
+  function normDv(list) {
+    return (Array.isArray(list) ? list : []).filter(function (r) { return r && boxOf(r.range) && (DV_TYPES[r.type] || r.type === "any"); }).map(function (r) {
+      var o = { range: boxText(boxOf(r.range)), type: r.type };
+      if (r.type === "list") { o.source = String(r.source || ""); }
+      else if (r.type !== "any") { o.op = r.op || "between"; o.a = Number(r.a); if (dvTwo(o.op)) { o.b = Number(r.b); } }
+      if (r.type !== "any") { o.style = DV_STYLES[r.style] ? r.style : "stop"; o.title = String(r.title || ""); o.msg = String(r.msg || ""); }
+      return o;
+    });
+  }
+  function startDv(sheet) { return normDv(sheet && sheet.dv); }   // the starting rules of a sheet: "dv": [{range, type, ...}]
+  function dvPut(rules, rule) {   // a new rule takes the place of any rule inside its range
+    var b = boxOf(rule.range);
+    return normDv([rule]).concat(rules.filter(function (r) { var x = boxOf(r.range); return !(x.c1 >= b.c1 && x.c2 <= b.c2 && x.r1 >= b.r1 && x.r2 <= b.r2); }));
+  }
+  function dvAt(rules, key) {
+    var hit = null;
+    (rules || []).some(function (r) { if (inBox(boxOf(r.range), key)) { hit = r; return true; } return false; });
+    return hit && hit.type !== "any" ? hit : null;
+  }
+  function dvItems(rule, sh) {   // the choices of a list rule: typed with commas, or read from a range such as =F2:F4
+    if (rule.source.charAt(0) === "=") {
+      var b = boxOf(rule.source.slice(1).replace(/\$/g, ""));
+      return b ? boxKeys(b).map(function (k) { return display(sh.value(k)); }).filter(function (t) { return t !== ""; }) : [];
+    }
+    return rule.source.split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+  }
+  function dvPass(rule, v, sh) {
+    if (!rule || v === null || v === "") { return true; }   // an empty cell is allowed (Excel's "Ignore blank")
+    if (rule.type === "list") { return dvItems(rule, sh).indexOf(display(v)) !== -1; }
+    if (typeof v !== "number" || rule.type === "whole" && v !== Math.floor(v)) { return false; }
+    var a = rule.a, b = rule.b;
+    return rule.op === "between" ? v >= a && v <= b : rule.op === "notbetween" ? v < a || v > b : opPass(rule.op, a, v);
+  }
+  function dvWords(r) {
+    if (r.type === "list") { return "a list (" + r.source + ")"; }
+    var w = ""; DV_OPS.forEach(function (x) { if (x[0] === r.op) { w = x[1]; } });
+    return "a " + DV_TYPES[r.type] + " " + w + " " + r.a + (dvTwo(r.op) ? " and " + r.b : "");
+  }
+  function parseDvLine(line) {
+    var m, R = "([A-Za-z]{1,3}\\d+(?::[A-Za-z]{1,3}\\d+)?)";
+    if ((m = new RegExp("^\\s*Clear validation\\s+" + R + "\\s*$", "i").exec(line))) { return { dv: { range: boxText(boxOf(m[1].toUpperCase())), type: "any" } }; }
+    if ((m = new RegExp("^\\s*Error alert\\s+" + R + "\\s*\\((stop|warning|information)\\)\\s*:\\s*(.*?)\\s*$", "i").exec(line))) { return { dvalert: { range: boxText(boxOf(m[1].toUpperCase())), style: m[2].toLowerCase(), msg: m[3] } }; }
+    if (!(m = new RegExp("^\\s*Validate\\s+" + R + "\\s*:\\s*(list|whole number|decimal)\\s+(.+?)\\s*$", "i").exec(line))) { return null; }
+    var rule = { range: boxText(boxOf(m[1].toUpperCase())), type: { list: "list", "whole number": "whole", decimal: "decimal" }[m[2].toLowerCase()] };
+    if (rule.type === "list") { rule.source = m[3]; return { dv: rule }; }
+    DV_OPS.slice().sort(function (x, y) { return y[1].length - x[1].length; }).forEach(function (x) { if (!rule.op && m[3].toLowerCase().indexOf(x[1] + " ") === 0) { rule.op = x[0]; rule.rest = m[3].slice(x[1].length + 1).split(/\s+and\s+/i).map(Number); } });
+    if (!rule.op || rule.rest.length !== (dvTwo(rule.op) ? 2 : 1) || rule.rest.some(isNaN)) { return null; }
+    rule.a = rule.rest[0]; rule.b = rule.rest[1]; delete rule.rest;
+    return { dv: rule };
+  }
+  /* The validation check: every cell in "cell" (such as C2:C7) has the rule "is": {type: "list", items: [...]} (in any order) or
+     {type: "whole", op: "between", a: 1, b: 8}; "style" (stop, warning or information) and "msg": true (an error message is typed) if they matter. */
+  function checkDv(c, rules, sh) {
+    var want = c.is || {}, bad = null;
+    if (!(rules || []).length) { return { ok: false, got: "there is no validation rule yet" }; }
+    boxKeys(boxOf(c.cell)).some(function (k) {
+      var r = dvAt(rules, k);
+      if (!r) { bad = k + " has no rule"; return true; }
+      var same = r.type === want.type && (want.type === "list" ? dvItems(r, sh).map(loose).sort().join("\u0001") === want.items.map(loose).sort().join("\u0001")
+        : r.op === want.op && r.a === want.a && (!dvTwo(want.op) || r.b === want.b));
+      if (!same) { bad = "the rule on " + k + " is " + dvWords(r); return true; }
+      if (want.style && r.style !== want.style) { bad = "the error alert style is " + DV_STYLES[r.style]; return true; }
+      if (want.msg && !r.msg.trim()) { bad = "the error message is empty"; return true; }
+      return false;
+    });
+    return bad ? { ok: false, got: bad } : { ok: true, got: "" };
+  }
+
   // The named_range check: what the names are now, in words, for {got}
   function checkNamed(c, names) {
     var keys = Object.keys(names), k = findName(names, c.name), want = boxOf(c.refers);
@@ -1575,7 +1709,7 @@
      text: the cell holds this text as typed ("is"; "" means empty) or contains it ("has"); capitals and extra spaces do not matter.
      format: every cell in "cell" (B2 or A1:D1) has the formats in "is" (see checkFormat); fmts are the sheet's formats.
      sorted and filtered (Section 6): see checkSorted and checkFiltered. chart (Section 7): see checkChart.
-     cond_format (Section 8): see checkCond.
+     cond_format (Section 8): see checkCond. validation (Excel for IGCSE ICT, Section 7): see checkDv.
      named_range (Excel for IGCSE ICT): the name "name" refers to exactly "refers" (such as B2:B9). uses_name: the cell's formula uses the name "name".
      ex: { start: {cells, fmts} (the starting sheet), filter, chart, cf (the conditional formatting rules) }. */
   function runChecks(checks, cells, fmts, ex) {
@@ -1590,6 +1724,10 @@
       if (c.type === "file_type") {   // the sheet was saved as this kind of file ("xlsx"): the Save As .xlsx button on a "csv" sheet
         var okf = (ex.file || "csv") === String(c.is || "xlsx");
         return { ok: okf, message: okf ? "" : String(c.fail || "Not yet.").replace("{got}", ex.file === "xlsx" ? ".xlsx" : ".csv") };
+      }
+      if (c.type === "validation") {
+        var dc = boxOf(c.cell) ? checkDv(c, ex.dv, sheet) : { ok: false, got: "" };
+        return { ok: dc.ok, message: dc.ok ? "" : String(c.fail || "Not yet.").replace("{got}", dc.got) };
       }
       if (c.type === "cond_format") {
         var cc = boxOf(c.cell) ? checkCond(c, ex.cf) : { ok: false, got: "" };
@@ -1715,6 +1853,7 @@
              bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill,
              fmt: startFmts(sheet), ribbon: !!sheet.ribbon, sort: !!sheet.sort, flt: startFilter(sheet),
              charts: !!sheet.charts, chart: startChart(sheet), cond: !!sheet.cond, cf: startCf(sheet),
+             custom: !!sheet.custom, valid: !!sheet.valid, dv: startDv(sheet),
              insdel: !!sheet.insdel, csv: sheet.csv ? String(sheet.csv) : "", names: !!sheet.names, named: startNames(sheet), other: startOther(sheet) };
   }
   // The second sheet: "other": {name, tab, cells, cols, rows, bold, widths} -> { key, name, tab, file, cells, cols, rows, bold, widths }, or null
@@ -1743,6 +1882,9 @@
     var hidden = {};     // the rows the filter hides now: {row: true}
     var chart = null;    // the chart, as now (see 4d), or null; cfg.chart holds the starting chart
     var cf = [];         // the conditional formatting rules, newest first (see 4e); cfg.cf holds the starting rules
+    var dv = [];         // the data validation rules, newest first (see 4f); cfg.dv holds the starting rules
+    var circled = false; // Circle Invalid Data is on
+    var alerting = false;   // an error alert is open: the typing waits for its answer
     var names = {};      // the names of cells and ranges, {Sold: "B2:B9"} (see 3b); cfg.named holds the starting names
     var undo = [];       // [[{key, before}, ...]] for Ctrl+Z: one group per action (a fill changes many cells at once)
     var sel = { col: 1, row: 1 };   // the active cell
@@ -1764,6 +1906,8 @@
       flt = edits && Object.prototype.hasOwnProperty.call(edits, "_flt") ? (edits._flt ? JSON.parse(JSON.stringify(edits._flt)) : null) : (cfg.flt ? JSON.parse(JSON.stringify(cfg.flt)) : null);
       chart = edits && Object.prototype.hasOwnProperty.call(edits, "_chart") ? normChart(edits._chart) : (cfg.chart ? Object.assign({}, cfg.chart) : null);
       cf = edits && Object.prototype.hasOwnProperty.call(edits, "_cf") ? normCf(edits._cf) : JSON.parse(JSON.stringify(cfg.cf));
+      dv = edits && Object.prototype.hasOwnProperty.call(edits, "_dv") ? normDv(edits._dv) : JSON.parse(JSON.stringify(cfg.dv));
+      circled = false;
       names = JSON.parse(JSON.stringify(edits && edits._names && typeof edits._names === "object" ? edits._names : cfg.named));
       fmts = JSON.parse(JSON.stringify(cfg.fmt));
       var ef = (edits && edits._fmt) || {};
@@ -1780,6 +1924,7 @@
       Object.keys(fk).forEach(function (k) { if (JSON.stringify(fmts[k] || {}) !== JSON.stringify(cfg.fmt[k] || {})) { fd[k] = fmts[k] || {}; any = true; } });
       if (any) { out._fmt = fd; }
       if (JSON.stringify(cf) !== JSON.stringify(cfg.cf)) { out._cf = JSON.parse(JSON.stringify(cf)); }   // saved conditional formatting rules
+      if (JSON.stringify(dv) !== JSON.stringify(cfg.dv)) { out._dv = JSON.parse(JSON.stringify(dv)); }   // saved data validation rules
       if (JSON.stringify(names) !== JSON.stringify(cfg.named)) { out._names = JSON.parse(JSON.stringify(names)); }   // saved names
       if (JSON.stringify(chart) !== JSON.stringify(cfg.chart)) { out._chart = chart ? Object.assign({}, chart) : null; }   // saved chart
       if (cfg.csv && fileType === "xlsx") { out._file = "xlsx"; }   // saved as an .xlsx workbook
@@ -1788,7 +1933,7 @@
     }
 
     // --- The parts: Name Box and formula bar, the grid, buttons ---
-    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || cfg.cond || cfg.cf.length || cfg.insdel || cfg.names || cfg.csv || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
+    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || cfg.cond || cfg.cf.length || cfg.valid || cfg.dv.length || cfg.insdel || cfg.names || cfg.csv || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
     var top = elx("div", "xl-bar");
     var nameBox = elx("input", "xl-namebox");
     nameBox.type = "text";
@@ -1888,7 +2033,7 @@
     showBtn.setAttribute("aria-pressed", "false");
     showBtn.title = "Switch between results and formulas (Ctrl + ` in Excel)";
     tools.appendChild(showBtn);
-    if (cfg.sort || cfg.charts || cfg.cond || cfg.insdel || cfg.names) {   // phones have no Ctrl + Z, and a wrong sort, chart, rule, insert, delete or name needs undoing
+    if (cfg.sort || cfg.charts || cfg.cond || cfg.valid || cfg.insdel || cfg.names) {   // phones have no Ctrl + Z, and a wrong sort, chart, rule, insert, delete or name needs undoing
       var undoAll = elx("button", "quiz-button pdf-secondary xl-undo", "\u21b6 Undo");
       undoAll.type = "button";
       undoAll.title = "Undo the last change (Ctrl + Z)";
@@ -1936,6 +2081,13 @@
         : " Conditional Formatting: select the cells (drag, or type a range such as C2:C7 in the Name Box), then click Greater Than, Less Than or Equal To above the sheet.")
         + " Type the value, pick the colours and click OK.";
     }
+    if (cfg.valid) {
+      help.textContent += " Data Validation: select the cells (" + (coarse ? "type a range such as C2:C7 in the Name Box" : "drag, or type a range such as C2:C7 in the Name Box") + "), then "
+        + (coarse ? "tap" : "click") + " Data Validation above the sheet.";
+    }
+    if (cfg.dv.length || cfg.valid) {
+      help.textContent += coarse ? " A cell with a list shows an arrow when you pick it. Tap the arrow to choose." : " A cell with a list shows an arrow when you pick it. Click the arrow, or press Alt + \u2193, to choose.";
+    }
     if (cfg.insdel) {
       help.textContent += coarse ? " Cells: tap a cell, then Insert Row, Insert Column, Delete Row or Delete Column above the sheet. Undo brings the sheet back."
         : " Cells: click a cell, then Insert Row, Insert Column, Delete Row or Delete Column above the sheet. A new row goes above the selected cell and a new column to its left. Ctrl + Z undoes.";
@@ -1956,7 +2108,7 @@
         : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
     }
 
-    var ribbon = cfg.ribbon || cfg.sort || cfg.charts || cfg.cond || cfg.insdel || cfg.names ? makeRibbon() : null;
+    var ribbon = cfg.ribbon || cfg.sort || cfg.charts || cfg.cond || cfg.valid || cfg.insdel || cfg.names ? makeRibbon() : null;
     // A "csv" sheet starts as a CSV file that has just been opened. Save As .xlsx makes it a workbook (File > Save As in Excel).
     var fileBar = null, fileName = null, fileNote = null, fileBtn = null;
     if (cfg.csv) {
@@ -2110,6 +2262,11 @@
         ctl.filter = btn(sf, "xl-rb-filter", FUNNEL + "Filter", "Filter: add or remove the filter arrows on the header row (Ctrl + Shift + L)", function () { toggleFilter(); }, true);
         ctl.clear = btn(sf, "xl-rb-clear", "Clear", "Clear: show every row again (the filter arrows stay)", function () { clearFilter(null); });
       }
+      if (cfg.valid) {   // Excel's Data tab > Data Tools group > Data Validation
+        var dt = group("Data Tools");
+        ctl.dv = btn(dt, "xl-rb-dv", "Data Validation", "Data Validation: set a rule for what can be typed in the selected cells", function () { openDvBox(); });
+        ctl.circle = btn(dt, "xl-rb-circle", "Circle Invalid Data", "Circle Invalid Data: put a red ring round data that breaks a rule. Click again to clear the rings.", function () { toggleCircles(); }, true);
+      }
       if (cfg.charts) {   // Excel's Insert tab > Charts group, and the Chart Design tab
         var chg = group("Charts");
         CHART_TYPES.forEach(function (t) {
@@ -2130,6 +2287,7 @@
         ctl.cfclear = pick(cfg2, "xl-rs-cfclear", "Clear Rules", [["", "Clear Rules\u2026"], ["sel", "From Selected Cells"], ["all", "From Entire Sheet"]], function (v) { if (v) { clearCf(v === "all"); } });
       }
       function refreshData() {
+        if (ctl.circle) { ctl.circle.setAttribute("aria-pressed", circled ? "true" : "false"); }
         if (ctl.cfclear) { ctl.cfclear.value = ""; ctl.cfclear.disabled = !cf.length; }
         if (ctl.filter) { ctl.filter.setAttribute("aria-pressed", flt ? "true" : "false"); ctl.clear.disabled = !flt || !Object.keys(flt.crit).length; }
         if (ctl.ctype) { ctl.ctype.value = chart ? chart.type : ""; ctl.ctype.disabled = ctl.cel.disabled = ctl.cdel.disabled = !chart; }
@@ -2501,7 +2659,7 @@
       panel.appendChild(row);
       return row;
     }
-    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closePanel(); say("Cancelled. Nothing changed."); } });
+    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); if (alerting) { cancel(); focusGrid(); return; } closePanel(); say("Cancelled. Nothing changed."); } });
     function colType(col, r1, r2) {   // "date", "number" or "text": what most of the column holds (for the words on the sort buttons)
       var sh = makeSheet(cells, names, cfg.other), nums = 0, dates = 0, texts = 0;
       for (var r = r1; r <= r2; r++) {
@@ -2516,13 +2674,14 @@
     function headName(col, row) { var t = display(makeSheet(cells, names, cfg.other).value(refKey(col, row))); return t ? "\u201c" + t + "\u201d" : "column " + numToCol(col); }
     function visibleRows(b) { return rowsOf(b).filter(function (r) { return !hidden[r]; }); }
     /* Sorts box b by column col. header: the top row stays where it is. Every row moves as a whole, with its formats. */
-    function sortIn(b, col, desc, header) {
+    function sortIn(b, col, desc, header, more) {   // more: the levels under the first, [{col, desc}]
       closePanel(false);
       var data = { c1: b.c1, c2: b.c2, r1: b.r1 + (header ? 1 : 0), r2: b.r2 };
       if (data.r2 <= data.r1) { say("There is only one row to sort. Select a cell in a table with more rows.", true); return; }
       if (mergesIn(fmts, data).length) { say("Excel cannot sort these rows because some of the cells are merged. Unmerge them first.", true); return; }
       var words = ORDER[colType(col, data.r1, data.r2)][desc ? 1 : 0];
-      var changes = sortChanges(cells, fmts, data, col, desc, visibleRows(data));
+      var changes = sortChanges(cells, fmts, data, col, desc, visibleRows(data), more);
+      (more || []).forEach(function (lv) { words += ", then by column " + numToCol(lv.col) + ", " + ORDER[colType(lv.col, data.r1, data.r2)][lv.desc ? 1 : 0]; });
       var u0 = undo.length;
       setMany(changes, true);
       var head = header ? " Row " + b.r1 + " is the header row, so it stayed at the top." : "";
@@ -2597,13 +2756,51 @@
         ord.textContent = "";
         ORDER[colType(Number(by.value), reg.r1 + (hb.checked ? 1 : 0), reg.r2)].forEach(function (w) { ord.appendChild(elx("option", null, w)); });
         ord.selectedIndex = keepOrd;
+        if (by2) { fillThen(); }
+      }
+      // Add Level (Excel for IGCSE ICT, Section 7): a second column that decides the order when the first one is equal
+      var by2 = null, ord2 = null, row2 = null, addBtn = null;
+      function fillThen() {
+        var keep2 = by2.value, keepO = ord2.selectedIndex < 0 ? 0 : ord2.selectedIndex;
+        by2.textContent = "";
+        by2.appendChild(elx("option", null, "(choose a column)")).value = "";
+        Array.prototype.forEach.call(by.options, function (x) { var c2 = elx("option", null, x.textContent); c2.value = x.value; by2.appendChild(c2); });
+        by2.value = keep2 || "";
+        ord2.textContent = "";
+        ORDER[by2.value ? colType(Number(by2.value), reg.r1 + (hb.checked ? 1 : 0), reg.r2) : "text"].forEach(function (w) { ord2.appendChild(elx("option", null, w)); });
+        ord2.selectedIndex = keepO;
+      }
+      function addLevel() {
+        if (row2) { row2.remove(); row2 = by2 = ord2 = null; addBtn.textContent = "+ Add Level"; say("The second level is deleted."); return; }
+        row2 = elx("div", "xl-panel-row xl-sort-then");
+        var t1 = elx("label", "xl-panel-field"), t2 = elx("label", "xl-panel-field");
+        by2 = elx("select", "xl-rsel"); ord2 = elx("select", "xl-rsel");
+        t1.appendChild(elx("span", null, "Then by")); t1.appendChild(by2);
+        t2.appendChild(elx("span", null, "Order")); t2.appendChild(ord2);
+        row2.appendChild(t1); row2.appendChild(t2);
+        row.parentNode.insertBefore(row2, row.nextSibling);
+        by2.addEventListener("change", fillThen);
+        fillThen();
+        addBtn.textContent = "Delete Level";
+        by2.focus();
+        say("Then by: pick the second column. It decides the order of rows that are equal in the first column.");
       }
       hb.addEventListener("change", fill);
       by.addEventListener("change", fill);
       fill();
       panel.appendChild(hasHead);
       panel.appendChild(row);
-      panelButtons("OK", function () { sortIn(reg, Number(by.value), ord.selectedIndex === 1, hb.checked); focusGrid(); });
+      if (cfg.custom) {
+        addBtn = elx("button", "quiz-button pdf-secondary xl-addlevel", "+ Add Level");
+        addBtn.type = "button";
+        addBtn.addEventListener("click", addLevel);
+        panel.appendChild(addBtn);
+      }
+      panelButtons("OK", function () {
+        if (by2 && !by2.value) { say("Pick a column for Then by, or click Delete Level.", true); by2.focus(); return; }
+        sortIn(reg, Number(by.value), ord.selectedIndex === 1, hb.checked, by2 ? [{ col: Number(by2.value), desc: ord2.selectedIndex === 1 }] : []);
+        focusGrid();
+      });
       by.focus();
       say("The Sort box sorts " + boxText(reg) + ". Pick the column and the order, then click OK.");
     }
@@ -2639,6 +2836,186 @@
       setFilter(nf);
       say((L ? "The filter on column " + L + " is cleared. " : "Every filter is cleared. ") + records());
     }
+    /* Number Filters or Text Filters with two tests joined by And or Or, as in Excel's Custom AutoFilter box (sheets with "custom": true).
+       read() gives the crit, null when no test is picked, or {problem, at}. */
+    function customFilter(type, crit) {
+      var textual = type === "text", set = elx("fieldset", "xl-panel-set xl-cu"), ops = textual ? TEXT_OPS : NUM_OPS, rows = [];
+      set.appendChild(elx("legend", null, textual ? "Text Filters" : "Number Filters"));
+      var joins = elx("div", "xl-cu-join"), radios = ["and", "or"].map(function (j) {
+        var lab = elx("label", "xl-panel-choice"), rb = elx("input");
+        rb.type = "radio"; rb.name = "xl-join-" + n; rb.value = j; rb.checked = j === ((crit && crit.join) || "and");
+        lab.appendChild(rb); lab.appendChild(DOC.createTextNode(j === "and" ? " And" : " Or"));
+        joins.appendChild(lab);
+        return rb;
+      });
+      [0, 1].forEach(function (i) {
+        var line = elx("div", "xl-panel-row"), sel1 = elx("select", "xl-rsel xl-cu-op" + (i + 1)), inp = elx("input", "xl-fm-num xl-cu-val" + (i + 1)), what = i ? "Second test" : "First test";
+        [["", "(none)"]].concat(ops.map(function (x) { return [x[0], x[1]]; }), !textual && i === 0 ? [["between", "between"]] : []).forEach(function (x) { var op = elx("option", null, x[1]); op.value = x[0]; sel1.appendChild(op); });
+        sel1.setAttribute("aria-label", what);
+        inp.type = "text"; inp.setAttribute("autocomplete", "off"); inp.setAttribute("aria-label", what + ": value");
+        if (!textual) { inp.setAttribute("inputmode", "decimal"); }
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); panel.querySelector(".xl-panel-ok").click(); } });
+        var op0 = crit && crit[i ? "op2" : "op"];
+        if (op0) { sel1.value = op0; inp.value = String(crit[i ? "v2" : "v"]); }
+        line.appendChild(sel1); line.appendChild(inp);
+        if (i) { set.appendChild(joins); }
+        set.appendChild(line);
+        rows.push([sel1, inp]);
+      });
+      rows[0][0].addEventListener("change", function () {   // Between is short for >= And <=, as in Excel
+        if (rows[0][0].value !== "between") { return; }
+        rows[0][0].value = ">="; rows[1][0].value = "<="; radios[0].checked = true;
+        rows[0][1].focus();
+        say("Between: type the smallest number in the first box and the biggest in the second. Both ends are included.");
+      });
+      if (textual) { set.appendChild(elx("p", "xl-ce-note", "Use ? for one character and * for any number of characters.")); }
+      return { el: set, read: function () {
+        var out = [], bad = null;
+        rows.forEach(function (x) {
+          if (bad || !x[0].value) { return; }
+          var t = x[1].value.trim(), v = typedValue(t);
+          if (t === "") { bad = { problem: "Type a value beside the test.", at: x[1] }; }
+          else if (!textual && typeof v !== "number") { bad = { problem: "Type a number, such as 7.", at: x[1] }; }
+          else { out.push([x[0].value, textual ? t : v]); }
+        });
+        if (bad || !out.length) { return bad; }
+        var c = { op: out[0][0], v: out[0][1] };
+        if (out[1]) { c.join = radios[1].checked ? "or" : "and"; c.op2 = out[1][0]; c.v2 = out[1][1]; }
+        return c;
+      } };
+    }
+
+    // --- Data validation (Data > Data Validation; see 4f) ---
+    function setDv(list, msg) {
+      undo.push([{ dv: true, before: JSON.parse(JSON.stringify(dv)) }]);
+      if (undo.length > 100) { undo.shift(); }
+      dv = list;
+      paint();
+      if (o.onChange) { o.onChange(edits()); }
+      say(msg);
+    }
+    function labelled(words, el, cls) { var l = elx("label", "xl-panel-field" + (cls ? " " + cls : "")); l.appendChild(elx("span", null, words)); l.appendChild(el); return l; }
+    function options(sel1, list) { list.forEach(function (x) { var op = elx("option", null, x[1]); op.value = x[0]; sel1.appendChild(op); }); return sel1; }
+    function textBox(cls, value) {
+      var i = elx("input", "xl-dv-in " + cls);
+      i.type = "text"; i.value = value; i.setAttribute("autocomplete", "off");
+      i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); panel.querySelector(".xl-panel-ok").click(); } });
+      return i;
+    }
+    // The Data Validation box: Excel's Settings and Error Alert tabs, one under the other
+    function openDvBox() {
+      if (cfg.lockAll) { say("This sheet is a solution to look at. Try the rule in the practice sheet."); return; }
+      if (editing && !commit()) { return; }
+      var b = box(), where = boxText(b), old = dvAt(dv, selKey()) || {};
+      panelOpen("Data Validation: " + where, "xl-dvbox");
+      var s1 = elx("fieldset", "xl-panel-set"), s2 = elx("fieldset", "xl-panel-set");
+      s1.appendChild(elx("legend", null, "Settings"));
+      s2.appendChild(elx("legend", null, "Error Alert"));
+      var allow = options(elx("select", "xl-rsel xl-dv-allow"), [["any", "Any value"], ["whole", "Whole number"], ["decimal", "Decimal"], ["list", "List"]]);
+      var data = options(elx("select", "xl-rsel xl-dv-data"), DV_OPS);
+      var lo = textBox("xl-dv-a", old.a == null ? "" : String(old.a)), hi = textBox("xl-dv-b", old.b == null ? "" : String(old.b)), src = textBox("xl-dv-src", old.source || "");
+      lo.setAttribute("inputmode", "decimal"); hi.setAttribute("inputmode", "decimal");
+      allow.value = old.type || "any"; data.value = old.op || "between";
+      var r1 = elx("div", "xl-panel-row"), r2 = elx("div", "xl-panel-row"), fData = labelled("Data", data), fLo = labelled("Minimum", lo), fHi = labelled("Maximum", hi), fSrc = labelled("Source (commas between the choices)", src, "xl-dv-wide");
+      r1.appendChild(labelled("Allow", allow)); r1.appendChild(fData);
+      r2.appendChild(fLo); r2.appendChild(fHi); r2.appendChild(fSrc);
+      s1.appendChild(r1); s1.appendChild(r2);
+      var style = options(elx("select", "xl-rsel xl-dv-style"), Object.keys(DV_STYLES).map(function (k) { return [k, DV_STYLES[k]]; }));
+      style.value = old.style || "stop";
+      var title = textBox("xl-dv-title", old.title || ""), note = textBox("xl-dv-msg", old.msg || ""), r3 = elx("div", "xl-panel-row");
+      r3.appendChild(labelled("Style", style)); r3.appendChild(labelled("Title", title)); r3.appendChild(labelled("Error message", note, "xl-dv-wide"));
+      s2.appendChild(r3);
+      function show() {
+        var t = allow.value, num = t === "whole" || t === "decimal";
+        fData.hidden = fLo.hidden = !num;
+        fHi.hidden = !num || !dvTwo(data.value);
+        fSrc.hidden = t !== "list";
+        s2.hidden = t === "any";
+        fLo.firstChild.textContent = dvTwo(data.value) || data.value.charAt(0) === ">" ? "Minimum" : data.value.charAt(0) === "<" && data.value !== "<>" ? "Maximum" : "Value";
+      }
+      allow.addEventListener("change", show);
+      data.addEventListener("change", show);
+      show();
+      panel.appendChild(s1); panel.appendChild(s2);
+      var msg = elx("p", "xl-panel-msg");
+      msg.setAttribute("role", "alert");
+      panel.appendChild(msg);
+      function stop(words, at) { msg.textContent = words; at.focus(); }
+      panelButtons("OK", function () {
+        var t = allow.value, rule = { range: where, type: t, style: style.value, title: title.value.trim(), msg: note.value.trim() };
+        if (t === "list") {
+          rule.source = src.value.trim();
+          if (!rule.source) { stop("Type the choices in the Source box, with commas between them.", src); return; }
+          if (rule.source.charAt(0) === "=" && !boxOf(rule.source.slice(1).replace(/\$/g, ""))) { stop("After = type a range on this sheet, such as =F2:F4.", src); return; }
+        } else if (t !== "any") {
+          rule.op = data.value;
+          var a = typedValue(lo.value.trim()), z = typedValue(hi.value.trim());
+          if (typeof a !== "number") { stop("Type a number in this box.", lo); return; }
+          if (dvTwo(rule.op) && typeof z !== "number") { stop("Type a number in the Maximum box.", hi); return; }
+          if (dvTwo(rule.op) && z < a) { stop("The Maximum must be greater than or equal to the Minimum.", hi); return; }
+          rule.a = a; rule.b = z;
+        }
+        closePanel(false);
+        setDv(dvPut(dv, rule), t === "any" ? where + " takes any value again." : "New rule on " + where + ": " + dvWords(normDv([rule])[0]) + ". Data that is already in the cells is not checked.");
+        focusGrid();
+      });
+      allow.focus();
+      say("Data Validation: choose what to allow in " + where + ", then click OK.");
+    }
+    function toggleCircles() {
+      if (editing && !commit()) { return; }
+      circled = !circled;
+      paint();
+      var hits = Object.keys(tds).filter(function (k) { return tds[k].classList.contains("is-circled"); });
+      say(!circled ? "The rings are cleared." : hits.length ? "Circled " + hits.join(", ") + ": " + (hits.length === 1 ? "this cell breaks" : "these cells break") + " the rule." : "No cell breaks a rule, so nothing is circled.");
+    }
+    // The error alert. Stop: Retry or Cancel. Warning: Yes, No or Cancel. Information: OK or Cancel. These are Excel's own buttons.
+    function openAlert(rule, key, raw) {
+      alerting = true;
+      panelOpen(rule.title || "Microsoft Excel", "xl-panel--warn xl-alert xl-alert--" + rule.style);
+      panel.appendChild(elx("p", null, rule.msg || DV_MSG));
+      if (rule.style === "warning") { panel.appendChild(elx("p", null, "Continue?")); }
+      var row = elx("div", "xl-panel-buttons");
+      function retry() { alerting = false; closePanel(false); var inp = editing.from === "bar" ? bar : cellIn; inp.focus({ preventScroll: true }); inp.select(); say("Type " + key + " again, or press Esc to leave it as it was."); }
+      function keep() { alerting = false; closePanel(false); commit(true); focusGrid(); }
+      function drop() { cancel(); focusGrid(); }
+      ({ stop: [["Retry", retry], ["Cancel", drop]], warning: [["Yes", keep], ["No", retry], ["Cancel", drop]], information: [["OK", keep], ["Cancel", drop]] })[rule.style].forEach(function (x, i) {
+        var bt = elx("button", "quiz-button" + (i ? " pdf-secondary" : ""), x[0]);
+        bt.type = "button";
+        bt.setAttribute("data-alert", x[0].toLowerCase());
+        bt.addEventListener("click", x[1]);
+        row.appendChild(bt);
+      });
+      panel.appendChild(row);
+      row.firstChild.focus();
+      say(key + ": " + raw + " breaks the rule for this cell. Answer the message above the sheet.", true);
+      if (panel.scrollIntoView) { panel.scrollIntoView({ block: "nearest" }); }
+    }
+    // A drop-down list: the arrow shows on the active cell only, as in Excel
+    function listHere() { var r = dvAt(dv, selKey()); return r && r.type === "list" ? r : null; }
+    function placeDvArrow() {
+      var on = listHere() && !cfg.lockAll, td = tds[selKey()];
+      if (!on) { if (dvArrow) { dvArrow.remove(); } return; }
+      if (!dvArrow) { dvArrow = elx("span", "xl-dvarrow", "\u25be"); dvArrow.setAttribute("aria-hidden", "true"); dvArrow.title = "Choose from the list (Alt + Down Arrow)"; }
+      if (dvArrow.parentNode !== td) { td.appendChild(dvArrow); }
+    }
+    function openDropList() {
+      if (editing && !commit()) { return; }
+      var key = selKey(), rule = listHere();
+      if (!rule) { return; }
+      if (locked(key)) { lockedMsg(key); return; }
+      panelOpen("Choose for " + key, "xl-droplist");
+      var list = elx("div", "xl-nl-list");
+      dvItems(rule, makeSheet(cells, names, cfg.other)).forEach(function (t) {
+        var bt = elx("button", "quiz-button pdf-secondary xl-nl-item", t);
+        bt.type = "button";
+        bt.addEventListener("click", function () { closePanel(false); setCell(key, t); bar.value = cells[key] || ""; focusGrid(); say(key + " now shows " + t + "."); });
+        list.appendChild(bt);
+      });
+      panel.appendChild(list);
+      if (list.firstChild) { list.firstChild.focus(); }
+      say("Choose from the list, or press Esc.");
+    }
     // The menu under a filter arrow: sort by this column, Clear Filter From, Number Filters, and a tick box for every value
     function openFilterMenu(col) {
       if (!flt) { return; }
@@ -2659,7 +3036,9 @@
       clr.addEventListener("click", function () { clearFilter(L); focusGrid(); });
       panel.appendChild(clr);
       var opSel = null, opIn = null;
-      if (type !== "text") {
+      var cu = cfg.custom ? customFilter(type, crit) : null;
+      if (cu) { panel.appendChild(cu.el); }
+      if (type !== "text" && !cu) {
         var nfBox = elx("fieldset", "xl-panel-set"), lg = elx("legend", null, "Number Filters");
         nfBox.appendChild(lg);
         var nrow = elx("div", "xl-panel-row");
@@ -2706,7 +3085,11 @@
       panel.appendChild(msg);
       var okBtn = panelButtons("OK", function () {
         var nf = JSON.parse(JSON.stringify(flt));
-        if (opSel && opSel.value) {
+        var made = cu ? cu.read() : null;
+        if (made && made.problem) { msg.textContent = made.problem; made.at.focus(); return; }
+        if (made) {
+          nf.crit[L] = made;
+        } else if (opSel && opSel.value) {
           var num = typedValue(opIn.value.trim());
           if (typeof num !== "number") { msg.textContent = "Type a number in the Number box, such as 7."; opIn.focus(); return; }
           nf.crit[L] = { op: opSel.value, v: num };
@@ -2751,6 +3134,8 @@
         var cs = cf.length ? cfStyleAt(cf, sh, cells, key) : "";   // conditional formatting comes on top of the cell's own formats
         td.classList.toggle("has-bg", !!(f.bg || cs));
         td.classList.toggle("is-cf", !!cs);
+        var wrong = circled && !dvPass(dvAt(dv, key), v, sh);
+        td.classList.toggle("is-circled", wrong);
         td.style.backgroundColor = cs ? CF_STYLES[cs][1] : f.bg || "";
         td.style.color = cs ? CF_STYLES[cs][2] : f.fc || "";
         td.style.fontSize = f.sz && f.sz !== 11 ? (0.95 * f.sz / 11).toFixed(3) + "rem" : "";
@@ -2758,7 +3143,7 @@
         td.style.display = ""; td.colSpan = 1; td.rowSpan = 1;
         td.style.borderBottomColor = ""; td.style.borderRightColor = "";
         td.title = raw && raw !== text ? raw : "";
-        td.setAttribute("aria-label", key + ": " + (raw === "" ? "empty" : (isFormula(raw) ? text + ", formula " + raw : text)) + (cs ? ", highlighted" : "") + (locked(key) ? ", locked" : ""));
+        td.setAttribute("aria-label", key + ": " + (raw === "" ? "empty" : (isFormula(raw) ? text + ", formula " + raw : text)) + (cs ? ", highlighted" : "") + (wrong ? ", circled: not valid" : "") + (locked(key) ? ", locked" : ""));
       });
       paintFilter();
       paintMergesAndBorders();
@@ -2774,7 +3159,7 @@
       markSel();
       if (editing) { placeInput(); }
     }
-    var circSaid = false;
+    var circSaid = false, dvArrow = null;
 
     /* --- The second sheet (cfg.other): a read-only grid and the tabs under it. While a formula is typed, a tab click keeps the typing in the
        formula bar, and a click or drag on the second sheet puts in a reference such as Prices!A2:C6. Another file gets $ signs, as in Excel. */
@@ -2939,6 +3324,7 @@
       if (td && !handle.hidden) { handle.style.left = (td.offsetLeft + td.offsetWidth - 4) + "px"; handle.style.top = (td.offsetTop + td.offsetHeight - 4) + "px"; }
     }
     function markSel() {
+      placeDvArrow();
       var key = selKey(), b = box();
       var cb = clip ? { c1: clip.c1, c2: clip.c1 + clip.w - 1, r1: clip.r1, r2: clip.r1 + clip.h - 1 } : null;
       Object.keys(tds).forEach(function (k) {
@@ -3149,12 +3535,19 @@
     }
     function current() { return editing.from === "bar" ? bar.value : cellIn.value; }
     // Finishes typing. Returns false if Excel would refuse the formula (the typing box stays open with a message).
-    function commit() {
+    function commit(force) {   // force: the answer to a Warning or Information alert was to keep the entry
       if (!editing) { return true; }
+      if (alerting && !force) { return false; }   // an error alert is waiting for an answer
       var raw = current();
       var prob = syntaxProblem(raw);
       if (prob) { say("There's a problem with this formula. " + prob, true); return false; }
-      var key = editing.key;
+      var key = editing.key, rule = force || raw === "" ? null : dvAt(dv, key);
+      if (rule && raw !== editing.before) {   // data validation checks what was typed, before it goes into the cell
+        var tryCells = Object.assign({}, cells);
+        tryCells[key] = raw;
+        var trySh = makeSheet(tryCells, names, cfg.other);
+        if (!dvPass(rule, trySh.value(key), trySh)) { openAlert(rule, key, raw); return false; }
+      }
       editing = null;
       cellIn.hidden = true;
       root.classList.remove("is-editing");
@@ -3168,6 +3561,7 @@
     }
     function cancel() {
       if (!editing) { return; }
+      if (alerting) { alerting = false; closePanel(false); }
       editing = null;
       cellIn.hidden = true;
       root.classList.remove("is-editing");
@@ -3267,6 +3661,12 @@
       if (!td || e.target === cellIn) { return; }
       var key = td.getAttribute("data-key");
       if (editing && pointing() && key !== editing.key) { insertRef(key); return; }
+      if (e.target.closest(".xl-dvarrow")) {   // the arrow of a drop-down list
+        if (editing && !commit()) { return; }
+        dragged = false;
+        openDropList();
+        return;
+      }
       if (e.target.closest(".xl-farrow")) {   // a filter arrow opens its menu
         if (editing && !commit()) { return; }
         var fr = parseRef(key);
@@ -3431,6 +3831,7 @@
       if (ctrl && e.shiftKey && (k === "L" || k === "l") && cfg.sort) { e.preventDefault(); toggleFilter(); return; }
       if (e.altKey && k === "F1" && cfg.charts) { e.preventDefault(); insertChart("column"); return; }
       if (e.altKey && k === "ArrowDown" && tds[selKey()].classList.contains("has-farrow")) { e.preventDefault(); openFilterMenu(sel.col); return; }
+      if (e.altKey && k === "ArrowDown" && listHere()) { e.preventDefault(); openDropList(); return; }
       if (ctrl && !e.altKey && cfg.ribbon && formatKey(e)) { e.preventDefault(); return; }
       if (ctrl && !e.shiftKey && k === ";") {   // Ctrl + ; types today's date
         e.preventDefault();
@@ -3633,6 +4034,7 @@
         if (x.flt) { flt = x.before ? JSON.parse(JSON.stringify(x.before)) : null; return; }
         if (x.chart) { chart = x.before ? Object.assign({}, x.before) : null; return; }
         if (x.cf) { cf = JSON.parse(JSON.stringify(x.before)); return; }
+        if (x.dv) { dv = JSON.parse(JSON.stringify(x.before)); return; }
         if (x.names) { names = JSON.parse(JSON.stringify(x.before)); return; }
         if (x.fkey) { if (x.fbefore) { fmts[x.fkey] = Object.assign({}, x.fbefore); } else { delete fmts[x.fkey]; } return; }
         if (x.before === "") { delete cells[x.key]; } else { cells[x.key] = x.before; }
@@ -3641,6 +4043,7 @@
       if (o.onChange) { o.onChange(edits()); }
       if (u[0].chart) { markSel(); say("Undone: the chart is back as it was."); return; }
       if (u[0].cf) { markSel(); say("Undone: the conditional formatting is back as it was."); return; }
+      if (u[0].dv) { markSel(); say("Undone: the data validation is back as it was."); return; }
       if (u[0].names) { markSel(); say("Undone: the names are back as they were."); return; }
       if (u[0].flt) { if (hidden[sel.row]) { select(sel.col, boxOf(flt.box).r1, true); } markSel(); say("Undone: the filter is back as it was."); return; }
       var first = u[0].key || u[0].fkey, n = {}, ub = null;
@@ -3666,11 +4069,12 @@
       applyOps: function (list) { applyFormatOps(fmts, list); paint(); markSel(); },
       filter: function () { return flt ? JSON.parse(JSON.stringify(flt)) : null; },
       names: function () { return JSON.parse(JSON.stringify(names)); },
-      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart, cf: cf, names: names, maxC: cfg.cols, maxR: cfg.rows, file: fileType }; applyDataOps(st, list); flt = st.flt; chart = st.chart; cf = st.cf; names = st.names; if (cfg.csv && st.file) { fileType = st.file; } paint(); markSel(); },
+      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart, cf: cf, dv: dv, names: names, maxC: cfg.cols, maxR: cfg.rows, file: fileType }; applyDataOps(st, list); flt = st.flt; chart = st.chart; cf = st.cf; dv = st.dv; names = st.names; if (cfg.csv && st.file) { fileType = st.file; } paint(); markSel(); },
       setCell: function (key, raw) { var nk = normKey(key); if (!nk) { return; } if (raw === "" || raw == null) { delete cells[nk]; } else { cells[nk] = String(raw); } paint(); },
       file: function () { return cfg.csv ? fileType : ""; },
       chart: function () { return chart ? Object.assign({}, chart) : null; },
       cf: function () { return JSON.parse(JSON.stringify(cf)); },
+      dv: function () { return JSON.parse(JSON.stringify(dv)); },
       edits: edits,
       setEdits: function (e) { if (editing) { cancel(); } clip = null; reset(e); paint(); markSel(); },
       finish: function () { return commit(); },
@@ -3731,7 +4135,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), file: sh.file(), names: sh.names(), other: normSheet(task.sheet).other });
+      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), dv: sh.dv(), file: sh.file(), names: sh.names(), other: normSheet(task.sheet).other });
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -3917,7 +4321,7 @@
   var api = { adjustRefs: adjustRefs, insDelCells: insDelCells, colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
     parseSolution: parseSolution, parseFormatOps: parseFormatOps,
     parseDataOps: parseDataOps, applyDataOps: applyDataOps, isDataLine: isDataLine, startFilter: startFilter, hiddenRows: hiddenRows, sortChanges: sortChanges,
-    currentRegion: currentRegion, guessHeader: guessHeader, chartData: chartData, chartFrom: chartFrom, chartRetype: chartRetype, chartSvg: chartSvg, chartWords: chartWords, startChart: startChart, startCf: startCf, checkCond: checkCond, cfStyleAt: cfStyleAt, cfCrit: cfCrit, niceScale: niceScale, checkChart: checkChart,  sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, nameProblem: nameProblem, findName: findName, adjustNames: adjustNames, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
+    currentRegion: currentRegion, guessHeader: guessHeader, chartData: chartData, chartFrom: chartFrom, chartRetype: chartRetype, chartSvg: chartSvg, chartWords: chartWords, startChart: startChart, startCf: startCf, startDv: startDv, dvAt: dvAt, dvPass: dvPass, checkCond: checkCond, cfStyleAt: cfStyleAt, cfCrit: cfCrit, niceScale: niceScale, checkChart: checkChart,  sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, nameProblem: nameProblem, findName: findName, adjustNames: adjustNames, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
   if (typeof window !== "undefined") { window.ExcelCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

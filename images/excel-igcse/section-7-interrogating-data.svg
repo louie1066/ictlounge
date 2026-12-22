@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of bookings filtered to show only two kayaks, next to a validation rule that accepts 8 people and rejects 9</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <text x="240" y="38" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Search it. Check it.</text>
+  <text x="135" y="76" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Filter: Kayak</text>
+  <rect x="24" y="90" width="40" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="44.0" y="117.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="64" y="90" width="92" height="40" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="74" y="117.0" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Member</text>
+  <rect x="156" y="90" width="92" height="40" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="166" y="117.0" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Type</text>
+  <rect x="24" y="130" width="40" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="44.0" y="157.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="64" y="130" width="92" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="74" y="157.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Sam</text>
+  <rect x="156" y="130" width="92" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="166" y="157.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Kayak</text>
+  <rect x="24" y="170" width="40" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="44.0" y="197.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="64" y="170" width="92" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="74" y="197.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Sofia</text>
+  <rect x="156" y="170" width="92" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="166" y="197.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Kayak</text>
+  <text x="372" y="76" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rule: 1 to 8</text>
+  <rect x="280" y="90" width="184" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="372.0" y="124.33333333333333" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8  accepted</text>
+  <rect x="280" y="156" width="184" height="54" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="372.0" y="190.33333333333334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9  rejected</text>
+  <rect x="24" y="246" width="440" height="64" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="244.0" y="285.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Row 3 is hidden, not deleted</text>
+</svg>
