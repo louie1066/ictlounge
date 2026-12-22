@@ -8104,10 +8104,10 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   margin: 0 0 4px; font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: var(--accent-cyan); }
 .blog-body--mag .vga-game p { margin: 0 0 8px; }
 .blog-body--mag .vga-story { margin-top: 16px; }
-.blog-body--mag .vga-did { margin-top: 6px; padding: 12px 14px; background: var(--vga-did-bg); border-top: 5px solid var(--vga-did-line); border-radius: 8px; }   /* the darker line is on top, like the other coloured cards (Mark, 20 Dec 2026) */
+.blog-body--mag .vga-did { margin-top: 6px; padding: 12px 14px; background: var(--vga-did-bg); border-left: 5px solid var(--vga-did-line); border-radius: 8px; }   /* the darker line is on the left (Mark, 22 Dec 2026) */
 .blog-body--mag .vga-did h3 { color: var(--vga-did-label); }
 .blog-body--mag .vga-facts { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
-.blog-body--mag .vga-fact { padding: 12px 14px; background: var(--vf-bg, var(--current-row)); border-top: 5px solid var(--vf-line, var(--border)); border-radius: 8px; }
+.blog-body--mag .vga-fact { padding: 12px 14px; background: var(--vf-bg, var(--current-row)); border-left: 5px solid var(--vf-line, var(--border)); border-radius: 8px; }
 .blog-body--mag .vga-fact h3 { color: var(--vf-label, var(--accent-cyan)); }
 .blog-body--mag .vga-fact--play { --vf-bg: var(--vga-play-bg); --vf-line: var(--vga-play-line); --vf-label: var(--vga-play-label); }
 .blog-body--mag .vga-fact--price { --vf-bg: var(--vga-price-bg); --vf-line: var(--vga-price-line); --vf-label: var(--vga-price-label); }
