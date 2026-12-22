@@ -4366,7 +4366,7 @@ def bc_simulate(puzzle, program, routine=None):
             if why:
                 return why
         return ""
-    if bc_uses_if(program) or face and bc_uses_magic(program) and bc_uses_if(routine):     # Polar Expedition Section 6: the question can be inside the move
+    if bc_uses_if(program) or bc_uses_magic(program) and bc_uses_if(routine):     # the question can also be inside the magic move
         why = walk(program)
         if why:
             return False, why
