@@ -1,0 +1,581 @@
+{
+ "title": "Section 1 notes: Grouping",
+ "summary": "Step-by-step notes for Section 1: why to group rows, GROUP BY with COUNT, totals and averages for each group, grouping by two columns and by month, and HAVING, with diagrams, examples, common mistakes and practice tasks on the big data set.",
+ "concepts": [
+  {
+   "id": "why-group",
+   "lesson": "why-group",
+   "title": "Why group rows?",
+   "intro": "<p><code>COUNT(*)</code> on its own gives one number for the whole table. Often you want a number for each genre, city or month. A <strong>group</strong> is a set of rows that share the same value. Grouping gives one <strong>summary row</strong> for each group, in a single query.</p>",
+   "terms": [
+    {
+     "term": "Group",
+     "say": "Rows that share the same value."
+    },
+    {
+     "term": "Summary row",
+     "say": "One row that sums up a whole group."
+    }
+   ],
+   "steps": [
+    "Read the question and look for the words \"for each\" or \"per\".",
+    "The word that comes next is the column to group by: \"for each <strong>genre</strong>\".",
+    "Decide what to work out for each group, such as how many rows it has.",
+    "Expect one row in the result for each group."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-why-group.svg",
+     "alt": "One number, or one for each group. COUNT(*) on the games table gives one number, 1000. Grouping by genre gives one summary row for each genre: Adventure 201, Racing 209, Sport 99, and four more."
+    }
+   ],
+   "example": {
+    "title": "games for each genre",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change genre to platform in both places.</p>",
+    "code": [
+     "SELECT genre, COUNT(*)",
+     "FROM games",
+     "GROUP BY genre;"
+    ],
+    "explain": [
+     "7 genres, so 7 rows.",
+     "The 7 numbers add up to all 1,000 games."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "One query for each genre",
+     "why": "It works, but 7 genres need 7 queries, and a new genre is easy to forget.",
+     "right": "One query with GROUP BY."
+    },
+    {
+     "wrong": "The row Racing, 209 is a game",
+     "why": "It is a summary row. It is about all 209 Racing games together.",
+     "right": "It sums up the whole group."
+    }
+   ],
+   "remember": [
+    "COUNT without groups gives one number for the whole table.",
+    "Grouping gives one summary row for each group.",
+    "Look for the words \"for each\" or \"per\" in a question."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Customers in each city",
+     "task": "<p>Show each city and how many customers live there.</p>",
+     "starter": [
+      "-- Customers in each city"
+     ],
+     "solution": [
+      "SELECT city, COUNT(*)",
+      "FROM customers",
+      "GROUP BY city;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>9 rows: 8 cities, and one row for customers with no city.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Order lines by quantity",
+     "task": "<p>Each order line has a quantity. Show each quantity and how many order lines have it. Use the order_items table.</p>",
+     "starter": [
+      "-- Lines by quantity"
+     ],
+     "solution": [
+      "SELECT quantity, COUNT(*)",
+      "FROM order_items",
+      "GROUP BY quantity;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3 rows, for 1, 2 and 3.</li><li>Most lines are for 1 copy: 114,270 of them.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the last line",
+     "task": "<p>This query stops with an error. Fix it so it counts the games on each platform.</p>",
+     "starter": [
+      "SELECT platform, COUNT(*)",
+      "FROM games",
+      "GROUP platform;"
+     ],
+     "solution": [
+      "SELECT platform, COUNT(*)",
+      "FROM games",
+      "GROUP BY platform;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>GROUP BY is two words.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "group-by-count",
+   "lesson": "group-by-count",
+   "title": "GROUP BY with COUNT",
+   "intro": "<p><strong>GROUP BY</strong> puts rows with the same value together. COUNT is an <strong>aggregate function</strong>: it turns many rows into one answer. With GROUP BY it gives one answer for each group. Rows where the value is empty go into one group of their own, the <strong>NULL group</strong>.</p>",
+   "terms": [
+    {
+     "term": "GROUP BY",
+     "say": "Puts rows with the same value together."
+    },
+    {
+     "term": "Aggregate function",
+     "say": "A function that turns many rows into one answer."
+    },
+    {
+     "term": "NULL group",
+     "say": "The group for rows where the value is empty."
+    }
+   ],
+   "steps": [
+    "Write <code>SELECT</code>, the column to group by, and <code>COUNT(*)</code>. Name the count with AS.",
+    "Write <code>FROM</code> and the table, then <code>WHERE</code> if you need it.",
+    "Write <code>GROUP BY</code> and the same column.",
+    "Add <code>ORDER BY</code> and the name of the count, with DESC, to see the biggest group first."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-group-by.svg",
+     "alt": "How GROUP BY works. Six games are listed with their genres: Racing, Sport, Racing, Puzzle, Sport, Racing. GROUP BY genre puts rows with the same genre together. COUNT(*) then counts each group: Puzzle 1, Racing 3, Sport 2."
+    }
+   ],
+   "example": {
+    "title": "cities, biggest first",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take out the WHERE line and run it again.</p>",
+    "code": [
+     "SELECT city,",
+     "  COUNT(*) AS total",
+     "FROM customers",
+     "WHERE city IS NOT NULL",
+     "GROUP BY city",
+     "ORDER BY total DESC;"
+    ],
+    "explain": [
+     "Millbridge is first, with 2,510 customers.",
+     "Without WHERE there is one more row: 279 customers with no city."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT genre, COUNT(*)\nFROM games;",
+     "why": "There is no GROUP BY, so you get one row for the whole table, with one genre next to it.",
+     "right": "SELECT genre, COUNT(*)\nFROM games\nGROUP BY genre;"
+    },
+    {
+     "wrong": "SELECT COUNT(*)\nFROM games\nGROUP BY genre;",
+     "why": "It runs, but you cannot tell which count belongs to which genre.",
+     "right": "SELECT genre, COUNT(*)\nFROM games\nGROUP BY genre;"
+    }
+   ],
+   "remember": [
+    "<code>GROUP BY genre</code> gives one row for each genre.",
+    "Put the grouped column in SELECT too, so you can see which group is which.",
+    "Empty values (NULL) make a group of their own."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Platforms, biggest first",
+     "task": "<p>Show each platform and its number of games, with the biggest first.</p>",
+     "starter": [
+      "-- Platforms, biggest first"
+     ],
+     "solution": [
+      "SELECT platform,",
+      "  COUNT(*) AS total",
+      "FROM games",
+      "GROUP BY platform",
+      "ORDER BY total DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Console is first, with 277 games.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "PC games in each genre",
+     "task": "<p>Show each genre and how many of its games are for PC.</p>",
+     "starter": [
+      "-- PC games in each genre"
+     ],
+     "solution": [
+      "SELECT genre, COUNT(*)",
+      "FROM games",
+      "WHERE platform = 'PC'",
+      "GROUP BY genre;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>6 rows. Music has no PC games, so it does not appear.</li><li>Racing has the most: 58.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Move a line",
+     "task": "<p>This query stops with an error. Fix it so it counts the sold-out games in each genre.</p>",
+     "starter": [
+      "SELECT genre, COUNT(*)",
+      "FROM games",
+      "GROUP BY genre",
+      "WHERE stock = 0;"
+     ],
+     "solution": [
+      "SELECT genre, COUNT(*)",
+      "FROM games",
+      "WHERE stock = 0",
+      "GROUP BY genre;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>WHERE goes before GROUP BY.</li><li>6 genres have sold-out games.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "group-totals",
+   "lesson": "group-totals",
+   "title": "Totals and averages for each group",
+   "intro": "<p>SUM, AVG, MIN and MAX work with GROUP BY too. A <strong>group total</strong> is SUM for each group, and a <strong>group average</strong> is AVG for each group. In the SELECT line, use only the columns you grouped by, and aggregate functions.</p>",
+   "terms": [
+    {
+     "term": "Group total",
+     "say": "SUM worked out for each group."
+    },
+    {
+     "term": "Group average",
+     "say": "AVG worked out for each group."
+    }
+   ],
+   "steps": [
+    "Write the column to group by after SELECT.",
+    "Add the functions you need, with commas between them.",
+    "Use <code>ROUND(AVG(price), 2)</code> for a tidy average.",
+    "Finish with FROM and GROUP BY. Check that no other plain column is in SELECT."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-group-totals.svg",
+     "alt": "Totals for each group. Two PC games cost 10 and 20. Three Phone games cost 5, 10 and 15. AVG(price) is worked out for each group on its own: 15 for PC and 10 for Phone."
+    }
+   ],
+   "example": {
+    "title": "a report for each platform",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add <code>MAX(price)</code>.</p>",
+    "code": [
+     "SELECT platform,",
+     "  COUNT(*) AS games,",
+     "  SUM(stock) AS copies,",
+     "  ROUND(AVG(price), 2)",
+     "    AS average",
+     "FROM games",
+     "GROUP BY platform;"
+    ],
+    "explain": [
+     "4 rows, with three answers for each platform.",
+     "PC has the highest average price: 27.39."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT genre, title,\n  COUNT(*)\nFROM games\nGROUP BY genre;",
+     "why": "title is not grouped, so SQLite shows the title of just one game in each group. Many other databases stop with an error.",
+     "right": "SELECT genre, COUNT(*)\nFROM games\nGROUP BY genre;"
+    },
+    {
+     "wrong": "SELECT platform, SUM(stock)\nFROM games\nGROUP BY genre;",
+     "why": "The groups are genres, but the names shown are platforms. The two columns should match.",
+     "right": "SELECT platform, SUM(stock)\nFROM games\nGROUP BY platform;"
+    }
+   ],
+   "remember": [
+    "SUM, AVG, MIN and MAX work on each group separately.",
+    "In SELECT, use only grouped columns and aggregate functions.",
+    "Any other column shows a value from just one row in the group."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Copies in each genre",
+     "task": "<p>Show each genre and its total stock.</p>",
+     "starter": [
+      "-- Copies in each genre"
+     ],
+     "solution": [
+      "SELECT genre, SUM(stock)",
+      "FROM games",
+      "GROUP BY genre;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>7 rows.</li><li>Racing has the most copies: 6,154.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Puzzle stock by platform",
+     "task": "<p>Show each platform and the total stock of its Puzzle games.</p>",
+     "starter": [
+      "-- Puzzle stock by platform"
+     ],
+     "solution": [
+      "SELECT platform, SUM(stock)",
+      "FROM games",
+      "WHERE genre = 'Puzzle'",
+      "GROUP BY platform;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>WHERE keeps the Puzzle games first.</li><li>Handheld has the most: 1,314 copies.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Close the brackets",
+     "task": "<p>This query stops with an error. Fix it so it shows the average price in each genre.</p>",
+     "starter": [
+      "SELECT genre,",
+      "  ROUND(AVG(price, 2)",
+      "FROM games",
+      "GROUP BY genre;"
+     ],
+     "solution": [
+      "SELECT genre,",
+      "  ROUND(AVG(price), 2)",
+      "FROM games",
+      "GROUP BY genre;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>AVG needs its own closing bracket.</li><li>Then ROUND gets the 2.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "groups-inside-groups",
+   "lesson": "groups-inside-groups",
+   "title": "Groups inside groups, and months",
+   "intro": "<p>Put two columns after GROUP BY to make a group for each pair. A smaller group inside a group is a <strong>subgroup</strong>. To <strong>group by month</strong>, use <code>strftime('%Y-%m', order_date)</code>, give it a name with AS, and group by that name. Look out for a <strong>part year</strong>: its totals are low because months are missing.</p>",
+   "terms": [
+    {
+     "term": "Subgroup",
+     "say": "A smaller group inside a group."
+    },
+    {
+     "term": "Group by month",
+     "say": "Uses strftime to put dates into months."
+    },
+    {
+     "term": "Part year",
+     "say": "A year with some months missing."
+    }
+   ],
+   "steps": [
+    "For pairs, write both columns after SELECT and again after GROUP BY, with a comma between.",
+    "For months, use <code>'%Y-%m'</code> in strftime. For years, use <code>'%Y'</code>.",
+    "Name the new column with AS, such as <code>AS month</code>, and write <code>GROUP BY month</code>.",
+    "Before you compare years, check the last date with <code>MAX(order_date)</code>."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-subgroups.svg",
+     "alt": "Groups inside groups. GROUP BY genre, platform splits the 209 Racing games into four subgroups: Console 50, Handheld 51, PC 58 and Phone 50. The four numbers add up to 209."
+    },
+    {
+     "src": "sql-course-2/sql2-months.svg",
+     "alt": "Group by month. The format '%Y-%m' keeps the year, so January 2025 and January 2026 are separate groups with 2230 and 2192 orders. The format '%m' alone puts every January into one group of 8771 orders. The year 2026 is a part year, because its orders stop in November."
+    }
+   ],
+   "example": {
+    "title": "orders in each month",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change <code>'%Y-%m'</code> to <code>'%Y'</code>.</p>",
+    "code": [
+     "SELECT",
+     "  strftime('%Y-%m',",
+     "    order_date) AS month,",
+     "  COUNT(*) AS total",
+     "FROM orders",
+     "GROUP BY month;"
+    ],
+    "explain": [
+     "47 months, from 2023-01 to 2026-11.",
+     "December 2026 is missing, so 2026 is a part year."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "strftime('%m', order_date)",
+     "why": "This keeps only the month number, so every January is mixed into one group.",
+     "right": "strftime('%Y-%m', order_date)"
+    },
+    {
+     "wrong": "2026 had fewer orders",
+     "why": "The 2026 orders stop on 30 November. One month is missing, so the comparison is not fair.",
+     "right": "2026 is a part year."
+    }
+   ],
+   "remember": [
+    "<code>GROUP BY genre, platform</code> makes one row for each pair found in the data.",
+    "Use <code>'%Y-%m'</code> to group by month. <code>'%m'</code> alone mixes the years together.",
+    "Check for part years before you compare totals."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Customers by year",
+     "task": "<p>Show each year and how many customers joined in it.</p>",
+     "starter": [
+      "-- Joined in each year"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y',",
+      "    joined) AS year,",
+      "  COUNT(*)",
+      "FROM customers",
+      "GROUP BY year;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>8 rows, from 2019 to 2026.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Months of 2026",
+     "task": "<p>Show each month of 2026 and its number of orders.</p>",
+     "starter": [
+      "-- Months of 2026"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y-%m',",
+      "    order_date) AS month,",
+      "  COUNT(*)",
+      "FROM orders",
+      "WHERE order_date >=",
+      "  '2026-01-01'",
+      "GROUP BY month;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>11 rows: there is no December.</li><li>January is the busiest, with 2,192 orders.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Join the columns",
+     "task": "<p>This query stops with an error. Fix it so it counts the games for each platform and genre.</p>",
+     "starter": [
+      "SELECT platform, genre,",
+      "  COUNT(*)",
+      "FROM games",
+      "GROUP BY platform genre;"
+     ],
+     "solution": [
+      "SELECT platform, genre,",
+      "  COUNT(*)",
+      "FROM games",
+      "GROUP BY platform, genre;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two columns need a comma between them.</li><li>25 rows.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "having",
+   "lesson": "having",
+   "title": "HAVING: choosing groups",
+   "intro": "<p><strong>HAVING</strong> keeps only the groups that pass a test. This is a <strong>group filter</strong>: a test on a whole group, such as how many rows it has. WHERE is different. It tests each row, before the groups are made. The lines of a query must be in the right <strong>clause order</strong>.</p>",
+   "terms": [
+    {
+     "term": "HAVING",
+     "say": "Keeps only the groups that pass a test."
+    },
+    {
+     "term": "Group filter",
+     "say": "A test on a whole group, not on one row."
+    },
+    {
+     "term": "Clause order",
+     "say": "The order you must write the parts of a query."
+    }
+   ],
+   "steps": [
+    "Ask what the test is about. One row: use WHERE. A whole group: use HAVING.",
+    "Write WHERE before GROUP BY, if you need it.",
+    "Write HAVING after GROUP BY, with the function in the test: <code>HAVING COUNT(*) &gt; 100</code>.",
+    "Put ORDER BY and LIMIT last."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-where-having.svg",
+     "alt": "WHERE and HAVING. The 1,000 games go in at the top. WHERE price < 10 filters the rows, so 244 games are left. GROUP BY genre makes 6 groups. HAVING COUNT(*) >= 50 filters the groups, so 2 are left: Racing 53 and Strategy 61."
+    },
+    {
+     "src": "sql-course-2/sql2-clause-order.svg",
+     "alt": "The order to write a query: SELECT, FROM, WHERE to filter rows, GROUP BY to make groups, HAVING to filter groups, ORDER BY to sort, and LIMIT to keep the first few."
+    }
+   ],
+   "example": {
+    "title": "WHERE and HAVING together",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take out the HAVING line.</p>",
+    "code": [
+     "SELECT genre, COUNT(*)",
+     "FROM games",
+     "WHERE price < 10",
+     "GROUP BY genre",
+     "HAVING COUNT(*) >= 50;"
+    ],
+    "explain": [
+     "WHERE keeps the 244 games under 10.",
+     "HAVING keeps the 2 genres with at least 50 of them."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT genre, COUNT(*)\nFROM games\nWHERE COUNT(*) > 100\nGROUP BY genre;",
+     "why": "WHERE works before the groups are made, so it cannot use COUNT. This is an error.",
+     "right": "SELECT genre, COUNT(*)\nFROM games\nGROUP BY genre\nHAVING COUNT(*) > 100;"
+    },
+    {
+     "wrong": "SELECT genre, COUNT(*)\nFROM games\nHAVING COUNT(*) > 100;",
+     "why": "With no GROUP BY, the whole table is one group. You get one row, 1000, with one genre next to it.",
+     "right": "SELECT genre, COUNT(*)\nFROM games\nGROUP BY genre\nHAVING COUNT(*) > 100;"
+    }
+   ],
+   "remember": [
+    "WHERE filters rows before grouping. HAVING filters groups after.",
+    "COUNT and SUM cannot go in WHERE. Put them in HAVING.",
+    "The order is WHERE, GROUP BY, HAVING, ORDER BY, LIMIT."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Genres with over 200 games",
+     "task": "<p>Show the genres that have more than 200 games, with their counts.</p>",
+     "starter": [
+      "-- Over 200 games"
+     ],
+     "solution": [
+      "SELECT genre, COUNT(*)",
+      "FROM games",
+      "GROUP BY genre",
+      "HAVING COUNT(*) > 200;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3 genres: Adventure, Racing and Strategy.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Dearer genres",
+     "task": "<p>Show the genres with an average price above 26. Show the genre and the average, to 2 decimal places.</p>",
+     "starter": [
+      "-- Average above 26"
+     ],
+     "solution": [
+      "SELECT genre,",
+      "  ROUND(AVG(price), 2)",
+      "FROM games",
+      "GROUP BY genre",
+      "HAVING AVG(price) > 26;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>4 genres.</li><li>Music is one of them, but it has only one game.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Swap two lines",
+     "task": "<p>This query stops with an error. Fix it so it shows the platforms with more than 250 games.</p>",
+     "starter": [
+      "SELECT platform, COUNT(*)",
+      "FROM games",
+      "HAVING COUNT(*) > 250",
+      "GROUP BY platform;"
+     ],
+     "solution": [
+      "SELECT platform, COUNT(*)",
+      "FROM games",
+      "GROUP BY platform",
+      "HAVING COUNT(*) > 250;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>HAVING goes after GROUP BY.</li><li>2 platforms: Console and Handheld.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

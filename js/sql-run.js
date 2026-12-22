@@ -1,11 +1,11 @@
-/* SQL Basic course (/sql-course/): reading SQL, explaining SQLite errors, marking tasks, and talking to the SQL worker.
+/* SQL Basic (/sql-course/) and SQL Intermediate (/sql-course-2/): reading SQL, explaining SQLite errors, marking tasks, and talking to the SQL worker.
    window.SqlRun (in the page) and self.SqlRun (in js/sql-worker.js, which loads this file too).
 
    Parts of this file:
    1. Reading SQL: blank out comments and quoted text, find the keywords, colour the code
    2. Help: turn an SQLite error into one plain sentence (with "did you mean"), and spot common mistakes by reading the code
    3. Marking (runs in the worker, where the data is): the check types result_equals, columns_are, row_count, uses, runs,
-      table_state and schema_has
+      table_state, schema_has, view_has and index_has
    4. The page side: one worker for the page, Run / Reset / Schema / Mark requests, a time limit and Stop
       (the page ends the worker with terminate(): a slow query cannot block that)
    5. The page side: the big data set (shop-large, Sections 3, 4, 5 and 9). Downloaded once in pieces (a progress bar), kept in the
@@ -55,10 +55,13 @@
     "INSERT", "INTO", "VALUES", "UPDATE", "SET", "DELETE", "CREATE", "TABLE", "DROP", "ALTER", "ADD", "COLUMN", "PRIMARY", "KEY",
     "FOREIGN", "REFERENCES", "AUTOINCREMENT", "NULL", "IS", "IN", "BETWEEN", "LIKE", "GROUP", "HAVING", "JOIN", "INNER", "LEFT",
     "ON", "DEFAULT", "UNIQUE", "CHECK", "INTEGER", "TEXT", "REAL", "DATE", "CASE", "WHEN", "THEN", "ELSE", "END", "IF", "EXISTS",
-    "COUNT", "SUM", "AVG", "MIN", "MAX", "ROUND", "LENGTH", "UPPER", "LOWER", "STRFTIME", "TRUE", "FALSE"];
+    "COUNT", "SUM", "AVG", "MIN", "MAX", "ROUND", "LENGTH", "UPPER", "LOWER", "STRFTIME", "TRUE", "FALSE",
+    // SQL Intermediate. Last in the list, so on a tie "did you mean" still picks the words above
+    "BEGIN", "COMMIT", "ROLLBACK", "TRANSACTION", "VIEW", "INDEX", "WITH", "RECURSIVE", "UNION", "OUTER", "CASCADE", "RESTRICT",
+    "CONSTRAINT", "EXPLAIN", "COALESCE", "USING"];
   var KW_SET = {};
   KEYWORDS.forEach(function (k) { KW_SET[k] = true; });
-  var FUNCS = { COUNT: 1, SUM: 1, AVG: 1, MIN: 1, MAX: 1, ROUND: 1, LENGTH: 1, UPPER: 1, LOWER: 1, STRFTIME: 1 };
+  var FUNCS = { COUNT: 1, SUM: 1, AVG: 1, MIN: 1, MAX: 1, ROUND: 1, LENGTH: 1, UPPER: 1, LOWER: 1, STRFTIME: 1, COALESCE: 1 };
 
   function esc(text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -146,8 +149,10 @@
      schema: { tables: [{ name, columns: [{ name }] }] }. Returns { line, html }. */
   function explain(err, sql, schema) {
     var msg = String(err && err.message || err || ""), at = err && err.at || 0, m;
-    var tables = (schema && schema.tables || []).map(function (t) { return t.name; });
+    var views = schema && schema.views || [];
+    var tables = (schema && schema.tables || []).concat(views).map(function (t) { return t.name; });
     var columns = [];
+    views.forEach(function (v) { v.columns.forEach(function (c) { if (columns.indexOf(c.name) === -1) { columns.push(c.name); } }); });
     (schema && schema.tables || []).forEach(function (t) { t.columns.forEach(function (c) { if (columns.indexOf(c.name) === -1) { columns.push(c.name); } }); });
     var stmtLine = lineAt(sql, at);
     if (err && err.kind === "time") {
@@ -175,9 +180,26 @@
       var word = m[1], kw = /^[A-Za-z]+$/.test(word) && !KW_SET[word.toUpperCase()] ? closest(word.toUpperCase(), KEYWORDS) : "";
       var line = lineOfWord(sql, word, at) || stmtLine;
       var pre = blank(sql).slice(0, lineOfIndex(sql, word, at));
+      // SQLite names only the word it got stuck at. If that word is also in the SELECT line, the first one is the wrong place to look,
+      // so mistakes after GROUP or BY are found by their own pattern
+      if (/^[A-Za-z_]\w*$/.test(word) && !KW_SET[word.toUpperCase()]) {
+        var stmt = blank(sql).slice(at), g = new RegExp("\\bGROUP\\s+" + word + "\\b", "i").exec(stmt);
+        if (g) { return { line: lineAt(sql, at + g.index), html: code("GROUP BY") + " is two words. Add " + code("BY") + " before " + code(word) + "." }; }
+        g = new RegExp("\\b(?:GROUP|ORDER)\\s+BY\\s[^;]*?([A-Za-z_]\\w*)\\s+" + word + "\\b", "i").exec(stmt);
+        var typo = g && kw && /\n\s*\w+$/.test(g[0]);   // a misspelt keyword at the start of the next line, such as HAVNG: said below
+        if (g && !typo && !KW_SET[g[1].toUpperCase()]) { return { line: lineAt(sql, at + g.index + g[0].length - 1), html: "There is no comma between " + code(g[1]) + " and " + code(word) + ". Put a comma between the columns." }; }
+      }
+      if (/^BY$/i.test(word)) {
+        var by = /([A-Za-z_]\w*)\s*$/.exec(pre), meant = by && !/^(GROUP|ORDER)$/i.test(by[1]) ? closest(by[1].toUpperCase(), ["GROUP", "ORDER"]) : "";
+        if (meant) { return { line: line, html: "SQL got stuck at " + code(by[1]) + ". Did you mean " + code(meant + " BY") + "?" }; }
+      }
       if (word === "-") { return { line: line, html: "A comment starts with two dashes, " + code("--") + ". One dash is a minus sign, so SQL got stuck at it." }; }
       if (/^[A-Za-z_]\w*$/.test(word) && /\bAS\s+\w+\s*$/i.test(pre)) { return { line: line, html: "An alias is one word, but SQL got stuck at " + code(word) + ". Join the words with an underscore, like " + code("game_name") + "." }; }
       if (/^FROM$/i.test(word) && /\bLIMIT\b/i.test(pre)) { return { line: lineOfWord(sql, "LIMIT") || line, html: code("LIMIT") + " must come after " + code("FROM") + ". It is the last line of the query." }; }
+      var late;   // GROUP BY, WHERE and HAVING written after a clause that must come later
+      if (/^GROUP$/i.test(word) && (late = /\b(HAVING|ORDER\s+BY|LIMIT)\b/i.exec(pre.slice(at)))) { return { line: line, html: code("GROUP BY") + " must come before " + code(late[1].toUpperCase()) + ". Move the GROUP BY line up." }; }
+      if (/^WHERE$/i.test(word) && (late = /\b(GROUP\s+BY|HAVING|ORDER\s+BY)\b/i.exec(pre.slice(at)))) { return { line: line, html: code("WHERE") + " must come before " + code(late[1].toUpperCase()) + "." + (/^ORDER/i.test(late[1]) ? "" : " It filters rows before they are grouped. To filter groups, use " + code("HAVING") + ".") }; }
+      if (/^HAVING$/i.test(word) && (late = /\b(ORDER\s+BY|LIMIT)\b/i.exec(pre.slice(at)))) { return { line: line, html: code("HAVING") + " must come before " + code(late[1].toUpperCase()) + ". It goes straight after GROUP BY." }; }
       if (/^DISTINCT$/i.test(word) && !/\bSELECT\s*$/i.test(pre)) { return { line: line, html: code("DISTINCT") + " goes straight after " + code("SELECT") + ", before the column names." }; }
       if (/^[A-Za-z_]\w*$/.test(word) && /\bCREATE\s+TABLE\s+(IF\s+NOT\s+EXISTS\s+)?\w+\s*$/i.test(pre)) { return { line: line, html: "A table name is one word, but SQL got stuck at " + code(word) + ". Join the words with an underscore, like " + code("my_pets") + "." }; }
       if (word === ";") {
@@ -201,6 +223,9 @@
         return { line: line, html: "SQL got stuck at " + code(word) + ". Is " + code("FROM") + " missing before it?" };
       }
       if (word === ",") { return { line: line, html: "SQL got stuck at a comma. Check for a comma that should not be there, such as one just before FROM." }; }
+      if (/^FROM$/i.test(word) && (pre.slice(at).match(/\(/g) || []).length > (pre.slice(at).match(/\)/g) || []).length) {
+        return { line: line, html: "A bracket is not closed before " + code("FROM") + ". Every opening bracket " + code("(") + " needs a closing bracket " + code(")") + "." };
+      }
       if (word === "FROM" || word === "from") { return { line: line, html: "SQL got stuck at " + code("FROM") + ". Check the line before it: a comma at the end of the column list, or a missing column name, causes this." }; }
       return { line: line, html: "SQL got stuck at " + code(word) + ". Check that word and the one just before it: a missing comma, a missing quote mark or a misspelt keyword causes this." };
     }
@@ -219,6 +244,40 @@
     }
     if ((m = /NOT NULL constraint failed: ([\w.]+)/i.exec(msg))) {
       return { line: stmtLine, html: "The column " + code(m[1]) + " must have a value. Give it one." };
+    }
+    if (/FOREIGN KEY constraint failed/i.test(msg)) {
+      return { line: stmtLine, html: /\b(DELETE|DROP)\b/i.test(blank(sql).slice(at, at + 40)) ? "Rows in another table still point to this one, so it cannot be removed. Deal with those rows first."
+        : "A foreign key points to a row that does not exist. Use a number that is in the other table." };
+    }
+    if ((m = /CHECK constraint failed: (.+)$/i.exec(msg))) {
+      return { line: stmtLine, html: "The value breaks this table's rule: " + code(m[1]) + ". Use a value that passes the CHECK." };
+    }
+    if (/within a transaction/i.test(msg)) {
+      return { line: stmtLine, html: "A transaction is already open. End it with " + code("COMMIT") + " or " + code("ROLLBACK") + " before you " + code("BEGIN") + " another." };
+    }
+    if ((m = /cannot (commit|rollback) - no transaction is active/i.exec(msg))) {
+      return { line: stmtLine, html: "There is no open transaction to " + (/commit/i.test(m[1]) ? "save" : "undo") + ". Start one with " + code("BEGIN") + " first." };
+    }
+    if ((m = /cannot modify (\w+) because it is a view/i.exec(msg))) {
+      return { line: stmtLine, html: code(m[1]) + " is a view: a saved query, not a table. Change the rows in the real table." };
+    }
+    if ((m = /(?:view|index) (\w+) already exists/i.exec(msg))) {
+      return { line: stmtLine, html: "The name " + code(m[1]) + " is already used. Pick another name, or press Reset database to start again." };
+    }
+    if ((m = /no such (view|index): (\w+)/i.exec(msg))) {
+      return { line: lineOfWord(sql, m[2], at) || stmtLine, html: "There is no " + m[1] + " called " + code(m[2]) + ". Check the spelling in the Tables panel." };
+    }
+    if (/row value misused/i.test(msg)) {
+      return { line: stmtLine, html: "One value is compared with several columns. Ask for one column after the " + code("SELECT") + " in brackets." };
+    }
+    if ((m = /sub-select returns (\d+) columns - expected 1/i.exec(msg))) {
+      return { line: stmtLine, html: "The query in brackets gives " + m[1] + " columns, but only 1 fits here. Ask for one column after its " + code("SELECT") + "." };
+    }
+    if (/aggregate functions are not allowed in the GROUP BY/i.test(msg)) {
+      return { line: lineOfWord(sql, "GROUP", at) || stmtLine, html: "Group by a column, such as " + code("genre") + ", not by a total such as COUNT or SUM." };
+    }
+    if (/HAVING clause on a non-aggregate query|GROUP BY clause is required before HAVING/i.test(msg)) {
+      return { line: lineOfWord(sql, "HAVING", at) || stmtLine, html: code("HAVING") + " needs groups. Add a " + code("GROUP BY") + " line before it, or use " + code("WHERE") + " to filter rows." };
     }
     if ((m = /table (\w+) already exists/i.exec(msg))) {
       return { line: stmtLine, html: "A table called " + code(m[1]) + " already exists. Use another name, or press Reset database to start again." };
@@ -252,7 +311,7 @@
       return { line: lineOfWord(sql, amb, at) || stmtLine, html: "Two tables have a column called " + code(amb) + ". Put the table name in front, like " + code(ambTable + "." + amb) + "." };
     }
     if (/misuse of aggregate/i.test(msg)) {
-      return { line: stmtLine, html: "A total such as COUNT or SUM cannot go in WHERE. Use it after SELECT instead." };
+      return { line: lineOfWord(sql, "WHERE", at) || stmtLine, html: "A total such as COUNT or SUM cannot go in WHERE. " + (/\bGROUP\s+BY\b/i.test(blank(sql)) ? "To test each group, use " + code("HAVING") + " after GROUP BY." : "Use it after SELECT instead.") };
     }
     if (/readonly|read-only/i.test(msg)) {
       return { line: stmtLine, html: "The big data set is read only: you can search it with SELECT, but not change it." };
@@ -314,7 +373,7 @@
 
   /* Marks a task. mine and goal are runs of the learner's code and of the solution, each on a fresh copy of the database:
      { error, last: { columns, rows } (every row of the last result table, or null), after: { query: rows } (table_state queries),
-       tables: { name: [columns] } (for schema_has) }. Returns [{ ok, message }] in the order of checks. */
+       tables and views: { name: [columns] }, indexes: [{ table, columns }] (for schema_has, view_has and index_has) }. Returns [{ ok, message }] in the order of checks. */
   function mark(checks, sql, mine, goal) {
     var failed = mine.error ? "Your code stopped with an error, so this could not be checked. Read the yellow box under your code." : "";
     return checks.map(function (c) {
@@ -363,6 +422,16 @@
           ok = !!cols && (c.columns || []).every(function (x) { return cols.indexOf(String(x).toLowerCase()) !== -1; });
           if (!cols) { message = c.fail + " There is no table called " + c.table + " yet."; }
           break;
+        case "view_has":
+          var vc = mine.views && mine.views[String(c.view).toLowerCase()];
+          ok = !!vc && (c.columns || []).every(function (x) { return vc.indexOf(String(x).toLowerCase()) !== -1; });
+          if (!vc) { message = c.fail + " There is no view called " + c.view + " yet."; }
+          break;
+        case "index_has":   // any name will do: it must be on this table and start with these columns, in this order
+          ok = (mine.indexes || []).some(function (x) {
+            return x.table === String(c.table).toLowerCase() && (c.columns || []).every(function (y, k) { return x.columns[k] === String(y).toLowerCase(); });
+          });
+          break;
       }
       return { ok: ok, message: message };
     });
@@ -377,6 +446,12 @@
     var script = document.currentScript;
     var base = script && script.src ? script.src.replace(/[^\/]*$/, "") : "../js/";
     var query = script && script.src && script.src.indexOf("?") !== -1 ? script.src.slice(script.src.indexOf("?")) : "";
+    // Databases the worker makes itself (js/sql-worker.js, shop-visits): fewer rows on a small screen or a device with little memory
+    var MADE = { "shop-visits": { rows: 1000000, small: 250000 } }, MADE_LIMIT = 30000;
+    function madeRows(db) {
+      var few = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (window.matchMedia && window.matchMedia("(max-width: 767.98px)").matches);
+      return MADE[db] ? (few ? MADE[db].small : MADE[db].rows) : 0;
+    }
     var worker = null, nextId = 1, waiting = {}, timer = null, queued = [], sent = {};
     var LIMIT = 5000, BIG_LIMIT = 15000;   // ms before a query is stopped: the small shop, and the big data set
 
@@ -417,6 +492,7 @@
         worker.postMessage({ op: "data", name: msg.db, bytes: big[msg.db].bytes.slice(0) });
         sent[msg.db] = true;
       }
+      if (MADE[msg.db]) { msg.size = madeRows(msg.db); limit = Math.max(limit || 0, MADE_LIMIT); }
       msg.id = nextId++;
       waiting[msg.id] = cb;
       worker.postMessage(msg);
@@ -436,6 +512,7 @@
     api.mark = function (db, sql, solution, checks, cb) {
       ask({ op: "mark", db: db, sql: sql, solution: solution, checks: checks }, cb, LIMIT * 2);
     };
+    api.madeRows = madeRows;   // how many rows a made database has on this device (0: it is a file)
     api.stop = function () {
       if (Object.keys(waiting).length) { endAll({ kind: "stopped" }); } else { dropQueued({ kind: "stopped" }); }
     };
