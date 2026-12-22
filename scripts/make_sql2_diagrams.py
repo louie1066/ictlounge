@@ -11,6 +11,7 @@ from make_sql2_section1 import ALT1  # noqa: E402
 from make_sql2_section2 import ALT2  # noqa: E402
 from make_sql2_section3 import ALT3  # noqa: E402
 from make_sql2_section4 import ALT4  # noqa: E402
+from make_sql2_section5 import ALT5  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-2"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -408,8 +409,94 @@ def section_4():
     write("sql2-which-tool.svg", ALT4["tools"], parts)
 
 
+def section_5():
+    """Section 5 Safe Changes. Numbers are real values from the small shop file (FACTS in make_sql2_section5.py); the testers, reviews
+    and players tables are the ones the lessons make."""
+    # 1. rules on a table
+    parts = [text(320, 38, "Rules guard the table", size=26, bold=True),
+             panel(90, 58, 460, 84), *code_lines(110, 92, [[("email ", NAME), ("TEXT ", KW), ("UNIQUE", KW)], [("stars ", NAME), ("INTEGER ", KW), ("CHECK ", KW), ("(stars <= ", PUN), ("5", NUM), (")", PUN)]], size=20, lh=33)]
+    for k, (row, end, why, col) in enumerate(((("Ana", "ana@example.com", "4"), "goes in", "It follows every rule.", GRN2), (("Bo", "ana@example.com", "3"), "refused", "UNIQUE: the email is used already.", RED),
+                                              (("Cy", "cy@example.com", "9"), "refused", "CHECK: 9 is more than 5.", RED))):
+        y = 158 + k * 82
+        parts += [box(16, y, 608, 72, col, rx=10), text(32, y + 30, row[0], size=20, bold=True, anchor="start"), text(82, y + 30, row[1], size=20, anchor="start"), text(300, y + 30, row[2] + " stars", size=20, anchor="start"),
+                  text(608, y + 30, end, size=21, bold=True, anchor="end", fill=col[1]), text(32, y + 58, why, size=19, anchor="start")]
+    parts += [box(16, 412, 608, 54, AMBER, rx=10), text(320, 446, "SQL refuses the whole row if it breaks one rule.", size=21, bold=True)]
+    write("sql2-table-rules.svg", ALT5["rules"], parts)
+
+    # 2. a pair that cannot repeat
+    write("sql2-unique-pair.svg", ALT5["pair"], [
+        text(320, 38, "The pair cannot repeat", size=26, bold=True),
+        panel(100, 58, 440, 46), *code_lines(120, 88, [[("UNIQUE ", KW), ("(customer_id, game_id)", NAME)]], size=20),
+        text(166, 142, "In the table", size=20, bold=True, fill=BLUE[1]),
+        *grid(16, 156, ["customer_id", "game_id"], [["16", "1"], ["16", "2"], ["8", "1"]], [160, 140], size=20, rh=44, hl={(0, 0): AMBER, (0, 1): AMBER}),
+        text(478, 142, "New rows", size=20, bold=True, fill=PURPLE[1]),
+        box(340, 156, 284, 76, RED, rx=10), text(356, 188, "16 and 1", size=22, bold=True, anchor="start"), text(608, 188, "refused", size=21, bold=True, anchor="end", fill=RED[1]), text(356, 218, "This pair is used already.", size=18, anchor="start"),
+        box(340, 256, 284, 76, GRN2, rx=10), text(356, 288, "8 and 2", size=22, bold=True, anchor="start"), text(608, 288, "goes in", size=21, bold=True, anchor="end", fill=GRN2[1]), text(356, 318, "This is a new pair.", size=18, anchor="start"),
+        text(320, 376, "Customer 16 is there twice, and so is game 1. That is fine.", size=20),
+        box(16, 404, 608, 62, AMBER, rx=10), text(320, 443, "The rule looks at both columns together.", size=21, bold=True)])
+
+    # 3. foreign keys on
+    parts = [text(320, 38, "Foreign keys are switched on", size=26, bold=True),
+             text(92, 80, "customers", size=20, bold=True, mono=True, fill=BLUE[1]),
+             *grid(16, 92, ["customer_id"], [["1"], ["13"], ["16"], ["..."], ["25"]], [152], size=19, rh=44, hl={(1, 0): GRN2, (2, 0): AMBER})]
+    for k, (head, what, end, col) in enumerate((("New order", "for customer 13", "goes in", GRN2), ("New order", "for customer 999", "refused", RED), ("Delete", "customer 16, who has 2 orders", "refused", RED))):
+        y = 72 + k * 100
+        parts += [box(220, y, 404, 82, col, rx=10), text(238, y + 34, head, size=21, bold=True, anchor="start"), text(606, y + 34, end, size=21, bold=True, anchor="end", fill=col[1]), text(238, y + 65, what, size=20, anchor="start")]
+    parts += [arrow("M214 113L176 172"), text(92, 382, "No row 999", size=19, bold=True, fill=RED[1]),
+              box(16, 404, 608, 62, AMBER, rx=10), text(320, 443, "Every child row must point to a real parent.", size=21, bold=True)]
+    write("sql2-foreign-key-on.svg", ALT5["fk"], parts)
+
+    # 4. ON DELETE choices
+    parts = [text(320, 38, "Team 1 is deleted. What about its players?", size=25, bold=True)]
+    for k, (name, team, rows, say, col) in enumerate((("RESTRICT", "Team 1 stays", [["Ada", "1"], ["Ben", "1"]], ("The delete", "is refused."), BLUE), ("CASCADE", "Team 1 is gone", [], ("The players", "are deleted too."), RED),
+                                                      ("SET NULL", "Team 1 is gone", [["Ada", "NULL"], ["Ben", "NULL"]], ("The players stay,", "with no team."), GRN2))):
+        x = 12 + k * 208
+        parts += [box(x, 62, 200, 332, col, rx=12), text(x + 100, 98, name, size=22, bold=True, mono=True, fill=col[1]), text(x + 100, 132, team, size=20, bold=True),
+                  *grid(x + 12, 152, ["name", "team_id"], rows or [["", ""], ["", ""]], [76, 100], size=18, rh=42, hl={(r, 1): AMBER for r in range(2)} if k == 2 else {}),
+                  text(x + 100, 330, say[0], size=20), text(x + 100, 358, say[1], size=20)]
+        if not rows:
+            parts += [box(x + 30, 218, 140, 38, ("#ffffff", RED[1]), rx=6, sw=2), text(x + 100, 244, "no rows left", size=19, bold=True, fill=RED[1])]
+    parts += [box(12, 412, 616, 54, AMBER, rx=10), text(320, 446, "You choose when you make the table.", size=21, bold=True)]
+    write("sql2-on-delete.svg", ALT5["ondelete"], parts)
+
+    # 5. a transaction
+    parts = [text(320, 38, "One sale, three changes", size=26, bold=True),
+             panel(230, 58, 180, 44), *code_lines(278, 88, [[("BEGIN", KW), (";", PUN)]], size=22), box(60, 118, 520, 226, BLUE, rx=14)]
+    for k, (t, say) in enumerate((("orders", "Add order 61"), ("order_items", "Add 1 copy of Space Racer"), ("games", "Take 1 from the stock"))):
+        y = 132 + k * 68
+        parts += [box(78, y, 484, 58, ("#ffffff", LINE), rx=8, sw=2), text(96, y + 37, str(k + 1), size=22, bold=True, anchor="start"), text(126, y + 37, t, size=20, bold=True, mono=True, anchor="start", fill=BLUE[1]),
+                  text(546, y + 37, say, size=20, anchor="end")]
+    parts += [panel(230, 358, 180, 44), *code_lines(272, 388, [[("COMMIT", KW), (";", PUN)]], size=22),
+              box(16, 414, 608, 52, AMBER, rx=10), text(320, 447, "COMMIT saves all three changes together.", size=21, bold=True)]
+    write("sql2-transaction.svg", ALT5["tx"], parts)
+
+    # 6. COMMIT or ROLLBACK
+    write("sql2-rollback.svg", ALT5["rollback"], [
+        text(320, 38, "Save it, or undo it", size=26, bold=True),
+        box(16, 66, 176, 96, GRN2, rx=10), text(104, 100, "Before", size=20, bold=True), text(104, 138, "19.99", size=26, bold=True),
+        arrow("M198 114H226"), panel(234, 66, 172, 96), *code_lines(250, 98, [[("BEGIN", KW), (";", PUN)], [("UPDATE", KW), (" ...", PUN)]], size=21, lh=38), arrow("M412 114H440"),
+        box(448, 66, 176, 96, RED, rx=10), text(536, 100, "Price now", size=20, bold=True), text(536, 138, "0", size=26, bold=True),
+        text(320, 200, "Check it with SELECT. Is it right?", size=21, bold=True),
+        arrow("M250 212L190 240"), arrow("M390 212L450 240"), text(168, 232, "no", size=20, bold=True), text(472, 232, "yes", size=20, bold=True),
+        panel(56, 250, 220, 46), *code_lines(100, 281, [[("ROLLBACK", KW), (";", PUN)]], size=22), panel(364, 250, 220, 46), *code_lines(420, 281, [[("COMMIT", KW), (";", PUN)]], size=22),
+        arrow("M166 300V322"), arrow("M474 300V322"),
+        box(26, 328, 280, 66, GRN2, rx=10), text(166, 356, "19.99 again", size=21, bold=True), text(166, 382, "Everything is undone.", size=19),
+        box(334, 328, 280, 66, BLUE, rx=10), text(474, 356, "The change is saved", size=21, bold=True), text(474, 382, "No undo after this.", size=19),
+        box(16, 412, 608, 54, AMBER, rx=10), text(320, 446, "Look first. Then COMMIT or ROLLBACK.", size=21, bold=True)])
+
+    # 7. which tool
+    parts = [text(320, 38, "Which tool keeps your data safe?", size=26, bold=True)]
+    for k, (what, tool, col) in enumerate((("Stop an empty value", "NOT NULL", BLUE), ("Stop a repeat", "UNIQUE", BLUE), ("Stop a silly value", "CHECK ( ... )", BLUE), ("Stop a link to nothing", "REFERENCES", PURPLE),
+                                           ("Keep changes together", "BEGIN ... COMMIT", GRN2), ("Undo a mistake", "ROLLBACK", RED))):
+        y = 58 + k * 59
+        parts += [box(16, y, 608, 50, col, rx=10), text(32, y + 33, what, size=20, bold=True, anchor="start"), text(608, y + 33, tool, size=20, bold=True, mono=True, anchor="end", fill=col[1])]
+    parts += [box(16, 416, 608, 50, AMBER, rx=10), text(320, 448, "Rules stop bad data. Transactions undo mistakes.", size=21, bold=True)]
+    write("sql2-safe-tools.svg", ALT5["tools"], parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()

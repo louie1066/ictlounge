@@ -1,0 +1,776 @@
+{
+ "title": "Section 5 notes: Safe Changes",
+ "summary": "Step-by-step notes for Section 5: UNIQUE and CHECK, foreign keys that work, ON DELETE choices, BEGIN and COMMIT, and ROLLBACK, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "unique-and-check",
+   "lesson": "unique-and-check",
+   "title": "UNIQUE and CHECK",
+   "intro": "<p>A <strong>constraint</strong> is a rule on a table. SQL refuses any row that breaks it, so bad data never gets in. <strong>UNIQUE</strong> stops a value being used twice, and <strong>CHECK</strong> tests each value. A <strong>two-column UNIQUE</strong> stops the same pair being used twice.</p>",
+   "terms": [
+    {
+     "term": "Constraint",
+     "say": "A rule on a table. SQL refuses data that breaks it."
+    },
+    {
+     "term": "UNIQUE",
+     "say": "No two rows can have the same value in this column."
+    },
+    {
+     "term": "CHECK",
+     "say": "A test that each new or changed value must pass."
+    },
+    {
+     "term": "Two-column UNIQUE",
+     "say": "The same pair of values cannot be used twice."
+    }
+   ],
+   "steps": [
+    "Write each column with its name and type.",
+    "Ask what could go wrong: an empty value, a repeat or a silly number.",
+    "Add NOT NULL, UNIQUE or CHECK after the type.",
+    "For a rule on two columns, add UNIQUE and both names in brackets, after the last column.",
+    "Test the rule: try to add a bad row."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-table-rules.svg",
+     "alt": "Rules guard a table. The testers table has the rules email UNIQUE and CHECK stars is 5 or less. The row Ana, ana@example.com, 4 follows both rules, so it goes in. The row Bo, ana@example.com, 3 is refused by UNIQUE, because the email is used already. The row Cy, cy@example.com, 9 is refused by CHECK, because 9 is more than 5."
+    },
+    {
+     "src": "sql-course-2/sql2-unique-pair.svg",
+     "alt": "A two-column UNIQUE rule on customer_id and game_id. The reviews table has the pairs 16 and 1, 16 and 2, and 8 and 1. Customer 16 appears twice and game 1 appears twice, and that is fine. A new row with the pair 16 and 1 is refused, because that pair is already in the table."
+    }
+   ],
+   "example": {
+    "title": "a table that guards itself",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 4 to 6, and read the yellow box.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS testers;",
+     "CREATE TABLE testers (",
+     "  name TEXT NOT NULL,",
+     "  email TEXT UNIQUE,",
+     "  stars INTEGER",
+     "    CHECK (stars <= 5)",
+     ");",
+     "INSERT INTO testers",
+     "VALUES ('Ana',",
+     "  'ana@example.com', 4);",
+     "SELECT * FROM testers;"
+    ],
+    "explain": [
+     "The email cannot repeat, and stars must be 5 or less.",
+     "DROP TABLE IF EXISTS clears away your last try."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "stars INTEGER\n  CHECK stars <= 5",
+     "why": "The test needs round brackets.",
+     "right": "stars INTEGER\n  CHECK (stars <= 5)"
+    },
+    {
+     "wrong": "customer_id INTEGER UNIQUE,\ngame_id INTEGER UNIQUE",
+     "why": "These are two separate rules. Each customer could then appear only once, and so could each game.",
+     "right": "customer_id INTEGER,\ngame_id INTEGER,\nUNIQUE (\n  customer_id, game_id)"
+    }
+   ],
+   "remember": [
+    "UNIQUE stops the same value being used twice.",
+    "CHECK tests a value when you add it and when you change it.",
+    "In SQLite, NULL passes both rules. Add NOT NULL if the column must have a value."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No minus ages",
+     "task": "<p>Make a table called <strong>pets</strong> with <strong>name</strong> (TEXT) and <strong>age</strong> (INTEGER, 0 or more). Add Rex, aged 3, and show the table.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS pets;",
+      "-- Make pets"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS pets;",
+      "-- Make pets",
+      "CREATE TABLE pets (",
+      "  name TEXT,",
+      "  age INTEGER",
+      "    CHECK (age >= 0)",
+      ");",
+      "INSERT INTO pets",
+      "VALUES ('Rex', 3);",
+      "SELECT * FROM pets;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1 row.</li><li>Test your rule: try to add a pet aged -1.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only two sizes",
+     "task": "<p>This table should allow only the sizes <code>Small</code> and <code>Large</code>. It stops with an error. Fix it.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS shirts;",
+      "CREATE TABLE shirts (",
+      "  colour TEXT,",
+      "  size TEXT CHECK size IN",
+      "    ('Small', 'Large')",
+      ");",
+      "INSERT INTO shirts",
+      "VALUES ('Blue', 'Large');",
+      "SELECT * FROM shirts;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS shirts;",
+      "CREATE TABLE shirts (",
+      "  colour TEXT,",
+      "  size TEXT CHECK (size IN",
+      "    ('Small', 'Large'))",
+      ");",
+      "INSERT INTO shirts",
+      "VALUES ('Blue', 'Large');",
+      "SELECT * FROM shirts;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The whole test goes in brackets: CHECK ( ... ).</li><li>The list for IN has its own brackets inside.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One score for each round",
+     "task": "<p>Make a table called <strong>scores</strong> with <strong>player</strong>, <strong>round</strong> and <strong>points</strong>. Points cannot be below 0, and a player has only one score in each round. Add Ada's scores: 12 in round 1 and 15 in round 2. Show the table.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS scores;",
+      "-- Make scores"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS scores;",
+      "CREATE TABLE scores (",
+      "  player TEXT,",
+      "  round INTEGER,",
+      "  points INTEGER",
+      "    CHECK (points >= 0),",
+      "  UNIQUE (player, round)",
+      ");",
+      "INSERT INTO scores",
+      "VALUES ('Ada', 1, 12),",
+      "  ('Ada', 2, 15);",
+      "SELECT * FROM scores;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2 rows.</li><li>UNIQUE (player, round) goes after the last column.</li><li>Test it: a second score for Ada in round 1 is refused.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "foreign-keys-that-work",
+   "lesson": "foreign-keys-that-work",
+   "title": "Foreign keys that work",
+   "intro": "<p>A foreign key is <strong>enforced</strong> when the database checks it. SQL then refuses a child row that points at nothing, and it refuses to delete a parent row that still has children. SQLite checks foreign keys only after you switch them on with <code>PRAGMA foreign_keys = ON;</code> In this section they are on.</p>",
+   "terms": [
+    {
+     "term": "Enforced",
+     "say": "The rule is switched on, so SQL refuses bad data."
+    },
+    {
+     "term": "PRAGMA foreign_keys",
+     "say": "Switches foreign key checks on in SQLite."
+    }
+   ],
+   "steps": [
+    "In the child table, add a column for the parent's key.",
+    "After its type, write REFERENCES, the parent table and its primary key.",
+    "To add data, add the parent row first, then the child row.",
+    "To delete data, delete the child rows first, then the parent row."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-foreign-key-on.svg",
+     "alt": "An enforced foreign key. The customers table has rows 1 to 25. A new order for customer 13 is accepted, because customer 13 exists. A new order for customer 999 is refused, because no customer has that number. Deleting customer 16 is refused too, because orders 1 and 58 still point to that customer."
+    }
+   ],
+   "example": {
+    "title": "an order for a real customer",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then press Reset database, change 13 to 999 and run it again.</p>",
+    "code": [
+     "INSERT INTO orders",
+     "VALUES (61, 13, '2026-12-01');",
+     "SELECT *",
+     "FROM orders",
+     "WHERE order_id = 61;"
+    ],
+    "explain": [
+     "Customer 13 exists, so the order goes in.",
+     "Customer 999 does not exist, so SQL refuses the order."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "DELETE FROM orders\nWHERE order_id = 58;",
+     "why": "The order still has rows in order_items, so SQL refuses.",
+     "right": "DELETE FROM order_items\nWHERE order_id = 58;\nDELETE FROM orders\nWHERE order_id = 58;"
+    },
+    {
+     "wrong": "game_id INTEGER\n  REFERENCES games(title)",
+     "why": "A foreign key should point to the parent's primary key.",
+     "right": "game_id INTEGER\n  REFERENCES games(game_id)"
+    }
+   ],
+   "remember": [
+    "An enforced foreign key refuses a row that points at nothing.",
+    "You cannot delete a parent row while child rows point to it, unless ON DELETE says what to do.",
+    "SQLite needs <code>PRAGMA foreign_keys = ON;</code> each time you connect. In this section it is already on."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A game with no sales",
+     "task": "<p>Delete Lava Builder, game <strong>29</strong>. It has never been sold. Then count the games.</p>",
+     "starter": [
+      "-- Delete game 29"
+     ],
+     "solution": [
+      "-- Delete game 29",
+      "DELETE FROM games",
+      "WHERE game_id = 29;",
+      "SELECT COUNT(*) FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>39</li><li>No row in order_items points to game 29, so SQL allows the delete.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Delete in the right order",
+     "task": "<p>This code should delete order <strong>57</strong> and its items. It stops with an error. Fix it.</p>",
+     "starter": [
+      "DELETE FROM orders",
+      "WHERE order_id = 57;",
+      "DELETE FROM order_items",
+      "WHERE order_id = 57;",
+      "SELECT COUNT(*) FROM orders;"
+     ],
+     "solution": [
+      "DELETE FROM order_items",
+      "WHERE order_id = 57;",
+      "DELETE FROM orders",
+      "WHERE order_id = 57;",
+      "SELECT COUNT(*) FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Delete the child rows first.</li><li>59 orders are left.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Game reviews",
+     "task": "<p>Make a table called <strong>reviews</strong> with <strong>words</strong> (TEXT) and <strong>game_id</strong>, which must be a real game. Add the review <code>Great fun</code> for game <strong>30</strong>. Then use a join to show the words and the game's title.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS reviews;",
+      "-- Make reviews"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS reviews;",
+      "-- Make reviews",
+      "CREATE TABLE reviews (",
+      "  words TEXT,",
+      "  game_id INTEGER",
+      "    REFERENCES games(game_id)",
+      ");",
+      "INSERT INTO reviews",
+      "VALUES ('Great fun', 30);",
+      "SELECT r.words, g.title",
+      "FROM reviews AS r",
+      "INNER JOIN games AS g",
+      "ON r.game_id = g.game_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1 row: Great fun, Turbo Club.</li><li>The foreign key makes sure that the join always finds a game.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "on-delete-choices",
+   "lesson": "on-delete-choices",
+   "title": "ON DELETE choices",
+   "intro": "<p><strong>ON DELETE</strong> says what happens to the child rows when their parent is deleted. <strong>RESTRICT</strong> refuses the delete. <strong>CASCADE</strong> deletes the child rows too. <strong>SET NULL</strong> keeps them and empties their foreign key.</p>",
+   "terms": [
+    {
+     "term": "ON DELETE",
+     "say": "Says what happens to child rows when the parent row is deleted."
+    },
+    {
+     "term": "RESTRICT",
+     "say": "Refuses the delete while child rows exist."
+    },
+    {
+     "term": "CASCADE",
+     "say": "Deletes the child rows too."
+    },
+    {
+     "term": "SET NULL",
+     "say": "Keeps the child rows and empties their foreign key."
+    }
+   ],
+   "steps": [
+    "Ask: do the child rows still mean something without the parent?",
+    "If not, use CASCADE.",
+    "If they do, use SET NULL, and let the column be empty.",
+    "If nobody should delete a parent with children, use RESTRICT.",
+    "Write your choice straight after REFERENCES."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-on-delete.svg",
+     "alt": "Three choices for ON DELETE. Team 1 has two players, Ada and Ben, and someone deletes team 1. With RESTRICT, the delete is refused: the team and both players stay. With CASCADE, the team is deleted and so are Ada and Ben. With SET NULL, the team is deleted, and Ada and Ben stay with an empty team_id."
+    }
+   ],
+   "example": {
+    "title": "a team leaves the contest",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change SET NULL to CASCADE.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS players;",
+     "DROP TABLE IF EXISTS teams;",
+     "CREATE TABLE teams (",
+     "  team_id INTEGER PRIMARY KEY,",
+     "  name TEXT",
+     ");",
+     "CREATE TABLE players (",
+     "  name TEXT,",
+     "  team_id INTEGER",
+     "    REFERENCES teams(team_id)",
+     "    ON DELETE SET NULL",
+     ");",
+     "INSERT INTO teams",
+     "VALUES (1, 'Foxes'),",
+     "  (2, 'Owls');",
+     "INSERT INTO players",
+     "VALUES ('Ada', 1),",
+     "  ('Ben', 1), ('Cleo', 2);",
+     "DELETE FROM teams",
+     "WHERE team_id = 1;",
+     "SELECT * FROM players;"
+    ],
+    "explain": [
+     "With SET NULL, Ada and Ben stay with no team.",
+     "With CASCADE, only Cleo is left."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "team_id INTEGER NOT NULL\n  REFERENCES teams(team_id)\n  ON DELETE SET NULL",
+     "why": "SET NULL cannot empty a NOT NULL column, so every delete is refused.",
+     "right": "team_id INTEGER\n  REFERENCES teams(team_id)\n  ON DELETE SET NULL"
+    },
+    {
+     "wrong": "team_id INTEGER\n  ON DELETE CASCADE\n  REFERENCES teams(team_id)",
+     "why": "ON DELETE goes after REFERENCES, not before it.",
+     "right": "team_id INTEGER\n  REFERENCES teams(team_id)\n  ON DELETE CASCADE"
+    }
+   ],
+   "remember": [
+    "With no ON DELETE, SQL refuses the delete, much like RESTRICT.",
+    "CASCADE can delete many rows at once, so use it with care.",
+    "SET NULL only works if the foreign key column can be empty."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Delete the players too",
+     "task": "<p>This delete is refused. Change one word, so that deleting team 1 deletes its players too.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS players;",
+      "DROP TABLE IF EXISTS teams;",
+      "CREATE TABLE teams (",
+      "  team_id INTEGER PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE players (",
+      "  name TEXT,",
+      "  team_id INTEGER",
+      "    REFERENCES teams(team_id)",
+      "    ON DELETE RESTRICT",
+      ");",
+      "INSERT INTO teams",
+      "VALUES (1, 'Foxes'),",
+      "  (2, 'Owls');",
+      "INSERT INTO players",
+      "VALUES ('Ada', 1),",
+      "  ('Ben', 1), ('Cleo', 2);",
+      "DELETE FROM teams",
+      "WHERE team_id = 1;",
+      "SELECT * FROM players;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS players;",
+      "DROP TABLE IF EXISTS teams;",
+      "CREATE TABLE teams (",
+      "  team_id INTEGER PRIMARY KEY,",
+      "  name TEXT",
+      ");",
+      "CREATE TABLE players (",
+      "  name TEXT,",
+      "  team_id INTEGER",
+      "    REFERENCES teams(team_id)",
+      "    ON DELETE CASCADE",
+      ");",
+      "INSERT INTO teams",
+      "VALUES (1, 'Foxes'),",
+      "  (2, 'Owls');",
+      "INSERT INTO players",
+      "VALUES ('Ada', 1),",
+      "  ('Ben', 1), ('Cleo', 2);",
+      "DELETE FROM teams",
+      "WHERE team_id = 1;",
+      "SELECT * FROM players;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change RESTRICT to CASCADE.</li><li>1 row: Cleo.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Put the rule in the right place",
+     "task": "<p>The players should stay when team 1 is deleted, but this code stops with an error. Fix it.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS players;",
+      "DROP TABLE IF EXISTS teams;",
+      "CREATE TABLE teams (",
+      "  team_id INTEGER PRIMARY KEY",
+      ");",
+      "CREATE TABLE players (",
+      "  name TEXT,",
+      "  team_id INTEGER",
+      "    ON DELETE SET NULL",
+      "    REFERENCES teams(team_id)",
+      ");",
+      "INSERT INTO teams VALUES (1);",
+      "INSERT INTO players",
+      "VALUES ('Ada', 1);",
+      "DELETE FROM teams;",
+      "SELECT * FROM players;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS players;",
+      "DROP TABLE IF EXISTS teams;",
+      "CREATE TABLE teams (",
+      "  team_id INTEGER PRIMARY KEY",
+      ");",
+      "CREATE TABLE players (",
+      "  name TEXT,",
+      "  team_id INTEGER",
+      "    REFERENCES teams(team_id)",
+      "    ON DELETE SET NULL",
+      ");",
+      "INSERT INTO teams VALUES (1);",
+      "INSERT INTO players",
+      "VALUES ('Ada', 1);",
+      "DELETE FROM teams;",
+      "SELECT * FROM players;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>REFERENCES comes first, then ON DELETE.</li><li>Ada is still there, with NULL for her team.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Gifts for a customer",
+     "task": "<p>Make a table called <strong>gifts</strong> with <strong>item</strong> (TEXT) and <strong>customer_id</strong>, which references customers. A gift goes when its customer goes. Add a <code>Cap</code> for customer <strong>13</strong> and a <code>Mug</code> for customer <strong>8</strong>. Delete customer 13, then show the gifts.</p>",
+     "starter": [
+      "-- Make gifts"
+     ],
+     "solution": [
+      "-- Make gifts",
+      "CREATE TABLE gifts (",
+      "  item TEXT,",
+      "  customer_id INTEGER",
+      "    REFERENCES customers",
+      "      (customer_id)",
+      "    ON DELETE CASCADE",
+      ");",
+      "INSERT INTO gifts",
+      "VALUES ('Cap', 13),",
+      "  ('Mug', 8);",
+      "DELETE FROM customers",
+      "WHERE customer_id = 13;",
+      "SELECT * FROM gifts;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1 row: the Mug for customer 8.</li><li>Press Reset database if you want to run it again.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "begin-and-commit",
+   "lesson": "begin-and-commit",
+   "title": "BEGIN and COMMIT",
+   "intro": "<p>A <strong>transaction</strong> is a group of changes that belong together. <strong>BEGIN</strong> starts it. The changes are not saved, and other people cannot see them, until <strong>COMMIT</strong> saves them all at once.</p>",
+   "terms": [
+    {
+     "term": "Transaction",
+     "say": "A group of changes that belong together."
+    },
+    {
+     "term": "BEGIN",
+     "say": "Starts a transaction."
+    },
+    {
+     "term": "COMMIT",
+     "say": "Saves all the changes and ends the transaction."
+    }
+   ],
+   "steps": [
+    "List the changes that belong together.",
+    "Write BEGIN and a semicolon.",
+    "Write each change. Add parent rows before child rows.",
+    "Write COMMIT and a semicolon."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-transaction.svg",
+     "alt": "One sale is three changes in a transaction. BEGIN starts it. Step 1 adds a row to orders. Step 2 adds a row to order_items. Step 3 takes 1 from the stock in games. COMMIT saves all three changes together."
+    }
+   ],
+   "example": {
+    "title": "one sale",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Press Reset database before you run it again.</p>",
+    "code": [
+     "BEGIN;",
+     "INSERT INTO orders",
+     "VALUES (61, 13, '2026-12-01');",
+     "INSERT INTO order_items",
+     "VALUES (151, 61, 1, 1);",
+     "UPDATE games",
+     "SET stock = stock - 1",
+     "WHERE game_id = 1;",
+     "COMMIT;",
+     "SELECT title, stock",
+     "FROM games",
+     "WHERE game_id = 1;"
+    ],
+    "explain": [
+     "Three changes, saved together.",
+     "The stock of Space Racer goes from 12 to 11."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "BEGIN;\nUPDATE games\nSET stock = 5\nWHERE game_id = 1;",
+     "why": "There is no COMMIT, so the change is not saved.",
+     "right": "BEGIN;\nUPDATE games\nSET stock = 5\nWHERE game_id = 1;\nCOMMIT;"
+    },
+    {
+     "wrong": "BEGIN;\nUPDATE ...;\nBEGIN;\nUPDATE ...;\nCOMMIT;",
+     "why": "A transaction is open already, so the second BEGIN is an error.",
+     "right": "BEGIN;\nUPDATE ...;\nUPDATE ...;\nCOMMIT;"
+    }
+   ],
+   "remember": [
+    "Use a transaction when two or more changes belong together.",
+    "BEGIN starts it, and COMMIT saves it.",
+    "With no BEGIN, each change is saved straight away."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two new prices",
+     "task": "<p>In one transaction, set the price of game <strong>1</strong> to 15 and the price of game <strong>2</strong> to 25. Then show the title and price of both games.</p>",
+     "starter": [
+      "-- Two new prices"
+     ],
+     "solution": [
+      "-- Two new prices",
+      "BEGIN;",
+      "UPDATE games",
+      "SET price = 15",
+      "WHERE game_id = 1;",
+      "UPDATE games",
+      "SET price = 25",
+      "WHERE game_id = 2;",
+      "COMMIT;",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE game_id IN (1, 2);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2 rows: Space Racer at 15 and Drum Planet at 25.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "One BEGIN is enough",
+     "task": "<p>This code stops with an error. Fix it, so that both changes are in one transaction.</p>",
+     "starter": [
+      "BEGIN;",
+      "UPDATE games",
+      "SET stock = 20",
+      "WHERE game_id = 11;",
+      "BEGIN;",
+      "UPDATE games",
+      "SET stock = 20",
+      "WHERE game_id = 25;",
+      "COMMIT;",
+      "SELECT COUNT(*) FROM games",
+      "WHERE stock = 20;"
+     ],
+     "solution": [
+      "BEGIN;",
+      "UPDATE games",
+      "SET stock = 20",
+      "WHERE game_id = 11;",
+      "UPDATE games",
+      "SET stock = 20",
+      "WHERE game_id = 25;",
+      "COMMIT;",
+      "SELECT COUNT(*) FROM games",
+      "WHERE stock = 20;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Take out the second BEGIN.</li><li>4: two games had 20 in stock already.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A sale with two games",
+     "task": "<p>Customer <strong>7</strong> buys 1 copy of game <strong>3</strong> and 1 copy of game <strong>17</strong> on 2026-12-01. Write the whole sale as one transaction: order 61, items 151 and 152, and both stock changes. Then show the title and stock of both games.</p>",
+     "starter": [
+      "-- A sale with two games"
+     ],
+     "solution": [
+      "-- A sale with two games",
+      "BEGIN;",
+      "INSERT INTO orders",
+      "VALUES (61, 7, '2026-12-01');",
+      "INSERT INTO order_items",
+      "VALUES (151, 61, 3, 1),",
+      "  (152, 61, 17, 1);",
+      "UPDATE games",
+      "SET stock = stock - 1",
+      "WHERE game_id IN (3, 17);",
+      "COMMIT;",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id IN (3, 17);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Frost Dash has 37 and Garden Jump has 19.</li><li>One UPDATE can change both games.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "rollback",
+   "lesson": "rollback",
+   "title": "ROLLBACK",
+   "intro": "<p><strong>ROLLBACK</strong> undoes every change since BEGIN. Use it when you see a mistake, or when one step fails. It makes a set of changes <strong>all or nothing</strong>. After COMMIT, it is too late.</p>",
+   "terms": [
+    {
+     "term": "ROLLBACK",
+     "say": "Undoes every change since BEGIN."
+    },
+    {
+     "term": "All or nothing",
+     "say": "Every step is saved, or none of them are."
+    }
+   ],
+   "steps": [
+    "Write BEGIN before a risky change.",
+    "Make the change.",
+    "Look at the rows with SELECT.",
+    "If they are right, use COMMIT. If they are wrong, use ROLLBACK."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-rollback.svg",
+     "alt": "COMMIT or ROLLBACK. Space Racer costs 19.99. After BEGIN, an UPDATE with no WHERE sets every price to 0. ROLLBACK goes back to BEGIN, and the price is 19.99 again. COMMIT would keep the price of 0, and then ROLLBACK could not bring the old price back."
+    },
+    {
+     "src": "sql-course-2/sql2-safe-tools.svg",
+     "alt": "Which tool keeps your data safe? To stop an empty value, use NOT NULL. To stop a repeat, use UNIQUE. To stop a silly value, use CHECK. To stop a link to nothing, use a foreign key. To keep changes together, use BEGIN and COMMIT. To undo a mistake before COMMIT, use ROLLBACK."
+    }
+   ],
+   "example": {
+    "title": "try a change, then undo it",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Compare the two results.</p>",
+    "code": [
+     "BEGIN;",
+     "UPDATE games",
+     "SET stock = 0;",
+     "SELECT title, stock",
+     "FROM games",
+     "WHERE game_id = 1;",
+     "ROLLBACK;",
+     "SELECT title, stock",
+     "FROM games",
+     "WHERE game_id = 1;"
+    ],
+    "explain": [
+     "Inside the transaction, the stock is 0.",
+     "After ROLLBACK, it is 12 again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "UPDATE games\nSET price = 0;\nROLLBACK;",
+     "why": "There is no BEGIN, so the change was saved straight away. ROLLBACK gives an error.",
+     "right": "BEGIN;\nUPDATE games\nSET price = 0;\nROLLBACK;"
+    },
+    {
+     "wrong": "BEGIN;\nUPDATE games\nSET price = 0;\nCOMMIT;\nROLLBACK;",
+     "why": "COMMIT saved the mistake and ended the transaction.",
+     "right": "BEGIN;\nUPDATE games\nSET price = 0;\nROLLBACK;"
+    }
+   ],
+   "remember": [
+    "ROLLBACK undoes every change since BEGIN.",
+    "After COMMIT, ROLLBACK cannot undo the changes.",
+    "In SQLite, one failed step does not undo the steps before it. Use ROLLBACK to undo them."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bring them back",
+     "task": "<p>This code deletes every row in order_items, and stops there. Add one line to undo it. Then count the rows.</p>",
+     "starter": [
+      "BEGIN;",
+      "DELETE FROM order_items;"
+     ],
+     "solution": [
+      "BEGIN;",
+      "DELETE FROM order_items;",
+      "ROLLBACK;",
+      "SELECT COUNT(*)",
+      "FROM order_items;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>150: every row is back.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Too late to undo",
+     "task": "<p>This code should try a change and undo it. It stops with an error. Fix it.</p>",
+     "starter": [
+      "UPDATE games",
+      "SET stock = 99;",
+      "ROLLBACK;",
+      "SELECT MAX(stock) FROM games;"
+     ],
+     "solution": [
+      "BEGIN;",
+      "UPDATE games",
+      "SET stock = 99;",
+      "ROLLBACK;",
+      "SELECT MAX(stock) FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put BEGIN before the UPDATE. Press Reset database before you run it again.</li><li>40, the biggest stock before the change.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Undo, then do it right",
+     "task": "<p>The shop wants to take 2 off the price of <strong>Racing</strong> games only. This UPDATE changes every game. Undo it, make the right change in a new transaction and save it. Then show the highest price of the Racing games and of all games.</p>",
+     "starter": [
+      "BEGIN;",
+      "UPDATE games",
+      "SET price = price - 2;",
+      "-- Undo it, then do it right"
+     ],
+     "solution": [
+      "BEGIN;",
+      "UPDATE games",
+      "SET price = price - 2;",
+      "-- Undo it, then do it right",
+      "ROLLBACK;",
+      "BEGIN;",
+      "UPDATE games",
+      "SET price = price - 2",
+      "WHERE genre = 'Racing';",
+      "COMMIT;",
+      "SELECT ROUND(MAX(price), 2)",
+      "FROM games",
+      "WHERE genre = 'Racing';",
+      "SELECT MAX(price) FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>57.99 for Racing games and 59.99 for all games.</li><li>ROLLBACK first, or the Racing games lose 4.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
