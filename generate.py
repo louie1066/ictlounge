@@ -3736,6 +3736,18 @@ BLOG_CATEGORIES = {
         "image_alt": "Several PlayStation 2 game cases lying on a table, with Ace Combat The Belkan War and Burnout 2 Point of Impact in the middle",
         "image_caption": 'Photo: <a href="https://unsplash.com/@dmjdenise" target="_blank" rel="noopener noreferrer">Denise Jans<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="visually-hidden"> (opens in a new tab)</span></a>, cropped, via <a href="https://unsplash.com/photos/a-pile-of-video-games-sitting-on-top-of-a-table-zvRgcCx8Nvs" target="_blank" rel="noopener noreferrer">Unsplash<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
+    "highest-grossing-games": {   # second Video Game Articles series (Mark, 22 Dec 2026); articles to be written later
+        "label": "Highest Grossing Video Games",
+        "description": "A series on the video games that have earned the most money, with the figures and their sources.",
+        "menu_blurb": "The video games that have earned the most money",
+        "intro": "The video games that have earned the most money, how they earned it and where the figures come from. Every article lists its sources and the credit for every picture.",
+        "body": [
+            "This series looks at the video games that have earned the most money. Sales of copies are only part of the story, because many games also earn from arcade coins or from spending inside the game.",
+        ],
+        "image": "images/blog/arcade-games-space-invaders.webp",
+        "image_alt": 'A dark upright arcade cabinet with two joysticks and coloured buttons, its screen showing rows of blue Space Invaders aliens above four green shields',
+        "image_caption": 'Space Invaders running in an upright arcade cabinet. Photo: Scalleja, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Space_Invader_Cabinet.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
+    },
 }
 # The Video Game Articles landing page (Mark, 21 Dec 2026): a level above the "video-game-articles" category, which is now
 # called Top 10 Bestselling Games. The articles keep their addresses (blog/video-game-articles/...); this page is blog/video-games/.
@@ -3774,13 +3786,16 @@ VGA_CARD_IMAGES = {
 }
 
 
+VGA_SERIES = ("video-game-articles", "highest-grossing-games")   # series shown on the Video Game Articles page
+
+
 def vga_landing_url(root=""):
     return f'{root}blog/{VGA_LANDING["slug"]}/index.html'
 
 
 def vga_crumb_mid(key):
     """The extra breadcrumb level for the Top 10 Bestselling Games category and its articles (pages at blog/<key>/)."""
-    return f'<a href="../{VGA_LANDING["slug"]}/index.html">{VGA_LANDING["label"]}</a> / ' if key == VGA_LANDING["category"] else ""
+    return f'<a href="../{VGA_LANDING["slug"]}/index.html">{VGA_LANDING["label"]}</a> / ' if key in VGA_SERIES else ""
 
 
 # Previous / Next on the section landing pages, in header menu order: (rel, label, title, href from that page).
@@ -3807,21 +3822,30 @@ def landing_pager(links):
     return f'<nav class="guide-nav" aria-label="Previous and next pages">{"".join(buttons)}</nav>\n' if buttons else ""
 
 
+def vga_series_card(key):
+    """One series on the Video Game Articles page: picture, label, number of articles and a button."""
+    category = BLOG_CATEGORIES[key]
+    n = sum(1 for p in BLOG["posts"] if p["category"] == key)
+    count = f"A series of {plural(n, 'article')}" if n else "A series, first article coming soon"
+    text = f"<p>{esc(category['description'])}</p>"
+    if key == VGA_LANDING["category"]:
+        count += ", one for each console"
+        text = "".join(f"<p>{esc(t)}</p>" for t in VGA_LANDING["body"])
+    href = f"../{key}/index.html"
+    return ('<div class="series">'
+            f'<a class="series-pic" href="{href}" tabindex="-1" aria-hidden="true"><img src="../../{category["image"]}" alt="" width="720" height="540"></a>'
+            f'<div class="series-body"><p class="story-meta"><span class="cat cat--top10">Article series</span></p><h2 id="series-{key}"><a href="{href}">{esc(category["label"])}</a></h2>'
+            f'<p class="story-meta">{count}</p>{text}'
+            f'<a class="lx-btn lx-btn--solid" href="{href}">{"See the whole series" if n else "See the series"}</a></div></div>')
+
+
 def vga_landing_content():
-    posts = [p for p in BLOG["posts"] if p["category"] == VGA_LANDING["category"]]
-    category = BLOG_CATEGORIES[VGA_LANDING["category"]]
     crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{VGA_LANDING["label"]}</span>'
-    top10 = f'../{VGA_LANDING["category"]}/'
-    about = "".join(f"<p>{esc(text)}</p>" for text in VGA_LANDING["body"])
+    cards = "".join(f'<section class="lx-sec" aria-labelledby="series-{key}"><div class="lx-in">{vga_series_card(key)}</div></section>' for key in VGA_SERIES)
     return landing_page(
         crumb, f'{landing_band(crumb, VGA_LANDING["label"], esc(VGA_LANDING["intro"]), VGA_LANDING["image"], VGA_LANDING["image_alt"], VGA_LANDING["image_caption"], "../../")}'
         f'{blog_tabs(VGA_LANDING["slug"], "../")}',
-        '<section class="lx-sec" aria-labelledby="vga-series"><div class="lx-in"><div class="series">'
-        f'<a class="series-pic" href="{top10}index.html" tabindex="-1" aria-hidden="true"><img src="../../{category["image"]}" alt="" width="720" height="540"></a>'
-        f'<div class="series-body"><p class="story-meta"><span class="cat cat--top10">Article series</span></p><h2 id="vga-series"><a href="{top10}index.html">{esc(category["label"])}</a></h2>'
-        f'<p class="story-meta">A series of {plural(len(posts), "article")}, one for each console</p>{about}'
-        f'<a class="lx-btn lx-btn--solid" href="{top10}index.html">See the whole series</a></div></div></div></section>',
-        blog_side(VGA_LANDING["slug"], "../"), side_class=" lx-layout--blog"
+        cards, blog_side(VGA_LANDING["slug"], "../"), side_class=" lx-layout--blog"
     )
 
 
@@ -4906,6 +4930,8 @@ def blog_category_content(key, page=1):
         link = (f'<a class="timeline-link" href="../{timeline["slug"]}/index.html"><img src="../../{pic["image"]}" alt="{esc(pic["image_alt"])}" width="1200" height="900" loading="lazy" decoding="async">'
                 f'<span><span class="timeline-link-name">See the {esc(timeline["title"])}</span><span>{esc(timeline["menu_blurb"])}, with {plural(len(timeline["entries"]), "short page")} to read.</span></span></a>')
     foot_links = list(HISTORY_PAGERS.get(key, ()))
+    if key in VGA_SERIES and not top10:
+        foot_links.append(("prev", "Previous", VGA_LANDING["label"], vga_landing_url("../../")))
     if top10:   # previous = the Video Game Articles page above it, next = the first console article
         foot_links.append(("prev", "Previous", VGA_LANDING["label"], vga_landing_url("../../")))
         first = next((p for i, _ in VGA_CONSOLES for p in posts if p["id"] == i), None)
@@ -5015,7 +5041,7 @@ def blog_picture_warnings(posts):
                            f"(needs {BLOG_FLOAT_MIN} to float right); it sits on its own row")
     return out
 
-MAGAZINE_CATEGORIES = {"video-game-articles"}   # blog categories whose numbered game sections get the magazine layout
+MAGAZINE_CATEGORIES = {"video-game-articles", "highest-grossing-games"}   # blog categories whose numbered game sections get the magazine layout
 VGA_FACTS = ("Play it today", "Price at launch", "Music", "Speedrun record")   # the "Fast facts" box (2 x 2)
 VGA_FACT_CLASS = {"Play it today": "play", "Price at launch": "price", "Music": "music", "Speedrun record": "speed"}   # one colour each
 
