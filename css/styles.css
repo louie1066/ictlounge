@@ -7096,6 +7096,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .hc-goalbtn:focus-visible { outline: 3px solid #1d5fa6; outline-offset: 2px; }
 .hc-goalwrap[hidden] { display: none; }
 .hc-goalframe { height: 180px; border-style: dashed; pointer-events: none; }
+.hc-goalframe.is-live { pointer-events: auto; }   /* a task with a hover check: the Goal shows its hover style */
 @media (min-width: 1024px) { .hc-goalframe { height: 200px; } }
 .hc-full .hc-goalframe { height: 160px; }
 .hc-goalnote { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted, var(--text)); }
