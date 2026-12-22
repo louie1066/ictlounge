@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Finding things in the array team, which holds "Jo", "Al" and "Di" at indexes 0, 1 and 2. includes answers: Is it there? team.includes("Di") gives true and team.includes("Bo") gives false. indexOf answers: Where is it? team.indexOf("Di") gives 2 and team.indexOf("Bo") gives -1.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Finding things in an array</text>
+  <text x="120" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">team</text>
+  <rect x="170" y="62" width="120" height="66" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="230.0" y="104.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Jo"</text>
+  <text x="230.0" y="154" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="290" y="62" width="120" height="66" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="350.0" y="104.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Al"</text>
+  <text x="350.0" y="154" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="410" y="62" width="120" height="66" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="470.0" y="104.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Di"</text>
+  <text x="470.0" y="154" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="20" y="172" width="600" height="130" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="100" y="232" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Is it</text>
+  <text x="100" y="260" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">there?</text>
+  <rect x="180" y="186" width="280" height="46" rx="10" fill="#0b1220"/>
+  <text y="216.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="200.3 212.9 225.5 238.1" fill="#f8fafc">team</tspan><tspan x="250.7" fill="#e2e8f0">.</tspan><tspan x="263.3 275.9 288.5 301.1 313.7 326.3 338.9 351.5" fill="#93c5fd">includes</tspan><tspan x="364.1" fill="#e2e8f0">(</tspan><tspan x="376.7 389.3 401.9 414.5" fill="#86efac">"Di"</tspan><tspan x="427.1" fill="#e2e8f0">)</tspan></text>
+  <path d="M466 209H498" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="510" y="186" width="96" height="46" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="558" y="217" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">true</text>
+  <rect x="180" y="240" width="280" height="46" rx="10" fill="#0b1220"/>
+  <text y="270.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="200.3 212.9 225.5 238.1" fill="#f8fafc">team</tspan><tspan x="250.7" fill="#e2e8f0">.</tspan><tspan x="263.3 275.9 288.5 301.1 313.7 326.3 338.9 351.5" fill="#93c5fd">includes</tspan><tspan x="364.1" fill="#e2e8f0">(</tspan><tspan x="376.7 389.3 401.9 414.5" fill="#86efac">"Bo"</tspan><tspan x="427.1" fill="#e2e8f0">)</tspan></text>
+  <path d="M466 263H498" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="510" y="240" width="96" height="46" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="558" y="271" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">false</text>
+  <rect x="20" y="312" width="600" height="130" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="100" y="372" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Where is</text>
+  <text x="100" y="400" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">it?</text>
+  <rect x="180" y="326" width="280" height="46" rx="10" fill="#0b1220"/>
+  <text y="356.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="206.6 219.2 231.8 244.4" fill="#f8fafc">team</tspan><tspan x="257.0" fill="#e2e8f0">.</tspan><tspan x="269.6 282.2 294.8 307.4 320.0 332.6 345.2" fill="#93c5fd">indexOf</tspan><tspan x="357.8" fill="#e2e8f0">(</tspan><tspan x="370.4 383.0 395.6 408.2" fill="#86efac">"Di"</tspan><tspan x="420.8" fill="#e2e8f0">)</tspan></text>
+  <path d="M466 349H498" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="510" y="326" width="96" height="46" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="558" y="357" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="180" y="380" width="280" height="46" rx="10" fill="#0b1220"/>
+  <text y="410.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="206.6 219.2 231.8 244.4" fill="#f8fafc">team</tspan><tspan x="257.0" fill="#e2e8f0">.</tspan><tspan x="269.6 282.2 294.8 307.4 320.0 332.6 345.2" fill="#93c5fd">indexOf</tspan><tspan x="357.8" fill="#e2e8f0">(</tspan><tspan x="370.4 383.0 395.6 408.2" fill="#86efac">"Bo"</tspan><tspan x="420.8" fill="#e2e8f0">)</tspan></text>
+  <path d="M466 403H498" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="510" y="380" width="96" height="46" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="558" y="411" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">-1</text>
+  <text x="320" y="466" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">-1 means: not in the array.</text>
+</svg>

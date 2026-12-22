@@ -603,13 +603,136 @@ def section_5(alt):
     draw("js-arrow-function.svg", alt["arrow"], parts)
 
 
+def cells(x, y, w, items, cols=None, h=66, size=24, index=True, gap=0):
+    """An array as a row of boxes, with the index under each one."""
+    out = []
+    for n, v in enumerate(items):
+        bx = x + n * (w + gap)
+        out += [box(bx, y, w, h, (cols or [BLUE] * len(items))[n], rx=6), text(bx + w / 2, y + h / 2 + 9, v, size=size, bold=True, mono=True)]
+        if index:
+            out.append(text(bx + w / 2, y + h + 26, str(n), size=21, bold=True, fill=PURPLE[1], mono=True))
+    return out
+
+
+def dark(x, y, w, pieces, size=21, h=48):
+    """One line of code, centred in a dark box."""
+    n = sum(len(t) for t, _ in pieces)
+    return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#0b1220"/>', mono(x + w / 2 - n * size * 0.3, y + h / 2 + size * 0.35, pieces, size)[0]]
+
+
+def section_6(alt):
+    team = ['"Jo"', '"Al"', '"Di"']
+    white = ("#ffffff", LINE)
+    sq = lambda name, i: [(name, C_TEXT), ("[", PUN), (i, NUM), ("]", PUN)]
+    call = lambda name, fn, *arg: [(name, C_TEXT), (".", PUN), (fn, FN), ("(", PUN), *arg, (")", PUN)]
+
+    parts = title("An array is a numbered list")
+    parts += [text(320, 88, "pets", size=26, bold=True, mono=True, fill=BLUE[1]), *cells(110, 106, 140, ['"cat"', '"dog"', '"fish"'], [BLUE, AMBER, GREEN], h=90, size=27, index=False)]
+    for n in range(3):
+        parts.append(text(180 + n * 140, 234, str(n), size=30, bold=True, fill=PURPLE[1], mono=True))
+    parts += [text(96, 232, "index", size=21, bold=True, anchor="end", fill=PURPLE[1]), text(96, 158, "items", size=21, bold=True, anchor="end", fill=BLUE[1])]
+    for n, (i, v, col) in enumerate([("0", '"cat"', BLUE), ("2", '"fish"', GREEN)]):
+        y = 268 + n * 76
+        parts += [*dark(110, y, 190, sq("pets", i), 25, 60), arrow(f"M310 {y + 30}H366", width=5), box(380, y, 150, 60, col, rx=12), text(455, y + 40, v, size=26, bold=True, mono=True)]
+    parts.append(note(456, "Counting starts at 0, not 1."))
+    draw("js-array-index.svg", alt["index"], parts)
+
+    parts = title("Length and last index")
+    parts += [*cells(80, 70, 120, team, [BLUE, BLUE, GREEN], h=76, size=26),
+              '<rect x="440" y="70" width="120" height="76" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="3" stroke-dasharray="9 7"/>', text(500, 116, "nothing", size=21, fill=ERR), text(500, 172, "3", size=21, bold=True, fill=ERR, mono=True)]
+    for n, (code, res, why, col) in enumerate([([("team.length", C_TEXT)], "3", "three items", BLUE), (sq("team", "2"), '"Di"', "last index: 3 - 1", GREEN), (sq("team", "3"), "undefined", "no item there", RED)]):
+        y = 204 + n * 74
+        parts += [*dark(20, y, 190, code, 22, 58), arrow(f"M218 {y + 29}H258", width=5), box(270, y, 150, 58, col, rx=12), text(345, y + 38, res, size=23, bold=True, mono=True), text(436, y + 37, why, size=21, anchor="start")]
+    parts.append(note(456, "The last index is one less than the length."))
+    draw("js-array-last.svg", alt["last"], parts)
+
+    parts = title("Changing one item")
+    parts += [text(100, 122, "Before", size=23, bold=True), *cells(180, 78, 150, ['"cat"', '"dog"'], [BLUE, AMBER], h=74, size=26),
+              *dark(150, 206, 340, [*sq("pets", "1"), (" = ", PUN), ('"hen"', STR), (";", PUN)], 25, 62), arrow("M405 272V306", width=5),
+              text(100, 362, "After", size=23, bold=True), *cells(180, 316, 150, ['"cat"', '"hen"'], [BLUE, GREEN], h=74, size=26),
+              note(456, "Only the item at index 1 changes.")]
+    draw("js-array-change.svg", alt["change"], parts)
+
+    parts = title("push adds, pop removes")
+    for n, (y, items, cols) in enumerate([(62, ['"map"', '"key"'], [BLUE] * 2), (198, ['"map"', '"key"', '"pen"'], [BLUE, BLUE, GREEN]), (334, ['"map"', '"key"'], [BLUE] * 2)]):
+        parts += [text(92, y + 42, "bag", size=23, bold=True, mono=True), *cells(140, y, 120, items, cols, h=62, size=23, index=False)]
+    parts += [*dark(352, 144, 268, [*call("bag", "push", ('"pen"', STR)), (";", PUN)], 21, 44), arrow("M320 134V188", width=5),
+              *dark(410, 282, 210, [*call("bag", "pop"), (";", PUN)], 21, 44), arrow("M320 294V324", width=5),
+              box(474, 346, 146, 54, GREEN, rx=12), text(547, 380, '"pen"', size=23, bold=True, mono=True), arrow("M515 328V340", width=4), text(547, 424, "given back", size=19),
+              note(460, "Both work at the end of the array.")]
+    draw("js-push-pop.svg", alt["pushpop"], parts)
+
+    parts = title("Two ways to loop")
+    for y, head, code, vals, col, sub in [(58, "for...of gives the items", [("for ", VIO), ("(", PUN), ("let ", VIO), ("name", C_TEXT), (" of ", VIO), ("team", C_TEXT), (")", PUN)], team, GREEN, "name is"),
+                                          (256, "for with i gives the indexes", [("for ", VIO), ("(", PUN), ("let ", VIO), ("i", C_TEXT), (" = ", PUN), ("0", NUM), ("; i < n; i++)", PUN)], ["0", "1", "2"], PURPLE, "i is")]:
+        parts += [box(20, y, 600, 178, col, rx=14), text(320, y + 34, head, size=23, bold=True, fill=col[1]), *dark(70, y + 48, 500, code, 22, 48), text(130, y + 144, sub, size=22, bold=True, anchor="end")]
+        for n, v in enumerate(vals):
+            x = 150 + n * 150
+            parts += [box(x, y + 110, 104, 54, white, rx=10), text(x + 52, y + 145, v, size=24, bold=True, mono=True)]
+            if n:
+                parts.append(arrow(f"M{x - 42} {y + 137}H{x - 8}", width=4))
+    parts.append(note(464, "With i, use team[i] to get each item."))
+    draw("js-array-loop.svg", alt["loop"], parts)
+
+    parts = title("Finding things in an array")
+    parts += [text(120, 104, "team", size=24, bold=True, mono=True), *cells(170, 62, 120, team, h=66)]
+    for k, (y, head, fn, rows, col) in enumerate([(172, "Is it there?", "includes", [('"Di"', "true"), ('"Bo"', "false")], GREEN), (312, "Where is it?", "indexOf", [('"Di"', "2"), ('"Bo"', "-1")], AMBER)]):
+        parts += [box(20, y, 600, 130, col, rx=14), text(100, y + 60, head.rsplit(" ", 1)[0], size=22, bold=True, fill=col[1]), text(100, y + 88, head.rsplit(" ", 1)[1], size=22, bold=True, fill=col[1])]
+        for n, (a, b) in enumerate(rows):
+            r = y + 14 + n * 54
+            parts += [*dark(180, r, 280, call("team", fn, (a, STR)), 21, 46), arrow(f"M466 {r + 23}H498", width=4), box(510, r, 96, 46, white, rx=10), text(558, r + 31, b, size=22, bold=True, mono=True)]
+    parts.append(note(466, "-1 means: not in the array."))
+    draw("js-array-find.svg", alt["find"], parts)
+
+    parts = title("Trace table: the highest number")
+    parts += cells(160, 56, 80, ["6", "9", "4", "12"], h=48, index=False)
+    x = 40
+    for w, head, vals, col in [(110, "n", ["start", "6", "9", "4", "12"], BLUE), (280, "n > high?", ["", "6 > 6 false", "9 > 6 true", "4 > 9 false", "12 > 9 true"], AMBER), (170, "high", ["6", "6", "9", "9", "12"], GREEN)]:
+        parts += [f'<rect x="{x}" y="122" width="{w}" height="50" fill="{col[1]}" stroke="{LINE}" stroke-width="2"/>', text(x + w / 2, 156, head, size=23, bold=True, mono=True, fill="#ffffff")]
+        for n, v in enumerate(vals):
+            y = 172 + n * 52
+            hit = n in (2, 4)
+            parts += [f'<rect x="{x}" y="{y}" width="{w}" height="52" fill="{GREEN[0] if hit else "#ffffff"}" stroke="{LINE}" stroke-width="2"/>', text(x + w / 2, y + 35, v, size=22, bold=hit or head == "high")]
+        x += w
+    parts.append(note(464, "high changes only when n is bigger."))
+    draw("js-highest-trace.svg", alt["highest"], parts)
+
+    parts = title("Finding the average")
+    for n, (v, col) in enumerate([(6, BLUE), (9, AMBER), (3, PURPLE)]):
+        x = 60 + n * 90
+        parts += [box(x, 290 - v * 22, 70, v * 22, col, rx=6), text(x + 35, 320, str(v), size=25, bold=True)]
+    parts += ['<path d="M44 158H326" stroke="#b91c1c" stroke-width="4" stroke-dasharray="10 7"/>', text(334, 165, "6", size=25, bold=True, fill=ERR, anchor="start"),
+              *card(376, 66, 244, 100, BLUE, "1. Add them up", ["6 + 9 + 3 = 18"]), arrow("M498 170V192", width=4), *card(376, 200, 244, 100, GREEN, "2. Divide by 3 items", ["18 / 3 = 6"]),
+              *dark(60, 346, 520, [("let ", VIO), ("avg", C_TEXT), (" = ", PUN), ("total", C_TEXT), (" / ", PUN), ("nums.length", C_TEXT), (";", PUN)], 24, 60),
+              note(450, "Divide after the loop, when the total is complete.")]
+    draw("js-average.svg", alt["average"], parts)
+
+    parts = title("join makes one string")
+    parts += [text(320, 76, "An array of three items", size=21), *cells(110, 90, 120, team, [BLUE, AMBER, PURPLE], h=66, size=25, index=False, gap=30),
+              arrow("M320 162V186", width=5), *dark(150, 194, 340, call("team", "join", ('" + "', STR)), 24, 58), arrow("M320 256V280", width=5),
+              box(110, 290, 420, 74, GREEN, rx=12), text(320, 337, '"Jo + Al + Di"', size=30, bold=True, mono=True), text(320, 396, "One string", size=21),
+              note(448, "The separator goes only between the items.")]
+    draw("js-array-join.svg", alt["join"], parts)
+
+    parts = title("Why numbers sort strangely")
+    parts += [text(196, 96, "nums", size=24, bold=True, mono=True), *cells(240, 60, 90, ["10", "9", "2"], [white] * 3, h=54, index=False)]
+    for y, code, res, why, col in [(132, [("nums", C_TEXT), (".", PUN), ("sort", FN), ("()", PUN)], ["10", "2", "9"], 'As text: "1" comes before "2" and "9".', RED),
+                                   (284, [("nums", C_TEXT), (".", PUN), ("sort", FN), ("((a, b) ", PUN), ("=> ", "#fcd34d"), ("a - b", C_TEXT), (")", PUN)], ["2", "9", "10"], "As numbers: smallest first.", GREEN)]:
+        parts += [box(20, y, 600, 140, col, rx=14), *dark(36, y + 16, 336, code, 19, 52), arrow(f"M378 {y + 42}H404", width=4), *cells(414, y + 16, 64, res, [white] * 3, h=52, size=22, index=False),
+                  text(320, y + 112, why, size=22, bold=True, fill=col[1])]
+    parts.append(note(460, "For numbers, always give sort a compare function."))
+    draw("js-array-sort.svg", alt["sort"], parts)
+
+
 if __name__ == "__main__":
     from make_js_section2 import ALT as ALT2   # noqa: E402
     from make_js_section3 import ALT as ALT3   # noqa: E402 (after Section 2: section 3 swaps in its own ALT)
     from make_js_section4 import ALT as ALT4   # noqa: E402
     from make_js_section5 import ALT as ALT5   # noqa: E402
+    from make_js_section6 import ALT as ALT6   # noqa: E402
     section_1()
     section_2(ALT2)
     section_3(ALT3)
     section_4(ALT4)
     section_5(ALT5)
+    section_6(ALT6)

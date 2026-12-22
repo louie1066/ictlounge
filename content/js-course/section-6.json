@@ -1,0 +1,1822 @@
+{
+ "lessons": [
+  {
+   "id": "what-is-an-array",
+   "title": "What an Array Is",
+   "summary": "Keep a whole list of values in one variable.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A list in one variable",
+     "html": "<p>Imagine a team with 20 players. You do not want 20 variables called <code>player1</code>, <code>player2</code>, <code>player3</code> and so on.</p><p>An array is a list of values stored under one name. Write the list in square brackets, <code>[ ]</code>.</p><!--term--><p>Each value in the list is called an item. Put a comma between the items.</p><!--term--><p class=\"pc-python\"><strong>If you know Python:</strong> A Python list looks the same: <code>team = [\"Jo\", \"Al\", \"Di\"]</code>. JavaScript calls it an array.</p>",
+     "terms": [
+      {
+       "word": "Array",
+       "say": "A list of values stored under one name.",
+       "eg": "let pets = [\"cat\", \"dog\"];",
+       "mark": "[\"cat\", \"dog\"]"
+      },
+      {
+       "word": "Item",
+       "say": "One value in an array.",
+       "eg": "\"cat\"",
+       "mark": "\"cat\""
+      }
+     ],
+     "code": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "console.log(team);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows the whole array: <code>[\"Jo\", \"Al\", \"Di\"]</code>.</li><li>Add your own name to the list and run it again. Do not forget the comma.</li></ul>",
+     "cheat": [
+      {
+       "code": "let pets = [\"cat\", \"dog\"];",
+       "say": "Makes an array with two items."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Counting starts at 0",
+     "html": "<p>Every item has a position number called its index. The first item has index 0, the second has index 1, and so on.</p><!--term--><p>To get one item, write the name of the array and then the index in square brackets.</p><p>A long array can go over more than one line, as it does here.</p>",
+     "terms": [
+      {
+       "word": "Index",
+       "say": "The position number of an item. It starts at 0.",
+       "eg": "pets[0]",
+       "mark": "0"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-array-index.svg",
+      "alt": "An array called pets has three boxes in a row. They hold \"cat\", \"dog\" and \"fish\". The index under each box is 0, 1 and 2. pets[0] is \"cat\", and pets[2] is \"fish\". Counting starts at 0, not 1.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let pets = [",
+      "  \"cat\", \"dog\", \"fish\"",
+      "];",
+      "console.log(pets[0]);",
+      "console.log(pets[2]);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>cat</code> and <code>fish</code>.</li><li>Change the <code>2</code> to a <code>1</code> and run it again. Now you see <code>dog</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "pets[0]",
+       "say": "The first item."
+      }
+     ],
+     "remember": [
+      "An array keeps many values in one variable, inside <code>[ ]</code>.",
+      "Put a comma between the items.",
+      "The first item has index 0, not 1."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is an array?",
+     "options": [
+      "A list of values stored under one name",
+      "A loop that runs forever",
+      "A number with a decimal point",
+      "A function with no name"
+     ],
+     "answer": 0,
+     "explain": "An array keeps many values together in one variable."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Al",
+      "Jo",
+      "Di",
+      "undefined"
+     ],
+     "answer": 0,
+     "explain": "Index 0 is Jo, so index 1 is the second item, Al.",
+     "predict": true,
+     "code": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "console.log(team[1]);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Put two snacks in an array called bag, then show the first one.",
+     "code": [
+      "let bag = [[[]]\"nut\"[[,]] \"fig\"];",
+      "let first = [[bag]][0];",
+      "console.log(first);"
+     ],
+     "extra": [
+      "(",
+      ";",
+      "bags"
+     ],
+     "explain": "[ starts the array and a comma goes between the items. bag[0] is the first item, so the console shows nut."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: something is missing",
+     "html": "<p>This should show <code>plum</code>, but the code does not run. Fix line 1.</p>",
+     "starter": [
+      "let fruit = [\"fig\" \"plum\"];",
+      "console.log(fruit[1]);"
+     ],
+     "hint": "The two items need a comma between them.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "plum"
+       ],
+       "label": "The console shows plum and nothing else",
+       "fail": "The console must show only <code>plum</code>, each on its own line.",
+       "exact": true
+      }
+     ],
+     "solution": [
+      "let fruit = [\"fig\", \"plum\"];",
+      "console.log(fruit[1]);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three scores",
+     "html": "<p>Make an array called <code>scores</code> that holds <code>12</code>, <code>30</code> and <code>7</code>, in that order. Show the first score, then the third score. Use an index each time. The console should show <code>12</code> and <code>7</code>.</p>",
+     "starter": [
+      "// Make the array scores",
+      "",
+      "// Show the first and third"
+     ],
+     "hint": "Write let scores = [12, 30, 7]; Then show scores[0] and scores[2].",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bscores\\s*=\\s*\\[\\s*12\\s*,\\s*30\\s*,\\s*7\\s*,?\\s*\\]",
+       "label": "Makes the array scores",
+       "fail": "Write <code>let scores = [12, 30, 7];</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bscores\\s*\\[\\s*0\\s*\\]",
+       "label": "Uses scores[0]",
+       "fail": "Write <code>scores[0]</code> to use the item at index 0.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bscores\\s*\\[\\s*2\\s*\\]",
+       "label": "Uses scores[2]",
+       "fail": "Write <code>scores[2]</code> to use the item at index 2.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "12",
+        "7"
+       ],
+       "label": "The console shows 12, then 7 and nothing else",
+       "fail": "The console must show only <code>12</code>, then <code>7</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let scores = [12, 30, 7];",
+      "console.log(scores[0]);",
+      "console.log(scores[2]);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading-items",
+   "title": "Reading Items and .length",
+   "summary": "Count the items in an array and find the last one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How many items?",
+     "html": "<p>You used <code>.length</code> to count the characters in a string. It works with arrays too, and it counts the items.</p><!--term--><p>The last index is always one less than the length, because counting starts at 0. An array with 3 items has the indexes 0, 1 and 2.</p><p>You can put a variable or a sum in the square brackets. JavaScript works it out first.</p>",
+     "terms": [
+      {
+       "word": "Array length",
+       "say": "The number of items in an array.",
+       "eg": "pets.length",
+       "mark": ".length"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-array-last.svg",
+      "alt": "The array team holds \"Jo\", \"Al\" and \"Di\". team.length is 3, because there are three items. The last index is 2, which is 3 - 1. team[2] is \"Di\". There is no item at index 3, so team[3] is undefined.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "console.log(team.length);",
+      "let last = team.length - 1;",
+      "console.log(team[last]);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>3</code> and <code>Di</code>.</li><li>Add a fourth name to the array. The code still finds the last item.</li></ul>",
+     "cheat": [
+      {
+       "code": "pets.length",
+       "say": "The number of items."
+      },
+      {
+       "code": "pets[pets.length - 1]",
+       "say": "The last item."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "An index that is not there",
+     "html": "<p>What happens if you ask for an item that is not in the array? You do not get an error. You get <code>undefined</code>.</p><!--term--><p>If you see <code>undefined</code> in the console, check your index first. It is often one too big.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python uses <code>len(team)</code>. In Python, <code>team[-1]</code> is the last item and <code>team[3]</code> is an error here. In JavaScript, both give <code>undefined</code>.</p>",
+     "terms": [
+      {
+       "word": "undefined",
+       "say": "Means there is no value, such as when no item has that index.",
+       "eg": "pets[99]",
+       "mark": "pets[99]"
+      }
+     ],
+     "code": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "let i = 1;",
+      "console.log(team[i]);",
+      "console.log(team[3]);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>Al</code> and <code>undefined</code>.</li><li>The last index is 2, so there is nothing at index 3.</li></ul>",
+     "cheat": [
+      {
+       "code": "pets[99]",
+       "say": "undefined, if there is no item there."
+      }
+     ],
+     "remember": [
+      "<code>pets[0]</code> reads the first item.",
+      "The last index is always one less than the length: <code>pets[pets.length - 1]</code>.",
+      "If no item has that index, you get <code>undefined</code>, not an error."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "An array has 5 items. What is the index of the last item?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "The indexes are 0, 1, 2, 3 and 4. The last index is the length minus 1."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "4",
+      "3",
+      "20",
+      "5"
+     ],
+     "answer": 0,
+     "explain": ".length counts the items. It does not matter how big the numbers are.",
+     "predict": true,
+     "code": [
+      "let nums = [5, 10, 15, 20];",
+      "console.log(nums.length);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Show the last mark in the list.",
+     "code": [
+      "let marks = [60, 75, 82];",
+      "let i = marks.[[length]] [[-]] 1;",
+      "let last = [[marks]][i];",
+      "console.log(last);"
+     ],
+     "extra": [
+      "size",
+      "+",
+      "mark"
+     ],
+     "explain": "marks.length is 3, and 3 - 1 is 2. marks[2] is 82."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one too far",
+     "html": "<p>This should show the last name, <code>Di</code>, but it shows <code>undefined</code>. Fix line 2.</p>",
+     "starter": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "let last = team.length;",
+      "console.log(team[last]);"
+     ],
+     "hint": "The length is 3, but the last index is 2. Take away 1.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\.length\\b",
+       "label": "Uses .length",
+       "fail": "Use <code>.length</code> to get the number of items.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Di"
+       ],
+       "label": "The console shows Di and nothing else",
+       "fail": "The console must show only <code>Di</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "let last = team.length - 1;",
+      "console.log(team[last]);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: temperatures",
+     "html": "<p>Show how many temperatures there are, then the first one, then the last one. Use <code>.length</code> to find the last one, so that your code works for a list of any size. The console should show <code>4</code>, <code>18</code> and <code>24</code>.</p>",
+     "starter": [
+      "let temps = [18, 21, 19, 24];"
+     ],
+     "hint": "Show temps.length, then temps[0]. Then make let last = temps.length - 1; and show temps[last].",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\.length\\b",
+       "label": "Uses .length",
+       "fail": "Use <code>.length</code> to get the number of items.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\btemps\\s*\\[\\s*0\\s*\\]",
+       "label": "Uses temps[0]",
+       "fail": "Write <code>temps[0]</code> to use the item at index 0.",
+       "flags": ""
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "temps\\s*\\[\\s*3\\s*\\]",
+       "label": "Finds the last index with .length",
+       "fail": "Do not write <code>temps[3]</code>. Work out the last index with <code>temps.length - 1</code>."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "4",
+        "18",
+        "24"
+       ],
+       "label": "The console shows 4, then 18, then 24 and nothing else",
+       "fail": "The console must show only <code>4</code>, then <code>18</code>, then <code>24</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let temps = [18, 21, 19, 24];",
+      "console.log(temps.length);",
+      "console.log(temps[0]);",
+      "let last = temps.length - 1;",
+      "console.log(temps[last]);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "changing-items",
+   "title": "Changing Items, push and pop",
+   "summary": "Replace an item, add one to the end and take one away.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Change one item",
+     "html": "<p>To change an item, write the array name and the index, then <code>=</code> and the new value.</p><p>This works even if you made the array with <code>const</code>. The name still points to the same array, and only an item inside it has changed.</p><p>You cannot give the name of a <code>const</code> array a whole new array. That causes a TypeError.</p>",
+     "image": {
+      "src": "js-course/js-array-change.svg",
+      "alt": "Changing one item. Before, pets holds \"cat\" and \"dog\". The line pets[1] = \"hen\"; puts \"hen\" at index 1. After, pets holds \"cat\" and \"hen\". The item at index 0 stays the same.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "const pets = [\"cat\", \"dog\"];",
+      "pets[1] = \"hen\";",
+      "console.log(pets);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>[\"cat\", \"hen\"]</code>.</li><li>Change the index to <code>0</code> and run it again. Now the hen takes the place of the cat.</li></ul>",
+     "cheat": [
+      {
+       "code": "pets[1] = \"hen\";",
+       "say": "Replaces the item at index 1."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Add and remove at the end",
+     "html": "<p>An array can grow and shrink while your program runs.</p><p><code>push</code> adds an item to the end.</p><!--term--><p><code>pop</code> removes the last item and gives it back, so you can store it in a variable.</p><!--term--><p class=\"pc-python\"><strong>If you know Python:</strong> Python uses <code>bag.append(\"pen\")</code> to add an item. <code>bag.pop()</code> is the same in both.</p>",
+     "terms": [
+      {
+       "word": ".push()",
+       "say": "Adds an item to the end of an array.",
+       "eg": "pets.push(\"fish\");",
+       "mark": ".push"
+      },
+      {
+       "word": ".pop()",
+       "say": "Removes the last item and gives it back.",
+       "eg": "let last = pets.pop();",
+       "mark": ".pop()"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-push-pop.svg",
+      "alt": "Adding and removing at the end. bag holds \"map\" and \"key\". bag.push(\"pen\"); adds \"pen\" to the end, so bag has three items. bag.pop(); removes \"pen\" and gives it back, so bag has two items again.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let bag = [\"map\", \"key\"];",
+      "bag.push(\"pen\");",
+      "console.log(bag);",
+      "let last = bag.pop();",
+      "console.log(last);",
+      "console.log(bag.length);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>[\"map\", \"key\", \"pen\"]</code>, then <code>pen</code>, then <code>2</code>.</li><li>After <code>pop</code>, the bag has two items again.</li></ul>",
+     "cheat": [
+      {
+       "code": "pets.push(\"fish\");",
+       "say": "Adds to the end."
+      },
+      {
+       "code": "let last = pets.pop();",
+       "say": "Takes the last item off."
+      }
+     ],
+     "remember": [
+      "<code>pets[1] = \"hen\";</code> replaces the item at index 1.",
+      "<code>push</code> adds to the end. <code>pop</code> removes from the end.",
+      "You can change the items in a <code>const</code> array, but you cannot give its name a new array."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line adds \"jam\" to the end of the array food?",
+     "options": [
+      "food.push(\"jam\");",
+      "food.pop(\"jam\");",
+      "food + \"jam\";",
+      "push.food(\"jam\");"
+     ],
+     "answer": 0,
+     "explain": "Write the array, a dot, push, and then the new item in round brackets."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "9",
+      "3",
+      "2",
+      "undefined"
+     ],
+     "answer": 0,
+     "explain": "pop removes the 3, then push adds 9 to the end. So index 2 now holds 9.",
+     "predict": true,
+     "code": [
+      "let nums = [1, 2, 3];",
+      "nums.pop();",
+      "nums.push(9);",
+      "console.log(nums[2]);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Put a green block on the pile, then take the top one off.",
+     "code": [
+      "let pile = [\"red\", \"blue\"];",
+      "pile.[[push]](\"green\");",
+      "let top = pile.[[pop]]();",
+      "console.log([[top]]);"
+     ],
+     "extra": [
+      "add",
+      "remove",
+      "\"top\""
+     ],
+     "explain": "push adds green to the end, and pop takes it off again. top holds green."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a new list",
+     "html": "<p>This should add eggs to the list and then show <code>2</code>. It stops with a TypeError, because a <code>const</code> cannot be given a new array. Fix line 2. Keep the <code>const</code>.</p>",
+     "starter": [
+      "const list = [\"milk\"];",
+      "list = [\"milk\", \"eggs\"];",
+      "console.log(list.length);"
+     ],
+     "hint": "Add the new item to the same array: list.push(\"eggs\");",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bconst\\s+list\\b",
+       "label": "Keeps the const",
+       "fail": "Leave line 1 as it is.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\blist\\s*\\.\\s*push\\s*\\(",
+       "label": "Uses list.push()",
+       "fail": "Write <code>list.push( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "2"
+       ],
+       "label": "The console shows 2 and nothing else",
+       "fail": "The console must show only <code>2</code>, each on its own line.",
+       "exact": true
+      }
+     ],
+     "solution": [
+      "const list = [\"milk\"];",
+      "list.push(\"eggs\");",
+      "console.log(list.length);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: shopping list",
+     "html": "<p>The word <code>egs</code> is spelled wrong. Use its index to change it to <code>eggs</code>. Then add <code>rice</code> to the end. Do not change line 1. Then show the whole array. The console should show <code>[\"milk\", \"eggs\", \"rice\"]</code>.</p>",
+     "starter": [
+      "let list = [\"milk\", \"egs\"];"
+     ],
+     "hint": "Write list[1] = \"eggs\"; and then list.push(\"rice\"); and then console.log(list);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\blist\\s*=\\s*\\[\\s*[\"']milk[\"']\\s*,\\s*[\"']egs[\"']\\s*\\]",
+       "label": "Keeps line 1 the same",
+       "fail": "Leave line 1 as it was, and fix the word on a new line.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\blist\\s*\\[\\s*1\\s*\\]\\s*=",
+       "label": "Changes the item at index 1",
+       "fail": "Write <code>list[1] = \"eggs\";</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\blist\\s*\\.\\s*push\\s*\\(",
+       "label": "Uses list.push()",
+       "fail": "Write <code>list.push( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "[\"milk\", \"eggs\", \"rice\"]"
+       ],
+       "label": "The console shows [\"milk\", \"eggs\", \"rice\"] and nothing else",
+       "fail": "The console must show only <code>[\"milk\", \"eggs\", \"rice\"]</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let list = [\"milk\", \"egs\"];",
+      "list[1] = \"eggs\";",
+      "list.push(\"rice\");",
+      "console.log(list);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "looping-through-an-array",
+   "title": "Looping Through an Array",
+   "summary": "Do the same job for every item in a list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Take each item in turn",
+     "html": "<p>Arrays and loops work very well together. One loop can deal with 3 items or 3000 items.</p><p>A <code>for...of</code> loop takes each item in turn and puts it in a variable. It stops after the last item.</p><!--term--><p>You choose the name of the variable. Here, <code>name</code> holds one name each time.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python writes <code>for name in team:</code>. In JavaScript, use the word <code>of</code> for the items of an array, not <code>in</code>.</p>",
+     "terms": [
+      {
+       "word": "for...of loop",
+       "say": "A loop that takes each item in turn.",
+       "eg": "for (let pet of pets) { }",
+       "mark": "of"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-array-loop.svg",
+      "alt": "Two ways to loop through the array team. for (let name of team) gives the items: \"Jo\", then \"Al\", then \"Di\". for (let i = 0; i < n; i++) gives the indexes: 0, then 1, then 2. Use team[i] to get each item.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "for (let name of team) {",
+      "  console.log(`Hi, ${name}!`);",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The console says hi to <code>Jo</code>, <code>Al</code> and <code>Di</code>.</li><li>Add more names to the array. You do not need to change the loop.</li></ul>",
+     "cheat": [
+      {
+       "code": "for (let pet of pets) { }",
+       "say": "Takes each item in turn."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When you need the index",
+     "html": "<p>Sometimes you need the position as well as the item. Then use the normal <code>for</code> loop.</p><p>Start at 0, because that is the first index. Carry on while <code>i</code> is less than the length.</p><p>Here the length is stored in <code>n</code> first, to keep the loop line short.</p>",
+     "code": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "let n = team.length;",
+      "for (let i = 0; i < n; i++) {",
+      "  let name = team[i];",
+      "  console.log(`${i}: ${name}`);",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>0: Jo</code>, <code>1: Al</code> and <code>2: Di</code>.</li><li>Change <code>${i}</code> to <code>${i + 1}</code>. Now the list is numbered from 1, which is easier for people to read.</li></ul>",
+     "cheat": [
+      {
+       "code": "for (let i = 0; i < n; i++) { }",
+       "say": "i is the index. n is the length."
+      }
+     ],
+     "remember": [
+      "Use <code>for...of</code> when you only need the items.",
+      "Use a normal <code>for</code> loop when you also need the index.",
+      "Start at 0 and use <code>i &lt; pets.length</code>, not <code>&lt;=</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The array nums has 6 items. Which loop goes through every index and then stops?",
+     "options": [
+      "let i = 0; i < nums.length; i++",
+      "let i = 0; i <= nums.length; i++",
+      "let i = 1; i < nums.length; i++",
+      "let i = 1; i <= nums.length; i++"
+     ],
+     "answer": 0,
+     "explain": "The indexes are 0 to 5, so start at 0 and stop before 6. With <=, the loop goes one too far."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "4, 10, 14",
+      "2, 5, 7",
+      "0, 2, 4",
+      "14"
+     ],
+     "answer": 0,
+     "explain": "n holds each item in turn: 2, 5 and 7. Each one is doubled.",
+     "predict": true,
+     "code": [
+      "let nums = [2, 5, 7];",
+      "for (let n of nums) {",
+      "  console.log(n * 2);",
+      "}"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Show every food in the array.",
+     "code": [
+      "let foods = [\"pie\", \"rice\"];",
+      "for (let f [[of]] [[foods]]) {",
+      "  console.log([[f]]);",
+      "}"
+     ],
+     "extra": [
+      "in",
+      "food",
+      "\"f\""
+     ],
+     "explain": "for...of goes through foods and puts each item in f. The console shows pie and rice."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one time too many",
+     "html": "<p>This should show <code>pie</code> and <code>jam</code>, but it also shows <code>undefined</code>. Fix line 3.</p>",
+     "starter": [
+      "let foods = [\"pie\", \"jam\"];",
+      "let n = foods.length;",
+      "for (let i = 0; i <= n; i++) {",
+      "  console.log(foods[i]);",
+      "}"
+     ],
+     "hint": "The length is 2, but the last index is 1. Use < and not <=.",
+     "checks": [
+      {
+       "type": "output",
+       "lines": [
+        "pie",
+        "jam"
+       ],
+       "label": "The console shows pie, then jam and nothing else",
+       "fail": "The console must show only <code>pie</code>, then <code>jam</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "console\\.log(?:[\\s\\S]*console\\.log){1}",
+       "label": "The loop does the repeating",
+       "fail": "Use no more than 1 <code>console.log</code> line. Let the loop repeat it."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let foods = [\"pie\", \"jam\"];",
+      "let n = foods.length;",
+      "for (let i = 0; i < n; i++) {",
+      "  console.log(foods[i]);",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sale prices",
+     "html": "<p>Everything in the shop is 1 coin cheaper today. Use a <code>for...of</code> loop to show each price with 1 taken off. The console should show <code>3</code>, <code>9</code> and <code>5</code>.</p>",
+     "starter": [
+      "let prices = [4, 10, 6];"
+     ],
+     "hint": "Write for (let p of prices) { and show p - 1 inside the loop.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bfor\\s*\\(\\s*(?:let|const)\\s+\\w+\\s+of\\s+prices\\s*\\)",
+       "label": "Loops through prices with for...of",
+       "fail": "Start the loop with <code>for (let x of prices) {</code>. You can choose another name for <code>x</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "3",
+        "9",
+        "5"
+       ],
+       "label": "The console shows 3, then 9, then 5 and nothing else",
+       "fail": "The console must show only <code>3</code>, then <code>9</code>, then <code>5</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "console\\.log(?:[\\s\\S]*console\\.log){1}",
+       "label": "The loop does the repeating",
+       "fail": "Use no more than 1 <code>console.log</code> line. Let the loop repeat it."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let prices = [4, 10, 6];",
+      "for (let p of prices) {",
+      "  console.log(p - 1);",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finding-things",
+   "title": "Finding Things",
+   "summary": "Check if an item is in a list, and find out where it is.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Is it there?",
+     "html": "<p>You could write a loop to look for something, but JavaScript has a quick way.</p><p><code>includes</code> checks the whole array and gives <code>true</code> or <code>false</code>.</p><!--term--><p>That makes it a good condition for an <code>if</code>.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python writes <code>\"key\" in bag</code>.</p>",
+     "terms": [
+      {
+       "word": ".includes()",
+       "say": "Tells you if an item is in the array: true or false.",
+       "eg": "pets.includes(\"cat\")",
+       "mark": ".includes"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-array-find.svg",
+      "alt": "Finding things in the array team, which holds \"Jo\", \"Al\" and \"Di\" at indexes 0, 1 and 2. includes answers: Is it there? team.includes(\"Di\") gives true and team.includes(\"Bo\") gives false. indexOf answers: Where is it? team.indexOf(\"Di\") gives 2 and team.indexOf(\"Bo\") gives -1.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let bag = [\"map\", \"key\"];",
+      "let got = bag.includes(\"key\");",
+      "console.log(got);",
+      "if (bag.includes(\"map\")) {",
+      "  console.log(\"Not lost!\");",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>true</code> and <code>Not lost!</code></li><li>Change <code>\"key\"</code> on line 2 to <code>\"Key\"</code>. The answer is <code>false</code>, because the capital letter makes it a different string.</li></ul>",
+     "cheat": [
+      {
+       "code": "pets.includes(\"cat\")",
+       "say": "true or false."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Where is it?",
+     "html": "<p><code>indexOf</code> looks for an item and gives you its index. If the item is in the array more than once, you get the first one.</p><!--term--><p>If the item is not there, <code>indexOf</code> gives -1. No item can ever have the index -1, so it is a clear way to say \"not found\".</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python uses <code>team.index(\"Di\")</code>, but it gives an error if the item is not there.</p>",
+     "terms": [
+      {
+       "word": ".indexOf()",
+       "say": "Gives the index of the first match, or -1 if there is none.",
+       "eg": "pets.indexOf(\"dog\")",
+       "mark": ".indexOf"
+      }
+     ],
+     "code": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "console.log(team.indexOf(\"Di\"));",
+      "let place = team.indexOf(\"Bo\");",
+      "if (place === -1) {",
+      "  console.log(\"No Bo here\");",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>2</code> and <code>No Bo here</code>.</li><li>Change <code>Bo</code> to <code>Jo</code> on line 3. Nothing is shown for that line now, because Jo is at index 0.</li></ul>",
+     "cheat": [
+      {
+       "code": "pets.indexOf(\"dog\")",
+       "say": "The index, or -1."
+      }
+     ],
+     "remember": [
+      "<code>includes</code> answers \"Is it there?\" <code>indexOf</code> answers \"Where is it?\"",
+      "<code>indexOf</code> gives -1 when the item is not in the array.",
+      "Capital letters matter: <code>\"Cat\"</code> and <code>\"cat\"</code> are different."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does it mean when indexOf gives -1?",
+     "options": [
+      "The item is not in the array",
+      "The item is the first one",
+      "The item is the last one",
+      "The array has one item"
+     ],
+     "answer": 0,
+     "explain": "Indexes start at 0, so -1 is used to say not found."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "1",
+      "3",
+      "2",
+      "-1"
+     ],
+     "answer": 0,
+     "explain": "3 is in the array twice. indexOf gives the first match, at index 1.",
+     "predict": true,
+     "code": [
+      "let nums = [7, 3, 9, 3];",
+      "console.log(nums.indexOf(3));"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Let Ben in if his name is on the list.",
+     "code": [
+      "let list = [\"Ava\", \"Ben\"];",
+      "let guest = \"Ben\";",
+      "if (list.[[includes]]([[guest]])) {",
+      "  console.log([[\"Welcome\"]]);",
+      "}"
+     ],
+     "extra": [
+      "has",
+      "\"guest\"",
+      "Welcome"
+     ],
+     "explain": "includes checks for the value in guest, which is Ben. The message is a string, so it needs quote marks."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: rice is there",
+     "html": "<p>Rice is in the array, so this should show <code>Yes</code>, but it shows <code>No</code>. Fix line 2.</p>",
+     "starter": [
+      "let foods = [\"pie\", \"rice\"];",
+      "if (foods.includes(\"Rice\")) {",
+      "  console.log(\"Yes\");",
+      "} else {",
+      "  console.log(\"No\");",
+      "}"
+     ],
+     "hint": "Look at the capital R. The item in the array has a small r.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bfoods\\s*\\.\\s*includes\\s*\\(",
+       "label": "Uses foods.includes()",
+       "fail": "Write <code>foods.includes( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bfoods\\s*=\\s*\\[\\s*[\"']pie[\"']\\s*,\\s*[\"']rice[\"']\\s*\\]",
+       "label": "Keeps the array the same",
+       "fail": "Leave line 1 as it was.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Yes"
+       ],
+       "label": "The console shows Yes and nothing else",
+       "fail": "The console must show only <code>Yes</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let foods = [\"pie\", \"rice\"];",
+      "if (foods.includes(\"rice\")) {",
+      "  console.log(\"Yes\");",
+      "} else {",
+      "  console.log(\"No\");",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who is on the team?",
+     "html": "<p>First, use <code>indexOf</code> to show the index of <code>Al</code>. Then use <code>includes</code> to check for <code>guest</code>. Show <code>Player</code> if <code>guest</code> is in the array, or <code>Not a player</code> if not. The console should show <code>1</code> and <code>Not a player</code>.</p>",
+     "starter": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "let guest = \"Bo\";"
+     ],
+     "hint": "Show team.indexOf(\"Al\") first. Then write if (team.includes(guest)) { with an else block.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bteam\\s*\\.\\s*indexOf\\s*\\(",
+       "label": "Uses team.indexOf()",
+       "fail": "Write <code>team.indexOf( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bteam\\s*\\.\\s*includes\\s*\\(\\s*guest\\s*\\)",
+       "label": "Checks for guest with includes",
+       "fail": "Use <code>team.includes(guest)</code> as the condition.",
+       "flags": ""
+      },
+      {
+       "type": "uses",
+       "word": "else",
+       "min": 1,
+       "label": "Uses else",
+       "fail": "Add an <code>else</code> block for a name that is not there."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "1",
+        "Not a player"
+       ],
+       "label": "The console shows 1, then Not a player and nothing else",
+       "fail": "The console must show only <code>1</code>, then <code>Not a player</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "let guest = \"Bo\";",
+      "console.log(team.indexOf(\"Al\"));",
+      "if (team.includes(guest)) {",
+      "  console.log(\"Player\");",
+      "} else {",
+      "  console.log(\"Not a player\");",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "highest-lowest-average",
+   "title": "Highest, Lowest and Average",
+   "summary": "Loop through a list of numbers to find out about it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The highest number",
+     "html": "<p>How do you find the tallest person in a line? You remember the tallest one so far and compare each new person with them.</p><p>Code can do the same. A variable called <code>high</code> keeps the highest number so far.</p><!--term--><p>Start with the first item. If the loop finds a bigger number, store that number in <code>high</code>.</p><p>To find the lowest number, change <code>&gt;</code> to <code>&lt;</code>.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python has <code>max(nums)</code> and <code>min(nums)</code>. In JavaScript, <code>Math.max</code> takes separate numbers and not an array, so here you use a loop.</p>",
+     "terms": [
+      {
+       "word": "Highest so far",
+       "say": "A variable that keeps the biggest value found up to now.",
+       "eg": "if (n > high) { high = n; }",
+       "mark": "high = n;"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-highest-trace.svg",
+      "alt": "A trace table for finding the highest number in 6, 9, 4, 12. At the start, high is 6, the first item. When n is 6, 6 > 6 is false and high stays 6. When n is 9, 9 > 6 is true and high becomes 9. When n is 4, 4 > 9 is false and high stays 9. When n is 12, 12 > 9 is true and high becomes 12.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let nums = [6, 9, 4, 12];",
+      "let high = nums[0];",
+      "for (let n of nums) {",
+      "  if (n > high) {",
+      "    high = n;",
+      "  }",
+      "}",
+      "console.log(high);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>12</code>.</li><li>Follow the trace table. <code>high</code> changes only when a bigger number is found.</li></ul>",
+     "cheat": [
+      {
+       "code": "if (n > high) { high = n; }",
+       "say": "Keeps the highest so far."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The average",
+     "html": "<p>To find the average, add up all the numbers and divide by how many there are.</p><!--term--><p>You made a running total in Section 4. Use one here, and then divide it by <code>nums.length</code>.</p><p>Do the division after the loop. Inside the loop, the total is not complete yet.</p>",
+     "terms": [
+      {
+       "word": "Average",
+       "say": "The total divided by the number of items.",
+       "eg": "total / nums.length",
+       "mark": "total / nums.length"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-average.svg",
+      "alt": "The average of 6, 9 and 3. Three bars have the heights 6, 9 and 3. Add them: 6 + 9 + 3 = 18. Divide by the number of items: 18 / 3 = 6. If all three bars were the same height, each one would be 6.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let nums = [6, 9, 3];",
+      "let total = 0;",
+      "for (let n of nums) {",
+      "  total += n;",
+      "}",
+      "let avg = total / nums.length;",
+      "console.log(avg);"
+     ],
+     "after": "<ul><li>Try it and press Run. The total is 18 and there are 3 items, so the console shows <code>6</code>.</li><li>Add another number to the array. The code still works, because it uses <code>nums.length</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "total / nums.length",
+       "say": "The average."
+      }
+     ],
+     "remember": [
+      "Start <code>high</code> and <code>low</code> with the first item, not with 0.",
+      "Work out the average after the loop, when the total is complete."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is it safer to start high with the first item than with 0?",
+     "options": [
+      "All the numbers could be below 0",
+      "Arrays cannot hold a 0",
+      "The loop would never end",
+      "0 is not a number"
+     ],
+     "answer": 0,
+     "explain": "For temperatures such as -5 and -3, a high that starts at 0 would stay at 0, and 0 is not in the list."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "3",
+      "8",
+      "5",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "low starts at 8. 3 is less than 8, so low becomes 3. 5 is not less than 3, so low stays 3.",
+     "predict": true,
+     "code": [
+      "let nums = [8, 3, 5];",
+      "let low = nums[0];",
+      "for (let n of nums) {",
+      "  if (n < low) {",
+      "    low = n;",
+      "  }",
+      "}",
+      "console.log(low);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Work out the average mark.",
+     "code": [
+      "let marks = [10, 20, 30];",
+      "let total = [[0]];",
+      "for (let m of marks) {",
+      "  total [[+=]] m;",
+      "}",
+      "let avg = total / marks.[[length]];",
+      "console.log(avg);"
+     ],
+     "extra": [
+      "1",
+      "=",
+      "average"
+     ],
+     "explain": "The total starts at 0 and grows to 60. 60 divided by 3 items is 20."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: too low",
+     "html": "<p>This should show the lowest temperature, <code>2</code>, but it shows <code>0</code>. There is no 0 in the list. Fix line 2.</p>",
+     "starter": [
+      "let temps = [5, 2, 8];",
+      "let low = 0;",
+      "for (let t of temps) {",
+      "  if (t < low) {",
+      "    low = t;",
+      "  }",
+      "}",
+      "console.log(low);"
+     ],
+     "hint": "Start low with the first item: temps[0].",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\btemps\\s*\\[\\s*0\\s*\\]",
+       "label": "Uses temps[0]",
+       "fail": "Write <code>temps[0]</code> to use the item at index 0.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "2"
+       ],
+       "label": "The console shows 2 and nothing else",
+       "fail": "The console must show only <code>2</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let temps = [5, 2, 8];",
+      "let low = temps[0];",
+      "for (let t of temps) {",
+      "  if (t < low) {",
+      "    low = t;",
+      "  }",
+      "}",
+      "console.log(low);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: press-ups",
+     "html": "<p>The array shows how many press-ups someone did on three days. Use a loop to find the highest number and the total. Show the highest number, then the average. The console should show <code>30</code> and <code>20</code>.</p>",
+     "starter": [
+      "let reps = [12, 30, 18];"
+     ],
+     "hint": "Make high and total before the loop. Inside the loop, update both. After the loop, show high and then total / reps.length.",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "for",
+       "min": 1,
+       "label": "Uses a for loop",
+       "fail": "Go through <code>reps</code> with a <code>for</code> loop."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\.length\\b",
+       "label": "Uses .length",
+       "fail": "Use <code>.length</code> to get the number of items.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "30",
+        "20"
+       ],
+       "label": "The console shows 30, then 20 and nothing else",
+       "fail": "The console must show only <code>30</code>, then <code>20</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let reps = [12, 30, 18];",
+      "let high = reps[0];",
+      "let total = 0;",
+      "for (let r of reps) {",
+      "  if (r > high) {",
+      "    high = r;",
+      "  }",
+      "  total += r;",
+      "}",
+      "let avg = total / reps.length;",
+      "console.log(high);",
+      "console.log(avg);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "join-and-sort",
+   "title": "join and sort",
+   "summary": "Turn a list into neat text, and put it in order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Join the items",
+     "html": "<p>The console shows an array with brackets and quote marks. That is fine for a coder, but not for a visitor.</p><p><code>join</code> makes one string from all the items.</p><!--term--><p>You choose what goes between the items. This is called the separator.</p><!--term--><p class=\"pc-python\"><strong>If you know Python:</strong> Python writes it the other way round: <code>\", \".join(team)</code>.</p>",
+     "terms": [
+      {
+       "word": ".join()",
+       "say": "Makes one string from all the items.",
+       "eg": "pets.join(\", \")",
+       "mark": ".join"
+      },
+      {
+       "word": "Separator",
+       "say": "The text that goes between the joined items.",
+       "eg": "\", \"",
+       "mark": "\", \""
+      }
+     ],
+     "image": {
+      "src": "js-course/js-array-join.svg",
+      "alt": "join makes one string from an array. The array team holds \"Jo\", \"Al\" and \"Di\". team.join(\" + \") puts the separator, a plus sign with spaces, between the items. The result is the string \"Jo + Al + Di\". There is no separator after the last item.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "console.log(team.join(\", \"));",
+      "console.log(team.join(\" + \"));",
+      "console.log(team.length);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>Jo, Al, Di</code>, then <code>Jo + Al + Di</code>, then <code>3</code>.</li><li>The array itself has not changed. It still has 3 items.</li></ul>",
+     "cheat": [
+      {
+       "code": "pets.join(\", \")",
+       "say": "One string, with commas between."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Sort the items",
+     "html": "<p><code>sort</code> puts the items in order and changes the array. It works well for words that all start with a capital letter, or all with a small letter.</p><!--term--><p>Numbers are a surprise. <code>sort</code> compares them as text, one character at a time. So 10 comes before 9, because \"1\" comes before \"9\".</p><p>To fix this, give <code>sort</code> a compare function. <code>(a, b) =&gt; a - b</code> puts the smallest number first, and <code>(a, b) =&gt; b - a</code> puts the largest first.</p><!--term--><p class=\"pc-python\"><strong>If you know Python:</strong> In Python, <code>nums.sort()</code> puts numbers in the right order without any help.</p>",
+     "terms": [
+      {
+       "word": ".sort()",
+       "say": "Puts the items in order and changes the array.",
+       "eg": "names.sort();",
+       "mark": ".sort()"
+      },
+      {
+       "word": "Compare function",
+       "say": "A small function that tells sort how to order two items.",
+       "eg": "(a, b) => a - b",
+       "mark": "(a, b) => a - b"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-array-sort.svg",
+      "alt": "Why numbers sort strangely. The array nums holds 10, 9 and 2. nums.sort() compares them as text, so 10 comes first because it starts with 1. The order is 10, 2, 9. nums.sort((a, b) => a - b) compares them as numbers. The order is 2, 9, 10.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let nums = [10, 9, 2];",
+      "nums.sort();",
+      "console.log(nums);",
+      "nums.sort((a, b) => a - b);",
+      "console.log(nums);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>[10, 2, 9]</code> and then <code>[2, 9, 10]</code>.</li><li>Change <code>a - b</code> to <code>b - a</code> and run it again. Now the largest number is first.</li></ul>",
+     "cheat": [
+      {
+       "code": "names.sort();",
+       "say": "Puts words in order."
+      },
+      {
+       "code": "nums.sort((a, b) => a - b);",
+       "say": "Numbers, smallest first."
+      },
+      {
+       "code": "nums.sort((a, b) => b - a);",
+       "say": "Numbers, largest first."
+      }
+     ],
+     "remember": [
+      "<code>join</code> gives you a string and does not change the array. <code>sort</code> changes the array.",
+      "<code>sort()</code> on its own puts numbers in order as if they were text, so 10 comes before 9.",
+      "For numbers, smallest first, use <code>nums.sort((a, b) =&gt; a - b);</code>"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The array nums holds 25, 100 and 3. What is the order after nums.sort();?",
+     "options": [
+      "100, 25, 3",
+      "3, 25, 100",
+      "25, 100, 3",
+      "25, 3, 100"
+     ],
+     "answer": 0,
+     "explain": "With no compare function, the numbers are compared as text. \"1\" comes before \"2\", and \"2\" comes before \"3\"."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "3-1-2",
+      "1-2-3",
+      "312",
+      "3, 1, 2"
+     ],
+     "answer": 0,
+     "explain": "join keeps the order of the items and puts - between them.",
+     "predict": true,
+     "code": [
+      "let nums = [3, 1, 2];",
+      "console.log(nums.join(\"-\"));"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Put the numbers in order, smallest first, and show them on one line.",
+     "code": [
+      "let nums = [30, 4, 100];",
+      "let up = (a, b) => a [[-]] b;",
+      "nums.sort([[up]]);",
+      "let line = nums.[[join]](\" \");",
+      "console.log(line);"
+     ],
+     "extra": [
+      "+",
+      "down",
+      "push"
+     ],
+     "explain": "The compare function is stored in up, and a - b puts the smallest first. join puts a space between the items, so the console shows 4 30 100."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: strange order",
+     "html": "<p>This should show the race times with the smallest first: <code>8, 12, 100</code>. But it shows <code>100, 12, 8</code>. Fix line 2.</p>",
+     "starter": [
+      "let times = [12, 8, 100];",
+      "times.sort();",
+      "console.log(times.join(\", \"));"
+     ],
+     "hint": "Numbers need a compare function: times.sort((a, b) => a - b);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\btimes\\s*\\.\\s*sort\\s*\\(",
+       "label": "Uses times.sort()",
+       "fail": "Write <code>times.sort( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "8, 12, 100"
+       ],
+       "label": "The console shows 8, 12, 100 and nothing else",
+       "fail": "The console must show only <code>8, 12, 100</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let times = [12, 8, 100];",
+      "times.sort((a, b) => a - b);",
+      "console.log(times.join(\", \"));"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: neat lists",
+     "html": "<p>Sort <code>names</code> into alphabetical order. Sort <code>points</code> with the largest first. Show each array on its own line, joined with a comma and a space. The console should show <code>Al, Mo</code> and then <code>20, 11, 5</code>.</p>",
+     "starter": [
+      "let names = [\"Mo\", \"Al\"];",
+      "let points = [5, 20, 11];"
+     ],
+     "hint": "Use names.sort(); and points.sort((a, b) => b - a); Then show names.join(\", \") and points.join(\", \").",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bnames\\s*\\.\\s*sort\\s*\\(",
+       "label": "Uses names.sort()",
+       "fail": "Write <code>names.sort( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bpoints\\s*\\.\\s*sort\\s*\\(",
+       "label": "Uses points.sort()",
+       "fail": "Write <code>points.sort( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bnames\\s*\\.\\s*join\\s*\\(",
+       "label": "Uses names.join()",
+       "fail": "Write <code>names.join( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bpoints\\s*\\.\\s*join\\s*\\(",
+       "label": "Uses points.join()",
+       "fail": "Write <code>points.join( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Al, Mo",
+        "20, 11, 5"
+       ],
+       "label": "The console shows Al, Mo, then 20, 11, 5 and nothing else",
+       "fail": "The console must show only <code>Al, Mo</code>, then <code>20, 11, 5</code>, each on its own line.",
+       "exact": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let names = [\"Mo\", \"Al\"];",
+      "let points = [5, 20, 11];",
+      "names.sort();",
+      "points.sort((a, b) => b - a);",
+      "console.log(names.join(\", \"));",
+      "console.log(points.join(\", \"));"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Section 6 Quiz and Project",
+   "summary": "Check what you know about arrays, then build Class high scores.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 review",
+     "html": "<p>Time to check what you have learned in Section 6.</p><ol><li>Answer six quiz questions.</li><li>Fill in the gaps in one piece of code.</li><li>Build the project: Class high scores.</li></ol>",
+     "image": {
+      "src": "js-course/js-array-index.svg",
+      "alt": "An array called pets has three boxes in a row. They hold \"cat\", \"dog\" and \"fish\". The index under each box is 0, 1 and 2. pets[0] is \"cat\", and pets[2] is \"fish\". Counting starts at 0, not 1.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "An array stores the data, a loop goes through it, and a function does one job with it.",
+      "Test your code with a short list where you already know the answers."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? In an array with 4 items, the last item has index 4.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The indexes are 0, 1, 2 and 3. The last index is the length minus 1."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does pop do?",
+     "options": [
+      "Removes the last item and gives it back",
+      "Removes the first item",
+      "Adds an item to the end",
+      "Empties the whole array"
+     ],
+     "answer": 0,
+     "explain": "push adds to the end, and pop takes from the end."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "The array starts with 2 items. push adds one, so there are 3. Changing an item does not change the length.",
+     "predict": true,
+     "code": [
+      "const pets = [\"cat\", \"dog\"];",
+      "pets.push(\"fish\");",
+      "pets[0] = \"hen\";",
+      "console.log(pets.length);"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "7",
+      "2",
+      "4",
+      "10"
+     ],
+     "answer": 0,
+     "explain": "The loop shows only the items that are more than 5. That is just 7.",
+     "predict": true,
+     "code": [
+      "let nums = [2, 7, 4];",
+      "for (let n of nums) {",
+      "  if (n > 5) {",
+      "    console.log(n);",
+      "  }",
+      "}"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to know if Sam is in the array names. Which one gives true or false?",
+     "options": [
+      "names.includes(\"Sam\")",
+      "names.indexOf(\"Sam\")",
+      "names.join(\"Sam\")",
+      "names.push(\"Sam\")"
+     ],
+     "answer": 0,
+     "explain": "includes gives true or false. indexOf gives a number."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the compare function (a, b) => b - a do when you sort numbers?",
+     "options": [
+      "Puts the largest first",
+      "Puts the smallest first",
+      "Takes one number away",
+      "Removes the largest"
+     ],
+     "answer": 0,
+     "explain": "a - b puts the smallest first. b - a turns the order round."
+    },
+    {
+     "type": "fill",
+     "ask": "Work out the total cost of the items in the basket.",
+     "code": [
+      "let basket = [3, 5, 2];",
+      "let total = 0;",
+      "for ([[let]] price [[of]] basket) {",
+      "  total += [[price]];",
+      "}",
+      "console.log(total);"
+     ],
+     "extra": [
+      "if",
+      "in",
+      "basket"
+     ],
+     "explain": "The for...of loop puts each item in price and adds it to total. The console shows 10."
+    },
+    {
+     "type": "code",
+     "title": "Project: Class high scores",
+     "html": "<p>A class has played a game. Build a program that tells the class about its scores.</p><ul><li>One score came in late. Use <code>push</code> to add <code>90</code> to <code>scores</code>.</li><li>Define <code>highest(list)</code>. It returns the highest number in the array.</li><li>Define <code>average(list)</code>. It returns the average of the numbers in the array.</li><li>Show <code>Scores: 5</code>, then <code>Highest: 95</code>, then <code>Average: 79</code>. Use <code>.length</code> and your two functions.</li><li>Sort the scores with the largest first. Then use a loop to show the top three: <code>1: 95</code>, <code>2: 90</code> and <code>3: 80</code>.</li></ul><p>Test your functions with a short list first. For <code>[2, 4]</code>, the highest is 4 and the average is 3.</p><p><strong>Extra challenge:</strong> make a second array with the names of the players, in the same order as the scores. Before you sort, use <code>indexOf</code> to find out who has the highest score.</p>",
+     "starter": [
+      "let scores = [72, 95, 58, 80];",
+      "",
+      "// Add the late score",
+      "",
+      "// Define highest(list)",
+      "",
+      "// Define average(list)",
+      "",
+      "// Show the first three lines",
+      "",
+      "// Sort, then show the top 3"
+     ],
+     "hint": "In highest, start with let high = list[0]; and loop through list. In average, return total / list.length. For the top three, use for (let i = 0; i < 3; i++) and show i + 1 and scores[i].",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bscores\\s*\\.\\s*push\\s*\\(",
+       "label": "Uses scores.push()",
+       "fail": "Write <code>scores.push( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bfunction\\s+highest\\s*\\(\\s*\\w+\\s*\\)",
+       "label": "Makes a function called highest with 1 parameter",
+       "fail": "Start with <code>function highest(list) {</code>. Check the capital letters.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bfunction\\s+average\\s*\\(\\s*\\w+\\s*\\)",
+       "label": "Makes a function called average with 1 parameter",
+       "fail": "Start with <code>function average(list) {</code>. Check the capital letters.",
+       "flags": ""
+      },
+      {
+       "type": "uses",
+       "word": "return",
+       "min": 2,
+       "label": "Both functions use return",
+       "fail": "Each function must <code>return</code> its answer."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\.length\\b",
+       "label": "Uses .length",
+       "fail": "Use <code>.length</code> to get the number of items.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bscores\\s*\\.\\s*sort\\s*\\(",
+       "label": "Uses scores.sort()",
+       "fail": "Write <code>scores.sort( )</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Scores: 5",
+        "Highest: 95",
+        "Average: 79",
+        "1: 95",
+        "2: 90",
+        "3: 80"
+       ],
+       "label": "The console shows Scores: 5, then Highest: 95, then Average: 79, then 1: 95, then 2: 90, then 3: 80",
+       "fail": "The console must show <code>Scores: 5</code>, then <code>Highest: 95</code>, then <code>Average: 79</code>, then <code>1: 95</code>, then <code>2: 90</code>, then <code>3: 80</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let scores = [72, 95, 58, 80];",
+      "scores.push(90);",
+      "function highest(list) {",
+      "  let high = list[0];",
+      "  for (let n of list) {",
+      "    if (n > high) {",
+      "      high = n;",
+      "    }",
+      "  }",
+      "  return high;",
+      "}",
+      "function average(list) {",
+      "  let total = 0;",
+      "  for (let n of list) {",
+      "    total += n;",
+      "  }",
+      "  return total / list.length;",
+      "}",
+      "let n = scores.length;",
+      "let h = highest(scores);",
+      "let a = average(scores);",
+      "console.log(`Scores: ${n}`);",
+      "console.log(`Highest: ${h}`);",
+      "console.log(`Average: ${a}`);",
+      "scores.sort((a, b) => b - a);",
+      "for (let i = 0; i < 3; i++) {",
+      "  let s = scores[i];",
+      "  let place = i + 1;",
+      "  console.log(`${place}: ${s}`);",
+      "}"
+     ],
+     "project": true
+    }
+   ]
+  }
+ ]
+}

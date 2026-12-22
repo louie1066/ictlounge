@@ -1,0 +1,782 @@
+{
+ "title": "Section 6 notes: Arrays",
+ "summary": "Step-by-step notes for Section 6: what an array is, reading items and .length, changing items with push and pop, looping, finding things, highest, lowest and average, and join and sort.",
+ "concepts": [
+  {
+   "id": "what-is-an-array",
+   "lesson": "what-is-an-array",
+   "title": "What an array is",
+   "intro": "<p>An array is a list of values stored under one name. Each value is an item. Each item has an index, which is its position number. The first index is 0.</p>",
+   "terms": [
+    {
+     "term": "Array",
+     "say": "A list of values stored under one name."
+    },
+    {
+     "term": "Item",
+     "say": "One value in an array."
+    },
+    {
+     "term": "Index",
+     "say": "The position number of an item. It starts at 0."
+    }
+   ],
+   "steps": [
+    "Write <code>let</code>, a name and <code>=</code>.",
+    "Open the list with <code>[</code>.",
+    "Write the items with commas between them.",
+    "Close the list with <code>]</code>.",
+    "Get one item with its index, such as <code>pets[0]</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-array-index.svg",
+     "alt": "An array called pets has three boxes in a row. They hold \"cat\", \"dog\" and \"fish\". The index under each box is 0, 1 and 2. pets[0] is \"cat\", and pets[2] is \"fish\". Counting starts at 0, not 1."
+    }
+   ],
+   "example": {
+    "title": "days of the week",
+    "intro": "<p>Press Run. Then show the second day.</p>",
+    "code": [
+     "let days = [",
+     "  \"Mon\", \"Tue\", \"Wed\"",
+     "];",
+     "console.log(days[0]);",
+     "console.log(days[2]);"
+    ],
+    "explain": [
+     "days[0] is the first item, Mon.",
+     "days[2] is the third item, Wed."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "let pets = (\"cat\", \"dog\");",
+     "why": "An array needs square brackets, not round ones.",
+     "right": "let pets = [\"cat\", \"dog\"];"
+    },
+    {
+     "wrong": "console.log(pets(0));",
+     "why": "Round brackets call a function. An index needs square brackets.",
+     "right": "console.log(pets[0]);"
+    }
+   ],
+   "remember": [
+    "An array keeps many values in one variable, inside <code>[ ]</code>.",
+    "Put a comma between the items.",
+    "The first item has index 0, not 1."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "First in line",
+     "task": "<p>Show the first name in the array.</p>",
+     "starter": [
+      "let line = [\"Eve\", \"Raj\"];"
+     ],
+     "solution": [
+      "let line = [\"Eve\", \"Raj\"];",
+      "console.log(line[0]);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first index is 0, so the console shows Eve.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Your own array",
+     "task": "<p>Make an array called <code>nums</code> with 5, 10 and 15. Show the second item.</p>",
+     "starter": [
+      "// nums"
+     ],
+     "solution": [
+      "let nums = [5, 10, 15];",
+      "console.log(nums[1]);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The second item has index 1, so the console shows 10.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Add two items",
+     "task": "<p>Show the first item plus the last item.</p>",
+     "starter": [
+      "let coins = [20, 5, 50];"
+     ],
+     "solution": [
+      "let coins = [20, 5, 50];",
+      "let sum = coins[0] + coins[2];",
+      "console.log(sum);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>coins[0]</code> is 20 and <code>coins[2]</code> is 50. The answer is 70.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "reading-items",
+   "lesson": "reading-items",
+   "title": "Reading items and .length",
+   "intro": "<p><code>.length</code> gives the number of items. The last index is one less than the length. If you use an index that is not there, you get <code>undefined</code>.</p>",
+   "terms": [
+    {
+     "term": "Array length",
+     "say": "The number of items in an array."
+    },
+    {
+     "term": "undefined",
+     "say": "Means there is no value, such as when no item has that index."
+    }
+   ],
+   "steps": [
+    "Get the number of items with <code>.length</code>.",
+    "Take away 1 to get the last index.",
+    "Use that index in square brackets.",
+    "If you see <code>undefined</code>, check your index."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-array-last.svg",
+     "alt": "The array team holds \"Jo\", \"Al\" and \"Di\". team.length is 3, because there are three items. The last index is 2, which is 3 - 1. team[2] is \"Di\". There is no item at index 3, so team[3] is undefined."
+    }
+   ],
+   "example": {
+    "title": "the last song",
+    "intro": "<p>Press Run. Then add one more song to the list.</p>",
+    "code": [
+     "let songs = [\"Sun\", \"Rain\"];",
+     "let last = songs.length - 1;",
+     "console.log(songs.length);",
+     "console.log(songs[last]);"
+    ],
+    "explain": [
+     "There are 2 songs, so the last index is 1.",
+     "The code works for a list of any size."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "team[team.length]",
+     "why": "This index is one too big, so you get undefined.",
+     "right": "team[team.length - 1]"
+    },
+    {
+     "wrong": "team.length()",
+     "why": "length is not a function, so it has no round brackets.",
+     "right": "team.length"
+    }
+   ],
+   "remember": [
+    "<code>pets[0]</code> reads the first item.",
+    "The last index is always one less than the length: <code>pets[pets.length - 1]</code>.",
+    "If no item has that index, you get <code>undefined</code>, not an error."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count them",
+     "task": "<p>Show how many items are in the array.</p>",
+     "starter": [
+      "let ages = [12, 13, 12, 14];"
+     ],
+     "solution": [
+      "let ages = [12, 13, 12, 14];",
+      "console.log(ages.length);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows 4. The same number can be in an array twice.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Second to last",
+     "task": "<p>Show the item before the last one. Use <code>.length</code>.</p>",
+     "starter": [
+      "let nums = [3, 6, 9, 12];"
+     ],
+     "solution": [
+      "let nums = [3, 6, 9, 12];",
+      "let i = nums.length - 2;",
+      "console.log(nums[i]);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>4 - 2 is 2, and <code>nums[2]</code> is 9.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Pick at random",
+     "task": "<p>Show one name chosen at random.</p>",
+     "starter": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];"
+     ],
+     "solution": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "let n = team.length;",
+      "let r = Math.random() * n;",
+      "let i = Math.floor(r);",
+      "console.log(team[i]);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>Math.floor</code> makes <code>r</code> into 0, 1 or 2. These are the indexes of the array.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "changing-items",
+   "lesson": "changing-items",
+   "title": "Changing items, push and pop",
+   "intro": "<p>You can change an item by using its index. <code>push</code> adds an item to the end. <code>pop</code> removes the last item and gives it back.</p>",
+   "terms": [
+    {
+     "term": ".push()",
+     "say": "Adds an item to the end of an array."
+    },
+    {
+     "term": ".pop()",
+     "say": "Removes the last item and gives it back."
+    }
+   ],
+   "steps": [
+    "To change an item, write <code>name[index] = value;</code>.",
+    "To add an item, write <code>name.push(value);</code>.",
+    "To remove the last item, write <code>name.pop();</code>.",
+    "To keep the removed item, store it in a variable."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-push-pop.svg",
+     "alt": "Adding and removing at the end. bag holds \"map\" and \"key\". bag.push(\"pen\"); adds \"pen\" to the end, so bag has three items. bag.pop(); removes \"pen\" and gives it back, so bag has two items again."
+    }
+   ],
+   "example": {
+    "title": "a pile of books",
+    "intro": "<p>Press Run. Then push one more book.</p>",
+    "code": [
+     "let books = [\"Maths\"];",
+     "books.push(\"Art\");",
+     "books.push(\"Music\");",
+     "let top = books.pop();",
+     "console.log(top);",
+     "console.log(books);"
+    ],
+    "explain": [
+     "pop takes off the last book, Music.",
+     "Maths and Art are left in the array."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "pets.push[\"fish\"];",
+     "why": "push is a function, so it needs round brackets.",
+     "right": "pets.push(\"fish\");"
+    },
+    {
+     "wrong": "const pets = [\"cat\"];\npets = [\"dog\"];",
+     "why": "A const cannot be given a new array. Change the item inside it.",
+     "right": "const pets = [\"cat\"];\npets[0] = \"dog\";"
+    },
+    {
+     "wrong": "pets = pets.push(\"fish\");",
+     "why": "push gives back the new length, so pets becomes a number.",
+     "right": "pets.push(\"fish\");"
+    }
+   ],
+   "remember": [
+    "<code>pets[1] = \"hen\";</code> replaces the item at index 1.",
+    "<code>push</code> adds to the end. <code>pop</code> removes from the end.",
+    "You can change the items in a <code>const</code> array, but you cannot give its name a new array."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New high score",
+     "task": "<p>Change the first score to 99. Show the array.</p>",
+     "starter": [
+      "let scores = [50, 40];"
+     ],
+     "solution": [
+      "let scores = [50, 40];",
+      "scores[0] = 99;",
+      "console.log(scores);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows <code>[99, 40]</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "In and out",
+     "task": "<p>Add <code>Bo</code> to the end, then add <code>Cy</code>. Then remove the last one. Show the array.</p>",
+     "starter": [
+      "let line = [\"Al\"];"
+     ],
+     "solution": [
+      "let line = [\"Al\"];",
+      "line.push(\"Bo\");",
+      "line.push(\"Cy\");",
+      "line.pop();",
+      "console.log(line);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Cy went in last, so <code>pop</code> takes Cy out. Al and Bo are left.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fill it with a loop",
+     "task": "<p>Start with an empty array. Use a loop to add 10, 20, 30 and 40. Show the array.</p>",
+     "starter": [
+      "let tens = [];"
+     ],
+     "solution": [
+      "let tens = [];",
+      "for (let i = 1; i <= 4; i++) {",
+      "  tens.push(i * 10);",
+      "}",
+      "console.log(tens);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>[]</code> is an array with no items. The loop adds one item each time.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "looping-through-an-array",
+   "lesson": "looping-through-an-array",
+   "title": "Looping through an array",
+   "intro": "<p>A <code>for...of</code> loop takes each item in turn. A normal <code>for</code> loop counts through the indexes. Use the normal loop when you need to know the position.</p>",
+   "terms": [
+    {
+     "term": "for...of loop",
+     "say": "A loop that takes each item in turn."
+    }
+   ],
+   "steps": [
+    "Ask: do I need the index?",
+    "If not, write <code>for (let item of list) {</code>.",
+    "If you do, start at <code>let i = 0</code>.",
+    "Carry on while <code>i</code> is less than the length.",
+    "Get each item with <code>list[i]</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-array-loop.svg",
+     "alt": "Two ways to loop through the array team. for (let name of team) gives the items: \"Jo\", then \"Al\", then \"Di\". for (let i = 0; i < n; i++) gives the indexes: 0, then 1, then 2. Use team[i] to get each item."
+    }
+   ],
+   "example": {
+    "title": "a register",
+    "intro": "<p>Press Run. Then add a name to the array.</p>",
+    "code": [
+     "let team = [\"Jo\", \"Al\", \"Di\"];",
+     "for (let name of team) {",
+     "  console.log(`Here: ${name}`);",
+     "}"
+    ],
+    "explain": [
+     "The loop runs 3 times, once for each name.",
+     "name holds a different item each time."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for (let n in nums) {",
+     "why": "in gives the indexes. Use of to get the items.",
+     "right": "for (let n of nums) {"
+    },
+    {
+     "wrong": "for (let i = 1; i < n; i++) {",
+     "why": "Starting at 1 misses the first item.",
+     "right": "for (let i = 0; i < n; i++) {"
+    }
+   ],
+   "remember": [
+    "Use <code>for...of</code> when you only need the items.",
+    "Use a normal <code>for</code> loop when you also need the index.",
+    "Start at 0 and use <code>i &lt; pets.length</code>, not <code>&lt;=</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show them all",
+     "task": "<p>Use <code>for...of</code> to show each number.</p>",
+     "starter": [
+      "let nums = [8, 6, 7];"
+     ],
+     "solution": [
+      "let nums = [8, 6, 7];",
+      "for (let n of nums) {",
+      "  console.log(n);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each number is shown on its own line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Passes only",
+     "task": "<p>Show only the marks that are 50 or more.</p>",
+     "starter": [
+      "let marks = [45, 70, 50, 32];"
+     ],
+     "solution": [
+      "let marks = [45, 70, 50, 32];",
+      "for (let m of marks) {",
+      "  if (m >= 50) {",
+      "    console.log(m);",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows 70 and 50.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Backwards",
+     "task": "<p>Show the names from last to first.</p>",
+     "starter": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];"
+     ],
+     "solution": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "let n = team.length - 1;",
+      "for (let i = n; i >= 0; i--) {",
+      "  console.log(team[i]);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start at the last index and count down to 0. The console shows Di, Al and Jo.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "finding-things",
+   "lesson": "finding-things",
+   "title": "Finding things",
+   "intro": "<p><code>includes</code> tells you if an item is in the array. <code>indexOf</code> tells you where it is. Both of them look for an exact match, so capital letters matter.</p>",
+   "terms": [
+    {
+     "term": ".includes()",
+     "say": "Tells you if an item is in the array: true or false."
+    },
+    {
+     "term": ".indexOf()",
+     "say": "Gives the index of the first match, or -1 if there is none."
+    }
+   ],
+   "steps": [
+    "Choose the question: is it there, or where is it?",
+    "Is it there? Use <code>includes</code> in an <code>if</code>.",
+    "Where is it? Store the answer from <code>indexOf</code>.",
+    "Check for -1 before you use the index."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-array-find.svg",
+     "alt": "Finding things in the array team, which holds \"Jo\", \"Al\" and \"Di\" at indexes 0, 1 and 2. includes answers: Is it there? team.includes(\"Di\") gives true and team.includes(\"Bo\") gives false. indexOf answers: Where is it? team.indexOf(\"Di\") gives 2 and team.indexOf(\"Bo\") gives -1."
+    }
+   ],
+   "example": {
+    "title": "a menu",
+    "intro": "<p>Press Run. Then look for something that is not on the menu.</p>",
+    "code": [
+     "let menu = [\"soup\", \"pasta\"];",
+     "let want = \"pasta\";",
+     "let yes = menu.includes(want);",
+     "console.log(yes);",
+     "console.log(menu.indexOf(want));"
+    ],
+    "explain": [
+     "pasta is there, so includes gives true.",
+     "It is the second item, so indexOf gives 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "if (pets.indexOf(\"cat\")) {",
+     "why": "indexOf gives a number, and 0 counts as false. Use includes in an if.",
+     "right": "if (pets.includes(\"cat\")) {"
+    },
+    {
+     "wrong": "pets.includes(cat)",
+     "why": "Without quotes, JavaScript looks for a variable called cat.",
+     "right": "pets.includes(\"cat\")"
+    }
+   ],
+   "remember": [
+    "<code>includes</code> answers \"Is it there?\" <code>indexOf</code> answers \"Where is it?\"",
+    "<code>indexOf</code> gives -1 when the item is not in the array.",
+    "Capital letters matter: <code>\"Cat\"</code> and <code>\"cat\"</code> are different."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Is 7 there?",
+     "task": "<p>Show <code>true</code> or <code>false</code>: is 7 in the array?</p>",
+     "starter": [
+      "let lucky = [3, 7, 11];"
+     ],
+     "solution": [
+      "let lucky = [3, 7, 11];",
+      "console.log(lucky.includes(7));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>7 is in the array, so the console shows true.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "No copies",
+     "task": "<p>Add <code>tag</code> to the array only if it is not there already. Show the array.</p>",
+     "starter": [
+      "let tags = [\"fun\", \"art\"];",
+      "let tag = \"art\";"
+     ],
+     "solution": [
+      "let tags = [\"fun\", \"art\"];",
+      "let tag = \"art\";",
+      "if (!tags.includes(tag)) {",
+      "  tags.push(tag);",
+      "}",
+      "console.log(tags);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>!</code> means not. art is there already, so the array does not change.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Swap a player",
+     "task": "<p>Find the index of <code>Al</code>. Use it to change <code>Al</code> to <code>Bo</code>. Show the array.</p>",
+     "starter": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];"
+     ],
+     "solution": [
+      "let team = [\"Jo\", \"Al\", \"Di\"];",
+      "let i = team.indexOf(\"Al\");",
+      "team[i] = \"Bo\";",
+      "console.log(team);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>indexOf</code> gives 1, so <code>team[1]</code> is changed.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "highest-lowest-average",
+   "lesson": "highest-lowest-average",
+   "title": "Highest, lowest and average",
+   "intro": "<p>To find the highest number, keep the highest so far in a variable and check each item. To find the average, add up the items and divide by how many there are.</p>",
+   "terms": [
+    {
+     "term": "Highest so far",
+     "say": "A variable that keeps the biggest value found up to now."
+    },
+    {
+     "term": "Average",
+     "say": "The total divided by the number of items."
+    }
+   ],
+   "steps": [
+    "Make <code>high</code> and give it the first item.",
+    "Loop through the array.",
+    "If an item is bigger than <code>high</code>, store it in <code>high</code>.",
+    "For an average, add each item to <code>total</code>.",
+    "After the loop, divide <code>total</code> by the length."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-highest-trace.svg",
+     "alt": "A trace table for finding the highest number in 6, 9, 4, 12. At the start, high is 6, the first item. When n is 6, 6 > 6 is false and high stays 6. When n is 9, 9 > 6 is true and high becomes 9. When n is 4, 4 > 9 is false and high stays 9. When n is 12, 12 > 9 is true and high becomes 12."
+    }
+   ],
+   "example": {
+    "title": "the lowest price",
+    "intro": "<p>Press Run. Then change one price to 1.</p>",
+    "code": [
+     "let prices = [7, 3, 5];",
+     "let low = prices[0];",
+     "for (let p of prices) {",
+     "  if (p < low) {",
+     "    low = p;",
+     "  }",
+     "}",
+     "console.log(low);"
+    ],
+    "explain": [
+     "low starts at 7, the first price.",
+     "3 is less than 7, so low becomes 3. 5 is not less than 3."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "let low = 0;",
+     "why": "If every number is more than 0, low never changes.",
+     "right": "let low = nums[0];"
+    },
+    {
+     "wrong": "let avg = total / 3;",
+     "why": "This is wrong if the array does not have 3 items.",
+     "right": "let avg = total / nums.length;"
+    }
+   ],
+   "remember": [
+    "Start <code>high</code> and <code>low</code> with the first item, not with 0.",
+    "Work out the average after the loop, when the total is complete."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add them up",
+     "task": "<p>Show the total of the numbers.</p>",
+     "starter": [
+      "let nums = [4, 4, 10];"
+     ],
+     "solution": [
+      "let nums = [4, 4, 10];",
+      "let total = 0;",
+      "for (let n of nums) {",
+      "  total += n;",
+      "}",
+      "console.log(total);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>4 + 4 + 10 is 18.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Coldest night",
+     "task": "<p>Show the lowest temperature.</p>",
+     "starter": [
+      "let temps = [-1, -6, 3];"
+     ],
+     "solution": [
+      "let temps = [-1, -6, 3];",
+      "let low = temps[0];",
+      "for (let t of temps) {",
+      "  if (t < low) {",
+      "    low = t;",
+      "  }",
+      "}",
+      "console.log(low);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>-6 is lower than -1, so the console shows -6.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Average function",
+     "task": "<p>Define <code>average(list)</code> to return the average, rounded to a whole number. Show it for 7, 8 and 8.</p>",
+     "starter": [
+      "// average"
+     ],
+     "solution": [
+      "function average(list) {",
+      "  let total = 0;",
+      "  for (let n of list) {",
+      "    total += n;",
+      "  }",
+      "  let avg = total / list.length;",
+      "  return Math.round(avg);",
+      "}",
+      "console.log(average([7, 8, 8]));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>23 / 3 is about 7.67, and <code>Math.round</code> makes it 8. You can send a whole array to a function.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "join-and-sort",
+   "lesson": "join-and-sort",
+   "title": "join and sort",
+   "intro": "<p><code>join</code> makes one string from the items, with a separator between them. <code>sort</code> puts the items in order. For numbers, give <code>sort</code> a compare function.</p>",
+   "terms": [
+    {
+     "term": ".join()",
+     "say": "Makes one string from all the items."
+    },
+    {
+     "term": "Separator",
+     "say": "The text that goes between the joined items."
+    },
+    {
+     "term": ".sort()",
+     "say": "Puts the items in order and changes the array."
+    },
+    {
+     "term": "Compare function",
+     "say": "A small function that tells sort how to order two items."
+    }
+   ],
+   "steps": [
+    "Words: use <code>names.sort();</code>.",
+    "Numbers, smallest first: use <code>(a, b) =&gt; a - b</code>.",
+    "Numbers, largest first: use <code>(a, b) =&gt; b - a</code>.",
+    "Choose a separator, such as a comma and a space.",
+    "Use <code>join</code> to show the list neatly."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-array-sort.svg",
+     "alt": "Why numbers sort strangely. The array nums holds 10, 9 and 2. nums.sort() compares them as text, so 10 comes first because it starts with 1. The order is 10, 2, 9. nums.sort((a, b) => a - b) compares them as numbers. The order is 2, 9, 10."
+    }
+   ],
+   "example": {
+    "title": "ages in order",
+    "intro": "<p>Press Run. Then change it to show the oldest first.</p>",
+    "code": [
+     "let ages = [9, 41, 12];",
+     "ages.sort((a, b) => a - b);",
+     "let line = ages.join(\", \");",
+     "console.log(line);"
+    ],
+    "explain": [
+     "The compare function sorts them as numbers.",
+     "join turns the array into one neat line."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "nums.sort();",
+     "why": "This sorts numbers as if they were text, so 10 comes before 9.",
+     "right": "nums.sort((a, b) => a - b);"
+    },
+    {
+     "wrong": "pets.join(\", \");\nconsole.log(pets);",
+     "why": "join does not change the array. Use the string it gives you.",
+     "right": "let s = pets.join(\", \");\nconsole.log(s);"
+    }
+   ],
+   "remember": [
+    "<code>join</code> gives you a string and does not change the array. <code>sort</code> changes the array.",
+    "<code>sort()</code> on its own puts numbers in order as if they were text, so 10 comes before 9.",
+    "For numbers, smallest first, use <code>nums.sort((a, b) =&gt; a - b);</code>"
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A path",
+     "task": "<p>Show the items with <code> &gt; </code> between them.</p>",
+     "starter": [
+      "let path = [\"Home\", \"Games\"];"
+     ],
+     "solution": [
+      "let path = [\"Home\", \"Games\"];",
+      "console.log(path.join(\" > \"));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows Home &gt; Games.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A to Z",
+     "task": "<p>Put the animals in alphabetical order. Show them with a comma and a space between.</p>",
+     "starter": [
+      "let pets = [",
+      "  \"dog\", \"ant\", \"cat\"",
+      "];"
+     ],
+     "solution": [
+      "let pets = [",
+      "  \"dog\", \"ant\", \"cat\"",
+      "];",
+      "pets.sort();",
+      "console.log(pets.join(\", \"));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows ant, cat, dog.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two best",
+     "task": "<p>Sort the scores with the largest first. Show the best two.</p>",
+     "starter": [
+      "let scores = [8, 100, 25];"
+     ],
+     "solution": [
+      "let scores = [8, 100, 25];",
+      "scores.sort((a, b) => b - a);",
+      "console.log(scores[0]);",
+      "console.log(scores[1]);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>After sorting, the best scores are at index 0 and index 1. The console shows 100 and 25.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
