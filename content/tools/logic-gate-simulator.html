@@ -20,6 +20,7 @@
 </select></div>
 </div>
 
+<div class="lg-stage" data-stage>
 <p class="lg-add-title">Add a part</p>
 <div class="lg-palette" role="group" aria-label="Add a part">
 <button type="button" class="quiz-button pdf-secondary" data-add="in">Input</button>
@@ -36,9 +37,97 @@
 <button type="button" class="quiz-button pdf-secondary" data-clear>Clear the board</button>
 </div>
 <p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div class="lg-tools">
+<div class="lg-tool-group" role="group" aria-label="Zoom">
+<button type="button" class="quiz-button pdf-secondary" data-zoom="out" aria-label="Zoom out">&minus;</button>
+<span class="lg-zoom-level" data-zoom-level aria-live="polite">100%</span>
+<button type="button" class="quiz-button pdf-secondary" data-zoom="in" aria-label="Zoom in">+</button>
+<button type="button" class="quiz-button pdf-secondary" data-zoom="fit">Fit</button>
+</div>
+<div class="lg-tool-group" role="group" aria-label="Board size">
+<button type="button" class="quiz-button pdf-secondary lg-height" data-height="150">Bigger board</button>
+<button type="button" class="quiz-button pdf-secondary lg-height" data-height="-150">Smaller board</button>
+<button type="button" class="quiz-button pdf-secondary" data-full>Full screen</button>
+</div>
+<div class="lg-tool-group"><label for="lg-bits">1s and 0s</label>
+<select id="lg-bits" class="pdf-text" data-bits>
+<option value="move">Moving along the wires</option>
+<option value="still">Beside each gate only</option>
+<option value="off">Hidden</option>
+</select></div>
+</div>
+<div class="lg-frame" data-frame tabindex="0" role="region" aria-label="Circuit board">
 <svg class="lg-board" data-board xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="group" aria-label="Logic circuit. Tap a switch to change it between 0 and 1."></svg>
+</div>
+</div>
+<details class="nt-working lg-why" data-why><summary>Click to see why each gate gives 1 or 0</summary>
+<div class="nt-working-body" data-why-body></div></details>
 <div class="lg-results" data-results aria-live="polite"></div>
 </div>
+
+<h2>The six logic gates</h2>
+<p>A <strong>logic gate</strong> takes in 1s and 0s and gives out one 1 or 0. A 1 means on (true) and a 0 means off (false). Each kind of gate has its own rule.</p>
+<details class="nt-working lg-gates"><summary>Click to see what each gate does and why</summary>
+<div class="nt-working-body lg-gate-grid">
+<section class="lg-gate-card"><h3>NOT gate</h3>
+<svg class="lg-gate-symbol" data-gate-symbol="NOT" viewBox="0 0 74 50" role="img" aria-label="NOT gate symbol"></svg>
+<p>NOT has one input. It gives the opposite of that input.</p>
+<table class="lesson-table"><thead><tr><th scope="col">A</th><th scope="col">Output</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><strong>1</strong></td><td>The input is 0, so it flips to 1.</td></tr>
+<tr><td>1</td><td><strong>0</strong></td><td>The input is 1, so it flips to 0.</td></tr>
+</tbody></table></section>
+<section class="lg-gate-card"><h3>AND gate</h3>
+<svg class="lg-gate-symbol" data-gate-symbol="AND" viewBox="0 0 74 50" role="img" aria-label="AND gate symbol"></svg>
+<p>AND gives 1 only when both inputs are 1.</p>
+<table class="lesson-table"><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Output</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td><strong>0</strong></td><td>Neither input is 1.</td></tr>
+<tr><td>0</td><td>1</td><td><strong>0</strong></td><td>A is 0, and both must be 1.</td></tr>
+<tr><td>1</td><td>0</td><td><strong>0</strong></td><td>B is 0, and both must be 1.</td></tr>
+<tr><td>1</td><td>1</td><td><strong>1</strong></td><td>Both inputs are 1.</td></tr>
+</tbody></table></section>
+<section class="lg-gate-card"><h3>OR gate</h3>
+<svg class="lg-gate-symbol" data-gate-symbol="OR" viewBox="0 0 74 50" role="img" aria-label="OR gate symbol"></svg>
+<p>OR gives 1 when at least one input is 1.</p>
+<table class="lesson-table"><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Output</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td><strong>0</strong></td><td>There is no 1 at all.</td></tr>
+<tr><td>0</td><td>1</td><td><strong>1</strong></td><td>B is 1, and one is enough.</td></tr>
+<tr><td>1</td><td>0</td><td><strong>1</strong></td><td>A is 1, and one is enough.</td></tr>
+<tr><td>1</td><td>1</td><td><strong>1</strong></td><td>Both are 1, so there is at least one.</td></tr>
+</tbody></table></section>
+<section class="lg-gate-card"><h3>NAND gate</h3>
+<svg class="lg-gate-symbol" data-gate-symbol="NAND" viewBox="0 0 74 50" role="img" aria-label="NAND gate symbol"></svg>
+<p>NAND means NOT AND. It works out AND, then flips the answer.</p>
+<table class="lesson-table"><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Output</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td><strong>1</strong></td><td>AND gives 0, which flips to 1.</td></tr>
+<tr><td>0</td><td>1</td><td><strong>1</strong></td><td>AND gives 0, which flips to 1.</td></tr>
+<tr><td>1</td><td>0</td><td><strong>1</strong></td><td>AND gives 0, which flips to 1.</td></tr>
+<tr><td>1</td><td>1</td><td><strong>0</strong></td><td>AND gives 1, which flips to 0.</td></tr>
+</tbody></table></section>
+<section class="lg-gate-card"><h3>NOR gate</h3>
+<svg class="lg-gate-symbol" data-gate-symbol="NOR" viewBox="0 0 74 50" role="img" aria-label="NOR gate symbol"></svg>
+<p>NOR means NOT OR. It works out OR, then flips the answer.</p>
+<table class="lesson-table"><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Output</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td><strong>1</strong></td><td>OR gives 0, which flips to 1.</td></tr>
+<tr><td>0</td><td>1</td><td><strong>0</strong></td><td>OR gives 1, which flips to 0.</td></tr>
+<tr><td>1</td><td>0</td><td><strong>0</strong></td><td>OR gives 1, which flips to 0.</td></tr>
+<tr><td>1</td><td>1</td><td><strong>0</strong></td><td>OR gives 1, which flips to 0.</td></tr>
+</tbody></table></section>
+<section class="lg-gate-card"><h3>XOR gate</h3>
+<svg class="lg-gate-symbol" data-gate-symbol="XOR" viewBox="0 0 74 50" role="img" aria-label="XOR gate symbol"></svg>
+<p>XOR means exclusive OR. It gives 1 when the two inputs are different.</p>
+<table class="lesson-table"><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Output</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td><strong>0</strong></td><td>The inputs are the same.</td></tr>
+<tr><td>0</td><td>1</td><td><strong>1</strong></td><td>The inputs are different.</td></tr>
+<tr><td>1</td><td>0</td><td><strong>1</strong></td><td>The inputs are different.</td></tr>
+<tr><td>1</td><td>1</td><td><strong>0</strong></td><td>The inputs are the same.</td></tr>
+</tbody></table></section>
+</div></details>
 
 <h2>How to use the logic gate simulator</h2>
 <ol>
@@ -46,22 +135,12 @@
 <li>Tap a switch on the left to change it between 0 and 1. Wires carrying 1 turn green, and an output lamp lights up when it is 1.</li>
 <li>Drag a gate to move it. To join two parts with a wire, tap a pin on the right of one part (its output), then a pin on the left of another (its input).</li>
 <li>Tap a part or a wire to select it, then press <strong>Delete selected</strong> to remove it.</li>
+<li>Look at the small circle beside each gate to see the 1 or 0 coming out of it. The same numbers move along the wires. Use the <strong>1s and 0s</strong> menu to keep them still or hide them.</li>
+<li>Use <strong>+</strong> and <strong>&minus;</strong> to zoom, and <strong>Fit</strong> to see the whole circuit. Zooming out gives you more room to build. <strong>Bigger board</strong> makes the board taller, and <strong>Full screen</strong> fills the screen.</li>
+<li>To find out why a gate gives 1 or 0, open <strong>Click to see why each gate gives 1 or 0</strong> under the board.</li>
 <li>Below the board, the truth table and the expression for each output change as you build. The highlighted row matches the switches as they are now.</li>
 </ol>
 <aside class="callout callout-blue"><p>Example: the half adder adds two bits. Pick it from the examples. With A = 1 and B = 1, the sum S is 0 and the carry C is 1, because 1 + 1 = 10 in binary.</p></aside>
-
-<h2>The six logic gates</h2>
-<div class="table-wrap"><table class="lesson-table tt-key">
-<thead><tr><th scope="col">Gate</th><th scope="col">Output is 1 when</th></tr></thead>
-<tbody>
-<tr><td><code>NOT</code></td><td>the input is 0. It has one input and flips it.</td></tr>
-<tr><td><code>AND</code></td><td>both inputs are 1</td></tr>
-<tr><td><code>OR</code></td><td>at least one input is 1</td></tr>
-<tr><td><code>NAND</code></td><td>the inputs are not both 1 (the opposite of AND)</td></tr>
-<tr><td><code>NOR</code></td><td>both inputs are 0 (the opposite of OR)</td></tr>
-<tr><td><code>XOR</code></td><td>the two inputs are different</td></tr>
-</tbody>
-</table></div>
 
 <h2>Good to know</h2>
 <ul>
