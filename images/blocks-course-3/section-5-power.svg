@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A program that says repeat until power is 0, forward, power down. Pip starts with power 3 and walks three squares while the power goes down to 0</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="14" y="14" width="452" height="126" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="54" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700">Repeat until power is 0</text>
+  <rect x="34" y="72" width="186" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="127" y="109" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Forward</text>
+  <rect x="234" y="72" width="214" height="56" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="341" y="109" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Power down</text>
+  <rect x="14" y="216" width="113" height="113" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="127" y="216" width="113" height="113" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="240" y="216" width="113" height="113" rx="0" fill="#eaf5ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="353" y="216" width="113" height="113" rx="0" fill="#dcecfb" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="38.5" y="154" width="64" height="54" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="70.5" y="195" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700">3</text>
+  <rect x="151.5" y="154" width="64" height="54" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="183.5" y="195" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700">2</text>
+  <rect x="264.5" y="154" width="64" height="54" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="296.5" y="195" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700">1</text>
+  <rect x="377.5" y="154" width="64" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="409.5" y="195" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700">0</text>
+  <path d="M108.5 272.5H373.5" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <circle cx="70.5" cy="272.5" r="32" fill="#1f2937" stroke="#0f2a44" stroke-width="3"/>
+  <polygon points="88.5,272.5 59.5,255.5 59.5,289.5" fill="#facc15" stroke="#facc15" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="409.5" cy="272.5" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M396.9 273.9L406.7 285.1L423.5 261.3" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
