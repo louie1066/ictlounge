@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four steps in order. 1: words, styles and lists. 2: pictures and tables. 3: page breaks and page numbers. 4: the contents list. If something changes after that, click Update Table</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A good order for the work</text>
+  <rect x="70" y="58" width="500" height="64" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="86" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Words, styles and lists</text>
+  <text x="320" y="111" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the headings must be there first</text>
+  <path d="M320 122V138" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="70" y="140" width="500" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="168" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Pictures and tables</text>
+  <text x="320" y="193" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">they change how much fits on a page</text>
+  <path d="M320 204V220" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="70" y="222" width="500" height="64" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="250" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Page breaks and page numbers</text>
+  <text x="320" y="275" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">now you know what goes where</text>
+  <path d="M320 286V302" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="70" y="304" width="500" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="332" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4. Contents list</text>
+  <text x="320" y="357" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">it needs the headings and the pages</text>
+  <text x="320" y="412" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Did you change something after that?</text>
+  <text x="320" y="446" font-size="23" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">Click Update Table.</text>
+</svg>
