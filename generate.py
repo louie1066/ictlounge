@@ -625,6 +625,7 @@ HEADER_TIPS = {
     "Coding tools": "Editors for HTML, CSS, JavaScript and Python",
     "Image tools": "Convert images and make QR codes",
     "Video tools": "Convert video files",
+    "E-book tools": "Convert e-books and send them to your e-reader",
     "Colour tools": "Convert colours and find accessible colour combinations",
     "Teacher tools": "Name picker, group maker and past paper question builder",
     "Codes and ciphers": "Caesar cipher, Morse code and Base64",
@@ -5558,6 +5559,7 @@ TOOL_ICONS = {
     "file-size-calculator": "M5 3h10l4 4v14H5zM15 3v4h4M8 17v-3M11.5 17v-6M15 17v-4",
     "image-converter": "M3 4h12v10H3zM3 12l3.5-3.5L10 12l2-2 3 3M10 18h11M18 15l3 3-3 3",
     "video-converter": "M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4M10.5 9.5v5l4-2.5z",
+    "ebook-converter": "M5 3h11v18H5zM8 7h5M8 10h5M8 13h3M18 8l3 3-3 3M21 11h-7",
     "qr-code-generator": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM19 14h2M14 19h2M18 18h3v3h-3z",
 }
 

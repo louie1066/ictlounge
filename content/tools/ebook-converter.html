@@ -1,0 +1,76 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="ebook" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag an e-book here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose an e-book</button>
+<input type="file" accept=".epub,.mobi,.azw,.azw3,.prc,.pdf,.fb2,.zip,.txt,.html,.htm,.xhtml,application/epub+zip,application/pdf,text/plain,text/html" hidden data-input>
+</div>
+<p class="pdf-hint">Opens EPUB, MOBI, AZW3, PDF, FB2, TXT and HTML files.</p>
+<p class="pdf-summary" data-summary></p>
+<div class="eb-fields" data-fields hidden>
+<div><label for="eb-title">Title</label><input type="text" id="eb-title" class="pdf-text" data-title maxlength="300" autocomplete="off"></div>
+<div><label for="eb-author">Author</label><input type="text" id="eb-author" class="pdf-text" data-author maxlength="300" autocomplete="off"></div>
+<div><label for="eb-format">Convert to</label><select id="eb-format" class="pdf-text" data-format><option value="epub">EPUB (best for most e-readers)</option><option value="mobi">MOBI (Kindle by USB cable)</option><option value="pdf">PDF (fixed pages)</option><option value="fb2">FB2 (FictionBook)</option><option value="txt">TXT (plain text only)</option><option value="html">HTML (opens in a browser)</option></select></div>
+<div data-paper-box hidden><label for="eb-paper">Page size</label><select id="eb-paper" class="pdf-text" data-paper><option value="a5" selected>A5 (tablets)</option><option value="small">Small (6-inch e-readers)</option><option value="a4">A4 (printing)</option></select></div>
+</div>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--load" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="tray" d="M62 82h76M62 82v-12M138 82v-12"/><g class="pg pg-drop"><rect x="90" y="0" width="20" height="26" rx="2"/><path d="M94 8h12M94 13h12M94 18h8"/></g></svg><svg class="pdf-anim pdf-anim--ebook" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="eb-cover" d="M44 20C36 14 22 14 10 18v52c12-4 26-4 34 2 8-6 22-6 34-2V18c-12-4-26-4-34 2z"/><path class="eb-text" d="M17 30c7-2 13-2 20 1M17 40c7-2 13-2 20 1M17 50c7-2 13-2 20 1M51 31c7-3 13-3 20-1M51 41c7-3 13-3 20-1M51 51c7-3 13-3 20-1"/><path class="eb-leaf" d="M44 20c8-6 22-6 34-2v52c-12-4-26-4-34 2z"/><g class="eb-fly pg"><rect x="66" y="32" width="20" height="26" rx="2"/><path d="M70 40h12M70 45h12M70 50h8"/></g><rect class="eb-device" x="144" y="10" width="46" height="70" rx="6"/><circle class="eb-dot" cx="167" cy="73" r="2.5"/><g><path class="eb-line" d="M155 26h24"/><path class="eb-line" d="M155 39h24"/><path class="eb-line" d="M155 52h16"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<aside class="callout callout-red eb-own"><p><strong>Only convert copies of books that you own.</strong> By using this tool, you accept that this is your responsibility.</p></aside>
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled>Convert</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Choose a different book</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<div class="eb-done" data-done hidden>
+<h3>Your new e-book is ready</h3>
+<p data-made></p>
+<p><a class="quiz-button" data-download href="#">Download</a></p>
+<h3>Send a copy to your device</h3>
+<ul class="eb-ways">
+<li data-way="share" hidden><p><strong>Phone or tablet:</strong> open the share menu and pick an app, such as Kindle, Books, email or AirDrop.</p><button type="button" class="quiz-button pdf-secondary" data-share>Share the book</button></li>
+<li data-way="usb" hidden><p><strong>E-reader with a USB cable:</strong> plug it in and wait for it to appear on your computer. Then press the button and choose a folder on the e-reader (<em>documents</em> on a Kindle, the main folder on a Kobo).</p><button type="button" class="quiz-button pdf-secondary" data-usb>Save to my e-reader</button></li>
+<li data-way="usbhelp" hidden><p><strong>E-reader with a USB cable:</strong> press Download, plug in your e-reader, then copy the file from your Downloads folder onto it (into <em>documents</em> on a Kindle, or the main folder on a Kobo).</p></li>
+<li data-way="kindle" hidden><p><strong>Kindle without a cable:</strong> this saves the book and opens Amazon’s Send to Kindle page. Sign in there and add the file from your Downloads folder.</p><a class="quiz-button pdf-secondary" data-kindle href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener noreferrer">Download and open Send to Kindle</a></li>
+<li data-way="nokindle" hidden><p><strong>Kindle without a cable:</strong> Amazon’s Send to Kindle page does not take this format. Convert the book to EPUB to use it.</p></li>
+</ul>
+<p class="pdf-status" data-sent role="status" aria-live="polite"></p>
+</div>
+</div>
+
+<h2>How to convert an e-book</h2>
+<ol>
+<li>Choose your e-book, or drag it onto the box above.</li>
+<li>Check the title and author. Your e-reader shows these in its library.</li>
+<li>Choose the format you want under <strong>Convert to</strong>.</li>
+<li>Press <strong>Convert</strong>.</li>
+<li>Press <strong>Download</strong>, or use one of the buttons under <strong>Send a copy to your device</strong>.</li>
+</ol>
+
+<h2>Which format should I choose?</h2>
+<div class="table-wrap"><table class="lesson-table">
+<thead><tr><th scope="col">Your device</th><th scope="col">Best format</th></tr></thead>
+<tbody>
+<tr><td>Kindle, using Send to Kindle</td><td>EPUB. Amazon changes it into its own format for you.</td></tr>
+<tr><td>Kindle, using a USB cable</td><td>MOBI. A Kindle cannot open an EPUB copied by cable.</td></tr>
+<tr><td>Kobo and most other e-readers</td><td>EPUB</td></tr>
+<tr><td>iPhone, iPad or Android</td><td>EPUB</td></tr>
+<tr><td>Computer, or for printing</td><td>PDF</td></tr>
+</tbody>
+</table></div>
+<p>EPUB and MOBI are <strong>reflowable</strong>. This means the words move to fit the screen, so you can make the text bigger. A PDF has fixed pages, so the text can be very small on an e-reader.</p>
+
+<h2>Your responsibility</h2>
+<aside class="callout callout-red"><p>Books are protected by copyright. It is your responsibility to convert only copies of books that you own, and to follow the copyright law where you live. Keep the new copy for yourself. Do not share or sell it unless you wrote the book or it is free to share.</p></aside>
+<p>Some books from online shops and libraries are locked with <strong>DRM</strong> (digital rights management), which stops them being copied. This tool does not open or unlock them.</p>
+
+<h2>Your book stays on your device</h2>
+<aside class="callout callout-blue"><p>Your book is opened and converted inside your own browser. It is never sent to Compute Lounge. If you use Share or Send to Kindle, the app or website you choose gets the copy you give it.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>A PDF does not store paragraphs, so the tool works them out from the gaps on the page. Books that are mostly text convert best. Tables, columns, charts and maths may not come out neatly.</li>
+<li>A scanned PDF is made of pictures. Its pages are kept as pictures, so the text size cannot be changed.</li>
+<li>The new book keeps the text, headings, pictures, links and chapters. Special fonts and page designs are left out so the book works on every e-reader.</li>
+<li>In a PDF, words in Chinese, Arabic, Russian and other non-Western alphabets are saved as pictures. They look right, but you cannot search or copy them. Choose EPUB to keep them as text.</li>
+<li>Some newer Kindles do not appear as a drive on your computer. If you cannot find yours, use Send to Kindle.</li>
+<li>Your original file is not changed.</li>
+</ul>
