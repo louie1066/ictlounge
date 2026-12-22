@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A function is a named recipe. On the left, a recipe card called Pancakes has the steps mix, pour and flip. On the right, a function called greet has two console.log lines, Hello! and Welcome. Write it once, then use its name whenever you need it.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A function is a named recipe</text>
+  <text x="155" y="82" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">A recipe</text>
+  <text x="465" y="82" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">A function</text>
+  <rect x="20" y="96" width="270" height="200" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="155" y="134" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pancakes</text>
+  <text x="60" y="178" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">1. Mix</text>
+  <text x="60" y="216" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">2. Pour</text>
+  <text x="60" y="254" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">3. Flip</text>
+  <rect x="310" y="96" width="310" height="200" rx="8" fill="#0b1220"/>
+  <text x="326" y="130.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#c4b5fd">function </tspan><tspan fill="#93c5fd">greet</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#e2e8f0">) {</tspan></text>
+  <text x="326" y="156.1" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">  </tspan><tspan fill="#93c5fd">console.log</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#86efac">"Hello!"</tspan><tspan fill="#e2e8f0">);</tspan></text>
+  <text x="326" y="182.2" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">  </tspan><tspan fill="#93c5fd">console.log</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#86efac">"Welcome."</tspan><tspan fill="#e2e8f0">);</tspan></text>
+  <text x="326" y="208.3" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">}</tspan></text>
+  <rect x="20" y="316" width="270" height="96" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="155.0" y="350" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">The name</text>
+  <text x="155.0" y="382" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Pancakes</text>
+  <rect x="310" y="316" width="310" height="96" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="465.0" y="350" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">The name</text>
+  <text x="465.0" y="382" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">greet</text>
+  <text x="320" y="454" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Write it once. Use its name when you need it.</text>
+</svg>

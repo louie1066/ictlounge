@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Built-in tools. Math.round(3.7) gives 4, the nearest whole number. Math.floor(3.7) gives 3, always down. Math.max(4, 9) gives 9, the largest. "cat".toUpperCase() gives CAT. "cat".length gives 3 and has no round brackets.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Built-in tools</text>
+  <rect x="20" y="58" width="300" height="64" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="170" y="98" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Math.round(3.7)</text>
+  <path d="M326 90H372" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="382" y="58" width="86" height="64" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="425" y="100" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <text x="484" y="98" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">the nearest</text>
+  <rect x="20" y="134" width="300" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="170" y="174" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Math.floor(3.7)</text>
+  <path d="M326 166H372" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="382" y="134" width="86" height="64" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="425" y="176" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <text x="484" y="174" font-size="20" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">always down</text>
+  <rect x="20" y="210" width="300" height="64" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="170" y="250" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Math.max(4, 9)</text>
+  <path d="M326 242H372" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="382" y="210" width="86" height="64" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="425" y="252" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">9</text>
+  <text x="484" y="250" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">the largest</text>
+  <rect x="20" y="286" width="300" height="64" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="170" y="326" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"cat".toUpperCase()</text>
+  <path d="M326 318H372" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="382" y="286" width="86" height="64" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="425" y="328" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">CAT</text>
+  <text x="484" y="326" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">capitals</text>
+  <rect x="20" y="362" width="300" height="64" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="170" y="402" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"cat".length</text>
+  <path d="M326 394H372" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="382" y="362" width="86" height="64" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="425" y="404" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <text x="484" y="402" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">no brackets</text>
+  <text x="320" y="460" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">JavaScript made these for you.</text>
+</svg>

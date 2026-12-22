@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two ways to write the same function. The normal way is function double(n), with return n * 2; in curly brackets. The arrow way is const double = (n) =&gt; n * 2; on one line. Both give 8 for double(4). In the arrow version, n goes in and n * 2 comes out.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two ways to write the same function</text>
+  <text x="320" y="78" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Normal function</text>
+  <rect x="150" y="90" width="340" height="124" rx="8" fill="#0b1220"/>
+  <text x="164" y="125.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#c4b5fd">function </tspan><tspan fill="#93c5fd">double</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#f8fafc">n</tspan><tspan fill="#e2e8f0">) {</tspan></text>
+  <text x="164" y="155.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#c4b5fd">  return </tspan><tspan fill="#f8fafc">n * 2</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="164" y="185.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">}</tspan></text>
+  <text x="320" y="252" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Arrow function</text>
+  <rect x="60" y="264" width="520" height="60" rx="12" fill="#0b1220"/>
+  <text y="304" font-size="27" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="93.2 109.4 125.6 141.8 158.0 174.2" fill="#c4b5fd">const </tspan><tspan x="190.4 206.6 222.8 239.0 255.2 271.4" fill="#93c5fd">double</tspan><tspan x="287.6 303.8 320.0" fill="#e2e8f0"> = </tspan><tspan x="336.2 352.4 368.6" fill="#f8fafc">(n)</tspan><tspan x="384.8 401.0 417.2 433.4" fill="#fcd34d"> => </tspan><tspan x="449.6 465.8 482.0 498.2 514.4" fill="#f8fafc">n * 2</tspan><tspan x="530.6" fill="#e2e8f0">;</tspan></text>
+  <path d="M210 366L360 332" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="100" y="370" width="220" height="48" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="210" y="401" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">n goes in</text>
+  <path d="M460 366L490 332" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="370" width="220" height="48" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="460" y="401" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">n * 2 comes out</text>
+  <text x="320" y="454" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Both give 8 for double(4).</text>
+</svg>

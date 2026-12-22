@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One function, many calls. The function area(w, h) returns w * h. area(2, 3) gives 6, area(4, 5) gives 20 and area(10, 2) gives 20. Fix the function once and every call is fixed.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One function, many calls</text>
+  <rect x="170" y="60" width="300" height="118" rx="8" fill="#0b1220"/>
+  <text x="184" y="94.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#c4b5fd">function </tspan><tspan fill="#93c5fd">area</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#f8fafc">w, h</tspan><tspan fill="#e2e8f0">) {</tspan></text>
+  <text x="184" y="123.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#c4b5fd">  return </tspan><tspan fill="#f8fafc">w * h</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="184" y="152.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">}</tspan></text>
+  <path d="M230 182L116 224" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="232" width="192" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="116" y="270" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">area(2, 3)</text>
+  <path d="M116 296V326" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="66" y="334" width="100" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="116" y="374" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <path d="M320 182L320 224" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="224" y="232" width="192" height="60" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="270" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">area(4, 5)</text>
+  <path d="M320 296V326" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="270" y="334" width="100" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="374" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20</text>
+  <path d="M410 182L524 224" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="428" y="232" width="192" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="524" y="270" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">area(10, 2)</text>
+  <path d="M524 296V326" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="474" y="334" width="100" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="524" y="374" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20</text>
+  <text x="320" y="440" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Fix the function once and every call is fixed.</text>
+</svg>
