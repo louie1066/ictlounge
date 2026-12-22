@@ -4678,6 +4678,7 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 .pdf-progress[data-kind="booklet"] .pdf-anim--booklet,
 .pdf-progress[data-kind="video"] .pdf-anim--video,
 .pdf-progress[data-kind="ebook"] .pdf-anim--ebook,
+.pdf-progress[data-kind="cv"] .pdf-anim--cv,
 .pdf-progress[data-kind="split"] .pdf-anim--split { display: block; }
 .pdf-anim .pg rect { fill: var(--surface); stroke: var(--title); stroke-width: 2; }
 .pdf-anim .pg path { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
@@ -8991,3 +8992,88 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .eb-mail .pdf-text { flex: 1 1 14rem; min-width: 0; margin: 0; }
 .eb-done a.quiz-button, .eb-done a.quiz-button:visited { display: inline-block; text-decoration: none; }
 .eb-done a.quiz-button:not(.pdf-secondary), .eb-done a.quiz-button:not(.pdf-secondary):visited { color: #14532d; }
+
+/* ---------- CV Maker (tools/cv-maker.html, js/cv-maker.js) ---------- */
+/* The animation reuses the E-book Converter's moving parts (.eb-*): a page flies from the form to the CV, and its lines fill in. */
+.pdf-anim .cv-title { fill: none; stroke: #16a34a; stroke-width: 3; stroke-linecap: round; }
+.cv { scroll-margin: 90px; }
+.cv-step[hidden], .cv-photo[hidden], .cv [data-back][hidden], .cv [data-next][hidden] { display: none; }
+.lesson .lesson-card ol.cv-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.lesson .lesson-card ol.cv-steps li { margin: 0; padding: 0; }
+.lesson .lesson-card ol.cv-steps li::before { content: none; }
+.cv-steps button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 4px; font: inherit; font-size: 0.95rem; font-weight: 700; color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.cv-steps button:hover { background: var(--current-row); }
+.cv-steps button:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+.cv-steps span { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; font-size: 0.85rem; color: var(--surface); background: var(--text-muted); }
+.cv-steps [aria-current="step"] { border-color: #16a34a; background: var(--panel-green-bg); }
+.cv-steps [aria-current="step"] span { color: #ffffff; background: #15803d; }
+.cv-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv .pdf-small { min-height: 36px; }
+.cv-note { min-height: 0; margin: 8px 0 0; }
+.cv-note:empty { margin: 0; }
+.cv-step h2 { margin: 18px 0 10px; scroll-margin: 150px; }
+.cv-step h2:focus { outline: none; }
+.cv-step h3 { margin: 24px 0 8px; }
+.cv-help { margin: 6px 0 0; font-size: 0.95rem; color: var(--text-muted); }
+.cv-step > .cv-help { margin: 0 0 10px; }
+.cv-set { min-width: 0; margin: 0; padding: 0; border: 0; }
+.cv-set legend, .cv-set > label, .cv-fields label, .cv-quick label, .cv-photo-set label { display: block; margin: 0 0 4px; padding: 0; font-weight: 700; }
+.cv-layouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cv-layout { position: relative; display: flex; flex-direction: column; padding: 8px; border: 2px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; }
+.cv-layout input { position: absolute; opacity: 0; }
+.cv-layout svg { display: block; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 3px; }
+.cv-layout:hover { background: var(--current-row); }
+.cv-layout:has(input:checked) { border-color: #16a34a; background: var(--panel-green-bg); }
+.cv-layout:has(input:focus-visible) { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.cv-layout b { margin-top: 8px; color: var(--title); }
+.cv-layout small { font-size: 0.9rem; color: var(--text-muted); }
+.cv-layout em { align-self: flex-start; margin-top: 4px; padding: 1px 8px; font-size: 0.8rem; font-style: normal; font-weight: 700; color: var(--text); border: 1px solid #16a34a; border-radius: 10px; }
+.cv-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 24px; margin-top: 20px; }
+.cv-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-choice label { position: relative; cursor: pointer; }
+.cv-choice input { position: absolute; opacity: 0; }
+.cv-choice span { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface); }
+.cv-choice label:hover span { background: var(--current-row); }
+.cv-choice input:checked + span { font-weight: 700; border-color: #16a34a; background: var(--panel-green-bg); }
+.cv-choice input:focus-visible + span, .cv-colours input:focus-visible + span { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.cv-colours { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-colours label { position: relative; cursor: pointer; }
+.cv-colours input { position: absolute; opacity: 0; }
+.cv-colours span { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 2px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px var(--text-muted); }
+.cv-colours input:checked + span { box-shadow: 0 0 0 3px #16a34a; }
+.cv-colours input:checked + span::after { content: ""; width: 14px; height: 7px; margin-top: -4px; border: solid #ffffff; border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+.cv-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 16px; }
+.cv .pdf-text { max-width: none; min-height: 44px; }
+.cv-area { resize: vertical; line-height: 1.5; }
+.cv-link { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 10px; }
+.cv-link .pdf-small { justify-self: start; }
+.cv-photo { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+.cv-photo canvas { width: 160px; height: 160px; border-radius: 8px; background: #e5e7eb; cursor: grab; touch-action: none; }
+.cv-photo-set { flex: 1 1 14rem; min-width: 0; }
+.cv-photo-set input { display: block; width: 100%; max-width: 22rem; margin: 0 0 10px; accent-color: #16a34a; }
+.cv-entry { min-width: 0; margin: 0 0 12px; padding: 12px 14px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.cv-entry legend { padding: 0 6px; font-weight: 700; color: var(--title); }
+.cv-entry .cv-wide { grid-column: 1 / -1; }
+.cv-entry .cv-now { display: flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 400; cursor: pointer; }
+.cv-entry-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cv-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; max-width: 34rem; }
+.cv-quick--one { grid-template-columns: minmax(0, 22rem); }
+.cv-fields + .cv-help { margin-top: 10px; }
+.cv-fit { margin: 12px 0 0; font-weight: 700; }
+.lesson .lesson-card ul.cv-checks { margin: 6px 0 0; }
+.cv-checks:empty { display: none; }
+.cv-preview { display: grid; gap: 16px; max-width: 46rem; margin: 16px auto 0; }
+.cv-preview svg { display: block; width: 100%; height: auto; border: 1px solid #94a3b8; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
+.cv-nav { justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+.cv-nav [data-next] { margin-left: auto; }
+@media (max-width: 639.98px) {
+  .cv-steps button { flex-direction: column; gap: 2px; padding: 6px 0; font-size: 0.72rem; }
+}
+@media (max-width: 359.98px) { .lesson .cv-steps button { font-size: 0.62rem; } }
+@media (min-width: 640px) {
+  .cv-layouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cv-row, .cv-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cv-link { grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; }
+}
+@media print { .cv-steps, .cv-tools, .cv-nav { display: none; } }
