@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_html_diagrams import INK, LINE, BLUE, PURPLE, GREEN, AMBER, RED, C_TEXT, svg, text, box, arrow, code_panel   # noqa: E402
 from make_md_section1 import ALT   # noqa: E402
 from make_md_section2 import ALT as ALT2   # noqa: E402
+from make_md_section3 import ALT as ALT3   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "markdown-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -294,6 +295,102 @@ def section_2():
     write("md-recipe-plan", ALT2["recipe"], parts)
 
 
+LINK = "#1d4ed8"   # link words, as in the preview
+
+
+def link(x, y, words, size=24, anchor="start"):
+    """Link words as on the page: blue with a line under them."""
+    return text(x, y, words, size=size, anchor=anchor, fill=LINK).replace("<text ", '<text text-decoration="underline" ', 1)
+
+
+def sunset(x, y, w):
+    """A small drawing of the course's sample picture sunset.jpg (3:2)."""
+    h = w * 2 / 3
+    s = w / 240
+    return [f'<g transform="translate({x} {y}) scale({s:.3f})"><rect width="240" height="160" fill="#f97316"/><rect width="240" height="58" fill="#be185d"/><rect y="50" width="240" height="24" fill="#ea580c"/>'
+            '<circle cx="110" cy="100" r="34" fill="#fde047"/><rect y="100" width="240" height="60" fill="#1e3a8a"/><path d="M88 112H132M94 124H126M100 136H120" stroke="#fde047" stroke-width="4"/>'
+            f'<path d="M190 72V104L170 104Z" fill="#ffffff"/><path d="M168 108H208L200 120H176Z" fill="#0f172a"/></g><rect x="{x}" y="{y}" width="{w}" height="{h:.0f}" fill="none" stroke="#94a3b8" stroke-width="2"/>']
+
+
+def section_3():
+    note = lambda s, y=450: text(320, y, s, size=22, bold=True, fill=PURPLE[1])
+
+    # 1. Two parts of a link (25px letters are 15px wide: words at columns 0-10, address at 11-35)
+    write("md-link-parts", ALT3["link"], [
+        head("A link has two parts"), *dark(20, 66, 600, ["{[}Bus times{](}https://example.com/bus{)}"], size=25, gap=70, pad=30, lit=((0, 0, 11, "#86efac"), (0, 11, 25, "#fdba74"))),
+        f'<path d="M132 160V200" stroke="{GREEN[1]}" stroke-width="4"/>', f'<path d="M402 160V200" stroke="{AMBER[1]}" stroke-width="4"/>',
+        box(20, 200, 240, 92, GREEN), text(140, 238, "Link words", size=23, bold=True, fill=GREEN[1]), text(140, 270, "[ square brackets ]", size=20),
+        box(280, 200, 340, 92, AMBER), text(450, 238, "Web address", size=23, bold=True, fill=AMBER[1]), text(450, 270, "( round brackets )", size=20),
+        arrow("M320 302V336", width=5), text(300, 330, "The page shows", size=20, bold=True, fill=LINE, anchor="end"), box(170, 344, 300, 72, PAPER, rx=8), link(320, 390, "Bus times", 30, "middle"),
+        note("Click the words to open the address.", 454)])
+
+    # 2. Bracket mistakes
+    parts = [head("Square first, then round, no space")]
+    for k, (col, sign, code, why) in enumerate(((GREEN, tick, "{[}BBC{](}https://www.bbc.co.uk{)}", "This link works"), (RED, cross, "{(}BBC{)[}https://www.bbc.co.uk{]}", "The brackets are the wrong way round"), (RED, cross, "{[}BBC{]} {(}https://www.bbc.co.uk{)}", "There is a space between the brackets"))):
+        y = 62 + k * 122
+        parts += [box(20, y, 600, 110, col), sign(50, y + 38), *dark(82, y + 12, 520, [code], size=26, gap=34, pad=18, lit=((0, 5, 1, "#fca5a5"),) if k == 2 else ()), text(320, y + 96, why, size=21, bold=True, fill=col[1])]
+    write("md-link-brackets", ALT3["brackets"], parts + [note("Brackets on the page? Check these first.", 456)])
+
+    # 3. Link words
+    parts = [head("Say where the link goes")]
+    for y, col, sign, label, before, words, x2 in ((62, RED, cross, "These words do not help", "For bus times,", "click here", 208), (250, GREEN, tick, "These words help", "Check the", "bus times", 170)):
+        parts += [box(20, y, 600, 172, col), sign(52, y + 32), text(80, y + 40, label, size=23, bold=True, anchor="start", fill=col[1]), box(40, y + 60, 330, 92, PAPER, rx=8), text(60, y + 114, before, size=22, anchor="start"),
+                  link(x2, y + 114, words, 22), arrow(f"M380 {y + 106}H414", width=4), text(510, y + 80, "Only the link:", size=19, bold=True, fill=LINE), link(510, y + 118, words, 25, "middle")]
+    write("md-link-words", ALT3["words"], parts + [note("Read only the link. Does it make sense?", 456)])
+
+    # 4. Parts of a picture (23px letters are 13.8px wide)
+    write("md-picture-parts", ALT3["picture"], [
+        head("A picture has three parts"), *dark(20, 62, 600, ["{![}Sun setting over the sea{](}sunset.jpg{)}"], size=23.5, gap=62, pad=20, lit=((0, 0, 1, "#c4b5fd"), (0, 1, 26, "#86efac"), (0, 27, 12, "#fdba74"))),
+        box(20, 170, 150, 92, PURPLE), text(95, 208, "!", size=26, bold=True, mono=True, fill=PURPLE[1]), text(95, 242, "show a picture", size=19),
+        box(186, 170, 220, 92, GREEN), text(296, 208, "Alt text", size=23, bold=True, fill=GREEN[1]), text(296, 242, "describes the picture", size=19),
+        box(422, 170, 198, 92, AMBER), text(521, 208, "File name", size=23, bold=True, fill=AMBER[1]), text(521, 242, "with its ending", size=19),
+        f'<path d="M47 147V168" stroke="{PURPLE[1]}" stroke-width="4"/>', f'<path d="M296 147V168" stroke="{GREEN[1]}" stroke-width="4"/>', f'<path d="M521 147V168" stroke="{AMBER[1]}" stroke-width="4"/>',
+        arrow("M320 270V292", width=5), *sunset(228, 300, 184), note("No ! at the start? You get a link instead.", 460)])
+
+    # 5. Two jobs of alt text
+    write("md-alt-text", ALT3["alt"], [
+        head("How alt text helps"), box(20, 62, 290, 350, BLUE), text(165, 98, "Read out loud", size=23, bold=True, fill=BLUE[1]), *sunset(65, 116, 200),
+        '<path d="M58 292h18l22-18v60l-22-18h-18z" fill="#1d4ed8"/>', '<path d="M108 290q12 14 0 28M120 282q20 22 0 44" fill="none" stroke="#1d4ed8" stroke-width="4"/>',
+        text(210, 298, "\"Sun setting", size=20, bold=True), text(210, 324, "over the sea\"", size=20, bold=True), text(165, 366, "A screen reader says", size=19), text(165, 392, "the words.", size=19),
+        box(330, 62, 290, 350, AMBER), text(475, 98, "Picture is missing", size=23, bold=True, fill=AMBER[1]), box(375, 116, 200, 133, PAPER, rx=4),
+        '<path d="M390 132h24v18h-24zM390 150l9-9l6 5l9-8" fill="none" stroke="#64748b" stroke-width="2"/>', text(475, 184, "Sun setting", size=21), text(475, 212, "over the sea", size=21),
+        text(475, 298, "The words show", size=20, bold=True), text(475, 324, "in its place.", size=20, bold=True), text(475, 366, "Readers still know", size=19), text(475, 392, "what it was.", size=19),
+        note("Say what is in the picture.")])
+
+    # 6. Reference link: label to address line
+    write("md-reference-link", ALT3["reference"], [
+        head("The label finds the address"), *dark(20, 62, 600, ["Take the {[}night train{][}train{]}.", "", "{[}train{]:} https://example.com/train"], size=25, gap=56, pad=26, lit=((0, 22, 7, "#86efac"), (2, 0, 7, "#86efac"))),
+        '<path d="M428 128V156H98V182" fill="none" stroke="#86efac" stroke-width="4" stroke-linejoin="round"/>', '<path d="M90 172l8 12l8-12" fill="none" stroke="#86efac" stroke-width="4"/>',
+        text(446, 166, "same label", size=20, bold=True, anchor="start", fill="#86efac"),
+        text(300, 292, "The page shows", size=20, bold=True, fill=LINE, anchor="end"), arrow("M320 260V298", width=5), box(120, 306, 400, 72, PAPER, rx=8), text(160, 351, "Take the", size=26, anchor="start"), link(268, 351, "night train", 26), text(385, 351, ".", size=26, anchor="start"),
+        text(320, 412, "The address line does not show.", size=21), note("Same label, then a colon, then the address.", 454)])
+
+    # 7. Heading address in three steps
+    parts = [head("From heading to address"), *dark(120, 58, 400, ["{##} Where to eat?"], size=27, gap=44, pad=54)]
+    for k, (col, label, s) in enumerate(((BLUE, "1. Small letters", "where to eat?"), (AMBER, "2. No ? or !", "where to eat"), (GREEN, "3. Dashes, and # first", "#where-to-eat"))):
+        y = 146 + k * 94
+        parts += [arrow(f"M320 {y - 18}V{y - 2}", width=4), box(20, y + 2, 600, 70, col), text(40, y + 45, label, size=22, bold=True, anchor="start", fill=col[1]), box(330, y + 11, 274, 52, PAPER, rx=6), text(350, y + 46, s, size=25, mono=True, bold=k == 2, anchor="start")]
+    write("md-heading-address", ALT3["heading"], parts + [note("One # in the address, for every heading level.", 454)])
+
+    # 8. Jump link
+    parts = [head("Jump down the page"), box(90, 58, 400, 356, PAPER, rx=8), text(116, 98, "Oakby", size=30, bold=True, anchor="start")]
+    for y, w in ((132, "What to see"), (166, "Where to eat")):
+        parts += [f'<circle cx="126" cy="{y - 7}" r="4" fill="{INK}"/>', link(142, y, w, 23)]
+    parts += [text(116, 224, "What to see", size=26, bold=True, anchor="start"), text(116, 256, "The old mill.", size=20, anchor="start"), f'<rect x="104" y="300" width="250" height="46" rx="6" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="3"/>',
+              text(116, 332, "Where to eat", size=26, bold=True, anchor="start"), text(116, 376, "The lake cafe.", size=20, anchor="start"), arrow("M288 160H440V323H364", color=GREEN[1], width=5),
+              box(502, 106, 118, 76, BLUE), text(561, 138, "contents", size=20, bold=True, fill=BLUE[1]), text(561, 164, "list", size=20, bold=True, fill=BLUE[1]), note("The address is #where-to-eat.")]
+    write("md-jump-link", ALT3["jump"], parts)
+
+    # 9. Travel guide plan
+    parts = [head("Plan: Travel guide"), box(20, 56, 600, 410, PAPER), text(44, 92, "# Oakby Travel Guide", size=24, bold=True, mono=True, anchor="start", fill=BLUE[1]), text(596, 92, "title", size=20, anchor="end", fill=LINE),
+             text(44, 122, "a contents list with three jump links", size=20, anchor="start")]
+    for y, h, col, s, rows in ((136, 104, GREEN, "## What to see", ("a picture with alt text", "- three or more bullets, some bold text")), (250, 76, AMBER, "## Where to eat", ("a link with good link words",)), (336, 76, PURPLE, "## How to get there", ("a reference link",))):
+        parts += [box(40, y, 560, h, col), text(60, y + 33, s, size=22, bold=True, mono=True, anchor="start", fill=col[1])] + [text(60, y + 62 + 28 * k, r_, size=20, anchor="start") for k, r_ in enumerate(rows)]
+    parts += [text(44, 446, "[label]: address", size=20, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(596, 446, "address line, at the bottom", size=20, anchor="end", fill=LINE)]
+    write("md-travel-plan", ALT3["travel"], parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()

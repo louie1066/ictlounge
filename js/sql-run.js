@@ -66,7 +66,8 @@
   // Coloured as keywords, but never offered as "did you mean": ALL is too close to every short word
   ["ALL", "ROWS", "PRECEDING", "FOLLOWING", "CURRENT", "ROW"].forEach(function (k) { KW_SET[k] = true; });
   var FUNCS = { COUNT: 1, SUM: 1, AVG: 1, MIN: 1, MAX: 1, ROUND: 1, LENGTH: 1, UPPER: 1, LOWER: 1, STRFTIME: 1, COALESCE: 1,
-    DATE: 1, ROW_NUMBER: 1, RANK: 1, DENSE_RANK: 1, LAG: 1, LEAD: 1, JULIANDAY: 1 };   // SQL Advanced
+    DATE: 1, ROW_NUMBER: 1, RANK: 1, DENSE_RANK: 1, LAG: 1, LEAD: 1, JULIANDAY: 1,
+    TRIM: 1, REPLACE: 1, SUBSTR: 1, CAST: 1, JSON_EXTRACT: 1 };   // SQL Advanced
 
   function esc(text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -390,6 +391,26 @@
     if ((m = /\b(PARTITION|ORDER)\s+BY\s*\)/i.exec(stmt))) { return { at: m.index, html: "Write a column name after " + code(m[1].toUpperCase() + " BY") + "." }; }
     return null;
   }
+  // Section 5: UNION, INTERSECT and EXCEPT between two queries, and CAST. stmt: the statement with quoted text blanked out
+  function setHelp(stmt, word) {
+    var m, x, re = /\bCAST\s*\(/gi, end;
+    if (/^(UNION|INTERSECT|EXCEPT)$/i.test(word) && /^[\s;]*(UNION|INTERSECT|EXCEPT)\b/i.test(stmt)) { return { at: stmt.search(/\w/), html: "Take out the semicolon before " + code(word.toUpperCase()) + ". The two SELECTs are one query, so the semicolon goes at the very end." }; }
+    if (/^SELECT$/i.test(word) && (m = /\b(MINUS)\s+SELECT\b/i.exec(stmt))) { return { at: m.index, html: "This database does not have " + code("MINUS") + ". Use " + code("EXCEPT") + "." }; }
+    if (/^SELECT$/i.test(word) && (m = /\b([A-Za-z]{5,})\s+SELECT\b/i.exec(stmt)) && !KW_SET[m[1].toUpperCase()] && (x = closest(m[1].toUpperCase(), /\bWITH\b/i.test(stmt) ? ["INTERSECT", "EXCEPT"] : ["INTERSECT", "EXCEPT", "UNION"]))) { return { at: m.index, html: "Is " + code(m[1]) + " a spelling mistake? Did you mean " + code(x) + "?" }; }
+    if (/^ALL$/i.test(word) && (m = /\b(INTERSECT|EXCEPT)\s+ALL\b/i.exec(stmt))) { return { at: m.index, html: "Take out " + code("ALL") + ". Here, it works only with UNION." }; }
+    while (/^(,|\)|AS|FROM|REAL|TEXT|INTEGER)$/i.test(word) && (m = re.exec(stmt))) {
+      end = closing(stmt, m.index + m[0].length - 1);
+      if (end === stmt.length && /^[^()]*(?:\([^()]*\))?[^()]*\bAS\s+(REAL|TEXT|INTEGER)\s+(?:AS|FROM)\b/i.test(stmt.slice(m.index + m[0].length))) { return { at: m.index, html: "The bracket of " + code("CAST") + " is not closed. Put " + code(")") + " after the type, like " + code("CAST(price AS REAL)") + "." }; }
+      if (end < stmt.length && !/\bAS\s+\w+[\s\S]*$/i.test(stmt.slice(m.index + m[0].length, end))) { return { at: m.index, html: code("CAST") + " needs " + code("AS") + " and a type inside its brackets, like " + code("CAST(price AS REAL)") + "." }; }
+    }
+    if (/^ORDER$/i.test(word) && (m = /\b(UNION(?:\s+ALL)?|INTERSECT|EXCEPT)\s+ORDER\b/i.exec(stmt))) { return { at: m.index, html: "There is no second SELECT after " + code(m[1].toUpperCase()) + ". Write it before ORDER BY." }; }
+    return null;
+  }
+  // Two SELECTs in a row with nothing between them. Used only when no other help fits
+  function twoSelects(stmt, word) {
+    var m = /^SELECT$/i.test(word) && /^[\s;]*SELECT\b[^();]*\bFROM\b[^();]*?\bSELECT\b/i.exec(stmt);
+    return m ? { at: m[0].length - 6 + m.index, html: "Two SELECTs are next to each other. Put " + code("UNION") + " between them to make one list, or end the first one with a semicolon." } : null;
+  }
   // A CASE with no END (pivot tables). Used only when no other help fits
   function caseHelp(stmt) {
     stmt = stmt.split(";")[0];
@@ -502,7 +523,7 @@
       var word = m[1], kw = /^[A-Za-z]+$/.test(word) && !KW_SET[word.toUpperCase()] ? closest(word.toUpperCase(), KEYWORDS) : "";
       var line = lineOfWord(sql, word, at) || stmtLine;
       var pre = blank(sql).slice(0, lineOfIndex(sql, word, at));
-      var pattern = windowSyntax(blank(sql).slice(at)) || withHelp(blank(sql).slice(at), word) || ruleHelp(blank(sql).slice(at), word) || patternHelp(blank(sql).slice(at), word) || caseHelp(blank(sql).slice(at));
+      var pattern = windowSyntax(blank(sql).slice(at)) || setHelp(blank(sql).slice(at), word) || withHelp(blank(sql).slice(at), word) || ruleHelp(blank(sql).slice(at), word) || patternHelp(blank(sql).slice(at), word) || caseHelp(blank(sql).slice(at)) || twoSelects(blank(sql).slice(at), word);
       if (pattern) { return { line: lineAt(sql, at + pattern.at), html: pattern.html }; }
       // SQLite names only the word it got stuck at. If that word is also in the SELECT line, the first one is the wrong place to look,
       // so mistakes after GROUP or BY are found by their own pattern
@@ -602,8 +623,24 @@
     if ((m = /duplicate WITH table name: (\w+)/i.exec(msg))) {
       return { line: lineOfWord(sql, m[1], at) || stmtLine, html: "Two steps are both called " + code(m[1]) + ". Give each step its own name." };
     }
-    if (/SELECTs to the left and right of (.+) do not have the same number of result columns/i.test(msg)) {
-      return { line: lineOfWord(sql, "UNION", at) || stmtLine, html: "The two SELECTs around " + code("UNION ALL") + " must give the same number of columns." };
+    if ((m = /SELECTs to the left and right of (.+) do not have the same number of result columns/i.exec(msg))) {
+      return { line: lineOfWord(sql, m[1].split(" ")[0], at) || stmtLine, html: "The two SELECTs around " + code(m[1]) + " must give the same number of columns." };
+    }
+    if ((m = /(ORDER BY|LIMIT) clause should come after (.+) not before/i.exec(msg))) {
+      return { line: lineOfWord(sql, m[1].split(" ")[0], at) || stmtLine, html: "Move " + code(m[1]) + " to the very end, after the last SELECT. It works on the whole list, so you write it once." };
+    }
+    if (/ORDER BY term does not match any column in the result set/i.test(msg)) {
+      return { line: lineOfWord(sql, "ORDER", at) || stmtLine, html: "After two SELECTs, ORDER BY can use only the column names of the first one. Check the name, or give the column a name with " + code("AS") + " in the first SELECT." };
+    }
+    if ((m = /bad JSON path: '(.*)'/i.exec(msg))) {
+      return { line: lineOfWord(sql, "JSON_EXTRACT", at) || stmtLine, html: "The path " + code("'" + m[1] + "'") + " is not right. A path starts with a dollar sign and a dot, like " + code("'$." + (/^\W*(\w+)/.exec(m[1]) || ["", "name"])[1] + "'") + "." };
+    }
+    if (/malformed JSON/i.test(msg)) {
+      return { line: lineOfWord(sql, "JSON_EXTRACT", at) || stmtLine, html: "SQL cannot read this JSON. Check the curly brackets, the double quotes, the colon after each key, and the comma between the pairs." };
+    }
+    if ((m = /wrong number of arguments to function (TRIM|LOWER|REPLACE|SUBSTR)\b/i.exec(msg))) {
+      return { line: lineOfWord(sql, m[1], at) || stmtLine, html: code(m[1].toUpperCase()) + " needs " + { TRIM: "one thing in its brackets: the text, like " + code("TRIM(city)"), LOWER: "one thing in its brackets: the text, like " + code("LOWER(city)"),
+        REPLACE: "3 things: the text, what to find, and what to put there, like " + code("REPLACE(spent, '$', '')"), SUBSTR: "3 things: the text, where to start, and how many characters, like " + code("SUBSTR(joined, 7, 4)") }[m[1].toUpperCase()] + "." };
     }
     if (/recursive aggregate queries not supported/i.test(msg)) {
       return { line: stmtLine, html: "A total such as COUNT or SUM cannot go inside the recursive part. Finish the step first, then use the total in the main query." };

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two ways to write a link. For bus times, click here has a link on the words click here, which do not say where the link goes. Check the bus times has a link on the words bus times, which do.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Say where the link goes</text>
+  <rect x="20" y="62" width="600" height="172" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="52" cy="94" r="15" fill="#b91c1c"/><path d="M46 88l12 12M58 88l-12 12" stroke="#ffffff" stroke-width="4"/>
+  <text x="80" y="102" font-size="23" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">These words do not help</text>
+  <rect x="40" y="122" width="330" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="60" y="176" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">For bus times,</text>
+  <text text-decoration="underline" x="208" y="176" font-size="22" text-anchor="start" fill="#1d4ed8" xml:space="preserve">click here</text>
+  <path d="M380 168H414" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="510" y="142" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Only the link:</text>
+  <text text-decoration="underline" x="510" y="180" font-size="25" text-anchor="middle" fill="#1d4ed8" xml:space="preserve">click here</text>
+  <rect x="20" y="250" width="600" height="172" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="52" cy="282" r="15" fill="#15803d"/><path d="M45 282l5 6l9-11" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <text x="80" y="290" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">These words help</text>
+  <rect x="40" y="310" width="330" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="60" y="364" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Check the</text>
+  <text text-decoration="underline" x="170" y="364" font-size="22" text-anchor="start" fill="#1d4ed8" xml:space="preserve">bus times</text>
+  <path d="M380 356H414" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="510" y="330" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Only the link:</text>
+  <text text-decoration="underline" x="510" y="368" font-size="25" text-anchor="middle" fill="#1d4ed8" xml:space="preserve">bus times</text>
+  <text x="320" y="456" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Read only the link. Does it make sense?</text>
+</svg>

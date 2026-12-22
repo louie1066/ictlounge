@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Cleaning one email in two steps. The messy text has spaces at both ends and capital letters: ALEC.DUNN@EXAMPLE.COM. TRIM takes off the spaces. Then LOWER makes the letters small, and the result is alec.dunn@example.com.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The inside function works first</text>
+  <rect x="133.5" y="58" width="373.0" height="54" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320" y="94" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ALEC.DUNN@EXAMPLE.COM</text>
+  <rect x="144.5" y="68" width="22" height="34" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="473.5" y="68" width="22" height="34" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M190 116V160" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="214" y="146" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TRIM</text>
+  <text x="300" y="146" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">cuts off the spaces</text>
+  <rect x="161.1" y="166" width="317.8" height="54" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="202" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ALEC.DUNN@EXAMPLE.COM</text>
+  <path d="M190 224V268" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="214" y="254" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LOWER</text>
+  <text x="300" y="254" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">makes small letters</text>
+  <rect x="161.1" y="274" width="317.8" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="310" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">alec.dunn@example.com</text>
+  <rect x="130" y="344" width="380" height="50" rx="10" fill="#0b1220"/>
+  <text x="166" y="377.0" font-size="23" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LOWER</text>
+  <text x="235.0" y="377.0" font-size="23" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(</text>
+  <text x="248.8" y="377.0" font-size="23" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TRIM</text>
+  <text x="304.0" y="377.0" font-size="23" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(</text>
+  <text x="317.8" y="377.0" font-size="23" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">email</text>
+  <text x="386.8" y="377.0" font-size="23" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">))</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Now two messy emails can match.</text>
+</svg>

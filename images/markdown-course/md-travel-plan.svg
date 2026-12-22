@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The plan for the travel guide. At the top are the title and a contents list with three jump links. Then ## What to see, with a picture and three or more bullets. Then ## Where to eat, with a link. Then ## How to get there, with a reference link. The address line is at the bottom.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan: Travel guide</text>
+  <rect x="20" y="56" width="600" height="410" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="44" y="92" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"># Oakby Travel Guide</text>
+  <text x="596" y="92" font-size="20" text-anchor="end" fill="#475569" xml:space="preserve">title</text>
+  <text x="44" y="122" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a contents list with three jump links</text>
+  <rect x="40" y="136" width="560" height="104" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="60" y="169" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">## What to see</text>
+  <text x="60" y="198" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a picture with alt text</text>
+  <text x="60" y="226" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">- three or more bullets, some bold text</text>
+  <rect x="40" y="250" width="560" height="76" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="60" y="283" font-size="22" text-anchor="start" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">## Where to eat</text>
+  <text x="60" y="312" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a link with good link words</text>
+  <rect x="40" y="336" width="560" height="76" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="60" y="369" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">## How to get there</text>
+  <text x="60" y="398" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a reference link</text>
+  <text x="44" y="446" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">[label]: address</text>
+  <text x="596" y="446" font-size="20" text-anchor="end" fill="#475569" xml:space="preserve">address line, at the bottom</text>
+</svg>

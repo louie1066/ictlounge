@@ -9,8 +9,9 @@ os.makedirs('/tmp/t',exist_ok=True)
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B='http://localhost:8765/markdown-course/'
 LES=['what-markdown-is','headings','headings-in-order','paragraphs','line-breaks','section-1-quiz-and-project',
-     'bold-and-italic','crossed-out-and-escape','bullet-lists','numbered-lists','lists-inside-lists','quotes-and-lines','section-2-quiz-and-project']
-NOTES=[1,2]
+     'bold-and-italic','crossed-out-and-escape','bullet-lists','numbered-lists','lists-inside-lists','quotes-and-lines','section-2-quiz-and-project',
+     'links','good-link-words','pictures','reference-links','jump-links','section-3-quiz-and-project']
+NOTES=[1,2,3]
 SHOW="document.querySelectorAll('[data-pc-step]').forEach(s=>{s.hidden=false;s.classList.add('is-current')});document.querySelectorAll('details').forEach(d=>d.open=true)"
 bad=n=0;errs=[]
 def chk(ok,*a):
@@ -67,6 +68,28 @@ with sync_playwright() as p:
     for k,v in alts.items():
         r=pg.evaluate(J,[tk['checks'],v[0] if isinstance(v,tuple) else v])
         chk((not r[v[1]] and sum(not x for x in r)==1) if isinstance(v,tuple) else all(r),'alt2',k,r)
+    pg.goto(B+'section-3-quiz-and-project.html')
+    tk=json.loads(pg.locator('[data-pc-task]').get_attribute('data-task'));sol=tk['solution']
+    alts={'stars':sol.replace('- ','* '),'capitals':sol.replace('## What to see','## What To See').replace('## How to get','## How To Get'),'windows':sol.replace('\n','\r\n'),'numbered contents':sol.replace('- [What','1. [What').replace('- [Where','2. [Where').replace('- [How','3. [How'),
+          'intro first':sol.replace('- [What','A town by the sea.\n\n- [What'),'bullets first':sol.replace('![Sun setting over the sea](sunset.jpg)\n\n','').replace('- The park\n','- The park\n\n![Sun setting over the sea](sunset.jpg)\n'),'own picture':sol.replace('sunset.jpg','my-photo.jpg'),
+          'two address lines':sol+'\n[menu]: https://example.com/m','label for picture':sol.replace('](sunset.jpg)','][sun]')+'\n[sun]: sunset.jpg','link only':sol.replace('Read the ',''),'bold link words':sol.replace('[night train]','[**night train**]'),
+          'one-word alt':(sol.replace('Sun setting over the sea','Sun'),8),'two bullets':(sol.replace('- The park\n',''),9),'no bold':(sol.replace('**',''),10),'click here':(sol.replace('Fish Cafe menu','click here'),12),'missing jump':(sol.replace('- [Where to eat](#where-to-eat)\n',''),6),
+          'normal link in job 6':(sol.replace('[train].','(https://example.com/t).'),13),'link in wrong part':(sol.replace('Read the [Fish Cafe menu](https://example.com/menu).','Cafe.').replace('- The park','- The [park map](https://example.com/p)'),11)}
+    for k,v in alts.items():
+        r=pg.evaluate(J,[tk['checks'],v[0] if isinstance(v,tuple) else v])
+        chk((not r[v[1]] and sum(not x for x in r)==1) if isinstance(v,tuple) else all(r),'alt3',k,r)
+    # Section 3 mistakes: one message each, and no false alarms
+    REF='\n\n[map]: https://example.com'
+    for src,want in (('[a b][map] ![x y][map] [map] [c][MAP]'+REF,None),('[a](#top) [E](#where-to-eat)\n\n## Where to eat?',None),('- [ ] a [b][map]\n- [x] [map]'+REF,None),('Note[^1] [a] [b]\n\n[^1]: Hi',None),('list[0][1] \\[a\\]\\[b\\] `[a][b]`',None),
+          ('[![A b](tree.png)](https://a.com) Great! [Site](https://a.com)',None),('[see BBC (https://a.com)](https://a.com)',None),('[c m][map]',False),('[c m][map]\n\n[map] https://a.com',False),('[c m][map]\n[map]: https://a.com',False),('[c m] [map]'+REF,False),('[c m][map]\n\n[map]:',False),
+          ('[E](#food)\n\n## Eat',False),('[E](#Eat)\n\n## Eat',False),('[E](#to eat)\n\n## To eat',False),('[E](eat)\n\n## Eat',False),('[BBC](www.bbc.co.uk)',False),('[](https://a.com)',False),('[BBC](https://a.com now',False),('[BBC(https://a.com)',False),('! [A b](tree.png)',False),('[A b](tree.png)',True)):
+        r=pg.evaluate("s=>MdRun.problems(s).map(p=>p.tip)",src);chk(r==([] if want is None else [want]),'checker3',src,r)
+    # pictures load in the preview, and a jump link stays inside it
+    pg.goto(B+'pictures.html');pg.evaluate(SHOW);st=pg.locator('[data-pc-task]').first;chk(st.locator('.hc-addpic').is_visible(),'Add picture button')
+    st.locator('textarea.ce-area').fill('# T\n\n[Go](#end) [Out](https://example.com/x)\n\n![Sun over sea](sunset.jpg)\n\n![No file here](nofile.jpg)\n\n'+'Text\n\n'*40+'## End');st.locator('.py-run').click();pg.wait_for_timeout(1200)
+    f=st.locator('iframe.hc-preview').element_handle().content_frame();chk(f.evaluate("[...document.images].map(i=>i.naturalWidth>0)")==[True,False],'picture loads')
+    f.locator('a',has_text='Go').click();pg.wait_for_timeout(500);y=f.evaluate("scrollY");chk(y>200 and 'Text' in f.locator('body').inner_text(),'jump link',y)
+    f.evaluate("scrollTo(0,0)");f.locator('a',has_text='Out').click();pg.wait_for_timeout(300);chk(f.locator('hc-note:visible').count()==1,'link note')
     # the checker: right Markdown gives nothing, each Section 2 mistake gives one message on its line (tip = advice only)
     for src,want in (('~~a~~ and ~5 or ~6 kg',None),('5 * 3 * 2',None),('- a\n  - b\n    - c',None),('1. a\n   - b\n2. c',None),(' - a\n - b',None),('~~a b',False),('~a~ b',False),('~~ a~~ b',False),('*Stop now',False),('1. a\n  - b',True),('10. a\n   - b',True),('- a\n - b',True)):
         r=pg.evaluate("s=>MdRun.problems(s).map(p=>p.tip)",src);chk(r==([] if want is None else [want]),'checker',src,r)
