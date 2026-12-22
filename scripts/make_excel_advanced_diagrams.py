@@ -615,6 +615,56 @@ def section_6():
     write("two-ways-to-combine.svg", svg("Two ways to combine lists. Append puts Dana's row under Ana and Bo. Match uses the card number, the shared field, to bring each payment in as a new column", parts))
 
 
+def rows_(x, y, rows, ws, h, size=22, tint=None, gap=()):
+    """A plain table: every row a tuple of text. The last column is on the right. tint: {row: colour}. gap: rows drawn pale, because they are hidden."""
+    out, tint = [], tint or {}
+    for r, row in enumerate(rows):
+        cx = x
+        for c, v in enumerate(row):
+            last = c == len(row) - 1
+            out += [box(cx, y + r * h, ws[c], h, tint.get(r, WHITE_BOX), rx=0, sw=2),
+                    text(cx + (ws[c] - 10 if last else 10), y + r * h + h / 2 + size * 0.35, v, size=size, bold=r in tint and r not in gap, anchor="end" if last else "start", fill="#6b7280" if r in gap else INK)]
+            cx += ws[c]
+    return out
+
+
+def section_7():
+    """Summarising Data, lessons 1 to 3. Run: python3 scripts/make_excel_advanced_diagrams.py 7"""
+    # Course page picture: a long list becomes a short one
+    parts = [text(240, 38, "From long to short", size=26, bold=True),
+             *rows_(20, 60, [("Books", "35"), ("Books", "50"), ("Books", "25"), ("Cakes", "60"), ("Cakes", "45"), ("Toys", "20"), ("Toys", "30")], (100, 56), 30, 19), arrow("M186 165H236"),
+             *rows_(246, 88, [("Books", "110"), ("Cakes", "105"), ("Toys", "50"), ("Total", "265")], (140, 74), 40, 23, {3: GREEN}),
+             box(20, 284, 440, 42, BLUE, rx=10, sw=2), text(240, 312, "=SUBTOTAL(9,C2:C8)", size=23, bold=True, mono=True)]
+    write("section-7-summarising-data.svg", svg("A long list of stalls goes through an arrow and becomes a short list with one total for Books, Cakes and Toys and a grand total of 265", parts, h=340, w=480))
+
+    # 1. SUM or SUBTOTAL on a filtered list
+    pale = ("#f3f4f6", "#9ca3af")
+    parts = [text(320, 40, "A filter shows only the blue items", size=27, bold=True)]
+    for x, name, res, col, tint, g, say in ((24, "SUM", "40", AMBER, {0: AMBER, 1: AMBER, 2: AMBER, 3: AMBER}, (), "adds every row"),
+                                            (332, "SUBTOTAL", "25", GREEN, {0: GREEN, 1: pale, 2: pale, 3: GREEN}, (1, 2), "adds what shows")):
+        parts += [box(x, 60, 284, 398, WHITE_BOX), text(x + 142, 98, name, size=28, bold=True, mono=True),
+                  *rows_(x + 22, 116, [("Goggles", "Blue", "14"), ("Cap", "Red", "9"), ("Towel", "Red", "6"), ("Fins", "Blue", "11")], (104, 76, 60), 46, 22, tint, g),
+                  arrow(f"M{x + 142} 306V340"), box(x + 72, 346, 140, 58, col), text(x + 142, 387, res, size=36, bold=True), text(x + 142, 440, say, size=24, bold=True)]
+    write("sum-or-subtotal.svg", svg("The same filtered list added up in two ways. SUM still adds the hidden rows and gives 40. SUBTOTAL leaves out the two red rows, which the filter hides, and gives 25", parts))
+
+    # 2. Sort first
+    parts = [text(320, 40, "Sort before you add subtotals", size=28, bold=True)]
+    for x, head, rows, col, tint, say in ((24, "Not sorted", [("Books", "35"), ("Books Total", "35"), ("Cakes", "60"), ("Cakes Total", "60"), ("Books", "50"), ("Books Total", "50")], RED, {1: RED, 3: GREY_BOX, 5: RED}, "Two totals for Books"),
+                                          (332, "Sorted A to Z", [("Books", "35"), ("Books", "50"), ("Books Total", "85"), ("Cakes", "60"), ("Cakes Total", "60")], GREEN, {2: GREEN, 4: GREY_BOX}, "One total for Books")):
+        parts += [box(x, 60, 284, 398, WHITE_BOX), text(x + 142, 96, head, size=26, bold=True), *rows_(x + 22, 112, rows, (174, 66), 46, 23, tint), box(x + 14, 402, 256, 44, col, rx=8, sw=2), text(x + 142, 432, say, size=22, bold=True)]
+    write("sort-before-subtotal.svg", svg("The same list with subtotals in two ways. Not sorted, Books gets two subtotals, 35 and 50. Sorted from A to Z first, Books gets one subtotal, 85", parts))
+
+    # 3. Three outline levels
+    lists = [("1", [("Grand Total", "265")], "the grand total"), ("2", [("Books Total", "110"), ("Cakes Total", "105"), ("Toys Total", "50"), ("Grand Total", "265")], "the subtotals"),
+             ("3", [("Books", "35"), ("Books", "50"), ("Books", "25"), ("Books Total", "110"), ("Cakes", "60"), ("\u2026", "\u2026"), ("Grand Total", "265")], "every row")]
+    parts = [text(320, 38, "Click a number to choose the detail", size=27, bold=True)]
+    for k, (n, rows, say) in enumerate(lists):
+        x = 16 + k * 206
+        tint = {r: (GREEN if v[0] == "Grand Total" else BLUE) for r, v in enumerate(rows) if v[0].endswith("Total")}
+        parts += [box(x, 56, 196, 408, WHITE_BOX), box(x + 74, 68, 48, 48, AMBER, rx=6), text(x + 98, 103, n, size=32, bold=True), *rows_(x + 6, 130, rows, (130, 54), 40, 20, tint), text(x + 98, 448, say, size=21, bold=True)]
+    write("outline-levels.svg", svg("The same list at three outline levels. Level 1 shows only the grand total, 265. Level 2 also shows the totals for Books, Cakes and Toys. Level 3 shows every row", parts))
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5", "6"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5", "6", "7"]:
         globals()[f"section_{n}"]()
