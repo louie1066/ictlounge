@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four font sizes. 24px is always 24 pixels. When the text around it is 20px, 1.5em and 150% are both 30px. 1.5rem uses the 16px page size, so it is 24px</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Font size units</text>
+  <text x="320" y="76" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text around it: 20px. Whole page: 16px.</text>
+  <rect x="20" y="94" width="600" height="82" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="36" y="144" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">24px</text>
+  <text x="240" y="143.4" font-size="24" font-family="Arial, Helvetica, sans-serif" fill="#1e293b" text-anchor="middle" >Hello</text>
+  <text x="604" y="144" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">always 24px</text>
+  <rect x="20" y="188" width="600" height="82" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="238" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1.5em</text>
+  <text x="240" y="239.5" font-size="30" font-family="Arial, Helvetica, sans-serif" fill="#1e293b" text-anchor="middle" >Hello</text>
+  <text x="604" y="238" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">1.5 x 20 = 30px</text>
+  <rect x="20" y="282" width="600" height="82" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="36" y="332" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">150%</text>
+  <text x="240" y="333.5" font-size="30" font-family="Arial, Helvetica, sans-serif" fill="#1e293b" text-anchor="middle" >Hello</text>
+  <text x="604" y="332" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">150% of 20 = 30px</text>
+  <rect x="20" y="376" width="600" height="82" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="36" y="426" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1.5rem</text>
+  <text x="240" y="425.4" font-size="24" font-family="Arial, Helvetica, sans-serif" fill="#1e293b" text-anchor="middle" >Hello</text>
+  <text x="604" y="426" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">1.5 x 16 = 24px</text>
+</svg>
