@@ -29,4 +29,13 @@ p.text(110, 232, "manager_id", 18, True, mono=True); p.text(110, 256, "= staff_i
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "One table, joined to itself", 21, True)
 c.add(2, "section-2-tree.svg", p)
 
+# 3 Ranking with Windows
+p = Pic("A winners' stand. Two games share place 1, nobody has place 2, and one game has place 3")
+for x, y, h, n, name, col in ((40, 92, 168, "1", "Planet", AMBER), (184, 92, 168, "1", "Volcano", AMBER), (328, 164, 96, "3", "Garden", GREEN)):
+    p.rect(x, y, 112, h, col); p.text(x + 56, y + h / 2 + 18, n, 48, True); p.text(x + 56, y - 14, name, 20, True)
+p.text(384, 92, "no place 2", 18, True)
+p.text(168, 40, "367 each: a tie", 20, True)
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "RANK() OVER (...)", 21, True, mono=True)
+c.add(3, "section-3-ranks.svg", p)
+
 c.patch()

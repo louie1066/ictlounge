@@ -1,6 +1,6 @@
 """Draws the SVG diagrams for SQL Advanced into images/sql-course-3/. Run: python3 scripts/make_sql3_diagrams.py
 Same look and helpers as SQL Intermediate (scripts/make_sql2_diagrams.py): 640 x 480, text 17px or larger, new file names only.
-The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py). Add a function for each new section."""
+The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py, ALT3 in make_sql3_section3.py). Add a function for each new section."""
 import sys
 from pathlib import Path
 
@@ -9,6 +9,7 @@ from make_sql_diagrams import (LINE, BLUE, PURPLE, AMBER, RED, svg, text, box, a
                                grid, panel, code_lines, KW, NAME, STR, NUM, PUN, GRN2)
 from make_sql3_section1 import ALT1  # noqa: E402
 from make_sql3_section2 import ALT2  # noqa: E402
+from make_sql3_section3 import ALT3  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-3"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -186,6 +187,94 @@ def section_2():
     write("sql3-tree-tools.svg", ALT2["tools"], parts + note("Ask how many levels you need first."))
 
 
+def section_3():
+    """Section 3 Ranking with Windows. Real rows: shop-small, except the top 3 (shop-large)."""
+    white = ("#ffffff", LINE)
+    # 1. GROUP BY or OVER
+    adv = [["Moon Quest", "49.99"], ["Comet Explorers", "24.99"], ["Garden Rescue", "7.99"], ["Tiny Quest", "7.99"]]
+    write("sql3-over.svg", ALT3["over"], [
+        text(320, 38, "One row, or every row?", size=26, bold=True),
+        text(134, 80, "GROUP BY", size=23, bold=True, mono=True, fill=RED[1]), text(446, 80, "AVG(price) OVER ()", size=22, bold=True, mono=True, fill=GRN2[1]),
+        *grid(16, 176, ["genre", "average"], [["Adventure", "22.74"]], [124, 112], size=20, rh=46, hl={(0, 1): AMBER}),
+        text(134, 304, "4 rows become 1", size=20, bold=True), text(134, 332, "The games are gone", size=19),
+        *grid(268, 96, ["title", "price", "average"], [[*r, "22.74"] for r in adv], [166, 82, 108], size=19, rh=46, hl={(r, 2): AMBER for r in range(4)}),
+        text(446, 360, "All 4 rows are still there", size=20, bold=True), text(446, 386, "The average is beside each one", size=19),
+        *note("A window function keeps every row.")])
+
+    # 2. share of the total
+    stock = [("Racing", 232), ("Puzzle", 165), ("Platform", 148), ("Strategy", 122), ("Adventure", 103), ("Sport", 101), ("Music", 5)]
+    parts = [text(320, 38, "A share of 876 games in stock", size=26, bold=True)]
+    for k, (name, n) in enumerate(stock):
+        y = 58 + k * 49
+        parts += [text(130, y + 28, name, size=20, bold=(k == 0), anchor="end"), box(142, y, max(6, n * 1.3), 40, AMBER if k == 0 else BLUE, rx=5, sw=2),
+                  text(142 + n * 1.3 + 14, y + 28, f"{n}  =  {n * 100 / 876:.1f}%", size=20, bold=(k == 0), anchor="start")]
+    write("sql3-share.svg", ALT3["share"], parts + note("Part x 100.0 / total = share"))
+
+    # 3. partitions
+    rows = [["Adventure", "Moon Quest", "49.99", "22.74"], ["Adventure", "Comet Explorers", "24.99", "22.74"], ["Adventure", "Garden Rescue", "7.99", "22.74"], ["Adventure", "Tiny Quest", "7.99", "22.74"], ["Music", "Drum Planet", "29.99", "29.99"],
+            ["Sport", "Garden Club", "49.99", "28.99"], ["Sport", "Turbo Club", "29.99", "28.99"], ["Sport", "Jungle League", "24.99", "28.99"], ["Sport", "Candy League", "19.99", "28.99"], ["Sport", "Jungle Club", "19.99", "28.99"]]
+    col = {"Adventure": BLUE, "Music": PURPLE, "Sport": GRN2}
+    write("sql3-partition.svg", ALT3["partition"], [
+        text(320, 38, "Each genre has its own window", size=26, bold=True),
+        *grid(16, 58, ["genre", "title", "price", "average"], rows, [130, 178, 90, 110], size=18, rh=31, hl={(r, c): col[v[0]] for r, v in enumerate(rows) for c in (0, 3)}),
+        *[p for a, b, words, cl in ((0, 4, "4 games", BLUE), (4, 5, "1 game", PURPLE), (5, 10, "5 games", GRN2)) for p in (
+            f'<path d="M534 {94 + a * 31}H544V{84 + b * 31}H534" fill="none" stroke="{cl[1]}" stroke-width="3"/>', text(552, 89 + (a + b) * 15.5 + 7, words, size=19, bold=True, anchor="start", fill=cl[1]))],
+        *note("PARTITION BY genre starts again for each genre.")])
+
+    # 4. numbers and a tie-breaker
+    top = [["1", "Cloud Run", "59.99"], ["2", "Lava Builder", "59.99"], ["3", "Neon Tactics", "59.99"], ["4", "Ocean Maze", "59.99"], ["5", "Tiny Dash", "59.99"], ["6", "Garden Club", "49.99"]]
+    write("sql3-row-number.svg", ALT3["number"], [
+        text(320, 38, "Number the rows", size=26, bold=True),
+        panel(16, 54, 608, 46), *code_lines(34, 84, [[("ORDER BY ", KW), ("price ", NAME), ("DESC", KW), (", ", PUN), ("title", STR)]], size=22),
+        *grid(16, 112, ["place", "title", "price"], top, [90, 170, 100], size=20, rh=41, hl={**{(r, 0): AMBER for r in range(6)}, **{(r, 1): GRN2 for r in range(5)}}),
+        box(400, 154, 224, 120, GRN2, rx=10), text(512, 188, "The same price,", size=20, bold=True), text(512, 216, "so the title decides:", size=20, bold=True), text(512, 250, "C, L, N, O, T", size=21, bold=True, fill=GRN2[1]),
+        box(400, 300, 224, 92, BLUE, rx=10), text(512, 338, "A lower price", size=20, bold=True), text(512, 366, "comes after them", size=20, bold=True),
+        *note("title is the tie-breaker.")])
+
+    # 5. ties
+    sport = [["Turbo Club", "10", "1", "1", "1"], ["Candy League", "8", "2", "2", "2"], ["Garden Club", "8", "3", "2", "2"], ["Jungle Club", "6", "4", "4", "3"], ["Jungle League", "2", "5", "5", "4"]]
+    write("sql3-ties.svg", ALT3["ties"], [
+        text(320, 38, "What happens to a tie?", size=26, bold=True),
+        text(312, 80, "ROW_", size=18, bold=True, mono=True), text(312, 102, "NUMBER", size=18, bold=True, mono=True), text(428, 102, "RANK", size=18, bold=True, mono=True), text(552, 80, "DENSE_", size=18, bold=True, mono=True), text(552, 102, "RANK", size=18, bold=True, mono=True),
+        *grid(16, 112, ["title", "sold", "", "", ""], sport, [160, 74, 124, 108, 140], size=21, rh=44, hl={**{(r, 1): AMBER for r in (1, 2)}, **{(r, 2): RED for r in (1, 2)}, **{(r, c): GRN2 for r in (1, 2) for c in (3, 4)}, (3, 3): BLUE, (3, 4): BLUE}),
+        text(312, 398, "tie is split", size=18, bold=True, fill=RED[1]), text(428, 398, "gap: no 3", size=18, bold=True, fill=BLUE[1]), text(552, 398, "no gap", size=18, bold=True, fill=BLUE[1]),
+        *note("Decide what a tie should do, then choose.")])
+
+    # 6. filter a step
+    parts = [text(320, 38, "Why WHERE cannot see the place", size=26, bold=True),
+             text(150, 78, "One query", size=22, bold=True, fill=RED[1]), text(478, 78, "With a named step", size=22, bold=True, fill=GRN2[1])]
+    for k, (word, what, cl) in enumerate((("1. FROM", "get the rows", white), ("2. WHERE", "no place yet!", RED), ("3. OVER", "makes the place", AMBER))):
+        y = 94 + k * 100
+        parts += [box(16, y, 268, 78, cl, rx=10), text(150, y + 33, word, size=22, bold=True, mono=True), text(150, y + 62, what, size=20)]
+        if k < 2:
+            parts.append(arrow(f"M150 {y + 80}V{y + 98}"))
+    parts += [box(332, 94, 292, 126, AMBER, rx=10), text(478, 126, "ranked AS (...)", size=22, bold=True, mono=True), text(478, 160, "RANK() OVER (...)", size=20, mono=True), text(478, 194, "makes the place first", size=20),
+              arrow("M478 224V256"),
+              box(332, 260, 292, 112, GRN2, rx=10), text(478, 292, "FROM ranked", size=22, bold=True, mono=True), text(478, 324, "WHERE place <= 3", size=22, bold=True, mono=True), text(478, 356, "now it works", size=20)]
+    write("sql3-filter-step.svg", ALT3["filter"], parts + note("Rank in a step. Then filter the step."))
+
+    # 7. top 3 in each genre
+    parts = [text(320, 38, "Every genre has its own top 3", size=26, bold=True)]
+    y = 56
+    for name, cl, rows in (("Racing", BLUE, [("1", "Ocean Dash", "379"), ("2", "River Pilots", "374"), ("3", "Puppy Pilots", "373")]),
+                           ("Sport", GRN2, [("1", "Planet League", "367"), ("1", "Volcano Club", "367"), ("3", "Garden League", "361"), ("3", "Laser Club 2", "361")]), ("Music", PURPLE, [("1", "Drum Planet", "290")])):
+        h = len(rows) * 36 + 10
+        parts += [box(16, y, 608, h, cl, rx=10), text(34, y + h / 2 + 7, name, size=22, bold=True, anchor="start", fill=cl[1])]
+        for k, (p, t, n) in enumerate(rows):
+            ry = y + 4 + k * 36
+            parts += [box(146, ry + 2, 42, 34, white, rx=6, sw=2), text(167, ry + 27, p, size=20, bold=True), text(204, ry + 27, t, size=20, anchor="start"), text(420, ry + 27, n, size=20, anchor="end")]
+        parts.append(text(524, y + h / 2 + 7, {"Racing": "3 rows", "Sport": "4 rows (ties)", "Music": "only 1 game"}[name], size=20, bold=True))
+        y += h + 8
+    write("sql3-top-3.svg", ALT3["top"], parts + note("With RANK, a tie can give more than 3 rows."))
+
+    # 8. which tool
+    parts = [text(320, 38, "Which tool do you need?", size=26, bold=True)]
+    for k, (need, tool, cl) in enumerate((("One row for each group", "GROUP BY", PURPLE), ("Every row, plus a total", "SUM(...) OVER (...)", BLUE), ("Numbers with no repeats", "ROW_NUMBER()", AMBER), ("Places that can be shared", "RANK(), DENSE_RANK()", GRN2))):
+        y = 58 + k * 86
+        parts += [box(16, y, 608, 74, cl, rx=12), text(32, y + 44, need, size=20, bold=True, anchor="start", fill=cl[1]), panel(320, y + 13, 290, 48), text(465, y + 44, tool, size=20, bold=True, mono=True, fill=KW)]
+    write("sql3-window-tools.svg", ALT3["tools"], parts + note("Add PARTITION BY to start again for each group."))
+
+
 # Games for each genre on Console, Handheld, PC and Phone, read from the file
 def _grid():
     import sqlite3
@@ -199,3 +288,4 @@ GRID = _grid()
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()
