@@ -5137,7 +5137,7 @@ def vga_game_nav(rank, names, table_id):
 
 
 SERIES_ORDER = {"video-game-articles": [i for i, _ in VGA_CONSOLES]}   # pager follows the console card order (Mark, 21 Dec 2026)
-STICKY_CATEGORY_CARD = {"video-game-articles"}   # blog categories whose article list is the sticky right-hand card
+STICKY_CATEGORY_CARD = {"video-game-articles", "highest-grossing-games"}   # blog categories whose article list is the sticky right-hand card
 
 
 def blog_post_content(post):
