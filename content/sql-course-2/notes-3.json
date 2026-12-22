@@ -1,0 +1,766 @@
+{
+ "title": "Section 3 notes: Joining More Tables",
+ "summary": "Step-by-step notes for Section 3: joining three and four tables, money taken in, LEFT JOIN, finding rows with no match, and counting after a LEFT JOIN, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "joining-three-tables",
+   "lesson": "joining-three-tables",
+   "title": "Joining three tables",
+   "intro": "<p>Sometimes the facts you need are in two tables that have no column in common. A <strong>middle table</strong> links them. In the shop, order_items links orders to games. Joining one table after another is called a <strong>join chain</strong>.</p>",
+   "terms": [
+    {
+     "term": "Join chain",
+     "say": "Joining tables one after another, each with its own ON."
+    },
+    {
+     "term": "Middle table",
+     "say": "A table that links two others."
+    }
+   ],
+   "steps": [
+    "Find the two tables that hold the facts you need.",
+    "Find the middle table that has a key for each of them.",
+    "Join the first table to the middle table, run it and check the number of rows.",
+    "Add the next INNER JOIN with its own ON line."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-join-chain.svg",
+     "alt": "A chain of three tables. Order 7 in the orders table has the date 2025-03-10. Order_items has two lines for order 7, for games 37 and 4. The games table turns those numbers into titles. The first join matches order_id and the second join matches game_id."
+    }
+   ],
+   "example": {
+    "title": "the dates of each sale",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change Frost Dash to another title.</p>",
+    "code": [
+     "SELECT o.order_date,",
+     "  i.quantity",
+     "FROM orders AS o",
+     "INNER JOIN order_items AS i",
+     "ON o.order_id = i.order_id",
+     "INNER JOIN games AS g",
+     "ON i.game_id = g.game_id",
+     "WHERE g.title = 'Frost Dash';"
+    ],
+    "explain": [
+     "The date comes from orders and the title comes from games.",
+     "order_items links the two tables, and gives the quantity."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM orders AS o\nINNER JOIN games AS g\nON o.order_id = g.game_id",
+     "why": "This matches order numbers with game numbers, which means nothing. The middle table is missing.",
+     "right": "FROM orders AS o\nINNER JOIN order_items AS i\nON o.order_id = i.order_id\nINNER JOIN games AS g\nON i.game_id = g.game_id"
+    },
+    {
+     "wrong": "One ON line for three tables",
+     "why": "Each join needs its own ON. A missing one pairs every row with every row.",
+     "right": "Two joins and two ON lines."
+    }
+   ],
+   "remember": [
+    "Each new table needs its own INNER JOIN and its own ON.",
+    "Three tables need two joins.",
+    "order_items links orders to games."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "What was in order 33?",
+     "task": "<p>Show the order_date, title and quantity for order 33.</p>",
+     "starter": [
+      "-- Order 33"
+     ],
+     "solution": [
+      "SELECT o.order_date, g.title,",
+      "  i.quantity",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "WHERE o.order_id = 33;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>6 rows, one for each order line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Puzzle games in 2026",
+     "task": "<p>Show the order_date and title for every Puzzle game sold in 2026, oldest first.</p>",
+     "starter": [
+      "-- Puzzle games in 2026"
+     ],
+     "solution": [
+      "SELECT o.order_date, g.title",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "WHERE g.genre = 'Puzzle'",
+      "AND o.order_date",
+      "  >= '2026-01-01'",
+      "ORDER BY o.order_date;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>16 rows.</li><li>The genre is in games, and the date is in orders.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Mend the chain",
+     "task": "<p>This query stops with an error. Add the missing table, so that it shows the order_id and platform for every order line.</p>",
+     "starter": [
+      "SELECT o.order_id, g.platform",
+      "FROM orders AS o",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;"
+     ],
+     "solution": [
+      "SELECT o.order_id, g.platform",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>order_items is missing. It links orders to games.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "money-taken-in",
+   "lesson": "money-taken-in",
+   "title": "Money taken in",
+   "intro": "<p>The price is in games and the number of copies is in order_items. Join them, and multiply to get the <strong>line total</strong>. Add up all the line totals to get the <strong>money taken in</strong>. The shop only stores <strong>today's price</strong>, so the answer may not be exactly what customers paid.</p>",
+   "terms": [
+    {
+     "term": "Line total",
+     "say": "The price of a game times the number of copies."
+    },
+    {
+     "term": "Money taken in",
+     "say": "All the line totals added up."
+    },
+    {
+     "term": "Today's price",
+     "say": "The price in the games table now. It may not be the price paid."
+    }
+   ],
+   "steps": [
+    "Join order_items to games.",
+    "Multiply for each line: <code>g.price * i.quantity</code>.",
+    "Put SUM around it to add up the lines.",
+    "Put <code>ROUND( , 2)</code> around the outside for 2 decimal places."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-money.svg",
+     "alt": "Money taken in for order 7. Lava Pilots costs 39.99 and 3 copies were bought, so the line total is 119.97. Garden Club costs 49.99 and 2 copies were bought, so the line total is 99.98. SUM adds the line totals, and the money taken in is 219.95."
+    }
+   ],
+   "example": {
+    "title": "money by platform",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change platform to genre in both places.</p>",
+    "code": [
+     "SELECT g.platform,",
+     "  ROUND(SUM(g.price",
+     "    * i.quantity), 2) AS money",
+     "FROM order_items AS i",
+     "INNER JOIN games AS g",
+     "ON i.game_id = g.game_id",
+     "GROUP BY g.platform",
+     "ORDER BY money DESC;"
+    ],
+    "explain": [
+     "Handheld games made the most: 2431.19.",
+     "SUM works out one total for each platform."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SUM(g.price)",
+     "why": "This counts one copy for each order line, even if 3 copies were bought.",
+     "right": "SUM(g.price * i.quantity)"
+    },
+    {
+     "wrong": "SUM(g.price)\n  * SUM(i.quantity)",
+     "why": "This multiplies two big totals, so the answer is far too large. Multiply each line first.",
+     "right": "SUM(g.price * i.quantity)"
+    }
+   ],
+   "remember": [
+    "Line total = price * quantity.",
+    "Use SUM to add up the line totals, and ROUND to tidy the answer.",
+    "The shop only stores today's prices, so the total is at today's prices."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Line totals for order 17",
+     "task": "<p>Show the title and the line total for each game in order 17. Call the line total <code>line_total</code>.</p>",
+     "starter": [
+      "-- Order 17"
+     ],
+     "solution": [
+      "SELECT g.title,",
+      "  g.price * i.quantity",
+      "    AS line_total",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "WHERE i.order_id = 17;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The line totals add up to 308.9.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Money from Puzzle games",
+     "task": "<p>How much money have Puzzle games taken in? Show one number, with 2 decimal places.</p>",
+     "starter": [
+      "-- Puzzle money"
+     ],
+     "solution": [
+      "SELECT ROUND(",
+      "  SUM(g.price * i.quantity),",
+      "  2) AS money",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "WHERE g.genre = 'Puzzle';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>788.54</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Money in each year",
+     "task": "<p>Show each year and the money taken in. You need three tables, and <code>strftime('%Y', o.order_date)</code> gives the year.</p>",
+     "starter": [
+      "-- Money in each year"
+     ],
+     "solution": [
+      "SELECT strftime('%Y',",
+      "    o.order_date) AS year,",
+      "  ROUND(SUM(g.price",
+      "    * i.quantity), 2) AS money",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "GROUP BY year;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2 rows: 2025 and 2026.</li><li>2026 is a part year, because the orders stop in November.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "joining-four-tables",
+   "lesson": "joining-four-tables",
+   "title": "Joining four tables",
+   "intro": "<p>To get from a customer to a game, follow the keys through all four tables. This is the <strong>join path</strong>. After the join there is one row for each order line, so an order with several games is there several times. Counting those rows as orders is <strong>double counting</strong>.</p>",
+   "terms": [
+    {
+     "term": "Join path",
+     "say": "The tables you go through to get from one fact to another."
+    },
+    {
+     "term": "Double counting",
+     "say": "Counting one thing more than once because a join repeats it."
+    }
+   ],
+   "steps": [
+    "Write the path first: customers, orders, order_items, games.",
+    "Write FROM and the first table, then one join for each of the others.",
+    "In each ON line, use the key that the two tables share.",
+    "To count orders, use <code>COUNT(DISTINCT o.order_id)</code>."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-join-path.svg",
+     "alt": "The join path from a customer to a game. Customers joins to orders on customer_id. Orders joins to order_items on order_id. Order_items joins to games on game_id. Four tables need three joins."
+    },
+    {
+     "src": "sql-course-2/sql2-double-count.svg",
+     "alt": "Double counting. Owen Khan has 3 orders: order 14 with 4 lines, order 24 with 4 lines and order 33 with 6 lines. After the join there are 14 rows. COUNT(*) gives 14, which is wrong for orders. COUNT(DISTINCT o.order_id) gives 3, which is right."
+    }
+   ],
+   "example": {
+    "title": "games bought in Seaview",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change Seaview to Hillcrest.</p>",
+    "code": [
+     "SELECT c.first_name, g.title",
+     "FROM customers AS c",
+     "INNER JOIN orders AS o",
+     "ON c.customer_id",
+     "  = o.customer_id",
+     "INNER JOIN order_items AS i",
+     "ON o.order_id = i.order_id",
+     "INNER JOIN games AS g",
+     "ON i.game_id = g.game_id",
+     "WHERE c.city = 'Seaview'",
+     "ORDER BY g.title;"
+    ],
+    "explain": [
+     "21 rows, one for each order line.",
+     "The city is in customers, and the title is in games."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "COUNT(*) AS orders",
+     "why": "After joining order_items, this counts order lines, not orders.",
+     "right": "COUNT(DISTINCT o.order_id)\n  AS orders"
+    },
+    {
+     "wrong": "ON c.customer_id\n  = i.order_id",
+     "why": "This matches a customer number with an order number. Follow the path one table at a time.",
+     "right": "ON c.customer_id\n  = o.customer_id"
+    }
+   ],
+   "remember": [
+    "Four tables need three joins.",
+    "Follow the keys from one table to the next.",
+    "An order with 3 games gives 3 rows, so use <code>COUNT(DISTINCT o.order_id)</code> to count orders."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Rosa's games",
+     "task": "<p>Show the title of every game bought by the customer called Rosa.</p>",
+     "starter": [
+      "-- Rosa's games"
+     ],
+     "solution": [
+      "SELECT g.title",
+      "FROM customers AS c",
+      "INNER JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "WHERE c.first_name = 'Rosa';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>10 rows.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Copies for each city",
+     "task": "<p>Show each city and the number of copies bought there, biggest first. You need only three tables.</p>",
+     "starter": [
+      "-- Copies for each city"
+     ],
+     "solution": [
+      "SELECT c.city,",
+      "  SUM(i.quantity) AS copies",
+      "FROM customers AS c",
+      "INNER JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "GROUP BY c.city",
+      "ORDER BY copies DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>7 rows: 6 cities, and one row for customers with no city.</li><li>Oakport is first, with 72 copies.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Count the orders",
+     "task": "<p>This query should show how many orders Sam placed, but it says 11. Fix it.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM customers AS c",
+      "INNER JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "WHERE c.first_name = 'Sam';"
+     ],
+     "solution": [
+      "SELECT COUNT(",
+      "  DISTINCT o.order_id)",
+      "FROM customers AS c",
+      "INNER JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "WHERE c.first_name = 'Sam';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Sam has 4 orders, with 11 order lines.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "left-join",
+   "lesson": "left-join",
+   "title": "LEFT JOIN",
+   "intro": "<p><strong>LEFT JOIN</strong> keeps every row from the <strong>left table</strong>, which is the one named first. If a row has no match, the columns from the right table are <strong>filled with NULL</strong>. Use it when you want a full list, such as every customer.</p>",
+   "terms": [
+    {
+     "term": "LEFT JOIN",
+     "say": "Keeps every row from the left table, even with no match."
+    },
+    {
+     "term": "Left table",
+     "say": "The table named before LEFT JOIN."
+    },
+    {
+     "term": "Filled with NULL",
+     "say": "With no match, the right table's columns are empty."
+    }
+   ],
+   "steps": [
+    "Ask which list you want all of, such as every customer.",
+    "Put that table first, in the FROM line.",
+    "Write LEFT JOIN and the other table.",
+    "Write ON as usual. Look for NULL in the result: those rows had no match."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-left-join.svg",
+     "alt": "INNER JOIN and LEFT JOIN side by side. Vera Ito has orders 1 and 58, and Jack Rossi has no orders. INNER JOIN shows two rows, both for Vera. LEFT JOIN shows the same two rows and one more: Jack, with NULL for the order_id."
+    }
+   ],
+   "example": {
+    "title": "every customer and their orders",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change LEFT to INNER and look for Jack.</p>",
+    "code": [
+     "SELECT c.first_name,",
+     "  o.order_date",
+     "FROM customers AS c",
+     "LEFT JOIN orders AS o",
+     "ON c.customer_id",
+     "  = o.customer_id",
+     "ORDER BY o.order_date;"
+    ],
+    "explain": [
+     "Jack is first, because SQLite puts NULL before every date.",
+     "61 rows: 60 orders, and one row for Jack."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM orders AS o\nLEFT JOIN customers AS c",
+     "why": "This keeps every order, not every customer, so Jack is missing.",
+     "right": "FROM customers AS c\nLEFT JOIN orders AS o"
+    },
+    {
+     "wrong": "LEFT JOIN orders AS o;",
+     "why": "LEFT JOIN needs ON too. Without it, every customer is paired with every order.",
+     "right": "LEFT JOIN orders AS o\nON c.customer_id\n  = o.customer_id;"
+    }
+   ],
+   "remember": [
+    "LEFT JOIN keeps every row from the left table.",
+    "If there is no match, the right table's columns are NULL.",
+    "The order of the tables matters: put the one you want to keep first."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Every game and its copies",
+     "task": "<p>Show the title and quantity for every game, even if it was never sold.</p>",
+     "starter": [
+      "-- Every game"
+     ],
+     "solution": [
+      "SELECT g.title, i.quantity",
+      "FROM games AS g",
+      "LEFT JOIN order_items AS i",
+      "ON g.game_id = i.game_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>151 rows.</li><li>Lava Builder has NULL for its quantity.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two cities",
+     "task": "<p>Show the first_name and order_date for every customer from Brookfield or Lakeside. Keep customers with no orders.</p>",
+     "starter": [
+      "-- Two cities"
+     ],
+     "solution": [
+      "SELECT c.first_name,",
+      "  o.order_date",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "WHERE c.city IN",
+      "  ('Brookfield', 'Lakeside');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>4 rows. Jack is from Brookfield, and he has NULL for the order_date.</li><li>The WHERE test is on the left table, so it is safe.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Turn it round",
+     "task": "<p>This query leaves out the game that was never sold. Fix it, so that it shows the title and order_id for every game.</p>",
+     "starter": [
+      "SELECT g.title, i.order_id",
+      "FROM order_items AS i",
+      "LEFT JOIN games AS g",
+      "ON g.game_id = i.game_id;"
+     ],
+     "solution": [
+      "SELECT g.title, i.order_id",
+      "FROM games AS g",
+      "LEFT JOIN order_items AS i",
+      "ON g.game_id = i.game_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put games first, because you want all of the games.</li><li>151 rows.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "rows-with-no-match",
+   "lesson": "rows-with-no-match",
+   "title": "Rows with no match",
+   "intro": "<p>LEFT JOIN puts NULL where there is no match. The <strong>no-match test</strong> keeps only those rows. It makes a <strong>never list</strong>, such as customers who have never ordered. Test the right table's primary key, because a real row always has one.</p>",
+   "terms": [
+    {
+     "term": "No-match test",
+     "say": "Keeps only the rows with no partner."
+    },
+    {
+     "term": "Never list",
+     "say": "A list of things that never happened."
+    }
+   ],
+   "steps": [
+    "Start with the full list, such as games.",
+    "LEFT JOIN the table of things that happened, such as order_items.",
+    "Add WHERE with the right table's key and IS NULL.",
+    "Need another test on the right table? Put it in ON, after AND."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-no-match.svg",
+     "alt": "Finding rows with no match in two steps. Step 1: games LEFT JOIN order_items keeps every game, so Lava Builder has NULL for its item_id. Step 2: WHERE i.item_id IS NULL keeps only that row. The answer is Lava Builder, the game never sold."
+    }
+   ],
+   "example": {
+    "title": "games with no sales",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change IS NULL to IS NOT NULL.</p>",
+    "code": [
+     "SELECT g.title, g.stock",
+     "FROM games AS g",
+     "LEFT JOIN order_items AS i",
+     "ON g.game_id = i.game_id",
+     "WHERE i.item_id IS NULL;"
+    ],
+    "explain": [
+     "Only Lava Builder has no order lines.",
+     "IS NOT NULL gives the 150 order lines, which is the same as an INNER JOIN."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE o.order_id = NULL",
+     "why": "Nothing is ever equal to NULL, so this finds no rows. There is no error.",
+     "right": "WHERE o.order_id IS NULL"
+    },
+    {
+     "wrong": "LEFT JOIN orders AS o\nON c.customer_id\n  = o.customer_id\nWHERE o.order_date\n  >= '2026-01-01'",
+     "why": "Customers with no match have a NULL date, so WHERE removes them.",
+     "right": "LEFT JOIN orders AS o\nON c.customer_id\n  = o.customer_id\nAND o.order_date\n  >= '2026-01-01'"
+    }
+   ],
+   "remember": [
+    "LEFT JOIN, then WHERE the right table's key IS NULL, finds rows with no match.",
+    "Write IS NULL, not = NULL.",
+    "A WHERE test such as <code>o.order_date &gt;= '2026-01-01'</code> removes the rows with no match."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No orders yet",
+     "task": "<p>Show the first_name, last_name and city of every customer with no orders.</p>",
+     "starter": [
+      "-- No orders yet"
+     ],
+     "solution": [
+      "SELECT c.first_name,",
+      "  c.last_name, c.city",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "WHERE o.order_id IS NULL;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1 row: Jack Rossi, from Brookfield.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the test",
+     "task": "<p>This query should find the game that was never sold, but it shows no rows. Fix it.</p>",
+     "starter": [
+      "SELECT g.title",
+      "FROM games AS g",
+      "LEFT JOIN order_items AS i",
+      "ON g.game_id = i.game_id",
+      "WHERE i.item_id = NULL;"
+     ],
+     "solution": [
+      "SELECT g.title",
+      "FROM games AS g",
+      "LEFT JOIN order_items AS i",
+      "ON g.game_id = i.game_id",
+      "WHERE i.item_id IS NULL;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Write IS NULL, not = NULL.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "No 3-copy sales",
+     "task": "<p>Which Racing games have never sold 3 copies on one order line? Show the title. Put the quantity test in ON.</p>",
+     "starter": [
+      "-- No 3-copy sales"
+     ],
+     "solution": [
+      "SELECT g.title",
+      "FROM games AS g",
+      "LEFT JOIN order_items AS i",
+      "ON g.game_id = i.game_id",
+      "AND i.quantity = 3",
+      "WHERE g.genre = 'Racing'",
+      "AND i.item_id IS NULL;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The ON line matches only the lines with 3 copies.</li><li>IS NULL then keeps the games with no such line.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "count-after-left-join",
+   "lesson": "count-after-left-join",
+   "title": "Counting after a LEFT JOIN",
+   "intro": "<p>After a LEFT JOIN, a customer with no orders still has one row. COUNT(*) counts that row, so it gives a <strong>false 1</strong>. Count a column from the right table instead. COUNT skips NULL, so you get a <strong>true zero</strong>.</p>",
+   "terms": [
+    {
+     "term": "False 1",
+     "say": "COUNT(*) gives 1 when the real answer is 0."
+    },
+    {
+     "term": "True zero",
+     "say": "COUNT of a right table column gives 0 when there is no match."
+    }
+   ],
+   "steps": [
+    "Write the LEFT JOIN, with the full list first.",
+    "Write GROUP BY with the left table's key and the name.",
+    "In SELECT, count the right table's key, such as <code>COUNT(o.order_id)</code>.",
+    "Check that something you know has no match shows 0."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-true-zero.svg",
+     "alt": "Counting after a LEFT JOIN. Jack Rossi has one row, and its order_id is NULL. COUNT(*) counts the row and gives 1, which is a false 1. COUNT(o.order_id) skips the NULL and gives 0, which is a true zero. Vera Ito has two orders, and both ways of counting give 2."
+    }
+   ],
+   "example": {
+    "title": "order lines for each Console game",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change i.item_id to * and look at Lava Builder.</p>",
+    "code": [
+     "SELECT g.title,",
+     "  COUNT(i.item_id) AS lines",
+     "FROM games AS g",
+     "LEFT JOIN order_items AS i",
+     "ON g.game_id = i.game_id",
+     "WHERE g.platform = 'Console'",
+     "GROUP BY g.game_id, g.title",
+     "ORDER BY lines;"
+    ],
+    "explain": [
+     "Lava Builder has 0 order lines.",
+     "With COUNT(*) it would show 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "COUNT(*)",
+     "why": "This counts the row filled with NULL, so no orders shows as 1.",
+     "right": "COUNT(o.order_id)"
+    },
+    {
+     "wrong": "COUNT(c.customer_id)",
+     "why": "This column is from the left table, so it is never NULL. It gives a false 1 too.",
+     "right": "COUNT(o.order_id)"
+    }
+   ],
+   "remember": [
+    "COUNT(*) counts rows, so a customer with no orders shows as 1.",
+    "<code>COUNT(o.order_id)</code> skips NULL, so the same customer shows as 0.",
+    "Count a column from the right table, and choose its key."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix the count",
+     "task": "<p>This query says Jack has 1 order. Fix it, so that it says 0.</p>",
+     "starter": [
+      "SELECT c.first_name, COUNT(*)",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "WHERE c.first_name = 'Jack'",
+      "GROUP BY c.customer_id,",
+      "  c.first_name;"
+     ],
+     "solution": [
+      "SELECT c.first_name,",
+      "  COUNT(o.order_id)",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "WHERE c.first_name = 'Jack'",
+      "GROUP BY c.customer_id,",
+      "  c.first_name;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>COUNT(o.order_id) skips the NULL.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Orders from each city",
+     "task": "<p>Show every city and its number of orders, fewest first. Keep cities with no orders.</p>",
+     "starter": [
+      "-- Orders from each city"
+     ],
+     "solution": [
+      "SELECT c.city,",
+      "  COUNT(o.order_id) AS total",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "GROUP BY c.city",
+      "ORDER BY total;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>8 rows: 7 cities, and one row for customers with no city.</li><li>Brookfield has 0. Jack is its only customer.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Copies of each Strategy game",
+     "task": "<p>Show the title, the number of order lines and the number of copies sold for every Strategy game.</p>",
+     "starter": [
+      "-- Strategy games"
+     ],
+     "solution": [
+      "SELECT g.title,",
+      "  COUNT(i.item_id) AS lines,",
+      "  SUM(i.quantity) AS copies",
+      "FROM games AS g",
+      "LEFT JOIN order_items AS i",
+      "ON g.game_id = i.game_id",
+      "WHERE g.genre = 'Strategy'",
+      "GROUP BY g.game_id, g.title;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>7 rows.</li><li>Lava Builder shows 0 lines and NULL copies, because SUM has nothing to add up.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

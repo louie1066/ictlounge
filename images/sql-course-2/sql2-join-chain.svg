@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A chain of three tables. Order 7 in the orders table has the date 2025-03-10. Order_items has two lines for order 7, for games 37 and 4. The games table turns those numbers into titles. The first join matches order_id and the second join matches game_id.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three tables, two joins</text>
+  <text x="16" y="78" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <rect x="16" y="88" width="222" height="76" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="89" width="220" height="37" fill="#f1f5f9"/>
+  <text x="24" y="113.84" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="124" y="113.84" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_date</text>
+  <rect x="18" y="128" width="96" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="24" y="151.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">7</text>
+  <rect x="118" y="128" width="118" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="124" y="151.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">2025-03-10</text>
+  <path d="M116 88V164" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 126H238" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="418" y="78" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <rect x="418" y="88" width="206" height="114" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="419" y="89" width="204" height="37" fill="#f1f5f9"/>
+  <text x="426" y="113.84" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <text x="518" y="113.84" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <rect x="420" y="128" width="88" height="34" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="426" y="151.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">37</text>
+  <text x="518" y="151.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Lava Pilots</text>
+  <rect x="420" y="166" width="88" height="34" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="426" y="189.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="518" y="189.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Garden Club</text>
+  <path d="M510 88V202" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M418 126H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M418 164H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="222" y="210" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_items</text>
+  <rect x="222" y="218" width="192" height="102" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="223" y="219" width="190" height="33" fill="#f1f5f9"/>
+  <text x="230" y="241.12" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="330" y="241.12" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <rect x="224" y="254" width="96" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="230" y="275.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">7</text>
+  <rect x="324" y="254" width="88" height="30" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="330" y="275.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">37</text>
+  <rect x="224" y="288" width="96" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="230" y="309.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">7</text>
+  <rect x="324" y="288" width="88" height="30" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="330" y="309.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <path d="M322 218V320" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M222 252H414" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M222 286H414" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M66 168V268H216" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M420 268H464V208" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="84" y="256" font-size="18" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">ON order_id</text>
+  <text x="478" y="256" font-size="18" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">ON game_id</text>
+  <text x="150" y="384" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Result</text>
+  <rect x="170" y="330" width="290" height="87" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="171" y="331" width="288" height="28" fill="#f1f5f9"/>
+  <text x="178" y="349.72" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_date</text>
+  <text x="322" y="349.72" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <rect x="172" y="361" width="140" height="25" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="178" y="378.72" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2025-03-10</text>
+  <rect x="316" y="361" width="142" height="25" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="322" y="378.72" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Lava Pilots</text>
+  <rect x="172" y="390" width="140" height="25" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="178" y="407.72" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2025-03-10</text>
+  <rect x="316" y="390" width="142" height="25" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="322" y="407.72" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Garden Club</text>
+  <path d="M314 330V417" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M170 359H460" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M170 388H460" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="16" y="424" width="608" height="44" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="453" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">order_items is the middle table: it holds both keys.</text>
+</svg>
