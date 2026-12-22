@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The order for cleaning a list. Step 1: tidy the text with TRIM and LOWER. Step 2: fix prices and dates with REPLACE, CAST and SUBSTR. Step 3: remove the duplicates, so 30 rows become 24. Step 4: add up. The total is 2,973.29. If you add up before step 3, you get 3,799.44, which is too big.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Clean first. Add up last.</text>
+  <rect x="16" y="56" width="608" height="54" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="91" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Tidy the text</text>
+  <text x="606" y="91" font-size="21" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">TRIM, LOWER</text>
+  <path d="M320 112V126" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="128" width="608" height="54" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="34" y="163" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. Fix prices and dates</text>
+  <text x="606" y="163" font-size="21" text-anchor="end" fill="#6d28d9" font-weight="700" xml:space="preserve">CAST, SUBSTR</text>
+  <path d="M320 184V198" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="200" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="235" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. Remove duplicates</text>
+  <text x="606" y="235" font-size="21" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">30 rows to 24</text>
+  <path d="M320 256V270" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="272" width="608" height="54" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="307" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">4. Add up</text>
+  <text x="606" y="307" font-size="21" text-anchor="end" fill="#15803d" font-weight="700" xml:space="preserve">2,973.29</text>
+  <text x="320" y="366" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Add up before step 3, and you get 3,799.44.</text>
+  <text x="320" y="394" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">That is too big: 6 people are counted twice.</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Check the new table. Then use it.</text>
+</svg>

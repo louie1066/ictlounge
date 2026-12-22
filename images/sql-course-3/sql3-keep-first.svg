@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Keep the first row of each group. Rows 3 and 7 both have the clean email alec.dunn@example.com, so row 3 is kept and row 7 is deleted. Rows 12 and 26 both have ben.hughes@example.com, so row 12 is kept and row 26 is deleted. Row 4, pete.lamb@example.com, is there only once, so it is kept.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Keep the lowest id in each group</text>
+  <rect x="50" y="58" width="540" height="288" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="51" y="59" width="538" height="47" fill="#f1f5f9"/>
+  <text x="58" y="90.64" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">old_id</text>
+  <text x="178" y="90.64" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">clean email</text>
+  <text x="448" y="90.64" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">row</text>
+  <rect x="52" y="108" width="116" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="58" y="138.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="178" y="138.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">alec.dunn@...</text>
+  <rect x="442" y="108" width="146" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="448" y="138.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">keep</text>
+  <rect x="52" y="156" width="116" height="44" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="58" y="186.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">7</text>
+  <text x="178" y="186.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">alec.dunn@...</text>
+  <rect x="442" y="156" width="146" height="44" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="448" y="186.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">delete</text>
+  <rect x="52" y="204" width="116" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="58" y="234.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <text x="178" y="234.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">ben.hughes@...</text>
+  <rect x="442" y="204" width="146" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="448" y="234.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">keep</text>
+  <rect x="52" y="252" width="116" height="44" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="58" y="282.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">26</text>
+  <text x="178" y="282.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">ben.hughes@...</text>
+  <rect x="442" y="252" width="146" height="44" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="448" y="282.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">delete</text>
+  <rect x="52" y="300" width="116" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="58" y="330.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="178" y="330.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">pete.lamb@...</text>
+  <rect x="442" y="300" width="146" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="448" y="330.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">keep</text>
+  <path d="M170 58V346" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M440 58V346" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M50 106H590" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M50 154H590" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M50 202H590" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M50 250H590" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M50 298H590" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="50" y="352" width="540" height="50" rx="10" fill="#0b1220"/>
+  <text x="82" y="385.0" font-size="22" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NOT IN </text>
+  <text x="174.39999999999998" y="385.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(... </text>
+  <text x="240.39999999999998" y="385.0" font-size="22" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MIN</text>
+  <text x="280.0" y="385.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(old_id) ...</text>
+  <text x="438.4" y="385.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Look with SELECT. Then DELETE.</text>
+</svg>

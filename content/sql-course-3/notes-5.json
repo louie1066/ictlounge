@@ -1,0 +1,856 @@
+{
+ "title": "Section 5 notes: Combining and Cleaning Data",
+ "summary": "Step-by-step notes for Section 5: UNION, INTERSECT and EXCEPT, tidy text, prices and dates, duplicates and JSON, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "union-and-union-all",
+   "lesson": "union-and-union-all",
+   "title": "UNION and UNION ALL",
+   "intro": "<p><strong>UNION</strong> puts the rows of one query under the rows of another, and removes repeats. <strong>UNION ALL</strong> keeps every row. A <strong>label column</strong> shows which list a row came from.</p>",
+   "terms": [
+    {
+     "term": "UNION",
+     "say": "Puts two lists together and removes repeats."
+    },
+    {
+     "term": "Label column",
+     "say": "A word you add to show which list a row came from."
+    }
+   ],
+   "steps": [
+    "Write the first query, with no semicolon.",
+    "On the next line, write UNION, or UNION ALL to keep repeats.",
+    "Write the second query, with the same number of columns in the same order.",
+    "If you want to know where a row came from, add a label in quotes to each query.",
+    "Write ORDER BY once, at the very end."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-union.svg",
+     "alt": "UNION and UNION ALL. The first list is 1, 2, 3 and the second list is 2, 3, 4. UNION gives 1, 2, 3, 4, with no repeats. UNION ALL gives 1, 2, 3, 2, 3, 4, which is every row from both lists."
+    }
+   ],
+   "example": {
+    "title": "cheap games and rare games",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then take out ALL. Are there fewer rows?</p>",
+    "code": [
+     "SELECT title FROM games",
+     "WHERE price < 10",
+     "UNION ALL",
+     "SELECT title FROM games",
+     "WHERE stock < 5",
+     "ORDER BY title;"
+    ],
+    "explain": [
+     "The first query finds games that cost less than 10. The second finds games with fewer than 5 in stock.",
+     "A game that is cheap and rare is in both lists, so UNION ALL shows it twice."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT first_name\nFROM customers\nORDER BY first_name\nUNION\nSELECT name FROM staff;",
+     "why": "ORDER BY is in the middle. It sorts the whole list, so it goes at the end.",
+     "right": "SELECT first_name\nFROM customers\nUNION\nSELECT name FROM staff\nORDER BY first_name;"
+    },
+    {
+     "wrong": "SELECT first_name, city\nFROM customers\nUNION\nSELECT name FROM staff;",
+     "why": "The first query has 2 columns and the second has 1.",
+     "right": "SELECT first_name\nFROM customers\nUNION\nSELECT name FROM staff;"
+    }
+   ],
+   "remember": [
+    "UNION removes repeats. UNION ALL keeps every row.",
+    "Both queries need the same number of columns, in the same order.",
+    "Write ORDER BY once, at the very end."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No more repeats",
+     "task": "<p>This query shows 80 rows, because it keeps every repeat. Change it, so that each word is there <strong>once</strong>.</p>",
+     "starter": [
+      "SELECT genre FROM games",
+      "UNION ALL",
+      "SELECT platform FROM games;"
+     ],
+     "solution": [
+      "SELECT genre FROM games",
+      "UNION",
+      "SELECT platform FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Take out ALL.</li><li>There are 7 genres and 4 platforms, and no word is in both lists, so you see 11 rows.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Sorted too soon",
+     "task": "<p>This query should show all the names from A to Z. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT first_name AS name",
+      "FROM customers",
+      "ORDER BY name",
+      "UNION",
+      "SELECT name FROM staff;"
+     ],
+     "solution": [
+      "SELECT first_name AS name",
+      "FROM customers",
+      "UNION",
+      "SELECT name FROM staff",
+      "ORDER BY name;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>ORDER BY goes at the very end, after the second query.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Old and new",
+     "task": "<p>How many rows are in each customer table? Show two rows: the label <code>'new'</code> with the number of rows in customers, and the label <code>'old'</code> with the number of rows in old_customers.</p>",
+     "starter": [
+      "-- Old and new"
+     ],
+     "solution": [
+      "-- Old and new",
+      "SELECT 'new' AS list,",
+      "  COUNT(*) AS total",
+      "FROM customers",
+      "UNION ALL",
+      "SELECT 'old', COUNT(*)",
+      "FROM old_customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each query gives one row: a label and a count.</li><li>The new table has 25 rows and the old one has 30.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "intersect-and-except",
+   "lesson": "intersect-and-except",
+   "title": "INTERSECT and EXCEPT",
+   "intro": "<p>These two compare lists. <strong>INTERSECT</strong> keeps the rows that are in both. <strong>EXCEPT</strong> starts with the first list, and takes away the rows that are in the second.</p>",
+   "terms": [
+    {
+     "term": "INTERSECT",
+     "say": "Keeps only the rows that are in both lists."
+    },
+    {
+     "term": "EXCEPT",
+     "say": "Keeps the rows in the first list that are not in the second."
+    }
+   ],
+   "steps": [
+    "Decide what you want to compare, such as customer_id. Use only that column.",
+    "Write the query for the first list.",
+    "Write INTERSECT for the rows in both lists, or EXCEPT for the rows only in the first.",
+    "Write the query for the second list.",
+    "For names and other details, put it all in a named step and join the step to a table."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-intersect-except.svg",
+     "alt": "Two circles that overlap: customers who ordered in 2025 and customers who ordered in 2026. 15 customers are in both circles, and INTERSECT finds them. 3 are only in 2025: 2025 EXCEPT 2026 finds them. 6 are only in 2026: 2026 EXCEPT 2025 finds them."
+    }
+   ],
+   "example": {
+    "title": "customers who have never ordered",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change EXCEPT to INTERSECT.</p>",
+    "code": [
+     "SELECT customer_id",
+     "FROM customers",
+     "EXCEPT",
+     "SELECT customer_id",
+     "FROM orders;"
+    ],
+    "explain": [
+     "Start with all the customers, and take away everyone who is in the orders table.",
+     "Only customer 13, Jack, is left."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT customer_id\nFROM orders\nEXCEPT\nSELECT customer_id\nFROM customers;",
+     "why": "The lists are the wrong way round. Every order has a customer, so nothing is left.",
+     "right": "SELECT customer_id\nFROM customers\nEXCEPT\nSELECT customer_id\nFROM orders;"
+    },
+    {
+     "wrong": "SELECT customer_id,\n  order_date ...\nINTERSECT\nSELECT customer_id,\n  order_date ...",
+     "why": "Whole rows are compared. The dates are different, so no rows match.",
+     "right": "SELECT customer_id ...\nINTERSECT\nSELECT customer_id ..."
+    }
+   ],
+   "remember": [
+    "INTERSECT finds who is in both lists.",
+    "EXCEPT finds who is only in the first list, so the order of the queries matters.",
+    "Both remove repeats, as UNION does."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "PC, but not Phone",
+     "task": "<p>This query shows the genres that are on PC and on Phone. Change it, so that it shows the genres on PC that are <strong>not</strong> on Phone.</p>",
+     "starter": [
+      "SELECT genre FROM games",
+      "WHERE platform = 'PC'",
+      "INTERSECT",
+      "SELECT genre FROM games",
+      "WHERE platform = 'Phone';"
+     ],
+     "solution": [
+      "SELECT genre FROM games",
+      "WHERE platform = 'PC'",
+      "EXCEPT",
+      "SELECT genre FROM games",
+      "WHERE platform = 'Phone';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>EXCEPT takes away the Phone genres. Only Racing is left.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A word from another database",
+     "task": "<p>This query should find the customers who ordered in 2026, but not in 2025. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT customer_id",
+      "FROM orders",
+      "WHERE strftime('%Y',",
+      "    order_date) = '2026'",
+      "MINUS",
+      "SELECT customer_id",
+      "FROM orders",
+      "WHERE strftime('%Y',",
+      "    order_date) = '2025';"
+     ],
+     "solution": [
+      "SELECT customer_id",
+      "FROM orders",
+      "WHERE strftime('%Y',",
+      "    order_date) = '2026'",
+      "EXCEPT",
+      "SELECT customer_id",
+      "FROM orders",
+      "WHERE strftime('%Y',",
+      "    order_date) = '2025';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Some databases say MINUS. In SQLite, MySQL and SQL Server, the word is EXCEPT.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "In both customer tables",
+     "task": "<p>Which people are in the <strong>new</strong> customers table and also in the <strong>old</strong> list? Show their emails. The old emails are messy, so use <code>LOWER(TRIM(email))</code> for them.</p>",
+     "starter": [
+      "-- In both customer tables"
+     ],
+     "solution": [
+      "-- In both customer tables",
+      "SELECT email",
+      "FROM customers",
+      "INTERSECT",
+      "SELECT",
+      "  LOWER(TRIM(email))",
+      "FROM old_customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Clean the old emails in the second query, so that they can match.</li><li>14 people are in both tables. If you do not clean the emails, you find only 1.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "tidy-text",
+   "lesson": "tidy-text",
+   "title": "Tidy text",
+   "intro": "<p>Text that people type is often messy. <strong>TRIM()</strong> removes spaces at the ends, <strong>LOWER()</strong> makes small letters, and <strong>REPLACE()</strong> swaps one piece of text for another. You can put one <strong>function inside another</strong>.</p>",
+   "terms": [
+    {
+     "term": "TRIM()",
+     "say": "Removes spaces from the start and end."
+    },
+    {
+     "term": "LOWER()",
+     "say": "Changes all the letters to small letters."
+    },
+    {
+     "term": "REPLACE()",
+     "say": "Swaps one piece of text for another."
+    },
+    {
+     "term": "Function inside a function",
+     "say": "The inside one works first."
+    }
+   ],
+   "steps": [
+    "Look at the messy text with SELECT.",
+    "Use TRIM to remove the spaces at the ends.",
+    "Put LOWER round it, so that capitals do not matter.",
+    "If there is a symbol you do not want, use REPLACE to swap it for nothing.",
+    "Check the result with SELECT.",
+    "To save it, use the same functions in UPDATE."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-tidy-text.svg",
+     "alt": "Cleaning one email in two steps. The messy text has spaces at both ends and capital letters: ALEC.DUNN@EXAMPLE.COM. TRIM takes off the spaces. Then LOWER makes the letters small, and the result is alec.dunn@example.com."
+    }
+   ],
+   "example": {
+    "title": "a neat city with one capital letter",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then do the same with full_name. What goes wrong?</p>",
+    "code": [
+     "SELECT DISTINCT",
+     "  UPPER(SUBSTR(",
+     "    TRIM(city), 1, 1))",
+     "  || LOWER(SUBSTR(",
+     "    TRIM(city), 2)) AS city",
+     "FROM old_customers;"
+    ],
+    "explain": [
+     "SUBSTR takes the first letter, and UPPER makes it a capital. The rest is made small.",
+     "With no third number, SUBSTR takes everything up to the end.",
+     "A full name has two words, so the second word gets no capital letter."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE LOWER(TRIM(city))\n  = 'Oakport'",
+     "why": "LOWER gives small letters, so it never equals a word with a capital.",
+     "right": "WHERE LOWER(TRIM(city))\n  = 'oakport'"
+    },
+    {
+     "wrong": "REPLACE(spent, '$')",
+     "why": "REPLACE needs 3 things. To remove the $, the third one is two quotes with nothing between them.",
+     "right": "REPLACE(spent, '$', '')"
+    }
+   ],
+   "remember": [
+    "To SQL, <code>'Oakport'</code>, <code>'oakport'</code> and <code>' Oakport '</code> are three different values.",
+    "Use <code>LOWER(TRIM(...))</code> before you compare or group messy text.",
+    "SELECT only shows clean text. Use UPDATE to save it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Capital cities",
+     "task": "<p>Change this query, so that every city is in <strong>capital</strong> letters.</p>",
+     "starter": [
+      "SELECT DISTINCT",
+      "  LOWER(TRIM(city))",
+      "FROM old_customers;"
+     ],
+     "solution": [
+      "SELECT DISTINCT",
+      "  UPPER(TRIM(city))",
+      "FROM old_customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>UPPER is the opposite of LOWER.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two things are not enough",
+     "task": "<p>This query should take the @example.com part off each new customer's email. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT REPLACE(email,",
+      "  '@example.com')",
+      "FROM customers;"
+     ],
+     "solution": [
+      "SELECT REPLACE(email,",
+      "  '@example.com', '')",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Say what to put in its place. Two quotes with nothing between them means nothing at all.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Save the names",
+     "task": "<p>Change the table, so that every <strong>full_name</strong> in old_customers has small letters and no extra spaces. Then show each name <strong>once</strong>.</p>",
+     "starter": [
+      "-- Save the names"
+     ],
+     "solution": [
+      "-- Save the names",
+      "UPDATE old_customers",
+      "SET full_name =",
+      "  LOWER(TRIM(full_name));",
+      "SELECT DISTINCT full_name",
+      "FROM old_customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>UPDATE saves the clean text. There is no WHERE, because every row must be clean.</li><li>DISTINCT shows 24 names. Press Reset database to get the messy names back.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "fix-prices-and-dates",
+   "lesson": "fix-prices-and-dates",
+   "title": "Prices and dates",
+   "intro": "<p>A price such as $39.50 is text, so you cannot sort it or add it up. <strong>CAST()</strong> makes it a number. A date such as 24/05/2019 is hard to sort too. <strong>SUBSTR()</strong> cuts it up, so that you can put the <strong>year first</strong>.</p>",
+   "terms": [
+    {
+     "term": "CAST()",
+     "say": "Changes a value to another type, such as text to a number."
+    },
+    {
+     "term": "SUBSTR()",
+     "say": "Takes a piece of text: where to start, then how many characters."
+    },
+    {
+     "term": "Year-first date",
+     "say": "A date that sorts in the right order, even as text."
+    }
+   ],
+   "steps": [
+    "For a price, take out the $ with REPLACE.",
+    "Put CAST( ... AS REAL) round it.",
+    "For a date, find out if the day or the month comes first.",
+    "Cut out the year, the month and the day with SUBSTR.",
+    "Join them with || and dashes: year, month, day.",
+    "If only some of the dates are wrong, use CASE to choose them."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-price-text.svg",
+     "alt": "From text to a number in two steps. The text is $39.50. REPLACE takes out the dollar sign and gives the text 39.50. CAST changes it to the number 39.5, which you can add up and sort. With no REPLACE, CAST gives 0."
+    },
+    {
+     "src": "sql-course-3/sql3-date-pieces.svg",
+     "alt": "Cutting up the date 24/05/2019 with SUBSTR. The day, 24, starts at character 1 and is 2 characters long. The month, 05, starts at 4 and is 2 long. The year, 2019, starts at 7 and is 4 long. Joined again with dashes, the date is 2019-05-24."
+    }
+   ],
+   "example": {
+    "title": "money for each year",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then add COUNT(*) to see how many rows each year has.</p>",
+    "code": [
+     "WITH clean AS (",
+     "  SELECT",
+     "    CASE",
+     "      WHEN joined LIKE '%/%'",
+     "      THEN",
+     "        SUBSTR(joined, 7, 4)",
+     "        || '-' ||",
+     "        SUBSTR(joined, 4, 2)",
+     "        || '-' ||",
+     "        SUBSTR(joined, 1, 2)",
+     "      ELSE joined END",
+     "      AS joined,",
+     "    CAST(REPLACE(",
+     "      spent, '$', '') AS REAL)",
+     "      AS price",
+     "  FROM old_customers)",
+     "SELECT",
+     "  SUBSTR(joined, 1, 4)",
+     "    AS year,",
+     "  ROUND(SUM(price), 2)",
+     "    AS total",
+     "FROM clean",
+     "GROUP BY year;"
+    ],
+    "explain": [
+     "The step fixes the date and the price in every row.",
+     "The year is the first 4 characters of a year-first date.",
+     "The repeats are still in this list, so the totals are too big. The next idea fixes that."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "CAST(spent AS REAL)",
+     "why": "A price with a $ becomes 0, and there is no error.",
+     "right": "CAST(REPLACE(\n  spent, '$', '') AS REAL)"
+    },
+    {
+     "wrong": "SUBSTR(joined, 7, 10)",
+     "why": "The second number is how many characters to take, not where to stop.",
+     "right": "SUBSTR(joined, 7, 4)"
+    }
+   ],
+   "remember": [
+    "Take out the <code>$</code> before you use CAST. In SQLite, <code>CAST('$39.50' AS REAL)</code> gives 0, with no error.",
+    "Numbers stored as text sort in the wrong order: <code>'72.22'</code> comes after <code>'249.79'</code>.",
+    "Find out if the day or the month comes first before you change a date."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The month, please",
+     "task": "<p>This query cuts out the day. Change it, so that it cuts out the <strong>month</strong>.</p>",
+     "starter": [
+      "SELECT joined,",
+      "  SUBSTR(joined, 1, 2)",
+      "FROM old_customers",
+      "WHERE joined LIKE '%/%';"
+     ],
+     "solution": [
+      "SELECT joined,",
+      "  SUBSTR(joined, 4, 2)",
+      "FROM old_customers",
+      "WHERE joined LIKE '%/%';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The day is characters 1 and 2, and the slash is 3. So the month starts at 4.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A comma in the wrong place",
+     "task": "<p>This query should show each price as a number. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT CAST(REPLACE(",
+      "  spent, '$', ''), REAL)",
+      "FROM old_customers;"
+     ],
+     "solution": [
+      "SELECT CAST(REPLACE(",
+      "  spent, '$', '') AS REAL)",
+      "FROM old_customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>CAST has no comma before the type. Use the word AS.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Joined in 2020",
+     "task": "<p>Show the <strong>old_id</strong> and the <strong>year-first date</strong> of every row where the customer joined in <strong>2020</strong>. Put the earliest date first.</p>",
+     "starter": [
+      "-- Joined in 2020"
+     ],
+     "solution": [
+      "-- Joined in 2020",
+      "WITH dates AS (",
+      "  SELECT old_id,",
+      "    CASE",
+      "      WHEN joined LIKE '%/%'",
+      "      THEN",
+      "        SUBSTR(joined, 7, 4)",
+      "        || '-' ||",
+      "        SUBSTR(joined, 4, 2)",
+      "        || '-' ||",
+      "        SUBSTR(joined, 1, 2)",
+      "      ELSE joined END",
+      "      AS joined",
+      "  FROM old_customers)",
+      "SELECT * FROM dates",
+      "WHERE joined LIKE '2020%'",
+      "ORDER BY joined, old_id;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Fix the dates in a step first.</li><li>Then the year is at the start, so LIKE '2020%' finds it.</li><li>10 rows. The earliest is 3 January 2020.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "find-and-delete-duplicates",
+   "lesson": "find-and-delete-duplicates",
+   "title": "Duplicates",
+   "intro": "<p>A <strong>hidden duplicate</strong> is the same person twice, typed in different ways. Group by the clean email to <strong>find duplicates</strong>. Then <strong>keep the first</strong> row of each group, and delete the others.</p>",
+   "terms": [
+    {
+     "term": "Hidden duplicate",
+     "say": "The same person twice, but typed in different ways."
+    },
+    {
+     "term": "Find duplicates",
+     "say": "Group the clean values, then keep groups with more than one row."
+    },
+    {
+     "term": "Keep the first",
+     "say": "Choose the lowest id in each group as the row to keep."
+    }
+   ],
+   "steps": [
+    "Choose something that belongs to one person, such as an email.",
+    "Group by the clean value, and use HAVING COUNT(*) > 1 to see the repeats.",
+    "Use MIN of the id to choose the row to keep in each group.",
+    "Run a SELECT with WHERE ... NOT IN, and check the rows.",
+    "Change SELECT to DELETE, and leave the WHERE part as it is.",
+    "Count the rows that are left."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-keep-first.svg",
+     "alt": "Keep the first row of each group. Rows 3 and 7 both have the clean email alec.dunn@example.com, so row 3 is kept and row 7 is deleted. Rows 12 and 26 both have ben.hughes@example.com, so row 12 is kept and row 26 is deleted. Row 4, pete.lamb@example.com, is there only once, so it is kept."
+    }
+   ],
+   "example": {
+    "title": "number the rows of each person",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Look for the rows with number 2.</p>",
+    "code": [
+     "SELECT old_id,",
+     "  LOWER(TRIM(email))",
+     "    AS clean,",
+     "  ROW_NUMBER() OVER (",
+     "    PARTITION BY",
+     "      LOWER(TRIM(email))",
+     "    ORDER BY old_id)",
+     "    AS number",
+     "FROM old_customers;"
+    ],
+    "explain": [
+     "This is another way to find repeats, with a window from Section 3.",
+     "Each person starts again at 1, so a row with number 2 is a repeat."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "GROUP BY email\nHAVING COUNT(*) > 1",
+     "why": "The messy emails are all different, so this finds nothing.",
+     "right": "GROUP BY LOWER(TRIM(email))\nHAVING COUNT(*) > 1"
+    },
+    {
+     "wrong": "DELETE FROM old_customers\nWHERE old_id IN (\n  SELECT MIN(old_id) ...)",
+     "why": "This deletes the rows you want to keep. The word NOT is missing.",
+     "right": "DELETE FROM old_customers\nWHERE old_id NOT IN (\n  SELECT MIN(old_id) ...)"
+    }
+   ],
+   "remember": [
+    "Clean first, then look for duplicates.",
+    "Run a SELECT to see the rows before you DELETE them.",
+    "Group by something that belongs to one person, such as an email. Two people can have the same name."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Only once",
+     "task": "<p>This query shows the people who are in the list more than once. Change it, so that it shows the people who are there <strong>only once</strong>.</p>",
+     "starter": [
+      "SELECT",
+      "  LOWER(TRIM(email))",
+      "    AS clean,",
+      "  COUNT(*) AS total",
+      "FROM old_customers",
+      "GROUP BY LOWER(TRIM(email))",
+      "HAVING COUNT(*) > 1;"
+     ],
+     "solution": [
+      "SELECT",
+      "  LOWER(TRIM(email))",
+      "    AS clean,",
+      "  COUNT(*) AS total",
+      "FROM old_customers",
+      "GROUP BY LOWER(TRIM(email))",
+      "HAVING COUNT(*) = 1;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change > to =.</li><li>18 people are there once, and 6 are there twice. That makes 24.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "WHERE or HAVING?",
+     "task": "<p>This query should find the clean emails that are there more than once. It stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT",
+      "  LOWER(TRIM(email))",
+      "    AS clean,",
+      "  COUNT(*) AS total",
+      "FROM old_customers",
+      "WHERE COUNT(*) > 1",
+      "GROUP BY LOWER(TRIM(email));"
+     ],
+     "solution": [
+      "SELECT",
+      "  LOWER(TRIM(email))",
+      "    AS clean,",
+      "  COUNT(*) AS total",
+      "FROM old_customers",
+      "GROUP BY LOWER(TRIM(email))",
+      "HAVING COUNT(*) > 1;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>WHERE runs before the groups are made, so it cannot count them.</li><li>Use HAVING, after GROUP BY.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Clean, then delete",
+     "task": "<p>First save the clean <strong>email</strong> in every row with UPDATE. Then delete the repeats, and keep the <strong>first</strong> row of each person. Finish by showing <strong>how many rows</strong> are left.</p>",
+     "starter": [
+      "-- Clean, then delete"
+     ],
+     "solution": [
+      "-- Clean, then delete",
+      "UPDATE old_customers",
+      "SET email =",
+      "  LOWER(TRIM(email));",
+      "DELETE FROM old_customers",
+      "WHERE old_id NOT IN (",
+      "  SELECT MIN(old_id)",
+      "  FROM old_customers",
+      "  GROUP BY email);",
+      "SELECT COUNT(*)",
+      "FROM old_customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>After the UPDATE, the emails are clean, so GROUP BY email is enough.</li><li>24 rows are left.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "a-first-look-at-json",
+   "lesson": "a-first-look-at-json",
+   "title": "JSON",
+   "intro": "<p><strong>JSON</strong> is a way to write data as text, with a <strong>key and a value</strong> for each piece. <strong>JSON_EXTRACT()</strong> gets one value out, and the <strong>path</strong> says which one.</p>",
+   "terms": [
+    {
+     "term": "JSON",
+     "say": "A way to write data as text, used by many apps and websites."
+    },
+    {
+     "term": "Key and value",
+     "say": "A name and the data that belongs to it."
+    },
+    {
+     "term": "JSON_EXTRACT()",
+     "say": "Gets one value out of JSON text."
+    },
+    {
+     "term": "Path",
+     "say": "Shows where the value is. <code>$</code> means the whole JSON."
+    }
+   ],
+   "steps": [
+    "Look at the JSON, and find the key you want.",
+    "Write JSON_EXTRACT and an opening bracket.",
+    "Write the column that holds the JSON, and a comma.",
+    "Write the path in single quotes: a dollar sign, a dot and the key.",
+    "Close the bracket, and give the column a name with AS."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-json.svg",
+     "alt": "JSON text next to a table. The JSON has three keys, each with a value: name is Pip, city is Oakport and points is 40. JSON_EXTRACT with the path $.city gets Oakport. In a table, the keys become column names and the values become one row."
+    }
+   ],
+   "example": {
+    "title": "a list inside JSON",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then change 0 to 1.</p>",
+    "code": [
+     "SELECT JSON_EXTRACT(",
+     "  '{\"name\": \"Pip\",",
+     "  \"games\": [\"Maze\", \"Kart\"]}',",
+     "  '$.games[0]') AS game;"
+    ],
+    "explain": [
+     "A value can be a list, in square brackets.",
+     "Lists in JSON count from 0, so [0] is the first one, Maze."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "JSON_EXTRACT(data, 'city')",
+     "why": "The path has no dollar sign and dot, so it stops with an error.",
+     "right": "JSON_EXTRACT(data, '$.city')"
+    },
+    {
+     "wrong": "JSON_EXTRACT(data, '$.City')",
+     "why": "Capital letters matter. The key is city, so this gives NULL.",
+     "right": "JSON_EXTRACT(data, '$.city')"
+    }
+   ],
+   "remember": [
+    "JSON is text, with keys and values inside <code>{ }</code>.",
+    "If the key is not there, JSON_EXTRACT gives NULL, not an error.",
+    "Use normal columns for data you search often."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Points, not names",
+     "task": "<p>Change this query, so that it shows the <strong>points</strong> of each person.</p>",
+     "starter": [
+      "WITH signups AS (",
+      "  SELECT '{\"name\": \"Pip\",",
+      "    \"city\": \"Oakport\",",
+      "    \"points\": 40}' AS data",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Uma\",",
+      "    \"city\": \"Seaview\",",
+      "    \"points\": 75}'",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Rex\",",
+      "    \"city\": \"Oakport\",",
+      "    \"points\": 60}'",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Fay\",",
+      "    \"points\": 20}')",
+      "SELECT",
+      "  JSON_EXTRACT(data,",
+      "    '$.name') AS name",
+      "FROM signups;"
+     ],
+     "solution": [
+      "WITH signups AS (",
+      "  SELECT '{\"name\": \"Pip\",",
+      "    \"city\": \"Oakport\",",
+      "    \"points\": 40}' AS data",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Uma\",",
+      "    \"city\": \"Seaview\",",
+      "    \"points\": 75}'",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Rex\",",
+      "    \"city\": \"Oakport\",",
+      "    \"points\": 60}'",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Fay\",",
+      "    \"points\": 20}')",
+      "SELECT",
+      "  JSON_EXTRACT(data,",
+      "    '$.points') AS points",
+      "FROM signups;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change the path to $.points, and change the name after AS too.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The JSON is broken",
+     "task": "<p>This query should show Maze. It stops with an error, because there is a mistake in the JSON. Fix it.</p>",
+     "starter": [
+      "SELECT JSON_EXTRACT(",
+      "  '{\"title\" \"Maze\",",
+      "  \"price\": 9}',",
+      "  '$.title') AS title;"
+     ],
+     "solution": [
+      "SELECT JSON_EXTRACT(",
+      "  '{\"title\": \"Maze\",",
+      "  \"price\": 9}',",
+      "  '$.title') AS title;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There must be a colon between a key and its value.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Who has no city?",
+     "task": "<p>Show the <strong>name</strong> of each person who did <strong>not</strong> give a city.</p>",
+     "starter": [
+      "-- Who has no city?",
+      "WITH signups AS (",
+      "  SELECT '{\"name\": \"Pip\",",
+      "    \"city\": \"Oakport\",",
+      "    \"points\": 40}' AS data",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Uma\",",
+      "    \"city\": \"Seaview\",",
+      "    \"points\": 75}'",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Rex\",",
+      "    \"city\": \"Oakport\",",
+      "    \"points\": 60}'",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Fay\",",
+      "    \"points\": 20}')",
+      "SELECT * FROM signups;"
+     ],
+     "solution": [
+      "-- Who has no city?",
+      "WITH signups AS (",
+      "  SELECT '{\"name\": \"Pip\",",
+      "    \"city\": \"Oakport\",",
+      "    \"points\": 40}' AS data",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Uma\",",
+      "    \"city\": \"Seaview\",",
+      "    \"points\": 75}'",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Rex\",",
+      "    \"city\": \"Oakport\",",
+      "    \"points\": 60}'",
+      "  UNION ALL",
+      "  SELECT '{\"name\": \"Fay\",",
+      "    \"points\": 20}')",
+      "SELECT",
+      "  JSON_EXTRACT(data,",
+      "    '$.name') AS name",
+      "FROM signups",
+      "WHERE JSON_EXTRACT(data,",
+      "  '$.city') IS NULL;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>If a key is not there, JSON_EXTRACT gives NULL.</li><li>Use IS NULL, not = NULL. The answer is Fay.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

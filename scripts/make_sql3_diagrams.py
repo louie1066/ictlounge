@@ -1,6 +1,6 @@
 """Draws the SVG diagrams for SQL Advanced into images/sql-course-3/. Run: python3 scripts/make_sql3_diagrams.py
 Same look and helpers as SQL Intermediate (scripts/make_sql2_diagrams.py): 640 x 480, text 17px or larger, new file names only.
-The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py, ALT3 in make_sql3_section3.py, ALT4 in make_sql3_section4.py). Add a function for each new section."""
+The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py, ALT3 in make_sql3_section3.py, ALT4 in make_sql3_section4.py, ALT5 in make_sql3_section5.py). Add a function for each new section."""
 import sys
 from pathlib import Path
 
@@ -11,6 +11,7 @@ from make_sql3_section1 import ALT1  # noqa: E402
 from make_sql3_section2 import ALT2  # noqa: E402
 from make_sql3_section3 import ALT3  # noqa: E402
 from make_sql3_section4 import ALT4  # noqa: E402
+from make_sql3_section5 import ALT5  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-3"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -360,6 +361,91 @@ def section_4():
     write("sql3-time-tools.svg", ALT4["tools"], parts + note("Check for missing months first."))
 
 
+def section_5():
+    """Section 5 Combining and Cleaning Data. Real rows of old_customers in files/sql-course/shop-extra.db."""
+    white, grey = ("#ffffff", LINE), ("#f1f5f9", LINE)
+    chips = lambda x, y, ns, cl, w=52: [p for k, n in enumerate(ns) for p in (box(x + k * (w + 6), y, w, 46, cl[k] if isinstance(cl, list) else cl, rx=8), text(x + k * (w + 6) + w / 2, y + 32, str(n), size=23, bold=True))]   # noqa: E731
+    # 1. UNION and UNION ALL
+    write("sql3-union.svg", ALT5["union"], [
+        text(320, 38, "One list under another", size=26, bold=True),
+        text(140, 82, "First list", size=20, bold=True, fill=BLUE[1]), *chips(56, 94, (1, 2, 3), BLUE), text(500, 82, "Second list", size=20, bold=True, fill=PURPLE[1]), *chips(416, 94, (2, 3, 4), PURPLE),
+        arrow("M320 150V182"),
+        box(16, 190, 608, 92, white, rx=12), text(34, 244, "UNION", size=22, bold=True, mono=True, anchor="start", fill=GRN2[1]), *chips(200, 200, (1, 2, 3, 4), GRN2), text(200, 272, "4 rows, no repeats", size=19, anchor="start"),
+        box(16, 296, 608, 92, white, rx=12), text(34, 350, "UNION ALL", size=22, bold=True, mono=True, anchor="start", fill=AMBER[1]), *chips(200, 306, (1, 2, 3, 2, 3, 4), [BLUE] * 3 + [PURPLE] * 3), text(200, 378, "6 rows, every row", size=19, anchor="start"),
+        *note("The number of columns must match.")])
+
+    # 2. INTERSECT and EXCEPT
+    ring = lambda cx, cl: f'<circle cx="{cx}" cy="206" r="122" fill="{cl[0]}" fill-opacity="0.6" stroke="{cl[1]}" stroke-width="4"/>'   # noqa: E731
+    write("sql3-intersect-except.svg", ALT5["sets"], [
+        text(320, 38, "Who came back? Who left?", size=26, bold=True), ring(258, BLUE), ring(382, GRN2),
+        text(186, 72, "2025", size=23, bold=True, fill=BLUE[1], anchor="end"), text(462, 72, "2026", size=23, bold=True, fill=GRN2[1], anchor="start"),
+        text(184, 210, "3", size=36, bold=True), text(184, 240, "left", size=20), text(320, 210, "15", size=36, bold=True), text(320, 240, "came back", size=18), text(456, 210, "6", size=36, bold=True), text(456, 240, "new", size=20),
+        text(16, 372, "2025 EXCEPT 2026", size=17, bold=True, mono=True, anchor="start", fill=BLUE[1]), text(320, 352, "INTERSECT", size=19, bold=True, mono=True), text(624, 372, "2026 EXCEPT 2025", size=17, bold=True, mono=True, anchor="end", fill=GRN2[1]),
+        *note("For EXCEPT, the order matters.")])
+
+    # 3. TRIM, then LOWER
+    parts = [text(320, 38, "The inside function works first", size=26, bold=True)]
+    for k, (t, cl, fn, say) in enumerate((("  ALEC.DUNN@EXAMPLE.COM  ", RED, "TRIM", "cuts off the spaces"), ("ALEC.DUNN@EXAMPLE.COM", AMBER, "LOWER", "makes small letters"), ("alec.dunn@example.com", GRN2, None, None))):
+        y, w = 58 + k * 108, len(t) * 13.8 + 28
+        parts += [box(320 - w / 2, y, w, 54, cl, rx=8), text(320, y + 36, t.strip(), size=23, bold=True, mono=True)]
+        if k == 0:
+            parts += [box(320 + d * (w / 2 - 22) - 11, y + 10, 22, 34, white, rx=3, sw=2) for d in (-1, 1)]
+        if fn:
+            parts += [arrow(f"M190 {y + 58}V{y + 102}"), text(214, y + 88, fn, size=22, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(300, y + 88, say, size=20, anchor="start")]
+    parts += [panel(130, 344, 380, 50), *code_lines(166, 377, [[("LOWER", KW), ("(", PUN), ("TRIM", KW), ("(", PUN), ("email", NAME), ("))", PUN)]], size=23)]
+    write("sql3-tidy-text.svg", ALT5["tidy"], parts + note("Now two messy emails can match."))
+
+    # 4. from text to a number
+    parts = [text(320, 38, "From text to a number", size=26, bold=True)]
+    for k, (t, cl, kind, fn, say) in enumerate((("'$39.50'", RED, "text", "REPLACE", "takes out the $"), ("'39.50'", AMBER, "text", "CAST", "makes a number"), ("39.5", GRN2, "a number you can add", None, None))):
+        y = 56 + k * 100
+        parts += [box(40, y, 210, 54, cl, rx=8), text(145, y + 37, t, size=25, bold=True, mono=True), text(272, y + 36, kind, size=21, anchor="start")]
+        if fn:
+            parts += [arrow(f"M145 {y + 58}V{y + 96}"), text(170, y + 84, fn, size=21, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(290, y + 84, say, size=20, anchor="start")]
+    parts += [box(40, 336, 560, 58, RED, rx=10), text(320, 373, "CAST('$39.50' AS REAL) = 0", size=23, bold=True, mono=True)]
+    write("sql3-price-text.svg", ALT5["price"], parts + note("Take out the $ first, or you get 0."))
+
+    # 5. a date in pieces
+    parts = [text(320, 38, "Cut the date, then join it again", size=26, bold=True)]
+    part = lambda k: BLUE if k < 2 else AMBER if k in (3, 4) else GRN2 if k > 5 else grey   # noqa: E731
+    for k, ch in enumerate("24/05/2019"):
+        parts += [text(51 + k * 60, 80, str(k + 1), size=18), box(24 + k * 60, 90, 54, 58, part(k), rx=8), text(51 + k * 60, 130, ch, size=30, bold=True, mono=True)]
+    for x, w, name, args, cl in ((16, 190, "day", "1, 2", BLUE), (225, 190, "month", "4, 2", AMBER), (434, 190, "year", "7, 4", GRN2)):
+        parts += [box(x, 180, w, 84, cl, rx=10), text(x + w / 2, 212, name, size=22, bold=True, fill=cl[1]), text(x + w / 2, 246, args, size=24, bold=True, mono=True)]
+    parts += [text(320, 294, "start at, then how many", size=20), arrow("M320 304V326")]
+    for x, w, t, cl in ((150, 110, "2019", GRN2), (292, 70, "05", AMBER), (394, 70, "24", BLUE)):
+        parts += [box(x, 332, w, 58, cl, rx=8), text(x + w / 2, 372, t, size=29, bold=True, mono=True)]
+    parts += [text(276, 372, "-", size=30, bold=True), text(378, 372, "-", size=30, bold=True)]
+    write("sql3-date-pieces.svg", ALT5["date"], parts + note("Year first: the dates sort in order."))
+
+    # 6. keep the first
+    rows = [["3", "alec.dunn@...", "keep"], ["7", "alec.dunn@...", "delete"], ["12", "ben.hughes@...", "keep"], ["26", "ben.hughes@...", "delete"], ["4", "pete.lamb@...", "keep"]]
+    write("sql3-keep-first.svg", ALT5["keep"], [
+        text(320, 38, "Keep the lowest id in each group", size=26, bold=True),
+        *grid(50, 58, ["old_id", "clean email", "row"], rows, [120, 270, 150], size=22, rh=48, hl={(r, c): (GRN2 if row[2] == "keep" else RED) for r, row in enumerate(rows) for c in (0, 2)}),
+        panel(50, 352, 540, 50), *code_lines(82, 385, [[("NOT IN ", KW), ("(... ", PUN), ("MIN", KW), ("(old_id) ...", NAME), (")", PUN)]], size=22),
+        *note("Look with SELECT. Then DELETE.")])
+
+    # 7. JSON and a table
+    write("sql3-json.svg", ALT5["json"], [
+        text(320, 38, "Keys and values", size=26, bold=True), text(16, 76, "JSON text", size=20, bold=True, anchor="start"),
+        panel(16, 88, 400, 158), *code_lines(36, 120, [[("{", PUN)], [('  "name"', KW), (": ", PUN), ('"Pip"', STR), (",", PUN)], [('  "city"', KW), (": ", PUN), ('"Oakport"', STR), (",", PUN)], [('  "points"', KW), (": ", PUN), ("40", NUM)], [("}", PUN)]], size=21, lh=28),
+        box(440, 92, 184, 66, BLUE, rx=10), text(532, 120, "key", size=21, bold=True, fill=BLUE[1]), text(532, 146, "a column name", size=19), box(440, 176, 184, 66, GRN2, rx=10), text(532, 204, "value", size=21, bold=True, fill=GRN2[1]), text(532, 230, "a cell", size=19),
+        arrow("M216 252V284"), text(236, 276, "JSON_EXTRACT(data, '$.city')", size=19, bold=True, mono=True, anchor="start", fill=PURPLE[1]),
+        *grid(100, 292, ["name", "city", "points"], [["Pip", "Oakport", "40"]], [130, 170, 140], size=22, rh=50, hl={(0, 1): AMBER}),
+        *note("$ is the whole JSON. .city is the key.")])
+
+    # 8. the right order
+    parts = [text(320, 38, "Clean first. Add up last.", size=26, bold=True)]
+    for k, (job, how, cl) in enumerate((("1. Tidy the text", "TRIM, LOWER", BLUE), ("2. Fix prices and dates", "CAST, SUBSTR", PURPLE), ("3. Remove duplicates", "30 rows to 24", AMBER), ("4. Add up", "2,973.29", GRN2))):
+        y = 56 + k * 72
+        parts += [box(16, y, 608, 54, cl, rx=10), text(34, y + 35, job, size=22, bold=True, anchor="start"), text(606, y + 35, how, size=21, bold=True, anchor="end", fill=cl[1])]
+        if k < 3:
+            parts.append(arrow(f"M320 {y + 56}V{y + 70}"))
+    parts += [text(320, 366, "Add up before step 3, and you get 3,799.44.", size=21, bold=True, fill=RED[1]), text(320, 394, "That is too big: 6 people are counted twice.", size=20)]
+    write("sql3-clean-order.svg", ALT5["order"], parts + note("Check the new table. Then use it."))
+
+
 # Games for each genre on Console, Handheld, PC and Phone, read from the file
 def _grid():
     import sqlite3
@@ -375,3 +461,4 @@ if __name__ == "__main__":
     section_2()
     section_3()
     section_4()
+    section_5()
