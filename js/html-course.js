@@ -1883,7 +1883,8 @@
         table.appendChild(tbody);
         wrapT.appendChild(table);
         conBox.appendChild(wrapT);
-        var time = r.time != null ? " in " + (r.time < 0.01 ? "0.01" : r.time.toFixed(2)) + " s" : "";
+        var time = r.time == null ? "" : SR.madeRows(dbName) ? (r.time < 0.001 ? " in under 1 ms" : " in " + nice(Math.round(r.time * 1000)) + " ms")   // the visits table: ms, so the gain from an index shows
+          : " in " + (r.time < 0.01 ? "0.01" : r.time.toFixed(2)) + " s";
         sqlFoot.textContent = ((last.total > last.rows.length ? "Showing " + nice(last.rows.length) + " of " + nice(last.total) + " rows" : nice(last.total) + (last.total === 1 ? " row" : " rows")) + time);
         if (!last.total) { sqlNote("is-info", "No rows matched. The query worked, but nothing in the table fits it."); }
       } else if (!r.error) {

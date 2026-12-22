@@ -13,6 +13,7 @@ from make_sql2_section3 import ALT3  # noqa: E402
 from make_sql2_section4 import ALT4  # noqa: E402
 from make_sql2_section5 import ALT5  # noqa: E402
 from make_sql2_section6 import ALT6  # noqa: E402
+from make_sql2_section7 import ALT7  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-2"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -587,6 +588,90 @@ def section_6():
     write("sql2-design-project.svg", ALT6["project"], parts + note("Three tidy tables. Nothing is lost."))
 
 
+
+def section_7():
+    """Section 7 Views and Indexes. Prices are real values from shop-small.db; visit rows 18904 and 38904 are real visits of customer 777."""
+    def note(t):
+        return [box(16, 412, 608, 54, AMBER, rx=10), text(320, 446, t, size=20, bold=True)]
+
+    def label(x, y, t, col):
+        return text(x, y, t, size=20, bold=True, mono=True, fill=col[1])
+
+    # 1. what a view is
+    write("sql2-view.svg", ALT7["view"], [
+        text(320, 38, "A view is a saved query", size=26, bold=True),
+        label(148, 80, "games", BLUE), text(148, 106, "the base table holds the rows", size=17),
+        *grid(16, 118, ["title", "price"], [["Tiny Quest", "7.99"], ["Space Racer", "19.99"], ["Rocket Maze", "4.99"], ["Garden Club", "49.99"]], [170, 94], size=19, rh=40,
+              hl={(r, c): GRN2 for r in (0, 2) for c in (0, 1)}),
+        arrow("M288 218H322"),
+        label(478, 80, "cheap_games", PURPLE), text(478, 106, "the view holds the query", size=17),
+        panel(332, 118, 292, 100), *code_lines(346, 148, [[("SELECT ", KW), ("title, price", NAME)], [("FROM ", KW), ("games", NAME)], [("WHERE ", KW), ("price < ", NAME), ("10", NUM)]], size=19, lh=28),
+        arrow("M478 224V250"),
+        *grid(346, 258, ["title", "price"], [["Tiny Quest", "7.99"], ["Rocket Maze", "4.99"]], [170, 94], size=19, rh=40, hl={(r, c): GRN2 for r in (0, 1) for c in (0, 1)}),
+        *note("Use the view like a table. It runs its query.")])
+
+    # 2. always up to date
+    parts = [text(320, 38, "A view is always up to date", size=26, bold=True), text(156, 76, "Before", size=21, bold=True), text(484, 76, "After the UPDATE", size=21, bold=True)]
+    for x, price, rows, col in ((16, "29.99", [["Rocket Maze", "4.99"], ["Tiny Quest", "7.99"]], ("#eef1f5", LINE)), (344, "4.99", [["Drum Planet", "4.99"], ["Rocket Maze", "4.99"], ["Tiny Quest", "7.99"]], GRN2)):
+        parts += [label(x + 140, 106, "games", BLUE), *grid(x, 116, ["title", "price"], [["Drum Planet", price]], [180, 100], size=19, rh=38, hl={(0, 1): col}),
+                  arrow(f"M{x + 140} 198V222"), label(x + 140, 246, "cheap_games", PURPLE),
+                  *grid(x, 256, ["title", "price"], rows, [180, 100], size=19, rh=36, hl={(0, 0): GRN2, (0, 1): GRN2} if len(rows) == 3 else None)]
+    write("sql2-view-live.svg", ALT7["live"], parts + [arrow("M302 154H336")] + note("Change the table, and the view changes too."))
+
+    # 3. full table scan
+    scan = [["1", "7920"], ["2", "15839"], ["3", "3758"], ["...", "..."], ["18904", "777"], ["...", "..."]]
+    write("sql2-full-scan.svg", ALT7["scan"], [
+        text(320, 38, "A full table scan", size=26, bold=True), label(236, 78, "visits", BLUE),
+        *grid(96, 90, ["visit_id", "customer_id"], scan, [130, 150], size=20, rh=42, hl={(4, 0): GRN2, (4, 1): GRN2}),
+        arrow("M60 96V376", ), *[text(434, 160 + r * 42, t, size=20, bold=True, fill=c[1], anchor="start") for r, (t, c) in enumerate((("no", RED), ("no", RED), ("no", RED), ("no, no, no", RED), ("yes!", GRN2), ("keep looking", RED)))],
+        *note("No index: check every row to the end.")])
+
+    # 4. index
+    write("sql2-index.svg", ALT7["index"], [
+        text(320, 38, "An index is a sorted list", size=26, bold=True),
+        text(150, 78, "Index on customer_id", size=20, bold=True, fill=PURPLE[1]), text(490, 78, "The visits table", size=20, bold=True, fill=BLUE[1]),
+        *grid(16, 92, ["customer", "row"], [["776", "21225"], ["777", "18904"], ["777", "38904"], ["778", "16583"]], [140, 120], size=20, rh=44, hl={(r, c): GRN2 for r in (1, 2) for c in (0, 1)}),
+        *grid(358, 92, ["visit_id", "customer_id"], [["1", "7920"], ["...", "..."], ["18904", "777"], ["...", "..."], ["38904", "777"], ["...", "..."]], [108, 158], size=20, rh=42, hl={(r, c): GRN2 for r in (2, 4) for c in (0, 1)}),
+        arrow("M282 202L350 238"), arrow("M282 246L350 322"),
+        text(146, 346, "In order, so 777", size=19), text(146, 372, "is quick to find.", size=19),
+        *note("Find the value, then jump to its rows.")])
+
+    # 5. scan and search
+    parts = [text(320, 38, "Two plans for one search", size=26, bold=True), panel(16, 58, 608, 48), *code_lines(40, 89, [[("SELECT ", KW), ("* ", PUN), ("FROM ", KW), ("visits ", NAME), ("WHERE ", KW), ("customer_id = ", NAME), ("777", NUM), (";", PUN)]], size=19)]
+    for x, head, plan, hit, col in ((16, "No index", ["SCAN visits"], range(6), RED), (330, "With an index", ["SEARCH visits", "USING INDEX", "visits_customer"], (2, 4), GRN2)):
+        parts += [box(x, 122, 294, 272, col, rx=12), text(x + 147, 154, head, size=22, bold=True, fill=col[1])]
+        parts += [text(x + 178, 206 + k * 30, t, size=18, bold=(k == 0), mono=True) for k, t in enumerate(plan)]
+        parts += [box(x + 18, 176 + r * 34, 60, 26, col if r in hit else ("#ffffff", LINE), rx=4, sw=3 if r in hit else 2) for r in range(6)]
+        parts += [text(x + 178, 330, "every row", size=20) if len(hit) == 6 else text(x + 178, 330, "only the rows", size=20), text(x + 178, 358, "is read" if len(hit) == 6 else "that match", size=20)]
+    write("sql2-query-plan.svg", ALT7["plan"], parts + note("SCAN reads everything. SEARCH does not."))
+
+    # 6. write cost
+    parts = [text(320, 38, "What three indexes cost", size=26, bold=True), text(320, 74, "Add one visit", size=21)]
+    parts += [box(16, 92, 190, 296, BLUE, rx=12), text(111, 126, "No index", size=22, bold=True, fill=BLUE[1]), box(36, 150, 150, 50, GRN2), text(111, 182, "table", size=20, bold=True),
+              text(111, 336, "1 change", size=23, bold=True), box(226, 92, 398, 296, RED, rx=12), text(425, 126, "Three indexes", size=22, bold=True, fill=RED[1])]
+    for k, t in enumerate(("table", "customer_id index", "game_id index", "visit_date index")):
+        parts += [box(300, 142 + k * 44, 250, 38, GRN2 if k == 0 else AMBER, rx=8), text(425, 168 + k * 44, t, size=19, bold=True)]
+    write("sql2-write-cost.svg", ALT7["cost"], parts + [text(425, 354, "4 changes", size=23, bold=True)] + note("More indexes mean slower INSERTs."))
+
+    # 7. hidden column
+    parts = [text(320, 38, "Do not hide the column", size=26, bold=True)]
+    for y, code, plan, col, why in ((60, [[("WHERE ", KW), ("strftime", KW), ("(", PUN), ("'%Y'", STR), (", visit_date) = ", NAME), ("'2025'", STR)]], "SCAN", RED, "Work out the year of every date."),
+                                    (236, [[("WHERE ", KW), ("visit_date ", NAME), ("BETWEEN", KW)], [("  '2025-01-01' ", STR), ("AND ", KW), ("'2025-12-31'", STR)]], "SEARCH", GRN2, "Jump to 2025 in the sorted dates.")):
+        n = len(code)
+        parts += [box(16, y, 608, 160, col, rx=12), panel(32, y + 14, 576, 30 + n * 28), *code_lines(48, y + 44, code, size=19, lh=28),
+                  text(110, y + 132, plan, size=26, bold=True, mono=True, fill=col[1]), text(400, y + 131, why, size=20)]
+    write("sql2-hidden-column.svg", ALT7["hidden"], parts + note("Leave the column on its own in WHERE."))
+
+    # 8. the project
+    parts = [text(320, 38, "Speed up the shop", size=26, bold=True), box(16, 58, 608, 170, PURPLE, rx=12), text(320, 90, "Part 1: a view", size=22, bold=True, fill=PURPLE[1])]
+    for k, t in enumerate(("orders", "order_items", "games")):
+        parts += [box(36, 104 + k * 39, 190, 33, BLUE, rx=8), text(131, 127 + k * 39, t, size=18, bold=True, mono=True)]
+    parts += [arrow("M240 162H330"), box(346, 128, 250, 68, GRN2, rx=10), text(471, 170, "order_lines", size=23, bold=True, mono=True),
+              box(16, 240, 608, 158, BLUE, rx=12), text(320, 274, "Part 2: an index", size=22, bold=True, fill=BLUE[1]),
+              box(36, 298, 230, 76, RED, rx=10), text(151, 344, "SCAN", size=26, bold=True, mono=True), arrow("M280 336H360"), box(374, 298, 230, 76, GRN2, rx=10), text(489, 344, "SEARCH", size=26, bold=True, mono=True)]
+    write("sql2-speed-project.svg", ALT7["project"], parts + note("Easier reports and faster searches."))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -594,3 +679,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()

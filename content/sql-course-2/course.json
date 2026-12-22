@@ -2,7 +2,7 @@
  "title": "SQL Intermediate: Group and Join Your Data",
  "page_title": "SQL Intermediate: Free Course on GROUP BY and JOINs",
  "intro": "Ask bigger questions of the Pixel Games Shop. You already know SELECT, WHERE and COUNT from SQL Basic. Now get totals for each month or genre, join tables together, change data safely and design a database of your own. You type real queries in the browser, on the same 20,000 customers and 100,000 orders.",
- "description": "A free SQL course for learners who know the basics. Practise GROUP BY, joins, subqueries and CASE on 100,000 orders in your browser, with transactions and indexes to follow.",
+ "description": "A free SQL course for learners who know the basics. Practise GROUP BY, joins, subqueries and CASE on 100,000 orders in your browser, then transactions, views and indexes.",
  "level": "Intermediate",
  "teaches": "SQL with SQLite: GROUP BY, HAVING, INNER JOIN, LEFT JOIN, subqueries, CASE, COALESCE, constraints, transactions, normalisation, views and indexes",
  "before": "You need SELECT, FROM, WHERE, ORDER BY, COUNT, SUM and AVG. If any of these are new to you, take <a href=\"../sql-course/index.html\">SQL Basic</a> first.",
@@ -33,7 +33,7 @@
    "notes": "notes-4.json",
    "db": "shop-small"},
   {"number": 5,
-   "picture": {"src": "sql-course-2/section-5-safe-changes.svg", "width": 480, "height": 340,
+     "picture": {"src": "sql-course-2/section-5-safe-changes.svg", "width": 480, "height": 340,
                  "alt": "A CHECK rule of 1 to 5 lets in a row with 4 stars and refuses a row with 9 stars. Below, BEGIN leads to a change, and an arrow marked ROLLBACK goes back to BEGIN"},
    "title": "Safe Changes",
    "summary": "Stop bad data with rules on a table, and undo a mistake with transactions.",
@@ -48,7 +48,12 @@
    "file": "section-6.json",
    "notes": "notes-6.json",
    "db": "shop-small-fk"},
-  {"number": 7, "title": "Views and Indexes", "summary": "Save a query as a view, and make a search on 1,000,000 rows much faster with an index."},
+  {"number": 7,
+     "picture": {"src": "sql-course-2/section-7-views-indexes.svg", "width": 480, "height": 340,
+                 "alt": "A sorted index list with customers 776, 777 and 778. Arrows go from 777 to its two matching rows in a long table, and the other rows are not read"}, "title": "Views and Indexes", "summary": "Save a query as a view, and make a search on 1,000,000 rows much faster with an index.",
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "db": "shop-small-fk"},
   {"number": 8, "title": "Final Project: Shop Detective 2", "summary": "Solve a bigger case across several tables, then design and build your own linked database."}
  ]
 }

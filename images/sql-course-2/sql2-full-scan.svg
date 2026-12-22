@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A full table scan. To find the visits of customer 777, the database checks the rows from the top to the bottom: row 1 no, row 2 no, row 3 no, and so on, until it has checked every row in the table.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A full table scan</text>
+  <text x="236" y="78" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">visits</text>
+  <rect x="96" y="90" width="280" height="294" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="97" y="91" width="278" height="41" fill="#f1f5f9"/>
+  <text x="104" y="118.56" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">visit_id</text>
+  <text x="234" y="118.56" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="104" y="160.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="234" y="160.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">7920</text>
+  <text x="104" y="202.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="234" y="202.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">15839</text>
+  <text x="104" y="244.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="234" y="244.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3758</text>
+  <text x="104" y="286.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <text x="234" y="286.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <rect x="98" y="302" width="126" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="104" y="328.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">18904</text>
+  <rect x="228" y="302" width="146" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="234" y="328.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">777</text>
+  <text x="104" y="370.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <text x="234" y="370.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <path d="M226 90V384" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M96 132H376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M96 174H376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M96 216H376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M96 258H376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M96 300H376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M96 342H376" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M60 96V376" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="434" y="160" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <text x="434" y="202" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <text x="434" y="244" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <text x="434" y="286" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no, no, no</text>
+  <text x="434" y="328" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">yes!</text>
+  <text x="434" y="370" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">keep looking</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No index: check every row to the end.</text>
+</svg>
