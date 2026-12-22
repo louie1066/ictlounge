@@ -269,6 +269,7 @@ def lessons():
     # 4. IF with a lookup
     gap = ["ROP", "", "MUG", "TOR", ""]
     b4 = '=IF(A{r}<>"",VLOOKUP(A{r},$D$2:$F$5,3,FALSE),"")'
+    e4 = '=IF(A{r}="","",VLOOKUP(A{r},$D$2:$F$5,{c},FALSE))'
     c4 = '=VLOOKUP(A{r},$E$2:$G$5,IF(B{r}="Staff",3,2),FALSE)'
     who = [("TOR", "Staff"), ("BLK", "Camper"), ("ROP", "Staff"), ("BLK", "Staff"), ("MUG", "Camper")]
     out.append({"id": "if-with-a-lookup", "title": "IF with a Lookup",
@@ -286,6 +287,15 @@ def lessons():
                      "remember": rem(6)},
                     quiz('A2 is empty. What does =IF(A2<>"",VLOOKUP(A2,$D$2:$F$5,3,FALSE),"") show?', ["Nothing", "#N/A", "0", "FALSE"],
                          "The test is false, so IF shows \"\", which is nothing. The lookup is never done.", title="Predict the result"),
+                    {"type": "learn", "title": "Test for empty first",
+                     "html": "<p>You can also ask the question the other way round: is the cell <strong>empty</strong>?</p>"
+                             "<ol><li><strong>If A2 is empty</strong> (A2=\"\"), show nothing (\"\").</li><li><strong>If not</strong>, do the VLOOKUP.</li></ol>"
+                             "<p>The answer for an empty cell comes first, and the lookup goes last.</p>"
+                             "<p>Try it: type <strong>MUG</strong> in <strong>A3</strong>, which is empty now.</p>",
+                     "image": img("if-empty-then-lookup", "A flow diagram. Is A2 empty? Yes shows nothing. No does the VLOOKUP and shows the price"),
+                     "sheet": shop(gap, {"B1": "Price"}, col("B", e4.replace("{c}", "3"), 2, 6), open=["A3"], target=["A3"]),
+                     "after": "<p>Both ways give the same result. Only the order changes: with <strong>=\"\"</strong> the lookup is last, with <strong>&lt;&gt;\"\"</strong> the lookup is in the middle.</p>",
+                     "cheat": [{"code": e4.format(r=2, c=3), "say": "If A2 is empty show nothing, else look it up"}]},
                     {"type": "learn", "title": "Let IF choose the column",
                      "html": "<p>Now the shop has two prices: one for campers and one for staff.</p>"
                              "<p>The index number can be an <strong>IF</strong>. For Staff it gives 3, for everyone else it gives 2.</p>"
@@ -298,11 +308,11 @@ def lessons():
                     fill("Complete the formula: show nothing when A2 is empty.", ["=IF(A2[[<>]]\"\",[[VLOOKUP]](A2,$D$2:$F$5,3,FALSE),[[\"\"]])"], ["=", "0"],
                          "<> means not equal. Two quote marks with nothing between them show nothing."),
                     code("Your turn: an order form",
-                         "<p>Show the <strong>item</strong> for each code, and nothing for an empty row. Type the formula in <strong>B2</strong>." + FILL_NOTE + "</p>",
+                         "<p>Show the <strong>item</strong> for each code. If the code cell is empty, show nothing. If not, use VLOOKUP. Type the formula in <strong>B2</strong>." + FILL_NOTE + "</p>",
                          shop(["MUG", "BLK", "", "TOR", ""], {"B1": "Item"}, {}, open=cells("B", 2, 6), target=cells("B", 2, 6), fill=True),
-                         'B2 is =IF(A2<>"",VLOOKUP(A2,$D$2:$F$5,2,FALSE),""). You can also start =IF(A2="","", and put the lookup last.',
+                         'B2 is =IF(A2="","",VLOOKUP(A2,$D$2:$F$5,2,FALSE)). The version that starts =IF(A2<>"", is right too.',
                          vals("B", ["Mug", "Blanket", "", "Torch", ""]) + [fn("B2", "IF"), fn("B2", "VLOOKUP")],
-                         down("B", '=IF(A{r}<>"",VLOOKUP(A{r},$D$2:$F$5,2,FALSE),"")', 2, 6), excel=EXAM_BLANK),
+                         down("B", e4.replace("{c}", "2"), 2, 6), excel=EXAM_BLANK),
                     code("Your turn: camper or staff",
                          "<p>Show the right <strong>price</strong> for each person. Camper prices are in column 2 of the table and Staff prices are in column 3. Type the formula in <strong>C2</strong>." + FILL_NOTE + "</p>",
                          two_price(who, {}, cells("C", 2, 6), fill=True),
@@ -311,7 +321,7 @@ def lessons():
                     code("Find the mistake: errors in empty rows",
                          "<p>The total in <strong>B7</strong> shows #N/A, because <strong>B3</strong> looks up an empty cell.</p><p>Retype the formula in <strong>B3</strong> so an empty row shows nothing.</p>",
                          shop(["ROP", "", "MUG"], {"B1": "Price"}, {"B2": lock.format(r=2), "B3": lock.format(r=3), "B4": lock.format(r=4), "A7": "Total", "B7": "=SUM(B2:B4)"}, rows=7, open=["B3"], target=["B3"]),
-                         'Use =IF(A3<>"", the lookup, "").', vals("B", [""], 3) + [fn("B3", "IF"), fn("B3", "VLOOKUP")] + vals("B", [10], 7), [f"B3: {b4.format(r=3)}"]),
+                         'Use =IF(A3="","", the lookup) or =IF(A3<>"", the lookup, "").', vals("B", [""], 3) + [fn("B3", "IF"), fn("B3", "VLOOKUP")] + vals("B", [10], 7), [f"B3: {b4.format(r=3)}"]),
                 ]})
 
     # 5. HLOOKUP with + 1

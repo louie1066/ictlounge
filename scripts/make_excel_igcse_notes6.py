@@ -77,6 +77,7 @@ def concept(lesson, title, intro, words, steps, excel, example, mistakes, tasks,
 V = "=VLOOKUP(A{r},$D$2:$F$4,{c},FALSE)"
 DAYS, TITLE = V.replace("{c}", "3"), V.replace("{c}", "2")
 VB = '=IF(A{r}<>"",VLOOKUP(A{r},$D$2:$F$4,{c},FALSE),"")'
+VE = '=IF(A{r}="","",VLOOKUP(A{r},$D$2:$F$4,{c},FALSE))'
 H = "=HLOOKUP(A{r},$B$6:$D$8,{c},FALSE)"
 P = "=HLOOKUP($B$1,$D$1:$E$4,A{r}+1,FALSE)"
 P0 = '=IF(HLOOKUP($B$1,$D$1:$E$4,A{r}+1,FALSE)=0,"",HLOOKUP($B$1,$D$1:$E$4,A{r}+1,FALSE))'
@@ -112,11 +113,12 @@ CONCEPTS = [
             rem(1, 2)),
     concept("if-with-a-lookup", "IF with a lookup", "<p>Put IF <strong>around</strong> a lookup to skip empty rows. Put IF <strong>inside</strong> a lookup to choose the answer column.</p>",
             [],
-            ['Start with =IF(A2<>"",.', "Type the lookup, then a comma.", 'Type "" and close the bracket.', 'To choose a column, use IF as the index number, such as IF(B2="Staff",3,2).'],
+            ['Start with =IF(A2<>"",.', "Type the lookup, then a comma.", 'Type "" and close the bracket.', 'Or test for empty first: =IF(A2="","", then the lookup last. The result is the same.', 'To choose a column, use IF as the index number, such as IF(B2="Staff",3,2).'],
             EXAM_BLANK, ("One empty row", "<p>Row 3 has no ID yet.</p>", books(["13", "", "11"], "Days", fillc("B", VB.replace("{c}", "3"), 2, 4), open=["A3"], target=["B2", "B3", "B4"]),
                          ["B3 shows nothing, not #N/A.", "Type 12 in A3 and B3 shows 7."]),
             [('=VLOOKUP(A3,$D$2:$F$4,3,FALSE) for an empty A3', "There is nothing to find, so it shows #N/A.", '=IF(A3<>"",VLOOKUP(A3,$D$2:$F$4,3,FALSE),"")')],
             [task("Medium", "Titles with a gap", "<p>Show the <strong>title</strong> in B2 to B4, and nothing for an empty row.</p>", lambda e, **k: books(["12", "", "13"], "Title", e, **k), "B", VB.replace("{c}", "2"), 2, 4, '<p>The test A2<>"" comes first.</p>'),
+             task("Medium", "Test for empty first", "<p>Start with <strong>=IF(A2=\"\",\"\",</strong> and put the lookup last. Show the <strong>days</strong> in B2 to B4.</p>", lambda e, **k: books(["", "11", "12"], "Days", e, **k), "B", VE.replace("{c}", "3"), 2, 4, "<p>Empty: show nothing. Not empty: do the VLOOKUP.</p>"),
              task("Challenge", "Title or days", "<p>Type one formula in <strong>B2</strong>. If <strong>B1</strong> says Title, show the title. If not, show the days.</p>", lambda e, **k: books(["11"], "Title", e, **k), "B", '=VLOOKUP(A{r},$D$2:$F$4,IF($B$1="Title",2,3),FALSE)', 2, 2, "<p>IF gives the index number 2 or 3.</p>")],
             rem(6, 7)),
     concept("lookup-a-list-with-plus-one", "A list with + 1", "<p>Use the item number to choose the row. Row 1 of the table holds the headings, so add 1.</p>",

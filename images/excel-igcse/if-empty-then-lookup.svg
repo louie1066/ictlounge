@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A flow diagram. Is A2 empty? Yes shows nothing. No does the VLOOKUP and shows the price</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is the cell empty?</text>
+  <rect x="170" y="74" width="300" height="78" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320.0" y="121.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A2 = "" ?</text>
+  <path d="M250 156L170 224" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M390 156L470 224" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
+  <text x="176" y="190" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">yes</text>
+  <text x="466" y="190" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no</text>
+  <rect x="24" y="230" width="286" height="104" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="167.0" y="274.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Show nothing</text>
+  <text x="167.0" y="304.0" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">""</text>
+  <rect x="330" y="230" width="286" height="104" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="473.0" y="274.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Do the VLOOKUP</text>
+  <text x="473.0" y="304.0" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">show the price</text>
+  <rect x="24" y="372" width="592" height="72" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="414.3333333333333" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=IF(A2="","",VLOOKUP(...))</text>
+</svg>

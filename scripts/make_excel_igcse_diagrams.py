@@ -583,6 +583,8 @@ def section_6():
 
     write("if-before-lookup.svg", svg("A flow diagram. Is A2 not empty? Yes does the lookup and shows the price. No shows nothing, so there is no N/A error in empty rows",
                                       flow("Is there a code to look up?", 'A2 <> "" ?', ["Do the lookup", "show the price"], ["Show nothing", "no #N/A error"], ['=IF(A2<>"",VLOOKUP(...),"")'])))
+    write("if-empty-then-lookup.svg", svg("A flow diagram. Is A2 empty? Yes shows nothing. No does the VLOOKUP and shows the price",
+                                          flow("Is the cell empty?", 'A2 = "" ?', ["Show nothing", '""'], ["Do the VLOOKUP", "show the price"], ['=IF(A2="","",VLOOKUP(...))'])))
     write("if-chooses-column.svg", svg("The IF inside a VLOOKUP asks if B2 is Staff. Yes gives column 3, the staff price of 6. No gives column 2, the camper price of 8",
                                        flow("IF picks the column", 'B2 = "Staff" ?', ["Column 3", "staff price: 6"], ["Column 2", "camper price: 8"], ['=VLOOKUP(A2,$E$2:$G$5,IF(B2="Staff",3,2),FALSE)'])))
 
