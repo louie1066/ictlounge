@@ -75,7 +75,7 @@
   // The same in a few words, for the popup shown when the mouse is over a gate.
   function shortReason(type, a, b) {
     var ones = a + b, zeroMeans = ones < 2 ? "at least one input is 0" : "both inputs are 1", oneMeans = ones ? "at least one input is 1" : "both inputs are 0";
-    return "Output " + gateValue(type, a, b) + " because " + (type === "NOT" ? "the input is " + a
+    return gateValue(type, a, b) + ": " + (type === "NOT" ? "the input is " + a
       : type === "XOR" ? "the inputs are " + (a === b ? "the same" : "different")
       : type === "AND" || type === "NAND" ? zeroMeans : oneMeans) + ".";
   }
