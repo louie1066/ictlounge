@@ -813,7 +813,7 @@ def python_drawer_group(root, nav_active):
 SKILLS_CARDS = {
     "excel-course": ("Excel Basic", "Spreadsheets for beginners",
                      "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"),
-    "excel-igcse": ("Excel for IGCSE ICT", "Exam-style spreadsheets (Unit 20)",
+    "excel-igcse": ("Excel Intermediate (for IGCSE ICT)", "Exam-style spreadsheets (Unit 20)",
                     "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16M14 11.5l2 2 3.5-4"),
 }
 SKILLS_GROUPS = [
