@@ -244,7 +244,9 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 }
 @media (min-width: 1024px) { .lx-tabs { display: none; } }
 
-/* The two columns under the band: sections on the left, side card on the right (the grid itself is .lesson-layout in styles.css). */
+/* The two columns under the band: sections on the left, side card on the right (the grid itself is .lesson-layout in styles.css).
+   From 1024px every section is a white card, with the same edge and spacing as .lesson-card (Mark, 22 Dec 2026).
+   Phones and tablets: sections split by a line on the page background, as on lesson pages. */
 .lx-main .lx-in { max-width: none; padding-inline: 0; }
 .lx-main .lx-sec { padding-block: 36px; background: none; }
 .lx-main .lx-sec + .lx-sec { border-top: 1px solid var(--lx-line); }
@@ -252,11 +254,15 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 @media (min-width: 1024px) {
   main:has(> .lx) > .lesson-layout { padding-top: 24px; }
   .lx-layout--blog > .lesson-side { display: block; }
-  .lx-main .lx-sec:first-child { padding-top: 12px; }
+  .lx-main .lx-sec, .lx-main .lx-foot { margin-bottom: 16px; padding: 24px; border: 1px solid #d0d1d5; border-radius: 4px; background: var(--surface); }
+  .lx-main .lx-sec + .lx-sec { border-top: 1px solid #d0d1d5; }
+  :root[data-theme="dark"] .lx-main :is(.lx-sec, .lx-foot) { border-color: var(--border); }
+  .lx-main .lx-foot--crumb { padding-block: 14px; }
+  .lx-foot .guide-nav + .lesson-crumb--card { margin-top: 16px; }
+  .lx-foot--crumb .lesson-crumb--card { margin: 0; }
 }
-.lx-foot { padding-block: 16px 24px; }
-.lx-foot .guide-nav { margin: 8px 0 0; }
-.lx-foot .breadcrumb--bottom { margin-top: 12px; }
+.lx-foot .guide-nav { margin: 0; }
+@media (max-width: 1023.98px) { .lx-foot--crumb { display: none; } }   /* the breadcrumb is under the page instead */
 .lx .lx-foot .breadcrumb a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .lx .lx-foot .breadcrumb a:hover { color: var(--link-hover); }
 
