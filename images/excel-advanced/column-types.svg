@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The code 0041 imported in two ways. As General it becomes the number 41 on the right of its cell. As Text it stays 0041 on the left of its cell</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="46" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One code, two column types</text>
+  <rect x="220" y="68" width="200" height="84" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="96" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">in the file</text>
+  <text x="320" y="138" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0041</text>
+  <path d="M250 158L172 210" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M390 158L468 210" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="218" width="284" height="164" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="166" y="254" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">General</text>
+  <rect x="66" y="270" width="200" height="56" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="254" y="310" font-size="34" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">41</text>
+  <text x="166" y="362" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">a number: no zeros</text>
+  <rect x="332" y="218" width="284" height="164" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="254" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text</text>
+  <rect x="374" y="270" width="200" height="56" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="386" y="310" font-size="34" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0041</text>
+  <text x="474" y="362" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">text: the zeros stay</text>
+  <rect x="24" y="400" width="592" height="58" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="437" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Codes and phone numbers: choose Text.</text>
+</svg>

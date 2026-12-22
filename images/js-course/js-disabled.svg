@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Why buttons must turn off. Without disabled, three fast clicks on the right answer give 3 points. With btn.disabled = true after the first click, the next clicks do nothing and the score stays at 1.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Turn the button off after a click</text>
+  <rect x="16" y="60" width="296" height="300" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="164" y="98" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Always on</text>
+  <rect x="94" y="116" width="140" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="164.0" y="149.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tokyo</text>
+  <text x="164" y="204" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Score after each click:</text>
+  <text x="78" y="236" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 1</text>
+  <rect x="38" y="246" width="80" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="78" y="287" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="164" y="236" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 2</text>
+  <rect x="124" y="246" width="80" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="164" y="287" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="250" y="236" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 3</text>
+  <rect x="210" y="246" width="80" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="250" y="287" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="164" y="342" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">3 points for 1 answer</text>
+  <rect x="328" y="60" width="296" height="300" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="98" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Off after 1 click</text>
+  <rect x="406" y="116" width="140" height="52" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="476.0" y="149.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tokyo</text>
+  <text x="476" y="204" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Score after each click:</text>
+  <text x="390" y="236" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 1</text>
+  <rect x="350" y="246" width="80" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="390" y="287" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="476" y="236" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 2</text>
+  <rect x="436" y="246" width="80" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="476" y="287" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="562" y="236" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click 3</text>
+  <rect x="522" y="246" width="80" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="562" y="287" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="476" y="342" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">1 point. That is fair.</text>
+  <rect x="110" y="384" width="420" height="60" rx="10" fill="#0b1220"/>
+  <text y="423.1" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="164.0 179.6 195.2" fill="#f8fafc">btn</tspan><tspan x="210.8" fill="#e2e8f0">.</tspan><tspan x="226.4 242.0 257.6 273.2 288.8 304.4 320.0 335.6" fill="#93c5fd">disabled</tspan><tspan x="351.2 366.8 382.4" fill="#e2e8f0"> = </tspan><tspan x="398.0 413.6 429.2 444.8" fill="#fca5a5">true</tspan><tspan x="460.4" fill="#e2e8f0">;</tspan></text>
+</svg>

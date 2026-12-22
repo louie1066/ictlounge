@@ -530,6 +530,91 @@ def section_5():
     write("choose-a-lookup.svg", svg("Three jobs and the function for each. One exact answer: XLOOKUP, or INDEX with MATCH. A row and a column: INDEX with two MATCH functions. A band: LOOKUP, or MATCH with 1", parts))
 
 
+def section_6():
+    """Cleaning and Combining Data. Run: python3 scripts/make_excel_advanced_diagrams.py 6"""
+
+    def cells_(x, y, rows, ws, h, size=22, tint=None, head=True, mono=False):
+        """A plain table without row and column letters. tint: {(row, column): colour}."""
+        out, tint = [], tint or {}
+        for r, row in enumerate(rows):
+            cx = x
+            for c, v in enumerate(row):
+                col = tint.get((r, c)) or (GREY_BOX if head and r == 0 else WHITE_BOX)
+                out += [box(cx, y + r * h, ws[c], h, col, rx=0, sw=2), text(cx + 10, y + r * h + h / 2 + size * 0.35, v, size=size, bold=head and r == 0 or (r, c) in tint, anchor="start", mono=mono)]
+                cx += ws[c]
+        return out
+
+    # Course page picture: messy to clean
+    parts = [text(240, 38, "Clean your data", size=26, bold=True), text(106, 76, "Before", size=20, bold=True), text(374, 76, "After", size=20, bold=True),
+             *cells_(20, 88, [("Ana", "Medium"), ("Bo", "Med"), ("Ana", "Medium"), ("Mei", "Large")], (72, 100), 44, 21, {(1, 1): AMBER, (2, 0): RED, (2, 1): RED}, head=False), arrow("M204 176H276"),
+             *cells_(288, 88, [("Ana", "Medium"), ("Bo", "Medium"), ("Mei", "Large")], (72, 100), 44, 21, {(1, 1): GREEN}, head=False),
+             box(20, 282, 440, 42, BLUE, rx=10, sw=2), text(240, 311, "import \u2022 split \u2022 fix \u2022 combine", size=23, bold=True)]
+    write("section-6-cleaning-data.svg", svg("A messy list with Med, Medium and a repeated Ana goes through an arrow and becomes a clean list with three different people and one spelling of Medium", parts, h=340, w=480))
+
+    # 1. A text file becomes columns
+    parts = [text(320, 42, "Each delimiter starts a new column", size=27, bold=True), box(60, 64, 520, 132, GREY_BOX, sw=2), text(80, 94, "desk.txt", size=20, bold=True, anchor="start")]
+    for x, v, c in ((104, "0041", BLUE), (232, ";", AMBER), (278, "Ana", GREEN), (386, ";", AMBER), (432, "Expert", PURPLE)):
+        w = 40 if v == ";" else 122 if v != "Ana" else 102
+        parts += [box(x, 110, w, 62, c, rx=6, sw=4 if v == ";" else 2), text(x + w / 2, 152, v, size=29 if v == "Expert" else 32, bold=True, mono=True)]
+    parts += [arrow("M165 204V262"), arrow("M329 204V262"), arrow("M493 204V262"),
+              *cells_(74, 270, [("Number", "Name", "Level"), ("0041", "Ana", "Expert")], (164, 164, 164), 50, 25, {(1, 0): BLUE, (1, 1): GREEN, (1, 2): PURPLE}),
+              box(24, 392, 592, 64, AMBER, sw=2), text(320, 432, "In this file, the delimiter is a semicolon: ;", size=25, bold=True)]
+    write("text-file-to-columns.svg", svg("A text file with the line 0041;Ana;Expert. Each semicolon starts a new field, so 0041, Ana and Expert go in three columns", parts))
+
+    # 2. General or Text
+    parts = [text(320, 46, "One code, two column types", size=28, bold=True), box(220, 68, 200, 84, GREY_BOX), text(320, 96, "in the file", size=20), text(320, 138, "0041", size=36, bold=True, mono=True), arrow("M250 158L172 210"), arrow("M390 158L468 210")]
+    for x, name, v, why, c, al in ((24, "General", "41", "a number: no zeros", RED, "end"), (332, "Text", "0041", "text: the zeros stay", GREEN, "start")):
+        parts += [box(x, 218, 284, 164, c), text(x + 142, 254, name, size=28, bold=True), box(x + 42, 270, 200, 56, WHITE_BOX, rx=0, sw=2), text(x + (230 if al == "end" else 54), 310, v, size=34, bold=True, mono=True, anchor=al), text(x + 142, 362, why, size=22)]
+    parts += [box(24, 400, 592, 58, AMBER, sw=2), text(320, 437, "Codes and phone numbers: choose Text.", size=25, bold=True)]
+    write("column-types.svg", svg("The code 0041 imported in two ways. As General it becomes the number 41 on the right of its cell. As Text it stays 0041 on the left of its cell", parts))
+
+    # 3. Text to Columns
+    parts = [text(320, 44, "Text to Columns, split at the space", size=27, bold=True)]
+    for x, L, w in ((40, "A", 220), (260, "B", 170), (430, "C", 170)):
+        parts += [text(x + w / 2, 84, L, size=22, bold=True)]
+    parts += [text(24, 124, "1", size=20, bold=True), text(24, 176, "2", size=20, bold=True),
+              *cells_(40, 92, [("Member", "First name", "Surname"), ("Ana Reyes", "Ana", "Reyes")], (220, 170, 170), 52, 25, {(1, 1): BLUE, (1, 2): GREEN}),
+              f'<rect x="260" y="144" width="170" height="52" fill="none" stroke="{AMBER[1]}" stroke-width="6"/>', arrow("M345 262V206"), text(345, 292, "Destination: B2", size=25, bold=True, fill=AMBER[1]),
+              box(24, 318, 288, 138, GREY_BOX, sw=2), text(168, 354, "Destination B2:", size=24, bold=True), text(168, 390, "column A stays", size=24), text(168, 422, "as it was", size=24),
+              box(328, 318, 288, 138, RED, sw=2), text(472, 354, "Destination A2:", size=24, bold=True), text(472, 390, "Ana replaces the", size=24), text(472, 422, "full name", size=24)]
+    write("text-to-columns.svg", svg("Ana Reyes is in A2. Text to Columns splits it at the space. With the Destination B2, Ana goes in B2, Reyes goes in C2, and A2 does not change. With the Destination A2, Ana replaces the full name", parts))
+
+    # 4. Paste Values
+    parts = [text(320, 44, "What is inside C2?", size=28, bold=True)]
+    for y, name, inside, note, c in ((66, "Before", '=A2&" "&B2', "C2 needs A2 and B2.", AMBER), (262, "After Paste Values", "Ana Reyes", "C2 needs no other cells.", GREEN)):
+        parts += [box(24, y, 592, 150, c), text(44, y + 36, name, size=25, bold=True, anchor="start"), box(44, y + 52, 330, 58, WHITE_BOX, sw=2), text(60, y + 91, inside, size=29, bold=True, mono=True, anchor="start"), text(44, y + 138, note, size=22, anchor="start"),
+                  text(500, y + 58, "The cell shows", size=20), box(404, y + 70, 192, 50, WHITE_BOX, rx=0, sw=2), text(500, y + 104, "Ana Reyes", size=25)]
+    parts += [arrow("M320 220V256"), text(320, 448, "Now you can delete columns A and B.", size=25, bold=True)]
+    write("paste-values.svg", svg("Before Paste Values, C2 holds the formula =A2&\" \"&B2 and needs A2 and B2. After it, C2 holds the text Ana Reyes and needs no other cells, so columns A and B can be deleted", parts))
+
+    # 5. Replace: part of a cell or the whole cell
+    parts = [text(320, 44, "Replace Med with Medium", size=28, bold=True), text(206, 96, "without the tick", size=21, bold=True), text(476, 84, "Match entire", size=21, bold=True), text(476, 108, "cell contents", size=21, bold=True)]
+    for k, (old, a, b, ca, cb) in enumerate((("Med", "Medium", "Medium", GREEN, GREEN), ("Medium", "Mediumium", "Medium", RED, GREEN))):
+        y = 124 + k * 112
+        parts += [text(24, y + 26, "The cell holds " + old + ":", size=22, anchor="start"), box(60, y + 38, 250, 56, ca), text(185, y + 76, a, size=29, bold=True), box(350, y + 38, 250, 56, cb), text(475, y + 76, b, size=29, bold=True)]
+    parts += [box(24, 362, 592, 94, AMBER, sw=2), text(320, 400, "Medium starts with Med, so it changes too.", size=25, bold=True), text(320, 434, "The tick leaves it alone.", size=24)]
+    write("replace-whole-cell.svg", svg("Replace Med with Medium. Without the tick, Med becomes Medium, but Medium becomes Mediumium. With Match entire cell contents, Med becomes Medium and Medium does not change", parts))
+
+    # 6. Which columns must match
+    rows = [("11", "Mei Tan"), ("14", "Piet Lund"), ("17", "Mei Tan"), ("14", "Piet Lund")]
+    parts = [text(320, 42, "Which columns do you tick?", size=28, bold=True)]
+    for x, name, gone, note, note2, c in ((24, "Tick Name", (2, 3), "Member 17 is lost,", "a real person!", RED), (332, "Tick No", (3,), "Only the repeated", "member 14 is gone.", GREEN)):
+        parts += [box(x, 62, 284, 396, c), text(x + 142, 98, name, size=26, bold=True), *cells_(x + 17, 114, [("No", "Name"), *rows], (70, 180), 46, 23, {(r + 1, k): GREY_BOX for r in gone for k in (0, 1)})]
+        parts += [f'<path d="M{x + 22} {114 + (r + 1) * 46 + 23}H{x + 262}" stroke="{RED[1]}" stroke-width="5"/>' for r in gone]
+        parts += [text(x + 142, 388, note, size=23, bold=True), text(x + 142, 420, note2, size=23, bold=True)]
+    write("which-columns-match.svg", svg("The same list compared in two ways. Tick Name and member 17 is lost, because two people are called Mei Tan. Tick No and only the repeated member 14 is removed", parts))
+
+    # 7. Append or match
+    parts = [text(320, 40, "Two ways to combine two lists", size=27, bold=True), box(24, 58, 592, 196, BLUE), text(44, 92, "Append: more rows", size=25, bold=True, anchor="start"),
+             *cells_(44, 106, [("Ana", "2"), ("Bo", "1")], (90, 50), 42, 22, head=False), text(212, 158, "+", size=36, bold=True), *cells_(240, 106, [("Dana", "3")], (90, 50), 42, 22, {(0, 0): GREEN, (0, 1): GREEN}, head=False), arrow("M394 148H444"),
+             *cells_(454, 106, [("Ana", "2"), ("Bo", "1"), ("Dana", "3")], (90, 50), 42, 22, {(2, 0): GREEN, (2, 1): GREEN}, head=False),
+             box(24, 270, 592, 188, AMBER), text(44, 304, "Match: more columns", size=25, bold=True, anchor="start"),
+             *cells_(44, 320, [("C14", "Ada"), ("C08", "Cleo")], (64, 76), 42, 22, {(0, 0): PURPLE, (1, 0): PURPLE}, head=False), text(204, 372, "+", size=36, bold=True), *cells_(224, 320, [("C08", "60"), ("C14", "75")], (64, 50), 42, 22, {(0, 0): PURPLE, (1, 0): PURPLE, (0, 1): GREEN, (1, 1): GREEN}, head=False),
+             arrow("M346 362H384"), *cells_(396, 320, [("C14", "Ada", "75"), ("C08", "Cleo", "60")], (64, 76, 50), 42, 22, {(0, 0): PURPLE, (1, 0): PURPLE, (0, 2): GREEN, (1, 2): GREEN}, head=False),
+             text(320, 440, "The card number is the shared field.", size=23, bold=True)]
+    write("two-ways-to-combine.svg", svg("Two ways to combine lists. Append puts Dana's row under Ana and Bo. Match uses the card number, the shared field, to bring each payment in as a new column", parts))
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5", "6"]:
         globals()[f"section_{n}"]()

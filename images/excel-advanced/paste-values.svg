@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Before Paste Values, C2 holds the formula =A2&amp;" "&amp;B2 and needs A2 and B2. After it, C2 holds the text Ana Reyes and needs no other cells, so columns A and B can be deleted</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What is inside C2?</text>
+  <rect x="24" y="66" width="592" height="150" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="44" y="102" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <rect x="44" y="118" width="330" height="58" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="60" y="157" font-size="29" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=A2&amp;" "&amp;B2</text>
+  <text x="44" y="204" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">C2 needs A2 and B2.</text>
+  <text x="500" y="124" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The cell shows</text>
+  <rect x="404" y="136" width="192" height="50" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="500" y="170" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ana Reyes</text>
+  <rect x="24" y="262" width="592" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="44" y="298" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">After Paste Values</text>
+  <rect x="44" y="314" width="330" height="58" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="60" y="353" font-size="29" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Ana Reyes</text>
+  <text x="44" y="400" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">C2 needs no other cells.</text>
+  <text x="500" y="320" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The cell shows</text>
+  <rect x="404" y="332" width="192" height="50" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="500" y="366" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ana Reyes</text>
+  <path d="M320 220V256" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="448" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Now you can delete columns A and B.</text>
+</svg>

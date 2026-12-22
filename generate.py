@@ -6024,8 +6024,8 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # validation checks them ("is": {"type": "list", "items": [...]} or {"type": "whole", "op": "between", "a": 1, "b": 8}, with "style" and "msg": true).
 SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type",
                      "named_range", "uses_name", "validation", "page", "layout", "readable", "printed"}
-SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message"}
-SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules"}   # Excel Advanced: see js/excel-advanced.js
+SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas"}
+SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules", "import", "split", "dups", "pvals", "replace"}   # Excel Advanced: see js/excel-advanced.js
 SHEET_CHECK_TYPES |= SHEET_ADV_CHECKS
 SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
@@ -6116,7 +6116,7 @@ def load_pycourse(slug):
                 if step.get("practice") is True:
                     if not section.get("practice"):
                         sys.exit(f"{slug} {lesson['id']}: a step has \"practice\": true but section {section['number']} has no \"practice\" files")
-                    for name in (section["practice"]["file"], section["practice"]["answer"]):
+                    for name in (section["practice"]["file"], section["practice"]["answer"], *([section["practice"]["data"]] if section["practice"].get("data") else [])):
                         if not (ROOT / "files" / name).exists():
                             sys.exit(f"{slug} section {section['number']}: files/{name} does not exist")
                     step["practice"] = section["practice"]
@@ -6211,7 +6211,7 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
-                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation", "values", "shown", "unlocked", "input_message") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
+                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation", "values", "shown", "unlocked", "input_message", "no_formulas") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
                                if check["type"] in ("sorted", "filtered") else r"[A-Z]{1,2}[1-9]\d?")
                     if check["type"] == "chart":
                         kinds = [check["kind"]] if isinstance(check.get("kind"), str) else check.get("kind", [])
@@ -6349,6 +6349,9 @@ def load_pycourse(slug):
                 if course["lang"] == "sheet":   # Excel Basic: spreadsheet tasks and examples
                     if not set((step.get("sheet") or {}).get("adv", [])) <= SHEET_ADV_OPTIONS:
                         sys.exit(f"{where}: \"adv\" is a list of these: {', '.join(sorted(SHEET_ADV_OPTIONS))}")
+                    txt = (step.get("sheet") or {}).get("txt")   # Excel Advanced, Section 6: a text file to import
+                    if ("import" in (step.get("sheet") or {}).get("adv", [])) != bool(txt) or txt and not (txt.get("name") and isinstance(txt.get("lines"), list) and all(isinstance(x, str) for x in txt["lines"])):
+                        sys.exit(f"{where}: \"adv\": [\"import\"] and \"txt\": {{\"name\": \"desk.txt\", \"lines\": [...]}} go together")
                     for key in ("sheet",):
                         if key in step and not (isinstance(step[key], dict) and isinstance(step[key].get("cells", {}), dict)
                                                 and all(re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", k) and isinstance(v, str) for k, v in step[key].get("cells", {}).items())):
@@ -6707,7 +6710,7 @@ def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
     if sheet.get("adv"):   # Excel Advanced: the locked sheet also shows notes, frozen rows and both sheets
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "valid": False, "names": False, "fill": False, "cond": False})
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "valid": False, "names": False, "fill": False, "cond": False, "insdel": False, "sort": False})
     if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf") or sheet.get("dv") or sheet.get("setup"):
         return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "valid": False, "insdel": False, "names": False, "page": bool(sheet.get("setup")), "csv": ""})
     return pc_sheet_table(sheet, "Solution")
@@ -6909,8 +6912,9 @@ def pc_practice_files(section, intro=True):
     ext = pr["file"].rsplit(".", 1)[-1]
     text = (f'<p>Download the practice file and open it in {"Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Excel"}. It has the same task as the project, so you can try it in the real program. '
             f'Then compare your work with the model answer.</p>' if intro else "")
+    more = f'<a class="quiz-button" href="../files/{esc(pr["data"])}" download>Text file ({esc(pr["data"].rsplit("/", 1)[-1])})</a>' if pr.get("data") else ""   # a file to import (Excel Advanced, Section 6)
     return (f'<div class="xl-files">{text}<p class="quiz-buttons xl-files-buttons">'
-            f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.{ext})</a>'
+            f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.{ext})</a>{more}'
             f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{ext})</a></p></div>\n')
 
 
@@ -7094,7 +7098,8 @@ def pc_step_html(lesson, number, step):
                  f'<noscript><p class="tool-noscript">The {"practice spreadsheet" if lesson.get("lang") == "sheet" else "practice page" if lesson.get("lang") == "word" else "slide editor" if lesson.get("lang") == "slides" else "code editor"} needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>'
                  '</div>\n')
     project = " pc-step--project" if step.get("project") else ""
-    return (f'<section class="pc-step pc-step--{kind}{project}" data-pc-step="{kind}" aria-labelledby="pc-step-{sid}">\n'
+    optional = " data-pc-optional" if step.get("optional") else ""   # an extra task: Continue works without it
+    return (f'<section class="pc-step pc-step--{kind}{project}" data-pc-step="{kind}"{optional} aria-labelledby="pc-step-{sid}">\n'
             f'<h2 class="pc-step-title" id="pc-step-{sid}">{esc(title)}</h2>\n{body}</section>\n')
 
 

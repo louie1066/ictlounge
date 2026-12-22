@@ -11,6 +11,12 @@
                     "dates"    a Number Format list with Short date, Long date, Time and Custom; a cell with =DATE(...), =TIME(...) or a sum with
                                a date in it gets a date or time format when it is typed, as in Excel
                     "rules"    Conditional Formatting > New Rule > Use a formula (the sheet also needs "cond": true; one sheet only)
+                    "import"   File > Open on a text file: "txt": {"name": "desk.txt", "lines": ["No;Name", "0041;Ana"]} shows the file above an empty sheet, and
+                               the button opens the Text Import Wizard (delimiter, column types, preview) in one box
+                    "split"    Data > Text to Columns          "dups"     Data > Remove Duplicates
+                    "pvals"    Home > Paste > Values (the sheet also needs "fill": true for Copy; what is copied on one sheet can be pasted on the other)
+                    "replace"  Home > Find & Select > Replace
+                    With any of these five, every cell of the sheet can be changed.
      "state": {"fz": "B2", "unlocked": ["B4:B8"], "prot": true, "notes": {"B2": {"t": "note", "says": ["Text"]}}, "wprot": true}: how the sheet starts
      "other": {..., "edit": true}: the second sheet can be changed too. It takes "cells", "open", "target", "bold", "fmt", "dv", "widths" and "state".
               Names keep their sheet: "named": {"Rate": "Prices!B1"}.
@@ -18,14 +24,19 @@
    Solution lines: "Go to Prices", "Freeze panes at B2", "Freeze top row", "Freeze first column", "Unfreeze panes", "Unlock B4:B8", "Lock B4:B8",
      "Protect sheet", "Unprotect sheet", "Protect workbook", "Unprotect workbook", "Rename sheet Sheet2 to Prices", "Note on B2: text",
      "Comment on B2: text", "Reply on B2: text", "Delete note B2", "Input message B4:B8: Title | Text", "Format B2:B5: Custom dddd", "Format B2:B5: Time",
-     "Highlight A2:D9: formula =$D2="Late" (red)".
+     "Highlight A2:D9: formula =$D2="Late" (red)",
+     "Import: Semicolon, 1 Text, 3 Date DMY, 4 Skip" (the other columns are General; "one" treats delimiters in a row as one),
+     "Split A2:A7 by Comma and Space, one, to B2, 1 Text" or "Split A2:A7 at 3, 5 to B2" (fixed width: break after these characters),
+     "Remove duplicates A1:D9 by A, B" or "... by all" (row 1 of the range holds the headings), "Paste values C2:C7 to D2", "Copy Online!A2:C5 to A8",
+     "Replace "Yr" with "Year" in D2:D9 (whole cell, match case)" ("in D2:D9" and the brackets can be left out).
    Checks ("on": 2 looks at the second sheet): uses_ref ("refs": ["$A3", "B$2"] all appear, typed exactly so), uses_sheet ("sheet": "Prices"),
      values ("cell": "B4:D8", "is": rows of results, "formula": true, "exact": true if spaces and capitals must match, "show": "dd/mm/yyyy" to write dates and times in messages), shown ("cell": "B2:B5", "is": rows of
      what the cells must look like, such as [["Sunday"]]; the cells must still hold numbers), frozen ("at": "B2", or "" for none), note ("kind": "note" or "comment", "has", "replies"), no_note,
      unlocked ("cell": the only cells that are unlocked, such as "B4:B8"), sheet_protected, workbook_protected, sheet_name ("n": 1 or 2, "is"),
-     input_message ("cell": every cell in the range shows a message).
+     input_message ("cell": every cell in the range shows a message), no_formulas ("cell": no cell in the range holds a formula).
 
-   Parts: 1. State of the sheets   2. Solution lines   3. Checks   4. The sheet on the page */
+   Parts: 1. State of the sheets   2. Solution lines   3. Checks   4. The sheet on the page
+          1b. Data tools (Section 6): text files, Text to Columns, Remove Duplicates, Paste Values and Replace */
 (function () {
   "use strict";
   var X = null;   // the helpers of js/excel-course.js
@@ -47,7 +58,7 @@
     var out = [X.normSheet(sheet)];
     if (sheet.other && sheet.other.edit) { out.push(X.normSheet(Object.assign({ cols: 1, rows: 1 }, sheet.other))); }
     var cols = Math.max.apply(null, out.map(function (p) { return p.cols; })), rows = Math.max.apply(null, out.map(function (p) { return p.rows; }));
-    out.forEach(function (p) { p.cols = cols; p.rows = rows; });
+    out.forEach(function (p) { p.cols = cols; p.rows = rows; if (hasData(p.adv.length ? p.adv : out[0].adv) && !p.lockAll) { p.open = Object.keys(p.cells); } });
     return out;
   }
   function start(sheet) {
@@ -55,7 +66,7 @@
     return {
       tabs: ps.length > 1 ? [String(ot.tab || "Sheet1"), String(ot.name)] : [String((ot && ot.tab) || "Sheet1")], wprot: !!(sheet.state && sheet.state.wprot), cf: X.startCf(sheet), names: copy(ps[0].named), active: 0,
       sheets: ps.map(function (p, i) { return Object.assign({ cells: copy(p.cells), fmts: copy(p.fmt), dv: copy(p.dv), start: p }, startState(i ? ot.state : sheet.state)); }),
-      fixed: ps.length > 1 ? null : ps[0].other
+      fixed: ps.length > 1 ? null : ps[0].other, txt: sheet.txt || null
     };
   }
   // The other sheet, as makeSheet wants it (seen from sheet i)
@@ -83,6 +94,143 @@
     return "";
   }
 
+  /* ---------- 1b. Data tools ---------- */
+  var DATA = ["import", "split", "dups", "pvals", "replace"];
+  function hasData(adv) { return (adv || []).some(function (k) { return DATA.indexOf(k) !== -1; }); }
+  var DELIMS = [["tab", "Tab", "\t"], ["semicolon", "Semicolon", ";"], ["comma", "Comma", ","], ["space", "Space", " "]];
+  var COLTYPES = [["general", "General"], ["text", "Text"], ["date dmy", "Date: DMY"], ["date mdy", "Date: MDY"], ["date ymd", "Date: YMD"], ["skip", "Do not import (skip)"]];
+
+  /* One line of text in fields. how: { delims: [";"], one: true if delimiters in a row count as one } or { at: [3, 5] } (break after these characters).
+     Text in double quotes stays together, even with a delimiter in it (the wizard's text qualifier). */
+  function fields(line, how) {
+    var out = [], i = 0, cur = "", n;
+    if (how.at) {
+      how.at.concat([line.length]).forEach(function (to) { if (to > i || !out.length) { out.push(line.slice(i, to).trim()); i = Math.max(i, to); } });
+      return out;
+    }
+    var is = function (c) { return c !== "" && how.delims.indexOf(c) !== -1; };
+    for (;;) {
+      if (cur === "" && line.charAt(i) === '"' && (n = /^"((?:[^"]|"")*)"/.exec(line.slice(i)))) { cur = n[1].replace(/""/g, '"'); i += n[0].length; }
+      while (i < line.length && !is(line.charAt(i))) { cur += line.charAt(i); i++; }
+      out.push(cur); cur = "";
+      if (i >= line.length) { return out; }
+      i++;
+      while (how.one && is(line.charAt(i))) { i++; }
+      if (how.one && i >= line.length) { return out; }
+    }
+  }
+  function asText(t) { return t === "" || typeof X.typedValue(t) === "string" && !/^['=]/.test(t) ? t : "'" + t; }   // what is typed to keep t as text
+  function toCell(t, type) {   // what goes in the cell for a field of this type
+    var m, k = String(type || "general"), y, mo, d;
+    if (k === "text") { return asText(t); }
+    if (k.slice(0, 4) === "date" && (m = /^\s*(\d{1,4})[/.\- ](\d{1,2})[/.\- ](\d{1,4})\s*$/.exec(t))) {
+      y = m[k === "date ymd" ? 1 : 3]; mo = m[k === "date mdy" ? 1 : 2]; d = m[k === "date dmy" ? 1 : k === "date mdy" ? 2 : 3];
+      var raw = ("0" + d).slice(-2) + "/" + ("0" + mo).slice(-2) + "/" + y;
+      return typeof X.typedValue(raw) === "number" ? raw : asText(t);   // a month 25 is no date, so it stays as text
+    }
+    return /^\s*0\d+\s*$/.test(t) ? String(+t) : t;   // General: 0041 becomes the number 41
+  }
+  function shownAt(s, sh, k) { return X.fmtValue(sh.value(k), s.fmts[k], s.cells[k] || ""); }
+  function put(s, k, raw, fmt) {
+    if (raw === "" || raw == null) { delete s.cells[k]; } else { s.cells[k] = raw; }
+    if (fmt !== undefined) { if (fmt && Object.keys(fmt).length) { s.fmts[k] = copy(fmt); } else { delete s.fmts[k]; } }
+  }
+  // The cells that a split fills: { list: [[key, raw]], clash: [cells with other data in them], why }
+  function splitPlan(doc, op) {
+    var s = doc.sheets[doc.active], b = X.boxOf(op.box), to = X.parseRef(op.to || X.refKey(b.c1, b.r1)), list = [], clash = [];
+    if (b.c1 !== b.c2) { return { why: "Text to Columns works on one column at a time. Select cells in one column only." }; }
+    var sh = X.makeSheet(s.cells, doc.names, otherOf(doc, doc.active)), any = false;
+    for (var r = b.r1; r <= b.r2; r++) {
+      var t = shownAt(s, sh, X.refKey(b.c1, r)), at = to.col;
+      if (t === "") { continue; }
+      any = true;
+      fields(t, op.how).forEach(function (f, i) {
+        var ty = op.types[i + 1];
+        if (ty === "skip") { return; }
+        var k = X.refKey(at, to.row + r - b.r1), src = at === b.c1 && to.row === b.r1;
+        if (!src && (s.cells[k] || "") !== "") { clash.push(k); }
+        list.push([k, toCell(f, ty), at, to.row + r - b.r1]);
+        at++;
+      });
+    }
+    if (!any) { return { why: "The selected cells are empty. Select the cells with the text to split." }; }
+    if (list.some(function (x) { return x[2] > s.start.cols || x[3] > s.start.rows; })) { return { why: "The split data does not fit on this small sheet. Choose another Destination." }; }
+    return { list: list, clash: clash };
+  }
+  function regionAt(s, key) { var r = X.parseRef(key); return X.currentRegion(s.cells, r.col, r.row, s.start.cols, s.start.rows); }
+  function finder(rep) {   // what Replace looks for: * and ? are wildcards, ~ in front makes them ordinary
+    var src = rep.find.replace(/~[*?~]|[.+^${}()|[\]\\*?]/g, function (c) { return c === "*" ? "[\\s\\S]*" : c === "?" ? "[\\s\\S]" : "\\" + c.slice(-1); });
+    return new RegExp(rep.whole ? "^(?:" + src + ")$" : src, rep.whole ? (rep.cased ? "" : "i") : (rep.cased ? "g" : "gi"));
+  }
+  function dataOp(doc, op) {
+    var s = doc.sheets[doc.active], sh, b;
+    doc.said = "";
+    if (op.imp) {
+      if (!doc.txt) { return "There is no text file to open here."; }
+      Object.keys(s.cells).forEach(function (k) { delete s.cells[k]; });
+      doc.txt.lines.forEach(function (line, r) {
+        var c = 1;
+        fields(line, op.imp.how).forEach(function (f, i) {
+          var ty = op.imp.types[i + 1];
+          if (ty === "skip") { return; }
+          if (c <= s.start.cols && r < s.start.rows) { put(s, X.refKey(c, r + 1), toCell(f, ty)); }
+          c++;
+        });
+      });
+      return "";
+    }
+    if (op.split) {
+      var plan = splitPlan(doc, op.split);
+      if (plan.why) { return plan.why; }
+      plan.list.forEach(function (x) { put(s, x[0], x[1]); });
+      return "";
+    }
+    if (op.dup) {
+      b = X.boxOf(op.dup.box); sh = X.makeSheet(s.cells, doc.names, otherOf(doc, doc.active));
+      var seen = {}, keep = [], gone = 0, r, c;
+      for (r = b.r1 + (op.dup.head ? 1 : 0); r <= b.r2; r++) {
+        var sig = [];
+        for (c = b.c1; c <= b.c2; c++) { if (!op.dup.cols || op.dup.cols.indexOf(X.numToCol(c)) !== -1) { sig.push(shownAt(s, sh, X.refKey(c, r)).toLowerCase()); } }
+        sig = sig.join("\u0001");
+        if (seen[sig]) { gone++; } else { seen[sig] = true; keep.push(r); }
+      }
+      if (!gone) { doc.said = "No duplicate values found."; return ""; }
+      var was = { cells: copy(s.cells), fmts: copy(s.fmts) };
+      for (r = b.r1 + (op.dup.head ? 1 : 0); r <= b.r2; r++) {
+        var from = keep[r - b.r1 - (op.dup.head ? 1 : 0)];
+        for (c = b.c1; c <= b.c2; c++) {
+          var raw = from ? was.cells[X.refKey(c, from)] || "" : "";
+          put(s, X.refKey(c, r), X.isFormula(raw) ? X.shiftFormula(raw, 0, r - from) : raw, from ? was.fmts[X.refKey(c, from)] || null : null);
+        }
+      }
+      doc.said = gone + " duplicate value" + (gone > 1 ? "s" : "") + " found and removed. " + keep.length + " unique value" + (keep.length > 1 ? "s remain." : " remains.");
+      return "";
+    }
+    if (op.cp) {
+      var i = op.cp.sheet == null ? doc.active : typeof op.cp.sheet === "number" ? op.cp.sheet : tabNamed(doc, op.cp.sheet), o = doc.sheets[i], to = X.parseRef(op.cp.to), list = [];
+      if (!o) { return "There is no sheet called " + op.cp.sheet + "."; }
+      b = X.boxOf(op.cp.box); sh = X.makeSheet(o.cells, doc.names, otherOf(doc, i));
+      X.boxKeys(b).forEach(function (k) {
+        var p = X.parseRef(k), at = X.refKey(to.col + p.col - b.c1, to.row + p.row - b.r1), raw2 = o.cells[k] || "", v = sh.value(k);
+        if (op.cp.vals) { list.push([at, v === null ? "" : typeof v === "string" ? asText(v) : typeof v === "number" ? (X.dateKind(X.effFmt(o.fmts[k], raw2)) && !X.isFormula(raw2) ? raw2 : String(v)) : X.display(v)]); }
+        else { list.push([at, X.shiftFormula(raw2, to.col - b.c1, to.row - b.r1), o.fmts[k] || null]); }
+      });
+      list.forEach(function (x) { put(s, x[0], x[1], x[2]); });
+      return "";
+    }
+    var re = finder(op.rep), n = 0;
+    (op.rep.box ? X.boxKeys(X.boxOf(op.rep.box)) : Object.keys(s.cells)).forEach(function (k) {
+      var raw3 = s.cells[k] || "", q = raw3.charAt(0) === "'" ? "'" : "", t = raw3.slice(q.length), now;
+      if (raw3 === "") { return; }
+      re.lastIndex = 0;
+      now = t.replace(re, function (all) { return all === "" ? "" : op.rep.by; });
+      if (now !== t) { put(s, k, now === "" ? "" : q ? asText(now) : now); n++; }
+    });
+    if (!n) { return "We couldn't find \u201c" + op.rep.find + "\u201d" + (op.rep.box ? " in " + op.rep.box : "") + ". Check the spelling and the two boxes."; }
+    doc.said = "All done. " + n + (n > 1 ? " cells" : " cell") + " changed.";
+    return "";
+  }
+
   /* Applies one change to doc. Returns "" or a sentence that says why Excel would not do it. */
   function applyOp(doc, op) {
     var s = doc.sheets[doc.active], i;
@@ -102,6 +250,7 @@
     }
     if ("prot" in op) { s.prot = op.prot; return ""; }
     if (s.prot) { return PROTECTED; }
+    if (op.imp || op.split || op.dup || op.cp || op.rep) { return dataOp(doc, op); }
     if (op.lock) { X.boxKeys(X.boxOf(op.lock.box)).forEach(function (k) { if (op.lock.on) { delete s.un[k]; } else { s.un[k] = true; } }); return ""; }
     if (op.note) {
       if (op.note.reply) {
@@ -140,7 +289,46 @@
     if ((m = /^(Note|Comment|Reply) on ([A-Za-z]{1,3}\d+): (.+)$/i.exec(t))) { return { note: { at: m[2].toUpperCase(), t: m[1].toLowerCase() === "note" ? "note" : "comment", reply: /^r/i.test(m[1]), text: m[3] } }; }
     if ((m = /^Delete (?:note|comment) ([A-Za-z]{1,3}\d+)$/i.exec(t))) { return { unnote: m[1].toUpperCase() }; }
     if ((m = new RegExp("^Input message " + R + ": (?:(.*?) \\| )?(.+)$", "i").exec(t))) { return box(m[1]) ? { input: { range: box(m[1]), title: m[2] || "", text: m[3] } } : null; }
+    if (/^(Import:|Split |Remove duplicates |Paste values |Copy |Replace ")/i.test(t)) { return parseDataLine(t, R, box); }
     return undefined;
+  }
+  // "1 Text, 3 Date DMY" -> { types: {1: "text", 3: "date dmy"}, rest: [the other parts] }, or null
+  function readTypes(parts) {
+    var out = { types: {}, rest: [] }, bad = false;
+    parts.forEach(function (p) {
+      var m = /^(\d+) (.+)$/.exec(p), ty = m && m[2].toLowerCase();
+      if (!m) { out.rest.push(p.toLowerCase()); } else if (COLTYPES.some(function (x) { return x[0] === ty; })) { out.types[m[1]] = ty; } else { bad = true; }
+    });
+    return bad ? null : out;
+  }
+  function readDelims(words, one) {   // "comma and space", "other |"
+    var out = [];
+    words.split(/\s+and\s+/i).forEach(function (w) { DELIMS.forEach(function (d) { if (d[0] === w.trim().toLowerCase()) { out.push(d[2]); } }); var o = /^other (\S)$/i.exec(w.trim()); if (o) { out.push(o[1]); } });
+    return out.length === words.split(/\s+and\s+/i).length ? { delims: out, one: one } : null;
+  }
+  function parseDataLine(t, R, box) {
+    var m, ty, how;
+    if ((m = /^Import:\s*(.+)$/i.exec(t))) {
+      ty = readTypes(m[1].split(/\s*,\s*/)); how = ty && ty.rest.length && readDelims(ty.rest[0], ty.rest.indexOf("one") > 0);
+      return how ? { imp: { how: how, types: ty.types } } : null;
+    }
+    if ((m = new RegExp("^Split " + R + " at ([\\d, ]+?)(?: to ([A-Za-z]{1,3}\\d+))?((?:, \\d+ [A-Za-z ]+)*)$", "i").exec(t)) && box(m[1])) {
+      ty = readTypes(m[4].split(/\s*,\s*/).filter(Boolean));
+      return ty ? { split: { box: box(m[1]), how: { at: m[2].split(/\s*,\s*/).map(Number) }, to: m[3] ? m[3].toUpperCase() : "", types: ty.types } } : null;
+    }
+    if ((m = new RegExp("^Split " + R + " by (.+)$", "i").exec(t)) && box(m[1])) {
+      ty = readTypes(m[2].split(/\s*,\s*/)); how = ty && ty.rest.length && readDelims(ty.rest[0].replace(/ to [a-z]{1,3}\d+$/, ""), ty.rest.some(function (x) { return /^one\b/.test(x); }));
+      var to = ty && / ?\bto ([a-z]{1,3}\d+)$/.exec(ty.rest.join(" "));
+      return how ? { split: { box: box(m[1]), how: how, to: to ? to[1].toUpperCase() : "", types: ty.types } } : null;
+    }
+    if ((m = new RegExp("^Remove duplicates " + R + " by (all|[A-Za-z]{1,3}(?:, ?[A-Za-z]{1,3})*)$", "i").exec(t)) && box(m[1])) {
+      return { dup: { box: box(m[1]), cols: /^all$/i.test(m[2]) ? null : m[2].toUpperCase().split(/, ?/), head: true } };
+    }
+    if ((m = new RegExp("^(Paste values|Copy) (?:(.+)!)?" + R + " to ([A-Za-z]{1,3}\\d+)$", "i").exec(t)) && box(m[3])) { return { cp: { sheet: m[2] || null, box: box(m[3]), to: m[4].toUpperCase(), vals: /^p/i.test(m[1]) } }; }
+    if ((m = new RegExp('^Replace "([^"]+)" with "([^"]*)"(?: in ' + R + ")?(?: \\(([a-z, ]+)\\))?$", "i").exec(t))) {
+      return { rep: { find: m[1], by: m[2], box: m[3] ? box(m[3]) : "", whole: /whole/i.test(m[4] || ""), cased: /case/i.test(m[4] || "") } };
+    }
+    return null;
   }
   // The sheets after a task's solution lines, in order (used by scripts/test_excel_tasks.js and the notes scripts)
   function solve(sheet, lines) {
@@ -168,7 +356,7 @@
 
   /* ---------- 3. Checks ---------- */
 
-  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message"];
+  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas"];
   // Marks a task: runs the checks on the first sheet ("on": 2 runs one on the second)
   function mark(checks, doc) {
     var ex = doc.sheets.map(function (s, i) {
@@ -198,7 +386,7 @@
             got = k + (as(v) === as(want) ? " holds text, not a " + (c.show ? "date or time" : "number") : " shows " + (as(v) || "nothing") + " but should show " + as(want));
             if (typeof v === "number" && as(v) === as(want)) { got = k + " is not exactly " + as(want); }
           }
-          else if (c.exact && typeof want === "string" && v !== want) {   // the letters match, so it is a space or a capital letter
+          else if (c.exact && typeof want === "string" && want !== "" && v !== want) {   // the letters match, so it is a space or a capital letter
             got = k + (v.toLowerCase() === want.toLowerCase() ? " has different capital letters from \"" : " has an extra space. It should be \"") + want + "\"";
           }
           else if (c.formula && !X.isFormula(cells[k] || "") && !sh.spill(k)) { got = k + " is typed, not a formula"; }
@@ -233,6 +421,10 @@
     if (c.type === "sheet_protected") { return { ok: s.prot === (c.is !== false), got: s.prot ? "The sheet is protected" : "The sheet is not protected yet" }; }
     if (c.type === "workbook_protected") { return { ok: doc.wprot === (c.is !== false), got: doc.wprot ? "The workbook is protected" : "The workbook is not protected yet" }; }
     if (c.type === "sheet_name") { return { ok: X.loose(doc.tabs[c.n - 1]) === X.loose(c.is), got: "The sheet is called " + doc.tabs[c.n - 1] }; }
+    if (c.type === "no_formulas") {
+      var fs = X.boxKeys(X.boxOf(c.cell)).filter(function (k5) { return X.isFormula(cells[k5] || ""); });
+      return { ok: !fs.length, got: words(fs) + (fs.length > 1 ? " still hold formulas" : " still holds a formula") };
+    }
     if (c.type === "input_message") {
       var none = X.boxKeys(X.boxOf(c.cell)).filter(function (k3) { return !inputAt(s.dv, k3); });
       return { ok: !none.length, got: words(none) + (none.length > 1 ? " have" : " has") + " no input message" };
@@ -294,6 +486,7 @@
     var two = ps.length > 1, ot = two ? c.cfg.other : null;
     c.cfg.cols = ps[0].cols; c.cfg.rows = ps[0].rows;
     if (ot) { ot.cols = ps[0].cols; ot.rows = ps[0].rows; }
+    c.cfg.open = ps[0].open;
 
     function cur() { return doc.sheets[doc.active]; }
     function pull() { var g = c.get(), s = cur(); s.cells = g.cells; s.fmts = g.fmts; s.dv = g.dv; s.w = g.w; doc.cf = g.cf; doc.names = g.names; }
@@ -309,7 +502,7 @@
       if (!two || i === doc.active || i == null) { return; }
       cur().at = c.sel();
       show(i);
-      c.clearClip();
+      if (!on.pvals) { c.clearClip(); }   // with Paste Values on the sheet, a copy can go to the other sheet, as in Excel
       tint();
       if (c.second()) { c.second().sync(); }
       c.panel().hidden = true;
@@ -328,9 +521,11 @@
     function run(op, said, what) {
       pull();
       if ("go" in op) { var t = tabNamed(doc, op.go); if (t >= 0) { go(t, true); } return true; }
-      var before = copy(meta(doc)), dv0 = copy(cur().dv), why = applyOp(doc, op);
+      var before = copy(meta(doc)), dv0 = copy(cur().dv), data = op.imp || op.split || op.dup || op.cp || op.rep;
+      var snap = data ? { snap: true, cells: copy(cur().cells), fmts: copy(cur().fmts), names0: copy(doc.names), what: what || "the cells are back as they were" } : null, why = applyOp(doc, op);
       if (why) { c.say(why, true); return false; }
-      if (op.input) { c.pushUndo([{ dv: true, before: dv0 }]); c.setDv(cur().dv); }
+      if (data) { c.pushUndo([snap]); said = said || doc.said; }
+      else if (op.input) { c.pushUndo([{ dv: true, before: dv0 }]); c.setDv(cur().dv); }
       else if (what) { var u = [{ adv0: before, what: what }]; c.pushUndo(u); }
       if (op.rename) { c.setNames(doc.names); c.clearUndo(); aim(); if (c.second()) { c.second().sync(); } }   // Excel cannot undo a new sheet name either
       c.changed();
@@ -372,6 +567,7 @@
         if (on.protect) { ctl.prot = btn(g, "xl-rb-adv", "Protect Sheet", "Protect Sheet: turn on the locks", function () { protect("sheet"); }); }
         if (on.book) { ctl.wprot = btn(g, "xl-rb-adv", "Protect Workbook", "Protect Workbook: stop people adding, deleting, moving or renaming sheets", function () { protect("workbook"); }, true); }
       }
+      if (!c.cfg.lockAll) { dataButtons(group, btn); }
       if (on.book) {
         g = group("Sheet tab");
         ctl.ren = btn(g, "xl-rb-adv", "Rename Sheet", "Rename the sheet you are on (in Excel, double-click its tab)", function () { rename(); });
@@ -388,6 +584,199 @@
       if (ctl.ren) { ctl.ren.disabled = doc.wprot; }
     }
     function key() { var a = c.sel(); return X.refKey(a.col, a.row); }
+
+    // --- Data tools (Section 6) ---
+    function dataButtons(group, btn) {
+      var g;
+      if (on.import) { g = group("File > Open"); btn(g, "xl-rb-adv", "Open " + doc.txt.name, "Open the text file. Excel starts the Text Import Wizard", function () { openWizard(null); }); }
+      if (on.pvals || on.replace) {
+        g = group("Home");
+        if (on.pvals) { btn(g, "xl-rb-adv", "Paste Values", "Paste > Values: paste the answers without the formulas (Ctrl + Shift + V)", function () { pasteValues(); }); }
+        if (on.replace) { btn(g, "xl-rb-adv", "Replace\u2026", "Find & Select > Replace: change a word everywhere (Ctrl + H)", function () { openReplace(); }); }
+      }
+      if (on.split || on.dups) {
+        g = group("Data > Data Tools");
+        if (on.split) { btn(g, "xl-rb-adv", "Text to Columns", "Split the text in the selected column into several columns", function () { openSplit(); }); }
+        if (on.dups) { btn(g, "xl-rb-adv", "Remove Duplicates", "Delete repeated rows from the table", function () { openDups(null); }); }
+      }
+    }
+    function tick(label, checked, type, name) {
+      var lab = elx("label", "xl-panel-choice"), inp = elx("input");
+      inp.type = type || "checkbox"; inp.checked = !!checked; if (name) { inp.name = name; }
+      lab.appendChild(inp); lab.appendChild(elx("span", null, label));
+      return { el: lab, inp: inp };
+    }
+    function field(label, value, max) {
+      var lab = elx("label", "xl-panel-field"), inp = elx("input", "xl-dv-in");
+      inp.type = "text"; inp.value = value || ""; inp.maxLength = max || 60; inp.spellcheck = false;
+      inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "none"); inp.setAttribute("autocorrect", "off");
+      lab.appendChild(elx("span", null, label)); lab.appendChild(inp);
+      return { el: lab, inp: inp };
+    }
+    function set(title) { var f = elx("fieldset", "xl-panel-set"), row = elx("div", "xl-panel-row"); f.appendChild(elx("legend", null, title)); f.appendChild(row); return { el: f, row: row }; }
+    function seen(t) { return t.replace(/\t/g, " \u2192 "); }   // a tab shows as an arrow
+
+    /* The Text Import Wizard (split: null) and Text to Columns (split: the selected cells). Excel shows three steps; here they are in one box, and the
+       preview changes at once. */
+    function openWizard(box) {
+      if (c.editing() && !c.commit()) { return; }
+      pull();
+      var s = cur(), sh = X.makeSheet(s.cells, doc.names, otherOf(doc, doc.active)), b = box && X.boxOf(box), types = {}, marks = [];
+      var lines = box ? X.boxKeys(b).map(function (k) { return shownAt(s, sh, k); }).filter(Boolean) : doc.txt.lines;
+      if (box && !lines.length) { c.say("The selected cells are empty. Select the cells with the text to split.", true); return; }
+      c.panelOpen(box ? "Convert Text to Columns Wizard (" + box + ")" : "Text Import Wizard: " + doc.txt.name, "xl-wizard");
+      var P = c.panel(), del = set("Delimiters"), boxes = DELIMS.map(function (d) { var t = tick(d[1], d[0] === "tab"); del.row.appendChild(t.el); return t.inp; });
+      var other = field("Other", "", 1), one = tick("Treat consecutive delimiters as one", false), fixed = null, at = null, dest = null, kind = null;
+      other.el.classList.add("xl-wz-other");
+      del.row.appendChild(other.el); del.el.appendChild(one.el);
+      if (box) {
+        var ks = set("Original data type"), kd = tick("Delimited", true, "radio", "xl-wz-" + c.n), kf = tick("Fixed width", false, "radio", "xl-wz-" + c.n);
+        ks.row.appendChild(kd.el); ks.row.appendChild(kf.el); P.appendChild(ks.el);
+        fixed = set("Break lines"); at = field("Split after character number (such as 3, 5)", "", 20); at.inp.setAttribute("inputmode", "text");
+        fixed.row.appendChild(at.el); fixed.el.appendChild(elx("p", "xl-ce-note", "In Excel, you click in the preview to add a line. Here, type how many characters come before each line. Count from the start of the text."));
+        fixed.el.hidden = true;
+        kind = kf.inp;
+        [kd.inp, kf.inp].forEach(function (x) { x.addEventListener("change", function () { fixed.el.hidden = !kf.inp.checked; del.el.hidden = kf.inp.checked; types = {}; draw(); }); });
+      }
+      P.appendChild(del.el);
+      if (fixed) { P.appendChild(fixed.el); }
+      var pv = elx("div", "xl-wz-preview"), cap = elx("p", "xl-ce-note");
+      P.appendChild(elx("p", "xl-wz-head", "Data preview and column data format")); P.appendChild(pv); P.appendChild(cap);
+      cap.setAttribute("role", "status");
+      if (box) { dest = field("Destination (the first cell for the split data)", X.refKey(b.c1, b.r1), 8); dest.el.classList.add("xl-wz-dest"); P.appendChild(dest.el); }
+      function how() {
+        if (kind && kind.checked) { marks = at.inp.value.split(/[^\d]+/).filter(Boolean).map(Number).filter(function (n) { return n > 0; }).sort(function (x, y) { return x - y; }); return { at: marks }; }
+        var d = []; boxes.forEach(function (x, i) { if (x.checked) { d.push(DELIMS[i][2]); } }); if (other.inp.value) { d.push(other.inp.value); }
+        return { delims: d, one: one.inp.checked };
+      }
+      function draw() {
+        var h = how(), rows = lines.map(function (l) { return fields(l, h); }), n = Math.max.apply(null, rows.map(function (r) { return r.length; })), tb = elx("table", "xl-wz-table"), tr = elx("tr"), th;
+        pv.textContent = "";
+        for (var i = 1; i <= n; i++) {
+          th = elx("th"); th.scope = "col";
+          var sel = elx("select", "xl-rsel"); sel.setAttribute("aria-label", "Column " + i + " data format");
+          COLTYPES.forEach(function (x) { var op = elx("option", null, x[1]); op.value = x[0]; sel.appendChild(op); });
+          sel.value = types[i] || "general";
+          (function (i2, sel2) { sel2.addEventListener("change", function () { types[i2] = sel2.value; Array.prototype.forEach.call(tb.querySelectorAll("[data-c='" + i2 + "']"), function (td) { td.classList.toggle("is-skip", sel2.value === "skip"); }); }); }(i, sel));
+          th.appendChild(sel); tr.appendChild(th);
+        }
+        tb.appendChild(elx("thead")).appendChild(tr);
+        var body = tb.appendChild(elx("tbody"));
+        rows.slice(0, 6).forEach(function (r) { var l = elx("tr"); for (var j = 0; j < n; j++) { var td = elx("td", types[j + 1] === "skip" ? "is-skip" : null, seen(r[j] || "")); td.setAttribute("data-c", j + 1); l.appendChild(td); } body.appendChild(l); });
+        pv.appendChild(tb);
+        cap.textContent = (n === 1 ? "Everything is in one column. " : n + " columns. ") + (rows.length > 6 ? "The first 6 of " + rows.length + " rows are shown." : "");
+      }
+      boxes.concat([one.inp, other.inp].concat(at ? [at.inp] : [])).forEach(function (x) { x.addEventListener(x.type === "text" ? "input" : "change", function () { types = {}; draw(); }); });
+      function finish() {
+        if (!box) {
+          c.closePanel(false);
+          run({ imp: { how: how(), types: types } }, doc.txt.name + " is imported. Check the columns, the codes and the dates.", "the sheet is as it was before the import");
+          c.select(1, 1, true); c.focusGrid();
+          return;
+        }
+        var to = X.parseRef(dest.inp.value.trim().replace(/^=/, ""));
+        if (!to) { c.say("Type a cell in the Destination box, such as B2.", true); dest.inp.focus(); return; }
+        if (kind.checked && !how().at.length) { c.say("Type where to split, such as 3.", true); at.inp.focus(); return; }
+        var op = { box: box, how: how(), types: types, to: X.refKey(to.col, to.row) }, plan = splitPlan(doc, op);
+        if (plan.why) { c.say(plan.why, true); return; }
+        var go2 = function () { c.closePanel(false); run({ split: op }, "The text is split into columns.", "the text is in one column again"); c.focusGrid(); };
+        if (!plan.clash.length) { go2(); return; }
+        c.panelOpen("Microsoft Excel", "xl-panel--warn");
+        c.panel().appendChild(elx("p", null, "There's already data here. Do you want to replace it?"));
+        c.panel().appendChild(elx("p", "xl-ce-note", "Cells with data: " + words(plan.clash) + "."));
+        c.panelButtons("OK", go2);
+        c.say("The split data would replace what is in " + words(plan.clash) + ". Click Cancel to keep it.", true);
+      }
+      c.panelButtons("Finish", finish);
+      draw(); boxes[0].focus();
+      c.say(box ? "Choose how to split, check the preview, then click Finish." : "Choose the delimiter, check the preview, set the column types, then click Finish.");
+    }
+    function openSplit() {
+      if (c.editing() && !c.commit()) { return; }
+      var b = c.box();
+      if (b.c1 !== b.c2) { c.say("Text to Columns works on one column at a time. Select cells in one column only.", true); return; }
+      openWizard(X.boxText(b));
+    }
+    // The box with a tick for each column. asIs: use the selected cells and do not ask about the columns beside them
+    function openDups(asIs) {
+      if (c.editing() && !c.commit()) { return; }
+      pull();
+      var b = c.box(), s = cur(), whole = regionAt(s, key()), cut;
+      if (b.c1 === b.c2 && b.r1 === b.r2) { b = whole; }
+      if (!b || b.r2 - b.r1 < 1) { c.say("Click a cell inside the table first.", true); return; }
+      cut = !asIs && (b.c1 > whole.c1 || b.c2 < whole.c2);
+      if (cut) {   // only some columns of the table are selected
+        c.panelOpen("Remove Duplicates Warning", "xl-panel--warn");
+        c.panel().appendChild(elx("p", null, "There is data next to your selection. It will not be removed with the duplicates."));
+        var ex = tick("Expand the selection to " + X.boxText(whole), true, "radio", "xl-rdw-" + c.n), st = tick("Continue with the current selection", false, "radio", "xl-rdw-" + c.n);
+        c.panel().appendChild(ex.el); c.panel().appendChild(st.el);
+        c.panelButtons("Remove Duplicates\u2026", function () { dupBox(ex.inp.checked ? whole : b); });
+        ex.inp.focus();
+        return;
+      }
+      dupBox(b);
+    }
+    function dupBox(b) {
+      var s = cur(), sh = X.makeSheet(s.cells, doc.names, otherOf(doc, doc.active)), P, cols = [];
+      c.panelOpen("Remove Duplicates (" + X.boxText(b) + ")", "xl-dupbox"); P = c.panel();
+      var hd = tick("My data has headers", true), list = set("Columns to compare");
+      P.appendChild(hd.el); P.appendChild(list.el);
+      for (var i = b.c1; i <= b.c2; i++) { var t = tick("", true); list.row.appendChild(t.el); cols.push({ inp: t.inp, el: t.el, L: X.numToCol(i) }); }
+      function label() { cols.forEach(function (x) { x.el.lastChild.textContent = hd.inp.checked && shownAt(s, sh, x.L + b.r1) || "Column " + x.L; }); }
+      hd.inp.addEventListener("change", label); label();
+      var row = elx("p", "xl-ce-row"), all = elx("button", "py-linkbtn", "Select All"), none = elx("button", "py-linkbtn", "Unselect All");
+      [[all, true], [none, false]].forEach(function (x) { x[0].type = "button"; x[0].addEventListener("click", function () { cols.forEach(function (y) { y.inp.checked = x[1]; }); }); row.appendChild(x[0]); });
+      P.appendChild(row);
+      c.panelButtons("OK", function () {
+        var on2 = cols.filter(function (x) { return x.inp.checked; }).map(function (x) { return x.L; });
+        if (!on2.length) { c.say("Tick at least one column.", true); return; }
+        c.closePanel(false);
+        run({ dup: { box: X.boxText(b), cols: on2, head: hd.inp.checked } }, "", "the removed rows are back");
+        c.focusGrid();
+      });
+      cols[0].inp.focus();
+      c.say("Tick the columns that Excel must compare, then click OK.");
+    }
+    function pasteValues() {
+      if (c.editing() && !c.commit()) { return; }
+      var cl = c.clip(), b = c.box();
+      if (!cl) { c.say("Copy the cells first" + (c.coarse ? " with the Copy button." : " with Ctrl + C."), true); return; }
+      var from = X.boxText({ c1: cl.c1, r1: cl.r1, c2: cl.c1 + cl.w - 1, r2: cl.r1 + cl.h - 1 }), to = X.refKey(b.c1, b.r1), end = { c1: b.c1, r1: b.r1, c2: b.c1 + cl.w - 1, r2: b.r1 + cl.h - 1 };
+      if (end.c2 > c.cfg.cols || end.r2 > c.cfg.rows) { c.say("The copied cells do not fit there. Pick a cell with more space.", true); return; }
+      run({ cp: { sheet: cl.s || 0, box: from, to: to, vals: true } }, "Pasted the values into " + X.boxText(end) + ". These cells hold no formulas now.", "the cells are as they were before Paste Values");
+    }
+    function openReplace() {
+      if (c.editing() && !c.commit()) { return; }
+      var b = c.box(), many = b.c1 !== b.c2 || b.r1 !== b.r2, where = many ? X.boxText(b) : "";
+      c.panelOpen("Find and Replace: Replace" + (many ? " (in " + where + ")" : ""), "xl-repbox");
+      var P = c.panel(), row = elx("div", "xl-panel-row"), f = field("Find what", ""), w = field("Replace with", ""), cs = tick("Match case", false), wh = tick("Match entire cell contents", false);
+      row.appendChild(f.el); row.appendChild(w.el); P.appendChild(row); P.appendChild(cs.el); P.appendChild(wh.el);
+      P.appendChild(elx("p", "xl-ce-note", many ? "Only the selected cells can change." : "Every cell on the sheet can change. To change one column only, select its cells first."));
+      function ok() {
+        if (!f.inp.value) { c.say("Type what to find first.", true); f.inp.focus(); return; }
+        if (run({ rep: { find: f.inp.value, by: w.inp.value, box: where, whole: wh.inp.checked, cased: cs.inp.checked } }, "", "the words are back as they were")) { f.inp.value = ""; w.inp.value = ""; }
+        f.inp.focus();
+      }
+      [f.inp, w.inp].forEach(function (x) { x.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } }); });
+      c.panelButtons("Replace All", ok);
+      P.querySelector(".xl-panel-cancel").textContent = "Close";
+      f.inp.focus();
+      c.say("Type both words, then click Replace All.");
+    }
+    if (hasData(c.cfg.adv) && !c.cfg.lockAll) {
+      c.scroll.addEventListener("keydown", function (e) {
+        if (!(e.ctrlKey || e.metaKey) || c.editing()) { return; }
+        if (on.replace && !e.shiftKey && /^h$/i.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); openReplace(); }
+        if (on.pvals && e.shiftKey && /^v$/i.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); pasteValues(); }
+      }, true);
+    }
+    function fileBox() {   // the text file as Notepad shows it, above the sheet
+      var d = elx("div", "xl-txtfile"), pre = elx("pre", null, doc.txt.lines.map(seen).join("\n"));
+      d.appendChild(elx("p", "xl-filename", doc.txt.name)); pre.tabIndex = 0; pre.setAttribute("aria-label", "The text file " + doc.txt.name);
+      d.appendChild(pre);
+      if (/\t/.test(doc.txt.lines.join(""))) { d.appendChild(elx("p", "xl-ce-note", "Each arrow \u2192 is a tab.")); }
+      c.root.insertBefore(d, c.root.firstChild);
+    }
 
     // --- Custom formats: a code such as dddd, with a sample of the selected cell ---
     function openCustom() {
@@ -633,7 +1022,7 @@
       doc: function () { pull(); return doc; },
       ribbon: ribbon, refresh: refresh, inputFields: inputFields, freeze: freeze,
       frozen: function (k) { var r = X.parseRef(cur().fz || "A1"), p = X.parseRef(k); return { h: sizes.h, w: sizes.w, row: p.row < r.row, col: p.col < r.col }; },
-      place: function () { callout = elx("div", "xl-callout"); callout.hidden = true; callout.setAttribute("role", "note"); c.root.appendChild(callout); },
+      place: function () { callout = elx("div", "xl-callout"); callout.hidden = true; callout.setAttribute("role", "note"); c.root.appendChild(callout); if (on.import && doc.txt && !c.cfg.lockAll) { fileBox(); } },
       onSel: function () { paintCallout(); paintTip(); },
       paint: function () {
         var s = cur();
@@ -653,6 +1042,11 @@
         if (on.rules) { h += " New Rule colours cells with your own formula. Write it for the top-left cell of the cells you select."; }
         if (on.freeze) { h += " Freeze Panes: " + t + " the cell below and to the right of what you want to keep, then " + t + " the button."; }
         if (on.notes) { h += " Comments and notes: pick a cell, then a button above the sheet. A small mark shows in the corner of the cell."; }
+        if (on.import) { h += " " + t.charAt(0).toUpperCase() + t.slice(1) + " Open to import the text file. A ' in front of digits in the formula bar means that Excel keeps them as text."; }
+        if (on.split) { h += " Text to Columns: pick the cells in one column, then " + t + " the button."; }
+        if (on.dups) { h += " Remove Duplicates: " + t + " a cell in the table, then the button."; }
+        if (on.pvals) { h += " Paste Values: copy the cells, pick where they go, then " + t + " Paste Values."; }
+        if (on.replace) { h += " Replace changes a word in the selected cells, or on the whole sheet when one cell is selected."; }
         if (on.protect) { h += " Protection: pick the cells, open Protection\u2026 and untick Locked, then " + t + " Protect Sheet."; }
         return h;
       }

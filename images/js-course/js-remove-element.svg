@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list with Milk, Eggs and Rice. The code item.remove() runs for Eggs. After that, the list has only Milk and Rice.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Remove an element from the page</text>
+  <rect x="20" y="64" width="220" height="290" rx="14" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="130" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <rect x="40" y="118" width="180" height="60" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="130" y="156" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Milk</text>
+  <rect x="40" y="192" width="180" height="60" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="130" y="230" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Eggs</text>
+  <rect x="40" y="266" width="180" height="60" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="130" y="304" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rice</text>
+  <rect x="400" y="64" width="220" height="290" rx="14" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="510" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <rect x="420" y="118" width="180" height="60" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="510" y="156" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Milk</text>
+  <rect x="420" y="192" width="180" height="60" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="510" y="230" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rice</text>
+  <path d="M250 222H390" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <text x="320" y="200" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Eggs goes</text>
+  <rect x="160" y="378" width="320" height="58" rx="10" fill="#0b1220"/>
+  <text y="416.1" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="210.8 226.4 242.0 257.6" fill="#f8fafc">item</tspan><tspan x="273.2" fill="#e2e8f0">.</tspan><tspan x="288.8 304.4 320.0 335.6 351.2 366.8" fill="#93c5fd">remove</tspan><tspan x="382.4 398.0 413.6" fill="#e2e8f0">();</tspan></text>
+</svg>

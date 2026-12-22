@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A test plan with four tests. All answers right: 3 out of 3. All answers wrong: 0 out of 3. Click the right answer twice: the score goes up once. Play again: the score is 0 and the first question is back.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A test plan</text>
+  <rect x="20" y="60" width="330" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="185" y="92" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">What I do</text>
+  <rect x="358" y="60" width="262" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="489" y="92" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">What should happen</text>
+  <rect x="20" y="118" width="330" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="36" y="158" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1. All answers right</text>
+  <rect x="358" y="118" width="262" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="374" y="158" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">3 out of 3</text>
+  <rect x="20" y="192" width="330" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="36" y="232" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2. All answers wrong</text>
+  <rect x="358" y="192" width="262" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="374" y="232" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">0 out of 3</text>
+  <rect x="20" y="266" width="330" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="36" y="306" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">3. Click right answer twice</text>
+  <rect x="358" y="266" width="262" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="374" y="306" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Score goes up once</text>
+  <rect x="20" y="340" width="330" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="36" y="380" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">4. Click Play again</text>
+  <rect x="358" y="340" width="262" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="374" y="380" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Score: 0, first question</text>
+  <text x="320" y="452" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Not the same? You found a bug!</text>
+</svg>

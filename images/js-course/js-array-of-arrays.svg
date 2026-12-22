@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>How opts[1][2] works. The first number, 1, picks the row for question 1: 6, 10, 8. The second number, 2, picks the item with index 2 in that row, which is 8.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How opts[1][2] works</text>
+  <rect x="200" y="60" width="240" height="64" rx="10" fill="#0b1220"/>
+  <text y="103.2" font-size="32" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="224.0 243.2 262.4 281.6" fill="#93c5fd">opts</tspan><tspan x="300.8" fill="#e2e8f0">[</tspan><tspan x="320.0" fill="#fca5a5">1</tspan><tspan x="339.2 358.4" fill="#e2e8f0">][</tspan><tspan x="377.6" fill="#86efac">2</tspan><tspan x="396.8" fill="#e2e8f0">]</tspan></text>
+  <text x="116" y="225" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">opts[0]</text>
+  <rect x="190" y="188" width="132" height="58" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="256" y="225" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Kyoto</text>
+  <rect x="330" y="188" width="132" height="58" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="396" y="225" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Tokyo</text>
+  <rect x="470" y="188" width="132" height="58" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="536" y="225" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Osaka</text>
+  <text x="116" y="291" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">opts[1]</text>
+  <rect x="190" y="254" width="132" height="58" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="256" y="291" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <rect x="330" y="254" width="132" height="58" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="396" y="291" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <rect x="470" y="254" width="132" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="536" y="291" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <text x="116" y="357" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">opts[2]</text>
+  <rect x="190" y="320" width="132" height="58" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="256" y="357" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Jupiter</text>
+  <rect x="330" y="320" width="132" height="58" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="396" y="357" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mars</text>
+  <rect x="470" y="320" width="132" height="58" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="536" y="357" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Earth</text>
+  <text x="256" y="174" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="396" y="174" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="536" y="174" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <text x="320" y="420" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">First number: the question (row 1)</text>
+  <text x="320" y="454" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Second number: the answer (item 2)</text>
+</svg>

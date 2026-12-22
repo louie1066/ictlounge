@@ -926,6 +926,115 @@ def section_8(alt):
     draw("js-set-interval.svg", alt["interval"], parts)
 
 
+def section_9(alt):
+    white = ("#ffffff", LINE)
+
+    def btn(x, y, w, label, col=BLUE, h=44, size=20):
+        return [box(x, y, w, h, col, rx=8), text(x + w / 2, y + h / 2 + 7, label, size=size, bold=True)]
+
+    def head(x, y, t, col, size=22):
+        return text(x, y, t, size=size, bold=True, fill=col[1])
+
+    parts = title("The plan: two views")
+    parts += [box(20, 64, 280, 320, BLUE, rx=14), head(160, 98, "Question view", BLUE), text(160, 134, "Score: 1", size=20), text(160, 168, "Capital of Japan?", size=21, bold=True)]
+    for k, t in enumerate(["Kyoto", "Tokyo", "Osaka"]):
+        parts += btn(60, 184 + k * 46, 200, t, white, 38)
+    parts += [*btn(100, 332, 120, "Next", AMBER, 40), box(396, 64, 224, 320, GREEN, rx=14), head(508, 98, "End view", GREEN), text(508, 180, "You got", size=22), text(508, 214, "2 out of 3.", size=26, bold=True), *btn(424, 270, 168, "Play again", AMBER, 48),
+              arrow("M306 180H390", width=5), text(348, 130, "after", size=19), text(348, 153, "the last", size=19), arrow("M390 300H306", width=5), text(348, 332, "play", size=19), text(348, 354, "again", size=19), note(446, "Only one view is on the page at a time.")]
+    draw("js-quiz-plan.svg", alt["plan"], parts)
+
+    parts = title("Matching arrays: same index")
+    for y, i, q, row, r, col in [(62, 0, "Capital of Japan?", ["Kyoto", "Tokyo", "Osaka"], "Tokyo", BLUE), (244, 1, "How many legs has a spider?", ["6", "10", "8"], "8", GREEN)]:
+        parts += [box(20, y, 600, 168, col, rx=14), box(34, y + 54, 58, 60, white, rx=8), text(63, y + 94, str(i), size=32, bold=True, mono=True)]
+        for k, (nm, val) in enumerate([("asks", q), ("opts", None), ("right", r)]):
+            yy = y + 14 + k * 48
+            parts.append(text(110, yy + 28, f"{nm}[{i}]", size=21, bold=True, anchor="start", mono=True, fill=col[1]))
+            if val is None:
+                for m, v in enumerate(row):
+                    parts += [box(244 + m * 122, yy, 114, 42, white, rx=6), text(301 + m * 122, yy + 28, v, size=20)]
+            else:
+                parts += [box(244, yy, 358, 42, white, rx=6), text(423, yy + 28, val, size=20, bold=k == 2)]
+    parts.append(note(450, "Question 0 needs answers 0 and right answer 0."))
+    draw("js-matching-arrays.svg", alt["arrays"], parts)
+
+    parts = title("How opts[1][2] works")
+    parts += [*dark(200, 60, 240, [("opts", FN), ("[", PUN), ("1", NUM), ("][", PUN), ("2", STR), ("]", PUN)], 32, 64)]
+    for r, row in enumerate([["Kyoto", "Tokyo", "Osaka"], ["6", "10", "8"], ["Jupiter", "Mars", "Earth"]]):
+        y = 188 + r * 66
+        parts.append(text(116, y + 37, f"opts[{r}]", size=22, bold=True, mono=True, fill=RED[1] if r == 1 else INK))
+        for k, v in enumerate(row):
+            parts += [box(190 + k * 140, y, 132, 58, GREEN if (r, k) == (1, 2) else AMBER if r == 1 else GREY, rx=8), text(256 + k * 140, y + 37, v, size=22, bold=r == 1)]
+    parts += [*[text(256 + k * 140, 174, str(k), size=22, bold=True, mono=True, fill=GREEN[1] if k == 2 else INK) for k in range(3)], text(320, 420, "First number: the question (row 1)", size=21), note(454, "Second number: the answer (item 2)", GREEN)]
+    draw("js-array-of-arrays.svg", alt["nested"], parts)
+
+    parts = title("From the arrays to the page")
+    parts += [text(155, 82, "Your arrays, q is 0", size=21, bold=True), text(490, 82, "The page", size=21, bold=True), box(362, 96, 258, 320, white, rx=14)]
+    for k, (code, v) in enumerate([("asks[q]", "Capital of Japan?"), ("opts[q][0]", "Kyoto"), ("opts[q][1]", "Tokyo"), ("opts[q][2]", "Osaka")]):
+        y = 112 + k * 76
+        col = PURPLE if not k else BLUE
+        parts += [*dark(20, y, 250, [(code.split("[")[0], FN), (code[4:], PUN)], 25, 58), arrow(f"M278 {y + 29}H374", width=5, color=col[1])]
+        parts += [text(498, y + 37, v, size=22, bold=True)] if not k else btn(386, y + 4, 210, v, BLUE, 50, 22)
+    parts.append(note(454, "Change q, and you get another question."))
+    draw("js-fill-question.svg", alt["fill"], parts)
+
+    parts = title("Checking an answer")
+    parts += [box(150, 60, 340, 62, BLUE, rx=12), text(320, 99, "The player clicks a button", size=22, bold=True), arrow("M320 126V150", width=5),
+              box(80, 156, 480, 116, AMBER, rx=14), text(320, 190, "Is this the right answer?", size=22, bold=True), *dark(130, 204, 380, [("text", C_TEXT), (" === ", PUN), ("right[q]", FN)], 24, 52),
+              arrow("M170 276V318", color=GREEN[1], width=5), text(190, 306, "yes", size=22, bold=True, anchor="start", fill=GREEN[1]), arrow("M470 276V318", color=RED[1], width=5), text(490, 306, "no", size=22, bold=True, anchor="start", fill=RED[1]),
+              box(20, 326, 290, 94, GREEN, rx=12), text(165, 364, "score++", size=24, bold=True, mono=True), text(165, 400, "Correct!", size=22), box(330, 326, 290, 94, RED, rx=12), text(475, 364, "No point", size=22, bold=True), text(475, 400, "No, it is Tokyo.", size=22), note(456, "Then turn the answer buttons off.")]
+    draw("js-check-answer.svg", alt["check"], parts)
+
+    parts = title("Turn the button off after a click")
+    for x, hd, col, shows, foot in [(16, "Always on", RED, "123", "3 points for 1 answer"), (328, "Off after 1 click", GREEN, "111", "1 point. That is fair.")]:
+        parts += [box(x, 60, 296, 300, col, rx=14), head(x + 148, 98, hd, col, 23), *btn(x + 78, 116, 140, "Tokyo", BLUE if x == 16 else GREY, 52, 22), text(x + 148, 204, "Score after each click:", size=20)]
+        for k, v in enumerate(shows):
+            cx = x + 22 + k * 86
+            parts += [text(cx + 40, 236, f"Click {k + 1}", size=19), box(cx, 246, 80, 60, white, rx=8), text(cx + 40, 287, v, size=28, bold=True)]
+        parts.append(text(x + 148, 342, foot, size=21, bold=True, fill=col[1]))
+    parts += dark(110, 384, 420, [("btn", C_TEXT), (".", PUN), ("disabled", FN), (" = ", PUN), ("true", NUM), (";", PUN)], 26, 60)
+    draw("js-disabled.svg", alt["off"], parts)
+
+    parts = title("What the Next button does")
+    parts += [*dark(220, 60, 200, [("q", C_TEXT), ("++;", PUN)], 28, 58), text(436, 97, "Add 1 to q", size=21, anchor="start"), arrow("M320 122V148", width=5),
+              box(80, 154, 480, 116, AMBER, rx=14), text(320, 188, "Is there another question?", size=22, bold=True), *dark(130, 202, 380, [("q", C_TEXT), (" < ", PUN), ("asks.length", FN)], 24, 52),
+              arrow("M170 274V318", color=GREEN[1], width=5), text(190, 306, "yes", size=22, bold=True, anchor="start", fill=GREEN[1]), arrow("M470 274V318", color=RED[1], width=5), text(490, 306, "no", size=22, bold=True, anchor="start", fill=RED[1]),
+              box(20, 326, 290, 88, GREEN, rx=12), text(165, 362, "showQ()", size=24, bold=True, mono=True), text(165, 396, "the next question", size=21), box(330, 326, 290, 88, RED, rx=12), text(475, 362, "finish()", size=24, bold=True, mono=True), text(475, 396, "the end view", size=21), note(454, "3 questions: the last index is 2.")]
+    draw("js-next-question.svg", alt["next"], parts)
+
+    parts = title("Play again resets everything")
+    for x, hd, col, rows in [(16, "At the end", RED, ["3", "2", "End"]), (376, "New game", GREEN, ["0", "0", "Question 0"])]:
+        parts += [box(x, 64, 248, 336, col, rx=14), head(x + 124, 102, hd, col, 24)]
+        for k, (nm, v) in enumerate(zip(["q", "score", "view"], rows)):
+            y = 122 + k * 90
+            parts += [text(x + 16, y + 46, nm, size=22, bold=True, anchor="start", mono=k < 2), box(x + 96, y, 138, 74, white, rx=10), text(x + 165, y + 46, v, size=32 if k < 2 else 22, bold=True)]
+    parts += [arrow("M272 236H368", width=6), text(320, 208, "again()", size=20, bold=True, mono=True), note(446, "Forget one, and the second game goes wrong.")]
+    draw("js-play-again.svg", alt["reset"], parts)
+
+    parts = title("A test plan")
+    parts += [box(20, 60, 330, 48, BLUE, rx=8), head(185, 92, "What I do", BLUE), box(358, 60, 262, 48, GREEN, rx=8), head(489, 92, "What should happen", GREEN, 21)]
+    for k, (a, b) in enumerate([("1. All answers right", "3 out of 3"), ("2. All answers wrong", "0 out of 3"), ("3. Click right answer twice", "Score goes up once"), ("4. Click Play again", "Score: 0, first question")]):
+        y = 118 + k * 74
+        parts += [box(20, y, 330, 64, white, rx=8), text(36, y + 40, a, size=21, anchor="start"), box(358, y, 262, 64, white, rx=8), text(374, y + 40, b, size=21, anchor="start")]
+    parts.append(note(452, "Not the same? You found a bug!"))
+    draw("js-test-plan.svg", alt["tests"], parts)
+
+    parts = title("Answer buttons on a phone")
+    for x, hd, col in [(60, "Hard to tap", RED), (350, "Easy to tap", GREEN)]:
+        parts += [box(x, 60, 230, 340, ("#ffffff", INK), rx=26), text(x + 115, 112, "Capital of Japan?", size=20, bold=True), text(x + 115, 436, hd, size=24, bold=True, fill=col[1])]
+        for k, t in enumerate(["Kyoto", "Tokyo", "Osaka"]):
+            parts += btn(x + 20 + k * 62, 140, 60, t, BLUE, 32, 18) if x == 60 else btn(x + 20, 140 + k * 80, 190, t, BLUE, 60, 24)
+    draw("js-phone-width.svg", alt["phone"], parts)
+
+    parts = title("Remove an element from the page")
+    for x, hd, items in [(20, "Before", ["Milk", "Eggs", "Rice"]), (400, "After", ["Milk", "Rice"])]:
+        parts += [box(x, 64, 220, 290, white, rx=14), text(x + 110, 100, hd, size=24, bold=True)]
+        for k, t in enumerate(items):
+            col = RED if t == "Eggs" else GREY
+            parts += [box(x + 20, 118 + k * 74, 180, 60, col, rx=8), text(x + 110, 156 + k * 74, t, size=24, bold=True)]
+    parts += [arrow("M250 222H390", width=6), text(320, 200, "Eggs goes", size=21, bold=True, fill=RED[1]), *dark(160, 378, 320, [("item", C_TEXT), (".", PUN), ("remove", FN), ("();", PUN)], 26, 58)]
+    draw("js-remove-element.svg", alt["remove"], parts)
+
+
 if __name__ == "__main__":
     from make_js_section2 import ALT as ALT2   # noqa: E402
     from make_js_section3 import ALT as ALT3   # noqa: E402 (after Section 2: section 3 swaps in its own ALT)
@@ -934,6 +1043,7 @@ if __name__ == "__main__":
     from make_js_section6 import ALT as ALT6   # noqa: E402
     from make_js_section7 import ALT as ALT7   # noqa: E402
     from make_js_section8 import ALT as ALT8   # noqa: E402
+    from make_js_section9 import ALT as ALT9   # noqa: E402
     section_1()
     section_2(ALT2)
     section_3(ALT3)
@@ -942,3 +1052,4 @@ if __name__ == "__main__":
     section_6(ALT6)
     section_7(ALT7)
     section_8(ALT8)
+    section_9(ALT9)

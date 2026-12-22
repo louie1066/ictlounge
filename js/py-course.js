@@ -1280,7 +1280,7 @@
     var stepsBox = lesson.querySelector("[data-pc-steps]");
     var steps = Array.prototype.slice.call(lesson.querySelectorAll("[data-pc-step]"));
     var donePanel = lesson.querySelector("[data-pc-done]");
-    var passed = steps.map(function (s, i) { return i < (progress.reached[id] || 0) || s.getAttribute("data-pc-step") === "learn"; });
+    var passed = steps.map(function (s, i) { return i < (progress.reached[id] || 0) || s.getAttribute("data-pc-step") === "learn" || s.hasAttribute("data-pc-optional"); });   // an optional task never locks Continue
     var current = 0;
 
     lesson.classList.add("pc-js");

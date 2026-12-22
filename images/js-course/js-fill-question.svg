@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>From the arrays to the page when q is 0. asks[q] goes into the question. opts[q][0], opts[q][1] and opts[q][2] go into the three answer buttons: Kyoto, Tokyo and Osaka.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From the arrays to the page</text>
+  <text x="155" y="82" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Your arrays, q is 0</text>
+  <text x="490" y="82" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The page</text>
+  <rect x="362" y="96" width="258" height="320" rx="14" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="20" y="112" width="250" height="58" rx="10" fill="#0b1220"/>
+  <text y="149.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="92.5 107.5 122.5 137.5" fill="#93c5fd">asks</tspan><tspan x="152.5 167.5 182.5" fill="#e2e8f0">[q]</tspan></text>
+  <path d="M278 141H374" fill="none" stroke="#6d28d9" stroke-width="5" marker-end="url(#a)"/>
+  <text x="498" y="149" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Capital of Japan?</text>
+  <rect x="20" y="188" width="250" height="58" rx="10" fill="#0b1220"/>
+  <text y="225.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="70.0 85.0 100.0 115.0" fill="#93c5fd">opts</tspan><tspan x="130.0 145.0 160.0 175.0 190.0 205.0" fill="#e2e8f0">[q][0]</tspan></text>
+  <path d="M278 217H374" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="386" y="192" width="210" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="491.0" y="224.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kyoto</text>
+  <rect x="20" y="264" width="250" height="58" rx="10" fill="#0b1220"/>
+  <text y="301.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="70.0 85.0 100.0 115.0" fill="#93c5fd">opts</tspan><tspan x="130.0 145.0 160.0 175.0 190.0 205.0" fill="#e2e8f0">[q][1]</tspan></text>
+  <path d="M278 293H374" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="386" y="268" width="210" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="491.0" y="300.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tokyo</text>
+  <rect x="20" y="340" width="250" height="58" rx="10" fill="#0b1220"/>
+  <text y="377.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="70.0 85.0 100.0 115.0" fill="#93c5fd">opts</tspan><tspan x="130.0 145.0 160.0 175.0 190.0 205.0" fill="#e2e8f0">[q][2]</tspan></text>
+  <path d="M278 369H374" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="386" y="344" width="210" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="491.0" y="376.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Osaka</text>
+  <text x="320" y="454" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Change q, and you get another question.</text>
+</svg>

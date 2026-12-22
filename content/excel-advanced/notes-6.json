@@ -1,0 +1,1486 @@
+{
+ "title": "Section 6 Notes: Cleaning and Combining Data",
+ "summary": "Notes for Excel Advanced Section 6: import text files, choose column types, split and combine fields, fix mistakes, remove duplicates and join two lists.",
+ "concepts": [
+  {
+   "id": "import-a-text-file",
+   "lesson": "import-a-text-file",
+   "title": "Import a text file",
+   "intro": "<p>A text file keeps its fields apart with a delimiter. Excel uses the delimiter to put each field in its own column.</p>",
+   "terms": [
+    {
+     "term": "Text file (.txt)",
+     "say": "A file that holds plain text only, with no colours and no formulas.",
+     "eg": "visits.txt"
+    },
+    {
+     "term": "Field",
+     "say": "One kind of fact, such as a name or a date. Each field gets its own column.",
+     "eg": "Name, Joined, Level"
+    },
+    {
+     "term": "Delimiter",
+     "say": "The character that separates the fields, such as a tab, comma or semicolon.",
+     "eg": "0041;Ana;Expert",
+     "mark": ";"
+    },
+    {
+     "term": "Text Import Wizard",
+     "say": "The steps Excel shows when you open a .txt file.",
+     "eg": "delimiter, column types, Finish"
+    }
+   ],
+   "steps": [
+    "Look at the file. What is between the fields?",
+    "Open the .txt file in Excel.",
+    "Choose the delimiter and take the tick off the others.",
+    "Check the preview.",
+    "Click Finish, then save as .xlsx."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/text-file-to-columns.svg",
+     "alt": "A text file with the line 0041;Ana;Expert. Each semicolon starts a new field, so 0041, Ana and Expert go in three columns",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "File > Open > Browse",
+    "note": "Change the file type from <strong>All Excel Files</strong> to <strong>Text Files</strong>, then choose the .txt file. Excel shows the wizard in <strong>three steps</strong>. This page puts them in one box."
+   },
+   "example": {
+    "title": "A playlist",
+    "intro": "<p>Click <strong>Open songs.txt</strong>, choose <strong>Semicolon</strong> and click <strong>Finish</strong>.</p>",
+    "sheet": {
+     "cells": {},
+     "cols": 4,
+     "rows": 5,
+     "adv": [
+      "import"
+     ],
+     "widths": {
+      "A": 92,
+      "B": 84,
+      "C": 76
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "txt": {
+      "name": "songs.txt",
+      "lines": [
+       "Song;Artist;Minutes",
+       "Blue Van;Tin Roof;3",
+       "Slow Rain;Nomi;5",
+       "Paper Sun;Tin Roof;4"
+      ]
+     }
+    },
+    "explain": [
+     "Each line has two semicolons, so there are three fields.",
+     "Blue Van stays in one cell, because Space is not ticked."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ticking Space for the line Blue Van;Tin Roof;3",
+     "why": "Blue and Van go in two columns.",
+     "right": "Tick only Semicolon"
+    },
+    {
+     "wrong": "Clicking Finish with one column in the preview",
+     "why": "The delimiter is wrong, so nothing is split.",
+     "right": "Try another delimiter first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The seed packets",
+     "task": "<p>Import <strong>seeds.txt</strong>, so that each field is in its own column.</p>",
+     "starter": {
+      "cells": {},
+      "cols": 4,
+      "rows": 4,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 68
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "seeds.txt",
+       "lines": [
+        "Seed/Colour/Weeks",
+        "Tomato/Red/10",
+        "Pea/Green/9"
+       ]
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Seed",
+       "B1": "Colour",
+       "C1": "Weeks",
+       "A2": "Tomato",
+       "B2": "Red",
+       "C2": "10",
+       "A3": "Pea",
+       "B3": "Green",
+       "C3": "9"
+      },
+      "cols": 4,
+      "rows": 4,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 68
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "seeds.txt",
+       "lines": [
+        "Seed/Colour/Weeks",
+        "Tomato/Red/10",
+        "Pea/Green/9"
+       ]
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>The delimiter is /. Type it in the <strong>Other</strong> box and take the tick off Tab.</p>"
+    }
+   ],
+   "remember": [
+    "Look at the file first to see which delimiter it uses.",
+    "Check the preview. If everything is in one column, you chose the wrong delimiter.",
+    "Save the file as .xlsx after you import it."
+   ]
+  },
+  {
+   "id": "choose-the-column-types",
+   "lesson": "choose-the-column-types",
+   "title": "Choose the column types",
+   "intro": "<p>During an import, you tell Excel what each column holds. This is the moment to save the zeros and get the dates right.</p>",
+   "terms": [
+    {
+     "term": "Column data format",
+     "say": "Tells Excel to treat a column as General, Text or Date.",
+     "eg": "Date: DMY"
+    },
+    {
+     "term": "Leading zero",
+     "say": "A zero at the start of a code, such as 0041.",
+     "eg": "0041",
+     "mark": "00"
+    }
+   ],
+   "steps": [
+    "Find the codes and phone numbers. Set them to Text.",
+    "Find the dates. Look for a number bigger than 12: that number is the day.",
+    "Choose DMY, MDY or YMD to match the file.",
+    "Leave the other columns as General."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/column-types.svg",
+     "alt": "The code 0041 imported in two ways. As General it becomes the number 41. As Text it stays 0041",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: plan the columns",
+    "note": "Before you click <strong>Finish</strong>, look at every column. Codes and phone numbers are <strong>Text</strong>. Dates need the order that is in the file."
+   },
+   "example": {
+    "title": "Shop phones",
+    "intro": "<p>Click <strong>Open shops.txt</strong>. Choose <strong>Comma</strong>, set Phone to <strong>Text</strong> and Opened to <strong>Date: DMY</strong>.</p>",
+    "sheet": {
+     "cells": {},
+     "cols": 4,
+     "rows": 4,
+     "adv": [
+      "import"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 72,
+      "C": 96
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "txt": {
+      "name": "shops.txt",
+      "lines": [
+       "Shop,Phone,Opened",
+       "Bakery,0288,14/02/2025",
+       "Florist,0291,03/09/2024"
+      ]
+     }
+    },
+    "explain": [
+     "14/02/2025 has 14 first, so the day is first.",
+     "With General, 0288 would be 288, and nobody could call the bakery."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Phone numbers as General",
+     "why": "Excel removes the zeros at the start.",
+     "right": "Phone numbers as Text"
+    },
+    {
+     "wrong": "12/25/2026 with DMY",
+     "why": "There is no month 25, so Excel cannot make a date.",
+     "right": "12/25/2026 with MDY"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The bus passes",
+     "task": "<p>Import <strong>passes.txt</strong>. Keep the zeros in the pass numbers. The dates have the <strong>month first</strong>.</p>",
+     "starter": {
+      "cells": {},
+      "cols": 4,
+      "rows": 4,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 64,
+       "C": 96
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "passes.txt",
+       "lines": [
+        "Pass;Name;Ends",
+        "00317;Uma;06/30/2027",
+        "00042;Vic;07/05/2027"
+       ]
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pass",
+       "B1": "Name",
+       "C1": "Ends",
+       "A2": "'00317",
+       "B2": "Uma",
+       "C2": "30/06/2027",
+       "A3": "'00042",
+       "B3": "Vic",
+       "C3": "05/07/2027"
+      },
+      "cols": 4,
+      "rows": 4,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 64,
+       "C": 96
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "txt": {
+       "name": "passes.txt",
+       "lines": [
+        "Pass;Name;Ends",
+        "00317;Uma;06/30/2027",
+        "00042;Vic;07/05/2027"
+       ]
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>06/30 shows that the month is first. The sheet shows the day first, so Uma's pass ends on 30/06/2027 and Vic's on 05/07/2027.</p>"
+    }
+   ],
+   "remember": [
+    "Import codes and phone numbers as Text, or Excel removes the leading zeros.",
+    "Choose the date order that the file uses, such as DMY. The wrong order can swap the day and the month.",
+    "A .csv file opens without the wizard, so you cannot choose the column types."
+   ]
+  },
+  {
+   "id": "split-into-fields",
+   "lesson": "split-into-fields",
+   "title": "Split into fields",
+   "intro": "<p>Text to Columns takes one column apart. Use it for a job that you do once.</p>",
+   "terms": [
+    {
+     "term": "Text to Columns",
+     "say": "Splits the text in one column into several columns.",
+     "eg": "Ana Reyes becomes Ana and Reyes"
+    },
+    {
+     "term": "Destination",
+     "say": "The first cell where the split data will go.",
+     "eg": "B2"
+    },
+    {
+     "term": "Fixed width",
+     "say": "Splits the text at set positions, not at a delimiter.",
+     "eg": "LX0417 becomes LX and 0417"
+    }
+   ],
+   "steps": [
+    "Check that the columns on the right are empty.",
+    "Select the cells to split, without the heading.",
+    "Choose Delimited, or Fixed width if there is no delimiter.",
+    "Choose the delimiter or the position.",
+    "Set the Destination, then click Finish."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/text-to-columns.svg",
+     "alt": "Ana Reyes is in A2. Text to Columns splits it at the space. With the Destination B2, Ana goes in B2 and Reyes in C2, and A2 does not change",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Data Tools > Text to Columns",
+    "note": "Step 1 asks for <strong>Delimited</strong> or <strong>Fixed width</strong>. The <strong>Destination</strong> box is in step 3."
+   },
+   "example": {
+    "title": "Rooms and floors",
+    "intro": "<p>Select <strong>A2:A4</strong> and split at the <strong>/</strong>. The Destination is <strong>B2</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Room",
+      "B1": "Floor",
+      "C1": "Door",
+      "A2": "2/14",
+      "A3": "1/03",
+      "A4": "3/20"
+     },
+     "cols": 4,
+     "rows": 5,
+     "adv": [
+      "split"
+     ],
+     "widths": {
+      "A": 64,
+      "B": 64,
+      "C": 64
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "Set the second column to Text, or 03 becomes 3.",
+     "Column A stays, because the Destination is B2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Destination A2 with data in column B",
+     "why": "The second part replaces the data in B.",
+     "right": "Destination: the first empty column"
+    },
+    {
+     "wrong": "Reyes, Ana split only at the comma",
+     "why": "There is a space before Ana.",
+     "right": "Tick Comma and Space, and treat them as one"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Dog names",
+     "task": "<p>Split <strong>A2:A4</strong> into the dog and its owner. Put them in columns B and C.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Tag",
+       "B1": "Dog",
+       "C1": "Owner",
+       "A2": "Rex:Lund",
+       "A3": "Bella:Costa",
+       "A4": "Max:Tan"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 72,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Tag",
+       "B1": "Dog",
+       "C1": "Owner",
+       "A2": "Rex:Lund",
+       "A3": "Bella:Costa",
+       "A4": "Max:Tan",
+       "B2": "Rex",
+       "C2": "Lund",
+       "B3": "Bella",
+       "C3": "Costa",
+       "B4": "Max",
+       "C4": "Tan"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 72,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>The delimiter is a colon. Type it in the Other box.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Product codes",
+     "task": "<p>Each code has <strong>three letters</strong> and then a number. Split <strong>A2:A3</strong> into columns B and C, and keep the zeros.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Type",
+       "C1": "Number",
+       "A2": "CUP0081",
+       "A3": "JUG0410"
+      },
+      "cols": 4,
+      "rows": 4,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 64,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Type",
+       "C1": "Number",
+       "A2": "CUP0081",
+       "A3": "JUG0410",
+       "B2": "CUP",
+       "C2": "'0081",
+       "B3": "JUG",
+       "C3": "'0410"
+      },
+      "cols": 4,
+      "rows": 4,
+      "adv": [
+       "split"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 64,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Use Fixed width, split after character 3, and set the second column to Text.</p>"
+    }
+   ],
+   "remember": [
+    "Leave enough empty columns on the right, or the split data can replace what is there.",
+    "Text to Columns replaces the original column unless you change the Destination.",
+    "Text to Columns does not update. If the original text changes, split it again."
+   ]
+  },
+  {
+   "id": "combine-fields",
+   "lesson": "combine-fields",
+   "title": "Combine fields",
+   "intro": "<p>Join the fields in a helper column, then turn the formulas into values.</p>",
+   "terms": [
+    {
+     "term": "Helper column",
+     "say": "An extra column that holds a formula while you work.",
+     "eg": "=B2&\" \"&A2"
+    },
+    {
+     "term": "Paste Values",
+     "say": "Pastes the answers without the formulas.",
+     "eg": "Ana Reyes, not =A2&\" \"&B2"
+    }
+   ],
+   "steps": [
+    "Join the fields with & in an empty column.",
+    "Fill the formula down.",
+    "Copy the helper column.",
+    "Paste Values into the same cells.",
+    "Now you can delete the original columns."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/paste-values.svg",
+     "alt": "Before Paste Values, C2 holds a formula that needs A2 and B2. After it, C2 holds the text Ana Reyes, so columns A and B can be deleted",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Paste > Values",
+    "win": "Ctrl + Shift + V",
+    "note": "In <strong>older Excel</strong>, use <strong>Paste Special > Values</strong>. On a Mac, press <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>V</kbd> to open Paste Special."
+   },
+   "example": {
+    "title": "Street and number",
+    "intro": "<p>Copy <strong>C2:C3</strong>, then click <strong>Paste Values</strong>. Look at the formula bar before and after.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Street",
+      "B1": "Number",
+      "C1": "Address",
+      "A2": "Mill Lane",
+      "B2": "4",
+      "A3": "Oak Road",
+      "B3": "19",
+      "C2": "=B2&\" \"&A2",
+      "C3": "=B3&\" \"&A3"
+     },
+     "cols": 4,
+     "rows": 4,
+     "adv": [
+      "pvals"
+     ],
+     "widths": {
+      "A": 88,
+      "B": 72,
+      "C": 108
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true
+    },
+    "explain": [
+     "Before, C2 holds a formula.",
+     "After, C2 holds the text 4 Mill Lane."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=A2&B2 for a full name",
+     "why": "There is no space: AnaReyes.",
+     "right": "=A2&\" \"&B2"
+    },
+    {
+     "wrong": "Deleting column A while C2 holds =A2&B2",
+     "why": "The formula shows #REF!.",
+     "right": "Paste the values first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Exam codes",
+     "task": "<p>In <strong>C2:C4</strong>, join the subject and the paper with a slash, such as <strong>ICT/2</strong>. Then turn the formulas into values.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Subject",
+       "B1": "Paper",
+       "C1": "Code",
+       "A2": "ICT",
+       "B2": "2",
+       "A3": "ART",
+       "B3": "1",
+       "A4": "BIO",
+       "B4": "4"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Subject",
+       "B1": "Paper",
+       "C1": "Code",
+       "A2": "ICT",
+       "B2": "2",
+       "A3": "ART",
+       "B3": "1",
+       "A4": "BIO",
+       "B4": "4",
+       "C2": "ICT/2",
+       "C3": "ART/1",
+       "C4": "BIO/4"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Type =A2&amp;\"/\"&amp;B2 and fill it down. Then copy C2:C4 and paste the values into the same place.</p>"
+    }
+   ],
+   "remember": [
+    "Use &amp; to combine fields, and add the space or dash yourself.",
+    "Paste the values before you delete the original columns, or the formulas show #REF!."
+   ]
+  },
+  {
+   "id": "find-and-fix-mistakes",
+   "lesson": "find-and-fix-mistakes",
+   "title": "Find and fix mistakes",
+   "intro": "<p>Excel treats two spellings as two different things. Clean the data before you count, sort or look anything up.</p>",
+   "terms": [
+    {
+     "term": "Data cleaning",
+     "say": "Finding and fixing mistakes in data before you use it.",
+     "eg": "Med becomes Medium"
+    },
+    {
+     "term": "Inconsistent data",
+     "say": "The same thing written in different ways, such as Yes, Y and yes.",
+     "eg": "Medium, Med, M"
+    },
+    {
+     "term": "Replace All",
+     "say": "Changes every match in one go.",
+     "eg": "Find Med, replace with Medium"
+    }
+   ],
+   "steps": [
+    "Make a copy of the sheet.",
+    "Open a filter list to see every spelling.",
+    "Choose one correct spelling.",
+    "Use Replace All for each wrong one.",
+    "Use TRIM and Paste Values for extra spaces."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/replace-whole-cell.svg",
+     "alt": "Replace Med with Medium. Without the tick, Med becomes Medium, but Medium becomes Mediumium. With Match entire cell contents, only the cell that holds just Med changes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Find & Select > Replace",
+    "win": "Ctrl + H",
+    "note": "Click <strong>Options</strong> to see <strong>Match case</strong> and <strong>Match entire cell contents</strong>. On a Mac, press <kbd>Control</kbd> + <kbd>H</kbd>."
+   },
+   "example": {
+    "title": "Pets",
+    "intro": "<p>Select <strong>A2:A6</strong>. Replace <strong>Cats</strong> with <strong>Cat</strong>, and <strong>Kitty</strong> with <strong>Cat</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pet",
+      "A2": "Cat",
+      "A3": "Cats",
+      "A4": "Dog",
+      "A5": "Kitty",
+      "A6": "Cat",
+      "C1": "Cats counted",
+      "C2": "=COUNTIF(A2:A6,\"Cat\")"
+     },
+     "cols": 4,
+     "rows": 7,
+     "adv": [
+      "replace"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 32,
+      "C": 116
+     },
+     "bold": [
+      "A1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "Before you clean the list, the count is 2.",
+     "After both changes, the count is 4."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Replace No with None on the whole sheet",
+     "why": "Nora and November change too.",
+     "right": "Select the column and tick Match entire cell contents"
+    },
+    {
+     "wrong": "Cleaning the only copy",
+     "why": "If a change goes wrong later, the original is gone.",
+     "right": "Make a copy of the sheet first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Countries",
+     "task": "<p>Change <strong>B2:B6</strong>, so that every row says <strong>Brazil</strong> or <strong>Peru</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Country",
+       "A2": "Rui",
+       "B2": "Brazil",
+       "A3": "Ines",
+       "B3": "BR",
+       "A4": "Luz",
+       "B4": "Peru",
+       "A5": "Caio",
+       "B5": "BR",
+       "A6": "Bruna",
+       "B6": "Brasil"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "replace"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Country",
+       "A2": "Rui",
+       "B2": "Brazil",
+       "A3": "Ines",
+       "B3": "Brazil",
+       "A4": "Luz",
+       "B4": "Peru",
+       "A5": "Caio",
+       "B5": "Brazil",
+       "A6": "Bruna",
+       "B6": "Brazil"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "replace"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Match entire cell contents matters here. Without it, the BR in <strong>Br</strong>azil changes too.</p>"
+    }
+   ],
+   "remember": [
+    "Keep a copy of the original data before you clean it.",
+    "Use a filter list to see every different spelling in a column.",
+    "Replace All can change part of a longer word. Tick \"Match entire cell contents\" to change whole cells only."
+   ]
+  },
+  {
+   "id": "remove-duplicates",
+   "lesson": "remove-duplicates",
+   "title": "Remove duplicates",
+   "intro": "<p>Remove Duplicates deletes every repeat and keeps the first record. Decide first what makes two records the same.</p>",
+   "terms": [
+    {
+     "term": "Duplicate",
+     "say": "A record that is in the list more than once.",
+     "eg": "Ana, Art and Ana, Art"
+    },
+    {
+     "term": "Remove Duplicates",
+     "say": "Deletes repeated rows and keeps the first one.",
+     "eg": "Data > Remove Duplicates"
+    },
+    {
+     "term": "Unique field",
+     "say": "A field that is different for every record, such as a member number.",
+     "eg": "0041, 0058, 0107"
+    }
+   ],
+   "steps": [
+    "Clean the data first.",
+    "Count the rows.",
+    "Click a cell in the table and open the tool.",
+    "Tick a unique field, or tick every column.",
+    "Read the message and count again."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/which-columns-match.svg",
+     "alt": "The same list compared in two ways. Compare Name only and a real person is lost, because two people are called Mei Tan. Compare No only and just the repeated member 14 is removed",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Data Tools > Remove Duplicates",
+    "note": "To look before you delete, use <strong>Home > Conditional Formatting > Highlight Cells Rules > Duplicate Values</strong>. It colours the repeated values."
+   },
+   "example": {
+    "title": "Library cards",
+    "intro": "<p>Click a cell in the table, then <strong>Remove Duplicates</strong>. Tick only <strong>Card</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Card",
+      "B1": "Name",
+      "A2": "L3",
+      "B2": "Tess",
+      "A3": "L8",
+      "B3": "Omar",
+      "A4": "L3",
+      "B4": "Tess B.",
+      "A5": "L9",
+      "B5": "Tess"
+     },
+     "cols": 4,
+     "rows": 6,
+     "adv": [
+      "dups"
+     ],
+     "widths": {
+      "A": 64,
+      "B": 80
+     },
+     "bold": [
+      "A1",
+      "B1"
+     ]
+    },
+    "explain": [
+     "Card L3 is there twice, so its second row goes.",
+     "The Tess with card L9 is another person. She stays."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ticking only Name in a list of people",
+     "why": "Two people with the same name become one.",
+     "right": "Tick the ID, or every column"
+    },
+    {
+     "wrong": "Removing duplicates before you clean",
+     "why": "Oak Rd and Oak Road both stay.",
+     "right": "Clean, then remove duplicates"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The quiz teams",
+     "task": "<p>Every team should be in the list once. Remove the repeats. Two teams have the same <strong>captain</strong>, and both are real.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Team",
+       "B1": "Captain",
+       "A2": "Owls",
+       "B2": "Jude",
+       "A3": "Foxes",
+       "B3": "Mia",
+       "A4": "OWLS",
+       "B4": "Jude",
+       "A5": "Hawks",
+       "B5": "Jude",
+       "A6": "Foxes",
+       "B6": "Mia K."
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "dups"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 80
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Team",
+       "B1": "Captain",
+       "A2": "Owls",
+       "B2": "Jude",
+       "A3": "Foxes",
+       "B3": "Mia",
+       "A4": "Hawks",
+       "B4": "Jude"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "dups"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 80
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Tick only Team. OWLS and Owls count as the same, and the first one stays.</p>"
+    }
+   ],
+   "remember": [
+    "Clean the data first. \"Ana\" and \"Ana \" with an extra space do not count as duplicates.",
+    "Only the columns you tick are compared, but the whole row of the list is removed.",
+    "Two people can have the same name. Tick a unique field, or tick every column.",
+    "Capital letters make no difference: ANA and Ana count as duplicates."
+   ]
+  },
+  {
+   "id": "bring-two-sources-together",
+   "lesson": "bring-two-sources-together",
+   "title": "Bring two sources together",
+   "intro": "<p>To get more <strong>rows</strong>, append one list to the other. To get more <strong>columns</strong>, match the records with a lookup.</p>",
+   "terms": [
+    {
+     "term": "Append",
+     "say": "To add the records from one list under another list.",
+     "eg": "4 rows + 3 rows = 7 rows"
+    },
+    {
+     "term": "Shared field",
+     "say": "A field that is in both lists, used to match the records.",
+     "eg": "the member number"
+    },
+    {
+     "term": "Unmatched record",
+     "say": "A record that is in one list but not in the other.",
+     "eg": "Not paid"
+    }
+   ],
+   "steps": [
+    "Decide: more rows or more columns?",
+    "More rows: check the column order, then copy the second list without its headings.",
+    "More columns: find the shared field and check that it has the same type in both lists.",
+    "Use a lookup with a message for missing records.",
+    "Check from the other list too."
+   ],
+   "images": [
+    {
+     "src": "excel-advanced/two-ways-to-combine.svg",
+     "alt": "Two ways to combine lists. Append puts the rows of one list under the other. Match uses a shared field to bring in a new column",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Data Tools > Consolidate",
+    "note": "Consolidate is a different tool. It adds up the numbers from tables that have the same layout, such as one sheet for each month."
+   },
+   "example": {
+    "title": "Who has a key?",
+    "intro": "<p>The formulas in C look for each number on the Keys sheet.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "No",
+      "B1": "Name",
+      "C1": "Key",
+      "A2": "N1",
+      "B2": "Ali",
+      "A3": "N2",
+      "B3": "Bea",
+      "A4": "N3",
+      "B4": "Cem",
+      "C2": "=XLOOKUP(A2,Keys!$A$2:$A$3,Keys!$B$2:$B$3,\"No key\")",
+      "C3": "=XLOOKUP(A3,Keys!$A$2:$A$3,Keys!$B$2:$B$3,\"No key\")",
+      "C4": "=XLOOKUP(A4,Keys!$A$2:$A$3,Keys!$B$2:$B$3,\"No key\")"
+     },
+     "cols": 4,
+     "rows": 5,
+     "adv": [
+      "pvals",
+      "f4"
+     ],
+     "widths": {
+      "A": 52,
+      "B": 64,
+      "C": 84
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "fill": true,
+     "other": {
+      "name": "Keys",
+      "tab": "Staff",
+      "cells": {
+       "A1": "No",
+       "B1": "Key",
+       "A2": "N3",
+       "B2": "Gym",
+       "A3": "N1",
+       "B3": "Hall"
+      },
+      "cols": 4,
+      "rows": 5,
+      "edit": true,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 52,
+       "B": 64
+      },
+      "dv": [],
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {}
+      }
+     },
+     "dv": [],
+     "named": {},
+     "state": {
+      "fz": "",
+      "unlocked": [],
+      "prot": false,
+      "notes": {},
+      "wprot": false
+     }
+    },
+    "explain": [
+     "The lists are in a different order. That does not matter for a lookup.",
+     "Bea is an unmatched record."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Matching on Name",
+     "why": "Two people can have the same name, and both get the first answer.",
+     "right": "Match on the number"
+    },
+    {
+     "wrong": "Pasting the headings again",
+     "why": "The word Name is now a record in the middle of the list.",
+     "right": "Copy from row 2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two stalls",
+     "task": "<p>Append the sales on the <strong>Stall B</strong> sheet to the list on the <strong>Stall A</strong> sheet.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "A2": "Cards",
+       "B2": "12",
+       "A3": "Mugs",
+       "B3": "5"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Stall B",
+       "tab": "Stall A",
+       "cells": {
+        "A1": "Item",
+        "B1": "Sold",
+        "A2": "Bags",
+        "B2": "7",
+        "A3": "Pens",
+        "B3": "20"
+       },
+       "cols": 4,
+       "rows": 6,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 76,
+        "B": 64
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "A2": "Cards",
+       "B2": "12",
+       "A3": "Mugs",
+       "B3": "5",
+       "A4": "Bags",
+       "B4": "7",
+       "A5": "Pens",
+       "B5": "20"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "pvals"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Stall B",
+       "tab": "Stall A",
+       "cells": {
+        "A1": "Item",
+        "B1": "Sold",
+        "A2": "Bags",
+        "B2": "7",
+        "A3": "Pens",
+        "B3": "20"
+       },
+       "cols": 4,
+       "rows": 6,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 76,
+        "B": 64
+       },
+       "dv": [],
+       "state": {
+        "fz": "",
+        "unlocked": [],
+        "prot": false,
+        "notes": {}
+       }
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Copy A2:B3 on Stall B, then paste into A4 on Stall A.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Lost parcels",
+     "task": "<p>In <strong>B2:B4</strong>, show the shelf for each parcel from the <strong>Shelves</strong> sheet. If it is not there, show <strong>Lost</strong>. The codes are text on this sheet and numbers on the other one.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Shelf",
+       "A2": "'0072",
+       "A3": "'0105",
+       "A4": "'0088"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "pvals",
+       "f4"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 72
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Shelves",
+       "tab": "Parcels",
+       "cells": {
+        "A1": "Parcel",
+        "B1": "Shelf",
+        "A2": "88",
+        "B2": "D",
+        "A3": "72",
+        "B3": "A"
+       },
+       "cols": 4,
+       "rows": 5,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 72,
+        "B": 64
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Shelf",
+       "A2": "'0072",
+       "A3": "'0105",
+       "A4": "'0088",
+       "B2": "=XLOOKUP(VALUE(A2),Shelves!$A$2:$A$3,Shelves!$B$2:$B$3,\"Lost\")",
+       "B3": "=XLOOKUP(VALUE(A3),Shelves!$A$2:$A$3,Shelves!$B$2:$B$3,\"Lost\")",
+       "B4": "=XLOOKUP(VALUE(A4),Shelves!$A$2:$A$3,Shelves!$B$2:$B$3,\"Lost\")"
+      },
+      "cols": 4,
+      "rows": 5,
+      "adv": [
+       "pvals",
+       "f4"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 72
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Shelves",
+       "tab": "Parcels",
+       "cells": {
+        "A1": "Parcel",
+        "B1": "Shelf",
+        "A2": "88",
+        "B2": "D",
+        "A3": "72",
+        "B3": "A"
+       },
+       "cols": 4,
+       "rows": 5,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 72,
+        "B": 64
+       },
+       "dv": [],
+       "state": {
+        "fz": "",
+        "unlocked": [],
+        "prot": false,
+        "notes": {}
+       }
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>VALUE turns the text 0072 into the number 72, so the two lists match.</p>"
+    }
+   ],
+   "remember": [
+    "Put the columns in the same order before you append one list to another.",
+    "Match on a unique field, not on a name.",
+    "The shared field must be the same type in both lists: the text 0041 does not match the number 41.",
+    "Check both ways. Each list can have records that the other one does not."
+   ]
+  }
+ ]
+}
