@@ -435,9 +435,141 @@ def section_4():
     write("reset-a-slide", "A slide with three fonts and three colours becomes tidy after Reset. Reset changes fonts, sizes, colours, bold, alignment and the place of the boxes. It does not change your words, the theme or the background", p)
 
 
+def section_5():
+    import make_powerpoint_pics as new
+    import make_word_pics as old
+
+    def draw(name, x, y, w, h=None, crop=(0, 0, 0, 0), op=1.0):   # one of our pictures. h: another height stretches it. crop: percent hidden at the left, top, right and bottom
+        m = new if name in new.P else old
+        W, H = (n * 100 for n in m.SIZES[name])
+        l, t, r, b = (crop[0] * W / 100, crop[1] * H / 100, crop[2] * W / 100, crop[3] * H / 100)
+        h = h or w * (H - t - b) / (W - l - r)
+        return f'<svg x="{x}" y="{y}" width="{w}" height="{h:.1f}" viewBox="{l:g} {t:g} {W - l - r:g} {H - t - b:g}" preserveAspectRatio="none" opacity="{op}">{"".join(m.P[name])}</svg>'
+
+    def handles(x, y, w, h, r=7, only=None, col="#ffffff"):
+        pts = {"nw": (0, 0), "n": (.5, 0), "ne": (1, 0), "e": (1, .5), "se": (1, 1), "s": (.5, 1), "sw": (0, 1), "w": (0, .5)}
+        return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#3f4a59" stroke-width="2.5"/>'] + [f'<circle cx="{x + a * w:.0f}" cy="{y + b * h:.0f}" r="{r}" fill="{col if not only or k in only else "#ffffff"}" stroke="#3f4a59" stroke-width="2.5"/>' for k, (a, b) in pts.items()]
+
+    def tick(x, y, good, r=17):
+        return [f'<circle cx="{x}" cy="{y}" r="{r}" fill="{GREEN[1] if good else RED[1]}"/>', f'<path d="M{x - 8} {y}l6 7 10-14" fill="none" stroke="#ffffff" stroke-width="4"/>' if good else f'<path d="M{x - 7} {y - 7}l14 14m0-14l-14 14" stroke="#ffffff" stroke-width="4"/>']
+
+    def step(x, y, n):
+        return [f'<circle cx="{x}" cy="{y}" r="19" fill="{PP}"/>', text(x, y + 7, n, size=20, bold=True, fill="#ffffff")]
+
+    # Course page picture
+    write("section-5-pictures", "A slide called Penguins with two lines of text on the left and a picture of a penguin on the right. The picture is selected and has round handles", [
+        text(240, 38, "A picture helps people remember", size=25, bold=True), slide(36, 58, 408, LINE, 4), text(62, 112, "Penguins", size=32, anchor="start", bold=True),
+        *[q for k, t in enumerate(("They cannot fly", "They swim fast")) for q in (f'<circle cx="68" cy="{158 + k * 40}" r="4.5" fill="{INK}"/>', text(82, 166 + k * 40, t, size=24, anchor="start"))],
+        draw("penguin", 290, 82, 134), *handles(290, 82, 134, 179), text(240, 322, "Insert, resize, move and crop", size=22)], h=340, w=480)
+
+    # 1. Insert a picture
+    p = [text(320, 38, "The picture goes into the empty box", size=26, bold=True)]
+    for x, done in ((20, False), (350, True)):
+        p += [slide(x, 150, 270, LINE, 3), text(x + 16, 182, "Smoky, our cat", size=20, anchor="start", bold=True), *bars(x + 18, 206, [92, 70, 84], 24, 9), dashed(x + 14, 194, 112, 94)]
+        p += [draw("cat", x + 148, 194, 96)] if done else [dashed(x + 140, 194, 114, 94, PP), text(x + 197, 248, "empty", size=19)]
+    p += [arrow("M298 226H342", color=PP, width=6), text(155, 334, "Before", size=22, bold=True), text(485, 334, "After", size=22, bold=True),
+          *step(150, 90, "1"), text(178, 98, "Insert", size=24, anchor="start", bold=True), *step(296, 90, "2"), text(324, 98, "Pictures", size=24, anchor="start", bold=True),
+          box(60, 364, 520, 92, AMBER, rx=10), text(320, 402, "No empty box on the slide?", size=22, bold=True), text(320, 434, "Then you put the picture in its place yourself.", size=20)]
+    write("insert-a-picture", "Insert, then Pictures. Before: a slide with text on the left and an empty box on the right. After: a picture of a cat is in the empty box. If there is no empty box, you put the picture in its place yourself", p)
+
+    # 2. The Picture Format tab
+    p = [text(320, 38, "Click the picture, and a new tab shows", size=26, bold=True), f'<rect x="12" y="58" width="616" height="150" rx="8" fill="#f8fafc" stroke="{LINE}" stroke-width="3"/>', f'<path d="M12 98V66a8 8 0 0 1 8-8h600a8 8 0 0 1 8 8v32z" fill="#e2e8f0"/>']
+    p += [text(x, 85, t, size=20, bold=t == "Picture Format", fill=PP if t == "Picture Format" else INK) for x, t in ((52, "Home"), (132, "Insert"), (216, "Design"), (314, "View"), (470, "Picture Format"))]
+    p += [f'<path d="M392 95H548" stroke="{PP}" stroke-width="5"/>', *[q for x, w, t in ((26, 150, "Reset Picture"), (188, 104, "Alt Text"), (304, 86, "Crop"), (402, 212, "Height and Width")) for q in (box(x, 122, w, 62, BLUE, rx=8, sw=2), text(x + w / 2, 160, t, size=20, bold=True))],
+          slide(40, 236, 330, LINE, 3), text(60, 278, "Our apple tree", size=24, anchor="start", bold=True), draw("apple", 150, 296, 108), *handles(150, 296, 108, 108), f'<path d="M232 372l0 44 11-10 9 20 9-4-9-19h15z" fill="{INK}" stroke="#ffffff" stroke-width="2"/>',
+          text(504, 288, "The line and the", size=20), text(504, 314, "circles show that", size=20), text(504, 340, "the picture is", size=20), text(504, 366, "selected.", size=20, bold=True), text(504, 412, "Click beside it, and", size=20), text(504, 438, "the tab goes away.", size=20)]
+    write("picture-format-tab", "The ribbon with one more tab called Picture Format, which has Reset Picture, Alt Text, Crop, Height and Width. Below it, a slide with an apple that is selected: it has a line and eight circles around it", p)
+
+    # 3. Corner or side
+    p = [text(320, 38, "Which handle do you drag?", size=26, bold=True)]
+    for x, good, t, only in ((20, True, "A corner", ("nw", "ne", "se", "sw")), (330, False, "A side", ("n", "e", "s", "w"))):
+        w, h = (256, 192) if good else (280, 120)
+        p += [box(x, 60, 290, 394, GREEN if good else RED, rx=12), *tick(x + 34, 92, good), text(x + 160, 100, t, size=25, bold=True), draw("frog", x + 65, 122, 160), *handles(x + 65, 122, 160, 120, 8, only, PP),
+              draw("frog", x + 85, 272, 120, 90) if good else draw("frog", x + 10, 272, 270, 90), text(x + 145, 398, "Smaller," if good else "Wider, but", size=21), text(x + 145, 426, "and still the same frog" if good else "the frog looks squashed", size=21)]
+    write("corner-or-side-handles", "Two frogs with handles. Dragging a corner handle makes the frog smaller and it still looks right. Dragging a side handle makes the frog wide and squashed", p)
+
+    # 4. Stretched and correct
+    p = [text(320, 38, "Keep the proportions", size=26, bold=True)]
+    for x, w, h, good, a, b in ((44, 150, 200, True, "6 cm wide", "8 cm high"), (252, 75, 200, False, "3 cm wide", "8 cm high"), (386, 210, 140, False, "12 cm wide", "8 cm high")):
+        h = 200
+        p += [draw("penguin", x, 70, w, h), f'<rect x="{x}" y="70" width="{w}" height="{h}" fill="none" stroke="{LINE}" stroke-width="2.5"/>', text(x + w / 2, 302, a, size=20), text(x + w / 2, 328, b, size=20), *tick(x + w / 2, 362, good)]
+    p += [box(40, 396, 560, 66, AMBER, rx=10), text(320, 437, "Width and height must change together.", size=23, bold=True)]
+    write("stretched-and-correct", "Three penguins that are all 8 cm high. The first is 6 cm wide and looks right. The second is 3 cm wide and looks too thin. The third is 12 cm wide and looks too fat. Width and height must change together", p)
+
+    # 5. Big enough to see
+    p = [text(320, 38, "Can people at the back see it?", size=26, bold=True)]
+    for x, good in ((20, False), (330, True)):
+        p += [slide(x, 62, 290, LINE, 4), text(x + 18, 98, "Lighthouses", size=22, anchor="start", bold=True), *bars(x + 20, 124, [104, 84, 96], 26, 10), draw("lighthouse", x + 220, 160, 27) if not good else draw("lighthouse", x + 176, 84, 98), *tick(x + 145, 264, good),
+              *[q for k in range(3) for q in person(x + 52 + k * 92, 316, 0.72)]]
+    p += [text(165, 420, "Too small.", size=22, bold=True), text(165, 450, "\u201cWhat is that?\u201d", size=21), text(475, 420, "Big and clear.", size=22, bold=True), text(475, 450, "\u201cA lighthouse!\u201d", size=21)]
+    write("big-enough-to-see", "Two slides about lighthouses with people watching. On the first slide the picture is tiny and people ask what it is. On the second slide the lighthouse is big and clear", p)
+
+    # 6. Smart guides
+    red = '<path d="{}" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="9 7"/>'
+    p = [text(320, 38, "Smart guides help you line things up", size=26, bold=True), slide(70, 60, 500, LINE, 4), text(96, 106, "At the market", size=28, anchor="start", bold=True), draw("apple", 130, 150, 140), draw("flower", 372, 150, 117), *handles(372, 150, 117, 140),
+         red.format("M90 150H556"), red.format("M90 290H556"), f'<path d="M432 230l0 48 12-11 10 22 10-5-10-20h16z" fill="{INK}" stroke="#ffffff" stroke-width="2"/>',
+         box(40, 366, 560, 92, AMBER, rx=10), text(320, 404, "The red dashed lines say:", size=22, bold=True), text(320, 436, "both pictures have the same top and the same bottom.", size=20)]
+    write("smart-guides", "A slide with an apple and a flower. While the flower moves, two red dashed lines show that both pictures have the same top and the same bottom", p)
+
+    # 7. Nudge
+    p = [text(320, 38, "Tiny moves with the arrow keys", size=26, bold=True), draw("sun", 70, 100, 200), *handles(70, 100, 200, 200), draw("sun", 370, 100, 200, op=0.3), draw("sun", 386, 100, 200), *handles(386, 100, 200, 200), arrow("M290 200H352", color=PP, width=6),
+         text(170, 336, "Click the picture.", size=21), text(478, 336, "It moves a tiny bit.", size=21), *key(290, 372, "\u2191", 60, 40, 24), *key(222, 420, "\u2190", 60, 40, 24), *key(290, 420, "\u2193", 60, 40, 24), *key(358, 420, "\u2192", 60, 40, 24, ("#fde8e1", PP))]
+    write("nudge-with-the-arrow-keys", "A picture of a sun is selected. After one press of the right arrow key it is a tiny bit further to the right", p)
+
+    # 8. Crop
+    p = [text(320, 38, "Crop: hide what you do not need", size=26, bold=True), draw("dog", 30, 66, 340, op=0.35), draw("dog", 30 + 136, 66, 204, crop=(40, 0, 0, 0)), f'<rect x="166" y="66" width="204" height="194" fill="none" stroke="#111111" stroke-width="3"/>',
+         *[f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#111111" stroke="#ffffff" stroke-width="1.5"/>' for x, y, w, h in ((161, 142, 10, 42), (365, 142, 10, 42), (247, 61, 42, 10), (247, 255, 42, 10))], arrow("M92 162H150", color=PP, width=7),
+         arrow("M388 162H424", color=PP, width=6), draw("dog", 434, 74, 186, crop=(40, 0, 0, 0)), text(200, 300, "Drag a black handle inwards.", size=21), text(527, 300, "Only the dog", size=21),
+         box(30, 330, 280, 126, BLUE, rx=10), text(170, 366, "Resize", size=23, bold=True), text(170, 398, "all of the picture,", size=20), text(170, 426, "bigger or smaller", size=20), box(330, 330, 280, 126, GREEN, rx=10), text(470, 366, "Crop", size=23, bold=True), text(470, 398, "a part of the picture,", size=20), text(470, 426, "the rest is hidden", size=20)]
+    write("crop-a-picture", "A picture of a rubbish bin and a dog. A black crop handle at the left is dragged inwards, so the bin is hidden and only the dog is left. Resize changes all of the picture. Crop hides a part of it", p)
+
+    # 9. Cropped parts stay in the file
+    p = [text(320, 38, "Hidden, but not gone", size=26, bold=True), text(120, 82, "On your slide", size=21, bold=True), draw("dog", 40, 98, 160, crop=(40, 0, 0, 0)), text(424, 82, "In the file", size=21, bold=True), draw("dog", 290, 98, 268), f'<rect x="290" y="98" width="107" height="153" fill="none" stroke="#d11a1a" stroke-width="4" stroke-dasharray="9 6"/>',
+         text(343, 278, "still there", size=20, fill="#b91c1c", bold=True), *step(50, 330, "1"), text(82, 338, "Picture Format", size=21, anchor="start", bold=True), text(238, 338, "> Compress Pictures", size=21, anchor="start"), *step(50, 380, "2"), text(82, 388, "Tick", size=21, anchor="start"), text(130, 388, "Delete cropped areas of pictures", size=21, anchor="start", bold=True),
+         *step(50, 430, "3"), text(82, 438, "Click OK and save the file. Now they are gone.", size=21, anchor="start")]
+    write("cropped-parts-stay-in-the-file", "On the slide you see only the dog. In the file the rubbish bin is still there. To delete it, choose Picture Format, then Compress Pictures, tick Delete cropped areas of pictures, click OK and save", p)
+
+    # 10. Alt text read aloud
+    p = [text(320, 38, "Alt text puts the picture into words", size=26, bold=True), draw("giraffe", 40, 70, 150), arrow("M206 180H254", color=PP, width=6), box(266, 90, 350, 170, AMBER, rx=10), text(441, 126, "Alt Text", size=23, bold=True),
+         *[text(441, 162 + k * 30, t, size=21) for k, t in enumerate(("A giraffe stands on", "green grass in the sun,", "beside a small tree."))], arrow("M441 272V316", color=PP, width=6),
+         *person(110, 352, 1.15), f'<path d="M78 350a34 34 0 0 1 66 0" fill="none" stroke="{PP}" stroke-width="7"/><rect x="68" y="344" width="16" height="28" rx="7" fill="{PP}"/><rect x="137" y="344" width="16" height="28" rx="7" fill="{PP}"/>',
+         box(222, 326, 394, 116, BLUE, rx=10), text(419, 368, "A screen reader says it aloud,", size=21, bold=True), text(419, 402, "so everyone knows what is there.", size=21), f'<path d="M210 356q-14 20 0 40M194 346q-22 30 0 60" fill="none" stroke="{BLUE[1]}" stroke-width="5" stroke-linecap="round"/>']
+    write("alt-text-read-aloud", "A picture of a giraffe has the alt text: A giraffe stands on green grass in the sun, beside a small tree. A screen reader says it aloud to a person with headphones", p)
+
+    # 11. Good and weak alt text
+    p = [text(320, 38, "Good and weak alt text", size=26, bold=True), draw("penguin", 24, 96, 180), f'<rect x="24" y="96" width="180" height="240" fill="none" stroke="{LINE}" stroke-width="2.5"/>']
+    for k, (good, a, b) in enumerate(((False, "\u201cIMG_0042.png\u201d", "a file name"), (False, "\u201cImage of a penguin\u201d", "people know it is an image"), (False, "\u201cPenguin\u201d", "too short"), (True, "\u201cA penguin with a red", "scarf stands on the ice\u201d"))):
+        y = 70 + k * 96
+        p += [box(226, y, 394, 80, GREEN if good else RED, rx=10, sw=2), *tick(256, y + 40, good), text(288, y + 34, a, size=22, anchor="start", bold=True), text(288, y + 62, b, size=22 if good else 19, anchor="start", bold=good)]
+    p += [text(114, 372, "What matters", size=21, bold=True), text(114, 400, "in this picture?", size=21)]
+    write("good-and-weak-alt-text", "A penguin with a red scarf. Weak alt texts are a file name, Image of a penguin, and the single word Penguin. Good alt text is: A penguin with a red scarf stands on the ice", p)
+
+    # 12. Who owns a picture
+    p = [text(320, 38, "Whose picture is it?", size=26, bold=True), *person(110, 100, 1.2, PP), f'<rect x="152" y="118" width="58" height="42" rx="7" fill="{INK}"/><rect x="166" y="108" width="24" height="12" rx="3" fill="{INK}"/><circle cx="181" cy="139" r="13" fill="#ffffff"/><circle cx="181" cy="139" r="7" fill="{INK}"/>',
+         arrow("M226 138H286", color=PP, width=6), draw("kite", 304, 66, 112), text(110, 222, "The maker", size=22, bold=True), text(360, 244, "The picture", size=22, bold=True), text(530, 116, "The maker", size=20), text(530, 142, "decides who", size=20), text(530, 168, "may use it.", size=20),
+         box(24, 270, 288, 186, GREEN, rx=12), *tick(56, 302, True), text(182, 310, "You may", size=22, bold=True), text(168, 350, "use your own photos", size=20), text(168, 384, "use a picture when its", size=20), text(168, 410, "licence says yes", size=20),
+         box(328, 270, 288, 186, RED, rx=12), *tick(360, 302, False), text(486, 310, "You may not", size=22, bold=True), text(472, 350, "take any picture that", size=20), text(472, 376, "you find online", size=20), text(472, 410, "say that you made it", size=20)]
+    write("who-owns-a-picture", "A person with a camera makes a picture of a kite. The maker decides who may use it. You may use your own photos, and a picture when its licence says yes. You may not take any picture that you find online or say that you made it", p)
+
+    # 13. Where to find pictures
+    p = [text(320, 38, "Where can you find pictures?", size=26, bold=True)]
+    for k, (col, a, b, c) in enumerate(((GREEN, "Your own", "Take a photo or draw.", "It is yours."), (GREEN, "Stock Images", "Insert > Pictures > Stock Images", "You may use them on your slides."), (AMBER, "Creative Commons", "Insert > Pictures > Online Pictures", "Read the licence of each picture."), (RED, "Any other web page", "Ask the maker first.", "No answer means no."))):
+        y = 60 + k * 102
+        p += [box(24, y, 592, 90, col, rx=12), *step(62, y + 45, str(k + 1)), text(96, y + 52, a, size=20, anchor="start", bold=True), text(318, y + 38, b, size=18, anchor="start"), text(318, y + 68, c, size=18, anchor="start")]
+    write("where-to-find-pictures", "Four places. 1: your own photos and drawings. 2: Stock Images, which you may use on your slides. 3: Creative Commons pictures in Online Pictures, where you read the licence of each picture. 4: any other web page, where you ask the maker first", p)
+
+    # 14. Credit a picture
+    p = [text(320, 38, "Give credit to the maker", size=26, bold=True), slide(120, 58, 400, LINE, 4), text(146, 102, "Flying a kite", size=26, anchor="start", bold=True), draw("kite", 368, 82, 112), *bars(148, 134, [150, 120, 138], 28, 11), text(504, 262, "Photo: Ana Ruiz, CC BY 4.0", size=18, anchor="end"),
+         arrow("M320 320V276", color=PP, width=5)]
+    for x, w, a, b in ((24, 188, "Photo:", "what it is"), (226, 188, "Ana Ruiz,", "who made it"), (428, 188, "CC BY 4.0", "the licence")):
+        p += [box(x, 326, w, 122, AMBER, rx=10), text(x + w / 2, 376, a, size=25, bold=True), text(x + w / 2, 416, b, size=20)]
+    write("credit-a-picture", "A slide with a picture of a kite and a small line under it: Photo: Ana Ruiz, CC BY 4.0. The line says what it is, who made it and which licence it has", p)
+
+
 section_1()
 section_2()
 section_3()
 section_4()
+section_5()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

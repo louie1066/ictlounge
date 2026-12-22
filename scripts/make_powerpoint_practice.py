@@ -11,7 +11,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 from pptx.oxml.ns import qn
-from pptx.util import Emu, Pt
+from pptx.util import Cm, Emu, Pt
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "powerpoint-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -215,6 +215,57 @@ def section_4():
     for s in talk:
         add(d, *s)
     save(d, "section-4-model-answer.pptx")
+
+
+def drawing(name, back=(255, 255, 255)):
+    """One of our drawings as a PNG picture, with 300 dots per inch so that PowerPoint knows its size in cm. Needs rsvg-convert and Pillow."""
+    import io
+    import subprocess
+    from PIL import Image
+    images = Path(__file__).resolve().parent.parent / "images"
+    svg = next(f for f in (images / "word-pics" / f"{name}.svg", images / "powerpoint-pics" / f"{name}.svg") if f.exists())
+    wide = round(float(svg.read_text(encoding="utf-8").split('width="')[1].split('"')[0]) / 50 / 2.54 * 300)
+    im = Image.open(io.BytesIO(subprocess.run(["rsvg-convert", "-w", str(wide), str(svg)], capture_output=True, check=True).stdout)).convert("RGBA")
+    flat = Image.new("RGB", im.size, back)
+    flat.paste(im, mask=im)
+    out = io.BytesIO()
+    flat.save(out, "PNG", dpi=(300, 300))
+    out.seek(0)
+    return out
+
+
+def picture(s, name, x, y, w, h=None, crop=0, alt="", box=None):
+    """A picture on a slide, in cm. crop: percent hidden at the left. box: the number of the empty content box that it fills, as when you use Insert > Pictures."""
+    p = s.shapes.add_picture(drawing(name), Cm(x), Cm(y))
+    p.crop_left = crop / 100
+    ratio = p.width * (1 - crop / 100) / p.height
+    p.width, p.height = Cm(w), Cm(h or w / ratio)
+    c = p._element.nvPicPr.cNvPr
+    c.set("name", f"Picture {c.get('id')}")
+    c.set("descr", alt)
+    if box is not None:
+        old = next(q for q in s.placeholders if q.placeholder_format.idx == box)._element
+        old.getparent().remove(old)
+        p._element.nvPicPr.find(qn("p:nvPr")).insert(0, etree.fromstring(f'<p:ph xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" sz="half" idx="{box}"/>'))
+
+
+def section_5():
+    """A talk about a walk around a lake, before and after (the last step of scripts/make_powerpoint_section5.py lists the jobs), and the boat as a picture file."""
+    for name, title, done in (("section-5-practice.pptx", "A walk around the lake (practice)", False), ("section-5-model-answer.pptx", "A walk around the lake (model answer)", True)):
+        d = new_deck(title)
+        add(d, TITLE, "A Walk Around the Lake", ["By Elif"])
+        s = add(d, TWO, "On the water", ["Boats go out at ten", "Children sail for free"])
+        if done:
+            picture(s, "sailboat", 17.14, 6.32, 14.39, alt="A small boat with a white sail and an orange sail on the lake", box=2)
+        s = add(d, TWO, "In the reeds", ["Look for frogs", "Walk slowly and be quiet"])
+        picture(s, "frog", *((18.3, 6.6, 12) if done else (17.6, 9, 14, 4)), alt="A green frog sits on a leaf in the water" if done else "", box=2)
+        s = add(d, TWO, "On the path", ["Keep your dog close", "Take your rubbish home"])
+        picture(s, "dog", *((18.1, 5.6, 12.4, None, 40) if done else (17.14, 7, 14.39)), alt="A brown dog with a blue collar stands on the path" if done else "", box=2)
+        s = add(d, CONTENT, "When it gets dark", ["Listen for the owls", "Bring a torch"])
+        picture(s, "owl", *((18.5, 6.4, 13) if done else (3, 5.4, 13)), alt="A brown owl sits on a branch at night" if done else "")
+        save(d, name)
+    (OUT / "boat-picture.png").write_bytes(drawing("sailboat").read())
+    print("wrote boat-picture.png")
 
 
 def save(d, name):
