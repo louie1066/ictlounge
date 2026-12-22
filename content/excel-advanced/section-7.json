@@ -1,0 +1,1334 @@
+{
+ "lessons": [
+  {
+   "id": "the-subtotal-function",
+   "title": "The SUBTOTAL Function",
+   "summary": "Add up, count or average only the rows that a filter shows.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Add up only what you can see",
+     "html": "<p>This is what a swim shop sold. B1 uses SUM and B2 uses SUBTOTAL. Now they show the same number.</p><!--term--><!--term--><ol><li>Click the filter arrow beside <strong>Colour</strong>.</li><li>Leave a tick only on <strong>Blue</strong>, then click <strong>OK</strong>. Watch B1 and B2.</li></ol>",
+     "terms": [
+      {
+       "word": "SUBTOTAL",
+       "say": "Works out a total, average or count for the rows that a filter shows.",
+       "eg": "=SUBTOTAL(9,C5:C12)",
+       "mark": "SUBTOTAL"
+      },
+      {
+       "word": "Function number",
+       "say": "The first number in SUBTOTAL. It picks the calculation, such as 9 for SUM.",
+       "eg": "=SUBTOTAL(9,C5:C12)",
+       "mark": "9"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/sum-or-subtotal.svg",
+      "alt": "The same filtered list added up in two ways. SUM still adds the hidden rows and gives 40. SUBTOTAL adds only the rows that show and gives 25",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "SUM",
+       "B1": "=SUM(C5:C12)",
+       "A2": "SUBTOTAL",
+       "B2": "=SUBTOTAL(9,C5:C12)",
+       "A4": "Item",
+       "B4": "Colour",
+       "C4": "Sold",
+       "A5": "Goggles",
+       "B5": "Blue",
+       "C5": "14",
+       "A6": "Cap",
+       "B6": "Red",
+       "C6": "9",
+       "A7": "Towel",
+       "B7": "Blue",
+       "C7": "6",
+       "A8": "Fins",
+       "B8": "Black",
+       "C8": "5",
+       "A9": "Goggles",
+       "B9": "Black",
+       "C9": "11",
+       "A10": "Cap",
+       "B10": "Blue",
+       "C10": "20",
+       "A11": "Towel",
+       "B11": "Red",
+       "C11": "8",
+       "A12": "Fins",
+       "B12": "Blue",
+       "C12": "3"
+      },
+      "cols": 4,
+      "rows": 13,
+      "widths": {
+       "A": 96,
+       "B": 92,
+       "C": 76
+      },
+      "bold": [
+       "A4",
+       "B4",
+       "C4"
+      ],
+      "sort": true,
+      "filter": {
+       "box": "A4:C12"
+      }
+     },
+     "excel": {
+      "win": "Alt + =",
+      "mac": "Command + Shift + T",
+      "note": "If a filter is on, <strong>AutoSum</strong> writes a SUBTOTAL formula for you, not SUM."
+     },
+     "after": "<p>B1 still shows <strong>76</strong>, because SUM adds the hidden rows too. B2 shows <strong>43</strong>, the total for the blue items. The totals are <strong>above</strong> the list, so the filter never hides them.</p>",
+     "cheat": [
+      {
+       "code": "=SUBTOTAL(9,C5:C12)",
+       "say": "Add up the rows that show"
+      },
+      {
+       "code": "=SUBTOTAL(1,C5:C12)",
+       "say": "Average of the rows that show"
+      },
+      {
+       "code": "=SUBTOTAL(3,A5:A12)",
+       "say": "Count the rows that show (text or numbers)"
+      }
+     ],
+     "remember": [
+      "SUM adds every row. SUBTOTAL leaves out the rows that a filter hides.",
+      "9 is SUM, 1 is AVERAGE, 2 is COUNT, 3 is COUNTA, 4 is MAX and 5 is MIN."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "C5:C12 holds prices. Which formula shows the highest price in the rows that the filter shows?",
+     "options": [
+      "=SUBTOTAL(4,C5:C12)",
+      "=MAX(C5:C12)",
+      "=SUBTOTAL(9,C5:C12)",
+      "=SUBTOTAL(5,C5:C12)"
+     ],
+     "answer": 0,
+     "explain": "4 is MAX. The MAX function on its own also looks at the rows that the filter hides.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Rows that you hide yourself",
+     "html": "<p>You can hide a row without a filter. Then the function number matters: B1 uses <strong>9</strong> and B2 uses <strong>109</strong>.</p><!--term--><ol><li>Click <strong>A7</strong> (Green).</li><li>Click <strong>Hide Rows</strong>. Compare B1 and B2.</li><li>Click <strong>Unhide Rows</strong> to bring it back.</li></ol>",
+     "terms": [
+      {
+       "word": "Hidden row",
+       "say": "A row that you hide yourself with Hide Rows, not with a filter.",
+       "eg": "=SUBTOTAL(109,B5:B9)",
+       "mark": "109"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "With 9",
+       "B1": "=SUBTOTAL(9,B5:B9)",
+       "A2": "With 109",
+       "B2": "=SUBTOTAL(109,B5:B9)",
+       "A4": "Team",
+       "B4": "Points",
+       "A5": "Red",
+       "B5": "40",
+       "A6": "Blue",
+       "B6": "35",
+       "A7": "Green",
+       "B7": "50",
+       "A8": "Gold",
+       "B8": "25",
+       "A9": "Pink",
+       "B9": "30"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "hide"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 84
+      },
+      "bold": [
+       "A4",
+       "B4"
+      ]
+     },
+     "excel": {
+      "path": "Home > Format > Hide & Unhide > Hide Rows",
+      "win": "Ctrl + 9",
+      "note": "To bring a row back, select the rows above and below it. Then right-click and choose <strong>Unhide</strong>."
+     },
+     "after": "<p>With Green hidden, B1 stays at <strong>180</strong> and B2 falls to <strong>130</strong>. Add 100 to any function number to get the same change: 101 is AVERAGE, 103 is COUNTA.</p>",
+     "cheat": [
+      {
+       "code": "=SUBTOTAL(109,B5:B9)",
+       "say": "Leave out rows that you hid yourself too"
+      }
+     ],
+     "remember": [
+      "Use 109 instead of 9 to leave out rows that you hid yourself too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "C2:C4 holds 10, 20 and 30. A filter hides row 3. What does =SUBTOTAL(9,C2:C4) show?",
+     "options": [
+      "40",
+      "60",
+      "20",
+      "30"
+     ],
+     "answer": 0,
+     "explain": "A filter hides the 20. SUBTOTAL leaves out filtered rows with 9 and with 109, so it adds 10 and 30.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Nothing is counted twice",
+     "html": "<p>B4 and B7 are subtotals. The total in <strong>B8</strong> uses SUM, so it adds every sale and then adds the subtotals again.</p><p>Click <strong>B8</strong> and type <strong>=SUBTOTAL(9,B2:B7)</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sales",
+       "A2": "Soup",
+       "B2": "120",
+       "A3": "Pie",
+       "B3": "90",
+       "A4": "Food",
+       "B4": "=SUBTOTAL(9,B2:B3)",
+       "A5": "Tea",
+       "B5": "60",
+       "A6": "Juice",
+       "B6": "80",
+       "A7": "Drinks",
+       "B7": "=SUBTOTAL(9,B5:B6)",
+       "A8": "Total",
+       "B8": "=SUM(B2:B7)"
+      },
+      "cols": 3,
+      "rows": 9,
+      "widths": {
+       "A": 84,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A4",
+       "A7",
+       "A8"
+      ],
+      "open": [
+       "B8"
+      ],
+      "target": [
+       "B8"
+      ]
+     },
+     "after": "<p>The total changes from <strong>700</strong> to <strong>350</strong>. SUBTOTAL adds the four items and jumps over B4 and B7. It can do this only because B4 and B7 use SUBTOTAL too.</p>",
+     "remember": [
+      "SUBTOTAL ignores other SUBTOTAL answers in its range, so nothing is counted twice."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "A filter is on. Show the average of D5:D20 for the rows that show.",
+     "code": [
+      "=[[SUBTOTAL]]([[1]],[[D5:D20]])"
+     ],
+     "extra": [
+      "AVERAGE",
+      "9"
+     ],
+     "explain": "1 is the function number for AVERAGE. AVERAGE on its own would use the hidden rows too."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the pet show",
+     "html": "<p>These people entered a pet in a show.</p><ol><li>In <strong>B1</strong>, use SUBTOTAL to add up the fees in C5:C12.</li><li>In <strong>B2</strong>, use SUBTOTAL to count the owners in A5:A12.</li><li>Filter the list to show only the <strong>dogs</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Fees",
+       "A2": "Owners",
+       "A4": "Owner",
+       "B4": "Pet",
+       "C4": "Fee",
+       "A5": "Amy",
+       "B5": "Dog",
+       "C5": "12",
+       "A6": "Raj",
+       "B6": "Cat",
+       "C6": "8",
+       "A7": "Zoe",
+       "B7": "Dog",
+       "C7": "15",
+       "A8": "Leo",
+       "B8": "Rabbit",
+       "C8": "6",
+       "A9": "Ivy",
+       "B9": "Cat",
+       "C9": "9",
+       "A10": "Sam",
+       "B10": "Dog",
+       "C10": "10",
+       "A11": "Nia",
+       "B11": "Rabbit",
+       "C11": "7",
+       "A12": "Tom",
+       "B12": "Dog",
+       "C12": "14"
+      },
+      "cols": 4,
+      "rows": 13,
+      "widths": {
+       "A": 84,
+       "B": 84,
+       "C": 64
+      },
+      "bold": [
+       "A4",
+       "B4",
+       "C4"
+      ],
+      "sort": true,
+      "target": [
+       "B1",
+       "B2"
+      ]
+     },
+     "hint": "The owners are text, so use the function number for COUNTA. To filter, click a cell in the list and then Filter.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "B1",
+       "label": "B1 uses SUBTOTAL",
+       "fail": "B1 should use SUBTOTAL. It shows {got}.",
+       "name": "SUBTOTAL"
+      },
+      {
+       "type": "value",
+       "cell": "B1",
+       "label": "B1 shows 51",
+       "fail": "B1 should show 51. It shows {got}.",
+       "formula": true,
+       "is": 51
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses SUBTOTAL",
+       "fail": "B2 should use SUBTOTAL. It shows {got}.",
+       "name": "SUBTOTAL"
+      },
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 4",
+       "fail": "B2 should show 4. It shows {got}.",
+       "formula": true,
+       "is": 4
+      },
+      {
+       "type": "filtered",
+       "cell": "A4:C12",
+       "label": "The list shows only the dogs",
+       "fail": "{got}.",
+       "where": {
+        "col": "B",
+        "in": [
+         "Dog"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "B1: =SUBTOTAL(9,C5:C12)",
+      "B2: =SUBTOTAL(3,A5:A12)",
+      "Filter A4:C12 by B: Dog"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the closed shops",
+     "html": "<p>Two shops closed, so someone hid rows 7 and 9 <strong>by hand</strong>. The answers in <strong>B1</strong> and <strong>B2</strong> still use the closed shops. Change both formulas, so that they use only the rows that show. Do not unhide the rows.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Total",
+       "B1": "=SUBTOTAL(9,B5:B9)",
+       "A2": "Average",
+       "B2": "=AVERAGE(B5:B9)",
+       "A4": "Shop",
+       "B4": "Sales",
+       "A5": "Pier",
+       "B5": "320",
+       "A6": "Mall",
+       "B6": "430",
+       "A7": "Park",
+       "B7": "90",
+       "A8": "Dock",
+       "B8": "300",
+       "A9": "Hill",
+       "B9": "150"
+      },
+      "cols": 3,
+      "rows": 10,
+      "adv": [
+       "hide"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 84
+      },
+      "bold": [
+       "A4",
+       "B4"
+      ],
+      "open": [
+       "B1",
+       "B2"
+      ],
+      "target": [
+       "B1",
+       "B2"
+      ],
+      "state": {
+       "hidden": [
+        7,
+        9
+       ]
+      }
+     },
+     "hint": "For rows that you hide by hand, add 100 to the function number: 109 for SUM and 101 for AVERAGE.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "B1",
+       "label": "B1 uses SUBTOTAL",
+       "fail": "B1 should use SUBTOTAL. It shows {got}.",
+       "name": "SUBTOTAL"
+      },
+      {
+       "type": "value",
+       "cell": "B1",
+       "label": "B1 shows 1050",
+       "fail": "B1 should show 1050. It shows {got}.",
+       "formula": true,
+       "is": 1050
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses SUBTOTAL",
+       "fail": "B2 should use SUBTOTAL. It shows {got}.",
+       "name": "SUBTOTAL"
+      },
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 350",
+       "fail": "B2 should show 350. It shows {got}.",
+       "formula": true,
+       "is": 350
+      },
+      {
+       "type": "rows_shown",
+       "cell": "A1",
+       "label": "The closed shops are still hidden",
+       "fail": "{got}.",
+       "is": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8
+       ]
+      }
+     ],
+     "solution": [
+      "B1: =SUBTOTAL(109,B5:B9)",
+      "B2: =SUBTOTAL(101,B5:B9)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "add-subtotals-to-a-list",
+   "title": "Add Subtotals to a List",
+   "summary": "Let Excel add a total under every group in a sorted list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A total for every group",
+     "html": "<p>This list shows the money from three stalls at a fair. Excel can add a total under each stall.</p><!--term--><!--term--><!--term--><ol><li>Click <strong>A2</strong>, then <strong>Subtotal</strong>.</li><li>At each change in: <strong>Stall</strong>. Use function: <strong>Sum</strong>. Add subtotal to: <strong>Money</strong>.</li><li>Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Subtotal",
+       "say": "The total for one group in a list.",
+       "eg": "Books Total"
+      },
+      {
+       "word": "Grand total",
+       "say": "The total for the whole list.",
+       "eg": "Grand Total"
+      },
+      {
+       "word": "At each change in",
+       "say": "The column that Excel watches. When its value changes, Excel adds a subtotal.",
+       "eg": "At each change in: Stall",
+       "mark": "Stall"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Stall",
+       "B1": "Day",
+       "C1": "Money",
+       "A2": "Books",
+       "B2": "Mon",
+       "C2": "35",
+       "A3": "Books",
+       "B3": "Tue",
+       "C3": "50",
+       "A4": "Books",
+       "B4": "Wed",
+       "C4": "25",
+       "A5": "Cakes",
+       "B5": "Mon",
+       "C5": "60",
+       "A6": "Cakes",
+       "B6": "Tue",
+       "C6": "45",
+       "A7": "Toys",
+       "B7": "Mon",
+       "C7": "20",
+       "A8": "Toys",
+       "B8": "Wed",
+       "C8": "30"
+      },
+      "cols": 4,
+      "rows": 13,
+      "adv": [
+       "outline",
+       "subt"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 60,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": true
+     },
+     "excel": {
+      "path": "Data > Outline > Subtotal",
+      "note": "If the button is grey, your list is an <strong>Excel table</strong>. Choose <strong>Table Design > Convert to Range</strong> first."
+     },
+     "after": "<p>Excel added four rows: <strong>Books Total</strong> (110), <strong>Cakes Total</strong> (105), <strong>Toys Total</strong> (50) and <strong>Grand Total</strong> (265). Click <strong>C5</strong> and look at the formula bar.</p>",
+     "cheat": [
+      {
+       "code": "Data > Outline > Subtotal",
+       "say": "Adds a total under each group"
+      }
+     ],
+     "remember": [
+      "Excel writes the SUBTOTAL formulas for you."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why are there two Books totals?",
+     "html": "<p>This is the same list, but it is not in order.</p><ol><li>Click <strong>A2</strong>, then <strong>Subtotal</strong>. Use the same choices and click <strong>OK</strong>. What a mess!</li><li>Click <strong>Undo</strong>.</li><li>Click <strong>A2</strong> and sort it <strong>A to Z</strong>. Then add the subtotals again.</li></ol>",
+     "image": {
+      "src": "excel-advanced/sort-before-subtotal.svg",
+      "alt": "The same list with subtotals in two ways. Not sorted, Books gets two subtotals, 35 and 50. Sorted first, Books gets one subtotal, 85",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Stall",
+       "B1": "Day",
+       "C1": "Money",
+       "A2": "Books",
+       "B2": "Mon",
+       "C2": "35",
+       "A3": "Cakes",
+       "B3": "Mon",
+       "C3": "60",
+       "A4": "Toys",
+       "B4": "Mon",
+       "C4": "20",
+       "A5": "Books",
+       "B5": "Tue",
+       "C5": "50",
+       "A6": "Cakes",
+       "B6": "Tue",
+       "C6": "45",
+       "A7": "Toys",
+       "B7": "Wed",
+       "C7": "30",
+       "A8": "Books",
+       "B8": "Wed",
+       "C8": "25"
+      },
+      "cols": 4,
+      "rows": 17,
+      "adv": [
+       "outline",
+       "subt"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 60,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": true
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: sort first",
+      "note": "If the task asks for a total <strong>for each</strong> team, town or type, sort by that column before you open the Subtotal box."
+     },
+     "after": "<p>Excel does not look for all the rows of a stall. It only sees that the name <strong>changes</strong>, and then it adds a total. When the list is sorted, each stall is in one block.</p>",
+     "remember": [
+      "Sort by the group column first, or the same group can get more than one subtotal."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A list holds Driver, Date and Miles. You want the total miles for each driver. What do you do first?",
+     "options": [
+      "Sort by Driver",
+      "Sort by Miles",
+      "Filter by Date",
+      "Add up Miles with SUM"
+     ],
+     "answer": 0,
+     "explain": "Driver is the group column. Sort by it, then choose At each change in: Driver.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Averages, and back again",
+     "html": "<p>Subtotals do not have to be totals.</p><ol><li>Click <strong>A2</strong>, then <strong>Subtotal</strong>.</li><li>At each change in: <strong>Team</strong>. Use function: <strong>Average</strong>. Add subtotal to: <strong>Score</strong>. Click <strong>OK</strong>.</li><li>Open <strong>Subtotal</strong> again and click <strong>Remove All</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Team",
+       "B1": "Player",
+       "C1": "Score",
+       "A2": "Owls",
+       "B2": "Ada",
+       "C2": "8",
+       "A3": "Owls",
+       "B3": "Ben",
+       "C3": "6",
+       "A4": "Owls",
+       "B4": "Cleo",
+       "C4": "7",
+       "A5": "Foxes",
+       "B5": "Drew",
+       "C5": "9",
+       "A6": "Foxes",
+       "B6": "Eve",
+       "C6": "5"
+      },
+      "cols": 4,
+      "rows": 11,
+      "adv": [
+       "outline",
+       "subt"
+      ],
+      "widths": {
+       "A": 124,
+       "B": 72,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": true
+     },
+     "excel": {
+      "path": "Data > Outline > Subtotal",
+      "note": "Untick <strong>Replace current subtotals</strong> to keep the first subtotals and add another kind, such as an average. Tick <strong>Page break between groups</strong> to print each group on its own page."
+     },
+     "after": "<p>Both teams have an average of <strong>7</strong>, and so does the whole list. Excel worked out the Grand Average from all five scores. After <strong>Remove All</strong>, your list is as it was.</p>",
+     "remember": [
+      "To take the subtotals away, open the Subtotal box again and choose Remove All."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A sorted list has 5 different towns. You add a subtotal at each change in Town. How many new rows does Excel add?",
+     "options": [
+      "6",
+      "5",
+      "1",
+      "10"
+     ],
+     "answer": 0,
+     "explain": "There is one subtotal for each town, and then one grand total: 5 + 1 = 6.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Put the steps in order to show the total sales for each city.",
+     "code": [
+      "1. [[Sort]] the list by City",
+      "2. Choose Data > Outline > [[Subtotal]]",
+      "3. At each change in: [[City]]",
+      "4. Add subtotal to: [[Sales]]"
+     ],
+     "extra": [
+      "Filter",
+      "Total"
+     ],
+     "explain": "Sort first. The group column goes in At each change in, and the numbers go in Add subtotal to."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the bike hire shop",
+     "html": "<p>Show the total <strong>Hours</strong> and the total <strong>Paid</strong> for each kind of <strong>Bike</strong>, with a grand total at the end. The kinds of bike must be in order from A to Z.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Bike",
+       "B1": "Day",
+       "C1": "Hours",
+       "D1": "Paid",
+       "A2": "Road",
+       "B2": "Sat",
+       "C2": "3",
+       "D2": "24",
+       "A3": "City",
+       "B3": "Sat",
+       "C3": "2",
+       "D3": "12",
+       "A4": "Kids",
+       "B4": "Sat",
+       "C4": "1",
+       "D4": "5",
+       "A5": "City",
+       "B5": "Sun",
+       "C5": "4",
+       "D5": "24",
+       "A6": "Road",
+       "B6": "Sun",
+       "C6": "5",
+       "D6": "40",
+       "A7": "Kids",
+       "B7": "Sun",
+       "C7": "2",
+       "D7": "10",
+       "A8": "City",
+       "B8": "Mon",
+       "C8": "1",
+       "D8": "6"
+      },
+      "cols": 5,
+      "rows": 16,
+      "adv": [
+       "outline",
+       "subt"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 60,
+       "C": 68,
+       "D": 64
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "sort": true
+     },
+     "hint": "Sort by Bike first. In the Subtotal box, tick both Hours and Paid.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A5:D5",
+       "label": "Row 5 shows the totals for City",
+       "fail": "{got}.",
+       "is": [
+        [
+         "City Total",
+         "",
+         7,
+         42
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A8:D8",
+       "label": "Row 8 shows the totals for Kids",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Kids Total",
+         "",
+         3,
+         15
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A11:D11",
+       "label": "Row 11 shows the totals for Road",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Road Total",
+         "",
+         8,
+         64
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A12:D12",
+       "label": "Row 12 shows the grand totals",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Grand Total",
+         "",
+         18,
+         121
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "D12",
+       "label": "D12 uses SUBTOTAL",
+       "fail": "D12 should use SUBTOTAL. It shows {got}.",
+       "name": "SUBTOTAL"
+      }
+     ],
+     "solution": [
+      "Sort A2:D8 by A: A to Z",
+      "Subtotal A1:D8 at each change in A: Sum of C, D"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two Oak totals",
+     "html": "<p>A town wants the total number of trees of each kind, but <strong>Oak</strong> and <strong>Pine</strong> are both there twice. Take the subtotals away, fix the list and add them again. The trees must be in order from A to Z.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Tree",
+       "B1": "Park",
+       "C1": "Planted",
+       "A2": "Oak",
+       "B2": "North",
+       "C2": "4",
+       "A3": "Oak",
+       "B3": "South",
+       "C3": "6",
+       "A4": "Oak Total",
+       "C4": "=SUBTOTAL(9,C2:C3)",
+       "A5": "Pine",
+       "B5": "North",
+       "C5": "9",
+       "A6": "Pine Total",
+       "C6": "=SUBTOTAL(9,C5:C5)",
+       "A7": "Oak",
+       "B7": "East",
+       "C7": "2",
+       "A8": "Oak Total",
+       "C8": "=SUBTOTAL(9,C7:C7)",
+       "A9": "Pine",
+       "B9": "East",
+       "C9": "5",
+       "A10": "Pine Total",
+       "C10": "=SUBTOTAL(9,C9:C9)",
+       "A11": "Grand Total",
+       "C11": "=SUBTOTAL(9,C2:C9)"
+      },
+      "cols": 4,
+      "rows": 14,
+      "adv": [
+       "outline",
+       "subt"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 68,
+       "C": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A4",
+       "A6",
+       "A8",
+       "A10",
+       "A11"
+      ],
+      "sort": true,
+      "state": {
+       "groups": {
+        "2:3": 2,
+        "5:5": 2,
+        "7:7": 2,
+        "9:9": 2,
+        "2:10": 1
+       }
+      }
+     },
+     "hint": "Open Subtotal and click Remove All. Sort by Tree. Then add the subtotals again.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A5:C5",
+       "label": "Row 5 shows one total for Oak",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Oak Total",
+         "",
+         12
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A8:C8",
+       "label": "Row 8 shows one total for Pine",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Pine Total",
+         "",
+         14
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A9:C10",
+       "label": "Row 9 shows the grand total, and nothing is under it",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Grand Total",
+         "",
+         26
+        ],
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Remove subtotals A1:C11",
+      "Sort A2:C6 by A: A to Z",
+      "Subtotal A1:C6 at each change in A: Sum of C"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "groups-and-outlines",
+   "title": "Groups and Outlines",
+   "summary": "Close the details so that only the totals show, and open them again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Choose how much to show",
+     "html": "<p>When you add subtotals, Excel also adds buttons beside the row numbers.</p><!--term--><!--term--><ol><li>Click <strong>2</strong> at the top left. Only the totals show.</li><li>Click <strong>1</strong>. Only the grand total shows.</li><li>Click <strong>3</strong> to see every row again.</li></ol>",
+     "terms": [
+      {
+       "word": "Outline",
+       "say": "The lines and buttons at the edge of the sheet that open and close groups.",
+       "eg": "1 2 3 + −"
+      },
+      {
+       "word": "Outline level",
+       "say": "How much detail shows. Level 1 shows the least.",
+       "eg": "1: only the grand total"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/outline-levels.svg",
+      "alt": "The same list at three outline levels. Level 1 shows only the grand total, 265. Level 2 also shows the total for each stall. Level 3 shows every row",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Stall",
+       "B1": "Day",
+       "C1": "Money",
+       "A2": "Books",
+       "B2": "Mon",
+       "C2": "35",
+       "A3": "Books",
+       "B3": "Tue",
+       "C3": "50",
+       "A4": "Books",
+       "B4": "Wed",
+       "C4": "25",
+       "A5": "Books Total",
+       "C5": "=SUBTOTAL(9,C2:C4)",
+       "A6": "Cakes",
+       "B6": "Mon",
+       "C6": "60",
+       "A7": "Cakes",
+       "B7": "Tue",
+       "C7": "45",
+       "A8": "Cakes Total",
+       "C8": "=SUBTOTAL(9,C6:C7)",
+       "A9": "Toys",
+       "B9": "Mon",
+       "C9": "20",
+       "A10": "Toys",
+       "B10": "Wed",
+       "C10": "30",
+       "A11": "Toys Total",
+       "C11": "=SUBTOTAL(9,C9:C10)",
+       "A12": "Grand Total",
+       "C12": "=SUBTOTAL(9,C2:C10)"
+      },
+      "cols": 4,
+      "rows": 13,
+      "adv": [
+       "outline",
+       "subt"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 60,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A5",
+       "A8",
+       "A11",
+       "A12"
+      ],
+      "sort": true,
+      "state": {
+       "groups": {
+        "2:4": 2,
+        "6:7": 2,
+        "9:10": 2,
+        "2:11": 1
+       }
+      }
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: show only the totals",
+      "note": "If the task says to show only the subtotals and the grand total, click <strong>2</strong> before you print or take a screenshot."
+     },
+     "after": "<p>The totals never change, because the rows are only hidden. The row numbers jump, so you can see where rows are hidden.</p>",
+     "cheat": [
+      {
+       "code": "1  2  3",
+       "say": "Grand total, subtotals, every row"
+      }
+     ],
+     "remember": [
+      "Click 1, 2 or 3 to choose how much detail to show."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Make your own groups",
+     "html": "<p>You can group rows without the Subtotal box. This list has its own totals.</p><!--term--><ol><li>Select <strong>A2:A3</strong> (Bus and Train) and click <strong>Group</strong>.</li><li>Select <strong>A5:A6</strong> (Hotel and Food) and click <strong>Group</strong>.</li><li>Click a <strong>−</strong> button to close a group. Click <strong>+</strong> to open it.</li></ol>",
+     "terms": [
+      {
+       "word": "Group",
+       "say": "Rows or columns that you can open and close together.",
+       "eg": "Data > Outline > Group"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Cost",
+       "A2": "Bus",
+       "B2": "120",
+       "A3": "Train",
+       "B3": "80",
+       "A4": "Travel",
+       "B4": "=SUM(B2:B3)",
+       "A5": "Hotel",
+       "B5": "300",
+       "A6": "Food",
+       "B6": "150",
+       "A7": "Stay",
+       "B7": "=SUM(B5:B6)",
+       "A8": "Total",
+       "B8": "=B4+B7"
+      },
+      "cols": 3,
+      "rows": 10,
+      "adv": [
+       "outline"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A4",
+       "A7",
+       "A8"
+      ]
+     },
+     "excel": {
+      "path": "Data > Outline > Group",
+      "win": "Shift + Alt + Right Arrow",
+      "mac": "Command + Shift + K",
+      "note": "If you did not select whole rows, Excel asks: <strong>Rows</strong> or <strong>Columns</strong>? You can group columns in the same way."
+     },
+     "after": "<p>The button is beside the <strong>total row</strong>, under the group. That is why the total row must stay out of the group. The total is still <strong>650</strong> when a group is closed.</p>",
+     "cheat": [
+      {
+       "code": "Data > Outline > Group",
+       "say": "Open and close the selected rows together"
+      }
+     ],
+     "remember": [
+      "Closing a group hides its rows. It does not delete them.",
+      "Do not include the total row when you select the rows to group."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "B4 holds =SUM(B2:B3). You close the group with rows 2 and 3. What does B4 show?",
+     "options": [
+      "The same total as before",
+      "0",
+      "#REF!",
+      "An empty cell"
+     ],
+     "answer": 0,
+     "explain": "The rows are hidden, not deleted. SUM still adds them.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A list has 12 rows of data in 3 groups, with subtotals and a grand total. You click 2. How many rows show under the heading?",
+     "options": [
+      "4",
+      "3",
+      "12",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Level 2 shows the 3 subtotals and the grand total.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "A list has subtotals and a grand total. Match each level button with what it shows.",
+     "code": [
+      "Every row: [[3]]",
+      "Only the grand total: [[1]]",
+      "The subtotals and the grand total: [[2]]"
+     ],
+     "extra": [
+      "0",
+      "4"
+     ],
+     "explain": "A higher number shows more detail."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the school play",
+     "html": "<p>Make this list shorter for the head teacher.</p><ol><li>Group the three things for the <strong>Stage</strong>.</li><li>Group the two things for the <strong>Costumes</strong>.</li><li>Close both groups, so that only the totals show.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Cost",
+       "A2": "Wood",
+       "B2": "85",
+       "A3": "Paint",
+       "B3": "40",
+       "A4": "Lights",
+       "B4": "125",
+       "A5": "Stage",
+       "B5": "=SUM(B2:B4)",
+       "A6": "Hats",
+       "B6": "30",
+       "A7": "Coats",
+       "B7": "95",
+       "A8": "Costumes",
+       "B8": "=SUM(B6:B7)",
+       "A9": "Total",
+       "B9": "=B5+B8"
+      },
+      "cols": 3,
+      "rows": 11,
+      "adv": [
+       "outline"
+      ],
+      "widths": {
+       "A": 96,
+       "B": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A5",
+       "A8",
+       "A9"
+      ]
+     },
+     "hint": "Select A2:A4 and click Group. Do the same for A6:A7. The button 1 closes both groups at once.",
+     "checks": [
+      {
+       "type": "groups",
+       "cell": "A1",
+       "label": "Rows 2 to 4 are one group and rows 6 to 7 are another",
+       "fail": "{got}.",
+       "level": 1,
+       "is": [
+        "2:4",
+        "6:7"
+       ]
+      },
+      {
+       "type": "rows_shown",
+       "cell": "A1",
+       "label": "Only the heading and the totals show",
+       "fail": "{got}.",
+       "is": [
+        1,
+        5,
+        8,
+        9
+       ]
+      }
+     ],
+     "solution": [
+      "Group rows 2:4",
+      "Group rows 6:7",
+      "Show level 1"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the lost totals",
+     "html": "<p>Someone grouped the months for each season, but the group closes the season totals too. Change the groups, so that <strong>Spring</strong> and <strong>Summer</strong> stay on the screen. Then close the groups, so that only the totals show.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Visits",
+       "A2": "Jan",
+       "B2": "210",
+       "A3": "Feb",
+       "B3": "190",
+       "A4": "Mar",
+       "B4": "240",
+       "A5": "Spring",
+       "B5": "=SUM(B2:B4)",
+       "A6": "Apr",
+       "B6": "260",
+       "A7": "May",
+       "B7": "310",
+       "A8": "Summer",
+       "B8": "=SUM(B6:B7)",
+       "A9": "Total",
+       "B9": "=B5+B8"
+      },
+      "cols": 3,
+      "rows": 11,
+      "adv": [
+       "outline"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A5",
+       "A8",
+       "A9"
+      ],
+      "state": {
+       "groups": {
+        "2:8": 1
+       }
+      }
+     },
+     "hint": "The total rows should not be in a group. Click A5, then Ungroup. Do the same for A8.",
+     "checks": [
+      {
+       "type": "groups",
+       "cell": "A1",
+       "label": "The months are in two groups, and the total rows are in none",
+       "fail": "{got}.",
+       "level": 1,
+       "is": [
+        "2:4",
+        "6:7"
+       ]
+      },
+      {
+       "type": "rows_shown",
+       "cell": "A1",
+       "label": "Only the heading and the totals show",
+       "fail": "{got}.",
+       "is": [
+        1,
+        5,
+        8,
+        9
+       ]
+      }
+     ],
+     "solution": [
+      "Ungroup rows 5:5",
+      "Ungroup rows 8:8",
+      "Show level 1"
+     ]
+    }
+   ]
+  }
+ ]
+}

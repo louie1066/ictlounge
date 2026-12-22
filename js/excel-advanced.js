@@ -17,7 +17,12 @@
                     "pvals"    Home > Paste > Values (the sheet also needs "fill": true for Copy; what is copied on one sheet can be pasted on the other)
                     "replace"  Home > Find & Select > Replace
                     With any of these five, every cell of the sheet can be changed.
-     "state": {"fz": "B2", "unlocked": ["B4:B8"], "prot": true, "notes": {"B2": {"t": "note", "says": ["Text"]}}, "wprot": true}: how the sheet starts
+                    "hide"     Home > Format > Hide & Unhide: Hide Rows and Unhide Rows
+                    "outline"  Data > Outline: Group and Ungroup (rows only), with the 1 2 3, + and - buttons beside the row numbers
+                    "subt"     Data > Outline > Subtotal, with Remove All (it needs "outline" too, and empty rows under the table for the new rows)
+                    With "outline" or "subt", every cell of the sheet can be changed as well.
+     "state": {"fz": "B2", "unlocked": ["B4:B8"], "prot": true, "notes": {"B2": {"t": "note", "says": ["Text"]}}, "wprot": true,
+              "groups": {"2:9": 1, "2:4": 2} (rows and their outline level), "hidden": [5, 6] (rows hidden by hand), "level": 2 (the level button that was clicked)}: how the sheet starts
      "other": {..., "edit": true}: the second sheet can be changed too. It takes "cells", "open", "target", "bold", "fmt", "dv", "widths" and "state".
               Names keep their sheet: "named": {"Rate": "Prices!B1"}.
 
@@ -28,15 +33,18 @@
      "Import: Semicolon, 1 Text, 3 Date DMY, 4 Skip" (the other columns are General; "one" treats delimiters in a row as one),
      "Split A2:A7 by Comma and Space, one, to B2, 1 Text" or "Split A2:A7 at 3, 5 to B2" (fixed width: break after these characters),
      "Remove duplicates A1:D9 by A, B" or "... by all" (row 1 of the range holds the headings), "Paste values C2:C7 to D2", "Copy Online!A2:C5 to A8",
-     "Replace "Yr" with "Year" in D2:D9 (whole cell, match case)" ("in D2:D9" and the brackets can be left out).
+     "Replace "Yr" with "Year" in D2:D9 (whole cell, match case)" ("in D2:D9" and the brackets can be left out),
+     "Hide rows 3:4", "Unhide rows 1:9", "Group rows 2:5", "Ungroup rows 2:5", "Show level 2", "Close group 2:5", "Open group 2:5",
+     "Subtotal A1:D9 at each change in B: Sum of C, D" (or Count, Average, Max, Min), "Remove subtotals A1:D13".
    Checks ("on": 2 looks at the second sheet): uses_ref ("refs": ["$A3", "B$2"] all appear, typed exactly so), uses_sheet ("sheet": "Prices"),
      values ("cell": "B4:D8", "is": rows of results, "formula": true, "exact": true if spaces and capitals must match, "show": "dd/mm/yyyy" to write dates and times in messages), shown ("cell": "B2:B5", "is": rows of
      what the cells must look like, such as [["Sunday"]]; the cells must still hold numbers), frozen ("at": "B2", or "" for none), note ("kind": "note" or "comment", "has", "replies"), no_note,
      unlocked ("cell": the only cells that are unlocked, such as "B4:B8"), sheet_protected, workbook_protected, sheet_name ("n": 1 or 2, "is"),
-     input_message ("cell": every cell in the range shows a message), no_formulas ("cell": no cell in the range holds a formula).
+     input_message ("cell": every cell in the range shows a message), no_formulas ("cell": no cell in the range holds a formula),
+     groups ("is": ["2:5", "7:9"], the groups at outline level 2, or at "level"; [] for none), rows_shown ("is": [1, 6, 11], the only rows with data that show).
 
    Parts: 1. State of the sheets   2. Solution lines   3. Checks   4. The sheet on the page
-          1b. Data tools (Section 6): text files, Text to Columns, Remove Duplicates, Paste Values and Replace */
+          1b. Data tools (Section 6): text files, Text to Columns, Remove Duplicates, Paste Values and Replace   1c. Hidden rows, groups and subtotals (Section 7) */
 (function () {
   "use strict";
   var X = null;   // the helpers of js/excel-course.js
@@ -51,7 +59,11 @@
     var un = {}, notes = {};
     (st.unlocked || []).forEach(function (r) { X.boxKeys(X.boxOf(r)).forEach(function (k) { un[k] = true; }); });
     Object.keys(st.notes || {}).forEach(function (k) { notes[k] = { t: st.notes[k].t === "comment" ? "comment" : "note", says: (st.notes[k].says || []).slice() }; });
-    return { fz: st.fz || "", un: un, prot: !!st.prot, notes: notes };
+    var s = { fz: st.fz || "", un: un, prot: !!st.prot, notes: notes, lev: {}, hid: {}, shut: {} };
+    Object.keys(st.groups || {}).forEach(function (k) { eachRow(k, function (r) { s.lev[r] = Math.max(s.lev[r] || 0, st.groups[k]); }); });
+    (st.hidden || []).forEach(function (r) { s.hid[r] = true; });
+    if (st.level) { showLevel(s, st.level); }
+    return s;
   }
   // How each sheet starts, in the form js/excel-course.js uses
   function parts(sheet) {
@@ -65,7 +77,7 @@
     var ps = parts(sheet), ot = sheet.other;
     return {
       tabs: ps.length > 1 ? [String(ot.tab || "Sheet1"), String(ot.name)] : [String((ot && ot.tab) || "Sheet1")], wprot: !!(sheet.state && sheet.state.wprot), cf: X.startCf(sheet), names: copy(ps[0].named), active: 0,
-      sheets: ps.map(function (p, i) { return Object.assign({ cells: copy(p.cells), fmts: copy(p.fmt), dv: copy(p.dv), start: p }, startState(i ? ot.state : sheet.state)); }),
+      sheets: ps.map(function (p, i) { return Object.assign({ cells: copy(p.cells), fmts: copy(p.fmt), dv: copy(p.dv), start: p, flt: i ? null : X.startFilter(sheet) }, startState(i ? ot.state : sheet.state)); }),
       fixed: ps.length > 1 ? null : ps[0].other, txt: sheet.txt || null
     };
   }
@@ -95,7 +107,7 @@
   }
 
   /* ---------- 1b. Data tools ---------- */
-  var DATA = ["import", "split", "dups", "pvals", "replace"];
+  var DATA = ["import", "split", "dups", "pvals", "replace", "outline", "subt"];
   function hasData(adv) { return (adv || []).some(function (k) { return DATA.indexOf(k) !== -1; }); }
   var DELIMS = [["tab", "Tab", "\t"], ["semicolon", "Semicolon", ";"], ["comma", "Comma", ","], ["space", "Space", " "]];
   var COLTYPES = [["general", "General"], ["text", "Text"], ["date dmy", "Date: DMY"], ["date mdy", "Date: MDY"], ["date ymd", "Date: YMD"], ["skip", "Do not import (skip)"]];
@@ -231,6 +243,116 @@
     return "";
   }
 
+  /* ---------- 1c. Hidden rows, groups and subtotals ----------
+     As in Excel, each row has an outline level: lev {row: 1 to 7} (no entry: not in a group). A group is a run of rows with the same level or a
+     deeper one. shut {"1:9": true} holds the closed groups (level : last row), and hid {row: true} the rows hidden by hand. */
+  var MAXLEV = 7, SUBFNS = [["Sum", 9, "Total"], ["Count", 3, "Count"], ["Average", 1, "Average"], ["Max", 4, "Max"], ["Min", 5, "Min"]];
+  function eachRow(text, fn) { var p = String(text).split(":").map(Number); for (var r = Math.min(p[0], p[p.length - 1]); r <= Math.max(p[0], p[p.length - 1]); r++) { fn(r); } }
+  function deepest(s) { return Math.max.apply(null, [0].concat(Object.keys(s.lev).map(function (r) { return s.lev[r]; }))); }
+  function groupsAt(s, L) {   // [{a: first row, b: last row}]
+    var out = [], g = null;
+    Object.keys(s.lev).map(Number).sort(function (a, b) { return a - b; }).forEach(function (r) {
+      if (s.lev[r] < L) { return; }
+      if (g && g.b === r - 1) { g.b = r; } else { g = { a: r, b: r }; out.push(g); }
+    });
+    return out;
+  }
+  function handRows(s) {   // the rows that groups and Hide Rows keep out of sight
+    var out = copy(s.hid), L;
+    for (L = deepest(s); L; L--) { groupsAt(s, L).forEach(function (g) { if (s.shut[L + ":" + g.b]) { for (var r = g.a; r <= g.b; r++) { out[r] = true; } } }); }
+    return out;
+  }
+  function showLevel(s, n) {   // the 1, 2 and 3 buttons
+    s.shut = {};
+    Object.keys(s.lev).forEach(function (r) { delete s.hid[r]; });
+    for (var L = Math.max(1, n); L <= deepest(s); L++) { groupsAt(s, L).forEach(function (g) { s.shut[L + ":" + g.b] = true; }); }
+  }
+  function tidy(s) {   // a closed group that is no longer there is forgotten
+    var keep = {};
+    for (var L = 1; L <= deepest(s); L++) { groupsAt(s, L).forEach(function (g) { var k = L + ":" + g.b; if (s.shut[k]) { keep[k] = true; } }); }
+    s.shut = keep;
+  }
+  function isSub(raw) { return X.isFormula(raw || "") && /(^|[^A-Za-z0-9_.])SUBTOTAL\s*\(/i.test(raw); }
+  function subRows(s, b) {   // the rows of box b that the Subtotal box made: a label in bold and a SUBTOTAL formula
+    var out = [], r, c, f, lab;
+    for (r = b.r1 + 1; r <= b.r2; r++) {
+      f = lab = false;
+      for (c = b.c1; c <= b.c2; c++) { var k = X.refKey(c, r); if (isSub(s.cells[k])) { f = true; } else if (/ (Total|Count|Average|Max|Min)$/.test(s.cells[k] || "")) { lab = true; } }
+      if (f && lab) { out.push(r); }
+    }
+    return out;
+  }
+  function dropSubs(s, b) {
+    var rows = subRows(s, b);
+    rows.slice().reverse().forEach(function (r) { X.insDelCells(s, "row", r, "del", s.start.cols, s.start.rows); });
+    s.lev = {}; s.shut = {}; s.hid = {};
+    return { c1: b.c1, c2: b.c2, r1: b.r1, r2: b.r2 - rows.length, gone: rows.length };
+  }
+  function lineOp(doc, op) {
+    var s = doc.sheets[doc.active], r, L, hit, was;
+    doc.said = "";
+    if (op.hide) { eachRow(op.hide.rows, function (q) { if (op.hide.on) { s.hid[q] = true; } else { delete s.hid[q]; } }); if (!op.hide.on) { eachRow(op.hide.rows, function (q) { for (L = 1; L <= deepest(s); L++) { groupsAt(s, L).forEach(function (g) { if (q >= g.a && q <= g.b) { delete s.shut[L + ":" + g.b]; } }); } }); } return ""; }
+    if (op.group) {
+      hit = false; was = "";
+      eachRow(op.group.rows, function (q) {
+        if (op.group.on) { if ((s.lev[q] || 0) >= MAXLEV) { was = "Excel can only make eight outline levels."; } if (q >= s.start.rows) { was = "Leave at least one row under the group for its \u2212 button."; } }
+        else if (s.lev[q]) { hit = true; }
+      });
+      if (was) { return was; }
+      if (!op.group.on && !hit) { return "These rows are not in a group."; }
+      eachRow(op.group.rows, function (q) { var n = (s.lev[q] || 0) + (op.group.on ? 1 : -1); if (n > 0) { s.lev[q] = n; } else { delete s.lev[q]; } });
+      tidy(s);
+      return "";
+    }
+    if (op.level) { if (op.level > deepest(s) + 1) { return "There is no level " + op.level + " here."; } showLevel(s, op.level); return ""; }
+    if (op.tog) {   // {rows: "2:5", open} or {at: "1:9"} from a + or - button
+      if (op.tog.at) { if (s.shut[op.tog.at]) { delete s.shut[op.tog.at]; } else { s.shut[op.tog.at] = true; } return ""; }
+      for (L = deepest(s); L; L--) { hit = groupsAt(s, L).filter(function (g) { return g.a + ":" + g.b === op.tog.rows; })[0]; if (hit) { break; } }
+      if (!hit) { return "There is no group " + op.tog.rows + "."; }
+      if (op.tog.open) { delete s.shut[L + ":" + hit.b]; } else { s.shut[L + ":" + hit.b] = true; }
+      return "";
+    }
+    if (s.flt) { return "Turn the filter off first. Excel adds the subtotals to every row of the list."; }
+    var b = X.boxOf(op.sub.box);
+    if (op.sub.off) {
+      b = dropSubs(s, b);
+      if (!b.gone) { return "There are no subtotals here to remove."; }
+      doc.said = "The subtotals and the groups are gone. Your data is still here.";
+      return "";
+    }
+    // Everything is tried on a copy first, so a problem leaves the sheet as it was
+    var t = { cells: copy(s.cells), fmts: copy(s.fmts), start: s.start, lev: {}, hid: {}, shut: {} }, by = X.parseRef(op.sub.by + "1").col, fn = SUBFNS.filter(function (x) { return x[0] === op.sub.fn; })[0];
+    b = dropSubs(t, b);
+    var sh = X.makeSheet(t.cells, doc.names, otherOf(doc, doc.active)), groups = [], c;
+    for (c = b.c1; c <= b.c2; c++) { if (!shownAt(t, sh, X.refKey(c, b.r1))) { return "Every column needs a heading in the first row of the list."; } }
+    if (b.r2 <= b.r1) { return "Click a cell inside the list first."; }
+    if (op.sub.cols.indexOf(op.sub.by) !== -1) { return "On this page, the names of the subtotals go in column " + op.sub.by + ". Tick a different column to add the subtotals to."; }
+    for (r = b.r1 + 1; r <= b.r2; r++) {
+      var v = shownAt(t, sh, X.refKey(by, r)), g = groups[groups.length - 1];
+      if (g && g.v.toLowerCase() === v.toLowerCase()) { g.b = r; } else { groups.push({ v: v, a: r, b: r }); }
+    }
+    var need = groups.length + 1, last = Math.max.apply(null, Object.keys(t.cells).map(function (k) { return X.parseRef(k).row; }));
+    if (last + need > s.start.rows) { return "There is not enough room for " + need + " more rows on this small sheet."; }
+    var put1 = function (row, label, a, z) {
+      X.insDelCells(t, "row", row, "ins", s.start.cols, s.start.rows);
+      t.cells[X.refKey(by, row)] = label; t.fmts[X.refKey(by, row)] = { b: true };
+      op.sub.cols.forEach(function (C) {
+        t.cells[C + row] = "=SUBTOTAL(" + fn[1] + "," + C + a + ":" + C + z + ")";
+        if (t.fmts[C + z] && fn[0] !== "Count") { t.fmts[C + row] = copy(t.fmts[C + z]); }
+      });
+    };
+    groups.forEach(function (x, i) {
+      put1(x.b + i + 1, x.v + " " + fn[2], x.a + i, x.b + i);
+      for (r = x.a + i; r <= x.b + i; r++) { t.lev[r] = 2; }
+      t.lev[x.b + i + 1] = 1;
+    });
+    put1(b.r2 + groups.length + 1, "Grand " + fn[2], b.r1 + 1, b.r2 + groups.length - 1);
+    [["cells", t.cells], ["fmts", t.fmts]].forEach(function (x) { Object.keys(s[x[0]]).forEach(function (k) { delete s[x[0]][k]; }); Object.assign(s[x[0]], x[1]); });
+    s.lev = t.lev; s.hid = {}; s.shut = {};
+    doc.said = groups.length + " subtotal" + (groups.length > 1 ? "s" : "") + " and a grand total added. Click 1, 2 or 3 beside the column letters to choose how much shows.";
+    return "";
+  }
+
   /* Applies one change to doc. Returns "" or a sentence that says why Excel would not do it. */
   function applyOp(doc, op) {
     var s = doc.sheets[doc.active], i;
@@ -251,6 +373,7 @@
     if ("prot" in op) { s.prot = op.prot; return ""; }
     if (s.prot) { return PROTECTED; }
     if (op.imp || op.split || op.dup || op.cp || op.rep) { return dataOp(doc, op); }
+    if (op.hide || op.group || op.sub || op.level || op.tog) { return lineOp(doc, op); }
     if (op.lock) { X.boxKeys(X.boxOf(op.lock.box)).forEach(function (k) { if (op.lock.on) { delete s.un[k]; } else { s.un[k] = true; } }); return ""; }
     if (op.note) {
       if (op.note.reply) {
@@ -289,6 +412,15 @@
     if ((m = /^(Note|Comment|Reply) on ([A-Za-z]{1,3}\d+): (.+)$/i.exec(t))) { return { note: { at: m[2].toUpperCase(), t: m[1].toLowerCase() === "note" ? "note" : "comment", reply: /^r/i.test(m[1]), text: m[3] } }; }
     if ((m = /^Delete (?:note|comment) ([A-Za-z]{1,3}\d+)$/i.exec(t))) { return { unnote: m[1].toUpperCase() }; }
     if ((m = new RegExp("^Input message " + R + ": (?:(.*?) \\| )?(.+)$", "i").exec(t))) { return box(m[1]) ? { input: { range: box(m[1]), title: m[2] || "", text: m[3] } } : null; }
+    if ((m = /^(Hide|Unhide) rows (\d+:\d+)$/i.exec(t))) { return { hide: { rows: m[2], on: /^h/i.test(m[1]) } }; }
+    if ((m = /^(Group|Ungroup) rows (\d+:\d+)$/i.exec(t))) { return { group: { rows: m[2], on: /^g/i.test(m[1]) } }; }
+    if ((m = /^Show level (\d)$/i.exec(t))) { return { level: Number(m[1]) }; }
+    if ((m = /^(Close|Open) group (\d+:\d+)$/i.exec(t))) { return { tog: { rows: m[2], open: /^o/i.test(m[1]) } }; }
+    if ((m = new RegExp("^Remove subtotals " + R + "$", "i").exec(t))) { return box(m[1]) ? { sub: { box: box(m[1]), off: true } } : null; }
+    if ((m = new RegExp("^Subtotal " + R + " at each change in ([A-Za-z]{1,3}): (Sum|Count|Average|Max|Min) of ([A-Za-z]{1,3}(?:, ?[A-Za-z]{1,3})*)$", "i").exec(t))) {
+      return box(m[1]) ? { sub: { box: box(m[1]), by: m[2].toUpperCase(), fn: m[3].charAt(0).toUpperCase() + m[3].slice(1).toLowerCase(), cols: m[4].toUpperCase().split(/, ?/) } } : null;
+    }
+    if (/^(Hide rows|Unhide rows|Group rows|Ungroup rows|Show level|Remove subtotals|Subtotal) /i.test(t)) { return null; }
     if (/^(Import:|Split |Remove duplicates |Paste values |Copy |Replace ")/i.test(t)) { return parseDataLine(t, R, box); }
     return undefined;
   }
@@ -339,9 +471,9 @@
         ops.forEach(function (op) {
           if (!op) { throw new Error("Not read: " + line); }
           if (op.adv) { var why = applyOp(doc, op.adv); if (why) { throw new Error(line + ": " + why); } return; }
-          var st = { cells: s.cells, fmts: s.fmts, dv: s.dv, cf: doc.cf, names: doc.names, tab: prefix(doc, doc.active).slice(0, -1), pg: X.startPage() };
+          var st = { cells: s.cells, fmts: s.fmts, dv: s.dv, flt: s.flt, cf: doc.cf, names: doc.names, tab: prefix(doc, doc.active).slice(0, -1), pg: X.startPage() };
           X.applyDataOps(st, [op]);
-          s.dv = st.dv; doc.cf = st.cf; doc.names = st.names;
+          s.dv = st.dv; s.flt = st.flt; doc.cf = st.cf; doc.names = st.names;
         });
       } else if (f.length) { X.applyFormatOps(s.fmts, f); }
       else if (m) {
@@ -356,11 +488,11 @@
 
   /* ---------- 3. Checks ---------- */
 
-  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas"];
+  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"];
   // Marks a task: runs the checks on the first sheet ("on": 2 runs one on the second)
   function mark(checks, doc) {
     var ex = doc.sheets.map(function (s, i) {
-      return { start: { cells: s.start.cells, fmts: s.start.fmt }, dv: s.dv, cf: i ? [] : doc.cf, pg: X.startPage(), widths: {}, names: doc.names, other: otherOf(doc, i), doc: doc, at: i, cells: s.cells, fmts: s.fmts };
+      return { start: { cells: s.start.cells, fmts: s.start.fmt }, dv: s.dv, cf: i ? [] : doc.cf, pg: X.startPage(), widths: {}, names: doc.names, other: otherOf(doc, i), doc: doc, at: i, cells: s.cells, fmts: s.fmts, filter: s.flt, off: X.rowsOff(s.cells, s.fmts, s.flt, handRows(s)) };
     });
     if (ex[1]) { ex[0].second = ex[1]; }
     return X.runChecks(checks, ex[0].cells, ex[0].fmts, ex[0]);
@@ -424,6 +556,21 @@
     if (c.type === "no_formulas") {
       var fs = X.boxKeys(X.boxOf(c.cell)).filter(function (k5) { return X.isFormula(cells[k5] || ""); });
       return { ok: !fs.length, got: words(fs) + (fs.length > 1 ? " still hold formulas" : " still holds a formula") };
+    }
+    if (c.type === "groups") {
+      var now = groupsAt(s, c.level || 1).map(function (g) { return g.a + ":" + g.b; }), miss = c.is.filter(function (g) { return now.indexOf(g) === -1; }), more = now.filter(function (g) { return c.is.indexOf(g) === -1; });
+      var say = function (list) { return !list.length ? "" : "row" + (/^(\d+):\1$/.test(list[0]) ? " " + list[0].split(":")[0] : "s " + list[0].replace(":", " to ")); };
+      return { ok: !miss.length && !more.length, got: !now.length ? "There are no groups yet" : more.length ? "There is a group on " + say(more) : "There is no group on " + say(miss) + " yet" };
+    }
+    if (c.type === "rows_shown") {
+      var full = {};
+      Object.keys(cells).forEach(function (k6) { if (cells[k6] !== "") { full[X.parseRef(k6).row] = true; } });
+      Object.keys(full).map(Number).sort(function (p, q) { return p - q; }).some(function (n6) {
+        var vis = !(ex.off || {})[n6], want6 = c.is.indexOf(n6) !== -1;
+        if (vis !== want6) { got = "Row " + n6 + (vis ? " shows but should be hidden" : " is hidden but should show"); }
+        return !!got;
+      });
+      return { ok: !got, got: got };
     }
     if (c.type === "input_message") {
       var none = X.boxKeys(X.boxOf(c.cell)).filter(function (k3) { return !inputAt(s.dv, k3); });
@@ -489,7 +636,7 @@
     c.cfg.open = ps[0].open;
 
     function cur() { return doc.sheets[doc.active]; }
-    function pull() { var g = c.get(), s = cur(); s.cells = g.cells; s.fmts = g.fmts; s.dv = g.dv; s.w = g.w; doc.cf = g.cf; doc.names = g.names; }
+    function pull() { var g = c.get(), s = cur(); s.cells = g.cells; s.fmts = g.fmts; s.dv = g.dv; s.w = g.w; s.flt = g.flt; doc.cf = g.cf; doc.names = g.names; }
     function aim() { if (two) { Object.assign(ot, otherOf(doc, doc.active), { widths: doc.sheets[1 - doc.active].w || ps[1 - doc.active].widths }); } }   // the other sheet, for formulas and the second grid
     function show(i) { pull(); doc.active = i; c.use(ps[i], cur()); aim(); }
     function tint() {   // which cells are part of the task and where to type
@@ -511,24 +658,25 @@
       c.select(at.col, at.row, true);
       if (!quiet) { c.say("You are now on the " + doc.tabs[i] + " sheet."); }
     }
-    function meta(d) { return { tabs: d.tabs, wprot: d.wprot, s: d.sheets.map(function (s) { return { fz: s.fz, un: Object.keys(s.un).sort(), prot: s.prot, notes: s.notes }; }) }; }
+    function meta(d) { return { tabs: d.tabs, wprot: d.wprot, s: d.sheets.map(function (s) { return { fz: s.fz, un: Object.keys(s.un).sort(), prot: s.prot, notes: s.notes, lev: s.lev, hid: s.hid, shut: s.shut }; }) }; }
     function setMeta(m) {
       doc.tabs = m.tabs.slice(); doc.wprot = !!m.wprot;
-      m.s.forEach(function (x, i) { var s = doc.sheets[i]; if (!s) { return; } s.fz = x.fz; s.un = {}; x.un.forEach(function (k) { s.un[k] = true; }); s.prot = x.prot; s.notes = copy(x.notes); });
+      m.s.forEach(function (x, i) { var s = doc.sheets[i]; if (!s) { return; } s.fz = x.fz; s.un = {}; x.un.forEach(function (k) { s.un[k] = true; }); s.prot = x.prot; s.notes = copy(x.notes); s.lev = copy(x.lev || {}); s.hid = copy(x.hid || {}); s.shut = copy(x.shut || {}); });
     }
 
     // One change from a button or a solution line. what: words for Undo (only locks, notes and messages can be undone, as in Excel)
     function run(op, said, what) {
       pull();
       if ("go" in op) { var t = tabNamed(doc, op.go); if (t >= 0) { go(t, true); } return true; }
-      var before = copy(meta(doc)), dv0 = copy(cur().dv), data = op.imp || op.split || op.dup || op.cp || op.rep;
-      var snap = data ? { snap: true, cells: copy(cur().cells), fmts: copy(cur().fmts), names0: copy(doc.names), what: what || "the cells are back as they were" } : null, why = applyOp(doc, op);
+      var before = copy(meta(doc)), dv0 = copy(cur().dv), data = op.imp || op.split || op.dup || op.cp || op.rep || op.sub;
+      var snap = data ? { snap: true, cells: copy(cur().cells), fmts: copy(cur().fmts), names0: copy(doc.names), adv0: before, what: what || "the cells are back as they were" } : null, why = applyOp(doc, op);
       if (why) { c.say(why, true); return false; }
       if (data) { c.pushUndo([snap]); said = said || doc.said; }
       else if (op.input) { c.pushUndo([{ dv: true, before: dv0 }]); c.setDv(cur().dv); }
       else if (what) { var u = [{ adv0: before, what: what }]; c.pushUndo(u); }
       if (op.rename) { c.setNames(doc.names); c.clearUndo(); aim(); if (c.second()) { c.second().sync(); } }   // Excel cannot undo a new sheet name either
       c.changed();
+      if (op.hide || op.group || op.level || op.tog || op.sub) { intoView(); }
       if (said) { c.say(said); }
       return true;
     }
@@ -585,9 +733,122 @@
     }
     function key() { var a = c.sel(); return X.refKey(a.col, a.row); }
 
+    // --- Hidden rows, groups and subtotals (Section 7) ---
+    function gutter() { var d = on.outline ? deepest(cur()) : 0; return d ? d * 24 + 4 : 0; }   // the space for the group lines, beside the row numbers
+    function intoView() {   // the selected cell went out of sight with its row: go to the next row that shows
+      var off = c.hidden(), a = c.sel(), r = a.row;
+      if (!off[r]) { return; }
+      while (r < c.cfg.rows && off[r]) { r++; }
+      while (r > 1 && off[r]) { r--; }
+      c.select(a.col, r, true);
+    }
+    function rowsPicked() { var b = c.box(); return b.r1 + ":" + b.r2; }
+    function rowWords(t) { var p = t.split(":"); return p[0] === p[1] ? "Row " + p[0] : "Rows " + p[0] + " to " + p[1]; }
+    function hideRows(hide) {
+      if (c.editing() && !c.commit()) { return; }
+      var b = c.box(), t = rowsPicked(), one = b.r1 === b.r2, off = handRows(cur()), all = !hide && one;
+      if (all) { t = "1:" + c.cfg.rows; }
+      if (!hide && !Object.keys(off).length) { c.say("No rows are hidden by hand."); return; }
+      if (hide && b.r2 - b.r1 + 1 >= c.cfg.rows) { c.say("Leave at least one row on the screen.", true); return; }
+      run({ hide: { rows: t, on: hide } }, hide ? rowWords(t) + (one ? " is" : " are") + " hidden. The row numbers jump over " + (one ? "it." : "them.") : all ? "Every row shows again." : rowWords(t) + " show again.", "the rows are as they were");
+    }
+    function groupRows(make) {
+      if (c.editing() && !c.commit()) { return; }
+      var t = rowsPicked();
+      run({ group: { rows: t, on: make } }, make ? rowWords(t) + (/^(\d+):\1$/.test(t) ? " is" : " are") + " in a group now. Click \u2212 to close it." : rowWords(t) + " moved out of the group.", "the groups are as they were");
+    }
+    function openSub() {
+      if (c.editing() && !c.commit()) { return; }
+      pull();
+      var s = cur(), b = c.box(), P, cols = [], sh;
+      if (b.c1 === b.c2 && b.r1 === b.r2) { b = regionAt(s, key()); }
+      if (b.r2 <= b.r1) { c.say("Click a cell inside the list first.", true); return; }
+      if (s.flt) { c.say("Turn the filter off first. Excel adds the subtotals to every row of the list.", true); return; }
+      sh = X.makeSheet(s.cells, doc.names, otherOf(doc, doc.active));
+      var head = function (i) { return shownAt(s, sh, X.refKey(i, b.r1)) || "Column " + X.numToCol(i); };
+      c.panelOpen("Subtotal (" + X.boxText(b) + ")", "xl-dupbox"); P = c.panel();
+      var pickOf = function (label, items) {
+        var lab = elx("label", "xl-panel-field"), sel = elx("select", "xl-rsel");
+        items.forEach(function (x) { var o = elx("option", null, x[1]); o.value = x[0]; sel.appendChild(o); });
+        lab.appendChild(elx("span", null, label)); lab.appendChild(sel);
+        return { el: lab, sel: sel };
+      };
+      var row = elx("div", "xl-panel-row"), heads = [], i;
+      for (i = b.c1; i <= b.c2; i++) { heads.push([X.numToCol(i), head(i)]); }
+      var by = pickOf("At each change in", heads), fn = pickOf("Use function", SUBFNS.map(function (x) { return [x[0], x[0]]; })), list = set("Add subtotal to");
+      row.appendChild(by.el); row.appendChild(fn.el); P.appendChild(row); P.appendChild(list.el);
+      heads.forEach(function (h, n) { var t = tick(h[1], n === heads.length - 1); list.row.appendChild(t.el); cols.push({ inp: t.inp, L: h[0] }); });
+      c.panelButtons("OK", function () {
+        var got = cols.filter(function (x) { return x.inp.checked; }).map(function (x) { return x.L; });
+        if (!got.length) { c.say("Tick at least one column to add the subtotals to.", true); return; }
+        if (!run({ sub: { box: X.boxText(b), by: by.sel.value, fn: fn.sel.value, cols: got } }, "", "the subtotals are gone and the list is as it was")) { return; }
+        c.closePanel(false);
+        c.focusGrid();
+      });
+      var rm = elx("button", "quiz-button pdf-secondary", "Remove All");
+      rm.type = "button";
+      rm.addEventListener("click", function () { if (run({ sub: { box: X.boxText(b), off: true } }, "", "the subtotals are back")) { c.closePanel(false); c.focusGrid(); } });
+      P.querySelector(".xl-panel-cancel").parentNode.appendChild(rm);
+      by.sel.focus();
+      c.say("Choose the group column, the function and the columns to total, then click OK.");
+    }
+    // The 1 2 3 buttons in the corner, and a line with a + or - button for each group. The button is on the row under the group, as in Excel
+    function outline() {
+      if (!on.outline) { return; }
+      var s = cur(), max = deepest(s), corner = c.root.querySelector(".xl-corner"), had = document.activeElement && document.activeElement.getAttribute("data-ol"), again = null, L;
+      c.root.style.setProperty("--xl-gut", gutter() + "px");
+      c.root.querySelectorAll(".xl-ol").forEach(function (x) { x.remove(); });
+      function button(cls, text, label, id, go2) {
+        var x = elx("button", cls, text);
+        x.type = "button"; x.title = label; x.setAttribute("aria-label", label); x.setAttribute("data-ol", id);
+        ["pointerdown", "mousedown", "touchstart", "dblclick"].forEach(function (ev) { x.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true }); });
+        x.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); } });
+        x.addEventListener("click", function (e) { e.stopPropagation(); if (c.editing() && !c.commit()) { return; } go2(); });
+        if (id === had) { again = x; }
+        return x;
+      }
+      if (!max) { corner.setAttribute("aria-hidden", "true"); return; }
+      corner.removeAttribute("aria-hidden");
+      var nums = elx("span", "xl-ol xl-ol-levels");
+      for (L = 1; L <= max + 1; L++) {
+        (function (n) { nums.appendChild(button("xl-ol-num", String(n), "Show outline level " + n, "n" + n, function () { run({ level: n }, n === 1 ? "Level 1: only the least detail shows." : n > max ? "Level " + n + ": every row shows." : "Level " + n + " shows."); })); }(L));
+      }
+      corner.appendChild(nums);
+      var lanes = {};
+      Object.keys(c.rowHeads).forEach(function (r) {
+        var box = elx("span", "xl-ol xl-ol-lanes"); lanes[r] = [];
+        for (var q = 1; q <= max; q++) { var x = elx("span", "xl-ol-lane"); lanes[r][q] = x; box.appendChild(x); }
+        c.rowHeads[r].appendChild(box);
+      });
+      for (L = 1; L <= max; L++) {
+        groupsAt(s, L).forEach(function (g) {
+          var id = L + ":" + g.b, shut = !!s.shut[id], name = rowWords(g.a + ":" + g.b).toLowerCase();
+          for (var r = g.a; r <= g.b; r++) { lanes[r][L].classList.add("is-line"); if (r === g.a) { lanes[r][L].classList.add("is-top"); } }
+          var under = lanes[g.b + 1] && lanes[g.b + 1][L];
+          if (!under) { return; }
+          if (!shut) { under.classList.add("is-end"); }
+          var b2 = button("xl-ol-btn", shut ? "+" : "\u2212", (shut ? "Open the group: " : "Close the group: ") + name, "g" + id, function () { run({ tog: { at: id } }, (shut ? "Opened the group: " : "Closed the group: ") + name + "."); });
+          b2.setAttribute("aria-expanded", shut ? "false" : "true");
+          under.appendChild(b2);
+        });
+      }
+      if (again) { again.focus({ preventScroll: true }); }
+    }
+
     // --- Data tools (Section 6) ---
     function dataButtons(group, btn) {
       var g;
+      if (on.hide) {
+        g = group("Home > Format");
+        btn(g, "xl-rb-adv", "Hide Rows", "Hide & Unhide > Hide Rows: hide the selected rows", function () { hideRows(true); });
+        btn(g, "xl-rb-adv", "Unhide Rows", "Hide & Unhide > Unhide Rows: show the hidden rows in the selection, or every hidden row when one cell is selected", function () { hideRows(false); });
+      }
+      if (on.outline) {
+        g = group("Data > Outline");
+        btn(g, "xl-rb-adv", "Group", "Group the selected rows, so that you can close and open them (Shift + Alt + Right Arrow)", function () { groupRows(true); });
+        btn(g, "xl-rb-adv", "Ungroup", "Take the selected rows out of their group (Shift + Alt + Left Arrow)", function () { groupRows(false); });
+        if (on.subt) { btn(g, "xl-rb-adv", "Subtotal", "Add a total for each group in a sorted list", function () { openSub(); }); }
+      }
       if (on.import) { g = group("File > Open"); btn(g, "xl-rb-adv", "Open " + doc.txt.name, "Open the text file. Excel starts the Text Import Wizard", function () { openWizard(null); }); }
       if (on.pvals || on.replace) {
         g = group("Home");
@@ -765,6 +1026,7 @@
     }
     if (hasData(c.cfg.adv) && !c.cfg.lockAll) {
       c.scroll.addEventListener("keydown", function (e) {
+        if (on.outline && e.shiftKey && e.altKey && !c.editing() && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); e.stopImmediatePropagation(); groupRows(e.key === "ArrowRight"); return; }
         if (!(e.ctrlKey || e.metaKey) || c.editing()) { return; }
         if (on.replace && !e.shiftKey && /^h$/i.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); openReplace(); }
         if (on.pvals && e.shiftKey && /^v$/i.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); pasteValues(); }
@@ -985,6 +1247,12 @@
       goTab: function (t) { go(tabNamed(doc, t), true); },
       prefix: function () { return prefix(doc, doc.active); },
       readTab: function (t) { var i = t.indexOf("!") === -1 ? -1 : tabNamed(doc, t.slice(0, t.lastIndexOf("!"))); return two && i >= 0 ? doc.tabs[i] + "!" : ""; },
+      handRows: function () { return handRows(cur()); }, gutter: gutter,
+      stopSort: function (b) {   // Excel offers to remove the subtotals first; here the learner does it with Remove All
+        if (!on.subt || !subRows(cur(), b).length) { return false; }
+        c.say("This list has subtotals. Click Subtotal, then Remove All, before you sort it again.", true);
+        return true;
+      },
       blockedMsg: function () { c.say(PROTECTED, true); },
       first: function () { if (doc.active) { show(0); tint(); } },   // before a reset
       // After a reset: the first sheet's cells are in place already. Saved work has "_adv" (locks, notes and so on) and "_s2" (the second sheet)
@@ -1033,6 +1301,7 @@
           if (nt || s.un[k]) { td.setAttribute("aria-label", td.getAttribute("aria-label") + (nt ? ", has a " + nt.t : "") + (s.un[k] ? ", unlocked" : "")); }
         });
         c.root.classList.toggle("is-protected", s.prot);
+        outline();
       },
       help: function () {
         var t = c.coarse ? "tap" : "click", h = "";
@@ -1047,6 +1316,9 @@
         if (on.dups) { h += " Remove Duplicates: " + t + " a cell in the table, then the button."; }
         if (on.pvals) { h += " Paste Values: copy the cells, pick where they go, then " + t + " Paste Values."; }
         if (on.replace) { h += " Replace changes a word in the selected cells, or on the whole sheet when one cell is selected."; }
+        if (on.hide) { h += " Hide Rows hides the rows of the selected cells. Unhide Rows brings them back."; }
+        if (on.outline) { h += " Group: pick cells in the rows, then " + t + " Group. The +, \u2212 and number buttons beside the row numbers open and close the groups."; }
+        if (on.subt) { h += " Subtotal: " + t + " a cell in the list, then the button."; }
         if (on.protect) { h += " Protection: pick the cells, open Protection\u2026 and untick Locked, then " + t + " Protect Sheet."; }
         return h;
       }

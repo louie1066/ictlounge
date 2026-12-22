@@ -8464,6 +8464,21 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-intip strong { display: block; }
 .xl-note-text { resize: vertical; min-height: 60px; }
 .xl-notebox .xl-panel-field { margin: 0 0 8px; }
+/* Groups (Excel Advanced, Section 7): the row numbers get wider by --xl-gut, for a line and a + or - button for each outline level */
+.xl .xl-grid .xl-rowhead, .xl .xl-grid .xl-corner, .xl .xl-col-head { width: calc(44px + var(--xl-gut, 0px)); }
+.xl .xl-grid .xl-rowhead { padding-left: calc(6px + var(--xl-gut, 0px)); }
+.xl .xl-grid .xl-rowhead .xl-ol-lanes { position: absolute; left: 2px; top: 0; bottom: 0; display: flex; }
+.xl-ol-lane { position: relative; width: 24px; }
+.xl-ol-lane.is-line::before { content: ""; position: absolute; left: 11px; top: 0; bottom: -1px; width: 2px; background: currentColor; }
+.xl-ol-lane.is-top::before { top: 8px; }
+.xl-ol-lane.is-top::after { content: ""; position: absolute; left: 11px; top: 8px; width: 8px; height: 2px; background: currentColor; }
+.xl-ol-lane.is-end::before { content: ""; position: absolute; left: 11px; top: 0; height: 6px; width: 2px; background: currentColor; }
+.xl-grid .xl-corner { padding: 0; }
+.xl-ol-levels { display: flex; padding-left: 2px; }
+.xl-ol-btn, .xl-ol-num { box-sizing: border-box; min-width: 0; min-height: 0; width: 24px; height: 24px; margin: 0; padding: 0; font: inherit; font-size: 0.8rem; font-weight: 700; line-height: 1; color: var(--text); background: var(--surface); border: 1px solid currentColor; border-radius: 3px; cursor: pointer; }
+.xl-ol-btn { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1rem; }
+.xl-ol-btn:hover, .xl-ol-num:hover { background: var(--xl-head-sel); }
+.xl-ol-btn:focus-visible, .xl-ol-num:focus-visible { outline: 3px solid var(--focus); outline-offset: -1px; }
 /* Data tools (Excel Advanced, Section 6): the text file above the sheet, the two wizards, Remove Duplicates and Replace */
 .xl-txtfile { margin: 0 0 8px; padding: 8px 10px; border: 1px solid var(--xl-grid, var(--border)); border-radius: 6px; background: var(--surface); }
 .xl-txtfile p { margin: 0 0 4px; }
@@ -8503,7 +8518,9 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 /* A white panel (the page colour in dark mode) with a purple border so the quiz stands out (Mark, 22 Dec 2026). :where keeps the green, red and chosen answers on top. */
 .xl-selfcheck { margin: 24px 0; padding: 12px 16px; background: var(--surface); border: 2px solid var(--panel-purple-border); border-left-width: 8px; border-radius: 4px; }
 :where(.xl-selfcheck) .quiz-option { background: var(--surface); }
-.xl-selfcheck > summary { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; list-style: none; }
+/* Light purple title bar, edge to edge: the negative margins cancel the card padding. The quiz under it stays white (Mark, 22 Dec 2026). */
+.xl-selfcheck > summary { display: flex; align-items: center; gap: 10px; margin: -12px -16px; padding: 14px 16px; background: var(--panel-purple-bg); cursor: pointer; list-style: none; }
+.xl-selfcheck[open] > summary { margin-bottom: 14px; }
 .xl-selfcheck > summary::-webkit-details-marker { display: none; }
 .xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; }
 .xl-selfcheck > summary::before { content: "\25B8"; font-size: 1.2rem; color: var(--link); }
