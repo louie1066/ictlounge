@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A contents list with two jump links, What to see and Where to eat, at the top of a page. An arrow goes from the Where to eat link down to the heading Where to eat, lower on the same page.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Jump down the page</text>
+  <rect x="90" y="58" width="400" height="356" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="116" y="98" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Oakby</text>
+  <circle cx="126" cy="125" r="4" fill="#1e293b"/>
+  <text text-decoration="underline" x="142" y="132" font-size="23" text-anchor="start" fill="#1d4ed8" xml:space="preserve">What to see</text>
+  <circle cx="126" cy="159" r="4" fill="#1e293b"/>
+  <text text-decoration="underline" x="142" y="166" font-size="23" text-anchor="start" fill="#1d4ed8" xml:space="preserve">Where to eat</text>
+  <text x="116" y="224" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">What to see</text>
+  <text x="116" y="256" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The old mill.</text>
+  <rect x="104" y="300" width="250" height="46" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="116" y="332" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Where to eat</text>
+  <text x="116" y="376" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The lake cafe.</text>
+  <path d="M288 160H440V323H364" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="502" y="106" width="118" height="76" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="561" y="138" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">contents</text>
+  <text x="561" y="164" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">list</text>
+  <text x="320" y="450" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">The address is #where-to-eat.</text>
+</svg>

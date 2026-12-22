@@ -50,7 +50,7 @@
     state.tokens.forEach(function (tok, i) {
       if (tok.type !== "heading_open") { return; }
       var words = (state.tokens[i + 1].children || []).map(function (c) { return /^(text|text_special|code_inline)$/.test(c.type) ? c.content : ""; }).join("");
-      var id = words.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-"), n = used[id];
+      var id = slug(words), n = used[id];
       used[id] = (n || 0) + 1;
       tok.attrSet("id", n ? id + "-" + n : id);
     });
@@ -111,14 +111,55 @@
     return out;
   }
   var ADDRESS = /[.\/#:@]/;
+  var PICTURE = /\.(png|jpe?g|gif|svg|webp)$/i;
+  function slug(words) { return words.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-"); }   // a heading's address, without the #
+  function label(words) { return words.trim().replace(/\s+/g, " ").toLowerCase(); }   // Markdown reads [Map] and [map] as the same label
 
   /* Returns [{ line, html, tip }] in line order. A tip is good advice, not a mistake: it does not stop a task from passing. */
   function problems(src) {
     src = String(src).replace(/\r\n?/g, "\n");
-    var out = [], raw = src.split("\n"), tokens = reader.parse(src, {}), rowLine = 1;
+    var out = [], raw = src.split("\n"), env = {}, tokens = reader.parse(src, env), rowLine = 1;
     function add(line, html, tip) {
       if (!out.some(function (p) { return p.line === line && p.html === html; })) { out.push({ line: line, html: html, tip: !!tip }); }
     }
+    // Section 3: every place a jump link can go (headings, and any id or name typed as HTML), and every label with an address line
+    var places = {}, labels = {}, headings = {};
+    tokens.forEach(function (tok, i) {
+      if (tok.type !== "heading_open") { return; }
+      headings[slug(tokens[i + 1].content)] = true;
+      if (tok.attrGet("id")) { places[tok.attrGet("id")] = true; }
+    });
+    src.replace(/\s(?:id|name)\s*=\s*["']?([^\s"'>]+)/gi, function (all, id) { places[id] = true; return all; });
+    Object.keys(env.references || {}).forEach(function (k) { labels[label(k)] = true; });
+    // [words][label] that did not work: finds out why. The message goes on the address line when that is where the mistake is.
+    function noLabel(line, name) {
+      var want = label(name), found = false;
+      raw.forEach(function (l, k) {
+        var a = /^\s*\[([^\[\]]+)\](:?)\s*(\S*)/.exec(l);
+        if (found || !a || label(a[1]) !== want) { return; }
+        if (a[2] && a[3]) { found = true; }   // it has an address, so it is in a paragraph: the "blank line above" message below covers it
+        else if (a[2]) { found = true; add(k + 1, "This address line has no address. Write it after the colon, like " + code("[" + a[1] + "]: https://example.com") + "."); }
+        else if (/^(https?:|www\.)/i.test(a[3])) { found = true; add(k + 1, "An address line needs a colon after the label. Write " + code("[" + a[1] + "]: " + short(a[3], 40)) + "."); }
+      });
+      if (!found) { add(line, "No address line has the label " + code("[" + name + "]") + ". At the bottom of the page, add " + code("[" + name + "]: https://example.com") + ", with your own address."); }
+    }
+    function checkLink(line, c, next) {
+      var to = c.attrGet("href") || "", plain = to;
+      try { plain = decodeURIComponent(to); } catch (e) { /* a stray % in the address: use it as typed */ }
+      if (next && next.type === "link_close") { add(line, "This link has no words, so nobody can click it. Write them between the square brackets, like " + code("[Bus times](https://example.com)") + "."); }
+      if (/^(www\.[a-z0-9-]|[a-z0-9-]+\.(com|org|net|edu|gov|uk|io|info)(\/|$))/i.test(to)) {
+        add(line, "This address needs " + code("https://") + " at the start. Write " + code("https://" + short(to, 40)) + ".");
+      } else if (plain.length > 1 && plain.charAt(0) === "#" && plain !== "#top" && !places[plain.slice(1)]) {
+        var near = slug(plain.slice(1));
+        add(line, "No heading on this page has the address " + code(plain) + ". " + (places[near] ? "Write " + code("#" + near) + ", in small letters."
+          : "Use the words of the heading in small letters, with " + code("-") + " for each space."));
+      } else if (/^[^#.\/:]+$/.test(plain) && headings[slug(plain)]) {
+        add(line, "A jump link needs a " + code("#") + " at the start of its address. Write " + code("#" + slug(plain)) + ".");
+      } else if (PICTURE.test(to) && !/^[a-z]+:/i.test(to) && !/!\s+\[/.test(raw[line - 1] || "") && next && next.type !== "image") {
+        add(line, "This is a link to a picture file. To show the picture on the page, put " + code("!") + " before the " + code("[") + ".", true);
+      }
+    }
+
     var lastLevel = 0, titleLine = 0, listLine = 1;
     tokens.forEach(function (tok, i) {
       if (tok.map) { rowLine = tok.map[0] + 1; }
@@ -164,8 +205,9 @@
       var start = tok.map ? tok.map[0] + 1 : rowLine, lines = plainLines(tok), inText = i > 0 && tokens[i - 1].type === "paragraph_open", m;
       // Pictures with no words between the square brackets, and links with no address
       var at = start;
-      (tok.children || []).forEach(function (c) {
+      (tok.children || []).forEach(function (c, n) {
         if (c.type === "softbreak" || c.type === "hardbreak") { at++; }
+        if (c.type === "link_open" && c.attrGet("href")) { checkLink(at, c, tok.children[n + 1]); }
         if (c.type === "image" && !c.content.trim()) { add(at, "This picture has no description. Write a few words between the square brackets, like " + code("![A red bus](bus.png)") + "."); }
         if (c.type === "link_open" && !c.attrGet("href")) { add(at, "This link has no address. Put it between the round brackets, like " + code("[BBC](https://www.bbc.co.uk)") + "."); }
       });
@@ -219,7 +261,26 @@
           add(line, "There is a space between " + code("]") + " and " + code("(") + ". Delete it, so the two brackets touch.");
         }
         if ((m = /\[[^\[\]]*\]\(([^()]*\S\s+\S[^()]*)\)/.exec(t))) {
-          add(line, "An address cannot have a space in it. Take the space out, or rename the file, like " + code(short(m[1].trim().replace(/\s+/g, "-"))) + ".");
+          add(line, m[1].trim().charAt(0) === "#"
+            ? "A jump link cannot have a space in it. Write " + code("#" + slug(m[1].trim().slice(1))) + ", with " + code("-") + " for each space."
+            : "An address cannot have a space in it. Take the space out, or rename the file, like " + code(short(m[1].trim().replace(/\s+/g, "-"))) + ".");
+        }
+        // Links and pictures (Section 3): a bracket is missing, a space after !, or a label with no address line
+        if ((m = /\[[^\[\]]+\]\(([^()\s]+)(?:\s[^()]*)?$/.exec(t)) && (ADDRESS.test(m[1]))) {
+          add(line, "This round bracket is never closed. Put " + code(")") + " straight after the address.");
+        } else if ((m = /\[([^\[\]()]+)\((?:https?:\/\/|www\.|#)[^()\s]+\)(?![^\[]*\])/i.exec(t))) {
+          add(line, "The " + code("]") + " is missing. Put it straight after the link words, before the " + code("(") + ".");
+        }
+        if (/(^|\s)!\s+\[[^\[\]]*\]\([^()\s]+\)/.test(src1) && /(^|\s)!\s/.test(t) && PICTURE.test(/!\s+\[[^\[\]]*\]\(([^()\s]+)\)/.exec(src1)[1])) {
+          add(line, "There is a space between " + code("!") + " and " + code("[") + ". Delete it to show the picture.");
+        }
+        if ((m = /^\s*\[([^\[\]^][^\[\]]*)\]:\s*\S/.exec(t)) && k > 0) {
+          add(line, "An address line needs a blank line above it. Without one, it is part of the text and shows on the page.");
+        }
+        var pairs = /(^|[^\w\]])\[([^\[\]]+)\]( *)\[([^\[\]^][^\[\]]*)\]/g;
+        while ((m = pairs.exec(t)) !== null) { if (!m[3]) { noLabel(line, m[4]); } }
+        if ((m = /\[([^\[\]]{2,})\] +\[([^\[\]]+)\](?![(\[:])/.exec(src1)) && labels[label(m[2])] && t.indexOf("[" + m[1] + "] ") !== -1) {
+          add(line, "There is a space between the two pairs of square brackets. Delete it, so that they touch.");
         }
         // Line breaks (Section 1): \ must be the very last thing on the line, with another line after it
         if (/\\[ \t]+$/.test(src1) && /\\\s*$/.test(t)) { add(line, "Nothing can come after the " + code("\\") + ", not even a space. Delete the space at the end of this line."); }
@@ -238,7 +299,7 @@
   function colour(src, spaces) {
     function txt(s) { return spaces ? esc(s).replace(/ /g, "<span class=\"md-sp\"> </span>") : esc(s); }
     function span(cls, s) { return s ? "<span class=\"ce-" + cls + "\">" + txt(s) + "</span>" : ""; }
-    var INLINE = /(\\[!-\/:-@\[-`{-~])|(`+)([^`]|[^`][\s\S]*?[^`])\2(?!`)|(!?\[)([^\[\]]*)(\]\()([^()\s]*)([^()]*)(\))|(<\/?[A-Za-z!][^>]*>)|(\*{1,3}|_{1,3}|~~)|(\\$)|(\|)/g;
+    var INLINE = /(\\[!-\/:-@\[-`{-~])|(`+)([^`]|[^`][\s\S]*?[^`])\2(?!`)|(!?\[)([^\[\]]*)(\]\()([^()\s]*)([^()]*)(\))|(<\/?[A-Za-z!][^>]*>)|(\*{1,3}|_{1,3}|~~)|(\\$)|(\|)|(!?\[)([^\[\]]+)(\]\[)([^\[\]]+)(\])/g;
     function inline(s, base) {
       function plain(x) { return base ? span(base, x) : txt(x); }
       var out = "", last = 0, m;
@@ -249,6 +310,7 @@
         else if (m[2]) { out += span("str", m[0]); }
         else if (m[4]) { out += span("kw", m[4]) + inline2(m[5]) + span("kw", m[6]) + span("str", m[7]) + plain(m[8]) + span("kw", m[9]); }
         else if (m[10]) { out += span("tag", m[10]); }
+        else if (m[14]) { out += span("kw", m[14]) + inline2(m[15]) + span("kw", m[16]) + span("str", m[17]) + span("kw", m[18]); }   // [words][label]
         else { out += span("kw", m[0]); }
         last = m.index + m[0].length;
       }
@@ -266,6 +328,7 @@
       if ((m = /^( {0,3})(#{1,6})(?=[ \t]|$)(.*)$/.exec(line))) { return txt(m[1]) + span("kw", m[2]) + inline(m[3], "tag"); }
       if (/^ {0,3}([-*_])([ \t]*\1){2,}[ \t]*$/.test(line)) { return span("kw", line); }
       if ((m = /^(\s*)((?:[-*+]|\d{1,9}[.)]) (?:\[[ xX]\] )?|>+ ?)(.*)$/.exec(line))) { return txt(m[1]) + span("num", m[2]) + inline(m[3]); }
+      if ((m = /^( {0,3})(\[)([^\[\]^][^\[\]]*)(\]:)(\s*)(\S*)(.*)$/.exec(line))) { return txt(m[1]) + span("kw", m[2]) + span("str", m[3]) + span("kw", m[4]) + txt(m[5]) + span("str", m[6]) + txt(m[7]); }   // [label]: address
       return inline(line);
     }).join("\n");
   }
