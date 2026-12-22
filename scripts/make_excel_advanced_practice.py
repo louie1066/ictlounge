@@ -268,7 +268,7 @@ def section_6():
 
 
 
-def add_pivot(ws, cache, heads, rows, at, row, value, col=None, page=None, fmt=None):
+def add_pivot(ws, cache, heads, rows, at, row, value, col=None, page=None, fmt=None):   # value (field, "count") counts the records
     """A real Excel pivot table on ws, with its cells filled in too, so that it also shows in programs that do not work pivot tables out. The four fields are
     column numbers of the list (0 is the first). value: (field, "sum" or "average"). page: (field, item). Returns the size (rows, columns) of the table."""
     from openpyxl.pivot.table import DataField, FieldItem, Location, PageField, PivotField, PivotTableStyle, RowColField, RowColItem, TableDefinition, Index
@@ -276,8 +276,8 @@ def add_pivot(ws, cache, heads, rows, at, row, value, col=None, page=None, fmt=N
     items = lambda f: sorted({r[f] for r in rows})
     use = [r for r in rows if not page or r[page[0]] == page[1]]
     ri, ci = items(row), items(col) if col is not None else []
-    name = ("Sum of " if how == "sum" else "Average of ") + heads[vf]
-    work = lambda part: (sum(part) if how == "sum" else sum(part) / len(part)) if part else None
+    name = {"sum": "Sum of ", "count": "Count of "}.get(how, "Average of ") + heads[vf]
+    work = lambda part: (len(part) if how == "count" else sum(part) if how == "sum" else sum(part) / len(part)) if part else None
     r0, head = at, 2 if ci else 1
     grid = [[name, "Column Labels"], ["Row Labels", *ci, "Grand Total"]] if ci else [["Row Labels", name]]
     for x in ri + [None]:
@@ -307,7 +307,7 @@ def add_pivot(ws, cache, heads, rows, at, row, value, col=None, page=None, fmt=N
                         location=Location(ref=f"A{r0}:{chr(64 + width)}{r0 + len(grid) - 1}", firstHeaderRow=1, firstDataRow=head, firstDataCol=1, **({"rowPageCount": 1, "colPageCount": 1} if page else {})),
                         pivotFields=pf, rowFields=[RowColField(x=row)], rowItems=line_items(len(ri)), colFields=[RowColField(x=col)] if ci else [], colItems=line_items(len(ci)) if ci else [RowColItem()],
                         pageFields=[PageField(fld=page[0], item=items(page[0]).index(page[1]), hier=-1)] if page else [],
-                        dataFields=[DataField(name=name, fld=vf, baseField=0, baseItem=0, **({"subtotal": "average"} if how == "average" else {}), **({"numFmtId": 2} if fmt else {}))],
+                        dataFields=[DataField(name=name, fld=vf, baseField=0, baseItem=0, **({"subtotal": how} if how != "sum" else {}), **({"numFmtId": 2} if fmt else {}))],
                         pivotTableStyleInfo=PivotTableStyle(name="PivotStyleLight16", showRowHeaders=True, showColHeaders=True, showRowStripes=False, showColStripes=False, showLastColumn=True))
     p.cache = cache
     ws.add_pivot(p)
@@ -320,7 +320,8 @@ def add_pivot(ws, cache, heads, rows, at, row, value, col=None, page=None, fmt=N
 def pivot_cache(sheet, ref, heads, rows):
     """The copy of the list that Excel keeps for its pivot tables. Excel reads the list again when the file opens."""
     from openpyxl.pivot.cache import CacheDefinition, CacheField, CacheSource, SharedItems, WorksheetSource
-    from openpyxl.pivot.fields import Index, Number, Text
+    from datetime import datetime, timedelta
+    from openpyxl.pivot.fields import DateTimeField, Index, Number, Text
     from openpyxl.pivot.record import Record, RecordList
     fields, sets = [], []
     for f, h in enumerate(heads):
@@ -328,12 +329,15 @@ def pivot_cache(sheet, ref, heads, rows):
         if isinstance(vals[0], (int, float)):
             sets.append(None)
             fields.append(CacheField(name=h, numFmtId=0, sharedItems=SharedItems(containsSemiMixedTypes=False, containsString=False, containsNumber=True, containsInteger=True, minValue=min(vals), maxValue=max(vals))))
+        elif isinstance(vals[0], datetime):
+            sets.append(None)
+            fields.append(CacheField(name=h, numFmtId=14, sharedItems=SharedItems(containsSemiMixedTypes=False, containsNonDate=False, containsDate=True, containsString=False, minDate=min(vals), maxDate=max(vals) + timedelta(days=1))))
         else:
             sets.append(sorted(set(vals)))
             fields.append(CacheField(name=h, numFmtId=0, sharedItems=SharedItems(_fields=[Text(v=v) for v in sets[-1]], count=len(sets[-1]))))
     cache = CacheDefinition(refreshOnLoad=True, refreshedBy="ComputeLounge", createdVersion=6, refreshedVersion=6, minRefreshableVersion=3, recordCount=len(rows),
                             cacheSource=CacheSource(type="worksheet", worksheetSource=WorksheetSource(ref=ref, sheet=sheet)), cacheFields=fields, id="rId1")
-    cache.records = RecordList(r=[Record(_fields=[Number(v=v) if sets[f] is None else Index(v=sets[f].index(v)) for f, v in enumerate(r)]) for r in rows])
+    cache.records = RecordList(r=[Record(_fields=[DateTimeField(v=v) if isinstance(v, datetime) else Number(v=v) if sets[f] is None else Index(v=sets[f].index(v)) for f, v in enumerate(r)]) for r in rows])
     return cache
 
 
@@ -509,7 +513,234 @@ def section_8():
         print("wrote", OUT / name)
 
 
+def newer(raw):
+    """Excel's files mark functions that came after 2007."""
+    import re
+    return re.sub(r"(?<![A-Z.])(IFS|MAXIFS|MINIFS)\(", r"_xlfn.\1(", raw) if raw.startswith("=") else raw
+
+
+def list_sheet(ws, cells, heads):
+    """A list with codes as text ('0041), dates (05/06/2027) and formulas."""
+    import re
+    from datetime import datetime
+    for key, raw in cells.items():
+        if raw.startswith("'"):
+            ws[key] = raw[1:]
+            ws[key].number_format = "@"
+        elif re.fullmatch(r"\d\d/\d\d/\d{4}", raw):
+            ws[key] = datetime.strptime(raw, "%d/%m/%Y")
+            ws[key].number_format = "dd/mm/yyyy"
+        else:
+            put(ws, {key: newer(raw)}, ())
+        if key in heads:
+            ws[key].font = BOLD
+
+
+def widths(ws, spec):
+    for c, w in spec.items():
+        ws.column_dimensions[c].width = w
+
+
+def task_sheet(info, lines, bold, guide=None):
+    """The first sheet: the tasks or, in a model answer (with a guide), a list of the sheets with links."""
+    info.title = "Task"
+    info.column_dimensions["A"].width = 150
+    for r, line in enumerate(["Model answer: compare it with your own work. Your formulas can be different if they give the same results. Click a name below, or use the tabs at the bottom."] if guide else lines, 1):
+        info.cell(row=r, column=1, value=line).font = NOTE if guide or r == 2 else BOLD if r == 1 or line.startswith(bold) else Font()
+    for r, row in enumerate([("Sheet", "What it shows", "Answer to look for"), *guide] if guide else [], 3):
+        for c, x in enumerate(row, 1):
+            info.cell(row=r, column=c, value=x).font = BOLD if r == 3 else Font()
+        if r > 3:
+            info.cell(row=r, column=1).hyperlink = f"#'{row[0]}'!A1"
+            info.cell(row=r, column=1).font = Font(color="0563C1", underline="single")
+    if guide:
+        widths(info, {"A": 16, "B": 74, "C": 66})
+
+
+def set_axis(ax, title, scale):
+    ax.title, ax.delete = title, False
+    if scale:
+        ax.scaling.min, ax.scaling.max, ax.majorUnit = scale
+
+
+def pick_list(ws, cells, items):
+    from openpyxl.worksheet.datavalidation import DataValidation
+    dv = DataValidation(type="list", formula1='"' + ",".join(items) + '"', allow_blank=True, showErrorMessage=True)
+    ws.add_data_validation(dv)
+    dv.add(cells)
+
+
+def section_9():
+    paper_1()
+    paper_2()
+
+
+def paper_1():
+    from openpyxl.chart import BarChart, Reference
+    from openpyxl.worksheet.datavalidation import DataValidation
+    from make_excel_advanced_section9 import bookings, BOOK_BOLD, PRICES, SUMMARY, SUMMARY_FX, NIGHT, NIGHT_FX, WHATIF, PLAN
+    steps = ["AS-style paper: Riverside Open-air Theatre (30 marks, about 50 minutes)",
+             "The marks are in brackets. All the data is made up.",
+             "Task 1: the booking sheet (10 marks). Use the Bookings sheet. Fill in D4:I13 with formulas.",
+             "1. Show: the text before the dash. (2)",
+             "2. Zone: the last letter. (1)",
+             "3. Day: Weekend for Saturday and Sunday, else Weekday. (2)",
+             "4. Price: a two-way lookup on the Prices sheet. (2)",
+             "5. Discount: 20% for 10 or more seats, 10% for 6 to 9, else 0. (2)",
+             "6. Cost: the cost after the discount. (1)",
+             "Task 2: the summary (6 marks). Use the Bookings sheet.",
+             "7. In B17:D19, show the number of seats for each show and zone. Use one formula with mixed references, and copy it. (3)",
+             "8. In D21, work out the total cost. (1)",
+             "9. In D22, show the largest weekday booking: the most seats in one booking. (1)",
+             "10. In D23, count the weekend bookings with 6 seats or more. (1)",
+             "Task 3: the chart (4 marks). Use A16:D19 on the Bookings sheet.",
+             "11. Make a comparative column chart of the seats for each show, with one series for each zone. If the shows are in the legend, use Switch Row/Column. (1)",
+             "12. Title: Seats booked by show and zone. (1)",
+             "13. Axis titles: Show and Seats. Show a legend. (1)",
+             "14. Scale: 0 to 12, with an interval of 2. (1)",
+             "Task 4: the model for one night (3 marks). Use the Night sheet, and formulas with cell references.",
+             "15. B11 income, and B12 variable costs. (1)",
+             "16. B13 fixed costs: the licence, the stage and the pay for all the staff. (1)",
+             "17. B14 total costs, and B15 profit. (1)",
+             "Task 5: what if? (4 marks). Use the Night sheet.",
+             "18. Rainy night: type 120 tickets in B3. Type the profit in B17. (1)",
+             "19. Sunny night: type 240 tickets in B3. Type the profit in B18. (1)",
+             "20. Go back to 180 tickets. Which ticket price gives a profit of $640? Use Goal Seek. (2)",
+             "Task 6: make it safe (3 marks)",
+             "21. On the Night sheet, B3 takes whole numbers from 0 to 300. Use the Stop style, with an input message and an error message. (1)",
+             "22. Unlock only B3:B4 and protect the sheet. Do not use a password. (1)",
+             "23. On the Test plan sheet, choose the type of data and the result for 300 and 301 tickets. (1)",
+             "Save your work: Ctrl + S (Mac: Command + S)."]
+    guide = [("Bookings", "Task 1: the formulas in D4:I13", "The first cost is 48 and the last one is 81"), ("Bookings", "Task 2: the summary in B17:D19 and D21:D23", "551.80, 8 and 4"), ("Bookings", "Task 3: the chart, beside the list", "Three groups of columns, with F, M and B in the legend"),
+             ("Night", "Task 4: the formulas in B11:B15", "At 180 tickets and $11, the profit was 280"), ("Night", "Task 5: the two profits, and the price from Goal Seek", "-290, 850 and a price of 13"),
+             ("Night", "Task 6: the rule on B3, and the protected sheet (no password)", "Only B3 and B4 can be changed"), ("Test plan", "Task 6: the test data", "300 is extreme and accepted. 301 is abnormal and rejected")]
+    for answer in (False, True):
+        wb = Workbook()
+        info, book, prices, night, plan = wb.active, wb.create_sheet("Bookings"), wb.create_sheet("Prices"), wb.create_sheet("Night"), wb.create_sheet("Test plan")
+        task_sheet(info, steps, "Task ", guide if answer else None)
+        list_sheet(book, bookings(answer) | SUMMARY | (SUMMARY_FX if answer else {}), BOOK_BOLD + ["A15", "A16", "B16", "C16", "D16"])
+        put(prices, PRICES, ("A1", "A3", "B3", "C3"))
+        put(night, NIGHT | WHATIF | (NIGHT_FX | {"B4": "13", "B17": "-290", "B18": "850"} if answer else {}), ("A1", "A15"))
+        put(plan, PLAN | ({"B2": "Extreme", "C2": "Accepted", "B3": "Abnormal", "C3": "Rejected"} if answer else {}), ("A1", "B1", "C1"))
+        pick_list(plan, "B2:B3", ["Normal", "Extreme", "Abnormal"])
+        pick_list(plan, "C2:C3", ["Accepted", "Rejected"])
+        for r in range(4, 14):
+            book[f"H{r}"].number_format = "0%"
+            book[f"I{r}"].number_format = "0.00"
+        book["D21"].number_format = "0.00"
+        widths(book, dict(zip("ABCDEFGHI", (14, 12, 8, 11, 8, 11, 8, 10, 10))))
+        widths(prices, {"A": 16, "B": 11, "C": 11})
+        widths(night, {"A": 26, "B": 11})
+        widths(plan, {"A": 14, "B": 14, "C": 12})
+        if answer:
+            ch = BarChart()
+            ch.type, ch.grouping, ch.title, ch.height, ch.width = "col", "clustered", "Seats booked by show and zone", 8.5, 16
+            ch.add_data(Reference(book, min_col=2, max_col=4, min_row=16, max_row=19), titles_from_data=True)
+            ch.set_categories(Reference(book, min_col=1, min_row=17, max_row=19))
+            set_axis(ch.x_axis, "Show", None)
+            set_axis(ch.y_axis, "Seats", (0, 12, 2))
+            ch.legend.position = "b"
+            book.add_chart(ch, "K3")
+            dv = DataValidation(type="whole", operator="between", formula1="0", formula2="300", allow_blank=True, errorStyle="stop", showErrorMessage=True, errorTitle="Tickets sold", error="There is room for 300 guests. Type a whole number from 0 to 300.",
+                                showInputMessage=True, promptTitle="Tickets sold", prompt="Type a whole number from 0 to 300.")
+            night.add_data_validation(dv)
+            dv.add("B3")
+            night["B3"].protection = night["B4"].protection = Protection(locked=False)
+            night.protection.sheet = True
+        wb.calculation.fullCalcOnLoad = True
+        name = f"section-9-paper-1-{'model-answer' if answer else 'practice'}.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
+def paper_2():
+    """The practice workbook has no Harbour sheet: learners import section-9-harbour.txt themselves."""
+    from datetime import datetime
+    from openpyxl.chart import BarChart, LineChart, Reference
+    from make_excel_advanced_section9 import HARBOUR, HILL_RAW, HILL_ROWS, JOB_HEAD, JOBS, KG_FX, SHARE_FX, WEIGHTS, WEIGHT_FX, KINDS_HEAD, KINDS, THIRD, THIRD_FX, REASONS, jobs, filled, table
+    (OUT / "section-9-harbour.txt").write_text("\r\n".join(HARBOUR) + "\r\n", encoding="utf-8", newline="")
+    nh = len(HILL_RAW) + 1
+    steps = ["A Level-style paper: Fix-It Cafe (30 marks, about 50 minutes)",
+             "Two repair cafes, Harbour and Hill, mend things for free or for a small donation. The marks are in brackets. All the data is made up.",
+             "Task 1: import (4 marks). In Excel, open section-9-harbour.txt (File > Open, file type Text Files). The dates have the day first.",
+             "1. Choose the right delimiter. (1)",
+             "2. Keep the zeros in the Job numbers. (1)",
+             "3. Make sure that every Date has the right day and month. (1)",
+             "4. Do not import the Notes column. (1)",
+             "Then right-click the sheet tab, choose Move or Copy, and move the sheet into this workbook. Name the sheet Harbour.",
+             "Task 2: clean and combine (5 marks). Use the Hill sheet.",
+             f"5. Split C2:C{nh} into Kind (column C) and Item (column D), with no extra spaces. (2)",
+             "6. Change Comp to Computer. Do not change the other cells. (1)",
+             "7. One job is in the list twice. Remove the duplicate, so that 8 jobs are left. (1)",
+             "8. Copy the 8 rows under the list on the Harbour sheet, so that it has 16 jobs. (1)",
+             "Task 3: formulas (5 marks). Use the Harbour sheet. The Weights sheet has a usual weight for each kind.",
+             "9. Type Weight (kg) in H1. In H2:H17, show the weight for each kind. If the kind is not on the Weights sheet, show: No weight (3)",
+             "10. In D19, use SUMIFS to add up the weight of the fixed items. (1)",
+             "11. In D20, work out the share of jobs that were fixed. (1)",
+             "Task 4: pivot table (5 marks)",
+             "12. On a new sheet, make a pivot table of the 16 jobs. Put Kind in Rows (1) and Branch in Columns (1).",
+             "13. Show the Count of Job in Values. (1)",
+             "14. Put Result in Filters and show only Fixed. (1)",
+             "15. Which branch fixed more? Type its name in J2 on the Harbour sheet. (1)",
+             "Task 5: combination chart (5 marks). Use the Kinds sheet.",
+             "16. Show Jobs as columns, and Average minutes as a line on the secondary axis. (2)",
+             "17. Primary axis: 0 to 5, interval 1. Secondary axis: 0 to 75, interval 15. (1)",
+             "18. Title: Jobs and repair time. (1)",
+             "19. Axis titles: Kind, Jobs and Average minutes. (1)",
+             "Task 6: a model for a third cafe (6 marks). Use the Third cafe sheet.",
+             "20. In B17:D19, show the money left for every number of jobs and every donation. Type one formula with mixed references in B17, and copy it. (3)",
+             "21. Use Goal Seek to find how many jobs the cafe needs to break even at a donation of $4. (2)",
+             "22. Click A22 and choose one reason why the forecast could be wrong. (1)",
+             "Save your work as an Excel Workbook: Ctrl + S (Mac: Command + S)."]
+    guide = [("Harbour", "Tasks 1 and 2: the imported list, with the 8 Hill jobs under it", "16 jobs, and job numbers with their zeros"), ("Hill", "Task 2: the clean list", "8 jobs, and Computer in full"), ("Harbour", "Task 3: the formulas in H2:H17, D19 and D20", "33 kg and 81.25%. The garden lamp has no weight"),
+             ("Fixed jobs", "Task 4: the pivot table. The answer is in J2 on the Harbour sheet", "Hill, 7 to 6"), ("Kinds", "Task 5: the combination chart", "The line uses the axis on the right"),
+             ("Third cafe", "Task 6: the what-if table, Goal Seek and the reason", "72 jobs a month to break even")]
+    heads = [f"{c}1" for c in "ABCDEFGH"]
+    wide = dict(zip("ABCDEFGHIJ", (8, 12, 18, 11, 10, 11, 10, 13, 4, 12)))
+    for answer in (False, True):
+        wb = Workbook()
+        info = wb.active
+        task_sheet(info, steps, "Task ", guide if answer else None)
+        if answer:
+            har = wb.create_sheet("Harbour")
+            list_sheet(har, jobs(JOBS) | {"H1": "Weight (kg)", "J1": "Fixed more", "J2": "Hill", "A19": "Weight of the fixed items (kg)", "A20": "Share of jobs that were fixed", "D19": KG_FX, "D20": SHARE_FX} | filled("H", WEIGHT_FX, 2, 17), heads + ["J1"])
+            har["D20"].number_format = "0.00%"
+            widths(har, wide)
+        hill, weights, kinds, third = (wb.create_sheet(n) for n in ("Hill", "Weights", "Kinds", "Third cafe"))
+        list_sheet(hill, jobs(HILL_ROWS if answer else HILL_RAW), heads)
+        widths(hill, wide)
+        put(weights, WEIGHTS, heads)
+        widths(weights, {"A": 13, "B": 13})
+        put(kinds, table(KINDS_HEAD, KINDS), heads)
+        widths(kinds, {"A": 13, "B": 8, "C": 17})
+        put(third, THIRD | (THIRD_FX | {"B3": "72", "A22": REASONS[0]} if answer else {}), ("A1", "A12", "A15", "A16", "B16", "C16", "D16"))
+        pick_list(third, "A22", REASONS)
+        widths(third, {"A": 34, "B": 9, "C": 9, "D": 9})
+        if answer:
+            rows = [[r[0], datetime.strptime(r[1], "%d/%m/%Y"), r[2], r[3], int(r[4]), r[5], r[6]] for r in JOBS]
+            add_pivot(wb.create_sheet("Fixed jobs"), pivot_cache("Harbour", "A1:G17", JOB_HEAD, rows), JOB_HEAD, rows, 3, 2, (0, "count"), 6, (5, "Fixed"))
+            bars, line, cats = BarChart(), LineChart(), Reference(kinds, min_col=1, min_row=2, max_row=6)
+            bars.type, bars.grouping, bars.title, bars.height, bars.width = "col", "clustered", "Jobs and repair time", 8.5, 16
+            bars.add_data(Reference(kinds, min_col=2, min_row=1, max_row=6), titles_from_data=True)
+            line.add_data(Reference(kinds, min_col=3, min_row=1, max_row=6), titles_from_data=True)
+            bars.set_categories(cats)
+            line.set_categories(cats)
+            set_axis(bars.x_axis, "Kind", None)
+            set_axis(bars.y_axis, "Jobs", (0, 5, 1))
+            set_axis(line.y_axis, "Average minutes", (0, 75, 15))
+            line.y_axis.axId, line.y_axis.crosses, line.y_axis.majorGridlines = 200, "max", None   # the secondary axis, as in section_8
+            line.x_axis.axId, line.x_axis.crossAx, line.x_axis.delete, line.y_axis.crossAx = 500, 200, True, 500
+            line.series[0].graphicalProperties.line.solidFill, line.series[0].smooth = "ED7D31", False
+            bars += line
+            bars.legend.position = "b"
+            kinds.add_chart(bars, "E2")
+        wb.calculation.fullCalcOnLoad = True
+        name = f"section-9-paper-2-{'model-answer' if answer else 'practice'}.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
-    want = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8"]
+    want = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
     for n in want:
         globals()[f"section_{n}"]()

@@ -1,6 +1,7 @@
 """Builds content/excel-advanced/section-9.json (Excel Advanced, Section 9 What-if Models and Final Paper). Run: python3 scripts/make_excel_advanced_section9.py
-Lessons 1 to 4: building a model, scenarios, Goal Seek (js/excel-goalseek.js, "adv": ["goalseek"]) and testing. Lessons 5 to 7 (the two papers, the final quiz and the certificate) come in the next pull request.
-Diagrams: scripts/make_excel_advanced_diagrams.py 9. Test the tasks with: node scripts/test_excel_tasks.js excel-advanced
+Lessons 1 to 4: building a model, scenarios, Goal Seek (js/excel-goalseek.js, "adv": ["goalseek"]) and testing. Lessons 5 and 6: the two exam-style papers (their data, tasks and marks are as Mark approved
+them, in the same proposal). Lesson 7: the final quiz and the certificate. The data of the papers is at the end of the helpers: scripts/make_excel_advanced_practice.py 9 uses it too.
+Diagrams: scripts/make_excel_advanced_diagrams.py 9. Notes: scripts/make_excel_advanced_notes9.py. Test the tasks with: node scripts/test_excel_tasks.js excel-advanced
 
 Syllabus: Cambridge International AS & A Level IT (9626), section 9 Modelling (what-if analysis, scenarios, goal seek) and 8.2 Testing a spreadsheet. All data and tasks are original. The key word
 cards (T) and Remember sentences (REM) are as Mark approved them on 23 Dec 2026 (claude/excel-advanced-section9-proposal.md): do not reword them.
@@ -12,7 +13,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_excel_section1 import chk, fix, value, text  # noqa: E402
-from make_excel_advanced_section1 import XC, img, sheet, balance, uses, grid  # noqa: E402
+from make_excel_advanced_section1 import XC, img, sheet, balance, uses, grid, unlocked, protected  # noqa: E402
+from make_excel_advanced_section2 import table, one, fn, down, filled  # noqa: E402
+from make_excel_advanced_section6 import data, plain, second, d  # noqa: E402
+from make_excel_advanced_section7 import fields, pc, pcell, pivot  # noqa: E402
+from make_excel_advanced_section8 import chart, ec  # noqa: E402
 
 T = {
     "Assumption": ("A number that you expect, but cannot be sure of, such as how many people will come.", "40 customers", None),
@@ -77,6 +82,9 @@ NEAR_BOX = {"mouse": "Click the cell that changed and read the exact number in t
 EXAM_GOAL = {"exam": True, "title": "Exam tip: show all three boxes", "note": "If the question asks for evidence of Goal Seek, take the screenshot while the three boxes are filled in, before you click OK."}
 EXAM_TEST = {"exam": True, "title": "Exam tip: write the number", "note": "In a test plan, \u201cit works\u201d is not an expected result. Write the exact answer, such as <strong>72</strong>."}
 
+EXAM_TIME = {"exam": True, "title": "Exam tip: use the marks", "note": "This paper gives you a little more than one and a half minutes for each mark. If you are stuck, go to the next task and come back later."}
+EXAM_ROWS = {"exam": True, "title": "Exam tip: count the rows", "note": "Write down how many rows you have after each step. If the number is wrong, you know which step to check."}
+
 
 # ---------- Sheets and checks ----------
 def model(cells, target, openc, cols=2, rows=None, w=None, **kw):
@@ -87,6 +95,11 @@ def model(cells, target, openc, cols=2, rows=None, w=None, **kw):
 
 def goal(set_, to, by):
     return chk("goal_seek", set_, f"Goal Seek is used on {set_}, to {to}, by changing {by}", "{got}.", to=to, by=by)
+
+
+def hide(c, label):
+    """A label for the exam papers that does not give the answer away. The message after a wrong Submit still helps."""
+    return c | {"label": label}
 
 
 def v(cell, n, label=None):
@@ -100,6 +113,79 @@ def word(cell, w):
 def cols_(spec):
     """{"A": ["x", "y"], ...} -> cells from row 1; empty strings are left out."""
     return {f"{c}{r}": x for c, xs in spec.items() for r, x in enumerate(xs, 1) if x != ""}
+
+
+# ---------- Paper 1: Riverside Open-air Theatre (all made up) ----------
+BOOK_HEAD = ["Booking", "Date", "Seats", "Show", "Zone", "Day", "Price", "Discount", "Cost"]
+BOOK = [("PIRATES-F", "02/07/2027", "4"), ("ROBOTS-M", "03/07/2027", "6"), ("PIRATES-B", "04/07/2027", "10"), ("DRAGONS-M", "06/07/2027", "3"), ("ROBOTS-F", "09/07/2027", "2"),
+        ("DRAGONS-B", "10/07/2027", "12"), ("PIRATES-M", "10/07/2027", "5"), ("ROBOTS-B", "14/07/2027", "8"), ("DRAGONS-F", "17/07/2027", "4"), ("PIRATES-F", "18/07/2027", "6")]
+PRICES = {"A1": "Ticket prices ($)", "A3": "Zone", "B3": "Weekday", "C3": "Weekend", "A4": "F", "B4": "12", "C4": "15", "A5": "M", "B5": "10", "C5": "12", "A6": "B", "B6": "6", "C6": "8"}
+BOOK_FX = {"D": '=LEFT(A{r},FIND("-",A{r})-1)', "E": "=RIGHT(A{r},1)", "F": '=IF(WEEKDAY(B{r},2)>5,"Weekend","Weekday")',
+           "G": "=INDEX(Prices!$B$4:$C$6,MATCH(E{r},Prices!$A$4:$A$6,0),MATCH(F{r},Prices!$B$3:$C$3,0))", "H": "=IFS(C{r}>=10,20%,C{r}>=6,10%,TRUE,0)", "I": "=C{r}*G{r}*(1-H{r})"}
+BOOK_ANS = {"D": [a.split("-")[0] for a, _, _ in BOOK], "E": [a[-1] for a, _, _ in BOOK],
+            "F": ["Weekday", "Weekend", "Weekend", "Weekday", "Weekday", "Weekend", "Weekend", "Weekday", "Weekend", "Weekend"],
+            "G": [12, 12, 8, 10, 12, 8, 12, 6, 15, 15], "H": [0, 0.1, 0.2, 0, 0, 0.2, 0, 0.1, 0, 0.1], "I": [48, 64.8, 64, 30, 24, 76.8, 60, 43.2, 60, 81]}
+BOOK_W = {"A": 112, "B": 92, "C": 62, "D": 94, "E": 54, "F": 86, "G": 56, "H": 88, "I": 60}
+BOOK_BOLD = ["A1", *(f"{c}3" for c in "ABCDEFGHI")]
+SHOWS, ZONES = ["Pirates", "Robots", "Dragons"], ["F", "M", "B"]
+SEATS = [[10, 5, 10], [2, 6, 8], [4, 3, 12]]
+SEATS_FX = "=SUMIFS($C$4:$C$13,$D$4:$D$13,$A{r},$E$4:$E$13,{c}$16)"
+SUMMARY = {"A15": "Seats for each show", "A16": "Show", "B16": "F", "C16": "M", "D16": "B"} | {f"A{r}": s for r, s in enumerate(SHOWS, 17)} | {"A21": "Total cost ($)", "A22": "Largest weekday booking", "A23": "Weekend, 6 seats or more"}
+SUMMARY_FX = {f"{c}{r}": SEATS_FX.format(r=r, c=c) for r in (17, 18, 19) for c in "BCD"} | {"D21": "=SUM(I4:I13)", "D22": '=MAXIFS(C4:C13,F4:F13,"Weekday")', "D23": '=COUNTIFS(F4:F13,"Weekend",C4:C13,">=6")'}
+NIGHT = {"A1": "One night", "A3": "Tickets sold", "B3": "180", "A4": "Ticket price ($)", "B4": "11", "A5": "Cost per guest ($)", "B5": "1.5", "A6": "Show licence ($)", "B6": "650", "A7": "Stage hire ($)", "B7": "420", "A8": "Staff", "B8": "8", "A9": "Pay for each ($)", "B9": "45",
+         "A11": "Income ($)", "A12": "Variable costs ($)", "A13": "Fixed costs ($)", "A14": "Total costs ($)", "A15": "Profit ($)"}
+NIGHT_FX = {"B11": "=B3*B4", "B12": "=B3*B5", "B13": "=B6+B7+B8*B9", "B14": "=B12+B13", "B15": "=B11-B14"}
+WHATIF = {"A17": "Rainy night: profit ($)", "A18": "Sunny night: profit ($)"}
+PLAN = {"A1": "Tickets sold", "B1": "Type of data", "C1": "Result", "A2": "300", "A3": "301"}
+
+
+def bookings(done=False):
+    """The Bookings sheet, empty in D4:I13 or with task 1 done."""
+    cells = {"A1": "Bookings"} | {f"{'ABCDEFGHI'[c]}3": h for c, h in enumerate(BOOK_HEAD)}
+    for r, row in enumerate(BOOK, 4):
+        cells |= {f"{'ABC'[c]}{r}": x for c, x in enumerate(row)}
+    for c, fx in BOOK_FX.items() if done else ():
+        cells |= filled(c, fx, 4, 13)
+    return cells
+
+
+# ---------- Paper 2: Fix-It Cafe (all made up) ----------
+JOB_HEAD = ["Job", "Date", "Kind", "Item", "Minutes", "Result", "Branch"]
+HARBOUR = ["Job;Date;Kind;Item;Minutes;Result;Branch;Notes", "0041;05/06/2027;Kitchen;Toaster;35;Fixed;Harbour;New plug", "0042;05/06/2027;Computer;Laptop;60;Fixed;Harbour;", "0043;12/06/2027;Clothes;Jacket;20;Fixed;Harbour;New zip",
+           "0044;12/06/2027;Kitchen;Kettle;25;Not fixed;Harbour;No parts", "0045;12/06/2027;Toys;Robot;30;Fixed;Harbour;", "0046;19/06/2027;Computer;Printer;50;Not fixed;Harbour;Too old", "0047;19/06/2027;Clothes;Jeans;15;Fixed;Harbour;",
+           "0048;26/06/2027;Garden;Lamp;40;Fixed;Harbour;New bulb"]
+HILL = [("0207", "05/06/2027", "Kitchen, Mixer", "45", "Fixed"), ("0208", "05/06/2027", "Clothes, Dress", "25", "Fixed"), ("0209", "12/06/2027", "Toys, Train", "20", "Fixed"), ("0210", "12/06/2027", "Computer, Tablet", "70", "Fixed"),
+        ("0209", "12/06/2027", "Toys, Train", "20", "Fixed"), ("0211", "19/06/2027", "Kitchen, Blender", "35", "Fixed"), ("0212", "19/06/2027", "Toys, Doll", "10", "Fixed"), ("0213", "26/06/2027", "Clothes, Coat", "20", "Not fixed"),
+        ("0214", "26/06/2027", "Comp, Laptop", "60", "Fixed")]
+HILL_RAW = [[j, dt, kind, "", m, res, "Hill"] for j, dt, kind, m, res in HILL]
+HAR_ROWS = [ln.split(";")[:7] for ln in HARBOUR[1:]]
+HILL_ROWS = [[j, dt, kind.split(", ")[0].replace("Comp", "Computer") if kind.startswith("Comp,") else kind.split(", ")[0], kind.split(", ")[1], m, res, "Hill"] for j, dt, kind, m, res in dict.fromkeys(HILL)]
+JOBS = HAR_ROWS + HILL_ROWS      # the 16 jobs in one list, rows 2 to 17
+JOB_W = {"A": 56, "B": 92, "C": 92, "D": 78, "E": 80, "F": 80, "G": 76, "H": 108}
+WEIGHTS = table(["Weight (kg)", "Kind"], [["3", "Kitchen"], ["5", "Computer"], ["1", "Clothes"], ["2", "Toys"]])
+KG = {"Kitchen": 3, "Computer": 5, "Clothes": 1, "Toys": 2}
+WEIGHT_FX = '=IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C{r},Weights!$B$2:$B$5,0)),"No weight")'
+KG_FX, SHARE_FX = '=SUMIFS(H2:H17,F2:F17,"Fixed")', '=COUNTIF(F2:F17,"Fixed")/COUNTA(F2:F17)'
+KINDS_HEAD, KINDS = ["Kind", "Jobs", "Average minutes"], [["Clothes", "4", "20"], ["Computer", "4", "60"], ["Garden", "1", "40"], ["Kitchen", "4", "35"], ["Toys", "3", "20"]]
+for _k, _n, _m in KINDS:   # the given table must agree with the 16 jobs
+    _mins = [int(r[4]) for r in JOBS if r[2] == _k]
+    assert (len(_mins), sum(_mins) / len(_mins)) == (int(_n), int(_m)), _k
+THIRD = {"A1": "A third cafe", "A3": "Jobs a month", "B3": "64", "A4": "Donation per job ($)", "B4": "4", "A5": "Parts per job ($)", "B5": "1.5", "A6": "Rent ($)", "B6": "180",
+         "A9": "Donations ($)", "B9": "=B3*B4", "A10": "Parts ($)", "B10": "=B3*B5", "A11": "Rent ($)", "B11": "=B6", "A12": "Money left ($)", "B12": "=B9-B10-B11",
+         "A15": "Money left ($)", "A16": "Jobs", "B16": "4", "C16": "5", "D16": "6", "A17": "60", "A18": "80", "A19": "100", "A21": "Why could it be wrong?"}
+THIRD_FX = {f"{c}{r}": f"=$A{r}*({c}$16-$B$5)-$B$6" for r in (17, 18, 19) for c in "BCD"}
+THIRD_ANS = [[-30, 30, 90], [20, 100, 180], [70, 170, 270]]
+REASONS = ["The number of jobs is a guess", "The rent has its own cell", "The formulas use references", "The table has nine results"]   # the first one is right
+
+
+def jobs(rows):
+    """A list of jobs with headings. The job numbers are text, so they keep their zeros."""
+    return table(JOB_HEAD, [["'" + r[0], *r[1:]] for r in rows])
+
+
+def typed(rows):
+    """The rows as the checks want them: job numbers as text, dates as serial numbers, minutes as numbers."""
+    return [[r[0], d(r[1]), r[2], r[3], int(r[4]), r[5], r[6]] for r in rows]
 
 
 def lessons():
@@ -342,6 +428,185 @@ def lessons():
              "hint": "There is a hard-coded number in the formula. Compare with $B$2, not with 25. MIN works too.",
              "checks": [uses("C6", "$B$1", "$B$2"), grid("C6:C8", [[6], [20], [20]]), fix(chk("values", "D6:D8", "All three tests show Pass", "{got}.", is_=[["Pass"], ["Pass"], ["Pass"]]))],
              "solution": [f"C{r}: =MIN(A{r}*$B$1,$B$2)" for r in (6, 7, 8)]},
+        ]})
+
+    # ---------- Lesson 5: paper 1 ----------
+    b0, b1 = bookings(), bookings(True)
+    prices = {"name": "Prices", "tab": "Bookings", "cells": PRICES, "cols": 4, "rows": 7, "bold": ["A1", "A3", "B3", "C3"], "widths": {"A": 118, "B": 76, "C": 76}}
+    percent = {f"H{r}": {"nf": "percent"} for r in range(4, 14)}
+    out.append({
+        "id": "as-style-paper-riverside-theatre", "title": "AS-style Paper: Riverside Open-air Theatre",
+        "summary": "Six exam-style tasks about ticket bookings: text, lookups, a summary, a chart, a model and a safe sheet. 30 marks, about 50 minutes.",
+        "steps": [
+            {"type": "learn", "title": "Before you start",
+             "html": "<p>The Riverside Open-air Theatre has three shows: Pirates, Robots and Dragons. You will work on its bookings, and then plan one night. All the data is made up.</p>"
+                     "<ul><li>The paper has <strong>6 tasks</strong> and <strong>30 marks</strong>. Plan about <strong>50 minutes</strong>.</li><li>The marks are in brackets. More marks mean more work.</li>"
+                     "<li>Each task starts with the earlier tasks already done, so one mistake does not spoil the rest.</li><li>Try each task without the hint first.</li></ul>",
+             "excel": EXAM_TIME},
+            {"type": "code", "title": "Task 1: the booking sheet (10 marks)",
+             "html": "<p>A booking such as <strong>PIRATES-F</strong> holds the name of the show and the zone. Fill in <strong>D4:I13</strong> with formulas.</p>"
+                     "<ol><li><strong>Show:</strong> the text before the dash. (2)</li><li><strong>Zone:</strong> the last letter. (1)</li><li><strong>Day:</strong> <strong>Weekend</strong> for Saturday and Sunday, else <strong>Weekday</strong>. (2)</li>"
+                     "<li><strong>Price:</strong> a two-way lookup on the <strong>Prices</strong> sheet. (2)</li><li><strong>Discount:</strong> <strong>20%</strong> for 10 or more seats, <strong>10%</strong> for 6 to 9, else <strong>0</strong>. (2)</li><li><strong>Cost:</strong> the cost after the discount. (1)</li></ol>",
+             "sheet": sheet(b0, 9, 13, widths=BOOK_W, bold=BOOK_BOLD, target=[f"{c}{r}" for r in range(4, 14) for c in "DEFGHI"], fill=True, adv=["f4"], fmt=percent, other=prices),
+             "hint": "You need LEFT with FIND, RIGHT, IF with WEEKDAY, INDEX with two MATCH functions, and IFS. Write row 4 first. Then select D4:I4 and fill down to row 13.",
+             "checks": [grid(f"{c}4:{c}13", one(BOOK_ANS[c]), f"{what} ({m} mark{'s' if m > 1 else ''}): {c}4:{c}13 holds the right formulas") for c, what, m in
+                        (("D", "Show", 2), ("E", "Zone", 1), ("F", "Day", 2), ("G", "Price", 2), ("H", "Discount", 2), ("I", "Cost", 1))],
+             "solution": [x for c, fx in BOOK_FX.items() for x in down(c, fx, 4, 13)]},
+            {"type": "code", "title": "Task 2: the summary (6 marks)",
+             "html": "<ol><li>In <strong>B17:D19</strong>, show the number of seats for each show (A17:A19) and zone (B16:D16). Use <strong>one formula with mixed references</strong>, and copy it. (3)</li>"
+                     "<li>In <strong>D21</strong>, work out the total cost. (1)</li><li>In <strong>D22</strong>, show the largest weekday booking: the most seats in one booking. (1)</li><li>In <strong>D23</strong>, count the weekend bookings with 6 seats or more. (1)</li></ol>",
+             "sheet": sheet(b1 | SUMMARY, 9, 23, widths=BOOK_W | {"A": 196}, bold=BOOK_BOLD + ["A15", "A16", "B16", "C16", "D16"], target=list(SUMMARY_FX), fill=True, adv=["f4"], fmt=percent, other=prices),
+             "hint": "SUMIFS adds the seats that match two things. Lock the column of $A17 and the row of B$16, and lock both parts of the big ranges. MAXIFS and COUNTIFS do the last two jobs.",
+             "checks": [hide(uses("B17", "$A17", "B$16"), "B17 uses mixed references"), grid("B17:D19", SEATS, "B17:D19 shows the seats for each show and zone"), grid("D21", [[551.8]], "D21 shows the total cost"), grid("D22", [[8]], "D22 shows the largest weekday booking"),
+                        grid("D23", [[4]], "D23 counts the weekend bookings with 6 seats or more")],
+             "solution": [f"{k}: {x}" for k, x in SUMMARY_FX.items()]},
+            {"type": "code", "title": "Task 3: the chart (4 marks)",
+             "html": "<p>This is the summary from task 2. Make a <strong>comparative column chart</strong> of the seats for each show, with <strong>one series for each zone</strong>. (1)</p>"
+                     "<ol><li>Title: <strong>Seats booked by show and zone</strong>. (1)</li><li>Axis titles: <strong>Show</strong> and <strong>Seats</strong>. Show a legend. (1)</li><li>Scale: <strong>0</strong> to <strong>12</strong>, with an interval of <strong>2</strong>. (1)</li></ol>",
+             "sheet": chart(table(["Show", *ZONES], [[s, *map(str, row)] for s, row in zip(SHOWS, SEATS)]), 5, 5, {"A": 84, "B": 56, "C": 56, "D": 56}),
+             "hint": "Select A1:D4 and click Column. The legend must show the zones F, M and B. If you see the names of the shows there, click Switch Row/Column.",
+             "checks": [ec("It is a column chart with one series for each zone", kind="column", series=ZONES, cats=SHOWS), ec("The title is Seats booked by show and zone", title="Seats booked by show and zone"),
+                        ec("The axis titles are Show and Seats, and there is a legend", x="Show", y="Seats", legend=True), ec("The scale goes from 0 to 12 in steps of 2", kind="column", scale={"y": [0, 12, 2]})],
+             "solution": ["Insert Column chart: A1:D4", "Switch Row/Column", "Give it the title: Seats booked by show and zone", "Horizontal title: Show", "Vertical title: Seats", "Turn the legend on", "Primary scale: 0 to 12, interval 2"]},
+            {"type": "code", "title": "Task 4: the model for one night (3 marks)",
+             "html": "<p>The inputs for one night are in <strong>B3:B9</strong>. Use formulas with cell references.</p>"
+                     "<ol><li><strong>B11</strong> income, and <strong>B12</strong> variable costs. (1)</li><li><strong>B13</strong> fixed costs: the licence, the stage and the pay for all the staff. (1)</li><li><strong>B14</strong> total costs, and <strong>B15</strong> profit. (1)</li></ol>",
+             "sheet": model(NIGHT, list(NIGHT_FX), [], w={"A": 176}, bold=["A1", "A15", "B15"], adv=["f4"]),
+             "hint": "The pay for all the staff is B8*B9. Profit is the income minus the total costs.",
+             "checks": [hide(uses("B11", "B3", "B4"), "B11 uses the right cells"), v("B11", 1980, "B11 shows the right income"), hide(uses("B12", "B3", "B5"), "B12 uses the right cells"), v("B12", 270, "B12 shows the right variable costs"), hide(uses("B13", "B6", "B7", "B8", "B9"), "B13 uses the right cells"), v("B13", 1430, "B13 shows the right fixed costs"), chk("uses_refs", "B14", "B14 is a formula", "B14 should be a formula with cell references."), v("B14", 1700, "B14 shows the right total costs"),
+                        chk("uses_refs", "B15", "B15 is a formula", "B15 should be a formula with cell references."), v("B15", 280, "B15 shows the right profit")],
+             "solution": [f"{k}: {x}" for k, x in NIGHT_FX.items()]},
+            {"type": "code", "title": "Task 5: what if? (4 marks)",
+             "html": "<ol><li><strong>Rainy night:</strong> type <strong>120</strong> tickets in <strong>B3</strong>. Read the profit, and type it in <strong>B17</strong>. (1)</li><li><strong>Sunny night:</strong> type <strong>240</strong> tickets in <strong>B3</strong>. Type the profit in <strong>B18</strong>. (1)</li>"
+                     "<li>Go back to <strong>180</strong> tickets. Which ticket price gives a profit of <strong>$640</strong>? Use <strong>Goal Seek</strong>. (2)</li></ol>",
+             "sheet": model(NIGHT | NIGHT_FX | WHATIF, ["B3", "B4", "B17", "B18"], ["B3", "B4"], w={"A": 176}, bold=["A1", "A15", "B15"], adv=["goalseek"]),
+             "hint": "A loss has a minus sign. For Goal Seek, the result that you want is in B15, and the ticket price is in B4.",
+             "checks": [v("B17", -290, "B17 holds the profit for the rainy night"), v("B18", 850, "B18 holds the profit for the sunny night"), v("B3", 180, "B3 is back to 180 tickets"), hide(fix(goal("B15", 640, "B4")), "Goal Seek is used to find the price"), v("B4", 13, "B4 holds the price that you need")],
+             "solution": ["B17: -290", "B18: 850", "Goal Seek: B15 to 640 by changing B4"]},
+            {"type": "code", "title": "Task 6: make it safe (3 marks)",
+             "html": "<p>Other people will use this model. The stage has room for 300 guests.</p>"
+                     "<ol><li><strong>B3</strong> takes whole numbers from <strong>0</strong> to <strong>300</strong>. Use the <strong>Stop</strong> style, with an input message and an error message. (1)</li><li>Unlock only <strong>B3:B4</strong> and protect the sheet. (1)</li>"
+                     "<li>On the <strong>Test plan</strong> sheet, choose the type of data and the result for <strong>300</strong> and <strong>301</strong> tickets. (1)</li></ol>",
+             # three columns, because the page shows only as many columns of the second sheet as the first sheet has
+             "sheet": model(NIGHT | NIGHT_FX | {"B4": "13"}, ["B3", "B4"], ["B3", "B4"], cols=3, w={"A": 176, "C": 84}, bold=["A1", "A15", "B15"], valid=True, adv=["input", "protect"],
+                            other={"name": "Test plan", "tab": "Night", "cells": PLAN, "cols": 3, "rows": 4, "edit": True, "bold": ["A1", "B1", "C1"], "widths": {"A": 96, "B": 100, "C": 84}, "target": ["B2", "C2", "B3", "C3"],
+                                   "dv": [{"range": "B2:B3", "type": "list", "source": "Normal, Extreme, Abnormal"}, {"range": "C2:C3", "type": "list", "source": "Accepted, Rejected"}]}),
+             "hint": "Do step 1 before you protect the sheet. Extreme data is at the very edge of what the rule allows. Abnormal data breaks the rule.",
+             "checks": [fix(chk("validation", "B3", "B3 allows whole numbers from 0 to 300, with the Stop style and an error message", "Not yet: {got}.", is_={"type": "whole", "op": "between", "a": 0, "b": 300, "style": "stop", "msg": True})), chk("input_message", "B3", "B3 shows an input message", "{got}."),
+                        unlocked("B3:B4", "B3 and B4"), protected(), fix(chk("values", "B2:C2", "Test plan: 300 has the right type and result", "{got}.", is_=[["Extreme", "Accepted"]])) | {"on": 2},
+                        fix(chk("values", "B3:C3", "Test plan: 301 has the right type and result", "{got}.", is_=[["Abnormal", "Rejected"]])) | {"on": 2}],
+             "solution": ["Validate B3: whole number between 0 and 300", "Input message B3: Tickets sold | Type a whole number from 0 to 300.", "Error alert B3 (stop): There is room for 300 guests. Type a whole number from 0 to 300.", "Unlock B3:B4", "Protect sheet",
+                          "Go to Test plan", "B2: Extreme", "C2: Accepted", "B3: Abnormal", "C3: Rejected"]},
+            {"type": "learn", "title": "Try it in Excel", "practice": True,
+             "html": "<ol><li>Download the <strong>practice file</strong> below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The whole paper is on the <strong>Task</strong> sheet. Set a timer for <strong>50 minutes</strong>.</li>"
+                     "<li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>). Then compare with the model answer and count your marks out of 30.</li></ol>"},
+        ]})
+
+    # ---------- Lesson 6: paper 2 ----------
+    hill = table(JOB_HEAD, [["'" + r[0], *r[1:]] for r in HILL_RAW])
+    nh = len(HILL) + 1
+    joined = jobs(JOBS) | {"H1": "Weight (kg)", "C19": "Fixed (kg)", "C20": "Share fixed"}
+    out.append({
+        "id": "a-level-style-paper-fix-it-cafe", "title": "A Level-style Paper: Fix-It Cafe",
+        "summary": "Six exam-style tasks about two repair cafes: import, clean and combine data, a pivot table, a combination chart and a model. 30 marks, about 50 minutes.",
+        "steps": [
+            {"type": "learn", "title": "Before you start",
+             "html": "<p>Two repair cafes, <strong>Harbour</strong> and <strong>Hill</strong>, mend things for free or for a small donation. Each cafe keeps its own list of jobs. All the data is made up.</p>"
+                     "<ul><li>The paper has <strong>6 tasks</strong> and <strong>30 marks</strong>. Plan about <strong>50 minutes</strong>.</li><li>The marks are in brackets.</li><li>Each task starts with the earlier tasks already done.</li></ul>",
+             "excel": EXAM_ROWS},
+            {"type": "code", "title": "Task 1: import (4 marks)",
+             "html": "<p>The Harbour cafe saved its jobs as <strong>harbour.txt</strong>. The dates have the <strong>day first</strong>. Import the file:</p>"
+                     "<ol><li>Choose the right delimiter. (1)</li><li>Keep the zeros in the <strong>Job</strong> numbers. (1)</li><li>Make sure that every <strong>Date</strong> has the right day and month. (1)</li><li>Do not import the <strong>Notes</strong> column. (1)</li></ol>",
+             "sheet": data({}, 8, 10, ["import"], JOB_W, bold=[f"{c}1" for c in "ABCDEFGH"], txt={"name": "harbour.txt", "lines": HARBOUR}),
+             "hint": "Look at the character between the fields. In the wizard, set column 1 to Text, column 2 to Date: DMY and column 8 to Skip.",
+             "checks": [plain("C2:G9", [r[2:] for r in typed(HAR_ROWS)], "Every field is in its own column"), plain("A2:A9", one([r[0] for r in HAR_ROWS]), "The job numbers have their zeros"),
+                        plain("B2:B9", one([d(r[1]) for r in HAR_ROWS]), "The dates have the right day and month", "dd/mm/yyyy"), plain("G1:H9", [["Branch", ""]] + [["Harbour", ""]] * 8, "Branch is the last column, and there are no notes")],
+             "solution": ["Import: Semicolon, 1 Text, 2 Date DMY, 8 Skip"]},
+            {"type": "code", "title": "Task 2: clean and combine (5 marks)",
+             "html": "<p>On the <strong>Hill</strong> sheet, column C holds the kind and the item together.</p>"
+                     f"<ol><li>Split <strong>C2:C{nh}</strong> into <strong>Kind</strong> (column C) and <strong>Item</strong> (column D), with no extra spaces. (2)</li><li>Change <strong>Comp</strong> to <strong>Computer</strong>. Do not change the other cells. (1)</li><li>One job is in the list twice. Remove the duplicate, so that <strong>8 jobs</strong> are left. (1)</li>"
+                     "<li>Copy the 8 rows under the list on the <strong>Harbour</strong> sheet, so that it has <strong>16 jobs</strong>. (1)</li></ol>",
+             "sheet": data(hill, 7, 18, ["split", "dups", "replace", "pvals"], {k: x for k, x in JOB_W.items() if k != "H"} | {"C": 150}, fill=True, other=second("Harbour", jobs(HAR_ROWS), 7, 18, "Hill", widths={k: x for k, x in JOB_W.items() if k != "H"})),
+             "hint": "Split by Comma and Space, treated as one, with the Destination C2. For Comp, tick Match entire cell contents. Leave the headings out when you copy, and paste into A10 on the Harbour sheet.",
+             "checks": [plain("D2:D9", one([r[3] for r in HILL_ROWS]), "Hill sheet: column D holds the items, with no extra spaces"), plain("C2:C9", one([r[2] for r in HILL_ROWS]), "Hill sheet: column C holds the right kinds"),
+                        plain("A2:B10", [r[:2] for r in typed(HILL_ROWS)] + [["", ""]], "Hill sheet: 8 jobs are left, and each one is there once", "dd/mm/yyyy"),
+                        plain("A2:G17", typed(JOBS), "Harbour sheet: all 16 jobs are in one list", "dd/mm/yyyy") | {"on": 2}],
+             "solution": [f"Split C2:C{nh} by Comma and Space, one, to C2", f'Replace "Comp" with "Computer" in C2:C{nh} (whole cell)', f"Remove duplicates A1:G{nh} by all", "Go to Harbour", "Copy Hill!A2:G9 to A10"]},
+            {"type": "code", "title": "Task 3: formulas (5 marks)",
+             "html": "<p>The cafes want to know how much waste they saved. The <strong>Weights</strong> sheet has a usual weight for each kind.</p>"
+                     "<ol><li>In <strong>H2:H17</strong>, show the weight for each kind. If the kind is not on the Weights sheet, show <strong>No weight</strong>. (3)</li><li>In <strong>D19</strong>, use <strong>SUMIFS</strong> to add up the weight of the fixed items. (1)</li><li>In <strong>D20</strong>, work out the share of jobs that were fixed. (1)</li></ol>",
+             "sheet": data(joined, 8, 20, ["pvals", "f4"], JOB_W, target=[f"H{r}" for r in range(2, 18)] + ["D19", "D20"], fill=True, fmt={"D20": {"nf": "percent", "dp": 2}},
+                           other=second("Weights", WEIGHTS, 3, 6, "Harbour", widths={"A": 92, "B": 84})),
+             "hint": "On the Weights sheet the kind is on the right, so VLOOKUP cannot find it. Use INDEX with MATCH, inside IFERROR. For the share, divide the fixed jobs by all the jobs.",
+             "checks": [grid("H2:H17", one([KG.get(r[2], "No weight") for r in JOBS]), "H2:H17 shows the weight for each kind, or No weight"), fn("D19", "SUMIFS"), grid("D19", [[33]], "D19 shows the weight of the fixed items"), grid("D20", [[0.8125]], "D20 shows the share of jobs that were fixed")],
+             "solution": down("H", WEIGHT_FX, 2, 17) + [f"D19: {KG_FX}", f"D20: {SHARE_FX}"]},
+            {"type": "code", "title": "Task 4: pivot table (5 marks)",
+             "html": "<ol><li>Make a pivot table of the 16 jobs. Put <strong>Kind</strong> in Rows (1) and <strong>Branch</strong> in Columns (1).</li><li>Show the <strong>Count of Job</strong> in Values. (1)</li><li>Put <strong>Result</strong> in Filters and show only <strong>Fixed</strong>. (1)</li>"
+                     "<li>Which branch fixed more? Type its name in <strong>I2</strong>. (1)</li></ol>",
+             "sheet": pivot(jobs(JOBS) | {"I1": "Fixed more"}, 9, 17, {k: x for k, x in JOB_W.items() if k != "H"} | {"H": 32, "I": 104}, target=["I2"], bold=[f"{c}1" for c in "ABCDEFGI"]),
+             "hint": "Click a cell in the list first, not in column I. The filter is beside (All), above the pivot table. Compare the two grand totals.",
+             "checks": [fields("Kind is in Rows, Branch is in Columns and Result is in Filters", rows=["Kind"], cols=["Branch"], flt=["Result"]), pc("values", "Values shows the Count of Job", is_=["Count of Job"]), pc("shows", "The filter shows only Fixed", field="Result", is_=["Fixed"]),
+                        fix(chk("text", "I2", "I2 holds the branch that fixed more", "Compare the two grand totals.", is_="Hill"))],
+             "solution": ["Pivot table from A1:G17", "Pivot rows: Kind", "Pivot columns: Branch", "Pivot values: Count of Job", "Pivot filters: Result", "Show only Result: Fixed", "I2: Hill"]},
+            {"type": "code", "title": "Task 5: combination chart (5 marks)",
+             "html": "<p>The table shows all 16 jobs and the average time for each kind. Make a <strong>combination chart</strong>:</p>"
+                     "<ol><li><strong>Jobs</strong> as columns, and <strong>Average minutes</strong> as a line on the <strong>secondary axis</strong>. (2)</li><li>Primary axis: <strong>0</strong> to <strong>5</strong>, interval <strong>1</strong>. Secondary axis: <strong>0</strong> to <strong>75</strong>, interval <strong>15</strong>. (1)</li>"
+                     "<li>Title: <strong>Jobs and repair time</strong>. (1)</li><li>Axis titles: <strong>Kind</strong>, <strong>Jobs</strong> and <strong>Average minutes</strong>. (1)</li></ol>",
+             "sheet": chart(table(KINDS_HEAD, KINDS), 4, 7, {"A": 88, "B": 60, "C": 142}),
+             "hint": "Select A1:C6 and click Combo. Tick Secondary Axis for the minutes. Then use Axis Scale and + Elements.",
+             "checks": [ec("Jobs is columns on the primary axis", combo={"Jobs": ["column", False]}), ec("Average minutes is a line on the secondary axis", combo={"Average minutes": ["line", True]}), ec("The scales are 0 to 5 in steps of 1, and 0 to 75 in steps of 15", scale={"y": [0, 5, 1], "y2": [0, 75, 15]}),
+                        ec("The title is Jobs and repair time", title="Jobs and repair time"), ec("The axis titles are Kind, Jobs and Average minutes", x="Kind", y="Jobs", y2="Average minutes")],
+             "solution": ["Insert Combo chart: A1:C6", "Combo: Jobs = Column, Average minutes = Line (secondary axis)", "Primary scale: 0 to 5, interval 1", "Secondary scale: 0 to 75, interval 15", "Give it the title: Jobs and repair time", "Horizontal title: Kind", "Vertical title: Jobs", "Secondary title: Average minutes"]},
+            {"type": "code", "title": "Task 6: a model for a third cafe (6 marks)",
+             "html": "<p>The team wants to open a third cafe. With 64 jobs a month, it loses $20.</p>"
+                     "<ol><li>In <strong>B17:D19</strong>, show the money left for every number of jobs and every donation. Type <strong>one formula with mixed references</strong> in B17, and copy it. (3)</li><li>Use <strong>Goal Seek</strong> to find how many jobs the cafe needs to <strong>break even</strong> at a donation of $4. (2)</li>"
+                     "<li>Click <strong>A22</strong> and choose one reason why the forecast could be wrong. (1)</li></ol>",
+             "sheet": sheet(THIRD, 4, 22, widths={"A": 236, "B": 58, "C": 58, "D": 58}, bold=["A1", "A12", "B12", "A15", "A16", "B16", "C16", "D16"], open=["B3", "B4"], target=["B3", *THIRD_FX, "A22"], fill=True, adv=["f4", "goalseek"], dv=[{"range": "A22", "type": "list", "source": ", ".join(REASONS)}]),
+             "hint": "Money left is jobs \u00d7 (donation \u2212 parts) \u2212 rent. In the table, use $A17 and B$16. For Goal Seek, the result is in B12 and the number of jobs is in B3.",
+             "checks": [hide(uses("B17", "$A17", "B$16"), "B17 uses mixed references"), hide(uses("B17", "$B$5", "$B$6"), "B17 uses absolute references for the parts and the rent"), grid("B17:D19", THIRD_ANS), hide(fix(goal("B12", 0, "B3")), "Goal Seek is used to find the number of jobs"), v("B3", 72, "B3 holds the number of jobs that you need"), fix(chk("text", "A22", "A22 holds a reason why the forecast could be wrong", "Look for something that nobody can be sure of.", is_=REASONS[0]))],
+             "solution": [f"{k}: {x}" for k, x in THIRD_FX.items()] + ["Goal Seek: B12 to 0 by changing B3", f"A22: {REASONS[0]}"]},
+            {"type": "learn", "title": "Try it in Excel", "practice": 2,
+             "html": "<ol><li>Download the <strong>practice file</strong> and the <strong>text file</strong> below. Open the practice file. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The whole paper is on the <strong>Task</strong> sheet. Set a timer for <strong>50 minutes</strong>.</li>"
+                     "<li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>). Then compare with the model answer and count your marks out of 30.</li></ol>"},
+        ]})
+
+    # ---------- Lesson 7: final quiz and certificate ----------
+    out.append({
+        "id": "excel-advanced-final-quiz-and-certificate", "title": "Final Quiz and Certificate",
+        "summary": "Answer ten questions about the whole course, then print your certificate.",
+        "certificate": True, "certificate_text": "and completed Excel Advanced: text, dates, lookups, clean data, pivot tables, exam charts and what-if models.",
+        "steps": [
+            {"type": "learn", "title": "The whole course on one screen",
+             "html": "<ul><li><strong>Bigger workbooks:</strong> mixed references, several sheets and protection.</li><li><strong>Text:</strong> LEFT, RIGHT, MID, FIND and &amp;.</li><li><strong>Dates and times:</strong> Excel stores them as numbers.</li>"
+                     "<li><strong>Decisions and errors:</strong> IFS, MAXIFS, MINIFS and IFERROR.</li><li><strong>Lookups:</strong> INDEX with MATCH works in every direction.</li><li><strong>Cleaning:</strong> import, split, replace and remove duplicates.</li>"
+                     "<li><strong>Summaries:</strong> SUBTOTAL, groups and pivot tables.</li><li><strong>Charts:</strong> separate ranges, two axes, scales and labels.</li><li><strong>Models:</strong> scenarios, Goal Seek and tests.</li></ul><p>Now try ten questions, at least one from every section.</p>"},
+            {"type": "quiz", "ask": "B2 holds =$A2*B$1. You copy it to D5. What does D5 hold?",
+             "options": ["=$A5*D$1", "=$A2*D$1", "=$C5*D$4", "=$A5*B$1"], "answer": 0, "explain": "The A and the 1 are locked. The row of the first part and the column of the second part change."},
+            {"type": "quiz", "ask": "A2 holds the code KIT-204. Which formula gives the text before the dash, for a code of any length?",
+             "options": ["=LEFT(A2,FIND(\"-\",A2)-1)", "=LEFT(A2,FIND(\"-\",A2))", "=RIGHT(A2,FIND(\"-\",A2)-1)", "=FIND(\"-\",LEFT(A2,3))"], "answer": 0, "explain": "FIND gives the place of the dash, which is 4 here. You want one character less, so take away 1."},
+            {"type": "quiz", "ask": "A2 holds a Sunday. What does =WEEKDAY(A2,2) give?",
+             "options": ["7", "1", "2", "Sunday"], "answer": 0, "explain": "With 2 as the second part, the week starts on Monday. Monday is 1 and Sunday is 7."},
+            {"type": "quiz", "ask": "B2 holds 85. What does =IFS(B2>=50,\"Pass\",B2>=80,\"Star\",TRUE,\"Try again\") show?",
+             "options": ["Pass", "Star", "Try again", "#N/A"], "answer": 0, "explain": "IFS stops at the first test that is true, and 85 is more than 50. Put the test for 80 first to get Star."},
+            {"type": "quiz", "ask": "The names are in column D and their codes are in column B. You know the name and want the code. Which formula works in every version of Excel?",
+             "options": ["INDEX with MATCH", "VLOOKUP with FALSE", "HLOOKUP with FALSE", "SUMIFS with two conditions"], "answer": 0, "explain": "The answer is to the left of the names, so VLOOKUP cannot reach it. INDEX with MATCH does not care which side it is on."},
+            {"type": "quiz", "ask": "A text file has the phone number 0665 1234, but in Excel the first zero is gone. What went wrong?",
+             "options": ["The column was not imported as Text", "The wrong delimiter was chosen", "The file has two headings", "The column was skipped"], "answer": 0, "explain": "Excel read the number as a number, and numbers do not start with 0. Import it again and choose Text for that column."},
+            {"type": "quiz", "ask": "You have 900 sales. You want one row for each city and one column for each month. What is the quickest way?",
+             "options": ["A pivot table", "A filter for each city", "900 IF formulas", "A combination chart"], "answer": 0, "explain": "Put City in Rows and Month in Columns. The pivot table works out every total for you."},
+            {"type": "quiz", "ask": "A chart shows the number of visitors (up to 8000) and the temperature (up to 30). The temperature line is flat at the bottom. What do you change?",
+             "options": ["Put the temperature on the secondary axis", "Make the chart taller", "Take away the legend", "Start the primary axis at 1000"], "answer": 0, "explain": "The two series have different units and very different sizes, so each one needs its own scale."},
+            {"type": "quiz", "ask": "B9 holds =B3*B4-B8. You want a profit of 500, and only the price in B4 may change. What do you type in Goal Seek?",
+             "options": ["Set cell B9, To value 500, By changing cell B4", "Set cell B4, To value 500, By changing cell B9", "Set cell B9, To value B4, By changing cell 500", "Set cell B8, To value 500, By changing cell B4"], "answer": 0, "explain": "The Set cell holds the formula for the result you want. The By changing cell holds the input."},
+            {"type": "quiz", "ask": "A model says that a new shop will make $5000 a month. What is the best thing to do next?",
+             "options": ["Check the assumptions and test the formulas", "Open the shop, because the model is a fact", "Type a higher price until the profit is $9000", "Delete the inputs that look too low"], "answer": 0, "explain": "A model gives a forecast. It is only as good as the numbers and the formulas in it."},
+            {"type": "fill", "ask": "Match each job with the right tool.",
+             "code": ["Find a repeated row: [[Remove Duplicates]]", "Add up only the rows that a filter shows: [[SUBTOTAL]]", "Show a message, not #DIV/0!: [[IFERROR]]", "Find the price for a profit of 200: [[Goal Seek]]"], "extra": ["Freeze Panes", "TRANSPOSE"],
+             "explain": "You used all four of these tools in this course."},
+            {"type": "learn", "title": "What next?",
+             "html": "<p>Well done! You can now work with big, messy data and build a model that other people can trust. Choose what to learn next:</p>"
+                     "<ul><li><a href=\"../sql-course/index.html\"><strong>SQL Basic</strong></a>: ask questions about data in a database. It is a good next step after lookups and pivot tables.</li><li><strong>Excel Expert (for Professionals)</strong>: <em>Coming soon.</em></li></ul>"
+                     "<p>Click <strong>Finish lesson</strong> to get your certificate.</p>"},
         ]})
     return out
 

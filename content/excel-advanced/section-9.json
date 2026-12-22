@@ -1951,6 +1951,3064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "as-style-paper-riverside-theatre",
+   "title": "AS-style Paper: Riverside Open-air Theatre",
+   "summary": "Six exam-style tasks about ticket bookings: text, lookups, a summary, a chart, a model and a safe sheet. 30 marks, about 50 minutes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>The Riverside Open-air Theatre has three shows: Pirates, Robots and Dragons. You will work on its bookings, and then plan one night. All the data is made up.</p><ul><li>The paper has <strong>6 tasks</strong> and <strong>30 marks</strong>. Plan about <strong>50 minutes</strong>.</li><li>The marks are in brackets. More marks mean more work.</li><li>Each task starts with the earlier tasks already done, so one mistake does not spoil the rest.</li><li>Try each task without the hint first.</li></ul>",
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: use the marks",
+      "note": "This paper gives you a little more than one and a half minutes for each mark. If you are stuck, go to the next task and come back later."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Task 1: the booking sheet (10 marks)",
+     "html": "<p>A booking such as <strong>PIRATES-F</strong> holds the name of the show and the zone. Fill in <strong>D4:I13</strong> with formulas.</p><ol><li><strong>Show:</strong> the text before the dash. (2)</li><li><strong>Zone:</strong> the last letter. (1)</li><li><strong>Day:</strong> <strong>Weekend</strong> for Saturday and Sunday, else <strong>Weekday</strong>. (2)</li><li><strong>Price:</strong> a two-way lookup on the <strong>Prices</strong> sheet. (2)</li><li><strong>Discount:</strong> <strong>20%</strong> for 10 or more seats, <strong>10%</strong> for 6 to 9, else <strong>0</strong>. (2)</li><li><strong>Cost:</strong> the cost after the discount. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Bookings",
+       "A3": "Booking",
+       "B3": "Date",
+       "C3": "Seats",
+       "D3": "Show",
+       "E3": "Zone",
+       "F3": "Day",
+       "G3": "Price",
+       "H3": "Discount",
+       "I3": "Cost",
+       "A4": "PIRATES-F",
+       "B4": "02/07/2027",
+       "C4": "4",
+       "A5": "ROBOTS-M",
+       "B5": "03/07/2027",
+       "C5": "6",
+       "A6": "PIRATES-B",
+       "B6": "04/07/2027",
+       "C6": "10",
+       "A7": "DRAGONS-M",
+       "B7": "06/07/2027",
+       "C7": "3",
+       "A8": "ROBOTS-F",
+       "B8": "09/07/2027",
+       "C8": "2",
+       "A9": "DRAGONS-B",
+       "B9": "10/07/2027",
+       "C9": "12",
+       "A10": "PIRATES-M",
+       "B10": "10/07/2027",
+       "C10": "5",
+       "A11": "ROBOTS-B",
+       "B11": "14/07/2027",
+       "C11": "8",
+       "A12": "DRAGONS-F",
+       "B12": "17/07/2027",
+       "C12": "4",
+       "A13": "PIRATES-F",
+       "B13": "18/07/2027",
+       "C13": "6"
+      },
+      "cols": 9,
+      "rows": 13,
+      "widths": {
+       "A": 112,
+       "B": 92,
+       "C": 62,
+       "D": 94,
+       "E": 54,
+       "F": 86,
+       "G": 56,
+       "H": 88,
+       "I": 60
+      },
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "E3",
+       "F3",
+       "G3",
+       "H3",
+       "I3"
+      ],
+      "target": [
+       "D4",
+       "E4",
+       "F4",
+       "G4",
+       "H4",
+       "I4",
+       "D5",
+       "E5",
+       "F5",
+       "G5",
+       "H5",
+       "I5",
+       "D6",
+       "E6",
+       "F6",
+       "G6",
+       "H6",
+       "I6",
+       "D7",
+       "E7",
+       "F7",
+       "G7",
+       "H7",
+       "I7",
+       "D8",
+       "E8",
+       "F8",
+       "G8",
+       "H8",
+       "I8",
+       "D9",
+       "E9",
+       "F9",
+       "G9",
+       "H9",
+       "I9",
+       "D10",
+       "E10",
+       "F10",
+       "G10",
+       "H10",
+       "I10",
+       "D11",
+       "E11",
+       "F11",
+       "G11",
+       "H11",
+       "I11",
+       "D12",
+       "E12",
+       "F12",
+       "G12",
+       "H12",
+       "I12",
+       "D13",
+       "E13",
+       "F13",
+       "G13",
+       "H13",
+       "I13"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "fmt": {
+       "H4": {
+        "nf": "percent"
+       },
+       "H5": {
+        "nf": "percent"
+       },
+       "H6": {
+        "nf": "percent"
+       },
+       "H7": {
+        "nf": "percent"
+       },
+       "H8": {
+        "nf": "percent"
+       },
+       "H9": {
+        "nf": "percent"
+       },
+       "H10": {
+        "nf": "percent"
+       },
+       "H11": {
+        "nf": "percent"
+       },
+       "H12": {
+        "nf": "percent"
+       },
+       "H13": {
+        "nf": "percent"
+       }
+      },
+      "other": {
+       "name": "Prices",
+       "tab": "Bookings",
+       "cells": {
+        "A1": "Ticket prices ($)",
+        "A3": "Zone",
+        "B3": "Weekday",
+        "C3": "Weekend",
+        "A4": "F",
+        "B4": "12",
+        "C4": "15",
+        "A5": "M",
+        "B5": "10",
+        "C5": "12",
+        "A6": "B",
+        "B6": "6",
+        "C6": "8"
+       },
+       "cols": 4,
+       "rows": 7,
+       "bold": [
+        "A1",
+        "A3",
+        "B3",
+        "C3"
+       ],
+       "widths": {
+        "A": 118,
+        "B": 76,
+        "C": 76
+       }
+      }
+     },
+     "hint": "You need LEFT with FIND, RIGHT, IF with WEEKDAY, INDEX with two MATCH functions, and IFS. Write row 4 first. Then select D4:I4 and fill down to row 13.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "D4:D13",
+       "label": "Show (2 marks): D4:D13 holds the right formulas",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         "PIRATES"
+        ],
+        [
+         "ROBOTS"
+        ],
+        [
+         "PIRATES"
+        ],
+        [
+         "DRAGONS"
+        ],
+        [
+         "ROBOTS"
+        ],
+        [
+         "DRAGONS"
+        ],
+        [
+         "PIRATES"
+        ],
+        [
+         "ROBOTS"
+        ],
+        [
+         "DRAGONS"
+        ],
+        [
+         "PIRATES"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "E4:E13",
+       "label": "Zone (1 mark): E4:E13 holds the right formulas",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         "F"
+        ],
+        [
+         "M"
+        ],
+        [
+         "B"
+        ],
+        [
+         "M"
+        ],
+        [
+         "F"
+        ],
+        [
+         "B"
+        ],
+        [
+         "M"
+        ],
+        [
+         "B"
+        ],
+        [
+         "F"
+        ],
+        [
+         "F"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "F4:F13",
+       "label": "Day (2 marks): F4:F13 holds the right formulas",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         "Weekday"
+        ],
+        [
+         "Weekend"
+        ],
+        [
+         "Weekend"
+        ],
+        [
+         "Weekday"
+        ],
+        [
+         "Weekday"
+        ],
+        [
+         "Weekend"
+        ],
+        [
+         "Weekend"
+        ],
+        [
+         "Weekday"
+        ],
+        [
+         "Weekend"
+        ],
+        [
+         "Weekend"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "G4:G13",
+       "label": "Price (2 marks): G4:G13 holds the right formulas",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         12
+        ],
+        [
+         12
+        ],
+        [
+         8
+        ],
+        [
+         10
+        ],
+        [
+         12
+        ],
+        [
+         8
+        ],
+        [
+         12
+        ],
+        [
+         6
+        ],
+        [
+         15
+        ],
+        [
+         15
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "H4:H13",
+       "label": "Discount (2 marks): H4:H13 holds the right formulas",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         0
+        ],
+        [
+         0.1
+        ],
+        [
+         0.2
+        ],
+        [
+         0
+        ],
+        [
+         0
+        ],
+        [
+         0.2
+        ],
+        [
+         0
+        ],
+        [
+         0.1
+        ],
+        [
+         0
+        ],
+        [
+         0.1
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "I4:I13",
+       "label": "Cost (1 mark): I4:I13 holds the right formulas",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         48
+        ],
+        [
+         64.8
+        ],
+        [
+         64
+        ],
+        [
+         30
+        ],
+        [
+         24
+        ],
+        [
+         76.8
+        ],
+        [
+         60
+        ],
+        [
+         43.2
+        ],
+        [
+         60
+        ],
+        [
+         81
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D4: =LEFT(A4,FIND(\"-\",A4)-1)",
+      "D5: =LEFT(A5,FIND(\"-\",A5)-1)",
+      "D6: =LEFT(A6,FIND(\"-\",A6)-1)",
+      "D7: =LEFT(A7,FIND(\"-\",A7)-1)",
+      "D8: =LEFT(A8,FIND(\"-\",A8)-1)",
+      "D9: =LEFT(A9,FIND(\"-\",A9)-1)",
+      "D10: =LEFT(A10,FIND(\"-\",A10)-1)",
+      "D11: =LEFT(A11,FIND(\"-\",A11)-1)",
+      "D12: =LEFT(A12,FIND(\"-\",A12)-1)",
+      "D13: =LEFT(A13,FIND(\"-\",A13)-1)",
+      "E4: =RIGHT(A4,1)",
+      "E5: =RIGHT(A5,1)",
+      "E6: =RIGHT(A6,1)",
+      "E7: =RIGHT(A7,1)",
+      "E8: =RIGHT(A8,1)",
+      "E9: =RIGHT(A9,1)",
+      "E10: =RIGHT(A10,1)",
+      "E11: =RIGHT(A11,1)",
+      "E12: =RIGHT(A12,1)",
+      "E13: =RIGHT(A13,1)",
+      "F4: =IF(WEEKDAY(B4,2)>5,\"Weekend\",\"Weekday\")",
+      "F5: =IF(WEEKDAY(B5,2)>5,\"Weekend\",\"Weekday\")",
+      "F6: =IF(WEEKDAY(B6,2)>5,\"Weekend\",\"Weekday\")",
+      "F7: =IF(WEEKDAY(B7,2)>5,\"Weekend\",\"Weekday\")",
+      "F8: =IF(WEEKDAY(B8,2)>5,\"Weekend\",\"Weekday\")",
+      "F9: =IF(WEEKDAY(B9,2)>5,\"Weekend\",\"Weekday\")",
+      "F10: =IF(WEEKDAY(B10,2)>5,\"Weekend\",\"Weekday\")",
+      "F11: =IF(WEEKDAY(B11,2)>5,\"Weekend\",\"Weekday\")",
+      "F12: =IF(WEEKDAY(B12,2)>5,\"Weekend\",\"Weekday\")",
+      "F13: =IF(WEEKDAY(B13,2)>5,\"Weekend\",\"Weekday\")",
+      "G4: =INDEX(Prices!$B$4:$C$6,MATCH(E4,Prices!$A$4:$A$6,0),MATCH(F4,Prices!$B$3:$C$3,0))",
+      "G5: =INDEX(Prices!$B$4:$C$6,MATCH(E5,Prices!$A$4:$A$6,0),MATCH(F5,Prices!$B$3:$C$3,0))",
+      "G6: =INDEX(Prices!$B$4:$C$6,MATCH(E6,Prices!$A$4:$A$6,0),MATCH(F6,Prices!$B$3:$C$3,0))",
+      "G7: =INDEX(Prices!$B$4:$C$6,MATCH(E7,Prices!$A$4:$A$6,0),MATCH(F7,Prices!$B$3:$C$3,0))",
+      "G8: =INDEX(Prices!$B$4:$C$6,MATCH(E8,Prices!$A$4:$A$6,0),MATCH(F8,Prices!$B$3:$C$3,0))",
+      "G9: =INDEX(Prices!$B$4:$C$6,MATCH(E9,Prices!$A$4:$A$6,0),MATCH(F9,Prices!$B$3:$C$3,0))",
+      "G10: =INDEX(Prices!$B$4:$C$6,MATCH(E10,Prices!$A$4:$A$6,0),MATCH(F10,Prices!$B$3:$C$3,0))",
+      "G11: =INDEX(Prices!$B$4:$C$6,MATCH(E11,Prices!$A$4:$A$6,0),MATCH(F11,Prices!$B$3:$C$3,0))",
+      "G12: =INDEX(Prices!$B$4:$C$6,MATCH(E12,Prices!$A$4:$A$6,0),MATCH(F12,Prices!$B$3:$C$3,0))",
+      "G13: =INDEX(Prices!$B$4:$C$6,MATCH(E13,Prices!$A$4:$A$6,0),MATCH(F13,Prices!$B$3:$C$3,0))",
+      "H4: =IFS(C4>=10,20%,C4>=6,10%,TRUE,0)",
+      "H5: =IFS(C5>=10,20%,C5>=6,10%,TRUE,0)",
+      "H6: =IFS(C6>=10,20%,C6>=6,10%,TRUE,0)",
+      "H7: =IFS(C7>=10,20%,C7>=6,10%,TRUE,0)",
+      "H8: =IFS(C8>=10,20%,C8>=6,10%,TRUE,0)",
+      "H9: =IFS(C9>=10,20%,C9>=6,10%,TRUE,0)",
+      "H10: =IFS(C10>=10,20%,C10>=6,10%,TRUE,0)",
+      "H11: =IFS(C11>=10,20%,C11>=6,10%,TRUE,0)",
+      "H12: =IFS(C12>=10,20%,C12>=6,10%,TRUE,0)",
+      "H13: =IFS(C13>=10,20%,C13>=6,10%,TRUE,0)",
+      "I4: =C4*G4*(1-H4)",
+      "I5: =C5*G5*(1-H5)",
+      "I6: =C6*G6*(1-H6)",
+      "I7: =C7*G7*(1-H7)",
+      "I8: =C8*G8*(1-H8)",
+      "I9: =C9*G9*(1-H9)",
+      "I10: =C10*G10*(1-H10)",
+      "I11: =C11*G11*(1-H11)",
+      "I12: =C12*G12*(1-H12)",
+      "I13: =C13*G13*(1-H13)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 2: the summary (6 marks)",
+     "html": "<ol><li>In <strong>B17:D19</strong>, show the number of seats for each show (A17:A19) and zone (B16:D16). Use <strong>one formula with mixed references</strong>, and copy it. (3)</li><li>In <strong>D21</strong>, work out the total cost. (1)</li><li>In <strong>D22</strong>, show the largest weekday booking: the most seats in one booking. (1)</li><li>In <strong>D23</strong>, count the weekend bookings with 6 seats or more. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Bookings",
+       "A3": "Booking",
+       "B3": "Date",
+       "C3": "Seats",
+       "D3": "Show",
+       "E3": "Zone",
+       "F3": "Day",
+       "G3": "Price",
+       "H3": "Discount",
+       "I3": "Cost",
+       "A4": "PIRATES-F",
+       "B4": "02/07/2027",
+       "C4": "4",
+       "A5": "ROBOTS-M",
+       "B5": "03/07/2027",
+       "C5": "6",
+       "A6": "PIRATES-B",
+       "B6": "04/07/2027",
+       "C6": "10",
+       "A7": "DRAGONS-M",
+       "B7": "06/07/2027",
+       "C7": "3",
+       "A8": "ROBOTS-F",
+       "B8": "09/07/2027",
+       "C8": "2",
+       "A9": "DRAGONS-B",
+       "B9": "10/07/2027",
+       "C9": "12",
+       "A10": "PIRATES-M",
+       "B10": "10/07/2027",
+       "C10": "5",
+       "A11": "ROBOTS-B",
+       "B11": "14/07/2027",
+       "C11": "8",
+       "A12": "DRAGONS-F",
+       "B12": "17/07/2027",
+       "C12": "4",
+       "A13": "PIRATES-F",
+       "B13": "18/07/2027",
+       "C13": "6",
+       "D4": "=LEFT(A4,FIND(\"-\",A4)-1)",
+       "D5": "=LEFT(A5,FIND(\"-\",A5)-1)",
+       "D6": "=LEFT(A6,FIND(\"-\",A6)-1)",
+       "D7": "=LEFT(A7,FIND(\"-\",A7)-1)",
+       "D8": "=LEFT(A8,FIND(\"-\",A8)-1)",
+       "D9": "=LEFT(A9,FIND(\"-\",A9)-1)",
+       "D10": "=LEFT(A10,FIND(\"-\",A10)-1)",
+       "D11": "=LEFT(A11,FIND(\"-\",A11)-1)",
+       "D12": "=LEFT(A12,FIND(\"-\",A12)-1)",
+       "D13": "=LEFT(A13,FIND(\"-\",A13)-1)",
+       "E4": "=RIGHT(A4,1)",
+       "E5": "=RIGHT(A5,1)",
+       "E6": "=RIGHT(A6,1)",
+       "E7": "=RIGHT(A7,1)",
+       "E8": "=RIGHT(A8,1)",
+       "E9": "=RIGHT(A9,1)",
+       "E10": "=RIGHT(A10,1)",
+       "E11": "=RIGHT(A11,1)",
+       "E12": "=RIGHT(A12,1)",
+       "E13": "=RIGHT(A13,1)",
+       "F4": "=IF(WEEKDAY(B4,2)>5,\"Weekend\",\"Weekday\")",
+       "F5": "=IF(WEEKDAY(B5,2)>5,\"Weekend\",\"Weekday\")",
+       "F6": "=IF(WEEKDAY(B6,2)>5,\"Weekend\",\"Weekday\")",
+       "F7": "=IF(WEEKDAY(B7,2)>5,\"Weekend\",\"Weekday\")",
+       "F8": "=IF(WEEKDAY(B8,2)>5,\"Weekend\",\"Weekday\")",
+       "F9": "=IF(WEEKDAY(B9,2)>5,\"Weekend\",\"Weekday\")",
+       "F10": "=IF(WEEKDAY(B10,2)>5,\"Weekend\",\"Weekday\")",
+       "F11": "=IF(WEEKDAY(B11,2)>5,\"Weekend\",\"Weekday\")",
+       "F12": "=IF(WEEKDAY(B12,2)>5,\"Weekend\",\"Weekday\")",
+       "F13": "=IF(WEEKDAY(B13,2)>5,\"Weekend\",\"Weekday\")",
+       "G4": "=INDEX(Prices!$B$4:$C$6,MATCH(E4,Prices!$A$4:$A$6,0),MATCH(F4,Prices!$B$3:$C$3,0))",
+       "G5": "=INDEX(Prices!$B$4:$C$6,MATCH(E5,Prices!$A$4:$A$6,0),MATCH(F5,Prices!$B$3:$C$3,0))",
+       "G6": "=INDEX(Prices!$B$4:$C$6,MATCH(E6,Prices!$A$4:$A$6,0),MATCH(F6,Prices!$B$3:$C$3,0))",
+       "G7": "=INDEX(Prices!$B$4:$C$6,MATCH(E7,Prices!$A$4:$A$6,0),MATCH(F7,Prices!$B$3:$C$3,0))",
+       "G8": "=INDEX(Prices!$B$4:$C$6,MATCH(E8,Prices!$A$4:$A$6,0),MATCH(F8,Prices!$B$3:$C$3,0))",
+       "G9": "=INDEX(Prices!$B$4:$C$6,MATCH(E9,Prices!$A$4:$A$6,0),MATCH(F9,Prices!$B$3:$C$3,0))",
+       "G10": "=INDEX(Prices!$B$4:$C$6,MATCH(E10,Prices!$A$4:$A$6,0),MATCH(F10,Prices!$B$3:$C$3,0))",
+       "G11": "=INDEX(Prices!$B$4:$C$6,MATCH(E11,Prices!$A$4:$A$6,0),MATCH(F11,Prices!$B$3:$C$3,0))",
+       "G12": "=INDEX(Prices!$B$4:$C$6,MATCH(E12,Prices!$A$4:$A$6,0),MATCH(F12,Prices!$B$3:$C$3,0))",
+       "G13": "=INDEX(Prices!$B$4:$C$6,MATCH(E13,Prices!$A$4:$A$6,0),MATCH(F13,Prices!$B$3:$C$3,0))",
+       "H4": "=IFS(C4>=10,20%,C4>=6,10%,TRUE,0)",
+       "H5": "=IFS(C5>=10,20%,C5>=6,10%,TRUE,0)",
+       "H6": "=IFS(C6>=10,20%,C6>=6,10%,TRUE,0)",
+       "H7": "=IFS(C7>=10,20%,C7>=6,10%,TRUE,0)",
+       "H8": "=IFS(C8>=10,20%,C8>=6,10%,TRUE,0)",
+       "H9": "=IFS(C9>=10,20%,C9>=6,10%,TRUE,0)",
+       "H10": "=IFS(C10>=10,20%,C10>=6,10%,TRUE,0)",
+       "H11": "=IFS(C11>=10,20%,C11>=6,10%,TRUE,0)",
+       "H12": "=IFS(C12>=10,20%,C12>=6,10%,TRUE,0)",
+       "H13": "=IFS(C13>=10,20%,C13>=6,10%,TRUE,0)",
+       "I4": "=C4*G4*(1-H4)",
+       "I5": "=C5*G5*(1-H5)",
+       "I6": "=C6*G6*(1-H6)",
+       "I7": "=C7*G7*(1-H7)",
+       "I8": "=C8*G8*(1-H8)",
+       "I9": "=C9*G9*(1-H9)",
+       "I10": "=C10*G10*(1-H10)",
+       "I11": "=C11*G11*(1-H11)",
+       "I12": "=C12*G12*(1-H12)",
+       "I13": "=C13*G13*(1-H13)",
+       "A15": "Seats for each show",
+       "A16": "Show",
+       "B16": "F",
+       "C16": "M",
+       "D16": "B",
+       "A17": "Pirates",
+       "A18": "Robots",
+       "A19": "Dragons",
+       "A21": "Total cost ($)",
+       "A22": "Largest weekday booking",
+       "A23": "Weekend, 6 seats or more"
+      },
+      "cols": 9,
+      "rows": 23,
+      "widths": {
+       "A": 196,
+       "B": 92,
+       "C": 62,
+       "D": 94,
+       "E": 54,
+       "F": 86,
+       "G": 56,
+       "H": 88,
+       "I": 60
+      },
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "E3",
+       "F3",
+       "G3",
+       "H3",
+       "I3",
+       "A15",
+       "A16",
+       "B16",
+       "C16",
+       "D16"
+      ],
+      "target": [
+       "B17",
+       "C17",
+       "D17",
+       "B18",
+       "C18",
+       "D18",
+       "B19",
+       "C19",
+       "D19",
+       "D21",
+       "D22",
+       "D23"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ],
+      "fmt": {
+       "H4": {
+        "nf": "percent"
+       },
+       "H5": {
+        "nf": "percent"
+       },
+       "H6": {
+        "nf": "percent"
+       },
+       "H7": {
+        "nf": "percent"
+       },
+       "H8": {
+        "nf": "percent"
+       },
+       "H9": {
+        "nf": "percent"
+       },
+       "H10": {
+        "nf": "percent"
+       },
+       "H11": {
+        "nf": "percent"
+       },
+       "H12": {
+        "nf": "percent"
+       },
+       "H13": {
+        "nf": "percent"
+       }
+      },
+      "other": {
+       "name": "Prices",
+       "tab": "Bookings",
+       "cells": {
+        "A1": "Ticket prices ($)",
+        "A3": "Zone",
+        "B3": "Weekday",
+        "C3": "Weekend",
+        "A4": "F",
+        "B4": "12",
+        "C4": "15",
+        "A5": "M",
+        "B5": "10",
+        "C5": "12",
+        "A6": "B",
+        "B6": "6",
+        "C6": "8"
+       },
+       "cols": 4,
+       "rows": 7,
+       "bold": [
+        "A1",
+        "A3",
+        "B3",
+        "C3"
+       ],
+       "widths": {
+        "A": 118,
+        "B": 76,
+        "C": 76
+       }
+      }
+     },
+     "hint": "SUMIFS adds the seats that match two things. Lock the column of $A17 and the row of B$16, and lock both parts of the big ranges. MAXIFS and COUNTIFS do the last two jobs.",
+     "checks": [
+      {
+       "type": "uses_ref",
+       "cell": "B17",
+       "label": "B17 uses mixed references",
+       "fail": "B17 should use $A17 and B$16. It has {got}.",
+       "refs": [
+        "$A17",
+        "B$16"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "B17:D19",
+       "label": "B17:D19 shows the seats for each show and zone",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         10,
+         5,
+         10
+        ],
+        [
+         2,
+         6,
+         8
+        ],
+        [
+         4,
+         3,
+         12
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D21",
+       "label": "D21 shows the total cost",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         551.8
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D22",
+       "label": "D22 shows the largest weekday booking",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         8
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D23",
+       "label": "D23 counts the weekend bookings with 6 seats or more",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         4
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "B17: =SUMIFS($C$4:$C$13,$D$4:$D$13,$A17,$E$4:$E$13,B$16)",
+      "C17: =SUMIFS($C$4:$C$13,$D$4:$D$13,$A17,$E$4:$E$13,C$16)",
+      "D17: =SUMIFS($C$4:$C$13,$D$4:$D$13,$A17,$E$4:$E$13,D$16)",
+      "B18: =SUMIFS($C$4:$C$13,$D$4:$D$13,$A18,$E$4:$E$13,B$16)",
+      "C18: =SUMIFS($C$4:$C$13,$D$4:$D$13,$A18,$E$4:$E$13,C$16)",
+      "D18: =SUMIFS($C$4:$C$13,$D$4:$D$13,$A18,$E$4:$E$13,D$16)",
+      "B19: =SUMIFS($C$4:$C$13,$D$4:$D$13,$A19,$E$4:$E$13,B$16)",
+      "C19: =SUMIFS($C$4:$C$13,$D$4:$D$13,$A19,$E$4:$E$13,C$16)",
+      "D19: =SUMIFS($C$4:$C$13,$D$4:$D$13,$A19,$E$4:$E$13,D$16)",
+      "D21: =SUM(I4:I13)",
+      "D22: =MAXIFS(C4:C13,F4:F13,\"Weekday\")",
+      "D23: =COUNTIFS(F4:F13,\"Weekend\",C4:C13,\">=6\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 3: the chart (4 marks)",
+     "html": "<p>This is the summary from task 2. Make a <strong>comparative column chart</strong> of the seats for each show, with <strong>one series for each zone</strong>. (1)</p><ol><li>Title: <strong>Seats booked by show and zone</strong>. (1)</li><li>Axis titles: <strong>Show</strong> and <strong>Seats</strong>. Show a legend. (1)</li><li>Scale: <strong>0</strong> to <strong>12</strong>, with an interval of <strong>2</strong>. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Show",
+       "B1": "F",
+       "C1": "M",
+       "D1": "B",
+       "A2": "Pirates",
+       "B2": "10",
+       "C2": "5",
+       "D2": "10",
+       "A3": "Robots",
+       "B3": "2",
+       "C3": "6",
+       "D3": "8",
+       "A4": "Dragons",
+       "B4": "4",
+       "C4": "3",
+       "D4": "12"
+      },
+      "cols": 5,
+      "rows": 5,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 56,
+       "C": 56,
+       "D": 56
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "hint": "Select A1:D4 and click Column. The legend must show the zones F, M and B. If you see the names of the shows there, click Switch Row/Column.",
+     "checks": [
+      {
+       "type": "exam_chart",
+       "cell": "A1",
+       "label": "It is a column chart with one series for each zone",
+       "fail": "{got}.",
+       "kind": "column",
+       "series": [
+        "F",
+        "M",
+        "B"
+       ],
+       "cats": [
+        "Pirates",
+        "Robots",
+        "Dragons"
+       ]
+      },
+      {
+       "type": "exam_chart",
+       "cell": "A1",
+       "label": "The title is Seats booked by show and zone",
+       "fail": "{got}.",
+       "title": "Seats booked by show and zone"
+      },
+      {
+       "type": "exam_chart",
+       "cell": "A1",
+       "label": "The axis titles are Show and Seats, and there is a legend",
+       "fail": "{got}.",
+       "x": "Show",
+       "y": "Seats",
+       "legend": true
+      },
+      {
+       "type": "exam_chart",
+       "cell": "A1",
+       "label": "The scale goes from 0 to 12 in steps of 2",
+       "fail": "{got}.",
+       "kind": "column",
+       "scale": {
+        "y": [
+         0,
+         12,
+         2
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Insert Column chart: A1:D4",
+      "Switch Row/Column",
+      "Give it the title: Seats booked by show and zone",
+      "Horizontal title: Show",
+      "Vertical title: Seats",
+      "Turn the legend on",
+      "Primary scale: 0 to 12, interval 2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 4: the model for one night (3 marks)",
+     "html": "<p>The inputs for one night are in <strong>B3:B9</strong>. Use formulas with cell references.</p><ol><li><strong>B11</strong> income, and <strong>B12</strong> variable costs. (1)</li><li><strong>B13</strong> fixed costs: the licence, the stage and the pay for all the staff. (1)</li><li><strong>B14</strong> total costs, and <strong>B15</strong> profit. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "One night",
+       "A3": "Tickets sold",
+       "B3": "180",
+       "A4": "Ticket price ($)",
+       "B4": "11",
+       "A5": "Cost per guest ($)",
+       "B5": "1.5",
+       "A6": "Show licence ($)",
+       "B6": "650",
+       "A7": "Stage hire ($)",
+       "B7": "420",
+       "A8": "Staff",
+       "B8": "8",
+       "A9": "Pay for each ($)",
+       "B9": "45",
+       "A11": "Income ($)",
+       "A12": "Variable costs ($)",
+       "A13": "Fixed costs ($)",
+       "A14": "Total costs ($)",
+       "A15": "Profit ($)"
+      },
+      "cols": 2,
+      "rows": 15,
+      "widths": {
+       "A": 176,
+       "B": 84
+      },
+      "target": [
+       "B11",
+       "B12",
+       "B13",
+       "B14",
+       "B15"
+      ],
+      "open": [],
+      "bold": [
+       "A1",
+       "A15",
+       "B15"
+      ],
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The pay for all the staff is B8*B9. Profit is the income minus the total costs.",
+     "checks": [
+      {
+       "type": "uses_ref",
+       "cell": "B11",
+       "label": "B11 uses the right cells",
+       "fail": "B11 should use B3 and B4. It has {got}.",
+       "refs": [
+        "B3",
+        "B4"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B11",
+       "label": "B11 shows the right income",
+       "fail": "B11 should show 1980. It shows {got}.",
+       "is": 1980
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B12",
+       "label": "B12 uses the right cells",
+       "fail": "B12 should use B3 and B5. It has {got}.",
+       "refs": [
+        "B3",
+        "B5"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B12",
+       "label": "B12 shows the right variable costs",
+       "fail": "B12 should show 270. It shows {got}.",
+       "is": 270
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B13",
+       "label": "B13 uses the right cells",
+       "fail": "B13 should use B6 and B7 and B8 and B9. It has {got}.",
+       "refs": [
+        "B6",
+        "B7",
+        "B8",
+        "B9"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B13",
+       "label": "B13 shows the right fixed costs",
+       "fail": "B13 should show 1430. It shows {got}.",
+       "is": 1430
+      },
+      {
+       "type": "uses_refs",
+       "cell": "B14",
+       "label": "B14 is a formula",
+       "fail": "B14 should be a formula with cell references."
+      },
+      {
+       "type": "value",
+       "cell": "B14",
+       "label": "B14 shows the right total costs",
+       "fail": "B14 should show 1700. It shows {got}.",
+       "is": 1700
+      },
+      {
+       "type": "uses_refs",
+       "cell": "B15",
+       "label": "B15 is a formula",
+       "fail": "B15 should be a formula with cell references."
+      },
+      {
+       "type": "value",
+       "cell": "B15",
+       "label": "B15 shows the right profit",
+       "fail": "B15 should show 280. It shows {got}.",
+       "is": 280
+      }
+     ],
+     "solution": [
+      "B11: =B3*B4",
+      "B12: =B3*B5",
+      "B13: =B6+B7+B8*B9",
+      "B14: =B12+B13",
+      "B15: =B11-B14"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 5: what if? (4 marks)",
+     "html": "<ol><li><strong>Rainy night:</strong> type <strong>120</strong> tickets in <strong>B3</strong>. Read the profit, and type it in <strong>B17</strong>. (1)</li><li><strong>Sunny night:</strong> type <strong>240</strong> tickets in <strong>B3</strong>. Type the profit in <strong>B18</strong>. (1)</li><li>Go back to <strong>180</strong> tickets. Which ticket price gives a profit of <strong>$640</strong>? Use <strong>Goal Seek</strong>. (2)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "One night",
+       "A3": "Tickets sold",
+       "B3": "180",
+       "A4": "Ticket price ($)",
+       "B4": "11",
+       "A5": "Cost per guest ($)",
+       "B5": "1.5",
+       "A6": "Show licence ($)",
+       "B6": "650",
+       "A7": "Stage hire ($)",
+       "B7": "420",
+       "A8": "Staff",
+       "B8": "8",
+       "A9": "Pay for each ($)",
+       "B9": "45",
+       "A11": "Income ($)",
+       "A12": "Variable costs ($)",
+       "A13": "Fixed costs ($)",
+       "A14": "Total costs ($)",
+       "A15": "Profit ($)",
+       "B11": "=B3*B4",
+       "B12": "=B3*B5",
+       "B13": "=B6+B7+B8*B9",
+       "B14": "=B12+B13",
+       "B15": "=B11-B14",
+       "A17": "Rainy night: profit ($)",
+       "A18": "Sunny night: profit ($)"
+      },
+      "cols": 2,
+      "rows": 18,
+      "widths": {
+       "A": 176,
+       "B": 84
+      },
+      "target": [
+       "B3",
+       "B4",
+       "B17",
+       "B18"
+      ],
+      "open": [
+       "B3",
+       "B4"
+      ],
+      "bold": [
+       "A1",
+       "A15",
+       "B15"
+      ],
+      "adv": [
+       "goalseek"
+      ]
+     },
+     "hint": "A loss has a minus sign. For Goal Seek, the result that you want is in B15, and the ticket price is in B4.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B17",
+       "label": "B17 holds the profit for the rainy night",
+       "fail": "B17 should show -290. It shows {got}.",
+       "is": -290
+      },
+      {
+       "type": "value",
+       "cell": "B18",
+       "label": "B18 holds the profit for the sunny night",
+       "fail": "B18 should show 850. It shows {got}.",
+       "is": 850
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 is back to 180 tickets",
+       "fail": "B3 should show 180. It shows {got}.",
+       "is": 180
+      },
+      {
+       "type": "goal_seek",
+       "cell": "B15",
+       "label": "Goal Seek is used to find the price",
+       "fail": "{got}.",
+       "to": 640,
+       "by": "B4"
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 holds the price that you need",
+       "fail": "B4 should show 13. It shows {got}.",
+       "is": 13
+      }
+     ],
+     "solution": [
+      "B17: -290",
+      "B18: 850",
+      "Goal Seek: B15 to 640 by changing B4"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 6: make it safe (3 marks)",
+     "html": "<p>Other people will use this model. The stage has room for 300 guests.</p><ol><li><strong>B3</strong> takes whole numbers from <strong>0</strong> to <strong>300</strong>. Use the <strong>Stop</strong> style, with an input message and an error message. (1)</li><li>Unlock only <strong>B3:B4</strong> and protect the sheet. (1)</li><li>On the <strong>Test plan</strong> sheet, choose the type of data and the result for <strong>300</strong> and <strong>301</strong> tickets. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "One night",
+       "A3": "Tickets sold",
+       "B3": "180",
+       "A4": "Ticket price ($)",
+       "B4": "13",
+       "A5": "Cost per guest ($)",
+       "B5": "1.5",
+       "A6": "Show licence ($)",
+       "B6": "650",
+       "A7": "Stage hire ($)",
+       "B7": "420",
+       "A8": "Staff",
+       "B8": "8",
+       "A9": "Pay for each ($)",
+       "B9": "45",
+       "A11": "Income ($)",
+       "A12": "Variable costs ($)",
+       "A13": "Fixed costs ($)",
+       "A14": "Total costs ($)",
+       "A15": "Profit ($)",
+       "B11": "=B3*B4",
+       "B12": "=B3*B5",
+       "B13": "=B6+B7+B8*B9",
+       "B14": "=B12+B13",
+       "B15": "=B11-B14"
+      },
+      "cols": 3,
+      "rows": 15,
+      "widths": {
+       "A": 176,
+       "B": 84,
+       "C": 84
+      },
+      "target": [
+       "B3",
+       "B4"
+      ],
+      "open": [
+       "B3",
+       "B4"
+      ],
+      "bold": [
+       "A1",
+       "A15",
+       "B15"
+      ],
+      "valid": true,
+      "adv": [
+       "input",
+       "protect"
+      ],
+      "other": {
+       "name": "Test plan",
+       "tab": "Night",
+       "cells": {
+        "A1": "Tickets sold",
+        "B1": "Type of data",
+        "C1": "Result",
+        "A2": "300",
+        "A3": "301"
+       },
+       "cols": 3,
+       "rows": 4,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1",
+        "C1"
+       ],
+       "widths": {
+        "A": 96,
+        "B": 100,
+        "C": 84
+       },
+       "target": [
+        "B2",
+        "C2",
+        "B3",
+        "C3"
+       ],
+       "dv": [
+        {
+         "range": "B2:B3",
+         "type": "list",
+         "source": "Normal, Extreme, Abnormal"
+        },
+        {
+         "range": "C2:C3",
+         "type": "list",
+         "source": "Accepted, Rejected"
+        }
+       ]
+      }
+     },
+     "hint": "Do step 1 before you protect the sheet. Extreme data is at the very edge of what the rule allows. Abnormal data breaks the rule.",
+     "checks": [
+      {
+       "type": "validation",
+       "cell": "B3",
+       "label": "B3 allows whole numbers from 0 to 300, with the Stop style and an error message",
+       "fail": "Not yet: {got}.",
+       "is": {
+        "type": "whole",
+        "op": "between",
+        "a": 0,
+        "b": 300,
+        "style": "stop",
+        "msg": true
+       }
+      },
+      {
+       "type": "input_message",
+       "cell": "B3",
+       "label": "B3 shows an input message",
+       "fail": "{got}."
+      },
+      {
+       "type": "unlocked",
+       "cell": "B3:B4",
+       "label": "Only B3 and B4 can be changed",
+       "fail": "{got}."
+      },
+      {
+       "type": "sheet_protected",
+       "cell": "A1",
+       "label": "The sheet is protected",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "B2:C2",
+       "label": "Test plan: 300 has the right type and result",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Extreme",
+         "Accepted"
+        ]
+       ],
+       "on": 2
+      },
+      {
+       "type": "values",
+       "cell": "B3:C3",
+       "label": "Test plan: 301 has the right type and result",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Abnormal",
+         "Rejected"
+        ]
+       ],
+       "on": 2
+      }
+     ],
+     "solution": [
+      "Validate B3: whole number between 0 and 300",
+      "Input message B3: Tickets sold | Type a whole number from 0 to 300.",
+      "Error alert B3 (stop): There is room for 300 guests. Type a whole number from 0 to 300.",
+      "Unlock B3:B4",
+      "Protect sheet",
+      "Go to Test plan",
+      "B2: Extreme",
+      "C2: Accepted",
+      "B3: Abnormal",
+      "C3: Rejected"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": true,
+     "html": "<ol><li>Download the <strong>practice file</strong> below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The whole paper is on the <strong>Task</strong> sheet. Set a timer for <strong>50 minutes</strong>.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>). Then compare with the model answer and count your marks out of 30.</li></ol>"
+    }
+   ]
+  },
+  {
+   "id": "a-level-style-paper-fix-it-cafe",
+   "title": "A Level-style Paper: Fix-It Cafe",
+   "summary": "Six exam-style tasks about two repair cafes: import, clean and combine data, a pivot table, a combination chart and a model. 30 marks, about 50 minutes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>Two repair cafes, <strong>Harbour</strong> and <strong>Hill</strong>, mend things for free or for a small donation. Each cafe keeps its own list of jobs. All the data is made up.</p><ul><li>The paper has <strong>6 tasks</strong> and <strong>30 marks</strong>. Plan about <strong>50 minutes</strong>.</li><li>The marks are in brackets.</li><li>Each task starts with the earlier tasks already done.</li></ul>",
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: count the rows",
+      "note": "Write down how many rows you have after each step. If the number is wrong, you know which step to check."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Task 1: import (4 marks)",
+     "html": "<p>The Harbour cafe saved its jobs as <strong>harbour.txt</strong>. The dates have the <strong>day first</strong>. Import the file:</p><ol><li>Choose the right delimiter. (1)</li><li>Keep the zeros in the <strong>Job</strong> numbers. (1)</li><li>Make sure that every <strong>Date</strong> has the right day and month. (1)</li><li>Do not import the <strong>Notes</strong> column. (1)</li></ol>",
+     "sheet": {
+      "cells": {},
+      "cols": 8,
+      "rows": 10,
+      "adv": [
+       "import"
+      ],
+      "widths": {
+       "A": 56,
+       "B": 92,
+       "C": 92,
+       "D": 78,
+       "E": 80,
+       "F": 80,
+       "G": 76,
+       "H": 108
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1"
+      ],
+      "txt": {
+       "name": "harbour.txt",
+       "lines": [
+        "Job;Date;Kind;Item;Minutes;Result;Branch;Notes",
+        "0041;05/06/2027;Kitchen;Toaster;35;Fixed;Harbour;New plug",
+        "0042;05/06/2027;Computer;Laptop;60;Fixed;Harbour;",
+        "0043;12/06/2027;Clothes;Jacket;20;Fixed;Harbour;New zip",
+        "0044;12/06/2027;Kitchen;Kettle;25;Not fixed;Harbour;No parts",
+        "0045;12/06/2027;Toys;Robot;30;Fixed;Harbour;",
+        "0046;19/06/2027;Computer;Printer;50;Not fixed;Harbour;Too old",
+        "0047;19/06/2027;Clothes;Jeans;15;Fixed;Harbour;",
+        "0048;26/06/2027;Garden;Lamp;40;Fixed;Harbour;New bulb"
+       ]
+      }
+     },
+     "hint": "Look at the character between the fields. In the wizard, set column 1 to Text, column 2 to Date: DMY and column 8 to Skip.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "C2:G9",
+       "label": "Every field is in its own column",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Kitchen",
+         "Toaster",
+         35,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "Computer",
+         "Laptop",
+         60,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "Clothes",
+         "Jacket",
+         20,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "Kitchen",
+         "Kettle",
+         25,
+         "Not fixed",
+         "Harbour"
+        ],
+        [
+         "Toys",
+         "Robot",
+         30,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "Computer",
+         "Printer",
+         50,
+         "Not fixed",
+         "Harbour"
+        ],
+        [
+         "Clothes",
+         "Jeans",
+         15,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "Garden",
+         "Lamp",
+         40,
+         "Fixed",
+         "Harbour"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A2:A9",
+       "label": "The job numbers have their zeros",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "0041"
+        ],
+        [
+         "0042"
+        ],
+        [
+         "0043"
+        ],
+        [
+         "0044"
+        ],
+        [
+         "0045"
+        ],
+        [
+         "0046"
+        ],
+        [
+         "0047"
+        ],
+        [
+         "0048"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "B2:B9",
+       "label": "The dates have the right day and month",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         46543
+        ],
+        [
+         46543
+        ],
+        [
+         46550
+        ],
+        [
+         46550
+        ],
+        [
+         46550
+        ],
+        [
+         46557
+        ],
+        [
+         46557
+        ],
+        [
+         46564
+        ]
+       ],
+       "show": "dd/mm/yyyy"
+      },
+      {
+       "type": "values",
+       "cell": "G1:H9",
+       "label": "Branch is the last column, and there are no notes",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Branch",
+         ""
+        ],
+        [
+         "Harbour",
+         ""
+        ],
+        [
+         "Harbour",
+         ""
+        ],
+        [
+         "Harbour",
+         ""
+        ],
+        [
+         "Harbour",
+         ""
+        ],
+        [
+         "Harbour",
+         ""
+        ],
+        [
+         "Harbour",
+         ""
+        ],
+        [
+         "Harbour",
+         ""
+        ],
+        [
+         "Harbour",
+         ""
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Import: Semicolon, 1 Text, 2 Date DMY, 8 Skip"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 2: clean and combine (5 marks)",
+     "html": "<p>On the <strong>Hill</strong> sheet, column C holds the kind and the item together.</p><ol><li>Split <strong>C2:C10</strong> into <strong>Kind</strong> (column C) and <strong>Item</strong> (column D), with no extra spaces. (2)</li><li>Change <strong>Comp</strong> to <strong>Computer</strong>. Do not change the other cells. (1)</li><li>One job is in the list twice. Remove the duplicate, so that <strong>8 jobs</strong> are left. (1)</li><li>Copy the 8 rows under the list on the <strong>Harbour</strong> sheet, so that it has <strong>16 jobs</strong>. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Date",
+       "C1": "Kind",
+       "D1": "Item",
+       "E1": "Minutes",
+       "F1": "Result",
+       "G1": "Branch",
+       "A2": "'0207",
+       "B2": "05/06/2027",
+       "C2": "Kitchen, Mixer",
+       "E2": "45",
+       "F2": "Fixed",
+       "G2": "Hill",
+       "A3": "'0208",
+       "B3": "05/06/2027",
+       "C3": "Clothes, Dress",
+       "E3": "25",
+       "F3": "Fixed",
+       "G3": "Hill",
+       "A4": "'0209",
+       "B4": "12/06/2027",
+       "C4": "Toys, Train",
+       "E4": "20",
+       "F4": "Fixed",
+       "G4": "Hill",
+       "A5": "'0210",
+       "B5": "12/06/2027",
+       "C5": "Computer, Tablet",
+       "E5": "70",
+       "F5": "Fixed",
+       "G5": "Hill",
+       "A6": "'0209",
+       "B6": "12/06/2027",
+       "C6": "Toys, Train",
+       "E6": "20",
+       "F6": "Fixed",
+       "G6": "Hill",
+       "A7": "'0211",
+       "B7": "19/06/2027",
+       "C7": "Kitchen, Blender",
+       "E7": "35",
+       "F7": "Fixed",
+       "G7": "Hill",
+       "A8": "'0212",
+       "B8": "19/06/2027",
+       "C8": "Toys, Doll",
+       "E8": "10",
+       "F8": "Fixed",
+       "G8": "Hill",
+       "A9": "'0213",
+       "B9": "26/06/2027",
+       "C9": "Clothes, Coat",
+       "E9": "20",
+       "F9": "Not fixed",
+       "G9": "Hill",
+       "A10": "'0214",
+       "B10": "26/06/2027",
+       "C10": "Comp, Laptop",
+       "E10": "60",
+       "F10": "Fixed",
+       "G10": "Hill"
+      },
+      "cols": 7,
+      "rows": 18,
+      "adv": [
+       "split",
+       "dups",
+       "replace",
+       "pvals"
+      ],
+      "widths": {
+       "A": 56,
+       "B": 92,
+       "C": 150,
+       "D": 78,
+       "E": 80,
+       "F": 80,
+       "G": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "fill": true,
+      "other": {
+       "name": "Harbour",
+       "tab": "Hill",
+       "cells": {
+        "A1": "Job",
+        "B1": "Date",
+        "C1": "Kind",
+        "D1": "Item",
+        "E1": "Minutes",
+        "F1": "Result",
+        "G1": "Branch",
+        "A2": "'0041",
+        "B2": "05/06/2027",
+        "C2": "Kitchen",
+        "D2": "Toaster",
+        "E2": "35",
+        "F2": "Fixed",
+        "G2": "Harbour",
+        "A3": "'0042",
+        "B3": "05/06/2027",
+        "C3": "Computer",
+        "D3": "Laptop",
+        "E3": "60",
+        "F3": "Fixed",
+        "G3": "Harbour",
+        "A4": "'0043",
+        "B4": "12/06/2027",
+        "C4": "Clothes",
+        "D4": "Jacket",
+        "E4": "20",
+        "F4": "Fixed",
+        "G4": "Harbour",
+        "A5": "'0044",
+        "B5": "12/06/2027",
+        "C5": "Kitchen",
+        "D5": "Kettle",
+        "E5": "25",
+        "F5": "Not fixed",
+        "G5": "Harbour",
+        "A6": "'0045",
+        "B6": "12/06/2027",
+        "C6": "Toys",
+        "D6": "Robot",
+        "E6": "30",
+        "F6": "Fixed",
+        "G6": "Harbour",
+        "A7": "'0046",
+        "B7": "19/06/2027",
+        "C7": "Computer",
+        "D7": "Printer",
+        "E7": "50",
+        "F7": "Not fixed",
+        "G7": "Harbour",
+        "A8": "'0047",
+        "B8": "19/06/2027",
+        "C8": "Clothes",
+        "D8": "Jeans",
+        "E8": "15",
+        "F8": "Fixed",
+        "G8": "Harbour",
+        "A9": "'0048",
+        "B9": "26/06/2027",
+        "C9": "Garden",
+        "D9": "Lamp",
+        "E9": "40",
+        "F9": "Fixed",
+        "G9": "Harbour"
+       },
+       "cols": 7,
+       "rows": 18,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "E1",
+        "F1",
+        "G1"
+       ],
+       "widths": {
+        "A": 56,
+        "B": 92,
+        "C": 92,
+        "D": 78,
+        "E": 80,
+        "F": 80,
+        "G": 76
+       }
+      }
+     },
+     "hint": "Split by Comma and Space, treated as one, with the Destination C2. For Comp, tick Match entire cell contents. Leave the headings out when you copy, and paste into A10 on the Harbour sheet.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "D2:D9",
+       "label": "Hill sheet: column D holds the items, with no extra spaces",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Mixer"
+        ],
+        [
+         "Dress"
+        ],
+        [
+         "Train"
+        ],
+        [
+         "Tablet"
+        ],
+        [
+         "Blender"
+        ],
+        [
+         "Doll"
+        ],
+        [
+         "Coat"
+        ],
+        [
+         "Laptop"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C2:C9",
+       "label": "Hill sheet: column C holds the right kinds",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Kitchen"
+        ],
+        [
+         "Clothes"
+        ],
+        [
+         "Toys"
+        ],
+        [
+         "Computer"
+        ],
+        [
+         "Kitchen"
+        ],
+        [
+         "Toys"
+        ],
+        [
+         "Clothes"
+        ],
+        [
+         "Computer"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A2:B10",
+       "label": "Hill sheet: 8 jobs are left, and each one is there once",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "0207",
+         46543
+        ],
+        [
+         "0208",
+         46543
+        ],
+        [
+         "0209",
+         46550
+        ],
+        [
+         "0210",
+         46550
+        ],
+        [
+         "0211",
+         46557
+        ],
+        [
+         "0212",
+         46557
+        ],
+        [
+         "0213",
+         46564
+        ],
+        [
+         "0214",
+         46564
+        ],
+        [
+         "",
+         ""
+        ]
+       ],
+       "show": "dd/mm/yyyy"
+      },
+      {
+       "type": "values",
+       "cell": "A2:G17",
+       "label": "Harbour sheet: all 16 jobs are in one list",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "0041",
+         46543,
+         "Kitchen",
+         "Toaster",
+         35,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "0042",
+         46543,
+         "Computer",
+         "Laptop",
+         60,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "0043",
+         46550,
+         "Clothes",
+         "Jacket",
+         20,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "0044",
+         46550,
+         "Kitchen",
+         "Kettle",
+         25,
+         "Not fixed",
+         "Harbour"
+        ],
+        [
+         "0045",
+         46550,
+         "Toys",
+         "Robot",
+         30,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "0046",
+         46557,
+         "Computer",
+         "Printer",
+         50,
+         "Not fixed",
+         "Harbour"
+        ],
+        [
+         "0047",
+         46557,
+         "Clothes",
+         "Jeans",
+         15,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "0048",
+         46564,
+         "Garden",
+         "Lamp",
+         40,
+         "Fixed",
+         "Harbour"
+        ],
+        [
+         "0207",
+         46543,
+         "Kitchen",
+         "Mixer",
+         45,
+         "Fixed",
+         "Hill"
+        ],
+        [
+         "0208",
+         46543,
+         "Clothes",
+         "Dress",
+         25,
+         "Fixed",
+         "Hill"
+        ],
+        [
+         "0209",
+         46550,
+         "Toys",
+         "Train",
+         20,
+         "Fixed",
+         "Hill"
+        ],
+        [
+         "0210",
+         46550,
+         "Computer",
+         "Tablet",
+         70,
+         "Fixed",
+         "Hill"
+        ],
+        [
+         "0211",
+         46557,
+         "Kitchen",
+         "Blender",
+         35,
+         "Fixed",
+         "Hill"
+        ],
+        [
+         "0212",
+         46557,
+         "Toys",
+         "Doll",
+         10,
+         "Fixed",
+         "Hill"
+        ],
+        [
+         "0213",
+         46564,
+         "Clothes",
+         "Coat",
+         20,
+         "Not fixed",
+         "Hill"
+        ],
+        [
+         "0214",
+         46564,
+         "Computer",
+         "Laptop",
+         60,
+         "Fixed",
+         "Hill"
+        ]
+       ],
+       "show": "dd/mm/yyyy",
+       "on": 2
+      }
+     ],
+     "solution": [
+      "Split C2:C10 by Comma and Space, one, to C2",
+      "Replace \"Comp\" with \"Computer\" in C2:C10 (whole cell)",
+      "Remove duplicates A1:G10 by all",
+      "Go to Harbour",
+      "Copy Hill!A2:G9 to A10"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 3: formulas (5 marks)",
+     "html": "<p>The cafes want to know how much waste they saved. The <strong>Weights</strong> sheet has a usual weight for each kind.</p><ol><li>In <strong>H2:H17</strong>, show the weight for each kind. If the kind is not on the Weights sheet, show <strong>No weight</strong>. (3)</li><li>In <strong>D19</strong>, use <strong>SUMIFS</strong> to add up the weight of the fixed items. (1)</li><li>In <strong>D20</strong>, work out the share of jobs that were fixed. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Date",
+       "C1": "Kind",
+       "D1": "Item",
+       "E1": "Minutes",
+       "F1": "Result",
+       "G1": "Branch",
+       "A2": "'0041",
+       "B2": "05/06/2027",
+       "C2": "Kitchen",
+       "D2": "Toaster",
+       "E2": "35",
+       "F2": "Fixed",
+       "G2": "Harbour",
+       "A3": "'0042",
+       "B3": "05/06/2027",
+       "C3": "Computer",
+       "D3": "Laptop",
+       "E3": "60",
+       "F3": "Fixed",
+       "G3": "Harbour",
+       "A4": "'0043",
+       "B4": "12/06/2027",
+       "C4": "Clothes",
+       "D4": "Jacket",
+       "E4": "20",
+       "F4": "Fixed",
+       "G4": "Harbour",
+       "A5": "'0044",
+       "B5": "12/06/2027",
+       "C5": "Kitchen",
+       "D5": "Kettle",
+       "E5": "25",
+       "F5": "Not fixed",
+       "G5": "Harbour",
+       "A6": "'0045",
+       "B6": "12/06/2027",
+       "C6": "Toys",
+       "D6": "Robot",
+       "E6": "30",
+       "F6": "Fixed",
+       "G6": "Harbour",
+       "A7": "'0046",
+       "B7": "19/06/2027",
+       "C7": "Computer",
+       "D7": "Printer",
+       "E7": "50",
+       "F7": "Not fixed",
+       "G7": "Harbour",
+       "A8": "'0047",
+       "B8": "19/06/2027",
+       "C8": "Clothes",
+       "D8": "Jeans",
+       "E8": "15",
+       "F8": "Fixed",
+       "G8": "Harbour",
+       "A9": "'0048",
+       "B9": "26/06/2027",
+       "C9": "Garden",
+       "D9": "Lamp",
+       "E9": "40",
+       "F9": "Fixed",
+       "G9": "Harbour",
+       "A10": "'0207",
+       "B10": "05/06/2027",
+       "C10": "Kitchen",
+       "D10": "Mixer",
+       "E10": "45",
+       "F10": "Fixed",
+       "G10": "Hill",
+       "A11": "'0208",
+       "B11": "05/06/2027",
+       "C11": "Clothes",
+       "D11": "Dress",
+       "E11": "25",
+       "F11": "Fixed",
+       "G11": "Hill",
+       "A12": "'0209",
+       "B12": "12/06/2027",
+       "C12": "Toys",
+       "D12": "Train",
+       "E12": "20",
+       "F12": "Fixed",
+       "G12": "Hill",
+       "A13": "'0210",
+       "B13": "12/06/2027",
+       "C13": "Computer",
+       "D13": "Tablet",
+       "E13": "70",
+       "F13": "Fixed",
+       "G13": "Hill",
+       "A14": "'0211",
+       "B14": "19/06/2027",
+       "C14": "Kitchen",
+       "D14": "Blender",
+       "E14": "35",
+       "F14": "Fixed",
+       "G14": "Hill",
+       "A15": "'0212",
+       "B15": "19/06/2027",
+       "C15": "Toys",
+       "D15": "Doll",
+       "E15": "10",
+       "F15": "Fixed",
+       "G15": "Hill",
+       "A16": "'0213",
+       "B16": "26/06/2027",
+       "C16": "Clothes",
+       "D16": "Coat",
+       "E16": "20",
+       "F16": "Not fixed",
+       "G16": "Hill",
+       "A17": "'0214",
+       "B17": "26/06/2027",
+       "C17": "Computer",
+       "D17": "Laptop",
+       "E17": "60",
+       "F17": "Fixed",
+       "G17": "Hill",
+       "H1": "Weight (kg)",
+       "C19": "Fixed (kg)",
+       "C20": "Share fixed"
+      },
+      "cols": 8,
+      "rows": 20,
+      "adv": [
+       "pvals",
+       "f4"
+      ],
+      "widths": {
+       "A": 56,
+       "B": 92,
+       "C": 92,
+       "D": 78,
+       "E": 80,
+       "F": 80,
+       "G": 76,
+       "H": 108
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "target": [
+       "H2",
+       "H3",
+       "H4",
+       "H5",
+       "H6",
+       "H7",
+       "H8",
+       "H9",
+       "H10",
+       "H11",
+       "H12",
+       "H13",
+       "H14",
+       "H15",
+       "H16",
+       "H17",
+       "D19",
+       "D20"
+      ],
+      "fill": true,
+      "fmt": {
+       "D20": {
+        "nf": "percent",
+        "dp": 2
+       }
+      },
+      "other": {
+       "name": "Weights",
+       "tab": "Harbour",
+       "cells": {
+        "A1": "Weight (kg)",
+        "B1": "Kind",
+        "A2": "3",
+        "B2": "Kitchen",
+        "A3": "5",
+        "B3": "Computer",
+        "A4": "1",
+        "B4": "Clothes",
+        "A5": "2",
+        "B5": "Toys"
+       },
+       "cols": 3,
+       "rows": 6,
+       "edit": true,
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 92,
+        "B": 84
+       }
+      }
+     },
+     "hint": "On the Weights sheet the kind is on the right, so VLOOKUP cannot find it. Use INDEX with MATCH, inside IFERROR. For the share, divide the fixed jobs by all the jobs.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "H2:H17",
+       "label": "H2:H17 shows the weight for each kind, or No weight",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         3
+        ],
+        [
+         5
+        ],
+        [
+         1
+        ],
+        [
+         3
+        ],
+        [
+         2
+        ],
+        [
+         5
+        ],
+        [
+         1
+        ],
+        [
+         "No weight"
+        ],
+        [
+         3
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         2
+        ],
+        [
+         1
+        ],
+        [
+         5
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "D19",
+       "label": "D19 uses SUMIFS",
+       "fail": "D19 should use SUMIFS. It shows {got}.",
+       "name": "SUMIFS"
+      },
+      {
+       "type": "values",
+       "cell": "D19",
+       "label": "D19 shows the weight of the fixed items",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         33
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D20",
+       "label": "D20 shows the share of jobs that were fixed",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         0.8125
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "H2: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C2,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H3: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C3,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H4: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C4,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H5: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C5,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H6: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C6,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H7: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C7,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H8: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C8,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H9: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C9,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H10: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C10,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H11: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C11,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H12: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C12,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H13: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C13,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H14: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C14,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H15: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C15,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H16: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C16,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "H17: =IFERROR(INDEX(Weights!$A$2:$A$5,MATCH(C17,Weights!$B$2:$B$5,0)),\"No weight\")",
+      "D19: =SUMIFS(H2:H17,F2:F17,\"Fixed\")",
+      "D20: =COUNTIF(F2:F17,\"Fixed\")/COUNTA(F2:F17)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 4: pivot table (5 marks)",
+     "html": "<ol><li>Make a pivot table of the 16 jobs. Put <strong>Kind</strong> in Rows (1) and <strong>Branch</strong> in Columns (1).</li><li>Show the <strong>Count of Job</strong> in Values. (1)</li><li>Put <strong>Result</strong> in Filters and show only <strong>Fixed</strong>. (1)</li><li>Which branch fixed more? Type its name in <strong>I2</strong>. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Date",
+       "C1": "Kind",
+       "D1": "Item",
+       "E1": "Minutes",
+       "F1": "Result",
+       "G1": "Branch",
+       "A2": "'0041",
+       "B2": "05/06/2027",
+       "C2": "Kitchen",
+       "D2": "Toaster",
+       "E2": "35",
+       "F2": "Fixed",
+       "G2": "Harbour",
+       "A3": "'0042",
+       "B3": "05/06/2027",
+       "C3": "Computer",
+       "D3": "Laptop",
+       "E3": "60",
+       "F3": "Fixed",
+       "G3": "Harbour",
+       "A4": "'0043",
+       "B4": "12/06/2027",
+       "C4": "Clothes",
+       "D4": "Jacket",
+       "E4": "20",
+       "F4": "Fixed",
+       "G4": "Harbour",
+       "A5": "'0044",
+       "B5": "12/06/2027",
+       "C5": "Kitchen",
+       "D5": "Kettle",
+       "E5": "25",
+       "F5": "Not fixed",
+       "G5": "Harbour",
+       "A6": "'0045",
+       "B6": "12/06/2027",
+       "C6": "Toys",
+       "D6": "Robot",
+       "E6": "30",
+       "F6": "Fixed",
+       "G6": "Harbour",
+       "A7": "'0046",
+       "B7": "19/06/2027",
+       "C7": "Computer",
+       "D7": "Printer",
+       "E7": "50",
+       "F7": "Not fixed",
+       "G7": "Harbour",
+       "A8": "'0047",
+       "B8": "19/06/2027",
+       "C8": "Clothes",
+       "D8": "Jeans",
+       "E8": "15",
+       "F8": "Fixed",
+       "G8": "Harbour",
+       "A9": "'0048",
+       "B9": "26/06/2027",
+       "C9": "Garden",
+       "D9": "Lamp",
+       "E9": "40",
+       "F9": "Fixed",
+       "G9": "Harbour",
+       "A10": "'0207",
+       "B10": "05/06/2027",
+       "C10": "Kitchen",
+       "D10": "Mixer",
+       "E10": "45",
+       "F10": "Fixed",
+       "G10": "Hill",
+       "A11": "'0208",
+       "B11": "05/06/2027",
+       "C11": "Clothes",
+       "D11": "Dress",
+       "E11": "25",
+       "F11": "Fixed",
+       "G11": "Hill",
+       "A12": "'0209",
+       "B12": "12/06/2027",
+       "C12": "Toys",
+       "D12": "Train",
+       "E12": "20",
+       "F12": "Fixed",
+       "G12": "Hill",
+       "A13": "'0210",
+       "B13": "12/06/2027",
+       "C13": "Computer",
+       "D13": "Tablet",
+       "E13": "70",
+       "F13": "Fixed",
+       "G13": "Hill",
+       "A14": "'0211",
+       "B14": "19/06/2027",
+       "C14": "Kitchen",
+       "D14": "Blender",
+       "E14": "35",
+       "F14": "Fixed",
+       "G14": "Hill",
+       "A15": "'0212",
+       "B15": "19/06/2027",
+       "C15": "Toys",
+       "D15": "Doll",
+       "E15": "10",
+       "F15": "Fixed",
+       "G15": "Hill",
+       "A16": "'0213",
+       "B16": "26/06/2027",
+       "C16": "Clothes",
+       "D16": "Coat",
+       "E16": "20",
+       "F16": "Not fixed",
+       "G16": "Hill",
+       "A17": "'0214",
+       "B17": "26/06/2027",
+       "C17": "Computer",
+       "D17": "Laptop",
+       "E17": "60",
+       "F17": "Fixed",
+       "G17": "Hill",
+       "I1": "Fixed more"
+      },
+      "cols": 9,
+      "rows": 17,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 56,
+       "B": 92,
+       "C": 92,
+       "D": 78,
+       "E": 80,
+       "F": 80,
+       "G": 76,
+       "H": 32,
+       "I": 104
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "I1"
+      ],
+      "target": [
+       "I2"
+      ]
+     },
+     "hint": "Click a cell in the list first, not in column I. The filter is beside (All), above the pivot table. Compare the two grand totals.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Kind is in Rows, Branch is in Columns and Result is in Filters",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Kind"
+        ],
+        "cols": [
+         "Branch"
+        ],
+        "flt": [
+         "Result"
+        ]
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Count of Job",
+       "fail": "{got}.",
+       "is": [
+        "Count of Job"
+       ]
+      },
+      {
+       "type": "pivot_shows",
+       "cell": "A1",
+       "label": "The filter shows only Fixed",
+       "fail": "{got}.",
+       "field": "Result",
+       "is": [
+        "Fixed"
+       ]
+      },
+      {
+       "type": "text",
+       "cell": "I2",
+       "label": "I2 holds the branch that fixed more",
+       "fail": "Compare the two grand totals.",
+       "is": "Hill"
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:G17",
+      "Pivot rows: Kind",
+      "Pivot columns: Branch",
+      "Pivot values: Count of Job",
+      "Pivot filters: Result",
+      "Show only Result: Fixed",
+      "I2: Hill"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 5: combination chart (5 marks)",
+     "html": "<p>The table shows all 16 jobs and the average time for each kind. Make a <strong>combination chart</strong>:</p><ol><li><strong>Jobs</strong> as columns, and <strong>Average minutes</strong> as a line on the <strong>secondary axis</strong>. (2)</li><li>Primary axis: <strong>0</strong> to <strong>5</strong>, interval <strong>1</strong>. Secondary axis: <strong>0</strong> to <strong>75</strong>, interval <strong>15</strong>. (1)</li><li>Title: <strong>Jobs and repair time</strong>. (1)</li><li>Axis titles: <strong>Kind</strong>, <strong>Jobs</strong> and <strong>Average minutes</strong>. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Kind",
+       "B1": "Jobs",
+       "C1": "Average minutes",
+       "A2": "Clothes",
+       "B2": "4",
+       "C2": "20",
+       "A3": "Computer",
+       "B3": "4",
+       "C3": "60",
+       "A4": "Garden",
+       "B4": "1",
+       "C4": "40",
+       "A5": "Kitchen",
+       "B5": "4",
+       "C5": "35",
+       "A6": "Toys",
+       "B6": "3",
+       "C6": "20"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "charts"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 60,
+       "C": 142
+      },
+      "bold": [
+       "A1",
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "hint": "Select A1:C6 and click Combo. Tick Secondary Axis for the minutes. Then use Axis Scale and + Elements.",
+     "checks": [
+      {
+       "type": "exam_chart",
+       "cell": "A1",
+       "label": "Jobs is columns on the primary axis",
+       "fail": "{got}.",
+       "combo": {
+        "Jobs": [
+         "column",
+         false
+        ]
+       }
+      },
+      {
+       "type": "exam_chart",
+       "cell": "A1",
+       "label": "Average minutes is a line on the secondary axis",
+       "fail": "{got}.",
+       "combo": {
+        "Average minutes": [
+         "line",
+         true
+        ]
+       }
+      },
+      {
+       "type": "exam_chart",
+       "cell": "A1",
+       "label": "The scales are 0 to 5 in steps of 1, and 0 to 75 in steps of 15",
+       "fail": "{got}.",
+       "scale": {
+        "y": [
+         0,
+         5,
+         1
+        ],
+        "y2": [
+         0,
+         75,
+         15
+        ]
+       }
+      },
+      {
+       "type": "exam_chart",
+       "cell": "A1",
+       "label": "The title is Jobs and repair time",
+       "fail": "{got}.",
+       "title": "Jobs and repair time"
+      },
+      {
+       "type": "exam_chart",
+       "cell": "A1",
+       "label": "The axis titles are Kind, Jobs and Average minutes",
+       "fail": "{got}.",
+       "x": "Kind",
+       "y": "Jobs",
+       "y2": "Average minutes"
+      }
+     ],
+     "solution": [
+      "Insert Combo chart: A1:C6",
+      "Combo: Jobs = Column, Average minutes = Line (secondary axis)",
+      "Primary scale: 0 to 5, interval 1",
+      "Secondary scale: 0 to 75, interval 15",
+      "Give it the title: Jobs and repair time",
+      "Horizontal title: Kind",
+      "Vertical title: Jobs",
+      "Secondary title: Average minutes"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 6: a model for a third cafe (6 marks)",
+     "html": "<p>The team wants to open a third cafe. With 64 jobs a month, it loses $20.</p><ol><li>In <strong>B17:D19</strong>, show the money left for every number of jobs and every donation. Type <strong>one formula with mixed references</strong> in B17, and copy it. (3)</li><li>Use <strong>Goal Seek</strong> to find how many jobs the cafe needs to <strong>break even</strong> at a donation of $4. (2)</li><li>Click <strong>A22</strong> and choose one reason why the forecast could be wrong. (1)</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "A third cafe",
+       "A3": "Jobs a month",
+       "B3": "64",
+       "A4": "Donation per job ($)",
+       "B4": "4",
+       "A5": "Parts per job ($)",
+       "B5": "1.5",
+       "A6": "Rent ($)",
+       "B6": "180",
+       "A9": "Donations ($)",
+       "B9": "=B3*B4",
+       "A10": "Parts ($)",
+       "B10": "=B3*B5",
+       "A11": "Rent ($)",
+       "B11": "=B6",
+       "A12": "Money left ($)",
+       "B12": "=B9-B10-B11",
+       "A15": "Money left ($)",
+       "A16": "Jobs",
+       "B16": "4",
+       "C16": "5",
+       "D16": "6",
+       "A17": "60",
+       "A18": "80",
+       "A19": "100",
+       "A21": "Why could it be wrong?"
+      },
+      "cols": 4,
+      "rows": 22,
+      "widths": {
+       "A": 236,
+       "B": 58,
+       "C": 58,
+       "D": 58
+      },
+      "bold": [
+       "A1",
+       "A12",
+       "B12",
+       "A15",
+       "A16",
+       "B16",
+       "C16",
+       "D16"
+      ],
+      "open": [
+       "B3",
+       "B4"
+      ],
+      "target": [
+       "B3",
+       "B17",
+       "C17",
+       "D17",
+       "B18",
+       "C18",
+       "D18",
+       "B19",
+       "C19",
+       "D19",
+       "A22"
+      ],
+      "fill": true,
+      "adv": [
+       "f4",
+       "goalseek"
+      ],
+      "dv": [
+       {
+        "range": "A22",
+        "type": "list",
+        "source": "The number of jobs is a guess, The rent has its own cell, The formulas use references, The table has nine results"
+       }
+      ]
+     },
+     "hint": "Money left is jobs × (donation − parts) − rent. In the table, use $A17 and B$16. For Goal Seek, the result is in B12 and the number of jobs is in B3.",
+     "checks": [
+      {
+       "type": "uses_ref",
+       "cell": "B17",
+       "label": "B17 uses mixed references",
+       "fail": "B17 should use $A17 and B$16. It has {got}.",
+       "refs": [
+        "$A17",
+        "B$16"
+       ]
+      },
+      {
+       "type": "uses_ref",
+       "cell": "B17",
+       "label": "B17 uses absolute references for the parts and the rent",
+       "fail": "B17 should use $B$5 and $B$6. It has {got}.",
+       "refs": [
+        "$B$5",
+        "$B$6"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "B17:D19",
+       "label": "Every cell in B17:D19 holds a formula with the right answer",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         -30,
+         30,
+         90
+        ],
+        [
+         20,
+         100,
+         180
+        ],
+        [
+         70,
+         170,
+         270
+        ]
+       ]
+      },
+      {
+       "type": "goal_seek",
+       "cell": "B12",
+       "label": "Goal Seek is used to find the number of jobs",
+       "fail": "{got}.",
+       "to": 0,
+       "by": "B3"
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 holds the number of jobs that you need",
+       "fail": "B3 should show 72. It shows {got}.",
+       "is": 72
+      },
+      {
+       "type": "text",
+       "cell": "A22",
+       "label": "A22 holds a reason why the forecast could be wrong",
+       "fail": "Look for something that nobody can be sure of.",
+       "is": "The number of jobs is a guess"
+      }
+     ],
+     "solution": [
+      "B17: =$A17*(B$16-$B$5)-$B$6",
+      "C17: =$A17*(C$16-$B$5)-$B$6",
+      "D17: =$A17*(D$16-$B$5)-$B$6",
+      "B18: =$A18*(B$16-$B$5)-$B$6",
+      "C18: =$A18*(C$16-$B$5)-$B$6",
+      "D18: =$A18*(D$16-$B$5)-$B$6",
+      "B19: =$A19*(B$16-$B$5)-$B$6",
+      "C19: =$A19*(C$16-$B$5)-$B$6",
+      "D19: =$A19*(D$16-$B$5)-$B$6",
+      "Goal Seek: B12 to 0 by changing B3",
+      "A22: The number of jobs is a guess"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": 2,
+     "html": "<ol><li>Download the <strong>practice file</strong> and the <strong>text file</strong> below. Open the practice file. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The whole paper is on the <strong>Task</strong> sheet. Set a timer for <strong>50 minutes</strong>.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>). Then compare with the model answer and count your marks out of 30.</li></ol>"
+    }
+   ]
+  },
+  {
+   "id": "excel-advanced-final-quiz-and-certificate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Answer ten questions about the whole course, then print your certificate.",
+   "certificate": true,
+   "certificate_text": "and completed Excel Advanced: text, dates, lookups, clean data, pivot tables, exam charts and what-if models.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The whole course on one screen",
+     "html": "<ul><li><strong>Bigger workbooks:</strong> mixed references, several sheets and protection.</li><li><strong>Text:</strong> LEFT, RIGHT, MID, FIND and &amp;.</li><li><strong>Dates and times:</strong> Excel stores them as numbers.</li><li><strong>Decisions and errors:</strong> IFS, MAXIFS, MINIFS and IFERROR.</li><li><strong>Lookups:</strong> INDEX with MATCH works in every direction.</li><li><strong>Cleaning:</strong> import, split, replace and remove duplicates.</li><li><strong>Summaries:</strong> SUBTOTAL, groups and pivot tables.</li><li><strong>Charts:</strong> separate ranges, two axes, scales and labels.</li><li><strong>Models:</strong> scenarios, Goal Seek and tests.</li></ul><p>Now try ten questions, at least one from every section.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "B2 holds =$A2*B$1. You copy it to D5. What does D5 hold?",
+     "options": [
+      "=$A5*D$1",
+      "=$A2*D$1",
+      "=$C5*D$4",
+      "=$A5*B$1"
+     ],
+     "answer": 0,
+     "explain": "The A and the 1 are locked. The row of the first part and the column of the second part change.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A2 holds the code KIT-204. Which formula gives the text before the dash, for a code of any length?",
+     "options": [
+      "=LEFT(A2,FIND(\"-\",A2)-1)",
+      "=LEFT(A2,FIND(\"-\",A2))",
+      "=RIGHT(A2,FIND(\"-\",A2)-1)",
+      "=FIND(\"-\",LEFT(A2,3))"
+     ],
+     "answer": 0,
+     "explain": "FIND gives the place of the dash, which is 4 here. You want one character less, so take away 1.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A2 holds a Sunday. What does =WEEKDAY(A2,2) give?",
+     "options": [
+      "7",
+      "1",
+      "2",
+      "Sunday"
+     ],
+     "answer": 0,
+     "explain": "With 2 as the second part, the week starts on Monday. Monday is 1 and Sunday is 7.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "B2 holds 85. What does =IFS(B2>=50,\"Pass\",B2>=80,\"Star\",TRUE,\"Try again\") show?",
+     "options": [
+      "Pass",
+      "Star",
+      "Try again",
+      "#N/A"
+     ],
+     "answer": 0,
+     "explain": "IFS stops at the first test that is true, and 85 is more than 50. Put the test for 80 first to get Star.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The names are in column D and their codes are in column B. You know the name and want the code. Which formula works in every version of Excel?",
+     "options": [
+      "INDEX with MATCH",
+      "VLOOKUP with FALSE",
+      "HLOOKUP with FALSE",
+      "SUMIFS with two conditions"
+     ],
+     "answer": 0,
+     "explain": "The answer is to the left of the names, so VLOOKUP cannot reach it. INDEX with MATCH does not care which side it is on.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A text file has the phone number 0665 1234, but in Excel the first zero is gone. What went wrong?",
+     "options": [
+      "The column was not imported as Text",
+      "The wrong delimiter was chosen",
+      "The file has two headings",
+      "The column was skipped"
+     ],
+     "answer": 0,
+     "explain": "Excel read the number as a number, and numbers do not start with 0. Import it again and choose Text for that column.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You have 900 sales. You want one row for each city and one column for each month. What is the quickest way?",
+     "options": [
+      "A pivot table",
+      "A filter for each city",
+      "900 IF formulas",
+      "A combination chart"
+     ],
+     "answer": 0,
+     "explain": "Put City in Rows and Month in Columns. The pivot table works out every total for you.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A chart shows the number of visitors (up to 8000) and the temperature (up to 30). The temperature line is flat at the bottom. What do you change?",
+     "options": [
+      "Put the temperature on the secondary axis",
+      "Make the chart taller",
+      "Take away the legend",
+      "Start the primary axis at 1000"
+     ],
+     "answer": 0,
+     "explain": "The two series have different units and very different sizes, so each one needs its own scale.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "B9 holds =B3*B4-B8. You want a profit of 500, and only the price in B4 may change. What do you type in Goal Seek?",
+     "options": [
+      "Set cell B9, To value 500, By changing cell B4",
+      "Set cell B4, To value 500, By changing cell B9",
+      "Set cell B9, To value B4, By changing cell 500",
+      "Set cell B8, To value 500, By changing cell B4"
+     ],
+     "answer": 0,
+     "explain": "The Set cell holds the formula for the result you want. The By changing cell holds the input.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A model says that a new shop will make $5000 a month. What is the best thing to do next?",
+     "options": [
+      "Check the assumptions and test the formulas",
+      "Open the shop, because the model is a fact",
+      "Type a higher price until the profit is $9000",
+      "Delete the inputs that look too low"
+     ],
+     "answer": 0,
+     "explain": "A model gives a forecast. It is only as good as the numbers and the formulas in it.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Match each job with the right tool.",
+     "code": [
+      "Find a repeated row: [[Remove Duplicates]]",
+      "Add up only the rows that a filter shows: [[SUBTOTAL]]",
+      "Show a message, not #DIV/0!: [[IFERROR]]",
+      "Find the price for a profit of 200: [[Goal Seek]]"
+     ],
+     "extra": [
+      "Freeze Panes",
+      "TRANSPOSE"
+     ],
+     "explain": "You used all four of these tools in this course."
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>Well done! You can now work with big, messy data and build a model that other people can trust. Choose what to learn next:</p><ul><li><a href=\"../sql-course/index.html\"><strong>SQL Basic</strong></a>: ask questions about data in a database. It is a good next step after lookups and pivot tables.</li><li><strong>Excel Expert (for Professionals)</strong>: <em>Coming soon.</em></li></ul><p>Click <strong>Finish lesson</strong> to get your certificate.</p>"
+    }
+   ]
   }
  ]
 }

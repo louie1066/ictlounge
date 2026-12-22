@@ -6165,13 +6165,15 @@ def load_pycourse(slug):
         for lesson in section["lessons"]:
             lesson["lang"] = course["lang"]   # pc_step_html words code tasks for a program or for a web page
             for step in lesson["steps"]:   # Excel Basic: "practice": true on a step shows the section's practice file links there
-                if step.get("practice") is True:
-                    if not section.get("practice"):
-                        sys.exit(f"{slug} {lesson['id']}: a step has \"practice\": true but section {section['number']} has no \"practice\" files")
-                    for name in (section["practice"]["file"], section["practice"]["answer"], *([section["practice"]["data"]] if section["practice"].get("data") else [])):
+                if step.get("practice"):   # true: the first set of files; 2: the second one ("more" in course.json, Excel Advanced Section 9)
+                    sets = pc_practice_sets(section)
+                    if not 0 < int(step["practice"]) <= len(sets):
+                        sys.exit(f"{slug} {lesson['id']}: a step has \"practice\": {json.dumps(step['practice'])} but section {section['number']} has {len(sets)} sets of \"practice\" files")
+                    one = {k: v for k, v in sets[int(step["practice"]) - 1].items() if k != "more"}
+                    for name in (one["file"], one["answer"], *([one["data"]] if one.get("data") else [])):
                         if not (ROOT / "files" / name).exists():
                             sys.exit(f"{slug} section {section['number']}: files/{name} does not exist")
-                    step["practice"] = section["practice"]
+                    step["practice"] = one
             for n, step in enumerate(lesson["steps"], 1):
                 where = f"{slug} {lesson['id']} step {n}"
                 if step.get("type") not in PC_STEP_TYPES:
@@ -6982,16 +6984,25 @@ def xl_keys(text):
     return keys + (f" ({esc(extra)}" if extra else "")
 
 
-def pc_practice_files(section, intro=True):
-    """Download links for a section's practice file and model answer (course.json "practice": {"file", "answer"}, in files/)."""
+def pc_practice_sets(section):
+    """The practice files of a section: usually one set, or more ("more": [{"name", "file", "answer"}]) when a section has two exam papers."""
     pr = section.get("practice")
-    if not pr:
-        return ""
+    return [pr, *pr.get("more", [])] if pr else []
+
+
+def pc_practice_files(section, intro=True):
+    """Download links for a section's practice file and model answer (course.json "practice": {"file", "answer"}, in files/).
+    With "more", there is one row of buttons for each set, under its "name"."""
+    return "".join(pc_practice_set(pr, intro) for pr in pc_practice_sets(section))
+
+
+def pc_practice_set(pr, intro):
     ext = pr["file"].rsplit(".", 1)[-1]
     text = (f'<p>Download the practice file and open it in {"Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Excel"}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
     more = f'<a class="quiz-button" href="../files/{esc(pr["data"])}" download>Text file ({esc(pr["data"].rsplit("/", 1)[-1])})</a>' if pr.get("data") else ""   # a file to import (Excel Advanced, Section 6)
-    return (f'<div class="xl-files">{text}<p class="quiz-buttons xl-files-buttons">'
+    name = f'<p class="xl-files-name"><strong>{esc(pr["name"])}</strong></p>' if pr.get("name") else ""
+    return (f'<div class="xl-files">{name}{text}<p class="quiz-buttons xl-files-buttons">'
             f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.{ext})</a>{more}'
             f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{ext})</a></p></div>\n')
 
