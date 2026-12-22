@@ -1231,18 +1231,22 @@ html.js .print-btn {
 .form button {
   justify-self: start;
   padding: 10px 18px;
-  border: 2px solid var(--accent-yellow);
-  background: var(--surface);
-  color: var(--accent-yellow);
+  /* Same colours as the solid buttons on the landing pages: slate blue in light mode, mint in dark mode. */
+  border: 2px solid var(--accent-cyan);
+  background: var(--accent-cyan);
+  color: #fff;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 .form button:hover {
-  background: var(--accent-yellow);
-  color: #000;
+  background: #22364a;
+  border-color: #22364a;
 }
+
+:root[data-theme="dark"] .form button { color: #0b2728; }
+:root[data-theme="dark"] .form button:hover { background: #99f6e4; border-color: #99f6e4; }
 
 .form-note {
   margin: 0;
@@ -1270,7 +1274,7 @@ html.js .print-btn {
   z-index: 1000;
   width: min(92vw, 520px);
   padding: 24px 56px 24px 24px;
-  border: 3px solid var(--accent-yellow);
+  border: 3px solid var(--accent-cyan);
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
@@ -9349,6 +9353,38 @@ html.ppt-showing { scrollbar-gutter: auto; }
    real code goes under the blocks, so its lines are not cut off. */
 @media (max-width: 420px) { [data-bc-course="blocks-course-3"] .bc-realcode { padding: 10px; font-size: .95rem; } }
 @media (min-width: 1024px) and (max-width: 1199px) { [data-bc-course="blocks-course-3"] .bc-reveal { grid-template-columns: minmax(0, 1fr); } }
+/* "Watch Pip" lessons (startLesson in js/blocks-course.js): the puzzle's own board and code box, with the lesson's buttons above
+   and everything else hidden. .bc-point: the part of the code Pip is talking about. */
+.bc-teach { margin: 0 0 12px; padding: 10px 12px; border: 3px solid #facc15; border-radius: 14px; background: var(--bg); }
+.bc-teach[hidden] { display: none; }
+.bc-teach-title { margin: 0 0 8px; font-weight: 700; color: var(--title); }
+.bc-teach-count { font-weight: 400; color: var(--text-muted); white-space: nowrap; }
+.bc-teach-row, .bc-teach-answers { display: flex; flex-wrap: wrap; gap: 8px; }
+.bc-teach-answers { margin-bottom: 8px; }
+.bc-teach .bc-small-button { min-height: 48px; padding: 6px 16px; }
+.bc-teach-next { min-height: 48px; padding: 6px 26px; font-size: 1.2rem; margin-left: auto; }
+.bc-teach-next[hidden] { display: none; }
+.bc-teach-answer { border-color: var(--bc-arrow); font-weight: 700; }
+.bc-teach-answer:disabled { opacity: .55; }
+.bc-teach-answer.is-right { opacity: 1; border-color: #15803d; box-shadow: 0 0 0 4px rgba(21, 128, 61, .45); }
+.bc-app--lesson .bc-dots, .bc-app--lesson .bc-controls, .bc-app--lesson .bc-guide-btn, .bc-app--lesson .bc-hint-btn, .bc-app--lesson .bc-restart,
+.bc-app--lesson .bc-clear, .bc-app--lesson .bc-peek, .bc-app--lesson .bc-hintbox, .bc-app--lesson .bc-strip .bc-loop-hint { display: none; }
+.bc-app--lesson .bc-say { min-height: 4.05em; }     /* three lines, so the snow does not jump when the words change */
+@media (max-width: 420px) { .bc-teach .bc-teach-row { gap: 6px; } .bc-teach .bc-teach-row button { padding: 6px 10px; font-size: 1rem; } .bc-teach .bc-teach-next { padding: 6px 16px; } }     /* four buttons on one row */
+@media (max-width: 420px) { .bc-app--lesson .bc-loop-body > .bc-block:not(.bc-block--mini) { width: 70px; height: 66px; } .bc-app--lesson .bc-loop-body { column-gap: 4px; } }     /* two blocks side by side, so both boxes are on screen */
+.bc-point { outline: 5px solid #facc15; outline-offset: 2px; border-radius: 10px; }
+/* The block guide: a button above the blocks, and the list it opens */
+.bc-guide-btn { display: block; min-height: 44px; margin: 10px 0 0; padding: 6px 4px; border: 0; background: none; color: var(--link); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.bc-overlay-card--guide { max-width: 560px; padding: 12px 14px 18px; border: 2px solid var(--border); border-radius: 16px; background: var(--bg); }
+.bc-guide { list-style: none; margin: 0; padding: 0; text-align: left; }
+.bc-guide li { margin: 0; }
+.bc-guide-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; line-height: 1.35; text-align: left; cursor: pointer; }
+.bc-guide-row .bc-block { flex: none; }
+.bc-guide-row:hover { background: var(--surface); }
+.bc-guide-btn:focus-visible, .bc-guide-row:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* The two boxes of an if / else block say which answer they are for */
+.bc-if-bodies::before { content: "yes"; font-weight: 700; color: var(--text); }
+.bc-else-word::after { content: " (no)"; }
 /* Section picture on a course page: right of the text, desktop only (like .pc-section-pic) */
 .bc-section-pic { display: none; }
 @media (min-width: 1024px) {

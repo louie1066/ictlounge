@@ -4615,6 +4615,27 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
 
 
+def bc_check_lesson(puzzle, where):
+    """A puzzle's "lesson" (Pip's Polar Expedition: "Watch Pip" before the puzzle). Its program must work on every map a step shows."""
+    lesson = puzzle["lesson"]
+    if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3 and lesson.get("facing") in BC_CLOCK):
+        raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards and facing")
+    program = bc_program(lesson["program"], where)
+    maps = bc_boards({**lesson, "blocks": sorted(bc_used(program))})
+    for n, step in enumerate(lesson["steps"], 1):
+        if not step.get("say") or not 0 <= step.get("map", 0) < len(maps):
+            raise SystemExit(f"{where} lesson step {n}: needs \"say\", and a map that exists")
+        if "ask" in step and not (len(step["ask"]) >= 2 and 0 <= step.get("right", -1) < len(step["ask"]) and step.get("yes") and step.get("no")):
+            raise SystemExit(f"{where} lesson step {n}: a question needs 2 or more answers, right, yes and no")
+    for n, board in enumerate(maps, 1):
+        places = [board["pip"]] + board["presents"] + ([board["tree"]] if board["tree"] else []) + [t["at"] for t in board["things"]]
+        if len({tuple(p) for p in places}) != len(places) or not all(0 <= x < lesson["cols"] and 0 <= y < lesson["rows"] for x, y in places):
+            raise SystemExit(f"{where} lesson map {n}: something is outside the grid or on top of something else")
+        ok, why = bc_simulate(board, program)
+        if not ok:
+            raise SystemExit(f"{where} lesson: the program does not work on map {n} ({why})")
+
+
 def load_blocks_course(slug="blocks-course"):
     """content/<slug>/course.json plus each section file that exists. Every puzzle is checked with the course's limits."""
     folder = ROOT / "content" / slug
@@ -4640,6 +4661,8 @@ def load_blocks_course(slug="blocks-course"):
                 raise SystemExit(f"{where}: id {puzzle.get('id')!r} is used twice")
             seen.add(puzzle.get("id"))
             bc_check_puzzle(puzzle, where)
+            if "lesson" in puzzle:
+                bc_check_lesson(puzzle, where)
             # a reveal step shows the code of an earlier free path puzzle, so it needs the same board
             if puzzle.get("kind") == "reveal" and not any(q.get("kind") == "path" and all(q.get(k) == puzzle.get(k) for k in ("cols", "rows", "pip", "facing"))
                                                           for q in data["puzzles"][:n - 1]):
@@ -4774,7 +4797,7 @@ def blocks_section_content(course, section):
     data = {"course": course["slug"], "section": section["number"], "title": section["title"], "sticker": section["sticker"],
             "next": f'{later[0]["id"]}.html' if later else "", "home": "index.html", "puzzles": section["puzzles"],
             "certificate": bool(section.get("certificate"))}
-    for k in ("repeat_max", "nest", "max_blocks", "reorder", "scroll_to_board", "help", "calm_snow", "words"):     # a course's own limits and settings for the game (Code with Pip has none)
+    for k in ("repeat_max", "nest", "max_blocks", "reorder", "scroll_to_board", "help", "calm_snow", "words", "guide"):     # a course's own limits and settings for the game (Code with Pip has none)
         if k in course:
             data[k] = course[k]
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -4840,7 +4863,7 @@ def blocks_scripts():
 def bc_section_text(section):
     """Plain text of a section for the site search: the spoken instructions and the Grown-up corner."""
     g = section["grownups"]
-    parts = [p["say"] for p in section["puzzles"]] + [g["learn"]] + [f"{w}: {m}" for w, m in g["words"]] + g["help"]
+    parts = [t for p in section["puzzles"] for t in [s["say"] for s in p.get("lesson", {}).get("steps", [])] + [p["say"]]] + [g["learn"]] + [f"{w}: {m}" for w, m in g["words"]] + g["help"]
     parts += [g["activity"]["title"], g["activity"]["need"]] + g["activity"]["steps"]
     parts = [p.replace("{gift}", "present").replace("{home}", "Christmas tree") for p in parts]
     return "<p>" + "</p><p>".join(esc(p) for p in parts) + "</p>"
