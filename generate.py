@@ -6388,7 +6388,8 @@ def pc_before_you_start(course):
         # Open until the visitor closes it; js/excel-course.js remembers the choice in this browser
         out += (f'<details class="xl-selfcheck" data-xl-selfcheck="{esc(course["slug"])}" open><summary><h3>Check what you know</h3></summary><p>{check["intro"]}</p>'
                 f'<ol class="xl-sc-list">{qs}</ol><p class="quiz-buttons"><button type="button" class="quiz-button" data-xl-sc-check>Check my answers</button></p>'
-                '<div class="xl-sc-result" role="status" aria-live="polite"></div></details>')
+                '<div class="xl-sc-result" role="status" aria-live="polite"></div>'
+                '<p class="xl-sc-foot"><button type="button" class="xl-sc-hide" data-xl-sc-hide>Hide</button></p></details>')
     return out
 
 
