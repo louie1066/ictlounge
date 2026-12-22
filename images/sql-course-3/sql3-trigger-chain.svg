@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A trigger chain. A sale of 3 copies of Drum Planet is added to order_items. The first trigger changes the stock from 5 to 2. That change starts the second trigger, which adds the game to the reorder table.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One change starts the next</text>
+  <rect x="70" y="58" width="500" height="70" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="90" y="102" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_items</text>
+  <text x="550" y="102" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">you add a sale of 3</text>
+  <path d="M160 132V174" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="184" y="162" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">sale_stock runs</text>
+  <rect x="70" y="180" width="500" height="70" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="90" y="224" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="550" y="224" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">Drum Planet: 5 to 2</text>
+  <path d="M160 254V296" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="184" y="284" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">low_stock runs: 2 is under 5</text>
+  <rect x="70" y="302" width="500" height="70" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="90" y="346" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">reorder</text>
+  <text x="550" y="346" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">Drum Planet is added</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You typed one sale.</text>
+</svg>

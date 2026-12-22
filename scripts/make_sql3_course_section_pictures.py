@@ -62,4 +62,15 @@ p.text(240, 262, "2 rows, but only 1 person", 19, True)
 p.rect(14, 282, 452, 46, BLUE); p.text(240, 314, "Clean it, then count it", 21, True)
 c.add(5, "section-5-clean.svg", p)
 
+# 6 Rules That Run Themselves
+p = Pic("A sale of 2 copies goes to a trigger, and the trigger changes the stock from 12 to 10 by itself")
+p.rect(20, 30, 180, 70, BLUE); p.text(110, 60, "a sale", 22, True); p.text(110, 86, "2 copies", 19)
+p.line("M206 65H258")
+p.rect(266, 30, 194, 70, AMBER, sw=4); p.text(363, 74, "TRIGGER", 25, True, mono=True)
+p.line("M363 106V150")
+p.rect(180, 158, 280, 84, GREEN); p.text(206, 210, "stock", 22, True, anchor="start"); p.text(318, 212, "12", 30, True); p.line("M344 201H386"); p.text(420, 212, "10", 30, True)
+p.text(96, 206, "by itself", 21, True)
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "One change, two jobs done", 21, True)
+c.add(6, "section-6-trigger.svg", p)
+
 c.patch()

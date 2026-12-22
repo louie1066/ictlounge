@@ -1,6 +1,6 @@
 """Draws the SVG diagrams for SQL Advanced into images/sql-course-3/. Run: python3 scripts/make_sql3_diagrams.py
 Same look and helpers as SQL Intermediate (scripts/make_sql2_diagrams.py): 640 x 480, text 17px or larger, new file names only.
-The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py, ALT3 in make_sql3_section3.py, ALT4 in make_sql3_section4.py, ALT5 in make_sql3_section5.py). Add a function for each new section."""
+The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py, ALT3 in make_sql3_section3.py, ALT4 in make_sql3_section4.py, ALT5 in make_sql3_section5.py, ALT6 in make_sql3_section6.py). Add a function for each new section."""
 import sys
 from pathlib import Path
 
@@ -12,6 +12,7 @@ from make_sql3_section2 import ALT2  # noqa: E402
 from make_sql3_section3 import ALT3  # noqa: E402
 from make_sql3_section4 import ALT4  # noqa: E402
 from make_sql3_section5 import ALT5  # noqa: E402
+from make_sql3_section6 import ALT6  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-3"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -446,6 +447,81 @@ def section_5():
     write("sql3-clean-order.svg", ALT5["order"], parts + note("Check the new table. Then use it."))
 
 
+def section_6():
+    """Section 6 Rules That Run Themselves. Stock and prices are real values from files/sql-course/shop-extra.db."""
+    white, grey = ("#ffffff", LINE), ("#f1f5f9", LINE)
+    # 1. UPSERT
+    write("sql3-upsert.svg", ALT6["upsert"], [
+        text(320, 38, "Is the row there already?", size=26, bold=True),
+        box(170, 56, 300, 62, AMBER, rx=10), text(320, 82, "new row", size=19), text(320, 108, "customer 3, 10 points", size=21, bold=True),
+        arrow("M320 122V146"), box(150, 152, 340, 54, BLUE, rx=10), text(320, 187, "Is customer 3 in the table?", size=22, bold=True),
+        arrow("M200 210L150 250"), arrow("M440 210L490 250"), text(150, 236, "No", size=22, bold=True, anchor="end"), text(490, 236, "Yes", size=22, bold=True, anchor="start"),
+        box(16, 258, 290, 134, GRN2, rx=12), text(161, 292, "INSERT", size=23, bold=True, mono=True, fill=GRN2[1]), text(161, 328, "add the row", size=21), text(161, 366, "3, 10", size=25, bold=True, mono=True),
+        box(334, 258, 290, 134, PURPLE, rx=12), text(479, 292, "DO UPDATE", size=23, bold=True, mono=True, fill=PURPLE[1]), text(479, 328, "change the row", size=21), text(479, 366, "50 + 10 = 60", size=25, bold=True, mono=True),
+        *note("UPSERT: one statement, two choices.")])
+
+    # 2. a trigger fires
+    write("sql3-trigger-fires.svg", ALT6["fires"], [
+        text(320, 38, "You do one job. It does the next.", size=26, bold=True),
+        box(16, 58, 608, 92, BLUE, rx=12), text(34, 86, "You type", size=20, bold=True, anchor="start", fill=BLUE[1]), text(34, 126, "INSERT a sale: game 1, quantity 2", size=22, anchor="start"),
+        arrow("M320 154V178"),
+        box(16, 184, 608, 104, AMBER, rx=12), text(34, 212, "The trigger sale_stock runs by itself", size=20, bold=True, anchor="start", fill=AMBER[1]),
+        panel(34, 224, 572, 50), *code_lines(50, 256, [[("UPDATE ", KW), ("games ", NAME), ("SET ", KW), ("stock = stock - ", NAME), ("2", NUM), (" ...", PUN)]], size=20),
+        arrow("M320 292V316"),
+        box(16, 322, 608, 72, GRN2, rx=12), text(34, 367, "Space Racer, stock", size=22, bold=True, anchor="start"), text(410, 369, "12", size=30, bold=True), arrow("M440 358H500"), text(540, 369, "10", size=30, bold=True, fill=GRN2[1]),
+        *note("Create it once. It runs every time.")])
+
+    # 3. OLD and NEW
+    parts = [text(320, 38, "Which row can the trigger see?", size=26, bold=True), text(330, 78, "OLD", size=23, bold=True, mono=True, fill=BLUE[1]), text(530, 78, "NEW", size=23, bold=True, mono=True, fill=GRN2[1])]
+    for k, (ev, old, new) in enumerate((("INSERT", False, True), ("UPDATE", True, True), ("DELETE", True, False))):
+        y = 92 + k * 72
+        parts += [box(16, y, 608, 60, white, rx=10), text(36, y + 39, ev, size=24, bold=True, mono=True, anchor="start")]
+        for x, on, say, cl in ((240, old, "the row before", BLUE), (440, new, "the row after", GRN2)):
+            parts += [box(x, y + 8, 176, 44, cl if on else grey, rx=8), text(x + 88, y + 37, say if on else "none", size=20, bold=on)]
+    parts += [box(16, 312, 608, 82, PURPLE, rx=12), text(34, 340, "UPDATE a price", size=20, bold=True, anchor="start", fill=PURPLE[1]),
+              text(34, 376, "OLD.price = 19.99", size=22, bold=True, mono=True, anchor="start"), text(606, 376, "NEW.price = 17.99", size=22, bold=True, mono=True, anchor="end")]
+    write("sql3-old-new.svg", ALT6["oldnew"], parts + note("Only UPDATE has both."))
+
+    # 4. a trigger that says no
+    write("sql3-says-no.svg", ALT6["saysno"], [
+        text(320, 38, "BEFORE: look first, then decide", size=26, bold=True),
+        box(170, 56, 300, 58, white, rx=10), text(320, 93, "Drum Planet: 5 in stock", size=22, bold=True),
+        box(16, 134, 170, 96, BLUE, rx=10), text(101, 172, "Sell 3", size=25, bold=True), text(101, 206, "3 > 5? No", size=20),
+        box(16, 270, 170, 96, BLUE, rx=10), text(101, 308, "Sell 9", size=25, bold=True), text(101, 342, "9 > 5? Yes", size=20),
+        box(262, 126, 116, 252, AMBER, rx=12), text(320, 236, "BEFORE", size=22, bold=True, mono=True, fill=AMBER[1]), text(320, 266, "trigger", size=21, bold=True),
+        arrow("M190 182H254"), arrow("M190 318H254"), arrow("M382 182H438"), arrow("M382 318H438", color=RED[1]),
+        box(446, 134, 178, 96, GRN2, rx=10), text(535, 190, "saved", size=25, bold=True),
+        box(446, 270, 178, 96, RED, rx=10), text(535, 306, "Not enough", size=22, bold=True), text(535, 336, "in stock", size=22, bold=True),
+        *note("WHEN is true for the bad change.")])
+
+    # 5. the same job twice
+    parts = [text(320, 38, "Two of them do the same job", size=26, bold=True), text(320, 74, "The shop sells 2 copies", size=21)]
+    for k, (n, who, cl) in enumerate((("12", None, white), ("10", "the trigger", AMBER), ("8", "the app", RED))):
+        x = 40 + k * 215
+        parts += [box(x, 130, 130, 110, cl, rx=12), text(x + 65, 200, n, size=46, bold=True)]
+        if who:
+            parts += [arrow(f"M{x - 80} 186H{x - 8}"), text(x - 43, 172, "- 2", size=22, bold=True), text(x + 65, 270, who, size=21, bold=True, fill=cl[1])]
+    parts += [text(105, 270, "at the start", size=21), text(320, 114, "right", size=21, bold=True, fill=GRN2[1]), text(535, 114, "too low", size=21, bold=True, fill=RED[1]),
+              box(16, 306, 608, 80, GRN2, rx=12), text(320, 340, "Choose one place for each job:", size=22), text(320, 370, "the trigger or the app", size=23, bold=True)]
+    write("sql3-double-change.svg", ALT6["double"], parts + note("A trigger is easy to forget."))
+
+    # 6. a chain
+    parts = [text(320, 38, "One change starts the next", size=26, bold=True)]
+    for k, (where, what, cl) in enumerate((("order_items", "you add a sale of 3", BLUE), ("games", "Drum Planet: 5 to 2", AMBER), ("reorder", "Drum Planet is added", GRN2))):
+        y = 58 + k * 122
+        parts += [box(70, y, 500, 70, cl, rx=12), text(90, y + 44, where, size=22, bold=True, mono=True, anchor="start"), text(550, y + 44, what, size=21, anchor="end")]
+        if k < 2:
+            parts += [arrow(f"M160 {y + 74}V{y + 116}"), text(184, y + 104, ("sale_stock runs", "low_stock runs: 2 is under 5")[k], size=20, bold=True, anchor="start", fill=PURPLE[1])]
+    write("sql3-trigger-chain.svg", ALT6["chain"], parts + note("You typed one sale."))
+
+    # 7. which tool
+    parts = [text(320, 38, "Which tool for the job?", size=26, bold=True)]
+    for k, (job, tool, cl) in enumerate((("fill in a missing value", "DEFAULT", BLUE), ("a rule about one row", "CHECK", BLUE), ("a total that is always right", "view", BLUE), ("add a row, or update it", "UPSERT", PURPLE), ("change another table by itself", "AFTER trigger", AMBER), ("look in a table, then say no", "BEFORE trigger", AMBER))):
+        y = 56 + k * 58
+        parts += [box(16, y, 608, 48, cl, rx=10), text(34, y + 32, job, size=21, anchor="start"), text(606, y + 32, tool, size=21, bold=True, anchor="end", fill=cl[1])]
+    write("sql3-choose-tool.svg", ALT6["choose"], parts + note("Try the simplest tool first."))
+
+
 # Games for each genre on Console, Handheld, PC and Phone, read from the file
 def _grid():
     import sqlite3
@@ -462,3 +538,4 @@ if __name__ == "__main__":
     section_3()
     section_4()
     section_5()
+    section_6()

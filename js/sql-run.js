@@ -5,7 +5,7 @@
    1. Reading SQL: blank out comments and quoted text, find the keywords, colour the code
    2. Help: turn an SQLite error into one plain sentence (with "did you mean"), and spot common mistakes by reading the code
    3. Marking (runs in the worker, where the data is): the check types result_equals, columns_are, row_count, uses, runs,
-      table_state, refuses, schema_has, view_has and index_has
+      table_state, refuses, trigger_works, schema_has, view_has and index_has
    4. The page side: one worker for the page, Run / Reset / Schema / Mark requests, a time limit and Stop
       (the page ends the worker with terminate(): a slow query cannot block that)
    5. The page side: the big data set (shop-large, Sections 3, 4, 5 and 9). Downloaded once in pieces (a progress bar), kept in the
@@ -71,6 +71,12 @@
 
   function esc(text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
+  // Words that are keywords only in a trigger or an UPSERT (before and after are also ordinary names, such as "AS before")
+  function triggerWord(up, before, after) {
+    return /^(BEFORE|AFTER)$/.test(up) ? /^\s+(INSERT|UPDATE|DELETE)\b/i.test(after) : /^(NEW|OLD|EXCLUDED)$/.test(up) ? /^\.\w/.test(after)
+      : up === "DO" ? /^\s+(UPDATE|NOTHING)\b/i.test(after) : up === "NOTHING" ? /\bDO\s+$/i.test(before) : up === "OF" ? /\bUPDATE\s+$/i.test(before)
+      : up === "RAISE" ? /^\s*\(/.test(after) : up === "ABORT" ? /\bRAISE\s*\(\s*$/i.test(before) : false;
+  }
   // Coloured, escaped HTML for a piece of SQL (the same ce-* classes as the other course editors)
   var SQL_RE = /(--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:''|[^'])*'?)|("(?:""|[^"])*"?)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
   function colour(text) {
@@ -82,7 +88,7 @@
       var cls = m[1] ? "com" : m[2] ? "str" : m[3] ? "str" : m[4] ? "num" : "";
       if (m[5]) {
         var up = m[5].toUpperCase();
-        cls = FUNCS[up] && /^\s*\(/.test(text.slice(m.index + m[0].length)) ? "fn" : KW_SET[up] ? "kw" : "";
+        cls = FUNCS[up] && /^\s*\(/.test(text.slice(m.index + m[0].length)) ? "fn" : KW_SET[up] || triggerWord(up, text.slice(Math.max(0, m.index - 12), m.index), text.slice(m.index + m[0].length, m.index + m[0].length + 12)) ? "kw" : "";
       }
       out += cls ? "<span class=\"ce-" + cls + "\">" + esc(m[0]) + "</span>" : esc(m[0]);
       last = m.index + m[0].length;
@@ -462,6 +468,105 @@
 
   /* One plain sentence for an SQLite error. err: { message, at } (at: where the statement that failed starts in the code).
      schema: { tables: [{ name, columns: [{ name }] }] }. Returns { line, html }. */
+  // Triggers and UPSERT (SQL Advanced, Section 6): the errors SQLite gives for them. trigs is the Tables panel's list, with each trigger's SQL
+  function triggerHelp(err, sql, at, schema) {
+    var msg = String(err && err.message || err || ""), trigs = schema && schema.triggers || [], stmt = blank(sql).slice(at), m, x;
+    var line = function (k) { return lineAt(sql, at + Math.max(0, k)); }, first = Math.max(0, stmt.search(/\S/));
+    var say = function (k, html) { return { line: line(k === undefined ? first : k), html: html }; };
+    var columnsOf = function (name) { x = (schema && schema.tables || []).filter(function (t) { return t.name.toLowerCase() === String(name).toLowerCase(); })[0]; return x ? x.columns.map(function (c) { return c.name; }) : []; };
+    if (err && err.trigger) {
+      return say(undefined, "The trigger " + code(err.trigger) + " stopped this statement, so none of its changes were made. Its message is: <strong>" + esc(msg) + "</strong>");
+    }
+    if ((m = /trigger (\w+) already exists/i.exec(msg))) { return say(undefined, "There is already a trigger called " + code(m[1]) + ". Remove it first with " + code("DROP TRIGGER " + m[1] + ";") + ", or press Reset database."); }
+    if ((m = /no such trigger: (\w+)/i.exec(msg))) {
+      x = closest(m[1], trigs.map(function (t) { return t.name; }));
+      return say(undefined, "There is no trigger called " + code(m[1]) + "." + (x ? " Did you mean " + code(x) + "?" : " Check the name in the Tables panel."));
+    }
+    if (/subqueries prohibited in CHECK/i.test(msg)) { return say(stmt.search(/\bCHECK\b/i), code("CHECK") + " can look only at its own row, so it cannot have a " + code("SELECT") + " inside. To look in another table, use a trigger."); }
+    if (/RAISE\(\) may only be used within a trigger/i.test(msg)) { return say(stmt.search(/\bRAISE\b/i), code("RAISE") + " works only inside a trigger, between " + code("BEGIN") + " and " + code("END") + "."); }
+    if (/cannot create INSTEAD OF trigger on table/i.test(msg)) { return say(undefined, code("INSTEAD OF") + " works only on a view. For a table, use " + code("BEFORE") + " or " + code("AFTER") + "."); }
+    if (/cannot create (BEFORE|AFTER) trigger on view/i.test(msg)) { return say(undefined, "Put the trigger on a real table. This one is on a view."); }
+    if (/ON CONFLICT clause does not match any PRIMARY KEY or UNIQUE constraint/i.test(msg)) { return say(stmt.search(/\bON\s+CONFLICT\b/i), "The column after " + code("ON CONFLICT") + " must be a " + code("PRIMARY KEY") + " or " + code("UNIQUE") + ", so that SQL can see if the row is already there."); }
+    if ((m = /no such column: (\w+)\.(\w+)/i.exec(msg)) && !/^excluded$/i.test(m[1]) && /\bON\s+CONFLICT\b/i.test(stmt) && closest(m[1], ["excluded"])) { return say(stmt.search(new RegExp("\\b" + m[1] + "\\s*\\.", "i")), "Did you mean " + code("excluded." + m[2]) + "? The new row is called " + code("excluded") + "."); }
+    // NEW, OLD and excluded with a column that is not there
+    if ((m = /no such column: (NEW|OLD|excluded)\.(\w+)/i.exec(msg))) {
+      var who = m[1].toUpperCase(), full = new RegExp("\\b" + m[1] + "\\s*\\.\\s*" + m[2] + "\\b", "i"), made = /^\s*CREATE\s+(?:TEMP\w*\s+)?TRIGGER\b/i.test(stmt);
+      var spot = blank(sql).search(full), where = spot > -1 ? lineAt(sql, spot) : line(first);
+      if (who === "EXCLUDED") {
+        x = /\bINTO\s+(\w+)/i.exec(stmt);
+        x = x && closest(m[2], columnsOf(x[1]));
+        return { line: where, html: /\bON\s+CONFLICT\b/i.test(stmt) ? "The new row has no column called " + code(m[2]) + "." + (x ? " Did you mean " + code("excluded." + x) + "?" : " Check the Tables panel.") : code("excluded") + " works only after " + code("ON CONFLICT ... DO UPDATE") + "." };
+      }
+      var trig = trigs.filter(function (t) { return full.test(blank(t.sql)); })[0];
+      if (!trig && !made) { return { line: where, html: code(who) + " works only inside a trigger." }; }
+      var head = /\b(INSERT|UPDATE|DELETE)\b[\s\S]*?\bON\s+(\w+)/i.exec(blank(trig ? trig.sql : stmt)) || ["", "", ""], kind = head[1].toUpperCase(), name = trig ? "The trigger " + code(trig.name) : "This trigger";
+      if (who === "OLD" && kind === "INSERT") { return { line: where, html: name + " runs after an INSERT, so there is no old row. Use " + code("NEW") + "." + (made ? "" : again(trig.name)) }; }
+      if (who === "NEW" && kind === "DELETE") { return { line: where, html: name + " runs when a row is deleted, so there is no new row. Use " + code("OLD") + "." + (made ? "" : again(trig.name)) }; }
+      x = closest(m[2], columnsOf(head[2]));
+      return { line: where, html: "The table " + code(head[2]) + " has no column called " + code(m[2]) + "." + (x ? " Did you mean " + code(who + "." + x) + "?" : " Check the Tables panel.") + (made || !trig ? "" : again(trig.name)) };
+    }
+    // A mistake inside a trigger that shows only when it runs: the name is in the trigger, not in the statement
+    if (/^\s*(INSERT|UPDATE|DELETE|REPLACE|WITH)\b/i.test(stmt)) {
+      m = /no such (table|column): (?:main\.)?([\w.]+)/i.exec(msg) || /(constraint) failed: (\w+)\./i.exec(msg);
+      var word = m && new RegExp("\\b" + m[2].replace(".", "\\.") + "\\b", "i"), here = stmt.split(";")[0];
+      var by = word && !word.test(here) && trigs.filter(function (t) { return word.test(blank(t.sql)); })[0];
+      if (by && m[1] !== "constraint") { return say(undefined, "The trigger " + code(by.name) + " ran, but it uses a " + m[1] + " called " + code(m[2]) + ", which is not there." + again(by.name)); }
+      if (by) { x = explain({ message: msg, at: at }, sql, { tables: schema.tables, views: schema.views }); return { line: x.line, html: x.html + " This happened inside the trigger " + code(by.name) + "." }; }
+    }
+    m = /near "(.*)": syntax error/i.exec(msg);
+    var w = m ? m[1].toUpperCase() : "";
+    if (/^\s*CREATE\s+(?:OR\s+REPLACE\s+|TEMP\w*\s+)?TRIGGER\b/i.test(stmt)) { x = triggerSyntax(stmt, m ? w : null, msg); return x ? say(x.at, x.html) : null; }
+    if (m && /^\s*(INSERT|WITH)\b/i.test(stmt)) { x = upsertSyntax(stmt, w); return x ? say(x.at, x.html) : null; }
+    return null;
+  }
+  function again(name) { return " Remove the trigger with " + code("DROP TRIGGER " + name + ";") + ", then create it again."; }
+  // Where SQL got stuck in CREATE TRIGGER. w: the word in capitals, or null when the code ends too soon
+  function triggerSyntax(stmt, w, msg) {
+    var g, begin = stmt.search(/\bBEGIN\b/i), head = begin === -1 ? stmt : stmt.slice(0, begin), body = begin === -1 ? "" : stmt.slice(begin);
+    var find = function (re) { return Math.max(0, stmt.search(re)); };
+    if (w === null) {
+      if (!/incomplete input/i.test(msg)) { return null; }
+      if (begin === -1) { return { at: 0, html: "This trigger has no body yet. Write " + code("BEGIN") + ", the statements it runs, then " + code("END;") + "." }; }
+      if ((body.match(/\bEND\b/gi) || []).length <= (body.match(/\bCASE\b/gi) || []).length) { return { at: begin, html: "This " + code("BEGIN") + " has no " + code("END") + ". Write " + code("END;") + " after the last statement of the trigger." }; }
+      return null;
+    }
+    if (w === "OR") { return { at: find(/\S/), html: "SQLite has no " + code("OR REPLACE") + " here. Use " + code("DROP TRIGGER") + " first, then " + code("CREATE TRIGGER") + "." }; }
+    if (/^(BEFORE|AFTER)$/.test(w) && (g = /\b(INSERT|UPDATE|DELETE)\s+(BEFORE|AFTER)\b/i.exec(head))) { return { at: g.index, html: "Swap these two words: " + code(g[2].toUpperCase() + " " + g[1].toUpperCase()) + "." }; }
+    if ((g = new RegExp("\\bTRIGGER\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?\\w+\\s+" + w.replace(/\W/g, "") + "\\b", "i").exec(head)) && !KW_SET[w] && !/^(BEFORE|AFTER)$/.test(w) && closest(w, ["BEFORE", "AFTER"])) { return { at: g.index + g[0].length - w.length, html: "SQL got stuck at " + code(w) + ". Did you mean " + code(closest(w, ["BEFORE", "AFTER"])) + "?" }; }
+    if (/\bWHEN\b/i.test(head) && begin > -1 && (head.match(/\(/g) || []).length > (head.match(/\)/g) || []).length) { return { at: find(/\bWHEN\b/i), html: "A bracket in the " + code("WHEN") + " test is not closed." }; }
+    if (w === "INTO" && (g = /\bINSERT\s+INTO\b/i.exec(head))) { return { at: g.index, html: "Here, write " + code("ON") + " before the table name, not INTO: " + code("AFTER INSERT ON order_items") + "." }; }
+    if (w === "ON" && (g = /\bTRIGGER\s+(?:IF\s+NOT\s+EXISTS\s+)?\w+\s+ON\b/i.exec(head))) { return { at: g.index, html: "Say when it runs before you name the table: " + code("AFTER INSERT ON order_items") + "." }; }
+    if ((g = /\bUPDATE\s+(\w+)(?:\s*,\s*\w+)*\s+ON\b/i.exec(head)) && g[1].toUpperCase() === w) { return { at: g.index, html: "The word " + code("OF") + " is missing. Write " + code("UPDATE OF " + g[1]) + "." }; }
+    if ((g = /\b(?:INSERT|DELETE|UPDATE(?:\s+OF\s+\w+(?:\s*,\s*\w+)*)?)\s+(\w+)/i.exec(head)) && g[1].toUpperCase() === w && !/^(ON|OF)$/.test(w)) { return { at: g.index + g[0].length - g[1].length, html: "The word " + code("ON") + " is missing. Write it before the table name: " + code("ON " + g[1]) + "." }; }
+    if (/^(UPDATE|INSERT|DELETE|SELECT)$/.test(w) && (g = new RegExp("\\bON\\s+\\w+[\\s\\S]*?\\b" + w + "\\b", "i").exec(head)) && (begin === -1 || !/\bWHEN\b/i.test(head))) { return { at: g.index + g[0].length - w.length, html: "Write " + code("BEGIN") + " on the line before this statement. The trigger's statements go between BEGIN and END." }; }
+    if (begin === -1) { return null; }
+    if (w === "WHEN" && !/\bCASE\b/i.test(body)) { return { at: begin + body.search(/\bWHEN\b/i), html: code("WHEN") + " goes before " + code("BEGIN") + ", straight after the table name." }; }
+    if (w === "IF") { return { at: begin + body.search(/\bIF\b/i), html: "SQLite has no " + code("IF") + " here. Put the test in a " + code("WHEN") + " line before " + code("BEGIN") + "." }; }
+    if (w === "SIGNAL") { return { at: begin + body.search(/\bSIGNAL\b/i), html: code("SIGNAL") + " is for MySQL. In SQLite, write " + code("SELECT RAISE(ABORT, 'message');") + "." }; }
+    if ((g = /\bRAISE\s*\(\s*['"]/i.exec(body))) { return { at: begin + g.index, html: code("RAISE") + " needs two things: what to do, then the message. Write " + code("RAISE(ABORT, 'message')") + "." }; }
+    if (w === "RAISE") { return { at: begin + body.search(/\bRAISE\b/i), html: "Put " + code("SELECT") + " before " + code("RAISE") + ": " + code("SELECT RAISE(ABORT, 'message');") + "." }; }
+    if (w === "SET" && (g = /(^|;|\bBEGIN)\s*SET\b/i.exec(body))) { return { at: begin + g.index + g[0].length - 3, html: "In SQLite, a trigger cannot change " + code("NEW") + ". Use an " + code("UPDATE") + " statement on the table." }; }
+    if (/^(COMMIT|ROLLBACK|BEGIN)$/.test(w) && new RegExp("\\bBEGIN\\b[\\s\\S]*\\b" + w + "\\b", "i").test(body)) { return { at: begin + body.toUpperCase().lastIndexOf(w), html: "Take out " + code(w) + ". The BEGIN in a trigger does not start a transaction, so only " + code("END;") + " finishes it." }; }
+    if (w === "END") {
+      if ((g = /\bBEGIN\s+END\b/i.exec(body))) { return { at: begin, html: "There is nothing between " + code("BEGIN") + " and " + code("END") + ". Write at least one statement there." }; }
+      g = /[^;\s]\s*\bEND\b/i.exec(body);
+      if (g) { return { at: begin + g.index, html: "Put a semicolon at the end of the statement before " + code("END") + "." }; }
+    }
+    if ((g = /;\s*(END)\s+(\w+)/i.exec(body)) && g[2].toUpperCase() === w) { return { at: begin + g.index + g[0].search(/END/i), html: "Put a semicolon after " + code("END") + ", so SQL knows that the trigger is finished." }; }
+    return null;
+  }
+  // Where SQL got stuck in INSERT ... ON CONFLICT
+  function upsertSyntax(stmt, w) {
+    var g;
+    if (w === "DUPLICATE") { return { at: stmt.search(/\bDUPLICATE\b/i), html: code("ON DUPLICATE KEY UPDATE") + " is for MySQL. In SQLite, write " + code("ON CONFLICT (column) DO UPDATE SET ...") + "." }; }
+    if (!(g = /\bON\s+CONFLICT\b/i.exec(stmt))) { return null; }
+    var on = g.index, tail = stmt.slice(on).split(";")[0];
+    if ((g = /^ON\s+CONFLICT\s+(\w+)/i.exec(tail)) && g[1].toUpperCase() === w && w !== "DO") { return { at: on, html: /^(UPDATE|NOTHING)$/.test(w) ? "The word " + code("DO") + " is missing. Write " + code("DO " + w) + "." : "Put the column in round brackets: " + code("ON CONFLICT (" + g[1] + ")") + "." }; }
+    if ((g = /\)\s*(UPDATE|NOTHING)\b/i.exec(tail)) && g[1].toUpperCase() === w) { return { at: on + g.index + g[0].length - w.length, html: "The word " + code("DO") + " is missing. Write " + code("DO " + w) + "." }; }
+    if (w === "SET" && (g = /\bDO\s+SET\b/i.exec(tail))) { return { at: on + g.index, html: "Write " + code("DO UPDATE SET") + ". The word UPDATE is missing." }; }
+    if ((g = /\bDO\s+UPDATE\s+(\w+)/i.exec(tail)) && g[1].toUpperCase() === w && w !== "SET") { return { at: on + g.index, html: /\bSET\b/i.test(tail) ? "Take out " + code(g[1]) + ". SQL knows the table already, so " + code("SET") + " comes straight after " + code("DO UPDATE") + "." : "Write " + code("SET") + " after " + code("DO UPDATE") + "." }; }
+    return null;
+  }
   function explain(err, sql, schema) {
     var msg = String(err && err.message || err || ""), at = err && err.at || 0, m;
     var views = schema && schema.views || [];
@@ -491,6 +596,8 @@
     if (err && err.kind === "blocked") {
       return { line: lineOfWord(sql, err.word), html: code(err.word) + " is not used in this course, so it is switched off here. Take it out and run again." };
     }
+    var trig = triggerHelp(err, sql, at, schema);
+    if (trig) { return trig; }
     if ((m = /no such table: (?:main\.)?([\w.]+)/i.exec(msg))) {
       var t = closest(m[1], tables), old = stepsIn(sql.slice(0, at)).some(function (s) { return s.name.toLowerCase() === m[1].toLowerCase(); });
       if (old) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: "The step " + code(m[1]) + " worked only in the query above, which ended at its semicolon. Write the step again in this query." }; }
@@ -758,6 +865,7 @@
     if (err && err.kind === "blocked") { return err.word + " is switched off in this course."; }
   if (err && err.kind === "data") { return String(err.message); }
   if (err && /readonly|read-only|query_only/i.test(String(err.message))) { return "The big data set is read only: you can search it, but not change it."; }
+    if (err && err.trigger) { return "A trigger stopped this change: " + err.message; }
     return "Error: " + String(err && err.message || err);
   }
 
@@ -803,8 +911,9 @@
   function rowsWord(n) { return n === 1 ? "1 row" : n.toLocaleString("en-GB") + " rows"; }
   function colsWord(n) { return n === 1 ? "1 column" : n + " columns"; }
 
+  function workKey(t) { return t.do + "\n" + t.see; }
   /* Marks a task. mine and goal are runs of the learner's code and of the solution, each on a fresh copy of the database:
-     { error, last: { columns, rows } (every row of the last result table, or null), after: { query: rows } (table_state queries), tries: { statement: error or "" } (refuses),
+     { error, last: { columns, rows } (every row of the last result table, or null), after: { query: rows } (table_state queries), tries: { statement: error or "" } (refuses), saidNo: { statement: true } (a trigger's own message), works: { try: { rows, error } } (trigger_works), triggers: how many,
        tables and views: { name: [columns] }, indexes: [{ table, columns }] (for schema_has, view_has and index_has) }. Returns [{ ok, message }] in the order of checks. */
   function mark(checks, sql, mine, goal) {
     var tooBig = mine.error && (mine.error.kind === "rows" || /out of memory/i.test(mine.error.message));
@@ -853,7 +962,16 @@
           break;
         case "refuses":   // the learner's table must refuse each "refuse" statement because of a rule, and accept each "allow" one
           var said = mine.tries || {};
-          ok = (c.refuse || []).every(function (q) { return /constraint failed/i.test(said[q] || ""); }) && (c.allow || []).every(function (q) { return said[q] === ""; });
+          ok = (c.refuse || []).every(function (q) { return /constraint failed/i.test(said[q] || "") || !!(mine.saidNo && mine.saidNo[q]); }) && (c.allow || []).every(function (q) { return said[q] === ""; });
+          break;
+        case "trigger_works":   // each "do" (hidden statements that fire the trigger) must leave the same rows in "see" as the solution's trigger does
+          var bad = (c.tries || []).filter(function (t) {
+            var a = mine.works && mine.works[workKey(t)], b = goal.works && goal.works[workKey(t)];
+            return !(a && b && !a.error && sameRows(a.rows, b.rows, false));
+          })[0];
+          ok = !bad;
+          if (bad && !mine.triggers) { message = c.fail + " There is no trigger yet."; }
+          else if (bad && mine.works[workKey(bad)].error) { message = c.fail + " The trigger was made, but it stopped with an error when it ran: " + mine.works[workKey(bad)].error + "."; }
           break;
         case "schema_has":
           var cols = mine.tables && mine.tables[String(c.table).toLowerCase()];
@@ -876,7 +994,7 @@
   }
 
   var api = { blank: blank, colour: colour, blocked: blocked, countUses: countUses, explain: explain, errorText: errorText,
-    problems: problems, mark: mark, sameRows: sameRows, closest: closest, endless: endless, stepsIn: stepsIn, KEYWORDS: KEYWORDS, CAP: 100 };
+    problems: problems, mark: mark, workKey: workKey, sameRows: sameRows, closest: closest, endless: endless, stepsIn: stepsIn, KEYWORDS: KEYWORDS, CAP: 100 };
 
   /* ---------- 4. The page side ---------- */
 

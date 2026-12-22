@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The stock changes twice. A sale of 2 copies is saved. The trigger takes 2 from the stock, so 12 becomes 10. Then the app takes 2 as well, so 10 becomes 8. The right answer is 10.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two of them do the same job</text>
+  <text x="320" y="74" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The shop sells 2 copies</text>
+  <rect x="40" y="130" width="130" height="110" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="105" y="200" font-size="46" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <rect x="255" y="130" width="130" height="110" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="200" font-size="46" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <path d="M175 186H247" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="212" y="172" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">- 2</text>
+  <text x="320" y="270" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">the trigger</text>
+  <rect x="470" y="130" width="130" height="110" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="535" y="200" font-size="46" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <path d="M390 186H462" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="427" y="172" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">- 2</text>
+  <text x="535" y="270" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">the app</text>
+  <text x="105" y="270" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">at the start</text>
+  <text x="320" y="114" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">right</text>
+  <text x="535" y="114" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">too low</text>
+  <rect x="16" y="306" width="608" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="340" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Choose one place for each job:</text>
+  <text x="320" y="370" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the trigger or the app</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A trigger is easy to forget.</text>
+</svg>

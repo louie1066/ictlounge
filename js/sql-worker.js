@@ -73,7 +73,7 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
   // What the Tables panel shows for the visits table before the first run makes it
   function visitsSchema(size) {
     return { tables: [{ name: "visits", rows: size, columns: [{ name: "visit_id", type: "INTEGER", pk: true }, { name: "customer_id", type: "INTEGER", pk: false },
-      { name: "game_id", type: "INTEGER", pk: false }, { name: "visit_date", type: "TEXT", pk: false }] }], views: [], indexes: [], readOnly: false };
+      { name: "game_id", type: "INTEGER", pk: false }, { name: "visit_date", type: "TEXT", pk: false }] }], views: [], indexes: [], triggers: [], readOnly: false };
   }
   function fresh(name, size) {
     if (isMade(name)) { return engine().then(function (SQL) { return makeVisits(SQL, size || MARK_ROWS); }); }
@@ -120,7 +120,8 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
         else if (/^\s*(INSERT|UPDATE|DELETE|REPLACE|WITH)\b/i.test(SR.blank(sql.slice(at, sql.length - it.getRemainingSQL().length)))) { changes += db.getRowsModified(); }
       }
     } catch (e) {
-      return { sets: sets, changes: changes, error: { message: String(e && e.message || e), at: at } };
+      var said = String(e && e.message || e), by = raisedBy(db, e);
+      return { sets: sets, changes: changes, error: by ? { message: said, at: at, trigger: by } : { message: said, at: at } };
     }
     return { sets: sets, changes: changes, error: null };
   }
@@ -132,7 +133,7 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
     return false;
   }
 
-  // Tables and columns (with row counts), views and indexes for the Tables panel and for "did you mean"
+  // Tables and columns (with row counts), views, indexes and triggers for the Tables panel and for "did you mean"
   function schemaOf(db, name) {
     if (name && sharedSchema[name]) { return sharedSchema[name]; }   // read only: the tables never change
     var out = { tables: [], views: [], indexes: [] };
@@ -155,25 +156,56 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
       var i = db.exec("SELECT name FROM pragma_index_info(" + quote(r[0]) + ")");
       out.indexes.push({ name: r[0], table: r[1], columns: (i[0] ? i[0].values : []).map(function (c) { return c[0]; }) });
     });
+    // Triggers: name, table, when each one runs ("AFTER UPDATE OF price") and its SQL (for the help in js/sql-run.js)
+    var trg = db.exec("SELECT name, tbl_name, sql FROM sqlite_master WHERE type = 'trigger' ORDER BY rowid");
+    out.triggers = (trg[0] ? trg[0].values : []).map(function (r) {
+      var e = /\b(?:(BEFORE|AFTER|INSTEAD\s+OF)\s+)?(INSERT|DELETE|UPDATE(?:\s+OF\s+[\w\s,]+?)?)\s+ON\b/i.exec(SR.blank(r[2]).replace(/^\s*CREATE[\s\S]*?TRIGGER\s+(?:IF\s+NOT\s+EXISTS\s+)?\S+/i, "")) || ["", "", ""];
+      return { name: r[0], table: r[1], event: ((e[1] || "BEFORE") + " " + e[2]).replace(/\s+/g, " ").replace(/\b(before|after|instead of|insert|delete|update of|update)\b/gi, function (w) { return w.toUpperCase(); }), sql: r[2] };
+    });
     out.readOnly = !!(name && isShared(name));
     if (out.readOnly) { sharedSchema[name] = out; }
     return out;
   }
   function quote(text) { return "'" + String(text).replace(/'/g, "''") + "'"; }
 
-  // Runs one statement and undoes it. Returns the error message, or "" if SQL accepted it
+  // Which trigger stopped a statement with RAISE? "" if none did: then the error is SQLite's own. SQLite marks these errors with the
+  // number 1811; the trigger is the one with this message in its SQL, or the first with RAISE if the message was put together with ||
+  function raisedBy(db, e) {
+    var found = "", any = "", r, m, re, msg = String(e && e.message || e);
+    if (!e || e.errcode !== 1811) { return ""; }
+    try { r = db.exec("SELECT name, sql FROM sqlite_master WHERE type = 'trigger'"); } catch (e) { return ""; }
+    (r[0] ? r[0].values : []).forEach(function (t) {
+      if (!any && /\bRAISE\s*\(/i.test(SR.blank(t[1]))) { any = t[0]; }
+      re = /\bRAISE\s*\(\s*\w+\s*,\s*(['"])((?:\1\1|(?!\1)[\s\S])*)\1/gi;
+      while ((m = re.exec(t[1]))) { if (m[2].split(m[1] + m[1]).join(m[1]) === msg) { found = found || t[0]; } }
+    });
+    return found || any;
+  }
+
+  // Tries a trigger: runs the hidden statements, looks at the result, then undoes it all. Returns { rows } or { error }
+  function tryWork(db, t) {
+    var out;
+    db.exec("SAVEPOINT try_work");
+    try { db.exec(t.do); var r = db.exec(t.see); out = { rows: r[0] ? r[0].values : [] }; } catch (e) { out = { rows: [], error: String(e && e.message || e) }; }
+    undo(db, "try_work");
+    return out;
+  }
+  // Back to a savepoint. A trigger with RAISE(ROLLBACK, ...) has undone everything and closed it already
+  function undo(db, name) { try { db.exec("ROLLBACK TO " + name + "; RELEASE " + name); } catch (e) { /* closed by the trigger */ } }
+
+  // Runs one statement and undoes it. Returns { said: the error message, or "" if SQL accepted it, trigger: the trigger that said no, or "" }
   function tryOne(db, sql) {
-    var said = "";
+    var said = "", trigger = "";
     db.exec("SAVEPOINT try_one");
-    try { db.exec(sql); } catch (e) { said = String(e && e.message || e); }
-    db.exec("ROLLBACK TO try_one; RELEASE try_one");
-    return said;
+    try { db.exec(sql); } catch (e) { said = String(e && e.message || e); trigger = raisedBy(db, e); }
+    undo(db, "try_one");
+    return { said: said, trigger: trigger };
   }
 
   // A whole run for marking, on a fresh copy: the last result table (every row), the table_state queries and the tables
   function markRun(name, sql, checks) {
     return (isShared(name) ? shared[name] : fresh(name)).then(function (db) {
-      var r = runAll(db, sql, 0), out = { error: r.error, last: r.sets.length ? r.sets[r.sets.length - 1] : null, after: {}, tries: {}, tables: {}, views: {}, indexes: [] };
+      var r = runAll(db, sql, 0), out = { error: r.error, last: r.sets.length ? r.sets[r.sets.length - 1] : null, after: {}, tries: {}, saidNo: {}, works: {}, triggers: 0, tables: {}, views: {}, indexes: [] };
       if (!r.error) {
         checks.forEach(function (c) {
           if (c.type === "table_state" && !(c.query in out.after)) {
@@ -184,10 +216,12 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
           }
         });
         checks.forEach(function (c) {   // rules on a table: try each row, note what SQL said, then take it out again
-          if (c.type === "refuses") { (c.refuse || []).concat(c.allow || []).forEach(function (q) { out.tries[q] = tryOne(db, q); }); }
+          if (c.type === "refuses") { (c.refuse || []).concat(c.allow || []).forEach(function (q) { var t = tryOne(db, q); out.tries[q] = t.said; out.saidNo[q] = !!t.trigger; }); }
+          if (c.type === "trigger_works") { (c.tries || []).forEach(function (t) { out.works[SR.workKey(t)] = tryWork(db, t); }); }
         });
         var sch = schemaOf(db, isShared(name) ? name : "");
         var lower = function (c) { return String(c.name || c).toLowerCase(); };
+        out.triggers = sch.triggers.length;
         sch.tables.forEach(function (t) { out.tables[t.name.toLowerCase()] = t.columns.map(lower); });
         sch.views.forEach(function (v) { out.views[v.name.toLowerCase()] = v.columns.map(lower); });
         out.indexes = sch.indexes.map(function (x) { return { name: x.name.toLowerCase(), table: x.table.toLowerCase(), columns: x.columns.map(lower) }; });
