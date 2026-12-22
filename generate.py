@@ -6093,7 +6093,11 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # From Section 3: format (a box, line "line" of it or the words "words" in it: bold, italic, underline, size, font, colour, align, spacing), levels (the level of
 # each line: 1 main point, 2 sub-bullet, 0 no bullet), min_size and contrast (all the text of slide "slide", or of every slide: "min"), few_words (a box has at
 # most "max" words) and spelling (none of "words" is left, unless it was ignored).
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean"}
+# From Section 5: picture (the picture "pic" of slide "slide", with any of PPT_PIC_KEYS, see badPic in js/powerpoint-course.js) and pictures (how many, and the same keys for all of them).
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures"}
+PPT_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun",
+            "octopus": "Octopus", "giraffe": "Giraffe", "penguin": "Penguin", "dog": "Dog", "owl": "Owl", "waves": "Waves", "sailboat": "Sailing boat"}   # as PICS in js/powerpoint-course.js. The first nine are in images/word-pics
+PPT_PIC_KEYS = {"gone", "whole", "inside", "clear", "min_w", "max_w", "box", "side", "level", "crop", "deco", "alt", "described"}
 PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey))")
 PPT_LINE = re.compile(r"(al:(left|center|right|justify)|ls:(1\.5|2|2\.5|3)|lv:[12]|li:none)")
 PPT_SKIN = re.compile(r"(?:th:(harbour|meadow|sunset))? ?(?:v:([2-4]))? ?(?:bg:(white|paleyellow|paleblue|palegreen|grey|yellow|red|darkred|darkgreen|darkblue|purple|black))? ?(?:fo:(aptos|georgia|verdana|impact|arial))?")   # Section 4: a theme and a background, as changeSkin() in js/powerpoint-course.js writes them
@@ -6136,8 +6140,10 @@ def ppt_deck_problem(deck):
             return f'slide {n} needs a "layout" from {", ".join(PPT_LAYOUTS)}'
         if not PPT_SKIN.fullmatch(s.get("skin", "")) or s.get("skin", "") != s.get("skin", "").strip():
             return f'slide {n} has a skin that js/powerpoint-course.js does not know: {s["skin"]}'
-        if set(s) - {"layout", "lock", "skin", *PPT_LAYOUTS[s["layout"]]}:
-            return f'slide {n} has a box that its layout does not have: {", ".join(sorted(set(s) - {"layout", "lock", "skin", *PPT_LAYOUTS[s["layout"]]}))}'
+        if set(s) - {"layout", "lock", "skin", "pics", *PPT_LAYOUTS[s["layout"]]}:
+            return f'slide {n} has a box that its layout does not have: {", ".join(sorted(set(s) - {"layout", "lock", "skin", "pics", *PPT_LAYOUTS[s["layout"]]}))}'
+        if any(p.get("pic") not in PPT_PICS or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box"} for p in s.get("pics", [])):
+            return f'slide {n} has a picture that needs a "pic" from {", ".join(PPT_PICS)}, and "x", "y", "w" and "h" in cm'
         for line in (x for b in PPT_LAYOUTS[s["layout"]] for x in ppt_lines(s.get(b, ""))):   # the formats of Section 3
             looks = [look for _, look in line["m"]]
             if any(not PPT_LOOK.fullmatch(w) for look in looks for w in look.split()) or any(not PPT_LINE.fullmatch(w) for w in line["f"].split()):
@@ -6913,15 +6919,26 @@ def ppt_skin_class(skin):
     return f' is-themed ppt-th-{th or "plain"}-{v or 1}' + (f" ppt-bg-{bg}" if bg else "") + (f" ppt-fo-{fo}" if fo else "")
 
 
+def ppt_pic_html(p):
+    """One picture on a slide, as picHtml() in js/powerpoint-course.js: the part you see, with the whole picture inside it. Places are in cm of a 33.87 x 19.05 slide."""
+    left, top, right, bottom = p.get("crop", (0, 0, 0, 0))
+    fw, fh = 100 / (1 - (left + right) / 100), 100 / (1 - (top + bottom) / 100)   # the whole picture, in percent of the part you see
+    alt = "" if p.get("deco") else p.get("alt") or f'{PPT_PICS[p["pic"]]} (this picture has no alt text)'
+    folder = "word-pics" if list(PPT_PICS).index(p["pic"]) < 9 else "powerpoint-pics"
+    return (f'<span class="ppt-pic" style="left:{p["x"] / 33.87 * 100:.2f}%;top:{p["y"] / 19.05 * 100:.2f}%;width:{p["w"] / 33.87 * 100:.2f}%;height:{p["h"] / 19.05 * 100:.2f}%"><img src="../images/{folder}/{p["pic"]}.svg" alt="{esc(alt)}" '
+            f'style="left:{-fw * left / 100:.2f}%;top:{-fh * top / 100:.2f}%;width:{fw:.2f}%;height:{fh:.2f}%"></span>')
+
+
 def ppt_slide_html(slide):
     """The boxes of one slide as plain HTML: the same as slideHtml() in js/powerpoint-course.js."""
     out = ""
-    for b in PPT_LAYOUTS[slide["layout"]]:
+    held = {p.get("box") for p in slide.get("pics", [])}   # a box with a picture in it is not drawn
+    for b in (b for b in PPT_LAYOUTS[slide["layout"]] if b not in held):
         lines = ppt_lines(slide.get(b, ""))
         empty = not "".join(x["t"] for x in lines).strip()
         text = "".join(f'<span class="ppt-line{"" if x["t"].strip() else " is-empty"}{ppt_line_class(x["f"], b.startswith("body") and slide["layout"] != "section")}">{ppt_parts(x) or "<br>"}</span>' for x in lines)
         out += f'<span class="ppt-box ppt-box-{b} ppt-in-{slide["layout"]}{" is-empty" if empty else ""}">' + ("" if empty else f'<span class="ppt-text">{text}</span>') + "</span>"
-    return out
+    return out + "".join(ppt_pic_html(p) for p in slide.get("pics", []))
 
 
 def pc_deck_static(deck, caption=""):

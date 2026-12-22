@@ -115,7 +115,56 @@ async def main():
             pick = lambda k: press(CUR + f".ppt-gallery [data-pick='{k}']")
             async def go(i):
                 if await pg.get_attribute(CUR + f".ppt-thumb >> nth={i}", "aria-current") is None: await press(CUR + f".ppt-thumb >> nth={i}")
+            CM = lambda: pg.evaluate("c=>33.87/document.querySelector(c+' .ppt-slide.is-live').clientWidth", CUR.strip())
+            async def shape_of(sel):   # x, y, w, h of something on the slide, in cm
+                return await pg.evaluate("([c,q])=>{const s=document.querySelector(c+' .ppt-slide.is-live'),b=s.getBoundingClientRect(),r=s.querySelector(q).getBoundingClientRect(),k=33.87/b.width;return [(r.left-b.left)*k,(r.top-b.top)*k,r.width*k,r.height*k]}", [CUR.strip(), sel])
+            async def drag(sel, dx, dy):   # dx, dy in cm
+                await pg.locator(CUR + ".ppt-slide.is-live").scroll_into_view_if_needed()
+                r, k = await pg.locator(CUR + sel).bounding_box(), await CM()
+                x, y = r["x"] + r["width"] / 2, r["y"] + r["height"] / 2
+                await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x + dx / k / 2, y + dy / k / 2, steps=3); await pg.mouse.move(x + dx / k, y + dy / k, steps=5); await pg.mouse.up(); await pg.wait_for_timeout(40)
+            async def pick_pic(i, name):
+                await go(i)
+                if await pg.locator(CUR + f".ppt-frame[aria-label^='{name}']").count(): return   # it is selected already
+                key = {"Sailing boat": "sailboat"}.get(name, name.lower())
+                await press(CUR + f".ppt-slide.is-live .ppt-pic:has(img[src$='/{key}.svg'])")
             for l in extra:
+                m = re.match(r"\[(Insert|Delete|Picture|Alt text) (.+?)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)   # Section 5
+                if m:
+                    i, name = int(m[3]) - 1, m[2]
+                    if m[1] == "Insert":
+                        await go(i); await press(CUR + ".ppt-rb-pic"); await press(CUR + f".ppt-gallery .ppt-pick-pic:has-text('{name}')"); continue
+                    await pick_pic(i, name)
+                    if m[1] == "Delete":
+                        if phone: await press(CUR + ".ppt-pb-del")
+                        else: await pg.keyboard.press("Delete")
+                    elif m[1] == "Alt text":
+                        await press(CUR + ".ppt-pb-alt")
+                        if m[4] == "decorative": await pg.check(CUR + ".ppt-app .wd-tick input")
+                        else: await pg.fill(CUR + ".ppt-app .wd-altfield textarea", m[4])
+                        await press(CUR + ".ppt-alt-ok")
+                    else:
+                        for w in m[4].split(", "):
+                            v = re.match(r"([\d.]+) cm (wide|from the left|from the top)$", w)
+                            if w == "Reset": await press(CUR + ".ppt-pb-reset")
+                            elif w.startswith("Crop left"):
+                                want_c = int(w.split()[-1][:-1])
+                                if "Reset" not in m[4]: await press(CUR + ".ppt-pb-reset")
+                                await press(CUR + ".ppt-pb-crop")
+                                if phone:
+                                    for _ in range(want_c // 5): await press(CUR + ".ppt-crop-left")
+                                    await press(CUR + ".ppt-crop-done")
+                                else: r = await shape_of(".ppt-frame"); await drag(".ppt-h-w", r[2] * want_c / 100, 0); await press(CUR + ".ppt-pb-crop")
+                            elif v and v[2] == "wide": await pg.fill(CUR + ".wd-cmbox:has-text('Width') input", v[1]); await pg.keyboard.press("Enter")
+                            else:
+                                r = await shape_of(".ppt-frame")
+                                if w.startswith("level"): q = await shape_of(f".ppt-pic:has(img[src$='/{w[11:].lower()}.svg'])"); dx, dy = 0, q[1] + q[3] / 2 - r[1] - r[3] / 2
+                                elif v[2] == "from the left": dx, dy = float(v[1]) - r[0], 0
+                                else: dx, dy = 0, float(v[1]) - r[1]
+                                if phone:   # the arrow buttons: half a cm each
+                                    for _ in range(round(abs(dx or dy) * 2)): await press(CUR + (".ppt-pb-right" if dx > 0 else ".ppt-pb-left" if dx < 0 else ".ppt-pb-down" if dy > 0 else ".ppt-pb-up"))
+                                elif abs(dx) + abs(dy) > 0.1: await drag(".ppt-frame", dx, dy)
+                    continue
                 m = re.match(r"\[(Theme|Fonts|Background of (?:slide (\d+)|all slides)|Reset slide (\d+))(?:: (.+?)(?:, variant (\d))?)?\]$", l)   # Section 4
                 if m:
                     if m[1] == "Theme":

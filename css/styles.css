@@ -9108,6 +9108,28 @@ button.pv-chip { cursor: pointer; }
 .ppt-gallery .ppt-look .ppt-box { background: none; border: 0; }
 .lesson .ppt-gallery-note, .ppt-gallery-note { grid-column: 1 / -1; margin: 0; color: var(--text); } .ppt-backs, .ppt-backs-end { grid-column: 1 / -1; }
 .lesson .ppt-backs-end, .ppt-backs-end { margin: 0; }
+/* PowerPoint Basic Section 5: pictures. .ppt-pic is the part you see (cropping hides the rest), .ppt-frame lies over the selected picture with its handles (.ppt-h), .ppt-ghost is the
+   whole picture while cropping, .ppt-guide a smart guide. .ppt-picrow keeps its height when nothing is selected, so that the slide does not jump under the mouse */
+.ppt-pic { position: absolute; display: block; overflow: hidden; line-height: 0; }
+.ppt-pic img, .lesson .ppt-pic img, .ppt-ghost, .lesson .ppt-ghost { position: absolute; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; }
+.ppt-pic.is-live { cursor: pointer; user-select: none; }
+.ppt-pic.is-live:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 1px; }
+.ppt-frame { position: absolute; z-index: 3; box-sizing: border-box; outline: 2px solid #3f4a59; touch-action: none; cursor: move; }
+.ppt-frame:focus-visible { outline: 3px solid #1d4ed8; }
+.ppt-ghost { display: none; pointer-events: none; opacity: 0.4; outline: 1px dashed #3f4a59; }
+.is-crop .ppt-ghost { display: block; } .ppt-frame.is-crop { cursor: default; }
+.ppt-slide.is-live:has(.ppt-frame) { overflow: visible; }
+.ppt-h { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; touch-action: none; }
+.ppt-h::before { content: ""; position: absolute; left: 7px; top: 7px; width: 14px; height: 14px; box-sizing: border-box; background: #ffffff; border: 2px solid #3f4a59; border-radius: 50%; }
+.ppt-h-nw { left: 0; top: 0; cursor: nwse-resize; } .ppt-h-n { left: 50%; top: 0; cursor: ns-resize; } .ppt-h-ne { left: 100%; top: 0; cursor: nesw-resize; } .ppt-h-e { left: 100%; top: 50%; cursor: ew-resize; }
+.ppt-h-se { left: 100%; top: 100%; cursor: nwse-resize; } .ppt-h-s { left: 50%; top: 100%; cursor: ns-resize; } .ppt-h-sw { left: 0; top: 100%; cursor: nesw-resize; } .ppt-h-w { left: 0; top: 50%; cursor: ew-resize; }
+.is-crop .ppt-h::before { border: 0; border-radius: 0; background: #111111; box-shadow: 0 0 0 1.5px #ffffff; }
+.is-crop :is(.ppt-h-n, .ppt-h-s)::before { left: 3px; width: 22px; top: 11px; height: 6px; } .is-crop :is(.ppt-h-e, .ppt-h-w)::before { top: 3px; height: 22px; left: 11px; width: 6px; }
+.ppt-guide { position: absolute; z-index: 4; pointer-events: none; } .ppt-guide-x { top: 0; bottom: 0; border-left: 2px dashed #dc2626; } .ppt-guide-y { left: 0; right: 0; border-top: 2px dashed #dc2626; }
+.ppt-picrow { display: grid; } .ppt-picrow > * { grid-area: 1 / 1; min-width: 0; } .ppt-picrow > .is-off { visibility: hidden; }
+.lesson .ppt-pichint, .ppt-pichint { align-self: center; margin: 0; padding: 8px 12px; font-size: 0.95rem; color: var(--text); }
+.lesson .ppt-cropnote, .ppt-cropnote { margin: 0 0 6px; }
+.ppt-pick-pic img, .lesson .ppt-pick-pic img { width: 100%; height: 64px; margin: 0; object-fit: contain; }
 /* The slide that is open: each box has an outline, as in PowerPoint */
 .ppt-slide.is-live { outline: 0; box-shadow: 0 0 0 1px #9aa3af, 0 2px 8px rgba(0, 0, 0, 0.2); }
 .ppt-slide.is-live:focus-visible { box-shadow: 0 0 0 3px var(--focus); }

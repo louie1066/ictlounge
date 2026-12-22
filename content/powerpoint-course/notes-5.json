@@ -1,0 +1,1277 @@
+{
+ "title": "Section 5 Notes: Pictures",
+ "summary": "Detailed notes for PowerPoint Basic Section 5: inserting a picture, resizing it from a corner, moving and lining up, cropping, alt text, and pictures you are allowed to use, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "insert-a-picture",
+   "lesson": "insert-a-picture",
+   "title": "Insert a picture",
+   "intro": "<p>A picture can show in one second what takes many words to explain. Use one that helps people understand your talk.</p><p>The easiest way is a layout with an empty content box, such as <strong>Two Content</strong>. The picture goes into that box and has the right size at once.</p>",
+   "terms": [
+    {
+     "term": "Insert tab",
+     "say": "The part of the ribbon where you add things to a slide, such as pictures."
+    },
+    {
+     "term": "Picture Format tab",
+     "say": "A tab of picture tools. It shows only when a picture is selected."
+    }
+   ],
+   "steps": [
+    "Open the slide.",
+    "Click <strong>Insert</strong>, then <strong>Pictures</strong>.",
+    "Choose where the picture is, for example <strong>This Device</strong>.",
+    "Choose the picture and click <strong>Insert</strong>.",
+    "Wrong picture? Click it once and press <kbd>Delete</kbd>."
+   ],
+   "powerpoint": {
+    "path": "Insert > Pictures > This Device",
+    "note": "<strong>This Device</strong> means your own computer. On a Mac it is called <strong>Picture from File</strong>. Our practice slides have drawings to choose from, so you do not need a file here."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/insert-a-picture.svg",
+     "alt": "Insert, then Pictures. Before: a slide with text on the left and an empty box on the right. After: a picture of a cat is in the empty box. If there is no empty box, you put the picture in its place yourself",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/picture-format-tab.svg",
+     "alt": "The ribbon with one more tab called Picture Format, which has Reset Picture, Alt Text, Crop, Height and Width. Below it, a slide with an apple that is selected: it has a line and eight circles around it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "With and without an empty box",
+    "intro": "<p>Insert the Tree on slide 1 and the Sun on slide 2. Look at where they land.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "two",
+       "title": "Our old tree",
+       "body": [
+        "It is a hundred years old",
+        "Birds live in it"
+       ],
+       "body2": []
+      },
+      {
+       "layout": "only",
+       "title": "A sunny week"
+      }
+     ],
+     "tools": [
+      "pic"
+     ]
+    },
+    "explain": [
+     "Slide 1 has an empty box on the right, so the tree goes there.",
+     "Slide 2 has only a title, so the sun is in the middle of the slide.",
+     "After you insert a picture, it is selected."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A picture that has nothing to do with the topic",
+     "why": "People think about the picture and not about what you say.",
+     "right": "A picture that shows what you talk about"
+    },
+    {
+     "wrong": "Five small pictures on one slide",
+     "why": "Nobody knows where to look first.",
+     "right": "One good picture on each slide"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A picture for the cat",
+     "task": "<p>Insert the <strong>Cat</strong> on this slide.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Lost cat",
+        "body": [
+         "Her name is Luna",
+         "Call us, please"
+        ],
+        "body2": []
+       }
+      ],
+      "tools": [
+       "pic"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Lost cat",
+        "body": [
+         "Her name is Luna",
+         "Call us, please"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "cat",
+          "x": 18.29,
+          "y": 5.07,
+          "w": 12.09,
+          "h": 12.09,
+          "box": "body2"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The box on the right was empty, so the cat went into it.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Swap the pictures",
+     "task": "<p>This slide is about apples. Delete the wrong picture and insert the <strong>Apple</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Apple pie",
+        "body": [
+         "Six apples",
+         "Some sugar"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 17.14,
+          "y": 5.72,
+          "w": 14.39,
+          "h": 10.79,
+          "box": "body2"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "pic"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Apple pie",
+        "body": [
+         "Six apples",
+         "Some sugar"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "apple",
+          "x": 18.29,
+          "y": 5.07,
+          "w": 12.09,
+          "h": 12.09,
+          "box": "body2"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>When you delete a picture in a content box, the empty box comes back. The next picture goes into it.</p>"
+    }
+   ],
+   "remember": [
+    "To add a picture, choose Insert, then Pictures.",
+    "If the slide has an empty content box, the picture goes into it."
+   ]
+  },
+  {
+   "id": "resize-from-a-corner",
+   "lesson": "resize-from-a-corner",
+   "title": "Resize from a corner",
+   "intro": "<p>A stretched picture looks wrong, and people notice it at once. A picture that is too small does not help either.</p><p>Drag a <strong>corner</strong> handle, or type a size in the <strong>Height</strong> or <strong>Width</strong> box. Both ways keep the proportions.</p>",
+   "terms": [
+    {
+     "term": "Sizing handle",
+     "say": "A small circle on the edge of a selected picture. Drag it to change the size."
+    },
+    {
+     "term": "Proportions",
+     "say": "How wide a picture is compared with how tall it is."
+    }
+   ],
+   "steps": [
+    "Click the picture.",
+    "Drag a <strong>corner</strong> handle inwards or outwards.",
+    "Is it stretched already? Use <strong>Reset Picture &amp; Size</strong>, then resize it again.",
+    "Stand a few steps back. Can you see what it shows?"
+   ],
+   "powerpoint": {
+    "path": "Picture Format > Reset Picture > Reset Picture & Size",
+    "note": "Click the small arrow beside <strong>Reset Picture</strong> to find it. It takes away other changes too, such as cropping."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/corner-or-side-handles.svg",
+     "alt": "Two frogs with handles. Dragging a corner handle makes the frog smaller and it still looks right. Dragging a side handle makes the frog wide and squashed",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/stretched-and-correct.svg",
+     "alt": "Three penguins that are all 8 cm high. The first is 6 cm wide and looks right. The second is 3 cm wide and looks too thin. The third is 12 cm wide and looks too fat. Width and height must change together",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/big-enough-to-see.svg",
+     "alt": "Two slides about lighthouses with people watching. On the first slide the picture is tiny and people ask what it is. On the second slide the lighthouse is big and clear",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Corner and side",
+    "intro": "<p>Drag a corner of the cat first. Then drag a side. Which one keeps the cat's shape? Reset it at the end.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Try the handles",
+       "pics": [
+        {
+         "pic": "cat",
+         "x": 12.93,
+         "y": 5.53,
+         "w": 8,
+         "h": 8.0,
+         "alt": "A grey cat"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "size"
+     ]
+    },
+    "explain": [
+     "A corner changes the width and the height together.",
+     "A side changes only one of them, so the cat gets too thin or too wide.",
+     "Reset Picture & Size brings back the first shape."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Dragging a side handle to fill an empty space",
+     "why": "The picture is stretched.",
+     "right": "Drag a corner, then crop what is too much"
+    },
+    {
+     "wrong": "A tiny picture in the corner of the slide",
+     "why": "People at the back cannot see it.",
+     "right": "Let the picture fill about half of the slide"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repair the frog",
+     "task": "<p>This frog is too flat. Give it its own shape again.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A flat frog",
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 9,
+          "y": 8,
+          "w": 16,
+          "h": 5
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A flat frog",
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 13,
+          "y": 7.5,
+          "w": 8.0,
+          "h": 6.0
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click the frog, then Reset Picture &amp; Size. The new size can be different from ours.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bigger, please",
+     "task": "<p>Make the flower about <strong>9 cm</strong> wide. Keep its proportions and keep it on the slide.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Our garden",
+        "body": [
+         "Red roses",
+         "Pink daisies"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "flower",
+          "x": 22,
+          "y": 9,
+          "w": 4,
+          "h": 4.8,
+          "box": "body2"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size",
+       "place"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Our garden",
+        "body": [
+         "Red roses",
+         "Pink daisies"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "flower",
+          "x": 19.5,
+          "y": 6,
+          "w": 9,
+          "h": 10.8,
+          "box": "body2"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Type 9 in the Width box. The height becomes 10.8 cm by itself.</p>"
+    }
+   ],
+   "remember": [
+    "Drag a corner handle to resize a picture. Dragging a side handle can stretch it.",
+    "Make the picture big enough for people at the back to see."
+   ]
+  },
+  {
+   "id": "move-and-line-up",
+   "lesson": "move-and-line-up",
+   "title": "Move a picture and line it up",
+   "intro": "<p>Drag the <strong>middle</strong> of a picture to move it. PowerPoint helps you with red dashed lines, the smart guides.</p><p>A slide looks tidy when things have the same top, the same middle or the same edge.</p>",
+   "terms": [
+    {
+     "term": "Object",
+     "say": "Anything on a slide that you can select and move, such as a picture or a text box."
+    },
+    {
+     "term": "Smart guides",
+     "say": "Dashed lines that appear when the object you are moving lines up with something else."
+    },
+    {
+     "term": "Nudge",
+     "say": "To move an object a tiny bit with the arrow keys."
+    }
+   ],
+   "steps": [
+    "Point at the middle of the picture, not at a circle.",
+    "Drag it to its new place.",
+    "Watch for a red dashed line, then let go.",
+    "Use the arrow keys for the last tiny bit."
+   ],
+   "powerpoint": {
+    "path": "View > Guides",
+    "note": "Smart guides show by themselves while you drag. <strong>Guides</strong> and <strong>Gridlines</strong> on the View tab are other lines that can help. Your audience never sees any of them."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/smart-guides.svg",
+     "alt": "A slide with an apple and a flower. While the flower moves, two red dashed lines show that both pictures have the same top and the same bottom",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/nudge-with-the-arrow-keys.svg",
+     "alt": "A picture of a sun is selected. After one press of the right arrow key it is a tiny bit further to the right",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three in a row",
+    "intro": "<p>Put the three pictures in one straight row. Use the red lines.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Things we see in the park",
+       "pics": [
+        {
+         "pic": "tree",
+         "x": 2.5,
+         "y": 7,
+         "w": 7.5,
+         "h": 8.75,
+         "alt": "A tree"
+        },
+        {
+         "pic": "bicycle",
+         "x": 11.5,
+         "y": 10.4,
+         "w": 11,
+         "h": 7.33,
+         "alt": "A bicycle"
+        },
+        {
+         "pic": "apple",
+         "x": 24.5,
+         "y": 5.6,
+         "w": 7,
+         "h": 7.0,
+         "alt": "A red apple"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "place"
+     ]
+    },
+    "explain": [
+     "The pictures have different heights, so line up their middles or their bottoms.",
+     "The line jumps from picture to picture. Choose one and use it for all three.",
+     "The space between them looks best when it is about the same."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A picture on top of the words",
+     "why": "Nobody can read the text behind it.",
+     "right": "Put the picture beside the text"
+    },
+    {
+     "wrong": "Two pictures that are almost level",
+     "why": "It looks like a mistake.",
+     "right": "Use a smart guide to make them exactly level"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Free the words",
+     "task": "<p>The cat sits on the text. Move it to the right side.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Cat care",
+        "body": [
+         "Fresh water",
+         "A quiet bed"
+        ],
+        "pics": [
+         {
+          "pic": "cat",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 8.0
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Cat care",
+        "body": [
+         "Fresh water",
+         "A quiet bed"
+        ],
+        "pics": [
+         {
+          "pic": "cat",
+          "x": 21,
+          "y": 6,
+          "w": 8,
+          "h": 8.0
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>All the words are free now, and all of the cat is on the slide.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Side by side",
+     "task": "<p>Make the sun <strong>level</strong> with the kite.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Good kite weather",
+        "pics": [
+         {
+          "pic": "kite",
+          "x": 5,
+          "y": 6,
+          "w": 8,
+          "h": 10.67
+         },
+         {
+          "pic": "sun",
+          "x": 20,
+          "y": 8.5,
+          "w": 8,
+          "h": 8.0
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Good kite weather",
+        "pics": [
+         {
+          "pic": "kite",
+          "x": 5,
+          "y": 6,
+          "w": 8,
+          "h": 10.67
+         },
+         {
+          "pic": "sun",
+          "x": 20,
+          "y": 7.33,
+          "w": 8,
+          "h": 8.0
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Drag the sun until a red line goes through both pictures. The same top or the same bottom is right too.</p>"
+    }
+   ],
+   "remember": [
+    "Drag a picture to move it. Let the smart guides help you line it up.",
+    "Use the arrow keys for tiny moves."
+   ]
+  },
+  {
+   "id": "crop-a-picture",
+   "lesson": "crop-a-picture",
+   "title": "Crop a picture",
+   "intro": "<p>Crop when a photo shows too much. People then see the important part first.</p><p>The hidden part is still in the file. If it is private, delete it with <strong>Compress Pictures</strong> before you share the file.</p>",
+   "terms": [
+    {
+     "term": "Crop",
+     "say": "To hide the parts of a picture that you do not want to show."
+    },
+    {
+     "term": "Compress Pictures",
+     "say": "A tool that makes picture files smaller. It can also delete the cropped parts."
+    }
+   ],
+   "steps": [
+    "Click the picture, then <strong>Crop</strong>.",
+    "Drag the black handles inwards.",
+    "Click <strong>Crop</strong> again, or press <kbd>Esc</kbd>.",
+    "Now there is space. Make the picture bigger with a corner handle.",
+    "Is the hidden part private? Use Compress Pictures and save."
+   ],
+   "powerpoint": {
+    "path": "Picture Format > Crop",
+    "win": "Esc (to finish)",
+    "note": "Click the picture part of the Crop button. The arrow below it has more choices, such as cropping to the shape of a circle. To delete the hidden parts, click <strong>Compress Pictures</strong>. Check that <strong>Delete cropped areas of pictures</strong> has a tick. Click OK, then save the file. After that you cannot bring the hidden parts back."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/crop-a-picture.svg",
+     "alt": "A picture of a rubbish bin and a dog. A black crop handle at the left is dragged inwards, so the bin is hidden and only the dog is left. Resize changes all of the picture. Crop hides a part of it",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/cropped-parts-stay-in-the-file.svg",
+     "alt": "On the slide you see only the dog. In the file the rubbish bin is still there. To delete it, choose Picture Format, then Compress Pictures, tick Delete cropped areas of pictures, click OK and save",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "What do people see first?",
+    "intro": "<p>Crop this picture so that people look at the owl. Then make it bigger.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Who is awake?",
+       "pics": [
+        {
+         "pic": "owl",
+         "x": 10.93,
+         "y": 5.53,
+         "w": 12.0,
+         "h": 8.0,
+         "alt": "A brown owl on a branch at night"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "crop",
+      "size",
+      "place"
+     ]
+    },
+    "explain": [
+     "More than half of the picture is dark sky.",
+     "After you crop the left side, the owl is the first thing you see.",
+     "Reset Picture & Size brings the sky back, so nothing is lost here."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Cropping off a part of a face",
+     "why": "The photo looks strange, and it is not kind to the person.",
+     "right": "Leave a little space around the head"
+    },
+    {
+     "wrong": "Cropping a photo to hide a private address, and nothing more",
+     "why": "The address can still be in the file.",
+     "right": "Crop, then delete the hidden part with Compress Pictures"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No rubbish",
+     "task": "<p>Crop the rubbish bin away. Keep all of the dog.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A walk with Rex",
+        "pics": [
+         {
+          "pic": "dog",
+          "x": 9.93,
+          "y": 5.6,
+          "w": 14.0,
+          "h": 8.0
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "crop"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A walk with Rex",
+        "pics": [
+         {
+          "pic": "dog",
+          "x": 15.5,
+          "y": 5.6,
+          "w": 8.4,
+          "h": 8.0,
+          "crop": [
+           40,
+           0,
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Hide between 24% and 49% at the left.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the kite",
+     "task": "<p>Crop the tail of the kite away at the bottom. Then make the picture <strong>10 cm</strong> wide.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "A new kite",
+        "body": [
+         "Red, yellow and blue",
+         "It flies very high"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "kite",
+          "x": 21,
+          "y": 7,
+          "w": 6,
+          "h": 8.0,
+          "box": "body2"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "crop",
+       "size",
+       "place"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "A new kite",
+        "body": [
+         "Red, yellow and blue",
+         "It flies very high"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "kite",
+          "x": 19.3,
+          "y": 6,
+          "w": 10,
+          "h": 8.4,
+          "crop": [
+           0,
+           0,
+           0,
+           37
+          ],
+          "box": "body2"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The kite is much bigger than before, and it still fits beside the words.</p>"
+    }
+   ],
+   "remember": [
+    "Crop a picture to show only the part that matters.",
+    "Cropped parts are hidden, not gone. They can stay in the file until you delete them with Compress Pictures."
+   ]
+  },
+  {
+   "id": "alt-text",
+   "lesson": "alt-text",
+   "title": "Alt text",
+   "intro": "<p>Alt text is a short description behind a picture. People who cannot see the picture can listen to it.</p><p>Every picture needs one of two things: <strong>alt text</strong>, or a tick at <strong>Mark as decorative</strong>.</p>",
+   "terms": [
+    {
+     "term": "Alt text",
+     "say": "A short description of a picture. A screen reader reads it aloud."
+    },
+    {
+     "term": "Screen reader",
+     "say": "A program that reads out what is on the screen for people who cannot see it well."
+    },
+    {
+     "term": "Decorative",
+     "say": "Only there to look nice. A decorative picture gives no information."
+    }
+   ],
+   "steps": [
+    "Click the picture, then <strong>Alt Text</strong>.",
+    "Did PowerPoint write something for you? Read it and correct it.",
+    "Say what matters in one or two sentences.",
+    "Does the picture give no information? Tick <strong>Mark as decorative</strong>."
+   ],
+   "powerpoint": {
+    "path": "Picture Format > Alt Text",
+    "mouse": "right-click the picture, then click View Alt Text",
+    "note": "PowerPoint may write alt text for you. Always read it, because it can be wrong."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/alt-text-read-aloud.svg",
+     "alt": "A picture of a giraffe has the alt text: A giraffe stands on green grass in the sun, beside a small tree. A screen reader says it aloud to a person with headphones",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/good-and-weak-alt-text.svg",
+     "alt": "A penguin with a red scarf. Weak alt texts are a file name, Image of a penguin, and the single word Penguin. Good alt text is: A penguin with a red scarf stands on the ice",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The same picture in two talks",
+    "intro": "<p>Open the alt text of both boats. It is different because the talks are different.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Our holiday",
+       "body": [],
+       "pics": [
+        {
+         "pic": "sailboat",
+         "x": 7.87,
+         "y": 5.07,
+         "w": 18.13,
+         "h": 12.09,
+         "alt": "We sailed across the lake in a small boat.",
+         "box": "body"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Parts of a boat",
+       "body": [],
+       "pics": [
+        {
+         "pic": "sailboat",
+         "x": 7.87,
+         "y": 5.07,
+         "w": 18.13,
+         "h": 12.09,
+         "alt": "A sailing boat with one tall mast and two sails: a white one and an orange one.",
+         "box": "body"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "alt"
+     ]
+    },
+    "explain": [
+     "The first talk is about a holiday, so the alt text says what the family did.",
+     "The second talk is about boats, so it names the parts.",
+     "Ask yourself: why is this picture on the slide?"
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Picture of a cat”",
+     "why": "The screen reader says already that it is a picture.",
+     "right": "“A grey cat sleeps on a chair”"
+    },
+    {
+     "wrong": "Marking every picture as decorative to save time",
+     "why": "People who use a screen reader miss important information.",
+     "right": "Only pictures that give no information"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Describe the bicycle",
+     "task": "<p>Write alt text for this bicycle.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "For sale",
+        "pics": [
+         {
+          "pic": "bicycle",
+          "x": 9.93,
+          "y": 4.86,
+          "w": 14,
+          "h": 9.33
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "alt"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "For sale",
+        "pics": [
+         {
+          "pic": "bicycle",
+          "x": 9.93,
+          "y": 4.86,
+          "w": 14,
+          "h": 9.33,
+          "alt": "An orange bicycle with black tyres"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Your words can be different. A buyer wants to know the kind of bicycle and its colour.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two pictures, two answers",
+     "task": "<p>Mark the waves as decorative. Write alt text for the boat.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Learn to sail",
+        "body": [
+         "Starts in May",
+         "No experience needed"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 17.14,
+          "y": 6.32,
+          "w": 14.39,
+          "h": 9.59,
+          "box": "body2"
+         },
+         {
+          "pic": "waves",
+          "x": 3,
+          "y": 16.2,
+          "w": 11,
+          "h": 1.1
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "alt"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Learn to sail",
+        "body": [
+         "Starts in May",
+         "No experience needed"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 17.14,
+          "y": 6.32,
+          "w": 14.39,
+          "h": 9.59,
+          "alt": "A small sailing boat on a lake",
+          "box": "body2"
+         },
+         {
+          "pic": "waves",
+          "x": 3,
+          "y": 16.2,
+          "w": 11,
+          "h": 1.1,
+          "deco": true
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The boat shows what people will learn. The waves only look nice.</p>"
+    }
+   ],
+   "remember": [
+    "Alt text is for people who cannot see the picture. Say what matters in one or two sentences.",
+    "Mark a picture as decorative only when it gives no information."
+   ]
+  },
+  {
+   "id": "pictures-you-are-allowed-to-use",
+   "lesson": "pictures-you-are-allowed-to-use",
+   "title": "Pictures you are allowed to use",
+   "intro": "<p>Most pictures on the web belong to somebody. You need permission to use them.</p><p>There are easy ways to stay safe: use your own pictures, use Stock Images, or use a picture with a Creative Commons licence and give credit.</p>",
+   "terms": [
+    {
+     "term": "Copyright",
+     "say": "The law that lets the maker of a picture decide who may copy and use it."
+    },
+    {
+     "term": "Licence",
+     "say": "Permission that says how you may use someone’s work."
+    },
+    {
+     "term": "Creative Commons",
+     "say": "A set of licences that let you use someone’s work for free if you follow the rules."
+    },
+    {
+     "term": "Stock Images",
+     "say": "A library of pictures inside PowerPoint that you can add to your slides."
+    },
+    {
+     "term": "Credit",
+     "say": "To say who made something that you use."
+    }
+   ],
+   "steps": [
+    "Can you take the photo yourself? Then do that first.",
+    "If not, look in <strong>Stock Images</strong>, or search for Creative Commons pictures.",
+    "Read the licence. What does it let you do?",
+    "Write down what it is, who made it and the licence.",
+    "Put the credit near the picture or on the last slide."
+   ],
+   "powerpoint": {
+    "path": "Insert > Pictures > Online Pictures",
+    "note": "The search can show only pictures with a <strong>Creative Commons</strong> licence. You still have to read the licence of each picture yourself."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/who-owns-a-picture.svg",
+     "alt": "A person with a camera makes a picture of a kite. The maker decides who may use it. You may use your own photos, and a picture when its licence says yes. You may not take any picture that you find online or say that you made it",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/where-to-find-pictures.svg",
+     "alt": "Four places. 1: your own photos and drawings. 2: Stock Images, which you may use on your slides. 3: Creative Commons pictures in Online Pictures, where you read the licence of each picture. 4: any other web page, where you ask the maker first",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/credit-a-picture.svg",
+     "alt": "A slide with a picture of a kite and a small line under it: Photo: Ana Ruiz, CC BY 4.0. The line says what it is, who made it and which licence it has",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A slide with credits",
+    "intro": "<p>Look at the last slide of this talk. Each line says what it is, who made it and the licence. (The names are made up.)</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "two",
+       "title": "Birds at night",
+       "body": [
+        "Owls hunt in the dark"
+       ],
+       "body2": [],
+       "pics": [
+        {
+         "pic": "owl",
+         "x": 17.14,
+         "y": 6.32,
+         "w": 14.39,
+         "h": 9.59,
+         "alt": "A brown owl on a branch at night",
+         "box": "body2"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Picture credits",
+       "body": [
+        "Owl: photo by Lucas Meyer, CC BY 4.0",
+        "Map: drawn by our class"
+       ]
+      }
+     ],
+     "at": 2,
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "The owl has a Creative Commons licence, so the maker is named.",
+     "The class drew the map, so it is their own work.",
+     "All credits are together on one slide, so the other slides stay clean."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Source: the internet”",
+     "why": "It does not name the maker or the licence.",
+     "right": "What it is, who made it, and the licence"
+    },
+    {
+     "wrong": "Cutting a maker's name off a photo",
+     "why": "It hides whose work it is, and the licence may not allow it.",
+     "right": "Leave the name on, or choose another picture"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Write the credit",
+     "task": "<p>The tree is a photo by <strong>Omar Haddad</strong> with the licence <strong>CC BY 4.0</strong>. Type this credit on slide 2: <strong>Tree: photo by Omar Haddad, CC BY 4.0</strong></p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Trees give shade",
+        "body": [
+         "Sit under one in summer"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "tree",
+          "x": 19.15,
+          "y": 5.07,
+          "w": 10.36,
+          "h": 12.09,
+          "alt": "A tree with red fruit",
+          "box": "body2"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Picture credits",
+        "body": []
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "new"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Trees give shade",
+        "body": [
+         "Sit under one in summer"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "tree",
+          "x": 19.15,
+          "y": 5.07,
+          "w": 10.36,
+          "h": 12.09,
+          "alt": "A tree with red fruit",
+          "box": "body2"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Picture credits",
+        "body": [
+         "Tree: photo by Omar Haddad, CC BY 4.0"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It has all three parts: what, who and the licence.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Choose a safe picture",
+     "task": "<p>The maker of this frog photo said <strong>no</strong>. Delete it. Then insert the <strong>Flower</strong>, which is a drawing that you may use.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "By the pond",
+        "body": [
+         "Plants",
+         "Insects"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 17.14,
+          "y": 5.72,
+          "w": 14.39,
+          "h": 10.79,
+          "box": "body2"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "pic"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "By the pond",
+        "body": [
+         "Plants",
+         "Insects"
+        ],
+        "body2": [],
+        "pics": [
+         {
+          "pic": "flower",
+          "x": 19.3,
+          "y": 5.07,
+          "w": 10.08,
+          "h": 12.09,
+          "box": "body2"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>When the answer is no, choose another picture. There is always one.</p>"
+    }
+   ],
+   "remember": [
+    "A picture you find online usually belongs to someone.",
+    "Check that you may use it, and credit the maker if the licence asks."
+   ]
+  }
+ ]
+}

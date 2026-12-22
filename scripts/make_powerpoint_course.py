@@ -7,10 +7,11 @@ from pathlib import Path
 from make_powerpoint_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "powerpoint-course"
-BUILT = {1: "section-1-meet-powerpoint", 2: "section-2-working-with-slides", 3: "section-3-text-on-slides", 4: "section-4-themes-and-backgrounds"}   # section number -> its picture
+BUILT = {1: "section-1-meet-powerpoint", 2: "section-2-working-with-slides", 3: "section-3-text-on-slides", 4: "section-4-themes-and-backgrounds", 5: "section-5-pictures"}   # section number -> its picture
 PRACTICE_TEXT = {2: "It has another mixed-up talk, about starting a book club, so you can do the same jobs in the real program.",
                  3: "It is another talk with too much text, about baking bread, so you can do the same jobs in the real program.",
-                 4: "It is another talk with a mix of looks, about looking after a bike, so you can do the same jobs in the real program."}   # when the practice file is not the project
+                 4: "It is another talk with a mix of looks, about looking after a bike, so you can do the same jobs in the real program.",
+                 5: "It is another talk with picture problems, about a walk around a lake, so you can do the same jobs in the real program."}   # when the practice file is not the project
 SECTIONS = [
     ("Meet PowerPoint", "Find out what slides are for, find your way around the PowerPoint window, type on slides, add new ones, run the slide show and save."),
     ("Working with Slides", "Choose slide layouts, copy, delete and move slides, and plan a talk with one idea on each slide."),
