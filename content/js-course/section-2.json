@@ -1,0 +1,1628 @@
+{
+ "lessons": [
+  {
+   "id": "what-is-a-variable",
+   "title": "What a Variable Is",
+   "summary": "Store a value in a named box, then use the name to get it back.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A labelled box",
+     "html": "<p>A program often needs to keep a value for later, such as a score or a name.</p><p>A variable is a named box that stores a value.</p><!--term--><p>Making a new variable is called declaring it. The word <code>let</code> does this.</p><!--term--><p>Putting a value in the box is called assigning. The sign is <code>=</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Variable",
+       "say": "A named box that stores a value.",
+       "eg": "let score = 10;",
+       "mark": "score"
+      },
+      {
+       "word": "Declare",
+       "say": "To make a new variable.",
+       "eg": "let score;",
+       "mark": "let score;"
+      },
+      {
+       "word": "Assign",
+       "say": "To put a value into a variable with <code>=</code>.",
+       "eg": "score = 10;",
+       "mark": "="
+      }
+     ],
+     "image": {
+      "src": "js-course/js-var-box.svg",
+      "alt": "A variable is a labelled box. The line let score = 10 makes a box with the name score on it and the value 10 inside. Use the name to get the value.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let score = 10;",
+      "console.log(score);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>10</code>, not the word score.</li><li>Change <code>10</code> to <code>25</code> and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "let score = 10;",
+       "say": "Makes a variable called score that holds 10."
+      }
+     ],
+     "remember": [
+      "A variable has a name and a value.",
+      "<code>=</code> puts the value on the right into the name on the left.",
+      "Use the name without quotes to get the value."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the = sign do in let age = 12;?",
+     "options": [
+      "Puts 12 into the variable age",
+      "Checks that age is 12",
+      "Shows 12 in the console",
+      "Puts the word age into 12"
+     ],
+     "answer": 0,
+     "explain": "= assigns: the value on the right goes into the name on the left."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Robo",
+      "name",
+      "\"Robo\"",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "name without quotes means: get the value in the box. The value is Robo.",
+     "predict": true,
+     "code": [
+      "let name = \"Robo\";",
+      "console.log(name);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Store 5 in a variable called cats, then show it.",
+     "code": [
+      "[[let]] cats [[=]] 5;",
+      "console.log([[cats]]);"
+     ],
+     "extra": [
+      "\"cats\"",
+      "==",
+      "Let"
+     ],
+     "explain": "let declares, = assigns, and the name without quotes gets the value."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: quotes round a name",
+     "html": "<p>This should show the value <code>Mars</code>, but it shows the word <code>planet</code>. Fix the bug.</p>",
+     "starter": [
+      "let planet = \"Mars\";",
+      "console.log(\"planet\");"
+     ],
+     "hint": "Quote marks make text. Remove them from inside console.log.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Mars"
+       ],
+       "label": "The console shows Mars",
+       "fail": "The console must show <code>Mars</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "console\\.log\\(\\s*[\"']planet[\"']",
+       "label": "Shows the variable, not the word",
+       "fail": "Use the name with no quotes: <code>console.log(planet);</code>."
+      }
+     ],
+     "solution": [
+      "let planet = \"Mars\";",
+      "console.log(planet);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my pet",
+     "html": "<p>Make a variable called <code>pet</code> that holds the name of an animal. Then show it with <code>console.log(pet);</code>.</p>",
+     "starter": [
+      "// Make pet, then show it"
+     ],
+     "hint": "Write let pet = \"cat\"; then console.log(pet); on the next line.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\blet\\s+pet\\s*=",
+       "label": "Makes a variable called pet with let",
+       "fail": "Write a line like <code>let pet = \"cat\";</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "console\\.log\\(\\s*pet\\s*\\)",
+       "label": "Shows pet",
+       "fail": "Show the variable with <code>console.log(pet);</code>.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let pet = \"cat\";",
+      "console.log(pet);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "let-and-changing",
+   "title": "let and Changing a Value",
+   "summary": "Give a variable a new value without writing let again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A value can change",
+     "html": "<p><code>let</code> makes a variable that you can change.</p><!--term--><p>Giving it a new value is called reassigning. Write the name, <code>=</code> and the new value. Do not write <code>let</code> again.</p><!--term--><p>JavaScript runs from top to bottom, so the variable holds the newest value.</p><p class=\"pc-python\"><strong>If you know Python:</strong> you make a variable by just writing <code>lives = 3</code>. In JavaScript, write <code>let</code> the first time.</p>",
+     "terms": [
+      {
+       "word": "let",
+       "say": "The word that makes a variable you can change.",
+       "eg": "let lives = 3;",
+       "mark": "let"
+      },
+      {
+       "word": "Reassign",
+       "say": "To give a variable a new value.",
+       "eg": "lives = 2;",
+       "mark": "lives = 2;"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-let-change.svg",
+      "alt": "Changing a value. let lives = 3 makes the box, then lives = 2 puts 2 in it instead. let is written only once, and the new value replaces the old one.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let lives = 3;",
+      "console.log(lives);",
+      "lives = 2;",
+      "console.log(lives);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>3</code>, then <code>2</code>.</li><li>Add <code>lives = 1;</code> and another console.log at the end.</li></ul>",
+     "cheat": [
+      {
+       "code": "lives = 2;",
+       "say": "Gives lives a new value."
+      }
+     ],
+     "remember": [
+      "Write <code>let</code> once, when you make the variable.",
+      "To change the value, use the name and <code>=</code>.",
+      "The new value replaces the old one."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line changes the value of a variable called coins?",
+     "options": [
+      "coins = 8;",
+      "let coins = 8;",
+      "\"coins\" = 8;",
+      "8 = coins;"
+     ],
+     "answer": 0,
+     "explain": "Write the name, = and the new value. let is only for making the variable."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "20",
+      "10",
+      "10 then 20",
+      "points"
+     ],
+     "answer": 0,
+     "explain": "points was 10, then it was given 20. Only the newest value is kept.",
+     "predict": true,
+     "code": [
+      "let points = 10;",
+      "points = 20;",
+      "console.log(points);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Make level hold 1, then change it to 2.",
+     "code": [
+      "[[let]] level = 1;",
+      "[[level]] = [[2]];"
+     ],
+     "extra": [
+      "var",
+      "\"level\"",
+      "=="
+     ],
+     "explain": "let is used once. After that, the name alone is enough."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: let twice",
+     "html": "<p>This stops with an error. Press Run, read the yellow box and fix it. The console should show <code>8</code>.</p>",
+     "starter": [
+      "let coins = 5;",
+      "let coins = 8;",
+      "console.log(coins);"
+     ],
+     "hint": "Take let off the second line.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "8"
+       ],
+       "label": "The console shows 8",
+       "fail": "The console must show <code>8</code>, in that order. Check the spelling of the text."
+      }
+     ],
+     "solution": [
+      "let coins = 5;",
+      "coins = 8;",
+      "console.log(coins);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: level up",
+     "html": "<p>The player starts on level 1. Change <code>level</code> to 2 <strong>without</strong> writing let again, then show it.</p>",
+     "starter": [
+      "let level = 1;",
+      "// Change it and show it"
+     ],
+     "hint": "Write level = 2; then console.log(level);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*level\\s*=\\s*2\\b",
+       "label": "Gives level the new value 2",
+       "fail": "Add <code>level = 2;</code> on its own line.",
+       "flags": "m"
+      },
+      {
+       "type": "uses",
+       "word": "console.log",
+       "min": 1,
+       "label": "Shows the variable",
+       "fail": "Show it with <code>console.log(level);</code>."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "2"
+       ],
+       "label": "The console shows 2",
+       "fail": "The console must show <code>2</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let level = 1;",
+      "level = 2;",
+      "console.log(level);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "const-values",
+   "title": "const: Values That Stay the Same",
+   "summary": "Use const for values that must not change.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "const",
+     "html": "<p><code>const</code> is short for constant. It makes a variable that cannot be given a new value.</p><!--term--><p>If your code tries, JavaScript stops with a TypeError.</p><!--term--><p>Use <code>const</code> for things that stay the same, such as the number of days in a week. Some coders write these names in CAPITALS.</p><p class=\"pc-python\"><strong>If you know Python:</strong> Python has no <code>const</code>. A name in capitals only asks people not to change it. JavaScript's <code>const</code> stops them.</p>",
+     "terms": [
+      {
+       "word": "const",
+       "say": "Makes a variable that cannot be given a new value.",
+       "eg": "const DAYS = 7;",
+       "mark": "const"
+      },
+      {
+       "word": "TypeError",
+       "say": "An error from doing something not allowed with a value.",
+       "eg": "DAYS = 8;",
+       "mark": "DAYS = 8;"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-let-const.svg",
+      "alt": "let or const? A let variable can be changed: age goes from 12 to 13. A const cannot: giving DAYS a new value causes a TypeError. Use const unless the value must change.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "const DAYS = 7;",
+      "console.log(DAYS);",
+      "DAYS = 8;"
+     ],
+     "after": "<ul><li>Try it and press Run. <code>7</code> is shown, then line 3 causes a TypeError.</li><li>Delete line 3 and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "const DAYS = 7;",
+       "say": "A value that cannot be changed."
+      }
+     ],
+     "remember": [
+      "A <code>const</code> needs a value when you make it.",
+      "Giving a <code>const</code> a new value causes a TypeError.",
+      "Use <code>const</code> unless the value needs to change, then use <code>let</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value is best stored with const?",
+     "options": [
+      "The number of months in a year",
+      "A player's score",
+      "The lives left in a game",
+      "A timer counting down"
+     ],
+     "answer": 0,
+     "explain": "A year always has 12 months. The others change while a program runs."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "3, then a TypeError",
+      "4",
+      "3, then 4",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "Line 2 shows 3. Line 3 tries to change a const, so the program stops with a TypeError.",
+     "predict": true,
+     "code": [
+      "const SIDES = 3;",
+      "console.log(SIDES);",
+      "SIDES = 4;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "The name stays the same but the score changes.",
+     "code": [
+      "[[const]] player = \"Ana\";",
+      "[[let]] score = 0;",
+      "score = 10;"
+     ],
+     "extra": [
+      "var",
+      "Const"
+     ],
+     "explain": "const for the value that stays, let for the value that changes."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong word",
+     "html": "<p>This should show <code>5</code> then <code>6</code>. Run it, read the yellow box and fix line 1.</p>",
+     "starter": [
+      "const apples = 5;",
+      "console.log(apples);",
+      "apples = 6;",
+      "console.log(apples);"
+     ],
+     "hint": "apples needs to change, so it should not be a const.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "5",
+        "6"
+       ],
+       "label": "The console shows 5, then 6",
+       "fail": "The console must show <code>5</code>, then <code>6</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      }
+     ],
+     "solution": [
+      "let apples = 5;",
+      "console.log(apples);",
+      "apples = 6;",
+      "console.log(apples);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my birth month",
+     "html": "<p>Make a <code>const</code> called <code>MONTH</code> that holds the month you were born, as a string. Show it.</p>",
+     "starter": [
+      "// Make MONTH, then show it"
+     ],
+     "hint": "Write const MONTH = \"May\"; then console.log(MONTH);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bconst\\s+MONTH\\s*=\\s*[\"'`]",
+       "label": "Makes a const called MONTH with a string",
+       "fail": "Write a line like <code>const MONTH = \"May\";</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "console\\.log\\(\\s*MONTH\\s*\\)",
+       "label": "Shows MONTH",
+       "fail": "Add <code>console.log(MONTH);</code>.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "const MONTH = \"May\";",
+      "console.log(MONTH);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "naming-variables",
+   "title": "Naming Rules and camelCase",
+   "summary": "Choose names that JavaScript accepts and people understand.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The rules",
+     "html": "<p>The word you choose for a variable is its name. Good names say what is stored.</p><!--term--><p>A name can use letters, digits, <code>_</code> and <code>$</code>. It cannot start with a digit or have a space.</p><p>JavaScript keeps some words for itself, such as <code>let</code> and <code>const</code>. These are keywords.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Variable name",
+       "say": "The word you choose to label a variable.",
+       "eg": "let age = 13;",
+       "mark": "age"
+      },
+      {
+       "word": "Keyword",
+       "say": "A word JavaScript keeps for itself, such as <code>let</code>.",
+       "eg": "const",
+       "mark": "const"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-names.svg",
+      "alt": "Naming rules and camelCase. topScore joins top and Score, with a capital for the second word. age, topScore and player2 are allowed. 2player, top score and const are not. score and Score are different names.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let age = 13;",
+      "let player2 = \"Ana\";",
+      "console.log(age);",
+      "console.log(player2);"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Change <code>player2</code> to <code>2player</code> on both lines and run it to see the error.</li></ul>",
+     "cheat": [
+      {
+       "code": "player2",
+       "say": "A digit is fine, but not first."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "camelCase",
+     "html": "<p>For two words, coders use camelCase: no space, and a capital for each word after the first, like <code>topScore</code>.</p><!--term--><p>JavaScript is case-sensitive, so <code>score</code> and <code>Score</code> are two different names.</p><!--term--><p class=\"pc-python\"><strong>If you know Python:</strong> you may write <code>top_score</code>. JavaScript coders usually write <code>topScore</code>.</p>",
+     "terms": [
+      {
+       "word": "camelCase",
+       "say": "Joined words, with a capital for each word after the first.",
+       "eg": "let topScore = 50;",
+       "mark": "topScore"
+      },
+      {
+       "word": "Case-sensitive",
+       "say": "Capital and small letters count as different.",
+       "eg": "score and Score",
+       "mark": "Score"
+      }
+     ],
+     "code": [
+      "let topScore = 50;",
+      "console.log(topScore);"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Change the second line to <code>topscore</code> and run it again. Read the error.</li></ul>",
+     "cheat": [
+      {
+       "code": "topScore",
+       "say": "camelCase: two words joined."
+      }
+     ],
+     "remember": [
+      "Names cannot have spaces or start with a number.",
+      "You cannot use a keyword as a name.",
+      "<code>score</code> and <code>Score</code> are two different names.",
+      "Choose names that say what is stored."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which name is allowed?",
+     "options": [
+      "myAge",
+      "my age",
+      "2cool",
+      "const"
+     ],
+     "answer": 0,
+     "explain": "myAge has no space, does not start with a digit and is not a keyword."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which name is written in camelCase?",
+     "options": [
+      "highScore",
+      "Highscore",
+      "high_score",
+      "HIGHSCORE"
+     ],
+     "answer": 0,
+     "explain": "camelCase starts small, and each new word starts with a capital."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "A ReferenceError",
+      "7",
+      "Goals",
+      "goals"
+     ],
+     "answer": 0,
+     "explain": "goals and Goals are different names, and Goals was never made.",
+     "predict": true,
+     "code": [
+      "let goals = 7;",
+      "console.log(Goals);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the camelCase name for 'first name'.",
+     "code": [
+      "let [[firstName]] = \"Lee\";",
+      "console.log([[firstName]]);"
+     ],
+     "extra": [
+      "firstname",
+      "first name",
+      "FirstName"
+     ],
+     "explain": "The first word is all small letters, and the next starts with a capital."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a space in a name",
+     "html": "<p>This stops with an error. Fix the name using camelCase, so the console shows <code>90</code>.</p>",
+     "starter": [
+      "let best time = 90;",
+      "console.log(best time);"
+     ],
+     "hint": "Join the words as bestTime on both lines.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "90"
+       ],
+       "label": "The console shows 90",
+       "fail": "The console must show <code>90</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bbestTime\\b",
+       "label": "Uses the name bestTime",
+       "fail": "Call the variable <code>bestTime</code>.",
+       "flags": ""
+      }
+     ],
+     "solution": [
+      "let bestTime = 90;",
+      "console.log(bestTime);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: favourite food",
+     "html": "<p>Store your favourite food in a variable with the camelCase name <code>favouriteFood</code>, then show it.</p>",
+     "starter": [
+      "// favourite food"
+     ],
+     "hint": "Write let favouriteFood = \"pasta\"; then console.log(favouriteFood);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\b(let|const)\\s+favou?riteFood\\s*=",
+       "label": "Makes favouriteFood",
+       "fail": "Write a line like <code>let favouriteFood = \"pasta\";</code>.",
+       "flags": ""
+      },
+      {
+       "type": "code_has",
+       "pattern": "console\\.log\\(\\s*favou?riteFood\\s*\\)",
+       "label": "Shows favouriteFood",
+       "fail": "Add <code>console.log(favouriteFood);</code>.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let favouriteFood = \"pasta\";",
+      "console.log(favouriteFood);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "joining-text",
+   "title": "Joining Text with +",
+   "summary": "Build sentences from strings and variables.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Concatenation",
+     "html": "<p>With numbers, <code>+</code> adds. With strings, <code>+</code> joins them end to end. This is called concatenation.</p><!--term--><p><code>+</code> adds no spaces for you. Put a space inside the quotes.</p>",
+     "terms": [
+      {
+       "word": "Concatenation",
+       "say": "Joining strings end to end with <code>+</code>.",
+       "eg": "\"Hi \" + name",
+       "mark": "+"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-join.svg",
+      "alt": "Joining text with +. The string Hi and a space, plus the variable name holding Sam, shows Hi Sam in the console.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let name = \"Sam\";",
+      "console.log(\"Hi \" + name);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>Hi Sam</code>.</li><li>Remove the space after Hi and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "\"Hi \" + name",
+       "say": "Joins text and a variable."
+      }
+     ],
+     "remember": [
+      "<code>+</code> adds numbers but joins strings.",
+      "A string <code>+</code> a number makes a string.",
+      "Put spaces inside the quotes where you want them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does \"Sun\" + \"day\" make?",
+     "options": [
+      "Sunday",
+      "Sun day",
+      "Sun+day",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "+ joins the strings with no space between them."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "53",
+      "8",
+      "5 3",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "\"5\" is a string, so + joins 3 on to it: 53.",
+     "predict": true,
+     "code": [
+      "console.log(\"5\" + 3);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Show Hello Kim, with a space.",
+     "code": [
+      "let who = \"Kim\";",
+      "console.log([[\"Hello \"]] [[+]] [[who]]);"
+     ],
+     "extra": [
+      "\"Hello\"",
+      "\"who\"",
+      "&"
+     ],
+     "explain": "The space goes inside the quotes, and who has no quotes."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: words stuck together",
+     "html": "<p>This shows <code>I likeTea</code>. Fix it so it shows <code>I like Tea</code>.</p>",
+     "starter": [
+      "let tea = \"Tea\";",
+      "console.log(\"I like\" + tea);"
+     ],
+     "hint": "Add a space inside the quotes, after like.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "I like Tea"
+       ],
+       "label": "The console shows I like Tea",
+       "fail": "The console must show <code>I like Tea</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "uses",
+       "word": "console.log",
+       "min": 1,
+       "label": "Uses console.log",
+       "fail": "Show the sentence with <code>console.log</code>."
+      }
+     ],
+     "solution": [
+      "let tea = \"Tea\";",
+      "console.log(\"I like \" + tea);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: full name",
+     "html": "<p>Join <code>first</code> and <code>last</code> with a space between them. The console should show <code>Ada Lovelace</code>.</p>",
+     "starter": [
+      "let first = \"Ada\";",
+      "let last = \"Lovelace\";",
+      "// Show the full name"
+     ],
+     "hint": "Write let full = first + \" \" + last; then console.log(full);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "first\\s*\\+|\\+\\s*first",
+       "label": "Joins the variables with +",
+       "fail": "Use <code>+</code> with <code>first</code> and <code>last</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Ada Lovelace"
+       ],
+       "label": "The console shows Ada Lovelace",
+       "fail": "The console must show <code>Ada Lovelace</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let first = \"Ada\";",
+      "let last = \"Lovelace\";",
+      "let full = first + \" \" + last;",
+      "console.log(full);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "template-strings",
+   "title": "Template Strings",
+   "summary": "Put variables and sums inside a string with backticks and ${ }.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Backticks and ${ }",
+     "html": "<p>A template string is an easier way to build a sentence.</p><!--term--><p>It goes inside backticks, not quote marks. Look for the backtick key at the top left of many keyboards. On a phone, hold the quote key or look in the symbols.</p><!--term--><p>Inside it, <code>${ }</code> is a gap. JavaScript fills it with the value of a variable or a sum.</p><!--term--><p class=\"pc-python\"><strong>If you know Python:</strong> this is like an f-string: <code>f\"Hi {name}\"</code>. JavaScript uses backticks and <code>${ }</code>.</p>",
+     "terms": [
+      {
+       "word": "Template string",
+       "say": "A string in backticks that can hold variables.",
+       "eg": "`Hi ${name}`",
+       "mark": "`Hi ${name}`"
+      },
+      {
+       "word": "Backtick",
+       "say": "The <code>`</code> mark used around a template string.",
+       "eg": "`Hello`",
+       "mark": "`"
+      },
+      {
+       "word": "Placeholder",
+       "say": "A <code>${ }</code> gap that is filled with a value.",
+       "eg": "${name}",
+       "mark": "${name}"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-template.svg",
+      "alt": "Template strings. A string in backticks holds the placeholder ${name}. name holds Sam, so the console shows Hi Sam! In normal quotes, the placeholder stays as plain text.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let name = \"Sam\";",
+      "console.log(`Hi ${name}!`);",
+      "console.log(`Sum: ${2 + 3}`);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>Hi Sam!</code> and <code>Sum: 5</code>.</li><li>Change the name and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "`Hi ${name}`",
+       "say": "A template string with a variable."
+      }
+     ],
+     "remember": [
+      "Use backticks, not quote marks.",
+      "Put a variable or a sum inside <code>${ }</code>.",
+      "In normal quotes, <code>${ }</code> is shown as plain text."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which marks go round a template string?",
+     "options": [
+      "Backticks `",
+      "Double quotes \"",
+      "Round brackets ( )",
+      "Curly brackets { }"
+     ],
+     "answer": 0,
+     "explain": "Only backticks make a template string."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Age: ${age}",
+      "Age: 12",
+      "12",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "Normal quote marks do not fill the gap, so it is shown as plain text.",
+     "predict": true,
+     "code": [
+      "let age = 12;",
+      "console.log(\"Age: ${age}\");"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Show Level 4 using a template string.",
+     "code": [
+      "let level = 4;",
+      "console.log([[`]]Level [[${level}]][[`]]);"
+     ],
+     "extra": [
+      "\"",
+      "{level}",
+      "'"
+     ],
+     "explain": "Backticks go at both ends, and the gap is ${ }."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: wrong quote marks",
+     "html": "<p>This should show <code>2 dogs</code>. Fix the bug.</p>",
+     "starter": [
+      "let dogs = 2;",
+      "console.log(\"${dogs} dogs\");"
+     ],
+     "hint": "Change both double quotes to backticks.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "2 dogs"
+       ],
+       "label": "The console shows 2 dogs",
+       "fail": "The console must show <code>2 dogs</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "uses",
+       "word": "template",
+       "min": 1,
+       "label": "Uses a template string",
+       "fail": "Put the sentence inside backticks."
+      }
+     ],
+     "solution": [
+      "let dogs = 2;",
+      "console.log(`${dogs} dogs`);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ticket",
+     "html": "<p>Use a <strong>template string</strong> and the two variables to show <code>Seat 7C</code>.</p>",
+     "starter": [
+      "let seat = 7;",
+      "let row = \"C\";",
+      "// Show the ticket"
+     ],
+     "hint": "Write let t = `Seat ${seat}${row}`; then console.log(t);",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "template",
+       "min": 1,
+       "label": "Uses a template string",
+       "fail": "Put the sentence inside backticks."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\$\\{\\s*seat\\s*\\}[^`]*\\$\\{\\s*row\\s*\\}",
+       "label": "Uses both variables in gaps",
+       "fail": "Use <code>${seat}</code> and <code>${row}</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "Seat 7C"
+       ],
+       "label": "The console shows Seat 7C",
+       "fail": "The console must show <code>Seat 7C</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let seat = 7;",
+      "let row = \"C\";",
+      "let t = `Seat ${seat}${row}`;",
+      "console.log(t);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maths-with-variables",
+   "title": "Maths with Variables, % and ++",
+   "summary": "Do sums with variables, find remainders and add 1.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Sums with variables",
+     "html": "<p>A variable can be used in a sum, and the answer can go into another variable.</p>",
+     "code": [
+      "let price = 4;",
+      "let count = 3;",
+      "let total = price * count;",
+      "console.log(total);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>12</code>.</li><li>Change <code>count</code> to 5 and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "total = price * count;",
+       "say": "Stores the answer of a sum."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "% and ++",
+     "html": "<p><code>%</code> gives the remainder: what is left over after dividing.</p><!--term--><p><code>++</code> adds 1 to a variable. This is called incrementing.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Remainder",
+       "say": "What is left over after dividing, found with <code>%</code>.",
+       "eg": "17 % 5",
+       "mark": "%"
+      },
+      {
+       "word": "Increment",
+       "say": "To add 1 to a variable, using <code>++</code>.",
+       "eg": "score++;",
+       "mark": "++"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-remainder.svg",
+      "alt": "Remainder and ++. 17 sweets make 3 groups of 5 with 2 left over, so 17 % 5 is 2. 8 % 2 is 0, so 8 is even; 7 % 2 is 1, so 7 is odd. count++ adds 1 to count.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "console.log(17 % 5);",
+      "let score = 4;",
+      "score++;",
+      "console.log(score);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>2</code>, then <code>5</code>.</li><li>Try <code>10 % 2</code> and <code>11 % 2</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "17 % 5",
+       "say": "Remainder: 2."
+      },
+      {
+       "code": "score++;",
+       "say": "Adds 1 to score."
+      }
+     ],
+     "remember": [
+      "<code>17 % 5</code> is <code>2</code>.",
+      "<code>n % 2</code> is <code>0</code> when <code>n</code> is an even whole number.",
+      "<code>count++</code> adds 1 to <code>count</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is 14 % 4?",
+     "options": [
+      "2",
+      "3",
+      "3.5",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "4 goes into 14 three times, making 12. There are 2 left over."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "8",
+      "7",
+      "6",
+      "71"
+     ],
+     "answer": 0,
+     "explain": "n starts at 6 and ++ is used twice, so it becomes 8.",
+     "predict": true,
+     "code": [
+      "let n = 6;",
+      "n++;",
+      "n++;",
+      "console.log(n);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Share 20 sweets between 6 people and find how many are left.",
+     "code": [
+      "let sweets = 20;",
+      "let left = sweets [[%]] 6;",
+      "console.log([[left]]);"
+     ],
+     "extra": [
+      "/",
+      "-",
+      "\"left\""
+     ],
+     "explain": "% gives what is left over: 2."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: minus, not remainder",
+     "html": "<p>23 eggs go in boxes of 6. This should show how many eggs are left over.</p>",
+     "starter": [
+      "let eggs = 23;",
+      "console.log(eggs - 6);"
+     ],
+     "hint": "Use % to find the remainder.",
+     "checks": [
+      {
+       "type": "output",
+       "lines": [
+        "5"
+       ],
+       "label": "The console shows 5",
+       "fail": "The console must show <code>5</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "code_has",
+       "pattern": "eggs\\s*%\\s*6",
+       "label": "Finds the remainder with %",
+       "fail": "Write <code>eggs % 6</code>.",
+       "flags": ""
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let eggs = 23;",
+      "console.log(eggs % 6);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: cinema",
+     "html": "<p>Tickets cost 6 and 4 friends go. Store the answer of <code>ticket * friends</code> in <code>total</code> and show it.</p>",
+     "starter": [
+      "let ticket = 6;",
+      "let friends = 4;",
+      "// Work out the total"
+     ],
+     "hint": "Write let total = ticket * friends; then console.log(total);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "total\\s*=\\s*(ticket\\s*\\*\\s*friends|friends\\s*\\*\\s*ticket)",
+       "label": "Stores the sum in total",
+       "fail": "Write <code>let total = ticket * friends;</code>.",
+       "flags": ""
+      },
+      {
+       "type": "output",
+       "lines": [
+        "24"
+       ],
+       "label": "The console shows 24",
+       "fail": "The console must show <code>24</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let ticket = 6;",
+      "let friends = 4;",
+      "let total = ticket * friends;",
+      "console.log(total);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "typeof-and-number",
+   "title": "typeof and Number()",
+   "summary": "Check the type of a value and change text into a number.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "typeof",
+     "html": "<p><code>typeof</code> tells you what type a value is, such as <code>string</code> or <code>number</code>.</p><!--term--><p><code>true</code> and <code>false</code> have the type <code>boolean</code>. You will use them in Section 3.</p>",
+     "terms": [
+      {
+       "word": "typeof",
+       "say": "Tells you what type a value is.",
+       "eg": "typeof \"5\"",
+       "mark": "typeof"
+      }
+     ],
+     "code": [
+      "console.log(typeof \"5\");",
+      "console.log(typeof 5);",
+      "console.log(typeof true);"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>string</code>, <code>number</code> and <code>boolean</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "typeof \"5\"",
+       "say": "Gives string."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Number()",
+     "html": "<p>Text such as <code>\"5\"</code> joins instead of adding. <code>Number()</code> changes it into a number.</p><!--term--><p>If it cannot, you get <code>NaN</code>, which means Not a Number.</p><!--term--><p class=\"pc-python\"><strong>If you know Python:</strong> <code>typeof</code> is like <code>type()</code>, and <code>Number()</code> is like <code>int()</code> or <code>float()</code>.</p>",
+     "terms": [
+      {
+       "word": "Number()",
+       "say": "Changes a value, such as text, into a number.",
+       "eg": "Number(\"5\")",
+       "mark": "Number"
+      },
+      {
+       "word": "NaN",
+       "say": "\"Not a Number\": the result when a number cannot be made.",
+       "eg": "Number(\"ten\")",
+       "mark": "Number(\"ten\")"
+      }
+     ],
+     "image": {
+      "src": "js-course/js-typeof.svg",
+      "alt": "typeof and Number(). typeof \"5\" is string, typeof 5 is number and typeof true is boolean. Number(\"5\") gives the number 5, but Number(\"ten\") gives NaN.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "let text = \"5\";",
+      "console.log(text + 2);",
+      "console.log(Number(text) + 2);",
+      "console.log(Number(\"ten\"));"
+     ],
+     "after": "<ul><li>Try it and press Run. The console shows <code>52</code>, <code>7</code> and <code>NaN</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "Number(\"5\")",
+       "say": "Text to number."
+      }
+     ],
+     "remember": [
+      "<code>typeof</code> gives answers such as <code>\"string\"</code> or <code>\"number\"</code>.",
+      "Change text to a number before you do maths with it.",
+      "<code>Number(\"ten\")</code> gives <code>NaN</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does typeof \"42\" give?",
+     "options": [
+      "string",
+      "number",
+      "boolean",
+      "42"
+     ],
+     "answer": 0,
+     "explain": "The quote marks make it text, even though it has digits."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "10",
+      "55",
+      "NaN",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "Number() changes \"5\" into 5 first, so 5 + 5 is 10.",
+     "predict": true,
+     "code": [
+      "let a = \"5\";",
+      "console.log(Number(a) + 5);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Add 1 to the age stored as text.",
+     "code": [
+      "let age = \"12\";",
+      "let n = [[Number]](age);",
+      "console.log(n [[+]] 1);"
+     ],
+     "extra": [
+      "typeof",
+      "number",
+      "-"
+     ],
+     "explain": "Number() makes 12 from \"12\", so + adds."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: joined, not added",
+     "html": "<p>This should show <code>30</code>, but it shows <code>1020</code>. Fix it with <code>Number()</code>.</p>",
+     "starter": [
+      "let a = \"10\";",
+      "let b = \"20\";",
+      "console.log(a + b);"
+     ],
+     "hint": "Make let x = Number(a); and let y = Number(b); then show x + y.",
+     "checks": [
+      {
+       "type": "output",
+       "lines": [
+        "30"
+       ],
+       "label": "The console shows 30",
+       "fail": "The console must show <code>30</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "uses",
+       "word": "Number",
+       "min": 2,
+       "label": "Uses Number() on both",
+       "fail": "Use <code>Number(a)</code> and <code>Number(b)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let a = \"10\";",
+      "let b = \"20\";",
+      "let x = Number(a);",
+      "let y = Number(b);",
+      "console.log(x + y);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: next year",
+     "html": "<p><code>year</code> is stored as text. Change it with <code>Number()</code>, add 1 and show the answer.</p>",
+     "starter": [
+      "let year = \"2030\";",
+      "// Show the next year"
+     ],
+     "hint": "Write console.log(Number(year) + 1);",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "Number",
+       "min": 1,
+       "label": "Uses Number()",
+       "fail": "Use <code>Number(year)</code>."
+      },
+      {
+       "type": "output",
+       "lines": [
+        "2031"
+       ],
+       "label": "The console shows 2031",
+       "fail": "The console must show <code>2031</code>, in that order. Check the spelling of the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "let year = \"2030\";",
+      "console.log(Number(year) + 1);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Check what you know about variables, then build a Pocket money planner.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 2 review",
+     "html": "<p>Time to check what you have learned in Section 2.</p><ol><li>Answer six quiz questions.</li><li>Fill in the gaps in one piece of code.</li><li>Build the section project: Pocket money planner.</li></ol>",
+     "image": {
+      "src": "js-course/js-let-const.svg",
+      "alt": "let or const? A let variable can be changed: age goes from 12 to 13. A const cannot: giving DAYS a new value causes a TypeError. Use const unless the value must change.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Use <code>const</code> for fixed values and <code>let</code> for values that change.",
+      "Clear variable names make code easier to read and fix."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You write let again each time you change a variable.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "let makes the variable once. After that, use the name and =."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line makes a value that cannot be changed?",
+     "options": [
+      "const WEEKS = 52;",
+      "let weeks = 52;",
+      "weeks = 52;",
+      "typeof 52;"
+     ],
+     "answer": 0,
+     "explain": "const stops the value being changed."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which name is allowed?",
+     "options": [
+      "totalCost",
+      "total cost",
+      "1total",
+      "let"
+     ],
+     "answer": 0,
+     "explain": "No spaces, no digit first and no keywords."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "I am 9",
+      "I am ${age}",
+      "I am age",
+      "9"
+     ],
+     "answer": 0,
+     "explain": "Backticks fill the gap with the value.",
+     "predict": true,
+     "code": [
+      "let age = 9;",
+      "console.log(`I am ${age}`);"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is 9 % 3?",
+     "options": [
+      "0",
+      "3",
+      "1",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "3 goes into 9 exactly, so nothing is left."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the console shows. Choose your answer, then run the code to check.",
+     "options": [
+      "22",
+      "4",
+      "NaN",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "Both are strings, so + joins them.",
+     "predict": true,
+     "code": [
+      "console.log(\"2\" + \"2\");"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Save 3 each week and count the weeks.",
+     "code": [
+      "[[const]] SAVE = 3;",
+      "[[let]] weeks = 4;",
+      "weeks[[++]];",
+      "console.log(SAVE [[*]] weeks);"
+     ],
+     "extra": [
+      "var",
+      "--",
+      "%"
+     ],
+     "explain": "const stays, let changes, ++ adds 1 and * multiplies."
+    },
+    {
+     "type": "code",
+     "title": "Project: Pocket money planner",
+     "html": "<p>Plan how much money you can save.</p><ul><li>Keep your weekly pocket money in a <code>const</code>.</li><li>Keep your weekly spending in a <code>let</code>.</li><li>Work out what you save each week.</li><li>Work out what you save in 4 weeks.</li><li>Show at least two lines, using a <strong>template string</strong>.</li></ul><p><strong>Extra challenge:</strong> use <code>%</code> to find the money left after buying things that cost 7 each.</p>",
+     "starter": [
+      "// Pocket money planner",
+      "const money = 10;"
+     ],
+     "hint": "Add let spend = 4; then let save = money - spend; then console.log(`Week: ${save}`); then do the same with let all = save * 4;",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "const",
+       "min": 1,
+       "label": "Uses const",
+       "fail": "Keep your pocket money in a <code>const</code>."
+      },
+      {
+       "type": "uses",
+       "word": "let",
+       "min": 1,
+       "label": "Uses let",
+       "fail": "Keep your spending in a <code>let</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "[A-Za-z_$][\\w$]*\\s*-\\s*[A-Za-z_$]",
+       "label": "Works out the savings with -",
+       "fail": "Take your spending away from your money, using the variable names.",
+       "flags": "i"
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\*\\s*4\\b|\\b4\\s*\\*",
+       "label": "Works out 4 weeks",
+       "fail": "Multiply your weekly saving by 4.",
+       "flags": "i"
+      },
+      {
+       "type": "uses",
+       "word": "template",
+       "min": 1,
+       "label": "Uses a template string",
+       "fail": "Show a sentence inside backticks with <code>${ }</code>."
+      },
+      {
+       "type": "output",
+       "min": 2,
+       "label": "The console shows at least two lines",
+       "fail": "Show the weekly saving and the 4 week total."
+      },
+      {
+       "type": "no_var",
+       "label": "Uses let or const, not var",
+       "fail": "Use <code>let</code> or <code>const</code> instead of <code>var</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your code stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "// Pocket money planner",
+      "const money = 10;",
+      "let spend = 4;",
+      "let save = money - spend;",
+      "console.log(`Week: ${save}`);",
+      "let all = save * 4;",
+      "console.log(`In 4: ${all}`);"
+     ],
+     "project": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Remainder and ++. 17 sweets make 3 groups of 5 with 2 left over, so 17 % 5 is 2. 8 % 2 is 0, so 8 is even; 7 % 2 is 1, so 7 is odd. count++ adds 1 to count.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Remainder % and ++</text>
+  <text x="320" y="82" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">17 % 5: share 17 sweets between 5</text>
+  <rect x="40" y="98" width="130" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="57" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="81" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="105" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="129" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="153" cy="126" r="9" fill="#1d4ed8"/>
+  <rect x="190" y="98" width="130" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="207" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="231" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="255" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="279" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="303" cy="126" r="9" fill="#1d4ed8"/>
+  <rect x="340" y="98" width="130" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="357" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="381" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="405" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="429" cy="126" r="9" fill="#1d4ed8"/>
+  <circle cx="453" cy="126" r="9" fill="#1d4ed8"/>
+  <rect x="490" y="98" width="110" height="56" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="521" cy="126" r="9" fill="#b91c1c"/>
+  <circle cx="569" cy="126" r="9" fill="#b91c1c"/>
+  <text x="255" y="182" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">3 full groups</text>
+  <text x="545" y="182" font-size="19" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">2 left</text>
+  <text x="320" y="222" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">17 % 5 = 2</text>
+  <rect x="20" y="246" width="290" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165.0" y="280" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Even or odd?</text>
+  <text x="165.0" y="312" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">8 % 2 = 0  even</text>
+  <text x="165.0" y="340" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">7 % 2 = 1  odd</text>
+  <rect x="330" y="246" width="290" height="120" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475.0" y="280" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">count++;</text>
+  <text x="475.0" y="312" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">adds 1 to count</text>
+  <text x="475.0" y="340" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">4 becomes 5</text>
+  <text x="320" y="420" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">% gives what is left over after dividing.</text>
+</svg>
