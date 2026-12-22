@@ -92,7 +92,8 @@ function setupSearch(cfg) {
   // one list appears for narrowing to a unit (or a blog category). Each button shows how many results it has.
 
   var filters = { area: "all", unit: "" };
-  var FIXED_LABELS = { lessons: "Lessons", tests: "Tests", news: "News", blog: "Blog" };
+  var FIXED_LABELS = { lessons: "Lessons", tests: "Tests", news: "News", blog: "Blog",
+    "python-course": "Online Courses" };   // this area holds every online course, not only Python
   var AREA_ORDER = ["lessons", "tests", "news"];   // then the blog
   var areas = [];          // [{ key, label, button, count }]
   var chipRow = null, unitWrap = null, unitSelect = null, filtersBuilt = false;
