@@ -7505,11 +7505,10 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
 .bc-page { --bc-snow: #eaf5ff; --bc-snow-2: #dcecfb; --bc-line: #ffffff; --bc-ink: #0f2a44;
   --bc-arrow: #1f6fc5; --bc-arrow-edge: #154f8d; --bc-gift: #c62f3a; --bc-gift-edge: #8f1f28;
   --bc-repeat: #f59e0b; --bc-repeat-edge: #b45309; --bc-go: #2b8a45; --bc-go-edge: #1c5e2f; --bc-star: #f59e0b; }
-.bc-card, .bc-app, .bc-grownups { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
+.bc-card, .bc-app { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
 .bc-card { padding: 16px 20px; margin: 16px 0; }
 .bc-card h2 { margin-top: 0; }
 .bc-head h1 { margin-bottom: 4px; }
-.course-card.bc-head { margin-bottom: 16px; }     /* the same gap as the white cards on the rest of the site */
 
 .bc-app { position: relative; min-height: 470px; padding: 12px; margin: 16px 0; scroll-margin-top: calc(var(--brand-h) + 8px); }
 .bc-dots { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 10px; padding: 0; }
@@ -7677,9 +7676,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-section-progress, .bc-section-text .pc-soon { margin: 2px 0 0; font-size: .95rem; color: var(--text-muted); align-self: flex-start; }
 
 /* Grown-ups settings and corner */
-.bc-grownups { margin: 16px 0; padding: 0; }
-.bc-grownups summary { padding: 14px 18px; font-weight: 700; cursor: pointer; min-height: 48px; }
-.bc-grownups-body { padding: 0 18px 12px; }
+.bc-grownups { margin: 16px 0; }     /* looks come from .xl-selfcheck, the purple "Check what you know" card */
 .bc-setting { border: 0; padding: 0; margin: 0 0 12px; }
 .bc-setting legend { font-weight: 700; margin-bottom: 4px; padding: 0; }
 .bc-setting label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 16px 4px 0; min-height: 36px; }
@@ -9666,3 +9663,11 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 :root[data-theme="dark"] .lb-cell.is-wrong::after { color: #f87171; }
 :root[data-theme="dark"] .lb-cell.is-right { border-color: #4ade80; }
 @media print { .lb-bar, .lb-edit, .lb-tools, .lb .lg-bits, .lb-swipe, .lb-tip, .lb .pc-reset-row, .lb .lb-why { display: none !important; } }
+
+/* ---------- Pip pages: one white card, sections split by a dividing line, breadcrumb at the bottom ---------- */
+.bc-one > .bc-app, .bc-one > .bc-card { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; margin: 16px 0 0; padding: 16px 0 0; }
+.bc-one > :has(+ .bc-grownups) { padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.bc-one > .breadcrumb--bottom, .bc-home > .breadcrumb--bottom { border-top: 1px solid var(--border); margin: 16px 0 -6px; padding-top: 6px; }
+main:has(> .bc-page:last-child) { padding-bottom: 24px; }
+@media (max-width: 767.98px) { .course-card.bc-one { padding: 12px 8px; } }     /* less side padding, so the board stays wide on phones */
+.bc-grownups > summary h3 { font-size: 1.15rem; line-height: 1.3; }
