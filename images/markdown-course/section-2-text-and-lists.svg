@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A finished page with a line of bold and italic text, a bullet list, a numbered list and a quote with a bar beside it, next to the marks **, *, -, 1. and &gt; that make them</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="14" y="40" width="92" height="266" rx="8" fill="#0b1220" stroke="#334155" stroke-width="2"/>
+  <text x="60" y="90" font-size="23" text-anchor="middle" fill="#fcd34d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">** *</text>
+  <path d="M112 82H140" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="60" y="142" font-size="23" text-anchor="middle" fill="#fcd34d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">-</text>
+  <path d="M112 134H140" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="60" y="208" font-size="23" text-anchor="middle" fill="#fcd34d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">1.</text>
+  <path d="M112 200H140" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="60" y="274" font-size="23" text-anchor="middle" fill="#fcd34d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">&gt;</text>
+  <path d="M112 266H140" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="150" y="40" width="316" height="266" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M151.5 62V49a7.5 7.5 0 0 1 7.5 -7.5H457a7.5 7.5 0 0 1 7.5 7.5V62Z" fill="#e2e8f0" stroke="none"/>
+  <path d="M150 62H466" stroke="#475569" stroke-width="2"/>
+  <circle cx="164" cy="51.0" r="4.5" fill="#ef4444"/>
+  <circle cx="180" cy="51.0" r="4.5" fill="#f59e0b"/>
+  <circle cx="196" cy="51.0" r="4.5" fill="#22c55e"/>
+  <text x="170" y="92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700">Bold</text>
+  <text x="232" y="92" font-size="22" text-anchor="start" fill="#1e293b" font-style="italic">and italic</text>
+  <rect x="176" y="121" width="9" height="9" rx="4" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <text x="198" y="132" font-size="20" text-anchor="start" fill="#1e293b">Eggs</text>
+  <rect x="176" y="149" width="9" height="9" rx="4" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <text x="198" y="160" font-size="20" text-anchor="start" fill="#1e293b">Milk</text>
+  <text x="172" y="200" font-size="20" text-anchor="start" fill="#1e293b">1. Mix</text>
+  <text x="172" y="228" font-size="20" text-anchor="start" fill="#1e293b">2. Bake</text>
+  <rect x="172" y="252" width="6" height="36" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <text x="192" y="277" font-size="20" text-anchor="start" fill="#1e293b">Best cake ever!</text>
+</svg>

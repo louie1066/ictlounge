@@ -119,7 +119,7 @@
     function add(line, html, tip) {
       if (!out.some(function (p) { return p.line === line && p.html === html; })) { out.push({ line: line, html: html, tip: !!tip }); }
     }
-    var lastLevel = 0, titleLine = 0;
+    var lastLevel = 0, titleLine = 0, listLine = 1;
     tokens.forEach(function (tok, i) {
       if (tok.map) { rowLine = tok.map[0] + 1; }
       if (tok.type === "fence") {
@@ -127,6 +127,20 @@
         var closed = tok.map[1] - tok.map[0] > 1 && last.length >= tok.markup.length && last.split("").every(function (ch) { return ch === tok.markup.charAt(0); });
         if (!closed) { add(rowLine, "The code block that starts on this line is never closed, so everything after it shows as code. Put " + code(tok.markup) + " on a line of its own where the code ends."); }
         return;
+      }
+      // A list indented too little is not inside the item above it (Section 2): a tip with the number of spaces it needs
+      if (tok.type === "bullet_list_open" || tok.type === "ordered_list_open") {
+        if (tok.level === 0) { listLine = rowLine; }
+        var before = tokens[i - 1], indent = /^ */.exec(raw[rowLine - 1])[0].length, up = rowLine - 2, item;
+        if (before && /_list_close$/.test(before.type) && before.level === tok.level && indent) {
+          while (up >= 0 && !(item = /^( *(?:\d{1,9}[.)]|[-+*]) +)\S/.exec(raw[up]))) { up--; }
+          if (item && indent < item[1].length) {
+            add(rowLine, "This list is not inside the item above it. To put it inside, start the line with " + item[1].length + " spaces.", true);
+          }
+        }
+      }
+      if (tok.type === "list_item_open" && /^ \S/.test(raw[rowLine - 1]) && tokens[i - 1].type === "list_item_close" && tok.level === 1 && !/^ /.test(raw[listLine - 1])) {
+        add(rowLine, "One space does not put this item inside the one above it. Line up its mark with the first letter of the item above.", true);
       }
       if (tok.type === "code_block") {
         add(rowLine, "This line starts with four or more spaces, so Markdown shows it as code. Delete the spaces at the start.");
@@ -172,7 +186,9 @@
           if ((m = /^\s*(#{1,6})\u00a0/.exec(t))) { add(line, "There is a special space after " + code(m[1]) + ". Delete it, then press the space bar."); }
           else if (/^\s*#{7,}/.test(t)) { add(line, "There are only six heading levels. Use one to six " + code("#") + " signs."); }
           else if ((m = /^\s*(#{1,6})([^#\s].*)$/.exec(t))) { add(line, "A heading needs a space after the " + code("#") + ". Write " + code(m[1] + " " + short(m[2])) + "."); }
-          if ((m = /^\s*([-+*])([A-Za-z\[].*)$/.exec(t))) {
+          if ((m = /^\s*\*([A-Za-z].*)$/.exec(t)) && !/^\s*\*[A-Za-z]/.test(lines[k - 1] || "") && !/^\s*\*[A-Za-z]/.test(lines[k + 1] || "")) {
+            add(line, "Italic text starts here with " + code("*") + " but does not end. Put " + code("*") + " after the last italic word. For a bullet, put a space after the " + code("*") + ".");
+          } else if ((m = /^\s*([-+*])([A-Za-z\[].*)$/.exec(t))) {
             add(line, "A bullet needs a space after the " + code(m[1]) + ". Write " + code(m[1] + " " + short(m[2])) + "." + (m[1] === "*" ? " For italic text, put a " + code("*") + " at both ends." : ""));
           }
           if ((m = /^\s*(\d{1,9}[.)])([A-Za-z\u0001*_].*)$/.exec(t))) { add(line, "A numbered item needs a space after the " + code(m[1].slice(-1)) + ". Write " + code(m[1] + " " + short(m[2].replace(/\u0001/g, "…"))) + "."); }
@@ -189,6 +205,13 @@
             add(line, "There is a " + code(mk) + " here with no " + code(mk) + " before it. Bold text needs the marks at both ends.");
           }
         });
+        // ~~ still on the page (a space just inside, or only one end), or one ~ at each end
+        if (t.indexOf("~~") !== -1 && !/^[\s~]+$/.test(t)) {
+          if (/~~\s+[^~]*~~/.test(t) || /~~[^~\s][^~]*\s+~~/.test(t)) { add(line, "Crossed-out text has no space just inside the marks. Write " + code("~~old~~") + ", not " + code("~~ old ~~") + "."); }
+          else { add(line, "Crossed-out text needs " + code("~~") + " at both ends. One end is missing on this line."); }
+        } else if (/(^|[\s(])~[^~\s]([^~]*[^~\s])?~($|[\s.,!?)])/.test(t)) {
+          add(line, "Crossed-out text needs two " + code("~") + " signs at each end. Write " + code("~~old~~") + ".");
+        }
         if ((m = /\(([^()\n]+)\)\[([^\]\n]{2,})\]/.exec(t)) && ADDRESS.test(m[2])) {
           add(line, "The brackets are the wrong way round. A link is " + code("[words](address)") + ": square brackets first, then round.");
         }

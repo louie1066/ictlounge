@@ -8,7 +8,9 @@ from playwright.sync_api import sync_playwright
 os.makedirs('/tmp/t',exist_ok=True)
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B='http://localhost:8765/markdown-course/'
-LES=['what-markdown-is','headings','headings-in-order','paragraphs','line-breaks','section-1-quiz-and-project']
+LES=['what-markdown-is','headings','headings-in-order','paragraphs','line-breaks','section-1-quiz-and-project',
+     'bold-and-italic','crossed-out-and-escape','bullet-lists','numbered-lists','lists-inside-lists','quotes-and-lines','section-2-quiz-and-project']
+NOTES=[1,2]
 SHOW="document.querySelectorAll('[data-pc-step]').forEach(s=>{s.hidden=false;s.classList.add('is-current')});document.querySelectorAll('details').forEach(d=>d.open=true)"
 bad=n=0;errs=[]
 def chk(ok,*a):
@@ -16,7 +18,7 @@ def chk(ok,*a):
     n+=1
     if not ok: bad+=1; print('BAD',*a)
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None,args=['--no-sandbox'])
     ctx=b.new_context(viewport={'width':1280,'height':1000},accept_downloads=True)
     ctx.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url or r.request.url.startswith(('data:','blob:')) else r.abort())
     # 1. every task in the real editor
@@ -35,15 +37,17 @@ with sync_playwright() as p:
         chk(pg.locator('.pc-example .hc-cover:visible').count()==0,lid,'cover')
         pg.close()
     # 2. notes: each solution differs from its starter on the page and has no mistakes
-    pg=ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto(B+'section-1-notes.html')
-    nt=json.load(open(ROOT+'/content/markdown-course/notes-1.json'))
-    for c in nt['concepts']:
-        for t in c['practice']+[{'starter':['x'],'solution':c['example']['code'],'title':'ex'}]:
-            r=pg.evaluate("([a,b])=>[MdRun.toHtml(a)!==MdRun.toHtml(b),MdRun.problems(b)]",['\n'.join(t['starter']),'\n'.join(t['solution'])])
-            chk(r[0] and not r[1],c['id'],t['title'],r)
-        for m in c['mistakes']:
-            r=pg.evaluate("([a,b])=>[MdRun.toHtml(a),MdRun.toHtml(b),MdRun.problems(b)]",[m['wrong'],m['right']])
-            chk(r[0]!=r[1] and not r[2],'mistake',m,r)
+    pg=ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+    for sn in NOTES:
+        pg.goto(B+f'section-{sn}-notes.html')
+        nt=json.load(open(ROOT+'/content/markdown-course/notes-%d.json'%sn))
+        for c in nt['concepts']:
+            for t in c['practice']+[{'starter':['x'],'solution':c['example']['code'],'title':'ex'}]:
+                r=pg.evaluate("([a,b])=>[MdRun.toHtml(a)!==MdRun.toHtml(b),MdRun.problems(b)]",['\n'.join(t['starter']),'\n'.join(t['solution'])])
+                chk(r[0] and not r[1],c['id'],t['title'],r)
+            for m in c['mistakes']:
+                r=pg.evaluate("([a,b])=>[MdRun.toHtml(a),MdRun.toHtml(b),MdRun.problems(b)]",[m['wrong'],m['right']])
+                chk(r[0]!=r[1] and not r[2],'mistake',m,r)
     # 3. alternative right answers for the project
     pg.goto(B+LES[5]+'.html')
     tk=json.loads(pg.locator('[data-pc-task]').get_attribute('data-task'));sol=tk['solution']
@@ -54,6 +58,18 @@ with sync_playwright() as p:
     for k,v in alts.items():
         r=pg.evaluate(J,[tk['checks'],v[0] if isinstance(v,tuple) else v])
         chk((not r[v[1]] and sum(not x for x in r)==1) if isinstance(v,tuple) else all(r),'alt',k,r)
+    pg.goto(B+'section-2-quiz-and-project.html')
+    tk=json.loads(pg.locator('[data-pc-task]').get_attribute('data-task'));sol=tk['solution']
+    alts={'stars':sol.replace('- ','* '),'underscores':sol.replace('**','__').replace('*','_'),'loose list':sol.replace('- 1 banana\n- 2','- 1 banana\n\n- 2'),'own line':sol.replace(' and *very','\n\n*very'),
+          'text before list':sol.replace('- 1 banana','For 2 people:\n\n- 1 banana'),'windows':sol.replace('\n','\r\n'),'star line':sol.replace('---','***'),'four spaces':sol.replace('  - ','    - '),
+          'nested first':sol.replace('- 1 banana\n- 2 eggs\n- Toppings\n  - honey\n  - berries\n','- Toppings\n  - honey\n  - berries\n- 1 banana\n- 2 eggs\n'),
+          'two bullets':(sol.replace('- 2 eggs\n',''),6),'no nested':(sol.replace('  - ','- '),7),'two steps':(sol.replace('3. Ask an adult to fry it.\n',''),9),'no line':(sol.replace('---\n\n',''),10),'no bold':(sol.replace('**',''),4)}
+    for k,v in alts.items():
+        r=pg.evaluate(J,[tk['checks'],v[0] if isinstance(v,tuple) else v])
+        chk((not r[v[1]] and sum(not x for x in r)==1) if isinstance(v,tuple) else all(r),'alt2',k,r)
+    # the checker: right Markdown gives nothing, each Section 2 mistake gives one message on its line (tip = advice only)
+    for src,want in (('~~a~~ and ~5 or ~6 kg',None),('5 * 3 * 2',None),('- a\n  - b\n    - c',None),('1. a\n   - b\n2. c',None),(' - a\n - b',None),('~~a b',False),('~a~ b',False),('~~ a~~ b',False),('*Stop now',False),('1. a\n  - b',True),('10. a\n   - b',True),('- a\n - b',True)):
+        r=pg.evaluate("s=>MdRun.problems(s).map(p=>p.tip)",src);chk(r==([] if want is None else [want]),'checker',src,r)
     # 4. safety, HTML view, show spaces, wrap, save, upload, progress
     pg.goto(B+'headings.html');pg.evaluate(SHOW);st=pg.locator('[data-pc-task]').first;ta=st.locator('textarea.ce-area')
     hits=[];pg.on('dialog',lambda d:(hits.append(d.message),d.dismiss()));pg.on('console',lambda m:hits.append(m.text) if 'PWNED' in m.text else None)
@@ -80,7 +96,7 @@ with sync_playwright() as p:
         for w in (390,768,1280):
             ctx=b.new_context(viewport={'width':w,'height':900});ctx.add_init_script(f"try{{localStorage.setItem('fixwise-theme','{theme}')}}catch(e){{}}")
             ctx.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url or r.request.url.startswith(('data:','blob:')) else r.abort())
-            for name in ['']+[l+'.html' for l in LES]+['section-1-notes.html','../']:
+            for name in ['']+[l+'.html' for l in LES]+[f'section-{s}-notes.html' for s in NOTES]+['../']:
                 pg=ctx.new_page();e2=[];pg.on('pageerror',lambda e:e2.append(str(e)));ht=[];pg.on('response',lambda r:ht.append(r.url) if r.status>=400 else None)
                 pg.goto(B+name);pg.evaluate(SHOW);
                 for x in range(min(2,pg.locator('[data-pc-try] .pc-try').count())): pg.locator('[data-pc-try] .pc-try').first.click()

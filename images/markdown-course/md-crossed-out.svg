@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A price that has changed. You type ~~£10~~ £8. The page shows £10 with a line through it, then £8.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Cross out what has changed</text>
+  <text x="155" y="86" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">You type</text>
+  <text x="490" y="86" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">The page shows</text>
+  <rect x="20" y="104" width="270" height="106" rx="8" fill="#0b1220"/>
+  <text x="44.0" y="166.9" font-size="29" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">~</text>
+  <text x="61.4" y="166.9" font-size="29" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">~</text>
+  <text x="78.8" y="166.9" font-size="29" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">£</text>
+  <text x="96.2" y="166.9" font-size="29" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">1</text>
+  <text x="113.6" y="166.9" font-size="29" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">0</text>
+  <text x="131.0" y="166.9" font-size="29" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">~</text>
+  <text x="148.4" y="166.9" font-size="29" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">~</text>
+  <text x="183.2" y="166.9" font-size="29" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">£</text>
+  <text x="200.6" y="166.9" font-size="29" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc">8</text>
+  <path d="M302 157H348" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="360" y="104" width="260" height="106" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="394" y="170" font-size="36" text-anchor="start" fill="#1e293b" xml:space="preserve">£10</text>
+  <path d="M388 158H460" stroke="#b91c1c" stroke-width="4"/>
+  <text x="486" y="170" font-size="36" text-anchor="start" fill="#1e293b" xml:space="preserve">£8</text>
+  <rect x="20" y="260" width="290" height="140" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="165" y="304" font-size="23" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">~~ at both ends</text>
+  <text x="165" y="342" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The ~ sign is called</text>
+  <text x="165" y="370" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a tilde. Type two.</text>
+  <rect x="330" y="260" width="290" height="140" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="304" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Old and new</text>
+  <text x="475" y="342" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Readers can see what</text>
+  <text x="475" y="370" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the price was before.</text>
+  <text x="320" y="450" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Only the words between the marks change.</text>
+</svg>
