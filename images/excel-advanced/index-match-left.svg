@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>MATCH goes down the Card column and finds 5530 in position 3. INDEX then takes the third value of the Name column, which is Carla. The answer is to the left of the search column</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=INDEX(A2:A5,</text>
+  <text x="320" y="74" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MATCH(5530,C2:C5,0))</text>
+  <rect x="110" y="92" width="418" height="272" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="110" y="92" width="418" height="32" fill="#e5e7eb"/>
+  <rect x="110" y="92" width="46" height="272" fill="#e5e7eb"/>
+  <path d="M156 92V364" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M280 92V364" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M404 92V364" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M528 92V364" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M110 124H528" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M110 172H528" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M110 220H528" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M110 268H528" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M110 316H528" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M110 364H528" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="218.0" y="115" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="342.0" y="115" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="466.0" y="115" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="133.0" y="155.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="133.0" y="203.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="133.0" y="251.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="133.0" y="299.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="133.0" y="347.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="164" y="155.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <text x="288" y="155.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Town</text>
+  <text x="412" y="155.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Card</text>
+  <text x="164" y="203.0" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Amal</text>
+  <text x="288" y="203.0" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Ely</text>
+  <text x="164" y="251.0" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Boris</text>
+  <text x="288" y="251.0" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Bath</text>
+  <text x="288" y="299.0" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Ely</text>
+  <text x="164" y="347.0" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Dilip</text>
+  <text x="288" y="347.0" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">York</text>
+  <text x="520" y="347.0" font-size="23" text-anchor="end" fill="#1e293b" xml:space="preserve">3182</text>
+  <rect x="405" y="173" width="122" height="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="520" y="203.0" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">4417</text>
+  <rect x="405" y="221" width="122" height="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="520" y="251.0" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">2096</text>
+  <rect x="405" y="269" width="122" height="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="520" y="299.0" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">5530</text>
+  <rect x="157" y="269" width="122" height="46" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="164" y="299.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Carla</text>
+  <rect x="404" y="268" width="124" height="48" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <rect x="156" y="268" width="124" height="48" fill="none" stroke="#b45309" stroke-width="5"/>
+  <text x="536" y="152" font-size="19" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">1. MATCH</text>
+  <text x="536" y="178" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">goes</text>
+  <text x="536" y="202" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">down</text>
+  <path d="M600 162V230" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <text x="16" y="152" font-size="20" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">2. INDEX</text>
+  <text x="16" y="176" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">answers</text>
+  <rect x="24" y="384" width="288" height="74" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="168" y="415" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">MATCH finds 5530</text>
+  <text x="168" y="445" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">in position 3.</text>
+  <rect x="328" y="384" width="288" height="74" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="472" y="415" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">INDEX takes the</text>
+  <text x="472" y="445" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3rd name: Carla.</text>
+</svg>

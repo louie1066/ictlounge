@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A cross-check. Way 1: a LEFT JOIN with IS NULL finds 35 empty orders. Way 2: there are 100,000 orders, and 99,965 of them have order lines. 100,000 take away 99,965 is 35. Both ways give 35.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Find it in two ways</text>
+  <rect x="16" y="62" width="294" height="256" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="163" y="98" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Way 1</text>
+  <text x="163" y="140" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LEFT JOIN</text>
+  <text x="163" y="170" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">and IS NULL</text>
+  <text x="163" y="214" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">count the empty orders</text>
+  <text x="163" y="288" font-size="46" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">35</text>
+  <rect x="330" y="62" width="294" height="256" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="477" y="98" font-size="23" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Way 2</text>
+  <text x="477" y="140" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">100,000 orders</text>
+  <text x="477" y="172" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">- 99,965 with lines</text>
+  <path d="M380 188H574" stroke="#475569" stroke-width="3"/>
+  <text x="477" y="288" font-size="46" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">35</text>
+  <rect x="170" y="336" width="300" height="54" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="371" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">They agree</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two ways, one answer: you can trust it.</text>
+</svg>

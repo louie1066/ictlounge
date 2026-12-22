@@ -1,0 +1,755 @@
+{
+ "title": "Section 8 notes: Final Project: Shop Detective 2",
+ "summary": "Step-by-step notes for Section 8: planning a big query in small steps, finding missing rows, comparing groups fairly and building your own linked database, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-a-bigger-case",
+   "lesson": "plan-a-bigger-case",
+   "title": "Planning a bigger case",
+   "db": "shop-large",
+   "intro": "<p>Start with the <strong>grain</strong>: what does one row of the answer stand for? Then build the query from small <strong>step queries</strong>, and do a <strong>cross-check</strong> at the end.</p>",
+   "terms": [
+    {
+     "term": "Grain",
+     "say": "What one row of a table or result stands for."
+    },
+    {
+     "term": "Step query",
+     "say": "A small query that you test first, then use inside a bigger one."
+    },
+    {
+     "term": "Cross-check",
+     "say": "Finding the same number in a second way, to see if it is right."
+    }
+   ],
+   "steps": [
+    "Say what one row of the answer stands for.",
+    "List the tables, and the keys that join them.",
+    "Write a step query and run it.",
+    "Put it in FROM, in brackets, with a short name.",
+    "Find the answer again in a second way."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-case-plan.svg",
+     "alt": "A plan for a big question: how many copies are in an average order? One row of order_items is one order line. Step 1 is a step query that adds up the copies, so one row is one order: order 1 has 3 copies, order 2 has 1 and order 3 has 1. Step 2 uses that result to find the average, so one row is the whole shop."
+    }
+   ],
+   "example": {
+    "title": "the average number of copies in an order",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT ROUND(AVG(copies), 1)",
+     "FROM (",
+     "  SELECT order_id,",
+     "    SUM(quantity) AS copies",
+     "  FROM order_items",
+     "  GROUP BY order_id",
+     ") AS t;"
+    ],
+    "explain": [
+     "The step query gives one row for each order.",
+     "The outer query gives one row for the whole shop.",
+     "To test the step query, run only the lines inside the brackets."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM (\n  SELECT ... ;\n) AS t",
+     "why": "There is no semicolon inside the brackets.",
+     "right": "FROM (\n  SELECT ...\n) AS t;"
+    },
+    {
+     "wrong": "SELECT COUNT(*)\nFROM orders AS o\nINNER JOIN order_items AS i",
+     "why": "This counts order lines, not orders.",
+     "right": "SELECT COUNT(\n  DISTINCT o.order_id)"
+    }
+   ],
+   "remember": [
+    "Say what one row of the answer stands for before you write the query.",
+    "List the tables you need, then find the keys that join them.",
+    "Build a long query from small step queries, and run each one.",
+    "Check a big answer in a second way."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "What is one row?",
+     "task": "<p>Show the number of order lines in each order, for the first <strong>5</strong> orders. One row is one order.</p>",
+     "starter": [
+      "-- Lines in each order"
+     ],
+     "solution": [
+      "-- Lines in each order",
+      "SELECT order_id,",
+      "  COUNT(*) AS lines",
+      "FROM order_items",
+      "GROUP BY order_id",
+      "ORDER BY order_id",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Group order_items by order_id.</li><li>Order 4 has 2 lines.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A semicolon too many",
+     "task": "<p>This code stops with an error. Fix it, so that it shows the biggest number of lines in one order.</p>",
+     "starter": [
+      "SELECT MAX(lines)",
+      "FROM (",
+      "  SELECT order_id,",
+      "    COUNT(*) AS lines",
+      "  FROM order_items",
+      "  GROUP BY order_id;",
+      ") AS t;"
+     ],
+     "solution": [
+      "SELECT MAX(lines)",
+      "FROM (",
+      "  SELECT order_id,",
+      "    COUNT(*) AS lines",
+      "  FROM order_items",
+      "  GROUP BY order_id",
+      ") AS t;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Take out the semicolon after order_id.</li><li>The step query must finish at the bracket.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Check it twice",
+     "task": "<p>1,853 customers have never ordered. Cross-check it: in one query, take the number of different customers in <code>orders</code> away from the number of <code>customers</code>.</p>",
+     "starter": [
+      "-- Customers who never ordered"
+     ],
+     "solution": [
+      "-- Customers who never ordered",
+      "SELECT COUNT(*) - (",
+      "  SELECT COUNT(",
+      "    DISTINCT customer_id)",
+      "  FROM orders)",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>20,000 customers take away 18,147 who have ordered.</li><li>The two ways agree.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "case-1-the-empty-orders",
+   "lesson": "case-1-the-empty-orders",
+   "title": "Finding what is missing",
+   "db": "shop-large",
+   "intro": "<p>LEFT JOIN with IS NULL finds rows that have no match. Add other tables one at a time. When the data cannot give an exact answer, make an <strong>estimate</strong>.</p>",
+   "terms": [
+    {
+     "term": "Estimate",
+     "say": "A careful guess, worked out from real numbers."
+    }
+   ],
+   "steps": [
+    "Start from the table that has all the rows.",
+    "LEFT JOIN the table that may have no match.",
+    "Keep the rows where its key IS NULL.",
+    "Join one more table, and count the rows again.",
+    "If you estimate, say how."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-empty-orders.svg",
+     "alt": "Finding the customers behind the empty orders. Start with orders, 100,000 rows. A LEFT JOIN to order_items with IS NULL keeps 35 empty orders. An INNER JOIN to customers adds a name and a city to each one, and there are still 35 rows."
+    }
+   ],
+   "example": {
+    "title": "empty orders in Stonehaven",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT o.order_date,",
+     "  c.first_name",
+     "FROM orders AS o",
+     "LEFT JOIN order_items AS i",
+     "ON o.order_id = i.order_id",
+     "INNER JOIN customers AS c",
+     "ON o.customer_id",
+     "  = c.customer_id",
+     "WHERE i.order_id IS NULL",
+     "  AND c.city = 'Stonehaven'",
+     "ORDER BY o.order_date;"
+    ],
+    "explain": [
+     "There are 9 rows, one for each empty order.",
+     "The LEFT JOIN comes first, then the INNER JOIN for the name."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE i.order_id = NULL",
+     "why": "Nothing is equal to NULL, so this finds no rows.",
+     "right": "WHERE i.order_id IS NULL"
+    },
+    {
+     "wrong": "SELECT 7 / 2;",
+     "why": "Two whole numbers give a whole number, 3.",
+     "right": "SELECT 7 / 2.0;"
+    }
+   ],
+   "remember": [
+    "To find rows with no match, use LEFT JOIN, then IS NULL in WHERE.",
+    "Join one more table at a time, and check the number of rows.",
+    "An estimate is not a fact. Say how you worked it out."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The first and the last",
+     "task": "<p>Show the date of the first empty order and the date of the last one, in one row.</p>",
+     "starter": [
+      "-- First and last empty order"
+     ],
+     "solution": [
+      "-- First and last empty order",
+      "SELECT MIN(o.order_date),",
+      "  MAX(o.order_date)",
+      "FROM orders AS o",
+      "LEFT JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "WHERE i.order_id IS NULL;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use MIN and MAX on the empty orders.</li><li>5 January 2023 and 17 August 2025.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Which order_id?",
+     "task": "<p>This code stops with an error, because two tables have the column. Fix it, so that it counts the empty orders.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM orders AS o",
+      "LEFT JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "WHERE order_id IS NULL;"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM orders AS o",
+      "LEFT JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "WHERE i.order_id IS NULL;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Write i.order_id, the column from order_items.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Missing copies",
+     "task": "<p>Estimate how many <strong>copies</strong> were missing from the 35 empty orders. Multiply 35 by the average number of copies in an order, and round to a whole number.</p>",
+     "starter": [
+      "-- Step query",
+      "SELECT order_id,",
+      "  SUM(quantity) AS copies",
+      "FROM order_items",
+      "GROUP BY order_id;"
+     ],
+     "solution": [
+      "-- Estimate",
+      "SELECT ROUND(",
+      "  35 * AVG(copies))",
+      "FROM (",
+      "  SELECT order_id,",
+      "    SUM(quantity) AS copies",
+      "  FROM order_items",
+      "  GROUP BY order_id",
+      ") AS t;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The step query gives the copies in each order.</li><li>This is an estimate, not a fact.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "case-2-where-to-open-a-shop",
+   "lesson": "case-2-where-to-open-a-shop",
+   "title": "Comparing groups fairly",
+   "db": "shop-large",
+   "intro": "<p>A big total can just mean a big group. For a <strong>fair comparison</strong>, use an average, and decide who counts. LEFT JOIN from customers includes the people who bought nothing.</p>",
+   "terms": [
+    {
+     "term": "Fair comparison",
+     "say": "Comparing groups of different sizes by using an average, not a total."
+    }
+   ],
+   "steps": [
+    "Ask if the groups are the same size.",
+    "Write a step query with one row for each customer.",
+    "Use LEFT JOIN and COALESCE, so that nobody is lost.",
+    "Find the average for each group.",
+    "Look at the gap before you decide."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-fair-comparison.svg",
+     "alt": "A fair comparison of two cities. In total, Brookfield brings in 1,022,928 and Stonehaven 999,758, so Brookfield looks better. But Brookfield has 2,497 customers and Stonehaven has 2,405. For each customer, Stonehaven brings in 415.70 and Brookfield 409.66, so Stonehaven is slightly ahead."
+    }
+   ],
+   "example": {
+    "title": "the average for one city",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT ROUND(AVG(spent), 2)",
+     "FROM (",
+     "  SELECT c.customer_id,",
+     "    c.city,",
+     "    COALESCE(SUM(",
+     "      g.price * i.quantity),",
+     "      0) AS spent",
+     "  FROM customers AS c",
+     "  LEFT JOIN orders AS o",
+     "  ON c.customer_id",
+     "    = o.customer_id",
+     "  LEFT JOIN order_items AS i",
+     "  ON o.order_id = i.order_id",
+     "  LEFT JOIN games AS g",
+     "  ON i.game_id = g.game_id",
+     "  GROUP BY c.customer_id",
+     ") AS t",
+     "WHERE city = 'Oakport';"
+    ],
+    "explain": [
+     "The answer is 411.97 for each customer in Oakport.",
+     "Customers with no orders count as 0."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FROM customers AS c\nINNER JOIN orders AS o",
+     "why": "This loses the customers with no orders.",
+     "right": "FROM customers AS c\nLEFT JOIN orders AS o"
+    },
+    {
+     "wrong": "AVG(spent)",
+     "why": "If spent can be NULL, AVG skips those customers.",
+     "right": "AVG(COALESCE(spent, 0))"
+    }
+   ],
+   "remember": [
+    "A big total can just mean a big group. Compare averages too.",
+    "To count customers who bought nothing, start from customers and use LEFT JOIN.",
+    "When two results are close, say so. A small gap is weak evidence."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Orders for each customer",
+     "task": "<p>What is the average number of orders for each customer in <strong>Oakport</strong>, including those with none? The step query is written for you. Round to 2 decimal places.</p>",
+     "starter": [
+      "-- Step query",
+      "SELECT c.customer_id,",
+      "  COUNT(o.order_id) AS n",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "WHERE c.city = 'Oakport'",
+      "GROUP BY c.customer_id;"
+     ],
+     "solution": [
+      "-- Average orders",
+      "SELECT ROUND(AVG(n), 2)",
+      "FROM (",
+      "  SELECT c.customer_id,",
+      "    COUNT(o.order_id) AS n",
+      "  FROM customers AS c",
+      "  LEFT JOIN orders AS o",
+      "  ON c.customer_id",
+      "    = o.customer_id",
+      "  WHERE c.city = 'Oakport'",
+      "  GROUP BY c.customer_id",
+      ") AS t;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put the step query in FROM.</li><li>COUNT(o.order_id) gives 0 for a customer with no orders.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A name for the money",
+     "task": "<p>This code stops with an error, because the average of <code>spend</code> does not exist. Read the step query and fix it.</p>",
+     "starter": [
+      "SELECT ROUND(AVG(spend), 2)",
+      "FROM (",
+      "  SELECT c.customer_id,",
+      "    c.city,",
+      "    COALESCE(SUM(",
+      "      g.price * i.quantity),",
+      "      0) AS spent",
+      "  FROM customers AS c",
+      "  LEFT JOIN orders AS o",
+      "  ON c.customer_id",
+      "    = o.customer_id",
+      "  LEFT JOIN order_items AS i",
+      "  ON o.order_id = i.order_id",
+      "  LEFT JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY c.customer_id",
+      ") AS t",
+      "WHERE city = 'Hillcrest';"
+     ],
+     "solution": [
+      "SELECT ROUND(AVG(spent), 2)",
+      "FROM (",
+      "  SELECT c.customer_id,",
+      "    c.city,",
+      "    COALESCE(SUM(",
+      "      g.price * i.quantity),",
+      "      0) AS spent",
+      "  FROM customers AS c",
+      "  LEFT JOIN orders AS o",
+      "  ON c.customer_id",
+      "    = o.customer_id",
+      "  LEFT JOIN order_items AS i",
+      "  ON o.order_id = i.order_id",
+      "  LEFT JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY c.customer_id",
+      ") AS t",
+      "WHERE city = 'Hillcrest';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The step query calls the column spent.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "PC games in Oakport",
+     "task": "<p>How much money have <strong>PC</strong> games brought in from <strong>Oakport</strong>? Show one number, rounded to 2 decimal places.</p>",
+     "starter": [
+      "-- PC money from Oakport"
+     ],
+     "solution": [
+      "-- PC money from Oakport",
+      "SELECT ROUND(SUM(",
+      "  g.price * i.quantity), 2)",
+      "  AS money",
+      "FROM customers AS c",
+      "INNER JOIN orders AS o",
+      "ON c.customer_id",
+      "  = o.customer_id",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "WHERE c.city = 'Oakport'",
+      "  AND g.platform = 'PC';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Four tables: customers, orders, order_items and games.</li><li>Two tests in WHERE, one for the city and one for the platform.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "design-your-own-database",
+   "lesson": "design-your-own-database",
+   "title": "Building your own database",
+   "intro": "<p>Draw the plan, build the parents and then the link table. Do a <strong>rule test</strong> with a bad row. A <strong>sample report</strong> shows that the design works.</p>",
+   "terms": [
+    {
+     "term": "Rule test",
+     "say": "Adding a bad row on purpose, to see that the database refuses it."
+    },
+    {
+     "term": "Sample report",
+     "say": "A query that shows your finished tables can answer a real question."
+    }
+   ],
+   "steps": [
+    "Draw the tables, keys and links.",
+    "Create the parent tables, then the link table.",
+    "Add rules: NOT NULL, UNIQUE, CHECK and foreign keys.",
+    "Fill the parents, then the link table, in a transaction.",
+    "Try a bad row.",
+    "Save the join as a view, and write a report."
+   ],
+   "images": [
+    {
+     "src": "sql-course-2/sql2-own-database.svg",
+     "alt": "A plan for a recipe database. The recipes table has recipe_id and name. The ingredients table has ingredient_id and name. Between them is the link table recipe_items, with recipe_id, ingredient_id and grams. The first two columns together are its key. A crow's foot marks the many end of each line, at recipe_items."
+    }
+   ],
+   "example": {
+    "title": "the recipe database",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "DROP VIEW IF EXISTS",
+     "  recipe_list;",
+     "DROP TABLE IF EXISTS",
+     "  recipe_items;",
+     "DROP TABLE IF EXISTS",
+     "  ingredients;",
+     "DROP TABLE IF EXISTS recipes;",
+     "CREATE TABLE recipes (",
+     "  recipe_id INTEGER",
+     "    PRIMARY KEY,",
+     "  name TEXT NOT NULL UNIQUE",
+     ");",
+     "CREATE TABLE ingredients (",
+     "  ingredient_id INTEGER",
+     "    PRIMARY KEY,",
+     "  name TEXT NOT NULL UNIQUE",
+     ");",
+     "CREATE TABLE recipe_items (",
+     "  recipe_id INTEGER NOT NULL",
+     "    REFERENCES recipes",
+     "      (recipe_id),",
+     "  ingredient_id INTEGER",
+     "    NOT NULL",
+     "    REFERENCES ingredients",
+     "      (ingredient_id),",
+     "  grams INTEGER NOT NULL",
+     "    CHECK (grams > 0),",
+     "  PRIMARY KEY (",
+     "    recipe_id, ingredient_id)",
+     ");",
+     "BEGIN;",
+     "INSERT INTO recipes VALUES",
+     "  (1, 'Pancakes'),",
+     "  (2, 'Bread'),",
+     "  (3, 'Omelette');",
+     "INSERT INTO ingredients VALUES",
+     "  (1, 'Flour'), (2, 'Eggs'),",
+     "  (3, 'Milk');",
+     "INSERT INTO recipe_items",
+     "VALUES (1, 1, 200),",
+     "  (1, 2, 100), (1, 3, 300),",
+     "  (2, 1, 500), (3, 2, 150);",
+     "COMMIT;",
+     "CREATE VIEW recipe_list AS",
+     "SELECT r.name AS recipe,",
+     "  g.name AS ingredient,",
+     "  i.grams",
+     "FROM recipe_items AS i",
+     "INNER JOIN recipes AS r",
+     "ON i.recipe_id",
+     "  = r.recipe_id",
+     "INNER JOIN ingredients AS g",
+     "ON i.ingredient_id",
+     "  = g.ingredient_id;",
+     "SELECT ingredient,",
+     "  COUNT(*) AS recipes",
+     "FROM recipe_list",
+     "GROUP BY ingredient",
+     "ORDER BY recipes DESC,",
+     "  ingredient;"
+    ],
+    "explain": [
+     "Three tables, a view and a report.",
+     "Eggs and flour are each in 2 recipes.",
+     "The DROP lines let you run the code again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "INSERT INTO list_songs ...\nINSERT INTO songs ...",
+     "why": "The song is not there yet, so the foreign key refuses the row.",
+     "right": "INSERT INTO songs ...\nINSERT INTO list_songs ..."
+    },
+    {
+     "wrong": "song1 TEXT, song2 TEXT",
+     "why": "Numbered columns break first normal form.",
+     "right": "list_id INTEGER,\nsong_id INTEGER"
+    }
+   ],
+   "remember": [
+    "Draw the plan first: tables, keys and links.",
+    "A many-to-many link needs a link table.",
+    "Make the parent tables first, and fill them first.",
+    "Test your rules with a bad row before you trust them."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The link table",
+     "task": "<p>The tables <strong>lists</strong> and <strong>songs</strong> are made for you. Make the link table <strong>list_songs</strong> with <strong>list_id</strong> and <strong>song_id</strong>, and one key on the pair. Then add song 1 to list 1, and show the link table.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  list_songs;",
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS lists;",
+      "CREATE TABLE lists (",
+      "  list_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT NOT NULL",
+      ");",
+      "CREATE TABLE songs (",
+      "  song_id INTEGER",
+      "    PRIMARY KEY,",
+      "  title TEXT NOT NULL,",
+      "  seconds INTEGER",
+      "    CHECK (seconds > 0)",
+      ");",
+      "INSERT INTO lists",
+      "VALUES (1, 'Study');",
+      "INSERT INTO songs",
+      "VALUES (1, 'Blue Sky', 200);",
+      "-- Make list_songs"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  list_songs;",
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS lists;",
+      "CREATE TABLE lists (",
+      "  list_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT NOT NULL",
+      ");",
+      "CREATE TABLE songs (",
+      "  song_id INTEGER",
+      "    PRIMARY KEY,",
+      "  title TEXT NOT NULL,",
+      "  seconds INTEGER",
+      "    CHECK (seconds > 0)",
+      ");",
+      "INSERT INTO lists",
+      "VALUES (1, 'Study');",
+      "INSERT INTO songs",
+      "VALUES (1, 'Blue Sky', 200);",
+      "-- Make list_songs",
+      "CREATE TABLE list_songs (",
+      "  list_id INTEGER NOT NULL",
+      "    REFERENCES lists(list_id),",
+      "  song_id INTEGER NOT NULL",
+      "    REFERENCES songs(song_id),",
+      "  PRIMARY KEY (",
+      "    list_id, song_id)",
+      ");",
+      "INSERT INTO list_songs",
+      "VALUES (1, 1);",
+      "SELECT * FROM list_songs;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each column references its own parent table.</li><li>PRIMARY KEY (list_id, song_id) goes last.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The rule that says no",
+     "task": "<p>This code stops with an error, because a rule refuses one song. Give the song 210 seconds, and count the songs.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  list_songs;",
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS lists;",
+      "CREATE TABLE lists (",
+      "  list_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT NOT NULL",
+      ");",
+      "CREATE TABLE songs (",
+      "  song_id INTEGER",
+      "    PRIMARY KEY,",
+      "  title TEXT NOT NULL,",
+      "  seconds INTEGER",
+      "    CHECK (seconds > 0)",
+      ");",
+      "INSERT INTO songs",
+      "VALUES (1, 'Blue Sky', 0);",
+      "SELECT COUNT(*) FROM songs;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  list_songs;",
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS lists;",
+      "CREATE TABLE lists (",
+      "  list_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT NOT NULL",
+      ");",
+      "CREATE TABLE songs (",
+      "  song_id INTEGER",
+      "    PRIMARY KEY,",
+      "  title TEXT NOT NULL,",
+      "  seconds INTEGER",
+      "    CHECK (seconds > 0)",
+      ");",
+      "INSERT INTO songs",
+      "VALUES (1, 'Blue Sky', 210);",
+      "SELECT COUNT(*) FROM songs;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>CHECK (seconds > 0) refuses 0.</li><li>The rule did its job.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Minutes in each list",
+     "task": "<p>The three tables are made and filled. Show the <strong>name</strong> of each list and its total <strong>seconds</strong>, with the longest first.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  list_songs;",
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS lists;",
+      "CREATE TABLE lists (",
+      "  list_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT NOT NULL",
+      ");",
+      "CREATE TABLE songs (",
+      "  song_id INTEGER",
+      "    PRIMARY KEY,",
+      "  title TEXT NOT NULL,",
+      "  seconds INTEGER",
+      "    CHECK (seconds > 0)",
+      ");",
+      "CREATE TABLE list_songs (",
+      "  list_id INTEGER NOT NULL",
+      "    REFERENCES lists(list_id),",
+      "  song_id INTEGER NOT NULL",
+      "    REFERENCES songs(song_id),",
+      "  PRIMARY KEY (",
+      "    list_id, song_id)",
+      ");",
+      "INSERT INTO lists VALUES",
+      "  (1, 'Study'), (2, 'Run');",
+      "INSERT INTO songs VALUES",
+      "  (1, 'Blue Sky', 200),",
+      "  (2, 'Fast Lane', 180);",
+      "INSERT INTO list_songs VALUES",
+      "  (1, 1), (2, 1), (2, 2);",
+      "-- Seconds in each list"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  list_songs;",
+      "DROP TABLE IF EXISTS songs;",
+      "DROP TABLE IF EXISTS lists;",
+      "CREATE TABLE lists (",
+      "  list_id INTEGER",
+      "    PRIMARY KEY,",
+      "  name TEXT NOT NULL",
+      ");",
+      "CREATE TABLE songs (",
+      "  song_id INTEGER",
+      "    PRIMARY KEY,",
+      "  title TEXT NOT NULL,",
+      "  seconds INTEGER",
+      "    CHECK (seconds > 0)",
+      ");",
+      "CREATE TABLE list_songs (",
+      "  list_id INTEGER NOT NULL",
+      "    REFERENCES lists(list_id),",
+      "  song_id INTEGER NOT NULL",
+      "    REFERENCES songs(song_id),",
+      "  PRIMARY KEY (",
+      "    list_id, song_id)",
+      ");",
+      "INSERT INTO lists VALUES",
+      "  (1, 'Study'), (2, 'Run');",
+      "INSERT INTO songs VALUES",
+      "  (1, 'Blue Sky', 200),",
+      "  (2, 'Fast Lane', 180);",
+      "INSERT INTO list_songs VALUES",
+      "  (1, 1), (2, 1), (2, 2);",
+      "-- Seconds in each list",
+      "SELECT l.name,",
+      "  SUM(s.seconds) AS total",
+      "FROM lists AS l",
+      "INNER JOIN list_songs AS x",
+      "ON l.list_id = x.list_id",
+      "INNER JOIN songs AS s",
+      "ON x.song_id = s.song_id",
+      "GROUP BY l.list_id, l.name",
+      "ORDER BY total DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Go through the link table.</li><li>Run has 380 seconds and Study has 200.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

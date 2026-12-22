@@ -185,7 +185,39 @@ def section_4():
         print("wrote", OUT / name)
 
 
+def section_5():
+    from openpyxl.worksheet.formula import ArrayFormula
+    from make_excel_advanced_section5 import rooms, E_BOLD, E_FMT, E_W, B1, BN, PT, NO, E_TURN
+    steps = ["Exam task: Escape Room Bookings",
+             "The Bookings sheet shows the rooms and prices, the discounts and six bookings. Prices are per person. One booking has a room that is not in the list.",
+             "Part 1: prices and discounts",
+             f"1. On the Bookings sheet, in E{B1}:E{BN}, use INDEX and MATCH to find the price for the room and the day type. Use one formula and copy it down. If the room is not in the list, show: {NO}",
+             f"2. In F{B1}:F{BN}, use LOOKUP to find the discount for the number of people.",
+             "Part 2: hosts and a poster",
+             f"3. In G{B1}:G{BN}, find the host of each room. If the room is not in the list, show: {NO}",
+             f"4. In A{PT}, type one TRANSPOSE formula that turns B3:E7 round. In Excel 2019 and earlier, select A{PT}:E{PT + 3} first and press Ctrl + Shift + Enter.",
+             "5. Save your work: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        info, ws = wb.active, wb.create_sheet("Bookings")
+        info.title = "Task"
+        put(ws, rooms(answer, answer), E_BOLD)
+        for k in E_FMT:
+            ws[k].number_format = "0%"
+        if answer:   # stored as an array formula, so that every version of Excel fills the whole block
+            ws[f"A{PT}"] = ArrayFormula(f"A{PT}:E{PT + 3}", E_TURN)
+        info.column_dimensions["A"].width = 150
+        for r, line in enumerate(["Model answer: compare it with your own work. Your formulas can be different if they give the same results."] if answer else steps, 1):
+            info.cell(row=r, column=1, value=line).font = NOTE if answer or r not in (1, 3, 6) else BOLD
+        for c, w in E_W.items():
+            ws.column_dimensions[c].width = w / 7
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-5-model-answer.xlsx" if answer else "section-5-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
-    want = sys.argv[1:] or ["1", "2", "3", "4"]
+    want = sys.argv[1:] or ["1", "2", "3", "4", "5"]
     for n in want:
         globals()[f"section_{n}"]()

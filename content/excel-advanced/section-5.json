@@ -1,0 +1,4161 @@
+{
+ "lessons": [
+  {
+   "id": "match-find-the-position",
+   "title": "MATCH: Find the Position",
+   "summary": "Find out where a value is in a list, going down a column or across a row.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where is it in the list?",
+     "html": "<p>This table shows boat prices. You know the route is <strong>Cove</strong>, and you want to know where it is in the list.</p><!--term--><!--term--><p>In <strong>B6</strong>, type <strong>=MATCH(\"Cove\",A2:A4,0)</strong>.</p>",
+     "terms": [
+      {
+       "word": "MATCH",
+       "say": "Finds a value in a list and gives its position.",
+       "eg": "=MATCH(\"Cove\",A2:A4,0)",
+       "mark": "MATCH"
+      },
+      {
+       "word": "Position",
+       "say": "How far along the list a value is. The first one is 1.",
+       "eg": "Cove is 2nd in A2:A4, so 2"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/match-position.svg",
+      "alt": "The formula =MATCH(\"Cove\",A2:A4,0) looks down A2:A4. Bay is 1, Cove is 2 and Reef is 3, so the answer is 2, even though Cove is in row 3 of the sheet",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Route",
+       "B1": "Foot",
+       "C1": "Bike",
+       "D1": "Car",
+       "A2": "Bay",
+       "B2": "6",
+       "C2": "9",
+       "D2": "24",
+       "A3": "Cove",
+       "B3": "8",
+       "C3": "12",
+       "D3": "31",
+       "A4": "Reef",
+       "B4": "11",
+       "C4": "15",
+       "D4": "40",
+       "A6": "Position"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A6"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 64,
+       "D": 64
+      },
+      "target": [
+       "B6"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > Lookup & Reference > MATCH",
+      "note": "The box calls the three parts <strong>Lookup_value</strong>, <strong>Lookup_array</strong> and <strong>Match_type</strong>."
+     },
+     "after": "<p>The answer is <strong>2</strong>. Cove is in row 3 of the sheet, but it is the second cell of A2:A4.</p>",
+     "cheat": [
+      {
+       "code": "=MATCH(\"Cove\",A2:A4,0)",
+       "say": "The position of Cove in the list"
+      }
+     ],
+     "remember": [
+      "MATCH gives a position, not the value itself.",
+      "Count from the first cell of the range, not from row 1 of the sheet."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Do not forget the 0",
+     "html": "<p>Abe is in this list, but the formula in <strong>D2</strong> cannot find him. The last part is missing.</p><!--term--><p>Change <strong>D2</strong> to <strong>=MATCH(C2,A2:A6,0)</strong>.</p>",
+     "terms": [
+      {
+       "word": "Match type",
+       "say": "The last part of MATCH. 0 means an exact match.",
+       "eg": "=MATCH(\"Cove\",A2:A4,0)",
+       "mark": "0"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Queue",
+       "A2": "Sol",
+       "A3": "Kit",
+       "A4": "Bea",
+       "A5": "Tia",
+       "A6": "Abe",
+       "C1": "Find",
+       "D1": "Place",
+       "C2": "Abe",
+       "D2": "=MATCH(C2,A2:A6)"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 64,
+       "D": 64
+      },
+      "open": [
+       "D2"
+      ],
+      "target": [
+       "D2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Now it shows <strong>5</strong>. Without the 0, Excel expects a sorted list, and this list is not sorted.</p>",
+     "remember": [
+      "End with 0 for an exact match. If you leave it out, Excel looks for the nearest match."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A5:A9 holds Red, Blue, Green, Pink and Blue. What does =MATCH(\"Blue\",A5:A9,0) show?",
+     "options": [
+      "2",
+      "6",
+      "5",
+      "Blue"
+     ],
+     "answer": 0,
+     "explain": "Blue is the second cell of A5:A9. There are two Blues, and MATCH stops at the first one.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Across a row, and not found",
+     "html": "<p>MATCH can search one row too. If the value is not there, it shows <strong>#N/A</strong>.</p><ol><li>In <strong>B6</strong>, type <strong>=MATCH(\"Car\",B1:D1,0)</strong>.</li><li>In <strong>B7</strong>, type <strong>=MATCH(\"Van\",B1:D1,0)</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Route",
+       "B1": "Foot",
+       "C1": "Bike",
+       "D1": "Car",
+       "A2": "Bay",
+       "B2": "6",
+       "C2": "9",
+       "D2": "24",
+       "A3": "Cove",
+       "B3": "8",
+       "C3": "12",
+       "D3": "31",
+       "A4": "Reef",
+       "B4": "11",
+       "C4": "15",
+       "D4": "40",
+       "A6": "Car",
+       "A7": "Van"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A6",
+       "A7"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 64,
+       "D": 64
+      },
+      "target": [
+       "B6",
+       "B7"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Car is the <strong>third</strong> cell of B1:D1. There is no Van, so B7 shows <strong>#N/A</strong>. Capital letters do not matter: “car” finds Car.</p>",
+     "cheat": [
+      {
+       "code": "=MATCH(\"Car\",B1:D1,0)",
+       "say": "The position in a row of headings"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Column C holds product codes, from C2 to C40. Find the position of the code in F1.",
+     "code": [
+      "=[[MATCH]]([[F1]],[[C2:C40]],[[0]])"
+     ],
+     "extra": [
+      "INDEX",
+      "C1:C40",
+      "2"
+     ],
+     "explain": "Give the value, then the list, then 0 for an exact match."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the finish line",
+     "html": "<p>Column A shows the runners in the order they finished. In <strong>D2:D4</strong>, use <strong>MATCH</strong> to show the place of each runner in column C. Lock the list, so that you can copy the formula down.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Finished",
+       "A2": "Yara",
+       "A3": "Milo",
+       "A4": "Tess",
+       "A5": "Omar",
+       "A6": "Jude",
+       "A7": "Lena",
+       "C1": "Runner",
+       "D1": "Place",
+       "C2": "Omar",
+       "C3": "Yara",
+       "C4": "Lena"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 64,
+       "C": 76,
+       "D": 64
+      },
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Search for C2 in $A$2:$A$7. End with 0.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses MATCH",
+       "fail": "D2 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "uses_ref",
+       "cell": "D2",
+       "label": "D2 uses $A$2 and $A$7",
+       "fail": "D2 should use $A$2 and $A$7. It has {got}.",
+       "refs": [
+        "$A$2",
+        "$A$7"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D2:D4",
+       "label": "D2:D4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         6
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =MATCH(C2,$A$2:$A$7,0)",
+      "D3: =MATCH(C3,$A$2:$A$7,0)",
+      "D4: =MATCH(C4,$A$2:$A$7,0)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one place too many",
+     "html": "<p>Film 1 in the chart is Orbit, but <strong>E2</strong> says that Orbit is number 2. Every answer is one too big. Fix <strong>E2:E4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Chart",
+       "A2": "Orbit",
+       "A3": "Rainfall",
+       "A4": "The Kite",
+       "A5": "Low Tide",
+       "D1": "Film",
+       "E1": "Number",
+       "D2": "Orbit",
+       "D3": "Low Tide",
+       "D4": "Rainfall",
+       "E2": "=MATCH(D2,$A$1:$A$5,0)",
+       "E3": "=MATCH(D3,$A$1:$A$5,0)",
+       "E4": "=MATCH(D4,$A$1:$A$5,0)"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 40,
+       "C": 40,
+       "D": 88,
+       "E": 76
+      },
+      "open": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "target": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The range starts at the heading. Which cell holds the first film?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses MATCH",
+       "fail": "E2 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "values",
+       "cell": "E2:E4",
+       "label": "E2:E4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         1
+        ],
+        [
+         4
+        ],
+        [
+         2
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =MATCH(D2,$A$2:$A$5,0)",
+      "E3: =MATCH(D3,$A$2:$A$5,0)",
+      "E4: =MATCH(D4,$A$2:$A$5,0)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "match-nearest-value",
+   "title": "MATCH: The Nearest Value",
+   "summary": "Use match types 1 and -1 to find the right band when the exact number is not in the list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Between two numbers",
+     "html": "<p>A shop packs an order in box 1 from <strong>0</strong> kg, box 2 from <strong>5</strong> kg and box 3 from <strong>20</strong> kg. An order of 12 kg is not in the list, so you need the nearest number below it.</p><!--term--><!--term--><p>In <strong>D2</strong>, type <strong>=MATCH(C2,$A$2:$A$4,1)</strong>. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "Nearest match",
+       "say": "Finds the largest value that is not bigger than yours.",
+       "eg": "=MATCH(12,G1:G3,1)"
+      },
+      {
+       "word": "Ascending order",
+       "say": "Sorted from smallest to largest, or A to Z.",
+       "eg": "0, 5, 20"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/match-nearest.svg",
+      "alt": "A number line with bands that start at 0, 5 and 20. The value 12 is between 5 and 20. The largest value that is not bigger than 12 is 5, which is in position 2",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "From (kg)",
+       "A2": "0",
+       "A3": "5",
+       "A4": "20",
+       "C1": "Order (kg)",
+       "D1": "Box",
+       "C2": "12",
+       "C3": "3",
+       "C4": "26"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 36,
+       "C": 96,
+       "D": 64
+      },
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>The boxes are <strong>2</strong>, <strong>1</strong> and <strong>3</strong>. For 12, the largest number that is not bigger is 5.</p>",
+     "cheat": [
+      {
+       "code": "=MATCH(C2,$A$2:$A$4,1)",
+       "say": "The nearest value that is not bigger, in a list sorted up"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2:A5 holds 0, 10, 20 and 50. What does =MATCH(20,A2:A5,1) show?",
+     "options": [
+      "3",
+      "2",
+      "20",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "20 is in the list, in position 3. A value on the edge belongs to the band that starts there.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Sort the list first",
+     "html": "<p>This list goes from large to small. For 12, the answer should be the row with 5, but MATCH gives position 3, the row with 0.</p><p>Type the numbers in the right order: <strong>0</strong> in A2, <strong>5</strong> in A3 and <strong>20</strong> in A4.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "From (kg)",
+       "A2": "20",
+       "A3": "5",
+       "A4": "0",
+       "C1": "Order (kg)",
+       "D1": "Position",
+       "C2": "12",
+       "D2": "=MATCH(C2,A2:A4,1)"
+      },
+      "cols": 4,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 36,
+       "C": 96,
+       "D": 84
+      },
+      "open": [
+       "A2",
+       "A3",
+       "A4"
+      ],
+      "target": [
+       "A2",
+       "A3",
+       "A4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Now D2 shows <strong>2</strong>, and 5 is in position 2. In a list in the wrong order, Excel gives no warning. The answer is just wrong.</p>",
+     "remember": [
+      "Match type 1 needs a list sorted from smallest to largest."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The next one up",
+     "html": "<p>Sometimes you need the nearest value <strong>above</strong>. A group of 33 needs a coach with at least 33 seats. The coaches are sorted from largest to smallest.</p><p>In <strong>D2</strong>, type <strong>=MATCH(C2,$A$2:$A$5,-1)</strong>. Fill it down to the last row.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Seats",
+       "A2": "60",
+       "A3": "48",
+       "A4": "35",
+       "A5": "16",
+       "C1": "Group",
+       "D1": "Position",
+       "C2": "33",
+       "C3": "48",
+       "C4": "12"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 36,
+       "C": 72,
+       "D": 84
+      },
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>33 people get the coach in position <strong>3</strong>, with 35 seats. The group of 48 fits exactly, and 12 people get the smallest coach.</p>",
+     "cheat": [
+      {
+       "code": "=MATCH(C2,$A$2:$A$5,-1)",
+       "say": "The nearest value that is not smaller, in a list sorted down"
+      }
+     ],
+     "remember": [
+      "Match type -1 needs a list sorted from largest to smallest. It finds the smallest value that is not less than yours."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A2:A5 holds 60, 45, 30 and 15. You want the smallest number that is at least 40. Which formula finds its position?",
+     "options": [
+      "=MATCH(40,A2:A5,-1)",
+      "=MATCH(40,A2:A5,1)",
+      "=MATCH(40,A2:A5,0)",
+      "=MATCH(-1,A2:A5,40)"
+     ],
+     "answer": 0,
+     "explain": "The list is sorted from largest to smallest, and you want a value that is not less than 40. That is match type -1.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Choose the match type for each job.",
+     "code": [
+      "Find the exact name: =MATCH(D2,A2:A9,[[0]])",
+      "Find the price band, list sorted up: =MATCH(D2,B2:B9,[[1]])",
+      "Find a big enough box, list sorted down: =MATCH(D2,C2:C9,[[-1]])"
+     ],
+     "extra": [
+      "2"
+     ],
+     "explain": "0 is exact. 1 finds the nearest value below or equal. -1 finds the nearest value above or equal."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: delivery zones",
+     "html": "<p>A pizza shop has four delivery zones. Column A shows the distance in km where each zone starts, so zone 1 starts at 0 km.</p><p>In <strong>D2:D6</strong>, use <strong>MATCH</strong> to show the zone number for each distance.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "From (km)",
+       "A2": "0",
+       "A3": "3",
+       "A4": "8",
+       "A5": "15",
+       "C1": "Distance",
+       "D1": "Zone",
+       "C2": "5.5",
+       "C3": "3",
+       "C4": "1.2",
+       "C5": "21",
+       "C6": "14.9"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 36,
+       "C": 84,
+       "D": 64
+      },
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The list is sorted from smallest to largest, so use match type 1. Lock $A$2:$A$5.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses MATCH",
+       "fail": "D2 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "uses_ref",
+       "cell": "D2",
+       "label": "D2 uses $A$2 and $A$5",
+       "fail": "D2 should use $A$2 and $A$5. It has {got}.",
+       "refs": [
+        "$A$2",
+        "$A$5"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "D2:D6 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         2
+        ],
+        [
+         2
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =MATCH(C2,$A$2:$A$5,1)",
+      "D3: =MATCH(C3,$A$2:$A$5,1)",
+      "D4: =MATCH(C4,$A$2:$A$5,1)",
+      "D5: =MATCH(C5,$A$2:$A$5,1)",
+      "D6: =MATCH(C6,$A$2:$A$5,1)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: no level found",
+     "html": "<p>A game has levels that start at 0, 100, 250 and 600 points. Only Ravi gets a level. Fix <strong>E2:E4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "From",
+       "A2": "0",
+       "A3": "100",
+       "A4": "250",
+       "A5": "600",
+       "C1": "Player",
+       "D1": "Points",
+       "E1": "Level",
+       "C2": "Ravi",
+       "D2": "250",
+       "C3": "Sara",
+       "D3": "415",
+       "C4": "Theo",
+       "D4": "80",
+       "E2": "=MATCH(D2,$A$2:$A$5,0)",
+       "E3": "=MATCH(D3,$A$2:$A$5,0)",
+       "E4": "=MATCH(D4,$A$2:$A$5,0)"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 32,
+       "C": 72,
+       "D": 72,
+       "E": 72
+      },
+      "open": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "target": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "415 is not in the list, so an exact match cannot find it. Change the last number.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses MATCH",
+       "fail": "E2 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "values",
+       "cell": "E2:E4",
+       "label": "E2:E4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         3
+        ],
+        [
+         3
+        ],
+        [
+         1
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =MATCH(D2,$A$2:$A$5,1)",
+      "E3: =MATCH(D3,$A$2:$A$5,1)",
+      "E4: =MATCH(D4,$A$2:$A$5,1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "index-value-by-position",
+   "title": "INDEX: Get a Value by Position",
+   "summary": "Give INDEX a row number and a column number, and it brings back the value in that place.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Down, then across",
+     "html": "<p>MATCH turns a value into a position. INDEX does the opposite job: it turns a position into a value.</p><!--term--><!--term--><!--term--><p>In <strong>B6</strong>, type <strong>=INDEX(B2:D4,2,3)</strong>.</p>",
+     "terms": [
+      {
+       "word": "INDEX",
+       "say": "Gives the value at a position in a range.",
+       "eg": "=INDEX(B2:D4,2,3)",
+       "mark": "INDEX"
+      },
+      {
+       "word": "Row number",
+       "say": "How many rows down the range to go.",
+       "eg": "the 2 in =INDEX(B2:D4,2,3)"
+      },
+      {
+       "word": "Column number",
+       "say": "How many columns across the range to go.",
+       "eg": "the 3 in =INDEX(B2:D4,2,3)"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/index-down-across.svg",
+      "alt": "The formula =INDEX(B2:D4,2,3). Inside the range B2:D4, go to the second row and the third column. The cell there is D3 and it holds 31",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Route",
+       "B1": "Foot",
+       "C1": "Bike",
+       "D1": "Car",
+       "A2": "Bay",
+       "B2": "6",
+       "C2": "9",
+       "D2": "24",
+       "A3": "Cove",
+       "B3": "8",
+       "C3": "12",
+       "D3": "31",
+       "A4": "Reef",
+       "B4": "11",
+       "C4": "15",
+       "D4": "40",
+       "A6": "Price"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A6"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 64,
+       "D": 64
+      },
+      "target": [
+       "B6"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > Lookup & Reference > INDEX",
+      "note": "Excel first asks which kind of INDEX you want. Choose <strong>array,row_num,column_num</strong> and click <strong>OK</strong>."
+     },
+     "after": "<p>The answer is <strong>31</strong>. Count inside the range: B2:D4 starts at B2, so its second row is row 3 and its third column is column D.</p>",
+     "cheat": [
+      {
+       "code": "=INDEX(B2:D4,2,3)",
+       "say": "Row 2, column 3 of the range"
+      }
+     ],
+     "remember": [
+      "INDEX takes the row number first, then the column number."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2:D2 holds 5, 6 and 7. B3:D3 holds 8, 9 and 10. What does =INDEX(B2:D3,2,1) show?",
+     "options": [
+      "8",
+      "6",
+      "9",
+      "5"
+     ],
+     "answer": 0,
+     "explain": "Go to the second row first: 8, 9, 10. The first column of that row holds 8.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "One column, one number",
+     "html": "<p>A list has only one column, so you can leave the column number out. Here the position is in a cell.</p><ol><li>In <strong>D2</strong>, type <strong>=INDEX(A2:A7,C2)</strong>.</li><li>Change <strong>C2</strong> to another number from 1 to 6.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Ticket holder",
+       "A2": "Aziz",
+       "A3": "Bruna",
+       "A4": "Chloe",
+       "A5": "Dan",
+       "A6": "Esra",
+       "A7": "Finn",
+       "C1": "Draw",
+       "D1": "Winner",
+       "C2": "4"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 112,
+       "B": 36,
+       "C": 64,
+       "D": 84
+      },
+      "open": [
+       "C2"
+      ],
+      "target": [
+       "D2",
+       "C2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>With 4, the winner is <strong>Dan</strong>. A new number gives a new winner at once.</p>",
+     "cheat": [
+      {
+       "code": "=INDEX(A2:A7,C2)",
+       "say": "The value at the position in C2"
+      }
+     ],
+     "remember": [
+      "For a range with one column, INDEX needs only the row number."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Outside the range",
+     "html": "<p>This list has four names, but <strong>C2</strong> asks for number 6.</p><p>Change <strong>C2</strong> to <strong>4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "A2": "Gita",
+       "A3": "Hans",
+       "A4": "Iris",
+       "A5": "Joon",
+       "C1": "Number",
+       "D1": "Name",
+       "C2": "6",
+       "D2": "=INDEX(A2:A5,C2)"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 36,
+       "C": 76,
+       "D": 84
+      },
+      "open": [
+       "C2"
+      ],
+      "target": [
+       "C2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Now it shows <strong>Joon</strong>. If you see #REF!, make the number smaller or the range bigger.</p>",
+     "remember": [
+      "#REF! means the position is outside the range."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does =INDEX(A2:A9,9) show?",
+     "options": [
+      "#REF!",
+      "The value in A9",
+      "0",
+      "#N/A"
+     ],
+     "answer": 0,
+     "explain": "A2:A9 has only eight cells. The value in A9 is in position 8, so position 9 is outside the range.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Get the value in the 5th row and the 2nd column of B3:F20.",
+     "code": [
+      "=[[INDEX]]([[B3:F20]],[[5]],[[2]])"
+     ],
+     "extra": [
+      "MATCH",
+      "A1:F20",
+      "7"
+     ],
+     "explain": "Range, row number, column number. Count from B3, the first cell of the range."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the school timetable",
+     "html": "<p>The grid <strong>B2:D5</strong> shows four lessons on three days. Each row of the small table asks for one lesson by its row and column number.</p><p>In <strong>H2:H4</strong>, use <strong>INDEX</strong> to show the subject.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Lesson",
+       "B1": "Mon",
+       "C1": "Tue",
+       "D1": "Wed",
+       "A2": "1",
+       "B2": "Maths",
+       "C2": "Art",
+       "D2": "Music",
+       "A3": "2",
+       "B3": "Biology",
+       "C3": "History",
+       "D3": "Maths",
+       "A4": "3",
+       "B4": "French",
+       "C4": "ICT",
+       "D4": "PE",
+       "A5": "4",
+       "B5": "Drama",
+       "C5": "Physics",
+       "D5": "French",
+       "F1": "Row",
+       "G1": "Column",
+       "H1": "Subject",
+       "F2": "3",
+       "G2": "2",
+       "F3": "1",
+       "G3": "3",
+       "F4": "4",
+       "G4": "1"
+      },
+      "cols": 8,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1",
+       "H1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 72,
+       "C": 72,
+       "D": 72,
+       "E": 24,
+       "F": 52,
+       "G": 76,
+       "H": 80
+      },
+      "target": [
+       "H2",
+       "H3",
+       "H4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Lock the grid: $B$2:$D$5. Then give the row number from F and the column number from G.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "H2",
+       "label": "H2 uses INDEX",
+       "fail": "H2 should use INDEX. It shows {got}.",
+       "name": "INDEX"
+      },
+      {
+       "type": "uses_ref",
+       "cell": "H2",
+       "label": "H2 uses $B$2 and $D$5",
+       "fail": "H2 should use $B$2 and $D$5. It has {got}.",
+       "refs": [
+        "$B$2",
+        "$D$5"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "H2:H4",
+       "label": "H2:H4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "ICT"
+        ],
+        [
+         "Music"
+        ],
+        [
+         "Drama"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "H2: =INDEX($B$2:$D$5,F2,G2)",
+      "H3: =INDEX($B$2:$D$5,F3,G3)",
+      "H4: =INDEX($B$2:$D$5,F4,G4)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong seat",
+     "html": "<p>Column F asks for a <strong>row</strong> and column G asks for a <strong>seat</strong> in a small theatre. The names in <strong>H2:H3</strong> are wrong. Fix the formulas.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Row",
+       "B1": "Seat 1",
+       "C1": "Seat 2",
+       "D1": "Seat 3",
+       "A2": "1",
+       "B2": "Kofi",
+       "C2": "Lucy",
+       "D2": "Mina",
+       "A3": "2",
+       "B3": "Nour",
+       "C3": "Otis",
+       "D3": "Pia",
+       "A4": "3",
+       "B4": "Quim",
+       "C4": "Rae",
+       "D4": "Sami",
+       "F1": "Row",
+       "G1": "Seat",
+       "H1": "Name",
+       "F2": "1",
+       "G2": "3",
+       "F3": "3",
+       "G3": "2",
+       "H2": "=INDEX($B$2:$D$4,G2,F2)",
+       "H3": "=INDEX($B$2:$D$4,G3,F3)"
+      },
+      "cols": 8,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1",
+       "H1"
+      ],
+      "widths": {
+       "A": 52,
+       "B": 68,
+       "C": 68,
+       "D": 68,
+       "E": 24,
+       "F": 52,
+       "G": 56,
+       "H": 76
+      },
+      "open": [
+       "H2",
+       "H3"
+      ],
+      "target": [
+       "H2",
+       "H3"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Which number must come first in INDEX: the row or the column?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "H2",
+       "label": "H2 uses INDEX",
+       "fail": "H2 should use INDEX. It shows {got}.",
+       "name": "INDEX"
+      },
+      {
+       "type": "values",
+       "cell": "H2:H3",
+       "label": "H2:H3 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Mina"
+        ],
+        [
+         "Rae"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "H2: =INDEX($B$2:$D$4,F2,G2)",
+      "H3: =INDEX($B$2:$D$4,F3,G3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "index-with-match",
+   "title": "INDEX with MATCH",
+   "summary": "Join the two functions to make a lookup that can answer from any column, even one on the left.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two steps first",
+     "html": "<p>A club wants to know who owns a card. The card numbers are in column C, and the names are to the <strong>left</strong>, in column A.</p><ol><li>In <strong>F2</strong>, type <strong>=MATCH(E2,C2:C5,0)</strong> to find the position of the card.</li><li>In <strong>G2</strong>, type <strong>=INDEX(A2:A5,F2)</strong> to get the name in that position.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Town",
+       "C1": "Card",
+       "A2": "Amal",
+       "B2": "Ely",
+       "C2": "4417",
+       "A3": "Boris",
+       "B3": "Bath",
+       "C3": "2096",
+       "A4": "Carla",
+       "B4": "Ely",
+       "C4": "5530",
+       "A5": "Dilip",
+       "B5": "York",
+       "C5": "3182",
+       "E1": "Card",
+       "F1": "Position",
+       "G1": "Name",
+       "E2": "5530"
+      },
+      "cols": 7,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 64,
+       "C": 64,
+       "D": 24,
+       "E": 72,
+       "F": 80,
+       "G": 80
+      },
+      "target": [
+       "F2",
+       "G2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>The card is in position <strong>3</strong>, and the third name is <strong>Carla</strong>.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Now in one formula",
+     "html": "<p>Put MATCH where the row number goes. You do not need the extra column.</p><!--term--><!--term--><p>In <strong>F2</strong>, type <strong>=INDEX(A2:A5,MATCH(E2,C2:C5,0))</strong>.</p>",
+     "terms": [
+      {
+       "word": "INDEX with MATCH",
+       "say": "MATCH finds the position and INDEX gets the value there.",
+       "eg": "=INDEX(A2:A4,MATCH(31,D2:D4,0))",
+       "mark": "MATCH(31,D2:D4,0)"
+      },
+      {
+       "word": "Left lookup",
+       "say": "A lookup whose answer is to the left of the column you search.",
+       "eg": "search D, answer from A"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/index-match-left.svg",
+      "alt": "MATCH searches the Card column for 5530 and finds it in position 3. INDEX then takes the third value of the Name column, which is Carla. The answer is to the left of the search column",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Town",
+       "C1": "Card",
+       "A2": "Amal",
+       "B2": "Ely",
+       "C2": "4417",
+       "A3": "Boris",
+       "B3": "Bath",
+       "C3": "2096",
+       "A4": "Carla",
+       "B4": "Ely",
+       "C4": "5530",
+       "A5": "Dilip",
+       "B5": "York",
+       "C5": "3182",
+       "E1": "Card",
+       "F1": "Name",
+       "E2": "5530"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 64,
+       "C": 64,
+       "D": 24,
+       "E": 72,
+       "F": 80,
+       "G": 80
+      },
+      "target": [
+       "F2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: give a reason",
+      "note": "If you are asked why INDEX with MATCH is better than VLOOKUP, say what it can do: it can answer from a column on the <strong>left</strong>, and it still works when someone inserts a column."
+     },
+     "after": "<p>Excel works out MATCH first and gets 3. Then INDEX takes the third name, <strong>Carla</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=INDEX(A2:A5,MATCH(E2,C2:C5,0))",
+       "say": "Search column C, answer from column A"
+      }
+     ],
+     "remember": [
+      "VLOOKUP cannot look to the left. INDEX with MATCH can."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Lock both ranges",
+     "html": "<p>This formula was filled down without $. The ranges moved, so the last cell shows an error.</p><p>Change <strong>F2</strong> to <strong>=INDEX($A$2:$A$5,MATCH(E2,$C$2:$C$5,0))</strong>. Fill it down to the last row.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Town",
+       "C1": "Card",
+       "A2": "Amal",
+       "B2": "Ely",
+       "C2": "4417",
+       "A3": "Boris",
+       "B3": "Bath",
+       "C3": "2096",
+       "A4": "Carla",
+       "B4": "Ely",
+       "C4": "5530",
+       "A5": "Dilip",
+       "B5": "York",
+       "C5": "3182",
+       "E1": "Card",
+       "F1": "Name",
+       "E2": "3182",
+       "E3": "5530",
+       "E4": "4417",
+       "F2": "=INDEX(A2:A5,MATCH(E2,C2:C5,0))",
+       "F3": "=INDEX(A3:A6,MATCH(E3,C3:C6,0))",
+       "F4": "=INDEX(A4:A7,MATCH(E4,C4:C7,0))"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 64,
+       "C": 64,
+       "D": 24,
+       "E": 72,
+       "F": 80,
+       "G": 80
+      },
+      "open": [
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "target": [
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Now all three names are right. <strong>E2</strong> has no $, because each row looks up its own card.</p>",
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: show that it copies",
+      "note": "“Replicate” means that one formula is copied to every row. Without <strong>$</strong> on both ranges, the first answer is right and later ones may be wrong."
+     },
+     "remember": [
+      "Lock both ranges with $ before you fill down."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keep the ranges level",
+     "html": "<p>Card 2096 belongs to Boris, but <strong>F2</strong> shows Carla. The MATCH range starts at the heading in row 1, and the INDEX range starts in row 2.</p><p>In <strong>F2</strong>, change <strong>C1:C5</strong> to <strong>C2:C5</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Town",
+       "C1": "Card",
+       "A2": "Amal",
+       "B2": "Ely",
+       "C2": "4417",
+       "A3": "Boris",
+       "B3": "Bath",
+       "C3": "2096",
+       "A4": "Carla",
+       "B4": "Ely",
+       "C4": "5530",
+       "A5": "Dilip",
+       "B5": "York",
+       "C5": "3182",
+       "E1": "Card",
+       "F1": "Name",
+       "E2": "2096",
+       "F2": "=INDEX(A2:A5,MATCH(E2,C1:C5,0))"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 64,
+       "C": 64,
+       "D": 24,
+       "E": 72,
+       "F": 80,
+       "G": 80
+      },
+      "open": [
+       "F2"
+      ],
+      "target": [
+       "F2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Now it shows <strong>Boris</strong>. There was no error message before, so always check one answer by eye.</p>",
+     "remember": [
+      "The INDEX range and the MATCH range must start and end on the same rows."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Emails are in A2:A50 and student numbers are in D2:D50. Which formula finds the email for the number in G1?",
+     "options": [
+      "=INDEX(A2:A50,MATCH(G1,D2:D50,0))",
+      "=INDEX(D2:D50,MATCH(G1,A2:A50,0))",
+      "=MATCH(A2:A50,INDEX(G1,D2:D50,0))",
+      "=VLOOKUP(G1,A2:D50,1,FALSE)"
+     ],
+     "answer": 0,
+     "explain": "INDEX gets the column with the answers. MATCH gets the column to search. VLOOKUP would search the emails for the number.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Countries are in A2:A30 and capitals are in B2:B30. Find the country for the capital in E2, in a formula you can fill down.",
+     "code": [
+      "=INDEX([[$A$2:$A$30]],[[MATCH]](E2,[[$B$2:$B$30]],[[0]]))"
+     ],
+     "extra": [
+      "LOOKUP",
+      "A2:A30",
+      "1"
+     ],
+     "explain": "The answers come from the countries. Search the capitals, and lock both ranges."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the lost property desk",
+     "html": "<p>Each item in the store has a tag. In <strong>G2:G4</strong>, use <strong>INDEX</strong> with <strong>MATCH</strong> to show the <strong>item</strong> for each tag in column F. Lock both ranges.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Found on",
+       "C1": "Colour",
+       "D1": "Tag",
+       "A2": "Umbrella",
+       "B2": "Bus 9",
+       "C2": "Blue",
+       "D2": "T81",
+       "A3": "Scarf",
+       "B3": "Tram 2",
+       "C3": "Red",
+       "D3": "T35",
+       "A4": "Phone",
+       "B4": "Bus 4",
+       "C4": "Black",
+       "D4": "T62",
+       "A5": "Glove",
+       "B5": "Bus 9",
+       "C5": "Green",
+       "D5": "T19",
+       "A6": "Wallet",
+       "B6": "Tram 1",
+       "C6": "Brown",
+       "D6": "T77",
+       "F1": "Tag",
+       "G1": "Item",
+       "F2": "T19",
+       "F3": "T81",
+       "F4": "T62"
+      },
+      "cols": 7,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 80,
+       "C": 68,
+       "D": 56,
+       "E": 24,
+       "F": 56,
+       "G": 88
+      },
+      "target": [
+       "G2",
+       "G3",
+       "G4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The answers are in $A$2:$A$6. The tags are in $D$2:$D$6.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "G2",
+       "label": "G2 uses INDEX",
+       "fail": "G2 should use INDEX. It shows {got}.",
+       "name": "INDEX"
+      },
+      {
+       "type": "uses_function",
+       "cell": "G2",
+       "label": "G2 uses MATCH",
+       "fail": "G2 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "uses_ref",
+       "cell": "G2",
+       "label": "G2 uses $A$2 and $D$2",
+       "fail": "G2 should use $A$2 and $D$2. It has {got}.",
+       "refs": [
+        "$A$2",
+        "$D$2"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "G2:G4",
+       "label": "G2:G4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Glove"
+        ],
+        [
+         "Umbrella"
+        ],
+        [
+         "Phone"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "G2: =INDEX($A$2:$A$6,MATCH(F2,$D$2:$D$6,0))",
+      "G3: =INDEX($A$2:$A$6,MATCH(F3,$D$2:$D$6,0))",
+      "G4: =INDEX($A$2:$A$6,MATCH(F4,$D$2:$D$6,0))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong teacher",
+     "html": "<p>Column F should show the teacher of each room in column E. Some of the answers are wrong. Fix <strong>F2:F4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Teacher",
+       "B1": "Subject",
+       "C1": "Room",
+       "A2": "Ms Reed",
+       "B2": "Art",
+       "C2": "R7",
+       "A3": "Mr Sousa",
+       "B3": "Maths",
+       "C3": "R2",
+       "A4": "Mrs Tan",
+       "B4": "ICT",
+       "C4": "R9",
+       "A5": "Mr Udo",
+       "B5": "Music",
+       "C5": "R4",
+       "E1": "Room",
+       "F1": "Teacher",
+       "E2": "R4",
+       "E3": "R7",
+       "E4": "R9",
+       "F2": "=INDEX($A$2:$A$5,MATCH(E2,$C$2:$C$5))",
+       "F3": "=INDEX($A$2:$A$5,MATCH(E3,$C$2:$C$5))",
+       "F4": "=INDEX($A$2:$A$5,MATCH(E4,$C$2:$C$5))"
+      },
+      "cols": 6,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 72,
+       "C": 60,
+       "D": 24,
+       "E": 60,
+       "F": 96
+      },
+      "open": [
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "target": [
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The rooms are not sorted. What must MATCH end with?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "F2",
+       "label": "F2 uses INDEX",
+       "fail": "F2 should use INDEX. It shows {got}.",
+       "name": "INDEX"
+      },
+      {
+       "type": "uses_function",
+       "cell": "F2",
+       "label": "F2 uses MATCH",
+       "fail": "F2 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "values",
+       "cell": "F2:F4",
+       "label": "F2:F4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Mr Udo"
+        ],
+        [
+         "Ms Reed"
+        ],
+        [
+         "Mrs Tan"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "F2: =INDEX($A$2:$A$5,MATCH(E2,$C$2:$C$5,0))",
+      "F3: =INDEX($A$2:$A$5,MATCH(E3,$C$2:$C$5,0))",
+      "F4: =INDEX($A$2:$A$5,MATCH(E4,$C$2:$C$5,0))"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-way-lookup",
+   "title": "Two-Way Lookup",
+   "summary": "Find the cell where a row and a column meet, such as the price for one route and one ticket.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where they meet",
+     "html": "<p>The price depends on the route <strong>and</strong> the ticket. You need one MATCH for the row and another for the column.</p><!--term--><ol><li>In <strong>F3</strong>, type <strong>=INDEX(B2:D4,MATCH(F1,A2:A4,0),MATCH(F2,B1:D1,0))</strong>.</li><li>Change <strong>F1</strong> to <strong>Reef</strong> and <strong>F2</strong> to <strong>Bike</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Two-way lookup",
+       "say": "Finds the cell where a row and a column meet.",
+       "eg": "=INDEX(B2:D4,MATCH(F1,A2:A4,0),MATCH(F2,B1:D1,0))"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/two-way-lookup.svg",
+      "alt": "The first MATCH finds Cove in row 2 of the range. The second MATCH finds Car in column 3. INDEX takes the value where they meet, which is 31",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Route",
+       "B1": "Foot",
+       "C1": "Bike",
+       "D1": "Car",
+       "A2": "Bay",
+       "B2": "6",
+       "C2": "9",
+       "D2": "24",
+       "A3": "Cove",
+       "B3": "8",
+       "C3": "12",
+       "D3": "31",
+       "A4": "Reef",
+       "B4": "11",
+       "C4": "15",
+       "D4": "40",
+       "E1": "Route",
+       "F1": "Cove",
+       "E2": "Ticket",
+       "F2": "Car",
+       "E3": "Price"
+      },
+      "cols": 6,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "E2",
+       "E3"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 64,
+       "D": 64,
+       "E": 68,
+       "F": 68
+      },
+      "open": [
+       "F1",
+       "F2"
+      ],
+      "target": [
+       "F3",
+       "F1",
+       "F2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: build it in parts",
+      "note": "Test each <strong>MATCH</strong> in an empty cell first. When both numbers are right, put them inside <strong>INDEX</strong>."
+     },
+     "after": "<p>Cove by Car costs <strong>31</strong>, and Reef by Bike costs <strong>15</strong>. Excel works out both MATCH functions first, then INDEX goes down and across.</p>",
+     "cheat": [
+      {
+       "code": "=INDEX(B2:D4,MATCH(F1,A2:A4,0),MATCH(F2,B1:D1,0))",
+       "say": "Two-way lookup: the row first, then the column"
+      }
+     ],
+     "remember": [
+      "A two-way lookup uses two MATCH functions: the first finds the row, the second finds the column."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Leave the headings out",
+     "html": "<p>Here the INDEX range is <strong>A1:D4</strong>, with the headings in it. Cove by Car should cost 31, but <strong>F3</strong> shows 9, the price for Bay by Bike.</p><p>In <strong>F3</strong>, change <strong>A1:D4</strong> to <strong>B2:D4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Route",
+       "B1": "Foot",
+       "C1": "Bike",
+       "D1": "Car",
+       "A2": "Bay",
+       "B2": "6",
+       "C2": "9",
+       "D2": "24",
+       "A3": "Cove",
+       "B3": "8",
+       "C3": "12",
+       "D3": "31",
+       "A4": "Reef",
+       "B4": "11",
+       "C4": "15",
+       "D4": "40",
+       "E1": "Route",
+       "F1": "Cove",
+       "E2": "Ticket",
+       "F2": "Car",
+       "E3": "Price",
+       "F3": "=INDEX(A1:D4,MATCH(F1,A2:A4,0),MATCH(F2,B1:D1,0))"
+      },
+      "cols": 6,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "E2",
+       "E3"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 64,
+       "D": 64,
+       "E": 68,
+       "F": 68
+      },
+      "open": [
+       "F3"
+      ],
+      "target": [
+       "F3"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Now it shows <strong>31</strong>. A2:A4 starts in row 2, and B1:D1 starts in column B. The INDEX range must start there too, at B2.</p>",
+     "remember": [
+      "Leave the headings out of the INDEX range, and start each MATCH range level with it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Marks are in B2:F30. Names are in A2:A30 and subjects are in B1:F1. Which formula finds the mark for the name in H1 and the subject in H2?",
+     "options": [
+      "=INDEX(B2:F30,MATCH(H1,A2:A30,0),MATCH(H2,B1:F1,0))",
+      "=INDEX(B2:F30,MATCH(H2,B1:F1,0),MATCH(H1,A2:A30,0))",
+      "=INDEX(A1:F30,MATCH(H1,A2:A30,0),MATCH(H2,B1:F1,0))",
+      "=MATCH(B2:F30,INDEX(H1,A2:A30,0),INDEX(H2,B1:F1,0))"
+     ],
+     "answer": 0,
+     "explain": "The names give the row, so they come first. The subjects give the column. The INDEX range holds only the marks.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "A list of questions",
+     "html": "<p>With $ signs, one formula can answer a whole list.</p><p>In <strong>H2</strong>, type <strong>=INDEX($B$2:$D$4,MATCH(F2,$A$2:$A$4,0),MATCH(G2,$B$1:$D$1,0))</strong>. Fill it down to the last row.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Route",
+       "B1": "Foot",
+       "C1": "Bike",
+       "D1": "Car",
+       "A2": "Bay",
+       "B2": "6",
+       "C2": "9",
+       "D2": "24",
+       "A3": "Cove",
+       "B3": "8",
+       "C3": "12",
+       "D3": "31",
+       "A4": "Reef",
+       "B4": "11",
+       "C4": "15",
+       "D4": "40",
+       "F1": "Route",
+       "G1": "Ticket",
+       "H1": "Price",
+       "F2": "Bay",
+       "G2": "Car",
+       "F3": "Reef",
+       "G3": "Foot",
+       "F4": "Cove",
+       "G4": "Bike"
+      },
+      "cols": 8,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1",
+       "H1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 64,
+       "D": 64,
+       "E": 24,
+       "F": 64,
+       "G": 64,
+       "H": 64
+      },
+      "target": [
+       "H2",
+       "H3",
+       "H4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>The prices are <strong>24</strong>, <strong>11</strong> and <strong>12</strong>. All three ranges are locked. Only F2 and G2 change from row to row.</p>"
+    },
+    {
+     "type": "fill",
+     "ask": "Cities are in A2:A9, months are in B1:M1 and rainfall is in B2:M9. Find the rain for the city in P1 and the month in P2.",
+     "code": [
+      "=INDEX([[B2:M9]],MATCH([[P1]],[[A2:A9]],0),MATCH([[P2]],[[B1:M1]],0))"
+     ],
+     "extra": [
+      "A1:M9",
+      "A1:A9"
+     ],
+     "explain": "The city gives the row and the month gives the column. The rainfall range has no headings in it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the print shop",
+     "html": "<p>The price of a photo depends on its <strong>size</strong> and its <strong>finish</strong>. In <strong>H2:H5</strong>, use a two-way lookup to show the price for each order. Lock the ranges.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Size",
+       "B1": "Matt",
+       "C1": "Gloss",
+       "D1": "Canvas",
+       "A2": "Small",
+       "B2": "2",
+       "C2": "3",
+       "D2": "9",
+       "A3": "Medium",
+       "B3": "4",
+       "C3": "6",
+       "D3": "15",
+       "A4": "Large",
+       "B4": "7",
+       "C4": "10",
+       "D4": "22",
+       "A5": "Poster",
+       "B5": "12",
+       "C5": "16",
+       "D5": "38",
+       "F1": "Size",
+       "G1": "Finish",
+       "H1": "Price",
+       "F2": "Large",
+       "G2": "Gloss",
+       "F3": "Small",
+       "G3": "Canvas",
+       "F4": "Poster",
+       "G4": "Matt",
+       "F5": "Medium",
+       "G5": "Gloss"
+      },
+      "cols": 8,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1",
+       "H1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 56,
+       "C": 60,
+       "D": 68,
+       "E": 24,
+       "F": 76,
+       "G": 72,
+       "H": 60
+      },
+      "target": [
+       "H2",
+       "H3",
+       "H4",
+       "H5"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The prices are in $B$2:$D$5. Find the size in $A$2:$A$5 first, then the finish in $B$1:$D$1.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "H2",
+       "label": "H2 uses INDEX",
+       "fail": "H2 should use INDEX. It shows {got}.",
+       "name": "INDEX"
+      },
+      {
+       "type": "uses_function",
+       "cell": "H2",
+       "label": "H2 uses MATCH",
+       "fail": "H2 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "uses_ref",
+       "cell": "H2",
+       "label": "H2 uses $B$2 and $D$5",
+       "fail": "H2 should use $B$2 and $D$5. It has {got}.",
+       "refs": [
+        "$B$2",
+        "$D$5"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "H2:H5",
+       "label": "H2:H5 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         10
+        ],
+        [
+         9
+        ],
+        [
+         12
+        ],
+        [
+         6
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "H2: =INDEX($B$2:$D$5,MATCH(F2,$A$2:$A$5,0),MATCH(G2,$B$1:$D$1,0))",
+      "H3: =INDEX($B$2:$D$5,MATCH(F3,$A$2:$A$5,0),MATCH(G3,$B$1:$D$1,0))",
+      "H4: =INDEX($B$2:$D$5,MATCH(F4,$A$2:$A$5,0),MATCH(G4,$B$1:$D$1,0))",
+      "H5: =INDEX($B$2:$D$5,MATCH(F5,$A$2:$A$5,0),MATCH(G5,$B$1:$D$1,0))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the cold weekend",
+     "html": "<p><strong>G3</strong> should show the temperature for the town in G1 and the day in G2, but it shows an error. Fix the formula.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Fri",
+       "C1": "Sat",
+       "D1": "Sun",
+       "A2": "Hilltop",
+       "B2": "4",
+       "C2": "1",
+       "D2": "2",
+       "A3": "Marsh",
+       "B3": "7",
+       "C3": "5",
+       "D3": "6",
+       "A4": "Quay",
+       "B4": "9",
+       "C4": "8",
+       "D4": "11",
+       "F1": "Town",
+       "G1": "Quay",
+       "F2": "Day",
+       "G2": "Sat",
+       "F3": "Degrees",
+       "G3": "=INDEX(B2:D4,MATCH(G2,A2:A4,0),MATCH(G1,B1:D1,0))"
+      },
+      "cols": 7,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "F2",
+       "F3"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 52,
+       "C": 52,
+       "D": 52,
+       "E": 24,
+       "F": 80,
+       "G": 68
+      },
+      "open": [
+       "G3"
+      ],
+      "target": [
+       "G3"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The first MATCH looks for the day in the list of towns.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "G3",
+       "label": "G3 uses INDEX",
+       "fail": "G3 should use INDEX. It shows {got}.",
+       "name": "INDEX"
+      },
+      {
+       "type": "uses_function",
+       "cell": "G3",
+       "label": "G3 uses MATCH",
+       "fail": "G3 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "value",
+       "cell": "G3",
+       "label": "G3 shows 8",
+       "fail": "G3 should show 8. It shows {got}.",
+       "formula": true,
+       "is": 8
+      }
+     ],
+     "solution": [
+      "G3: =INDEX(B2:D4,MATCH(G1,A2:A4,0),MATCH(G2,B1:D1,0))"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lookup-nearest-match",
+   "title": "LOOKUP",
+   "summary": "Use one short function for bands such as discounts and grades, and learn when not to trust it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One list to search, one to answer",
+     "html": "<p>A shop gives a bigger discount when you buy more. The number you buy is almost never in the list, so you need the nearest match.</p><!--term--><!--term--><p>In <strong>E2</strong>, type <strong>=LOOKUP(D2,$A$2:$A$4,$B$2:$B$4)</strong>. Fill it down to the last row.</p>",
+     "terms": [
+      {
+       "word": "LOOKUP",
+       "say": "Finds the nearest match in one list and gives the answer from another.",
+       "eg": "=LOOKUP(12,G1:G3,H1:H3)",
+       "mark": "LOOKUP"
+      },
+      {
+       "word": "Result range",
+       "say": "The cells LOOKUP takes its answer from.",
+       "eg": "H1:H3"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/lookup-two-lists.svg",
+      "alt": "LOOKUP searches the list 1, 10, 50 for 24. The nearest value that is not bigger is 10. It gives the answer from the same place in the second list, which is 5%",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Buy from",
+       "B1": "Discount",
+       "A2": "1",
+       "B2": "0",
+       "A3": "10",
+       "B3": "0.05",
+       "A4": "50",
+       "B4": "0.12",
+       "D1": "You buy",
+       "E1": "Discount",
+       "D2": "24",
+       "D3": "50",
+       "D4": "3"
+      },
+      "cols": 5,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 84,
+       "C": 24,
+       "D": 76,
+       "E": 84
+      },
+      "target": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "fmt": {
+       "B2": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "B3": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "B4": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "E2": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "E3": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "E4": {
+        "nf": "percent",
+        "dp": 0
+       }
+      },
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > Lookup & Reference > LOOKUP",
+      "note": "Excel first asks which kind of LOOKUP you want. Choose <strong>lookup_value,lookup_vector,result_vector</strong> and click <strong>OK</strong>."
+     },
+     "after": "<p>24 items get <strong>5%</strong>, 50 items get <strong>12%</strong> and 3 items get <strong>0%</strong>. There is no column number to count and no match type to type.</p>",
+     "cheat": [
+      {
+       "code": "=LOOKUP(D2,$A$2:$A$4,$B$2:$B$4)",
+       "say": "The nearest match, with the answer from the second list"
+      }
+     ],
+     "remember": [
+      "LOOKUP needs its search list sorted from smallest to largest."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2:A4 holds 0, 30 and 60. B2:B4 holds Free, Half and Full. What does =LOOKUP(59,A2:A4,B2:B4) show?",
+     "options": [
+      "Half",
+      "Full",
+      "Free",
+      "#N/A"
+     ],
+     "answer": 0,
+     "explain": "The largest number that is not bigger than 59 is 30, and Half is beside it. 60 is nearer, but it is too big.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "A wrong answer with no warning",
+     "html": "<p>There is no Kiwi in this list. <strong>E2</strong> uses LOOKUP and shows a price anyway.</p><p>In <strong>E3</strong>, type <strong>=INDEX(B2:B5,MATCH(D3,A2:A5,0))</strong> and compare the two.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Price",
+       "A2": "Apple",
+       "B2": "2",
+       "A3": "Banana",
+       "B3": "1",
+       "A4": "Grape",
+       "B4": "4",
+       "A5": "Mango",
+       "B5": "3",
+       "D1": "Fruit",
+       "E1": "Price",
+       "D2": "Kiwi",
+       "E2": "=LOOKUP(D2,A2:A5,B2:B5)",
+       "D3": "Kiwi"
+      },
+      "cols": 5,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 64,
+       "C": 24,
+       "D": 68,
+       "E": 68
+      },
+      "target": [
+       "E3"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>LOOKUP shows <strong>4</strong>, the price of a Grape, because Grape comes just before Kiwi in the alphabet. INDEX with MATCH shows <strong>#N/A</strong>, which is the honest answer.</p>",
+     "remember": [
+      "LOOKUP has no exact match setting. If the value is missing, it uses the next smaller one with no warning."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Below the first number",
+     "html": "<p>The first band in this list starts at 5. For 2 there is no band, so LOOKUP shows an error.</p><p>Change <strong>A2</strong> to <strong>0</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Hours from",
+       "B1": "Pass",
+       "A2": "5",
+       "B2": "Bronze",
+       "A3": "10",
+       "B3": "Silver",
+       "A4": "25",
+       "B4": "Gold",
+       "D1": "Hours",
+       "E1": "Pass",
+       "D2": "2",
+       "E2": "=LOOKUP(D2,A2:A4,B2:B4)",
+       "D3": "12",
+       "E3": "=LOOKUP(D3,A2:A4,B2:B4)"
+      },
+      "cols": 5,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 72,
+       "C": 24,
+       "D": 64,
+       "E": 72
+      },
+      "open": [
+       "A2"
+      ],
+      "target": [
+       "A2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Now 2 hours gives <strong>Bronze</strong>. Start a list of bands at the smallest value that anyone can type.</p>",
+     "remember": [
+      "If the value is smaller than everything in the list, LOOKUP shows #N/A."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job is safe for LOOKUP?",
+     "options": [
+      "Turning a mark into a grade from a sorted list",
+      "Finding the price of an exact product code",
+      "Finding a name in a list that is not sorted",
+      "Checking if a username is in a list"
+     ],
+     "answer": 0,
+     "explain": "Grades are bands, and the list is sorted. The other jobs need an exact match.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "The lowest mark for each grade is in G2:G6, sorted up. The grades are in H2:H6. Find the grade for the mark in B2.",
+     "code": [
+      "=[[LOOKUP]]([[B2]],[[$G$2:$G$6]],[[$H$2:$H$6]])"
+     ],
+     "extra": [
+      "MATCH",
+      "0",
+      "TRUE"
+     ],
+     "explain": "Value, list to search, list with the answers. LOOKUP has no fourth part for an exact match."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: exam grades",
+     "html": "<p>In <strong>F2:F6</strong>, use <strong>LOOKUP</strong> to show the grade for each mark.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Mark from",
+       "B1": "Grade",
+       "A2": "0",
+       "B2": "E",
+       "A3": "40",
+       "B3": "D",
+       "A4": "55",
+       "B4": "C",
+       "A5": "70",
+       "B5": "B",
+       "A6": "85",
+       "B6": "A",
+       "D1": "Student",
+       "E1": "Mark",
+       "F1": "Grade",
+       "D2": "Vera",
+       "E2": "69",
+       "D3": "Will",
+       "E3": "85",
+       "D4": "Xena",
+       "E4": "40",
+       "D5": "Yan",
+       "E5": "12",
+       "D6": "Zoe",
+       "E6": "74"
+      },
+      "cols": 6,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 64,
+       "C": 24,
+       "D": 72,
+       "E": 60,
+       "F": 64
+      },
+      "target": [
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Search for E2 in $A$2:$A$6 and take the answer from $B$2:$B$6.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "F2",
+       "label": "F2 uses LOOKUP",
+       "fail": "F2 should use LOOKUP. It shows {got}.",
+       "name": "LOOKUP"
+      },
+      {
+       "type": "uses_ref",
+       "cell": "F2",
+       "label": "F2 uses $A$2 and $B$2",
+       "fail": "F2 should use $A$2 and $B$2. It has {got}.",
+       "refs": [
+        "$A$2",
+        "$B$2"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "F2:F6",
+       "label": "F2:F6 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "C"
+        ],
+        [
+         "A"
+        ],
+        [
+         "D"
+        ],
+        [
+         "E"
+        ],
+        [
+         "B"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "F2: =LOOKUP(E2,$A$2:$A$6,$B$2:$B$6)",
+      "F3: =LOOKUP(E3,$A$2:$A$6,$B$2:$B$6)",
+      "F4: =LOOKUP(E4,$A$2:$A$6,$B$2:$B$6)",
+      "F5: =LOOKUP(E5,$A$2:$A$6,$B$2:$B$6)",
+      "F6: =LOOKUP(E6,$A$2:$A$6,$B$2:$B$6)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: free parking?",
+     "html": "<p>A car park charges <strong>2</strong> from 0 hours, <strong>5</strong> from 3 hours and <strong>9</strong> from 6 hours. The formulas in column E are right, but the prices are wrong. Fix the table in <strong>A2:B4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Hours from",
+       "B1": "Price",
+       "A2": "6",
+       "B2": "9",
+       "A3": "3",
+       "B3": "5",
+       "A4": "0",
+       "B4": "2",
+       "D1": "Hours",
+       "E1": "Price",
+       "D2": "7",
+       "D3": "4",
+       "D4": "1",
+       "E2": "=LOOKUP(D2,$A$2:$A$4,$B$2:$B$4)",
+       "E3": "=LOOKUP(D3,$A$2:$A$4,$B$2:$B$4)",
+       "E4": "=LOOKUP(D4,$A$2:$A$4,$B$2:$B$4)"
+      },
+      "cols": 5,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 60,
+       "C": 24,
+       "D": 64,
+       "E": 60
+      },
+      "open": [
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4"
+      ],
+      "target": [
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "LOOKUP needs the smallest number first. Move each price with its hours.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "A2",
+       "label": "A2 shows 0",
+       "fail": "A2 should show 0. It shows {got}.",
+       "is": 0
+      },
+      {
+       "type": "value",
+       "cell": "A3",
+       "label": "A3 shows 3",
+       "fail": "A3 should show 3. It shows {got}.",
+       "is": 3
+      },
+      {
+       "type": "value",
+       "cell": "A4",
+       "label": "A4 shows 6",
+       "fail": "A4 should show 6. It shows {got}.",
+       "is": 6
+      },
+      {
+       "type": "values",
+       "cell": "E2:E4",
+       "label": "E2:E4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         9
+        ],
+        [
+         5
+        ],
+        [
+         2
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "A2: 0",
+      "B2: 2",
+      "A3: 3",
+      "B3: 5",
+      "A4: 6",
+      "B4: 9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transpose-turn-a-table-round",
+   "title": "TRANSPOSE: Turn a Table Round",
+   "summary": "Swap the rows and columns of a table with one formula that fills many cells.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Rows become columns",
+     "html": "<p>This table goes down the page. You want it to go across.</p><!--term--><!--term--><p>In <strong>D1</strong>, type <strong>=TRANSPOSE(A1:B4)</strong> and press Enter. Do not fill it.</p>",
+     "terms": [
+      {
+       "word": "TRANSPOSE",
+       "say": "Turns rows into columns and columns into rows.",
+       "eg": "=TRANSPOSE(A1:B4)",
+       "mark": "TRANSPOSE"
+      },
+      {
+       "word": "Spill",
+       "say": "When one formula fills several cells.",
+       "eg": "A1:B4 fills 2 rows and 4 columns"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/transpose-spill.svg",
+      "alt": "The table A1:B4 has 4 rows and 2 columns. TRANSPOSE typed in one cell fills 2 rows and 4 columns: Month, Jan, Feb, Mar and Sales, 120, 95, 140",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Sales",
+       "A2": "Jan",
+       "B2": "120",
+       "A3": "Feb",
+       "B3": "95",
+       "A4": "Mar",
+       "B4": "140"
+      },
+      "cols": 7,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 60,
+       "C": 24,
+       "D": 72,
+       "E": 60,
+       "F": 60,
+       "G": 60
+      },
+      "target": [
+       "D1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > Lookup & Reference > TRANSPOSE",
+      "win": "Ctrl + Shift + Enter",
+      "note": "In Microsoft 365, just press <strong>Enter</strong>. You need the shortcut only in <strong>older Excel</strong> (2019 and earlier): select all the empty cells for the answer first, type the formula, then press the three keys together."
+     },
+     "after": "<p>One formula fills <strong>D1:G2</strong>. Click <strong>E2</strong>: the formula bar shows the formula in grey, because it really lives in D1.</p>",
+     "cheat": [
+      {
+       "code": "=TRANSPOSE(A1:B4)",
+       "say": "The table with its rows and columns swapped"
+      }
+     ],
+     "remember": [
+      "Type TRANSPOSE in one cell and leave enough empty cells for the answers."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Something in the way",
+     "html": "<p>The same formula shows an error here, because <strong>F2</strong> is not empty.</p><!--term--><p>Click <strong>F2</strong> and press Delete.</p>",
+     "terms": [
+      {
+       "word": "#SPILL!",
+       "say": "The error shown when something is in the way of the answers.",
+       "eg": "#SPILL!"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Sales",
+       "A2": "Jan",
+       "B2": "120",
+       "A3": "Feb",
+       "B3": "95",
+       "A4": "Mar",
+       "B4": "140",
+       "D1": "=TRANSPOSE(A1:B4)",
+       "F2": "check"
+      },
+      "cols": 7,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 60,
+       "C": 24,
+       "D": 80,
+       "E": 60,
+       "F": 60,
+       "G": 60
+      },
+      "open": [
+       "F2"
+      ],
+      "target": [
+       "F2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>The answers appear as soon as F2 is empty. You did not need to type the formula again.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "It follows the table",
+     "html": "<p>The turned table is still linked to the original.</p><p>Change <strong>B3</strong> to <strong>200</strong> and watch <strong>F2</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Sales",
+       "A2": "Jan",
+       "B2": "120",
+       "A3": "Feb",
+       "B3": "95",
+       "A4": "Mar",
+       "B4": "140",
+       "D1": "=TRANSPOSE(A1:B4)"
+      },
+      "cols": 7,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 60,
+       "C": 24,
+       "D": 72,
+       "E": 60,
+       "F": 60,
+       "G": 60
+      },
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "B3"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Home > Paste > Transpose",
+      "note": "Copy the table first, then click an empty cell. <strong>Transpose</strong> is also a tick box in <strong>Paste Special</strong>. The copy does not follow later changes to the table."
+     },
+     "after": "<p>F2 changes to <strong>200</strong> too. To change a turned value, change it in the original table.</p>",
+     "remember": [
+      "TRANSPOSE updates when the original table changes. Paste Special &gt; Transpose makes a separate copy."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A1:C5 has 5 rows and 3 columns. How many cells must be free for =TRANSPOSE(A1:C5)?",
+     "options": [
+      "3 rows and 5 columns",
+      "5 rows and 3 columns",
+      "1 row and 15 columns",
+      "Only 1 cell"
+     ],
+     "answer": 0,
+     "explain": "Rows and columns swap, so 5 rows and 3 columns become 3 rows and 5 columns.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Empty cells",
+     "html": "<p>Tuesday has no number yet. In <strong>D1</strong>, type <strong>=TRANSPOSE(A1:B4)</strong> and look at Tuesday.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Visitors",
+       "A2": "Mon",
+       "B2": "34",
+       "A3": "Tue",
+       "A4": "Wed",
+       "B4": "51"
+      },
+      "cols": 7,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 72,
+       "C": 24,
+       "D": 80,
+       "E": 60,
+       "F": 60,
+       "G": 60
+      },
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "D1",
+       "B3"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>Tuesday shows <strong>0</strong>, but nobody has counted the visitors yet. Type a number in <strong>B3</strong> and the 0 changes.</p>",
+     "remember": [
+      "An empty cell in the original table shows as 0 after TRANSPOSE."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Turn the table in B2:F3 round. Then complete the sentence about its size.",
+     "code": [
+      "=[[TRANSPOSE]]([[B2:F3]])",
+      "The answer has [[5]] rows and [[2]] columns."
+     ],
+     "extra": [
+      "INDEX",
+      "10"
+     ],
+     "explain": "B2:F3 has 2 rows and 5 columns. TRANSPOSE swaps them."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tide times",
+     "html": "<p>The table <strong>A1:E3</strong> is too wide for a phone. Type one formula in <strong>A5</strong> that turns it round, so that the days go down the page.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Mon",
+       "C1": "Tue",
+       "D1": "Wed",
+       "E1": "Thu",
+       "A2": "High (m)",
+       "B2": "4.1",
+       "C2": "4.4",
+       "D2": "4.6",
+       "E2": "4.5",
+       "A3": "Low (m)",
+       "B3": "1.2",
+       "C3": "0.9",
+       "D3": "0.7",
+       "E3": "0.8"
+      },
+      "cols": 5,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 72,
+       "D": 60,
+       "E": 60
+      },
+      "target": [
+       "A5"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Choose the whole table, with its headings: A1:E3.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "A5",
+       "label": "A5 uses TRANSPOSE",
+       "fail": "A5 should use TRANSPOSE. It shows {got}.",
+       "name": "TRANSPOSE"
+      },
+      {
+       "type": "values",
+       "cell": "A5:C9",
+       "label": "A5:C9 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Day",
+         "High (m)",
+         "Low (m)"
+        ],
+        [
+         "Mon",
+         4.1,
+         1.2
+        ],
+        [
+         "Tue",
+         4.4,
+         0.9
+        ],
+        [
+         "Wed",
+         4.6,
+         0.7
+        ],
+        [
+         "Thu",
+         4.5,
+         0.8
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "A5: =TRANSPOSE(A1:E3)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a table with no numbers",
+     "html": "<p><strong>D1</strong> should show the whole team table turned round, with the names <strong>and</strong> the points. There are two problems: an error, and a range that is too small. Fix both.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Team",
+       "B1": "Points",
+       "A2": "Hawks",
+       "B2": "18",
+       "A3": "Lynx",
+       "B3": "22",
+       "A4": "Otters",
+       "B4": "15",
+       "D1": "=TRANSPOSE(A1:A4)",
+       "G1": "old"
+      },
+      "cols": 7,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 60,
+       "C": 24,
+       "D": 80,
+       "E": 64,
+       "F": 60,
+       "G": 68
+      },
+      "open": [
+       "D1",
+       "G1"
+      ],
+      "target": [
+       "D1",
+       "G1"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Delete the word that is in the way in G1. Then make the range two columns wide.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D1",
+       "label": "D1 uses TRANSPOSE",
+       "fail": "D1 should use TRANSPOSE. It shows {got}.",
+       "name": "TRANSPOSE"
+      },
+      {
+       "type": "values",
+       "cell": "D1:G2",
+       "label": "D1:G2 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Team",
+         "Hawks",
+         "Lynx",
+         "Otters"
+        ],
+        [
+         "Points",
+         18,
+         22,
+         15
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "G1:",
+      "D1: =TRANSPOSE(A1:B4)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choosing-a-lookup",
+   "title": "Choosing a Lookup",
+   "summary": "Pick the right function for the job: an exact answer, a band, or a row and a column together.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three questions",
+     "html": "<p>Before you type a lookup, ask yourself three questions.</p><!--term--><ol><li>Do I need the <strong>exact</strong> value, or the <strong>band</strong> it is in?</li><li>Do I search <strong>down</strong>, <strong>across</strong>, or <strong>both</strong>?</li><li>Is the answer to the <strong>left</strong> of the column I search?</li></ol>",
+     "terms": [
+      {
+       "word": "Lookup direction",
+       "say": "Whether you search down a column, across a row, or both.",
+       "eg": "down, across, both"
+      }
+     ],
+     "image": {
+      "src": "excel-advanced/choose-a-lookup.svg",
+      "alt": "Three jobs and the function for each. One exact answer: XLOOKUP, or INDEX with MATCH. A row and a column: INDEX with two MATCH functions. A band: LOOKUP, or MATCH with type 1",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>VLOOKUP and HLOOKUP still work, and many people use them. VLOOKUP searches down and HLOOKUP searches across.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "One exact answer",
+     "html": "<p>These two formulas do the same job.</p><ol><li>In <strong>G2</strong>, type <strong>=XLOOKUP(F2,A2:A5,B2:B5)</strong>.</li><li>In <strong>H2</strong>, type <strong>=INDEX(B2:B5,MATCH(F2,A2:A5,0))</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Plant",
+       "C1": "Pot (cm)",
+       "D1": "Price",
+       "A2": "P40",
+       "B2": "Fern",
+       "C2": "12",
+       "D2": "7",
+       "A3": "P12",
+       "B3": "Cactus",
+       "C3": "9",
+       "D3": "5",
+       "A4": "P27",
+       "B4": "Ivy",
+       "C4": "14",
+       "D4": "6",
+       "A5": "P33",
+       "B5": "Palm",
+       "C5": "20",
+       "D5": "18",
+       "F1": "Code",
+       "G1": "XLOOKUP",
+       "H1": "INDEX",
+       "F2": "P27"
+      },
+      "cols": 8,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1",
+       "H1"
+      ],
+      "widths": {
+       "A": 60,
+       "B": 72,
+       "C": 76,
+       "D": 60,
+       "E": 24,
+       "F": 64,
+       "G": 84,
+       "H": 84
+      },
+      "target": [
+       "G2",
+       "H2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Function Library > Lookup & Reference > XLOOKUP",
+      "note": "XLOOKUP is in Microsoft 365, and in Excel 2021 and later. INDEX and MATCH work in every version."
+     },
+     "after": "<p>Both show <strong>Ivy</strong>. XLOOKUP is shorter, and it uses an exact match unless you ask for something else.</p>",
+     "remember": [
+      "For one exact answer, use XLOOKUP, or INDEX with MATCH if your Excel does not have XLOOKUP."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When someone adds a column",
+     "html": "<p>This sheet had three columns. Then someone added the <strong>Pot</strong> column. VLOOKUP in <strong>G2</strong> still takes column 3, so it shows the size of the pot and not the price.</p><p>In <strong>G2</strong>, type <strong>=INDEX(D2:D5,MATCH(F2,A2:A5,0))</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Plant",
+       "C1": "Pot (cm)",
+       "D1": "Price",
+       "A2": "P40",
+       "B2": "Fern",
+       "C2": "12",
+       "D2": "7",
+       "A3": "P12",
+       "B3": "Cactus",
+       "C3": "9",
+       "D3": "5",
+       "A4": "P27",
+       "B4": "Ivy",
+       "C4": "14",
+       "D4": "6",
+       "A5": "P33",
+       "B5": "Palm",
+       "C5": "20",
+       "D5": "18",
+       "F1": "Code",
+       "G1": "Price",
+       "F2": "P33",
+       "G2": "=VLOOKUP(F2,A2:D5,3,FALSE)"
+      },
+      "cols": 7,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1"
+      ],
+      "widths": {
+       "A": 60,
+       "B": 72,
+       "C": 76,
+       "D": 60,
+       "E": 24,
+       "F": 64,
+       "G": 84,
+       "H": 84
+      },
+      "open": [
+       "G2"
+      ],
+      "target": [
+       "G2"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "after": "<p>The palm costs <strong>18</strong>. When a column is added, Excel changes D2:D5 in the formula by itself. It does not change a column number that you typed.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Bus fares depend on the starting town and on the town you travel to. The towns are down column A and across row 1. What do you use?",
+     "options": [
+      "INDEX with two MATCH functions",
+      "LOOKUP with a result range",
+      "VLOOKUP with TRUE at the end",
+      "TRANSPOSE, then VLOOKUP"
+     ],
+     "answer": 0,
+     "explain": "You search down and across, so you need a two-way lookup.",
+     "remember": [
+      "For a row and a column together, use INDEX with two MATCH functions."
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A tax table shows the income where each rate starts, from 0 upwards. You need the rate for an income of 23 450. What do you use?",
+     "options": [
+      "LOOKUP with the sorted list",
+      "MATCH with 0 at the end",
+      "XLOOKUP with an exact match",
+      "INDEX with two MATCH functions"
+     ],
+     "answer": 0,
+     "explain": "The income is not in the list, so you need the band that it is in. An exact match would show #N/A.",
+     "remember": [
+      "For bands such as prices or grades, use a nearest match and a sorted list."
+     ],
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Choose a function for each job.",
+     "code": [
+      "Find the position of a name: [[MATCH]]",
+      "Get the 4th value in a list: [[INDEX]]",
+      "Turn a mark into a grade: [[LOOKUP]]",
+      "Turn a wide table into a long one: [[TRANSPOSE]]"
+     ],
+     "extra": [
+      "COUNTIF",
+      "MAXIFS"
+     ],
+     "explain": "MATCH gives a position, INDEX uses a position, LOOKUP finds a band and TRANSPOSE turns a table round."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the gym desk",
+     "html": "<p>Choose the best lookup for each question. Use cell ranges, not typed answers.</p><ol><li>In <strong>E6</strong>, show the <strong>member</strong> who has card <strong>38</strong>.</li><li>In <strong>E7</strong>, show the <strong>badge</strong> for <strong>26</strong> visits.</li><li>In <strong>E8</strong>, show the price of <strong>Spin</strong> for a <strong>Student</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Card",
+       "A2": "Alma",
+       "B2": "71",
+       "A3": "Bram",
+       "B3": "38",
+       "A4": "Cato",
+       "B4": "55",
+       "D1": "Visits from",
+       "E1": "Badge",
+       "D2": "0",
+       "E2": "New",
+       "D3": "10",
+       "E3": "Regular",
+       "D4": "40",
+       "E4": "Star",
+       "A6": "Class",
+       "B6": "Adult",
+       "C6": "Student",
+       "A7": "Yoga",
+       "B7": "9",
+       "C7": "6",
+       "A8": "Spin",
+       "B8": "11",
+       "C8": "8",
+       "A9": "Boxing",
+       "B9": "12",
+       "C9": "7",
+       "D6": "Card 38 is",
+       "D7": "26 visits",
+       "D8": "Spin, Student"
+      },
+      "cols": 5,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1",
+       "A6",
+       "B6",
+       "C6",
+       "D6",
+       "D7",
+       "D8"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 60,
+       "C": 72,
+       "D": 112,
+       "E": 80
+      },
+      "target": [
+       "E6",
+       "E7",
+       "E8"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "E6 is a left lookup: search B2:B4 and answer from A2:A4. E7 is a band. E8 needs a row and a column.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "E6",
+       "label": "E6 shows Bram",
+       "fail": "E6 should show Bram. It shows {got}.",
+       "formula": true,
+       "is": "Bram"
+      },
+      {
+       "type": "value",
+       "cell": "E7",
+       "label": "E7 shows Regular",
+       "fail": "E7 should show Regular. It shows {got}.",
+       "formula": true,
+       "is": "Regular"
+      },
+      {
+       "type": "value",
+       "cell": "E8",
+       "label": "E8 shows 8",
+       "fail": "E8 should show 8. It shows {got}.",
+       "formula": true,
+       "is": 8
+      },
+      {
+       "type": "uses_function",
+       "cell": "E8",
+       "label": "E8 uses INDEX",
+       "fail": "E8 should use INDEX. It shows {got}.",
+       "name": "INDEX"
+      }
+     ],
+     "solution": [
+      "E6: =INDEX(A2:A4,MATCH(38,B2:B4,0))",
+      "E7: =LOOKUP(26,D2:D4,E2:E4)",
+      "E8: =INDEX(B7:C9,MATCH(\"Spin\",A7:A9,0),MATCH(\"Student\",B6:C6,0))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong price",
+     "html": "<p>This sheet uses LOOKUP to find the exact price of each plant code. The codes are not sorted, so the answers are not safe. Change <strong>G2:G4</strong> to a lookup with an <strong>exact match</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Plant",
+       "C1": "Pot (cm)",
+       "D1": "Price",
+       "A2": "P40",
+       "B2": "Fern",
+       "C2": "12",
+       "D2": "7",
+       "A3": "P12",
+       "B3": "Cactus",
+       "C3": "9",
+       "D3": "5",
+       "A4": "P27",
+       "B4": "Ivy",
+       "C4": "14",
+       "D4": "6",
+       "A5": "P33",
+       "B5": "Palm",
+       "C5": "20",
+       "D5": "18",
+       "F1": "Code",
+       "G1": "Price",
+       "F2": "P40",
+       "F3": "P12",
+       "F4": "P33",
+       "G2": "=LOOKUP(F2,$A$2:$A$5,$D$2:$D$5)",
+       "G3": "=LOOKUP(F3,$A$2:$A$5,$D$2:$D$5)",
+       "G4": "=LOOKUP(F4,$A$2:$A$5,$D$2:$D$5)"
+      },
+      "cols": 7,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1"
+      ],
+      "widths": {
+       "A": 60,
+       "B": 72,
+       "C": 76,
+       "D": 60,
+       "E": 24,
+       "F": 64,
+       "G": 84,
+       "H": 84
+      },
+      "open": [
+       "G2",
+       "G3",
+       "G4"
+      ],
+      "target": [
+       "G2",
+       "G3",
+       "G4"
+      ],
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "Use INDEX with MATCH, or XLOOKUP. Search $A$2:$A$5 and answer from $D$2:$D$5.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "G2:G4",
+       "label": "G2:G4 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         7
+        ],
+        [
+         5
+        ],
+        [
+         18
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "G2: =INDEX($D$2:$D$5,MATCH(F2,$A$2:$A$5,0))",
+      "G3: =INDEX($D$2:$D$5,MATCH(F3,$A$2:$A$5,0))",
+      "G4: =INDEX($D$2:$D$5,MATCH(F4,$A$2:$A$5,0))"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "advanced-lookups-exam-task",
+   "title": "Quiz and Exam Task: Escape Room Bookings",
+   "summary": "Check the whole section with a quiz, then find prices, discounts and hosts for an escape room business.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 5 in a nutshell",
+     "html": "<ul><li><strong>MATCH</strong> gives a position. Use <strong>0</strong> for an exact match, <strong>1</strong> for a band in a sorted list.</li><li><strong>INDEX</strong> gives the value at a position: row first, then column.</li><li><strong>INDEX with MATCH</strong> can answer from any column. With two MATCH functions it finds where a row and a column meet.</li><li><strong>LOOKUP</strong> is for bands. The list must be sorted.</li><li><strong>TRANSPOSE</strong> swaps rows and columns. It needs empty cells for its answers.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "B3:B6 holds Tea, Milk, Juice and Water. What does =MATCH(\"Juice\",B3:B6,0) show?",
+     "options": [
+      "3",
+      "5",
+      "Juice",
+      "#N/A"
+     ],
+     "answer": 0,
+     "explain": "Juice is the third cell of B3:B6. MATCH gives the position in the range, not the row of the sheet.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula gets the value in the 4th row and the 2nd column of C2:F20?",
+     "options": [
+      "=INDEX(C2:F20,4,2)",
+      "=INDEX(C2:F20,2,4)",
+      "=MATCH(4,C2:F20,2)",
+      "=INDEX(4,2,C2:F20)"
+     ],
+     "answer": 0,
+     "explain": "The range comes first, then the row number and the column number.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Names are in A2:A9 and phone numbers are in C2:C9. You know the phone number and want the name. Which function cannot do this?",
+     "options": [
+      "VLOOKUP",
+      "XLOOKUP",
+      "INDEX with MATCH",
+      "They can all do it"
+     ],
+     "answer": 0,
+     "explain": "The name is to the left of the phone number. VLOOKUP can only answer from the column it searches or from columns to the right of it.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A2:A4 holds 10, 20 and 30. What does =LOOKUP(8,A2:A4,B2:B4) show?",
+     "options": [
+      "#N/A",
+      "The value in B2",
+      "0",
+      "8"
+     ],
+     "answer": 0,
+     "explain": "8 is smaller than everything in the list, so there is no band for it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "=TRANSPOSE(A1:F2) shows #SPILL!. What do you do?",
+     "options": [
+      "Clear the cells where the answers should go",
+      "Fill the formula down and across",
+      "Add 0 at the end of the formula",
+      "Sort the table from A to Z"
+     ],
+     "answer": 0,
+     "explain": "Something is in the way. When the cells are empty, the answers appear.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 1: prices and discounts",
+     "html": "<p><strong>Escape Room Bookings.</strong> Prices are per person. The discount depends on the number of people.</p><ol><li>In <strong>E15:E20</strong>, find the price for the room and the day type. If the room is not in the list, show <strong>No such room</strong>. Use one formula that you can copy down.</li><li>In <strong>F15:F20</strong>, use <strong>LOOKUP</strong> to find the discount for the number of people.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Escape Room Bookings",
+       "A3": "Host",
+       "B3": "Room",
+       "C3": "Weekday",
+       "D3": "Weekend",
+       "E3": "Holiday",
+       "A9": "People from",
+       "B9": "Discount",
+       "A14": "Booking",
+       "B14": "Room",
+       "C14": "Day type",
+       "D14": "People",
+       "E14": "Price each",
+       "F14": "Discount",
+       "A4": "Nadia",
+       "B4": "Tomb",
+       "C4": "14",
+       "D4": "18",
+       "E4": "21",
+       "A5": "Oscar",
+       "B5": "Submarine",
+       "C5": "16",
+       "D5": "20",
+       "E5": "24",
+       "A6": "Priya",
+       "B6": "Wizard",
+       "C6": "12",
+       "D6": "17",
+       "E6": "19",
+       "A7": "Liam",
+       "B7": "Vault",
+       "C7": "15",
+       "D7": "19",
+       "E7": "23",
+       "A10": "2",
+       "B10": "0",
+       "A11": "4",
+       "B11": "0.05",
+       "A12": "6",
+       "B12": "0.1",
+       "A15": "E1",
+       "B15": "Vault",
+       "C15": "Weekend",
+       "D15": "4",
+       "A16": "E2",
+       "B16": "Tomb",
+       "C16": "Holiday",
+       "D16": "2",
+       "A17": "E3",
+       "B17": "Attic",
+       "C17": "Weekday",
+       "D17": "5",
+       "A18": "E4",
+       "B18": "Wizard",
+       "C18": "Weekday",
+       "D18": "7",
+       "A19": "E5",
+       "B19": "Submarine",
+       "C19": "Weekend",
+       "D19": "3",
+       "A20": "E6",
+       "B20": "Tomb",
+       "C20": "Weekday",
+       "D20": "6"
+      },
+      "cols": 6,
+      "rows": 21,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "E3",
+       "A9",
+       "B9",
+       "A14",
+       "B14",
+       "C14",
+       "D14",
+       "E14",
+       "F14"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 92,
+       "C": 84,
+       "D": 84,
+       "E": 108,
+       "F": 78
+      },
+      "target": [
+       "E15",
+       "E16",
+       "E17",
+       "E18",
+       "E19",
+       "E20",
+       "F15",
+       "F16",
+       "F17",
+       "F18",
+       "F19",
+       "F20"
+      ],
+      "fmt": {
+       "B10": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "B11": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "B12": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F15": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F16": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F17": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F18": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F19": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F20": {
+        "nf": "percent",
+        "dp": 0
+       }
+      },
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "For column E, use INDEX on $C$4:$E$7 with one MATCH for B15 and one for C15, all inside IFERROR. For column F, search $A$10:$A$12.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E15",
+       "label": "E15 uses INDEX",
+       "fail": "E15 should use INDEX. It shows {got}.",
+       "name": "INDEX"
+      },
+      {
+       "type": "uses_function",
+       "cell": "E15",
+       "label": "E15 uses MATCH",
+       "fail": "E15 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "uses_ref",
+       "cell": "E15",
+       "label": "E15 uses $C$4 and $E$7",
+       "fail": "E15 should use $C$4 and $E$7. It has {got}.",
+       "refs": [
+        "$C$4",
+        "$E$7"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "E15:E20",
+       "label": "E15:E20 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         19
+        ],
+        [
+         21
+        ],
+        [
+         "No such room"
+        ],
+        [
+         12
+        ],
+        [
+         20
+        ],
+        [
+         14
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "F15",
+       "label": "F15 uses LOOKUP",
+       "fail": "F15 should use LOOKUP. It shows {got}.",
+       "name": "LOOKUP"
+      },
+      {
+       "type": "values",
+       "cell": "F15:F20",
+       "label": "F15:F20 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         0.05
+        ],
+        [
+         0
+        ],
+        [
+         0.05
+        ],
+        [
+         0.1
+        ],
+        [
+         0
+        ],
+        [
+         0.1
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E15: =IFERROR(INDEX($C$4:$E$7,MATCH(B15,$B$4:$B$7,0),MATCH(C15,$C$3:$E$3,0)),\"No such room\")",
+      "E16: =IFERROR(INDEX($C$4:$E$7,MATCH(B16,$B$4:$B$7,0),MATCH(C16,$C$3:$E$3,0)),\"No such room\")",
+      "E17: =IFERROR(INDEX($C$4:$E$7,MATCH(B17,$B$4:$B$7,0),MATCH(C17,$C$3:$E$3,0)),\"No such room\")",
+      "E18: =IFERROR(INDEX($C$4:$E$7,MATCH(B18,$B$4:$B$7,0),MATCH(C18,$C$3:$E$3,0)),\"No such room\")",
+      "E19: =IFERROR(INDEX($C$4:$E$7,MATCH(B19,$B$4:$B$7,0),MATCH(C19,$C$3:$E$3,0)),\"No such room\")",
+      "E20: =IFERROR(INDEX($C$4:$E$7,MATCH(B20,$B$4:$B$7,0),MATCH(C20,$C$3:$E$3,0)),\"No such room\")",
+      "F15: =LOOKUP(D15,$A$10:$A$12,$B$10:$B$12)",
+      "F16: =LOOKUP(D16,$A$10:$A$12,$B$10:$B$12)",
+      "F17: =LOOKUP(D17,$A$10:$A$12,$B$10:$B$12)",
+      "F18: =LOOKUP(D18,$A$10:$A$12,$B$10:$B$12)",
+      "F19: =LOOKUP(D19,$A$10:$A$12,$B$10:$B$12)",
+      "F20: =LOOKUP(D20,$A$10:$A$12,$B$10:$B$12)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 2: hosts and a poster",
+     "html": "<ol><li>In <strong>G15:G20</strong>, find the host of each room. If the room is not in the list, show <strong>No such room</strong>.</li><li>The poster needs the price table the other way round. In <strong>A23</strong>, type one formula that turns <strong>B3:E7</strong> round.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Escape Room Bookings",
+       "A3": "Host",
+       "B3": "Room",
+       "C3": "Weekday",
+       "D3": "Weekend",
+       "E3": "Holiday",
+       "A9": "People from",
+       "B9": "Discount",
+       "A14": "Booking",
+       "B14": "Room",
+       "C14": "Day type",
+       "D14": "People",
+       "E14": "Price each",
+       "F14": "Discount",
+       "G14": "Host",
+       "A4": "Nadia",
+       "B4": "Tomb",
+       "C4": "14",
+       "D4": "18",
+       "E4": "21",
+       "A5": "Oscar",
+       "B5": "Submarine",
+       "C5": "16",
+       "D5": "20",
+       "E5": "24",
+       "A6": "Priya",
+       "B6": "Wizard",
+       "C6": "12",
+       "D6": "17",
+       "E6": "19",
+       "A7": "Liam",
+       "B7": "Vault",
+       "C7": "15",
+       "D7": "19",
+       "E7": "23",
+       "A10": "2",
+       "B10": "0",
+       "A11": "4",
+       "B11": "0.05",
+       "A12": "6",
+       "B12": "0.1",
+       "A15": "E1",
+       "B15": "Vault",
+       "C15": "Weekend",
+       "D15": "4",
+       "A16": "E2",
+       "B16": "Tomb",
+       "C16": "Holiday",
+       "D16": "2",
+       "A17": "E3",
+       "B17": "Attic",
+       "C17": "Weekday",
+       "D17": "5",
+       "A18": "E4",
+       "B18": "Wizard",
+       "C18": "Weekday",
+       "D18": "7",
+       "A19": "E5",
+       "B19": "Submarine",
+       "C19": "Weekend",
+       "D19": "3",
+       "A20": "E6",
+       "B20": "Tomb",
+       "C20": "Weekday",
+       "D20": "6",
+       "A22": "Poster",
+       "E15": "=IFERROR(INDEX($C$4:$E$7,MATCH(B15,$B$4:$B$7,0),MATCH(C15,$C$3:$E$3,0)),\"No such room\")",
+       "E16": "=IFERROR(INDEX($C$4:$E$7,MATCH(B16,$B$4:$B$7,0),MATCH(C16,$C$3:$E$3,0)),\"No such room\")",
+       "E17": "=IFERROR(INDEX($C$4:$E$7,MATCH(B17,$B$4:$B$7,0),MATCH(C17,$C$3:$E$3,0)),\"No such room\")",
+       "E18": "=IFERROR(INDEX($C$4:$E$7,MATCH(B18,$B$4:$B$7,0),MATCH(C18,$C$3:$E$3,0)),\"No such room\")",
+       "E19": "=IFERROR(INDEX($C$4:$E$7,MATCH(B19,$B$4:$B$7,0),MATCH(C19,$C$3:$E$3,0)),\"No such room\")",
+       "E20": "=IFERROR(INDEX($C$4:$E$7,MATCH(B20,$B$4:$B$7,0),MATCH(C20,$C$3:$E$3,0)),\"No such room\")",
+       "F15": "=LOOKUP(D15,$A$10:$A$12,$B$10:$B$12)",
+       "F16": "=LOOKUP(D16,$A$10:$A$12,$B$10:$B$12)",
+       "F17": "=LOOKUP(D17,$A$10:$A$12,$B$10:$B$12)",
+       "F18": "=LOOKUP(D18,$A$10:$A$12,$B$10:$B$12)",
+       "F19": "=LOOKUP(D19,$A$10:$A$12,$B$10:$B$12)",
+       "F20": "=LOOKUP(D20,$A$10:$A$12,$B$10:$B$12)"
+      },
+      "cols": 7,
+      "rows": 27,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "E3",
+       "A9",
+       "B9",
+       "A14",
+       "B14",
+       "C14",
+       "D14",
+       "E14",
+       "F14",
+       "G14",
+       "A22"
+      ],
+      "widths": {
+       "A": 100,
+       "B": 92,
+       "C": 84,
+       "D": 84,
+       "E": 108,
+       "F": 78,
+       "G": 108
+      },
+      "target": [
+       "G15",
+       "G16",
+       "G17",
+       "G18",
+       "G19",
+       "G20",
+       "A23"
+      ],
+      "fmt": {
+       "B10": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "B11": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "B12": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F15": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F16": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F17": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F18": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F19": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "F20": {
+        "nf": "percent",
+        "dp": 0
+       }
+      },
+      "fill": true,
+      "adv": [
+       "f4"
+      ]
+     },
+     "hint": "The host is to the left of the room, so use INDEX on $A$4:$A$7 with MATCH on $B$4:$B$7. For the poster, use TRANSPOSE and do not fill it.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "G15",
+       "label": "G15 uses MATCH",
+       "fail": "G15 should use MATCH. It shows {got}.",
+       "name": "MATCH"
+      },
+      {
+       "type": "values",
+       "cell": "G15:G20",
+       "label": "G15:G20 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Liam"
+        ],
+        [
+         "Nadia"
+        ],
+        [
+         "No such room"
+        ],
+        [
+         "Priya"
+        ],
+        [
+         "Oscar"
+        ],
+        [
+         "Nadia"
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "A23",
+       "label": "A23 uses TRANSPOSE",
+       "fail": "A23 should use TRANSPOSE. It shows {got}.",
+       "name": "TRANSPOSE"
+      },
+      {
+       "type": "values",
+       "cell": "A23:E26",
+       "label": "A23:E26 holds formulas with the right answers",
+       "fail": "{got}.",
+       "formula": true,
+       "exact": true,
+       "is": [
+        [
+         "Room",
+         "Tomb",
+         "Submarine",
+         "Wizard",
+         "Vault"
+        ],
+        [
+         "Weekday",
+         14,
+         16,
+         12,
+         15
+        ],
+        [
+         "Weekend",
+         18,
+         20,
+         17,
+         19
+        ],
+        [
+         "Holiday",
+         21,
+         24,
+         19,
+         23
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "G15: =IFERROR(INDEX($A$4:$A$7,MATCH(B15,$B$4:$B$7,0)),\"No such room\")",
+      "G16: =IFERROR(INDEX($A$4:$A$7,MATCH(B16,$B$4:$B$7,0)),\"No such room\")",
+      "G17: =IFERROR(INDEX($A$4:$A$7,MATCH(B17,$B$4:$B$7,0)),\"No such room\")",
+      "G18: =IFERROR(INDEX($A$4:$A$7,MATCH(B18,$B$4:$B$7,0)),\"No such room\")",
+      "G19: =IFERROR(INDEX($A$4:$A$7,MATCH(B19,$B$4:$B$7,0)),\"No such room\")",
+      "G20: =IFERROR(INDEX($A$4:$A$7,MATCH(B20,$B$4:$B$7,0)),\"No such room\")",
+      "A23: =TRANSPOSE(B3:E7)"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": true,
+     "html": "<ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do both parts of the exam task again in Excel.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>), then compare with the model answer.</li></ol>"
+    }
+   ]
+  }
+ ]
+}
