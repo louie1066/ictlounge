@@ -10,8 +10,9 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B='http://localhost:8765/markdown-course/'
 LES=['what-markdown-is','headings','headings-in-order','paragraphs','line-breaks','section-1-quiz-and-project',
      'bold-and-italic','crossed-out-and-escape','bullet-lists','numbered-lists','lists-inside-lists','quotes-and-lines','section-2-quiz-and-project',
-     'links','good-link-words','pictures','reference-links','jump-links','section-3-quiz-and-project']
-NOTES=[1,2,3]
+     'links','good-link-words','pictures','reference-links','jump-links','section-3-quiz-and-project',
+     'code-in-a-sentence','code-blocks','name-the-language','tables','line-up-columns','section-4-quiz-and-project']
+NOTES=[1,2,3,4]
 SHOW="document.querySelectorAll('[data-pc-step]').forEach(s=>{s.hidden=false;s.classList.add('is-current')});document.querySelectorAll('details').forEach(d=>d.open=true)"
 bad=n=0;errs=[]
 def chk(ok,*a):
@@ -78,6 +79,26 @@ with sync_playwright() as p:
     for k,v in alts.items():
         r=pg.evaluate(J,[tk['checks'],v[0] if isinstance(v,tuple) else v])
         chk((not r[v[1]] and sum(not x for x in r)==1) if isinstance(v,tuple) else all(r),'alt3',k,r)
+    pg.goto(B+'section-4-quiz-and-project.html')
+    tk=json.loads(pg.locator('[data-pc-task]').get_attribute('data-task'));sol=tk['solution']
+    # check numbers: 2-5 sections, 6 table, 7 keys are code, 8 sentence, 9 block, 10 score table, 11 right, 12 python block, 13 in Code it
+    alts={'windows':sol.replace('\n','\r\n'),'no outer pipes':sol.replace('| Player | Score |','Player | Score').replace('|:---|---:|','---|---:').replace('| Zed | 950 |','Zed | 950').replace('| Kit | 1200 |','Kit | 1200'),'capitals':sol.replace('## Cheat codes','## Cheat Codes').replace('Key | Action','KEY | ACTION'),
+          'Python':sol.replace('```python','```Python'),'space before name':sol.replace('```python','``` python'),'waves':sol.replace('```','~~~'),'intro':sol.replace('| Key |','Use these keys.\n\n| Key |'),'code first':sol.replace('Type `BIGJUMP` to','`BIGJUMP` lets you'),
+          'spaced dashes':sol.replace('|---|---|','| --- | --- |'),'four rows':sol.replace('| `D`','| `S` | Duck |\n| `D`'),'block first':sol.replace('Type `BIGJUMP` to jump higher.\n\n','').replace('MOONWALK\n```\n','MOONWALK\n```\n\nType `BIGJUMP` to jump higher.\n'),
+          'two rows':(sol.replace('| `D` | Move right |\n',''),6,7),'plain keys':(sol.replace('`A`','A'),7),'no sentence':(sol.replace('Type `BIGJUMP` to jump higher.\n\n',''),8),'one code':(sol.replace('MOONWALK\n',''),9),'one player':(sol.replace('| Kit | 1200 |\n',''),10),
+          'left scores':(sol.replace('---:|',':---|'),11),'no name':(sol.replace('```python','```'),12,13),'wrong line':(sol.replace('Game over','Hello'),12),'python in wrong part':(sol.replace('## Code it\n\n','').replace('| Kit | 1200 |\n','| Kit | 1200 |\n\n').rstrip()+'\n\n## Code it\n\nHi.',13)}
+    for k,v in alts.items():
+        r=pg.evaluate(J,[tk['checks'],v[0] if isinstance(v,tuple) else v])
+        chk([i for i,x in enumerate(r) if not x]==(sorted(v[1:]) if isinstance(v,tuple) else []),'alt4',k,r)
+    # Section 4 mistakes: (text, lines with a mistake, lines with a tip)
+    F='```';H='| K | A |\n|---|---|\n| a | b |'
+    for src,bad4,tip4 in (('`a` ``b ` c`` \\` d',[],[]),('Press `Esc now',[1],[]),("Press 'Esc' it's",[],[]),("'''\nA\n'''",[1],[]),("'''\n\nA\n\n'''",[1],[]),('``\nA\nB\n``',[1],[]),('`\nA\n`',[1],[]),('```A```',[],[1]),
+          (F+'\nA\n'+F,[],[]),(F+'\nA',[1],[]),(F+'\nA\n'+F+' end',[3],[]),(F+'\nA\n``\nB',[3],[]),(F+'\nA\n\n'+F+'html\nB\n'+F,[4],[]),(F+'print("a")\n'+F,[1],[]),(F+'JUMP\n'+F,[1],[]),(F+'python\n'+F,[1],[]),('~~~\n```\nA\n```\n~~~',[],[]),('````\n'+F+'python\nA\n'+F+'\n````',[],[]),
+          ('- a\n\n  '+F+'\n  b\n  '+F,[],[]),('> '+F+'\n> a\n> '+F,[],[]),(F+'\r\nA\r\n'+F,[],[]),(H,[],[]),('Text:\n'+H,[],[]),('> '+H.replace('\n','\n> '),[],[]),('K | A\n--|--\na | b',[],[]),('| K |\n|---|\nword',[],[]),('Use a | b here.\n\nx || y',[],[]),
+          ('| K | A |\n| a | b |',[1],[]),('Text:\n| K | A |\n| a | b |',[2],[]),('| K | A |\n|---|\n| a | b |',[2],[]),('| K | A |\n| a | b |\n|---|---|',[3],[]),('|---|---|\n| K | A |\n| a | b |',[1],[]),('| K | A |\n\n|---|---|\n| a | b |',[3],[]),
+          (H+'\n\n| c | d |',[5],[]),(H+'\n\n| c | d |\n| e | f |',[5],[]),(H+'\n\n'+H,[],[]),(H+'\nBye',[4],[]),(H+'\n| c |',[],[4]),(H+'\n| c | d | e |',[4],[]),(H+'\n| c | |',[],[]),(H+'\n| \\| | d |',[],[]),(H+'\n| `|` | d |',[4],[]),('- x\n'+H,[2],[]),('- x\n\n'+H,[],[]),
+          ('| K | A |\n|---|---;|\n| a | b |',[2],[]),('| K | A |\n|---|--- :|\n| a | b |',[2],[]),('| K | A |\n|---|-:-|\n| a | b |',[2],[]),('| K | A |\n|\u2014|\u2014|\n| a | b |',[2],[]),('| K | A |\n|___|___|\n| a | b |',[2],[]),('| K | A |\n|===|===|\n| a | b |',[2],[])):
+        r=pg.evaluate("s=>{const p=MdRun.problems(s);return [p.filter(x=>!x.tip).map(x=>x.line),p.filter(x=>x.tip).map(x=>x.line)]}",src);chk(r==[bad4,tip4],'checker4',repr(src),r)
     # Section 3 mistakes: one message each, and no false alarms
     REF='\n\n[map]: https://example.com'
     for src,want in (('[a b][map] ![x y][map] [map] [c][MAP]'+REF,None),('[a](#top) [E](#where-to-eat)\n\n## Where to eat?',None),('- [ ] a [b][map]\n- [x] [map]'+REF,None),('Note[^1] [a] [b]\n\n[^1]: Hi',None),('list[0][1] \\[a\\]\\[b\\] `[a][b]`',None),

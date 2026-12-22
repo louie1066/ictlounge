@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The plan for the game guide. At the top is the title. Then ## Controls, with a table of keys and actions. Then ## Cheat codes, with a sentence and a code block. Then ## High scores, with a table that has scores on the right. Then ## Code it, with a python code block.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan: Game guide</text>
+  <rect x="20" y="56" width="600" height="410" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="44" y="90" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"># Star Jump Guide</text>
+  <text x="596" y="90" font-size="20" text-anchor="end" fill="#475569" xml:space="preserve">title</text>
+  <rect x="40" y="104" width="560" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="60" y="137" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">## Controls</text>
+  <text x="60" y="167" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a table: Key and Action</text>
+  <rect x="40" y="192" width="560" height="80" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="60" y="225" font-size="22" text-anchor="start" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">## Cheat codes</text>
+  <text x="60" y="255" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a sentence with code, and a code block</text>
+  <rect x="40" y="280" width="560" height="80" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="60" y="313" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">## High scores</text>
+  <text x="60" y="343" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a table: Player and Score, on the right</text>
+  <rect x="40" y="368" width="560" height="80" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="60" y="401" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">## Code it</text>
+  <text x="60" y="431" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">a code block named python</text>
+</svg>

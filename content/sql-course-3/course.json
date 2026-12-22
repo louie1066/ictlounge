@@ -44,7 +44,12 @@
    "file": "section-5.json",
    "notes": "notes-5.json",
    "db": "shop-extra"},
-  {"number": 6, "title": "Rules That Run Themselves", "summary": "Let the database change the stock for you when something is sold, with triggers."},
+  {"number": 6,
+     "picture": {"src": "sql-course-3/section-6-trigger.svg", "width": 480, "height": 340,
+                 "alt": "A sale of 2 copies goes to a trigger, and the trigger changes the stock from 12 to 10 by itself"}, "title": "Rules That Run Themselves", "summary": "Let the database change the stock for you when something is sold, with triggers.",
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "db": "shop-extra"},
   {"number": 7, "title": "Faster Queries", "summary": "Read a longer query plan, and rewrite a slow query so that it runs much faster."},
   {"number": 8, "title": "Final Project: Shop Analyst", "summary": "Plan and write two full reports for the shop, and build a table that looks after itself."}
  ]

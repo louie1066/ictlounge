@@ -4620,6 +4620,8 @@ def bc_check_lesson(puzzle, where):
     lesson = puzzle["lesson"]
     if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3 and lesson.get("facing") in BC_CLOCK):
         raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards and facing")
+    if lesson.get("tell") not in (None, "turns", "repeat", "until"):
+        raise SystemExit(f"{where}: a lesson's \"tell\" is turns, repeat or until")
     program = bc_program(lesson["program"], where)
     maps = bc_boards({**lesson, "blocks": sorted(bc_used(program))})
     for n, step in enumerate(lesson["steps"], 1):
@@ -6104,9 +6106,10 @@ WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "
 # this order, or any order with "order": false; capitals ignored), row_count ("is", "min", "max"), uses (the code uses "word", such
 # as WHERE, ORDER BY, LIKE or *, or one of "any"; "min"; comments and quoted text left out), runs (no error), table_state (after
 # the code, the hidden "query" gives the same rows as after the solution), refuses (the learner's table refuses every statement in
-# "refuse" with a constraint error and accepts every one in "allow"; each is undone), schema_has ("table" exists, with "columns" if given),
+# "refuse" with a constraint error or a trigger's own message, and accepts every one in "allow"; each is undone), trigger_works (each of
+# "tries": hidden statements "do" that fire the trigger, then the query "see" gives the same rows as with the solution's trigger), schema_has ("table" exists, with "columns" if given),
 # view_has ("view" exists, with "columns" if given) and index_has (any index on "table" that starts with "columns", in that order).
-SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "refuses", "schema_has", "view_has", "index_has"}
+SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "refuses", "trigger_works", "schema_has", "view_has", "index_has"}
 SQL_DBS = {"shop-small", "shop-large", "shop-small-fk", "shop-visits", "shop-extra"}   # files/sql-course/shop-small.db, shop-large.db.gz (the big data set, read only) and shop-extra.db (scripts/make_shop_extra.py)
 PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is written: every editor in it starts from that file
 # PowerPoint Basic tasks (js/powerpoint-course.js, runChecks): slides (how many: "is", "min", "max"), text (the "box" of slide "slide", or line "line" of
@@ -6205,13 +6208,15 @@ def load_pycourse(slug):
         for lesson in section["lessons"]:
             lesson["lang"] = course["lang"]   # pc_step_html words code tasks for a program or for a web page
             for step in lesson["steps"]:   # Excel Basic: "practice": true on a step shows the section's practice file links there
-                if step.get("practice") is True:
-                    if not section.get("practice"):
-                        sys.exit(f"{slug} {lesson['id']}: a step has \"practice\": true but section {section['number']} has no \"practice\" files")
-                    for name in (section["practice"]["file"], section["practice"]["answer"], *([section["practice"]["data"]] if section["practice"].get("data") else [])):
+                if step.get("practice"):   # true: the first set of files; 2: the second one ("more" in course.json, Excel Advanced Section 9)
+                    sets = pc_practice_sets(section)
+                    if not 0 < int(step["practice"]) <= len(sets):
+                        sys.exit(f"{slug} {lesson['id']}: a step has \"practice\": {json.dumps(step['practice'])} but section {section['number']} has {len(sets)} sets of \"practice\" files")
+                    one = {k: v for k, v in sets[int(step["practice"]) - 1].items() if k != "more"}
+                    for name in (one["file"], one["answer"], *([one["data"]] if one.get("data") else [])):
                         if not (ROOT / "files" / name).exists():
                             sys.exit(f"{slug} section {section['number']}: files/{name} does not exist")
-                    step["practice"] = section["practice"]
+                    step["practice"] = one
             for n, step in enumerate(lesson["steps"], 1):
                 where = f"{slug} {lesson['id']} step {n}"
                 if step.get("type") not in PC_STEP_TYPES:
@@ -6286,6 +6291,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a table_state check needs a hidden \"query\" (such as SELECT * FROM games)")
                         if check["type"] == "refuses" and not (check.get("refuse") and check.get("allow")):
                             sys.exit(f"{where}: a refuses check needs \"refuse\" and \"allow\": lists of statements")
+                        if check["type"] == "trigger_works" and not (check.get("tries") and all(t.get("do") and t.get("see") for t in check["tries"])):
+                            sys.exit(f"{where}: a trigger_works check needs \"tries\": a list of {{do, see}}")
                         if check["type"] == "schema_has" and not check.get("table"):
                             sys.exit(f"{where}: a schema_has check needs \"table\"")
                         if check["type"] == "view_has" and not check.get("view"):
@@ -6419,7 +6426,7 @@ def load_pycourse(slug):
                 for key in ("pseudo",):   # Cambridge pseudocode shown with the step: a list of lines
                     if key in step and not (isinstance(step[key], list) and step[key] and all(isinstance(l, str) for l in step[key])):
                         sys.exit(f"{where}: \"{key}\" must be a list of lines (strings)")
-                if any(not (t.get("word") and t.get("say")) or (t.get("mark") and t["mark"] not in t.get("eg", "")) for t in step.get("terms", [])):
+                if any(not (t.get("word") and t.get("say")) or any(m not in t.get("eg", "") for m in pc_term_marks(t)) for t in step.get("terms", [])):
                     sys.exit(f"{where}: every key word needs \"word\" and \"say\", and \"mark\" must be part of \"eg\"")
                 if step.get("remember") and not (isinstance(step["remember"], list) and 1 <= len(step["remember"]) <= 4):
                     sys.exit(f"{where}: \"remember\" is a list of 1 to 4 short points")
@@ -6696,14 +6703,21 @@ def pc_trace_table(sid, step):
             f'<tbody>{body}</tbody></table></div></div>\n')
 
 
+def pc_term_marks(t):
+    """The parts of a card's example to highlight: "mark" is one string, or a list of strings in the order they come."""
+    mark = t.get("mark") or []
+    return [mark] if isinstance(mark, str) else mark
+
+
 def pc_key_term(t):
-    """A key word card: {word, say (HTML), eg (code, optional), mark (the part of eg to highlight, optional)}."""
+    """A key word card: {word, say (HTML), eg (code, optional), mark (the part of eg to highlight, or a list of parts, optional)}."""
     eg = ""
     if t.get("eg"):
-        code = esc(t["eg"])
-        if t.get("mark"):   # split before escaping, so a mark such as ; is never found inside &quot;
-            before, _, after = t["eg"].partition(t["mark"])
-            code = f'{esc(before)}<mark>{esc(t["mark"])}</mark>{esc(after)}'
+        code, rest = "", t["eg"]
+        for mark in pc_term_marks(t):   # split before escaping, so a mark such as ; is never found inside &quot;
+            before, _, rest = rest.partition(mark)
+            code += f'{esc(before)}<mark>{esc(mark)}</mark>'
+        code += esc(rest)
         code = code.replace("&gt;", "&gt;<wbr>")   # a line may break after a tag's >, so link text such as Visit is not split in the middle on phones
         eg = f'<p class="keyterm-eg"><span class="keyterm-eg-label">Example</span><code>{code}</code></p>'
     return (f'<aside class="keyterm"><p class="keyterm-head"><dfn class="keyterm-word">{esc(t["word"])}</dfn>'
@@ -7066,16 +7080,25 @@ def xl_keys(text):
     return keys + (f" ({esc(extra)}" if extra else "")
 
 
-def pc_practice_files(section, intro=True):
-    """Download links for a section's practice file and model answer (course.json "practice": {"file", "answer"}, in files/)."""
+def pc_practice_sets(section):
+    """The practice files of a section: usually one set, or more ("more": [{"name", "file", "answer"}]) when a section has two exam papers."""
     pr = section.get("practice")
-    if not pr:
-        return ""
+    return [pr, *pr.get("more", [])] if pr else []
+
+
+def pc_practice_files(section, intro=True):
+    """Download links for a section's practice file and model answer (course.json "practice": {"file", "answer"}, in files/).
+    With "more", there is one row of buttons for each set, under its "name"."""
+    return "".join(pc_practice_set(pr, intro) for pr in pc_practice_sets(section))
+
+
+def pc_practice_set(pr, intro):
     ext = pr["file"].rsplit(".", 1)[-1]
     text = (f'<p>Download the practice file and open it in {"Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Excel"}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
     more = f'<a class="quiz-button" href="../files/{esc(pr["data"])}" download>Text file ({esc(pr["data"].rsplit("/", 1)[-1])})</a>' if pr.get("data") else ""   # a file to import (Excel Advanced, Section 6)
-    return (f'<div class="xl-files">{text}<p class="quiz-buttons xl-files-buttons">'
+    name = f'<p class="xl-files-name"><strong>{esc(pr["name"])}</strong></p>' if pr.get("name") else ""
+    return (f'<div class="xl-files">{name}{text}<p class="quiz-buttons xl-files-buttons">'
             f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.{ext})</a>{more}'
             f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{ext})</a></p></div>\n')
 

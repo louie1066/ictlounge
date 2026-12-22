@@ -546,6 +546,11 @@ def run(lines, db=None):
                 except sqlite3.Error as e:
                     return db, last, str(e), every
             buf = ""
+    if buf.strip("; \n"):   # a last statement that never ends, such as CREATE TRIGGER with no semicolon after END
+        try:
+            db.execute(buf)
+        except sqlite3.Error as e:
+            return db, last, str(e), every
     return db, last, "", every
 
 
@@ -559,6 +564,20 @@ def tried(db, sql):
     db.execute("ROLLBACK TO t")
     db.execute("RELEASE t")
     return said
+
+
+def worked(db, w):
+    """Runs the hidden statements of a trigger_works try, looks at the result, and undoes it all"""
+    db.execute("SAVEPOINT w")
+    try:
+        for q in w["do"].split(";"):
+            db.execute(q)
+        got = sorted(db.execute(w["see"]).fetchall(), key=repr)
+    except sqlite3.Error as e:
+        got = str(e)
+    db.execute("ROLLBACK TO w")
+    db.execute("RELEASE w")
+    return got
 
 
 def mark(checks, code, sol):
@@ -587,8 +606,11 @@ def mark(checks, code, sol):
             ok = got == want
         elif t == "schema_has":
             ok = {x.lower() for x in c["columns"]} <= {r[1].lower() for r in rows(db, f"PRAGMA table_info({c['table']})")}
+        elif t == "trigger_works":
+            ok = all(worked(db, w) == worked(gdb, w) and not isinstance(worked(gdb, w), str) for w in c["tries"])
         elif t == "refuses":
-            ok = all("constraint failed" in tried(db, q) for q in c["refuse"]) and all(tried(db, q) == "" for q in c["allow"])
+            own = re.findall(r"RAISE\s*\(\s*\w+\s*,\s*'([^']*)'", "\n".join(code))   # a trigger's own message (SQL Advanced Section 6)
+            ok = all("constraint failed" in tried(db, q) or tried(db, q) in own for q in c["refuse"]) and all(tried(db, q) == "" for q in c["allow"])
         else:
             raise SystemExit("unknown check " + t)
         out.append(ok)
