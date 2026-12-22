@@ -8694,6 +8694,25 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .wd-li-bullet, .wd-li-number { --wd-in: 1.9em; } .wd-lv-1 { --wd-in: 3.8em; } .wd-lv-2 { --wd-in: 5.7em; }
 .wd-p[data-mark]::before { content: attr(data-mark); position: absolute; right: calc(100% + 0.45em); white-space: nowrap; text-indent: 0; }
 .wd-tight { --wd-sa: 0; }
+/* Word Basic Section 5: styles and the Navigation pane */
+.wd-sa-4 { --wd-sa: 0.25rem; } .wd-sb-4 { --wd-sb: 0.25rem; } .wd-c-teal { color: #0f4761; }
+.wd-rb-style { background: #ffffff; color: #1f1f1f; } .wd-rb-st-h1, .wd-rb-st-h2 { color: #0f4761; } .wd-rb-st-h1 { font-size: 1.12rem; } .wd-rb-st-h2 { font-size: 1rem; } .wd-rb-st-title { font-size: 1.3rem; }
+.wd-rb-up { min-width: 30px; padding: 2px 6px; margin-left: -6px; justify-content: center; }
+.wd-main { display: flex; align-items: stretch; }
+.wd-main .wd-desk { flex: 1 1 auto; min-width: 0; max-height: 27rem; }
+.wd-nav { flex: 0 0 13rem; box-sizing: border-box; max-height: 27rem; overflow: auto; padding: 10px 8px; border-right: 1px solid var(--wd-line); background: var(--surface); }
+.wd-nav[hidden] { display: none; }
+.lesson .wd-nav-title, .wd-nav-title { margin: 0 0 6px; padding: 0 8px; font-weight: 700; color: var(--title); }
+.lesson .wd-nav-none, .wd-nav-none { margin: 0; padding: 0 8px; font-size: 0.92rem; color: var(--text-muted); }
+.lesson .wd-nav-list, .wd-nav-list { margin: 0; padding: 0; list-style: none; }
+.lesson .wd-nav-list li, .wd-nav-list li { margin: 0; padding: 0; }
+.lesson .wd-app .wd-nav-list > li { padding: 0; list-style: none; }
+.wd-nav-go { display: block; width: 100%; min-height: 36px; padding: 5px 8px; font: inherit; font-size: 0.94rem; line-height: 1.35; text-align: left; color: var(--text); background: none; border: 0; border-left: 3px solid transparent; border-radius: 3px; cursor: pointer; overflow-wrap: anywhere; }
+.wd-nav-2 { padding-left: 24px; }
+.wd-nav-go:hover { background: var(--table-head); }
+.wd-nav-go:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; }
+.wd-nav-go[aria-current] { border-left-color: var(--wd-blue); background: var(--table-head); font-weight: 700; }
+@media (max-width: 767px) { .wd-main { flex-direction: column; } .wd-nav { flex: none; max-height: 11rem; border-right: 0; border-bottom: 1px solid var(--wd-line); } .wd-nav-go { min-height: 40px; } }
 .wd-page .wd-p.is-locked { margin-left: -0.4rem; margin-right: -0.4rem; padding: 0 0.4rem; background: #eceff3; border-radius: 3px; }
 .wd-page.has-marks .wd-sp { position: relative; }
 .wd-page.has-marks .wd-sp::before { content: "\00b7"; position: absolute; left: 0; right: 0; text-align: center; color: #185abd; font-weight: 700; }
@@ -8784,7 +8803,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .wd-ribbon { gap: 4px; }
   .wd-rb { gap: 4px; padding: 2px 6px; font-size: 0.88rem; }
 }
-.hc-full.wd-full .wd-desk { max-height: calc(100dvh - 17rem); }
+.hc-full.wd-full .wd-desk, .hc-full.wd-full .wd-nav { max-height: calc(100dvh - 17rem); }
 .hc-full.wd-full .wd-page { min-height: 24rem; font-size: 1.2rem; }
 @media print { .wd-ribbon, .wd-keys, .wd-keynote, .wd-tools, .wd-status { display: none; } }
 
