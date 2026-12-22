@@ -21,7 +21,7 @@
     projects: { head: "Projects (optional)", one: "Project", add: "Add a project", title: "Project name", org: "Web address, class or team", now: "I am still working on this", points: "What you made and how", hint: "One point per line. Useful if you have not had many jobs.", eg: "" },
     volunteer: { head: "Volunteering (optional)", one: "Role", add: "Add a volunteer role", title: "Role", org: "Organisation", now: "I still do this", points: "What you did", hint: "One point per line.", eg: "" }
   };
-  var TEXTS = ["name", "role", "email", "phone", "place", "profile", "skills", "languages", "certificates", "awards", "interests", "references"];
+  var TEXTS = ["name", "role", "email", "phone", "place", "profile", "skills", "languages", "certificates", "awards", "interests", "references"].concat(D.PERSONAL.map(function (p) { return p[0]; }));
 
   function make(tag, props, kids) {
     var el = document.createElement(tag);
@@ -196,6 +196,7 @@
         (Array.isArray(d[key]) ? d[key] : []).slice(0, 15).forEach(function (e) { if (e) { addEntry(key, { title: text(e.title), org: text(e.org), place: text(e.place), from: text(e.from), to: text(e.to), now: e.now === true, points: text(e.points) }); } });
         number(key);
       });
+      $("[data-personal]").open = D.PERSONAL.some(function (p) { return text(d[p[0]]); });   // open the optional boxes if any are filled in
       countWords();
     }
     var EMPTY = { links: [{ kind: "LinkedIn", url: "" }], jobs: [{}], schools: [{}] };

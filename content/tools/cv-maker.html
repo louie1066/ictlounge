@@ -49,7 +49,20 @@
 <div><label for="cv-phone">Phone number</label><input type="tel" id="cv-phone" class="pdf-text" data-f="phone" maxlength="40" autocomplete="tel"></div>
 <div><label for="cv-place">Town or city, and country</label><input type="text" id="cv-place" class="pdf-text" data-f="place" maxlength="90" placeholder="Leeds, UK"></div>
 </div>
-<p class="cv-help">Leave out your full address, date of birth, age, nationality and marital status. Employers in many countries do not need them.</p>
+<details class="nt-working cv-personal" data-personal>
+<summary>Extra personal details (optional, for some countries)</summary>
+<div class="nt-working-body">
+<p class="cv-help">Rules are different around the world. Fill these in only if employers in your country expect them. For jobs in the UK, Ireland, the USA, Canada or Australia, leave out date of birth, nationality, marital status and gender. Never add your passport or ID number.</p>
+<div class="cv-fields">
+<div><label for="cv-born">Date of birth</label><input type="text" id="cv-born" class="pdf-text" data-f="born" maxlength="40" autocomplete="off" placeholder="14 March 2004"></div>
+<div><label for="cv-nationality">Nationality</label><input type="text" id="cv-nationality" class="pdf-text" data-f="nationality" maxlength="60" autocomplete="off"></div>
+<div><label for="cv-marital">Marital status</label><input type="text" id="cv-marital" class="pdf-text" data-f="marital" maxlength="40" autocomplete="off"></div>
+<div><label for="cv-gender">Gender</label><input type="text" id="cv-gender" class="pdf-text" data-f="gender" maxlength="40" autocomplete="off"></div>
+<div><label for="cv-permit">Work permit or visa</label><input type="text" id="cv-permit" class="pdf-text" data-f="permit" maxlength="80" autocomplete="off" placeholder="Full right to work in Portugal"></div>
+<div><label for="cv-driving">Driving licence</label><input type="text" id="cv-driving" class="pdf-text" data-f="driving" maxlength="60" autocomplete="off" placeholder="Full, clean licence"></div>
+</div>
+</div>
+</details>
 <h3>Website and social media links</h3>
 <div data-links></div>
 <button type="button" class="pdf-small" data-add-link>Add a link</button>
@@ -132,6 +145,7 @@
 <li><strong>Newest first:</strong> start with your latest job or course and work backwards.</li>
 <li><strong>Results, not just duties:</strong> “Cut repair time from three days to one” says more than “Repaired laptops”. Use numbers when you can.</li>
 <li><strong>Made for the job:</strong> many employers use an <strong>applicant tracking system</strong> (ATS), which is software that reads and sorts CVs. Use the same key words as the advert, as long as they are true.</li>
+<li><strong>Right for the country:</strong> some countries expect a photo, date of birth or nationality on a CV, and others advise against it. Check what is normal where you are applying.</li>
 <li><strong>No mistakes:</strong> ask someone else to check your spelling before you send it.</li>
 </ul>
 
