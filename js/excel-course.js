@@ -147,7 +147,8 @@
   var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK", "AND", "OR", "NOT", "VLOOKUP", "HLOOKUP", "XLOOKUP",
     "LEFT", "RIGHT", "MID", "FIND", "LEN", "TRIM", "VALUE",   // this line: Excel Advanced, Section 2
     "DATE", "DAY", "MONTH", "YEAR", "WEEKDAY", "TIME",   // Excel Advanced, Section 3
-    "IFS", "MAXIFS", "MINIFS", "MAXA", "IFERROR", "ISERROR"];   // Excel Advanced, Section 4
+    "IFS", "MAXIFS", "MINIFS", "MAXA", "IFERROR", "ISERROR",   // Excel Advanced, Section 4
+    "MATCH", "INDEX", "LOOKUP", "TRANSPOSE"];   // Excel Advanced, Section 5
 
   /* A reference to another sheet or file: Prices!A2, 'Price list'!A2, prices.csv!A2 or [prices.csv]prices!A2. The key of such a cell is
      the sheet's name in capitals, ! and the cell: PRICES!A2. */
@@ -371,6 +372,7 @@
 
   // The values of one function argument: a range gives every cell in it; anything else gives one value
   function argValues(arg, get) {
+    if (arg.type === "call" && arg.name === "INDEX") { arg = indexNode(arg, get); }   // =SUM(INDEX(B2:D5,0,2)) adds up a whole column
     if (arg.type === "range") { return { range: true, values: rangeCells(arg).map(get) }; }
     if (arg.type === "ref") { return { range: true, values: [get(nodeKey(arg, arg.ref.col, arg.ref.row))] }; }
     return { range: false, values: [evalNode(arg, get)] };
@@ -475,6 +477,58 @@
     if (hit >= 0) { return get(to[hit]); }
     if (a[3] && a[3].type !== "blank") { return evalNode(a[3], get); }
     throw new XlError("#N/A");
+  }
+  /* Advanced lookups (Excel Advanced, Section 5). lineOf: the cells of a range that is one row or one column.
+     MATCH gives a place in the list: type 0 is exact; 1 (or left out) is the nearest value that is not bigger, in a list sorted up; -1 is the
+     nearest that is not smaller, in a list sorted down. LOOKUP is always the nearest match, as MATCH type 1. */
+  function sizeOf(arg) {
+    var keys = rangeKeysOf(arg), a = cornerOf(arg), z = keyRef(keys[keys.length - 1]);
+    return { keys: keys, at: a, wide: z.col - a.col + 1, tall: z.row - a.row + 1 };
+  }
+  function lineOf(arg) {
+    var b = sizeOf(arg);
+    if (b.wide > 1 && b.tall > 1) { throw new XlError("#N/A"); }
+    return b.keys;
+  }
+  function matchFn(node, get) {
+    needArgs(node, 2, 3);
+    var a = node.args, want = wantOf(a[0], get), vals = lineOf(a[1]).map(get), type = a.length < 3 ? 1 : toNum(evalNode(a[2], get)), hit = -1;
+    if (type === 0) { hit = exactAt(vals, want, true); }
+    else if (type > 0) { hit = nearAt(vals, want); }
+    else {
+      vals.some(function (v, i) {
+        if (v === null || isErr(v) || typeof v !== typeof want) { return false; }
+        if (compare(v, want) < 0) { return true; }
+        hit = i;
+        return compare(v, want) === 0;
+      });
+    }
+    if (hit < 0) { throw new XlError("#N/A"); }
+    return hit + 1;
+  }
+  // INDEX(range, row, [column]): the cell, or with 0 the whole row or column, as a node (so SUM can add it up)
+  function indexNode(node, get) {
+    needArgs(node, 2, 3);
+    var a = node.args, b = sizeOf(a[0]), one = Math.trunc(toNum(evalNode(a[1], get))), two = a[2] ? Math.trunc(toNum(evalNode(a[2], get))) : null;
+    var r = two === null && b.tall === 1 ? 1 : one, c = two !== null ? two : b.tall === 1 ? one : b.wide === 1 ? 1 : 0;   // one row: the only number is the column
+    if (r < 0 || c < 0) { throw new XlError("#VALUE!"); }
+    if (r > b.tall || c > b.wide) { throw new XlError("#REF!"); }
+    var from = { col: b.at.col + (c ? c - 1 : 0), row: b.at.row + (r ? r - 1 : 0) }, to = { col: b.at.col + (c || b.wide) - 1, row: b.at.row + (r || b.tall) - 1 };
+    if (from.col === to.col && from.row === to.row) { return { type: "ref", ref: from, sheet: a[0].sheet }; }
+    return { type: "range", from: from, to: to, sheet: a[0].sheet };
+  }
+  function lookupFn(node, get) {
+    needArgs(node, 2, 3);
+    var a = node.args, want = wantOf(a[0], get), from, to;
+    if (a.length === 3) { from = lineOf(a[1]); to = lineOf(a[2]); }
+    else {   // one table: search its first row or column (whichever is longer) and answer from the last
+      var b = sizeOf(a[1]), across = b.wide > b.tall;
+      from = b.keys.filter(function (k) { return across ? keyRef(k).row === b.at.row : keyRef(k).col === b.at.col; });
+      to = b.keys.filter(function (k) { return across ? keyRef(k).row === b.at.row + b.tall - 1 : keyRef(k).col === b.at.col + b.wide - 1; });
+    }
+    var hit = nearAt(from.map(get), want);
+    if (hit < 0 || hit >= to.length) { throw new XlError("#N/A"); }
+    return get(to[hit]);
   }
   /* Text functions (Excel Advanced, Section 2). Each takes single cells, not ranges. LEFT, RIGHT, MID and TRIM always give text, even
      when it is all digits; FIND and LEN give a number; VALUE turns text that looks like a number (450, $5, 50%, a date) into one. */
@@ -635,6 +689,12 @@
       case "VLOOKUP": return tableLookup(node, get, true);
       case "HLOOKUP": return tableLookup(node, get, false);
       case "XLOOKUP": return xlookup(node, get);
+      case "MATCH": return matchFn(node, get);
+      case "INDEX": return evalNode(indexNode(node, get), get);
+      case "LOOKUP": return lookupFn(node, get);
+      case "TRANSPOSE":   // on its own in a cell it spills (see spillOf); inside another formula only one cell can be turned round here
+        needArgs(node, 1, 1);
+        return evalNode(args[0], get);
       case "NOT":
         needArgs(node, 1, 1);
         return !toBool(evalNode(args[0], get));
@@ -708,7 +768,34 @@
      XlError; info(key).syntax holds a message when a formula cannot be read; info(key).circular is true for a loop. */
   function makeSheet(cells, names, other) {   // other: the second sheet, { key: "PRICES", cells } (only typed values, no formulas)
     var cache = {}, busy = {}, notes = {};
-    var hasNames = !!names && Object.keys(names).length > 0;
+    var hasNames = !!names && Object.keys(names).length > 0, spills = {};
+    /* Spilling: =TRANSPOSE(A1:B4) in one cell fills a block of cells. at: each filled cell, with the cell its value comes from and the cell
+       that holds the formula. bad: a formula that shows #SPILL!, because one of those cells is not empty. loop: the block covers its own data. */
+    function spillOf(far) {
+      var id = far ? other.key : "", src = far ? other.cells : cells;
+      if (spills[id]) { return spills[id]; }
+      var m = spills[id] = { at: {}, bad: {}, loop: {} };
+      Object.keys(src).forEach(function (k) {
+        if (!isFormula(src[k]) || !/^=\s*TRANSPOSE\s*\(/i.test(src[k])) { return; }
+        var ast, home = parseRef(k), b;
+        try {
+          ast = parseFormula(src[k].slice(1));
+          if (hasNames) { ast = resolveNames(ast, names); }
+          if (ast.type !== "call" || ast.args.length !== 1 || ast.args[0].type !== "range") { return; }
+          b = sizeOf(ast.args[0]);
+        } catch (e) { return; }   // the cell itself shows what is wrong
+        var on = ast.args[0].sheet, list = b.keys.map(function (from) {
+          var r = keyRef(from), c2 = home.col + r.row - b.at.row, r2 = home.row + r.col - b.at.col;
+          return { to: refKey(c2, r2), from: far && !on ? other.key + "!" + from : from, off: c2 > MAX_COL || r2 > MAX_ROW };
+        });
+        var own = !on || on === (far ? other.key : other ? other.tab.toUpperCase() : "SHEET1"), froms = {};
+        b.keys.forEach(function (f) { froms[f.slice(f.lastIndexOf("!") + 1)] = true; });
+        if (own && list.some(function (x) { return froms[x.to]; })) { m.loop[k] = true; return; }
+        if (list.some(function (x) { return x.off || x.to !== k && (src[x.to] != null && src[x.to] !== "" || m.at[x.to]); })) { m.bad[k] = true; return; }
+        list.forEach(function (x) { m.at[x.to] = { from: x.from, home: k }; });
+      });
+      return m;
+    }
     function value(key) {
       var far = false;
       key = normKey(key) || key;
@@ -720,9 +807,13 @@
         else { throw new XlError("#REF!"); }
       }
       if (Object.prototype.hasOwnProperty.call(cache, key)) { return cache[key]; }
-      var raw = far ? other.cells[key.slice(key.lastIndexOf("!") + 1)] : cells[key];
+      var here = far ? key.slice(key.lastIndexOf("!") + 1) : key, raw = far ? other.cells[here] : cells[key], sp = spillOf(far);
       var v;
-      if (!isFormula(raw)) {
+      if (sp.bad[here]) {
+        v = new XlError("#SPILL!");
+      } else if (sp.loop[here]) {
+        v = 0; notes[key] = { circular: true };
+      } else if (!isFormula(raw) && !sp.at[here]) {
         v = raw === "=" ? new XlError("#NAME?") : typedValue(raw);
       } else if (busy[key]) {
         notes[key] = { circular: true };
@@ -730,8 +821,11 @@
       } else {
         busy[key] = true;
         try {
+          if (sp.at[here]) { v = value(sp.at[here].from); }   // filled by TRANSPOSE; an empty cell gives 0 below
+          else {
           var ast = hasNames ? resolveNames(parseFormula(raw.slice(1)), names) : parseFormula(raw.slice(1));
           v = evalNode(far ? onSheet(ast, other.key) : ast, value);
+          }
           if (v === null) { v = 0; }   // =B5 where B5 is empty shows 0, as in Excel
         } catch (e) {
           if (e instanceof XlError) { v = e; }
@@ -747,7 +841,9 @@
       try { var ast = parseFormula(raw.slice(1)); return evalNode(hasNames ? resolveNames(ast, names) : ast, value); }
       catch (e) { if (e instanceof XlError) { return e; } return new XlError("#NAME?"); }
     }
-    return { value: value, calc: calc, info: function (key) { value(key); return notes[key] || {}; } };
+    // The cell whose TRANSPOSE fills this cell of the sheet itself, or "" (the cell with the formula is not counted)
+    function spill(key) { var x = spillOf(false).at[key]; return x && x.home !== key ? x.home : ""; }
+    return { value: value, calc: calc, spill: spill, info: function (key) { value(key); return notes[key] || {}; } };
   }
 
   // A parsed formula from the second sheet: B2 there means the second sheet's B2, so every reference with no sheet name gets that sheet's name
@@ -1806,7 +1902,7 @@
     return rule.op === "gt" ? c > 0 : rule.op === "lt" ? c < 0 : c === 0;
   }
   function cfMeets(rule, sh, cells, key) {   // does the rule colour this cell now?
-    if (rule.op !== "formula") { return cfPass(rule, (cells[key] || "") === "" ? null : sh.value(key)); }
+    if (rule.op !== "formula") { return cfPass(rule, (cells[key] || "") === "" && !sh.spill(key) ? null : sh.value(key)); }
     var b = boxOf(rule.range), r = parseRef(key), v = sh.calc(shiftFormula(rule.v, r.col - b.c1, r.row - b.r1));
     return v === true || typeof v === "number" && v !== 0;
   }
@@ -2240,7 +2336,7 @@
       var key = normKey(c.cell) || String(c.cell).toUpperCase();
       var raw = cells[key] == null ? "" : String(cells[key]);
       var v = sheet.value(key), ok = false;
-      var got = raw === "" ? "nothing" : display(v);
+      var got = raw === "" && !sheet.spill(key) ? "nothing" : display(v);
       switch (c.type) {
         case "value":
           ok = sameValue(v, c.is, c.tol) && (!c.formula || isFormula(raw));
@@ -3860,7 +3956,9 @@
       var anyCirc = false;
       Object.keys(tds).forEach(function (key) {
         var td = tds[key], raw = cells[key] || "";
-        var v = raw === "" ? null : sh.value(key);
+        var home = raw === "" ? sh.spill(key) : "";   // filled by a TRANSPOSE in another cell
+        var v = raw === "" && !home ? null : sh.value(key);
+        homes[key] = home;
         var info = raw === "" ? {} : sh.info(key);
         if (info.circular) { anyCirc = true; }
         var k = kindOf(v), f = fmts[key] || {};
@@ -3883,7 +3981,7 @@
         td.style.display = ""; td.colSpan = 1; td.rowSpan = 1;
         td.style.borderBottomColor = ""; td.style.borderRightColor = "";
         td.title = raw && raw !== text ? raw : "";
-        td.setAttribute("aria-label", key + ": " + (raw === "" ? "empty" : (isFormula(raw) ? text + ", formula " + raw : text)) + (cs ? ", highlighted" : "") + (wrong ? ", circled: not valid" : "") + (locked(key) ? ", locked" : ""));
+        td.setAttribute("aria-label", key + ": " + (home ? text + ", filled by the formula in " + home : raw === "" ? "empty" : (isFormula(raw) ? text + ", formula " + raw : text)) + (cs ? ", highlighted" : "") + (wrong ? ", circled: not valid" : "") + (locked(key) ? ", locked" : ""));
       });
       paintFilter();
       paintMergesAndBorders();
@@ -3902,7 +4000,7 @@
       markSel();
       if (editing) { placeInput(); }
     }
-    var circSaid = false, dvArrow = null;
+    var circSaid = false, dvArrow = null, homes = {};   // homes: for a cell filled by TRANSPOSE, the cell with the formula
 
     /* --- The second sheet (cfg.other): a read-only grid and the tabs under it. While a formula is typed, a tab click keeps the typing in the
        formula bar, and a click or drag on the second sheet puts in a reference such as Prices!A2:C6. Another file gets $ signs, as in Excel. */
@@ -4108,6 +4206,7 @@
       scroll.setAttribute("aria-activedescendant", tds[key].id);
       if (DOC.activeElement !== nameBox) { nameBox.value = boxLabel(); }
       if (!editing || editing.from !== "bar") { if (!editing) { bar.value = cells[key] || ""; } }
+      bar.placeholder = homes[key] ? cells[homes[key]] || "" : "";   // a cell filled by TRANSPOSE shows that formula in grey, as in Excel
       bar.readOnly = locked(key);
       if (ribbon) { ribbon.refresh(); }
     }
