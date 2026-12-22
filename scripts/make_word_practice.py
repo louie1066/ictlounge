@@ -381,9 +381,27 @@ def section_8():
     """The Walking Club handbook from the project (scripts/make_word_section8.py), before and after: real paper settings, page breaks, header, page number and contents list."""
     from make_word_section8 import lessons
     step = next(s for s in lessons()[-1]["steps"] if s.get("project"))
+    write_pages(zip(("section-8-practice.docx", "section-8-model-answer.docx"), ("Walking Club Handbook (practice)", "Walking Club Handbook (model answer)"), start_and_end(step)))
+
+
+def start_and_end(step):
+    """The page of a task before and after, with its paper settings ("g": see setupOf in js/word-course.js)."""
     js = 'const W=require("./js/word-course.js"),s=JSON.parse(require("fs").readFileSync(0)),a=W.startParas(s.doc);console.log(JSON.stringify([a,W.parseSolution(s.solution,a).paras].map(l=>({paras:l,g:W.setupOf(l)}))))'
-    pages = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(step), text=True, capture_output=True, check=True, cwd=OUT.parent.parent).stdout)
-    for name, title, pg in zip(("section-8-practice.docx", "section-8-model-answer.docx"), ("Walking Club Handbook (practice)", "Walking Club Handbook (model answer)"), pages):
+    return json.loads(subprocess.run(["node", "-e", js], input=json.dumps(step), text=True, capture_output=True, check=True, cwd=OUT.parent.parent).stdout)
+
+
+def section_9():
+    """The Gull Point guide from the project (scripts/make_word_section9.py): the plain text of part 1, and the finished guide of part 2 with pictures, a caption, a table and pages."""
+    from make_word_section9 import lessons
+    one, two = [s for s in lessons()[-1]["steps"] if s.get("project")]
+    write_pages([("section-9-practice.docx", "Gull Point guide (practice)", start_and_end(one)[0]), ("section-9-model-answer.docx", "Gull Point guide (model answer)", start_and_end(two)[1])])
+    for name in ("lighthouse", "boat"):
+        (OUT / f"{name}-picture.png").write_bytes(picture_file(name))
+
+
+def write_pages(files):
+    """Word files with real paper settings, page breaks, header, page number, contents list, lists, pictures, captions and tables. files: (file name, title, page from start_and_end)."""
+    for name, title, pg in files:
         d, g = new_document(title), pg["g"]
         s = d.sections[0]
         w, h = {"a4": (21, 29.7), "a5": (14.8, 21), "letter": (21.59, 27.94)}[g["size"]]
@@ -392,22 +410,46 @@ def section_8():
         set_style(d, "Title", "s:28", "ls:1 sa:4")
         set_style(d, "Heading 1", "s:20 c:teal", "sb:18 sa:4")
         set_style(d, "Heading 2", "s:16 c:teal", "sb:8 sa:4")
-        styles = {"": "Normal", "title": "Title", "h1": "Heading 1", "h2": "Heading 2"}
+        styles = {"": "Normal", "title": "Title", "h1": "Heading 1", "h2": "Heading 2", "caption": "Caption"}
+        if any("st:caption" in p.get("f", "") for p in pg["paras"]):
+            set_style(d, "Caption", "i s:9 c:darkblue", "ls:1 sa:10")
+        table, pics = [], 0
         wide = Cm(w - g["m"][2] - g["m"][3])
         heads = [p["t"] for p in pg["paras"] if "st:h1" in p.get("f", "") or "st:h2" in p.get("f", "")]
         marks, was, num, toc = 0, "", 0, [p for p in pg["paras"] if "st:toc" in p.get("f", "")]
-        for p in pg["paras"]:
+        for k, p in enumerate(pg["paras"]):
             f = dict(x.partition(":")[::2] for x in p.get("f", "").split())
             st = f.get("st", "")
+            if p.get("c"):   # all the cells of a table come one after the other
+                table.append(p)
+                if not (pg["paras"] + [{}])[k + 1].get("c"):
+                    add_table(d, table)
+                    table = []
+                continue
+            if "\ufffc" in p["t"] or st == "caption":   # a picture with its text, or a caption with a number that Word counts
+                q, at = d.add_paragraph(style=styles[st]), 0
+                for n, look in p["m"]:
+                    bit, at = p["t"][at:at + n], at + n
+                    if look.startswith("p:"):
+                        pics += 1
+                        add_picture(d, q, look, pics)
+                    elif st == "caption":
+                        word, num_, rest = bit.split(" ", 2)
+                        q.add_run(word + " ")
+                        element("w:t", element("w:r", element("w:fldSimple", q._p, instr=" SEQ Figure \\* ARABIC "))).text = num_
+                        q.add_run(" " + rest)
+                    else:
+                        q.add_run(bit)
+                continue
             if st.startswith("toc"):
                 if st == "toct":   # the heading of the list has its own style, so it is not in the list. The list itself is a TOC field, with links to the headings
                     body = contents_control(d)
                     q = d.add_paragraph("Contents", style=toc_style(d, "TOC Heading", wide))
                     body.append(q._p)
                     continue
-                k, (words, n) = toc.index(p), p["t"].rsplit("\t", 1)
+                line, (words, n) = toc.index(p), p["t"].rsplit("\t", 1)
                 q = d.add_paragraph(style=toc_style(d, "toc 1" if st == "toc1" else "toc 2", wide))
-                if k == 1:
+                if line == 1:
                     for kind in ("begin", None, "separate"):
                         r = q.add_run()
                         if kind:

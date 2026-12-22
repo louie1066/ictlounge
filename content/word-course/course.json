@@ -15,6 +15,14 @@
   "<strong>In Word:</strong> blue <strong>In Word</strong> boxes show where to click on the ribbon and which keys to press. Each section has a practice file and a model answer to try in Word itself.",
   "<strong>Save:</strong> your progress and your pages are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset page</strong> brings back the starting page."
  ],
+ "next_course": {
+  "href": "../excel-course/index.html",
+  "label": "Next: Excel Basic",
+  "also": {
+   "href": "../html-course/index.html",
+   "label": "Or go to HTML Basic"
+  }
+ },
  "sections": [
   {
    "number": 1,
@@ -155,7 +163,19 @@
   {
    "number": 9,
    "title": "Final Project: Local Area Guide",
-   "summary": "Plan and build a guide to your area with headings, a picture, a table and a contents list."
+   "summary": "Plan and build a guide to your area with headings, a picture, a table and a contents list, then print your certificate.",
+   "picture": {
+    "src": "word-course/section-9-local-area-guide.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A guide called Gull Point with a contents list, a picture of a lighthouse beside some text, a small table and a page number"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "file": "word-course/section-9-practice.docx",
+    "answer": "word-course/section-9-model-answer.docx"
+   }
   }
  ]
 }

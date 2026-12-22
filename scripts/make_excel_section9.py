@@ -518,8 +518,8 @@ def lessons():
                        "note": "Excel may warn that some features might be lost in CSV. That is expected: the CSV copy keeps only the values. Your .xlsx file is not changed."},
              "remember": REM[5]},
             {"type": "learn", "title": "What next?",
-             "html": "<p>Well done! You can now plan a sheet, build it with formulas, make it clear and print it. Next courses are on their way:</p>"
-                     "<ul><li><strong>Excel for GCSE</strong>: a course that follows the book chapters. <em>Coming soon.</em></li>"
+             "html": "<p>Well done! You can now plan a sheet, build it with formulas, make it clear and print it. Choose what to learn next:</p>"
+                     "<ul><li><a href='../excel-igcse/index.html'><strong>Excel Intermediate (for IGCSE ICT)</strong></a>: exam-style spreadsheets, with rounding, lookups and more.</li>"
                      "<li><a href='../word-course/index.html'><strong>Word Basic</strong></a>: word processing for beginners.</li></ul>"
                      "<p>Meanwhile, you can keep practising: change the numbers in Sam's budget, or plan a budget of your own, such as a school trip or a party.</p>"},
         ]})

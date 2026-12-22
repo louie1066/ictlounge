@@ -1,0 +1,768 @@
+{
+ "title": "Section 9 Notes: Final Project: Local Area Guide",
+ "summary": "Detailed notes for the Word Basic final project: plan a guide for your readers, write a draft, add styles, lists, a picture, a table and a contents list, check your work and share it as a PDF, with diagrams, pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-your-guide",
+   "lesson": "plan-your-guide",
+   "title": "Plan your guide",
+   "intro": "<p>Ten minutes of planning can save you an hour of typing. Answer three questions on paper:</p><ul><li><strong>Who</strong> will read it?</li><li><strong>What</strong> do they need to know?</li><li>In <strong>what order</strong> do they need it?</li></ul>",
+   "terms": [
+    {
+     "term": "Audience",
+     "say": "The people who will read your document."
+    },
+    {
+     "term": "Outline",
+     "say": "A short list of the parts of your document, in order."
+    }
+   ],
+   "steps": [
+    "Write down your readers, such as visitors, new neighbours or a school group.",
+    "List the questions they may ask.",
+    "Turn the questions into parts. This is your <strong>outline</strong>.",
+    "Put the parts in a good order. Take out any part your readers do not need.",
+    "Next to each part, write the best tool: text, a list, a table or a picture."
+   ],
+   "word": {
+    "path": "View > Outline",
+    "note": "Word has an <strong>Outline</strong> view for long documents. For a short guide, a list on paper is enough."
+   },
+   "images": [
+    {
+     "src": "word-course/who-will-read-it.svg",
+     "alt": "The same town, two groups of readers. Visitors want to know what to see, how to get there and where to eat. New neighbours want to know about schools, the doctor and the day for rubbish",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/outline-to-headings.svg",
+     "alt": "On the left, an outline: Places to Visit, with The Lighthouse and The Harbour inside it, and Getting Around. Arrows go to a page where the same words are headings with text under them",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/which-tool-is-best.svg",
+     "alt": "Four kinds of facts and the best tool for each. Times and prices go in a table. Things to bring go in a bulleted list. Steps to follow go in a numbered list. What a place looks like is shown in a picture",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The same place, other readers",
+    "intro": "<p>This outline is for <strong>visitors</strong>. Change it for people who have just <strong>moved</strong> to the town.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Our Town",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "Places to Visit",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Where to Stay",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Buses",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      }
+     ],
+     "tools": [
+      "select",
+      "style"
+     ]
+    },
+    "explain": [
+     "New neighbours have a home, so they do not need <strong>Where to Stay</strong>. Change it to <strong>Schools</strong>.",
+     "Change <strong>Places to Visit</strong> to <strong>Doctors</strong>.",
+     "<strong>Buses</strong> can stay. Both groups need them."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Writing everything you know about the place",
+     "why": "Readers cannot find the facts they need.",
+     "right": "Keep only what your audience needs"
+    },
+    {
+     "wrong": "Starting with the pictures and colours",
+     "why": "You may have to change them all when the text is ready.",
+     "right": "Start with an outline"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One part too many",
+     "task": "<p>This is an outline for a guide to a <strong>zoo</strong>. Delete the part that does not help visitors.</p>",
+     "starter": {
+      "paras": [
+       "The Animals",
+       "Feeding Times",
+       "My Homework",
+       "The Café"
+      ],
+      "tools": [
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The Animals",
+       "Feeding Times",
+       "The Café"
+      ]
+     },
+     "explain": "<p>Select My Homework and press Delete. If an empty line is left, press Backspace.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Make the headings",
+     "task": "<p>Give this outline its styles. The first line is the <strong>Title</strong>. <strong>Wildlife</strong> and <strong>Boat Times</strong> are main parts. <strong>Seals</strong> and <strong>Sea Birds</strong> are inside Wildlife.</p>",
+     "starter": {
+      "paras": [
+       "Seal Island Guide",
+       "Wildlife",
+       "Seals",
+       "Sea Birds",
+       "Boat Times"
+      ],
+      "tools": [
+       "style"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Seal Island Guide",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Wildlife",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Seals",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "Sea Birds",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "Boat Times",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       }
+      ]
+     },
+     "explain": "<p>Use Title for the first line, Heading 1 for the two main parts, and Heading 2 for Seals and Sea Birds.</p>"
+    }
+   ],
+   "remember": [
+    "Think about your readers first. What do they need to know?",
+    "Write an outline before you type. Each part of the outline becomes a heading."
+   ]
+  },
+  {
+   "id": "build-the-text",
+   "lesson": "build-the-text",
+   "title": "Build the text",
+   "intro": "<p>Work in three rounds: <strong>words</strong>, then <strong>styles</strong>, then <strong>lists</strong>. In the first round, do not stop to make things bold or to change the font.</p><p>Write short sentences. Your readers may be outside, with a phone in one hand.</p>",
+   "terms": [
+    {
+     "term": "Draft",
+     "say": "A first version that you will make better later."
+    }
+   ],
+   "steps": [
+    "Type the words of each part. Press <kbd>Enter</kbd> once after each paragraph.",
+    "Give the first line the style <strong>Title</strong>.",
+    "Give each main part <strong>Heading 1</strong>, and each smaller part <strong>Heading 2</strong>.",
+    "Use <strong>Bullets</strong> for things in any order.",
+    "Use <strong>Numbering</strong> for steps."
+   ],
+   "word": {
+    "path": "Home > Styles",
+    "win": "Ctrl + Alt + 1 (Heading 1), Ctrl + Alt + 2 (Heading 2)",
+    "mac": "Command + Option + 1 or 2",
+    "note": "Then use <strong>Home</strong> &gt; <strong>Bullets</strong> or <strong>Numbering</strong> for the lists."
+   },
+   "images": [
+    {
+     "src": "word-course/draft-to-document.svg",
+     "alt": "The same page in three steps. Step 1, a draft: plain words. Step 2, styles: Beach Day is a big heading. Step 3, lists: Towel, Water and Sun hat have bullets",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From words to a page",
+    "intro": "<p>This draft has all its words. Give it a shape.</p>",
+    "doc": {
+     "paras": [
+      "Fishing Trip",
+      "You can bring your own lunch.",
+      "Meet Captain Ines at the harbour.",
+      "Get into the boat one by one."
+     ],
+     "tools": [
+      "select",
+      "style",
+      "list"
+     ]
+    },
+    "explain": [
+     "Click in <strong>Fishing Trip</strong> and click <strong>Heading 1</strong>.",
+     "Select the last two lines and click <strong>Numbering</strong>. They are steps.",
+     "The line about lunch is normal text, because it is not a step."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making a heading with bold and a big font size",
+     "why": "It looks like a heading, but Word does not know it is one. It will not be in the contents list.",
+     "right": "Use Heading 1 or Heading 2"
+    },
+    {
+     "wrong": "Numbers for things to bring",
+     "why": "Readers think that the order matters.",
+     "right": "Use bullets"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Four lines, two tools",
+     "task": "<p>Give <strong>Rent a Bike</strong> the style <strong>Heading 1</strong>. The other lines are steps, so make a <strong>numbered list</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Rent a Bike",
+       "Show your ticket.",
+       "Choose a helmet.",
+       "Test the brakes."
+      ],
+      "tools": [
+       "select",
+       "style",
+       "list"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Rent a Bike",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Show your ticket.",
+        "f": "li:number"
+       },
+       {
+        "t": "Choose a helmet.",
+        "f": "li:number"
+       },
+       {
+        "t": "Test the brakes.",
+        "f": "li:number"
+       }
+      ]
+     },
+     "explain": "<p>Click in Rent a Bike and click Heading 1. Then select the three steps and click Numbering.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Things for a night walk",
+     "task": "<p>Make <strong>Night Walk</strong> a <strong>Heading 1</strong>. Give the three things to bring <strong>bullets</strong>, and add one more: <strong>A whistle</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Night Walk",
+       "Bring these things:",
+       "A torch",
+       "Warm socks",
+       "Hot tea"
+      ],
+      "tools": [
+       "select",
+       "style",
+       "list"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Night Walk",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Bring these things:",
+       {
+        "t": "A torch",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Warm socks",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Hot tea",
+        "f": "li:bullet"
+       },
+       {
+        "t": "A whistle",
+        "f": "li:bullet"
+       }
+      ]
+     },
+     "explain": "<p>Select the three things and click Bullets. Then click at the end of Hot tea, press Enter and type A whistle. The new line gets a bullet too.</p>"
+    }
+   ],
+   "remember": [
+    "Type the words first. Then add the styles and lists.",
+    "Use bullets for things in any order, and numbers for steps."
+   ]
+  },
+  {
+   "id": "add-a-picture-a-table-and-a-contents-list",
+   "lesson": "add-a-picture-a-table-and-a-contents-list",
+   "title": "Add a picture, a table and a contents list",
+   "intro": "<p>Pictures and tables take space, so they push your headings to other pages. That is why the order matters: pictures and tables first, then page breaks and page numbers, and the <strong>contents list last</strong>.</p>",
+   "terms": [],
+   "steps": [
+    "Insert each picture. Use a corner to resize it, choose <strong>Wrap Text</strong> and write <strong>Alt Text</strong>.",
+    "Insert each table. Check that <strong>Header Row</strong> has a tick.",
+    "Put a page break before each part that needs a new page.",
+    "Insert a page number.",
+    "Insert the contents list under the title.",
+    "After any change, click <strong>Update Table</strong> &gt; <strong>Update entire table</strong>."
+   ],
+   "word": {
+    "path": "References > Table of Contents > Automatic Table 1",
+    "mouse": "To update: right-click the list, then click Update Field",
+    "note": "Choose <strong>Update entire table</strong>. Then the words and the page numbers are both correct. For a picture: <strong>Insert</strong> &gt; <strong>Pictures</strong>. On the <strong>Picture Format</strong> tab, use <strong>Wrap Text</strong> &gt; <strong>Square</strong> and <strong>Alt Text</strong>. Use your own photo, or a picture that you are allowed to use."
+   },
+   "images": [
+    {
+     "src": "word-course/a-page-from-a-good-guide.svg",
+     "alt": "A page with its parts named: a heading, which is in the contents list, a small picture with alt text beside the words, a table with a header row, and a page number at the bottom",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/contents-list-last.svg",
+     "alt": "Four steps in order. 1: words, styles and lists. 2: pictures and tables. 3: page breaks and page numbers. 4: the contents list. If something changes after that, click Update Table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Watch the page numbers",
+    "intro": "<p>See why the list comes last.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Park Guide",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "",
+      {
+       "t": "The Lake",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "You can rent a small boat.",
+      {
+       "t": "The Garden",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "The roses are best in June."
+     ],
+     "tools": [
+      "contents",
+      "break"
+     ]
+    },
+    "explain": [
+     "Click the empty line and click <strong>Table of Contents</strong>. Both parts are on page 1.",
+     "Click at the start of the heading <strong>The Garden</strong> and click <strong>Page Break</strong>. The list still says 1.",
+     "Click <strong>Update Table</strong> and choose <strong>Update entire table</strong>. Now it says 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making the contents list first",
+     "why": "It is wrong after every new picture or page break.",
+     "right": "Make it last, or update it at the end"
+    },
+    {
+     "wrong": "A picture as wide as the page for every part",
+     "why": "There is no room for the words, and the guide gets very long.",
+     "right": "Use small pictures with Square"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A tree beside the words",
+     "task": "<p>Put the tree on the <strong>right</strong> of the text with <strong>Square</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The Old Tree",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼It is 200 years old, and it still has apples.",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20tree%20with%20red%20apples"
+         ],
+         [
+          45,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The Market",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "It opens on Friday."
+      ],
+      "tools": [
+       "wrap",
+       "size"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The Old Tree",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼It is 200 years old, and it still has apples.",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;right;0,0,0,0;A%20tree%20with%20red%20apples"
+         ],
+         [
+          45,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The Market",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "It opens on Friday."
+      ]
+     },
+     "explain": "<p>Click the tree. Click Wrap Text and choose Square, picture on the right.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Number the pages, then make the list",
+     "task": "<p>Start a new page at <strong>The Garden</strong>. Put a page number at the <strong>bottom</strong>, in the <strong>center</strong>. Then insert a contents list on the empty line.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Park Guide",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "",
+       {
+        "t": "The Lake",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "You can rent a small boat.",
+       {
+        "t": "The Garden",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The roses are best in June."
+      ],
+      "tools": [
+       "break",
+       "number",
+       "contents"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Park Guide",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Contents",
+        "look": "s:20 c:teal",
+        "f": "st:toct sb:12 sa:4"
+       },
+       {
+        "t": "The Lake\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "The Garden\t2",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "The Lake",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "You can rent a small boat.",
+       "\f",
+       {
+        "t": "The Garden",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The roses are best in June."
+      ],
+      "page": {
+       "number": "bottom center"
+      }
+     },
+     "explain": "<p>Click at the start of The Garden and click Page Break. Click Page Number, then Bottom of Page, Center. Click the empty line and click Table of Contents. It comes last, so its page numbers are correct.</p>"
+    }
+   ],
+   "remember": [
+    "Give every picture alt text, and give every table a header row.",
+    "Make the contents list last. If you change anything after that, update it."
+   ]
+  },
+  {
+   "id": "check-and-share",
+   "lesson": "check-and-share",
+   "title": "Check and share",
+   "intro": "<p>Take a short break before you check. After a break, you see mistakes more easily.</p><p>Use the checklist in the second diagram. Check one thing at a time: first all the words, then all the headings, and so on.</p>",
+   "terms": [
+    {
+     "term": "Proofread",
+     "say": "Read your text slowly to find mistakes."
+    },
+    {
+     "term": "Checklist",
+     "say": "A list of things to check, so that you do not forget any."
+    },
+    {
+     "term": "Accessibility Checker",
+     "say": "A tool in Word that finds things that may be hard for some people to read or use."
+    }
+   ],
+   "steps": [
+    "Press <kbd>F7</kbd> to check the spelling.",
+    "Read every line slowly. Check names, times and prices too.",
+    "Click <strong>Review</strong> &gt; <strong>Check Accessibility</strong>.",
+    "Update the contents list.",
+    "Look at every page in the print preview.",
+    "Save the .docx file. Then save a <strong>PDF</strong> to share."
+   ],
+   "word": {
+    "path": "Review > Editor, or Review > Spelling & Grammar",
+    "win": "F7",
+    "mac": "Option + Command + L",
+    "note": "You can also right-click a word with a red line. For the Accessibility Checker: <strong>Review</strong> &gt; <strong>Check Accessibility</strong>. This is the <strong>Accessibility Checker</strong>. It opens beside your page and shows, for example, pictures with no alt text. It cannot find every problem, so look at your pages yourself too. Our practice page does not have it."
+   },
+   "images": [
+    {
+     "src": "word-course/the-checker-and-you.svg",
+     "alt": "The sentence is: The bus leaves form the staton. The spelling checker puts a red line under staton. It does not mark form, which is a real word. You find that one when you read the text",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/check-before-you-share.svg",
+     "alt": "A checklist with six ticks: words, headings, pictures, tables, pages and contents list. After that, save the .docx file and make the PDF last",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A last look",
+    "intro": "<p>This page has three small problems. Can you find them?</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Opening Times",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "The musuem opens at ten.",
+      "",
+      "We hope to sea you soon!"
+     ],
+     "tools": [
+      "select"
+     ],
+     "spell": {
+      "musuem": [
+       "museum",
+       "museums"
+      ]
+     }
+    },
+    "explain": [
+     "<strong>musuem</strong> has a red line. Click it and choose <strong>museum</strong>.",
+     "There is an empty line. Click it and press <kbd>Backspace</kbd>.",
+     "<strong>sea</strong> should be <strong>see</strong>. It has no red line, so only a reader can find it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Sending the PDF first and checking later",
+     "why": "Your readers get the version with the mistakes.",
+     "right": "Check first, and make the PDF last"
+    },
+    {
+     "wrong": "Clicking the first suggestion every time",
+     "why": "The checker can suggest the wrong word.",
+     "right": "Read the sentence, then choose"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Real words, wrong place",
+     "task": "<p>There are no red lines here, but there are two wrong words. Correct them.</p>",
+     "starter": {
+      "paras": [
+       "Our town tour starts at three.",
+       "Bring you camera.",
+       "We walk past the castle an the river."
+      ],
+      "tools": [
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Our town tour starts at three.",
+       "Bring your camera.",
+       "We walk past the castle and the river."
+      ]
+     },
+     "explain": "<p>you should be your, and an should be and. Both mistakes are real words, so the checker can miss them.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Update, then share",
+     "task": "<p>The heading <strong>Museum</strong> has a new name. Change it to <strong>Science Museum</strong> and update the contents list. Then try <strong>Save As</strong> with the type PDF.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "City Trip",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Contents",
+        "look": "s:20 c:teal",
+        "f": "st:toct sb:12 sa:4"
+       },
+       {
+        "t": "Museum\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Lunch\t2",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We go in at ten.",
+       "\f",
+       {
+        "t": "Lunch",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We eat in the park."
+      ],
+      "tools": [
+       "contents",
+       "pdf"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "School"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "City Trip",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Contents",
+        "look": "s:20 c:teal",
+        "f": "st:toct sb:12 sa:4"
+       },
+       {
+        "t": "Science Museum\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Lunch\t2",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "Science Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We go in at ten.",
+       "\f",
+       {
+        "t": "Lunch",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "We eat in the park."
+      ]
+     },
+     "explain": "<p>Change the heading itself, not the word in the list. Then click Update Table and choose Update entire table. Make the PDF after that.</p>"
+    }
+   ],
+   "remember": [
+    "The spelling checker can miss mistakes, so read your text yourself too.",
+    "Save the PDF last, after every check."
+   ]
+  }
+ ]
+}

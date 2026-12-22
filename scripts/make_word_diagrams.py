@@ -877,6 +877,106 @@ def section_8():
     write("word-file-or-pdf", "Two files. menu.docx is for you: it is easy to change, but it can look different on another computer. menu.pdf is for other people: it keeps its layout and looks the same on most devices", p)
 
 
+def section_9():
+    left = lambda x, y, s, size=20, **kw: text(x, y, s, size=size, anchor="start", **kw)
+    bars = lambda x, y, w, n, gap=16, short=0.6: "".join(f'<rect x="{x}" y="{y + k * gap}" width="{w * (short if k == n - 1 else 1):.0f}" height="6" rx="3" fill="#94a3b8"/>' for k in range(n))   # lines of text
+    head = lambda x, y, w: f'<rect x="{x}" y="{y}" width="{w}" height="11" rx="3" fill="#0f4761"/>'
+    dots = lambda x1, x2, y: f'<path d="M{x1} {y}H{x2}" stroke="{LINE}" stroke-width="2.5" stroke-dasharray="2 5"/>'
+    TEAL = "#0f4761"
+
+    def tower(x, y, w, h):   # a small picture of a lighthouse
+        c, u = x + w / 2, h / 100
+        return "".join([f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#bfe3f5"/>', f'<rect x="{x}" y="{y + 82 * u}" width="{w}" height="{18 * u}" fill="#2b7bb0"/>', f'<path d="M{c - 9 * u} {y + 30 * u}H{c + 9 * u}L{c + 14 * u} {y + 86 * u}H{c - 14 * u}Z" fill="#ffffff"/>',
+                        *[f'<path d="M{c - (10 + k * 2.4) * u} {y + (38 + k * 22) * u}H{c + (10 + k * 2.4) * u}V{y + (49 + k * 22) * u}H{c - (10 + k * 2.4) * u}Z" fill="#d64545"/>' for k in range(2)], f'<rect x="{c - 7 * u}" y="{y + 18 * u}" width="{14 * u}" height="{12 * u}" fill="#ffe066"/>', f'<path d="M{c - 10 * u} {y + 18 * u}H{c + 10 * u}L{c} {y + 6 * u}Z" fill="#d64545"/>'])
+
+    def grid(x, y, w, h, rows, cols):   # a small table with a light blue top row
+        return "".join([f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffffff"/>', f'<rect x="{x}" y="{y}" width="{w}" height="{h / rows}" fill="#d6e6f5"/>', f'<path d="' + "".join(f"M{x} {y + h * k / rows}H{x + w}" for k in range(rows + 1)) + "".join(f"M{x + w * k / cols} {y}V{y + h}" for k in range(cols + 1)) + f'" stroke="{LINE}" stroke-width="2" fill="none"/>'])
+
+    # Course page picture
+    write("section-9-local-area-guide", "A guide called Gull Point with a contents list, a picture of a lighthouse beside some text, a small table and a page number", [
+        page(40, 24, 188, 236), left(56, 62, "Gull Point", 24, bold=True), left(56, 96, "Contents", 19, bold=True, fill=TEAL), *[y for k, t in enumerate(("Places", "Travel", "Safety")) for y in (left(56, 126 + k * 28, t, 18), dots(120, 194, 122 + k * 28), left(200, 126 + k * 28, str((2, 3, 3)[k]), 18))], text(134, 250, "1", size=19, bold=True, fill=WD),
+        page(252, 24, 188, 236), head(268, 44, 90), bars(268, 70, 82, 5), tower(362, 44, 62, 90), head(268, 154, 70), grid(268, 176, 156, 48, 3, 3), text(346, 250, "2", size=19, bold=True, fill=WD),
+        box(60, 278, 360, 48, GREEN, rx=10), text(240, 310, "A guide to your area", size=23, bold=True)], h=340, w=480)
+
+    # 1. Audience
+    write("who-will-read-it", "The same town, two groups of readers. Visitors want to know what to see, how to get there and where to eat. New neighbours want to know about schools, the doctor and the day for rubbish", [
+        text(320, 38, "One town, two groups of readers", size=26, bold=True),
+        *[q for x, name, rows, col in ((30, "Visitors", ("What can we see?", "How do we get there?", "Where can we eat?"), BLUE), (330, "New neighbours", ("Where is the school?", "Where is the doctor?", "Which day is rubbish day?"), AMBER)) for q in (
+            f'<circle cx="{x + 90}" cy="92" r="20" fill="{col[1]}"/>', f'<circle cx="{x + 140}" cy="84" r="24" fill="{col[1]}"/>', f'<circle cx="{x + 190}" cy="92" r="20" fill="{col[1]}"/>', f'<path d="M{x + 60} 146a30 30 0 0 1 60 0zM{x + 104} 146a36 36 0 0 1 72 0zM{x + 160} 146a30 30 0 0 1 60 0z" fill="{col[1]}"/>',
+            text(x + 140, 180, name, size=24, bold=True), box(x, 196, 280, 166, col, rx=12), *[text(x + 140, 236 + k * 46, r, size=21) for k, r in enumerate(rows)])],
+        box(40, 388, 560, 72, GREEN, rx=10), text(320, 418, "Choose your readers first.", size=22, bold=True), text(320, 446, "Then write what they need to know.", size=20)])
+
+    # 2. Outline
+    p = [text(320, 38, "Your outline becomes your headings", size=26, bold=True), box(24, 60, 270, 300, AMBER, rx=8), left(44, 96, "Outline", 23, bold=True), page(366, 60, 250, 300), left(384, 100, "Gull Point", 27, bold=True)]
+    for k, (t, sub) in enumerate((("Places to Visit", 0), ("The Lighthouse", 1), ("The Harbour", 1), ("Getting Around", 0))):
+        y = 146 + k * 56
+        p += [left(44 + sub * 30, y, "- " + t, 21, italic=True), left(384, y, t, 20 if sub else 23, bold=True, fill=TEAL), bars(384, y + 10, 200, 2, 12), arrow(f"M302 {y - 6}H358", color=WD, width=4)]
+    p += [box(40, 382, 560, 78, BLUE, rx=10), text(320, 414, "Main parts: Heading 1. Parts inside a part: Heading 2.", size=20, bold=True), text(320, 444, "The name of the guide: Title", size=20)]
+    write("outline-to-headings", "On the left, an outline: Places to Visit, with The Lighthouse and The Harbour inside it, and Getting Around. Arrows go to a page where the same words are headings with text under them", p)
+
+    # 3. Which tool
+    p = [text(320, 38, "Which tool is best?", size=26, bold=True)]
+    for k, (a, b, col) in enumerate((("Times and prices", "Table", BLUE), ("Things to bring", "Bulleted list", GREEN), ("Steps to follow", "Numbered list", AMBER), ("What a place looks like", "Picture", GREY))):
+        y = 60 + k * 84
+        p += [left(40, y + 44, a, 22), arrow(f"M288 {y + 36}H336", color=LINE, width=4), box(348, y, 252, 72, col, rx=10), left(440, y + 44, b, 21, bold=True)]
+        p += [grid(364, y + 14, 60, 44, 3, 3) if k == 0 else tower(372, y + 8, 44, 56) if k == 3 else "".join((f'<circle cx="372" cy="{y + 18 + n * 18}" r="5" fill="{INK}"/>' if k == 1 else left(364, y + 24 + n * 18, f"{n + 1}.", 17, bold=True)) + f'<rect x="386" y="{y + 15 + n * 18}" width="38" height="6" rx="3" fill="#64748b"/>' for n in range(3))]
+    p += [box(40, 408, 560, 52, GREEN, rx=10), text(320, 441, "Everything else: short paragraphs of text", size=21, bold=True)]
+    write("which-tool-is-best", "Four kinds of facts and the best tool for each. Times and prices go in a table. Things to bring go in a bulleted list. Steps to follow go in a numbered list. What a place looks like is shown in a picture", p)
+
+    # 4. Draft to document
+    p = [text(320, 38, "From a draft to a document", size=26, bold=True)]
+    for k, (name, col) in enumerate((("1. Draft", GREY), ("2. Styles", BLUE), ("3. Lists", GREEN))):
+        x = 24 + k * 206
+        p += [box(x, 58, 180, 44, col, rx=8, sw=2), text(x + 90, 88, name, size=21, bold=True), page(x, 112, 180, 230)]
+        p += [left(x + 14, 148, "Beach Day", 20 if not k else 26, bold=bool(k), fill=TEAL if k else INK), left(x + 14, 184, "Bring:", 20)]
+        for n, t in enumerate(("Towel", "Water", "Sun hat")):
+            p += [left(x + (34 if k == 2 else 14), 220 + n * 38, t, 20)] + ([f'<circle cx="{x + 21}" cy="{214 + n * 38}" r="5" fill="{INK}"/>'] if k == 2 else [])
+        if k:
+            p.append(arrow(f"M{x - 24} 226H{x - 4}", color=WD, width=4))
+    p += [box(40, 366, 560, 94, AMBER, rx=10), text(320, 402, "Get the words right first.", size=22, bold=True), text(320, 434, "It is easier to change a draft than a finished page.", size=20)]
+    write("draft-to-document", "The same page in three steps. Step 1, a draft: plain words. Step 2, styles: Beach Day is a big heading. Step 3, lists: Towel, Water and Sun hat have bullets", p)
+
+    # 5. A page of the guide with its parts named
+    p = [text(320, 36, "A page from a good guide", size=26, bold=True), page(40, 54, 300, 396), left(60, 90, "The Lighthouse", 23, bold=True, fill=TEAL), bars(60, 108, 142, 6), tower(218, 104, 102, 106), left(60, 252, "Getting Around", 23, bold=True, fill=TEAL), bars(60, 268, 260, 2), grid(60, 304, 260, 84, 3, 3), text(110, 324, "Bus", size=17, bold=True), text(190, 324, "First", size=17, bold=True), text(276, 324, "Last", size=17, bold=True), text(190, 436, "2", size=21, bold=True, fill=WD)]
+    for y, a, b, to, col in ((84, "Heading", "in the contents list", "M390 80H252", WD), (156, "Picture", "small, with alt text", "M390 152H326", GREEN[1]), (318, "Header row", "names each column", "M390 314H326", AMBER[1]), (424, "Page number", "Word counts for you", "M390 428H212", WD)):
+        p += [left(400, y, a, 22, bold=True, fill=col), left(400, y + 25, b, 19), arrow(to, color=col, width=4)]
+    write("a-page-from-a-good-guide", "A page with its parts named: a heading, which is in the contents list, a small picture with alt text beside the words, a table with a header row, and a page number at the bottom", p)
+
+    # 6. The order of the work
+    p = [text(320, 38, "A good order for the work", size=26, bold=True)]
+    for k, (a, b, col) in enumerate((("1. Words, styles and lists", "the headings must be there first", GREY), ("2. Pictures and tables", "they change how much fits on a page", BLUE), ("3. Page breaks and page numbers", "now you know what goes where", AMBER), ("4. Contents list", "it needs the headings and the pages", GREEN))):
+        y = 58 + k * 82
+        p += [box(70, y, 500, 64, col, rx=10), text(320, y + 28, a, size=22, bold=True), text(320, y + 53, b, size=19)] + ([arrow(f"M320 {y + 64}V{y + 80}", width=4)] if k < 3 else [])
+    p += [text(320, 412, "Did you change something after that?", size=21), text(320, 446, "Click Update Table.", size=23, bold=True, fill=WD)]
+    write("contents-list-last", "Four steps in order. 1: words, styles and lists. 2: pictures and tables. 3: page breaks and page numbers. 4: the contents list. If something changes after that, click Update Table", p)
+
+    # 7. The checker and you
+    write("the-checker-and-you", "The sentence is: The bus leaves form the staton. The spelling checker puts a red line under staton. It does not mark form, which is a real word. You find that one when you read the text", [
+        text(320, 38, "Two mistakes. Word may mark only one.", size=25, bold=True), page(40, 60, 560, 96), left(84, 118, "The bus leaves", 26), left(270, 118, "form", 26, bold=True), left(340, 118, "the", 26), left(392, 118, "staton.", 26, bold=True),
+        f'<path d="M392 128q5 -7 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0" stroke="#dc2626" stroke-width="3" fill="none"/>', arrow("M430 206V140", color="#dc2626", width=4), arrow("M296 206V132", color=GREEN[1], width=4),
+        box(350, 212, 250, 128, RED, rx=10), text(475, 246, "The checker", size=22, bold=True), text(475, 278, "finds staton. It is", size=20), text(475, 304, "not a word.", size=20), box(70, 212, 250, 128, GREEN, rx=10), text(195, 246, "You", size=22, bold=True), text(195, 278, "find form. It is a word,", size=20), text(195, 304, "but the wrong one.", size=20),
+        box(40, 366, 560, 94, BLUE, rx=10), text(320, 402, "Read slowly, one line at a time.", size=22, bold=True), text(320, 434, "Reading aloud helps you to hear mistakes.", size=20)])
+
+    # 8. Checklist
+    p = [text(320, 38, "Check before you share", size=26, bold=True), page(40, 58, 560, 322)]
+    for k, (a, b) in enumerate((("Words", "spelling, names, times and dates"), ("Headings", "all real styles, none missing"), ("Pictures", "not stretched, and with alt text"), ("Tables", "a header row, and words that fit"), ("Pages", "no empty page, no heading alone"), ("Contents list", "updated after the last change"))):
+        y = 92 + k * 50
+        p += [f'<rect x="62" y="{y - 20}" width="26" height="26" rx="4" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="3"/>', f'<path d="M67 {y - 8}l6 7l10 -13" stroke="{GREEN[1]}" stroke-width="4" fill="none"/>', left(104, y, a, 21, bold=True), left(256, y, b, 20)]
+    p += [box(40, 398, 560, 62, BLUE, rx=10), text(320, 436, "Then save the .docx, and make the PDF last", size=21, bold=True)]
+    write("check-before-you-share", "A checklist with six ticks: words, headings, pictures, tables, pages and contents list. After that, save the .docx file and make the PDF last", p)
+
+    # 9. The finished guide
+    p = [text(320, 36, "The finished guide has three pages", size=26, bold=True)]
+    for k in range(3):
+        x = 22 + k * 206
+        p += [page(x, 56, 186, 330), text(x + 93, 374, str(k + 1), size=20, bold=True, fill=WD)]
+    p += [left(34, 92, "Gull Point", 23, bold=True), left(34, 124, "Contents", 19, bold=True, fill=TEAL), *[y for k, (t, n) in enumerate((("Welcome", 1), ("Places", 2), ("Travel", 3), ("Safety", 3))) for y in (left(34, 152 + k * 25, t, 17), dots(108, 176, 148 + k * 25), left(182, 152 + k * 25, str(n), 17))], left(34, 268, "Welcome", 19, bold=True, fill=TEAL), bars(34, 282, 160, 2), *[f'<circle cx="42" cy="{320 + n * 14}" r="4" fill="{INK}"/><rect x="54" y="{317 + n * 14}" width="{90 - n * 12}" height="6" rx="3" fill="#94a3b8"/>' for n in range(3)],
+          left(240, 88, "Places to Visit", 20, bold=True, fill=TEAL), bars(240, 106, 88, 6), tower(338, 102, 64, 92), head(240, 214, 80), bars(240, 236, 160, 2), f'<rect x="240" y="272" width="110" height="66" fill="#cfeaf7"/><path d="M240 318H350V338H240Z" fill="#2f86bd"/><path d="M296 280V314H272Z" fill="#ffffff"/><path d="M301 284V314H322Z" fill="#e8590c"/><path d="M264 316H330L320 328H274Z" fill="#8b4a2b"/>', f'<rect x="240" y="346" width="96" height="5" rx="2" fill="{WD}"/>',
+          left(446, 88, "Getting Around", 20, bold=True, fill=TEAL), bars(446, 104, 160, 2), grid(446, 138, 160, 66, 3, 3), left(446, 246, "Stay Safe", 20, bold=True, fill=TEAL), bars(446, 262, 160, 1, 16, 1), *[left(448, 296 + n * 22, f"{n + 1}.", 17, bold=True) + f'<rect x="470" y="{288 + n * 22}" width="{128 - n * 14}" height="6" rx="3" fill="#94a3b8"/>' for n in range(3)],
+          box(40, 404, 560, 58, GREEN, rx=10), text(320, 440, "Everything from Sections 1 to 8, in one document", size=21, bold=True)]
+    write("the-finished-guide", "Three pages. Page 1 has the title Gull Point, a contents list and a welcome with a bulleted list. Page 2 has a lighthouse beside the text and a boat with a caption. Page 3 has a table and a numbered list", p)
+
+
 section_1()
 section_2()
 section_3()
@@ -885,6 +985,7 @@ section_5()
 section_6()
 section_7()
 section_8()
+section_9()
 
 if __name__ == "__main__":
     print(len(ALT), "diagrams written to", OUT)
