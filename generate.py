@@ -6033,8 +6033,9 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # validation checks them ("is": {"type": "list", "items": [...]} or {"type": "whole", "op": "between", "a": 1, "b": 8}, with "style" and "msg": true).
 SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type",
                      "named_range", "uses_name", "validation", "page", "layout", "readable", "printed"}
-SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"}
-SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules", "import", "split", "dups", "pvals", "replace", "hide", "outline", "subt"}   # Excel Advanced: see js/excel-advanced.js
+SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown",
+                    "pivot_fields", "pivot_values", "pivot_shows", "pivot_cell", "pivot_source", "pivot_format", "pivot_fresh", "pivot_chart"}   # the pivot checks: see js/excel-pivot.js
+SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules", "import", "split", "dups", "pvals", "replace", "hide", "outline", "subt", "pivot"}   # Excel Advanced: see js/excel-advanced.js and js/excel-pivot.js
 SHEET_CHECK_TYPES |= SHEET_ADV_CHECKS
 SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
@@ -7538,7 +7539,7 @@ def pc_scripts(course):
     helper = {"html": "html-course.js", "js": "html-course.js", "sql": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js", "word": "word-course.js", "slides": "powerpoint-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
     runner = ('<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else   # JavaScript Basic: runs the code safely
               '<script src="../js/sql-run.js" defer></script>\n  ' if course["lang"] == "sql" else
-              '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") == "excel-advanced" else
+              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") == "excel-advanced" else
               '<script src="../js/word-course.js" defer></script>\n  ' if course["lang"] == "slides" else "")   # SQL Basic: SQLite in a worker
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
 

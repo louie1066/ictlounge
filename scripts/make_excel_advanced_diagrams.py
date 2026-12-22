@@ -665,6 +665,66 @@ def section_7():
     write("outline-levels.svg", svg("The same list at three outline levels. Level 1 shows only the grand total, 265. Level 2 also shows the totals for Books, Cakes and Toys. Level 3 shows every row", parts))
 
 
+
+def bars(x, y, w, h, groups, cols, top=10):
+    """Columns side by side on an axis. groups: [(label, [values])]."""
+    out, gw = [], w / len(groups)
+    for k, (name, vals) in enumerate(groups):
+        bw = (gw - 16) / len(vals)
+        for i, v in enumerate(vals):
+            bh = h * v / top
+            out.append(f'<rect x="{x + k * gw + 8 + i * bw:.1f}" y="{y + h - bh:.1f}" width="{bw - 3:.1f}" height="{bh:.1f}" fill="{cols[i][0]}" stroke="{cols[i][1]}" stroke-width="2"/>')
+        out.append(text(x + k * gw + gw / 2, y + h + 25, name, size=20, bold=True))
+    return out + [f'<path d="M{x} {y + h}H{x + w}" stroke="{INK}" stroke-width="3"/>']
+
+
+def section_7b():
+    """Summarising Data, lessons 4 to 7: pivot tables and pivot charts. Run: python3 scripts/make_excel_advanced_diagrams.py 7b"""
+    # 1. From a list to a pivot table
+    drinks = [("Mango", "12"), ("Berry", "8"), ("Mango", "15"), ("Lime", "6"), ("Berry", "10"), ("Lime", "9"), ("Mango", "7")]
+    col = {"Mango": AMBER, "Berry": PURPLE, "Lime": GREEN}
+    parts = [text(320, 40, "One row for each different drink", size=28, bold=True), text(134, 84, "The list", size=24, bold=True), text(474, 84, "The pivot table", size=24, bold=True),
+             *rows_(34, 98, [("Drink", "Sold")] + drinks, (124, 76), 44, 23, {0: GREY_BOX} | {k: col[d] for k, (d, _) in enumerate(drinks, 1)}), arrow("M248 270H318", width=6),
+             *rows_(334, 160, [("Row Labels", "Sum of Sold"), ("Berry", "18"), ("Lime", "15"), ("Mango", "34"), ("Grand Total", "67")], (140, 142), 46, 22, {0: BLUE, 1: PURPLE, 2: GREEN, 3: AMBER, 4: BLUE})]
+    write("list-to-pivot-table.svg", svg("A list of seven sales goes through an arrow and becomes a pivot table. It has one row for each drink: Berry 18, Lime 15 and Mango 34, and a grand total of 67", parts))
+
+    # 2. The four areas
+    parts = [text(320, 40, "Where does each field go?", size=28, bold=True), text(150, 84, "The four boxes", size=23, bold=True), text(476, 84, "The pivot table", size=23, bold=True)]
+    for x, y, name, f, c in ((20, 100, "Filters", "Age", RED), (154, 100, "Columns", "Day", GREEN), (20, 226, "Rows", "Type", BLUE), (154, 226, "Values", "Loans", AMBER)):
+        parts += [box(x, y, 128, 116, c, rx=8), text(x + 64, y + 38, name, size=24, bold=True), box(x + 14, y + 56, 100, 42, WHITE_BOX, rx=6, sw=2), text(x + 64, y + 85, f, size=22)]
+    parts += [box(316, 100, 150, 46, RED, rx=4), text(391, 131, "Age: All", size=22, bold=True)]
+    for k, d in enumerate(("Mon", "Tue", "Wed")):
+        parts += [box(420 + k * 68, 166, 68, 48, GREEN, rx=0, sw=2), text(454 + k * 68, 198, d, size=22, bold=True)]
+    for r, (n, v) in enumerate((("Comics", "14 9 12"), ("Guides", "4 6 2"), ("Novels", "11 16 8"))):
+        parts += [box(316, 214 + r * 48, 104, 48, BLUE, rx=0, sw=2), text(368, 246 + r * 48, n, size=22, bold=True)]
+        for k, q in enumerate(v.split()):
+            parts += [box(420 + k * 68, 214 + r * 48, 68, 48, AMBER, rx=0, sw=2), text(454 + k * 68, 246 + r * 48, q, size=22)]
+    parts += [box(20, 384, 604, 72, GREY_BOX, rx=10, sw=2), text(322, 413, "Rows go down. Columns go across.", size=23, bold=True), text(322, 443, "Values are the numbers in the middle.", size=22)]
+    write("pivot-table-areas.svg", svg("The four areas of the PivotTable Fields list beside a pivot table. The Rows field goes down the side, the Columns field goes across the top, the Values are the numbers in the middle and the Filters field is above the table", parts))
+
+    # 3. The average uses all the records
+    parts = [text(320, 40, "The grand total uses all the flights", size=28, bold=True)]
+    for x, name, vals, m, c in ((24, "Dart", ("12", "18", "15"), "15", BLUE), (344, "Glider", ("20", "24"), "22", GREEN)):
+        parts += [box(x, 62, 272, 160, c), text(x + 136, 98, name, size=27, bold=True), text(x + 136, 205, f"Average: {m}", size=26, bold=True)]
+        w = 72 * len(vals)
+        parts += [q for k, v in enumerate(vals) for q in (box(x + 136 - w / 2 + k * 72 + 4, 114, 64, 50, WHITE_BOX, rx=6, sw=2), text(x + 136 - w / 2 + k * 72 + 36, 148, v, size=26))]
+    for y, c, ok, a, b in ((244, GREEN, "\u2713", "12 + 18 + 15 + 20 + 24 = 89", "89 / 5 flights = 17.8"), (354, RED, "\u2717", "15 + 22 = 37", "37 / 2 planes = 18.5")):
+        parts += [box(24, y, 592, 98, c), text(66, y + 63, ok, size=44, bold=True), text(346, y + 40, a, size=26), text(346, y + 78, b, size=27, bold=True)]
+    write("average-of-all-records.svg", svg("Five flights: Dart 12, 18 and 15, Glider 20 and 24. The average for Dart is 15 and for Glider 22. All five flights together have an average of 17.8, which is the grand total. The average of 15 and 22 is 18.5, and it is wrong", parts))
+
+    # 4. Swap the fields, swap the chart
+    may, jun = ("#4472c4", "#264478"), ("#ed7d31", "#9e480e")
+    parts = [text(320, 40, "Swap the fields to turn the chart", size=28, bold=True)]
+    for x, rows, cols, groups, cc, names in ((16, "Team", "Month", [("Foxes", [4, 8]), ("Hawks", [5, 2]), ("Owls", [6, 3])], (may, jun), ("May", "Jun")),
+                                             (328, "Month", "Team", [("May", [4, 5, 6]), ("Jun", [8, 2, 3])], (("#fbbf24", "#92400e"), ("#a78bfa", "#5b21b6"), ("#34d399", "#065f46")), ("Foxes", "Hawks", "Owls"))):
+        parts += [box(x, 60, 296, 400, WHITE_BOX), text(x + 148, 94, f"Rows: {rows}", size=23, bold=True), text(x + 148, 124, f"Columns: {cols}", size=23, bold=True), *bars(x + 18, 146, 260, 220, groups, cc)]
+        step = 268 / len(names)
+        for k, n in enumerate(names):
+            cx = x + 14 + k * step + (step - 24 - len(n) * 11) / 2
+            parts += [f'<rect x="{cx:.0f}" y="418" width="18" height="18" fill="{cc[k][0]}" stroke="{cc[k][1]}" stroke-width="2"/>', text(cx + 24, 434, n, size=20, anchor="start")]
+    write("pivot-chart-swap.svg", svg("The same goals in two pivot charts. With Team in Rows and Month in Columns, the teams are along the axis and the months are the colours. With the fields swapped, the months are along the axis and the teams are the colours", parts))
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5", "6", "7"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5", "6", "7", "7b"]:
         globals()[f"section_{n}"]()

@@ -12,9 +12,9 @@ from make_excel_advanced_section1 import XC, T, REM, F4_BOX, SHEET_BOX, FREEZE_B
 ROOT = Path(__file__).resolve().parent.parent
 LESSONS = {les["id"]: les for les in json.loads((XC / "section-1.json").read_text(encoding="utf-8"))["lessons"]}
 JS = """const A=globalThis.ExcelAdvanced=require(process.argv[1]);const X=require(process.argv[2]);const i=JSON.parse(require('fs').readFileSync(0,'utf8'));
-const d=A.solve(i.sheet,i.lines),st=s=>({fz:s.fz,unlocked:Object.keys(s.un),prot:s.prot,notes:s.notes});
+const d=A.solve(i.sheet,i.lines),st=s=>({fz:s.fz,unlocked:Object.keys(s.un),prot:s.prot,notes:s.notes,...(s.pv?{pivot:s.pv}:{}),...(Object.keys(s.lev).length?{groups:Object.fromEntries(Object.keys(s.lev).map(r=>[r+":"+r,s.lev[r]])),shut:s.shut}:{})});
 const vals=d.sheets.map((s,k)=>{const h=X.makeSheet(s.cells,d.names,A.otherOf(d,k)),o={};Object.keys(s.cells).forEach(c=>{o[c]=i.look?X.fmtValue(h.value(c),s.fmts[c],s.cells[c]):X.display(h.value(c))});return o});
-console.log(JSON.stringify({tabs:d.tabs,names:d.names,wprot:d.wprot,cf:d.cf,sheets:d.sheets.map(s=>({cells:s.cells,fmts:s.fmts,dv:s.dv,state:st(s)})),vals}))"""
+console.log(JSON.stringify({tabs:d.tabs,names:d.names,wprot:d.wprot,cf:d.cf,sheets:d.sheets.map(s=>({cells:s.cells,fmts:s.fmts,dv:s.dv,flt:s.flt,state:st(s)})),vals}))"""
 
 
 def solve(sheet, lines, shows=None):
@@ -31,7 +31,9 @@ def solve(sheet, lines, shows=None):
                                                                             "state": got["sheets"][0]["state"] | {"wprot": got["wprot"]}}
     if got["cf"]:
         out["cf"] = got["cf"]
-    if look:
+    if got["sheets"][0].get("flt"):   # Section 7: a filter that is on stays on
+        out["filter"] = got["sheets"][0]["flt"]
+    if look or "subt" in sheet.get("adv", []):
         out["fmt"] = got["sheets"][0]["fmts"]
     if len(got["sheets"]) > 1:
         out["other"] = {k: v for k, v in sheet["other"].items() if k not in ("open", "target")} | {"tab": got["tabs"][0], "name": got["tabs"][1], "cells": got["sheets"][1]["cells"], "dv": got["sheets"][1]["dv"],
