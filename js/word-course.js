@@ -55,7 +55,12 @@
    Crop left 30%, Square right]" (see readPicWords), "[Alt text Frog: ...]", "[Caption Frog: ...]" and, for a paragraph that is only a picture, "[Frog picture]".
    Line numbers count paragraphs with words. "[Paragraph line 1: Center, 12 pt after]" formats paragraphs ("lines 2-5" and "everything" work too): see
    readParaWords. "[Style lines 2, 5: Heading 1]" gives paragraphs a style and "[Change Heading 1: Dark Red, 24 pt, 12 pt before]" changes a style
-   everywhere. Paragraphs from the starting page always keep their paragraph formats. */
+   everywhere. Paragraphs from the starting page always keep their paragraph formats.
+   Section 7 added: tables (part 1f has tables as data, tableTools() in part 4 the buttons). In "paras" every cell is a paragraph with "c": see readCell. Tools:
+     "table" the Table button; "rows" insert and delete rows and columns; "width" column width and AutoFit Contents; "merge" Merge Cells and Split Cells;
+     "design" Header Row, Shading and Borders. The Tab key moves from cell to cell. In a solution, a table is one line for each row, "| Monday | Swimming |",
+     and lines such as "[Insert row below row 2]", "[Merge row 4, columns 2-6]" and "[Row 1: Bold, Dark Blue shading]" say what was done: see tableJob.
+   Line numbers do not count the cells of a table. */
 (function () {
   "use strict";
 
@@ -67,12 +72,13 @@
     var t = clean(p.t).replace(/\n/g, "\u000b"), q = { t: t, k: !!(p.lock || p.k) }, m = p.look ? [[t.length, p.look]] : p.m;
     m = m && t ? pack(unpack({ t: t, m: m })) : null;
     if (m) { q.m = m; }
-    return withPara(q, p.f);
+    return withPara(p.c ? withCell(q, p) : q, p.f);
   }
-  function startParas(doc) { var l = ((doc && doc.paras) || []).map(para); return withStyles(l.length ? l : [para("")], doc && doc.styles); }
-  function copy(paras) { return withStyles(paras.map(function (p) { return withPara(p.m ? { t: p.t, k: p.k, m: p.m } : { t: p.t, k: p.k }, p.f); }), paras.styles); }
+  function withCell(q, p) { if (p.c) { q.c = p.c; } return q; }   // q is in the same table cell as p
+  function startParas(doc) { var l = checkTables(((doc && doc.paras) || []).map(para)); return withStyles(l.length ? l : [para("")], doc && doc.styles); }
+  function copy(paras) { return withStyles(paras.map(function (p) { return withPara(withCell(p.m ? { t: p.t, k: p.k, m: p.m } : { t: p.t, k: p.k }, p), p.f); }), paras.styles); }
   function textOf(paras) { return paras.map(function (p) { return p.t; }).join("\n"); }
-  function looksOf(paras) { return JSON.stringify(paras.map(function (p) { return p.f ? [p.m || 0, p.f] : p.m || 0; })) + (paras.styles ? JSON.stringify(paras.styles) : ""); }
+  function looksOf(paras) { return JSON.stringify(paras.map(function (p) { return p.c ? [p.m || 0, p.f || 0, p.c] : p.f ? [p.m || 0, p.f] : p.m || 0; })) + (paras.styles ? JSON.stringify(paras.styles) : ""); }
   function same(a, b) { return textOf(a) === textOf(b) && looksOf(a) === looksOf(b); }
 
   /* Looks: how text looks when it is not the page's own look. "m" is a list of [number of characters, look], such as [[5, "web"], [3, ""]],
@@ -97,7 +103,7 @@
   // Word's standard colours, with a light grey to show weak contrast
   var COLOURS = { auto: ["Automatic", "#1f1f1f"], darkred: ["Dark Red", "#c00000"], red: ["Red", "#ff0000"], orange: ["Orange", "#ffc000"], yellow: ["Yellow", "#ffff00"],
     lightgreen: ["Light Green", "#92d050"], green: ["Green", "#00b050"], lightblue: ["Light Blue", "#00b0f0"], blue: ["Blue", "#0070c0"], darkblue: ["Dark Blue", "#002060"],
-    purple: ["Purple", "#7030a0"], lightgrey: ["Light Grey", "#bfbfbf"], teal: ["Dark Teal", "#0f4761"] };   // teal: the colour of Word's headings, only on pages with styles
+    purple: ["Purple", "#7030a0"], lightgrey: ["Light Grey", "#bfbfbf"], white: ["White", "#ffffff"], teal: ["Dark Teal", "#0f4761"] };   // teal: the colour of Word's headings, only on pages with styles. white: only with table shading
   var HIGHLIGHTS = { none: ["No Color", "#ffffff"], yellow: ["Yellow", "#ffff00"], brightgreen: ["Bright Green", "#00ff00"], turquoise: ["Turquoise", "#00ffff"], pink: ["Pink", "#ff00ff"] };
   var BASE = { web: { f: "georgia", s: 16, hex: "#1d4ed8", back: "#fef9c3" }, poster: { f: "impact", s: 16, hex: "#b91c1c" }, note: { fname: "Segoe Print", s: 12, hex: "#15803d" } };
 
@@ -152,7 +158,7 @@
       var from = Math.max(0, a - base), to = Math.min(p.t.length, b - base), q = { t: p.t, k: p.k };
       base += p.t.length + 1;
       if (p.m) { q.m = p.m; }
-      withPara(q, p.f);
+      withPara(withCell(q, p), p.f);
       if (p.k || from >= to) { return q; }
       var m = pack(unpack(p).map(function (l, n) { return n >= from && n < to ? tidy(keepPic(p.t.charAt(n), l, fn(l))) : l; }));
       if (m) { q.m = m; } else { delete q.m; }
@@ -191,7 +197,7 @@
       base += p.t.length + 1;
       if (p.m) { q.m = p.m; }
       if (!p.k && from < to) { q.t = p.t.slice(0, from) + done.slice(at, at + to - from) + p.t.slice(to); }
-      return withPara(q, p.f);
+      return withPara(withCell(q, p), p.f);
     });
   }
 
@@ -284,7 +290,7 @@
     if (m) { q.m = m; }
     Object.keys(b).forEach(function (k) { if (fresh || f[k] === a[k]) { f[k] = b[k]; } });
     f.st = key === "normal" ? "" : key;
-    return withPara(q, writePara(f));
+    return withPara(withCell(q, p), writePara(f));
   }
   function giveStyle(paras, list, key) {   // the paragraphs in list get a style
     return withStyles(paras.map(function (p) { return list.indexOf(p) >= 0 ? restyle(p, styleDef(paras, styleOf(p)), styleDef(paras, key), key, true) : p; }), paras.styles);
@@ -312,7 +318,7 @@
     kite: ["Kite", 6, 8], bicycle: ["Bicycle", 9, 6], apple: ["Apple", 5, 5], sun: ["Sun", 5, 5] };
   var WRAPS = { line: "In Line with Text", left: "Square, picture on the left", right: "Square, picture on the right", top: "Top and Bottom" };
   function words(t) { return t.replace(/\ufffc/g, "").trim(); }   // the text of a paragraph without its pictures
-  function worded(paras) { return paras.filter(function (p) { return words(p.t) !== ""; }); }
+  function worded(paras) { return paras.filter(function (p) { return !p.c && words(p.t) !== ""; }); }   // table cells are not lines
   function cm1(n) { return Math.round(n * 10) / 10; }
   function readPic(s) {   // -> {name, w, h, wrap, crop: [left, top, right, bottom], alt, deco} or null
     var x = String(s).split(";"), d = PICS[x[0]], c = (x[4] || "").split(",").map(Number), alt = "";
@@ -404,6 +410,293 @@
     return ["--w:" + o.w + ";--h:" + o.h, "width:" + n(100 / a) + "%;height:" + n(100 / b) + "%;left:" + n(-o.crop[0] / a) + "%;top:" + n(-o.crop[1] / b) + "%"];
   }
 
+  /* ---------- 1f. Tables as data ---------- */
+
+  /* Every cell of a table is one paragraph, with its place in "c": "row,column,rows it covers,columns it covers;shading;sides with a border". The first cell of a
+     table has two more parts: ";1 if Header Row is on;the width of each column in cm". Rows and columns count from 0. So positions, typing and Undo work as in
+     other text. A new line in a cell is a line break. The page draws the cells on a grid (drawPage). */
+  var SHADES = { none: ["No Color", ""], lightgrey: ["Light Grey", "#d9d9d9"], lightblue: ["Light Blue", "#d6e6f5"], lightgreen: ["Light Green", "#e2f0d9"], lightyellow: ["Light Yellow", "#fff2cc"],
+    lightorange: ["Light Orange", "#fbe4d5"], green: ["Green", "#00b050"], blue: ["Blue", "#0070c0"], darkblue: ["Dark Blue", "#002060"], black: ["Black", "#000000"] };
+  var CELL_F = "ls:1 sa:0", MAX_COLS = 6, MAX_ROWS = 8, MIN_COL = 1;
+  function readCell(c) {   // -> {r, c, rs, cs, sh, bd, first, head, w} or null
+    var x = String(c).split(";"), n = x[0].split(",").map(Number);
+    if (n.length !== 4 || n.some(function (v, k) { return !(v >= (k > 1 ? 1 : 0) && v < 60 && v % 1 === 0); })) { return null; }
+    return { r: n[0], c: n[1], rs: n[2], cs: n[3], sh: SHADES[x[1]] ? x[1] : "none", bd: (x[2] || "").replace(/[^tlbr]/g, ""), first: x.length > 3, head: x[3] === "1", w: (x[4] || "").split(",").map(Number) };
+  }
+  function tables(paras) {   // every table: {at: its first paragraph, n: how many cells, rows, head, w: column widths, cells: [{r, c, rs, cs, sh, bd, p}]}
+    var out = [], now = null;
+    paras.forEach(function (p, i) {
+      var o = p.c ? readCell(p.c) : null;
+      if (!o) { now = null; return; }
+      if (o.first || !now) { now = { at: i, n: 0, rows: 0, head: o.head, w: o.w, cells: [] }; out.push(now); }
+      now.n++;
+      now.rows = Math.max(now.rows, o.r + o.rs);
+      now.cells.push({ r: o.r, c: o.c, rs: o.rs, cs: o.cs, sh: o.sh, bd: o.bd, p: p });
+    });
+    return out;
+  }
+  function tableAt(paras, i) { return tables(paras).filter(function (t) { return i >= t.at && i < t.at + t.n; })[0] || null; }
+  function cellAt(t, r, c) { return t.cells.filter(function (x) { return r >= x.r && r < x.r + x.rs && c >= x.c && c < x.c + x.cs; })[0]; }
+  function checkTables(list) {   // saved work with a broken table: its cells become plain paragraphs. A table always has a paragraph after it
+    tables(list).forEach(function (t) {
+      var seen = {}, area = 0;
+      var ok = t.w.length && t.w.every(function (w) { return w > 0; }) && readCell(t.cells[0].p.c).first && t.cells.every(function (x) {
+        for (var r = x.r; r < x.r + x.rs; r++) { for (var c = x.c; c < x.c + x.cs; c++) { if (seen[r + "," + c] || c >= t.w.length) { return false; } seen[r + "," + c] = true; area++; } }
+        return true;
+      }) && area === t.rows * t.w.length;
+      if (!ok) { t.cells.forEach(function (x) { delete x.p.c; }); }
+    });
+    if (list.length && list[list.length - 1].c) { list.push(para("")); }
+    return list;
+  }
+  function sortCells(t) { t.cells.sort(function (a, b) { return a.r - b.r || a.c - b.c; }); return t; }
+  function tableParas(t) {   // the paragraphs of a table, with their places written in
+    return sortCells(t).cells.map(function (x, n) {
+      x.p.c = [x.r, x.c, x.rs, x.cs].join(",") + ";" + x.sh + ";" + x.bd + (n ? "" : ";" + (t.head ? 1 : 0) + ";" + t.w.map(function (w) { return Math.round(w * 10) / 10; }).join(","));
+      return x.p;
+    });
+  }
+  function newCell(like, r, c) { return { r: r, c: c, rs: 1, cs: 1, sh: like ? like.sh : "none", bd: like ? like.bd : "tlbr", p: withPara({ t: "", k: false }, like ? changePara(like.p.f || "", { st: "" }) : CELL_F) }; }
+  function newTable(cols, rows) {   // a new table has all its borders, and Header Row is on: the same as in Word
+    var t = { rows: rows, head: true, w: [], cells: [] };
+    for (var c = 0; c < cols; c++) { t.w.push(PAGE_CM / cols); for (var r = 0; r < rows; r++) { t.cells.push(newCell(null, r, c)); } }
+    return sortCells(t);
+  }
+  function insertRow(t, at, like) {   // a new row at place "at". It looks like row "like"
+    var add = [], c, x;
+    for (c = 0; c < t.w.length; c++) { x = cellAt(t, at, c); if (!x || x.r === at) { add.push(newCell(cellAt(t, like, c), at, c)); } }
+    t.cells.forEach(function (y) { if (y.r >= at) { y.r++; } else if (y.r + y.rs > at) { y.rs++; } });
+    t.cells = t.cells.concat(add);
+    t.rows++;
+  }
+  function insertCol(t, at, like) {   // the other columns get narrower if the table would be wider than the page
+    var add = [], r, x, sum;
+    for (r = 0; r < t.rows; r++) { x = cellAt(t, r, at); if (!x || x.c === at) { add.push(newCell(cellAt(t, r, like), r, at)); } }
+    t.cells.forEach(function (y) { if (y.c >= at) { y.c++; } else if (y.c + y.cs > at) { y.cs++; } });
+    t.cells = t.cells.concat(add);
+    t.w.splice(at, 0, t.w[like]);
+    sum = t.w.reduce(function (a, b) { return a + b; }, 0);
+    if (sum > PAGE_CM) { t.w = t.w.map(function (w) { return w * PAGE_CM / sum; }); }
+  }
+  function deleteLines(t, key, a, b) {   // key: "r" for rows or "c" for columns, from a to b
+    var span = key + "s", n = b - a + 1;
+    t.cells = t.cells.filter(function (x) {
+      var end = x[key] + x[span] - 1, gone = Math.max(0, Math.min(end, b) - Math.max(x[key], a) + 1);
+      if (gone === x[span]) { return false; }
+      x[span] -= gone;
+      if (x[key] > b) { x[key] -= n; } else if (x[key] >= a) { x[key] = a; }
+      return true;
+    });
+    if (key === "r") { t.rows -= n; } else { t.w.splice(a, n); }
+  }
+  function blockIn(t, a, b) {   // the block of cells from cell a to cell b. A merged cell on its edge makes it bigger
+    var z = { r1: Math.min(a.r, b.r), c1: Math.min(a.c, b.c), r2: Math.max(a.r + a.rs, b.r + b.rs) - 1, c2: Math.max(a.c + a.cs, b.c + b.cs) - 1 }, was;
+    var hits = function () { return t.cells.filter(function (x) { return x.r <= z.r2 && x.r + x.rs > z.r1 && x.c <= z.c2 && x.c + x.cs > z.c1; }); };
+    do {
+      was = JSON.stringify([z.r1, z.r2, z.c1, z.c2]);
+      hits().forEach(function (x) { z.r1 = Math.min(z.r1, x.r); z.c1 = Math.min(z.c1, x.c); z.r2 = Math.max(z.r2, x.r + x.rs - 1); z.c2 = Math.max(z.c2, x.c + x.cs - 1); });
+    } while (was !== JSON.stringify([z.r1, z.r2, z.c1, z.c2]));
+    z.t = t;
+    z.list = hits();
+    return z;
+  }
+  function mergeCells(t, z) {   // the words of all the cells stay, on lines of their own
+    var full = z.list.filter(function (x) { return x.p.t; }), one = z.list[0], looks = [];
+    full.forEach(function (x, n) { looks = looks.concat(n ? [""] : [], unpack(x.p)); });
+    one.p.t = full.map(function (x) { return x.p.t; }).join("\u000b");
+    one.p.m = pack(looks);
+    if (!one.p.m) { delete one.p.m; }
+    var bd = one.bd;
+    z.list.forEach(function (x) { if (x.r + x.rs - 1 === z.r2 && x.c + x.cs - 1 === z.c2) { bd = bd.replace(/[br]/g, "") + x.bd.replace(/[tl]/g, ""); } });
+    one.r = z.r1; one.c = z.c1; one.rs = z.r2 - z.r1 + 1; one.cs = z.c2 - z.c1 + 1; one.bd = bd;
+    t.cells = t.cells.filter(function (x) { return x === one || z.list.indexOf(x) < 0; });
+  }
+  function splitCell(t, x) {   // a merged cell becomes the cells it was made from. The words stay in the first one
+    for (var r = x.r; r < x.r + x.rs; r++) { for (var c = x.c; c < x.c + x.cs; c++) { if (r !== x.r || c !== x.c) { t.cells.push(newCell(x, r, c)); } } }
+    x.rs = x.cs = 1;
+  }
+  function setBorders(t, z, kind) {   // kind: all, outside or none, for a block of cells. Cells beside the block share its lines
+    var side = function (x, s, on) { x.bd = x.bd.replace(s, "") + (on ? s : ""); }, edge = kind !== "none", inner = kind === "all";
+    z.list.forEach(function (x) {
+      side(x, "t", x.r === z.r1 ? edge : inner); side(x, "l", x.c === z.c1 ? edge : inner);
+      side(x, "b", x.r + x.rs - 1 === z.r2 ? edge : inner); side(x, "r", x.c + x.cs - 1 === z.c2 ? edge : inner);
+    });
+    t.cells.forEach(function (x) {
+      if (z.list.indexOf(x) >= 0) { return; }
+      var across = x.c <= z.c2 && x.c + x.cs > z.c1, down = x.r <= z.r2 && x.r + x.rs > z.r1;
+      if (across && x.r + x.rs === z.r1) { side(x, "b", edge); } if (across && x.r === z.r2 + 1) { side(x, "t", edge); }
+      if (down && x.c + x.cs === z.c1) { side(x, "r", edge); } if (down && x.c === z.c2 + 1) { side(x, "l", edge); }
+    });
+  }
+  function textCm(t, looks) {   // about how wide a line of text is, in cm. Worked out from the letters, so that every browser gives the same answer
+    var sum = 0;
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charAt(i), o = readLook(looks[i]), w = /[iljI.,:;'|!]/.test(c) ? 0.27 : /[ftr ()\-]/.test(c) ? 0.34 : /[mwMW]/.test(c) ? 0.87 : /[A-Z]/.test(c) ? 0.7 : 0.56;
+      sum += w * (o.b ? 1.07 : 1) * (o.s || 12) / 12;
+    }
+    return sum * 0.445;
+  }
+  function needCm(p, whole) {   // the width a cell needs for its longest word, or for its longest line (whole)
+    var looks = unpack(p), most = 0, at = 0;
+    p.t.split(whole ? "\u000b" : /[ \u000b]/).forEach(function (w) { most = Math.max(most, textCm(w, looks.slice(at, at + w.length))); at += w.length + 1; });
+    return most + 0.42;
+  }
+  function colNeeds(t, whole) { return t.w.map(function (w, c) { return Math.max.apply(null, [MIN_COL].concat(t.cells.filter(function (x) { return x.c === c && x.cs === 1; }).map(function (x) { return needCm(x.p, whole); }))); }); }
+  function autoFit(t) {   // AutoFit Contents: as wide as the longest line. If that is wider than the page, some lines go on to a second line
+    var low = colNeeds(t, false), high = colNeeds(t, true), sum = function (l) { return l.reduce(function (a, b) { return a + b; }, 0); }, spare = PAGE_CM - sum(low), want = sum(high) - sum(low);
+    t.w = high;
+    if (sum(high) > PAGE_CM) { t.w = low.map(function (w, c) { return spare > 0 ? w + spare * (high[c] - w) / want : w * PAGE_CM / sum(low); }); }
+    t.w = t.w.map(function (w) { return Math.ceil(w * 10 - 0.001) / 10; });
+    while (sum(t.w) > PAGE_CM + 0.01) { t.w[t.w.indexOf(Math.max.apply(null, t.w))] -= 0.1; }
+  }
+  function setWidth(t, cols, v) {   // columns get a width of v cm, but the table is never wider than the page. Returns the width they got
+    var rest = t.w.reduce(function (a, w, c) { return cols.indexOf(c) >= 0 ? a : a + w; }, 0);
+    v = Math.max(MIN_COL, Math.min(v, Math.floor((PAGE_CM - rest) / cols.length * 10 + 0.01) / 10));
+    cols.forEach(function (c) { t.w[c] = v; });
+    return v;
+  }
+  function darkShade(k) { return k === "darkblue" || k === "black"; }   // Word shows Automatic text in white on these
+  function inCell(f, look, p) {   // a format on the shading of its cell
+    var o = p.c && readCell(p.c), l = readLook(look);
+    if (!o || o.sh === "none") { return f; }
+    if (!f.highlight) { f.back = SHADES[o.sh][1]; }
+    if ((!l.c || l.c === "auto") && !l.base && !f.highlight && darkShade(o.sh)) { f.hex = "#ffffff"; }
+    return f;
+  }
+  /* replace() when a cell is touched. In one cell, a new paragraph is a line break. Across cells, only the words go: the cells stay. A table goes only when all
+     of it and some text after it are selected */
+  function replaceCells(paras, a, b, text, looks, fs) {
+    var s = find(paras, a), e = find(paras, b), out, k, base, place, cut = 0;
+    if (s.i === e.i) {
+      place = paras[s.i].c;
+      out = copy(paras);
+      delete out[s.i].c;
+      out = replace(out, a, b, clean(text).replace(/\n/g, "\u000b"), looks);
+      if (out) { out[s.i].c = place; }
+      return out;
+    }
+    var gone = tables(paras).filter(function (t) { return (t.at > s.i || t.at === s.i && s.o === 0) && t.at + t.n - 1 < e.i; });
+    if (gone.length) {
+      out = copy(paras).filter(function (p, i) { var x = gone.some(function (t) { return i >= t.at && i < t.at + t.n; }); if (x) { cut += p.t.length + 1; } return !x; });
+      return replace(out, a, b - cut, text, looks, fs);
+    }
+    out = copy(paras);
+    for (k = e.i, base = b - e.o; k >= s.i; k--) {
+      var from = k === s.i ? s.o : 0, to = k === e.i ? e.o : paras[k].t.length;
+      if (from < to || k === s.i && text) { out = replace(out, base + from, base + to, k === s.i ? text : "", k === s.i ? looks : undefined); if (!out) { return null; } }
+      if (k) { base -= paras[k - 1].t.length + 1; }
+    }
+    return out;
+  }
+  function putTable(paras, pos, t) {   // a new table at the cursor: {paras, at} or null in a locked paragraph. An empty line makes room for it
+    var f = find(paras, pos), p = paras[f.i], out = copy(paras), cells = tableParas(t), i = f.i + 1;
+    if (p.k && f.o > 0 && f.o < p.t.length || p.c) { return null; }
+    if (f.o === 0 && p.t !== "" || p.t === "" && (!paras[i] || paras[i].c || p.k)) { i = f.i; }
+    else if (p.t === "") { out.splice(f.i, 1); i = f.i; }
+    else if (f.o < p.t.length || !paras[i] || paras[i].c) { out = replace(paras, pos, pos, "\n"); }
+    out.splice.apply(out, [i, 0].concat(cells));
+    return { paras: withStyles(out, paras.styles), at: i };
+  }
+  function placeOfPara(paras, i) { return paras.slice(0, i).reduce(function (n, p) { return n + p.t.length + 1; }, 0); }
+  function placeOfCell(paras, x) {   // the position where a cell starts. x: a cell of a table read from paras, or a copy with the same paragraphs
+    var i = paras.indexOf(x.p);
+    return placeOfPara(paras, i);
+  }
+  function blockOf(paras, sel) {   // the selected cells, when the selection goes from one cell to another. null for text
+    if (sel.a === sel.b) { return null; }
+    var i = find(paras, sel.a).i, j = find(paras, sel.b).i, t = paras[i].c && i !== j ? tableAt(paras, i) : null;
+    return t && j < t.at + t.n ? blockIn(t, t.cells[i - t.at], t.cells[j - t.at]) : null;
+  }
+  function cellClass(p) { var o = readCell(p.c); return " wd-cell" + (darkShade(o.sh) ? " is-dark" : ""); }
+  /* How the page draws its tables: {any, css: the style of each paragraph, min: the least width of the page, in em, so that whole words fit on a phone}. The page is a
+     grid of 160 columns, 1 mm each. generate.py writes the same (word_table_css) */
+  function tableStyles(paras) {
+    var list = tables(paras), css = paras.map(function () { return ""; }), row = 1, need = 0;
+    if (!list.length) { return { any: false, css: css, min: "" }; }
+    paras.forEach(function (p, i) {
+      if (!p.c) { css[i] = "grid-row:" + row; row++; return; }
+      var t = list.filter(function (x) { return x.at === i; })[0], x0 = [0];
+      if (!t) { return; }
+      t.w.forEach(function (w) { x0.push(x0[x0.length - 1] + w); });
+      t.cells.forEach(function (x, n) {
+        var a = Math.round(x0[x.c] * 10), b = Math.min(160, Math.round(x0[x.c + x.cs] * 10)), side = function (s) { return x.bd.indexOf(s) >= 0 ? "solid" : "dotted"; };
+        css[i + n] = "grid-area:" + (row + x.r) + "/" + (a + 1) + "/" + (row + x.r + x.rs) + "/" + (b + 1) + ";border-style:" + [side("t"), side("r"), side("b"), side("l")].join(" ") +
+          ";border-color:" + ["t", "r", "b", "l"].map(function (s) { return x.bd.indexOf(s) >= 0 ? "#1f1f1f" : "var(--wd-gridline)"; }).join(" ") + (x.sh === "none" ? "" : ";background-color:" + SHADES[x.sh][1]);
+        if (x.cs === 1) { need = Math.max(need, Math.min(1, needCm(x.p, false) / t.w[x.c])); }
+      });
+      row += t.rows;
+    });
+    return { any: true, css: css, min: Math.round((36 * need + 2.3) * 10) / 10 + "em" };
+  }
+  /* What is wrong with a table, in words that follow "Your table", or "" */
+  function badTable(paras, t, is) {
+    if (!t) { return "is not on your page yet"; }
+    var bad = "", grid = function (r, c) { var x = cellAt(t, r, c); return x ? x.p : { t: "" }; }, name = function (r, c) { return "row " + (r + 1) + ", column " + (c + 1); };
+    var row1 = t.cells.filter(function (x) { return x.r === 0; });
+    var each = function (list, fn) { list.some(function (x) { bad = fn(x) || ""; return !!bad; }); };
+    Object.keys(is).some(function (k) {
+      var v = is[k];
+      if (k === "rows" && t.rows !== v) { bad = "has " + t.rows + (t.rows === 1 ? " row" : " rows"); }
+      else if (k === "cols" && t.w.length !== v) { bad = "has " + t.w.length + (t.w.length === 1 ? " column" : " columns"); }
+      else if (k === "head" && t.head !== v) { bad = v ? "does not have Header Row switched on" : "has Header Row switched on"; }
+      else if (k === "cells") {   // the words in each cell, row by row. null: any words, but not empty. true: anything
+        v.some(function (row, r) {
+          return row.some(function (w, c) {
+            var got = grid(r, c).t;
+            if (w === true || w === null && got.trim() || typeof w === "string" && loose(got) === loose(w)) { return false; }
+            bad = got.trim() ? "says \u201c" + short(got.trim()) + "\u201d in " + name(r, c) : "has an empty cell in " + name(r, c);
+            return true;
+          });
+        });
+      }
+      else if (k === "has") { v.some(function (w) { if (!t.cells.some(function (x) { return loose(x.p.t) === loose(w); })) { bad = "has no cell that says \u201c" + w + "\u201d"; } return !!bad; }); }
+      else if (k === "lacks") { v.some(function (w) { if (t.cells.some(function (x) { return loose(x.p.t) === loose(w); })) { bad = "still has a cell that says \u201c" + w + "\u201d"; } return !!bad; }); }
+      else if (k === "full") { each(t.cells, function (x) { return x.p.t.trim() ? "" : "has an empty cell in " + name(x.r, x.c); }); }
+      else if (k === "head_look") { each(row1, function (x) { return lettersIn({ p: x.p, a: 0, b: x.p.t.length }).map(function (y) { return badFormat(formatOf(y.look), v); }).filter(Boolean).map(function (w) { return "has \u201c" + short(x.p.t) + "\u201d in the top row, which is " + w; })[0]; }); }
+      else if (k === "head_shaded") { each(row1, function (x) { return x.sh === "none" ? "has no shading behind \u201c" + short(x.p.t) + "\u201d" : ""; }); }
+      else if (k === "body_shaded") { each(t.cells, function (x) { return x.r && (x.sh !== "none") !== v ? (v ? "has no shading" : "has shading") + " behind \u201c" + short(x.p.t) + "\u201d" : ""; }); }
+      else if (k === "borders") {   // all or none
+        each(t.cells, function (x) { return v === "all" && x.bd.length < 4 ? "has a line missing at \u201c" + short(x.p.t || "an empty cell") + "\u201d" : v === "none" && x.bd.length ? "still has a line at \u201c" + short(x.p.t || "an empty cell") + "\u201d" : ""; });
+      }
+      else if (k === "fits") { colNeeds(t, false).some(function (n, c) { if (n > t.w[c] + 0.06) { bad = "has a word that does not fit in column " + (c + 1); } return !!bad; }); }
+      else if (k === "width") { Object.keys(v).some(function (c) { var w = Math.round(t.w[c - 1] * 10) / 10; if (!(w >= v[c][0] && w <= v[c][1])) { bad = t.w[c - 1] ? "has a column " + c + " that is " + w + " cm wide" : "has no column " + c; } return !!bad; }); }
+      else if (k === "align") { Object.keys(v).some(function (c) { each(t.cells, function (x) { var al = readPara(x.p.f).al; return x.r && x.c === c - 1 && al !== v[c] ? "has \u201c" + short(x.p.t) + "\u201d " + ALIGN[al][1] : ""; }); return !!bad; }); }
+      else if (k === "cell_align") { var one = readPara(grid(v[0] - 1, v[1] - 1).f).al; if (one !== v[2]) { bad = "has \u201c" + short(grid(v[0] - 1, v[1] - 1).t || "an empty cell") + "\u201d " + ALIGN[one][1]; } }
+      else if (k === "merged") {   // [[row, column, rows, columns], ...]: these cells are merged, and no others
+        var on = t.cells.filter(function (x) { return x.rs > 1 || x.cs > 1; });
+        v.some(function (m) { if (!on.some(function (x) { return x.r === m[0] - 1 && x.c === m[1] - 1 && x.rs === m[2] && x.cs === m[3]; })) { bad = "does not have the right cells merged in row " + m[0]; } return !!bad; });
+        if (!bad && on.length > v.length) { each(on, function (x) { return v.some(function (m) { return x.r === m[0] - 1 && x.c === m[1] - 1; }) ? "" : "has a merged cell in " + name(x.r, x.c); }); }
+      }
+      else if (k === "after") { var above = worded(paras.slice(0, t.at)).length; if (above !== v) { bad = "is in another place"; } }
+      return !!bad;
+    });
+    return bad;
+  }
+  function tableJob(t, line) {   // one line of a solution, without its brackets, done to table t
+    var m = /^Insert (row|column) (below|above|right of|left of) (?:row|column) (\d+)$/.exec(line), n = function (k) { return Number(m[k]) - 1; }, z, after;
+    if (m) { after = m[2] === "below" || m[2] === "right of" ? 1 : 0; (m[1] === "row" ? insertRow : insertCol)(t, n(3) + after, n(3)); return; }
+    m = /^Delete (row|column) (\d+)$/.exec(line);
+    if (m) { deleteLines(t, m[1].charAt(0), n(2), n(2)); return; }
+    m = /^Merge (row|column) (\d+), (?:rows|columns) (\d+)-(\d+)$/.exec(line);
+    if (m) { mergeCells(sortCells(t), m[1] === "row" ? blockIn(t, cellAt(t, n(2), n(3)), cellAt(t, n(2), n(4))) : blockIn(t, cellAt(t, n(3), n(2)), cellAt(t, n(4), n(2)))); return; }
+    m = /^Split row (\d+), column (\d+)$/.exec(line);
+    if (m) { splitCell(t, cellAt(t, n(1), n(2))); return; }
+    m = /^Header Row (on|off)$/.exec(line);
+    if (m) { t.head = m[1] === "on"; return; }
+    m = /^(?:Row (\d+)|Column (\d+)|Cell row (\d+), column (\d+)|Table): (.+)$/.exec(line);
+    if (!m) { return; }
+    z = m[1] ? blockIn(t, cellAt(t, n(1), 0), cellAt(t, n(1), t.w.length - 1)) : m[2] ? blockIn(t, cellAt(t, 0, n(2)), cellAt(t, t.rows - 1, n(2))) : m[3] ? blockIn(t, cellAt(t, n(3), n(4)), cellAt(t, n(3), n(4))) : blockIn(t, cellAt(t, 0, 0), cellAt(t, t.rows - 1, t.w.length - 1));
+    m[5].split(/, */).forEach(function (w) {
+      var x = w.toLowerCase(), sh = /^(.+) shading$/.exec(x), wide = /^([\d.]+) cm wide$/.exec(x), al = readParaWords(w), f = readFormats(w);
+      if (sh) { z.list.forEach(function (c) { c.sh = sh[1] === "no" ? "none" : keyOf(SHADES, sh[1]) || c.sh; }); }
+      else if (wide) { setWidth(t, [n(2)], Number(wide[1])); }
+      else if (x === "autofit contents") { autoFit(t); }
+      else if (/ borders?$/.test(x)) { setBorders(t, z, x === "all borders" ? "all" : x === "no border" ? "none" : "outside"); }
+      else if (!al.unknown) { z.list.forEach(function (c) { var g = changePara(c.p.f, al); delete c.p.f; withPara(c.p, g); }); }
+      else if (!f.unknown) { z.list.forEach(function (c) { c.want = changeLook(c.want || unpack(c.p)[0] || "", f); }); }   // the words are put in later: see parseSolution
+    });
+  }
+
   function badPara(p, is) {   // what is wrong with a paragraph, in words, or ""
     var o = readPara(p.f), out = [];
     Object.keys(is).forEach(function (k) {
@@ -428,7 +721,7 @@
   function partsOf(paras, c) {
     var full = worded(paras);
     if (c.para) { return full[c.para - 1] ? [{ p: full[c.para - 1], a: 0, b: full[c.para - 1].t.length }] : []; }
-    if (!c.words) { return full.map(function (p) { return { p: p, a: 0, b: p.t.length }; }); }
+    if (!c.words) { return paras.filter(function (p) { return words(p.t) !== ""; }).map(function (p) { return { p: p, a: 0, b: p.t.length }; }); }
     var out = [];
     var skip = c.part ? Math.max(0, c.words.indexOf(c.part)) : 0;
     paras.forEach(function (p) { findAll([{ t: p.t }], c.words, { whole: true }).forEach(function (h) { out.push({ p: p, a: h.a + skip, b: c.part ? h.a + skip + c.part.length : h.b }); }); });
@@ -468,6 +761,7 @@
      fs: the format of each whole paragraph in the new text, for pasting. */
   function replace(paras, a, b, text, looks, fs) {
     var s = find(paras, a), e = find(paras, b), i = s.i, j = e.i, k;
+    for (k = i; k <= j; k++) { if (paras[k].c) { return replaceCells(paras, a, b, text, looks, fs); } }
     for (k = i + 1; k < j; k++) { if (paras[k].k) { return null; } }
     var put = looks ? clean(text) : clean(text).replace(/\ufffc/g, ""), parts = (paras[i].t.slice(0, s.o) + put + paras[j].t.slice(e.o)).split("\n");
     var made = parts.map(function (t) { return { t: t, k: false }; });
@@ -547,18 +841,18 @@
     return m ? pos + m[0].length : Math.min(text.length, pos + 1);
   }
 
-  /* Work kept in the browser: {"p": [text, or [text, 1] if locked, or [text, 0 or 1, looks or 0, paragraph format]], "s": what was saved, "st": changed styles}. Old work whose locked paragraphs no longer match the
+  /* Work kept in the browser: {"p": [text, or [text, 1] if locked, or [text, 0 or 1, looks or 0, paragraph format, table cell]], "s": what was saved, "st": changed styles}. Old work whose locked paragraphs no longer match the
      lesson (the lesson was changed) is left out. */
   function readEdits(code, start) {
     if (!code) { return null; }
     var e = code;
     if (typeof code === "string") { try { e = JSON.parse(code); } catch (err) { return null; } }
     if (!e || !Array.isArray(e.p) || !e.p.length) { return null; }
-    var list = e.p.map(function (x) { return Array.isArray(x) ? para({ t: String(x[0]), k: !!x[1], m: Array.isArray(x[2]) ? x[2] : null, f: typeof x[3] === "string" ? x[3] : "" }) : { t: String(x), k: false }; });
+    var list = e.p.map(function (x) { return Array.isArray(x) ? para({ t: String(x[0]), k: !!x[1], m: Array.isArray(x[2]) ? x[2] : null, f: typeof x[3] === "string" ? x[3] : "", c: typeof x[4] === "string" ? x[4] : "" }) : { t: String(x), k: false }; });
     var locks = function (l) { return l.filter(function (p) { return p.k; }).map(function (p) { return p.t; }).join("\n"); };
     if (locks(list) !== locks(start)) { return null; }
     var s = e.s && typeof e.s === "object" && e.s.name ? { name: String(e.s.name), folder: String(e.s.folder || ""), text: String(e.s.text || "") } : null;
-    return { paras: withStyles(list, e.st), saved: s };
+    return { paras: withStyles(checkTables(list), e.st), saved: s };
   }
   function startSaved(doc) {   // "save": {"saved": {"name", "folder"}}: the page starts as a file that is already saved
     var s = doc && doc.save && doc.save.saved;
@@ -566,7 +860,7 @@
   }
   function writeEdits(paras, saved, start, first) {   // first: what was saved at the start (startSaved)
     if (same(paras, start) && JSON.stringify(saved || null) === JSON.stringify(first || null)) { return ""; }
-    var e = { p: paras.map(function (p) { return p.f ? [p.t, p.k ? 1 : 0, p.m || 0, p.f] : p.m ? [p.t, p.k ? 1 : 0, p.m] : p.k ? [p.t, 1] : p.t; }) };
+    var e = { p: paras.map(function (p) { return p.c ? [p.t, p.k ? 1 : 0, p.m || 0, p.f || "", p.c] : p.f ? [p.t, p.k ? 1 : 0, p.m || 0, p.f] : p.m ? [p.t, p.k ? 1 : 0, p.m] : p.k ? [p.t, 1] : p.t; }) };
     if (saved) { e.s = saved; }
     if (paras.styles) { e.st = paras.styles; }
     return JSON.stringify(e);
@@ -609,7 +903,7 @@
         ok = ("is" in c ? n === c.is : true) && ("min" in c ? n >= c.min : true) && ("max" in c ? n <= c.max : true);
         got = String(n);
       } else if (c.type === "no_blank_lines") {   // Enter pressed to make a gap. An empty last line is fine
-        var list = paras.slice();
+        var list = paras.filter(function (p) { return !p.c; });
         while (list.length > 1 && list[list.length - 1].t.trim() === "") { list.pop(); }
         var blanks = list.filter(function (p) { return p.t.trim() === ""; }).length;
         ok = blanks === 0;
@@ -646,7 +940,7 @@
       } else if (c.type === "contrast") {   // every letter can be read: at least 4.5 to 1 against the colour behind it
         partsOf(paras, {}).some(function (x) {
           return lettersIn(x).some(function (y) {
-            var f = formatOf(y.look);
+            var f = inCell(formatOf(y.look), y.look, x.p);
             if (contrast(f.hex, f.back) >= 4.5) { return false; }
             got = "\u201c" + short(wordAt(x.p.t, y.at)) + "\u201d";
             return true;
@@ -681,6 +975,13 @@
         var under = pictures(paras).filter(function (x) { return x.pic.name === c.name; }).map(function (x) { return paras[x.i + 1]; })[0], said = isCaption(under) ? loose(under.t) : "";
         got = !isCaption(under) ? "has no caption under it" : "has the caption \u201c" + short(under.t) + "\u201d";
         ok = /^figure \d+/.test(said) && words(said.replace(/^figure \d+/, "")).length > 2 && (!c.has || c.has.some(function (w) { return said.indexOf(loose(w)) >= 0; }));
+      } else if (c.type === "table") {   // the first table (or number "n") is as in "is": see badTable
+        got = badTable(paras, tables(paras)[(c.n || 1) - 1], c.is || {});
+        ok = !got;
+      } else if (c.type === "tables") {
+        var many = tables(paras).length;
+        ok = many === c.is;
+        got = String(many);
       } else if (c.type === "fonts") {   // how many different fonts the page uses
         var used = [];
         partsOf(paras, {}).forEach(function (x) { lettersIn(x).forEach(function (y) { var n = formatOf(y.look).font; if (used.indexOf(n) < 0) { used.push(n); } }); });
@@ -705,7 +1006,7 @@
 
   function parseSolution(lines, start) {   // -> {paras, save: {name, folder} or null, select: words or null}
     if (typeof lines === "string") { lines = lines.split("\n"); }
-    var save = null, select = null, forms = [], shapes = [], styles = [], pics = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
+    var save = null, select = null, forms = [], shapes = [], styles = [], pics = [], jobs = [], grids = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
     lines.forEach(function (l) {
       var m = /^\[Save as (.+) in (.+)\]$/.exec(l);
       if (m) { save = { name: m[1], folder: m[2] }; return; }
@@ -717,6 +1018,12 @@
       if (m) { shapes.push({ on: m[1], set: readParaWords(m[2]) }); return; }
       m = /^\[(Style|Change) (.+): (.+)\]$/.exec(l);
       if (m) { styles.push(m[1] === "Style" ? { on: m[2], key: keyOf(STYLES_BY_NAME, m[3].toLowerCase()) } : { key: keyOf(STYLES_BY_NAME, m[2].toLowerCase()), change: m[3] }); return; }
+      if (/^\|.*\|$/.test(l)) {   // a row of a table
+        var row = l.slice(1, -1).split("|").map(function (x) { return x.trim(); });
+        if (out.length && out[out.length - 1].grid) { out[out.length - 1].grid.push(row); } else { grids.push({ t: "", grid: [row] }); out.push(grids[grids.length - 1]); }
+        return;
+      }
+      if (/^\[(Insert (row|column)|Delete (row|column)|Merge|Split|Header Row|Row|Column|Cell|Table)\b/.test(l)) { jobs.push(l.slice(1, -1)); return; }
       m = /^\[(Insert|Picture|Alt text|Caption) ([^:\]]+?)(?: (under|at the start of) line (\d+))?(?:: ([^]+))?\]$/.exec(l);
       if (m && picName(m[2])) { pics.push({ job: m[1], name: picName(m[2]), start: m[3] === "at the start of", line: Number(m[4]), t: m[5] || "" }); return; }
       m = /^\[(.+) picture\]$/.exec(l);
@@ -726,13 +1033,26 @@
       out.push(k ? copy([locks.shift()])[0] : { t: clean(l), k: false });
     });
     if (!out.length) { out.push(para("")); }
-    var left = (start || []).slice();   // text that was on the starting page keeps its formats, then each format line is done in turn
+    var left = (start || []).filter(function (p) { return !p.c; });   // text that was on the starting page keeps its formats, then each format line is done in turn
     out.forEach(function (p) {
+      if (p.grid) { return; }
       var key = function (q) { return q.t.replace(/\ufffc/g, "").toLowerCase(); }, only = p.only, k = -1;
       left.some(function (q, n) { if (only ? !words(q.t) && pictures([q]).some(function (x) { return x.pic.name === only; }) : key(q) === p.t.toLowerCase() && (p.t || q.t.indexOf(PIC) < 0)) { k = n; } return k >= 0; });
       delete p.only;
       if (k >= 0 && left[k].t.indexOf(PIC) >= 0) { p.t = left[k].t; p.m = left[k].m; }
       if (k >= 0) { if ((forms.length || shapes.length || styles.length || left[k].f) && left[k].m && !p.k) { p.m = left[k].m; } if (left[k].f) { p.f = left[k].f; } left.splice(k, 1); }
+    });
+    grids.forEach(function (g, n) {   // a table on the starting page keeps its formats: the jobs are done to it, and then the words are put in
+      var t = tables(copy(start || []))[n] || newTable(g.grid[0].length, g.grid.length);
+      if (!n) { jobs.forEach(function (x) { tableJob(t, x); }); }
+      sortCells(t);
+      g.grid.forEach(function (row, r) {
+        t.cells.filter(function (c) { return c.r === r; }).forEach(function (c, k) {
+          var w = (row[k] || "").replace(/ \/ /g, "\u000b"), l = c.want || unpack(c.p)[0] || "";
+          if (c.p.t !== w || c.want) { c.p.t = w; c.p.m = pack(w.split("").map(function () { return l; })); if (!c.p.m) { delete c.p.m; } }
+        });
+      });
+      out.splice.apply(out, [out.indexOf(g), 1].concat(tableParas(t)));
     });
     withStyles(out, start && start.styles);
     styles.forEach(function (x) {
@@ -909,7 +1229,8 @@
     var pend = null, copied = null, paintWait = false;   // pend: the look for the next typing, when a Font button is clicked with nothing selected
     var android = /Android/i.test(navigator.userAgent);
     var has = function (t) { return (cfg.tools || []).indexOf(t) >= 0; }, hits = [], hit = null, ignored = {}, spells = !!(cfg.spell || cfg.grammar);
-    var tabKey = has("indent") || has("tab") || has("list"), leaving = false;   // the Tab key works on the page, until Esc is pressed
+    var tableAny = ["table", "rows", "width", "merge", "design"].some(has) || start.some(function (p) { return p.c; });
+    var tabKey = has("indent") || has("tab") || has("list") || tableAny, leaving = false;   // the Tab key works on the page, until Esc is pressed
 
     // --- The window: title bar, buttons, page, status bar
     var root = elx("div", "wd" + (o.task ? " wd--task" : ""));
@@ -950,7 +1271,7 @@
     }
     if (has("text")) { ribbonButton("wd-rb-text", "Keep Text Only", "", "Paste, Keep Text Only (Ctrl + Shift + V)", function () { pasteButton(true); }); }
     if (has("find")) { ribbonButton("wd-rb-find", "Replace", "", "Find and Replace (Ctrl + H)", function () { if (composing) { finish(); } openFind(); }); }
-    var navBtn = null, fontBar = fontButtons(), boxDone = null, picTools = pictureTools();   // boxDone: finishes an open Alt Text box when the learner clicks Submit
+    var navBtn = null, fontBar = fontButtons(), boxDone = null, picTools = pictureTools(), tabTools = tableTools();   // boxDone: finishes an open Alt Text box when the learner clicks Submit
     if (spells) { ribbonButton("wd-rb-spell", "Check spelling", "", "Check spelling and grammar (F7)", function () { if (composing) { finish(); } spellNext(sel.a, true); }); }
 
     var saveBox = elx("div", "wd-savebox");
@@ -972,13 +1293,14 @@
     page.setAttribute("data-gramm", "false");   // Grammarly would change the page
     desk.appendChild(page);
     if (picTools.bar) { picTools.listen(); }
+    if (tableAny) { tabTools.listen(); }
     var bar = elx("div", "wd-statusbar"), wordsEl = elx("span", null, "");
     bar.appendChild(elx("span", null, "Page 1 of 1"));
     bar.appendChild(wordsEl);
     var navBox = elx("nav", "wd-nav"), main = has("nav") ? elx("div", "wd-main") : desk;   // the Navigation pane sits beside the page (above it on phones)
     if (has("nav")) { navBox.setAttribute("aria-label", "Navigation pane"); navBox.hidden = !cfg.navopen; main.appendChild(navBox); main.appendChild(desk); }
     if (picTools.bar) { desk.appendChild(picTools.frame); }
-    [titleBar, ribbon, picTools.bar, saveBox, toolBox, main, bar].filter(Boolean).forEach(function (x) { app.appendChild(x); });
+    [titleBar, ribbon, picTools.bar, tabTools.bar, saveBox, toolBox, main, bar].filter(Boolean).forEach(function (x) { app.appendChild(x); });
     if (web) { root.appendChild(web); }
     root.appendChild(app);
 
@@ -1051,16 +1373,18 @@
       drawTitle();
       fontBar.show();
       picTools.show();
+      tabTools.show();
     }
     function showCount() {
-      var n = countWords(paras), some = has("select") && sel.a !== sel.b ? countWords([{ t: text().slice(sel.a, sel.b) }]) : 0;
+      var n = countWords(paras), some = has("select") && sel.a !== sel.b ? countWords([{ t: spans(sel.a, sel.b).map(function (x) { return text().slice(x.a, x.b); }).join(" ") }]) : 0;
       wordsEl.textContent = (some ? some + " of " : "") + n + (n === 1 ? " word" : " words");
     }
     function drawPage() {
       var cl = paint(), list = listMarks(paras);
+      var grid = tableStyles(paras);
       picQueue = pictures(paras).map(function (x) { return x.pic; });
       paras.forEach(function (p, i) {
-        var node = page.childNodes[i], want = lineHtml(p.t, cl[i]), cls = "wd-p" + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "");
+        var node = page.childNodes[i], want = lineHtml(p.t, cl[i]), cls = "wd-p" + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "");
         if (!node || node.nodeName !== "P") {
           var fresh = elx("p");
           if (node) { page.replaceChild(fresh, node); } else { page.appendChild(fresh); }
@@ -1069,8 +1393,10 @@
         if (node.innerHTML !== want) { node.innerHTML = want; }
         if (node.className !== cls) { node.className = cls; }
         if ((node.getAttribute("data-mark") || "") !== list[i]) { if (list[i]) { node.setAttribute("data-mark", list[i]); } else { node.removeAttribute("data-mark"); } }
-        if (node.hasAttribute("style")) { node.removeAttribute("style"); }
+        if ((node.getAttribute("style") || "") !== grid.css[i]) { if (grid.css[i]) { node.setAttribute("style", grid.css[i]); } else { node.removeAttribute("style"); } }
       });
+      page.classList.toggle("has-table", grid.any);
+      page.style.minWidth = grid.any ? grid.min : "";
       while (page.childNodes.length > paras.length) { page.removeChild(page.lastChild); }
     }
     function drawTitle() {
@@ -1111,16 +1437,19 @@
 
     // --- Changing the document. Every change goes through change(), which keeps the old version for Undo
     function changed() {
+      if (paras[paras.length - 1].c) { paras.push(para("")); }   // there is always a line under a table
       if (saved && isCloud(saved.folder)) { saved.text = text(); }   // AutoSave
       draw();
       if (o.onChange) { o.onChange(writeEdits(paras, saved, start, startSaved(cfg))); }
     }
     function change(a, b, put, kind, looks, fs) {
+      var z = a === sel.a && b === sel.b ? block() : null;
+      if (z) { return emptyCells(z, put); }   // typing or Delete with several cells selected
       if (!looks) { put = clean(put).replace(/\ufffc/g, ""); }   // a picture always comes with its look
       if (pend !== null && !looks && put && kind === "type" && a === b) { looks = clean(put).split("").map(function () { return pend; }); }   // Bold was switched on for new typing
       if (kind !== "type" || put) { pend = null; }
       var next = replace(paras, a, b, put, looks, fs), at0 = find(paras, a), head = paras[at0.i];
-      if (next && put === "\n" && a === b && styleOf(head) !== "normal" && at0.o === head.t.length) {   // Enter at the end of a heading: Normal text comes next, as in Word
+      if (next && put === "\n" && a === b && styleOf(head) !== "normal" && !head.c && at0.o === head.t.length) {   // Enter at the end of a heading: Normal text comes next, as in Word
         next[at0.i + 1] = withPara({ t: "", k: false }, styleDef(paras, "normal").f);
       }
       if (next) { withStyles(next, paras.styles); }
@@ -1147,6 +1476,7 @@
     function erase(how) {
       var t = text(), a = sel.a, b = sel.b;
       if (a === b && how === "back" && paraBack()) { return; }
+      if (a !== b && how === "back" && tabTools.backspace()) { return; }
       if (a === b) {
         if (how === "back") { a = charBefore(t, b); } else if (how === "fwd") { b = charAfter(t, a); }
         else if (how === "wordback") { a = wordBefore(t, b); } else if (how === "wordfwd") { b = wordAfter(t, a); }
@@ -1223,7 +1553,7 @@
       if (type === "insertText" || type === "insertReplacementText") { edit(sel.a, sel.b, put || "", type === "insertText" ? "type" : ""); if (put === " ") { autoList(); } }
       else if (type === "insertFromPaste") { paste(put || "", textOnly); textOnly = false; }
       else if (type === "insertParagraph") {   // the new paragraph goes on with the same look, as in Word
-        if (listEnd()) { return; }
+        if (listEnd() || tabTools.enterAbove()) { return; }
         var on = lookHere(), was = styleOf(herePara());
         if (edit(sel.a, sel.b, "\n", "") && fontBar.any && was === "normal" && find(paras, sel.a).o === paras[find(paras, sel.a).i].t.length) { pend = on; fontBar.show(); }
       }
@@ -1251,6 +1581,7 @@
       if (has("find") && k === "h" && e.ctrlKey && !e.altKey) { e.preventDefault(); openFind(); return; }   // Ctrl + H on a Mac too
       if (spells && k === "f7") { e.preventDefault(); spellNext(sel.a, true); return; }
       if (fontBar.key(e, k)) { e.preventDefault(); return; }
+      if (/^arrow/.test(k) && tableAny && !e.ctrlKey && !e.altKey && !e.metaKey && tabTools.arrow(k.slice(5), e.shiftKey)) { e.preventDefault(); return; }
       if (tabKey && k === "tab" && !e.ctrlKey && !e.altKey && !e.metaKey && !leaving) { e.preventDefault(); tabPress(e.shiftKey); return; }
       if (k !== "shift") { leaving = k === "escape"; if (leaving && tabKey) { say("Press Tab to leave the page."); } }
       if (!ctrl) { if (/^(arrow|home|end|page)/.test(k)) { lastKind = ""; pend = null; } return; }
@@ -1284,6 +1615,13 @@
       // The last paragraph has no paragraph mark of its own in the data. Taken whole, it is given one, as in Word
       if (sel.b === t.length && paras.length > 1 && (sel.a === 0 || t.charAt(sel.a - 1) === "\n")) { bit += "\n"; looks.push(""); }
       var fi = find(paras, sel.a), whole = fi.o === 0;   // whole paragraphs take their paragraph formats and styles with them
+      var z = block();
+      if (z) {   // cells: tabs between the cells and a new line for each row, as when Word's cells are pasted into other programs
+        bit = ""; looks = [];
+        z.list.forEach(function (x, n) { var gap = !n ? "" : z.list[n - 1].r === x.r ? "\t" : "\n"; bit += gap + x.p.t; looks = looks.concat(gap ? [""] : [], unpack(x.p)); });
+        CLIP = { text: bit.replace(/\u000b/g, "\n").replace(/\ufffc/g, "[picture]"), raw: bit, looks: looks, fs: null, smart: false };
+        return;
+      }
       CLIP = { text: bit.replace(/\u000b/g, "\n").replace(/\ufffc/g, "[picture]"), raw: bit, looks: looks, fs: whole ? paras.slice(fi.i, fi.i + bit.split("\n").length - 1).map(function (p) { return p.f || ""; }) : null,
         smart: isLetter(bit.charAt(0)) && /\S$/.test(bit) && !isLetter(t.charAt(sel.a - 1)) && !isLetter(t.charAt(sel.b)) };
     }
@@ -1361,6 +1699,7 @@
       a = t.lastIndexOf("\n", a - 1) + 1;
       if (sel.a === 0) { a = 0; }
       b = t.indexOf("\n", b);
+      if (b >= 0 && paras[find(paras, a).i].c) { pick(a, Math.max(a, b)); return; }   // only this cell
       pick(a, b < 0 ? t.length : b + 1);
       if (!paintWait) { fontBar.paintNow(); }
     }
@@ -1378,13 +1717,14 @@
     });
     page.addEventListener("mousedown", function (e) {   // a click in the left margin selects the line beside it, as in Word
       if (e.button || e.detail > 1 || !has("select") || !window.getSelection().modify) { return; }
-      var line = Array.prototype.filter.call(page.childNodes, function (p) { var r = p.getBoundingClientRect(); return e.clientY >= r.top && e.clientY <= r.bottom; })[0];
+      var line = Array.prototype.filter.call(page.childNodes, function (p) { var r = p.getBoundingClientRect(); return e.clientY >= r.top && e.clientY <= r.bottom; }).sort(function (p, q) { return p.getBoundingClientRect().left - q.getBoundingClientRect().left; })[0];
       if (!line || e.clientX >= line.getBoundingClientRect().left - 2) { return; }
       var x = line.getBoundingClientRect().left + 3, c = DOC.caretPositionFromPoint ? DOC.caretPositionFromPoint(x, e.clientY) : null;
       var g = !c && DOC.caretRangeFromPoint ? DOC.caretRangeFromPoint(x, e.clientY) : null, node = c ? c.offsetNode : g && g.startContainer, off = c ? c.offset : g && g.startOffset;
       if (!node || !page.contains(node)) { return; }
       e.preventDefault();
       page.focus({ preventScroll: true });
+      if (tabTools.pickRow(Array.prototype.indexOf.call(page.childNodes, line))) { return; }
       var s = window.getSelection();
       s.collapse(node, off);
       s.modify("move", "backward", "lineboundary");
@@ -1402,7 +1742,27 @@
       if (!l.length) { return styleDef(paras, styleOf(paras[f.i])).l; }
       return (sel.a !== sel.b ? l[f.o] : l[f.o - 1] !== undefined ? l[f.o - 1] : l[f.o]) || "";
     }
-    function looksIn(a, b) {   // the looks of the selected letters (spaces count only if there is nothing else)
+    function block() { return tableAny ? blockOf(paras, sel) : null; }   // the selected cells, when there are two or more
+    function spans(a, b) {   // the text a button works on: from a to b, or the selected cells one by one
+      var z = a === sel.a && b === sel.b ? block() : null;
+      return z ? z.list.map(function (x) { var p = placeOfCell(paras, x); return { a: p, b: p + x.p.t.length }; }) : [{ a: a, b: b }];
+    }
+    function reshapeAll(r, fn) { return spans(r.a, r.b).reduce(function (l, x) { return reshape(l, x.a, x.b, fn); }, paras); }
+    function emptyCells(z, put) {   // the words go from all the selected cells, and new words go in the first one
+      put = clean(put).replace(/\ufffc/g, "").replace(/\n/g, "\u000b");
+      var list = spans(sel.a, sel.b), next = paras, at = list[0].a;
+      for (var i = list.length - 1; i >= 0; i--) { next = replace(next, list[i].a, list[i].b, i ? "" : put); }
+      swapKeep(next);
+      sel = { a: at + put.length, b: at + put.length };
+      lastKind = put ? "type" : "";   // the rest of the word is the same step for Undo
+      draw();
+      return true;
+    }
+    function looksIn(a, b) {
+      if (a === sel.a && b === sel.b && block()) { return spans(a, b).reduce(function (l, x) { return l.concat(looksIn1(x.a, x.b)); }, []); }
+      return looksIn1(a, b);
+    }
+    function looksIn1(a, b) {   // the looks of the selected letters (spaces count only if there is nothing else)
       var all = [], solid = [], base = 0;
       paras.forEach(function (p) {
         unpack(p).forEach(function (l, n) { if (base + n >= a && base + n < b && !p.k) { all.push(l); if (/\S/.test(p.t.charAt(n))) { solid.push(l); } } });
@@ -1439,7 +1799,7 @@
       showSel();
     }
     function touchy() { return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); }
-    function lockedOnly(r) { if (looksIn(r.a, r.b).length) { return false; } say("That text is locked, so its look cannot change.", true); return true; }
+    function lockedOnly(r) { if (looksIn(r.a, r.b).length) { return false; } if (tableAny && !paras[find(paras, r.a).i].k) { say("Those cells are empty. Type in them first, then change how the words look.", true); return true; } say("That text is locked, so its look cannot change.", true); return true; }
     function applyLook(fn, done, later) {
       ready();
       var r = reach();
@@ -1448,7 +1808,7 @@
         return;
       }
       if (lockedOnly(r)) { return; }
-      swapKeep(reshape(paras, r.a, r.b, fn));
+      swapKeep(reshapeAll(r, fn));
       showSel();
       fontBar.show();
       say(done);
@@ -1466,7 +1826,8 @@
       var r = reach();
       if (!r) { say("Select some text first.", true); return; }
       if (lockedOnly(r)) { return; }
-      swapKeep(recase(paras, r.a, r.b, kind || nextCase(text().slice(r.a, r.b))));
+      kind = kind || nextCase(text().slice(r.a, r.b));
+      swapKeep(spans(r.a, r.b).reduce(function (l, x) { return recase(l, x.a, x.b, kind); }, paras));
       showSel();
       say("The capital letters have changed.");
     }
@@ -1474,7 +1835,8 @@
     // --- The Paragraph buttons (Section 4). They change every paragraph the selection touches, or the one the cursor is in
     function herePara() { return paras[find(paras, sel.a).i]; }
     function touched() {   // the paragraphs a button works on. Empty ones are left out when there are others
-      var list = [];
+      var list = [], z = block();
+      if (z) { return z.list.map(function (x) { return x.p; }); }
       reform(paras, sel.a, sel.b, function (f, p) { list.push(p); return f; });
       var full = list.filter(function (p) { return p.t.trim() !== ""; });
       return full.length ? full : list;
@@ -1483,7 +1845,8 @@
       ready();
       var list = touched();
       if (!list.length) { say("That text is locked, so it cannot change.", true); return; }
-      swapKeep(reform(paras, sel.a, sel.b, function (f, p, up) { return list.indexOf(p) >= 0 ? fn(f, p, up) : f; }));
+      var z = spans(sel.a, sel.b), from = Math.min(sel.a, z[0].a), to = Math.max(sel.b, z[z.length - 1].b);
+      swapKeep(reform(paras, from, to, function (f, p, up) { return list.indexOf(p) >= 0 ? fn(f, p, up) : f; }));
       showSel();
       fontBar.show();
       say(done);
@@ -1519,6 +1882,7 @@
     }
     function tabPress(back) {
       ready();
+      if (tabTools.next(back)) { return; }
       var f = find(paras, sel.a), p = paras[f.i], o = readPara(p.f), many = touched().length > 1, first = f.o === 0 && sel.a === sel.b;
       if (many || back || first && (o.li || p.t !== "")) { shift(back ? -1 : 1, first && !many); return; }
       if (edit(sel.a, sel.b, "\t", "") && o.li) { say("That put a tab in the text. To start a sub-list, put the cursor at the start of the item first."); }
@@ -1910,6 +2274,334 @@
       return { bar: tab, frame: frame, show: show, at: at, leave: leave, listen: listen, closed: function () { if (open && B[open] && B[open].hasAttribute("aria-expanded")) { B[open].setAttribute("aria-expanded", "false"); } open = ""; } };
     }
 
+    // --- Tables (Section 7). The buttons work on the cell the cursor is in, or on the selected cells
+    function tableTools() {
+      var none = { bar: null, show: function () {}, listen: function () {}, closed: function () {}, next: function () { return false; }, backspace: function () { return false; }, enterAbove: function () { return false; }, arrow: function () { return false; }, pickRow: function () { return false; } };
+      if (!tableAny) { return none; }
+      var B = {}, open = "", wBox = null, bars = elx("div", "wd-tabbars"), lay = tabRow("Table Layout"), des = tabRow("Table Design"), rule = elx("div", "wd-colrule");
+      bars.hidden = true;
+      rule.hidden = true;
+      function tabRow(name) {
+        var d = elx("div", "wd-ribbon wd-picbar");
+        d.setAttribute("role", "group");
+        d.setAttribute("aria-label", name);
+        d.appendChild(elx("span", "wd-picbar-name", name));
+        return d;
+      }
+      function add(row, name, label, title, fn) { B[name] = ribbonButton("wd-rb-" + name, label, "", title || label, fn); if (row) { row.appendChild(B[name]); } return B[name]; }
+      function area() {   // the block a button works on, with a table that can be changed. null outside a table
+        var i = find(paras, sel.a).i, z = block(), t, s;
+        if (!paras[i].c) { return null; }
+        t = tableAt(copy(paras), i);
+        if (!z) { s = t.cells[i - t.at]; return blockIn(t, s, s); }
+        return blockIn(t, t.cells.filter(function (x) { return x.r === z.list[0].r && x.c === z.list[0].c; })[0], t.cells.filter(function (x) { var e = z.list[z.list.length - 1]; return x.r === e.r && x.c === e.c; })[0]);
+      }
+      function put(z, spot) {   // the changed table goes back on the page, as one step for Undo. spot: {r, c} for the cursor, or nothing to keep the selection
+        var t = z.t, old = tableAt(paras, find(paras, sel.a).i), list = t.cells.length ? tableParas(t) : [], next = copy(paras);
+        next.splice.apply(next, [old.at, old.n].concat(list));
+        if (!swapKeep(next)) { return; }
+        if (spot) {
+          var x = list.length && cellAt(t, Math.min(spot.r, t.rows - 1), Math.min(spot.c, t.w.length - 1)), pos = x ? placeOfCell(paras, x) : placeOfPara(paras, old.at);
+          sel = { a: pos, b: pos };
+        }
+        draw();
+        showSel();
+        follow();
+      }
+      function act(fn) {   // fn(z): changes z.t and returns what to say, or [what to say, where the cursor goes]
+        return function () {
+          ready();
+          var z = area(), res;
+          if (!z) { say("Click in the table first.", true); return; }
+          res = fn(z);
+          if (!res) { return; }
+          if (typeof res === "string") { put(z); say(res); } else { put(z, res[1]); say(res[0]); }
+        };
+      }
+      function list(name, title, items) {   // choices in the box under the buttons
+        return function (e) {
+          if (open === name && !toolBox.hidden) { shutTool(!touchy()); return; }
+          if (composing) { finish(); }
+          if (focused()) { readSel(); }
+          if (!area()) { say("Click in the table first.", true); return; }
+          toolStart(title);
+          open = name;
+          B[name].setAttribute("aria-expanded", "true");
+          var row = elx("div", "wd-menu");
+          items.forEach(function (x) {
+            var b = elx("button", "wd-opt"), dot;
+            b.type = "button";
+            if ("hex" in x) { dot = elx("span", "wd-dot"); dot.style.background = x.hex || "#ffffff"; b.appendChild(dot); }
+            b.appendChild(elx("span", null, x.label));
+            b.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+            b.addEventListener("click", function () { shutTool(true); x.go(); });
+            row.appendChild(b);
+          });
+          toolBox.appendChild(row);
+          if (e.detail === 0) { row.firstChild.focus({ preventScroll: true }); }
+        };
+      }
+      function menu(row, name, label, title, items) { add(row, name, label, title, list(name, title, items)).classList.add("wd-rb-menu"); B[name].setAttribute("aria-expanded", "false"); }
+      function choose(z) {   // selects a block of cells
+        var one = z.list[0], end = z.list[z.list.length - 1], t = tables(paras).filter(function (x) { return x.cells.some(function (y) { return y.p === one.p; }); })[0];
+        if (!t) { return; }
+        pick(placeOfCell(paras, one), placeOfCell(paras, end) + end.p.t.length);
+        draw();
+      }
+      function here() {   // {t, x}: the table and the cell the cursor is in, on the page as it is
+        var i = find(paras, sel.a).i, t = tableAt(paras, i);
+        return t ? { t: t, x: t.cells[i - t.at] } : null;
+      }
+      function pickLines(key) {
+        return function () {
+          ready();
+          var h = here(), z = block() || h && blockIn(h.t, h.x, h.x), t = h && h.t;
+          if (!z) { say("Click in the table first.", true); return; }
+          var r1 = key === "r" ? z.r1 : 0, r2 = key === "r" ? z.r2 : t.rows - 1, c1 = key === "c" ? z.c1 : 0, c2 = key === "c" ? z.c2 : t.w.length - 1;
+          choose(blockIn(t, cellAt(t, r1, c1), cellAt(t, r2, c2)));
+          say(key === "r" ? "The row is selected." : key === "c" ? "The column is selected." : "The whole table is selected.");
+        };
+      }
+      // Insert > Table: point at the squares, or type the numbers (phones and keyboards)
+      function insertBox(e) {
+        if (open === "table" && !toolBox.hidden) { shutTool(!touchy()); return; }
+        if (composing) { finish(); }
+        if (focused()) { readSel(); }
+        if (paras[find(paras, sel.a).i].c) { say("The cursor is in a table. Click outside the table first.", true); return; }
+        toolStart("Insert Table");
+        open = "table";
+        B.table.setAttribute("aria-expanded", "true");
+        var name = elx("p", "wd-tgrid-name", "Point at the squares, then click."), grid = elx("div", "wd-tgrid"), row = elx("p", "wd-savebox-buttons"), num = function (label, most, v) {
+          var l = elx("label", "wd-cmbox"), i = elx("input");
+          i.type = "number"; i.min = "1"; i.max = String(most); i.value = String(v); i.inputMode = "numeric";
+          l.appendChild(elx("span", null, label));
+          l.appendChild(i);
+          i.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); ok.click(); } });
+          row.appendChild(l);
+          return i;
+        };
+        grid.setAttribute("aria-hidden", "true");   // the number boxes do the same job
+        for (var k = 0; k < MAX_COLS * MAX_ROWS; k++) { grid.appendChild(elx("span", "wd-tsq")); }
+        var at = function (ev) { var n = Array.prototype.indexOf.call(grid.children, ev.target); return n < 0 ? null : [n % MAX_COLS + 1, Math.floor(n / MAX_COLS) + 1]; };
+        grid.addEventListener("mouseover", function (ev) {
+          var x = at(ev);
+          if (!x) { return; }
+          Array.prototype.forEach.call(grid.children, function (q, n) { q.classList.toggle("is-on", n % MAX_COLS < x[0] && Math.floor(n / MAX_COLS) < x[1]); });
+          name.textContent = x[0] + "x" + x[1] + " Table (" + plural(x[0], "column") + ", " + plural(x[1], "row") + ")";
+        });
+        grid.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+        grid.addEventListener("click", function (ev) { var x = at(ev); if (x) { insert(x[0], x[1]); } });
+        toolBox.appendChild(name);
+        toolBox.appendChild(grid);
+        var cols = num("Number of columns", MAX_COLS, 3), rows = num("Number of rows", MAX_ROWS, 3);
+        var ok = toolButton(row, "OK", true, function () {
+          var c = Math.round(Number(cols.value)), n = Math.round(Number(rows.value));
+          if (!(c >= 1 && c <= MAX_COLS && n >= 1 && n <= MAX_ROWS)) { say("On this page, a table can have 1 to " + MAX_COLS + " columns and 1 to " + MAX_ROWS + " rows.", true); return; }
+          insert(c, n);
+        });
+        toolButton(row, "Cancel", false, function () { shutTool(!touchy()); });
+        toolBox.appendChild(row);
+        if (e.detail === 0) { cols.focus({ preventScroll: true }); cols.select(); }
+      }
+      function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+      function insert(c, n) {
+        var res = putTable(paras, sel.b, newTable(c, n)), pos;
+        shutTool(false);
+        if (!res) { say("That text is locked. Click above it or below it first.", true); return; }
+        swapKeep(res.paras);
+        pos = placeOfPara(paras, res.at);
+        page.focus({ preventScroll: true });
+        sel = { a: pos, b: pos };
+        draw();
+        showSel();
+        follow();
+        say("The table has " + plural(c, "column") + " and " + plural(n, "row") + ". Type in the first cell, then press Tab.");
+      }
+      if (has("table")) { add(null, "table", "Table", "Insert a table", insertBox).classList.add("wd-rb-menu"); B.table.setAttribute("aria-expanded", "false"); }
+      if (["rows", "width", "merge", "design"].some(has)) {
+        menu(lay, "tselect", "Select", "Select", [{ label: "Select Column", go: pickLines("c") }, { label: "Select Row", go: pickLines("r") }, { label: "Select Table", go: pickLines("t") }].concat(!touchy() ? [] : [   // a phone has no easy way to drag across cells
+          { label: "Add the cell on the right", go: function () { arrow("right", true, true); } }, { label: "Add the cell below", go: function () { arrow("down", true, true); } }]));
+      }
+      if (has("rows")) {
+        menu(lay, "tdelete", "Delete", "Delete", [
+          { label: "Delete Columns", go: act(function (z) { var n = z.c2 - z.c1 + 1; deleteLines(z.t, "c", z.c1, z.c2); return [n === 1 ? "The column is gone." : n + " columns are gone.", { r: z.r1, c: z.c1 }]; }) },
+          { label: "Delete Rows", go: act(function (z) { var n = z.r2 - z.r1 + 1; deleteLines(z.t, "r", z.r1, z.r2); return [n === 1 ? "The row is gone." : n + " rows are gone.", { r: z.r1, c: z.c1 }]; }) },
+          { label: "Delete Table", go: act(function (z) { z.t.cells = []; return ["The table is gone.", { r: 0, c: 0 }]; }) }]);
+        var full = function (z, col) { if (col ? z.t.w.length < 10 : z.t.rows < 30) { return false; } say("The table is big enough for this page.", true); return true; };
+        add(lay, "above", "Insert Above", "Insert a row above", act(function (z) { if (full(z)) { return null; } insertRow(z.t, z.r1, z.r1); return ["There is a new row above.", { r: z.r1, c: z.c1 }]; }));
+        add(lay, "below", "Insert Below", "Insert a row below", act(function (z) { if (full(z)) { return null; } insertRow(z.t, z.r2 + 1, z.r2); return ["There is a new row below.", { r: z.r2 + 1, c: z.c1 }]; }));
+        add(lay, "toleft", "Insert Left", "Insert a column to the left", act(function (z) { if (full(z, true)) { return null; } insertCol(z.t, z.c1, z.c1); return ["There is a new column on the left.", { r: z.r1, c: z.c1 }]; }));
+        add(lay, "toright", "Insert Right", "Insert a column to the right", act(function (z) { if (full(z, true)) { return null; } insertCol(z.t, z.c2 + 1, z.c2); return ["There is a new column on the right.", { r: z.r1, c: z.c2 + 1 }]; }));
+      }
+      if (has("merge")) {
+        add(lay, "merge", "Merge Cells", "Merge Cells", act(function (z) {
+          if (z.list.length < 2) { say("Select two or more cells first. Drag across them, or hold Shift and press an arrow key.", true); return null; }
+          var n = z.list.length, spot = { r: z.r1, c: z.c1 };
+          mergeCells(z.t, z);
+          return [n + " cells are now one cell.", spot];
+        }));
+        add(lay, "split", "Split Cells", "Split Cells", act(function (z) {
+          var big = z.list.filter(function (x) { return x.rs > 1 || x.cs > 1; }), spot = { r: z.r1, c: z.c1 };
+          if (!big.length) { say("On this page, Split Cells works on a cell that was merged.", true); return null; }
+          big.forEach(function (x) { splitCell(z.t, x); });
+          return ["The cell is split again.", spot];
+        }));
+      }
+      if (has("width")) {
+        var l = elx("label", "wd-cmbox"), unit = elx("span", null, "cm");
+        wBox = elx("input");
+        wBox.type = "number"; wBox.min = String(MIN_COL); wBox.max = String(PAGE_CM); wBox.step = "0.1"; wBox.inputMode = "decimal";
+        [elx("span", null, "Width"), wBox, unit].forEach(function (x) { l.appendChild(x); });
+        lay.appendChild(l);
+        wBox.addEventListener("change", function () {
+          var v = Number(wBox.value), z = area(), cols = [], got;
+          if (!z) { return; }
+          if (!(v >= MIN_COL)) { show(); say("Type a width of 1 cm or more.", true); return; }
+          for (var c = z.c1; c <= z.c2; c++) { cols.push(c); }
+          got = setWidth(z.t, cols, Math.round(v * 10) / 10);
+          put(z);
+          wBox.value = got;
+          say(got < v - 0.05 ? "The column is " + got + " cm wide. There is no room for more: the page is " + PAGE_CM + " cm wide." : "The column is " + got + " cm wide.");
+        });
+        wBox.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); wBox.blur(); } });
+        add(lay, "autofit", "AutoFit Contents", "AutoFit Contents", act(function (z) { autoFit(z.t); return "Each column is now as wide as its words need."; }));
+      }
+      if (has("design")) {
+        add(des, "headrow", "Header Row", "Header Row", act(function (z) { z.t.head = !z.t.head; return z.t.head ? "Header Row is on: the top row is the header." : "Header Row is off."; }));
+        menu(des, "shading", "Shading", "Shading", Object.keys(SHADES).map(function (k) {
+          return { label: SHADES[k][0], hex: SHADES[k][1], go: act(function (z) { z.list.forEach(function (x) { x.sh = k; }); return k === "none" ? "The shading has gone." : "The shading is " + SHADES[k][0] + "."; }) };
+        }));
+        menu(des, "borders", "Borders", "Borders", [["No Border", "none"], ["All Borders", "all"], ["Outside Borders", "outside"]].map(function (x) {
+          return { label: x[0], go: act(function (z) { setBorders(z.t, z, x[1]); return x[1] === "none" ? "The lines have gone. The dotted lines on the screen do not print." : x[0] + ": done."; }) };
+        }));
+      }
+      [lay, des].forEach(function (x) { if (x.children.length > 1) { bars.appendChild(x); } });
+
+      function show() {   // the tabs show only when the cursor is in a table, as in Word. The page stays where it is on the screen
+        var h = here(), z = block(), on = h ? z ? z.list : [h.x] : [], y, d;
+        if (bars.children.length && bars.hidden === !!h) {
+          y = desk.getBoundingClientRect().top;
+          bars.hidden = !h;
+          d = desk.getBoundingClientRect().top - y;
+          if (d && !root.closest(".hc-full") && (d < 0 || y - d > 80)) { window.scrollBy({ top: d, behavior: "instant" }); }
+        }
+        Array.prototype.forEach.call(page.childNodes, function (n, i) { if (n.classList && paras[i]) { n.classList.toggle("is-picked", !!z && on.some(function (x) { return x.p === paras[i]; })); } });
+        page.classList.toggle("has-block", !!z);
+        if (!h) { return; }
+        if (wBox && DOC.activeElement !== wBox) { wBox.value = Math.round(h.t.w[z ? z.c1 : h.x.c] * 10) / 10; }
+        if (B.headrow) { B.headrow.setAttribute("aria-pressed", h.t.head ? "true" : "false"); }
+      }
+      function next(back) {   // the Tab key: the next cell and its words, or a new row after the last cell
+        var h = here(), k, x;
+        if (!h) { return false; }
+        k = h.t.cells.indexOf(h.x) + (back ? -1 : 1);
+        if (k < 0) { say("This is the first cell."); return true; }
+        if (k >= h.t.cells.length) {
+          if (h.t.rows >= 30) { say("The table is big enough for this page.", true); return true; }
+          var z = area();
+          insertRow(z.t, z.t.rows, z.t.rows - 1);
+          put(z, { r: z.t.rows - 1, c: 0 });
+          say("There is a new row.");
+          return true;
+        }
+        x = h.t.cells[k];
+        pick(placeOfCell(paras, x), placeOfCell(paras, x) + x.p.t.length);
+        follow();
+        return true;
+      }
+      function backspace() {   // Backspace with the whole table selected takes the table away. Delete takes only the words
+        var z = block();
+        if (!z || z.list.length !== z.t.cells.length) { return false; }
+        act(function (y) { y.t.cells = []; return ["The table is gone.", { r: 0, c: 0 }]; })();
+        return true;
+      }
+      function enterAbove() {   // Enter at the start of a table at the top of the page makes a line above it, as in Word
+        if (sel.a || sel.b || !paras[0].c) { return false; }
+        swapKeep([para("")].concat(copy(paras)));
+        sel = { a: 0, b: 0 };
+        draw();
+        showSel();
+        say("There is a line above the table now.");
+        return true;
+      }
+      function arrow(way, shift, one) {   // up and down go to the cell above or below. With Shift, the arrow keys select more cells or fewer
+        if (one) { ready(); } else { readSel(); }
+        var h = here(), z = block(), t = h && h.t, d = way === "up" || way === "left" ? -1 : 1, up = way === "up" || way === "down", box, y, x, pos;
+        if (!h || !shift && (!up || z)) { return false; }
+        if (shift) {
+          if (!z && !up && !one) { return false; }   // letters in one cell
+          z = z || blockIn(t, h.x, h.x);
+          var a = up ? "r1" : "c1", b = up ? "r2" : "c2", most = up ? t.rows - 1 : t.w.length - 1;
+          if (d > 0) { z[b] = Math.min(most, z[b] + 1); } else if (z[b] > z[a]) { z[b]--; } else { z[a] = Math.max(0, z[a] - 1); }
+          choose(blockIn(t, cellAt(t, z.r1, z.c1), cellAt(t, z.r2, z.c2)));
+          return true;
+        }
+        y = window.getSelection().rangeCount && window.getSelection().getRangeAt(0).getBoundingClientRect();
+        box = page.childNodes[t.at + t.cells.indexOf(h.x)].getBoundingClientRect();
+        if (y && y.height && (d > 0 ? box.bottom - y.bottom : y.top - box.top) > y.height) { return false; }   // there is another line in this cell
+        x = d > 0 ? cellAt(t, h.x.r + h.x.rs, h.x.c) : h.x.r ? cellAt(t, h.x.r - 1, h.x.c) : null;
+        if (!x && d < 0 && !t.at) { return true; }
+        pos = x ? placeOfCell(paras, x) + Math.min(sel.a - placeOfCell(paras, h.x), x.p.t.length) : d > 0 ? placeOfPara(paras, t.at + t.n) : placeOfPara(paras, t.at - 1);
+        move(pos);
+        return true;
+      }
+      function pickRow(i) {   // a click in the margin beside a table
+        var t = paras[i] && paras[i].c && tableAt(paras, i), x = t && t.cells[i - t.at];
+        if (!x) { return false; }
+        choose(blockIn(t, cellAt(t, x.r, 0), cellAt(t, x.r + x.rs - 1, t.w.length - 1)));
+        return true;
+      }
+      // Dragging the line at the right of a column (mouse). On touch screens the Width box does this
+      function edgeAt(e) {   // {t, c, r}: the table, the column whose right edge is under the pointer, and that edge
+        var hit = null;
+        if (!has("width") || e.pointerType === "touch") { return null; }
+        tables(paras).some(function (t) {
+          return t.cells.some(function (x, n) {
+            var r = page.childNodes[t.at + n].getBoundingClientRect();
+            if (e.clientY >= r.top && e.clientY <= r.bottom && Math.abs(e.clientX - r.right) <= 5) { hit = { t: t, c: x.c + x.cs - 1, x: r.right, w: r.width / t.w.slice(x.c, x.c + x.cs).reduce(function (a, b) { return a + b; }, 0) }; }
+            return !!hit;
+          });
+        });
+        return hit;
+      }
+      function listen() {
+        desk.appendChild(rule);
+        page.addEventListener("pointermove", function (e) { if (!e.buttons) { page.style.cursor = edgeAt(e) ? "col-resize" : ""; } });
+        page.addEventListener("mousedown", function (e) {
+          var g = e.button ? null : edgeAt(e), x0 = e.clientX, dx = 0, d, first, last;
+          if (!g) { return; }
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          first = page.childNodes[g.t.at].getBoundingClientRect();
+          last = page.childNodes[g.t.at + g.t.n - 1].getBoundingClientRect();
+          d = desk.getBoundingClientRect();
+          var line = function () { rule.style.left = g.x + dx - d.left + desk.scrollLeft - desk.clientLeft + "px"; rule.style.top = first.top - d.top + desk.scrollTop - desk.clientTop + "px"; rule.style.height = last.bottom - first.top + "px"; };
+          var end = g.c === g.t.w.length - 1, sum = g.t.w.reduce(function (a, b) { return a + b; }, 0), low = (MIN_COL - g.t.w[g.c]) * g.w, high = (end ? PAGE_CM - sum : g.t.w[g.c + 1] - MIN_COL) * g.w;
+          var go = function (ev) { dx = Math.max(low, Math.min(high, ev.clientX - x0)); line(); };
+          var stop = function () {
+            DOC.removeEventListener("mousemove", go);
+            DOC.removeEventListener("mouseup", stop);
+            rule.hidden = true;
+            page.style.cursor = "";
+            if (Math.abs(dx) < 1) { return; }
+            var next = copy(paras), t = tableAt(next, g.t.at), cm = dx / g.w;
+            t.w[g.c] += cm;
+            if (!end) { t.w[g.c + 1] -= cm; }
+            tableParas(t);
+            swapKeep(next);
+            draw();
+            showSel();
+            say("The column is " + Math.round(t.w[g.c] * 10) / 10 + " cm wide.");
+          };
+          rule.hidden = false;
+          line();
+          DOC.addEventListener("mousemove", go);
+          DOC.addEventListener("mouseup", stop);
+        }, true);
+      }
+      return { bar: bars, show: show, listen: listen, next: next, backspace: backspace, enterAbove: enterAbove, arrow: arrow, pickRow: pickRow, closed: function () { if (open && B[open]) { B[open].setAttribute("aria-expanded", "false"); } open = ""; } };
+    }
+
     function clearLook() { applyLook(function (l) { return changeLook(l, { clear: true }); }, "The text has its normal look again. A highlight stays: use No Color to remove it.", "The next words you type will have the normal look."); }
 
     function fontButtons() {
@@ -1969,7 +2661,7 @@
           return { label: HIGHLIGHTS[k][0], hex: HIGHLIGHTS[k][1], is: function (f) { return f.highlight === (k === "none" ? "" : HIGHLIGHTS[k][0]); },
             go: function () { applyLook(function (l) { return changeLook(l, { h: k }); }, k === "none" ? "The highlight has gone." : "The highlight is " + HIGHLIGHTS[k][0] + ".", ""); } };
         }));
-        menuButton("colour", "wd-rb-colour", "A", "", "Font Color", Object.keys(COLOURS).filter(function (k) { return k !== "teal" || has("style"); }).map(function (k) {
+        menuButton("colour", "wd-rb-colour", "A", "", "Font Color", Object.keys(COLOURS).filter(function (k) { return k === "white" ? has("design") : k !== "teal" || has("style"); }).map(function (k) {
           return { label: COLOURS[k][0], hex: COLOURS[k][1], is: function (f) { return f.colour === COLOURS[k][0]; },
             go: function () { applyLook(function (l) { return changeLook(l, { c: k }); }, "The font colour is " + COLOURS[k][0] + ".", "The next words you type will be " + COLOURS[k][0] + "."); } };
         }));
@@ -1991,7 +2683,7 @@
         var r = reach(), look = brush.look;
         if (!r || r.a === brush.a && r.b === brush.b) { return; }
         if (lockedOnly(r)) { return; }
-        swapKeep(reshape(paras, r.a, r.b, function () { return look; }));
+        swapKeep(reshapeAll(r, function () { return look; }));
         showSel();
         fontBar.show();
         if (brush.many) { brush.a = r.a; brush.b = r.b; say("Painted. Select the next text, or press Esc to stop."); } else { paintOff("Painted."); }
@@ -2111,6 +2803,7 @@
     function shutTool(back) {
       if (fontBar.any) { fontBar.closed(); }
       if (picTools.bar) { picTools.closed(); }
+      tabTools.closed();
       boxDone = null;
       toolBox.hidden = true;
       toolBox.textContent = "";
@@ -2122,6 +2815,7 @@
     function toolStart(title) {
       if (fontBar.any) { fontBar.closed(); }
       if (picTools.bar) { picTools.closed(); }
+      tabTools.closed();
       boxDone = null;
       toolBox.textContent = "";
       toolBox.hidden = false;
@@ -2277,6 +2971,7 @@
       if (has("select")) { showCount(); }
       fontBar.show();
       picTools.show();
+      tabTools.show();
     });
     page.addEventListener("focus", function () { leaving = false; app.classList.add("is-on"); setTimeout(follow, 350); });
     page.addEventListener("blur", function () { app.classList.remove("is-on"); if (composing) { finish(); } });
@@ -2518,7 +3213,9 @@
     charAfter: charAfter, wordBefore: wordBefore, wordAfter: wordAfter, findAll: findAll, replaceAll: replaceAll, unpack: unpack,
     tidy: tidy, formatOf: formatOf, changeLook: changeLook, reshape: reshape, caseOf: caseOf, nextCase: nextCase, contrast: contrast, looksOf: looksOf,
     readPara: readPara, changePara: changePara, listMarks: listMarks, STYLES: STYLES, giveStyle: giveStyle, changeStyle: changeStyle, styleOf: styleOf, headings: headings,
-    PIC: PIC, PICS: PICS, readPic: readPic, writePic: writePic, pictures: pictures, addCaption: addCaption, isStretched: isStretched };
+    PIC: PIC, PICS: PICS, readPic: readPic, writePic: writePic, pictures: pictures, addCaption: addCaption, isStretched: isStretched,
+    tables: tables, newTable: newTable, putTable: putTable, tableParas: tableParas, blockIn: blockIn, insertRow: insertRow, insertCol: insertCol, deleteLines: deleteLines, mergeCells: mergeCells,
+    splitCell: splitCell, setBorders: setBorders, autoFit: autoFit, setWidth: setWidth, SHADES: SHADES };
   if (typeof window !== "undefined") { window.WordCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

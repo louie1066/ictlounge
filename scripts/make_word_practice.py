@@ -74,7 +74,7 @@ def solved(step):
 
 FONTS = {"arial": "Arial", "calibri": "Calibri", "comic": "Comic Sans MS", "georgia": "Georgia", "impact": "Impact", "times": "Times New Roman", "verdana": "Verdana"}
 COLOURS = {"darkred": "C00000", "red": "FF0000", "orange": "FFC000", "yellow": "FFFF00", "lightgreen": "92D050", "green": "00B050", "lightblue": "00B0F0", "blue": "0070C0",
-           "darkblue": "002060", "purple": "7030A0", "lightgrey": "BFBFBF", "teal": "0F4761"}
+           "darkblue": "002060", "purple": "7030A0", "lightgrey": "BFBFBF", "white": "FFFFFF", "teal": "0F4761"}
 HIGHLIGHTS = {"yellow": WD_COLOR_INDEX.YELLOW, "brightgreen": WD_COLOR_INDEX.BRIGHT_GREEN, "turquoise": WD_COLOR_INDEX.TURQUOISE, "pink": WD_COLOR_INDEX.PINK}
 
 
@@ -306,6 +306,62 @@ def section_6():
         save(d, name)
     (OUT / "kite-picture.png").write_bytes(picture_file("kite"))
     print("wrote kite-picture.png")
+
+
+SHADES = {"lightgrey": "D9D9D9", "lightblue": "D6E6F5", "lightgreen": "E2F0D9", "lightyellow": "FFF2CC", "lightorange": "FBE4D5", "green": "00B050", "blue": "0070C0", "darkblue": "002060", "black": "000000"}
+
+
+def add_table(d, cells):
+    """A real Word table (style Table Grid) from its cells in js/word-course.js ("c": see readCell there): widths, Header Row, shading and merged cells."""
+    place = [[int(x) for x in p["c"].split(";")[0].split(",")] for p in cells]
+    head, widths = cells[0]["c"].split(";")[3:]
+    widths = [float(w) for w in widths.split(",")]
+    t = d.add_table(rows=max(r + rs for r, c, rs, cs in place), cols=len(widths))
+    t.style, t.autofit = "Table Grid", False
+    pr = t._tbl.tblPr
+    look = pr.find(qn("w:tblLook"))
+    if look is not None:
+        pr.remove(look)
+    element("w:tblLook", pr, val="04A0" if head == "1" else "0480", firstRow=head, lastRow=0, firstColumn=1, lastColumn=0, noHBand=0, noVBand=1)
+    for c, w in enumerate(widths):
+        t.columns[c].width = Cm(w)
+        for cell in t.columns[c].cells:
+            cell.width = Cm(w)
+    if head == "1":   # Repeat Header Rows too, so a screen reader finds the header in every version of Word
+        element("w:tblHeader", t.rows[0]._tr.get_or_add_trPr())
+    for p, (r, c, rs, cs) in zip(cells, place):
+        cell = t.cell(r, c)
+        if rs > 1 or cs > 1:
+            cell = cell.merge(t.cell(r + rs - 1, c + cs - 1))
+        shade = p["c"].split(";")[1]
+        if shade != "none":
+            element("w:shd", cell._tc.get_or_add_tcPr(), val="clear", color="auto", fill=SHADES[shade])
+        q = add_formatted(d, p)          # made at the end of the document, then moved into the cell in place of its empty paragraph
+        format_paragraph(d, q, p.get("f", ""), 0)
+        cell._tc.replace(cell.paragraphs[0]._p, q._p)
+    return t
+
+
+def section_7():
+    """Amira's timetable from the project (scripts/make_word_section7.py), before and after, with a real table."""
+    from itertools import groupby
+
+    from make_word_section7 import lessons
+    step = next(s for s in lessons()[-1]["steps"] if s.get("project"))
+    for name, title, paras in zip(("section-7-practice.docx", "section-7-model-answer.docx"), ("Weekly timetable (practice)", "Weekly timetable (model answer)"), solved(step)):
+        d = new_document(title)
+        set_style(d, "Heading 1", "s:20 c:teal", "sb:18 sa:4")
+        for is_table, group in groupby(paras, key=lambda p: bool(p.get("c"))):
+            if is_table:
+                add_table(d, list(group))
+                continue
+            for p in group:
+                if "st:h1" in p.get("f", ""):
+                    d.add_paragraph(p["t"], style="Heading 1")
+                else:
+                    add_formatted(d, p)
+        d.paragraphs[-1].paragraph_format.space_before = Pt(8)   # a small gap under the table
+        save(d, name)
 
 
 if __name__ == "__main__":

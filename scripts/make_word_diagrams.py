@@ -655,12 +655,123 @@ def section_6():
     write("may-i-use-this-picture", "Five cases. Your own photo or drawing: yes. The maker says yes to you: yes. Licence CC0: yes, and no credit is needed. Licence CC BY: yes, with credit. No licence that you can find: no, ask first. Below is a credit line: Bicycle by Rosa Lind, CC BY 4.0", p)
 
 
+def section_7():
+    left = lambda x, y, s, size=22, **kw: text(x, y, s, size=size, anchor="start", **kw)
+    tick = lambda x, y: f'<path d="M{x} {y}l8 9l15 -20" fill="none" stroke="{GREEN[1]}" stroke-width="5" stroke-linecap="round"/>'
+    cross = lambda x, y: f'<path d="M{x} {y - 10}l18 18M{x + 18} {y - 10}l-18 18" stroke="{RED[1]}" stroke-width="5" stroke-linecap="round"/>'
+
+    def grid(x, y, widths, rows, h=40, size=20, head="#d6e6f5", fills=None, right=(), lw=2):   # a table: rows of words, the top row bold and shaded. fills: {(row, column): colour}
+        out, fills = [], fills or {}
+        for r, row in enumerate(rows):
+            cx = x
+            for c, (w, t) in enumerate(zip(widths, row)):
+                top = r == 0 and head
+                out.append(f'<rect x="{cx}" y="{y + r * h}" width="{w}" height="{h}" fill="{fills.get((r, c), head if top else "#ffffff")}" stroke="{LINE}" stroke-width="{lw}"/>')
+                if t:
+                    out.append(text(cx + w - 10, y + r * h + h / 2 + 7, t, size=size, anchor="end", bold=bool(top)) if c in right and r else left(cx + 10, y + r * h + h / 2 + 7, t, size, bold=bool(top)))
+                cx += w
+        return out
+
+    # Course page picture
+    write("section-7-tables", "A page with the title My Week above a table. The top row is shaded and says Day, Club and Time, and one cell has a blue frame around it", [
+        page(40, 16, 400, 308), left(64, 70, "My Week", 32, bold=True), *grid(64, 96, (120, 130, 102), [("Day", "Club", "Time"), ("Monday", "Chess", "4:00"), ("Tuesday", "Swimming", "5:30"), ("Friday", "Drama", "4:15")], h=48, size=21),
+        f'<rect x="184" y="192" width="130" height="48" fill="none" stroke="{WD}" stroke-width="5"/>'], h=340, w=480)
+
+    # 1. When a table helps
+    p = [text(320, 38, "Which one is easier to read?", size=26, bold=True), box(20, 58, 270, 300, AMBER, rx=10, sw=2), *lines(38, 98, ["Chess is on Monday", "in Room 4. Art is on", "Tuesday in Room 12.", "Drama is on Friday,", "and it is in the hall."], size=22, gap=36), text(155, 332, "Long to search", size=21, bold=True, fill=AMBER[1]),
+         *grid(312, 74, (98, 110, 100), [("Club", "Day", "Room"), ("Chess", "Monday", "4"), ("Art", "Tuesday", "12"), ("Drama", "Friday", "Hall")], h=52), text(466, 332, "Quick to search", size=21, bold=True, fill=GREEN[1]),
+         box(20, 378, 600, 82, BLUE, rx=10), text(320, 412, "Each club has the same kinds of facts:", size=22, bold=True), text(320, 442, "a day and a room. So a table helps.", size=22)]
+    write("when-a-table-helps", "The same facts twice. As sentences, the days and rooms of three clubs are long to search. In a table with the columns Club, Day and Room, they are quick to search", p)
+
+    # 2. The parts of a table
+    p = [text(320, 38, "The parts of a table", size=26, bold=True), *grid(150, 108, (150, 150, 150), [("Pet", "Age", "Food"), ("Rabbit", "3", "Hay"), ("Parrot", "12", "Seeds"), ("Cat", "7", "Fish")], h=58, size=22, head=None, fills={(1, 0): "#fef3c7", (1, 1): "#fef3c7", (1, 2): "#fef3c7", (0, 2): "#dbeafe", (2, 2): "#dbeafe", (3, 2): "#dbeafe", (3, 0): "#bbf7d0"}),
+         left(24, 202, "Row", 24, bold=True, fill=AMBER[1]), arrow("M82 194H142", color=AMBER[1], width=4), text(525, 72, "Column", size=24, bold=True, fill=BLUE[1]), arrow("M525 80V102", color=BLUE[1], width=4), left(24, 318, "Cell", 24, bold=True, fill=GREEN[1]), arrow("M82 310H142", color=GREEN[1], width=4),
+         text(320, 386, "A row goes across. A column goes down.", size=22, bold=True), text(320, 420, "A cell is one box.", size=22), text(320, 454, "This table has 4 rows and 3 columns.", size=22)]
+    write("parts-of-a-table", "A table with 4 rows and 3 columns. An arrow points to a row, which goes across. An arrow points to a column, which goes down. An arrow points to one cell, which is one box", p)
+
+    # 3. Insert > Table
+    p = [text(320, 38, "Insert, Table, then point", size=26, bold=True), box(24, 62, 270, 330, GREY, rx=8, sw=2), text(159, 96, "3x4 Table", size=22, bold=True)]
+    p += [f'<rect x="{44 + c * 40}" y="{112 + r * 38}" width="32" height="30" fill="{"#ffd9a8" if c < 3 and r < 4 else "#ffffff"}" stroke="{"#b45309" if c < 3 and r < 4 else "#64748b"}" stroke-width="2"/>' for r in range(7) for c in range(6)]
+    p += [f'<path d="M142 244v34l8 -8l7 15l7 -3l-7 -15h12z" fill="#ffffff" stroke="{LINE}" stroke-width="2.5"/>', arrow("M304 226H346", width=5), page(356, 62, 262, 330), *grid(376, 104, (74, 74, 74), [("", "", "")] * 4, h=44, head=None), cursor(384, 134, 28),
+          text(487, 320, "3 columns", size=22, bold=True), text(487, 350, "4 rows", size=22, bold=True), box(40, 408, 560, 54, BLUE, rx=10), text(320, 443, "Word says the columns first, then the rows.", size=22, bold=True)]
+    write("insert-a-table-grid", "The small squares under Insert, Table. The pointer is on the square three across and four down, and Word says 3x4 Table. The new table has 3 columns and 4 rows", p)
+
+    # 4. The Tab key
+    p = [text(320, 38, "Tab goes to the next cell", size=26, bold=True), *grid(110, 70, (140, 140, 140), [("Name", "Food", "Drink"), ("Omar", "Rice", "Water"), ("Lena", "Fruit", "Tea")], h=66, size=22, head=None)]
+    for r in range(3):
+        for c in range(3):
+            p += [f'<circle cx="{226 + c * 140}" cy="{114 + r * 66}" r="15" fill="{WD}"/>', text(226 + c * 140, 120 + r * 66, str(r * 3 + c + 1), size=18, bold=True, fill="#ffffff")]
+    p += [*grid(110, 268, (140, 140, 140), [("", "", "")], h=56, head=None, fills={(0, c): "#dcfce7" for c in range(3)}), text(320, 303, "a new row", size=22, bold=True, fill=GREEN[1]), arrow("M530 252h40v44H542", color=GREEN[1], width=4),
+          *key(84, 348, "Tab", 90), left(192, 379, "Next cell. In the last cell: a new row", 21), *key(24, 412, "Shift", 80), left(112, 443, "+", 24), *key(136, 412, "Tab", 80), left(234, 443, "The cell before", 21)]
+    write("tab-between-cells", "A table with the cells numbered 1 to 9. The Tab key goes from cell to cell in that order, along each row and then to the next row. In the last cell, Tab makes a new row. Shift and Tab together go back to the cell before", p)
+
+    # 5. Above, below, left, right
+    p = [text(320, 38, "Where does the new one go?", size=26, bold=True), *grid(214, 176, (72, 72, 72), [("", "", ""), ("", "", ""), ("", "", "")], h=44, head=None, fills={(1, 1): "#dbeafe"}), cursor(294, 250, 28)]
+    p += [f'<rect x="214" y="{y}" width="216" height="34" fill="#dcfce7" stroke="{GREEN[1]}" stroke-width="3"/>' for y in (126, 324)] + [f'<rect x="{x}" y="176" width="46" height="132" fill="#fef3c7" stroke="{AMBER[1]}" stroke-width="3"/>' for x in (154, 444)]
+    p += [text(320, 106, "Insert Above", size=23, bold=True, fill=GREEN[1]), text(320, 390, "Insert Below", size=23, bold=True, fill=GREEN[1]), text(78, 236, "Insert", size=23, bold=True, fill=AMBER[1]), text(78, 264, "Left", size=23, bold=True, fill=AMBER[1]), text(562, 236, "Insert", size=23, bold=True, fill=AMBER[1]), text(562, 264, "Right", size=23, bold=True, fill=AMBER[1]),
+          box(40, 408, 560, 54, BLUE, rx=10), text(320, 443, "It all starts from the cell with the cursor.", size=22, bold=True)]
+    write("insert-rows-and-columns", "The cursor is in the middle cell of a table. Insert Above and Insert Below add a row. Insert Left and Insert Right add a column. All four start from the cell with the cursor", p)
+
+    # 6. Delete key or Delete Rows
+    T0 = [("Team", "Goals"), ("Foxes", "3"), ("Owls", "1"), ("Bears", "2")]
+    p = [text(320, 38, "Two kinds of delete", size=26, bold=True), text(320, 72, "The row Owls is selected.", size=21)]
+    for x, head, rows, a, b, col in ((24, "Delete key", [*T0[:2], ("", ""), T0[3]], "The words go.", "The row stays.", AMBER), (334, "Delete Rows", [*T0[:2], T0[3]], "The words go.", "The row goes too.", GREEN)):
+        p += [box(x, 90, 282, 286, col, rx=10, sw=2), text(x + 141, 126, head, size=23, bold=True), *grid(x + 41, 142, (110, 90), rows, h=38), text(x + 141, 326, a, size=21), text(x + 141, 356, b, size=21, bold=True)]
+    p += [box(40, 394, 560, 66, BLUE, rx=10), text(320, 434, "To remove a row: Table Layout, Delete", size=22, bold=True)]
+    write("delete-key-or-delete-rows", "Two copies of a table of teams. With the Delete key, the words in the row go, but an empty row stays. With Delete Rows, the whole row goes", p)
+
+    # 7. A header row
+    p = [text(320, 38, "What do these numbers mean?", size=26, bold=True), text(166, 78, "No header row", size=22, bold=True, fill=RED[1]), text(476, 78, "With a header row", size=22, bold=True, fill=GREEN[1]), *grid(44, 144, (110, 66, 66), [("Oak", "20", "150"), ("Birch", "15", "60"), ("Pine", "30", "200")], h=48, head=None),
+         *grid(326, 96, (84, 126, 84), [("Tree", "Height (m)", "Age"), ("Oak", "20", "150"), ("Birch", "15", "60"), ("Pine", "30", "200")], h=48), text(166, 326, "Metres? Years?", size=21), text(476, 326, "20 metres high, 150 years old", size=21),
+         box(24, 350, 592, 112, BLUE, rx=10), text(320, 384, "Switch on Header Row, too.", size=22, bold=True), text(320, 416, "Then Word knows that the top row is a header,", size=21), text(320, 444, "and a screen reader can use it.", size=21)]
+    write("a-header-row", "The same table about trees twice. Without a header row, nobody knows what the numbers mean. With the header row Tree, Height in metres and Age, it is clear", p)
+
+    # 8. Shading and contrast
+    p = [text(320, 38, "Can you read the top row?", size=26, bold=True)]
+    for k, (bg, fg, note, good) in enumerate((("#0070c0", "#1f1f1f", "Black on blue", False), ("#d6e6f5", "#1f1f1f", "Dark text, light shading", True), ("#002060", "#ffffff", "White text, dark shading", True))):
+        y = 62 + k * 112
+        p += [f'<rect x="24" y="{y}" width="300" height="46" fill="{bg}" stroke="{LINE}" stroke-width="2"/>', f'<rect x="24" y="{y + 46}" width="300" height="42" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>', f'<path d="M184 {y}v88" stroke="{LINE}" stroke-width="2"/>',
+              left(38, y + 31, "Ticket", 23, bold=True, fill=fg), left(198, y + 31, "Price", 23, bold=True, fill=fg), left(38, y + 75, "Child", 21), left(198, y + 75, "2.50", 21), tick(344, y + 48) if good else cross(346, y + 46), left(384, y + 53, note, 21, bold=True)]
+    p += [box(40, 402, 560, 58, BLUE, rx=10), text(320, 438, "The more contrast, the easier it is to read.", size=22, bold=True)]
+    write("shading-and-contrast", "Three tables with a shaded top row. Black text on blue is hard to read. Dark text on light shading and white text on dark shading are easy to read", p)
+
+    # 9. Column width
+    p = [text(320, 38, "Give the words enough room", size=26, bold=True), text(120, 78, "Too narrow", size=22, bold=True, fill=RED[1]), text(460, 78, "Wide enough", size=22, bold=True, fill=GREEN[1])]
+    p += [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}" stroke="{LINE}" stroke-width="2"/>' for x, w in ((30, 90), (120, 90)) for y, h, f in ((94, 66, "#d6e6f5"), (160, 66, "#ffffff"), (226, 66, "#ffffff"))]
+    p += [left(38, 122, "Subje", 22, bold=True), left(38, 148, "ct", 22, bold=True), left(128, 134, "Room", 22, bold=True), left(38, 188, "Geogr", 22), left(38, 214, "aphy", 22), left(128, 200, "7", 22), left(38, 254, "Mathe", 22), left(38, 280, "matics", 22), left(128, 266, "12", 22), arrow("M232 190H286", width=5),
+          *grid(310, 94, (190, 110), [("Subject", "Room"), ("Geography", "7"), ("Mathematics", "12")], h=50, size=22), f'<path d="M500 90V252" stroke="{WD}" stroke-width="4" stroke-dasharray="8 6"/>', arrow("M494 268H460", color=WD, width=4), arrow("M506 268H540", color=WD, width=4),
+          box(24, 312, 592, 148, GREY, rx=10, sw=2), text(320, 346, "Three ways to change the width:", size=22, bold=True), text(320, 380, "1. Drag the line between two columns.", size=21), text(320, 412, "2. Type a number in the Width box.", size=21), text(320, 444, "3. Click AutoFit Contents.", size=21)]
+    write("make-a-column-wider", "A table with narrow columns, where the words Subject, Geography and Mathematics break in two. In the second table the column is wide enough. You can drag the line between two columns, type a width, or use AutoFit Contents", p)
+
+    # 10. Words left, numbers right
+    R = [("Town", "People"), ("Ashby", "950"), ("Lowmere", "12,400"), ("Port Hale", "3,075")]
+    p = [text(320, 38, "Words left, numbers right", size=26, bold=True), text(166, 80, "Numbers on the left", size=21, bold=True, fill=AMBER[1]), text(476, 80, "Numbers on the right", size=21, bold=True, fill=GREEN[1]), *grid(34, 96, (134, 130), R, h=50, size=22), *grid(344, 96, (134, 130), R, h=50, size=22, right=(1,)),
+         f'<path d="M598 300v22" stroke="{GREEN[1]}" stroke-width="4"/>', text(476, 330, "The ends line up", size=21), text(166, 330, "Which is biggest?", size=21), box(30, 352, 580, 114, BLUE, rx=10), text(320, 390, "Ones are under ones, and tens under tens.", size=22, bold=True), text(320, 424, "The longest number is the biggest,", size=21), text(320, 450, "and you can see it at once.", size=21)]
+    write("words-left-numbers-right", "The same table of towns twice. With the numbers on the left, they are hard to compare. With the numbers on the right, their ends line up, and you can see at once that Lowmere has the most people", p)
+
+    # 11. Merge and split
+    H = [("Time", "Mon", "Tue", "Wed"), ("11:00", "Art", "Music", "Art"), ("12:00", "Lunch", "", ""), ("13:00", "Sport", "Art", "Sport")]
+    p = [text(320, 38, "Merge Cells and Split Cells", size=26, bold=True), *grid(16, 96, (62, 68, 68, 62), H, h=44, size=19, fills={(2, c): "#fef3c7" for c in (1, 2, 3)}), *grid(364, 96, (62, 68, 68, 62), H, h=44, size=19), f'<rect x="426" y="184" width="198" height="44" fill="#bbf7d0" stroke="{LINE}" stroke-width="2"/>', text(525, 213, "Lunch", size=20),
+         arrow("M284 160H356", color=GREEN[1], width=5), text(320, 136, "Merge", size=20, bold=True, fill=GREEN[1]), arrow("M356 226H284", color=AMBER[1], width=5), text(320, 256, "Split", size=20, bold=True, fill=AMBER[1]), text(146, 300, "3 cells", size=22, bold=True), text(494, 300, "1 cell", size=22, bold=True),
+         box(24, 326, 592, 134, GREY, rx=10, sw=2), text(320, 362, "Lunch is at the same time every day,", size=22), text(320, 394, "so one big cell can say it once.", size=22), text(320, 434, "Select the cells first, then click Merge Cells.", size=22, bold=True)]
+    write("merge-and-split-cells", "A plan for three days. The word Lunch is in the first of three cells. Merge Cells makes one big cell for Lunch across the three days. Split Cells makes three cells again", p)
+
+    # 12. When not to merge
+    p = [text(320, 38, "Where does the title go?", size=26, bold=True)]
+    for x, col, head in ((20, RED, "In a merged row"), (332, GREEN, "Above the table")):
+        p += [box(x, 58, 288, 286, col, rx=10, sw=2), text(x + 144, 92, head, size=22, bold=True)]
+    p += [f'<rect x="44" y="110" width="240" height="44" fill="#fef3c7" stroke="{LINE}" stroke-width="2"/>', text(164, 139, "Club Times", size=22, bold=True), *grid(44, 154, (120, 120), [("Club", "Time"), ("Chess", "4:00"), ("Art", "5:30")], h=42, size=21), left(356, 142, "Club Times", 24, bold=True), *grid(356, 158, (120, 120), [("Club", "Time"), ("Chess", "4:00"), ("Art", "5:30")], h=42, size=21), cross(155, 316), tick(464, 312),
+          box(20, 356, 600, 110, BLUE, rx=10), text(320, 392, "A screen reader counts the cells in each row.", size=22, bold=True), text(320, 426, "A merged cell can make it lose its place.", size=21), text(320, 451, "A title above the table does no harm.", size=21)]
+    write("title-above-the-table", "Two ways to give a table a title. A title in a merged top row can confuse a screen reader, because it counts the cells. A title on its own line above the table is better", p)
+
+
 section_1()
 section_2()
 section_3()
 section_4()
 section_5()
 section_6()
+section_7()
 
 if __name__ == "__main__":
     print(len(ALT), "diagrams written to", OUT)
