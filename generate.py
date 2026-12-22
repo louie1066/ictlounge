@@ -5575,10 +5575,10 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # Tools group, "dv" starts with rules, lines like "Validate C2:C7: whole number between 1 and 8" and "Error alert C2:C7 (stop): ..." make them, and
 # validation checks them ("is": {"type": "list", "items": [...]} or {"type": "whole", "op": "between", "a": 1, "b": 8}, with "style" and "msg": true).
 SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type",
-                     "named_range", "uses_name", "validation"}
+                     "named_range", "uses_name", "validation", "page", "layout", "readable", "printed"}
 SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
-SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
+SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border", "symbol"}
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
 # unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
 # this order, or any order with "order": false; capitals ignored), row_count ("is", "min", "max"), uses (the code uses "word", such
@@ -5676,6 +5676,9 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a chart check's title, x and y are true or text; legend and labels are true or false")
                         if not (step.get("sheet") or {}).get("charts"):
                             sys.exit(f"{where}: a chart check needs a sheet with \"charts\": true")
+                    elif course["lang"] == "sheet" and check["type"] in ("page", "layout", "readable", "printed"):
+                        if not (step.get("sheet") or {}).get("page") or (check["type"] in ("page", "layout") and not check.get("is")) or (check["type"] == "printed" and check.get("mode") not in ("values", "formulas", "selection")):
+                            sys.exit(f"{where}: a {check['type']} check needs a sheet with \"page\": true, \"is\" (page, layout) or \"mode\" (printed)")
                     elif course["lang"] == "sheet" and not re.fullmatch(cell_re, str(check.get("cell", ""))):
                         sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters; a format check can take a range such as A1:D1)")
                     if check["type"] == "cond_format" and not (check.get("rule") in ("gt", "lt", "eq") and isinstance(check.get("value"), (int, float, str)) and str(check.get("value")) != ""
@@ -6136,8 +6139,8 @@ def pc_sheet(sheet):
 def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
-    if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf") or sheet.get("dv"):
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "valid": False, "insdel": False, "names": False, "csv": ""})
+    if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf") or sheet.get("dv") or sheet.get("setup"):
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "valid": False, "insdel": False, "names": False, "page": bool(sheet.get("setup")), "csv": ""})
     return pc_sheet_table(sheet, "Solution")
 
 

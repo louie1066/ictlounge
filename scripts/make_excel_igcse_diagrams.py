@@ -712,6 +712,65 @@ def section_7():
     write("test-data-number-line.svg", svg("A number line from minus 2 to 10 for a rule of 1 to 8. The numbers 2 to 7 are normal, 1 and 8 are extreme, and 0, 9 and beyond are abnormal", parts))
 
 
+def section_8():
+    def cbox(x, y, w, h, col, lines, size=21):
+        step = size + 9
+        y0 = y + h / 2 - step * (len(lines) - 1) / 2 + size / 3
+        return [box(x, y, w, h, col, rx=12, sw=3)] + [text(x + w / 2, y0 + k * step, ln, size=size, bold=k == 0) for k, ln in enumerate(lines)]
+
+    def tbl(x, y, rows, cws, rh=36, size=19):
+        parts = []
+        for r, row in enumerate(rows):
+            xx = x
+            for k, v in enumerate(row):
+                parts += [box(xx, y + r * rh, cws[k], rh, BLUE if r == 0 else ("#ffffff", LINE), rx=0, sw=1.5), text(xx + cws[k] / 2, y + r * rh + rh / 2 + 7, v, size=size, bold=r == 0)]
+                xx += cws[k]
+        return parts
+
+    paper = ("#ffffff", LINE)
+    # Course page picture (480 x 340)
+    parts = [text(240, 36, "Set it up. Print it.", size=24, bold=True), box(40, 56, 400, 264, paper, rx=4, sw=3), text(240, 90, "Art Fair Stall", size=22, bold=True),
+             *tbl(90, 112, [("Item", "Takings"), ("Badges", "180"), ("Posters", "270")], (150, 150), rh=40), text(240, 296, "Mia Chan  4021", size=20)]
+    write("section-8-presenting-and-printing.svg", svg("A landscape page with a title, a small table and a footer with a name and candidate number", parts, h=340, w=480))
+
+    # 1. Too narrow
+    parts = [text(320, 42, "##### means too narrow", size=26, bold=True), text(170, 92, "Narrow", size=21, bold=True), text(470, 92, "Wide enough", size=21, bold=True),
+             *tbl(100, 110, [("D",), ("#####",), ("#####",)], (140,), rh=56, size=24), arrow("M262 194H358", width=5),
+             *tbl(370, 110, [("D",), ("MOP$1,320.00",), ("MOP$270.00",)], (200,), rh=56, size=24),
+             *cbox(24, 330, 592, 110, AMBER, ["The numbers are still there", "Make the column wider to see them."], 23)]
+    write("column-too-narrow.svg", svg("Two columns of the same money values. The narrow column shows hash signs. The wider column shows MOP 1,320.00 and MOP 270.00", parts))
+
+    # 2. Portrait and landscape
+    head = ("A", "B", "C", "D")
+    parts = [text(320, 40, "Portrait or landscape?", size=26, bold=True), text(170, 76, "Portrait: 2 pages", size=21, bold=True),
+             box(30, 92, 134, 200, paper, rx=4, sw=3), *tbl(40, 110, [head[:3], ("", "", "")], (38, 38, 38)), box(176, 92, 134, 200, paper, rx=4, sw=3), *tbl(186, 110, [head[3:], ("",)], (38,)),
+             text(476, 76, "Landscape: 1 page", size=21, bold=True), box(350, 122, 254, 170, paper, rx=4, sw=3), *tbl(363, 140, [head, ("", "", "", "")], (57, 57, 57, 57)),
+             *cbox(24, 330, 592, 110, GREEN, ["A wide sheet suits landscape", "Read the question first."], 23)]
+    write("portrait-and-landscape.svg", svg("A wide table on portrait pages is split over two pages, with column D on the second. On a landscape page all four columns fit on one", parts))
+
+    # 3. Header and footer
+    parts = [text(320, 40, "Header, table, footer", size=26, bold=True), box(100, 60, 320, 390, paper, rx=4, sw=3),
+             *cbox(120, 76, 280, 46, BLUE, ["Art Fair Stall"], 21), *tbl(148, 170, [("", "A", "B"), ("1", "Item", "Sold"), ("2", "Badges", "18")], (34, 110, 80), rh=42),
+             *cbox(120, 388, 280, 46, AMBER, ["Mia Chan  4021"], 21),
+             arrow("M470 99H426", width=4), text(540, 106, "Header", size=22, bold=True), arrow("M470 411H426", width=4), text(540, 418, "Footer", size=22, bold=True),
+             text(530, 224, "Gridlines and", size=20, bold=True), text(530, 252, "headings", size=20, bold=True)]
+    write("header-and-footer.svg", svg("A page with a title in the header at the top, a table with gridlines, column letters and row numbers in the middle, and a name and candidate number in the footer", parts))
+
+    # 4. Two rules
+    parts = [text(320, 40, "Two rules on the same cells", size=26, bold=True)]
+    for k, (v, col) in enumerate([("6", RED), ("10", paper), ("34", GREEN), ("3", RED), ("30", paper)]):
+        parts += [box(80, 74 + k * 60, 140, 60, col, rx=0, sw=2), text(150, 113 + k * 60, v, size=26, bold=True)]
+    parts += [*cbox(280, 86, 320, 90, RED, ["Less than 10", "red"], 23), *cbox(280, 200, 320, 90, GREEN, ["Greater than 30", "green"], 23), *cbox(280, 314, 320, 90, GREY_BOX, ["10 and 30", "no colour"], 23)]
+    write("two-colour-rules.svg", svg("A column of stock numbers. 6 and 3 are red because they are less than 10. 34 is green because it is more than 30. 10 and 30 have no colour", parts))
+
+    # 5. Values and formulas
+    parts = [text(320, 40, "Two printouts of one sheet", size=26, bold=True), text(320, 82, "Values", size=22, bold=True),
+             *tbl(130, 96, [("Price", "Sold", "Takings"), ("5", "40", "200"), ("8", "25", "200")], (120, 120, 140), rh=42),
+             text(320, 270, "Formulas", size=22, bold=True), *tbl(60, 284, [("Price", "Sold", "Takings"), ("5", "40", "=A2*B2"), ("8", "25", "=A3*B3")], (120, 120, 280), rh=42),
+             text(320, 446, "Formulas need wider columns.", size=21, bold=True)]
+    write("values-and-formulas.svg", svg("The same small table printed twice. The first printout shows the answers. The second shows the formulas in a wider column", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -720,3 +779,4 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_7()
+    section_8()
