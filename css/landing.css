@@ -166,11 +166,13 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .story-title a::after { content: ""; position: absolute; inset: 0; }   /* the whole card is the link */
 .lx .story:hover .story-title a, .week-lead .story-title a:hover, .series h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .photo-tile:hover img { filter: brightness(1.06); }
-/* Mouse over, press or keyboard focus on a card: the photo zooms in under a slate tint and a thick slate edge (teal in dark mode). */
-.story-pic img { transition: transform 0.3s ease; }
-.story-pic::after { transition: background-color 0.2s ease, border-color 0.2s ease, border-width 0.1s ease; }
-:is(.story, .shelf):is(:hover, :active, :focus-within, :focus-visible) .story-pic img { transform: scale(1.07); }
-:is(.story, .shelf):is(:hover, :active, :focus-within, :focus-visible) .story-pic::after { border: 4px solid var(--lx-accent); background-color: rgba(54, 88, 127, 0.2); }
+/* Article and console pictures fade on mouse over, press or keyboard focus. White backgrounds stay white, so no colour shows through. */
+.story-pic img, .week-lead-pic img, .series-pic img, .timeline-link img, .console img { transition: filter 0.2s ease; }
+:is(.story, .shelf):is(:hover, :active, :focus-within, :focus-visible) .story-pic img,
+:is(.week-lead-pic, .series-pic):is(:hover, :active) img,
+.week-lead:has(.story-title a:is(:hover, :focus-visible)) .week-lead-pic img,
+.series:has(h2 a:is(:hover, :focus-visible)) .series-pic img,
+:is(.timeline-link, .console):is(:hover, :active, :focus-visible) img { filter: contrast(0.6) brightness(1.25); }
 .lx-nb { white-space: nowrap; }
 .story-meta { font-size: 0.92rem; color: var(--text-muted); }
 .lx .story-body .story-meta { margin-top: 6px; }
