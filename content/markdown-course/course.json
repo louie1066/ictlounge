@@ -24,7 +24,11 @@
                  "alt": "A finished page with a line of bold and italic text, a bullet list, a numbered list and a quote with a bar beside it, next to the marks **, *, -, 1. and > that make them"}, "title": "Text and Lists", "summary": "Make bold and italic text, bullet lists, numbered lists, quotes and dividing lines.",
    "file": "section-2.json",
    "notes": "notes-2.json"},
-  {"number": 3, "title": "Links and Pictures", "summary": "Link to other pages, jump to a heading, and add pictures with good descriptions."},
+  {"number": 3,
+     "picture": {"src": "markdown-course/section-3-links-and-pictures.svg", "width": 480, "height": 340,
+                 "alt": "A finished page with a blue link that says Bus times and a picture of the sun setting over the sea, above the Markdown marks that make them: square brackets, round brackets and an exclamation mark"}, "title": "Links and Pictures", "summary": "Link to other pages, jump to a heading, and add pictures with good descriptions.",
+   "file": "section-3.json",
+   "notes": "notes-3.json"},
   {"number": 4, "title": "Code and Tables", "summary": "Show code exactly as it is typed, and line up facts in a table."},
   {"number": 5, "title": "Extras and Different Apps", "summary": "Add tick lists, footnotes and alert boxes, and see what works in GitHub, Google Docs, Discord and WhatsApp."},
   {"number": 6, "title": "Final Project: Write a README", "summary": "Plan, write and check a README, the page that tells people what a project is and how to use it."}

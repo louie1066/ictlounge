@@ -37,4 +37,19 @@ p.rect(172, 252, 6, 36, ("#94a3b8", "#94a3b8"), 0, 1)
 p.text(192, 277, "Best cake ever!", 20, anchor="start")
 c.add(2, "section-2-text-and-lists.svg", p)
 
+# 3 Links and Pictures: the Markdown in a dark box, and the page with a link and a picture
+p = Pic("A finished page with a blue link that says Bus times and a picture of the sun setting over the sea, above the Markdown marks that make them: square brackets, round brackets and an exclamation mark")
+y0 = p.window(90, 14, 300, 216)
+p.text(110, y0 + 34, "Bus times", 24, anchor="start", fill="#1d4ed8", extra=' text-decoration="underline"')
+p.raw(f'<g transform="translate(110 {y0 + 50})"><rect width="186" height="124" fill="#f97316"/><rect width="186" height="44" fill="#be185d"/><rect y="40" width="186" height="16" fill="#ea580c"/>'
+      '<circle cx="84" cy="78" r="27" fill="#fde047"/><rect y="78" width="186" height="46" fill="#1e3a8a"/><path d="M67 88H101M72 98H96M77 108H91" stroke="#fde047" stroke-width="3"/>'
+      '<path d="M148 56V80L132 80Z" fill="#ffffff"/><path d="M131 84H162L156 94H137Z" fill="#0f172a"/></g>')
+p.rect(14, 244, 452, 84, ("#0b1220", "#334155"), 8, 2)
+for y, parts in ((278, (("[", 1), ("Bus times", 0), ("](", 1), ("address", 0), (")", 1))), (312, (("![", 1), ("Sun over the sea", 0), ("](", 1), ("sunset.jpg", 0), (")", 1)))):
+    x = 30
+    for s, mark in parts:
+        p.text(x, y, s, 21, bool(mark), mono=True, anchor="start", fill="#fcd34d" if mark else "#f8fafc")
+        x += len(s) * 12.6
+c.add(3, "section-3-links-and-pictures.svg", p)
+
 c.patch()

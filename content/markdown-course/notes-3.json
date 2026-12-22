@@ -1,0 +1,570 @@
+{
+ "title": "Section 3 Notes: Links and Pictures",
+ "summary": "Detailed notes for Section 3 of Markdown Basic: links, good link words, automatic links, pictures and alt text, reference links, jump links and contents lists, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "links",
+   "lesson": "links",
+   "title": "Links",
+   "intro": "<p>A <strong>link</strong> opens another page when you click it. Put the words people click in square brackets, then the <strong>web address</strong> in round brackets, with no space between them. The page shows only the words. Start the address with <code>https://</code>, or the link goes to the wrong place.</p>",
+   "terms": [
+    {
+     "term": "Link",
+     "say": "Words you can click to open another page."
+    },
+    {
+     "term": "Web address",
+     "say": "Tells the browser which page to open. Put it in round brackets."
+    }
+   ],
+   "steps": [
+    "Type the words in square brackets, such as <code>[Bus times]</code>.",
+    "Straight after <code>]</code>, type <code>(</code>.",
+    "Paste the full address, then type <code>)</code>.",
+    "Press Run and click the link to see where it goes."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-link-parts.svg",
+     "alt": "The two parts of a link. In [Bus times](https://example.com/bus), the link words Bus times are in square brackets and the web address is in round brackets. The page shows only Bus times, in blue with a line under it."
+    },
+    {
+     "src": "markdown-course/md-link-brackets.svg",
+     "alt": "Three links. [BBC](https://www.bbc.co.uk) works. (BBC)[https://www.bbc.co.uk] has the brackets the wrong way round. [BBC] (https://www.bbc.co.uk) has a space between the two pairs of brackets. The last two show the brackets on the page."
+    }
+   ],
+   "example": {
+    "title": "a link in a sentence",
+    "intro": "<p>Click <strong>Try it</strong>. Add a second link after the sentence.</p>",
+    "code": [
+     "Look at the [map](https://example.com/map)."
+    ],
+    "explain": [
+     "<code>[map]</code> holds the word people click.",
+     "The round brackets hold the address, which does not show on the page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "(Map)[https://example.com]",
+     "why": "The brackets are the wrong way round.",
+     "right": "[Map](https://example.com)"
+    },
+    {
+     "wrong": "[Map] (https://example.com)",
+     "why": "There is a space between the two brackets, so there is no link on the word Map.",
+     "right": "[Map](https://example.com)"
+    },
+    {
+     "wrong": "[Map](www.example.com)",
+     "why": "There is no https:// at the start, so the link goes to the wrong place.",
+     "right": "[Map](https://www.example.com)"
+    }
+   ],
+   "remember": [
+    "Put the words in square brackets, then the address in round brackets.",
+    "Leave no space between the two brackets.",
+    "Start the address with <code>https://</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make a link",
+     "task": "<p>Make the word <strong>Shop</strong> a link to <code>https://example.com/shop</code>.</p>",
+     "starter": [
+      "Shop"
+     ],
+     "solution": [
+      "[Shop](https://example.com/shop)"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The words go in square brackets and the address goes in round brackets.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix two links",
+     "task": "<p>Both links are broken. Fix them.</p>",
+     "starter": [
+      "(Songs)[https://example.com/songs]",
+      "",
+      "[Films] (https://example.com/films)"
+     ],
+     "solution": [
+      "[Songs](https://example.com/songs)",
+      "",
+      "[Films](https://example.com/films)"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first link had its brackets the wrong way round.</li><li>The second link had a space between the brackets.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A bold link",
+     "task": "<p>Make <strong>Sale</strong> a link to <code>https://example.com/sale</code>. Make it bold too.</p>",
+     "starter": [
+      "Sale"
+     ],
+     "solution": [
+      "**[Sale](https://example.com/sale)**"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The stars go around the whole link, at both ends.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "good-link-words",
+   "lesson": "good-link-words",
+   "title": "Good link words",
+   "intro": "<p>Good <strong>link words</strong> say where the link goes, even when you read only the link. This helps everyone, and it helps people who use a screen reader, an app that reads the page out loud. A full address with no brackets becomes an <strong>automatic link</strong>. Use one when people need to see the address.</p>",
+   "terms": [
+    {
+     "term": "Link words",
+     "say": "The words people click. They should say where the link goes."
+    },
+    {
+     "term": "Automatic link",
+     "say": "A full web address that becomes a link by itself."
+    }
+   ],
+   "steps": [
+    "Ask what people will find when they click.",
+    "Use those words as the link, such as <code>[Bus times]</code>.",
+    "Read only the link. If it does not make sense, change the words.",
+    "To show a full address, type it with <code>https://</code> and no brackets."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-link-words.svg",
+     "alt": "Two ways to write a link. For bus times, click here has a link on the words click here, which do not say where the link goes. Check the bus times has a link on the words bus times, which do."
+    }
+   ],
+   "example": {
+    "title": "good words and a full address",
+    "intro": "<p>Click <strong>Try it</strong>. Delete <code>https://</code> from the last line and press Run to see what changes.</p>",
+    "code": [
+     "See the [match dates](https://example.com/dates).",
+     "",
+     "Our website: https://example.com"
+    ],
+    "explain": [
+     "The words match dates say what the page is about.",
+     "The last address starts with <code>https://</code>, so it is a link by itself."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "[Click here](https://example.com/bus)",
+     "why": "The words do not say where the link goes.",
+     "right": "[Bus times](https://example.com/bus)"
+    },
+    {
+     "wrong": "Visit example.com",
+     "why": "The address has no https://, so it stays as normal text in this course.",
+     "right": "Visit https://example.com"
+    }
+   ],
+   "remember": [
+    "Use words that say where the link goes, not \"click here\".",
+    "A full address that starts with <code>https://</code> becomes a link by itself."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Better words",
+     "task": "<p>This link goes to a page of pizza recipes. Change the link words.</p>",
+     "starter": [
+      "[Click here](https://example.com/pizza)"
+     ],
+     "solution": [
+      "[Pizza recipes](https://example.com/pizza)"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your words can be different, but they must say what is on the page.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Show the address",
+     "task": "<p>Make the address on this poster a link by itself.</p>",
+     "starter": [
+      "# Bake Sale",
+      "",
+      "example.com/cakes"
+     ],
+     "solution": [
+      "# Bake Sale",
+      "",
+      "https://example.com/cakes"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A full address starts with <code>https://</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Move the link",
+     "task": "<p>Write this again as one short sentence. Make the words <strong>swimming times</strong> the link.</p>",
+     "starter": [
+      "For swimming times,",
+      "[click here](https://example.com/swim)."
+     ],
+     "solution": [
+      "Check the [swimming times](https://example.com/swim)."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The link words now make sense without the rest of the sentence.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "pictures",
+   "lesson": "pictures",
+   "title": "Pictures and alt text",
+   "intro": "<p>A <strong>picture</strong> is written like a link, with <code>!</code> in front. The square brackets hold the <strong>alt text</strong>, which describes the picture for people who cannot see it. The round brackets hold the <strong>file name</strong>. Type the file name exactly, with the same capital letters and the same ending.</p>",
+   "terms": [
+    {
+     "term": "Picture",
+     "say": "An image on the page. Type ! and then write it like a link."
+    },
+    {
+     "term": "Alt text",
+     "say": "Words that describe a picture for people who cannot see it."
+    },
+    {
+     "term": "File name",
+     "say": "The name of the picture file. Type it exactly, with its ending, such as .jpg."
+    }
+   ],
+   "steps": [
+    "Type <code>!</code>, then <code>[</code>.",
+    "Say what is in the picture, then type <code>]</code>.",
+    "Type the file name in round brackets, such as <code>(sunset.jpg)</code>.",
+    "Press Run. If you see words and no picture, check the file name."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-picture-parts.svg",
+     "alt": "The three parts of a picture. In ![Sun setting over the sea](sunset.jpg), the ! means show a picture, the words in square brackets are the alt text and the name in round brackets is the file name. The page shows a picture of the sun setting over the sea, with a small boat."
+    },
+    {
+     "src": "markdown-course/md-alt-text.svg",
+     "alt": "Two times when alt text helps. A screen reader reads the words Sun setting over the sea out loud to a person who cannot see the picture. When the picture file is missing, the page shows the same words in its place."
+    }
+   ],
+   "example": {
+    "title": "a picture with a sentence",
+    "intro": "<p>Click <strong>Try it</strong>. Change the picture to <code>rocket.png</code>, and change the alt text to match.</p>",
+    "code": [
+     "![Smiling blue robot](robot.png)",
+     "",
+     "My robot can dance."
+    ],
+    "explain": [
+     "The <code>!</code> shows the picture instead of a link.",
+     "The alt text says what the robot looks like.",
+     "The blank line starts a new paragraph under the picture."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "[Blue robot](robot.png)",
+     "why": "There is no ! at the start, so you get a link to the file.",
+     "right": "![Blue robot](robot.png)"
+    },
+    {
+     "wrong": "![](robot.png)",
+     "why": "There is no alt text, so some people will not know what the picture shows.",
+     "right": "![Blue robot](robot.png)"
+    },
+    {
+     "wrong": "![Blue robot](my robot.png)",
+     "why": "There is a space in the file name. Rename the file with a dash, and use the new name.",
+     "right": "![Blue robot](my-robot.png)"
+    }
+   ],
+   "remember": [
+    "Start a picture with <code>!</code>. Without it, you get a link.",
+    "Describe what the picture shows in a few words.",
+    "Type the file name exactly, including capital letters."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show the picture",
+     "task": "<p>Change this link into a picture.</p>",
+     "starter": [
+      "[Tall green tree](tree.png)"
+     ],
+     "solution": [
+      "![Tall green tree](tree.png)"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The <code>!</code> goes straight before the first square bracket.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Describe it",
+     "task": "<p>Run this to see the picture. Then write better alt text.</p>",
+     "starter": [
+      "![picture](sunset.jpg)"
+     ],
+     "solution": [
+      "![Sunset with a small boat](sunset.jpg)"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your words can be different. Say what is in the picture.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A picture that is a link",
+     "task": "<p>Make the rocket picture a link to <code>https://example.com/space</code>.</p>",
+     "starter": [
+      "![Red rocket](rocket.png)"
+     ],
+     "solution": [
+      "[![Red rocket](rocket.png)](https://example.com/space)"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The whole picture goes where the link words usually go, inside the square brackets.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "reference-links",
+   "lesson": "reference-links",
+   "title": "Reference links",
+   "intro": "<p>A <strong>reference link</strong> keeps a long address out of your sentence. It has a short <strong>label</strong> in a second pair of square brackets. The <strong>address line</strong> has the same label, a colon and the address. It does not show on the page, so you can keep all of them at the bottom.</p>",
+   "terms": [
+    {
+     "term": "Reference link",
+     "say": "A link that uses a short label instead of the full address."
+    },
+    {
+     "term": "Label",
+     "say": "A short name that joins a link to its address."
+    },
+    {
+     "term": "Address line",
+     "say": "Holds the address for a label. It does not show on the page."
+    }
+   ],
+   "steps": [
+    "Type the words in square brackets.",
+    "Straight after them, type a label in square brackets, such as <code>[train]</code>.",
+    "At the bottom, leave a blank line.",
+    "Type the same label, a colon, a space and the address."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-reference-link.svg",
+     "alt": "How a reference link works. Take the [night train][train]. has the label train in its second pair of square brackets. An arrow goes from it to the address line at the bottom, [train]: https://example.com/train. The page shows Take the night train. with night train as a link. The address line is not on the page."
+    }
+   ],
+   "example": {
+    "title": "two links, one label",
+    "intro": "<p>Click <strong>Try it</strong>. Change the address at the bottom and press Run. Click both links: they both change.</p>",
+    "code": [
+     "Visit the [zoo][zoo].",
+     "",
+     "Book your [zoo tickets][zoo].",
+     "",
+     "[zoo]: https://example.com/zoo"
+    ],
+    "explain": [
+     "Both links have the label <code>zoo</code>.",
+     "The address is in one place, so it is easy to change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "[Zoo map][maps]\n\n[map]: https://example.com",
+     "why": "The labels are different: maps and map.",
+     "right": "[Zoo map][map]\n\n[map]: https://example.com"
+    },
+    {
+     "wrong": "[Zoo map][map]\n\n[map] https://example.com",
+     "why": "There is no colon after the label in the address line.",
+     "right": "[Zoo map][map]\n\n[map]: https://example.com"
+    },
+    {
+     "wrong": "[Zoo map][map]\n[map]: https://example.com",
+     "why": "There is no blank line above the address line, so it shows on the page.",
+     "right": "[Zoo map][map]\n\n[map]: https://example.com"
+    }
+   ],
+   "remember": [
+    "Use the same label in the link and in the address line.",
+    "Put a colon after the label in the address line.",
+    "Leave a blank line above the address lines."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the address line",
+     "task": "<p>Add an address line for the label <strong>menu</strong>. The address is <code>https://example.com/menu</code>.</p>",
+     "starter": [
+      "Read the [menu][menu]."
+     ],
+     "solution": [
+      "Read the [menu][menu].",
+      "",
+      "[menu]: https://example.com/menu"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Leave a blank line, then type the label, a colon and the address.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the address line",
+     "task": "<p>The brackets show on the page. Find the two mistakes in the last line.</p>",
+     "starter": [
+      "See the [boat times][boat].",
+      "",
+      "[boats] https://example.com/boat"
+     ],
+     "solution": [
+      "See the [boat times][boat].",
+      "",
+      "[boat]: https://example.com/boat"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The label must be <code>boat</code> in both places.</li><li>A colon goes after the label.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A picture with a label",
+     "task": "<p>Pictures can use labels too. Add the address line, so that the picture shows. The file is <code>tree.png</code>.</p>",
+     "starter": [
+      "![Tall green tree][tree]"
+     ],
+     "solution": [
+      "![Tall green tree][tree]",
+      "",
+      "[tree]: tree.png"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The address line holds the file name instead of a web address.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "jump-links",
+   "lesson": "jump-links",
+   "title": "Jump links",
+   "intro": "<p>A <strong>jump link</strong> goes to a heading on the same page. Its address is the <strong>heading address</strong>: <code>#</code>, then the heading in small letters, with <code>-</code> for each space and no marks such as <code>?</code>. A <strong>contents list</strong> is a list of jump links near the top. Jump links work in many apps, but not in all of them.</p>",
+   "terms": [
+    {
+     "term": "Jump link",
+     "say": "A link that goes to a heading on the same page."
+    },
+    {
+     "term": "Heading address",
+     "say": "A # and then the heading in small letters, with - for each space."
+    },
+    {
+     "term": "Contents list",
+     "say": "A list of jump links near the top of a page."
+    }
+   ],
+   "steps": [
+    "Find the heading, such as <code>## Where to eat?</code>",
+    "Write its words in small letters, with no <code>?</code>.",
+    "Change each space to <code>-</code> and put <code>#</code> at the start.",
+    "Put this in the round brackets: <code>[Where to eat](#where-to-eat)</code>."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-heading-address.svg",
+     "alt": "How to make a heading address from ## Where to eat? in three steps. 1, use small letters: where to eat? 2, leave out marks such as the question mark: where to eat. 3, change each space to a dash and put # at the start: #where-to-eat."
+    },
+    {
+     "src": "markdown-course/md-jump-link.svg",
+     "alt": "A contents list with two jump links, What to see and Where to eat, at the top of a page. An arrow goes from the Where to eat link down to the heading Where to eat, lower on the same page."
+    }
+   ],
+   "example": {
+    "title": "a short contents list",
+    "intro": "<p>Click <strong>Try it</strong>. Add a section called <code>## How to play</code>, and add its jump link to the list.</p>",
+    "code": [
+     "# Card Games",
+     "",
+     "- [What you need](#what-you-need)",
+     "",
+     "## What you need",
+     "",
+     "A pack of cards."
+    ],
+    "explain": [
+     "The heading What you need has the address <code>#what-you-need</code>.",
+     "The address has one <code>#</code>, even when the heading has two."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "[Eat](#Where-To-Eat)\n\n## Where to eat",
+     "why": "The address has capital letters. Use small ones.",
+     "right": "[Eat](#where-to-eat)\n\n## Where to eat"
+    },
+    {
+     "wrong": "[Eat](#where to eat)\n\n## Where to eat",
+     "why": "The address has spaces, so the brackets show on the page.",
+     "right": "[Eat](#where-to-eat)\n\n## Where to eat"
+    },
+    {
+     "wrong": "[Eat](##where-to-eat)\n\n## Where to eat",
+     "why": "The address has two # signs. Use only one.",
+     "right": "[Eat](#where-to-eat)\n\n## Where to eat"
+    }
+   ],
+   "remember": [
+    "Use small letters, and <code>-</code> for each space.",
+    "Leave out marks such as <code>?</code> and <code>!</code>.",
+    "If you change a heading, change its jump link too."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Jump to Food",
+     "task": "<p>Make the first line a jump link to the heading.</p>",
+     "starter": [
+      "Food",
+      "",
+      "## Food"
+     ],
+     "solution": [
+      "[Food](#food)",
+      "",
+      "## Food"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The address has a small f.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The heading changed",
+     "task": "<p>The heading has new words, so the link does not work. Fix the link.</p>",
+     "starter": [
+      "[Prices](#prices)",
+      "",
+      "## How much is it?"
+     ],
+     "solution": [
+      "[Prices](#how-much-is-it)",
+      "",
+      "## How much is it?"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The address must match the heading. The link words can stay the same.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Make a contents list",
+     "task": "<p>Add a contents list with a link to each heading.</p>",
+     "starter": [
+      "# My Club",
+      "",
+      "## When we meet",
+      "",
+      "## What we do"
+     ],
+     "solution": [
+      "# My Club",
+      "",
+      "- [When we meet](#when-we-meet)",
+      "- [What we do](#what-we-do)",
+      "",
+      "## When we meet",
+      "",
+      "## What we do"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each bullet holds one jump link.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
