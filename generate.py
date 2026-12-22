@@ -2477,6 +2477,11 @@ def blog_label(post):
     return f'{category}, {post["minutes"]} min read'
 
 
+def keep_hyphens(text):
+    """Keeps a short hyphenated word such as Best-Selling on one line in a heading."""
+    return re.sub(r"\b[A-Za-z0-9]{2,8}-[A-Za-z]{2,8}\b", r'<span class="lx-nb">\g<0></span>', text)
+
+
 def story_card(href, image, alt, title, meta, text, root="", kind="card", level=3, day=None):
     """One news week or article: photo, title, one line of details, summary. The whole card is the link.
     kind: "card" (grid), "lead" (large, photo beside the text) or "row" (small photo on the left).
@@ -2484,7 +2489,7 @@ def story_card(href, image, alt, title, meta, text, root="", kind="card", level=
     picture = (f'<img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" loading="lazy" decoding="async">' if image else
                f'<span class="story-day" aria-hidden="true"><b>{day.day}</b>{day.strftime("%B")}</span>')
     return (f'<article class="story story--{kind}"><div class="story-pic">{picture}</div><div class="story-body">'
-            f'<h{level} class="story-title"><a href="{href}">{esc(title)}</a></h{level}>'
+            f'<h{level} class="story-title"><a href="{href}">{keep_hyphens(esc(title))}</a></h{level}>'
             + (f'<p class="story-meta">{esc(meta)}</p>' if meta else "") + f'<p class="story-text">{esc(text)}</p></div></article>')
 
 
@@ -2501,8 +2506,16 @@ def landing_foot(crumb, pager=""):
     return f'<div class="lx-foot"><div class="lx-in">{pager}<p class="breadcrumb breadcrumb--bottom">{crumb}</p></div></div>'
 
 
+def landing_page(top, sections, side, foot, side_class=""):
+    """A whole landing page: the band and tabs, then the sections on the left with the sticky side card on the right (desktop),
+    then the foot. Same two columns as a lesson page (.lesson-layout)."""
+    return (f'<div class="lx lx-top">{top}</div>\n<div class="lesson-layout{side_class}">\n<div class="lx lx-main">{sections}</div>\n{side}</div>\n'
+            f'<div class="lx">{foot}</div>')
+
+
 def landing_tabs(items, label):
-    """The row of section links under the band: (href, name, count, is current)."""
+    """The section links under the band on phones and tablets, in rows that wrap: (href, name, count, is current).
+    Hidden from 1024px, where the side card holds the same links."""
     rows = "".join(f'<a class="lx-tab" href="{href}"{" aria-current=" + chr(34) + "page" + chr(34) if here else ""}>{esc(name)}'
                    + (f' <span class="lx-tab-n">{n}</span>' if n else "") + '</a>' for href, name, n, here in items)
     return f'<nav class="lx-tabs" aria-label="{label}"><div class="lx-in">{rows}</div></nav>'
@@ -3378,14 +3391,16 @@ def news_story_titles(body):
     return [(f"story-{n}", re.search(r"<h2>(.*?)</h2>", story, re.S).group(1)) for n, story in enumerate(NEWS_STORY.findall(body), 1)]
 
 
-def news_side(items, current=None, stories=(), label="Tech News"):
+def news_side(items, current=None, stories=(), label="Tech News", index=False, others=()):
     """The right-hand column of a weekly page: two separate cards.
     1. "News archive" (first): a link to every weekly page, newest first, grouped under month headings. The newest
        NEWS_VISIBLE weeks show; the rest sit under "Show more weeks", grouped by year (one <details> per year),
        so it works without JavaScript and stays short as the weeks grow. It scrolls away with the page.
     2. "This week's stories" (last): the headlines of this page, as links. This is the sticky card (the lesson-page
        .unit-box), so it stays in view while the reader moves down the page. A sticky card must be the last one in the
-       column, otherwise the cards after it slide up underneath it."""
+       column, otherwise the cards after it slide up underneath it.
+    index=True is the section landing page: the archive is the only card, so it is the sticky one, and its last line links to
+    the other news section (`others`: (href, name) pairs)."""
     def row(item):
         d = item["date"]
         label = esc(f"{d.day} {d.strftime('%B')}")   # the month heading above gives the year
@@ -3426,10 +3441,11 @@ def news_side(items, current=None, stories=(), label="Tech News"):
         week_card = ('<div class="unit-box news-week-box">\n'
                      '<h2 class="unit-box-title" id="news-week-title">This week\'s stories</h2>\n'
                      f'<ul class="unit-list news-stories">{links}</ul>\n</div>\n')
-    back = f'<p class="unit-back"><a href="index.html">All {label}</a></p>\n'
+    back = ("".join(f'<p class="unit-back"><a href="{href}">{name}</a></p>\n' for href, name in others) if index
+            else f'<p class="unit-back"><a href="index.html">All {label}</a></p>\n')
     return (
         f'<aside class="lesson-side" aria-label="{label} menus">\n'
-        f'<div class="unit-box news-box">\n'
+        f'<div class="unit-box news-box{" news-box--sticky" if index else ""}">\n'
         '<h2 class="unit-box-title" id="unit-box-title">News archive</h2>\n'
         f'{by_month(shown)}\n{more}\n'
         f'{back}'
@@ -3478,29 +3494,9 @@ def news_page_content(item, items, key="news"):
     )
 
 
-def news_weeks_list(items):
-    """Every week as a date link, newest first, under its month. Weeks after the newest NEWS_VISIBLE sit under one fold per year."""
-    def months(chunk):
-        out = []
-        for item in chunk:
-            name = item["date"].strftime("%B %Y")
-            if not out or out[-1][0] != name:
-                out.append((name, []))
-            out[-1][1].append(f'<a href="{item["id"]}.html" aria-label="{esc(item["title"])}">{item["date"].day}</a>')
-        return "".join(f'<div class="week-month"><h3>{name}</h3><p>{"".join(links)}</p></div>' for name, links in out)
-
-    older, years = items[NEWS_VISIBLE:], []
-    for item in older:
-        if not years or years[-1][0] != item["date"].year:
-            years.append((item["date"].year, []))
-        years[-1][1].append(item)
-    return (f'<div class="week-months">{months(items[:NEWS_VISIBLE])}</div>'
-            + "".join(f'<details class="lx-more"><summary>Earlier weeks in {year}</summary><div class="week-months">{months(chunk)}</div></details>' for year, chunk in years))
-
-
 def news_index_content(items, key="news"):
-    """The landing page of a news section: the band, the newest week with its headlines, the earlier weeks as cards,
-    then every week by date (News archive)."""
+    """The landing page of a news section: the band, the newest week with its headlines, the earlier weeks as cards.
+    The side card lists every week by date (News archive)."""
     section = NEWS_SECTIONS[key]
     label = section["label"]
     crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{label}</span>'
@@ -3522,11 +3518,10 @@ def news_index_content(items, key="news"):
             f'<div class="week-lead-body"><h3 class="story-title"><a href="{first["id"]}.html">{esc(first["title"])}</a></h3>'
             f'<p class="story-meta">{esc(long_date(first["start"]))} to {esc(long_date(first["end"]))}</p>'
             f'<ul class="headlines">{headlines}</ul></div></article>'
-            + (story_grid(cards, NEWS_INDEX_LATEST, "Show more weeks", "Show fewer weeks") if cards else "") + '</div></section>'
-            '<section class="lx-sec lx-sec--paper" aria-labelledby="news-archive"><div class="lx-in"><h2 id="news-archive">News archive</h2>'
-            f'{news_weeks_list(items)}</div></section>')
-    return (f'<div class="lx">{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"], whole=section.get("image_whole", False))}'
-            f'{tabs}{body}{landing_foot(crumb)}</div>')
+            + (story_grid(cards, NEWS_INDEX_LATEST, "Show more weeks", "Show fewer weeks") if cards else "") + '</div></section>')
+    others = [(f"../{k}/index.html", NEWS_SECTIONS[k]["label"]) for k in NEWS_SECTIONS if k in LIVE_SECTIONS and k != key]
+    return landing_page(f'{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"], whole=section.get("image_whole", False))}'
+                        f'{tabs}', body, news_side(items, None, (), label, index=True, others=others), landing_foot(crumb))
 
 
 def news_json_ld(item, key="news"):
@@ -3676,15 +3671,16 @@ def vga_landing_content():
     crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{VGA_LANDING["label"]}</span>'
     top10 = f'../{VGA_LANDING["category"]}/'
     about = "".join(f"<p>{esc(text)}</p>" for text in VGA_LANDING["body"])
-    return (
-        f'<div class="lx">{landing_band(crumb, VGA_LANDING["label"], esc(VGA_LANDING["intro"]), VGA_LANDING["image"], VGA_LANDING["image_alt"], VGA_LANDING["image_caption"], "../../")}'
-        f'{blog_tabs(VGA_LANDING["slug"], "../")}'
+    return landing_page(
+        f'{landing_band(crumb, VGA_LANDING["label"], esc(VGA_LANDING["intro"]), VGA_LANDING["image"], VGA_LANDING["image_alt"], VGA_LANDING["image_caption"], "../../")}'
+        f'{blog_tabs(VGA_LANDING["slug"], "../")}',
         '<section class="lx-sec" aria-labelledby="vga-series"><div class="lx-in"><div class="series">'
         f'<a class="series-pic" href="{top10}index.html" tabindex="-1" aria-hidden="true"><img src="../../{category["image"]}" alt="" width="720" height="540"></a>'
         f'<div class="series-body"><h2 id="vga-series"><a href="{top10}index.html">{esc(category["label"])}</a></h2>'
         f'<p class="story-meta">{plural(len(posts), "article")}</p>{about}'
         f'<a class="lx-btn lx-btn--solid" href="{top10}index.html">See every console</a></div></div>'
-        f'{vga_console_cards(posts, top10)}</div></section>{landing_foot(crumb)}</div>'
+        f'{vga_console_cards(posts, top10)}</div></section>',
+        blog_side(VGA_LANDING["slug"], "../"), landing_foot(crumb), " lx-layout--blog"
     )
 
 
@@ -4521,16 +4517,30 @@ def bc_section_text(section):
     return "<p>" + "</p><p>".join(esc(p) for p in parts) + "</p>"
 
 
-def blog_categories_card(prefix=""):
-    """The Blog categories card at the top of the right-hand column on the timeline pages: every category, with its article count."""
+def blog_categories_card(prefix="", current="", sticky=False):
+    """The Blog categories card in the right-hand column of the Blog landing pages (sticky there) and the timeline pages:
+    every category and timeline with its number of pages. `current` is the section being viewed."""
     rows = []
+    links = []
     for key, category in BLOG_CATEGORIES.items():
-        count = sum(1 for p in BLOG["posts"] if p["category"] == key)
         landing = key == VGA_LANDING["category"]   # shown as Video Game Articles, linking to its landing page
-        label = f'{esc(VGA_LANDING["label"] if landing else category["label"])} ({count or "soon"})'
-        rows.append(f'<li><a href="{prefix}{VGA_LANDING["slug"] if landing else key}/index.html">{label}</a></li>')
-    return ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="blog-box-title">Blog categories</h2>\n'
-            f'<ul class="unit-list">{"".join(rows)}</ul>\n<p class="unit-back"><a href="{prefix}index.html">All Blog</a></p>\n</div>\n')
+        links.append((VGA_LANDING["slug"] if landing else key, VGA_LANDING["label"] if landing else category["label"],
+                      sum(1 for p in BLOG["posts"] if p["category"] == key)))
+        if landing and current in (key, VGA_LANDING["slug"]):   # its Top 10 page has a row of its own
+            links.append((key, category["label"], links[-1][2]))
+    links += [(tl["slug"], tl["title"], len(tl["entries"])) for tl in live_timelines()]
+    for folder, name, count in links:
+        label = f'{esc(name)} ({count or "soon"})'
+        rows.append(f'<li><span class="unit-current" aria-current="page">{label}</span></li>' if folder == current
+                    else f'<li><a href="{prefix}{folder}/index.html">{label}</a></li>')
+    back = f'<p class="unit-back"><a href="{prefix}index.html">All Blog</a></p>\n' if prefix else ""
+    return (f'<div class="unit-box news-box{" news-box--sticky" if sticky else ""}">\n<h2 class="unit-box-title" id="blog-box-title">Blog categories</h2>\n'
+            f'<ul class="unit-list">{"".join(rows)}</ul>\n{back}</div>\n')
+
+
+def blog_side(current="", prefix=""):
+    """The right-hand column of a Blog landing page. Hidden on phones and tablets, where the tabs hold the same links."""
+    return f'<aside class="lesson-side" aria-label="Blog menu">\n{blog_categories_card(prefix, current, sticky=True)}</aside>\n'
 
 
 def blog_index_content():
@@ -4549,12 +4559,12 @@ def blog_index_content():
         for href, image, alt, name, n, text in sections)
     hero = next((p for p in BLOG["posts"] if p["id"] == BLOG_HERO["post"]), BLOG["posts"][0])
     caption = f'Pictured: {BLOG_HERO["caption"]}, from <a href="{blog_url(hero).removeprefix("blog/")}">{esc(hero["title"])}</a>'
-    return (
-        f'<div class="lx">{landing_band(crumb, "Blog", BLOG_INTRO, BLOG_HERO["image"], BLOG_HERO["alt"], caption)}'
-        f'{blog_tabs()}'
+    return landing_page(
+        f'{landing_band(crumb, "Blog", BLOG_INTRO, BLOG_HERO["image"], BLOG_HERO["alt"], caption)}'
+        f'{blog_tabs()}',
         f'<section class="lx-sec lx-sec--paper" id="categories" aria-labelledby="blog-cats"><div class="lx-in"><h2 id="blog-cats">Categories</h2><div class="shelves">{categories}</div></div></section>'
-        f'<section class="lx-sec" aria-labelledby="blog-latest"><div class="lx-in"><h2 id="blog-latest">Latest articles</h2>{blog_stories(BLOG["posts"], "../", lambda p: blog_url(p).removeprefix("blog/"))}</div></section>'
-        f'{landing_foot(crumb)}</div>'
+        f'<section class="lx-sec" aria-labelledby="blog-latest"><div class="lx-in"><h2 id="blog-latest">Latest articles</h2>{blog_stories(BLOG["posts"], "../", lambda p: blog_url(p).removeprefix("blog/"))}</div></section>',
+        blog_side(), landing_foot(crumb), " lx-layout--blog"
     )
 
 
@@ -4596,12 +4606,12 @@ def blog_category_content(key):
         if first:
             foot_links.append(("next", "Next", first["title"], f'{first["id"]}.html'))
     about = "".join(f"<p>{esc(text)}</p>" for text in category.get("body", []))
-    return (
-        f'<div class="lx">{landing_band(crumb, category["label"], esc(category["intro"]), category["image"], category["image_alt"], category["image_caption"], "../../", whole=category.get("image_whole", False))}'
-        f'{blog_tabs(key, "../")}'
+    return landing_page(
+        f'{landing_band(crumb, category["label"], esc(category["intro"]), category["image"], category["image_alt"], category["image_caption"], "../../", whole=category.get("image_whole", False))}'
+        f'{blog_tabs(key, "../")}',
         f'<section class="lx-sec" aria-labelledby="cat-articles"><div class="lx-in"><h2 id="cat-articles">Articles</h2>{listing}{link}</div></section>'
-        f'<section class="lx-sec lx-sec--paper" aria-labelledby="cat-about"><div class="lx-in about-cols"><h2 id="cat-about">About these articles</h2><div>{about}</div></div></section>'
-        f'{landing_foot(crumb, landing_pager(foot_links))}</div>'
+        f'<section class="lx-sec lx-sec--paper" aria-labelledby="cat-about"><div class="lx-in about-cols"><h2 id="cat-about">About these articles</h2><div>{about}</div></div></section>',
+        blog_side(key, "../"), landing_foot(crumb, landing_pager(foot_links)), " lx-layout--blog"
     )
 
 
@@ -5023,7 +5033,7 @@ def timeline_side(tl, current=None):
         for e in tl["entries"])
     back = '<p class="unit-back"><a href="index.html">See the whole timeline</a></p>\n' if current else ""
     return ('<aside class="lesson-side" aria-label="Blog and timeline menu">\n'
-            f'{blog_categories_card("../")}'
+            f'{blog_categories_card("../", "" if current else tl["slug"])}'
             '<div class="unit-box news-box news-box--sticky tl-side-box">\n'
             f'<h2 class="unit-box-title" id="unit-box-title">{tl["title"]}</h2>\n'
             f'<ol class="unit-list tl-side">{rows}</ol>\n{back}</div>\n</aside>\n')
