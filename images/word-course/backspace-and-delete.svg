@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The word plaant with the cursor in the middle, between the two letters a. Backspace removes the a before the cursor. Delete removes the a after the cursor. Both ways the word becomes plant</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which letter goes?</text>
+  <text x="320" y="74" font-size="20" text-anchor="middle" fill="#b91c1c" xml:space="preserve">The red line is the cursor</text>
+  <rect x="188" y="112" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="208" y="147" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">p</text>
+  <rect x="232" y="112" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="252" y="147" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">l</text>
+  <rect x="276" y="112" width="40" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="296" y="147" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a</text>
+  <rect x="320" y="112" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="340" y="147" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a</text>
+  <rect x="364" y="112" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="384" y="147" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">n</text>
+  <rect x="408" y="112" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="428" y="147" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">t</text>
+  <rect x="316" y="102" width="4" height="70" fill="#dc2626"/>
+  <rect x="20" y="116" width="130" height="50" rx="8" fill="#475569"/>
+  <rect x="20" y="112" width="130" height="50" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="85.0" y="144.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Backspace</text>
+  <text x="478" y="134" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The letter</text>
+  <text x="478" y="160" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">before it</text>
+  <path d="M298 212V182" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <text x="298" y="238" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">goes</text>
+  <path d="M20 256H620" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="188" y="290" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="208" y="325" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">p</text>
+  <rect x="232" y="290" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="252" y="325" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">l</text>
+  <rect x="276" y="290" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="296" y="325" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a</text>
+  <rect x="320" y="290" width="40" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="340" y="325" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a</text>
+  <rect x="364" y="290" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="384" y="325" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">n</text>
+  <rect x="408" y="290" width="40" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="428" y="325" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">t</text>
+  <rect x="316" y="280" width="4" height="70" fill="#dc2626"/>
+  <rect x="20" y="294" width="130" height="50" rx="8" fill="#475569"/>
+  <rect x="20" y="290" width="130" height="50" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="85.0" y="322.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Delete</text>
+  <text x="478" y="312" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The letter</text>
+  <text x="478" y="338" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">after it</text>
+  <path d="M340 390V360" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <text x="340" y="414" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">goes</text>
+  <text x="320" y="458" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Both ways you get: plant</text>
+</svg>

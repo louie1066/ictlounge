@@ -1,0 +1,679 @@
+{
+ "title": "Section 1 Notes: Meet Word",
+ "summary": "Detailed notes for Word Basic Section 1: what a word processor is, the Word window, typing and word wrap, moving the cursor, fixing mistakes, undo and redo, and saving, with diagrams, pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-word-processor-is",
+   "lesson": "what-a-word-processor-is",
+   "title": "What a word processor is",
+   "intro": "<p>A word processor is a program for writing. You type on a page on the screen, and you can change anything you wrote without starting again.</p><p>Microsoft Word is a word processor. Each letter, report or notice you make with it is a document.</p>",
+   "terms": [
+    {
+     "term": "Word processor",
+     "say": "A program for typing, changing and printing documents."
+    },
+    {
+     "term": "Document",
+     "say": "A file you make in Word, such as a letter or a report."
+    }
+   ],
+   "steps": [
+    "Open Word and choose a blank document.",
+    "Type your words. Do not worry about mistakes yet.",
+    "Read what you wrote and change anything you like.",
+    "Save the document, then print it or share it."
+   ],
+   "images": [
+    {
+     "src": "word-course/handwritten-vs-word.svg",
+     "alt": "Two versions of the same note. On paper, a wrong word is crossed out and the right word is squeezed in above it. In Word, the wrong word has been changed and the page looks clean",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Change one word",
+    "intro": "<p>The match is on Sunday, not Saturday. Change the day and watch the rest of the line move.</p>",
+    "doc": {
+     "paras": [
+      "The match is on Saturday at the big field. Bring a hat and some water."
+     ]
+    },
+    "explain": [
+     "Click just after the word Saturday and press <kbd>Backspace</kbd> until it has gone.",
+     "Type <strong>Sunday</strong>.",
+     "The words after it move to fit, so there is no gap."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing a whole letter again to fix one word",
+     "why": "A document can be changed as often as you like. Fix the word and keep the rest.",
+     "right": "Click beside the word and change it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change the animal",
+     "task": "<p>Change <strong>rabbit</strong> to <strong>hamster</strong>.</p>",
+     "starter": {
+      "paras": [
+       "My pet is a rabbit called Pepper."
+      ]
+     },
+     "solution": {
+      "paras": [
+       "My pet is a hamster called Pepper."
+      ]
+     },
+     "explain": "<p>Click after the t in rabbit, press Backspace six times and type hamster.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "New time, new place",
+     "task": "<p>The chess club has moved. It now meets at <strong>four</strong> in the <strong>library</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Chess club",
+        "lock": true
+       },
+       "We meet at three in the hall."
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Chess club",
+       "We meet at four in the library."
+      ]
+     },
+     "explain": "<p>Change <strong>three</strong> to four and <strong>hall</strong> to library. The other words stay.</p>"
+    }
+   ],
+   "remember": [
+    "You can change a document as many times as you like before you print or share it."
+   ]
+  },
+  {
+   "id": "the-word-window",
+   "lesson": "the-word-window",
+   "title": "The Word window",
+   "intro": "<p>The white page is where you write. The tools sit around it.</p><ul><li>The <strong>ribbon</strong> at the top holds buttons, sorted into tabs such as Home and Insert.</li><li>The <strong>cursor</strong> on the page shows where your typing will go.</li><li>The <strong>status bar</strong> at the bottom can show the page number and the word count.</li></ul>",
+   "terms": [
+    {
+     "term": "Ribbon",
+     "say": "The strip of tabs and buttons across the top of Word."
+    },
+    {
+     "term": "Cursor",
+     "say": "The blinking line that shows where your typing will appear."
+    },
+    {
+     "term": "Status bar",
+     "say": "The bar at the bottom that can show the page number and word count."
+    }
+   ],
+   "steps": [
+    "Look for the tabs at the top. Home has the tools you use most.",
+    "Click the page to put the cursor there.",
+    "Type a few words.",
+    "Look at the status bar to see how many words you have."
+   ],
+   "word": {
+    "mouse": "click the word count on the status bar to see more, such as the number of paragraphs.",
+    "note": "If you select some words first, the status bar counts only those words and shows the total too."
+   },
+   "images": [
+    {
+     "src": "word-course/word-window.svg",
+     "alt": "A drawing of the Word window with labels: the ribbon with tabs and buttons across the top, the white page, the cursor after the last word, and the status bar at the bottom that shows Page 1 of 1 and 6 words",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Watch the word count",
+    "intro": "<p>The page has 5 words. Add three more words and look at the status bar.</p>",
+    "doc": {
+     "paras": [
+      "The sky is very blue"
+     ]
+    },
+    "explain": [
+     "Click at the end of the line, type a space, and then your words.",
+     "The status bar counts up as you finish each word.",
+     "It counts words, not letters."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing without looking at the cursor",
+     "why": "Your words can land in the middle of another word.",
+     "right": "Click the right place first, then type"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "In the right place",
+     "task": "<p>Type <strong>Tom</strong> after the word <strong>brother</strong>, with a space before it.</p>",
+     "starter": {
+      "paras": [
+       "My brother plays the drums."
+      ]
+     },
+     "solution": {
+      "paras": [
+       "My brother Tom plays the drums."
+      ]
+     },
+     "explain": "<p>Click just after the r in brother, then type a space and Tom.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Exactly ten words",
+     "task": "<p>Add words to the end so the status bar shows <strong>10 words</strong>.</p>",
+     "starter": {
+      "paras": [
+       "On Sunday we went to the"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "On Sunday we went to the beach with our friends."
+      ]
+     },
+     "explain": "<p>The page starts with 6 words, so you need 4 more. Your words can be different from these.</p>"
+    }
+   ],
+   "remember": [
+    "The ribbon holds the tools.",
+    "The cursor shows where your typing will go."
+   ]
+  },
+  {
+   "id": "typing-and-word-wrap",
+   "lesson": "typing-and-word-wrap",
+   "title": "Typing, word wrap and Enter",
+   "intro": "<p>When a line is full, Word moves the next word down by itself. This is <strong>word wrap</strong>.</p><p>You press <kbd>Enter</kbd> only when you want a new <strong>paragraph</strong>. If you press it at the end of every line, the text looks broken as soon as the page or the words change.</p>",
+   "terms": [
+    {
+     "term": "Word wrap",
+     "say": "Word moves to the next line by itself when a line is full."
+    },
+    {
+     "term": "Paragraph",
+     "say": "A block of text that ends when you press Enter."
+    }
+   ],
+   "steps": [
+    "Type your first idea without pressing Enter. Let the lines wrap.",
+    "At the end of the idea, press <kbd>Enter</kbd> once.",
+    "Type your next idea. It is now a new paragraph."
+   ],
+   "word": {
+    "win": "Enter",
+    "mac": "Return",
+    "note": "Word usually leaves a small gap after each paragraph, so you do not need an empty line between them."
+   },
+   "images": [
+    {
+     "src": "word-course/word-wrap.svg",
+     "alt": "The same sentence on a wide page and on a narrow page. On the wide page it fills two lines. On the narrow page the words move down by themselves and fill four lines",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/enter-starts-a-paragraph.svg",
+     "alt": "Two pages. On the wrong page, Enter was pressed at the end of every line. On the right page, Enter was pressed once, at the end of the first paragraph, to start a second paragraph",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Good and bad line endings",
+    "intro": "<p>Click <strong>Narrow page</strong>. Then click <strong>¶</strong> to see where Enter was pressed.</p>",
+    "doc": {
+     "paras": [
+      "This paragraph was typed without pressing Enter, so it fits the page at any width.",
+      "This one was typed",
+      "with Enter on each line,",
+      "so it stays in short pieces."
+     ],
+     "resize": true
+    },
+    "explain": [
+     "The first paragraph wraps to fit the page.",
+     "The last three lines are three separate paragraphs, so they never join up.",
+     "The sign ¶ marks the end of each paragraph. It does not print."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Enter at the end of every line",
+     "why": "Each line becomes its own paragraph, with gaps in the wrong places.",
+     "right": "Enter at the end of each paragraph"
+    },
+    {
+     "wrong": "Enter twice between paragraphs",
+     "why": "Word usually leaves a small gap by itself, so the empty line is not needed.",
+     "right": "Enter once between paragraphs"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Join two lines",
+     "task": "<p>These two lines should be one sentence. Join them.</p>",
+     "starter": {
+      "paras": [
+       "The museum is closed",
+       "on Mondays."
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The museum is closed on Mondays."
+      ]
+     },
+     "explain": "<p>Click before the o in on, press Backspace, then type a space.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Split into two",
+     "task": "<p>This text has two ideas. Start a new paragraph before the word <strong>Dogs</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Cats sleep for much of the day. Dogs like a long walk."
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Cats sleep for much of the day.",
+       "Dogs like a long walk."
+      ]
+     },
+     "explain": "<p>Click just before the D in Dogs and press Enter. If a space is left at the end of the first paragraph, it does no harm.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Tidy the notice",
+     "task": "<p>Fix this notice so it has two paragraphs and no empty lines: one about the sale, one about the money.</p>",
+     "starter": {
+      "paras": [
+       "Our cake sale is",
+       "on Thursday at noon.",
+       "",
+       "The money goes to the animal",
+       "shelter."
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Our cake sale is on Thursday at noon.",
+       "The money goes to the animal shelter."
+      ]
+     },
+     "explain": "<p>Join lines 1 and 2, delete the empty line, then join the last two lines.</p>"
+    }
+   ],
+   "remember": [
+    "Let Word start new lines for you.",
+    "Press Enter only to start a new paragraph."
+   ]
+  },
+  {
+   "id": "moving-the-cursor-and-fixing-mistakes",
+   "lesson": "moving-the-cursor-and-fixing-mistakes",
+   "title": "Moving the cursor, Backspace and Delete",
+   "intro": "<p>To fix something, first move the cursor next to it. Then choose the right key: <kbd>Backspace</kbd> removes what is before the cursor and <kbd>Delete</kbd> removes what is after it.</p>",
+   "terms": [
+    {
+     "term": "Backspace",
+     "say": "The key that removes the character before the cursor."
+    },
+    {
+     "term": "Delete",
+     "say": "The key that removes the character after the cursor."
+    }
+   ],
+   "steps": [
+    "Find the wrong letter.",
+    "Click next to it, or use the arrow keys to get there.",
+    "If the letter is on the left of the cursor, press <kbd>Backspace</kbd>.",
+    "If it is on the right, press <kbd>Delete</kbd>.",
+    "Type the right letter if one is missing."
+   ],
+   "word": {
+    "win": "Ctrl + Home (start of the document)",
+    "mac": "Command + Home (on a MacBook, Command + Fn + Left arrow)",
+    "note": "For the end of the document, use <kbd>End</kbd> in place of <kbd>Home</kbd>. On a MacBook that is <kbd>Command</kbd> + <kbd>Fn</kbd> + <kbd>Right arrow</kbd>."
+   },
+   "images": [
+    {
+     "src": "word-course/moving-the-cursor.svg",
+     "alt": "Keys that move the cursor. The arrow keys move one letter or one line. Home and End go to the start and end of the line. Ctrl and Home go to the start of the document. Ctrl and End go to the end of the document",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/backspace-and-delete.svg",
+     "alt": "The word plaant with the cursor in the middle, between the two letters a. Backspace removes the a before the cursor. Delete removes the a after the cursor. Both ways the word becomes plant",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two ways to fix one letter",
+    "intro": "<p>Fix <strong>rainn</strong> with Backspace and <strong>ssnow</strong> with Delete.</p>",
+    "doc": {
+     "paras": [
+      "We had rainn on Monday and ssnow on Tuesday."
+     ]
+    },
+    "explain": [
+     "Click after the second n in rainn and press <kbd>Backspace</kbd>.",
+     "Click before the first s in ssnow and press <kbd>Delete</kbd>.",
+     "On a phone, use the Delete button under the page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Holding Backspace to go back to an old mistake",
+     "why": "It deletes all the good words on the way.",
+     "right": "Click next to the mistake, then fix it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One letter too many",
+     "task": "<p>Fix the two words with an extra letter.</p>",
+     "starter": {
+      "paras": [
+       "I like orangge juice and tooast."
+      ]
+     },
+     "solution": {
+      "paras": [
+       "I like orange juice and toast."
+      ]
+     },
+     "explain": "<p>Take one g out of orangge and one o out of tooast.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Start and end",
+     "task": "<p>Type <strong>Hello!</strong> as a new line at the top, and <strong>Goodbye!</strong> as a new line at the end.</p>",
+     "starter": {
+      "paras": [
+       "My name is Kofi."
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Hello!",
+       "My name is Kofi.",
+       "Goodbye!"
+      ]
+     },
+     "explain": "<p>Press Ctrl + Home, type Hello! and press Enter. Then press Ctrl + End, press Enter and type Goodbye!</p>"
+    }
+   ],
+   "remember": [
+    "Backspace removes the character before the cursor.",
+    "Delete removes the character after it."
+   ]
+  },
+  {
+   "id": "undo-and-redo",
+   "lesson": "undo-and-redo",
+   "title": "Undo and Redo",
+   "intro": "<p>Undo takes back the last thing you did. You can press it again and again to go back more steps. If you go back too far, Redo steps forward again.</p>",
+   "terms": [
+    {
+     "term": "Undo",
+     "say": "Takes back the last thing you did."
+    }
+   ],
+   "steps": [
+    "Something went wrong? Stop typing.",
+    "Press <kbd>Ctrl</kbd> + <kbd>Z</kbd>. Look at the page.",
+    "Not back far enough? Press it again.",
+    "Too far? Press <kbd>Ctrl</kbd> + <kbd>Y</kbd>."
+   ],
+   "word": {
+    "win": "Ctrl + Z",
+    "mac": "Command + Z",
+    "mouse": "click <strong>Undo</strong>, the curved arrow near the top of the window.",
+    "note": "Press it again to go back more steps. Undo cannot take back saving a file. To redo, press <kbd>Ctrl</kbd> + <kbd>Y</kbd> (on a Mac, <kbd>Command</kbd> + <kbd>Y</kbd>)."
+   },
+   "images": [
+    {
+     "src": "word-course/undo-and-redo.svg",
+     "alt": "Three steps of a shopping list: Milk, then Eggs added, then Rice added. Undo, Ctrl and Z, goes back one step at a time. Redo, Ctrl and Y, goes forward again",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Back and forward",
+    "intro": "<p>Three lines were typed one after the other. Click <strong>Undo</strong> twice, then <strong>Redo</strong> twice.</p>",
+    "doc": {
+     "paras": [
+      "Pack the tent",
+      "Pack the food",
+      "Pack the map"
+     ],
+     "history": [
+      [
+       "Pack the tent"
+      ],
+      [
+       "Pack the tent",
+       "Pack the food"
+      ]
+     ]
+    },
+    "explain": [
+     "Each Undo takes away the last line that is left.",
+     "Each Redo brings one line back.",
+     "Type something new after an Undo and the Redo button turns off."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Undo, then type, then Redo",
+     "why": "Once you type something new, there is nothing left to redo.",
+     "right": "Undo, then Redo straight away"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bring back the line",
+     "task": "<p>Someone just deleted the last line. Undo it.</p>",
+     "starter": {
+      "paras": [
+       "Feed the fish"
+      ],
+      "history": [
+       [
+        "Feed the fish",
+        "Water the plants"
+       ]
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Feed the fish",
+       "Water the plants"
+      ]
+     },
+     "explain": "<p>Click Undo once, or press Ctrl + Z.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "One step too far",
+     "task": "<p>Click <strong>Undo</strong> until the page stops changing. Then use <strong>Redo</strong> to get back to <strong>two</strong> lines.</p>",
+     "starter": {
+      "paras": [
+       "Red",
+       "Yellow",
+       "Purple"
+      ],
+      "history": [
+       [
+        "Red"
+       ],
+       [
+        "Red",
+        "Yellow"
+       ]
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Red",
+       "Yellow"
+      ]
+     },
+     "explain": "<p>Undo twice leaves only Red. Redo once brings back Yellow.</p>"
+    }
+   ],
+   "remember": [
+    "Press Ctrl + Z to undo.",
+    "Press Ctrl + Y to redo."
+   ]
+  },
+  {
+   "id": "saving-your-work",
+   "lesson": "saving-your-work",
+   "title": "Saving your work",
+   "intro": "<p>Saving keeps your document so you can open it again. Choose a clear name and a sensible folder the first time. After that, save often.</p><p>For a file kept in OneDrive, AutoSave can do this for you.</p>",
+   "terms": [
+    {
+     "term": ".docx",
+     "say": "The ending of a normal Word file name."
+    },
+    {
+     "term": "AutoSave",
+     "say": "Saves your changes for you while you work on a file kept online in OneDrive."
+    }
+   ],
+   "steps": [
+    "Press <kbd>Ctrl</kbd> + <kbd>S</kbd>.",
+    "Type a name that says what is in the file.",
+    "Choose the folder it belongs in.",
+    "Click Save. Word adds .docx for you.",
+    "Press <kbd>Ctrl</kbd> + <kbd>S</kbd> again after each bit of work."
+   ],
+   "word": {
+    "path": "File > Save As",
+    "win": "Ctrl + S",
+    "mac": "Command + S",
+    "note": "The first time you save, Word asks for a name and a place. After that, <kbd>Ctrl</kbd> + <kbd>S</kbd> saves the same file again. For a file in OneDrive, the menu says <strong>Save a Copy</strong> in place of Save As."
+   },
+   "images": [
+    {
+     "src": "word-course/file-name-and-folder.svg",
+     "alt": "A Documents folder with two folders inside it, School and Home. The file volcano-report.docx is in the School folder. The name volcano-report says what is in the file, and the ending .docx shows it is a Word file",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/autosave.svg",
+     "alt": "Two ways a file is saved. For a file on this computer, you save your changes with Ctrl and S. For a file in OneDrive, AutoSave is on and Word saves for you every few seconds",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Save, change, save again",
+    "intro": "<p>Save this page in Documents. Then type a word and look at the blue bar at the top. Save again.</p>",
+    "doc": {
+     "paras": [
+      "Shopping for the picnic: bread, cheese and grapes."
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "OneDrive - Home"
+      ],
+      "name": "Document1"
+     }
+    },
+    "explain": [
+     "After the first save, the bar shows the file name.",
+     "When you type, it says <strong>Changes not saved</strong> until you save again.",
+     "Use <strong>Save As</strong> to choose the OneDrive folder. Then your changes are saved for you."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Document1",
+     "why": "This name does not say what is in the file.",
+     "right": "picnic-shopping-list"
+    },
+    {
+     "wrong": "homework 3/4",
+     "why": "A file name on Windows cannot have a / in it.",
+     "right": "homework-3-april"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A clear name",
+     "task": "<p>Save this page with a name that says what is in it, in the <strong>Recipes</strong> folder.</p>",
+     "starter": {
+      "paras": [
+       "Pancakes: mix flour, eggs and milk."
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Recipes"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       "Pancakes: mix flour, eggs and milk."
+      ]
+     },
+     "explain": "<p>The words on the page stay the same. A good name is <strong>pancake-recipe</strong>. The blue bar should say <strong>Saved to Recipes</strong>.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Change it and save again",
+     "task": "<p>Save the page as <strong>bus-times</strong> in Documents. Then change <strong>8:10</strong> to <strong>8:25</strong> and save again.</p>",
+     "starter": {
+      "paras": [
+       "The first bus is at 8:10."
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "School"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       "The first bus is at 8:25."
+      ]
+     },
+     "explain": "<p>The second time, Ctrl + S saves straight away and does not ask for a name. The blue bar should not say <strong>Changes not saved</strong>.</p>"
+    }
+   ],
+   "remember": [
+    "Press Ctrl + S to save.",
+    "Give each file a name that says what is in it."
+   ]
+  }
+ ]
+}
