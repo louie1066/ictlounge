@@ -399,6 +399,96 @@ def section_3():
     write("css-colour-themes.svg", svg("Three colour themes for the same card. Day: dark blue text on pale yellow. Night: gold and white text on dark navy. Sea: dark teal text on light aqua. A colour theme is a small set of colours that work well together, and every text colour must be easy to read on its background", parts))
 
 
+def section_4():
+    SERIF, SANS, MONO = "Georgia, 'Times New Roman', serif", "Arial, Helvetica, sans-serif", "Consolas, 'DejaVu Sans Mono', monospace"
+
+    def t(x, y, s, size=20, family=SANS, fill=INK, extra="", anchor="middle"):
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{family}" fill="{fill}" text-anchor="{anchor}" {extra}>{s}</text>'
+
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    # 1. Font families and back-up fonts
+    parts = [head("Fonts and back-up fonts")]
+    for x, col, fam, name, say in [(20, AMBER, SERIF, "serif", "with feet"), (226, BLUE, SANS, "sans-serif", "no feet"),
+                                   (432, GREEN, MONO, "monospace", "same widths")]:
+        parts += [box(x, 64, 188, 160, col, rx=10), t(x + 94, 140, "Aa", 64, fam), t(x + 94, 184, name, 24, fam), t(x + 94, 212, say, 19)]
+    parts += [*code_panel(20, 246, 600, 58, [[("font-family", PROP), (": ", PUN), ("Verdana, Arial, sans-serif", VAL), (";", PUN)]], size=21)]
+    for i, (name, say) in enumerate([("Verdana", "1. try this"), ("Arial", "2. or this"), ("sans-serif", "3. or any like it")]):
+        x = 20 + i * 212
+        parts += [box(x, 336, 176, 62, PURPLE, rx=10), text(x + 88, 376, name, size=23, bold=True), text(x + 88, 430, say, size=19)]
+        if i < 2:
+            parts.append(arrow(f"M{x + 180} 367H{x + 208}", width=4))
+    write("css-font-families.svg", svg("Three kinds of font, serif, sans-serif and monospace, and the order of back-up fonts Verdana, Arial, sans-serif", parts))
+
+    # 2. Size units
+    parts = [head("Font size units"), text(320, 76, "Text around it: 20px. Whole page: 16px.", size=20, bold=True)]
+    for i, (code, px, how, col) in enumerate([("24px", 24, "always 24px", AMBER), ("1.5em", 30, "1.5 x 20 = 30px", BLUE),
+                                               ("150%", 30, "150% of 20 = 30px", GREEN), ("1.5rem", 24, "1.5 x 16 = 24px", PURPLE)]):
+        y = 94 + i * 94
+        parts += [box(20, y, 600, 82, col, rx=10), text(36, y + 50, code, size=26, bold=True, mono=True, anchor="start"),
+                  t(240, y + 41 + px * 0.35, "Hello", px), text(604, y + 50, how, size=20, anchor="end")]
+    write("css-size-units.svg", svg("Four font sizes. 24px is always 24 pixels. When the text around it is 20px, 1.5em and 150% are both 30px. 1.5rem uses the 16px page size, so it is 24px", parts))
+
+    # 3. Weight and style
+    parts = [head("Weight and style"), text(165, 86, "font-weight", size=23, bold=True, mono=True), text(475, 86, "font-style", size=23, bold=True, mono=True),
+             box(20, 104, 290, 150, AMBER, rx=10), t(165, 162, "Cat", 46, extra='font-weight="400"'), t(165, 224, "Cat", 46, extra='font-weight="700"'),
+             box(330, 104, 290, 150, BLUE, rx=10), t(475, 162, "Cat", 46), t(475, 224, "Cat", 46, extra='font-style="italic"'),
+             text(165, 286, "normal = 400", size=21), text(165, 318, "bold = 700", size=21),
+             text(475, 286, "normal (upright)", size=21), text(475, 318, "italic (slanted)", size=21),
+             *code_panel(20, 344, 600, 100, [[("font-weight", PROP), (": ", PUN), ("bold", VAL), (";", PUN)],
+                                            [("font-style", PROP), (": ", PUN), ("italic", VAL), (";", PUN)]], size=23)]
+    write("css-weight-style.svg", svg("font-weight sets how thick letters are: normal is 400 and bold is 700. font-style makes text upright or italic", parts))
+
+    # 4. Alignment and spacing
+    parts = [head("Alignment and spacing")]
+    for x, val, anchor, tx in [(20, "left", "start", 34), (226, "center", "middle", 320), (432, "right", "end", 606)]:
+        parts += [box(x, 64, 188, 120, BLUE, rx=10), text(x + 94, 212, val, size=22, bold=True, mono=True)]
+        for k, word in enumerate(["A short", "poem", "about cats"]):
+            parts.append(t(tx, 98 + k * 32, word, 21, anchor=anchor))
+    for x, label, gap in [(20, "line-height: 1", 22), (330, "line-height: 2", 40)]:
+        parts += [box(x, 232, 290, 130, AMBER, rx=10), text(x + 145, 390, label, size=21, bold=True, mono=True)]
+        for k, word in enumerate(["The sun is up.", "The sky is blue.", "Birds sing."]):
+            parts.append(t(x + 145, 262 + k * gap, word, 21))
+    parts += [t(165, 436, "SPACE", 30), t(475, 436, "SPACE", 30, extra='letter-spacing="10"'),
+              text(320, 470, "letter-spacing: 0 and 10px", size=19, mono=True)]
+    write("css-align-spacing.svg", svg("text-align puts text on the left, centre or right. A bigger line-height gives more room between lines. letter-spacing adds room between letters", parts))
+
+    # 5. Transform and decoration
+    parts = [head("Change case, add lines"), text(320, 76, "text-transform", size=23, bold=True, mono=True)]
+    for i, (val, out) in enumerate([("uppercase", "BIG NEWS"), ("lowercase", "big news"), ("capitalize", "Big News")]):
+        x = 20 + i * 206
+        parts += [box(x, 92, 188, 100, GREEN, rx=10), t(x + 94, 137, out, 27), text(x + 94, 174, val, size=19, mono=True)]
+    parts += [text(320, 230, "HTML stays: big news", size=21, bold=True), text(320, 278, "text-decoration", size=23, bold=True, mono=True)]
+    for i, (val, deco) in enumerate([("underline", "underline"), ("line-through", "line-through"), ("none", "none")]):
+        x = 20 + i * 206
+        parts += [box(x, 296, 188, 120, PURPLE, rx=10), t(x + 94, 346, "Home", 32, extra=f'text-decoration="{deco}"'), text(x + 94, 394, val, size=19, mono=True)]
+    parts.append(text(320, 456, "Links are underlined unless you use none.", size=20))
+    write("css-transform-decoration.svg", svg("text-transform shows text as uppercase, lowercase or capitalize without changing the HTML. text-decoration adds an underline or a line through, or removes lines with none", parts))
+
+    # 6. Text shadow
+    parts = [head("The parts of text-shadow"),
+             *code_panel(20, 62, 600, 58, [[("text-shadow", PROP), (": ", PUN), ("4px 4px 3px gray", VAL), (";", PUN)]], size=24)]
+    for i, (n, say, col) in enumerate([("4px", "right", AMBER), ("4px", "down", BLUE), ("3px", "blur", GREEN), ("gray", "colour", PURPLE)]):
+        x = 20 + i * 153
+        parts += [box(x, 138, 141, 86, col, rx=10), text(x + 70, 176, n, size=24, bold=True, mono=True), text(x + 70, 208, say, size=21)]
+    for x, shadow, label, blur in [(20, "3px 3px 0px", "no blur", 0), (330, "3px 3px 5px", "5px blur", 5)]:
+        parts += [box(x, 248, 290, 140, WHITE, rx=10), t(x + 145, 338, "Wow!", 70, extra=f'style="text-shadow: {shadow} #94a3b8" font-weight="bold"'),
+                  text(x + 145, 420, label, size=22, bold=True)]
+    parts.append(text(320, 462, "A minus number goes left or up.", size=20))
+    write("css-text-shadow.svg", svg("The parts of text-shadow: 4px right, 4px down, 3px blur and the colour gray. A shadow with no blur has a sharp edge and a shadow with blur has a soft edge", parts))
+
+    # 7. Text hierarchy
+    parts = [head("Text hierarchy: what to read first"), box(20, 62, 440, 390, WHITE, rx=12),
+             t(240, 132, "SPACE NEWS", 46, SERIF, extra='font-weight="bold"'),
+             t(240, 192, "A new trip to the Moon", 27, SERIF, extra='font-style="italic"'),
+             *[t(240, 248 + k * 32, s, 19) for k, s in enumerate(["The crew will fly round the", "Moon and then come home.",
+                                                                   "They will take photos and", "test the ship on the way."])]]
+    for y, n, say in [(116, "1", "headline"), (186, "2", "intro"), (296, "3", "story")]:
+        parts += [box(478, y - 28, 142, 58, AMBER, rx=10), text(549, y + 9, f"{n}. {say}", size=21, bold=True)]
+    write("css-text-hierarchy.svg", svg("A magazine page with a big bold headline, a smaller italic intro and small story text, numbered in the order you read them", parts))
+
+
 def web_layers():
     """The three layers of a web page (new file css-web-layers.svg): JavaScript on top, CSS in the middle, HTML at the bottom."""
     rows = [(70, AMBER, "JavaScript", "behaviour: what the page does", "A button that adds to a score"),
@@ -444,5 +534,6 @@ if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()
     web_layers()
     colour_names()
