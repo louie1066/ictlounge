@@ -85,4 +85,21 @@ p.text(240, 260, "ROLLBACK", 20, True)
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "Safe changes: rules and undo", 21, True)
 c.add(5, "section-5-safe-changes.svg", p)
 
+# 6 Designing a Database
+p = Pic("One messy table is split into three tidy tables, players, entries and events, and a crow's foot line joins the outer tables to the middle one")
+for r in range(3):
+    for k in range(4):
+        p.rect(120 + k * 60, 18 + r * 30, 60, 30, RED if r == 0 else WHITE, 0, 2)
+p.line("M240 118V144")
+for k, (name, col) in enumerate((("players", BLUE), ("entries", GREEN), ("events", PURPLE))):
+    x = 16 + k * 162
+    p.rect(x, 160, 124, 38, col); p.text(x + 62, 186, name, 20, True)
+    for r in range(2):
+        p.rect(x, 198 + r * 28, 124, 28, WHITE, 0, 2)
+p.line("M142 212H176", arrow=False); p.line("M338 212H304", arrow=False)
+for d in ("M164 212L178 200", "M164 212L178 224", "M316 212L302 200", "M316 212L302 224"):
+    p.line(d, arrow=False)
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "Design: tidy, linked tables", 21, True)
+c.add(6, "section-6-design.svg", p)
+
 c.patch()

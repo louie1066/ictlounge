@@ -124,13 +124,14 @@
     if ((g = /^\s*(BEGIN|COMMIT|ROLLBACK)\s+(\w+)/i.exec(stmt)) && g[2].toUpperCase() === w) { return { at: g.index + g[0].search(/\S/), html: "Put a semicolon after " + code(g[1].toUpperCase()) + ": " + code(g[1].toUpperCase() + ";") }; }
     if (/^\s*ROLL\s+BACK\b/i.test(stmt)) { return { at: stmt.search(/\S/), html: code("ROLLBACK") + " is one word." }; }
     if (/^\s*START\s+TRANSACTION\b/i.test(stmt)) { return { at: stmt.search(/\S/), html: "In SQLite, start a transaction with " + code("BEGIN;") }; }
+    if (w === "SELECT" && (g = /^\s*INSERT\b[\s\S]*?\bVALUES\s+SELECT\b/i.exec(stmt))) { return { at: g.index + g[0].search(/VALUES/i), html: "Take out " + code("VALUES") + ". " + code("INSERT ... SELECT") + " does not use it." }; }
     if (!/^\s*CREATE\s+TABLE\b/i.test(stmt)) { return null; }
     if ((g = /\bCHECK\s+([^\s(]\w*)/i.exec(stmt)) && g[1].toUpperCase() === w) { return { at: g.index, html: "The test after " + code("CHECK") + " goes in round brackets, like " + code("CHECK (stars <= 5)") + "." }; }
     if ((g = /\b(SETNULL|SET_NULL)\b/i.exec(stmt))) { return { at: g.index, html: code("SET NULL") + " is two words, with a space." }; }
     if ((g = /\bON\s+DELETE\b(?:(?!,)[\s\S])*?\bREFERENCES\b/i.exec(stmt))) { return { at: g.index, html: code("ON DELETE") + " goes after " + code("REFERENCES") + ", not before it." }; }
     if ((g = /,\s*(ON\s+DELETE|REFERENCES|CHECK\s*\([^)]*\)\s*,?\s*REFERENCES)\b/i.exec(stmt)) && (w === "ON" || w === "REFERENCES")) { return { at: g.index, html: "Take out the comma before " + code(w === "ON" ? "ON DELETE" : "REFERENCES") + ". It is part of the same column." }; }
     if (w === "DELETE" && (g = /\bREFERENCES\s+\w+\s*(?:\([^)]*\))?\s*DELETE\b/i.exec(stmt))) { return { at: g.index + g[0].search(/DELETE$/i), html: "Write " + code("ON DELETE") + ", with the word " + code("ON") + " first." }; }
-    if (word === "(" && (g = /[^\s,(]\s+UNIQUE\s*\(/i.exec(stmt))) { return { at: g.index + g[0].search(/UNIQUE/i), html: "Put a comma before " + code("UNIQUE") + ". A rule on two columns goes on its own, after the last column." }; }
+    if (word === "(" && (g = /[^\s,(]\s+(?:UNIQUE|PRIMARY\s+KEY)\s*\(/i.exec(stmt))) { return { at: g.index + g[0].search(/UNIQUE|PRIMARY/i), html: "Put a comma before " + code(/PRIMARY/i.test(g[0]) ? "PRIMARY KEY" : "UNIQUE") + ". A rule on two columns goes on its own, after the last column." }; }
     if ((g = /\b(UNIQUE|CHECK)\b/i.exec(stmt)) && g[1].toUpperCase() === w && /\(\s*$/.test(stmt.slice(0, g.index))) { return { at: g.index, html: "Write the columns first. A rule that starts with " + code(w) + " goes after the last column." }; }
     // A misspelt CHECK or REFERENCES: SQLite reads it as part of the column type and gets stuck at the word after the bracket
     var typo = /\b(\w+)(?:\s+(\w+))?\s*\(\s*(\w+)/g, guess = function (x) { return x && !KW_SET[x.toUpperCase()] ? closest(x.toUpperCase(), ["CHECK", "REFERENCES"]) : ""; };
@@ -402,6 +403,7 @@
       return { line: stmtLine, html: "A table called " + code(m[1]) + " already exists. Use another name, or press Reset database to start again." };
     }
     if ((m = /duplicate column name: (\w+)/i.exec(msg))) {
+      if (/^\s*ALTER\s+TABLE\b/i.test(sql.slice(at))) { return { line: stmtLine, html: "The table has a column called " + code(m[1]) + " already. Press Reset database to start again." }; }
       return { line: stmtLine, html: "Two columns are both called " + code(m[1]) + ". Give each column its own name." };
     }
     if (/AUTOINCREMENT is only allowed on an INTEGER PRIMARY KEY/i.test(msg)) {
@@ -412,6 +414,9 @@
     }
     if (/datatype mismatch/i.test(msg)) {
       return { line: stmtLine, html: "A value is the wrong type for its column, such as text in a whole-number primary key." };
+    }
+    if ((m = /table "?(\w+)"? has more than one primary key/i.exec(msg))) {
+      return { line: stmtLine, html: "A table has only one primary key. To use two columns, write " + code("PRIMARY KEY (first, second)") + " after the last column." };
     }
     if ((m = /(\d+) values for (\d+) columns/i.exec(msg))) {
       return { line: stmtLine, html: "You gave " + m[1] + " values for " + m[2] + " columns. Give one value for each column." };
