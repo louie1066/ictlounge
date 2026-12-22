@@ -1832,135 +1832,135 @@ html.js .print-btn {
   }
 }
 
-/* ---------- Previous and Next guide ----------
-   A teal-tinted box with a solid block arrow. The tint is mixed from the page's own teal and surface colours,
-   so it stays soft in light mode and deep in dark mode. */
+/* ---------- Previous and Next buttons ----------
+   Two compact buttons side by side at every width (Mark, 22 Dec 2026). Resting: the card colour with a thin accent outline.
+   Mouse over, keyboard focus or a press on a touch screen: the accent colour sweeps across from the arrow, the text turns
+   to the opposite colour and the arrow stretches in its own direction. Accent = --accent-cyan: slate blue in light mode, teal in dark mode. */
 
 .guide-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
   margin: 28px 0 8px;
 }
 
 .guide-nav-link {
-  display: flex;
+  --nav-fill: var(--accent-cyan);
+  --nav-on: #ffffff;                /* text on the filled button: 7.3:1 in light mode */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 10px;
   align-items: center;
-  gap: 14px;
-  flex: 1 1 15rem;
-  padding: 12px 16px;
-  border: 2px solid var(--accent-cyan);
-  background: var(--surface);                                   /* fallback for old browsers */
-  background: color-mix(in srgb, var(--accent-cyan) 14%, var(--surface));
+  align-content: start;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 55%, var(--surface));
+  border-radius: 4px;
+  background: var(--surface);
   color: var(--text);
   text-decoration: none;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* v277: a little stronger than v276; still lighter than the header */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
+:root:not([data-theme="light"]) .guide-nav-link { --nav-on: #0b2728; }
+
+/* The colour that sweeps across. It starts at the arrow's side. */
+.guide-nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--nav-fill);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.guide-nav-next::before { transform-origin: right; }
 
 .guide-nav-next {
-  justify-content: space-between;
+  grid-column: 2;                   /* a lone Next button keeps its place on the right */
+  grid-template-columns: minmax(0, 1fr) 20px;
   text-align: right;
 }
 
-/* Desktop: two equal columns, so a lone Previous or Next box keeps the same size as a pair. */
-@media (min-width: 1024px) {
-  .guide-nav {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .guide-nav-link {
-    flex: none;
-  }
-  .guide-nav-next:only-child {
-    grid-column: 2;
-  }
-}
-
-/* The text fills the box and hugs the arrow, so "Next guide" and the title line up on the right. */
-.guide-nav-next .guide-nav-text {
-  flex: 1 1 auto;
-  align-items: flex-end;
-  text-align: right;
-}
-
-.guide-nav-link:hover,
-.guide-nav-link:focus-visible {
-  background: color-mix(in srgb, var(--accent-cyan) 26%, var(--surface));
-}
-
-/* v276: the shadow disappears on hover and while pressed (mouse or touch), so the button looks pushed down. */
-.guide-nav-link:hover,
-.guide-nav-link:active {
-  box-shadow: none;
-}
+/* Phones: the arrow and the label share the first line, and the title has the full width under them. */
+.guide-nav-text { display: contents; }
+.guide-nav-title { grid-column: 1 / -1; grid-row: 2; }
+.guide-nav-arrow, .guide-nav-label { grid-row: 1; }
 
 .guide-nav-arrow {
-  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
   color: var(--accent-cyan);
+  transition: color 0.18s ease;
 }
+.arrow-stem, .arrow-head { transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.guide-nav-prev .arrow-stem { transform-origin: 20px 12px; }
+.guide-nav-next .arrow-stem { transform-origin: 4px 12px; }
 
-.guide-nav-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.guide-nav-label {
-  color: var(--text);   /* full text colour: the muted grey is too faint on the tinted box in dark mode */
-  opacity: 0.85;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
+.guide-nav-label { font-size: 0.85rem; line-height: 1.35; color: var(--text-muted); transition: color 0.18s ease; }
 .guide-nav-title {
+  margin-top: 4px;
+  font-size: 0.95rem;
   font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;             /* three lines at most, so a long title cannot make the buttons tall */
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: break-word;
 }
 
-/* Desktop and larger: bigger arrows (40px instead of 30px). */
-@media (min-width: 1024px) {
-  .guide-nav-arrow {
-    width: 40px;
-    height: 40px;
-  }
+.guide-nav-link:active,
+.guide-nav-link:focus-visible { color: var(--nav-on); border-color: var(--nav-fill); }
+.guide-nav-link:active::before,
+.guide-nav-link:focus-visible::before { transform: none; }
+.guide-nav-link:is(:active, :focus-visible) :is(.guide-nav-label, .guide-nav-arrow) { color: inherit; }
+.guide-nav-link:active::before { transition-duration: 0.12s; }   /* a press answers at once */
+.guide-nav-link:active { transform: scale(0.985); }
+.guide-nav-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@media (hover: hover) {
+  .guide-nav-link:hover { color: var(--nav-on); border-color: var(--nav-fill); }
+  .guide-nav-link:hover::before { transform: none; }
+  .guide-nav-link:hover :is(.guide-nav-label, .guide-nav-arrow) { color: inherit; }
 }
 
-/* Desktop and larger, with a mouse: when the pointer enters the box, the arrow bounces twice and finishes
-   pushed a little way in its own direction (left for Previous, right for Next). It stays there while the
-   pointer is over the box and slides back when the pointer leaves. Not used for visitors who ask for less motion. */
-@keyframes arrow-bounce-left {
-  0%   { transform: translateX(0); }
-  25%  { transform: translateX(-8px); }
-  50%  { transform: translateX(-2px); }
-  75%  { transform: translateX(-8px); }
-  100% { transform: translateX(-8px); }
+/* Tablet and up: the arrow sits beside both lines, and each button is only as wide as its text needs. */
+@media (min-width: 768px) {
+  .guide-nav { gap: 16px; }
+  .guide-nav-link { justify-self: start; column-gap: 14px; min-width: 200px; max-width: 100%; padding: 9px 16px 10px; }
+  .guide-nav-next { justify-self: end; }
+  .guide-nav-arrow { grid-row: 1 / span 2; }
+  .guide-nav-prev :is(.guide-nav-label, .guide-nav-title) { grid-column: 2; }
+  .guide-nav-next :is(.guide-nav-label, .guide-nav-title) { grid-column: 1; }
+  .guide-nav-next .guide-nav-arrow { grid-column: 2; }
+  .guide-nav-title { margin-top: 0; }
 }
 
-@keyframes arrow-bounce-right {
-  0%   { transform: translateX(0); }
-  25%  { transform: translateX(8px); }
-  50%  { transform: translateX(2px); }
-  75%  { transform: translateX(8px); }
-  100% { transform: translateX(8px); }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-nav-prev:is(:active, :focus-visible) .arrow-stem,
+  .guide-nav-next:is(:active, :focus-visible) .arrow-stem { transform: scaleX(1.35); }
+  .guide-nav-prev:is(:active, :focus-visible) .arrow-head { transform: translateX(-5px); }
+  .guide-nav-next:is(:active, :focus-visible) .arrow-head { transform: translateX(5px); }
 }
-
-@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .guide-nav-arrow {
-    transition: transform 0.25s ease;
-  }
-
-  /* The resting position on hover is the end of the bounce, so the arrow stays pushed out while hovered
-     and the transition above slides it back smoothly when the pointer leaves. */
-  .guide-nav-prev:hover .guide-nav-arrow {
-    transform: translateX(-8px);
-    animation: arrow-bounce-left 0.9s ease-in-out;
-  }
-
-  .guide-nav-next:hover .guide-nav-arrow {
-    transform: translateX(8px);
-    animation: arrow-bounce-right 0.9s ease-in-out;
-  }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .guide-nav-link:hover .arrow-stem { transform: scaleX(1.35); }
+  .guide-nav-prev:hover .arrow-head { transform: translateX(-5px); }
+  .guide-nav-next:hover .arrow-head { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-nav-link, .guide-nav-link::before { transition: none; }
+  .guide-nav-link:active { transform: none; }
 }
 
 @media print {
@@ -2562,16 +2562,6 @@ ol li::marker { color: #EF5D15; }
   margin-top: 28px;
 }
 .topic-title { margin-top: 16px; font-size: 1.1em; }
-
-/* Previous and next lesson buttons: the arrow moves towards its direction on hover or focus. */
-@media (prefers-reduced-motion: no-preference) {
-  .guide-nav-arrow { transition: transform 0.2s ease; }
-  /* v277: hover rests at the end of the arrow animation (8px), so the arrow finishes on its edge and does not jump back. */
-  .guide-nav-prev:hover .guide-nav-arrow { transform: translateX(-8px); }
-  .guide-nav-next:hover .guide-nav-arrow { transform: translateX(8px); }
-  .guide-nav-prev:focus-visible .guide-nav-arrow { transform: translateX(-4px); }
-  .guide-nav-next:focus-visible .guide-nav-arrow { transform: translateX(4px); }
-}
 
 /* Header panels: a course's sections in two columns, with the section names as labels. */
 @media (min-width: 768px) {

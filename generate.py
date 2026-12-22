@@ -1201,11 +1201,12 @@ PRINT_BUTTON = ('<button type="button" class="print-btn">'
                 '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" '
                 'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Print this guide</button>')
 
-# Solid block arrows for the Previous and Next guide boxes. Decorative: the link text says the same thing.
-ARROW_LEFT = ('<svg class="guide-nav-arrow" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" focusable="false">'
-              '<path d="M14 2 2 16l12 14v-8h16v-12H14z" fill="currentColor"/></svg>')
-ARROW_RIGHT = ('<svg class="guide-nav-arrow" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" focusable="false">'
-               '<path d="M18 2l12 14-12 14v-8H2v-12h16z" fill="currentColor"/></svg>')
+# Line arrows for the Previous and Next buttons. The head and the stem are separate, so the stem can stretch on hover
+# (css/styles.css, "Previous and Next buttons"). Decorative: the link text says the same thing.
+ARROW_LEFT = ('<svg class="guide-nav-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+              '<path class="arrow-stem" d="M20 12H5"/><path class="arrow-head" d="M11 5.5 4.5 12l6.5 6.5"/></svg>')
+ARROW_RIGHT = ('<svg class="guide-nav-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+               '<path class="arrow-stem" d="M4 12h15"/><path class="arrow-head" d="M13 5.5l6.5 6.5-6.5 6.5"/></svg>')
 
 
 def guide_content(guide, guides=()):

@@ -681,6 +681,10 @@
   openFromHash();
 })();
 
+/* iPhone and iPad only show a link's pressed style (:active) when the page listens for touches. This empty listener switches it on,
+   so the Previous and Next buttons fill with colour as soon as they are pressed. */
+document.addEventListener("touchstart", function () {}, { passive: true });
+
 /* Stop copying and pasting site content (applies to every page).
    Copy, cut, paste and the right-click menu are blocked everywhere except
    form fields and the search boxes, so visitors can still type and search. */
