@@ -6379,10 +6379,11 @@ def pc_before_you_start(course):
             lis = "".join(f'<li><label class="quiz-option"><input type="radio" name="sc-{n}" value="{k}"><span class="quiz-letter">{"ABCD"[k]}</span>'
                           f'<span class="quiz-text">{esc(t)}</span></label></li>' for k, t in enumerate(opts))
             qs += (f'<li class="xl-sc-q" data-answer="{pos}" data-skill="{esc(q["skill"])}" data-href="{esc(q["href"])}">'
-                   f'<p class="pc-ask">{esc(q["ask"])}</p><ul class="quiz-options">{lis}</ul><p class="xl-sc-fb" hidden></p></li>')
-        out += (f'<div class="xl-selfcheck" data-xl-selfcheck><h3 class="section-divider">Check what you know</h3><p>{check["intro"]}</p>'
+                   f'<p class="pc-ask">{esc(q["ask"])}</p><ul class="quiz-options">{lis}</ul><p class="quiz-feedback xl-sc-fb" hidden></p></li>')
+        # Open until the visitor closes it; js/excel-course.js remembers the choice in this browser
+        out += (f'<details class="xl-selfcheck" data-xl-selfcheck="{esc(course["slug"])}" open><summary><h3>Check what you know</h3></summary><p>{check["intro"]}</p>'
                 f'<ol class="xl-sc-list">{qs}</ol><p class="quiz-buttons"><button type="button" class="quiz-button" data-xl-sc-check>Check my answers</button></p>'
-                '<div class="xl-sc-result" role="status" aria-live="polite"></div></div>')
+                '<div class="xl-sc-result" role="status" aria-live="polite"></div></details>')
     return out
 
 
