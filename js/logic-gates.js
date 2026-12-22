@@ -72,6 +72,14 @@
     return "";
   }
 
+  // The same in a few words, for the popup shown when the mouse is over a gate.
+  function shortReason(type, a, b) {
+    var ones = a + b, zeroMeans = ones < 2 ? "at least one input is 0" : "both inputs are 1", oneMeans = ones ? "at least one input is 1" : "both inputs are 0";
+    return gateValue(type, a, b) + ": " + (type === "NOT" ? "the input is " + a
+      : type === "XOR" ? "the inputs are " + (a === b ? "the same" : "different")
+      : type === "AND" || type === "NAND" ? zeroMeans : oneMeans) + ".";
+  }
+
   function svg(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
     for (var k in attrs) { if (attrs.hasOwnProperty(k)) { e.setAttribute(k, attrs[k]); } }
@@ -268,6 +276,7 @@
       delButton.disabled = !selected;
       showResults();
       showWhy();
+      showTip();
     }
 
     function isSelected(kind, id) { return selected && selected.kind === kind && selected.id === id; }
@@ -590,6 +599,39 @@
         throw err;
       }
     }
+
+    // ---------- Popup when the mouse is over a gate (never for touch) ----------
+
+    var tip = el("div", "lg-tip"), tipGate = null;
+    tip.hidden = true;
+    tip.setAttribute("aria-hidden", "true");   // the drop-down under the board gives the same information to screen readers
+    stage.appendChild(tip);
+
+    function showTip() {
+      var g = tipGate && find(tipGate), box = g && board.querySelector('[data-item="' + g.id + '"] .lg-gate');
+      tip.hidden = !box || !!(drag && drag.moved);
+      if (tip.hidden) { return; }
+      var check = {};
+      treeOf(g.id, check);
+      var v = inPins(g).map(function (p, i) { var w = wireInto(g.id, i); return w ? valueOf(w.from, null, {}) : 0; });
+      tip.textContent = check.loop ? "This gate is part of a loop." : shortReason(g.type, v[0], v[1] || 0);
+      // Above the gate, or below it when there is no room; always inside the window.
+      var r = box.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      var above = r.top - h - 14;
+      tip.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+      tip.style.top = (above > 8 ? above : r.bottom + 14) + "px";
+    }
+    function hideTip() { tipGate = null; tip.hidden = true; }
+
+    board.addEventListener("pointerover", function (evt) {
+      if (evt.pointerType !== "mouse" || drag) { return; }
+      var itemEl = evt.target.closest("[data-item]"), it = itemEl && find(Number(itemEl.getAttribute("data-item")));
+      if (it && GATES.indexOf(it.type) !== -1) { tipGate = it.id; showTip(); } else { hideTip(); }
+    });
+    board.addEventListener("pointerleave", function () { if (!drag) { hideTip(); } });
+    frame.addEventListener("scroll", hideTip);
+    window.addEventListener("scroll", hideTip, { passive: true });
+    document.addEventListener("keydown", function (evt) { if (evt.key === "Escape") { hideTip(); } });
 
     // ---------- Mouse and touch ----------
 
