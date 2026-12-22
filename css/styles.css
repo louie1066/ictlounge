@@ -7509,6 +7509,7 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
 .bc-card { padding: 16px 20px; margin: 16px 0; }
 .bc-card h2 { margin-top: 0; }
 .bc-head h1 { margin-bottom: 4px; }
+.course-card.bc-head { margin-bottom: 16px; }     /* the same gap as the white cards on the rest of the site */
 
 .bc-app { position: relative; min-height: 470px; padding: 12px; margin: 16px 0; scroll-margin-top: calc(var(--brand-h) + 8px); }
 .bc-dots { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 10px; padding: 0; }
@@ -7661,7 +7662,7 @@ main .bc-small-button, main .bc-small-button:hover { color: var(--text); text-de
 .bc-sticker-art svg { width: 100%; height: 100%; }
 .bc-sticker-slot:not(.is-earned) .bc-sticker-art svg { filter: grayscale(1); opacity: .25; }
 .bc-sticker-slot.is-earned .bc-sticker-art { border-color: transparent; }
-.bc-sections { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+.bc-sections { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 16px; }
 .bc-sections li { margin: 0; }
 .bc-section-card { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border: 2px solid var(--border); border-radius: 16px;
   background: var(--bg); color: var(--text); text-decoration: none; }
@@ -8168,6 +8169,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   :root.nav-row-hidden .page-side.bc-side > .bc-side-sections { top: calc(var(--brand-h) + 6px); }
 }
 @media (max-width: 767.98px) { .bc-side-sections { display: none; } }
+@media (max-width: 1023.98px) { .course-card.bc-home { margin-bottom: 16px; } .page-side.bc-side { margin-top: 16px; padding-top: 0; border-top: 0; } }     /* one column: the same 16px gap before the side cards */
 /* The Pip landing card now sits inside .lesson (for the right-hand column), so keep its own look: no lesson h2 line or colour,
    the sticker grid without lesson bullets and indent, and the plain bullets in "For grown-ups". */
 .lesson .bc-home h2 { border-top: 0; padding-top: 0; margin-top: 0; color: var(--accent-cyan); }
