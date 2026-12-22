@@ -408,9 +408,116 @@ def section_3(alt):
     draw("js-dice.svg", alt["dice"], parts)
 
 
+def for_line(start, test, step):
+    """for ( start; test; step ) { as coloured pieces."""
+    return [("for ", "#c4b5fd"), ("(", PUN), (start, FN), ("; ", PUN), (test, "#fcd34d"), ("; ", PUN), (step, STR), (") {", PUN)]
+
+
+def section_4(alt):
+    hello = [("  ", PUN), *log([('"Hello"', STR)])]
+    parts = title("Five lines or one loop?")
+    parts += [text(165, 80, "Without a loop", size=22, bold=True, fill=RED[1]), text(475, 80, "With a loop", size=22, bold=True, fill=GREEN[1]),
+              *code_panel(20, 94, 290, 176, [hello[1:]] * 5, size=19, pad=14),
+              *code_panel(330, 94, 290, 176, [[("for ", "#c4b5fd"), ("(", PUN), ("let i = 1;", FN)], [("     i <= ", "#fcd34d"), ("5", NUM), ("; ", PUN), ("i++", STR), (") {", PUN)], hello, [("}", PUN)]], size=18, pad=18),
+              arrow("M165 274V302", width=4), arrow("M475 274V302", width=4),
+              box(20, 308, 600, 62, BLUE, rx=12), text(320, 346, "Both show Hello five times.", size=22, bold=True),
+              note(410, "For 100 times, write 100 lines ...", RED), note(444, "... or change one number in the loop.", GREEN)]
+    draw("js-why-loops.svg", alt["why"], parts)
+
+    parts = title("The three parts of a for loop")
+    line, cx = mono(320 - 15 * 18, 104, for_line("let i = 1", "i <= 3", "i++"), 30)
+    parts += ['<rect x="20" y="62" width="600" height="68" rx="12" fill="#0b1220"/>', line]
+    for a, b, x, col, name, code, l1, l2 in [(5, 13, 20, BLUE, "Start", "let i = 1", "makes the counter", "runs once"),
+                                             (16, 21, 224, AMBER, "Test", "i <= 3", "go round again?", "before every repeat"),
+                                             (24, 26, 428, GREEN, "Step", "i++", "adds 1 to i", "after every repeat")]:
+        mid = (cx(a) + cx(b)) / 2
+        parts += [f'<path d="M{cx(a) - 9:.0f} 116H{cx(b) + 9:.0f}" stroke="{col[0]}" stroke-width="4"/>',
+                  arrow(f"M{mid:.0f} 134V152H{x + 96}V172", color=col[1], width=4),
+                  box(x, 180, 192, 164, col, rx=12), text(x + 96, 216, name, size=25, bold=True, fill=col[1]),
+                  text(x + 96, 250, code, size=21, bold=True, mono=True), text(x + 96, 288, l1, size=19), text(x + 96, 318, l2, size=19)]
+    parts += [box(20, 362, 600, 52, PURPLE, rx=12), text(320, 395, "{ The code to repeat goes in here. }", size=21, bold=True),
+              note(452, "Semicolons go between the three parts.")]
+    draw("js-for-parts.svg", alt["parts"], parts)
+
+    parts = title("How a for loop runs")
+    parts += [box(30, 66, 220, 62, BLUE, rx=12), text(140, 105, "let i = 1", size=22, bold=True, mono=True), text(270, 104, "1. Start", size=21, bold=True, anchor="start", fill=BLUE[1]),
+              arrow("M140 130V160", width=4), *diamond(140, 226, 236, 124, ["i <= 3 ?"], 23), text(140, 312, "2. Test", size=21, bold=True, fill=AMBER[1]),
+              arrow("M260 226H374", width=4), text(314, 214, "true", size=20, bold=True, mono=True, fill=GREEN[1]),
+              box(382, 190, 238, 72, GREEN, rx=12), text(501, 222, "Run the block", size=22, bold=True), text(501, 249, "3. Block", size=19, bold=True, fill=GREEN[1]),
+              arrow("M501 264V318", width=4), box(382, 326, 238, 72, PURPLE, rx=12), text(501, 358, "i++", size=24, bold=True, mono=True), text(501, 387, "4. Step", size=19, bold=True, fill=PURPLE[1]),
+              arrow("M382 362H320V270H222", width=4), text(312, 350, "again", size=19, anchor="end"),
+              arrow("M140 322V382", width=4), text(128, 358, "false", size=20, bold=True, mono=True, fill=RED[1], anchor="end"),
+              box(30, 390, 220, 58, ("#f1f5f9", LINE), rx=12), text(140, 427, "Next line", size=22, bold=True)]
+    draw("js-for-flow.svg", alt["flow"], parts)
+
+    parts = title("Three ways to count")
+    for k, (col, name, code, nums) in enumerate([(BLUE, "Up", ("let i = 1", "i <= 5", "i++"), "12345"), (RED, "Down", ("let i = 5", "i >= 1", "i--"), "54321"),
+                                                 (GREEN, "In steps", ("let i = 0", "i < 9", "i += 2"), "02468")]):
+        y = 60 + k * 136
+        parts += [box(20, y, 600, 126, col, rx=12), text(38, y + 38, name, size=23, bold=True, anchor="start", fill=col[1]),
+                  *code_panel(160, y + 12, 446, 42, [for_line(*code)], size=21, pad=9)]
+        for n, d in enumerate(nums):
+            x = 90 + n * 115
+            parts += [f'<circle cx="{x}" cy="{y + 90}" r="24" fill="#ffffff" stroke="{col[1]}" stroke-width="3"/>', text(x, y + 98, d, size=24, bold=True)]
+            if n:
+                parts.append(arrow(f"M{x - 87} {y + 90}H{x - 33}", color=col[1], width=3))
+    draw("js-counting.svg", alt["counting"], parts)
+
+    parts = title("Trace table: adding 1 to 4")
+    parts += code_panel(20, 66, 280, 176, [kw("let", "total", "0"), [("for ", "#c4b5fd"), ("(", PUN), ("i", FN), (" from 1 to 4", COM), (") {", PUN)],
+                                           [("  total ", C_TEXT), ("+= ", PUN), ("i", FN), (";", PUN)], [("}", PUN)], log([("total", C_TEXT)])], size=18, pad=18)
+    parts += [*card(20, 262, 280, 96, AMBER, "total += i;", ["old total + i"], True), *card(20, 374, 280, 76, GREEN, "Console: 10", [])]
+    for x, w, head, col in [(324, 110, "i", BLUE), (434, 186, "total", GREEN)]:
+        parts += [f'<rect x="{x}" y="66" width="{w}" height="54" fill="{col[1]}" stroke="{LINE}" stroke-width="2"/>', text(x + w / 2, 102, head, size=23, bold=True, mono=True, fill="#ffffff")]
+        for n, v in enumerate(["start", "1", "2", "3", "4"] if head == "i" else ["0", "0 + 1 = 1", "1 + 2 = 3", "3 + 3 = 6", "6 + 4 = 10"]):
+            y = 120 + n * 66
+            parts += [f'<rect x="{x}" y="{y}" width="{w}" height="66" fill="{"#ffffff" if n % 2 else "#f1f5f9"}" stroke="{LINE}" stroke-width="2"/>', text(x + w / 2, y + 41, v, size=22, bold=bool(n))]
+    draw("js-trace-total.svg", alt["trace"], parts)
+
+    parts = title("How a while loop runs")
+    parts += [box(30, 62, 250, 54, BLUE, rx=12), text(155, 97, "let coins = 0;", size=21, bold=True, mono=True),
+              arrow("M155 118V142", width=4), *diamond(155, 210, 290, 126, ["coins < 10 ?"], 22),
+              arrow("M302 210H366", width=4), text(334, 196, "true", size=20, bold=True, mono=True, fill=GREEN[1]),
+              *card(374, 160, 246, 104, GREEN, "coins += 4;", ["the update"], True),
+              arrow("M497 264V304H234V252", width=4), text(372, 330, "ask again", size=20),
+              arrow("M155 275V322", width=4), text(142, 306, "false", size=20, bold=True, mono=True, fill=RED[1], anchor="end"),
+              box(30, 330, 250, 50, ("#f1f5f9", LINE), rx=12), text(155, 363, "Loop ends", size=21, bold=True)]
+    for n, v in enumerate(["0", "4", "8", "12"]):
+        x = 210 + n * 100
+        parts += [box(x - 34, 402, 68, 54, RED if n == 3 else GREEN, rx=10), text(x, 438, v, size=24, bold=True)]
+        if n:
+            parts.append(arrow(f"M{x - 64} 429H{x - 42}", width=3))
+    parts += [text(100, 437, "coins:", size=22, bold=True, mono=True), text(582, 437, "stop", size=20, bold=True, fill=RED[1])]
+    draw("js-while-flow.svg", alt["while"], parts)
+
+    parts = title("A loop with an if inside")
+    parts += [text(320, 78, "The loop counts 1 to 6", size=21, bold=True, fill=BLUE[1]), box(140, 176, 360, 62, AMBER, rx=12), text(320, 215, "i % 2 === 0 ?", size=24, bold=True, mono=True)]
+    for n in range(6):
+        x, even = 70 + n * 100, n % 2
+        parts += [box(x - 32, 92, 64, 52, BLUE, rx=10), text(x, 127, str(n + 1), size=25, bold=True)]
+    parts += [arrow("M320 146V170", width=4), arrow("M210 240V282", width=4), arrow("M430 240V282", width=4),
+              text(196, 268, "true", size=20, bold=True, mono=True, fill=GREEN[1], anchor="end"), text(446, 268, "false", size=20, bold=True, mono=True, fill=RED[1], anchor="start"),
+              box(20, 290, 290, 128, GREEN, rx=12), text(165, 326, "Shown", size=22, bold=True, fill=GREEN[1]), text(165, 384, "2   4   6", size=32, bold=True),
+              box(330, 290, 290, 128, RED, rx=12), text(475, 326, "Skipped", size=22, bold=True, fill=RED[1]), text(475, 384, "1   3   5", size=32, bold=True),
+              note(454, "The if is checked again on every repeat.")]
+    draw("js-loop-if.svg", alt["filter"], parts)
+
+    parts = title("Endless loop or break?")
+    parts += [box(20, 60, 290, 352, RED, rx=12), text(165, 96, "Endless loop", size=23, bold=True, fill=RED[1]),
+              *code_panel(34, 112, 262, 142, [kw("let", "n", "1"), [("while ", "#c4b5fd"), ("(", PUN), ("n > 0", "#fcd34d"), (") {", PUN)], [("  n++", STR), (";", PUN)], [("}", PUN)]], size=20, pad=14),
+              text(165, 294, "1, 2, 3, 4, 5 ...", size=24, bold=True), text(165, 336, "n > 0 is always true,", size=20), text(165, 364, "so it never ends.", size=20),
+              box(330, 60, 290, 352, GREEN, rx=12), text(475, 96, "break", size=23, bold=True, fill=GREEN[1], mono=True),
+              *code_panel(344, 112, 262, 142, [[("if ", "#c4b5fd"), ("(", PUN), ("i === 4", "#fcd34d"), (") {", PUN)], [("  break", "#c4b5fd"), (";", PUN)], [("}", PUN)], log([("i", FN)])], size=20, pad=14),
+              text(475, 294, "1, 2, 3, stop", size=24, bold=True), text(475, 336, "When i is 4, break", size=20), text(475, 364, "ends the loop.", size=20),
+              note(450, "Every loop needs a way to end.")]
+    draw("js-endless-break.svg", alt["break"], parts)
+
+
 if __name__ == "__main__":
     from make_js_section2 import ALT as ALT2   # noqa: E402
     from make_js_section3 import ALT as ALT3   # noqa: E402 (after Section 2: section 3 swaps in its own ALT)
+    from make_js_section4 import ALT as ALT4   # noqa: E402
     section_1()
     section_2(ALT2)
     section_3(ALT3)
+    section_4(ALT4)

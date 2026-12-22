@@ -1,0 +1,788 @@
+{
+ "title": "Section 4 notes: Loops",
+ "summary": "Step-by-step notes for Section 4: why we use loops, for loops, counting up, down and in steps, running totals, while loops, loops with if inside, endless loops and break.",
+ "concepts": [
+  {
+   "id": "why-loops",
+   "lesson": "why-loops",
+   "title": "Why loops?",
+   "intro": "<p>A loop is code that runs again and again. You write the code once, and the loop repeats it. Each run through the code is called an iteration.</p>",
+   "terms": [
+    {
+     "term": "Loop",
+     "say": "Code that runs again and again."
+    },
+    {
+     "term": "Iteration",
+     "say": "One run through the code in a loop."
+    }
+   ],
+   "steps": [
+    "Find the lines you want to repeat.",
+    "Put them between <code>{</code> and <code>}</code>.",
+    "Choose the number of repeats.",
+    "Put lines that should run once after the <code>}</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-why-loops.svg",
+     "alt": "Five lines or one loop? Without a loop, console.log(\"Hello\"); is written five times. With a loop, it is written once inside for (let i = 1; i <= 5; i++). Both show Hello five times. For 100 times, change one number in the loop."
+    }
+   ],
+   "example": {
+    "title": "knocking on a door",
+    "intro": "<p>Press Run. Then change the 3 to 6.</p>",
+    "code": [
+     "for (let i = 1; i <= 3; i++) {",
+     "  console.log(\"Knock\");",
+     "}",
+     "console.log(\"Come in!\");"
+    ],
+    "explain": [
+     "Knock is inside the loop, so it is shown 3 times.",
+     "Come in! is outside, so it is shown once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for (let i = 1; i <= 3; i++) {\n  console.log(\"Hip\");\n  console.log(\"Hooray\");\n}",
+     "why": "Hooray should be shown once, so it must go after the closing bracket.",
+     "right": "for (let i = 1; i <= 3; i++) {\n  console.log(\"Hip\");\n}\nconsole.log(\"Hooray\");"
+    },
+    {
+     "wrong": "For (let i = 1; i <= 3; i++) {",
+     "why": "<code>for</code> has a small f.",
+     "right": "for (let i = 1; i <= 3; i++) {"
+    }
+   ],
+   "remember": [
+    "A loop saves you from writing the same line many times.",
+    "To change the number of repeats, you change one number, not many lines."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Drum roll",
+     "task": "<p>Show <code>Boom</code> 7 times.</p>",
+     "starter": [
+      "for (let i = 1; i <= 1; i++) {",
+      "  console.log(\"Boom\");",
+      "}"
+     ],
+     "solution": [
+      "for (let i = 1; i <= 7; i++) {",
+      "  console.log(\"Boom\");",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only one number needs to change.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Left, right",
+     "task": "<p>Show <code>Left</code> then <code>Right</code>, 3 times. Use only two console.log lines.</p>",
+     "starter": [
+      "// Left, right"
+     ],
+     "solution": [
+      "for (let i = 1; i <= 3; i++) {",
+      "  console.log(\"Left\");",
+      "  console.log(\"Right\");",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both lines go inside the block, so they repeat together.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A sandwich",
+     "task": "<p>Show <code>Bread</code>, then <code>Cheese</code> twice, then <code>Bread</code>.</p>",
+     "starter": [
+      "// Bread, cheese, cheese, bread"
+     ],
+     "solution": [
+      "console.log(\"Bread\");",
+      "for (let i = 1; i <= 2; i++) {",
+      "  console.log(\"Cheese\");",
+      "}",
+      "console.log(\"Bread\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Code can go before and after a loop.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "for-loops",
+   "lesson": "for-loops",
+   "title": "The for loop",
+   "intro": "<p>A <code>for</code> loop has three parts in its round brackets: the start makes a counter, the test decides whether to go round again, and the step changes the counter.</p>",
+   "terms": [
+    {
+     "term": "for loop",
+     "say": "Repeats a block, using a start, a test and a step."
+    },
+    {
+     "term": "Counter",
+     "say": "The variable that counts the repeats, often called <code>i</code>."
+    },
+    {
+     "term": "Step",
+     "say": "The part that changes the counter after each repeat."
+    }
+   ],
+   "steps": [
+    "Write <code>for ( )</code>.",
+    "Start: <code>let i = 1;</code>",
+    "Test: <code>i &lt;= 3;</code>",
+    "Step: <code>i++</code>",
+    "Put the code to repeat in <code>{ }</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-for-flow.svg",
+     "alt": "How a for loop runs. Start: let i = 1. Test: is i <= 3? If true, run the block, then do the step i++ and go back to the test. If false, the loop ends and JavaScript carries on with the next line."
+    }
+   ],
+   "example": {
+    "title": "floors in a lift",
+    "intro": "<p>Press Run. Then change the start to 0.</p>",
+    "code": [
+     "for (let i = 1; i <= 4; i++) {",
+     "  console.log(`Floor ${i}`);",
+     "}"
+    ],
+    "explain": [
+     "i is 1, 2, 3 and then 4.",
+     "When i is 5, the test is false and the loop ends."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for (let i = 1; i <= 3; i++); {\n  console.log(i);\n}",
+     "why": "The semicolon after the round bracket ends the loop too early.",
+     "right": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}"
+    },
+    {
+     "wrong": "for (let i = 1, i <= 3, i++) {",
+     "why": "Use semicolons between the three parts, not commas.",
+     "right": "for (let i = 1; i <= 3; i++) {"
+    }
+   ],
+   "remember": [
+    "The round brackets hold three parts: start, test and step.",
+    "Put semicolons between the three parts, but not after the closing round bracket.",
+    "JavaScript checks the test before every repeat. When it is false, the loop ends."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count to 6",
+     "task": "<p>Show the numbers 1 to 6.</p>",
+     "starter": [
+      "// 1 to 6"
+     ],
+     "solution": [
+      "for (let i = 1; i <= 6; i++) {",
+      "  console.log(i);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Show the counter, <code>i</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Page numbers",
+     "task": "<p>Show <code>Page 3</code>, <code>Page 4</code> and <code>Page 5</code>.</p>",
+     "starter": [
+      "// Pages 3 to 5"
+     ],
+     "solution": [
+      "for (let i = 3; i <= 5; i++) {",
+      "  console.log(`Page ${i}`);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The start does not have to be 1.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Square numbers",
+     "task": "<p>Show 1, 4, 9 and 16, which are 1 x 1, 2 x 2, 3 x 3 and 4 x 4.</p>",
+     "starter": [
+      "// Square numbers"
+     ],
+     "solution": [
+      "for (let i = 1; i <= 4; i++) {",
+      "  console.log(i * i);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can do maths with the counter.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "counting-up-down-steps",
+   "lesson": "counting-up-down-steps",
+   "title": "Counting up, down and in steps",
+   "intro": "<p>Change the three parts to count in a different way. Use <code>&gt;=</code> and <code>i--</code> to count down. Use <code>+=</code> to count in bigger steps.</p>",
+   "terms": [
+    {
+     "term": "Count down",
+     "say": "Start high and take 1 away each time."
+    },
+    {
+     "term": "+=",
+     "say": "Adds a number to a variable and stores the answer."
+    }
+   ],
+   "steps": [
+    "Choose the first number for the start.",
+    "Going up? Use <code>&lt;</code> or <code>&lt;=</code>.",
+    "Going down? Use <code>&gt;</code> or <code>&gt;=</code>.",
+    "Choose the step: <code>i++</code>, <code>i--</code>, <code>i += 2</code> or <code>i -= 2</code>.",
+    "Check the first and last numbers."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-counting.svg",
+     "alt": "Three ways to count. Up: i starts at 1, with i <= 5 and i++, and gives 1, 2, 3, 4, 5. Down: i starts at 5, with i >= 1 and i--, and gives 5, 4, 3, 2, 1. In steps: i starts at 0, with i < 9 and i += 2, and gives 0, 2, 4, 6, 8."
+    }
+   ],
+   "example": {
+    "title": "counting in threes",
+    "intro": "<p>Press Run. Then change both 3s to 2.</p>",
+    "code": [
+     "for (let i = 3; i < 9; i += 3) {",
+     "  console.log(i);",
+     "}"
+    ],
+    "explain": [
+     "The console shows 3 and 6.",
+     "9 is not less than 9, so it is not shown."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for (let i = 5; i <= 1; i--) {",
+     "why": "5 &lt;= 1 is false at the start, so nothing runs. Use &gt;= to count down.",
+     "right": "for (let i = 5; i >= 1; i--) {"
+    },
+    {
+     "wrong": "for (let i = 0; i < 9; i + 2) {",
+     "why": "<code>i + 2</code> does not store the answer, so i never changes.",
+     "right": "for (let i = 0; i < 9; i += 2) {"
+    }
+   ],
+   "remember": [
+    "<code>i &lt;= 5</code> includes 5, but <code>i &lt; 5</code> stops at 4.",
+    "To count down, use <code>&gt;=</code> in the test and <code>i--</code> as the step.",
+    "<code>i += 5</code> means the same as <code>i = i + 5</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New Year",
+     "task": "<p>Count down from 10 to 1, then show <code>Happy New Year</code>.</p>",
+     "starter": [
+      "// Count down"
+     ],
+     "solution": [
+      "for (let i = 10; i > 0; i--) {",
+      "  console.log(i);",
+      "}",
+      "console.log(\"Happy New Year\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>i &gt; 0</code> and <code>i &gt;= 1</code> do the same job here.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Down in threes",
+     "task": "<p>Show 9, 6 and 3.</p>",
+     "starter": [
+      "// 9, 6, 3"
+     ],
+     "solution": [
+      "for (let i = 9; i > 0; i -= 3) {",
+      "  console.log(i);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>i &gt; 0</code> stops the loop before 0 is shown.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Doubles",
+     "task": "<p>Show 1, 2, 4 and 8. Multiply the counter by 2 as the step.</p>",
+     "starter": [
+      "// 1, 2, 4, 8"
+     ],
+     "solution": [
+      "for (let i = 1; i < 9; i *= 2) {",
+      "  console.log(i);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>i *= 2</code> means the same as <code>i = i * 2</code>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "adding-up",
+   "lesson": "adding-up",
+   "title": "Adding up in a loop",
+   "intro": "<p>A running total is a variable that grows each time the loop repeats. A trace table shows the value of each variable, step by step, so you can check your loop.</p>",
+   "terms": [
+    {
+     "term": "Running total",
+     "say": "A total that grows each time the loop repeats."
+    },
+    {
+     "term": "Trace table",
+     "say": "A table that shows the value of each variable, step by step."
+    }
+   ],
+   "steps": [
+    "Set <code>total</code> to 0 before the loop.",
+    "Add to it inside the loop with <code>+=</code>.",
+    "Show it after the loop.",
+    "Draw a trace table if the answer is wrong."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-trace-total.svg",
+     "alt": "A trace table for adding 1 to 4. At the start, total is 0. When i is 1, total is 1. When i is 2, total is 3. When i is 3, total is 6. When i is 4, total is 10. After the loop, the console shows 10."
+    }
+   ],
+   "example": {
+    "title": "a savings plan",
+    "intro": "<p>Press Run. Then change the weeks to 8.</p>",
+    "code": [
+     "let saved = 0;",
+     "for (let w = 1; w <= 5; w++) {",
+     "  saved += 3;",
+     "}",
+     "console.log(saved);"
+    ],
+    "explain": [
+     "3 is added on each of the 5 repeats.",
+     "The counter can have any name. Here it is w for week."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for (let i = 1; i <= 3; i++) {\n  let total = 0;\n  total += i;\n}",
+     "why": "The total goes back to 0 on every repeat.",
+     "right": "let total = 0;\nfor (let i = 1; i <= 3; i++) {\n  total += i;\n}"
+    },
+    {
+     "wrong": "total = i;",
+     "why": "This replaces the total. It does not add to it.",
+     "right": "total += i;"
+    }
+   ],
+   "remember": [
+    "Set the total to 0 before the loop, not inside it.",
+    "Show the total after the loop to see only the final answer.",
+    "Use a trace table to find mistakes."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add 1 to 6",
+     "task": "<p>Add the numbers 1 to 6 and show the total.</p>",
+     "starter": [
+      "let total = 0;"
+     ],
+     "solution": [
+      "let total = 0;",
+      "for (let i = 1; i <= 6; i++) {",
+      "  total += i;",
+      "}",
+      "console.log(total);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The total is 21.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Growing plant",
+     "task": "<p>A plant is 10 cm tall and grows 2 cm a day. Show its height after 7 days.</p>",
+     "starter": [
+      "let height = 10;"
+     ],
+     "solution": [
+      "let height = 10;",
+      "for (let d = 1; d <= 7; d++) {",
+      "  height += 2;",
+      "}",
+      "console.log(height);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A total does not have to start at 0. The answer is 24.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Multiply them",
+     "task": "<p>Multiply the numbers 1 to 5 together and show the answer.</p>",
+     "starter": [
+      "let answer = 1;"
+     ],
+     "solution": [
+      "let answer = 1;",
+      "for (let i = 1; i <= 5; i++) {",
+      "  answer = answer * i;",
+      "}",
+      "console.log(answer);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start at 1, because anything times 0 is 0. The answer is 120.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "while-loops",
+   "lesson": "while-loops",
+   "title": "while loops",
+   "intro": "<p>A <code>while</code> loop repeats as long as its condition is true. Use it when you do not know how many repeats you need. A line inside the loop must change the value being tested.</p>",
+   "terms": [
+    {
+     "term": "while loop",
+     "say": "Repeats a block as long as its condition is true."
+    },
+    {
+     "term": "Update",
+     "say": "A line in the loop that changes the value being tested."
+    }
+   ],
+   "steps": [
+    "Set the first value before the loop.",
+    "Write <code>while</code> and the condition in round brackets.",
+    "Write the code to repeat in <code>{ }</code>.",
+    "Add the update inside the loop.",
+    "Check that the condition can become false."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-while-flow.svg",
+     "alt": "How a while loop runs. Ask: is coins < 10? If true, run the block, which has the update coins += 4, then ask again. If false, the loop ends. coins goes 0, 4, 8, 12. 12 is not less than 10, so the loop stops."
+    }
+   ],
+   "example": {
+    "title": "climbing a hill",
+    "intro": "<p>Press Run. Then change the 30 to 45.</p>",
+    "code": [
+     "let height = 0;",
+     "while (height < 100) {",
+     "  height += 30;",
+     "  console.log(height);",
+     "}"
+    ],
+    "explain": [
+     "The console shows 30, 60, 90 and 120.",
+     "120 is not less than 100, so the loop ends."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "let n = 1;\nwhile (n < 5) {\n  console.log(n);\n}",
+     "why": "There is no update, so n is always 1 and the loop never ends.",
+     "right": "let n = 1;\nwhile (n < 5) {\n  console.log(n);\n  n++;\n}"
+    },
+    {
+     "wrong": "while n < 5 {",
+     "why": "The condition needs round brackets.",
+     "right": "while (n < 5) {"
+    }
+   ],
+   "remember": [
+    "Use <code>for</code> when you know how many repeats you need. Use <code>while</code> when you do not.",
+    "Something inside the loop must change the value being tested.",
+    "If the condition is false at the start, the block never runs."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Sweets",
+     "task": "<p>Take 1 from <code>sweets</code> until there are none. Show the number left each time.</p>",
+     "starter": [
+      "let sweets = 4;"
+     ],
+     "solution": [
+      "let sweets = 4;",
+      "while (sweets > 0) {",
+      "  sweets--;",
+      "  console.log(sweets);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows 3, 2, 1 and 0.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "How many weeks?",
+     "task": "<p>You save 8 coins a week. Show how many weeks it takes to have 50 or more.</p>",
+     "starter": [
+      "let coins = 0;",
+      "let weeks = 0;"
+     ],
+     "solution": [
+      "let coins = 0;",
+      "let weeks = 0;",
+      "while (coins < 50) {",
+      "  coins += 8;",
+      "  weeks++;",
+      "}",
+      "console.log(weeks);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>6 weeks gives 48, which is not enough. The answer is 7.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Heads",
+     "task": "<p>Toss a coin until it lands on heads. Count the tosses and show the number.</p>",
+     "starter": [
+      "let tosses = 0;",
+      "let heads = false;"
+     ],
+     "solution": [
+      "let tosses = 0;",
+      "let heads = false;",
+      "while (!heads) {",
+      "  tosses++;",
+      "  heads = Math.random() < 0.5;",
+      "}",
+      "console.log(tosses);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>Math.random() &lt; 0.5</code> gives <code>true</code> or <code>false</code>, about half the time each.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "loops-with-if",
+   "lesson": "loops-with-if",
+   "title": "Loops with if inside",
+   "intro": "<p>Put an <code>if</code> inside a loop to make a choice on every repeat. One block inside another is called nested. Use <code>%</code> to find even numbers and other multiples.</p>",
+   "terms": [
+    {
+     "term": "Nested",
+     "say": "One block placed inside another block."
+    },
+    {
+     "term": "Multiple",
+     "say": "A number in a times table. It divides with no remainder."
+    }
+   ],
+   "steps": [
+    "Write the loop first.",
+    "Put the <code>if</code> inside the loop's block.",
+    "Indent the inner block by two more spaces.",
+    "Close the <code>if</code> with <code>}</code>, then close the loop with <code>}</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-loop-if.svg",
+     "alt": "A loop with an if inside. The loop counts 1 to 6, and the if asks: is i % 2 === 0? For 2, 4 and 6 the answer is true, so they are shown. For 1, 3 and 5 it is false, so they are skipped."
+    }
+   ],
+   "example": {
+    "title": "the bus stops here",
+    "intro": "<p>Press Run. Then change the 3 to 2.</p>",
+    "code": [
+     "for (let i = 1; i <= 6; i++) {",
+     "  if (i % 3 === 0) {",
+     "    console.log(`Stop at ${i}`);",
+     "  }",
+     "}"
+    ],
+    "explain": [
+     "The remainder is 0 for 3 and 6.",
+     "Nothing is shown for the other numbers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for (let i = 1; i <= 4; i++) {\n  if (i > 2) {\n    console.log(i);\n}",
+     "why": "One closing bracket is missing.",
+     "right": "for (let i = 1; i <= 4; i++) {\n  if (i > 2) {\n    console.log(i);\n  }\n}"
+    },
+    {
+     "wrong": "if (i % 2 = 0) {",
+     "why": "Use === to compare.",
+     "right": "if (i % 2 === 0) {"
+    }
+   ],
+   "remember": [
+    "The <code>if</code> is checked again on every repeat.",
+    "<code>i % 2 === 0</code> is true for even numbers.",
+    "Each block needs its own closing curly bracket."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Big numbers",
+     "task": "<p>Count from 1 to 9, but show only the numbers above 6.</p>",
+     "starter": [
+      "for (let i = 1; i <= 9; i++) {",
+      "  console.log(i);",
+      "}"
+     ],
+     "solution": [
+      "for (let i = 1; i <= 9; i++) {",
+      "  if (i > 6) {",
+      "    console.log(i);",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The console shows 7, 8 and 9.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Odd or even",
+     "task": "<p>For 1 to 4, show <code>odd</code> or <code>even</code>.</p>",
+     "starter": [
+      "// Odd or even?"
+     ],
+     "solution": [
+      "for (let i = 1; i <= 4; i++) {",
+      "  if (i % 2 === 0) {",
+      "    console.log(\"even\");",
+      "  } else {",
+      "    console.log(\"odd\");",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One message is shown on every repeat.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Count the sixes",
+     "task": "<p>Roll a dice 100 times. Count the sixes and show how many there were.</p>",
+     "starter": [
+      "let sixes = 0;"
+     ],
+     "solution": [
+      "let sixes = 0;",
+      "const n = 100;",
+      "for (let i = 1; i <= n; i++) {",
+      "  let r = Math.random() * 6;",
+      "  let roll = Math.floor(r) + 1;",
+      "  if (roll === 6) {",
+      "    sixes++;",
+      "  }",
+      "}",
+      "console.log(sixes);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The answer changes each time. It is often between 10 and 24.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "endless-loops-and-break",
+   "lesson": "endless-loops-and-break",
+   "title": "Endless loops and break",
+   "intro": "<p>An endless loop never stops, because its test never becomes false. <code>break</code> ends a loop straight away. Use it inside an <code>if</code> to leave a loop early.</p>",
+   "terms": [
+    {
+     "term": "Endless loop",
+     "say": "A loop that never stops, because its test never becomes false."
+    },
+    {
+     "term": "break",
+     "say": "Ends the loop straight away."
+    }
+   ],
+   "steps": [
+    "Check that the step or update moves towards the end.",
+    "If a loop will not stop, press Stop.",
+    "To leave early, write an <code>if</code> inside the loop.",
+    "Put <code>break;</code> in the block of the <code>if</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-endless-break.svg",
+     "alt": "Endless loop or break? On the left, n starts at 1, the test is n > 0 and n goes up, so the test is always true and the loop never ends. On the right, break runs when i is 4, so the loop shows 1, 2 and 3 and then ends."
+    }
+   ],
+   "example": {
+    "title": "looking for a key",
+    "intro": "<p>Press Run. Then change the 3 to 7.</p>",
+    "code": [
+     "for (let i = 1; i <= 9; i++) {",
+     "  console.log(`Drawer ${i}`);",
+     "  if (i === 3) {",
+     "    console.log(\"Found it\");",
+     "    break;",
+     "  }",
+     "}"
+    ],
+    "explain": [
+     "The loop could reach 9, but the key is in drawer 3.",
+     "break ends the loop, so drawers 4 to 9 are not opened."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for (let i = 5; i >= 1; i++) {",
+     "why": "i goes up, so <code>i &gt;= 1</code> is always true. Count down with i--.",
+     "right": "for (let i = 5; i >= 1; i--) {"
+    },
+    {
+     "wrong": "while (true) {\n  n++;\n}",
+     "why": "<code>true</code> never becomes false. Add a break or use a real test.",
+     "right": "while (true) {\n  n++;\n  if (n === 5) {\n    break;\n  }\n}"
+    }
+   ],
+   "remember": [
+    "Check that the step moves the counter towards the end.",
+    "<code>break</code> ends the whole loop, not just the <code>if</code>.",
+    "If your code will not stop, press the Stop button."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix it",
+     "task": "<p>This loop never ends. Fix it so that it shows 3, 2 and 1.</p>",
+     "starter": [
+      "for (let i = 3; i > 0; i++) {",
+      "  console.log(i);",
+      "}"
+     ],
+     "solution": [
+      "for (let i = 3; i > 0; i--) {",
+      "  console.log(i);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The step was going the wrong way.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Stop at 5",
+     "task": "<p>Use <code>while (true)</code> to count 1, 2, 3, 4, 5, then <code>break</code>.</p>",
+     "starter": [
+      "let n = 1;"
+     ],
+     "solution": [
+      "let n = 1;",
+      "while (true) {",
+      "  console.log(n);",
+      "  if (n === 5) {",
+      "    break;",
+      "  }",
+      "  n++;",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The <code>if</code> is after the console.log, so 5 is still shown.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "First multiple",
+     "task": "<p>Find the first number above 50 that is a multiple of 7. Show it.</p>",
+     "starter": [
+      "let n = 51;"
+     ],
+     "solution": [
+      "let n = 51;",
+      "while (true) {",
+      "  if (n % 7 === 0) {",
+      "    break;",
+      "  }",
+      "  n++;",
+      "}",
+      "console.log(n);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>56 is 7 times 8.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
