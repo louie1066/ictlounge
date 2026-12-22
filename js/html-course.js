@@ -999,10 +999,13 @@
     var SQLC = /^sql-course(-[23])?$/.test(kit.course) && !!window.SqlRun, SR = window.SqlRun;
     if (SQLC) { JSC = true; }   // every console-mode part of the editor is shared; the SQL parts below check SQLC first
     var PAGEJS = JSC && !SQLC && !!(opts.files && Object.keys(opts.files).length);
-    var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : "") + (SQLC ? " hc-sql" : ""));
+    // Markdown Basic (data-course="markdown-course", read by js/md-run.js): the code is page.md. Run turns it into a page for the same
+    // preview (scripts stay off: sandbox=""). Extra parts: a Page / HTML switch over the preview, a Show spaces button, and long lines wrap.
+    var MDC = kit.course === "markdown-course" && !!window.MdRun, MR = window.MdRun;
+    var root = el("div", "ce py pc-editor pc-editor--html" + (MDC ? " hc-md ce--wrap" : "") + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : "") + (SQLC ? " hc-sql" : ""));
     // File tabs: opts.files holds the other files of the website ({ "styles.css": "...", "about.html": "..." }); opts.code is the
     // main page. files is null for a page on its own (every HTML Course 1 editor).
-    var mainName = opts.main || (SQLC ? "query.sql" : JSC && !PAGEJS ? "script.js" : "index.html");
+    var mainName = opts.main || (MDC ? "page.md" : SQLC ? "query.sql" : JSC && !PAGEJS ? "script.js" : "index.html");
     var files = null, cur = mainName, previewPage = mainName;
     if (opts.files && Object.keys(opts.files).length) {
       files = {};
@@ -1055,7 +1058,8 @@
     var picLabel = el("label", "quiz-button pdf-secondary hc-addpic", "Add picture");
     picLabel.htmlFor = picInput.id;
     picLabel.title = "Choose a picture from this device to use in your page";
-    var wantsPictures = !!(opts.task && opts.task.pictures) || (!JSC && /<img\b/i.test(opts.code || ""));
+    var PIC_CODE = MDC ? /!\[|<img\b/i : /<img\b/i;
+    var wantsPictures = !!(opts.task && opts.task.pictures) || (!JSC && PIC_CODE.test(opts.code || ""));
     picLabel.hidden = !wantsPictures;
     bar.appendChild(picInput);
     bar.appendChild(picLabel);
@@ -1066,14 +1070,14 @@
       submitBtn.type = "button";
       saveBtn = el("button", "quiz-button pdf-secondary", "Save");
       saveBtn.type = "button";
-      saveBtn.title = SQLC ? "Save your query as a .sql file on this device" : JSC ? "Save your code as a .js file on this device" : "Save your page as an .html file on this device";
+      saveBtn.title = SQLC ? "Save your query as a .sql file on this device" : JSC ? "Save your code as a .js file on this device" : MDC ? "Save your Markdown as a .md file on this device" : "Save your page as an .html file on this device";
       fileInput = el("input", "visually-hidden py-fileinput");
       fileInput.type = "file";
       fileInput.id = "hc-file-" + n;
-      fileInput.accept = SQLC ? ".sql,.txt,text/plain" : JSC ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain";
+      fileInput.accept = MDC ? ".md,.markdown,.txt,text/markdown,text/plain" : SQLC ? ".sql,.txt,text/plain" : JSC ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain";
       var upLabel = el("label", "quiz-button pdf-secondary py-open", "Upload");
       upLabel.htmlFor = fileInput.id;
-      upLabel.title = SQLC ? "Open a .sql file from this device" : JSC ? "Open a .js file from this device" : "Open an .html file from this device";
+      upLabel.title = MDC ? "Open a .md file from this device" : SQLC ? "Open a .sql file from this device" : JSC ? "Open a .js file from this device" : "Open an .html file from this device";
       bar.appendChild(submitBtn);
       bar.appendChild(saveBtn);
       bar.appendChild(fileInput);
@@ -1101,8 +1105,21 @@
 
     // A heading above the code box, the same height as the Preview heading, so the two boxes start on the same line
     var codeHead = el("div", "hc-colhead hc-codehead");
-    codeHead.appendChild(el("h3", "pc-label", "Your code"));
+    codeHead.appendChild(el("h3", "pc-label", MDC ? "Your Markdown" : "Your code"));
     root.appendChild(codeHead);
+    var showSpaces = false;
+    if (MDC) {   // Show spaces: every space in the code box as a dot, to see two spaces at the end of a line or how far a list is indented
+      var spaceBtn = el("button", "hc-goalbtn hc-spacebtn", "Show spaces");
+      spaceBtn.type = "button";
+      spaceBtn.setAttribute("aria-pressed", "false");
+      spaceBtn.title = "Show every space as a dot";
+      spaceBtn.addEventListener("click", function () {
+        showSpaces = !showSpaces;
+        spaceBtn.setAttribute("aria-pressed", showSpaces ? "true" : "false");
+        paint();
+      });
+      codeHead.appendChild(spaceBtn);
+    }
     var tabBar = null;
     if (files) {
       tabBar = el("div", "hc-filetabs");
@@ -1132,12 +1149,29 @@
     var pre = el("pre", "ce-highlight");
     pre.setAttribute("aria-hidden", "true");
     var area = el("textarea", "ce-area");
-    area.setAttribute("aria-label", SQLC ? (isTask ? "Your SQL query" : "Example SQL query") : JSC ? (isTask ? "Your JavaScript code" : "Example JavaScript code") : isTask ? "Your HTML code" : "Example HTML code");
+    area.setAttribute("aria-label", MDC ? (isTask ? "Your Markdown" : "Example Markdown") : SQLC ? (isTask ? "Your SQL query" : "Example SQL query") : JSC ? (isTask ? "Your JavaScript code" : "Example JavaScript code") : isTask ? "Your HTML code" : "Example HTML code");
     function labelArea() { if (files) { area.setAttribute("aria-label", (isTask ? "Your code: " : "Example code: ") + cur); } }
     ["spellcheck", "autocomplete", "autocapitalize", "autocorrect"].forEach(function (a) { area.setAttribute(a, a === "spellcheck" ? "false" : "off"); });
-    area.setAttribute("wrap", "off");
+    area.setAttribute("wrap", MDC ? "soft" : "off");
     wrap.appendChild(pre);
     wrap.appendChild(area);
+    // Markdown Basic: long lines wrap. An invisible copy (.ce-measure, as in the Python Editor) counts the rows each line takes, so the
+    // line numbers leave gaps. rows[i] is how many rows line i + 1 takes; rowsBefore(i) is how many rows come before it.
+    var rows = null, measure = null;
+    if (MDC) { measure = el("div", "ce-measure"); measure.setAttribute("aria-hidden", "true"); wrap.appendChild(measure); }
+    function rowsBefore(i) { return rows ? rows.slice(0, i).reduce(function (a, b) { return a + b; }, 0) : i; }
+    function countRows() {
+      var cs = getComputedStyle(area), padL = parseFloat(cs.paddingLeft) || 0, padR = parseFloat(cs.paddingRight) || 0;
+      var width = area.clientWidth - padL - padR;
+      if (width <= 0) { rows = null; return; }   // the step is hidden: measured when it shows (ResizeObserver below)
+      pre.style.paddingRight = (wrap.clientWidth - area.clientWidth + padR) + "px";
+      measure.style.width = width + "px";
+      ["fontFamily", "fontSize", "lineHeight", "letterSpacing", "tabSize"].forEach(function (k) { measure.style[k] = cs[k]; });
+      measure.innerHTML = area.value.split("\n").map(function (l) { return "<div>" + (escapeHtml(l) || " ") + "</div>"; }).join("");
+      var lh = parseFloat(cs.lineHeight) || 20;
+      rows = Array.prototype.map.call(measure.children, function (d) { return Math.max(1, Math.round(d.offsetHeight / lh)); });
+      measure.textContent = "";
+    }
     panel.appendChild(gutter);
     panel.appendChild(wrap);
     root.appendChild(panel);
@@ -1210,7 +1244,7 @@
       if (!kit.PHONE.matches || document.activeElement !== area || !kit.keyboardOpen()) { return; }
       var cs = getComputedStyle(area);
       var lh = parseFloat(cs.lineHeight) || 20;
-      var row = area.value.slice(0, area.selectionStart).split("\n").length - 1;
+      var row = rowsBefore(area.value.slice(0, area.selectionStart).split("\n").length - 1);
       var box = area.getBoundingClientRect();
       var lineTop = box.top + (parseFloat(cs.paddingTop) || 0) + row * lh - area.scrollTop;
       var y = kit.scrollFor({ top: lineTop - lh, bottom: lineTop + 2 * lh, height: 3 * lh }, floatSpacer ? bar.offsetHeight + 8 : 0);
@@ -1238,7 +1272,7 @@
     var help = el("div", "py-help pc-help hc-help");
     help.hidden = true;
     help.setAttribute("role", "status");
-    var helpTitle = el("h3", "py-help-title", "Check your code");
+    var helpTitle = el("h3", "py-help-title", MDC ? "Check your Markdown" : "Check your code");
     help.appendChild(helpTitle);
     var helpList = el("ul", "hc-help-list");
     help.appendChild(helpList);
@@ -1275,6 +1309,34 @@
     }
     var frameWrap = el("div", "hc-framewrap");
     frameWrap.appendChild(frame);
+    var mdHtml = null;
+    if (MDC) {   // Page | HTML: the finished page, or the HTML the Markdown made
+      mdHtml = el("pre", "hc-mdhtml");
+      mdHtml.id = "hc-mdhtml-" + n;
+      mdHtml.tabIndex = 0;
+      mdHtml.hidden = true;
+      frame.id = "hc-mdpage-" + n;
+      frameWrap.appendChild(mdHtml);
+      var viewBar = el("div", "hc-filetabs hc-mdviews");
+      viewBar.setAttribute("role", "tablist");
+      viewBar.setAttribute("aria-label", "What the preview shows");
+      var views = [["Page", frame], ["See the HTML", mdHtml]].map(function (v, k) {
+        var b = el("button", "hc-filetab", v[0]);
+        b.type = "button";
+        b.id = "hc-mdview-" + n + "-" + k;
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-controls", v[1].id);
+        b.setAttribute("aria-selected", k === 0 ? "true" : "false");
+        b.addEventListener("click", function () {
+          views.forEach(function (o) { o[0].setAttribute("aria-selected", o[0] === b ? "true" : "false"); o[1].hidden = o[0] !== b; });
+        });
+        viewBar.appendChild(b);
+        return [b, v[1]];
+      });
+      mdHtml.setAttribute("role", "tabpanel");
+      mdHtml.setAttribute("aria-labelledby", views[1][0].id);
+      previewHead.appendChild(viewBar);
+    }
     var cover = el("p", "hc-cover");   // "Press Run" before the first run, then "Loading..." for a moment after each Run
     frameWrap.appendChild(cover);
     var widthRow = null, widthNote = null, shownWidth = 0;
@@ -1373,7 +1435,8 @@
       }
     }
     if (!JSC || PAGEJS) {
-      previewBox.appendChild(el("p", "hc-preview-note", "This is how a browser shows your page. Press ▶ Run to see your latest code."));
+      previewBox.appendChild(el("p", "hc-preview-note", MDC ? "This is your Markdown as a finished page. Press ▶ Run to see your latest changes."
+        : "This is how a browser shows your page. Press ▶ Run to see your latest code."));
       if (conBlock) { previewBox.appendChild(conBlock); }
       outWrap.appendChild(previewBox);
     } else {
@@ -1427,11 +1490,12 @@
 
     var errorLines = [];
     function paint() {
-      pre.innerHTML = (SQLC ? SR.colour(area.value) : isCss(cur) ? colourCss(area.value) : isJs(cur) ? colourJs(area.value) : colourHtml(area.value)) + "\n";
+      if (MDC) { countRows(); }
+      pre.innerHTML = (MDC ? MR.colour(area.value, showSpaces) : SQLC ? SR.colour(area.value) : isCss(cur) ? colourCss(area.value) : isJs(cur) ? colourJs(area.value) : colourHtml(area.value)) + "\n";
       var count = area.value.split("\n").length, nums = [];
-      for (var i = 1; i <= count; i++) { nums.push(errorLines.indexOf(i) !== -1 ? "<span class=\"py-errline\">" + i + "</span>" : String(i)); }
+      for (var i = 1; i <= count; i++) { nums.push(errorLines.indexOf(i) !== -1 ? "<span class=\"py-errline\">" + i + "</span>" : String(i)); if (rows) { nums[i - 1] += "\n".repeat(rows[i - 1] - 1); } }
       gutter.innerHTML = nums.join("\n");
-      root.style.setProperty("--pc-lines", Math.max(6, Math.min(18, count + 1)));
+      root.style.setProperty("--pc-lines", Math.max(6, Math.min(18, rowsBefore(count) + 1)));
       sync();
     }
     function sync() {
@@ -1446,6 +1510,10 @@
         area.setRangeText(text, area.selectionStart, area.selectionEnd, "end");
         area.dispatchEvent(new Event("input", { bubbles: true }));
       }
+    }
+    if (MDC && window.ResizeObserver) {   // the box shows, or changes width: the rows are counted again
+      var areaWidth = 0;
+      new ResizeObserver(function () { if (area.clientWidth !== areaWidth) { areaWidth = area.clientWidth; paint(); } }).observe(area);
     }
     var escapeArmed = false;
     area.addEventListener("keydown", function (e) {
@@ -1473,6 +1541,7 @@
         var before = area.value.slice(lineStart, area.selectionStart);
         var indent = /^[ \t]*/.exec(before)[0];
         var open = /<([a-z][a-z0-9]*)\b[^>]*>\s*$/i.exec(before);
+        if (MDC) { open = null; }
         if (isJs(cur) || isCss(cur) || SQLC) { open = null; if (/[{([]\s*$/.test(before)) { indent += "  "; } }
         if (open && VOID.indexOf(open[1].toLowerCase()) === -1 && !/\/>\s*$/.test(before) &&
             !new RegExp("</" + open[1] + "\\s*>", "i").test(before)) { indent += "  "; }
@@ -1495,9 +1564,10 @@
       runNext(false);
       syncFiles();
       if (files && !isCss(cur)) { previewPage = cur; }
-      var page = files ? files[previewPage] : area.value;
+      var page = MDC ? MR.page(area.value) : files ? files[previewPage] : area.value;
+      if (mdHtml) { mdHtml.innerHTML = colourHtml(MR.toHtml(area.value)); }
       if (formBox) { formBox.hidden = true; }
-      frame.srcdoc = C2 ? buildPreview(page, files, pictures) : withBase(withPictures(withLinks(area.value), pictures));
+      frame.srcdoc = C2 ? buildPreview(page, files, pictures) : withBase(withPictures(withLinks(page), pictures));
       var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(stripComments(page));
       var name = t ? t[1].replace(/\s+/g, " ").trim() : "";
       tabText.textContent = name;
@@ -1505,7 +1575,7 @@
       if (hoverHint) { hoverHint.hidden = !/:hover\b/i.test(files ? Object.keys(files).map(function (k) { return files[k]; }).join("\n") : area.value); }
     }
     area.addEventListener("input", function () {
-      if (picLabel.hidden && /<img\b/i.test(area.value)) { picLabel.hidden = false; }
+      if (picLabel.hidden && PIC_CODE.test(area.value)) { picLabel.hidden = false; }
       if (errorLines.length) { errorLines = []; }
       paint();
       runNext(true);
@@ -1636,7 +1706,7 @@
       area.focus();
       area.setSelectionRange(start, start + lines[line - 1].length);
       var lh = parseFloat(getComputedStyle(area).lineHeight) || 20;
-      area.scrollTop = Math.max(0, (line - 3) * lh);
+      area.scrollTop = Math.max(0, (rowsBefore(line - 1) - 2) * lh);
       sync();
     }
     gotoBtn.addEventListener("click", function () {
@@ -1680,7 +1750,7 @@
           if (!data) { say("Sorry, \"" + file.name + "\" could not be read. Try another picture.", true); return; }
           pictures[file.name] = data;
           var tip = /[A-Z ]/.test(file.name) ? " Tip: file names with capital letters or spaces are easy to get wrong. Rename the file with small letters and no spaces." : "";
-          say("Added \"" + file.name + "\". In your code write src=\"" + file.name + "\", then press Run. Added pictures stay only while this page is open." + tip);
+          say("Added \"" + file.name + "\". " + (MDC ? "Write ![describe the picture](" + file.name + ")" : "In your code write src=\"" + file.name + "\"") + ", then press Run. Added pictures stay only while this page is open." + tip);
         });
       });
     });
@@ -1689,6 +1759,7 @@
     function showHelp() {
       if (SQLC) { return showSqlHelp(); }
       if (JSC) { return showJsHelp(); }
+      if (MDC) { return showMdHelp(); }
       var problems = C2 ? siteProblems(mainCode(), files, mainName) : checkCode(area.value);
       problems.forEach(function (p) { p.file = p.file || mainName; });
       helpList.textContent = "";
@@ -1708,6 +1779,27 @@
       gotoBtn.hidden = false;
       help.hidden = false;
       return problems.length;
+    }
+
+    // The yellow box for Markdown: marks that did not work (js/md-run.js), then tips, which are shown but not counted
+    function showMdHelp() {
+      var list = MR.problems(area.value), fixes = list.filter(function (p) { return !p.tip; });
+      list = fixes.concat(list.filter(function (p) { return p.tip; }));
+      helpList.textContent = "";
+      errorLines = fixes.map(function (p) { return p.line; });
+      paint();
+      help.hidden = gotoBtn.hidden = !list.length;
+      if (!list.length) { return 0; }
+      list.slice(0, 4).forEach(function (p) {
+        var li = el("li");
+        li.innerHTML = "<strong>Line " + p.line + ":</strong> " + (p.tip ? "Tip: " : "") + p.html;
+        helpList.appendChild(li);
+      });
+      if (list.length > 4) { helpList.appendChild(el("li", null, "…and " + (list.length - 4) + " more. Fix these first, then click Run again.")); }
+      gotoBtn.textContent = "Show me line " + list[0].line;
+      gotoBtn.setAttribute("data-line", list[0].line);
+      gotoBtn.setAttribute("data-file", "");
+      return fixes.length;
     }
 
     /* ---------- JavaScript Basic: running script.js (js/js-run.js) ---------- */
@@ -2029,7 +2121,7 @@
         cover.classList.remove("is-loading");
         render();
         var count = showHelp();
-        say(count ? "Your page is showing, but " + (count === 1 ? "there is 1 thing" : "there are " + count + " things") + " to fix in your code. Read the yellow box."
+        say(count ? "Your page is showing, but " + (count === 1 ? "there is 1 thing" : "there are " + count + " things") + " to fix in your " + (MDC ? "Markdown" : "code") + ". Read the yellow box."
           : "Your page is showing in the preview.", !!count);
         kit.reveal(count ? help : previewBox, typing);
       }, RUN_WAIT);
@@ -2054,6 +2146,7 @@
         }
         render();
         var count = showHelp();
+        if (MDC) { MR.mark(opts.task.checks || [], area.value, runChecks, function (marks) { showMarks(marks, count, typing); }); return; }
         runChecks(opts.task.checks || [], mainCode(), function (marks) { showMarks(marks, count, typing); }, C2 ? getSite() : undefined);
       });
       function showMarks(marks, count, typing) {
@@ -2072,8 +2165,8 @@
         result.hidden = false;
         result.className = "pc-result " + (passed ? "is-pass" : "is-fail");
         result.innerHTML = passed
-          ? "<p><strong>Great work!</strong> Your " + (SQLC ? "query" : JSC && !PAGEJS ? "code" : "page") + " passed every check." + (count ? " The yellow box still has tips to make your code tidier." : "") + "</p>"
-          : "<p><strong>Not yet.</strong> Read the red notes in the list above" + (count ? " and the yellow box" : "") + ", change your code, then click Submit again.</p>";
+          ? "<p><strong>Great work!</strong> Your " + (SQLC ? "query" : JSC && !PAGEJS ? "code" : "page") + " passed every check." + (count ? " The yellow box still has tips to make your " + (MDC ? "Markdown" : "code") + " tidier." : "") + "</p>"
+          : "<p><strong>Not yet.</strong> Read the red notes in the list above" + (count ? " and the yellow box" : "") + ", change your " + (MDC ? "Markdown" : "code") + ", then click Submit again.</p>";
         say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
         if (passed && opts.onPass) { opts.onPass(); }
         if (passed && kit.PHONE.matches) { kit.revealFinish(JSC && !PAGEJS ? conBlock : previewBox); }
@@ -2109,7 +2202,7 @@
       saveBtn.addEventListener("click", function () {
         if (files && Object.keys(getSite()).length > 1) { downloadZip(); return; }   // two or more files: one ZIP folder
         var saveName = files ? cur : opts.fileName;
-        var url = URL.createObjectURL(new Blob([area.value], { type: SQLC ? "text/plain" : isCss(cur) ? "text/css" : isJs(cur) ? "text/javascript" : "text/html" }));
+        var url = URL.createObjectURL(new Blob([area.value], { type: MDC ? "text/markdown" : SQLC ? "text/plain" : isCss(cur) ? "text/css" : isJs(cur) ? "text/javascript" : "text/html" }));
         var a = document.createElement("a");
         a.href = url;
         a.download = saveName;
@@ -2117,7 +2210,8 @@
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-        say(SQLC ? "Saved as " + opts.fileName + " in your downloads. Open it with any text editor, or with a database program such as DB Browser for SQLite."
+        say(MDC ? "Saved as " + opts.fileName + " in your downloads. Open it with any text editor, or with an app that reads Markdown."
+            : SQLC ? "Saved as " + opts.fileName + " in your downloads. Open it with any text editor, or with a database program such as DB Browser for SQLite."
             : JSC ? "Saved as " + opts.fileName + " in your downloads. Open it in a code editor, or paste it into the HTML, CSS and JavaScript Editor tool."
             : "Saved as " + opts.fileName + " in your downloads. Double-click it to open your page in a browser.");
       });
@@ -2125,7 +2219,7 @@
         var file = fileInput.files && fileInput.files[0];
         fileInput.value = "";
         if (!file) { return; }
-        if (file.size > 500 * 1024) { say("That file is too big. Choose a" + (SQLC ? " .sql" : isCss(cur) ? " .css" : isJs(cur) ? " .js" : "n .html") + " file smaller than 500 KB.", true); return; }
+        if (file.size > 500 * 1024) { say("That file is too big. Choose a" + (MDC ? " .md" : SQLC ? " .sql" : isCss(cur) ? " .css" : isJs(cur) ? " .js" : "n .html") + " file smaller than 500 KB.", true); return; }
         var reader = new FileReader();
         reader.onload = function () {
           setCode(String(reader.result).replace(/\r\n?/g, "\n"));

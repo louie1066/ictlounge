@@ -9378,3 +9378,20 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
   .cv-link { grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; }
 }
 @media print { .cv-steps, .cv-tools, .cv-nav { display: none; } }
+
+/* ---------- Markdown Basic (22 Dec 2026): the HTML course editor in Markdown mode (js/html-course.js .hc-md, js/md-run.js) ---------- */
+.pc-code--wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hc-md .hc-codehead { flex-wrap: nowrap; justify-content: space-between; }
+.hc-md .hc-codehead .pc-label, .hc-md .hc-colhead .pc-label { flex: none; }
+.hc-spacebtn { margin: 0 0 6px; white-space: nowrap; }
+.hc-spacebtn[aria-pressed="true"] { color: #ffffff; background: #1d5fa6; border-color: #1d5fa6; }
+.md-sp { background: radial-gradient(circle at 50% 55%, #ef5d15 0.13em, transparent 0.16em) center / 100% 100% no-repeat; }   /* Show spaces: a dot drawn behind each space */
+.hc-mdviews { flex-wrap: nowrap; margin-left: auto; }
+.hc-mdviews .hc-filetab { font-family: inherit; white-space: nowrap; }
+.hc-mdhtml { box-sizing: border-box; height: 260px; margin: 0; padding: 10px 12px; overflow: auto; border: 2px solid var(--border); border-radius: 6px; background: var(--ce-bg); color: var(--ce-text);
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hc-mdhtml[hidden], .hc-md .hc-preview[hidden] { display: none; }
+.hc-mdhtml:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (min-width: 1024px) { .pc-editor--html .hc-mdhtml { height: var(--ce-h); } }
+.hc-full .hc-mdhtml { height: var(--ce-h); }
+.hc-md .hc-help-list code { display: inline-block; max-width: 100%; }   /* a short example such as "- item" stays on one line */

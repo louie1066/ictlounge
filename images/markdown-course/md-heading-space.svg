@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The space after the #. On the left, # then a space then My Page makes a big heading. On the right, #My Page with no space stays as plain text, and the # shows on the page.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Leave a space after the #</text>
+  <rect x="20" y="64" width="290" height="340" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="54" cy="98" r="15" fill="#15803d"/><path d="M47 98l5 6l9-11" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <text x="80" y="106" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">With a space</text>
+  <rect x="40" y="132" width="250" height="74" rx="8" fill="#0b1220"/>
+  <text y="180" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc"><tspan x="62.0" fill="#fcd34d">#</tspan><tspan x="98.0">M</tspan><tspan x="116.0">y</tspan><tspan x="152.0">P</tspan><tspan x="170.0">a</tspan><tspan x="188.0">g</tspan><tspan x="206.0">e</tspan></text>
+  <path d="M165 216V252" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="40" y="264" width="250" height="110" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="330" y="64" width="290" height="340" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="364" cy="98" r="15" fill="#b91c1c"/><path d="M358 92l12 12M370 92l-12 12" stroke="#ffffff" stroke-width="4"/>
+  <text x="390" y="106" font-size="23" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">No space</text>
+  <rect x="350" y="132" width="250" height="74" rx="8" fill="#0b1220"/>
+  <text y="180" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc"><tspan x="372.0" fill="#fcd34d">#</tspan><tspan x="390.0">M</tspan><tspan x="408.0">y</tspan><tspan x="444.0">P</tspan><tspan x="462.0">a</tspan><tspan x="480.0">g</tspan><tspan x="498.0">e</tspan></text>
+  <path d="M475 216V252" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="350" y="264" width="250" height="110" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="80" y="150" width="18" height="40" rx="3" fill="none" stroke="#86efac" stroke-width="3"/>
+  <text x="60" y="334" font-size="36" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">My Page</text>
+  <text x="370" y="328" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">#My Page</text>
+  <text x="320" y="446" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">A # on the page? Look for a missing space.</text>
+</svg>
