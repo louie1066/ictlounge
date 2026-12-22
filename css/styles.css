@@ -8447,6 +8447,12 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-sc-list { margin: 0 0 1rem; padding-left: 1.4rem; }
 .xl-sc-q { margin: 0 0 1.1rem; padding: 0.2rem 0 0.2rem 0.4rem; scroll-margin-top: 140px; }   /* the "first wrong answer" link stops clear of the header */
 .xl-sc-q:focus { outline: none; }
+/* Question numbers in a purple circle so they stand out (Mark, 22 Dec 2026). The circle replaces the plain list number. */
+.lesson .xl-selfcheck ol.xl-sc-list { list-style: none; padding-left: 0; counter-reset: sc; }
+.xl-sc-q { counter-increment: sc; }
+.xl-sc-q .pc-ask { display: flex; align-items: flex-start; gap: 10px; line-height: 28px; }
+.xl-sc-q .pc-ask::before { content: counter(sc); flex: none; width: 28px; height: 28px; border-radius: 50%; text-align: center; font-weight: 700;
+  background: var(--panel-purple-border); color: var(--surface); }
 .xl-sc-q.is-unanswered { background: var(--panel-yellow-bg); }
 .xl-sc-q.is-right .quiz-option, .xl-sc-q.is-wrong .quiz-option { cursor: default; }
 .xl-sc-q.is-wrong .xl-sc-fb { background: var(--panel-red-bg); }   /* green comes from .quiz-feedback */
