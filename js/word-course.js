@@ -15,6 +15,7 @@
    Section 2 added: looks (a paragraph can have "m", the look of each part of its text), selecting, the clipboard, Find and Replace, and
    spelling marks.
    Section 3 added: the Font buttons (part 1b has the formats as data, "The Font buttons" in part 4 the buttons).
+   Section 4 added: the Paragraph buttons (part 1c has paragraph formats as data, "The Paragraph buttons" in part 4 the actions).
 
    A position is a number: every character counts 1, and so does the end of each paragraph. "\v" inside a paragraph is a line break
    (Shift + Enter).
@@ -29,17 +30,22 @@
                                    with "OneDrive" turns AutoSave on). "saved": {"name", "folder"} in it starts with a saved file
      "tools": ["select", "clip", "text", "find"]   adds Select All; Cut, Copy and Paste; Keep Text Only; Replace (section 1 pages have none)
                                    "biu" bold, italic, underline; "font" font and size; "colour" font colour and highlight; "case" Change Case,
-                                   superscript and subscript; "paint" Format Painter and Clear All Formatting
+                                   superscript and subscript; "paint" Format Painter and Clear All Formatting; "align" the four align buttons; "line" line
+                                   spacing; "space" space before and after; "indent" Decrease and Increase Indent; "tab" one tab stop; "list" Bullets
+                                   and Numbering. With "indent", "tab" or "list" the Tab key works as in Word (Esc, then Tab, leaves the page)
      "web": {"title": "...", "t": "..."}   a small web page above the page, with text to copy that has its own look
      "spell": {"recieve": ["receive"]}     words to mark with a red line, with suggestions. "grammar": {"dogs is": ["dogs are"]} is the same
                                    with a double blue line. This is a list for the lesson, not a real spelling checker
    A paragraph can start with a look: {"t": "...", "look": "web"}, or with a look for each part: {"t": "...", "m": [[4, "b s:16"], [9, ""]]}. A look is a
    list of short words with spaces between them: one of LOOKS below (.wd-look-... in css/styles.css), then b, i, u, f:arial (FONTS), s:16 (points),
    c:red (COLOURS), h:yellow (HIGHLIGHTS), sup or sub. generate.py and scripts/make_word_section3.py write the same words.
+   "f" is the format of the whole paragraph, in the same way: al:center (or right, justify), ls:1.5 (line spacing), sb:12 and sa:12 (points before and
+   after), in:1 (indent steps), first (first line indent), ts:8 (tab stop, cm), li:bullet or li:number, lv:1 (list level, 0 is the main list).
    A task's "solution" is the finished page, one line for each paragraph, locked ones too. A last line such as
    "[Save as club-notice in School]" saves the page, and "[Select We meet at four.]" selects those words. "[Format Lost cat: Bold, 24 pt, Dark Red]"
-   formats words ("line 2", "everything" and "the 2 in H2O" work too) and "[Clear line 2]" takes formats away. With one of these two in a solution, the other text
-   keeps the formats it has on the starting page. */
+   formats words ("line 2", "everything" and "the 2 in H2O" work too) and "[Clear line 2]" takes formats away. With one of these two, or a [Paragraph ...] line, in a solution, the other text
+   keeps the formats it has on the starting page. "[Paragraph line 1: Center, 12 pt after]" formats paragraphs ("lines 2-5" and "everything" work too): see
+   readParaWords. Paragraphs from the starting page always keep their paragraph formats. */
 (function () {
   "use strict";
 
@@ -51,12 +57,12 @@
     var t = clean(p.t).replace(/\n/g, "\u000b"), q = { t: t, k: !!(p.lock || p.k) }, m = p.look ? [[t.length, p.look]] : p.m;
     m = m && t ? pack(unpack({ t: t, m: m })) : null;
     if (m) { q.m = m; }
-    return q;
+    return withPara(q, p.f);
   }
   function startParas(doc) { var l = ((doc && doc.paras) || []).map(para); return l.length ? l : [para("")]; }
-  function copy(paras) { return paras.map(function (p) { return p.m ? { t: p.t, k: p.k, m: p.m } : { t: p.t, k: p.k }; }); }
+  function copy(paras) { return paras.map(function (p) { return withPara(p.m ? { t: p.t, k: p.k, m: p.m } : { t: p.t, k: p.k }, p.f); }); }
   function textOf(paras) { return paras.map(function (p) { return p.t; }).join("\n"); }
-  function looksOf(paras) { return JSON.stringify(paras.map(function (p) { return p.m || 0; })); }
+  function looksOf(paras) { return JSON.stringify(paras.map(function (p) { return p.f ? [p.m || 0, p.f] : p.m || 0; })); }
   function same(a, b) { return textOf(a) === textOf(b) && looksOf(a) === looksOf(b); }
 
   /* Looks: how text looks when it is not the page's own look. "m" is a list of [number of characters, look], such as [[5, "web"], [3, ""]],
@@ -134,6 +140,7 @@
       var from = Math.max(0, a - base), to = Math.min(p.t.length, b - base), q = { t: p.t, k: p.k };
       base += p.t.length + 1;
       if (p.m) { q.m = p.m; }
+      withPara(q, p.f);
       if (p.k || from >= to) { return q; }
       var m = pack(unpack(p).map(function (l, n) { return n >= from && n < to ? tidy(fn(l)) : l; }));
       if (m) { q.m = m; } else { delete q.m; }
@@ -172,8 +179,80 @@
       base += p.t.length + 1;
       if (p.m) { q.m = p.m; }
       if (!p.k && from < to) { q.t = p.t.slice(0, from) + done.slice(at, at + to - from) + p.t.slice(to); }
-      return q;
+      return withPara(q, p.f);
     });
+  }
+
+  /* ---------- 1c. Paragraph formats as data ---------- */
+
+  var LINES = [1, 1.15, 1.5, 2, 2.5, 3], GAPS = [0, 6, 8, 12, 18, 24], STOPS = [4, 6, 8, 10, 12], LEVELS = 3;
+  var ALIGN = { left: ["Align Left", "aligned left", "l", "M4 6h16M4 10h10M4 14h16M4 18h10"], center: ["Center", "centred", "e", "M4 6h16M7 10h10M4 14h16M7 18h10"],
+    right: ["Align Right", "aligned right", "r", "M4 6h16M10 10h10M4 14h16M10 18h10"], justify: ["Justify", "justified", "j", "M4 6h16M4 10h16M4 14h16M4 18h16"] };
+
+  function readPara(f) {   // "al:center sa:12" -> every paragraph format, with the page's own where f says nothing
+    var o = { al: "left", ls: 1.15, sb: 0, sa: 8, in: 0, first: false, ts: 0, li: "", lv: 0 };
+    String(f || "").split(" ").forEach(function (x) {
+      var k = x.slice(0, 2), v = x.slice(3);
+      if (x === "first") { o.first = true; }
+      else if (k === "al" && ALIGN[v] || k === "li" && (v === "bullet" || v === "number")) { o[k] = v; }
+      else if (k === "ls" && LINES.indexOf(Number(v)) >= 0 || (k === "sb" || k === "sa") && GAPS.indexOf(Number(v)) >= 0 || k === "ts" && STOPS.indexOf(Number(v)) >= 0 ||
+        k === "in" && /^[1-8]$/.test(v) || k === "lv" && Number(v) > 0 && Number(v) < LEVELS) { o[k] = Number(v); }
+    });
+    return o;
+  }
+  function writePara(o) {   // always in the same order, and without what a paragraph has anyway
+    var out = [];
+    if (o.al !== "left") { out.push("al:" + o.al); }
+    if (o.ls !== 1.15) { out.push("ls:" + o.ls); }
+    if (o.sb) { out.push("sb:" + o.sb); }
+    if (o.sa !== 8) { out.push("sa:" + o.sa); }
+    if (o.in && !o.li) { out.push("in:" + o.in); }
+    if (o.first && !o.li) { out.push("first"); }
+    if (o.ts) { out.push("ts:" + o.ts); }
+    if (o.li) { out.push("li:" + o.li); if (o.lv) { out.push("lv:" + o.lv); } }
+    return out.join(" ");
+  }
+  function withPara(q, f) { f = f ? writePara(readPara(f)) : ""; if (f) { q.f = f; } return q; }   // gives paragraph q the format f
+  function changePara(f, set) { var o = readPara(f); Object.keys(set).forEach(function (k) { o[k] = set[k]; }); return writePara(o); }
+  /* Changes the format of every paragraph the characters from a to b are in: fn(f, paragraph, new format of the one above) gives the new one. Locked paragraphs stay */
+  function reform(paras, a, b, fn) {
+    var base = 0, out = [];
+    paras.forEach(function (p, i) {
+      var q = copy([p])[0], end = base + p.t.length;
+      if (!p.k && end >= a && (base < b || base === b && a === b)) { delete q.f; withPara(q, fn(p.f || "", p, i ? out[i - 1].f || "" : "")); }
+      base = end + 1;
+      out.push(q);
+    });
+    return out;
+  }
+  function paraClass(f) { return f ? " " + f.split(" ").map(function (x) { return "wd-" + x.replace(/[:.]/g, "-"); }).join(" ") : ""; }   // the classes in css/styles.css
+  function listMarks(paras) {   // the bullet or number in front of each paragraph, or "". A list ends at the first paragraph that is not in it
+    var n = [0, 0, 0];
+    return paras.map(function (p) {
+      var o = readPara(p.f), v = o.lv;
+      if (!o.li) { n = [0, 0, 0]; return ""; }
+      for (var k = v + 1; k < LEVELS; k++) { n[k] = 0; }
+      if (o.li === "bullet") { return ["\u2022", "\u25e6", "\u25aa"][v]; }
+      n[v]++;
+      return (v === 0 ? n[v] : v === 1 ? String.fromCharCode(96 + Math.min(n[v], 26)) : ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"][Math.min(n[v], 10) - 1]) + ".";
+    });
+  }
+  function badPara(p, is) {   // what is wrong with a paragraph, in words, or ""
+    var o = readPara(p.f), out = [];
+    Object.keys(is).forEach(function (k) {
+      var v = is[k], tabs = p.t.split("\t").length - 1;
+      if (k === "align" && o.al !== v) { out.push(ALIGN[o.al][1]); }
+      else if (k === "line" && o.ls !== v) { out.push(o.ls.toFixed(o.ls === 1.15 ? 2 : 1) + " line spacing"); }
+      else if (k === "before" && o.sb !== v) { out.push(o.sb + " pt before"); }
+      else if (k === "after" && o.sa !== v) { out.push(o.sa + " pt after"); }
+      else if (k === "indent" && o.in !== v) { out.push(o.in ? "indented " + o.in + (o.in === 1 ? " step" : " steps") : "not indented"); }
+      else if (k === "first" && o.first !== v) { out.push(o.first ? "a first line indent" : "no first line indent"); }
+      else if (k === "tab" && o.ts !== v) { out.push(o.ts ? "a tab stop at " + o.ts + " cm" : "no tab stop"); }
+      else if (k === "tabs" && tabs !== v) { out.push(tabs === 1 ? "1 tab" : tabs + " tabs"); }
+      else if (k === "list" && (o.li || "none") !== v) { out.push(o.li === "bullet" ? "in a bulleted list" : o.li ? "in a numbered list" : "not in a list"); }
+      else if (k === "level" && o.li && o.lv + 1 !== v) { out.push(o.lv ? "in a sub-list" : "in the main list"); }
+    });
+    return out.join(" and ");
   }
 
   /* The part of the page a check or a solution line is about: [{p: paragraph, a, b}]. c: {para}, {words, every} or nothing for the whole page.
@@ -227,6 +306,10 @@
       var li = unpack(paras[i]), was = (a < b && li[s.o] !== undefined ? li[s.o] : li[s.o - 1]) || "", at = 0;
       var all = li.slice(0, s.o).concat(put.split("").map(function (c, n) { return looks ? looks[n] || "" : was; }), unpack(paras[j]).slice(e.o));
       made.forEach(function (p) { var m = pack(all.slice(at, at + p.t.length)); if (m) { p.m = m; } at += p.t.length + 1; });
+    }
+    if (paras[i].f || paras[j].f) {   // new paragraphs are like the one they came from. When whole paragraphs go, the text after them keeps its own format
+      var gone = i !== j && s.o === 0 && e.o < paras[j].t.length;
+      made.forEach(function (p, n) { withPara(p, (i !== j && n === made.length - 1 && (n || gone) ? paras[j] : paras[i]).f); });
     }
     var first = paras[i].k, last = j !== i && paras[j].k;
     if (first && i === j) {
@@ -291,14 +374,14 @@
     return m ? pos + m[0].length : Math.min(text.length, pos + 1);
   }
 
-  /* Work kept in the browser: {"p": [text, or [text, 1] if locked, or [text, 0 or 1, looks]], "s": what was saved}. Old work whose locked paragraphs no longer match the
+  /* Work kept in the browser: {"p": [text, or [text, 1] if locked, or [text, 0 or 1, looks or 0, paragraph format]], "s": what was saved}. Old work whose locked paragraphs no longer match the
      lesson (the lesson was changed) is left out. */
   function readEdits(code, start) {
     if (!code) { return null; }
     var e = code;
     if (typeof code === "string") { try { e = JSON.parse(code); } catch (err) { return null; } }
     if (!e || !Array.isArray(e.p) || !e.p.length) { return null; }
-    var list = e.p.map(function (x) { return Array.isArray(x) ? para({ t: String(x[0]), k: !!x[1], m: Array.isArray(x[2]) ? x[2] : null }) : { t: String(x), k: false }; });
+    var list = e.p.map(function (x) { return Array.isArray(x) ? para({ t: String(x[0]), k: !!x[1], m: Array.isArray(x[2]) ? x[2] : null, f: typeof x[3] === "string" ? x[3] : "" }) : { t: String(x), k: false }; });
     var locks = function (l) { return l.filter(function (p) { return p.k; }).map(function (p) { return p.t; }).join("\n"); };
     if (locks(list) !== locks(start)) { return null; }
     var s = e.s && typeof e.s === "object" && e.s.name ? { name: String(e.s.name), folder: String(e.s.folder || ""), text: String(e.s.text || "") } : null;
@@ -310,7 +393,7 @@
   }
   function writeEdits(paras, saved, start, first) {   // first: what was saved at the start (startSaved)
     if (same(paras, start) && JSON.stringify(saved || null) === JSON.stringify(first || null)) { return ""; }
-    var e = { p: paras.map(function (p) { return p.m ? [p.t, p.k ? 1 : 0, p.m] : p.k ? [p.t, 1] : p.t; }) };
+    var e = { p: paras.map(function (p) { return p.f ? [p.t, p.k ? 1 : 0, p.m || 0, p.f] : p.m ? [p.t, p.k ? 1 : 0, p.m] : p.k ? [p.t, 1] : p.t; }) };
     if (saved) { e.s = saved; }
     return JSON.stringify(e);
   }
@@ -396,6 +479,11 @@
           });
         });
         ok = !got;
+      } else if (c.type === "paragraph") {   // paragraph "para", or "paras" from one to another, or all of them, have every format in "is"
+        var some = c.para ? full.slice(c.para - 1, c.para) : c.paras ? full.slice(c.paras[0] - 1, c.paras[1]) : full, amiss = "";
+        some.some(function (p) { amiss = badPara(p, c.is); if (amiss && !c.para) { amiss = "\u201c" + short(p.t.trim().replace(/\t+/g, " ")) + "\u201d has a problem: " + amiss; } return !!amiss; });
+        ok = some.length === (c.para ? 1 : c.paras ? c.paras[1] - c.paras[0] + 1 : full.length) && some.length > 0 && !amiss;
+        got = amiss || "missing from your page";
       } else if (c.type === "fonts") {   // how many different fonts the page uses
         var used = [];
         partsOf(paras, {}).forEach(function (x) { lettersIn(x).forEach(function (y) { var n = formatOf(y.look).font; if (used.indexOf(n) < 0) { used.push(n); } }); });
@@ -420,7 +508,7 @@
 
   function parseSolution(lines, start) {   // -> {paras, save: {name, folder} or null, select: words or null}
     if (typeof lines === "string") { lines = lines.split("\n"); }
-    var save = null, select = null, forms = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
+    var save = null, select = null, forms = [], shapes = [], out = [], locks = (start || []).filter(function (p) { return p.k; }), locked = locks.map(function (p) { return p.t; });
     lines.forEach(function (l) {
       var m = /^\[Save as (.+) in (.+)\]$/.exec(l);
       if (m) { save = { name: m[1], folder: m[2] }; return; }
@@ -428,17 +516,23 @@
       if (m) { select = m[1]; return; }
       m = /^\[Format (.+): (.+)\]$/.exec(l) || /^\[(Clear) (.+)\]$/.exec(l);
       if (m) { forms.push(m[1] === "Clear" && /^\[Clear/.test(l) ? { on: m[2], set: { clear: true } } : { on: m[1], set: readFormats(m[2]) }); return; }
+      m = /^\[Paragraph (.+): (.+)\]$/.exec(l);
+      if (m) { shapes.push({ on: m[1], set: readParaWords(m[2]) }); return; }
       var k = locked.length && locked[0] === clean(l);
       if (k) { locked.shift(); }
       out.push(k ? copy([locks.shift()])[0] : { t: clean(l), k: false });
     });
     if (!out.length) { out.push(para("")); }
-    if (forms.length) {   // text that was on the starting page keeps its formats, then each format line is done in turn
-      var left = (start || []).slice();
-      out.forEach(function (p) {
-        var k = left.map(function (q) { return q.t.toLowerCase(); }).indexOf(p.t.toLowerCase());
-        if (k >= 0) { if (left[k].m && !p.k) { p.m = left[k].m; } left.splice(k, 1); }
-      });
+    var left = (start || []).slice();   // text that was on the starting page keeps its formats, then each format line is done in turn
+    out.forEach(function (p) {
+      var k = left.map(function (q) { return q.t.toLowerCase(); }).indexOf(p.t.toLowerCase());
+      if (k >= 0) { if ((forms.length || shapes.length) && left[k].m && !p.k) { p.m = left[k].m; } if (left[k].f) { p.f = left[k].f; } left.splice(k, 1); }
+    });
+    shapes.forEach(function (x) {
+      var m = /^lines? (\d+)(?:-(\d+))?$/.exec(x.on), full = out.filter(function (p) { return p.t.trim() !== ""; });
+      (m ? full.slice(m[1] - 1, m[2] || m[1]) : full).forEach(function (p) { if (p.k) { return; } var f = changePara(p.f, x.set); delete p.f; withPara(p, f); });
+    });
+    if (forms.length) {
       forms.forEach(function (x) {
         var line = /^line (\d+)$/.exec(x.on), bit = /^the (\S+) in (\S+)$/.exec(x.on), c = bit ? { words: bit[2], part: bit[1], every: true } : x.on === "everything" ? {} : line ? { para: Number(line[1]) } : { words: x.on, every: true };
         partsOf(out, c).forEach(function (y) {
@@ -449,7 +543,7 @@
         });
       });
     }
-    return { paras: out, save: save, select: select, forms: forms, missing: locked };
+    return { paras: out, save: save, select: select, forms: forms, shapes: shapes, missing: locked };
   }
   function keyOf(list, name) { return Object.keys(list).filter(function (k) { return (typeof list[k] === "string" ? list[k] : list[k][0]).toLowerCase() === name; })[0]; }
   function readFormats(t) {   // "Bold, 24 pt, Arial, Dark Red, Yellow highlight, Superscript, Not bold" -> {b: true, s: 24, ...}
@@ -462,6 +556,19 @@
       else if (x === "superscript" || x === "subscript") { set.v = off ? "" : x.slice(0, 3); }
       else if (keyOf(FONTS, x)) { set.f = keyOf(FONTS, x); }
       else if (keyOf(COLOURS, x)) { set.c = keyOf(COLOURS, x); }
+      else { set.unknown = w; }
+    });
+    return set;
+  }
+  function readParaWords(t) {   // "Center, 1.5 line spacing, 12 pt after, Bullets, Level 2" -> {al: "center", ls: 1.5, ...}
+    var set = {};
+    t.toLowerCase().split(/, */).forEach(function (w) {
+      var m = /^([\d.]+) line spacing$/.exec(w), g = /^(\d+) pt (before|after)$/.exec(w), n = /^(indent|level) (\d)$/.exec(w), s = /^tab stop (\d+) cm$/.exec(w);
+      var al = Object.keys(ALIGN).filter(function (k) { return ALIGN[k][0].toLowerCase() === w; })[0];
+      if (al) { set.al = al; } else if (m) { set.ls = Number(m[1]); } else if (g) { set[g[2] === "before" ? "sb" : "sa"] = Number(g[1]); }
+      else if (n) { set[n[1] === "indent" ? "in" : "lv"] = Number(n[2]) - (n[1] === "indent" ? 0 : 1); } else if (s) { set.ts = Number(s[1]); }
+      else if (w === "no indent") { set.in = 0; } else if (/^(no )?first line indent$/.test(w)) { set.first = w.charAt(0) !== "n"; } else if (w === "no tab stop") { set.ts = 0; }
+      else if (w === "bullets") { set.li = "bullet"; } else if (w === "numbering") { set.li = "number"; } else if (w === "no list") { set.li = ""; set.lv = 0; }
       else { set.unknown = w; }
     });
     return set;
@@ -489,6 +596,13 @@
 
   ICON.paint = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v6H4zM17 6h3v7h-9v3M9 16h4v5H9z"/></svg>';
   ICON.clear = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L9 4l4 9M5 13h6M13 20l-3-3 7-7 4 4-6 6z"/></svg>';
+
+  var lineIcon = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  ICON.line = lineIcon("M11 6h10M11 12h10M11 18h10M5 5v14M2.5 7.5L5 5l2.5 2.5M2.5 16.5L5 19l2.5-2.5");
+  ICON.out = lineIcon("M4 5h16M12 10h8M12 14h8M4 19h16M8 9l-4 3 4 3");
+  ICON.in = lineIcon("M4 5h16M12 10h8M12 14h8M4 19h16M4 9l4 3-4 3");
+  ICON.bullet = lineIcon("M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01").replace("<path", '<path stroke-width="1.8"').replace("</svg>", '<path stroke-width="4" d="M4 6h.01M4 12h.01M4 18h.01"/></svg>');
+  ICON.number = lineIcon("M10 6h11M10 12h11M10 18h11M3.5 5l1.5-1v5M3.5 14.5c0-2 3-1.6 3 0 0 1.2-3 2.2-3 3.5h3.2");
 
   // --- Reading the page: every browser keeps typed text a little differently, so positions are worked out from the text itself
   function isBreak(n) { return n.nodeType === 1 && n.nodeName === "BR"; }
@@ -560,6 +674,7 @@
     var pend = null, copied = null, paintWait = false;   // pend: the look for the next typing, when a Font button is clicked with nothing selected
     var android = /Android/i.test(navigator.userAgent);
     var has = function (t) { return (cfg.tools || []).indexOf(t) >= 0; }, hits = [], hit = null, ignored = {}, spells = !!(cfg.spell || cfg.grammar);
+    var tabKey = has("indent") || has("tab") || has("list"), leaving = false;   // the Tab key works on the page, until Esc is pressed
 
     // --- The window: title bar, buttons, page, status bar
     var root = elx("div", "wd" + (o.task ? " wd--task" : ""));
@@ -613,7 +728,7 @@
     page.setAttribute("contenteditable", "true");
     page.setAttribute("role", "textbox");
     page.setAttribute("aria-multiline", "true");
-    page.setAttribute("aria-label", "Word page. Click here and type.");
+    page.setAttribute("aria-label", "Word page. Click here and type." + (tabKey ? " To leave the page, press Escape, then Tab." : ""));
     page.setAttribute("spellcheck", "false");
     page.setAttribute("autocorrect", "off");
     page.setAttribute("autocomplete", "off");
@@ -635,7 +750,8 @@
     [["\u25c0", "Move left", function () { move(charBefore(text(), sel.a !== sel.b ? sel.a + 1 : sel.a)); }],
       ["\u25b6", "Move right", function () { move(charAfter(text(), sel.a !== sel.b ? sel.b - 1 : sel.b)); }],
       ["Backspace", "Backspace", function () { erase("back"); }], ["Delete", "Delete", function () { erase("fwd"); }]].concat(!has("select") ? [] : [
-        ["Select word", "Select word", pickWord], ["Select paragraph", "Select paragraph", pickPara]]).forEach(function (d) {
+        ["Select word", "Select word", pickWord], ["Select paragraph", "Select paragraph", pickPara]]).concat(!tabKey ? [] : [
+          ["Tab", "Tab", function () { tabPress(false); }], ["Shift + Tab", "Shift + Tab", function () { tabPress(true); }]]).forEach(function (d) {
       var b = elx("button", "wd-key", d[0]);
       b.type = "button";
       b.setAttribute("aria-label", d[1]);
@@ -645,7 +761,7 @@
     });
     root.appendChild(keys);
     if (!o.noHelp) {
-      root.appendChild(elx("p", "wd-keynote", "Click or tap the page, then type." + (start.some(function (p) { return p.k; }) ? " Text with a grey background is locked." : "")));
+      root.appendChild(elx("p", "wd-keynote", "Click or tap the page, then type." + (start.some(function (p) { return p.k; }) ? " Text with a grey background is locked." : "") + (tabKey ? " Leaving with the keyboard? Press Esc, then Tab." : "")));
     }
     var status = elx("p", "pc-status wd-status");
     status.setAttribute("role", "status");
@@ -695,9 +811,9 @@
       wordsEl.textContent = (some ? some + " of " : "") + n + (n === 1 ? " word" : " words");
     }
     function drawPage() {
-      var cl = paint();
+      var cl = paint(), list = listMarks(paras);
       paras.forEach(function (p, i) {
-        var node = page.childNodes[i], want = lineHtml(p.t, cl[i]), cls = "wd-p" + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "");
+        var node = page.childNodes[i], want = lineHtml(p.t, cl[i]), cls = "wd-p" + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "");
         if (!node || node.nodeName !== "P") {
           var fresh = elx("p");
           if (node) { page.replaceChild(fresh, node); } else { page.appendChild(fresh); }
@@ -705,6 +821,7 @@
         }
         if (node.innerHTML !== want) { node.innerHTML = want; }
         if (node.className !== cls) { node.className = cls; }
+        if ((node.getAttribute("data-mark") || "") !== list[i]) { if (list[i]) { node.setAttribute("data-mark", list[i]); } else { node.removeAttribute("data-mark"); } }
         if (node.hasAttribute("style")) { node.removeAttribute("style"); }
       });
       while (page.childNodes.length > paras.length) { page.removeChild(page.lastChild); }
@@ -773,6 +890,7 @@
     function edit(a, b, put, kind, looks) { var ok = change(a, b, put, kind, looks); draw(); showSel(); follow(); return ok; }
     function erase(how) {
       var t = text(), a = sel.a, b = sel.b;
+      if (a === b && how === "back" && paraBack()) { return; }
       if (a === b) {
         if (how === "back") { a = charBefore(t, b); } else if (how === "fwd") { b = charAfter(t, a); }
         else if (how === "wordback") { a = wordBefore(t, b); } else if (how === "wordfwd") { b = wordAfter(t, a); }
@@ -845,9 +963,10 @@
         var ra = placeOf(page, range.startContainer, range.startOffset), rb = placeOf(page, range.endContainer, range.endOffset);
         if (ra !== null && rb !== null) { sel = { a: Math.min(ra, rb), b: Math.max(ra, rb) }; }
       }
-      if (type === "insertText" || type === "insertReplacementText") { edit(sel.a, sel.b, put || "", type === "insertText" ? "type" : ""); }
+      if (type === "insertText" || type === "insertReplacementText") { edit(sel.a, sel.b, put || "", type === "insertText" ? "type" : ""); if (put === " ") { autoList(); } }
       else if (type === "insertFromPaste") { paste(put || "", textOnly); textOnly = false; }
       else if (type === "insertParagraph") {   // the new paragraph goes on with the same look, as in Word
+        if (listEnd()) { return; }
         var on = lookHere();
         if (edit(sel.a, sel.b, "\n", "") && fontBar.any && find(paras, sel.a).o === paras[find(paras, sel.a).i].t.length) { pend = on; fontBar.show(); }
       }
@@ -863,8 +982,9 @@
     page.addEventListener("compositionstart", function () { readSel(); before = { a: sel.a, b: sel.b }; composing = true; });
     page.addEventListener("compositionend", function () { setTimeout(function () { if (composing) { finish(); } }, 0); });
     page.addEventListener("input", function () {
+      var was = text();
       readBack();
-      if (!composing) { draw(); showSel(); }
+      if (!composing) { draw(); showSel(); if (text() !== was) { autoList(); } }
       follow();
     });
     page.addEventListener("keydown", function (e) {
@@ -874,6 +994,8 @@
       if (has("find") && k === "h" && e.ctrlKey && !e.altKey) { e.preventDefault(); openFind(); return; }   // Ctrl + H on a Mac too
       if (spells && k === "f7") { e.preventDefault(); spellNext(sel.a, true); return; }
       if (fontBar.key(e, k)) { e.preventDefault(); return; }
+      if (tabKey && k === "tab" && !e.ctrlKey && !e.altKey && !e.metaKey && !leaving) { e.preventDefault(); tabPress(e.shiftKey); return; }
+      if (k !== "shift") { leaving = k === "escape"; if (leaving && tabKey) { say("Press Tab to leave the page."); } }
       if (!ctrl) { if (/^(arrow|home|end|page)/.test(k)) { lastKind = ""; pend = null; } return; }
       if (k === "a") { e.preventDefault(); pick(0, text().length); return; }
       if (k === "v" && e.shiftKey) { textOnly = true; }   // the browser sends the paste next
@@ -1086,11 +1208,87 @@
       showSel();
       say("The capital letters have changed.");
     }
+
+    // --- The Paragraph buttons (Section 4). They change every paragraph the selection touches, or the one the cursor is in
+    function herePara() { return paras[find(paras, sel.a).i]; }
+    function touched() {   // the paragraphs a button works on. Empty ones are left out when there are others
+      var list = [];
+      reform(paras, sel.a, sel.b, function (f, p) { list.push(p); return f; });
+      var full = list.filter(function (p) { return p.t.trim() !== ""; });
+      return full.length ? full : list;
+    }
+    function applyPara(fn, done) {
+      ready();
+      var list = touched();
+      if (!list.length) { say("That text is locked, so it cannot change.", true); return; }
+      swapKeep(reform(paras, sel.a, sel.b, function (f, p, up) { return list.indexOf(p) >= 0 ? fn(f, p, up) : f; }));
+      showSel();
+      fontBar.show();
+      say(done);
+    }
+    function setPara(set, done) { applyPara(function (f) { return changePara(f, set); }, done); }
+    function allPara(key, value) { return touched().every(function (p) { return readPara(p.f)[key] === value; }); }
+    function toggleAlign(k) {   // the same button again goes back to Align Left, as in Word
+      ready();
+      var to = k !== "left" && allPara("al", k) ? "left" : k;
+      setPara({ al: to }, "The text is " + ALIGN[to][1] + ".");
+    }
+    function toggleList(kind) {
+      ready();
+      var off = touched().length > 0 && allPara("li", kind);
+      setPara(off ? { li: "", lv: 0 } : { li: kind, in: 0, first: false }, off ? "The list is off." : kind === "bullet" ? "Bullets are on." : "Numbering is on.");
+    }
+    function shift(d, byTab) {   // Increase and Decrease Indent, Tab and Shift + Tab. In a list they change the level
+      ready();
+      var before0 = paras, note = "";
+      applyPara(function (f, p, up) {
+        var o = readPara(f), u = readPara(up);
+        if (o.li) {
+          var top = u.li ? Math.min(LEVELS - 1, u.lv + 1) : 0, to = Math.max(0, Math.min(top, o.lv + d));
+          if (to === o.lv && !note) { note = d < 0 ? "This item is already in the main list." : u.li ? "This item cannot move further in." : "The first item stays in the main list. Move an item below it instead."; }
+          return changePara(f, { lv: to });
+        }
+        if (byTab && d > 0 && !o.first && !o.in) { return changePara(f, { first: true }); }
+        if (byTab && d < 0 && o.first) { return changePara(f, { first: false }); }
+        return changePara(f, { in: Math.max(0, Math.min(8, o.in + d)) });
+      }, "");
+      var now = readPara(herePara().f);
+      say(paras === before0 ? note : now.li ? (now.lv ? "The item is in a sub-list." : "The item is in the main list.") : now.first && byTab ? "The first line is indented." : now.in ? "The paragraph is indented." : "The indent has gone.");
+    }
+    function tabPress(back) {
+      ready();
+      var f = find(paras, sel.a), p = paras[f.i], o = readPara(p.f), many = touched().length > 1, first = f.o === 0 && sel.a === sel.b;
+      if (many || back || first && (o.li || p.t !== "")) { shift(back ? -1 : 1, first && !many); return; }
+      if (edit(sel.a, sel.b, "\t", "") && o.li) { say("That put a tab in the text. To start a sub-list, put the cursor at the start of the item first."); }
+    }
+    function paraBack() {   // Backspace at the start of a paragraph takes off its bullet or number, then its indent, before it joins the line above
+      var f = find(paras, sel.a), p = paras[f.i], o = readPara(p.f);
+      if (f.o || p.k || !(o.li || o.first || o.in)) { return false; }
+      setPara(o.li ? { li: "", lv: 0 } : o.first ? { first: false } : { in: o.in - 1 }, o.li ? "The item is out of the list." : "The indent has changed.");
+      return true;
+    }
+    function listEnd() {   // Enter on an empty list item: a sub-list item moves out, a main one ends the list
+      var p = herePara(), o = readPara(p.f);
+      if (p.t !== "" || p.k || !o.li || sel.a !== sel.b) { return false; }
+      setPara(o.lv ? { lv: o.lv - 1 } : { li: "" }, o.lv ? "The item is back one level." : "The list has ended.");
+      return true;
+    }
+    function autoList() {   // "* " or "1. " at the start of a paragraph starts a list. Undo brings the typed characters back
+      if (!has("list") || sel.a !== sel.b) { return; }
+      var f = find(paras, sel.a), p = paras[f.i], m = /^(\*|1\.) $/.exec(p.t.slice(0, f.o)), at = sel.a - f.o;
+      if (!m || p.k || readPara(p.f).li) { return; }
+      swapKeep(reform(replace(paras, at, sel.a, ""), at, at, function (x) { return changePara(x, { li: m[1] === "*" ? "bullet" : "number", in: 0, first: false }); }));
+      sel = { a: at, b: at };
+      showSel();
+      fontBar.show();
+      say(m[1] === "*" ? "A bulleted list has started." : "A numbered list has started.");
+    }
+
     function clearLook() { applyLook(function (l) { return changeLook(l, { clear: true }); }, "The text has its normal look again. A highlight stays: use No Color to remove it.", "The next words you type will have the normal look."); }
 
     function fontButtons() {
       var none = { any: false, show: function () {}, key: function () { return false; }, paintNow: function () {} };
-      if (!["biu", "font", "colour", "case", "paint"].some(has)) { return none; }
+      if (!["biu", "font", "colour", "case", "paint", "align", "line", "space", "indent", "tab", "list"].some(has)) { return none; }
       var B = {}, open = "", listen = function () {};
       function on(b, yes) { if (b) { b.setAttribute("aria-pressed", yes ? "true" : "false"); } }
       function menu(name, title, items) {   // the choices open in the box under the buttons, so the text stays selected
@@ -1103,6 +1301,7 @@
           open = name;
           B[name].setAttribute("aria-expanded", "true");
           var row = elx("div", "wd-menu wd-menu-" + name), now = formatOf(lookHere());
+          now.para = readPara(herePara().f);
           items.forEach(function (x) {
             var b = elx("button", "wd-opt" + (x.cls ? " " + x.cls : ""));
             b.type = "button";
@@ -1192,7 +1391,28 @@
           root.addEventListener("keydown", function (e) { if (brush && e.key === "Escape") { e.preventDefault(); paintOff("Format Painter is off."); } });
         };
       }
-      ["b", "i", "u", "sub", "sup", "paint"].forEach(function (k) { on(B[k], false); });
+      var pick1 = function (key, list, name, unit) {   // the choices of a Paragraph menu
+        return list.map(function (n) {
+          var label = key === "ls" ? n.toFixed(n === 1.15 ? 2 : 1) : key === "ts" && !n ? "None" : n + unit;
+          return { label: label, is: function (f) { return f.para[key] === n; }, go: function () { var set = {}; set[key] = n; setPara(set, name + (key === "ts" && !n ? " has gone." : " is " + label + ".")); } };
+        });
+      };
+      if (has("align")) { Object.keys(ALIGN).forEach(function (k) { B[k] = ribbonButton("wd-rb-" + k, "", lineIcon(ALIGN[k][3]), ALIGN[k][0] + " (Ctrl + " + ALIGN[k][2].toUpperCase() + ")", function () { toggleAlign(k); }); }); }
+      if (has("line")) { menuButton("ls", "wd-rb-line", "", ICON.line, "Line and Paragraph Spacing", pick1("ls", LINES, "The line spacing", "")); }
+      if (has("space")) {
+        menuButton("sb", "wd-rb-before", "Before", "", "Spacing Before", pick1("sb", GAPS, "The space before", " pt"));
+        menuButton("sa", "wd-rb-after", "After", "", "Spacing After", pick1("sa", GAPS, "The space after", " pt"));
+      }
+      if (has("list")) {
+        B.bullet = ribbonButton("wd-rb-bullet", "", ICON.bullet, "Bullets (Ctrl + Shift + L)", function () { toggleList("bullet"); });
+        B.number = ribbonButton("wd-rb-number", "", ICON.number, "Numbering", function () { toggleList("number"); });
+      }
+      if (has("indent")) {
+        ribbonButton("wd-rb-outdent", "", ICON.out, "Decrease Indent (Ctrl + Shift + M)", function () { shift(-1, false); });
+        ribbonButton("wd-rb-indent", "", ICON.in, "Increase Indent (Ctrl + M)", function () { shift(1, false); });
+      }
+      if (has("tab")) { menuButton("ts", "wd-rb-tab", "Tab stop", "", "Tab stop position", pick1("ts", [0].concat(STOPS), "The tab stop", " cm")); }
+      ["b", "i", "u", "sub", "sup", "paint", "left", "center", "right", "justify", "bullet", "number"].forEach(function (k) { on(B[k], false); });
 
       return {
         any: true, paintNow: paintNow, listen: function () { listen(); },   // listen: called once the page has been made
@@ -1216,12 +1436,21 @@
             B.size.setAttribute("aria-label", "Font Size: " + (size.trim() || "more than one"));
           }
           if (B.colour) { B.colour.querySelector("span").style.borderBottomColor = list[0].hex; }
+          if (B.left || B.bullet) {
+            var ps = touched();
+            ["left", "center", "right", "justify"].forEach(function (x) { on(B[x], ps.length > 0 && allPara("al", x)); });
+            ["bullet", "number"].forEach(function (x) { on(B[x], ps.length > 0 && allPara("li", x)); });
+          }
         },
         key: function (e, k) {   // the shortcuts, only for buttons this page has
           var ctrl = MAC ? e.metaKey : e.ctrlKey, alt = e.altKey, gr = e.getModifierState && e.getModifierState("AltGraph");
           if (k === "f3" && e.shiftKey && B.case) { setCase(""); return true; }
           if (e.ctrlKey && k === " " && !alt && !e.shiftKey && B.clear) { clearLook(); return true; }
+          if (!alt && !gr && B.bullet && ctrl && e.shiftKey && k === "l") { toggleList("bullet"); return true; }
+          if (!alt && !gr && has("indent") && k === "m" && (MAC ? e.shiftKey && (e.ctrlKey || e.metaKey) : e.ctrlKey)) { shift(MAC ? e.ctrlKey ? 1 : -1 : e.shiftKey ? -1 : 1, false); return true; }
           if (!ctrl || gr) { return false; }
+          var al = !alt && !e.shiftKey && B.left && Object.keys(ALIGN).filter(function (x) { return ALIGN[x][2] === k; })[0];
+          if (al) { toggleAlign(al); return true; }
           if (alt) {
             if (e.code === "KeyC" && B.paint) { paintOn(); if (brush) { copied = brush.look; paintOff("The look is copied. Select other text and press Ctrl + Alt + V."); } return true; }
             if (e.code === "KeyV" && B.paint && copied !== null) { applyLook(function () { return copied; }, "Painted.", ""); return true; }
@@ -1404,7 +1633,7 @@
       if (has("select")) { showCount(); }
       fontBar.show();
     });
-    page.addEventListener("focus", function () { app.classList.add("is-on"); setTimeout(follow, 350); });
+    page.addEventListener("focus", function () { leaving = false; app.classList.add("is-on"); setTimeout(follow, 350); });
     page.addEventListener("blur", function () { app.classList.remove("is-on"); if (composing) { finish(); } });
     desk.addEventListener("click", function (e) { if (e.target === desk) { move(text().length); } });
 
@@ -1642,7 +1871,8 @@
   var api = { colour: escHtml, editor: makeEditor, buildPage: buildPage, runChecks: runChecks, replace: replace, startParas: startParas, startSaved: startSaved, textOf: textOf,
     countWords: countWords, parseSolution: parseSolution, readEdits: readEdits, writeEdits: writeEdits, badName: badName, charBefore: charBefore,
     charAfter: charAfter, wordBefore: wordBefore, wordAfter: wordAfter, findAll: findAll, replaceAll: replaceAll, unpack: unpack,
-    tidy: tidy, formatOf: formatOf, changeLook: changeLook, reshape: reshape, caseOf: caseOf, nextCase: nextCase, contrast: contrast, looksOf: looksOf };
+    tidy: tidy, formatOf: formatOf, changeLook: changeLook, reshape: reshape, caseOf: caseOf, nextCase: nextCase, contrast: contrast, looksOf: looksOf,
+    readPara: readPara, changePara: changePara, listMarks: listMarks };
   if (typeof window !== "undefined") { window.WordCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

@@ -1,0 +1,924 @@
+{
+ "title": "Section 4 Notes: Paragraphs and Lists",
+ "summary": "Detailed notes for Word Basic Section 4: align text, line spacing, space before and after, indents and tab stops, bulleted lists, numbered lists and sub-lists, with diagrams, pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "align-text",
+   "lesson": "align-text",
+   "title": "Align text",
+   "intro": "<p>To <strong>align</strong> text means to line it up. There are four ways:</p><ul><li><strong>Left</strong> is the normal choice, and the easiest to read.</li><li><strong>Center</strong> is good for titles and invitations.</li><li><strong>Right</strong> is sometimes used for a date or a name.</li><li><strong>Justify</strong> is common in newspapers and books.</li></ul>",
+   "terms": [
+    {
+     "term": "Align left",
+     "say": "Lines text up on the left side of the page."
+    },
+    {
+     "term": "Center",
+     "say": "Puts text in the middle of the line."
+    },
+    {
+     "term": "Align right",
+     "say": "Lines text up on the right side of the page."
+    },
+    {
+     "term": "Justify",
+     "say": "Lines text up on both sides by making the gaps between words wider."
+    }
+   ],
+   "steps": [
+    "Click anywhere in the paragraph. To change more than one, select them.",
+    "Click one of the four align buttons, or press the keys.",
+    "To go back to normal, press <kbd>Ctrl</kbd> + <kbd>L</kbd>."
+   ],
+   "word": {
+    "path": "Home > Align Left, Center, Align Right or Justify",
+    "win": "Ctrl + L (left), Ctrl + E (centre), Ctrl + R (right), Ctrl + J (justify)",
+    "mac": "Command + L, E, R or J",
+    "note": "The buttons are in the Paragraph group. The cursor can be anywhere in the paragraph, so you do not have to select it."
+   },
+   "images": [
+    {
+     "src": "word-course/four-ways-to-align.svg",
+     "alt": "The same paragraph lined up in four ways. Align left makes the left side straight, Center puts each line in the middle, Align right makes the right side straight, and Justify makes both sides straight. The keys are Ctrl with L, E, R and J",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/how-justify-works.svg",
+     "alt": "Two paragraphs drawn as blocks. With Align left, the gaps between words are the same and the right side is uneven. With Justify, Word makes the gaps wider so that every full line reaches both sides. The last line stays short",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "An invitation",
+    "intro": "<p>Put all three lines in the middle.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Come to our play",
+       "look": "b s:20"
+      },
+      "Main hall, Thursday at seven",
+      "Free popcorn"
+     ],
+     "tools": [
+      "select",
+      "align"
+     ]
+    },
+    "explain": [
+     "Press <kbd>Ctrl</kbd> + <kbd>A</kbd> to select everything.",
+     "Click <strong>Center</strong>. All three lines move.",
+     "Click it again to go back to the left."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing the space bar to move a title to the middle",
+     "why": "If you change the font or the paper, the title is no longer in the middle.",
+     "right": "Click Center"
+    },
+    {
+     "wrong": "Centring a long text",
+     "why": "Every line starts in a different place, so it is hard to read.",
+     "right": "Align long text to the left, and centre only the title"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A title in the middle",
+     "task": "<p>Centre the title. Leave the other line alone.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Quiz night",
+        "look": "b s:20"
+       },
+       "Teams of four, please."
+      ],
+      "tools": [
+       "select",
+       "align"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Quiz night",
+        "f": "al:center",
+        "look": "b s:20"
+       },
+       "Teams of four, please."
+      ]
+     },
+     "explain": "<p>Click in the title and press Ctrl + E.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The date on the right",
+     "task": "<p>Move the date to the right, and put the long paragraph back on the left.</p>",
+     "starter": {
+      "paras": [
+       "4 March",
+       {
+        "t": "Thank you for the book about whales. I read it in two days and then gave it to my brother.",
+        "f": "al:center"
+       }
+      ],
+      "tools": [
+       "select",
+       "align"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "4 March",
+        "f": "al:right"
+       },
+       "Thank you for the book about whales. I read it in two days and then gave it to my brother."
+      ]
+     },
+     "explain": "<p>Click in the date and press Ctrl + R. Click in the long paragraph and press Ctrl + L.</p>"
+    }
+   ],
+   "remember": [
+    "Press Ctrl + L for left, Ctrl + E for centre, Ctrl + R for right and Ctrl + J for justify.",
+    "Do not use spaces to move text to the middle."
+   ]
+  },
+  {
+   "id": "line-spacing",
+   "lesson": "line-spacing",
+   "title": "Line spacing",
+   "intro": "<p><strong>Line spacing</strong> is the room between the lines of a paragraph.</p><ul><li><strong>1.0</strong> is single spacing.</li><li><strong>1.5</strong> is easy to read.</li><li><strong>2.0</strong> is double spacing. It leaves room for notes.</li></ul>",
+   "terms": [
+    {
+     "term": "Line spacing",
+     "say": "How far apart the lines in a paragraph are."
+    }
+   ],
+   "steps": [
+    "Click in a paragraph, or press <kbd>Ctrl</kbd> + <kbd>A</kbd> to select them all.",
+    "Click <strong>Line and Paragraph Spacing</strong>.",
+    "Choose a number. A bigger number means more space."
+   ],
+   "word": {
+    "path": "Home > Line and Paragraph Spacing",
+    "win": "Ctrl + 1 (single), Ctrl + 5 (1.5 lines), Ctrl + 2 (double)",
+    "note": "Use the button on our page. In a browser, <kbd>Ctrl</kbd> + a number goes to another tab."
+   },
+   "images": [
+    {
+     "src": "word-course/line-spacing.svg",
+     "alt": "The same four lines of text with line spacing 1.0, 1.5 and 2.0. At 1.0 the lines are close together, 1.5 is easy to read, and 2.0 leaves room for notes. A bigger number means more space",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Easier to read",
+    "intro": "<p>The lines of this text are very close together. Give them more room.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Bees tell each other where to find flowers. They do a small dance, and the dance shows the way and how far it is.",
+       "f": "ls:1"
+      }
+     ],
+     "tools": [
+      "select",
+      "line"
+     ]
+    },
+    "explain": [
+     "Click in the paragraph.",
+     "Click the button and choose <strong>1.5</strong>.",
+     "Now try <strong>3.0</strong>. Too much space is hard to read as well."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing Enter at the end of every line to spread the text out",
+     "why": "Each line becomes a new paragraph, and the text breaks when you add a word.",
+     "right": "Choose a bigger line spacing"
+    },
+    {
+     "wrong": "Changing one paragraph and forgetting the others",
+     "why": "The page looks untidy.",
+     "right": "Press Ctrl + A first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Double spacing",
+     "task": "<p>Give the paragraph line spacing <strong>2.0</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Write your comments between the lines and give the page back to Lena."
+      ],
+      "tools": [
+       "select",
+       "line"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Write your comments between the lines and give the page back to Lena.",
+        "f": "ls:2"
+       }
+      ]
+     },
+     "explain": "<p>Click in the paragraph, click the button and choose 2.0.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Make them match",
+     "task": "<p>Give both paragraphs line spacing <strong>1.5</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The night train has beds and a small kitchen.",
+        "f": "ls:3"
+       },
+       {
+        "t": "Breakfast is ready when the sun comes up.",
+        "f": "ls:1"
+       }
+      ],
+      "tools": [
+       "select",
+       "line"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The night train has beds and a small kitchen.",
+        "f": "ls:1.5"
+       },
+       {
+        "t": "Breakfast is ready when the sun comes up.",
+        "f": "ls:1.5"
+       }
+      ]
+     },
+     "explain": "<p>Press Ctrl + A and choose 1.5. One change is enough for both.</p>"
+    }
+   ],
+   "remember": [
+    "Use the same line spacing for all your main text."
+   ]
+  },
+  {
+   "id": "space-before-and-after",
+   "lesson": "space-before-and-after",
+   "title": "Space before and after",
+   "intro": "<p>Every paragraph can have a gap above it (<strong>space before</strong>) and a gap below it (<strong>space after</strong>).</p><p>Use these gaps, not empty lines. Give a heading more space before than after, so it sits close to its own text.</p>",
+   "terms": [
+    {
+     "term": "Space before",
+     "say": "The gap above a paragraph."
+    },
+    {
+     "term": "Space after",
+     "say": "The gap below a paragraph."
+    }
+   ],
+   "steps": [
+    "Delete any empty lines between your paragraphs.",
+    "Select the paragraphs you want to change.",
+    "On the <strong>Layout</strong> tab, find <strong>Spacing</strong>.",
+    "Set <strong>Before</strong> and <strong>After</strong> in points (pt)."
+   ],
+   "word": {
+    "path": "Layout > Spacing > Before or After",
+    "note": "Click the small arrows, or type a number and press <kbd>Enter</kbd>. The unit is points (pt), the same as for font size."
+   },
+   "images": [
+    {
+     "src": "word-course/empty-lines-or-space-after.svg",
+     "alt": "Two pages that look the same. The first has empty lines between the paragraphs, each with its own paragraph mark. The second has no empty lines: the gap is space after. Empty lines are hard to change later",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/space-before-and-after.svg",
+     "alt": "The heading Lunch with a big gap above it, called space before, 18 points, and a small gap below it, called space after, 6 points. The heading sits closer to the text it belongs to",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A heading with room above it",
+    "intro": "<p>At the moment, this heading has the same gap above and below.</p>",
+    "doc": {
+     "paras": [
+      "The pool is open every day.",
+      {
+       "t": "Lockers",
+       "look": "b s:16"
+      },
+      "You need a coin for the locker. You get it back."
+     ],
+     "tools": [
+      "select",
+      "space"
+     ]
+    },
+    "explain": [
+     "Click in <strong>Lockers</strong>.",
+     "Click <strong>Before</strong> and choose <strong>18 pt</strong>.",
+     "Click <strong>After</strong> and choose <strong>6 pt</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing Enter twice after every paragraph",
+     "why": "The empty lines are hard to change later, and one may end up at the top of a new page.",
+     "right": "Press Enter once and set the space after"
+    },
+    {
+     "wrong": "A big gap below a heading",
+     "why": "The heading looks as if it belongs to the text above it.",
+     "right": "Use more space before the heading than after it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "More room below",
+     "task": "<p>Give both paragraphs a space after of <strong>18 pt</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Please leave your boots outside.",
+       "The floor is new."
+      ],
+      "tools": [
+       "select",
+       "space"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Please leave your boots outside.",
+        "f": "sa:18"
+       },
+       {
+        "t": "The floor is new.",
+        "f": "sa:18"
+       }
+      ]
+     },
+     "explain": "<p>Press Ctrl + A, click After and choose 18 pt.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "No empty lines",
+     "task": "<p>Delete the empty lines. Then give all the paragraphs a space after of <strong>12 pt</strong>.</p>",
+     "starter": {
+      "paras": [
+       "The library van comes on Tuesdays.",
+       "",
+       "It stops by the church.",
+       "",
+       "",
+       "You can keep books for three weeks."
+      ],
+      "tools": [
+       "select",
+       "space"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The library van comes on Tuesdays.",
+        "f": "sa:12"
+       },
+       {
+        "t": "It stops by the church.",
+        "f": "sa:12"
+       },
+       {
+        "t": "You can keep books for three weeks.",
+        "f": "sa:12"
+       }
+      ]
+     },
+     "explain": "<p>Click on each empty line and press Backspace. Then press Ctrl + A, click After and choose 12 pt.</p>"
+    }
+   ],
+   "remember": [
+    "Press Enter once at the end of a paragraph. Use space before or after to make a bigger gap."
+   ]
+  },
+  {
+   "id": "indents-and-tabs",
+   "lesson": "indents-and-tabs",
+   "title": "Indents and tabs",
+   "intro": "<p>An <strong>indent</strong> moves a whole paragraph in. A <strong>first line indent</strong> moves only its first line, as in a story book.</p><p>The <kbd>Tab</kbd> key makes text jump to the next <strong>tab stop</strong>. Use it to line up a column.</p>",
+   "terms": [
+    {
+     "term": "Indent",
+     "say": "Moves a paragraph in from the side of the page."
+    },
+    {
+     "term": "First line indent",
+     "say": "Moves in only the first line of a paragraph."
+    },
+    {
+     "term": "Tab stop",
+     "say": "A place on the line where text jumps to when you press Tab."
+    }
+   ],
+   "steps": [
+    "For an indent, click in the paragraph and click <strong>Increase Indent</strong>.",
+    "For a first line indent, click in front of the first word and press <kbd>Tab</kbd>.",
+    "For a column, press <kbd>Tab</kbd> once between the two parts of each line.",
+    "Select all the lines and set the same tab stop."
+   ],
+   "word": {
+    "path": "Home > Increase Indent or Decrease Indent",
+    "win": "Ctrl + M (move in), Ctrl + Shift + M (move back)",
+    "mac": "Control + Shift + M (move in), Command + Shift + M (move back)",
+    "note": "For a first line indent, click in front of the first word and press <kbd>Tab</kbd>. For a tab stop, open <strong>Home &gt; small arrow in the corner of the Paragraph group &gt; Tabs</strong>."
+   },
+   "images": [
+    {
+     "src": "word-course/indent-and-first-line-indent.svg",
+     "alt": "With an indent, all the lines of a paragraph move in from the side of the page, which is good for a quote. With a first line indent, only the first line of each paragraph moves in, as in story books",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/tab-stops.svg",
+     "alt": "Three names on the left and three things on the right. One press of Tab after each name makes the next word jump to the tab stop at 8 cm, so the second column is straight. Move the tab stop and the whole column moves",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Phone numbers in a column",
+    "intro": "<p>Each line has one tab. Move the whole column with one change.</p>",
+    "doc": {
+     "paras": [
+      "Office\t2201",
+      "Library\t2214",
+      "Gym\t2230"
+     ],
+     "tools": [
+      "select",
+      "tab"
+     ],
+     "marks": true
+    },
+    "explain": [
+     "Press <kbd>Ctrl</kbd> + <kbd>A</kbd>.",
+     "Click <strong>Tab stop</strong> and choose <strong>8 cm</strong>.",
+     "Choose <strong>6 cm</strong>. All the numbers move together."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using rows of spaces to line up a column",
+     "why": "Letters have different widths, so the column is never quite straight.",
+     "right": "Press Tab once and set a tab stop"
+    },
+    {
+     "wrong": "Pressing Tab three or four times in one line",
+     "why": "When a word changes, that line jumps to a different place.",
+     "right": "Use one tab, and move the tab stop"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "What the captain said",
+     "task": "<p>Indent the second paragraph by <strong>one</strong> step.</p>",
+     "starter": {
+      "paras": [
+       "The captain spoke to the crew.",
+       "“We leave when the wind changes, and not before.”"
+      ],
+      "tools": [
+       "select",
+       "indent"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The captain spoke to the crew.",
+       {
+        "t": "“We leave when the wind changes, and not before.”",
+        "f": "in:1"
+       }
+      ]
+     },
+     "explain": "<p>Click in the second paragraph and click Increase Indent once, or press Ctrl + M.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Opening times",
+     "task": "<p>Replace the spaces in each line with <strong>one</strong> tab. Then give both lines a tab stop at <strong>6 cm</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Bakery      7:00",
+       "Bank        9:30"
+      ],
+      "tools": [
+       "select",
+       "tab"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Bakery\t7:00",
+        "f": "ts:6"
+       },
+       {
+        "t": "Bank\t9:30",
+        "f": "ts:6"
+       }
+      ]
+     },
+     "explain": "<p>Click in front of each time, press Backspace until the spaces have gone, and press Tab once. Then press Ctrl + A and choose 6 cm.</p>"
+    }
+   ],
+   "remember": [
+    "Use an indent or the Tab key to move text in, not a row of spaces."
+   ]
+  },
+  {
+   "id": "bulleted-lists",
+   "lesson": "bulleted-lists",
+   "title": "Bulleted lists",
+   "intro": "<p>A <strong>bulleted list</strong> shows things that belong together, one on each line. The order does not matter.</p>",
+   "terms": [
+    {
+     "term": "Bulleted list",
+     "say": "A list with a small mark, such as a dot, before each item."
+    }
+   ],
+   "steps": [
+    "To change lines into a list, select them and click <strong>Bullets</strong>.",
+    "To type a new list, type <strong>*</strong> and a space at the start of a line.",
+    "Press <kbd>Enter</kbd> after each item.",
+    "Press <kbd>Enter</kbd> twice after the last item to end the list."
+   ],
+   "word": {
+    "path": "Home > Bullets",
+    "win": "Ctrl + Shift + L",
+    "mac": "Command + Shift + L",
+    "note": "Click the small arrow beside the button to choose another mark, such as a square."
+   },
+   "images": [
+    {
+     "src": "word-course/sentence-or-bulleted-list.svg",
+     "alt": "The same five things in a long sentence and in a bulleted list. The list is easier to read. Type a star and a space to start a list, press Enter for the next item, and press Enter twice to end the list",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Pets in the shelter",
+    "intro": "<p>Make a list from the last three lines.</p>",
+    "doc": {
+     "paras": [
+      "These animals need a home:",
+      "two black kittens",
+      "an old dog called Biscuit",
+      "a rabbit"
+     ],
+     "tools": [
+      "select",
+      "list"
+     ]
+    },
+    "explain": [
+     "Drag from <strong>two</strong> to <strong>rabbit</strong>.",
+     "Click <strong>Bullets</strong>.",
+     "Click after <strong>rabbit</strong> and press <kbd>Enter</kbd>. A new bullet is ready."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing a hyphen in front of every line",
+     "why": "When an item is longer than one line, the second line starts under the hyphen.",
+     "right": "Use the Bullets button"
+    },
+    {
+     "wrong": "Using bullets for steps",
+     "why": "Readers cannot see that the order matters.",
+     "right": "Use a numbered list for steps"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Things for a picnic",
+     "task": "<p>Put the three foods in a bulleted list.</p>",
+     "starter": {
+      "paras": [
+       "We still need:",
+       "bread",
+       "grapes",
+       "juice"
+      ],
+      "tools": [
+       "select",
+       "list"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "We still need:",
+       {
+        "t": "bread",
+        "f": "li:bullet"
+       },
+       {
+        "t": "grapes",
+        "f": "li:bullet"
+       },
+       {
+        "t": "juice",
+        "f": "li:bullet"
+       }
+      ]
+     },
+     "explain": "<p>Drag across bread, grapes and juice. Click Bullets.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Real bullets",
+     "task": "<p>Delete the typed stars and spaces. Then give both sports real bullets.</p>",
+     "starter": {
+      "paras": [
+       "New sports this term:",
+       "* fencing",
+       "* water polo"
+      ],
+      "tools": [
+       "select",
+       "list"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "New sports this term:",
+       {
+        "t": "fencing",
+        "f": "li:bullet"
+       },
+       {
+        "t": "water polo",
+        "f": "li:bullet"
+       }
+      ]
+     },
+     "explain": "<p>Click in front of each sport and press Backspace twice. Then select both lines and click Bullets.</p>"
+    }
+   ],
+   "remember": [
+    "Use bullets when the order does not matter.",
+    "Press Enter twice to end the list."
+   ]
+  },
+  {
+   "id": "numbered-lists-and-sub-lists",
+   "lesson": "numbered-lists-and-sub-lists",
+   "title": "Numbered lists and sub-lists",
+   "intro": "<p>Use a <strong>numbered list</strong> when the order matters, such as steps or winners. Word counts for you, even when you add or delete an item.</p><p>A <strong>sub-list</strong> shows the smaller parts of one item.</p>",
+   "terms": [
+    {
+     "term": "Numbered list",
+     "say": "A list with a number before each item. Word does the counting for you."
+    },
+    {
+     "term": "Sub-list",
+     "say": "A list inside another list, moved in to the right."
+    }
+   ],
+   "steps": [
+    "Select the steps and click <strong>Numbering</strong>.",
+    "To start a sub-list, click in front of the first letter of an item and press <kbd>Tab</kbd>.",
+    "To move an item back out, press <kbd>Shift</kbd> + <kbd>Tab</kbd>.",
+    "Read the list again. Is every step in the right place?"
+   ],
+   "word": {
+    "path": "Home > Numbering",
+    "win": "Tab (move in), Shift + Tab (move back out)",
+    "note": "Click in front of the first letter of the item before you press <kbd>Tab</kbd>. <strong>Increase Indent</strong> does the same job."
+   },
+   "images": [
+    {
+     "src": "word-course/numbered-list-counts.svg",
+     "alt": "A numbered list with four steps. Step 2 is deleted, and steps 3 and 4 become 2 and 3 by themselves. If you type the numbers by hand, you must change every number yourself",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-course/sub-lists.svg",
+     "alt": "A numbered list with a sub-list. Under step 1, Pack your bag, are items a and b, moved in to the right. Tab at the start of an item moves it in, and Shift and Tab moves it back out to the main list",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A missing step",
+    "intro": "<p>Add a step and watch the numbers.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Put a tea bag in the cup.",
+       "f": "li:number"
+      },
+      {
+       "t": "Wait for three minutes.",
+       "f": "li:number"
+      },
+      {
+       "t": "Take out the tea bag.",
+       "f": "li:number"
+      }
+     ],
+     "tools": [
+      "select",
+      "list",
+      "indent"
+     ]
+    },
+    "explain": [
+     "Click after <strong>cup.</strong> and press <kbd>Enter</kbd>.",
+     "Type <strong>Pour in hot water.</strong>",
+     "The old step 2 is now step 3. You did not type any numbers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing 1, 2 and 3 yourself in a finished text",
+     "why": "If you add a step, you must change all the numbers below it.",
+     "right": "Use the Numbering button"
+    },
+    {
+     "wrong": "Pressing Tab at the end of an item",
+     "why": "That puts an empty gap in the text. The item does not move.",
+     "right": "Click in front of the first letter, then press Tab"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three steps",
+     "task": "<p>Put the three steps in a numbered list.</p>",
+     "starter": {
+      "paras": [
+       "Choose a book.",
+       "Show your card.",
+       "Take the book home."
+      ],
+      "tools": [
+       "select",
+       "list",
+       "indent"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Choose a book.",
+        "f": "li:number"
+       },
+       {
+        "t": "Show your card.",
+        "f": "li:number"
+       },
+       {
+        "t": "Take the book home.",
+        "f": "li:number"
+       }
+      ]
+     },
+     "explain": "<p>Press Ctrl + A and click Numbering.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two parts of one step",
+     "task": "<p>Move <strong>Tie the red rope.</strong> and <strong>Tie the blue rope.</strong> into a sub-list.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Put up the tent.",
+        "f": "li:number"
+       },
+       {
+        "t": "Tie the red rope.",
+        "f": "li:number"
+       },
+       {
+        "t": "Tie the blue rope.",
+        "f": "li:number"
+       },
+       {
+        "t": "Unroll your sleeping bag.",
+        "f": "li:number"
+       }
+      ],
+      "tools": [
+       "select",
+       "list",
+       "indent"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Put up the tent.",
+        "f": "li:number"
+       },
+       {
+        "t": "Tie the red rope.",
+        "f": "li:number lv:1"
+       },
+       {
+        "t": "Tie the blue rope.",
+        "f": "li:number lv:1"
+       },
+       {
+        "t": "Unroll your sleeping bag.",
+        "f": "li:number"
+       }
+      ]
+     },
+     "explain": "<p>Click in front of each Tie and press Tab. Unroll your sleeping bag is now step 2.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Bullets or numbers?",
+     "task": "<p>The tools can be in any order, but the steps cannot. Give each group the right kind of list. Leave the two headings alone.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Tools",
+        "look": "b"
+       },
+       "a brush",
+       "a bucket",
+       {
+        "t": "Steps",
+        "look": "b"
+       },
+       "Clean the wall.",
+       "Paint it blue."
+      ],
+      "tools": [
+       "select",
+       "list",
+       "indent"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Tools",
+        "look": "b"
+       },
+       {
+        "t": "a brush",
+        "f": "li:bullet"
+       },
+       {
+        "t": "a bucket",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Steps",
+        "look": "b"
+       },
+       {
+        "t": "Clean the wall.",
+        "f": "li:number"
+       },
+       {
+        "t": "Paint it blue.",
+        "f": "li:number"
+       }
+      ]
+     },
+     "explain": "<p>Use bullets for the tools and numbers for the steps. You cannot paint the wall before you clean it.</p>"
+    }
+   ],
+   "remember": [
+    "Use numbers when the order matters.",
+    "Press Tab to start a sub-list. Press Shift + Tab to go back."
+   ]
+  }
+ ]
+}
