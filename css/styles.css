@@ -9830,6 +9830,8 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lbs-stars { display: none; }
 /* Task pages on desktop (js/logic-course.js moves the picture there): the text wraps beside it and the board starts below both. */
 .lbs.lbs--side { float: right; width: 42%; max-width: 24rem; margin: 0 0 12px 20px; }
+.pc-step--code .lbs { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
+@media (max-width: 767.98px) { .pc-step--code .lbs { scroll-margin-top: calc(var(--brand-h, 64px) + 16px); } }
 .pc-step--code:has(.lbs--side) [data-pc-editor] { clear: both; }
 .lbs.is-won .lbs-stars { display: inline; }
 .lbs-go, .lbs-door { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.6, 1); }

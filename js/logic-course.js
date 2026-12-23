@@ -1043,9 +1043,8 @@
     }
     // After Submit, glide to the top of the picture so the learner sees whether it comes to life
     function showPicture() {
-      var head = DOC.querySelector(".site-header"), gap = (head ? head.offsetHeight : 0) + 12;
       var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: Math.max(0, window.pageYOffset + pic.getBoundingClientRect().top - gap), behavior: still ? "auto" : "smooth" });
+      pic.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });   // scroll-margin-top in styles.css keeps it clear of the header
     }
     var tools = kit.el("div", "pc-toolbar lb-tools"), submit = button("quiz-button pc-submit", "\u2713 Submit", check);
     submit.setAttribute("data-pc-action", "");
