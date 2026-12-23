@@ -1,4 +1,4 @@
-"""Shapes shared by the block course section pictures (Pip, snow board, presents, snowman, tree, block tiles).
+"""Shapes shared by the block course section pictures (Tobbo, snow board, presents, snowman, tree, block tiles).
 Used by make_blocks_course_section_pictures.py and make_blocks_course_2_section_pictures.py.
 The pictures show at about a fifth of the card, so shapes are big and there is little or no text."""
 from section_pics_lib import *
@@ -18,7 +18,7 @@ def board(p, cols, rows, s):
 
 
 def pip(p, cx, cy, s):
-    """Pip the Penguin, about s high."""
+    """Tobbo the Penguin, about s high."""
     u = s / 100
     g = [f'<g transform="translate({cx:.1f} {cy:.1f}) scale({u:.3f})">',
          '<path d="M-20 44h-14l8 8h14zM20 44h14l-8 8h-14z" fill="#f97316"/>',

@@ -13,21 +13,21 @@
    "blocks": ["down", "right", "repeat"],
    "solution": [{"repeat": 2, "do": ["right"]}, "down", {"repeat": 2, "do": ["right"]}, "down"],
    "say": "The big delivery! Get every {gift}. Go round the snowman. Then go to the {home}!",
-   "win": "Every {gift} is at the {home}! Pip says thank you!"},
+   "win": "Every {gift} is at the {home}! Tobbo says thank you!"},
   {"id": "snow-path", "kind": "path", "cols": 6, "rows": 5, "pip": [2, 2],
    "blocks": ["up", "down", "left", "right", "repeat"], "solution": [{"repeat": 2, "do": ["right", "down"]}],
-   "say": "Make your own path in the snow! Use any arrows you like. Pip leaves footprints. Then press Go!",
-   "win": "Look at Pip's footprints! You made a picture in the snow!"},
+   "say": "Make your own path in the snow! Use any arrows you like. Tobbo leaves footprints. Then press Go!",
+   "win": "Look at Tobbo's footprints! You made a picture in the snow!"},
   {"id": "make-puzzle", "kind": "build", "cols": 4, "rows": 4, "pip": [0, 3], "snowmen": 3,
    "blocks": ["up", "down", "left", "right", "repeat"],
    "example": {"presents": [[3, 0]], "things": [{"type": "snowman", "at": [1, 3]}, {"type": "snowman", "at": [1, 1]}]},
    "solution": ["up", "up", "up", "right", "right", "right"],
    "say": "Make a puzzle for a grown-up! Tap the {gift}, then tap the snow. Add snowmen too. Then tap Ready.",
-   "solve": "Great puzzle! Now a grown-up makes Pip's code. You can help! Then press Go.",
+   "solve": "Great puzzle! Now a grown-up makes Tobbo's code. You can help! Then press Go.",
    "win": "Puzzle solved! You are a great puzzle maker!"}
  ],
  "certificate": {
-  "text": "has finished Code with Pip and can tell a computer what to do.",
+  "text": "has finished Code with Tobbo and can tell a computer what to do.",
   "next": "When your child is older, the next step is",
   "link": "../logo-course/index.html",
   "link_text": "Draw with Logo"
@@ -40,9 +40,9 @@
    ["Coder", "a person who writes code, like your child!"]
   ],
   "help": [
-   "Before pressing Go, ask \"Where will Pip go first?\" Trace the path together with a finger.",
+   "Before pressing Go, ask \"Where will Tobbo go first?\" Trace the path together with a finger.",
    "In the delivery puzzles, count the presents together, then look for what happens again and again.",
-   "In the snow path there is no wrong answer, as long as Pip stays on the snow. Ask what the picture looks like.",
+   "In the snow path there is no wrong answer, as long as Tobbo stays on the snow. Ask what the picture looks like.",
    "When your child makes a puzzle for you, solve it out loud: \"Up, up... oh no, a snowman!\" Let them check your code.",
    "On the certificate, point at each real code word and do the move together.",
    "Stop after 10 to 15 minutes, while it is still fun."

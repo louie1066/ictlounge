@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Section pictures for Pip's Coding Quest (images/blocks-course-2/section-N-*.svg). Edit and re-run; never hand-edit the SVGs."""
+"""Section pictures for Tobbo's Coding Quest (images/blocks-course-2/section-N-*.svg). Edit and re-run; never hand-edit the SVGs."""
 from blocks_pics_lib import *
 
 c = Course("blocks-course-2")
 
 # 1 Bigger Board
-p = Pic("Pip crosses a big snowy map in two long walks to reach a present")
+p = Pic("Tobbo crosses a big snowy map in two long walks to reach a present")
 at = board(p, 8, 6, 54)
 (ax, ay), (bx, by) = at(0, 5), at(7, 0)
 trail(p, (ax + 26, ay), (bx, ay), (bx, by + 30))
@@ -46,7 +46,7 @@ pip(p, 62, 246, 126)
 c.add(5, "section-5-count.svg", p)
 
 # 6 Santa's Sleigh Run
-p = Pic("Pip riding a red sleigh full of presents under a starry sky")
+p = Pic("Tobbo riding a red sleigh full of presents under a starry sky")
 gift(p, 150, 170, 90, GREEN); gift(p, 228, 186, 66, BLUE); pip(p, 318, 138, 150)
 p.path("M84 178H390Q396 262 300 262H146Q84 262 84 178Z", "#7f1d1d", "#dc2626", 6)
 p.path("M60 310H360Q430 310 434 254Q434 232 414 236M150 262V310M300 262V310", "#475569", sw=12)

@@ -22,7 +22,7 @@
    "blocks": ["down", "right", "repeat"],
    "start": [{"repeat": 5, "do": ["right"]}, {"repeat": 2, "do": ["down"]}],
    "solution": [{"repeat": 7, "do": ["right"]}, {"repeat": 2, "do": ["down"]}],
-   "say": "Pip's code has a mistake. Press Go and watch Pip. Which number is wrong? Fix it!",
+   "say": "Tobbo's code has a mistake. Press Go and watch Tobbo. Which number is wrong? Fix it!",
    "win": "You found the wrong number and fixed it. Good debugging!"},
   {"id": "big-6", "cols": 8, "rows": 5, "pip": [0, 4], "presents": [[4, 4], [4, 0]], "tree": [7, 0],
    "things": [{"type": "snowman", "at": [5, 4]}, {"type": "ice", "at": [2, 2]}],
@@ -32,7 +32,7 @@
    "win": "Two picked up and delivered. You are a big board expert!"}
  ],
  "grownups": {
-  "learn": "Code with Pip used small boards and repeat numbers up to 5. Here the snowy map grows to 8 by 8 and the repeat block goes up to 10. Your child plans a longer route, counts squares to choose each repeat number and puts several repeat blocks one after another. Coders call this planning an algorithm: a list of steps that solves a problem.",
+  "learn": "Code with Tobbo used small boards and repeat numbers up to 5. Here the snowy map grows to 8 by 8 and the repeat block goes up to 10. Your child plans a longer route, counts squares to choose each repeat number and puts several repeat blocks one after another. Coders call this planning an algorithm: a list of steps that solves a problem.",
   "words": [
     ["Algorithm", "a list of steps that solves a problem."],
     ["Repeat (loop)", "do the blocks inside again; the number says how many times."],
@@ -40,9 +40,9 @@
     ["Plan", "work out the route before tapping the blocks."]
   ],
   "help": [
-    "Before tapping anything, trace Pip's route on the screen with a finger and say it out loud.",
+    "Before tapping anything, trace Tobbo's route on the screen with a finger and say it out loud.",
     "Count the squares together to choose each repeat number. Point at each square as you count.",
-    "If Pip stops early or goes too far, ask \"Was the number too small or too big?\"",
+    "If Tobbo stops early or goes too far, ask \"Was the number too small or too big?\"",
     "For 3 stars, ask \"Can one repeat do that instead of lots of arrows?\"",
     "Stop after 15 to 20 minutes, while it is still fun."
   ],
@@ -50,10 +50,10 @@
    "title": "Giant Snow Map",
    "need": "Masking tape or chalk to make a grid of 8 by 8 squares on the floor or the playground (or use floor tiles), a small toy as the present, paper and a pencil.",
    "steps": [
-    "Make the grid and put the toy on one square. Your child stands on another square as Pip.",
+    "Make the grid and put the toy on one square. Your child stands on another square as Tobbo.",
     "Your child writes the code on paper with arrows and numbers, for example: up 3, right 5.",
     "A grown-up reads the code out loud and your child walks it, counting each step.",
-    "Did Pip reach the present? If not, find the wrong number together and fix it.",
+    "Did Tobbo reach the present? If not, find the wrong number together and fix it.",
     "Swap: your child hides the toy and writes the code for the grown-up to walk."
    ],
    "why": "Writing \"up 3\" instead of \"up, up, up\" is exactly what the repeat block does. Walking the code shows why counting carefully matters."
