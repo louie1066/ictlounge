@@ -8281,8 +8281,8 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 }
 
 /* ---------- Excel Basic (20 Dec 2026): the practice spreadsheet (js/excel-course.js), "In Excel" boxes, practice files ---------- */
-:root { --xl-green: #4ade80; --xl-sel-bg: rgba(74, 222, 128, 0.14); --xl-head-sel: #1f4d33; --xl-target: #3a3410; --xl-given: #243247; --xl-grid: #3b4a60; }
-:root[data-theme="light"] { --xl-green: #107c41; --xl-sel-bg: rgba(16, 124, 65, 0.10); --xl-head-sel: #d3ecdc; --xl-target: #fff6cc; --xl-given: #f1f3f6; --xl-grid: #c9ced6; }
+:root { --xl-spill: #60a5fa; --xl-green: #4ade80; --xl-sel-bg: rgba(74, 222, 128, 0.14); --xl-head-sel: #1f4d33; --xl-target: #3a3410; --xl-given: #243247; --xl-grid: #3b4a60; }
+:root[data-theme="light"] { --xl-spill: #1d4ed8; --xl-green: #107c41; --xl-sel-bg: rgba(16, 124, 65, 0.10); --xl-head-sel: #d3ecdc; --xl-target: #fff6cc; --xl-given: #f1f3f6; --xl-grid: #c9ced6; }
 .xl { margin: 28px 0 0; }
 .xl-bar { display: flex; align-items: stretch; gap: 6px; margin: 0 0 6px; }
 .xl-namebox, .xl-formulabar { font: inherit; font-size: 0.95rem; min-height: 40px; padding: 4px 8px; color: var(--text); background: var(--surface);
@@ -8330,6 +8330,9 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl .xl-cell { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }   /* press and hold selects cells, not text */
 .xl-fill { position: absolute; z-index: 4; width: 8px; height: 8px; background: var(--xl-green); border: 1px solid var(--surface); cursor: crosshair; touch-action: none; }
 .xl-fill[hidden] { display: none; }
+.xl-spillbox { position: absolute; z-index: 3; border: 2px solid var(--xl-spill); pointer-events: none; }   /* around all the answers of one formula (Excel Expert, Section 3) */
+.xl-spillbox.is-blocked { border-style: dashed; border-color: #dc2626; }   /* the cells that a #SPILL! formula needs */
+.xl-spillbox[hidden] { display: none; }
 .xl-fillbar { margin-top: 18px; }
 .xl-tools { margin-top: 14px; }
 .xl-status { margin: 18px 0 10px; }
@@ -8372,7 +8375,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 /* Excel Basic Section 5: formats. A sheet that can be formatted is drawn as white "paper" in both themes, as in Excel, so cell
    colours look the same as they will in Excel. Given and target cells lose their tint there (a tint would look like a fill colour). */
 .xl--paper .xl-scroll { --surface: #ffffff; --text: #1f1f1f; --title: #1f1f1f; --table-head: #f0f0f0; --xl-grid: #d4d4d4; --xl-given: #ffffff;
-  --xl-target: #ffffff; --xl-sel-bg: rgba(16, 124, 65, 0.10); --xl-head-sel: #d3ecdc; --xl-green: #107c41; color-scheme: light; }
+  --xl-target: #ffffff; --xl-sel-bg: rgba(16, 124, 65, 0.10); --xl-head-sel: #d3ecdc; --xl-green: #107c41; --xl-spill: #1d4ed8; color-scheme: light; }
 .xl--paper .xl-cell.is-target { outline: 1px dashed #8a8a8a; outline-offset: -4px; }
 .xl--paper .xl-k-error { color: #c00000; }
 .xl-cell.is-italic { font-style: italic; }

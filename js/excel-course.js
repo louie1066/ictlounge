@@ -46,6 +46,8 @@
   // Excel Advanced's extra parts (js/excel-advanced.js, loaded before this file), or null
   function TBL() { return (typeof window !== "undefined" ? window.ExcelTables : typeof globalThis !== "undefined" ? globalThis.ExcelTables : null) || null; }   // Excel tables (js/excel-tables.js, Excel Expert only)
   function ENT() { return (typeof window !== "undefined" ? window.ExcelEntry : typeof globalThis !== "undefined" ? globalThis.ExcelEntry : null) || null; }   // number format codes and the Rules Manager (js/excel-entry.js, Excel Expert only)
+  // Dynamic arrays (js/excel-arrays.js, Excel Expert only): null on the pages of the other courses
+  function ARR() { return (typeof window !== "undefined" ? window.ExcelArrays : typeof globalThis !== "undefined" ? globalThis.ExcelArrays : null) || null; }
   function ADV() { return (typeof window !== "undefined" ? window.ExcelAdvanced : typeof globalThis !== "undefined" ? globalThis.ExcelAdvanced : null) || null; }
 
   var MAX_COL = 16384, MAX_ROW = 1048576;   // XFD1048576, the last cell of an Excel sheet
@@ -190,7 +192,7 @@
       else if ((m = /^\$?[A-Za-z]{1,3}\$?\d+(?![A-Za-z_(])/.exec(rest)) && parseRef(m[0])) { tokens.push({ t: "ref", v: m[0].toUpperCase() }); }
       else if ((m = /^[A-Za-z_][A-Za-z0-9_.]*/.exec(rest))) { tokens.push({ t: "id", v: m[0].toUpperCase() }); }
       else if ((m = /^(<>|<=|>=)/.exec(rest))) { tokens.push({ t: m[0] }); }
-      else if ("+-*/^&=<>(),:%".indexOf(ch) !== -1) { tokens.push({ t: ch }); m = [ch]; }
+      else if ("+-*/^&=<>(),:%".indexOf(ch) !== -1 || ch === "#" && ARR()) { tokens.push({ t: ch }); m = [ch]; }
       else { throw new SyntaxErr("The character " + ch + " cannot be used in a formula."); }
       i += m[0].length;
     }
@@ -249,6 +251,7 @@
         p.pos++;
         return { type: "range", from: from, to: parseRef(nt.v), sheet: sheet };
       }
+      if (peek(p, "#")) { p.pos++; return { type: "spill", ref: from, sheet: sheet }; }   // D2#: the cells that the formula in D2 fills
       return { type: "ref", ref: from, sheet: sheet };
     }
     if (t.t === "id") {
@@ -804,7 +807,7 @@
      XlError; info(key).syntax holds a message when a formula cannot be read; info(key).circular is true for a loop. */
   function makeSheet(cells, names, other, off) {   // other: the second sheet, { key: "PRICES", cells } (only typed values, no formulas); off: the hidden rows, for SUBTOTAL (see rowsOff)
     var cache = {}, busy = {}, notes = {};
-    var hasNames = !!names && Object.keys(names).length > 0, spills = {};
+    var hasNames = !!names && Object.keys(names).length > 0, spills = {}, AR = ARR(), seen = null;   // AR: null once the formulas with arrays are worked out
     /* Spilling: =TRANSPOSE(A1:B4) in one cell fills a block of cells. at: each filled cell, with the cell its value comes from and the cell
        that holds the formula. bad: a formula that shows #SPILL!, because one of those cells is not empty. loop: the block covers its own data. */
     function spillOf(far) {
@@ -832,7 +835,34 @@
       });
       return m;
     }
+    // Formulas with arrays (js/excel-arrays.js): all of them are worked out before the first value is read, and their answers go in the same maps
+    function arrays() {
+      var lib = AR, list = [], ids = [""], far = !!other && !!other.live;
+      AR = null;
+      if (far) { ids.push(other.key); }
+      ids.forEach(function (id) {
+        var src = id ? other.cells : cells;
+        Object.keys(src).forEach(function (k) {
+          if (!isFormula(src[k]) || !/[:#[]|FILTER|TRANSPOSE/i.test(src[k]) && !hasNames) { return; }
+          var ast;
+          try { ast = parseFormula(src[k].slice(1)); if (hasNames) { ast = resolveNames(ast, names, { cells: src, key: k }); } } catch (e) { return; }   // the cell itself shows what is wrong
+          if (id) { ast = onSheet(ast, id); }
+          if (lib.needs(ast)) { list.push({ id: id, key: k, ast: ast, home: parseRef(k), table: !id && !!TBL() && !!TBL().at(names, k) }); }
+        });
+      });
+      if (!list.length) { return; }
+      list.sort(function (a, b) { return a.id === b.id ? a.home.row - b.home.row || a.home.col - b.home.col : a.id ? 1 : -1; });
+      var plain = {}, get = function (k, s) { var was = seen; seen = s; try { return value(k); } finally { seen = was; } };
+      ids.forEach(function (id) { plain[id] = spillOf(!!id); });
+      get.off = value.off; get.raw = value.raw;
+      lib.settle({ near: "", ids: ids, list: list, get: get, cells: function (id) { return id ? other.cells : cells; },
+        base: function (id) { var p = plain[id]; return { at: Object.assign({}, p.at), bad: Object.assign({}, p.bad), loop: Object.assign({}, p.loop), size: {}, why: {} }; },
+        map: function (id, m) { if (m) { spills[id] = m; } return spills[id].size ? spills[id] : (spills[id] = this.base(id)); },
+        sheetId: function (on, here) { return !on ? here : far && on === other.key ? other.key : on === (other ? other.tab.toUpperCase() : "SHEET1") ? "" : null; },
+        clear: function () { cache = {}; notes = {}; busy = {}; } });
+    }
     function value(key) {
+      if (AR) { arrays(); }
       var far = false;
       key = normKey(key) || key;
       if (key.indexOf("!") !== -1) {   // a cell on another sheet
@@ -842,6 +872,7 @@
         else if (on === (other ? other.tab.toUpperCase() : "SHEET1")) { return value(cell); }   // this sheet's own name
         else { throw new XlError("#REF!"); }
       }
+      if (seen) { seen[key] = true; }
       if (Object.prototype.hasOwnProperty.call(cache, key)) { return cache[key]; }
       var here = far ? key.slice(key.lastIndexOf("!") + 1) : key, raw = far ? other.cells[here] : cells[key], sp = spillOf(far);
       var v;
@@ -857,7 +888,7 @@
       } else {
         busy[key] = true;
         try {
-          if (sp.at[here]) { v = value(sp.at[here].from); }   // filled by TRANSPOSE; an empty cell gives 0 below
+          if (sp.at[here]) { v = sp.at[here].arr ? sp.at[here].v : value(sp.at[here].from); }   // filled by TRANSPOSE; an empty cell gives 0 below
           else {
           var ast = hasNames ? resolveNames(parseFormula(raw.slice(1)), names, { cells: far ? other.cells : cells, key: here }) : parseFormula(raw.slice(1));
           v = evalNode(far ? onSheet(ast, other.key) : ast, value);
@@ -880,15 +911,21 @@
       catch (e) { if (e instanceof XlError) { return e; } return new XlError("#NAME?"); }
     }
     // The cell whose TRANSPOSE fills this cell of the sheet itself, or "" (the cell with the formula is not counted)
-    function spill(key) { var x = spillOf(false).at[key]; return x && x.home !== key ? x.home : ""; }
-    return { value: value, calc: calc, spill: spill, info: function (key) { value(key); return notes[key] || {}; } };
+    function spill(key) { if (AR) { arrays(); } var x = spillOf(false).at[key]; return x && x.home !== key ? x.home : ""; }
+    // The cells that a formula with an array fills: { box, why }, for any one of them, or null. why: the cell in the way of a #SPILL! formula
+    function block(key) {
+      if (AR) { arrays(); }
+      var m = spillOf(false), home = m.at[key] ? m.at[key].home : key, z = m.size && m.size[home], r = parseRef(home);
+      return !z || m.loop[home] ? null : { home: home, why: m.why[home] || "", box: { c1: r.col, c2: r.col + z.w - 1, r1: r.row, r2: r.row + z.h - 1 } };
+    }
+    return { value: value, calc: calc, spill: spill, block: block, info: function (key) { value(key); return notes[key] || {}; } };
   }
 
   // A parsed formula from the second sheet: B2 there means the second sheet's B2, so every reference with no sheet name gets that sheet's name
   function onSheet(node, sheet) {
     if (!node) { return node; }
     switch (node.type) {
-      case "ref": case "range": return node.sheet ? node : Object.assign({}, node, { sheet: sheet });
+      case "ref": case "range": case "spill": return node.sheet ? node : Object.assign({}, node, { sheet: sheet });
       case "bin": return { type: "bin", op: node.op, l: onSheet(node.l, sheet), r: onSheet(node.r, sheet) };
       case "neg": case "pct": return { type: node.type, a: onSheet(node.a, sheet) };
       case "call": return { type: "call", name: node.name, args: node.args.map(function (a) { return onSheet(a, sheet); }) };
@@ -2711,6 +2748,7 @@
         fillBtns[b[0]] = btn;
       });
     }
+    var spillLine = ARR() ? ARR().attach(scroll, tds) : null, spillSh = null;   // the blue line around the answers of one formula
     var handle = elx("span", "xl-fill");   // the fill handle: the small square at the bottom-right corner of the selection
     handle.setAttribute("aria-hidden", "true");
     handle.title = "Fill handle: drag down or across to copy. Double-click to fill down to the end of the table.";
@@ -4007,6 +4045,7 @@
       paintFile();
       off = rowsOff(cells, fmts, flt, adv ? adv.handRows() : null, names);
       var sh = seenSheet();
+      spillSh = sh;
       var anyCirc = false;
       Object.keys(tds).forEach(function (key) {
         var td = tds[key], raw = cells[key] || "";
@@ -4257,6 +4296,7 @@
       Object.keys(colHeads).forEach(function (L) { var c = colToNum(L); colHeads[L].classList.toggle("is-sel", c >= b.c1 && c <= b.c2); });
       Object.keys(rowHeads).forEach(function (rr) { rowHeads[rr].classList.toggle("is-sel", Number(rr) >= b.r1 && Number(rr) <= b.r2); });
       placeHandle();
+      if (spillLine && spillSh) { spillLine(spillSh.block(key), cfg.cols, cfg.rows); }
       scroll.setAttribute("aria-activedescendant", tds[key].id);
       if (DOC.activeElement !== nameBox) { nameBox.value = boxLabel(); }
       if (!editing || editing.from !== "bar") { if (!editing) { bar.value = cells[key] || ""; } }
@@ -4292,7 +4332,8 @@
       ext.col = sel.col; ext.row = sel.row;
       markSel();
       keepInView(selKey());
-      if (!quiet) { say(""); }
+      var sp = !quiet && spillSh && ARR() ? spillSh.block(selKey()) : null;
+      if (!quiet) { say(sp && sp.why ? sp.home + " shows #SPILL!." + ARR().words(sp.home, sp) : ""); }   // what is in the way
     }
 
     // --- Changing cells ---
@@ -4486,7 +4527,7 @@
       if (auto) { setMany([[key, raw, auto]]); } else { setCell(key, raw); }
       bar.value = cells[selKey()] || "";
       var v = seenSheet().value(key);
-      if (raw !== "") { say(key + " now shows " + ((dateKind(effFmt(fmts[key], raw)) ? fmtValue(v, fmts[key], raw) : display(v)) || "nothing") + (isFormula(raw) ? " (formula " + raw + ")" : "") + "."); }
+      if (raw !== "") { say(key + " now shows " + ((dateKind(effFmt(fmts[key], raw)) ? fmtValue(v, fmts[key], raw) : display(v)) || "nothing") + (isFormula(raw) ? " (formula " + raw + ")" : "") + "." + (ARR() && isFormula(raw) ? ARR().words(key, seenSheet().block(key)) : "")); }
       if (adv && adv.typed) { adv.typed(key, raw, editing0); }   // Excel tables grow and fill their columns by themselves
       return true;
     }
@@ -4552,7 +4593,11 @@
       }
       root.classList.toggle("is-pointing", !!spot);
     }
-    function refWord(b) { return adv && adv.word && adv.word(b, editing.key) || boxName(b); }   // B2, or [@Price] in an Excel table
+    function refWord(b) {
+      var sp = spillSh && ARR() ? spillSh.block(refKey(b.c1, b.r1)) : null;   // all the answers of one formula: D2#, as in Excel
+      if (sp && !sp.why && boxText(sp.box) === boxName(b) && b.r2 - b.r1 + b.c2 - b.c1 > 0) { return sp.home + "#"; }
+      return adv && adv.word && adv.word(b, editing.key) || boxName(b);
+    }   // B2, or [@Price] in an Excel table
     function insertRef(key) {
       var at = parseRef(key), b = { c1: at.col, c2: at.col, r1: at.row, r2: at.row };
       putRef(refWord(b), refSpot(), b);
@@ -5290,6 +5335,8 @@
   }
 
   if (ADV()) {
+    if (ARR()) { ARR().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, toBool: toBool, sizeOf: sizeOf, parseRef: parseRef, refKey: refKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, isFormula: isFormula, parseFormula: parseFormula, MAX_COL: MAX_COL, MAX_ROW: MAX_ROW,
+      formulaText: function (raw) { return raw.replace(/"[^"]*"/g, '""').replace(/[$\s]/g, "").toUpperCase(); } }); }
     ADV().use({ startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
       startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey, nameProblem: nameProblem,
       quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr, typedValue: typedValue, currentRegion: currentRegion, shiftFormula: shiftFormula, insDelCells: insDelCells, startFilter: startFilter, rowsOff: rowsOff,
