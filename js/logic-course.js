@@ -1031,17 +1031,16 @@
       clear();
     } });
     // Desktop: the live picture sits beside the task text, to save height. Narrower screens: it stays above the board.
-    var pic = bd.root.querySelector(".lbs"), step = box && box.closest(".pc-step"), title = step && step.querySelector(".pc-step-title");
+    var fullBox = null, pic = bd.root.querySelector(".lbs"), step = box && box.closest(".pc-step"), title = step && step.querySelector(".pc-step-title");
     var WIDE = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : null;
     function placePicture() {
-      if (WIDE.matches) { pic.classList.add("lbs--side"); step.insertBefore(pic, title.nextSibling); }
-      else { pic.classList.remove("lbs--side"); bd.root.insertBefore(pic, bd.root.firstChild); }
+      var full = !!fullBox && fullBox.classList.contains("hc-full"), side = !full && WIDE.matches && !!title;
+      pic.classList.toggle("lbs--side", side);
+      if (side) { step.insertBefore(pic, step.querySelector("[data-pc-task]")); }   // beside the checks and gate buttons, right above the board
+      else if (full && WIDE.matches) { bd.root.insertBefore(pic, bd.root.querySelector(".lb-frame").nextSibling); }   // full screen: beside the board
+      else { bd.root.insertBefore(pic, bd.root.firstChild); }
     }
-    if (pic && title && WIDE) {
-      placePicture();
-      if (WIDE.addEventListener) { WIDE.addEventListener("change", placePicture); }
-    }
-    // After Submit, glide to the top of the picture so the learner sees whether it comes to life
+    if (pic && WIDE) { placePicture(); if (WIDE.addEventListener) { WIDE.addEventListener("change", placePicture); } }
     function showPicture() {
       var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       pic.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });   // scroll-margin-top in styles.css keeps it clear of the header
@@ -1130,12 +1129,13 @@
     }
 
     // Full screen, on phones too, as in the simulator
-    var fullBox = box || bd.root;
+    fullBox = box || bd.root;
     function setFull(on, ask) {
       fullBox.classList.toggle("hc-full", on);
       DOC.documentElement.classList.toggle("hc-full-open", on);
       fullBtn.textContent = on ? "\u2715 Exit full screen" : "\u26f6 Full screen";
       fullBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      if (pic && WIDE) { placePicture(); }   // before the board is drawn again, so it measures the room that is left
       bd.full(on);
       if (ask && on && fullBox.requestFullscreen) { fullBox.requestFullscreen().catch(function () { /* the page cover is enough */ }); }
       if (ask && !on && DOC.fullscreenElement) { DOC.exitFullscreen().catch(function () {}); }
