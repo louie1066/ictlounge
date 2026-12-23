@@ -509,6 +509,36 @@
     var current = null;   // { name, bytes, pages }
     var busy = false;
     var downloadUrl = null;
+    // Pictures of the chosen pages (js/pdf-split-preview.js). Splitting still works if that script did not load.
+    var preview = window.PdfSplitPreview ? window.PdfSplitPreview(box.querySelector("[data-preview]"), loadPdfJs, PDFJS) : null;
+    var previewTimer = 0;
+
+    // The new files the choices would make: [{ name, pages: [1-based page numbers] }]. { error } if the ranges cannot be used.
+    function plan() {
+      var base = current.name.replace(/\.pdf$/i, "");
+      var kind = mode();
+      if (kind === "every") {
+        return { jobs: range(1, current.pages).map(function (n) { return { name: base + "-page-" + n + ".pdf", pages: [n] }; }) };
+      }
+      var parsed = parseRanges(rangesInput.value, current.pages);
+      if (parsed.error) return parsed;
+      if (kind === "extract") {
+        var all = [];
+        parsed.ranges.forEach(function (r) { all = all.concat(range(r[0], r[1])); });
+        return { jobs: [{ name: base + "-pages.pdf", pages: all }] };
+      }
+      return { jobs: parsed.ranges.map(function (r) {
+        return { name: base + "-pages-" + (r[0] === r[1] ? r[0] : r[0] + "-" + r[1]) + ".pdf", pages: range(r[0], r[1]) };
+      }) };
+    }
+
+    function updatePreview() {
+      clearTimeout(previewTimer);
+      if (!preview) return;
+      if (!current || busy) { preview.hide(); return; }
+      var p = plan();
+      if (p.error) preview.hide(); else preview.show(current.bytes, p.jobs);
+    }
 
     function mode() {
       return box.querySelector('input[name="split-mode"]:checked').value;
@@ -526,6 +556,7 @@
       run.disabled = busy || !current;
       clear.disabled = busy;
       summary.textContent = current ? current.name + ": " + plural(current.pages, "page") + ", " + formatSize(current.size) + "." : "";
+      updatePreview();
     }
 
     function loadFile(file) {
@@ -587,12 +618,8 @@
     function split() {
       if (busy || !current) return;
       var base = current.name.replace(/\.pdf$/i, "");
-      var kind = mode();
-      var parsed = null;
-      if (kind !== "every") {
-        parsed = parseRanges(rangesInput.value, current.pages);
-        if (parsed.error) { status.textContent = parsed.error; rangesInput.focus(); return; }
-      }
+      var planned = plan();
+      if (planned.error) { status.textContent = planned.error; rangesInput.focus(); return; }
       busy = true;
       hideResult();
       refresh();
@@ -600,18 +627,7 @@
       var started = Date.now();
       progress.show("split", "Splitting your PDF\u2026");
       var src;
-      var jobs;   // [{ name, pages: [1-based page numbers] }]
-      if (kind === "extract") {
-        var all = [];
-        parsed.ranges.forEach(function (r) { all = all.concat(range(r[0], r[1])); });
-        jobs = [{ name: base + "-pages.pdf", pages: all }];
-      } else if (kind === "ranges") {
-        jobs = parsed.ranges.map(function (r) {
-          return { name: base + "-pages-" + (r[0] === r[1] ? r[0] : r[0] + "-" + r[1]) + ".pdf", pages: range(r[0], r[1]) };
-        });
-      } else {
-        jobs = range(1, current.pages).map(function (n) { return { name: base + "-page-" + n + ".pdf", pages: [n] }; });
-      }
+      var jobs = planned.jobs;
       var files = [];
       var step = PDFLib.PDFDocument.load(current.bytes).then(function (doc) { src = doc; });
       jobs.forEach(function (job, i) {
@@ -660,7 +676,12 @@
     Array.prototype.forEach.call(box.querySelectorAll('input[name="split-mode"]'), function (radio) {
       radio.addEventListener("change", function () { hideResult(); status.textContent = ""; refresh(); });
     });
-    rangesInput.addEventListener("input", function () { hideResult(); status.textContent = ""; });
+    rangesInput.addEventListener("input", function () {
+      hideResult();
+      status.textContent = "";
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(updatePreview, 400);   // wait for a pause in typing
+    });
     rangesInput.addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); split(); }
     });
