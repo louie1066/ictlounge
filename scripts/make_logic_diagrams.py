@@ -2,7 +2,9 @@
 Same look and helpers as the other courses: white background, Arial, 640 x 480, text 18px or larger. The alt text and the <title> come from
 ALT in the section script. Add a function for each new section. New file names only (browser cache). gate(), switch() and lamp() are also
 used by the section pictures and the worksheets."""
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -118,6 +120,38 @@ def circuit(expr, x, y, s=1.5, row=None, gap=34, name=True, sw=3, tags=(), size=
         px, py = where[expr2]
         parts.append(text(px + gap * .2, py - size * .4, letter, size=size, bold=True, fill=PURPLE[1]))
     return parts, ox + size * 1.1, where
+
+
+def split_circuit(expr, x, y, s=1.0, ins=None, room=0, name=True, sw=3, size=None, tags=(), ink=INK, out="X"):
+    """circuit() for an expression that uses an input more than once (Section 4 on). One letter, one wire that splits, and a dot at every join.
+    The places come from the build board (scripts/logic_layout.js). x, y: the top left corner. room: the width to fill, in board pixels.
+    Returns (parts, right edge, {expression: (output x, y)}, bottom edge, the dots, {letter: (x, y)})."""
+    order = list(ins or sorted(set(re.findall(r"\b[A-Z]\b", expr))))
+    m = json.loads(subprocess.run(["node", str(Path(__file__).with_name("logic_layout.js")), json.dumps([expr, order, room])], capture_output=True, text=True, check=True).stdout)
+    edges = [p["y"] + k * (12 if p["type"] in ("in", "out") else 26) for p in m["parts"] for k in (-1, 1)] + [float(v) for w in m["wires"] for v in re.findall(r"V([\d.]+)", w["d"])]
+    X, Y, size = lambda v: x + (v - 8) * s, lambda v: y + (v - min(edges)) * s, size or round(20 * s)
+    parts, where, letters = [], {}, {}
+    for w in m["wires"]:   # the board's path, moved and made bigger. A gate's two pins are 10 * 1.2 * s from its middle in both drawings
+        d = re.sub(r"([MHV])([\d.]+)(?: ([\d.]+))?", lambda k: f"M{X(float(k[2])):.1f} {Y(float(k[3])):.1f}" if k[1] == "M" else f"H{X(float(k[2])):.1f}" if k[1] == "H" else f"V{Y(float(k[2])):.1f}", w["d"])
+        parts.append(f'<path d="{d}" stroke="{ink}" stroke-width="{sw}" fill="none" stroke-linejoin="round"/>')
+    dots = [(X(d["x"]), Y(d["y"])) for d in m["dots"]]
+    parts += [f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{sw * 1.9:.1f}" fill="{ink}"/>' for a, b in dots]
+    right = 0
+    for p in m["parts"]:
+        px, py = X(p["x"]), Y(p["y"])
+        if p["type"] == "in":
+            parts.append(text(round(px + 34 * s, 1), round(py + size * .36, 1), p["id"], size=size, bold=True))
+            letters[p["id"]] = (px + 34 * s, py)
+        elif p["type"] == "out":
+            parts.append(text(round(px + size * .65, 1), round(py + size * .36, 1), out, size=size, bold=True))
+            right = px + size * 1.1
+        else:
+            parts += gate(p["type"], px, py, 1.2 * s, name=name, sw=sw, ink=ink, lead=6)[0]
+            where[p["says"]] = (px + 74 * s, py)
+    for letter, part in zip("PQR", tags):
+        px, py = where[part]
+        parts.append(text(round(px - 2 * s, 1), round(py + size * 1.05, 1), letter, size=size, bold=True, fill=PURPLE[1]))
+    return parts, right, where, Y(max(edges)), dots, letters
 
 
 def head(s):
@@ -508,6 +542,127 @@ def section_3():
     write("rocket-three-checks", ALT["rocket"], parts + [arrow("M320 376V396", width=5), box(130, 402, 380, 64, GREEN), text(150, 443, "The rocket launches", size=24, bold=True, anchor="start"), mono(436, 443, "X ="), bit(484, 434, 1, 18)])
 
 
+def section_4():
+    import make_logic_section4   # noqa: F401  (adds its alt text to ALT)
+    mono = lambda x, y, t, size=26, **m: text(x, y, t, size=size, bold=True, mono=True, **m)
+    xor, big, two, three = "(A OR B) AND (NOT (A AND B))", "((A OR B) AND C) OR (NOT A)", "A AND (B OR C)", "(A AND B) OR (A AND C)"
+    major = "((A AND B) OR (B AND C)) OR (A AND C)"
+
+    # 1. Junction
+    g1, _, p1 = gate("OR", 400, 160, 2.3, sw=4)
+    g2, _, p2 = gate("AND", 400, 310, 2.3, sw=4)
+    parts = [head("One wire splits at a junction"), text(48, 247, "A", size=44, bold=True), bit(104, 232, 1, 24), wire(f"M130 232H262V{p1[0]:.0f}H402", 1, 6), wire(f"M262 232V{p2[0]:.0f}H402", 1, 6), *g1, *g2,
+             f'<circle cx="262" cy="232" r="13" fill="{ON}" stroke="{INK}" stroke-width="3"/>', bit(346, p1[0] - 28, 1, 18), bit(346, p2[0] - 28, 1, 18),
+             text(150, 330, "Junction", size=30, bold=True, fill=PURPLE[1]), arrow("M178 302L244 250", color=PURPLE[1], width=5),
+             box(20, 396, 600, 64, GREEN), text(320, 437, "The same signal goes along every branch.", size=26, bold=True)]
+    write("junction-one-wire-splits", ALT["junction"], parts)
+
+    # 2. Joined or only crossing
+    parts = [head("Look for the dot")]
+    for x, dot, t, a, b in ((20, 1, "Dot: joined", "One signal.", "It goes both ways."), (330, 0, "No dot: they cross", "Two signals.", "They do not mix.")):
+        cx = x + 145
+        parts += [box(x, 66, 290, 392, GREEN if dot else AMBER), text(cx, 110, t, size=27, bold=True, fill=(GREEN if dot else AMBER)[1]), f'<rect x="{x + 25}" y="132" width="240" height="210" rx="8" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>']
+        if dot:
+            parts += [wire(f"M{x + 40} 237H{x + 250}", 1, 7), wire(f"M{cx} 237V326", 1, 7), f'<circle cx="{cx}" cy="237" r="14" fill="{ON}" stroke="{INK}" stroke-width="3"/>', bit(x + 66, 206, 1, 19), bit(x + 226, 206, 1, 19), bit(cx + 34, 300, 1, 19)]
+        else:
+            parts += [wire(f"M{cx} 146V328", 0, 7), wire(f"M{x + 40} 237H{x + 250}", 1, 7), bit(x + 66, 206, 1, 19), bit(x + 226, 206, 1, 19), bit(cx + 34, 170, 0, 19), bit(cx + 34, 304, 0, 19)]
+        parts += [text(cx, 388, a, size=25, bold=True), text(cx, 426, b, size=24)]
+    write("joined-or-crossing", ALT["joined"], parts)
+
+    # 3. Column R
+    c, _, at, _, _, _ = split_circuit(xor, 66, 64, 1.02, room=490, sw=3.2, size=24, tags=["A OR B", "A AND B", "NOT (A AND B)"])
+    write("column-r", ALT["column-r"], [
+        head("Four gates, three working columns"), *c, *tt(xor, 20, 254, cw=54, rh=41, size=25, work=["A OR B", "A AND B", "NOT (A AND B)"]),
+        f'<rect x="{20 + 4 * 54}" y="254" width="54" height="205" fill="none" stroke="{PURPLE[1]}" stroke-width="6"/>', text(263, 245, "Column R", size=22, bold=True, fill=PURPLE[1]),
+        box(366, 254, 254, 205, PURPLE), *(mono(384, 294 + k * 46, t, 25, anchor="start", **({"fill": PURPLE[1]} if k == 2 else {})) for k, t in enumerate(("P = A OR B", "Q = A AND B", "R = NOT Q", "X = P AND R")))])
+
+    # 4. Sub-circuit
+    order = ["C", "B", "A"]
+    c, _, at, low, _, _ = split_circuit(big, 24, 66, 1.17, ins=order, room=500, sw=3.6, size=28)
+    (px, py), (qx, qy) = at["A OR B"], at["(A OR B) AND C"]
+    x0, y0 = px - 74 * 1.17 - 8, min(py, qy) - 42
+    write("sub-circuit-in-a-box", ALT["sub-circuit"], [
+        head("A small circuit inside a bigger circuit"), f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{qx - x0 + 10:.0f}" height="{max(py, qy) - y0 + 38:.0f}" rx="14" fill="{PURPLE[0]}" stroke="{PURPLE[1]}" stroke-width="4" stroke-dasharray="12 7"/>', *c,
+        text(qx + 22, y0 + 26, "Sub-circuit", size=26, bold=True, fill=PURPLE[1], anchor="start"),
+        box(20, 348, 600, 50, PURPLE), mono(320, 382, "Sub-circuit: (A OR B) AND C", 26, fill=PURPLE[1]), box(20, 410, 600, 54, BLUE), mono(320, 446, "X = ((A OR B) AND C) OR (NOT A)", 28)])
+
+    # 5. The big table
+    parts = [head("Fill in P, Q and R. Then find X"), *tt(big, 68, 66, cw=72, rh=36, size=23, work=["A OR B", "(A OR B) AND C", "NOT A"])]
+    for k, (t, col) in enumerate((("P = A OR B", PURPLE), ("Q = P AND C", PURPLE), ("R = NOT A", PURPLE), ("X = Q OR R", BLUE))):
+        parts += [box(20 + k % 2 * 306, 400 + k // 2 * 38, 294, 34, col, rx=6, sw=2), mono(167 + k % 2 * 306, 424 + k // 2 * 38, t, 23)]
+    write("big-circuit-table", ALT["big-table"], parts)
+
+    # 6. Equivalent circuits
+    c1, _, _, _, _, _ = split_circuit(three, 4, 124, .8, sw=3, size=22)
+    c2, _, _ = circuit(two, 364, 138, 1.12, row=44, gap=16, sw=3, size=22)
+    out = [o for _, o in values(two)]
+    parts = [head("Different gates, same output"), box(10, 62, 296, 232, WHITE), box(346, 62, 284, 232, WHITE), mono(158, 98, three, 20), mono(488, 98, two, 22), *c1, *c2, text(326, 196, "=", size=44, bold=True, fill=GREEN[1]),
+             text(158, 278, "3 gates", size=24, bold=True, fill=AMBER[1]), text(488, 278, "2 gates", size=24, bold=True, fill=GREEN[1]), arrow("M158 300V324", width=5), arrow("M488 300V324", width=5),
+             box(10, 332, 620, 130, GREEN), text(320, 364, "The same X in every row", size=25, bold=True, fill=GREEN[1])]
+    for k, v in enumerate(out):
+        x = 26 + k * 74
+        parts += [f'<rect x="{x}" y="376" width="70" height="74" rx="4" fill="{"#bbf7d0" if v else "#ffffff"}" stroke="{LINE}" stroke-width="2"/>', mono(x + 35, 401, f"{k:03b}", 20, fill="#475569"), text(x + 35, 440, v, size=32, bold=True)]
+    write("equivalent-circuits", ALT["equivalent"], parts)
+
+    # 7. Take the letter out
+    part = lambda x, y, t, col=None: (f'<rect x="{x - 4}" y="{y - 31}" width="26" height="42" rx="5" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="3"/>' if col else "")
+    parts = [head("Write A once, and save a gate")]
+    for k, (t, a, col) in enumerate((("(A AND B) OR (A AND C)", "1. A is in both brackets.", WHITE), ("A AND (     )", "2. Write A one time, then AND.", WHITE), ("A AND (B OR C)", "3. Put what is left in the brackets.", GREEN))):
+        y = 62 + k * 134
+        x0 = 320 - len(t) * 18 / 2
+        parts += [box(20, y, 600, 122, col), text(40, y + 36, a, size=24, bold=True, anchor="start", fill=PURPLE[1])]
+        parts += [f'<rect x="{x0 + i * 18 - 3:.0f}" y="{y + 58}" width="24" height="42" rx="5" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="3"/>' for i, ch in enumerate(t) if ch == "A" and (i == 0 or t[i - 1] in "( ") and t[i:i + 3] != "AND"]
+        parts.append(mono(320, y + 91, t, 30).replace(" xml:space", f' textLength="{len(t) * 18}" xml:space'))
+        parts.append(text(604, y + 36, ("3 gates", "", "2 gates")[k], size=22, bold=True, anchor="end", fill=(AMBER, AMBER, GREEN)[k][1]))
+    write("write-the-letter-once", ALT["take-out"], parts)
+
+    # 8. Majority
+    parts = [head("A majority is more than half")]
+    for k in range(4):
+        y, yes = 62 + k * 100, k > 1
+        parts += [box(20, y, 600, 90, GREEN if yes else GREY)]
+        for j in range(3):
+            x, v = 66 + j * 84, j < k
+            parts += [f'<circle cx="{x}" cy="{y + 30}" r="16" fill="#fcd9b6" stroke="{INK}" stroke-width="3"/><path d="M{x - 26} {y + 80}q0 -30 26 -30q26 0 26 30z" fill="{"#16a34a" if v else "#64748b"}" stroke="{INK}" stroke-width="3"/>', text(x, y + 74, v and 1 or 0, size=22, bold=True, fill="#ffffff")]
+        parts += [text(300, y + 40, f"{k} of 3 say yes", size=25, bold=True, anchor="start"), text(300, y + 72, "Majority" if yes else "Not a majority", size=23, anchor="start", bold=yes, fill=GREEN[1] if yes else INK), mono(534, y + 55, "X =", 25), bit(588, y + 46, int(yes), 21)]
+    write("majority-of-three", ALT["majority"], parts)
+
+    # 9. The majority circuit
+    c, _, at, _, _, _ = split_circuit(major, 30, 66, 1.28, room=470, sw=3.6, size=29, tags=["A AND B", "B AND C", "A AND C"])
+    write("majority-circuit", ALT["majority-circuit"], [
+        head("Check the pairs, then join them"), *c, *(p for k, t in enumerate(("P = A AND B", "Q = B AND C", "R = A AND C")) for p in (box(14 + k * 206, 366, 200, 44, PURPLE, sw=2), mono(114 + k * 206, 396, t, 24))),
+        box(14, 418, 612, 48, BLUE), mono(320, 451, "X = (P OR Q) OR R", 28)])
+
+    # 10. The plan of the lab
+    parts = [head("Two ways to open the door")]
+    for x, on, t, a, b in ((20, 0, "Alarm off", "Pull the lever.", "L = 1 opens the door."), (330, 1, "Alarm on", "Use the code.", "C = 1 opens the door.")):
+        col = RED if on else BLUE
+        parts += [box(x, 62, 290, 398, col), text(x + 172, 112, t, size=29, bold=True, fill=col[1]), mono(x + 172, 146, f"A = {on}", 26),
+                  f'<path d="M{x + 36} 134a26 26 0 0 1 52 0z" fill="{"#dc2626" if on else "#94a3b8"}" stroke="{INK}" stroke-width="3"/><rect x="{x + 28}" y="134" width="68" height="12" rx="3" fill="{INK}"/>', arrow(f"M{x + 145} 156V194", color=col[1], width=6)]
+        if on:
+            parts += [f'<rect x="{x + 85}" y="206" width="120" height="116" rx="10" fill="#1e293b" stroke="{INK}" stroke-width="3"/>', mono(x + 145, 252, "4 2 7", 28, fill="#86efac"), text(x + 145, 298, "OK", size=30, bold=True, fill="#86efac")]
+        else:
+            parts += [f'<rect x="{x + 112}" y="222" width="66" height="100" rx="10" fill="#475569" stroke="{INK}" stroke-width="3"/><path d="M{x + 145} 262L{x + 208} 312" stroke="{INK}" stroke-width="12" stroke-linecap="round"/><circle cx="{x + 212}" cy="315" r="14" fill="#ef4444" stroke="{INK}" stroke-width="3"/>']
+        parts += [text(x + 145, 372, a, size=27, bold=True), text(x + 145, 416, b, size=24)]
+    write("escape-room-plan", ALT["escape-plan"], parts)
+    glitch_pictures()
+
+
+def glitch_pictures():
+    """Glitch, our own gremlin: a purple blob with three eyes, zigzag hair and a plug for a tail. Loose with a spanner, and caught in a jar."""
+    def body(eyes, mouth, arms):
+        return (f'<path d="M66 74q22 6 18 -16" fill="none" stroke="{INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M78 58h12v-9h-12zM81 49v-7M87 49v-7" fill="#94a3b8" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
+                f'{arms}<path d="M20 78Q14 40 28 34L30 20L38 30L46 14L54 30L64 20L64 34Q78 42 72 78Q66 84 60 79Q53 86 46 79Q39 86 32 79Q26 84 20 78Z" fill="#a855f7" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>{eyes}{mouth}')
+    eye = lambda x, y, r, px, py: f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffffff" stroke="{INK}" stroke-width="2.2"/><circle cx="{x + px}" cy="{y + py}" r="{r * .42:.1f}" fill="{INK}"/>'
+    loose = body(eye(32, 48, 7, 2, 1) + eye(46, 42, 8, 2, 1) + eye(60, 48, 7, 2, 1), f'<path d="M30 60Q46 76 62 60Q46 66 30 60Z" fill="#ffffff" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>',
+                 f'<path d="M20 62L9 46" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><path d="M12 50L5 26" stroke="#64748b" stroke-width="6" stroke-linecap="round"/><path d="M0 24a7 7 0 1 1 10 -3" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>')
+    caught = (f'<g transform="translate(17 25) scale(.68)">{body(eye(32, 48, 9, 0, 0) + eye(46, 42, 10, 0, 0) + eye(60, 48, 9, 0, 0), f"""<ellipse cx="46" cy="66" rx="6" ry="7" fill="{INK}"/>""", "")}</g>'
+              f'<path d="M22 14H74V20Q86 24 86 34V84Q86 92 78 92H18Q10 92 10 84V34Q10 24 22 20Z" fill="#bae6fd" fill-opacity=".35" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="4" width="60" height="12" rx="4" fill="#facc15" stroke="{INK}" stroke-width="3"/><path d="M20 38V74" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>')
+    for name, title, art in (("glitch-loose", "Glitch the gremlin with a spanner", loose), ("glitch-caught", "Glitch the gremlin in a jar", caught)):
+        (OUT / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -2 104 100" width="96" height="96" role="img"><title>{title}</title>{art}</svg>\n', encoding="utf-8")
+        print("wrote", name)
+
+
 def rocket(x, y, s=1.0):
     """A rocket with its tip at x, y, 200 * s high, with flames."""
     return [f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"><path d="M-22 160Q-26 186 0 206Q26 186 22 160Z" fill="#f97316"/><path d="M-10 160Q-12 178 0 190Q12 178 10 160Z" fill="#facc15" stroke="none"/>'
@@ -519,3 +674,4 @@ if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()

@@ -3,7 +3,7 @@
 "use strict";
 global.window = {};
 require("../js/logic-expression.js");
-const L = require("../js/logic-course.js");
+const L = require("../js/logic-course.js"), SC = require("../js/logic-scenes.js").scenes;
 let bad = 0, n = 0;
 function ok(good, label) { n++; if (!good) { bad++; console.log("FAIL", label); } }
 
@@ -140,6 +140,15 @@ fs.readdirSync(dir).filter(f => /^(section|notes)-\d+\.json$/.test(f)).forEach(f
     ok(!run(g.start ? L.fromExpression(g.start, g.inputs, g.outputs) : L.newCircuit(g.inputs, g.outputs)), f + " " + name + ": the starter must fail");
     ok(run(L.fromExpression(g.answer, g.inputs, g.outputs)), f + " " + name + ": the answer must pass");
     ok(L.inputsIn(g.answer).join() === g.inputs.join(), f + " " + name + ": the inputs are the ones in the answer");
+  });
+  JSON.stringify(d, (k, v) => {   // every live picture exists, and its letters are the inputs of the circuit
+    if (v && v.scene) {
+      const s = SC[v.scene], ins = L.inputsIn(v.answer || v.expr).join();
+      ok(s && Object.keys(s.say).filter(x => x !== "X").sort().join() === ins, f + ": the picture " + v.scene + " does not match the inputs " + ins);
+      ok(s && Object.values(s.say).every(w => w.length === 2 && w[0] !== w[1]) && (s.art.match(/<g/g) || []).length === (s.art.match(/<\/g>/g) || []).length, f + ": " + v.scene + " has words for 0 and 1, and closed groups");
+      (s ? s.art.match(/data-when="[^"]+"/g) || [] : []).forEach(w => w.slice(11, -1).split(" ").forEach(x => ok(s.say[x.replace("!", "")], v.scene + ": unknown letter " + x)));
+    }
+    return v;
   });
   JSON.stringify(d, (k, v) => {   // every expression to write can be written
     if (k === "write") { ok(!L.expressionProblem(v.expr, v.expr, v.gates || ["AND", "OR", "NOT"]) && L.expression(parse(v.expr), false) === v.expr, f + ": " + v.expr + " is not a clear answer"); }

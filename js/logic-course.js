@@ -25,6 +25,7 @@
      "order"   ["K", "C", "G"]: where the switches sit, from top to bottom, so that wires do not cross. The truth table stays in A to Z order
      "wires"   "square" for right angles. Leave it out for curved wires
      "answer"  what the circuit must do. It is also the solution for the help ladder
+     "scene"   a live picture that follows the learner's circuit, from js/logic-scenes.js ("ghost", "door"...). "circuit" can have one too
    For any other step: "circuit": { "expr": "A AND B", "mode": "live", "table": true }. The inputs come from the expression.
      "mode"    "live" (switches work, the default), "predict" (fixed at "at": {"A": 1, "B": 0}, the lamp shows ? until the question is
                right, then the switches work), "plain" (letters and symbols only, as in an exam paper) or "table" (only the truth table)
@@ -567,6 +568,8 @@
     pop.hidden = true;
     pop.setAttribute("aria-hidden", "true");   // the drop-down gives the same information to screen readers
     if (fixed) { tip.className = "visually-hidden"; }
+    var scene = o.scene && window.LogicScenes ? window.LogicScenes.make(o.scene) : null;   // the picture that follows the circuit
+    if (scene) { root.appendChild(scene.root); }
     (fixed ? [tip, frame, swipe] : [bar, tip, frame, swipe, edit, bitsRow, why]).concat([pop]).forEach(function (x) { root.appendChild(x); });
     if (fixed && !o.mystery && o.why) { root.appendChild(why); why.hidden = mode !== "live"; }
     if (!o.gates.length) { bar.hidden = true; if (!fixed) { bitsRow.hidden = why.hidden = true; } }
@@ -584,7 +587,7 @@
 
     /* --- Changes --- */
     function before() { undo.push(write(c)); if (undo.length > 60) { undo.shift(); } red = null; }
-    function changed() { render(); if (o.onChange) { o.onChange(write(c)); } }
+    function changed() { if (scene) { scene.win(false); } render(); if (o.onChange) { o.onChange(write(c)); } }
     function goBack() {
       if (!undo.length) { return; }
       c = read(undo.pop(), o.inputs, o.outputs);
@@ -688,6 +691,7 @@
       if (bits.checked && (!fixed || mode === "live")) { gatesOf(c).forEach(drawBits); }
       if (o.work && o.work.length) { gatesOf(c).forEach(drawName); }
       rubber = svg("path", { "class": "lb-rubber", d: "" }, board);
+      if (scene) { scene.set(values, seen(o.outputs[0])); }
       showWhy();
       showPop();
       undoBtn.disabled = !undo.length;
@@ -953,6 +957,12 @@
       circuit: function () { return c; },
       set: function (next) { c = next; undo = []; picked = pending = red = null; render(); startTip(); },
       replace: function (next) { before(); c = next; picked = pending = null; render(); },   // Undo goes back to the learner's own work
+      win: function () {   // the circuit is right: show a row where X is 1, so the picture comes to life
+        if (!scene) { return; }
+        var row = rowsOf(o.inputs).filter(function (v) { return valueOf(c, o.outputs[0], v) === 1; })[0];
+        if (row) { o.inputs.forEach(function (n) { values[n] = row[n]; }); render(); }
+        scene.win(true);
+      },
       mark: function (id, row) { red = id || null; picked = pending = null; if (row) { o.inputs.forEach(function (n) { values[n] = row[n]; }); } render(); if (red) { show(red); } },
       full: function (on) { big = on; root.classList.toggle("lb--full", on); render(); }
     };
@@ -967,8 +977,8 @@
       p.appendChild(elx("code", null, o + " = " + expression(treeOf(c, o), false)));
       wrap.appendChild(p);
     });
-    var middle = outputs.length > 1 ? [] : gatesOf(c).sort(function (a, b) { return a.col - b.col || a.row - b.row; }).slice(0, -1);   // the last gate gives X
-    var work = middle.length > 3 ? [] : workList(middle.map(function (g) { return expression(treeOf(c, g.id), false); }), inputs);
+    var middle = outputs.length > 1 ? [] : gatesOf(c).sort(function (a, b) { return a.col - b.col || a.row - b.row; }).slice(0, -1).slice(0, 3);   // the last gate gives X. P, Q and R are enough: the rest is written out, as in X = (P OR Q) OR R
+    var work = workList(middle.map(function (g) { return expression(treeOf(c, g.id), false); }), inputs);
     if (work.length) { wrap.appendChild(workNote(treeOf(c, outputs[0]), work)); }
     wrap.appendChild(truthTable(inputs, function (v, k, name) {
       var w = work.filter(function (x) { return x.name === name; })[0], x = w ? LE.evaluate(w.tree, v) : valueOf(c, name, v);
@@ -985,7 +995,7 @@
     function start() { return task.logic.start ? fromExpression(task.logic.start, places, L.outputs) : newCircuit(places, L.outputs); }
     function keep(text, now) { kit.progress.code[opts.taskId] = text; kit.saveProgress(!now); }
     var saved = opts.code ? read(opts.code, places, L.outputs) : null;
-    var bd = buildBoard(mount, { inputs: places, outputs: L.outputs, gates: L.gates, wires: task.logic.wires, circuit: saved || start(), onChange: function (text) {
+    var bd = buildBoard(mount, { inputs: places, outputs: L.outputs, gates: L.gates, wires: task.logic.wires, scene: task.logic.scene, circuit: saved || start(), onChange: function (text) {
       keep(text);
       undoReset.hidden = true;
       clear();
@@ -1047,8 +1057,20 @@
       result.appendChild(p);
       if (!bad.length) { result.appendChild(resultTable(bd.circuit(), L.inputs, L.outputs)); }
       bd.say(bad.length ? "Look at the message under the board." : "Your circuit passed.", !!bad.length);
+      if (!bad.length) { bd.win(); catchGlitch(); }
       if (!bad.length && opts.onPass) { opts.onPass(); }
       if (!bad.length && kit.revealFinish) { kit.revealFinish(bd.root); } else if (kit.reveal) { kit.reveal(result, false); }
+    }
+
+    // Glitch, the gremlin who broke this circuit (glitch() in scripts/make_logic_section1.py), is caught when the circuit is fixed
+    function catchGlitch() {
+      var g = box && box.parentNode.querySelector("[data-lb-glitch]");
+      if (!g || g.classList.contains("is-caught")) { return; }
+      var pic = g.querySelector("img"), text = g.querySelector("p");
+      g.classList.add("is-caught");
+      pic.src = pic.src.replace("glitch-loose", "glitch-caught");
+      pic.alt = "Glitch in a glass jar, looking surprised.";
+      text.innerHTML = "<strong>You caught Glitch!</strong> The circuit works again.";
     }
 
     // The help ladder in js/py-course.js copies a solution in with these ("Copy it into my editor" and "Undo copy")
@@ -1137,7 +1159,7 @@
     }
     if (mode !== "table") {
       bd = buildBoard(box, { inputs: o.order || inputs, outputs: ["X"], gates: [], wires: o.wires || (mode === "plain" ? "square" : ""), circuit: fromExpression(o.expr, o.order || inputs, ["X"]), mode: mode, at: o.at,
-        unnamed: o.unnamed, mystery: o.mystery, work: work, why: gatesIn(tree) > 0 && mode !== "plain", onFlip: mark });
+        unnamed: o.unnamed, mystery: o.mystery, scene: o.scene, work: work, why: gatesIn(tree) > 0 && mode !== "plain", onFlip: mark });
     }
     if (o.table || mode === "table") {
       tt = truthTable(inputs, outCell(tree, work), "Truth table" + (o.unnamed || o.mystery || mode === "table" ? "" : " for " + expression(tree, false)), work);
@@ -1416,7 +1438,7 @@
       choices(item, m.slice().sort(), m[0], true);
     });
 
-    if (q.write) { list = part("Write the expression for each circuit", "lb-q-list--wide"); }
+    if (q.write) { list = part("Write the expression for each circuit", "lb-q-list--wide" + (q.write.some(function (e) { return e.length > 24; }) ? " lb-q-list--seven" : "")); }   // four gates need a wider box
     (q.write || []).forEach(function (expr, k) {
       var item = add(list, ABC[k]), c = item.put(elx("div", "lb-live")), line = expressionBox(item.box.id + "-x", changed(item));
       c.setAttribute("data-lb-circuit", JSON.stringify({ expr: expr, mode: "plain" }));
@@ -1438,7 +1460,7 @@
     });
 
     var working = Math.max.apply(null, q.tables.map(function (t) { return (t.work || []).length; }));   // a table is an expression, or { expr, work } with working columns
-    list = part(working > 1 ? "Fill in columns P, Q and X" : working ? "Fill in columns P and X" : "Fill in column X", working > 1 ? "lb-q-list--wide lb-q-list--six" : working ? "lb-q-list--wide" : "lb-q-list--tables");
+    list = part(working > 2 ? "Fill in the working columns and column X" : working > 1 ? "Fill in columns P, Q and X" : working ? "Fill in columns P and X" : "Fill in column X", working > 1 ? "lb-q-list--wide lb-q-list--six" + (working > 2 ? " lb-q-list--seven" : "") : working ? "lb-q-list--wide" : "lb-q-list--tables");
     q.tables.forEach(function (t, k) {
       var expr = t.expr || t, item = add(list, ABC[k]), tree = parse(expr), ins = inputsIn(expr), cells = [], work = workList(t.work, ins);
       item.put(elx("p", "lb-sum", "X = " + expr));
@@ -1548,7 +1570,36 @@
     DOC.querySelectorAll("[data-pc-notes] [data-lb-table]").forEach(function (box) { fillTable(box, box.parentNode.querySelector("[data-pc-feedback]"), null, kit); });
     DOC.querySelectorAll("[data-pc-notes] [data-lb-write]").forEach(function (box, k) { fillWrite(box, box.parentNode.querySelector("[data-pc-feedback]"), null, kit, "notes-write-" + k); });
   }
-  if (DOC) { if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initPage); } else { initPage(); } }
+
+  // The certificate on the last lesson ("certificate": true in the section file): type a name, then print only the certificate.
+  // Same markup and print rules as the Logo and HTML courses (generate.py pc_certificate, css .lc-cert and body.lc-print-cert).
+  function initCertificate() {
+    var box = DOC.querySelector("[data-lc-cert-box]");
+    if (!box) { return; }
+    var input = box.querySelector("[data-lc-cert-input]"), name = box.querySelector("[data-lc-cert-name]");
+    try { var saved = localStorage.getItem("lc-cert-name"); if (saved) { input.value = saved; name.textContent = saved; } } catch (e) { /* storage may be off */ }
+    input.addEventListener("input", function () {
+      name.textContent = input.value.trim() || "Your name";
+      try { localStorage.setItem("lc-cert-name", input.value); } catch (e) { /* ignore */ }
+    });
+    function cleanUp() {
+      DOC.body.classList.remove("lc-print-cert");
+      var old = DOC.querySelector(".lc-print-copy");
+      if (old) { old.remove(); }
+    }
+    box.querySelector("[data-lc-cert-print]").addEventListener("click", function () {
+      var copy = elx("div", "lc-print-copy"), cert = box.querySelector("[data-lc-cert]").cloneNode(true);
+      cert.removeAttribute("data-lc-cert");
+      copy.appendChild(cert);
+      DOC.body.appendChild(copy);
+      DOC.body.classList.add("lc-print-cert");
+      window.print();
+      setTimeout(cleanUp, 0);
+    });
+    window.addEventListener("afterprint", cleanUp);
+  }
+  function start() { initPage(); initCertificate(); }
+  if (DOC) { if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", start); } else { start(); } }
 
   var api = { initTable: initTable, initWrite: initWrite, expressionProblem: expressionProblem, inputsIn: inputsIn, colour: function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }, editor: makeEditor, buildBoard: buildBoard,
     newCircuit: newCircuit, addGate: addGate, join: join, removePart: removePart, settle: settle, read: read, write: write, valueOf: valueOf, treeOf: treeOf, expression: expression,

@@ -72,8 +72,25 @@
   },
   {
    "number": 4,
+   "picture": {
+    "src": "logic-course/section-4-escape-door.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A lab door that swings open to a sunny garden, with a red alarm light and a lever. Below it is its lock: L and NOT A go into an AND gate, A and C go into another AND gate, and an OR gate joins them to give X"
+   },
    "title": "Bigger Circuits",
-   "summary": "Use four and five gates, and build the door of an escape room."
+   "summary": "Use four and five gates, wake a ghost, count votes and escape from a locked lab.",
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "worksheet": {
+    "online": "worksheet-4.json",
+    "file": "logic-course/section-4-worksheet.pdf",
+    "answer": "logic-course/section-4-answers.pdf"
+   }
   }
- ]
+ ],
+ "next_course": {
+  "href": "../tools/logic-gate-simulator.html",
+  "label": "Build your own circuits in the Logic Gate Simulator"
+ }
 }
