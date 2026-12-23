@@ -1030,6 +1030,23 @@
       undoReset.hidden = true;
       clear();
     } });
+    // Desktop: the live picture sits beside the task text, to save height. Narrower screens: it stays above the board.
+    var pic = bd.root.querySelector(".lbs"), step = box && box.closest(".pc-step"), title = step && step.querySelector(".pc-step-title");
+    var WIDE = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : null;
+    function placePicture() {
+      if (WIDE.matches) { pic.classList.add("lbs--side"); step.insertBefore(pic, title.nextSibling); }
+      else { pic.classList.remove("lbs--side"); bd.root.insertBefore(pic, bd.root.firstChild); }
+    }
+    if (pic && title && WIDE) {
+      placePicture();
+      if (WIDE.addEventListener) { WIDE.addEventListener("change", placePicture); }
+    }
+    // After Submit, glide to the top of the picture so the learner sees whether it comes to life
+    function showPicture() {
+      var head = DOC.querySelector(".site-header"), gap = (head ? head.offsetHeight : 0) + 12;
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, window.pageYOffset + pic.getBoundingClientRect().top - gap), behavior: still ? "auto" : "smooth" });
+    }
     var tools = kit.el("div", "pc-toolbar lb-tools"), submit = button("quiz-button pc-submit", "\u2713 Submit", check);
     submit.setAttribute("data-pc-action", "");
     var fullBtn = button("quiz-button pdf-secondary hc-fullbtn", "\u26f6 Full screen", function () { setFull(!fullBox.classList.contains("hc-full"), true); });
@@ -1089,7 +1106,8 @@
       bd.say(bad.length ? "Look at the message under the board." : "Your circuit passed.", !!bad.length);
       if (!bad.length) { bd.win(); catchGlitch(); }
       if (!bad.length && opts.onPass) { opts.onPass(); }
-      if (!bad.length && kit.revealFinish) { kit.revealFinish(bd.root); } else if (kit.reveal) { kit.reveal(result, false); }
+      if (pic && !fullBox.classList.contains("hc-full")) { setTimeout(showPicture, 60); }   // full screen hides the picture
+      else if (!bad.length && kit.revealFinish) { kit.revealFinish(bd.root); } else if (kit.reveal) { kit.reveal(result, false); }
     }
 
     // Glitch, the gremlin who broke this circuit (glitch() in scripts/make_logic_section1.py), is caught when the circuit is fixed

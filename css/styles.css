@@ -9824,10 +9824,13 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 /* Live pictures (js/logic-scenes.js) and Glitch, the gremlin who breaks circuits. The pictures keep their own colours in light and dark mode */
 .lbs { max-width: 30rem; margin: 10px auto; border: 2px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
 .lbs svg { display: block; width: 100%; height: auto; font-family: Arial, Helvetica, sans-serif; }
-.lb .lbs-text { min-height: 4.2em; margin: 0; padding: 6px 12px; font-size: 0.95rem; line-height: 1.4; }
+.lb .lbs-text, .lbs--side .lbs-text { min-height: 4.2em; margin: 0; padding: 6px 12px; font-size: 0.95rem; line-height: 1.4; }
 .lbs-text strong { display: block; }
 .lbs.is-won { border-color: #16a34a; }
 .lbs-stars { display: none; }
+/* Task pages on desktop (js/logic-course.js moves the picture there): the text wraps beside it and the board starts below both. */
+.lbs.lbs--side { float: right; width: 42%; max-width: 24rem; margin: 0 0 12px 20px; }
+.pc-step--code:has(.lbs--side) [data-pc-editor] { clear: both; }
 .lbs.is-won .lbs-stars { display: inline; }
 .lbs-go, .lbs-door { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.6, 1); }
 .lbs.is-on .lbs-go { transform: var(--go); }
