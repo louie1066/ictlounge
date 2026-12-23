@@ -1616,6 +1616,21 @@
 
   function initPage() {
     DOC.querySelectorAll("[data-lb-sheet]").forEach(initWorksheet);   // first, because it adds circuits of its own
+    // Wide screens: a teaching screen's picture goes under its title, so the text can run beside it. Narrower screens keep it below the text.
+    if (window.matchMedia) {
+      var WIDE_FIG = window.matchMedia("(min-width: 1200px)"), figs = [];
+      DOC.querySelectorAll(".pc-step--learn > .pc-figure").forEach(function (f) { figs.push({ fig: f, step: f.parentNode, next: f.nextSibling }); });
+      var placeFigures = function () {
+        figs.forEach(function (o) {
+          var title = o.step.querySelector(".pc-step-title");
+          if (!title) { return; }
+          o.step.classList.toggle("pc-step--side", WIDE_FIG.matches);
+          o.step.insertBefore(o.fig, WIDE_FIG.matches ? title.nextSibling : o.next);
+        });
+      };
+      placeFigures();
+      if (WIDE_FIG.addEventListener) { WIDE_FIG.addEventListener("change", placeFigures); }
+    }
     DOC.querySelectorAll("[data-lb-circuit]").forEach(initCircuit);
     var kit = { el: elx, progress: { code: {} }, saveProgress: function () {}, reveal: function (e) { e.scrollIntoView({ block: "nearest" }); } };   // notes pages: nothing is saved
     DOC.querySelectorAll("[data-lb-practice]").forEach(function (box, k) {
