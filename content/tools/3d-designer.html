@@ -1,0 +1,109 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="c3" data-cad hidden>
+<div class="c3-stage" data-stage>
+<div class="c3-grid">
+<div class="c3-bar">
+<div class="c3-group" role="group" aria-label="File">
+<button type="button" class="c3-btn" data-do="new">New</button>
+<button type="button" class="c3-btn" data-do="open">Open</button>
+<button type="button" class="c3-btn" data-do="save">Save</button>
+<button type="button" class="c3-btn c3-btn--main" data-do="stl">Export STL</button>
+</div>
+<div class="c3-group" role="group" aria-label="Undo">
+<button type="button" class="c3-btn" data-do="undo" disabled>Undo</button>
+<button type="button" class="c3-btn" data-do="redo" disabled>Redo</button>
+</div>
+<label class="c3-inline">Example <select data-example><option value="">Choose</option><option value="tag">Name tag</option><option value="pot">Pen pot</option><option value="dice">Dice</option></select></label>
+<button type="button" class="c3-btn" data-do="full" aria-pressed="false">Full screen</button>
+<input type="file" data-file accept=".json,application/json" hidden>
+</div>
+<div class="c3-shapes" data-shapes role="group" aria-label="Add a shape"></div>
+<div class="c3-main">
+<div class="c3-bar c3-bar--edit" role="group" aria-label="Change the selected shapes">
+<button type="button" class="c3-btn" data-do="hole" aria-pressed="false" disabled>Make a hole</button>
+<button type="button" class="c3-btn" data-do="group" disabled>Group</button>
+<button type="button" class="c3-btn" data-do="ungroup" disabled>Ungroup</button>
+<button type="button" class="c3-btn" data-do="copy" disabled>Duplicate</button>
+<button type="button" class="c3-btn" data-do="drop" disabled>Drop to base</button>
+<button type="button" class="c3-btn" data-do="delete" disabled>Delete</button>
+</div>
+<div class="c3-frame" data-frame tabindex="0" role="application" aria-label="3D view. Use the arrow keys to move the selected shape, and Control with up or down to lift or lower it. The boxes beside the view set exact sizes and positions." aria-describedby="c3-status">
+<p class="c3-loading" data-loading>Loading the 3D tools…</p>
+</div>
+<div class="c3-bar c3-bar--view">
+<label class="c3-inline">View <select data-view><option value="home">Corner</option><option value="top">Top</option><option value="front">Front</option><option value="right">Right</option><option value="back">Back</option><option value="left">Left</option><option value="bottom">Below</option></select></label>
+<div class="c3-group" role="group" aria-label="Zoom">
+<button type="button" class="c3-btn" data-do="out" aria-label="Zoom out">&minus;</button>
+<button type="button" class="c3-btn" data-do="in" aria-label="Zoom in">+</button>
+<button type="button" class="c3-btn" data-do="fit">Fit</button>
+</div>
+<label class="c3-inline">Snap <select data-snap><option value="0">Off</option><option value="0.1">0.1 mm</option><option value="0.5">0.5 mm</option><option value="1" selected>1 mm</option><option value="5">5 mm</option></select></label>
+<label class="c3-inline c3-check"><input type="checkbox" data-many autocomplete="off"> Select several</label>
+</div>
+<p class="c3-status" id="c3-status" data-status role="status" aria-live="polite"></p>
+</div>
+<div class="c3-panel" data-panel role="group" aria-label="Settings"></div>
+</div>
+</div>
+</div>
+
+<h2>How to make a 3D shape</h2>
+<ol>
+<li>Press a shape, such as <strong>Box</strong>, to put it on the base plate. With a mouse you can also drag it to the place you want.</li>
+<li>Drag the shape to move it. Drag the white squares to change its width and depth, the square on top to change its height, and the arrow to lift it.</li>
+<li>Drag a round arrow to turn the shape. It turns in steps of 15 degrees. Hold <kbd>Shift</kbd> for steps of 1 degree.</li>
+<li>Type exact sizes, positions and turns in the boxes. All sizes are in millimetres (mm).</li>
+<li>Pick a colour, so you can tell your shapes apart.</li>
+<li>To look round your design, drag an empty part of the view. Use the mouse wheel or the <strong>+</strong> and <strong>&minus;</strong> buttons to zoom. On a phone, use two fingers to zoom and slide.</li>
+</ol>
+
+<h2>How to cut a hole</h2>
+<ol>
+<li>Add a shape that is the size of the hole you want, such as a cylinder.</li>
+<li>Press <strong>Make a hole</strong>. The shape turns grey and see-through.</li>
+<li>Move it into the solid shape. Make sure it sticks out a little on each side if the hole should go all the way through.</li>
+<li>Select both shapes. Hold <kbd>Shift</kbd> and click each one, or tick <strong>Select several</strong>.</li>
+<li>Press <strong>Group</strong>. The see-through shape is cut out of the solid one.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: to make a tube, put a hole cylinder that is 10 mm wide in the middle of a solid cylinder that is 20 mm wide, then group them. Use <strong>Line up</strong> to put one exactly in the middle of the other.</p></aside>
+<p>A hole only cuts the shapes that are in the same group. Press <strong>Ungroup</strong> to get the separate shapes back and change them.</p>
+
+<h2>How to add text</h2>
+<ol>
+<li>Press <strong>Text</strong> and type your words in the box. Press <kbd>Enter</kbd> to start a new line.</li>
+<li>Choose a font, then set bold, italic, underline, the alignment, the letter height and the spacing.</li>
+<li>For raised letters, put the text on top of a shape. For letters that are cut in, make the text a hole, sink it into the shape and group them.</li>
+</ol>
+<p>The <strong>Stencil</strong> font is best for letters cut all the way through, because the middles of letters such as O and A stay joined on.</p>
+
+<h2>How to save your work and print it</h2>
+<ul>
+<li><strong>Save</strong> puts your design on your computer as a small file. Press <strong>Open</strong> and choose that file to carry on later, on any computer. The site does not keep a copy.</li>
+<li><strong>Export STL</strong> makes the file for 3D printing. Open it in the slicer program for your printer. A slicer turns a 3D shape into thin layers that the printer can build.</li>
+<li>An STL file holds only the shape. It has no colours and cannot be opened here again, so save your design as well.</li>
+<li>An STL file does not say which unit it uses. If your slicer asks, choose millimetres.</li>
+</ul>
+
+<h2>Keyboard shortcuts</h2>
+<p>Click the 3D view first. On a Mac, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd>.</p>
+<div class="table-wrap"><table class="lesson-table">
+<thead><tr><th scope="col">Keys</th><th scope="col">What they do</th></tr></thead>
+<tbody>
+<tr><td>Arrow keys</td><td>Move the selected shapes by one snap step</td></tr>
+<tr><td>Ctrl + Up or Down</td><td>Lift or lower</td></tr>
+<tr><td>Ctrl + C, Ctrl + V, Ctrl + D</td><td>Copy, paste, duplicate. After you move a duplicate, press Ctrl + D again to repeat the same move.</td></tr>
+<tr><td>Ctrl + G, Ctrl + Shift + G</td><td>Group, ungroup</td></tr>
+<tr><td>Ctrl + Z, Ctrl + Y</td><td>Undo, redo</td></tr>
+<tr><td>H, D, F</td><td>Hole or solid, drop to base, fit to the view</td></tr>
+<tr><td>Delete, Esc</td><td>Delete, select nothing</td></tr>
+</tbody>
+</table></div>
+
+<h2>Good to know</h2>
+<ul>
+<li>CAD means computer-aided design: using a computer to draw objects before they are made.</li>
+<li>Most printers cannot print in mid-air. Press <strong>Drop to base</strong> so your design sits flat on the plate.</li>
+<li>Thin parts can snap. For most home printers, keep walls at least 1 mm thick.</li>
+<li>The fonts have letters for most European languages. Greek and Russian letters work in the Plain and Book fonts. Chinese, Japanese and Arabic letters are not included.</li>
+<li>Everything runs in your browser, so your design is never uploaded.</li>
+</ul>
