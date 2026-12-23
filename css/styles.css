@@ -10281,3 +10281,60 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .c3--full :is(.c3-shapes, .c3-panel) { max-height: none; }
 }
 @media print { .c3 { display: none; } }
+
+/* ---------- Tobbo's Game Workshop (/blocks-course-4/): the child makes a game and plays it (js/blocks-game.js) ----------
+   .bc-tests: the test plays above the snow. .bc-pad: the game's buttons under it. .bc-want: the square Tobbo should be on. */
+.bc-stage--game { flex-direction: column; align-items: center; gap: 10px; }
+.bc-app--game .bc-pip { transition-duration: .28s; }
+.bc-tests { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bc-tests[hidden], .bc-pad[hidden] { display: none; }
+.bc-test { position: relative; display: flex; align-items: center; gap: 8px; margin: 0; padding: 5px 12px; border: 3px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text); font-weight: 700; }
+.bc-test.is-current { border-color: var(--bc-if); box-shadow: 0 0 0 3px rgba(14, 116, 144, .35); }
+.bc-test.is-done { border-color: var(--bc-go); }
+.bc-test .bc-map-tick { top: -10px; right: -10px; width: 22px; height: 22px; font-size: .85rem; line-height: 22px; }
+.bc-test.is-done .bc-map-tick { display: block; }
+.bc-test-taps { display: flex; gap: 3px; }
+.bc-test-taps svg { width: 22px; height: 22px; }
+.bc-pad { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 6px 8px; }
+.bc-key { width: 60px; height: 60px; padding: 0; border: 0; border-radius: 16px; background: none; cursor: pointer; touch-action: manipulation; }
+.bc-key svg { display: block; width: 100%; height: 100%; }
+.bc-key:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.bc-key.is-down, .bc-key:active:not(:disabled) { transform: scale(.88); }
+.bc-key.is-down { box-shadow: 0 0 0 5px #facc15; }
+.bc-key:disabled { cursor: default; }
+.bc-key-up { grid-area: 1 / 2; }
+.bc-key-left { grid-area: 2 / 1; }
+.bc-key-down { grid-area: 2 / 2; }
+.bc-key-right { grid-area: 2 / 3; }
+.bc-key-star { grid-area: 2 / 4; margin-left: 12px; }
+.bc-pad .bc-pad-home { grid-area: 1 / 3 / auto / 5; min-height: 44px; padding: 4px 14px; font-size: .95rem; white-space: nowrap; }
+.bc-pad-keys { display: none; grid-area: 3 / 1 / auto / -1; margin: 2px 0 0; text-align: center; color: var(--text-muted); font-size: .95rem; }
+@media (hover: hover) and (pointer: fine) { .bc-pad-keys { display: block; } }
+.is-your-turn .bc-key { animation: bc-invite 1.8s ease-in-out infinite; }
+.is-your-turn .bc-board { border-color: var(--bc-go); }
+.bc-want { z-index: 1; border-width: 6px; background: rgba(34, 197, 94, .25); }
+.bc-app--game .bc-event.bc-card-wrong { border-color: #ef4444 !important; box-shadow: 0 0 0 4px rgba(239, 68, 68, .35); }
+.bc-hint-card { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.bc-hint-key, .bc-guide-key { flex: none; width: 40px; height: 40px; }
+.bc-hint-key svg, .bc-guide-key svg { display: block; width: 100%; height: 100%; }
+.bc-app--game .bc-event, .bc-app--game .bc-event-body { min-width: 0; }
+.bc-app--game .bc-event-head .bc-tap-ico { display: none; }
+.bc-app--game .bc-event-body { row-gap: 12px; }     /* room for the blocks' 5px edge when a card has two rows */
+.bc-app--lesson-small.bc-app--game .bc-event-body { row-gap: 12px; padding-bottom: 9px; }
+@media (max-width: 420px) {     /* phones: low cards, and four blocks beside each other, so five cards are not too long */
+  .bc-app--game .bc-strip--events { gap: 6px; }
+  .bc-app--game .bc-event { padding: 4px; gap: 5px; }
+  .bc-app--game .bc-code-label { white-space: nowrap; }
+  .bc-app--game .bc-hint-btn { padding: 6px 10px; }
+  .bc-app--game .bc-event-head { width: 54px; }
+  .bc-app--game .bc-event-pic { width: 36px; height: 36px; }
+  .bc-app--game .bc-event-when { font-size: .72rem; }
+  .bc-app--game .bc-event-body { min-height: 66px; padding: 3px; gap: 10px 4px; }
+  .bc-app--game .bc-event-body .bc-block--placed:not(.bc-block--mini) { width: 50px; height: 54px; padding: 5px 1px 4px; }
+  .bc-app--game .bc-event-body .bc-block-word { font-size: .75rem; }
+  .bc-test { padding: 4px 8px; gap: 5px; font-size: .92rem; }
+  .bc-test-taps svg { width: 19px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .is-your-turn .bc-key { animation: none; } }
+:root[data-theme="dark"] .bc-app--game .bc-event:not(.is-target) { border-color: #5d5480; }     /* dark: the card that gets the next block is the bright one */
+:root[data-theme="dark"] .bc-app--game .bc-event.is-target { border-color: #c4b5fd; box-shadow: 0 0 0 4px rgba(196, 181, 253, .35); }
