@@ -965,6 +965,142 @@
      "explain": "<ul class=\"pc-points\"><li>X can be 1 only when C is 1. So C goes into the AND gate.</li><li>A or B is enough for the other part.</li></ul>"
     }
    ]
+  },
+  {
+   "id": "write-two-gates",
+   "lesson": "and-with-or",
+   "title": "Write expressions and tables for two gates",
+   "intro": "<p><strong>To write an expression with two gates</strong>, start at the gate next to the inputs. Write it in brackets. Then add the next gate. For example, A and B go into an OR gate: (A OR B). Then AND joins it with C: X = (A OR B) AND C.</p><p><strong>To write its truth table</strong>, use the headings A, B, C, P and X. P is the part in brackets. Finish one column before you start the next. For P, look at the inputs. For X, look at P and the input that is left.</p>",
+   "steps": [
+    "Write the first gate and its inputs: A OR B",
+    "Put brackets around it: (A OR B)",
+    "Add the next gate and its other input: (A OR B) AND C",
+    "Write the output in front: X = (A OR B) AND C",
+    "For the table, fill in the inputs, then P, then X."
+   ],
+   "images": [
+    {
+     "src": "logic-course/expression-parts-two-gates.svg",
+     "alt": "The expression X = NOT (A AND B) with labels. X is the output. NOT is the second gate. A AND B is in brackets, and it is the first gate. Below: do the brackets first, then NOT."
+    },
+    {
+     "src": "logic-course/write-a-table-p.svg",
+     "alt": "How to write the truth table for X = NOT (A AND B) in three steps. Step 1: write the headings A, B, P, X and the four input rows. Step 2: fill in P, which is A AND B: 0, 0, 0, 1. Step 3: fill in X, which is NOT P: 1, 1, 1, 0."
+    },
+    {
+     "src": "logic-course/write-eight-rows.svg",
+     "alt": "How to write the inputs of a table with eight rows. Column A is four 0s, then four 1s. Column B is two 0s, then two 1s, and again. Column C is 0, 1, 0, 1 all the way down."
+    },
+    {
+     "src": "logic-course/write-a-table-eight.svg",
+     "alt": "How to write the truth table for X = (A AND B) OR C when the eight input rows are there. Step 2: fill in P, which is A AND B. It is 1 in the last two rows. Step 3: fill in X, which is P OR C: 0, 1, 0, 1, 0, 1, 1, 1."
+    }
+   ],
+   "example": {
+    "title": "from a circuit to an expression",
+    "intro": "<p><strong>Question:</strong> Write the expression for this circuit.</p>",
+    "circuit": {
+     "expr": "A AND (NOT B)",
+     "mode": "plain",
+     "table": true,
+     "work": [
+      "NOT B"
+     ]
+    },
+    "explain": [
+     "B goes into the NOT gate first. Write (NOT B).",
+     "A and (NOT B) go into the AND gate. Write A AND (NOT B).",
+     "So the answer is <strong>X = A AND (NOT B)</strong>.",
+     "In the table, P is NOT B. Then X is A AND P."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "X = NOT A AND B",
+     "why": "A reader cannot see what NOT changes. Use brackets.",
+     "right": "X = (NOT A) AND B, or X = NOT (A AND B)"
+    },
+    {
+     "wrong": "Headings: A, B, X, P",
+     "why": "You need P before you can work out X.",
+     "right": "Headings: A, B, P, X"
+    }
+   ],
+   "remember": [
+    "Moving the brackets can change the output.",
+    "Work out the brackets first and write the answer in column P."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "NOT at the end",
+     "task": "<p>Write the expression for this circuit.</p>",
+     "starter": {
+      "write": {
+       "expr": "NOT (A OR B)"
+      },
+      "circuit": {
+       "expr": "NOT (A OR B)",
+       "mode": "plain",
+       "table": false
+      }
+     },
+     "solution": {
+      "expr": "NOT (A OR B)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A OR B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = NOT (A OR B)</li><li>The OR gate is first, so A OR B goes in brackets.</li><li>NOT changes the whole part.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Three inputs",
+     "task": "<p>Write the expression for this circuit.</p>",
+     "starter": {
+      "write": {
+       "expr": "(A AND B) OR C"
+      },
+      "circuit": {
+       "expr": "(A AND B) OR C",
+       "mode": "plain",
+       "table": false
+      }
+     },
+     "solution": {
+      "expr": "(A AND B) OR C",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A AND B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = (A AND B) OR C</li><li>The AND gate is first, so A AND B goes in brackets.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The whole table",
+     "task": "<p>Write columns P and X for X = A OR (B AND C). P is B AND C.</p>",
+     "starter": {
+      "table": {
+       "expr": "A OR (B AND C)",
+       "work": [
+        "B AND C"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "A OR (B AND C)",
+      "mode": "table",
+      "work": [
+       "B AND C"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 1 only when B and C are both 1.</li><li>X is 1 when A is 1, when P is 1, or both.</li></ul>"
+    }
+   ]
   }
  ]
 }

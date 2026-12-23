@@ -39,6 +39,23 @@
     },
     {
      "type": "learn",
+     "title": "How to write it",
+     "html": "<p>You know how to write an expression with one gate. For two gates, start at the gate next to the inputs.</p><ol><li><strong>Write the first gate.</strong><br><code>A AND B</code></li><li><strong>Put brackets around it.</strong> Now it is one part.<br><code>(A AND B)</code></li><li><strong>Write the next gate.</strong> NOT goes in front of the part.<br><code>NOT (A AND B)</code></li><li><strong>Write the output in front.</strong><br><code>X = NOT (A AND B)</code></li></ol><p>Say: “X is NOT, open bracket, A AND B, close bracket”. It means “not both”.</p>",
+     "image": {
+      "src": "logic-course/expression-parts-two-gates.svg",
+      "alt": "The expression X = NOT (A AND B) with labels. X is the output. NOT is the second gate. A AND B is in brackets, and it is the first gate. Below: do the brackets first, then NOT.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "(A AND B)",
+       "say": "Brackets make one part out of a gate and its inputs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
      "title": "A column for P",
      "html": "<p>It is hard to do two gates in your head. So we write down the middle step.</p><!--term--><p>Now each step uses only one gate.</p>",
      "terms": [
@@ -58,6 +75,23 @@
       {
        "code": "Working column",
        "say": "Fill in P first, then use P to find X"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to write the table",
+     "html": "<p>Write the truth table for <strong>X = NOT (A AND B)</strong>. Finish one column before you start the next.</p><ol><li><strong>Headings and inputs.</strong> Write A, B, P and X. Fill in 00, 01, 10, 11.</li><li><strong>Column P.</strong> Look at A and B only. Work out A AND B for all four rows.</li><li><strong>Column X.</strong> Now look at P only. Write the opposite of P in every row.</li></ol>",
+     "image": {
+      "src": "logic-course/write-a-table-p.svg",
+      "alt": "How to write the truth table for X = NOT (A AND B) in three steps. Step 1: write the headings A, B, P, X and the four input rows. Step 2: fill in P, which is A AND B: 0, 0, 0, 1. Step 3: fill in X, which is NOT P: 1, 1, 1, 0.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "A, B, P, X",
+       "say": "The order of the headings: inputs, working column, output"
       }
      ]
     },
@@ -153,6 +187,19 @@
       ]
      },
      "explain": "P is 1 only in the last row. X is the opposite of P, so X is 0 only in the last row."
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Write the first gate in brackets, then put NOT in front.",
+     "write": {
+      "expr": "NOT (A AND B)"
+     },
+     "explain": "The AND gate comes first, so A AND B goes in brackets. NOT comes next. So X = NOT (A AND B).",
+     "circuit": {
+      "expr": "NOT (A AND B)",
+      "mode": "plain",
+      "table": false
+     }
     },
     {
      "type": "code",
@@ -319,6 +366,21 @@
     },
     {
      "type": "learn",
+     "title": "Read the brackets aloud",
+     "html": "<p>First find the brackets. Then ask: is NOT inside them, or outside?</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Expression</th><th scope=\"col\">What it says</th><th scope=\"col\">First gate</th></tr></thead><tbody><tr><td><strong>NOT&nbsp;(A&nbsp;AND&nbsp;B)</strong></td><td>Not both of them</td><td>AND</td></tr><tr><td><strong>(NOT&nbsp;A)&nbsp;AND&nbsp;B</strong></td><td>A is off, and B is on</td><td>NOT, on A</td></tr><tr><td><strong>A&nbsp;AND&nbsp;(NOT&nbsp;B)</strong></td><td>A is on, and B is off</td><td>NOT, on B</td></tr></tbody></table></div><p>When you write an expression, use the same idea. Put brackets around the part that comes first.</p>",
+     "cheat": [
+      {
+       "code": "NOT ( ... )",
+       "say": "NOT changes the whole part in the brackets"
+      },
+      {
+       "code": "(NOT A)",
+       "say": "NOT changes A only"
+      }
+     ]
+    },
+    {
+     "type": "learn",
      "title": "Worked example: brackets first",
      "html": "<p><strong>Question:</strong> X = (NOT A) AND B. A is 0 and B is 1. What is X?</p><ol><li><strong>Find the brackets.</strong> They hold NOT A.</li><li><strong>Work them out.</strong> P = NOT 0, so P is 1.</li><li><strong>Do the next gate.</strong> X = P AND B. That is 1 AND 1, so X is 1.</li></ol><p><strong>Answer:</strong> X = 1.</p>"
     },
@@ -416,6 +478,19 @@
       ]
      },
      "explain": "P is the opposite of A. X is 1 only when P and B are both 1."
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Look with care: which input does the NOT gate change?",
+     "write": {
+      "expr": "A AND (NOT B)"
+     },
+     "explain": "B goes through the NOT gate, so write (NOT B). A goes straight to the AND gate. So X = A AND (NOT B).",
+     "circuit": {
+      "expr": "A AND (NOT B)",
+      "mode": "plain",
+      "table": false
+     }
     },
     {
      "type": "code",
@@ -657,6 +732,19 @@
      "explain": "The gate inside the brackets always comes first. NOT (0 OR 0) is NOT 0, and that is 1."
     },
     {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Start with the part in brackets.",
+     "write": {
+      "expr": "A OR (NOT B)"
+     },
+     "explain": "The NOT gate is on B, so write (NOT B). Then OR joins it with A. So X = A OR (NOT B).",
+     "circuit": {
+      "expr": "A OR (NOT B)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
      "type": "table",
      "ask": "Fill in both columns for X = NOT (A OR B).",
      "table": {
@@ -863,6 +951,31 @@
     },
     {
      "type": "learn",
+     "title": "How to write the eight rows",
+     "html": "<p>You do not need to remember the rows. Fill in one column at a time, from top to bottom.</p><ol><li><strong>Column A:</strong> write four 0s, then four 1s.</li><li><strong>Column B:</strong> write two 0s, then two 1s. Then do it again.</li><li><strong>Column C:</strong> write 0, 1, 0, 1, 0, 1, 0, 1.</li><li><strong>Check:</strong> the first row is 000. The last row is 111. No row is there two times.</li></ol>",
+     "image": {
+      "src": "logic-course/write-eight-rows.svg",
+      "alt": "How to write the inputs of a table with eight rows. Column A is four 0s, then four 1s. Column B is two 0s, then two 1s, and again. Column C is 0, 1, 0, 1 all the way down.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Column A",
+       "say": "Four 0s, then four 1s"
+      },
+      {
+       "code": "Column B",
+       "say": "Two 0s, two 1s, two 0s, two 1s"
+      },
+      {
+       "code": "Column C",
+       "say": "0, 1, 0, 1, all the way down"
+      }
+     ]
+    },
+    {
+     "type": "learn",
      "title": "Worked example: three inputs",
      "html": "<p><strong>Question:</strong> X = (A AND B) AND C. A is 1, B is 1 and C is 0. What is X?</p><ol><li><strong>Work out the brackets.</strong> P = 1 AND 1, so P is 1.</li><li><strong>Do the next gate.</strong> X = P AND C. That is 1 AND 0, so X is 0.</li></ol><p><strong>Answer:</strong> X = 0.</p>"
     },
@@ -955,6 +1068,19 @@
       ]
      },
      "explain": "P is 1 in the last two rows. X is 1 only in the last row, where C is 1 too."
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Put the first gate in brackets.",
+     "write": {
+      "expr": "(A OR B) OR C"
+     },
+     "explain": "A and B go into the first gate, so write (A OR B). Then the second OR gate joins it with C. So X = (A OR B) OR C.",
+     "circuit": {
+      "expr": "(A OR B) OR C",
+      "mode": "plain",
+      "table": false
+     }
     },
     {
      "type": "code",
@@ -1106,6 +1232,22 @@
     },
     {
      "type": "learn",
+     "title": "How to write the expression",
+     "html": "<p><strong>Story:</strong> You can play when your homework is done and your room is tidy. Or you can play on a holiday.</p><ol><li><strong>Letters.</strong> A = 1 homework done. B = 1 room tidy. C = 1 holiday.</li><li><strong>Find the two things that belong together.</strong> They are A and B. Put them in brackets with their gate:<br><code>(A AND B)</code></li><li><strong>Add the other gate and the last letter.</strong> The story says “or”:<br><code>(A AND B) OR C</code></li><li><strong>Write the output in front:</strong><br><code>X = (A AND B) OR C</code></li></ol><p>Say: “X is A AND B, in brackets, OR C”.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "How to write the table",
+     "html": "<p>Write the truth table for <strong>X = (A AND B) OR C</strong>.</p><ol><li><strong>Headings:</strong> A, B, C, P, X. Fill in the eight input rows.</li><li><strong>Column P:</strong> look at A and B. Write 1 where both are 1. C does not matter yet.</li><li><strong>Column X:</strong> look at P and C. Write 1 where one of them is 1, or both.</li></ol>",
+     "image": {
+      "src": "logic-course/write-a-table-eight.svg",
+      "alt": "How to write the truth table for X = (A AND B) OR C when the eight input rows are there. Step 2: fill in P, which is A AND B. It is 1 in the last two rows. Step 3: fill in X, which is P OR C: 0, 1, 0, 1, 0, 1, 1, 1.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
      "title": "Worked example: AND first",
      "html": "<p><strong>Question:</strong> X = (A AND B) OR C. A is 0, B is 1 and C is 1. What is X?</p><ol><li><strong>Work out the brackets.</strong> P = 0 AND 1, so P is 0.</li><li><strong>Do the next gate.</strong> X = P OR C. That is 0 OR 1, so X is 1.</li></ol><p><strong>Answer:</strong> X = 1.</p>"
     },
@@ -1222,6 +1364,19 @@
       "workGiven": true
      },
      "explain": "X = A AND P. So X can be 1 only in the last four rows, where A is 1."
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Which gate comes first?",
+     "write": {
+      "expr": "(A OR B) AND C"
+     },
+     "explain": "A and B go into the OR gate first, so write (A OR B). Then AND joins it with C. So X = (A OR B) AND C.",
+     "circuit": {
+      "expr": "(A OR B) AND C",
+      "mode": "plain",
+      "table": false
+     }
     },
     {
      "type": "code",
@@ -1496,6 +1651,17 @@
       "halves"
      ],
      "explain": "Brackets show what comes first. Binary order means that you never miss a row."
+    },
+    {
+     "type": "write",
+     "ask": "Read the story. Write the expression for the lock.",
+     "write": {
+      "expr": "(K OR C) AND G"
+     },
+     "explain": "The key and the code belong together, so write (K OR C). Then AND joins them with G. So X = (K OR C) AND G.",
+     "title": "Project: plan the lock",
+     "html": "<p>A treasure chest opens with the key <strong>or</strong> the code. But the guard must be away too.</p><ul><li><strong>C</strong> = 1 when the code is right.</li><li><strong>G</strong> = 1 when the guard is away.</li><li><strong>K</strong> = 1 when you have the key.</li><li><strong>X</strong> = 1 when the chest opens.</li></ul>",
+     "project": true
     },
     {
      "type": "code",

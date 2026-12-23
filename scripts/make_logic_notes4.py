@@ -16,7 +16,7 @@ CONCEPTS = [
   "terms": terms("Junction", "Column R"),
   "circuit": plain(XOR, table=True, work=W_XOR),
   "steps": ["Count how many times each letter is in the expression.", "A letter that is there two times goes to two gates. Split its wire.", "Give P, Q and R to the gates in the middle.", "Fill in P, Q and R. Then find X."],
-  "images": [im("junction-one-wire-splits", "junction"), im("joined-or-crossing", "joined"), im("column-r", "column-r")],
+  "images": [im("junction-one-wire-splits", "junction"), im("joined-or-crossing", "joined"), im("column-r", "column-r"), im("write-a-table-p-q-r", "write-pqr")],
   "example": {"title": "find X when A = 1 and B = 1", "intro": "<p><strong>Question:</strong> X = (A OR B) AND (NOT (A AND B)). A is 1 and B is 1. What is X?</p>", "circuit": live(XOR, work=W_XOR, scene="game"),
               "explain": ["P = 1 OR 1, so P is 1.", "Q = 1 AND 1, so Q is 1.", "R = NOT Q. That is NOT 1, so R is 0.", "X = P AND R. That is 1 AND 0. So <strong>X = 0</strong>."]},
   "mistakes": [{"wrong": "Two switches with the name A", "why": "A is one input. It has one switch and one value.", "right": "One switch, and a wire that splits"},

@@ -47,6 +47,10 @@
     {
      "src": "logic-course/column-r.svg",
      "alt": "The circuit for X = (A OR B) AND (NOT (A AND B)) with its truth table. P is A OR B: 0, 1, 1, 1. Q is A AND B: 0, 0, 0, 1. Column R is marked. R is NOT Q: 1, 1, 1, 0. X is P AND R: 0, 1, 1, 0."
+    },
+    {
+     "src": "logic-course/write-a-table-p-q-r.svg",
+     "alt": "How to write the truth table for X = (A OR B) AND (NOT (A AND B)). First the four input rows. Then P, which is A OR B, Q, which is A AND B, and R, which is NOT Q. Last X, which is P AND R: 0, 1, 1, 0."
     }
    ],
    "example": {

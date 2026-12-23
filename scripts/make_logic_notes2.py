@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_logic_section2   # noqa: E402,F401  (first: it adds the key words of Section 2)
 from make_logic_section1 import REM, live, plain, only_table   # noqa: E402
-from make_logic_notes1 import terms, im, board, fill_in, save_notes   # noqa: E402
+from make_logic_notes1 import terms, im, board, fill_in, write_in, save_notes   # noqa: E402
 
 AB = ["A AND B"]
 CONCEPTS = [
@@ -96,6 +96,20 @@ CONCEPTS = [
           "The cat and the dog belong together, so they go in brackets.", "Then AND joins them with L.", most=2, work=["C OR D"]),
     board("Challenge", "From table to circuit", "Build a circuit with this truth table. Use one AND gate and one OR gate.", "(A OR B) AND C", "X can be 1 only when C is 1. So C goes into the AND gate.", "A or B is enough for the other part.",
           most=2, circuit=only_table("(A OR B) AND C"), work=["A OR B"])]},
+ {"id": "write-two-gates", "lesson": "and-with-or", "title": "Write expressions and tables for two gates",
+  "intro": "<p><strong>To write an expression with two gates</strong>, start at the gate next to the inputs. Write it in brackets. Then add the next gate. For example, A and B go into an OR gate: (A OR B). Then AND joins it with C: X = (A OR B) AND C.</p>"
+           "<p><strong>To write its truth table</strong>, use the headings A, B, C, P and X. P is the part in brackets. Finish one column before you start the next. For P, look at the inputs. For X, look at P and the input that is left.</p>",
+  "steps": ["Write the first gate and its inputs: A OR B", "Put brackets around it: (A OR B)", "Add the next gate and its other input: (A OR B) AND C", "Write the output in front: X = (A OR B) AND C", "For the table, fill in the inputs, then P, then X."],
+  "images": [im("expression-parts-two-gates", "parts-two"), im("write-a-table-p", "write-p"), im("write-eight-rows", "write-eight"), im("write-a-table-eight", "write-eight-x")],
+  "example": {"title": "from a circuit to an expression", "intro": "<p><strong>Question:</strong> Write the expression for this circuit.</p>", "circuit": plain("A AND (NOT B)", table=True, work=["NOT B"]),
+              "explain": ["B goes into the NOT gate first. Write (NOT B).", "A and (NOT B) go into the AND gate. Write A AND (NOT B).", "So the answer is <strong>X = A AND (NOT B)</strong>.", "In the table, P is NOT B. Then X is A AND P."]},
+  "mistakes": [{"wrong": "X = NOT A AND B", "why": "A reader cannot see what NOT changes. Use brackets.", "right": "X = (NOT A) AND B, or X = NOT (A AND B)"},
+               {"wrong": "Headings: A, B, X, P", "why": "You need P before you can work out X.", "right": "Headings: A, B, P, X"}],
+  "remember": REM[25],
+  "practice": [
+    write_in("Easy", "NOT at the end", "Write the expression for this circuit.", "NOT (A OR B)", "The OR gate is first, so A OR B goes in brackets.", "NOT changes the whole part.", circuit=plain("NOT (A OR B)"), work=["A OR B"]),
+    write_in("Medium", "Three inputs", "Write the expression for this circuit.", "(A AND B) OR C", "The AND gate is first, so A AND B goes in brackets.", circuit=plain("(A AND B) OR C"), work=AB),
+    fill_in("Challenge", "The whole table", "Write columns P and X for X = A OR (B AND C). P is B AND C.", "A OR (B AND C)", "P is 1 only when B and C are both 1.", "X is 1 when A is 1, when P is 1, or both.", work=["B AND C"])]},
 ]
 
 if __name__ == "__main__":

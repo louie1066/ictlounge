@@ -122,14 +122,14 @@ with sync_playwright() as p:
                 if st["type"] == "write":   # an expression: empty, wrong, then right. By tiles on the phone, by typing on the computer
                     ans, box = st["write"]["expr"], g.locator(CUR + ".lb-expr")
                     press(CUR + "[data-pc-action]"); ok(not cont.is_enabled() and "Write the expression first" in g.inner_text(CUR + "[data-pc-feedback]"), where + ": an empty box fails")
-                    box.fill(re.sub(r"\bNOT\b", "", ans)); press(CUR + "[data-pc-action]"); ok(not cont.is_enabled() and "should be" in g.inner_text(CUR + "[data-pc-feedback]"), where + ": a wrong expression names its first wrong row", g.inner_text(CUR + "[data-pc-feedback]"))
+                    box.fill(re.sub(r"\bNOT\b", "", ans) if "NOT" in ans else ans.replace("AND", "+").replace("OR", "AND").replace("+", "OR")); press(CUR + "[data-pc-action]"); ok(not cont.is_enabled() and "should be" in g.inner_text(CUR + "[data-pc-feedback]"), where + ": a wrong expression names its first wrong row", g.inner_text(CUR + "[data-pc-feedback]"))
                     ok(g.locator(CUR + "button:has-text('Show the answer')").is_visible(), where + ": help after two tries")
                     if w < 768:
                         tap = lambda t: g.locator(CUR + ".lb-tiles .pc-tile").get_by_text(t, exact=True).tap()
                         tap("Clear"); ok(box.input_value() == "", where + ": Clear")
                         for word in re.findall(r"[A-Z]+|[()]", ans): tap(word)
                         ok(box.input_value() == ans, where + ": the tiles write it with the right spaces", box.input_value())
-                        g.locator(CUR + ".lb-tile-edit").first.tap(); ok(box.input_value() == ans[:-1], where + ": Delete", box.input_value()); tap(")")
+                        g.locator(CUR + ".lb-tile-edit").first.tap(); ok(box.input_value().strip() == ans[:-1].strip(), where + ": Delete", box.input_value()); tap(ans[-1])
                         press(CUR + "[data-pc-action]")
                     else: box.fill("x = " + ans.lower()); box.press("Enter")
                     ok(cont.is_enabled(), where + ": the right expression passes", g.inner_text(CUR + "[data-pc-feedback]"))

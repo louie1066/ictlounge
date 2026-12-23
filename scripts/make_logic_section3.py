@@ -20,6 +20,8 @@ REM.update({
     36: ["Work in this order: story, expression, circuit, truth table.", "Test all 8 rows before you submit."],
 })
 ALT.update({
+    "parts-three": "The expression X = (A OR B) AND (NOT C) with labels. X is the output. A OR B is part 1 and goes in column P. AND is the last gate. NOT C is part 2 and goes in column Q.",
+    "write-pq": "How to write the truth table for X = (A OR B) AND (NOT C) when the eight input rows are there. First P, which is A OR B, and Q, which is NOT C. Last X, which is P AND Q: 0, 0, 1, 0, 1, 0, 1, 0.",
     "three-gates": "The circuit for X = (A OR B) AND (NOT C). A and B go into an OR gate, and its output is called P. C goes into a NOT gate, and its output is called Q. P and Q go into an AND gate, which gives X.",
     "two-columns": "A truth table with columns A, B, C, P, Q and X. Step 1 fills in P, which is A OR B. Step 2 fills in Q, which is NOT C. Step 3 fills in X, which is P AND Q. X is 1 in the rows 010, 100 and 110.",
     "last-gate": "The expression (A AND B) OR (NOT C). The two parts in brackets are purple. The word OR is between them, outside the brackets, and it is marked as the last gate. Its output goes to X.",
@@ -45,8 +47,14 @@ LESSONS = [
     learn("Three gates, one output", "<p>A speaker plays when a laptop <strong>or</strong> a tablet is connected, <strong>and</strong> the sound is <strong>not</strong> muted.</p>"
           "<p>This story has the words or, and, not. So the circuit has three gates.</p><p>In the picture, A is the laptop, B is the tablet and C is mute.</p>",
           image=img("three-gates-p-q", "three-gates"), cheat=[{"code": E1, "say": "OR and NOT first, then AND"}]),
+    learn("Read the expression in parts", "<p>This is the expression for the speaker: <strong>X = (A OR B) AND (NOT C)</strong>. Do not read it all at once.</p>"
+          "<ol><li><strong>Find the brackets.</strong> There are two parts: (A OR B) and (NOT C).</li><li><strong>Find the gate between them.</strong> It is AND. This is the last gate.</li>"
+          "<li><strong>Say what each part means.</strong> \u201cA or B is on\u201d, and \u201cC is off\u201d.</li></ol><p>Both parts must be true, because the last gate is AND.</p>", image=img("expression-parts-three-gates", "parts-three")),
     learn("One more working column", "<p>There are two gates in the middle now. So we need two working columns.</p><!--term--><p>P holds A OR B. Q holds NOT C. Then X is P AND Q.</p>",
           terms=[T["Column Q"]], image=img("working-columns-p-q", "two-columns"), cheat=[{"code": "P and Q", "say": "Two working columns for three gates"}]),
+    learn("How to write the table", "<p>Write the truth table for <strong>X = (A OR B) AND (NOT C)</strong>. Work on one column at a time, from left to right.</p>"
+          "<ol><li><strong>Headings:</strong> A, B, C, P, Q, X. Fill in the eight input rows.</li><li><strong>Column P:</strong> look at A and B only. P = A OR B.</li><li><strong>Column Q:</strong> look at C only. Q = NOT C.</li>"
+          "<li><strong>Column X:</strong> now cover A, B and C with your hand. Look at P and Q only. X = P AND Q.</li></ol>", image=img("write-a-table-p-q", "write-pq"), cheat=[{"code": "Column X", "say": "Use the working columns, not the inputs"}]),
     learn("Worked example: find P, Q and X", "<p><strong>Question:</strong> X = (A OR B) AND (NOT C). A is 0, B is 1 and C is 0. What is X?</p>"
           "<ol><li><strong>Find P.</strong> P = A OR B. That is 0 OR 1, so P is 1.</li><li><strong>Find Q.</strong> Q = NOT C. That is NOT 0, so Q is 1.</li>"
           "<li><strong>Find X.</strong> X = P AND Q. That is 1 AND 1, so X is 1.</li></ol><p><strong>Answer:</strong> X = 1.</p>"),
@@ -95,6 +103,9 @@ LESSONS = [
     learn("Worked example: from circuit to expression", "<p><strong>Question:</strong> Write the expression for this circuit.</p><!--circuit-->"
           "<ol><li><strong>Top gate.</strong> A and B go into an OR gate. Write (A OR B).</li><li><strong>Bottom gate.</strong> C goes into a NOT gate. Write (NOT C).</li>"
           "<li><strong>Last gate.</strong> An AND gate joins the two parts.</li></ol><p><strong>Answer:</strong> X = (A OR B) AND (NOT C).</p>", circuit=plain(E1)),
+    learn("Check your expression", "<p>You wrote an expression. Is it right? Use these four checks.</p>"
+          "<ol><li><strong>Output:</strong> does it start with X = ?</li><li><strong>Gates:</strong> count the gate words. Then count the gates in the drawing. They must match.</li><li><strong>Brackets:</strong> count ( and ). You need the same number of each.</li>"
+          "<li><strong>One row:</strong> choose a row and put in the numbers. Does your expression give the same X as the circuit?</li></ol>", cheat=[{"code": "Check it", "say": "Output, gates, brackets, one row"}]),
     learn("Try the switches", "<p>A museum has a green light. It is on when the door is <strong>not</strong> open <strong>and</strong> the alarm is <strong>not</strong> on.</p>"
           "<p>A = 1 means that the door is open. B = 1 means that the alarm is on.</p><p>How many rows turn the green light on?</p>", circuit=live(E3, work=W3)),
     learn("Different expression, same output", "<p>Look at <strong>(NOT A) AND (NOT B)</strong>. It says: A is off and B is off.</p><p>Now look at <strong>NOT (A OR B)</strong>. It says: no input is on.</p><p>They mean the same thing. So their X columns are the same.</p>",
@@ -145,6 +156,8 @@ LESSONS = [
  {"id": "find-the-mistake", "title": "Find the Mistake", "summary": "Test every row of a circuit, find the row that is wrong and fix the gate or wire.", "steps": [
     learn("Compare every row", "<p>How do you know that a circuit is right? You test it.</p><!--term--><p>Look at each row. Compare the output of your circuit with the expected output.</p><p>If they are different, there is a mistake.</p>",
           terms=[T["Expected output"]], image=img("compare-every-row", "expected"), cheat=[{"code": "Expected output", "say": "What X should be in each row"}]),
+    learn("How to write the expected output", "<p>You need the expected output before you test. It comes from the expression, not from the circuit.</p>"
+          "<ol><li>Write the truth table for the expression. Use P and Q.</li><li>Set the switches to row 1. Look at the lamp.</li><li>Is it the same as X in your table? Then go to the next row.</li><li>Is it different? Stop. You found a wrong row.</li></ol>"),
     learn("Three common mistakes", "<p>Most mistakes are one of these three.</p><ol><li><strong>Wrong gate.</strong> For example, OR in place of AND.</li><li><strong>Missing NOT.</strong> The signal is not changed to its opposite.</li>"
           "<li><strong>Swapped wires.</strong> Two inputs go to the wrong gates.</li></ol>", image=img("three-common-mistakes", "three-mistakes"), cheat=[{"code": "3 mistakes", "say": "Wrong gate, missing NOT, swapped wires"}]),
     learn("Worked example: use P and Q", "<p><strong>Question:</strong> A circuit must do X = (A AND B) OR (NOT C). When A is 0, B is 1 and C is 1, it gives 1. What is wrong?</p>"

@@ -48,6 +48,11 @@
     },
     {
      "type": "learn",
+     "title": "Write “but not both”",
+     "html": "<p>Now write the game as an expression. Write each part, then join the parts.</p><ol><li><strong>“A or B presses”</strong> is <code>(A OR B)</code></li><li><strong>“Both press”</strong> is <code>(A AND B)</code></li><li><strong>“Not both”</strong> is NOT (A AND B). It is one part, so put brackets around all of it:<br><code>(NOT (A AND B))</code></li><li><strong>“But”</strong> means that both parts must be true. So join them with AND.</li></ol><p><code>X = (A OR B) AND (NOT (A AND B))</code></p><p>The letter A is there two times. It is still one input with one value.</p>"
+    },
+    {
+     "type": "learn",
      "title": "Four gates, three working columns",
      "html": "<p>The game is <strong>X = (A OR B) AND (NOT (A AND B))</strong>. It has four gates.</p><p>The last gate gives X. The other three gates need three working columns.</p><!--term-->",
      "terms": [
@@ -73,6 +78,17 @@
        "say": "Three working columns for four gates"
       }
      ]
+    },
+    {
+     "type": "learn",
+     "title": "How to write the table",
+     "html": "<p>There are only two inputs, so the table has 4 rows. The three gates in the middle need the columns P, Q and R.</p><ol><li><strong>Headings:</strong> A, B, P, Q, R, X. Fill in 00, 01, 10, 11.</li><li><strong>Column P:</strong> A OR B.</li><li><strong>Column Q:</strong> A AND B.</li><li><strong>Column R:</strong> NOT Q. So look at column Q only.</li><li><strong>Column X:</strong> P AND R. Look at those two columns only.</li></ol>",
+     "image": {
+      "src": "logic-course/write-a-table-p-q-r.svg",
+      "alt": "How to write the truth table for X = (A OR B) AND (NOT (A AND B)). First the four input rows. Then P, which is A OR B, Q, which is A AND B, and R, which is NOT Q. Last X, which is P AND R: 0, 1, 1, 0.",
+      "width": 640,
+      "height": 480
+     }
     },
     {
      "type": "learn",
@@ -312,6 +328,17 @@
       {
        "code": "((A OR B) AND C) OR (NOT A)",
        "say": "Inside brackets first: P, then Q, then R, then X"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Brackets inside brackets",
+     "html": "<p>How do you write a long expression? Start with the smallest part. Add one gate at a time.</p><ol><li><strong>First gate:</strong><br><code>(A OR B)</code></li><li><strong>AND joins it with C.</strong> Put new brackets around all of it:<br><code>((A OR B) AND C)</code></li><li><strong>The other part:</strong><br><code>(NOT A)</code></li><li><strong>The last gate joins the two parts:</strong><br><code>((A OR B) AND C) OR (NOT A)</code></li></ol><p>To read it, do the same. Find the inside brackets first. Then move out, one step at a time.</p><p><strong>Check:</strong> count ( and ). There are three of each.</p>",
+     "cheat": [
+      {
+       "code": "((A OR B) AND C)",
+       "say": "Do the inside brackets first"
       }
      ]
     },
@@ -839,6 +866,11 @@
        "say": "1 when two or three inputs are 1"
       }
      ]
+    },
+    {
+     "type": "learn",
+     "title": "Write it from the pairs",
+     "html": "<p>Write one part for each pair. Then join the parts.</p><ol><li><strong>The pairs:</strong> (A AND B), (B AND C) and (A AND C).</li><li><strong>Join the first two with OR.</strong> An OR gate has only two inputs. So put brackets around the result:<br><code>((A AND B) OR (B AND C))</code></li><li><strong>Join the last pair with OR:</strong><br><code>((A AND B) OR (B AND C)) OR (A AND C)</code></li></ol><p>The table uses P, Q and R for the three pairs. X is 1 when at least one of them is 1.</p>"
     },
     {
      "type": "learn",
