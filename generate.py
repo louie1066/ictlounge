@@ -4797,6 +4797,8 @@ def bc_check_lesson(puzzle, where):
     programs = [bc_program(step["program"], where) if "program" in step else program for step in lesson["steps"]]
     if any(("gift" in uses(p)) != ("gift" in uses(program)) and not step.get("oops") or bc_uses_magic(p) and not routine for p, step in zip(programs, lesson["steps"])):
         raise SystemExit(f"{where}: a step's own program uses pick up when the lesson's program does, and only then")
+    if any({"count", "repeat-counter"} & bc_used(p) for p in programs) and "count" not in puzzle["blocks"]:
+        raise SystemExit(f"{where}: a lesson that counts needs a puzzle with the count block (then the counter box is on screen)")
     maps = bc_boards({**lesson, "blocks": sorted(uses(program))})
     bc_check_lesson_steps(lesson, maps, where, {*BC_MOVES, "gift"})
     for n, board in enumerate(maps, 1):
