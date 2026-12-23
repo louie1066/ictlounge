@@ -11,6 +11,7 @@ from make_md_section2 import ALT as ALT2   # noqa: E402
 from make_md_section3 import ALT as ALT3   # noqa: E402
 from make_md_section4 import ALT as ALT4   # noqa: E402
 from make_md_section5 import ALT as ALT5   # noqa: E402
+from make_md_section6 import ALT as ALT6   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "markdown-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -595,9 +596,81 @@ def section_5():
     write("md-homework-plan", ALT5["plan"], parts + [text(320, 456, "Add a footnote and an alert box too.", size=20)])
 
 
+def section_6():
+    note = lambda t, y=452: text(320, y, t, size=22, bold=True, fill=PURPLE[1])
+    out_box = lambda x, y, w, h: box(x, y, w, h, PAPER, rx=8)
+
+    def link(x, y, s):
+        return [text(x, y, s, size=20, anchor="start", fill=BLUE[1]), f'<path d="M{x} {y + 6}H{x + len(s) * 9.6:.0f}" stroke="{BLUE[1]}" stroke-width="2"/>']
+
+    # 1. Labelled README
+    parts = [head("The parts of a README"), out_box(30, 62, 390, 400),
+             text(54, 112, "Dice Quest", size=34, bold=True, anchor="start"), text(54, 160, "A board game for two players.", size=20, anchor="start"),
+             text(54, 228, "How to play", size=26, bold=True, anchor="start"), text(54, 272, "1. Set up the board.", size=20, anchor="start"),
+             text(54, 308, "2. Roll the dice.", size=20, anchor="start"), text(54, 374, "Help", size=26, bold=True, anchor="start"), *link(54, 420, "Read the rules")]
+    for y, label, col in ((102, "title", BLUE), (154, "description", GREEN), (220, "heading", AMBER), (290, "steps", PURPLE), (414, "link", RED)):
+        parts += [arrow(f"M462 {y}H432", color=col[1], width=4), box(470, y - 24, 150, 48, col), text(545, y + 8, label, size=21, bold=True, fill=col[1])]
+    write("md-readme-parts", ALT6["parts"], parts)
+
+    # 2. The reader's two questions
+    parts = [head("Your reader has two questions")]
+    for y, col, q, a in ((70, BLUE, "What is it?", "The title and description"), (250, GREEN, "How do I use it?", "The steps")):
+        parts += [box(60, y, 520, 70, col), text(320, y + 45, q, size=30, bold=True, fill=col[1]), arrow(f"M320 {y + 76}V{y + 102}", width=5),
+                  out_box(100, y + 110, 440, 58), text(320, y + 147, a, size=23)]
+    write("md-readme-reader", ALT6["reader"], parts + [note("Answer both near the top.", 462)])
+
+    # 3. Outline
+    parts = [head("An outline"), box(40, 66, 560, 390, BLUE), text(64, 110, "# Dice Quest", size=28, bold=True, mono=True, anchor="start"), text(576, 110, "title", size=21, anchor="end", fill=LINE),
+             box(70, 132, 500, 190, AMBER), text(92, 176, "## How to play", size=25, bold=True, mono=True, anchor="start"), text(548, 176, "section", size=21, anchor="end", fill=LINE),
+             box(100, 204, 440, 90, GREEN), text(122, 258, "### Winning", size=24, bold=True, mono=True, anchor="start"), text(518, 258, "part", size=21, anchor="end", fill=LINE),
+             box(70, 344, 500, 84, AMBER), text(92, 396, "## Help", size=25, bold=True, mono=True, anchor="start"), text(548, 396, "section", size=21, anchor="end", fill=LINE)]
+    write("md-readme-outline", ALT6["outline"], parts)
+
+    # 4. Questions to headings
+    parts = [head("Questions become headings")]
+    for k, (q, h) in enumerate((("What do I need?", " What you need"), ("How do I start?", " Getting started"), ("Where is help?", " Help"))):
+        y = 80 + k * 118
+        parts += [box(20, y, 250, 86, BLUE), text(145, y + 52, q, size=23, bold=True), arrow(f"M280 {y + 43}H322", width=5), *dark(334, y + 14, 286, ["{##}" + h], size=21, gap=30, pad=20)]
+    write("md-readme-questions", ALT6["questions"], parts + [note("One section for each question.", 456)])
+
+    # 5. Top of a README
+    write("md-readme-top", ALT6["top"], [
+        head("Say what it is, first"), text(320, 88, "You type", size=21, bold=True, fill=BLUE[1]), *dark(90, 104, 460, ["{#} Dice Quest", "", "A board game for two players."], size=23, gap=40, pad=24),
+        arrow("M320 250V284", width=5), text(320, 318, "The page shows", size=21, bold=True, fill=GREEN[1]), out_box(90, 334, 460, 108),
+        text(118, 382, "Dice Quest", size=34, bold=True, anchor="start"), text(118, 422, "A board game for two players.", size=21, anchor="start")])
+
+    # 6. Which way to show it
+    parts = [head("Choose how to show it")]
+    for y, col, a, b in ((70, BLUE, "Steps in order", "Numbered list: 1. 2. 3."), (196, GREEN, "Facts in rows", "Table: | Part | Number |"), (322, PURPLE, "What it looks like", "Picture with alt text")):
+        parts += [box(40, y, 560, 104, col), text(320, y + 42, a, size=26, bold=True, fill=col[1]), text(320, y + 80, b, size=23)]
+    write("md-readme-choose", ALT6["choose"], parts)
+
+    # 7. Checks
+    parts = [head("Check before you share")]
+    for k, t in enumerate(("Headings go down one level", "Pictures have alt text", "Every link works", "Spelling is correct")):
+        y = 70 + k * 94
+        parts += [box(60, y, 520, 74, GREEN), tick(100, y + 37), text(136, y + 46, t, size=24, bold=True, anchor="start")]
+    write("md-readme-checks", ALT6["checks"], parts)
+
+    # 8. Broken link
+    parts = [head("A broken link")]
+    for y, col, sign, word, code in ((70, RED, cross, "Broken", "[Rules]{(#rule)}"), (262, GREEN, tick, "Fixed", "[Rules]{(#rules)}")):
+        parts += [box(20, y, 600, 168, col), sign(56, y + 40), text(86, y + 48, word, size=24, bold=True, anchor="start", fill=col[1]),
+                  *dark(44, y + 74, 270, [code], size=24, gap=40, pad=20), arrow(f"M328 {y + 111}H372", width=5), *dark(386, y + 74, 214, ["{##} Rules"], size=24, gap=40, pad=20)]
+    write("md-readme-broken", ALT6["broken"], parts + [note("The heading's address is #rules.", 464)])
+
+    # 9. Project plan
+    parts = [head("Plan: your README"), box(20, 56, 600, 410, PAPER), text(44, 92, "# Name of my project", size=23, bold=True, mono=True, anchor="start", fill=BLUE[1]),
+             text(44, 124, "a description, a picture, a contents list", size=20, anchor="start")]
+    for y, col, t, row in ((142, GREEN, "## Getting started", "at least three numbered steps"), (248, AMBER, "## Features", "a table: Feature, What it does"), (354, PURPLE, "## Help", "a link with good link words")):
+        parts += [box(40, y, 560, 94, col), text(60, y + 40, t, size=23, bold=True, mono=True, anchor="start", fill=col[1]), text(60, y + 74, row, size=21, anchor="start")]
+    write("md-readme-project", ALT6["plan"], parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()

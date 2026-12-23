@@ -7270,6 +7270,8 @@ def pc_step_html(lesson, number, step):
         task = {"starter": "\n".join(step.get("starter", [])), "checks": step_checks, "inputs": step.get("inputs", [])}
         if step.get("keys"):
             task["keys"] = step["keys"]
+        if step.get("save_as"):   # the name Save gives the download (Markdown Section 6: README.md)
+            task["save_as"] = step["save_as"]
         if step.get("pictures"):   # HTML course: the editor shows its Add picture button even when the starter has no img tag
             task["pictures"] = True
         if step.get("files"):   # HTML Course 2: the other files of the website (file tabs), and the solution's versions of them

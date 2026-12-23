@@ -39,6 +39,15 @@
                  "alt": "A finished page with a ticked box, an empty box and a green tip box, next to the marks that make them: square brackets for the boxes and an exclamation mark for the tip box"}, "title": "Extras and Different Apps", "summary": "Add tick lists, footnotes and alert boxes, and see what works in GitHub, Google Docs, Discord and WhatsApp.",
    "file": "section-5.json",
    "notes": "notes-5.json"},
-  {"number": 6, "title": "Final Project: Write a README", "summary": "Plan, write and check a README, the page that tells people what a project is and how to use it."}
- ]
+  {"number": 6,
+     "picture": {"src": "markdown-course/section-6-readme.svg", "width": 480, "height": 340,
+                 "alt": "A finished README page with a title, a description, numbered steps and a link, next to the marks #, ##, 1. and [ ]( ) that make them"}, "title": "Final Project: Write a README", "summary": "Plan, write and check a README, the page that tells people what a project is and how to use it.",
+   "file": "section-6.json",
+   "notes": "notes-6.json"}
+ ],
+ "next_course": {
+  "href": "../html-course/index.html",
+  "label": "Next: HTML Basic",
+  "also": {"href": "../python-course/index.html", "label": "Try Python Basic"}
+ }
 }
