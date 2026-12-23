@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Before: a formula in B2, and the numbers change all the time. After copy and Paste Values: plain numbers that stay the same</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Keep the numbers</text>
+  <rect x="20" y="62" width="250" height="400" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="145" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Formula</text>
+  <rect x="34" y="116" width="222" height="44" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="145" y="145" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=RANDARRAY(...)</text>
+  <rect x="90" y="180" width="110" height="40" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="145.0" y="208.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="90" y="220" width="110" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="145.0" y="248.05" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="90" y="260" width="110" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="145.0" y="288.05" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">6</text>
+  <rect x="90" y="300" width="110" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="145.0" y="328.05" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="90" y="340" width="110" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="145.0" y="368.05" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="145" y="416" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ the numbers</text>
+  <text x="145" y="444" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">change again</text>
+  <rect x="90" y="180" width="110" height="200" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <rect x="370" y="62" width="250" height="400" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="495" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Values</text>
+  <rect x="384" y="116" width="222" height="44" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="495" y="145" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="440" y="180" width="110" height="40" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="495.0" y="208.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="440" y="220" width="110" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="495.0" y="248.05" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="440" y="260" width="110" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="495.0" y="288.05" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">6</text>
+  <rect x="440" y="300" width="110" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="495.0" y="328.05" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="440" y="340" width="110" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="495.0" y="368.05" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="495" y="416" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ the numbers</text>
+  <text x="495" y="444" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">stay the same</text>
+  <path d="M278 280H354" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <text x="320" y="194" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Copy,</text>
+  <text x="320" y="218" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Paste</text>
+  <text x="320" y="242" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Values</text>
+</svg>

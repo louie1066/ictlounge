@@ -843,7 +843,7 @@
       ids.forEach(function (id) {
         var src = id ? other.cells : cells;
         Object.keys(src).forEach(function (k) {
-          if (!isFormula(src[k]) || !/[:#[]|FILTER|TRANSPOSE/i.test(src[k]) && !hasNames) { return; }
+          if (!isFormula(src[k]) || !/[:#[]|FILTER|TRANSPOSE|SORT|UNIQUE|SEQUENCE|RANDARRAY/i.test(src[k]) && !hasNames) { return; }
           var ast;
           try { ast = parseFormula(src[k].slice(1)); if (hasNames) { ast = resolveNames(ast, names, { cells: src, key: k }); } } catch (e) { return; }   // the cell itself shows what is wrong
           if (id) { ast = onSheet(ast, id); }
@@ -2748,7 +2748,7 @@
         fillBtns[b[0]] = btn;
       });
     }
-    var spillLine = ARR() ? ARR().attach(scroll, tds) : null, spillSh = null;   // the blue line around the answers of one formula
+    var spillLine = ARR() ? ARR().attach(scroll, tds, function () { paint(); }) : null, spillSh = null;   // the blue line around the answers of one formula
     var handle = elx("span", "xl-fill");   // the fill handle: the small square at the bottom-right corner of the selection
     handle.setAttribute("aria-hidden", "true");
     handle.title = "Fill handle: drag down or across to copy. Double-click to fill down to the end of the table.";
@@ -5335,7 +5335,7 @@
   }
 
   if (ADV()) {
-    if (ARR()) { ARR().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, toBool: toBool, sizeOf: sizeOf, parseRef: parseRef, refKey: refKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, isFormula: isFormula, parseFormula: parseFormula, MAX_COL: MAX_COL, MAX_ROW: MAX_ROW,
+    if (ARR()) { ARR().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, toBool: toBool, sizeOf: sizeOf, parseRef: parseRef, refKey: refKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, isFormula: isFormula, parseFormula: parseFormula, MAX_COL: MAX_COL, MAX_ROW: MAX_ROW, sortCmp: sortCmp, display: display, loose: loose,
       formulaText: function (raw) { return raw.replace(/"[^"]*"/g, '""').replace(/[$\s]/g, "").toUpperCase(); } }); }
     ADV().use({ startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
       startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey, nameProblem: nameProblem,

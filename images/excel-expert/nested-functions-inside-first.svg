@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The formula =SORT(UNIQUE(B2:B9)). Step 1: UNIQUE, on the inside, makes a list. Step 2: SORT, on the outside, puts it in order from A to Z</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The inside works first</text>
+  <rect x="60" y="62" width="520" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="206" y="76" width="312" height="56" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="142" y="114" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SORT(</text>
+  <text x="362" y="114" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">UNIQUE(B2:B9)</text>
+  <text x="544" y="114" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
+  <rect x="60" y="172" width="220" height="290" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="170" y="208" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. UNIQUE</text>
+  <rect x="105" y="224" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="251.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Drill</text>
+  <rect x="105" y="264" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="291.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Saw</text>
+  <rect x="105" y="304" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="331.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ladder</text>
+  <rect x="105" y="344" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="371.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mixer</text>
+  <rect x="105" y="384" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="411.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Sander</text>
+  <text x="170" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">each one once</text>
+  <path d="M288 324H350" fill="none" stroke="#475569" stroke-width="7" marker-end="url(#a)"/>
+  <rect x="360" y="172" width="220" height="290" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="470" y="208" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. SORT</text>
+  <rect x="405" y="224" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="470.0" y="251.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Drill</text>
+  <rect x="405" y="264" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="470.0" y="291.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ladder</text>
+  <rect x="405" y="304" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="470.0" y="331.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mixer</text>
+  <rect x="405" y="344" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="470.0" y="371.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Sander</text>
+  <rect x="405" y="384" width="130" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="470.0" y="411.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Saw</text>
+  <text x="470" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">from A to Z</text>
+</svg>

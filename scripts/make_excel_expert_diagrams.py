@@ -21,9 +21,9 @@ def write(name, content):
     print("wrote", name)
 
 
-def tbl(x, y, ws, rows, h=34, size=19, total=False, hot=(), arrows=True, plain=False, new=None):
+def tbl(x, y, ws, rows, h=34, size=19, total=False, hot=(), arrows=True, plain=False, new=None, bare=False):
     """An Excel table with its top-left corner at x, y. rows[0] is the headings; numbers go on the right. hot: (row, col) cells to colour amber.
-    plain: an ordinary list with no table look. new: the number of a row to outline."""
+    plain: an ordinary list with no table look. bare: the first row is data, not headings. new: the number of a row to outline."""
     out = []
     for r, row in enumerate(rows):
         cx = x
@@ -36,7 +36,7 @@ def tbl(x, y, ws, rows, h=34, size=19, total=False, hot=(), arrows=True, plain=F
             out.append(f'<rect x="{cx}" y="{y + r * h}" width="{ws[c]}" height="{h}" fill="{fill}" stroke="{EDGE}" stroke-width="1.5"/>')
             num = str(v).replace(".", "").isdigit()
             mark = arrows and r == 0 and not plain
-            out.append(text(cx + (ws[c] - 9 if num else 9), y + r * h + h / 2 + size * 0.35, str(v), size=size, bold=r == 0 or last, anchor="end" if num else "start", fill=ink))
+            out.append(text(cx + (ws[c] - 9 if num else 9), y + r * h + h / 2 + size * 0.35, str(v), size=size, bold=r == 0 and not bare or last, anchor="end" if num else "start", fill=ink))
             if mark:
                 ax = cx + ws[c] - 24
                 out.append(f'<rect x="{ax}" y="{y + h / 2 - 9}" width="18" height="18" rx="2" fill="#ffffff"/><path d="M{ax + 4} {y + h / 2 - 3}h10l-5 6z" fill="{INK}"/>')
@@ -569,8 +569,143 @@ def section_3():
     write("and-gives-one-answer.svg", svg(alt, parts))
 
 
+def flow(formula, parts_, y=70, x0=20, w=600, size=30):
+    """A formula in a blue box, with a box for each of its parts under it. parts_: [(the part, line 1, line 2)]"""
+    n = len(parts_); bw = (w - (n - 1) * 12) / n
+    out = [box(x0, y, w, 66, BLUE, rx=10, sw=2), text(x0 + w / 2, y + 44, formula, size=size, bold=True, mono=True)]
+    for k, (p, a, b) in enumerate(parts_):
+        x = x0 + k * (bw + 12)
+        out += [box(round(x, 1), y + 92, round(bw, 1), 110, AMBER, rx=8, sw=2), text(round(x + bw / 2, 1), y + 126, p, size=23, bold=True, mono=True), text(round(x + bw / 2, 1), y + 158, a, size=20), text(round(x + bw / 2, 1), y + 184, b, size=20), arrow(f"M{x + bw / 2:.1f} {y + 90}V{y + 72}", width=4)]
+    return out
+
+
+def section_3b():
+    five = [["T01", "Drill", 12], ["T02", "Saw", 15], ["T04", "Ladder", 8], ["T05", "Mixer", 25], ["T08", "Sander", 10]]
+    up = sorted(five, key=lambda r: r[2])
+    head = ["Code", "Tool", "Price"]
+    w3 = [68, 92, 72]
+
+    # L4, 1. SORT
+    alt = "A list in code order on the left. The formula =SORT(A2:C6,3) makes a new list on the right, from the lowest price to the highest. The first list does not change"
+    parts = [text(320, 38, "SORT makes a new list in order", size=26, bold=True), box(120, 56, 400, 52, BLUE, rx=10, sw=2), text(320, 91, "=SORT(A2:C6,3)", size=28, bold=True, mono=True),
+             text(136, 144, "your list", size=22, bold=True), text(504, 144, "the new list", size=22, bold=True), *tbl(20, 158, w3, [head, *five], h=42, size=21, plain=True), arrow("M264 292H374", width=7), text(319, 268, "by column 3", size=20, bold=True),
+             *tbl(388, 158, w3, [head, *up], h=42, size=21, plain=True, hot=[(r, 2) for r in range(1, 6)]), spill_line(388, 200, 232, 210), text(136, 444, "does not change", size=22, bold=True), text(504, 444, "8 is first, 25 is last", size=22, bold=True)]
+    write("sort-makes-a-new-list.svg", svg(alt, parts))
+
+    # L4, 2. The direction
+    alt = "Two lists with the same prices. With 1 they go up from 8 to 25. With -1 they go down from 25 to 8"
+    parts = [text(320, 40, "Which direction?", size=26, bold=True)]
+    for x, col, f, rows, a, b in ((20, GREEN, "1", up, "smallest first", "text: A to Z"), (330, BLUE, "-1", up[::-1], "largest first", "text: Z to A")):
+        parts += [box(x, 60, 290, 402, col, rx=12, sw=2), text(x + 145, 104, f, size=36, bold=True, mono=True), *tbl(x + 60, 124, [100, 70], [r[1:] for r in rows], h=46, size=22, plain=True, bare=True, hot=[(r, 1) for r in range(5)]), text(x + 145, 398, a, size=25, bold=True), text(x + 145, 434, b, size=23)]
+    write("sort-order-one-or-minus-one.svg", svg(alt, parts))
+
+    # L4, 3. SORTBY
+    alt = "The formula =SORTBY(A2:A9,D2:D9,-1) in parts: the list to show, the list that decides the order, and -1 for largest first"
+    parts = [text(320, 40, "SORTBY uses two lists", size=26, bold=True), *flow("=SORTBY(A2:A9,D2:D9,-1)", [("A2:A9", "the list", "you see"), ("D2:D9", "decides", "the order"), ("-1", "largest", "first")]),
+             *tbl(60, 300, [76, 70], [["Code", "Price"], ["T01", 12], ["T04", 8], ["T05", 25]], h=38, size=21, plain=True, hot=[(r, 1) for r in range(1, 4)]), arrow("M222 376H376", width=7), text(299, 354, "25, 12, 8", size=22, bold=True), *cells(390, 338, 90, 38, ["T05", "T01", "T04"], size=22), spill_line(390, 338, 90, 114), text(498, 390, "only the", size=20, bold=True, anchor="start"), text(498, 416, "codes show", size=20, bold=True, anchor="start")]
+    write("sortby-uses-two-lists.svg", svg(alt, parts))
+
+    # L4, 4. A new column
+    alt = "Somebody adds a column before the price. SORT still uses column 2, which is now the wrong column. SORTBY still uses the price column"
+    parts = [text(320, 40, "Somebody adds a column", size=26, bold=True), *tbl(150, 60, [110, 110, 110], [["Tool", "new", "Price"], ["Drill", "", 12], ["Saw", "", 15], ["Ladder", "", 8]], h=42, size=22, plain=True, hot=[(r, 1) for r in range(4)])]
+    for x, col, name, a, b, end in ((20, RED, "SORT", "still sorts by", "column number 2", "✗ now it is wrong"), (330, GREEN, "SORTBY", "still sorts by", "the Price column", "✓ still correct")):
+        parts += [box(x, 258, 290, 204, col, rx=12, sw=2), text(x + 145, 300, name, size=28, bold=True, mono=True), text(x + 145, 340, a, size=23), text(x + 145, 372, b, size=23, bold=True), text(x + 145, 430, end, size=24, bold=True)]
+    write("a-new-column.svg", svg(alt, parts))
+
+    # L5, 1. UNIQUE
+    tools = ["Drill", "Saw", "Drill", "Ladder", "Mixer", "Saw", "Drill", "Sander"]
+    kinds = list(dict.fromkeys(tools))
+    alt = "A list with Drill three times, Saw two times and three other tools. UNIQUE makes a list of five different tools"
+    parts = [text(320, 38, "Each value once", size=26, bold=True), box(120, 56, 400, 50, BLUE, rx=10, sw=2), text(320, 90, "=UNIQUE(B2:B9)", size=28, bold=True, mono=True), *cells(80, 124, 140, 41, tools, hot=(2, 5, 6), size=23), arrow("M236 288H400", width=7), text(318, 262, "no repeats", size=22, bold=True),
+             *cells(416, 186, 140, 41, kinds, size=23), spill_line(416, 186, 140, 205), text(486, 170, "5 kinds", size=23, bold=True), text(486, 432, "yellow = seen before", size=20)]
+    write("unique-each-value-once.svg", svg(alt, parts))
+
+    # L5, 2. Nested
+    alt = "The formula =SORT(UNIQUE(B2:B9)). Step 1: UNIQUE, on the inside, makes a list. Step 2: SORT, on the outside, puts it in order from A to Z"
+    parts = [text(320, 40, "The inside works first", size=26, bold=True), box(60, 62, 520, 84, BLUE, rx=10, sw=2), box(206, 76, 312, 56, AMBER, rx=8, sw=2), text(142, 114, "=SORT(", size=29, bold=True, mono=True), text(362, 114, "UNIQUE(B2:B9)", size=29, bold=True, mono=True), text(544, 114, ")", size=29, bold=True, mono=True),
+             box(60, 172, 220, 290, AMBER, rx=12, sw=2), text(170, 208, "1. UNIQUE", size=24, bold=True), *cells(105, 224, 130, 40, kinds, size=22), text(170, 450, "each one once", size=20), arrow("M288 324H350", width=7),
+             box(360, 172, 220, 290, BLUE, rx=12, sw=2), text(470, 208, "2. SORT", size=24, bold=True), *cells(405, 224, 130, 40, sorted(kinds), size=22), text(470, 450, "from A to Z", size=20)]
+    write("nested-functions-inside-first.svg", svg(alt, parts))
+
+    # L5, 3. An extra space
+    alt = "Drill has 5 characters. Drill with an extra space has 6. For UNIQUE, they are two different values"
+    parts = [text(320, 40, "They look the same, but ...", size=26, bold=True)]
+    for y, letters, n in ((66, "Drill", "5"), (206, "Drill ", "6")):
+        for k, ch in enumerate(letters):
+            parts += [f'<rect x="{40 + k * 68}" y="{y}" width="62" height="84" rx="6" fill="{"#fde68a" if ch == " " else "#ffffff"}" stroke="{INK}" stroke-width="2.5"/>', text(71 + k * 68, y + 55 if ch != " " else y + 50, ch if ch != " " else "space", size=38 if ch != " " else 18, bold=True)]
+        parts += [text(536, y + 42, n, size=36, bold=True), text(536, y + 72, "characters", size=21)]
+    parts += [box(20, 326, 290, 134, RED, rx=12, sw=2), text(165, 366, "UNIQUE sees", size=23), text(165, 400, "two values", size=26, bold=True), text(165, 438, "✗ Drill is there twice", size=22), box(330, 326, 290, 134, GREEN, rx=12, sw=2), text(475, 366, "Take out the space", size=23, bold=True), text(475, 402, "or use TRIM", size=23), text(475, 438, "✓ Drill is there once", size=22)]
+    write("an-extra-space.svg", svg(alt, parts))
+
+    # L5, 4. Exactly once
+    alt = "Two ways to use UNIQUE on Drill, Drill, Saw and Mixer. The normal way shows Drill, Saw and Mixer. Exactly once shows only Saw and Mixer"
+    parts = [text(320, 40, "Once, or exactly once?", size=26, bold=True), *cells(30, 176, 124, 52, ["Drill", "Drill", "Saw", "Mixer"], hot=(0, 1), size=24), text(92, 160, "the list", size=21, bold=True)]
+    for y, col, f, vals, a, b in ((62, BLUE, "=UNIQUE(B2:B5)", ["Drill", "Saw", "Mixer"], "every value,", "one time each"), (266, GREEN, "=UNIQUE(B2:B5,,TRUE)", ["Saw", "Mixer"], "only values with", "no repeat")):
+        parts += [box(210, y, 410, 192, col, rx=12, sw=2), text(415, y + 38, f, size=26, bold=True, mono=True), *cells(232, y + 56, 124, 40, vals, size=22), text(374, y + 98, a, size=22, bold=True, anchor="start"), text(374, y + 128, b, size=22, bold=True, anchor="start")]
+    parts += [arrow("M160 250L202 200", width=5), arrow("M160 314L202 352", width=5)]
+    write("once-or-exactly-once.svg", svg(alt, parts))
+
+    # L5, 5. The report
+    rep = [["Drill", 72], ["Ladder", 40], ["Mixer", 125], ["Saw", 45]]
+    alt = "A report made by two formulas. SORT and UNIQUE make the list of tools. SUMIFS with E2# gives a total for each one: Drill 72, Ladder 40, Mixer 125, Saw 45"
+    parts = [text(320, 40, "Two formulas make the report", size=26, bold=True), box(20, 62, 600, 52, AMBER, rx=10, sw=2), text(320, 97, "E2: =SORT(UNIQUE(B2:B9))", size=26, bold=True, mono=True), box(20, 126, 600, 52, BLUE, rx=10, sw=2), text(320, 161, "F2: =SUMIFS(C2:C9,B2:B9,E2#)", size=26, bold=True, mono=True),
+             *tbl(180, 200, [150, 130], [["Tool", "Total"], *rep], h=44, size=24, plain=True), spill_line(180, 244, 150, 176), spill_line(330, 244, 130, 176), text(168, 322, "E2#", size=24, bold=True, anchor="end", fill="#1d4ed8"), text(168, 350, "the list", size=20, anchor="end"), text(474, 322, "one total", size=21, bold=True, anchor="start"), text(474, 350, "for each tool", size=21, bold=True, anchor="start"), text(320, 456, "A new tool gets its own row", size=22, bold=True)]
+    write("a-report-with-two-formulas.svg", svg(alt, parts))
+
+    # L6, 1. SEQUENCE
+    alt = "The block of =SEQUENCE(3,4). An arrow goes across the first row, 1 to 4, then to the next row, 5 to 8, and then to 9 to 12"
+    parts = [text(320, 40, "Across first, then down", size=26, bold=True), box(150, 60, 340, 54, BLUE, rx=10, sw=2), text(320, 96, "=SEQUENCE(3,4)", size=28, bold=True, mono=True)]
+    for r in range(3):
+        y = 140 + r * 92
+        parts += [f'<rect x="{120 + c * 100}" y="{y}" width="100" height="60" fill="{"#fde68a" if r + c == 0 else "#ffffff"}" stroke="{EDGE}" stroke-width="2"/>' for c in range(4)] + [text(170 + c * 100, y + 40, str(r * 4 + c + 1), size=29, bold=r + c == 0) for c in range(4)]
+        if r < 2:
+            parts.append(arrow(f"M530 {y + 30}H566V{y + 76}H84V{y + 122}H110", width=4))
+    parts += [box(90, 408, 460, 54, GREEN, rx=10, sw=2), text(320, 443, "3 rows and 4 columns: 12 numbers", size=23, bold=True)]
+    write("sequence-across-then-down.svg", svg(alt, parts))
+
+    # L6, 2. Start and step
+    alt = "The formula =SEQUENCE(5,1,10,10) in four parts: 5 rows, 1 column, start at 10, add 10 each time. The answers are 10, 20, 30, 40 and 50"
+    parts = [text(320, 40, "Rows, columns, start, step", size=26, bold=True), *flow("=SEQUENCE(5,1,10,10)", [("5", "rows", ""), ("1", "column", ""), ("10", "start: the", "first number"), ("10", "step: add", "this much")])]
+    for k in range(5):
+        x = 40 + k * 118
+        parts += [f'<rect x="{x}" y="340" width="76" height="58" fill="{"#fde68a" if k == 0 else "#ffffff"}" stroke="{EDGE}" stroke-width="2"/>', text(x + 38, 379, str(10 + k * 10), size=27, bold=k == 0)]
+        if k < 4:
+            parts += [arrow(f"M{x + 80} 369H{x + 112}", width=4), text(x + 97, 326, "+10", size=20, bold=True)]
+    parts += [text(320, 446, "On the sheet, they go down, in 5 rows", size=22)]
+    write("sequence-four-parts.svg", svg(alt, parts))
+
+    # L6, 3. RANDARRAY
+    alt = "The formula =RANDARRAY(5,1,1,6,TRUE) in five parts: 5 rows, 1 column, smallest 1, biggest 6, and TRUE for whole numbers. Five dice show the results"
+    pips = {1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 4: [(-1, -1), (1, -1), (-1, 1), (1, 1)], 5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1)]}
+    parts = [text(320, 40, "Five throws of a dice", size=26, bold=True), *flow("=RANDARRAY(5,1,1,6,TRUE)", [("5", "rows", ""), ("1", "column", ""), ("1", "smallest", "number"), ("6", "biggest", "number"), ("TRUE", "whole", "numbers")])]
+    for k, n in enumerate((4, 1, 6, 3, 4)):
+        x = 64 + k * 108
+        parts += [f'<rect x="{x}" y="304" width="80" height="80" rx="14" fill="#ffffff" stroke="{INK}" stroke-width="3"/>', *[f'<circle cx="{x + 40 + a * 21}" cy="{344 + b * 21}" r="7.5" fill="{INK}"/>' for a, b in pips[n]]]
+    parts += [box(20, 408, 600, 54, RED, rx=10, sw=2), text(320, 443, "New numbers every time Excel calculates", size=23, bold=True)]
+    write("randarray-five-parts.svg", svg(alt, parts))
+
+    # L6, 4. Keep them
+    alt = "Before: a formula in B2, and the numbers change all the time. After copy and Paste Values: plain numbers that stay the same"
+    parts = [text(320, 40, "Keep the numbers", size=26, bold=True)]
+    for x, col, name, bar, a, b in ((20, RED, "Formula", "=RANDARRAY(...)", "✗ the numbers", "change again"), (370, GREEN, "Values", "4", "✓ the numbers", "stay the same")):
+        parts += [box(x, 62, 250, 400, col, rx=12, sw=2), text(x + 125, 100, name, size=25, bold=True), box(x + 14, 116, 222, 44, WHITE_BOX, rx=6, sw=2), text(x + 125, 145, bar, size=21, bold=True, mono=True), *cells(x + 70, 180, 110, 40, [4, 1, 6, 3, 4], hot=(0,), size=23), text(x + 125, 416, a, size=22, bold=True), text(x + 125, 444, b, size=22, bold=True)]
+        if x == 20:
+            parts.append(spill_line(90, 180, 110, 200))
+    parts += [arrow("M278 280H354", width=6), text(320, 194, "Copy,", size=20, bold=True), text(320, 218, "Paste", size=20, bold=True), text(320, 242, "Values", size=20, bold=True)]
+    write("keep-random-numbers.svg", svg(alt, parts))
+
+    # L6, 5. A random order
+    alt = "Each name gets a random number: Ana 0.71, Ben 0.12, Chloe 0.48. Sorted by these numbers, the order is Ben, Chloe, Ana"
+    parts = [text(320, 40, "Sort by random numbers", size=26, bold=True), box(20, 60, 600, 54, BLUE, rx=10, sw=2), text(320, 96, "=SORTBY(A2:A4,RANDARRAY(3))", size=27, bold=True, mono=True),
+             text(150, 156, "1. Random numbers", size=22, bold=True), *tbl(50, 174, [110, 90], [["Ana", 0.71], ["Ben", 0.12], ["Chloe", 0.48]], h=58, size=25, plain=True, bare=True), arrow("M272 260H378", width=7), text(325, 236, "sort", size=22, bold=True),
+             text(490, 156, "2. The new order", size=22, bold=True), *cells(420, 174, 130, 58, ["Ben", "Chloe", "Ana"], hot=(0,), size=26), spill_line(420, 174, 130, 174), text(568, 212, "0.12", size=20, anchor="start"), text(568, 270, "0.48", size=20, anchor="start"), text(568, 328, "0.71", size=20, anchor="start"),
+             box(20, 392, 600, 70, GREEN, rx=10, sw=2), text(320, 435, "Every name is there once, in a random order", size=24, bold=True)]
+    write("random-order-of-names.svg", svg(alt, parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
     section_2()
     section_3()
+    section_3b()

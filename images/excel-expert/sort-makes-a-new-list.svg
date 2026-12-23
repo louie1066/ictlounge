@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list in code order on the left. The formula =SORT(A2:C6,3) makes a new list on the right, from the lowest price to the highest. The first list does not change</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SORT makes a new list in order</text>
+  <rect x="120" y="56" width="400" height="52" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="320" y="91" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SORT(A2:C6,3)</text>
+  <text x="136" y="144" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">your list</text>
+  <text x="504" y="144" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the new list</text>
+  <rect x="20" y="158" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="186.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Code</text>
+  <rect x="88" y="158" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="97" y="186.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Tool</text>
+  <rect x="180" y="158" width="72" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="189" y="186.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Price</text>
+  <rect x="20" y="200" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="228.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T01</text>
+  <rect x="88" y="200" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="97" y="228.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Drill</text>
+  <rect x="180" y="200" width="72" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="243" y="228.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="20" y="242" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="270.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T02</text>
+  <rect x="88" y="242" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="97" y="270.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Saw</text>
+  <rect x="180" y="242" width="72" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="243" y="270.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">15</text>
+  <rect x="20" y="284" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="312.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T04</text>
+  <rect x="88" y="284" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="97" y="312.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ladder</text>
+  <rect x="180" y="284" width="72" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="243" y="312.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">8</text>
+  <rect x="20" y="326" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="354.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T05</text>
+  <rect x="88" y="326" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="97" y="354.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Mixer</text>
+  <rect x="180" y="326" width="72" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="243" y="354.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">25</text>
+  <rect x="20" y="368" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="396.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T08</text>
+  <rect x="88" y="368" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="97" y="396.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Sander</text>
+  <rect x="180" y="368" width="72" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="243" y="396.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">10</text>
+  <path d="M264 292H374" fill="none" stroke="#475569" stroke-width="7" marker-end="url(#a)"/>
+  <text x="319" y="268" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">by column 3</text>
+  <rect x="388" y="158" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="397" y="186.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Code</text>
+  <rect x="456" y="158" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="465" y="186.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Tool</text>
+  <rect x="548" y="158" width="72" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="557" y="186.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Price</text>
+  <rect x="388" y="200" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="397" y="228.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T04</text>
+  <rect x="456" y="200" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="465" y="228.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ladder</text>
+  <rect x="548" y="200" width="72" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="228.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">8</text>
+  <rect x="388" y="242" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="397" y="270.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T08</text>
+  <rect x="456" y="242" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="465" y="270.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Sander</text>
+  <rect x="548" y="242" width="72" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="270.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">10</text>
+  <rect x="388" y="284" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="397" y="312.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T01</text>
+  <rect x="456" y="284" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="465" y="312.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Drill</text>
+  <rect x="548" y="284" width="72" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="312.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="388" y="326" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="397" y="354.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T02</text>
+  <rect x="456" y="326" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="465" y="354.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Saw</text>
+  <rect x="548" y="326" width="72" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="354.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">15</text>
+  <rect x="388" y="368" width="68" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="397" y="396.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">T05</text>
+  <rect x="456" y="368" width="92" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="465" y="396.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Mixer</text>
+  <rect x="548" y="368" width="72" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="396.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">25</text>
+  <rect x="388" y="200" width="232" height="210" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <text x="136" y="444" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">does not change</text>
+  <text x="504" y="444" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8 is first, 25 is last</text>
+</svg>

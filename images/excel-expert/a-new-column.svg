@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Somebody adds a column before the price. SORT still uses column 2, which is now the wrong column. SORTBY still uses the price column</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Somebody adds a column</text>
+  <rect x="150" y="60" width="110" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="159" y="88.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Tool</text>
+  <rect x="260" y="60" width="110" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="269" y="88.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">new</text>
+  <rect x="370" y="60" width="110" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="379" y="88.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Price</text>
+  <rect x="150" y="102" width="110" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="159" y="130.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Drill</text>
+  <rect x="260" y="102" width="110" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="269" y="130.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="370" y="102" width="110" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="471" y="130.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="150" y="144" width="110" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="159" y="172.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Saw</text>
+  <rect x="260" y="144" width="110" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="269" y="172.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="370" y="144" width="110" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="471" y="172.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">15</text>
+  <rect x="150" y="186" width="110" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="159" y="214.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Ladder</text>
+  <rect x="260" y="186" width="110" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="269" y="214.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="370" y="186" width="110" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="471" y="214.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">8</text>
+  <rect x="20" y="258" width="290" height="204" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="165" y="300" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SORT</text>
+  <text x="165" y="340" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">still sorts by</text>
+  <text x="165" y="372" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">column number 2</text>
+  <text x="165" y="430" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ now it is wrong</text>
+  <rect x="330" y="258" width="290" height="204" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="475" y="300" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SORTBY</text>
+  <text x="475" y="340" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">still sorts by</text>
+  <text x="475" y="372" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the Price column</text>
+  <text x="475" y="430" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ still correct</text>
+</svg>
