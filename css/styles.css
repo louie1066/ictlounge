@@ -2966,18 +2966,14 @@ html.js .header-tools #searchToggle[aria-expanded="true"] { background: rgba(255
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-.card-toggle[aria-expanded="true"] .unit-toggle::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
 .card-toggle[aria-expanded="true"] .unit-toggle::after {
-  transform: translate(-50%, -50%) rotate(135deg);
+  transform: translate(-50%, -50%) rotate(0deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .unit-toggle::before,
   .unit-toggle::after {
-    transition: transform 0.25s ease;
+    transition: transform 0.2s ease;
   }
 }
 
@@ -3988,15 +3984,6 @@ html.js .is-clamped {
   list-style: none;
 }
 .keywords summary::-webkit-details-marker { display: none; }
-.keywords summary::after {
-  content: "+";
-  margin-left: auto;
-  color: var(--text);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.keywords[open] summary::after { content: "\2212"; }
 .keywords[open] summary { margin-bottom: 6px; }
 .keywords .kw-count { color: var(--text-muted); font-size: 0.9rem; }
 /* Summary: the + sits at the right edge, just under the text. */
@@ -4210,13 +4197,9 @@ html.js .carousel-btn { display: flex; }
 .news-year { border-top: 1px solid var(--border); }
 .news-year > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--text); }
 .news-year > summary::-webkit-details-marker { display: none; }
-.news-year > summary::after { content: " +"; }
-.news-year[open] > summary::after { content: " \2212"; }
 .news-more { border-top: 1px solid var(--border); }
 .news-more > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--link); }
 .news-more > summary::-webkit-details-marker { display: none; }
-.news-more > summary::after { content: " +"; }
-.news-more[open] > summary::after { content: " \2212"; }
 .news-more-close,
 .news-more[open] .news-more-open { display: none; }
 .news-more[open] .news-more-close { display: inline; }
@@ -4522,8 +4505,6 @@ html.js .carousel-btn { display: flex; }
 .activity-summary::-webkit-details-marker { display: none; }
 .activity-summary .activity-title { margin: 0; color: #14532d; }
 .activity-count { color: #166534; font-size: 0.9rem; }
-.activity-summary::after { content: "+"; margin-left: auto; color: #14532d; font-size: 1.6rem; font-weight: 700; line-height: 1; }
-.activity-drop[open] > .activity-summary::after { content: "\2212"; }
 .activity-summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .activity:has(> .activity-drop:not([open])) { padding-bottom: 8px; }
 /* An activity box starts below any picture floated beside the text above it. */
@@ -4627,8 +4608,6 @@ html.js .carousel-btn { display: flex; }
 .calc-notes-label { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700; color: var(--link); cursor: pointer;
   padding: 5px 8px; border: 1px solid var(--link); border-radius: 6px; background: var(--surface); list-style: none; user-select: none; }
 .calc-notes-label::-webkit-details-marker { display: none; }
-.calc-notes-label::before { content: "\25B8"; display: inline-block; font-size: 0.9rem; transition: transform 0.15s ease; }
-.calc-notes[open] > .calc-notes-label::before { transform: rotate(90deg); }
 .calc-notes-label:hover { background: var(--current-row); }
 .calc-notes-label:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
 .calc-notes[open] > .calc-notes-label { margin-bottom: 6px; }
@@ -6389,8 +6368,6 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
   border: 2px solid var(--border); border-radius: 8px; background: var(--surface); list-style: none;
 }
 .pc-hint summary::-webkit-details-marker { display: none; }
-.pc-hint summary::before { content: "\25B8"; margin-right: 8px; }
-.pc-hint[open] summary::before { content: "\25BE"; }
 .pc-hint summary:hover { background: var(--current-row); }
 .pc-hint summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .pc-hint p { margin: 10px 0 0; padding: 10px 14px; background: var(--panel-yellow-bg); border-radius: 6px; }
@@ -6721,8 +6698,6 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   font-weight: 700; color: var(--link); background: var(--current-row); list-style: none;
 }
 .pc-solution > summary::-webkit-details-marker { display: none; }
-.pc-solution > summary::before { content: "+"; display: inline-block; width: 1em; font-weight: 700; }
-.pc-solution[open] > summary::before { content: "\2212"; }
 .pc-notes-back { margin: 16px 0 0; font-size: 0.95rem; }
 @media (max-width: 767.98px) {
   .pc-notes-top { flex-direction: column; align-items: flex-start; }
@@ -6739,7 +6714,6 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   .pc-notes-buttons, .pc-practice-actions, .pc-try-bar, .pc-side, .share-bar, .share, .calc-fab { display: none !important; }
   .pc-notes-card, .pc-practice, .pc-mistake, .pc-notes-figure { break-inside: avoid; }
   .pc-solution > summary { border: 0; padding: 0; background: none; }
-  .pc-solution > summary::before { content: ""; }
   .pc-solution > summary { display: none; }
   .pc-code { white-space: pre-wrap; }
 }
@@ -8715,8 +8689,6 @@ button.pv-chip { cursor: pointer; }
 .xl-selfcheck[open] > summary { margin-bottom: 14px; }
 .xl-selfcheck > summary::-webkit-details-marker { display: none; }
 .xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; }
-.xl-selfcheck > summary::before { content: "\25B8"; font-size: 1.2rem; color: var(--link); }
-.xl-selfcheck[open] > summary::before { content: "\25BE"; }
 .xl-selfcheck > summary::after { content: "Show"; margin-left: auto; font-weight: 700; color: var(--link); text-decoration: underline; }
 .xl-selfcheck[open] > summary::after { content: "Hide"; }
 .xl-selfcheck > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -9849,3 +9821,146 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .me-view { flex: 1 1 auto; height: auto; min-height: var(--ce-h); }
   .me.ce--full .me-view > .ce-preview { zoom: 1; height: 100%; }   /* full screen: the page inside is zoomed instead (js/markdown-editor.js) */
 }
+
+/* ---------- Open and close signs (23 Dec 2026): every collapsible box uses the home page "Common questions" sign.
+   Two 16px bars make a +; when the box opens the upright bar turns a quarter turn, so the + becomes a minus. ---------- */
+.calc-notes-label,
+.pc-hint > summary,
+.pc-solution > summary,
+.pc-given-html > summary,
+.nt-working > summary,
+.hc-schema > summary,
+.cc-more > summary,
+.vc-details > summary,
+.keywords > summary,
+.activity-summary,
+.news-year > summary,
+.news-more > summary,
+.lead + .clamp-toggle,
+.xl-selfcheck > summary { position: relative; list-style: none; }
+.calc-notes-label::-webkit-details-marker,
+.pc-hint > summary::-webkit-details-marker,
+.pc-solution > summary::-webkit-details-marker,
+.pc-given-html > summary::-webkit-details-marker,
+.nt-working > summary::-webkit-details-marker,
+.hc-schema > summary::-webkit-details-marker,
+.cc-more > summary::-webkit-details-marker,
+.vc-details > summary::-webkit-details-marker,
+.keywords > summary::-webkit-details-marker,
+.activity-summary::-webkit-details-marker,
+.news-year > summary::-webkit-details-marker,
+.news-more > summary::-webkit-details-marker,
+.lead + .clamp-toggle::-webkit-details-marker,
+.xl-selfcheck > summary::-webkit-details-marker { display: none; }
+.calc-notes-label::before,
+.pc-hint > summary::before,
+.pc-solution > summary::before,
+.pc-given-html > summary::before,
+.nt-working > summary::before,
+.hc-schema > summary::before,
+.cc-more > summary::before,
+.vc-details > summary::before,
+.keywords > summary::before,
+.activity-summary::before,
+.news-year > summary::before,
+.news-more > summary::before,
+.lead + .clamp-toggle::before,
+.calc-notes-label::after,
+.pc-hint > summary::after,
+.pc-solution > summary::after,
+.pc-given-html > summary::after,
+.nt-working > summary::after,
+.hc-schema > summary::after,
+.cc-more > summary::after,
+.vc-details > summary::after,
+.keywords > summary::after,
+.activity-summary::after,
+.news-year > summary::after,
+.news-more > summary::after,
+.lead + .clamp-toggle::after,
+.xl-selfcheck > summary::before,
+.xl-selfcheck > summary h3::before {
+  content: ""; position: absolute; top: 50%; width: 16px; height: 2px; margin: -1px 0 0; background: currentColor;
+}
+.calc-notes-label::before,
+.pc-hint > summary::before,
+.pc-solution > summary::before,
+.pc-given-html > summary::before,
+.nt-working > summary::before,
+.hc-schema > summary::before,
+.cc-more > summary::before,
+.vc-details > summary::before,
+.calc-notes-label::after,
+.pc-hint > summary::after,
+.pc-solution > summary::after,
+.pc-given-html > summary::after,
+.nt-working > summary::after,
+.hc-schema > summary::after,
+.cc-more > summary::after,
+.vc-details > summary::after { left: var(--sign-x, 0px); }
+.keywords > summary::before,
+.activity-summary::before,
+.news-year > summary::before,
+.news-more > summary::before,
+.lead + .clamp-toggle::before,
+.keywords > summary::after,
+.activity-summary::after,
+.news-year > summary::after,
+.news-more > summary::after,
+.lead + .clamp-toggle::after { right: var(--sign-x, 2px); }
+.calc-notes-label::after,
+.pc-hint > summary::after,
+.pc-solution > summary::after,
+.pc-given-html > summary::after,
+.nt-working > summary::after,
+.hc-schema > summary::after,
+.cc-more > summary::after,
+.vc-details > summary::after,
+.keywords > summary::after,
+.activity-summary::after,
+.news-year > summary::after,
+.news-more > summary::after,
+.lead + .clamp-toggle::after,
+.xl-selfcheck > summary h3::before { transform: rotate(90deg); }
+.calc-notes[open] > .calc-notes-label::after,
+.pc-hint[open] > summary::after,
+.pc-solution[open] > summary::after,
+.pc-given-html[open] > summary::after,
+.nt-working[open] > summary::after,
+.hc-schema[open] > summary::after,
+.cc-more[open] > summary::after,
+.vc-details[open] > summary::after,
+.keywords[open] > summary::after,
+.activity-drop[open] > .activity-summary::after,
+.news-year[open] > summary::after,
+.news-more[open] > summary::after,
+.lead + .clamp-toggle[aria-expanded="true"]::after,
+.xl-selfcheck[open] > summary h3::before { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+.calc-notes-label::after,
+.pc-hint > summary::after,
+.pc-solution > summary::after,
+.pc-given-html > summary::after,
+.nt-working > summary::after,
+.hc-schema > summary::after,
+.cc-more > summary::after,
+.vc-details > summary::after,
+.keywords > summary::after,
+.activity-summary::after,
+.news-year > summary::after,
+.news-more > summary::after,
+.lead + .clamp-toggle::after,
+.xl-selfcheck > summary h3::before { transition: transform 0.2s ease; }
+}
+/* room for the sign */
+.calc-notes-label { padding-left: 30px; --sign-x: 8px; }
+.pc-hint > summary { padding-left: 40px; --sign-x: 14px; }
+.pc-solution > summary { padding-left: 38px; --sign-x: 12px; }
+.nt-working > summary { padding-left: 40px; --sign-x: 14px; }
+.pc-given-html > summary, .hc-schema > summary, .cc-more > summary, .vc-details > summary { padding-left: 26px; }
+.keywords > summary, .news-year > summary, .news-more > summary { padding-right: 28px; }
+.activity-summary { padding-right: 42px; --sign-x: 14px; }
+.lead + .clamp-toggle { min-width: 44px; --sign-x: 14px; }
+.xl-selfcheck > summary::before,
+.xl-selfcheck > summary h3::before { left: 16px; color: var(--link); }
+.xl-selfcheck > summary h3 { padding-left: 26px; }
