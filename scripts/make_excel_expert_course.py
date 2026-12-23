@@ -8,8 +8,7 @@ from pathlib import Path
 XC = Path(__file__).resolve().parent.parent / "content" / "excel-expert"
 A = "../excel-advanced/"
 
-SOON = [("Workbooks for a Team", "Link workbooks, control when Excel calculates, let other people edit some cells, and bring several sheets together."),
-        ("Dynamic Arrays", "Write one formula that fills many cells with FILTER, SORT, SORTBY, UNIQUE, SEQUENCE and RANDARRAY."),
+SOON = [("Dynamic Arrays", "Write one formula that fills many cells with FILTER, SORT, SORTBY, UNIQUE, SEQUENCE and RANDARRAY."),
         ("Formulas That Are Easy to Read", "Use SWITCH, LET and LAMBDA, make your own functions, and work with today's date and working days."),
         ("Find and Fix Errors", "Trace a formula, go through it step by step, watch important cells and find circular references."),
         ("Money and Forecasts", "Work out loan payments with PMT and NPER, and compare plans with Scenario Manager and Data Tables."),
@@ -25,7 +24,7 @@ COURSE = {
     "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
     "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables, Flash Fill and custom number formats, and practise on the page with instant checks.",
     "level": "Professional",
-    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats and conditional formatting rules",
+    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History and Consolidate",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
     "before": "Best after Excel Advanced, or if you already use Excel at work. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -62,7 +61,12 @@ COURSE = {
                      "alt": "A blue and white Excel Table called Orders with a new row being added at the bottom. Under it is the formula =SUM(Orders[Total])"},
          "file": "section-1.json", "notes": "notes-1.json",
          "practice": {"file": "excel-expert/section-1-practice.xlsx", "answer": "excel-expert/section-1-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 2)],
+            {"number": 2, "title": "Workbooks for a Team", "summary": "Link workbooks, control when Excel calculates, let other people edit some cells, go back to an earlier version, and bring several sheets together.",
+         "picture": {"src": "excel-expert/section-2-workbooks-for-a-team.svg", "width": 480, "height": 340,
+                     "alt": "Three sheets, Harbour, Park and Station, with arrows into one summary sheet. A key and a padlock are beside it"},
+         "file": "section-2.json", "notes": "notes-2.json",
+         "practice": {"file": "excel-expert/section-2-practice.xlsx", "answer": "excel-expert/section-2-model-answer.xlsx", "data": "excel-expert/Costs.xlsx"}},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 3)],
 }
 
 

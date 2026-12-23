@@ -1349,7 +1349,7 @@ html.js .print-btn {
   /* The search field slides out to the left over the hamburger and brand (they stay where they are
      underneath and show again when it closes). It stops at the left edge of the page column. */
   .search-box.is-open {
-    width: calc(100vw - 2 * var(--gutter) - 92px);   /* 92px = search and menu buttons, less the 8px overhang */
+    width: calc(100vw - 2 * var(--gutter) - 84px);   /* 84px = search and menu buttons, less 8px on each side, so the field covers the whole logo */
   }
 
   html.js .drawer {
@@ -1360,12 +1360,12 @@ html.js .print-btn {
     bottom: 0;
     left: 0;
     z-index: 40;
-    width: 100%;
-    max-width: 420px;
+    width: 86%;             /* leaves a strip of the darkened page on the right; tapping it closes the menu */
+    max-width: 380px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--bg);
-    border-right: 2px solid var(--border);
+    background: var(--surface);
+    box-shadow: 8px 0 32px rgba(2, 10, 20, 0.35);
     /* Off screen to the left. visibility keeps its links out of the tab order until it is open. */
     transform: translateX(-100%);
     visibility: hidden;
@@ -1386,7 +1386,7 @@ html.js .print-btn {
     bottom: 0;
     left: 0;
     z-index: 35;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(8, 15, 26, 0.72);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.4s ease, visibility 0s linear 0.4s;
@@ -1479,97 +1479,179 @@ html.js .print-btn {
   .drawer-nav {
     display: flex;
     flex-direction: column;
-    padding: 8px 0;
+    gap: 4px;
+    padding: 12px 10px 28px;
   }
+
+  /* Each main row has its own colour: --dc fills the icon square, --dc-ink is for text and lines
+     (a paler version in dark mode, below). */
+  .drawer-home, .drawer-group--info { --dc: #435d75; --dc-ink: #435d75; }
+  .drawer-group--courses { --dc: #1565c0; --dc-ink: #1565c0; }
+  .drawer-group--coding { --dc: #6d28d9; --dc-ink: #6d28d9; }
+  .drawer-group--skills { --dc: #107c41; --dc-ink: #0e6b38; }
+  .drawer-group--news { --dc: #c2410c; --dc-ink: #b03a0a; }
+  .drawer-group--blog { --dc: #be185d; --dc-ink: #be185d; }
+  .drawer-group--tools { --dc: #0f766e; --dc-ink: #0f6b64; }
+  .drawer-group--games { --dc: #8a5a00; --dc-ink: #7a5000; }
+  :root[data-theme="dark"] .drawer-home,
+  :root[data-theme="dark"] .drawer-group--info { --dc-ink: #cbd5e1; }
+  :root[data-theme="dark"] .drawer-group--courses { --dc-ink: #93c5fd; }
+  :root[data-theme="dark"] .drawer-group--coding { --dc-ink: #c4b5fd; }
+  :root[data-theme="dark"] .drawer-group--skills { --dc-ink: #86efac; }
+  :root[data-theme="dark"] .drawer-group--news { --dc-ink: #fdba74; }
+  :root[data-theme="dark"] .drawer-group--blog { --dc-ink: #f9a8d4; }
+  :root[data-theme="dark"] .drawer-group--tools { --dc-ink: #5eead4; }
+  :root[data-theme="dark"] .drawer-group--games { --dc-ink: #fcd34d; }
 
   .drawer-link {
     display: flex;
     align-items: center;
-    min-height: 54px;
-    padding: 0 var(--gutter);
-    border-bottom: 1px solid var(--border);
+    gap: 14px;
+    min-height: 56px;
+    padding: 8px 12px 8px 10px;
+    border-radius: 12px;
     color: var(--text);
-    font-size: 1.05rem;
-    letter-spacing: 0.05em;
+    font-size: 1.06rem;
+    font-weight: 600;
+    line-height: 1.3;
     text-decoration: none;
-    text-transform: uppercase;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  .drawer-link:hover,
-  .drawer-link:focus-visible {
-    color: var(--accent-cyan);
+  .drawer-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--dc);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 5px rgba(2, 10, 20, 0.2);
   }
 
-  .drawer-link[aria-current="page"] {
-    color: var(--accent-yellow);
+  .drawer-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  /* Groups in the phone menu: a <details> block whose title is a row with a + / minus sign, and
-     whose links are indented below it. */
-  .drawer-group-summary {
-    position: relative; /* the + sign is drawn from two bars placed against the right edge */
-    justify-content: space-between;
+  /* An open main row and its links sit on a faint wash of the row's colour. */
+  .drawer-group {
+    border-radius: 14px;
+    transition: background-color 0.25s ease;
+  }
+
+  .drawer-group[open]:not(.is-closing) {
+    background: color-mix(in srgb, var(--dc) 8%, transparent);
+  }
+
+  :root[data-theme="dark"] .drawer-group[open]:not(.is-closing) {
+    background: color-mix(in srgb, var(--dc) 24%, transparent);
+  }
+
+  .drawer-group[open]:not(.is-closing) > .drawer-group-summary,
+  .drawer-section[open]:not(.is-closing) > .drawer-section-summary {
+    color: var(--dc-ink);
+  }
+
+  /* The links inside a row hang from a thin line in the row's colour, under the middle of its icon. */
+  .drawer-list {
+    margin: 0 8px 0 28px;
+    padding: 0 0 0 8px;
+    border-left: 2px solid color-mix(in srgb, var(--dc-ink) 40%, transparent);
+  }
+
+  .drawer-group > .drawer-list { margin-bottom: 12px; }
+  .drawer-list .drawer-list { margin: 0 0 6px 12px; }
+
+  .drawer-sub {
+    min-height: 46px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .drawer-section-summary { font-weight: 600; }
+
+  .drawer-group-summary,
+  .drawer-section-summary {
+    scroll-margin: 12px 0;
     cursor: pointer;
     list-style: none;
   }
 
-  .drawer-group-summary::-webkit-details-marker {
+  .drawer-group-summary::-webkit-details-marker,
+  .drawer-section-summary::-webkit-details-marker {
     display: none;
   }
 
-  /* The + / minus sign is two bars. The horizontal bar stays still; the upright bar turns a quarter
-     turn to the left when the group opens, so it lies flat and the plus becomes a minus. */
+  /* Plus / minus, the same sign as the rest of the site: two bars make a +, and the upright bar turns a quarter turn
+     when the row opens, so it becomes a minus. */
+  .drawer-link.drawer-group-summary,
+  .drawer-link.drawer-section-summary { position: relative; padding-right: 40px; }
+
   .drawer-group-summary::before,
-  .drawer-group-summary::after {
+  .drawer-group-summary::after,
+  .drawer-section-summary::before,
+  .drawer-section-summary::after {
     content: "";
     position: absolute;
-    right: var(--gutter);
+    right: 14px;
     top: 50%;
     width: 16px;
     height: 2px;
-    border-radius: 1px;
+    margin-top: -1px;
     background: currentColor;
+    opacity: 0.75;
   }
 
-  .drawer-group-summary::before {
-    transform: translateY(-50%);
-  }
+  .drawer-group-summary::after,
+  .drawer-section-summary::after { transform: rotate(90deg); }
 
-  .drawer-group-summary::after {
-    transform: translateY(-50%) rotate(90deg);
-  }
+  /* Submenu rows sit inside a list with an 8px right margin, so their signs move out by 8px to line up with the main rows. */
+  .drawer-list .drawer-section-summary::before,
+  .drawer-list .drawer-section-summary::after { right: 6px; }
 
-  .drawer-group[open] > .drawer-group-summary::before {
-    transform: translateY(-50%) rotate(45deg);
-  }
-
-  .drawer-group[open] > .drawer-group-summary::after {
-    transform: translateY(-50%) rotate(135deg);
-  }
-
-  /* While a group slides shut, turn the bar back straight away (the open attribute is only
-     removed when the slide ends). */
-  .drawer-group.is-closing > .drawer-group-summary::before {
-    transform: translateY(-50%) rotate(0deg);
-  }
-
-  .drawer-group.is-closing > .drawer-group-summary::after {
-    transform: translateY(-50%) rotate(90deg);
+  .drawer-group[open]:not(.is-closing) > .drawer-group-summary::after,
+  .drawer-section[open]:not(.is-closing) > .drawer-section-summary::after {
+    transform: none;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .drawer-group-summary::before,
-    .drawer-group-summary::after {
-      transition: transform 0.25s ease;
-    }
+    .drawer-group-summary::after,
+    .drawer-section-summary::after { transition: transform 0.2s ease; }
   }
 
-  .drawer-sub {
-    padding-left: calc(var(--gutter) + 18px);
-    background: var(--surface);
-    font-size: 0.98rem;
+  @media (hover: hover) {
+    .drawer-link:hover { background: color-mix(in srgb, var(--dc-ink) 10%, transparent); }
   }
 
+  .drawer-link:active { background: color-mix(in srgb, var(--dc-ink) 16%, transparent); }
+  .drawer-link:focus-visible { outline: 2px solid var(--dc-ink); outline-offset: -2px; }
+
+  /* The page being read. */
+  .drawer-link[aria-current="page"] {
+    background: color-mix(in srgb, var(--dc-ink) 15%, transparent);
+    color: var(--dc-ink);
+    font-weight: 700;
+  }
+
+  .drawer-soon,
+  .drawer-soon:hover {
+    background: none;
+    color: var(--text-muted);
+    font-style: italic;
+    cursor: default;
+  }
+
+  /* Site Information is set apart from the learning sections above it. */
+  .drawer-group--info { margin-top: 10px; }
 }
 
 @media (max-width: 359.98px) {
@@ -2589,11 +2671,6 @@ ol li::marker { color: #EF5D15; }
   }
 }
 
-/* Phone menu: nested sections and their topics. */
-.drawer-section-summary { cursor: pointer; list-style: none; }
-.drawer-section-summary::-webkit-details-marker { display: none; }
-.drawer-topic { padding-left: calc(var(--gutter) + 34px); }
-
 /* ---------- Unit box and body text size (v159) ---------- */
 /* The "In this unit" box uses the subheading font of the page, is centred, and its links use body size. */
 .unit-box {
@@ -2632,47 +2709,9 @@ ol li::marker { color: #EF5D15; }
 /* The new logo has white lettering on a transparent background, so it sits directly on the blue header. */
 .brand { background: none; padding: 0; }
 
-/* ---------- Unit box text and phone menu sections (v160) ---------- */
+/* ---------- Unit box text (v160) ---------- */
 /* Under the "In this unit" heading: body size, not bold. */
 .unit-name { font-size: 1.05rem; font-weight: 400; }
-
-/* Phone menu: the sections (Theory, Practical, Year 7...) get the same animated + / minus sign as the courses,
-   and the rows are a little shorter so the menu has less empty space. */
-.drawer-section { margin: 0; padding: 0; }
-.drawer-section-summary {
-  position: relative;
-  justify-content: space-between;
-  min-height: 46px;
-}
-.drawer-section-summary::before,
-.drawer-section-summary::after {
-  content: "";
-  position: absolute;
-  right: var(--gutter);
-  top: 50%;
-  width: 16px;
-  height: 2px;
-  background: currentColor;
-}
-.drawer-section-summary::before { transform: translateY(-50%); }
-.drawer-section-summary::after { transform: translateY(-50%) rotate(90deg); }
-.drawer-section[open] > .drawer-section-summary::before { transform: translateY(-50%) rotate(45deg); }
-.drawer-section[open] > .drawer-section-summary::after { transform: translateY(-50%) rotate(135deg); }
-@media (prefers-reduced-motion: no-preference) {
-  .drawer-section-summary::before,
-  .drawer-section-summary::after { transition: transform 0.25s ease; }
-}
-.drawer-topic { min-height: 44px; }
-
-/* Phone menu: each course sits inside the Courses group, so its links are indented one step further than
-   the course row. Course row 18px, its sections and "All" link 34px, topics 50px (from the gutter). */
-.drawer-course .drawer-sub { padding-left: calc(var(--gutter) + 34px); }
-.drawer-course .drawer-topic { padding-left: calc(var(--gutter) + 50px); }
-.drawer-course > .drawer-section-summary { padding-left: calc(var(--gutter) + 18px); }
-/* Phone menu: the PDF tool groups sit inside "PDF Tools". Each group name is indented like a course section (34px),
-   and its tool links one step further (50px). Placed after the rules above so it wins. */
-.drawer-tools-group .drawer-sub { padding-left: calc(var(--gutter) + 50px); }
-.drawer-tools-group > .drawer-section-summary { padding-left: calc(var(--gutter) + 34px); }
 
 /* ---------- v161: numbered sections, end of topic bar, unit cards ---------- */
 :root { --info-heading: #7dd3fc; }                 /* information headings, dark mode (10.7:1 on the dark background) */
@@ -2937,18 +2976,14 @@ html.js .header-tools #searchToggle[aria-expanded="true"] { background: rgba(255
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-.card-toggle[aria-expanded="true"] .unit-toggle::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
 .card-toggle[aria-expanded="true"] .unit-toggle::after {
-  transform: translate(-50%, -50%) rotate(135deg);
+  transform: translate(-50%, -50%) rotate(0deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .unit-toggle::before,
   .unit-toggle::after {
-    transition: transform 0.25s ease;
+    transition: transform 0.2s ease;
   }
 }
 
@@ -3959,15 +3994,6 @@ html.js .is-clamped {
   list-style: none;
 }
 .keywords summary::-webkit-details-marker { display: none; }
-.keywords summary::after {
-  content: "+";
-  margin-left: auto;
-  color: var(--text);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.keywords[open] summary::after { content: "\2212"; }
 .keywords[open] summary { margin-bottom: 6px; }
 .keywords .kw-count { color: var(--text-muted); font-size: 0.9rem; }
 /* Summary: the + sits at the right edge, just under the text. */
@@ -4181,13 +4207,9 @@ html.js .carousel-btn { display: flex; }
 .news-year { border-top: 1px solid var(--border); }
 .news-year > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--text); }
 .news-year > summary::-webkit-details-marker { display: none; }
-.news-year > summary::after { content: " +"; }
-.news-year[open] > summary::after { content: " \2212"; }
 .news-more { border-top: 1px solid var(--border); }
 .news-more > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--link); }
 .news-more > summary::-webkit-details-marker { display: none; }
-.news-more > summary::after { content: " +"; }
-.news-more[open] > summary::after { content: " \2212"; }
 .news-more-close,
 .news-more[open] .news-more-open { display: none; }
 .news-more[open] .news-more-close { display: inline; }
@@ -4493,8 +4515,6 @@ html.js .carousel-btn { display: flex; }
 .activity-summary::-webkit-details-marker { display: none; }
 .activity-summary .activity-title { margin: 0; color: #14532d; }
 .activity-count { color: #166534; font-size: 0.9rem; }
-.activity-summary::after { content: "+"; margin-left: auto; color: #14532d; font-size: 1.6rem; font-weight: 700; line-height: 1; }
-.activity-drop[open] > .activity-summary::after { content: "\2212"; }
 .activity-summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .activity:has(> .activity-drop:not([open])) { padding-bottom: 8px; }
 /* An activity box starts below any picture floated beside the text above it. */
@@ -4598,8 +4618,6 @@ html.js .carousel-btn { display: flex; }
 .calc-notes-label { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700; color: var(--link); cursor: pointer;
   padding: 5px 8px; border: 1px solid var(--link); border-radius: 6px; background: var(--surface); list-style: none; user-select: none; }
 .calc-notes-label::-webkit-details-marker { display: none; }
-.calc-notes-label::before { content: "\25B8"; display: inline-block; font-size: 0.9rem; transition: transform 0.15s ease; }
-.calc-notes[open] > .calc-notes-label::before { transform: rotate(90deg); }
 .calc-notes-label:hover { background: var(--current-row); }
 .calc-notes-label:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
 .calc-notes[open] > .calc-notes-label { margin-bottom: 6px; }
@@ -4908,9 +4926,6 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
   html.js .nav-tool:hover .nav-tool-blurb, html.js .nav-tool:focus-visible .nav-tool-blurb { color: inherit; }
   html.js .nav-group-panel--tools > .nav-chip:last-child { grid-column: 1 / -1; text-align: center; font-weight: 700; }
 }
-/* Phone menu: a small heading above each group of tools. */
-.drawer-heading { margin: 0; padding: 12px var(--gutter) 4px calc(var(--gutter) + 16px); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--text-muted); }
 /* Tools landing page: an icon beside each tool in its group's card. */
 .tool-entry { display: flex; align-items: flex-start; gap: 14px; }
 .tool-ico--big { width: 40px; height: 40px; margin-top: 2px; padding: 8px; box-sizing: border-box; color: var(--title); border: 2px solid var(--border); border-radius: 8px; background: var(--surface); }
@@ -6363,8 +6378,6 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
   border: 2px solid var(--border); border-radius: 8px; background: var(--surface); list-style: none;
 }
 .pc-hint summary::-webkit-details-marker { display: none; }
-.pc-hint summary::before { content: "\25B8"; margin-right: 8px; }
-.pc-hint[open] summary::before { content: "\25BE"; }
 .pc-hint summary:hover { background: var(--current-row); }
 .pc-hint summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .pc-hint p { margin: 10px 0 0; padding: 10px 14px; background: var(--panel-yellow-bg); border-radius: 6px; }
@@ -6695,8 +6708,6 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   font-weight: 700; color: var(--link); background: var(--current-row); list-style: none;
 }
 .pc-solution > summary::-webkit-details-marker { display: none; }
-.pc-solution > summary::before { content: "+"; display: inline-block; width: 1em; font-weight: 700; }
-.pc-solution[open] > summary::before { content: "\2212"; }
 .pc-notes-back { margin: 16px 0 0; font-size: 0.95rem; }
 @media (max-width: 767.98px) {
   .pc-notes-top { flex-direction: column; align-items: flex-start; }
@@ -6713,7 +6724,6 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   .pc-notes-buttons, .pc-practice-actions, .pc-try-bar, .pc-side, .share-bar, .share, .calc-fab { display: none !important; }
   .pc-notes-card, .pc-practice, .pc-mistake, .pc-notes-figure { break-inside: avoid; }
   .pc-solution > summary { border: 0; padding: 0; background: none; }
-  .pc-solution > summary::before { content: ""; }
   .pc-solution > summary { display: none; }
   .pc-code { white-space: pre-wrap; }
 }
@@ -8582,6 +8592,22 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-rm-edit .xl-dv-in { width: 8rem; }
 .xl-rm-edit .xl-rsel { min-height: 36px; }
 .xl-rs-tbfn .xl-rsel { width: 9.5rem; }
+/* Workbooks for a team (js/excel-team.js): the calculation line, the list of edit ranges and the sheets to consolidate */
+.xl-tabs[hidden], .xl-src-book[hidden], .xl-ribbon:empty { display: none; }
+.xl .xl-calcbar { margin: 6px 0 0; padding: 4px 10px; font-size: 0.9rem; color: var(--text); background: var(--table-head); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl .xl-calcbar.is-late { font-weight: 700; border-left: 5px solid #b45309; }
+.xl .xl-cell.is-er { background-image: linear-gradient(225deg, var(--xl-green) 7px, transparent 7.5px); }
+.lesson .lesson-card ul.xl-er-list, .xl-panel .xl-er-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.xl-panel .xl-er-list > li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; padding: 6px 10px; border: 1px solid var(--xl-grid); border-radius: 6px; overflow-wrap: anywhere; }
+.xl-panel .xl-er-list > li::before { content: none; }
+.xl-er-list .xl-rb { margin-left: auto; }
+.xl-panel .xl-cons-head { margin: 8px 0 4px; font-weight: 700; }
+.xl-cons-ref { flex: 1 1 11rem; max-width: 20rem; }
+.xl-src { margin: 0 0 10px; }
+.xl-src-book { margin-top: 14px; }
+.xl .xl-src-name { margin: 0 0 6px; font-weight: 700; color: var(--title); }
+.xl-src-grid { max-height: 16rem; }
+.xl-src-grid.is-pick .xl-cell { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
 .xl-beyond { display: inline-block; margin: 0 6px 0 0; padding: 2px 10px; font-size: 0.85rem; font-weight: 700; color: #4c1d95; background: #ede9fe; border: 1px solid #6d28d9; border-radius: 999px; }
 /* Pivot tables and pivot charts (Excel Advanced, Section 7): js/excel-pivot.js. The fields pane is beside the table from 768px, and under it on a phone */
 .pv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 14px; margin: 14px 0 8px; padding: 10px; border: 1px solid var(--xl-grid); border-top: 4px solid var(--xl-green); border-radius: 6px; }
@@ -8689,16 +8715,11 @@ button.pv-chip { cursor: pointer; }
 .xl-selfcheck[open] > summary { margin-bottom: 14px; }
 .xl-selfcheck > summary::-webkit-details-marker { display: none; }
 .xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; }
-.xl-selfcheck > summary::before { content: "\25B8"; font-size: 1.2rem; color: var(--link); }
-.xl-selfcheck[open] > summary::before { content: "\25BE"; }
-.xl-selfcheck > summary::after { content: "Show"; margin-left: auto; font-weight: 700; color: var(--link); text-decoration: underline; }
-.xl-selfcheck[open] > summary::after { content: "Hide"; }
 .xl-selfcheck > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Computer Skills menu: a course that is not built yet */
 .nav-tool--soon { opacity: 0.7; cursor: default; }
 .nav-tool--soon:hover { background: none; }
-.drawer-soon { display: block; color: var(--text-muted); font-style: italic; cursor: default; }
 
 /* Video Converter (tools/video-converter.html): a film reel turns while its film strip runs into a green MP4 file.
    The still picture (reduced motion) shows the reel, the strip and the file. */
@@ -9558,17 +9579,23 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .cv-layout b { margin-top: 8px; color: var(--title); }
 .cv-layout small { font-size: 0.9rem; color: var(--text-muted); }
 .cv-layout em { align-self: flex-start; margin-top: 4px; padding: 1px 8px; font-size: 0.8rem; font-style: normal; font-weight: 700; color: var(--text); border: 1px solid #16a34a; border-radius: 10px; }
-/* Magnifying glass for the layout pictures: only on wide screens with a mouse. */
-.cv-look, .cv-zoom-tip, .cv-lens[hidden] { display: none; }
+/* Phones and tablets: a "Full screen" button at the foot of each layout card. Desktop with a mouse: a round magnifier button and lens. */
+.cv-zoom-tip, .cv-lens[hidden] { display: none; }
+.cv-look { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; margin-top: auto; padding: 6px; font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--text); border: 1px solid var(--text-muted); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.cv-layout small + .cv-look, .cv-layout em + .cv-look { margin-top: auto; }
+.cv-layout small, .cv-layout em { margin-bottom: 8px; }
+.cv-look:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.cv-look svg { flex: none; width: 18px; border: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .cv-layouts { position: relative; }
   .cv-zoom-tip { display: block; margin: 0 0 10px; }
   .cv-thumb { cursor: zoom-in; }
-  .cv-layout small { padding-right: 40px; }   /* room for the magnifier button */
-  .cv-look { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid #475569; border-radius: 50%; background: #ffffff; cursor: pointer; }
+  .cv-layout small { margin-bottom: 0; padding-right: 40px; }   /* room for the magnifier button */
+  .cv-layout em { margin-bottom: 0; }
+  .cv-look { position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; min-height: 0; margin: 0; padding: 0; color: #1f2937; border-color: #475569; border-radius: 50%; background: #ffffff; }
+  .cv-look span { display: none; }
   .cv-look:hover { background: #dcfce7; }
-  .cv-look:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
-  .cv-look svg { width: 20px; border: 0; fill: none; stroke: #1f2937; stroke-width: 2; stroke-linecap: round; }
+  .cv-look svg { width: 20px; }
 }
 .cv-lens { position: absolute; top: 0; left: 0; z-index: 5; width: 270px; height: 270px; overflow: hidden; border: 3px solid #1f2937; border-radius: 50%; background: #e2e8f0; box-shadow: 0 0 0 3px #ffffff, 0 8px 24px rgba(0, 0, 0, 0.4); pointer-events: none; }
 .cv-lens svg { position: absolute; top: 0; left: 0; width: 800px; max-width: none; height: auto; }
@@ -9580,6 +9607,10 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .cv-big-page { overflow: auto; padding: 16px; background: #94a3b8; }
 .cv-big-page:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: -3px; }
 .cv-big-page svg { display: block; width: 100%; height: auto; }
+@media (max-width: 1023.98px), (hover: none) {
+  .cv-big { width: 100%; height: 100%; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .cv-big-page { flex: 1; padding: 8px; }
+}
 .cv-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 24px; margin-top: 20px; }
 .cv-choice { display: flex; flex-wrap: wrap; gap: 8px; }
 .cv-choice label { position: relative; cursor: pointer; }
@@ -9856,3 +9887,146 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .me-view { flex: 1 1 auto; height: auto; min-height: var(--ce-h); }
   .me.ce--full .me-view > .ce-preview { zoom: 1; height: 100%; }   /* full screen: the page inside is zoomed instead (js/markdown-editor.js) */
 }
+
+/* ---------- Open and close signs (23 Dec 2026): every collapsible box uses the home page "Common questions" sign.
+   Two 16px bars make a +; when the box opens the upright bar turns a quarter turn, so the + becomes a minus. ---------- */
+.calc-notes-label,
+.pc-hint > summary,
+.pc-solution > summary,
+.pc-given-html > summary,
+.nt-working > summary,
+.hc-schema > summary,
+.cc-more > summary,
+.vc-details > summary,
+.keywords > summary,
+.activity-summary,
+.news-year > summary,
+.news-more > summary,
+.lead + .clamp-toggle,
+.xl-selfcheck > summary { position: relative; list-style: none; }
+.calc-notes-label::-webkit-details-marker,
+.pc-hint > summary::-webkit-details-marker,
+.pc-solution > summary::-webkit-details-marker,
+.pc-given-html > summary::-webkit-details-marker,
+.nt-working > summary::-webkit-details-marker,
+.hc-schema > summary::-webkit-details-marker,
+.cc-more > summary::-webkit-details-marker,
+.vc-details > summary::-webkit-details-marker,
+.keywords > summary::-webkit-details-marker,
+.activity-summary::-webkit-details-marker,
+.news-year > summary::-webkit-details-marker,
+.news-more > summary::-webkit-details-marker,
+.lead + .clamp-toggle::-webkit-details-marker,
+.xl-selfcheck > summary::-webkit-details-marker { display: none; }
+.calc-notes-label::before,
+.pc-hint > summary::before,
+.pc-solution > summary::before,
+.pc-given-html > summary::before,
+.nt-working > summary::before,
+.hc-schema > summary::before,
+.cc-more > summary::before,
+.vc-details > summary::before,
+.keywords > summary::before,
+.activity-summary::before,
+.news-year > summary::before,
+.news-more > summary::before,
+.lead + .clamp-toggle::before,
+.calc-notes-label::after,
+.pc-hint > summary::after,
+.pc-solution > summary::after,
+.pc-given-html > summary::after,
+.nt-working > summary::after,
+.hc-schema > summary::after,
+.cc-more > summary::after,
+.vc-details > summary::after,
+.keywords > summary::after,
+.activity-summary::after,
+.news-year > summary::after,
+.news-more > summary::after,
+.lead + .clamp-toggle::after,
+.xl-selfcheck > summary::before,
+.xl-selfcheck > summary::after {
+  content: ""; position: absolute; top: 50%; width: 16px; height: 2px; margin: -1px 0 0; background: currentColor;
+}
+.calc-notes-label::before,
+.pc-hint > summary::before,
+.pc-solution > summary::before,
+.pc-given-html > summary::before,
+.nt-working > summary::before,
+.hc-schema > summary::before,
+.cc-more > summary::before,
+.vc-details > summary::before,
+.calc-notes-label::after,
+.pc-hint > summary::after,
+.pc-solution > summary::after,
+.pc-given-html > summary::after,
+.nt-working > summary::after,
+.hc-schema > summary::after,
+.cc-more > summary::after,
+.vc-details > summary::after { left: var(--sign-x, 0px); }
+.keywords > summary::before,
+.activity-summary::before,
+.news-year > summary::before,
+.news-more > summary::before,
+.lead + .clamp-toggle::before,
+.keywords > summary::after,
+.activity-summary::after,
+.news-year > summary::after,
+.news-more > summary::after,
+.lead + .clamp-toggle::after { right: var(--sign-x, 2px); }
+.calc-notes-label::after,
+.pc-hint > summary::after,
+.pc-solution > summary::after,
+.pc-given-html > summary::after,
+.nt-working > summary::after,
+.hc-schema > summary::after,
+.cc-more > summary::after,
+.vc-details > summary::after,
+.keywords > summary::after,
+.activity-summary::after,
+.news-year > summary::after,
+.news-more > summary::after,
+.lead + .clamp-toggle::after,
+.xl-selfcheck > summary::after { transform: rotate(90deg); }
+.calc-notes[open] > .calc-notes-label::after,
+.pc-hint[open] > summary::after,
+.pc-solution[open] > summary::after,
+.pc-given-html[open] > summary::after,
+.nt-working[open] > summary::after,
+.hc-schema[open] > summary::after,
+.cc-more[open] > summary::after,
+.vc-details[open] > summary::after,
+.keywords[open] > summary::after,
+.activity-drop[open] > .activity-summary::after,
+.news-year[open] > summary::after,
+.news-more[open] > summary::after,
+.lead + .clamp-toggle[aria-expanded="true"]::after,
+.xl-selfcheck[open] > summary::after { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+.calc-notes-label::after,
+.pc-hint > summary::after,
+.pc-solution > summary::after,
+.pc-given-html > summary::after,
+.nt-working > summary::after,
+.hc-schema > summary::after,
+.cc-more > summary::after,
+.vc-details > summary::after,
+.keywords > summary::after,
+.activity-summary::after,
+.news-year > summary::after,
+.news-more > summary::after,
+.lead + .clamp-toggle::after,
+.xl-selfcheck > summary::after { transition: transform 0.2s ease; }
+}
+/* room for the sign */
+.calc-notes-label { padding-left: 30px; --sign-x: 8px; }
+.pc-hint > summary { padding-left: 40px; --sign-x: 14px; }
+.pc-solution > summary { padding-left: 38px; --sign-x: 12px; }
+.nt-working > summary { padding-left: 40px; --sign-x: 14px; }
+.pc-given-html > summary, .hc-schema > summary, .cc-more > summary, .vc-details > summary { padding-left: 26px; }
+.keywords > summary, .news-year > summary, .news-more > summary { padding-right: 28px; }
+.activity-summary { padding-right: 42px; --sign-x: 14px; }
+.lead + .clamp-toggle { min-width: 44px; --sign-x: 14px; }
+.xl-selfcheck > summary { padding-right: 48px; }
+.xl-selfcheck > summary::before,
+.xl-selfcheck > summary::after { right: 18px; color: var(--link); }

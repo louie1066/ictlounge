@@ -68,12 +68,12 @@
 
     // ---------- step 1: magnifying glass (desktop, with a mouse) ----------
     // Moving the mouse over a layout shows a round lens with the page about four times bigger. The pictures are SVG, so they stay sharp.
-    // The small magnifier button on each picture opens the whole page large (this also works with the keyboard).
+    // The button on each card opens the whole page large: "Full screen" on phones and tablets, a small magnifier on desktop.
     var desk = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)"), ZOOM = 800, holder = $("[data-layouts]");   // ZOOM: page width inside the lens
     var lens = make("div", { className: "cv-lens", hidden: true, "aria-hidden": "true" }), big = null; holder.append(lens);
     $$(".cv-layout").forEach(function (card, i) {
-      var t = D.TEMPLATES[i], thumb = card.querySelector(".cv-thumb"), look = make("button", { type: "button", className: "cv-look", "aria-label": "See the " + t.name + " layout larger", title: "See it larger" });
-      look.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>';
+      var t = D.TEMPLATES[i], thumb = card.querySelector(".cv-thumb"), look = make("button", { type: "button", className: "cv-look", "aria-label": "Full screen view of the " + t.name + " layout", title: "See it larger" });
+      look.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg><span>Full screen</span>';
       card.append(look);
       look.addEventListener("click", function (e) { e.preventDefault(); lens.hidden = true; showBig(i); });
       thumb.addEventListener("pointerenter", function (e) {

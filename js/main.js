@@ -236,7 +236,8 @@
     });
   }
 
-  // 1b4. Phone drawer: the category groups are <details> elements. Opening one closes the others,
+  // 1b4. Phone drawer: the category groups are <details> elements (and so are the lists inside them,
+  //      which slide too but do not close each other). Opening one group closes the others,
   //      so only one group is expanded at a time, and each one slides open or shut. A <details>
   //      element cannot animate by itself, so the click is taken over: the element keeps its
   //      "open" attribute while its height is animated, and the attribute is removed at the end of
@@ -244,10 +245,16 @@
   var drawerGroups = Array.prototype.slice.call(document.querySelectorAll(".drawer-group"));
   var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
+  // Brings an opened row back into view when a longer list closing above it has pushed it under the header.
+  function keepInView(summary) {
+    if (summary && summary.scrollIntoView) summary.scrollIntoView({ block: "nearest" });
+  }
+
   function slideGroup(group, open) {
-    var summary = group.querySelector(".drawer-group-summary");
+    var summary = group.querySelector("summary");
     if (!summary || !group.animate || (motionQuery && motionQuery.matches)) {
       group.open = open;
+      if (open) keepInView(summary);
       return;
     }
     var startHeight = group.offsetHeight;
@@ -270,6 +277,7 @@
       group.style.overflow = "";
       group.classList.remove("is-closing");
       if (!open) group.open = false;
+      else keepInView(summary);
     }
     slide.onfinish = done;
     slide.oncancel = function () {
@@ -290,6 +298,14 @@
         });
       }
       slideGroup(group, willOpen);
+    });
+  });
+
+  // The lists inside a group (Web Coding, PDF Tools, Theory...) use the same slide.
+  Array.prototype.forEach.call(document.querySelectorAll(".drawer-section"), function (section) {
+    section.querySelector("summary").addEventListener("click", function (event) {
+      event.preventDefault();
+      slideGroup(section, !section.open || section.classList.contains("is-closing"));
     });
   });
 
@@ -933,7 +949,6 @@ document.addEventListener("click", function (event) {
     button.type = "button";
     button.className = "clamp-toggle";
     button.hidden = true;
-    button.textContent = "+";
     button.setAttribute("aria-label", "Show more");
     button.setAttribute("aria-expanded", "false");
     lead.parentNode.insertBefore(button, lead.nextSibling);
@@ -956,7 +971,6 @@ document.addEventListener("click", function (event) {
     };
     button.addEventListener("click", function () {
       expanded = !expanded;
-      button.textContent = expanded ? "\u2212" : "+";
       button.setAttribute("aria-label", expanded ? "Show less" : "Show more");
       button.setAttribute("aria-expanded", expanded ? "true" : "false");
       updateLead();
