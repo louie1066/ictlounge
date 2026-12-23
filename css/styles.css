@@ -8884,6 +8884,8 @@ button.pv-chip { cursor: pointer; }
 .xl-nm-refers { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; white-space: nowrap; }
 .xl-nm-refers.is-fn { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 767px) {   /* phones: a function goes on its own line, so that Edit and Delete stay in view */
+  .xl-panel .xl-nm-table:has(.is-fn), .xl-nm-table:has(.is-fn) tbody { display: block; }
+  .xl-nm-table:has(.is-fn) thead { display: none; }
   .xl-nm-table tr:has(> .is-fn) { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--xl-grid); }
   .xl-panel .xl-nm-table tr:has(> .is-fn) td { border-bottom: 0; }
 }
