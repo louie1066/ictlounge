@@ -100,6 +100,11 @@ def table(ask, expr, explain, given=0, work=None, work_given=False, **more):
     return {"type": "table", "ask": ask, "table": spec, "explain": explain, **more}
 
 
+def write_expr(ask, expr, explain, **more):
+    """An expression to write, by typing or by tapping tiles (Section 3 on). Any expression with the same output passes."""
+    return {"type": "write", "ask": ask, "write": {"expr": expr}, "explain": explain, **more}
+
+
 def an(gate):
     return ("an " if gate[0] in "AO" else "a ") + gate
 

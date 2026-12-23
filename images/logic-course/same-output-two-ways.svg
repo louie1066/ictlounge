@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two circuits side by side. (NOT A) AND (NOT B) has three gates. NOT (A OR B) has two gates. Their truth tables are the same: X is 1, 0, 0, 0.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Different circuits, same output</text>
+  <rect x="14" y="62" width="300" height="400" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="164" y="100" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(NOT A) AND (NOT B)</text>
+  <text x="36" y="140.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <path d="M52.3 132.0H71.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M70.8 132.0H90.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M145.2 132.0H164.4" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(73.2 102.0) scale(1.2)" fill="#ffffff" stroke="#1e293b" stroke-width="2.50" stroke-linejoin="round"/>
+  <circle cx="140.4" cy="132.0" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="36" y="202.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M52.3 194.0H71.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M70.8 194.0H90.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M145.2 194.0H164.4" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(73.2 164.0) scale(1.2)" fill="#ffffff" stroke="#1e293b" stroke-width="2.50" stroke-linejoin="round"/>
+  <circle cx="140.4" cy="194.0" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <path d="M163.9 132.0H171.0V151.0H181.0" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M163.9 194.0H171.0V175.0H181.0" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M180.0 151.0H196.8" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M180.0 175.0H196.8" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M254.4 163.0H273.6" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(182.4 133.0) scale(1.2)" fill="#ffffff" stroke="#1e293b" stroke-width="2.50" stroke-linejoin="round"/>
+  <text x="289.20000000000005" y="171.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="80" y="236" width="56" height="42" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="108.0" y="264.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="136" y="236" width="56" height="42" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="164.0" y="264.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="192" y="236" width="56" height="42" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <text x="220.0" y="264.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="80" y="278" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="108.0" y="306.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="136" y="278" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="164.0" y="306.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="192" y="278" width="56" height="42" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="220.0" y="306.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="80" y="320" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="108.0" y="348.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="136" y="320" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="164.0" y="348.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="192" y="320" width="56" height="42" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="220.0" y="348.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="80" y="362" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="108.0" y="390.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="136" y="362" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="164.0" y="390.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="192" y="362" width="56" height="42" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="220.0" y="390.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="80" y="404" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="108.0" y="432.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="136" y="404" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="164.0" y="432.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="192" y="404" width="56" height="42" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="220.0" y="432.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="326" y="62" width="300" height="400" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="476" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NOT (A OR B)</text>
+  <text x="348" y="154.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="348" y="198.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M364.3 146.0H373.8V156.0H383.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M364.3 190.0H373.8V180.0H383.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M382.8 156.0H402.6" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M382.8 180.0H402.6" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M459.6 168.0H476.4" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(385.2 138.0) scale(1.2)" fill="#ffffff" stroke="#1e293b" stroke-width="2.50" stroke-linejoin="round"/>
+  <path d="M475.9 168.0H493.0" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M492.0 168.0H511.2" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M566.4 168.0H585.6" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(494.4 138.0) scale(1.2)" fill="#ffffff" stroke="#1e293b" stroke-width="2.50" stroke-linejoin="round"/>
+  <circle cx="561.6" cy="168.0" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="601.2" y="176.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="392" y="236" width="56" height="42" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="420.0" y="264.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="448" y="236" width="56" height="42" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="476.0" y="264.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="504" y="236" width="56" height="42" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <text x="532.0" y="264.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="392" y="278" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420.0" y="306.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="448" y="278" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="476.0" y="306.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="504" y="278" width="56" height="42" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="532.0" y="306.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="392" y="320" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420.0" y="348.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="448" y="320" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="476.0" y="348.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="504" y="320" width="56" height="42" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="532.0" y="348.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="392" y="362" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420.0" y="390.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="448" y="362" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="476.0" y="390.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="504" y="362" width="56" height="42" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="532.0" y="390.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="392" y="404" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420.0" y="432.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="448" y="404" width="56" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="476.0" y="432.56" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="504" y="404" width="56" height="42" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="532.0" y="432.56" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+</svg>

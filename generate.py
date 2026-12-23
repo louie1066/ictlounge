@@ -5984,7 +5984,7 @@ SQLCOURSE2 = {}
 SQLCOURSE3 = {}
 # Logic Gates Basic "Build Circuits That Decide" (/logic-course/, 23 Dec 2026): the same lesson player with "lang" "logic" (js/logic-course.js, which needs
 # js/logic-expression.js). Code steps are circuits to build: "logic" gives the switches, the gate buttons, a starting circuit and the answer, and checks are
-# the LOGIC_CHECK_TYPES. Any step can show a "circuit", and a "table" step is a truth table to tap in. A section can have a "worksheet" (two PDF files).
+# the LOGIC_CHECK_TYPES. Any step can show a "circuit", a "table" step is a truth table to tap in and a "write" step is an expression to write. A section can have a "worksheet" (two PDF files).
 LOGICCOURSE = {}
 PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, PPTCOURSE, LOGICCOURSE]
 PC_COURSE_SETUP = {
@@ -6027,7 +6027,7 @@ PC_COURSE_SETUP = {
     "powerpoint-course": {"nav": "powerpoint-course", "crumb": "PowerPoint Basic", "store": "computelounge-powerpointcourse-v1",
                           "app": "computelounge-powerpoint-course", "script_course": "powerpoint-course", "lang": "slides"},
 }
-PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace", "table"}   # table: Logic Gates only
+PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace", "table", "write"}   # table and write: Logic Gates only
 # "trace" (engine item F, Python Course 2 Section 6 on): a trace table to fill in. "columns" names the variables (and OUTPUT),
 # "rows" holds the right value for every cell: "" for a cell that must be left empty, null for a cell shown blank with no box,
 # and the first "given" rows (default 0) are shown filled in as a start. Check marks each box green or red (see initTrace in js/py-course.js).
@@ -6450,11 +6450,13 @@ def load_pycourse(slug):
                 if step.get("remember") and not (isinstance(step["remember"], list) and 1 <= len(step["remember"]) <= 4):
                     sys.exit(f"{where}: \"remember\" is a list of 1 to 4 short points")
                 if course["lang"] == "logic":   # Logic Gates: circuits, truth tables and tasks need an expression the script can read
-                    logic, spec = step.get("logic") or {}, [x for k in ("circuit", "table") if isinstance(step.get(k), dict) for x in [step[k].get("expr")] + step[k].get("work", [])]
+                    logic, spec = step.get("logic") or {}, [x for k in ("circuit", "table", "write") if isinstance(step.get(k), dict) for x in [step[k].get("expr")] + step[k].get("work", [])]
                     if step["type"] == "code" and not (logic.get("inputs") and logic.get("answer") and step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: a circuit task needs \"logic\" (with inputs and answer), \"checks\" and \"solution\"")
                     if step["type"] == "table" and not (step.get("table") and step.get("ask") and step.get("explain")):
                         sys.exit(f"{where}: a table step needs \"table\", \"ask\" and \"explain\"")
+                    if step["type"] == "write" and not (step.get("write") and step.get("ask") and step.get("explain")):
+                        sys.exit(f"{where}: a write step needs \"write\", \"ask\" and \"explain\"")
                     if any(not LOGIC_EXPR.fullmatch(str(x)) for x in spec + [logic[k] for k in ("start", "answer") if k in logic]):
                         sys.exit(f"{where}: an expression has only capital letters, brackets and spaces, such as (A AND B) OR C")
                 if course["lang"] == "sql":   # SQL Basic: a task needs its solution (Submit compares with it) and a known database
@@ -7041,8 +7043,17 @@ def pc_logic_table(spec):
             'Turn JavaScript on in your browser and reload the page.</p></noscript></div>\n')
 
 
+def pc_logic_write(spec):
+    """An expression to write, by typing or by tapping word tiles (js/logic-course.js)."""
+    return (f'<div class="lb-write" data-lb-write="{esc(json.dumps(spec))}"><noscript><p class="tool-noscript">This question needs JavaScript. '
+            'Turn JavaScript on in your browser and reload the page.</p></noscript></div>\n')
+
+
 def pc_logic_practice(part):
-    """The start of a practice task in the notes: a board ("logic" and "checks") or a truth table ("table")."""
+    """The start of a practice task in the notes: a board ("logic" and "checks"), a truth table ("table") or an expression to write ("write")."""
+    if part.get("write"):
+        return (pc_circuit(part.get("circuit")) + pc_logic_write(part["write"])
+                + '<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p></div>')
     if part.get("table"):
         return (pc_circuit(part.get("circuit")) + pc_logic_table(part["table"])
                 + '<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p></div>')
@@ -7191,7 +7202,7 @@ def pc_step_html(lesson, number, step):
     """One step of a lesson, as a <section>. The heading names the kind of step for quizzes and gaps."""
     kind = step["type"]
     sid = f'{lesson["id"]}-{number}'
-    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps", "trace": "Trace table", "table": "Fill the truth table"}
+    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps", "trace": "Trace table", "table": "Fill the truth table", "write": "Write the expression"}
     if kind == "quiz" and step.get("predict"):
         titles["quiz"] = "Predict, then run"
     title = step.get("title") or titles.get(kind, "")
@@ -7259,6 +7270,9 @@ def pc_step_html(lesson, number, step):
         body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
     elif kind == "table":   # Logic Gates: a truth table to tap in
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_circuit(step.get("circuit")) + pc_logic_table(step["table"])
+        body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
+    elif kind == "write":   # Logic Gates: an expression to write
+        body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step) + pc_circuit(step.get("circuit")) + pc_logic_write(step["write"])
         body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
     elif kind == "code":
         step_checks = step.get("checks", [])

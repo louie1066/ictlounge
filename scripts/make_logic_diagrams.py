@@ -392,6 +392,130 @@ def section_2():
         box(20, 346, 600, 116, GREEN), mono(40, 414, "(K OR C) AND G", 26, anchor="start"), *c])
 
 
+
+def section_3():
+    import make_logic_section3   # noqa: F401  (adds its alt text to ALT)
+    mono = lambda x, y, t, size=26, **m: text(x, y, t, size=size, bold=True, mono=True, **m)
+    e1, e2, e3 = "(A OR B) AND (NOT C)", "(A AND B) OR (NOT C)", "(NOT A) AND (NOT B)"
+    cross = lambda x, y, r=11: f'<path d="M{x - r} {y - r}L{x + r} {y + r}M{x + r} {y - r}L{x - r} {y + r}" stroke="{RED[1]}" stroke-width="5" stroke-linecap="round"/>'
+
+    # 1. Three gates, P and Q
+    c, _, at = circuit(e1, 70, 106, 2.4, row=86, gap=44, sw=4, size=34, tags=["A OR B"])
+    qx, qy = at["NOT C"]
+    write("three-gates-p-q", ALT["three-gates"], [
+        head("Two gates first, then the last gate"), *c, text(qx + 12, qy + 38, "Q", size=34, bold=True, fill=PURPLE[1]),   # under the wire, which turns up here
+        box(20, 344, 290, 54, PURPLE), mono(165, 380, "P = A OR B"), box(330, 344, 290, 54, PURPLE), mono(475, 380, "Q = NOT C"), box(20, 410, 600, 54, BLUE), mono(320, 446, "X = P AND Q")])
+
+    # 2. The table with P and Q
+    parts = [head("Fill in P, then Q, then X"), *tt(e1, 104, 118, cw=72, rh=33, size=22, work=["A OR B", "NOT C"])]
+    for k, (n, col) in enumerate((("Step 1", PURPLE), ("Step 2", PURPLE), ("Step 3", BLUE))):
+        x = 104 + 72 * (3.5 + k)
+        parts += [text(x, 84, n, size=20, bold=True, fill=col[1]), arrow(f"M{x:.0f} 92V112", color=col[1], width=4)]
+    for k, (t, col, w) in enumerate((("P = A OR B", PURPLE, 196), ("Q = NOT C", PURPLE, 188), ("X = P AND Q", BLUE, 204))):
+        x = (12, 216, 412)[k]
+        parts += [box(x, 428, w, 42, col), mono(x + w / 2, 457, t, 23)]
+    write("working-columns-p-q", ALT["two-columns"], parts)
+
+    # 3. The last gate
+    cw, x0, y = 26.5, 320 - 10.5 * 26.5, 146
+    part = lambda k, t, col: f'<rect x="{x0 + k * cw - 5:.0f}" y="{y - 46}" width="{len(t) * cw + 10:.0f}" height="66" rx="9" fill="{col[0]}" stroke="{col[1]}" stroke-width="4"/>' + mono(f"{x0 + (k + len(t) / 2) * cw:.0f}", y, t, 43).replace(" xml:space", f' textLength="{len(t) * cw:.0f}" xml:space')
+    write("find-the-last-gate", ALT["last-gate"], [
+        head("The last gate is outside the brackets"), part(0, "(A AND B)", PURPLE), part(10, "OR", AMBER), part(13, "(NOT C)", PURPLE),
+        text(x0 + 4.5 * cw, 222, "First part", size=25, bold=True, fill=PURPLE[1]), text(x0 + 16.5 * cw, 222, "Second part", size=25, bold=True, fill=PURPLE[1]),
+        arrow(f"M{x0 + 11 * cw:.0f} 172V276", color=AMBER[1], width=6), box(130, 286, 380, 74, AMBER), text(320, 333, "OR is the last gate", size=30, bold=True, fill=AMBER[1]),
+        arrow("M320 366V396", color=BLUE[1], width=6), box(130, 402, 380, 62, BLUE), text(320, 443, "Its output is X", size=28, bold=True, fill=BLUE[1])])
+
+    # 4. Draw it in three steps
+    parts = [head("Draw from right to left")]
+    for k, (t, col) in enumerate((("1. The last gate", AMBER), ("2. The brackets", PURPLE), ("3. The inputs", BLUE))):
+        y = 60 + k * 138
+        full, _, at = circuit(e2, 262, y + 22, 1.2, row=38, gap=26, sw=3.2, size=24)
+        ox, oy = at[e2]
+        a, n = at["A AND B"], at["NOT C"]
+        parts += [box(16, y, 608, 130, WHITE), text(34, y + 74, t, size=25, bold=True, fill=col[1], anchor="start")]
+        if k == 2:
+            parts += full
+        else:
+            g, _, pins = gate("OR", ox - 76 * 1.2, oy, 1.2, sw=3.2)
+            parts += [*g, text(ox + 16, oy + 9, "X", size=24, bold=True)]
+            if k == 1:
+                for kind, (px, py), pin in (("AND", a, pins[0]), ("NOT", n, pins[1])):
+                    parts += [*gate(kind, px - 76 * 1.2, py, 1.2, sw=3.2)[0], f'<path d="M{px - 1:.1f} {py:.1f}H{px + 13:.1f}V{pin:.1f}H{px + 27:.1f}" stroke="{INK}" stroke-width="3.2" fill="none"/>']
+    write("draw-in-three-steps", ALT["draw-steps"], parts)
+
+    # 5. Read from the inputs
+    c, _, at = circuit(e3, 56, 122, 2.3, row=136, gap=66, sw=4, size=36)
+    (nx, ny), (mx, my) = at["NOT A"], at["NOT B"]
+    write("read-from-the-inputs", ALT["read-circuit"], [
+        head("Write each part on its wire"), *c, mono(nx + 28, ny - 22, "NOT A", 25, fill=PURPLE[1]), mono(mx + 28, my + 40, "NOT B", 25, fill=PURPLE[1]),
+        text(150, 350, "1. Start here", size=24, bold=True, fill=PURPLE[1]), arrow("M250 342H400", color=LINE, width=5), text(500, 350, "2. End here", size=24, bold=True, fill=BLUE[1]),
+        box(60, 384, 520, 74, GREEN), mono(320, 431, "X = (NOT A) AND (NOT B)", 32)])
+
+    # 6. Same output
+    parts = [head("Different circuits, same output")]
+    for x, e in ((14, e3), (326, "NOT (A OR B)")):
+        c, _, _ = circuit(e, x + 22, 132 if e == e3 else 146, 1.2, row=62 if e == e3 else 44, gap=18, sw=3, size=24, name=False)
+        parts += [box(x, 62, 300, 400, WHITE), mono(x + 150, 100, e, 21 if e == e3 else 24), *c, *tt(e, x + 66, 236, cw=56, rh=42, size=24)]
+    write("same-output-two-ways", ALT["same-output"], parts)
+
+    # 7. The sprinkler
+    drops = "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="#0ea5e9"/>' for x, y in ((252, 128), (232, 146), (216, 170), (276, 112), (388, 128), (408, 146), (424, 170), (364, 112), (300, 104), (340, 104)))
+    parts = [head("Dry soil and no rain, so it is on"), '<rect x="20" y="222" width="600" height="38" rx="4" fill="#b45309"/><path d="M60 230l14 12M130 238l18 -8M206 232l12 12M430 236l18 -6M506 230l10 14M570 240l18 -8" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>',
+             f'<circle cx="546" cy="112" r="34" fill="#facc15" stroke="#a16207" stroke-width="3.5"/>', f'<path d="M314 222V150H326V222Z" fill="#475569" stroke="{INK}" stroke-width="3"/><rect x="296" y="134" width="48" height="20" rx="6" fill="#64748b" stroke="{INK}" stroke-width="3"/>', drops]
+    for x, h in ((84, 40), (112, 54), (140, 36)):
+        parts.append(f'<path d="M{x} 222V{222 - h}" stroke="#4d7c0f" stroke-width="4"/><ellipse cx="{x - 9}" cy="{222 - h * .45:.0f}" rx="10" ry="5" transform="rotate(25 {x - 9} {222 - h * .45:.0f})" fill="#65a30d"/><ellipse cx="{x + 9}" cy="{222 - h * .6:.0f}" rx="10" ry="5" transform="rotate(-25 {x + 9} {222 - h * .6:.0f})" fill="#65a30d"/><circle cx="{x}" cy="{222 - h}" r="8" fill="#f472b6" stroke="#9d174d" stroke-width="2.5"/>')
+    for k, (t, n, v) in enumerate((("Button pressed?", "B", 0), ("Soil dry?", "D", 1), ("Raining?", "W", 0))):
+        parts += [box(20 + k * 204, 276, 192, 92, BLUE if v else GREY), text(116 + k * 204, 310, t, size=22, bold=True), mono(92 + k * 204, 350, n + " ="), bit(144 + k * 204, 342, v, 18)]
+    write("garden-sprinkler", ALT["sprinkler"], parts + [arrow("M320 372V392", width=5), box(130, 400, 380, 64, GREEN), text(150, 441, "The sprinkler is on", size=24, bold=True, anchor="start"), mono(436, 441, "X ="), bit(484, 432, 1, 18)])
+
+    # 8. Hidden gate words
+    parts = [head("Words that can hide a gate"), text(140, 88, "In the story", size=23, bold=True, fill=AMBER[1]), text(330, 88, "It can mean", size=23, bold=True, fill=PURPLE[1]), text(520, 88, "Example", size=23, bold=True, fill=GREEN[1])]
+    for k, (w, g, a, b) in enumerate((("no", "NOT", "no rain:", "NOT R"), ("but only if", "AND", "but only if dark:", "... AND D"), ("but not", "AND NOT", "but not at night:", "... AND (NOT N)"), ("either", "OR", "either key or code:", "K OR C"))):
+        y = 102 + k * 91
+        parts += [box(20, y, 240, 80, AMBER), text(140, y + 50, f"\u201c{w}\u201d", size=29, bold=True), box(272, y, 126, 80, PURPLE), mono(335, y + 49, g, 25, fill=PURPLE[1]),
+                  box(410, y, 210, 80, GREEN), text(515, y + 32, a, size=20), mono(515, y + 62, b, 21)]
+    write("hidden-gate-words", ALT["hidden-gates"], parts)
+
+    # 9. Compare every row
+    want, got = [o for _, o in values(e2)], [o for _, o in values("(A OR B) OR (NOT C)")]
+    parts = [head("Compare every row"), text(320, 76, "This circuit must do (A AND B) OR (NOT C)", size=22)]
+    for x, w, t in ((110, 110, "A B C"), (240, 130, "Expected"), (390, 130, "This circuit")):
+        parts += [f'<rect x="{x}" y="92" width="{w}" height="36" fill="#e2e8f0" stroke="{LINE}" stroke-width="2"/>', text(x + w / 2, 117, t, size=20, bold=True)]
+    for r in range(8):
+        y, good = 128 + r * 36, want[r] == got[r]
+        for x, w, t in ((110, 110, f"{r:03b}"), (240, 130, want[r]), (390, 130, got[r])):
+            parts += [f'<rect x="{x}" y="{y}" width="{w}" height="36" fill="{"#ffffff" if good else "#fee2e2"}" stroke="{LINE}" stroke-width="2"/>', mono(x + w / 2, y + 26, t, 23)]
+        parts.append(f'<path d="M548 {y + 18}l8 9l15 -18" fill="none" stroke="{ON}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' if good else cross(559, y + 18))
+    write("compare-every-row", ALT["expected"], parts + [text(320, 452, "Two rows are different, so there is a mistake.", size=23, bold=True, fill=RED[1])])
+
+    # 10. Three common mistakes
+    parts = [head("It must do (A AND B) OR (NOT C)")]
+    ring = lambda x, y, rx, ry: f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rx}" ry="{ry}" fill="none" stroke="{RED[1]}" stroke-width="4" stroke-dasharray="8 6"/>'
+    for k, (t, a, b, e) in enumerate((("1. Wrong gate", "OR in place", "of AND", "(A OR B) OR (NOT C)"), ("2. Missing NOT", "C is not", "changed", "(A AND B) OR C"), ("3. Swapped wires", "B and C are in the", "wrong place", "(A AND C) OR (NOT B)"))):
+        y = 60 + k * 138
+        c, _, at = circuit(e, 262, y + 22, 1.2, row=38, gap=26, sw=3.2, size=24)
+        parts += [box(16, y, 608, 130, WHITE), text(34, y + 42, t, size=24, bold=True, fill=RED[1], anchor="start"), text(34, y + 74, a, size=20, anchor="start"), text(34, y + 100, b, size=20, anchor="start"), *c]
+        if k == 0: parts.append(ring(at["A OR B"][0] - 46, at["A OR B"][1], 54, 30))
+        if k == 1: parts.append(ring(at["A AND B"][0] - 46, y + 98, 50, 16))
+        if k == 2: parts += [ring(262, y + 60, 18, 18), ring(262, y + 98, 18, 18)]
+    write("three-common-mistakes", ALT["three-mistakes"], parts)
+
+    # 11. The rocket
+    parts = [head("All three checks are right"), *rocket(320, 62, .96), f'<path d="M190 262H450" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>',
+             '<path d="M66 118a24 24 0 0 1 30 -32a32 32 0 0 1 60 4a22 22 0 0 1 6 44H78a20 20 0 0 1 -12 -16z" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>', '<circle cx="540" cy="112" r="32" fill="#facc15" stroke="#a16207" stroke-width="3.5"/>']
+    for k, (t, n, v) in enumerate((("Crew ready?", "C", 1), ("Fuel leak?", "L", 0), ("Good weather?", "W", 1))):
+        parts += [box(20 + k * 204, 280, 192, 92, BLUE if v else GREY), text(116 + k * 204, 314, t, size=22, bold=True), mono(92 + k * 204, 354, n + " ="), bit(144 + k * 204, 346, v, 18)]
+    write("rocket-three-checks", ALT["rocket"], parts + [arrow("M320 376V396", width=5), box(130, 402, 380, 64, GREEN), text(150, 443, "The rocket launches", size=24, bold=True, anchor="start"), mono(436, 443, "X ="), bit(484, 434, 1, 18)])
+
+
+def rocket(x, y, s=1.0):
+    """A rocket with its tip at x, y, 200 * s high, with flames."""
+    return [f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"><path d="M-22 160Q-26 186 0 206Q26 186 22 160Z" fill="#f97316"/><path d="M-10 160Q-12 178 0 190Q12 178 10 160Z" fill="#facc15" stroke="none"/>'
+            '<path d="M-34 96L-62 150V168L-28 150Z" fill="#dc2626"/><path d="M34 96L62 150V168L28 150Z" fill="#dc2626"/><path d="M0 0Q38 44 36 104Q34 140 24 160H-24Q-34 140 -36 104Q-38 44 0 0Z" fill="#f1f5f9"/>'
+            '<path d="M0 0Q20 22 29 50H-29Q-20 22 0 0Z" fill="#dc2626"/><circle cx="0" cy="84" r="16" fill="#60a5fa"/><path d="M-32 130H32" fill="none"/></g>']
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()
