@@ -9425,6 +9425,19 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-app--lesson-small .bc-event-body { min-height: 0; padding: 4px; gap: 6px; }
 @media (max-width: 899px) { .bc-app--lesson-small .bc-board { width: min(56vw, 300px); } .bc-app--lesson-small .bc-play { gap: 4px; } }
 @media (max-width: 420px) { .bc-app--lesson-small .bc-board { width: 50vw; } .bc-app--lesson-small .bc-strip { zoom: .85; } }
+/* Code with Pip lessons (children who cannot read yet): picture answers, big buttons with an icon, and a quiet Skip for the grown-up. */
+.bc-app--lesson { scroll-margin-top: calc(var(--brand-h) + var(--nav-h) + 8px); }     /* room for the menu bar too, so it never covers Pip's words */
+:root[data-theme="dark"] .bc-app--young .bc-loop-dots { color: var(--bc-repeat); }     /* the dots are for counting: brighter on dark */
+.bc-teach-answer--pic { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 84px; min-height: 84px; }
+.bc-teach-answer--pic .bc-loop-num { font-size: 1.6rem; }
+.bc-app--young:not(.bc-app--lesson) .bc-loop-count { min-height: 44px; }
+.bc-app--young .bc-teach-answers { justify-content: center; gap: 14px; }
+.bc-app--young .bc-teach-row button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.bc-app--young .bc-teach-row svg { width: 24px; height: 24px; flex: none; }
+.bc-app--young .bc-teach .bc-teach-next { min-height: 60px; }
+.bc-app--young .bc-teach .bc-teach-skip { border-color: transparent; background: none; font-weight: 400; text-decoration: underline; }
+@media (max-width: 899px) { .bc-app--young.bc-app--lesson-row .bc-board { width: min(100%, 560px); } }
+@media (max-width: 420px) { .bc-app--young .bc-teach .bc-teach-row { gap: 4px; } .bc-app--young .bc-teach .bc-teach-row button { padding: 6px; } .bc-app--young .bc-teach .bc-teach-row svg { width: 20px; height: 20px; } .bc-app--young .bc-teach .bc-teach-row .bc-teach-skip { padding: 6px 4px; min-width: 44px; } .bc-app--young .bc-teach .bc-teach-row .bc-teach-next { padding: 6px 12px; } }     /* one row */
 .bc-point { outline: 5px solid #facc15; outline-offset: 2px; border-radius: 10px; }
 /* The block guide: a button above the blocks, and the list it opens */
 .bc-guide-btn { display: block; min-height: 44px; margin: 10px 0 0; padding: 6px 4px; border: 0; background: none; color: var(--link); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
