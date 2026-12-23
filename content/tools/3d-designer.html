@@ -15,7 +15,7 @@
 </div>
 <label class="c3-inline">Example <select data-example><option value="">Choose</option><option value="tag">Name tag</option><option value="pot">Pen pot</option><option value="dice">Dice</option></select></label>
 <button type="button" class="c3-btn" data-do="full" aria-pressed="false">Full screen</button>
-<input type="file" data-file accept=".json,application/json" hidden>
+<input type="file" data-file accept=".json,.stl,application/json,model/stl" hidden>
 </div>
 <div class="c3-shapes" data-shapes role="group" aria-label="Add a shape">
 <button type="button" class="c3-shape" data-drawstart hidden><svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><path class="c3-pen-line" d="M7 44C12 28 20 50 26 38S36 44 40 36"/><path class="c3-pen-body" d="M30 34L45 12L51 16L36 38L29 41Z"/></svg><span>Free draw</span></button>
@@ -60,10 +60,10 @@
 <ol>
 <li>Press a shape, such as <strong>Box</strong>, to put it on the base plate. With a mouse you can also drag it to the place you want.</li>
 <li>Drag the shape to move it. Drag the white squares to change its width and depth, the square on top to change its height, and the arrow to lift it.</li>
-<li>Drag a round arrow to turn the shape. It turns in steps of 15 degrees. Hold <kbd>Shift</kbd> for steps of 1 degree.</li>
+<li>Drag a curved arrow to turn the shape. The arrow shows the two ways it can turn, and a ring shows its path. It turns in steps of 15 degrees. Hold <kbd>Shift</kbd> for steps of 1 degree.</li>
 <li>Type exact sizes, positions and turns in the boxes. All sizes are in millimetres (mm).</li>
 <li>Pick a colour, so you can tell your shapes apart.</li>
-<li>To look round your design, hold the right mouse button and drag. Hold <kbd>Shift</kbd> as well to slide the view. Use the mouse wheel or the <strong>+</strong> and <strong>&minus;</strong> buttons to zoom. On a phone, drag an empty part with one finger to look round, and use two fingers to zoom and slide.</li>
+<li>To look round your design, hold the right mouse button and drag. To slide the view without turning it, hold the left and right mouse buttons together and drag. Use the mouse wheel or the <strong>+</strong> and <strong>&minus;</strong> buttons to zoom. On a phone, drag an empty part with one finger to look round, and use two fingers to zoom and slide.</li>
 </ol>
 
 <h2>How to cut a hole</h2>
@@ -98,7 +98,8 @@
 <ul>
 <li><strong>Save</strong> puts your design on your computer as a small file. Press <strong>Open</strong> and choose that file to carry on later, on any computer. The site does not keep a copy.</li>
 <li><strong>Export STL</strong> makes the file for 3D printing. Open it in the slicer program for your printer. A slicer turns a 3D shape into thin layers that the printer can build.</li>
-<li>An STL file holds only the shape. It has no colours and cannot be opened here again, so save your design as well.</li>
+<li>An STL file holds only the shape. It has no colours, and its parts cannot be ungrouped later, so save your design as well.</li>
+<li>To use an STL file you already have, press <strong>Open</strong> and choose it. It is added to your design as one shape, so you can resize it, cut holes in it or add text to it.</li>
 <li>An STL file does not say which unit it uses. If your slicer asks, choose millimetres.</li>
 </ul>
 

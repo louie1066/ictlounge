@@ -10213,10 +10213,19 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .c3-handle svg { width: 24px; height: 24px; padding: 3px; border: 1px solid #ffffff; border-radius: 50%; background: #111827; }
 .c3-handle path { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .c3-handle--l path { fill: #ffffff; }
-.c3-handle.c3-axis0 svg { background: #c92a2a; }
-.c3-handle.c3-axis1 svg { background: #1f7a35; }
-.c3-handle.c3-axis2 svg { background: #1864ab; }
-.c3-handle:hover :is(span, svg) { box-shadow: 0 0 0 3px #38bdf8; }
+.c3-handle b { display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid #ffffff; border-radius: 50%; background: var(--hue); color: #ffffff; font-size: 0.75rem; line-height: 1; }
+.c3-axis0 { --hue: #c92a2a; }
+.c3-axis1 { --hue: #1f7a35; }
+.c3-axis2 { --hue: #1864ab; }
+/* Curved arrows beside the turn handles: a coloured line on a white edge, and a wider see-through line to press. */
+.c3-turns { position: absolute; inset: 0; width: 100%; height: 100%; }
+.c3-turns path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.c3-turns .c3-arc-back { stroke: #ffffff; stroke-width: 9px; }
+.c3-turns .c3-arc { stroke: var(--hue); stroke-width: 5px; }
+.c3-turns .c3-arc-tips { fill: var(--hue); stroke: #ffffff; stroke-width: 1.5px; }
+.c3-turns .c3-arc-grab { stroke: transparent; stroke-width: 24px; pointer-events: stroke; cursor: grab; touch-action: none; }
+.c3-turns .c3-ring { stroke: var(--hue); stroke-width: 2.5px; stroke-dasharray: 7 5; }
+.c3-handle:hover :is(span, svg, b) { box-shadow: 0 0 0 3px #38bdf8; }
 .c3-ink { position: absolute; inset: 0; width: 100%; height: 100%; }
 .c3-ink-fill { fill: rgba(112, 72, 232, 0.45); stroke: #5f3dc4; stroke-width: 2.5px; stroke-linejoin: round; }
 .c3-ink-line { fill: none; stroke: #7048e8; stroke-linecap: round; stroke-linejoin: round; }

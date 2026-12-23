@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  const ARROW = "M8 1l5 6H3z", TURN = "M3 9a5 5 0 1 1 3 4.2M3 13.5V9h4.5";
+  const ARROW = "M8 1l5 6H3z";
   const HANDLES = [["c", -1, -1], ["c", 1, -1], ["c", 1, 1], ["c", -1, 1], ["e", 0, -1], ["e", 1, 0], ["e", 0, 1], ["e", -1, 0], ["h"], ["l"], ["r", 0], ["r", 1], ["r", 2]];
   const TITLES = { c: "Drag to change width and depth. Hold Shift to keep the proportions.", e: "Drag to change one side", h: "Drag to change the height", l: "Drag to lift or lower", r: "Drag to turn. Hold Shift for 1 degree steps." };
 
@@ -204,9 +204,9 @@
       const el = document.createElement("div");
       el.className = "c3-handle c3-handle--" + h[0] + (h[0] === "r" ? " c3-axis" + h[1] : "");
       el.title = TITLES[h[0]];
-      if (h[0] === "l" || h[0] === "r") {
-        el.innerHTML = '<svg viewBox="0 0 16 16"><path d="' + (h[0] === "l" ? ARROW : TURN) + '"/></svg>';
-      } else { el.appendChild(document.createElement("span")); }
+      if (h[0] === "l") {
+        el.innerHTML = '<svg viewBox="0 0 16 16"><path d="' + ARROW + '"/></svg>';
+      } else if (h[0] === "r") { el.appendChild(document.createElement("b")).textContent = "XYZ"[h[1]]; } else { el.appendChild(document.createElement("span")); }
       el.hidden = true;
       el.addEventListener("pointerdown", function (e) { if (e.button === 0) { grab(e, h); } });
       overlay.appendChild(el);
@@ -229,6 +229,35 @@
       if (h[1] === 1) { return V(box.max[0] + 30 * px, mid.y, box.max[2] + 8 * px); }
       return V(box.min[0] - 24 * px, box.min[1] - 24 * px, box.min[2]);
     }
+    // Curved arrows: each turn handle has an arrow along the path it will move on. The whole ring shows while it is pointed at or dragged.
+    const turns = document.createElementNS("http://www.w3.org/2000/svg", "svg"), HUES = ["#e03131", "#2b8a3e", "#1971c2"];
+    turns.setAttribute("class", "c3-turns");
+    overlay.prepend(turns);
+    let pointed = -1;
+    const arcs = [0, 1, 2].map(function (axis) {
+      const make = function (cls) { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("class", cls); p.style.setProperty("--hue", HUES[axis]); turns.append(p); return p; };
+      const a = { ring: make("c3-ring"), back: make("c3-arc-back"), line: make("c3-arc"), tips: make("c3-arc-tips"), grab: make("c3-arc-grab") }, h = HANDLES[10 + axis];
+      const over = function (on) { return function () { pointed = on ? axis : -1; draw(); }; };
+      [a.grab, marks[10 + axis]].forEach(function (el) { el.addEventListener("pointerenter", over(true)); el.addEventListener("pointerleave", over(false)); });
+      a.grab.addEventListener("pointerdown", function (e) { if (e.button === 0) { grab(e, h); } });
+      return a;
+    });
+    function placeArc(axis, o, p) {
+      const a = arcs[axis], all = [a.ring, a.back, a.line, a.tips, a.grab];
+      if (!p) { all.forEach(function (el) { el.setAttribute("d", ""); }); return; }
+      const n = V(axis === 0 ? 1 : 0, axis === 1 ? 1 : 0, axis === 2 ? 1 : 0), c = V(o.pos[0], o.pos[1], o.pos[2]), r = p.clone().sub(c);
+      c.addScaledVector(n, r.dot(n)); r.addScaledVector(n, -r.dot(n));
+      const side = n.clone().cross(r), at = function (t) { return toScreen(c.clone().addScaledVector(r, Math.cos(t)).addScaledVector(side, Math.sin(t))); };
+      const text = function (from, to, steps) { let d = ""; for (let i = 0; i <= steps; i++) { const s = at(from + (to - from) * i / steps); d += (i ? "L" : "M") + s[0].toFixed(1) + " " + s[1].toFixed(1); } return d; };
+      const reach = Math.min(1, 46 * perPixel(p) / Math.max(r.length(), 1e-6));     // about 46 pixels each way
+      const ends = [-1, 1].map(function (k) {
+        const tip = at(k * reach), from = at(k * reach * 0.8), l = Math.hypot(tip[0] - from[0], tip[1] - from[1]) || 1, x = (tip[0] - from[0]) / l, y = (tip[1] - from[1]) / l;
+        return "M" + (tip[0] + x * 9) + " " + (tip[1] + y * 9) + "L" + (tip[0] - x * 4 - y * 8) + " " + (tip[1] - y * 4 + x * 8) + "L" + (tip[0] - x * 4 + y * 8) + " " + (tip[1] - y * 4 - x * 8) + "Z";
+      }).join("");
+      const line = text(-reach, reach, 16), busy = pointed === axis || (drag && drag.kind === "handle");
+      a.ring.setAttribute("d", busy ? text(0, Math.PI * 2, 72) : "");
+      a.back.setAttribute("d", line); a.line.setAttribute("d", line); a.grab.setAttribute("d", line); a.tips.setAttribute("d", ends);
+    }
     let drag = null;
     function placeHandles() {
       const list = chosenShapes(), hide = !list.length || (drag && drag.kind === "place"), box = hide ? null : boxOfAll(list);
@@ -238,6 +267,7 @@
         // Lift and turn handles just outside the picture are kept at its edge, so they can always be reached.
         if (s && (h[0] === "l" || h[0] === "r") && s[0] > -150 && s[0] < width + 150 && s[1] > -150 && s[1] < height + 150) { s[0] = core.clamp(s[0], 16, width - 16); s[1] = core.clamp(s[1], 16, height - 16); }
         el.hidden = !s || s[2] > 1 || s[0] < -20 || s[1] < -20 || s[0] > width + 20 || s[1] > height + 20;
+        if (h[0] === "r") { placeArc(h[1], list[0], el.hidden ? null : p); }
         if (!el.hidden) { el.style.transform = "translate(" + s[0].toFixed(1) + "px," + s[1].toFixed(1) + "px)"; }
       });
     }
@@ -372,7 +402,8 @@
       shown.forEach(function (s) { if (s.mesh) { meshes.push(s.mesh); } });
       return ray.intersectObjects(meshes, false)[0] || null;
     }
-    canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    let quiet = 0;                            // no right-click menu over the view, or just after a drag that ended outside it
+    window.addEventListener("contextmenu", function (e) { if (drag || frame.contains(e.target) || Date.now() - quiet < 200) { e.preventDefault(); } });
     canvas.addEventListener("pointerdown", function (e) {
       e.preventDefault();
       frame.focus({ preventScroll: true });
@@ -424,6 +455,13 @@
       }
       if (!drag || drag.id !== e.pointerId) { return; }
       const d = drag;
+      if ((e.buttons & 3) === 3 && ["wait", "band", "orbit", "pen"].indexOf(d.kind) >= 0) {   // left and right together: slide the view
+        d.kind = "pan"; d.lastX = e.clientX; d.lastY = e.clientY;
+        band.hidden = tag.hidden = true;
+        if (pen) { pen.now = null; }
+        if (marked.size) { marked.clear(); sync(); }
+        return;
+      }
       if (d.kind === "handle") { d.moved = true; dragHandle(e); return; }
       if (d.kind === "pen") {
         const p = penPoint(e);
@@ -467,7 +505,7 @@
     function finish(e, cancelled) {
       const d = drag;
       if (!d) { return; }
-      drag = null; resizing = false;
+      drag = null; resizing = false; quiet = Date.now();
       tag.hidden = band.hidden = true;
       if (marked.size) { marked.clear(); sync(); }
       if (d.kind === "pen") {

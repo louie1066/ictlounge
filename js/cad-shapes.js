@@ -39,11 +39,13 @@
     heart: { label: "Heart", color: "#e03131", size: [25, 25, 5], params: {}, natural: true, fields: [] },
     sketch: { label: "Drawing", color: "#7048e8", size: [10, 10, 3], natural: true, unlisted: true, params: { strokes: [], fill: true, width: 3 },
       fields: [["width", "Line thickness", 0.4, 50, 0.1, "mm"]] },
+    mesh: { label: "STL model", color: "#0c8599", size: [20, 20, 20], unlisted: true, params: { mesh: "" }, fields: [] },
     text: { label: "Text", color: "#e03131", size: [10, 10, 3], natural: true, fields: [],
       params: { text: "Text", font: "sans", bold: true, italic: false, underline: false, align: "center", spacing: 0, line: 100 } }
   };
   const ART = window.CadArt || {};         // the flat pictures (js/cad-art.js)
   const MAX_STROKES = 80, MAX_POINTS = 5000;   // in one drawing
+  const MAX_TRIANGLES = 200000;            // in one opened STL file
   const FONTS = { sans: "Plain", serif: "Book", rounded: "Rounded", script: "Handwriting", stencil: "Stencil", pixel: "Pixel" };
   const BOLD_FILES = { sans: true, serif: true, rounded: true };   // the other fonts are thickened instead
   const MAX_TEXT = 200;
@@ -126,6 +128,111 @@
       if (hit) { cache.delete(key); } else { hit = make(); }
       cache.set(key, hit);
       return hit;
+    }
+
+    // ---------- Shapes from STL files ----------
+    // The triangles are kept here, not in the design itself, so undo stays quick. A design only holds the name of its mesh.
+    const meshes = {};                     // name -> { pos: Float32Array, tri: Uint32Array }
+    function solidFrom(d) { return new Manifold(new lib.Mesh({ numProp: 3, vertProperties: d.pos, triVerts: d.tri })); }
+    function keepMesh(solid) {
+      const m = solid.getMesh(), name = "m" + Math.random().toString(36).slice(2, 10);
+      meshes[name] = { pos: positions(m).slice(), tri: m.triVerts.slice() };
+      return name;
+    }
+    function stlCorners(buffer) {          // 9 numbers for each triangle, from a binary or a text STL file
+      const view = new DataView(buffer), n = buffer.byteLength > 84 ? view.getUint32(80, true) : 0;
+      if (n && 84 + n * 50 <= buffer.byteLength && buffer.byteLength < 84 + n * 50 + 1024) {
+        if (n > MAX_TRIANGLES) { throw new Error("big"); }
+        const out = new Float32Array(n * 9);
+        for (let t = 0; t < n; t++) { for (let i = 0; i < 9; i++) { out[t * 9 + i] = view.getFloat32(96 + t * 50 + i * 4, true); } }
+        return out;
+      }
+      const text = new TextDecoder().decode(buffer);
+      if (!/^\s*solid/i.test(text)) { throw new Error("file"); }
+      const nums = [], find = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/gi;
+      for (let m = find.exec(text); m; m = find.exec(text)) { nums.push(Number(m[1]), Number(m[2]), Number(m[3])); if (nums.length > MAX_TRIANGLES * 9) { throw new Error("big"); } }
+      return new Float32Array(nums.slice(0, nums.length - nums.length % 9));
+    }
+    function weld(corners, grid) {         // STL repeats every corner; corners in the same place become one point
+      const seen = new Map(), pos = [], ids = new Uint32Array(corners.length / 3), tri = [];
+      for (let i = 0; i < ids.length; i++) {
+        const x = corners[i * 3], y = corners[i * 3 + 1], z = corners[i * 3 + 2], key = Math.round(x / grid) + "," + Math.round(y / grid) + "," + Math.round(z / grid);
+        let id = seen.get(key);
+        if (id === undefined) { id = pos.length / 3; seen.set(key, id); pos.push(x, y, z); }
+        ids[i] = id;
+      }
+      for (let t = 0; t < ids.length; t += 3) { if (ids[t] !== ids[t + 1] && ids[t + 1] !== ids[t + 2] && ids[t] !== ids[t + 2]) { tri.push(ids[t], ids[t + 1], ids[t + 2]); } }
+      return { pos: pos, tri: tri };
+    }
+    function fillGaps(d) {                 // closes each hole in the surface with a fan of triangles
+      const open = new Map(), count = d.pos.length / 3;
+      for (let t = 0; t < d.tri.length; t += 3) {
+        for (let k = 0; k < 3; k++) {
+          const a = d.tri[t + k], b = d.tri[t + (k + 1) % 3];
+          if (open.has(b * count + a)) { open.delete(b * count + a); } else if (open.has(a * count + b)) { return null; } else { open.set(a * count + b, [a, b]); }
+        }
+      }
+      const next = new Map(), pos = d.pos.slice(), tri = d.tri.slice();
+      for (const e of open.values()) { if (next.has(e[0])) { return null; } next.set(e[0], e[1]); }
+      while (next.size) {
+        const first = next.keys().next().value, loop = [];
+        let at = first;
+        while (next.has(at)) { loop.push(at); const to = next.get(at); next.delete(at); at = to; }
+        if (at !== first || loop.length < 3) { return null; }
+        const mid = pos.length / 3;
+        for (let k = 0; k < 3; k++) { pos.push(loop.reduce(function (n, v) { return n + pos[v * 3 + k]; }, 0) / loop.length); }
+        loop.forEach(function (v, i) { tri.push(loop[(i + 1) % loop.length], v, mid); });
+      }
+      return open.size ? { pos: pos, tri: tri } : null;
+    }
+    function openStl(buffer, name) {       // { shape, filled: true when gaps were closed }. Throws "file", "big", "size" or "gaps".
+      const corners = stlCorners(buffer), lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      if (!corners.length) { throw new Error("file"); }
+      for (let i = 0; i < corners.length; i++) {
+        if (!isFinite(corners[i])) { throw new Error("file"); }
+        lo[i % 3] = Math.min(lo[i % 3], corners[i]); hi[i % 3] = Math.max(hi[i % 3], corners[i]);
+      }
+      const span = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+      if (span > LIMIT || span < MIN) { throw new Error("size"); }
+      for (let i = 0; i < corners.length; i++) { corners[i] -= (lo[i % 3] + hi[i % 3]) / 2; }   // near 0, where numbers are most exact
+      return scope(function () {
+        const attempt = function (d) {
+          try { const m = T(solidFrom({ pos: new Float32Array(d.pos), tri: new Uint32Array(d.tri) })); return m.status() === "NoError" && !m.isEmpty() && Math.abs(m.volume()) > 1e-6 ? m : null; } catch (e) { return null; }
+        };
+        let solid = null, filled = false;
+        for (const grid of [span * 1e-7, span * 1e-5, span * 1e-4]) {
+          const d = weld(corners, grid);
+          solid = attempt(d);
+          if (!solid) { const f = fillGaps(d); solid = f && attempt(f); filled = !!solid; }
+          if (solid) { break; }
+        }
+        if (!solid) { throw new Error("gaps"); }
+        if (solid.volume() < 0) {          // the surface was inside out
+          const m = solid.getMesh(), tri = m.triVerts.slice();
+          for (let t = 0; t < tri.length; t += 3) { const a = tri[t]; tri[t] = tri[t + 1]; tri[t + 1] = a; }
+          solid = attempt({ pos: positions(m), tri: tri });
+          if (!solid) { throw new Error("gaps"); }
+        }
+        const b = solid.boundingBox(), size = [0, 1, 2].map(function (i) { return Math.max(b.max[i] - b.min[i], 1e-3); });
+        return { filled: filled, shape: { id: newId(), name: name, type: "mesh", params: { mesh: keepMesh(solid) }, size: size, pos: [0, 0, size[2] / 2], rot: [0, 0, 0], flip: [1, 1, 1], hole: false, color: TYPES.mesh.color } };
+      });
+    }
+    // Saving: the meshes a design uses, as text. Opening: put them back under new names and return { old name: new name }.
+    function pack(array) { const b = new Uint8Array(array.buffer, array.byteOffset, array.byteLength); let s = ""; for (let i = 0; i < b.length; i += 32768) { s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); } return btoa(s); }
+    function unpack(text) { const s = atob(text), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) { b[i] = s.charCodeAt(i); } if (b.length % 12) { throw new Error("file"); } return b.buffer; }
+    function saveMeshes(list) {
+      const out = {};
+      (function walk(items) { items.forEach(function (o) { if (o.children) { walk(o.children); } if (o.type === "mesh") { const d = meshes[o.params.mesh]; out[o.params.mesh] = { pos: pack(d.pos), tri: pack(d.tri) }; } }); }(list));
+      return out;
+    }
+    function loadMeshes(saved) {
+      const names = new Map();
+      Object.keys(saved && typeof saved === "object" ? saved : {}).slice(0, MAX_SHAPES).forEach(function (old) {
+        const d = { pos: new Float32Array(unpack(String(saved[old].pos))), tri: new Uint32Array(unpack(String(saved[old].tri))) };
+        if (d.tri.length > MAX_TRIANGLES * 6 || d.tri.some(function (v) { return v >= d.pos.length / 3; }) || d.pos.some(function (v) { return !isFinite(v); })) { throw new Error("file"); }
+        names.set(old, scope(function () { return keepMesh(T(solidFrom(d))); }));
+      });
+      return names;
     }
 
     // ---------- Basic shapes ----------
@@ -230,6 +337,7 @@
           }); }); });
           return T(Manifold.hull(balls));
         }
+        case "mesh": return T(solidFrom(meshes[p.mesh]));
         case "cylinder": return T(flat(ringPoints(p.sides, 0.5)).extrude(1));
         case "sphere": return T(Manifold.sphere(0.5, 64));
         case "cone": case "pyramid": return T(flat(ringPoints(p.sides, 0.5)).extrude(1, 0, 0, type === "cone" ? p.top / 100 : 0));
@@ -482,7 +590,7 @@
     function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
     function number(v, lo, hi, other) { return typeof v === "number" && isFinite(v) ? clamp(v, lo, hi) : other; }
     function three(v, lo, hi, other) { return [0, 1, 2].map(function (i) { return number(Array.isArray(v) ? v[i] : undefined, lo, hi, other[i]); }); }
-    function clean(list) {
+    function clean(list, meshNames) {
       let total = 0;
       function one(o, depth) {
         if (!o || typeof o !== "object" || depth > 12 || ++total > MAX_SHAPES) { throw new Error("file"); }
@@ -505,6 +613,10 @@
         const p = o.params || {};
         out.params = Object.assign({}, t.params);
         t.fields.forEach(function (f) { out.params[f[0]] = number(p[f[0]], f[2], f[3], t.params[f[0]]); if (f[4] === 1) { out.params[f[0]] = Math.round(out.params[f[0]]); } });
+        if (o.type === "mesh") {
+          out.params.mesh = meshNames && meshNames.get(p.mesh);
+          if (!out.params.mesh) { throw new Error("file"); }
+        }
         if (o.type === "sketch") {
           let left = MAX_POINTS;
           out.params.fill = p.fill !== false;
@@ -542,7 +654,7 @@
     }
     function countAll(list) { return list.reduce(function (n, o) { return n + 1 + (o.children ? countAll(o.children) : 0); }, 0); }
 
-    return { TYPES: TYPES, ART: ART, MAX_STROKES: MAX_STROKES, MAX_POINTS: MAX_POINTS, sketch: sketch, FONTS: FONTS, LIMIT: LIMIT, MIN: MIN, MAX_SHAPES: MAX_SHAPES, MAX_TEXT: MAX_TEXT, fonts: fonts, create: create, setParams: setParams,
+    return { openStl: openStl, saveMeshes: saveMeshes, loadMeshes: loadMeshes, TYPES: TYPES, ART: ART, MAX_STROKES: MAX_STROKES, MAX_POINTS: MAX_POINTS, sketch: sketch, FONTS: FONTS, LIMIT: LIMIT, MIN: MIN, MAX_SHAPES: MAX_SHAPES, MAX_TEXT: MAX_TEXT, fonts: fonts, create: create, setParams: setParams,
       natural: natural, group: group, ungroup: ungroup, screenMesh: screenMesh, stl: stl, clean: clean, fontsNeeded: fontsNeeded, missingLetters: missingLetters,
       countAll: countAll, newId: newId, rotation: rotation, angles: angles, mul: mul, apply: apply, clamp: clamp, tidy: tidy };
   };

@@ -168,7 +168,7 @@
     },
     open: function () { fileBox.click(); },
     save: function () {
-      const data = { app: "computelounge-3d-designer", version: 1, name: title, plate: plate, shapes: shapes };
+      const data = { app: "computelounge-3d-designer", version: 1, name: title, plate: plate, shapes: shapes, meshes: core.saveMeshes(shapes) };
       download(new Blob([JSON.stringify(data)], { type: "application/json" }), fileName() + ".json");
       savedAt = JSON.stringify(shapes);
       say("Saved as " + fileName() + ".json. Use Open to carry on later.");
@@ -251,13 +251,13 @@
     const file = fileBox.files[0];
     fileBox.value = "";
     if (!file) { return; }
-    if (/\.stl$/i.test(file.name)) { say("STL files cannot be opened here. Choose the .json file you made with Save.", true); return; }
-    if (file.size > 5e6) { say("That file is too big to be a design from this tool.", true); return; }
+    if (/\.stl$/i.test(file.name)) { addStl(file); return; }
+    if (file.size > 60e6) { say("That file is too big to be a design from this tool.", true); return; }
     let list, data;
     file.text().then(function (text) {
       data = JSON.parse(text);
       if (data.app !== "computelounge-3d-designer") { throw new Error("file"); }
-      list = core.clean(data.shapes);
+      list = core.clean(data.shapes, core.loadMeshes(data.meshes));
       return confirmLoss("Open " + file.name + "?");
     }).then(function (yes) {
       if (!yes) { return; }
@@ -265,8 +265,24 @@
         load(list, String(data.name || "my-design").slice(0, 60), data.plate);
         say("Opened " + file.name + ".");
       });
-    }).catch(function (e) { window.console.error(e); say("That file could not be opened. Choose a .json file that was saved from this tool.", true); });
+    }).catch(function (e) { window.console.error(e); say("That file could not be opened. Choose a .json file that was saved from this tool, or an STL file.", true); });
   });
+  const STL_PROBLEMS = {
+    file: "That file is not a working STL file.", big: "That STL file has too many triangles for this tool. The most it can open is 200,000.",
+    size: "That STL model is too big or too small. It must be between 0.1 mm and 2,000 mm.", gaps: "That STL model has gaps or crossed surfaces that could not be mended, so it cannot be opened here."
+  };
+  function addStl(file) {                 // an STL model is added to the design, so it can be joined to other shapes or cut
+    if (file.size > 60e6) { say(STL_PROBLEMS.big, true); return; }
+    if (!room(1)) { return; }
+    say("Opening " + file.name + "…");
+    file.arrayBuffer().then(function (buffer) { return new Promise(function (done) { setTimeout(function () { done(buffer); }, 30); }); }).then(function (buffer) {
+      const got = core.openStl(buffer, file.name.replace(/\.stl$/i, "").slice(0, 40) || "STL model"), place = freePlace(got.shape);
+      got.shape.pos[0] = place[0]; got.shape.pos[1] = place[1];
+      change(function () { shapes.push(got.shape); chosen = new Set([got.shape.id]); });
+      view.fit();
+      say("Added " + file.name + ": " + got.shape.size.map(function (v) { return round(v, 1); }).join(" × ") + " mm." + (got.filled ? " It had gaps in its surface, and these were closed. Check that it looks right." : ""));
+    }).catch(function (e) { window.console.warn(e); say(STL_PROBLEMS[e.message] || STL_PROBLEMS.file, true); });
+  }
   function loadFonts(list) {
     return Promise.all(core.fontsNeeded(list).map(function (name) {
       return fetch(new URL("cad-fonts/" + name + ".json", VENDOR)).then(function (r) { if (!r.ok) { throw new Error("font"); } return r.json(); }).then(function (d) { core.fonts[name] = d; });
