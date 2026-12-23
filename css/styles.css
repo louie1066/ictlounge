@@ -9478,6 +9478,11 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-app--young .bc-teach .bc-teach-skip { border-color: transparent; background: none; font-weight: 400; text-decoration: underline; }
 @media (max-width: 899px) { .bc-app--young.bc-app--lesson-row .bc-board { width: min(100%, 560px); } }
 @media (max-width: 420px) { .bc-app--young .bc-teach .bc-teach-row { gap: 4px; } .bc-app--young .bc-teach .bc-teach-row button { padding: 6px; } .bc-app--young .bc-teach .bc-teach-row svg { width: 20px; height: 20px; } .bc-app--young .bc-teach .bc-teach-row .bc-teach-skip { padding: 6px 4px; min-width: 44px; } .bc-app--young .bc-teach .bc-teach-row .bc-teach-next { padding: 6px 12px; } }     /* one row */
+/* Lessons about "When I tap" cards: a ring on the thing that is tapped */
+.bc-tap-ring { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; color: var(--bc-act); pointer-events: none; }
+.bc-tap-ring .bc-tap-ico { width: 80%; height: 80%; animation: bc-tap .6s ease-out infinite; }
+@keyframes bc-tap { from { transform: scale(.4); } to { transform: scale(1.1); opacity: .4; } }
+.bc-board .bc-point { outline-offset: -5px; }     /* inside the square: the edge of the snow cuts off anything outside it */
 .bc-point { outline: 5px solid #facc15; outline-offset: 2px; border-radius: 10px; }
 /* The block guide: a button above the blocks, and the list it opens */
 .bc-guide-btn { display: block; min-height: 44px; margin: 10px 0 0; padding: 6px 4px; border: 0; background: none; color: var(--link); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
