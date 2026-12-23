@@ -157,7 +157,7 @@
     {
      "type": "code",
      "title": "Find the mistake: a gate is missing",
-     "html": "<p>This circuit must do <strong>X = NOT (A AND B)</strong>. But every row is wrong.</p><ol><li>Read the expression. Which gate is missing?</li><li>Add the gate.</li><li>Join it between the AND gate and X.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Yum! That gate tasted like cheese.”</p></div><p>This circuit must do <strong>X = NOT (A AND B)</strong>. But every row is wrong.</p><ol><li>Read the expression. Which gate is missing?</li><li>Add the gate.</li><li>Join it between the AND gate and X.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -216,7 +216,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "NOT (L AND R)"
+      "answer": "NOT (L AND R)",
+      "scene": "beep"
      },
      "hint": "First check that both doors are closed. Then turn the answer around.",
      "checks": [
@@ -419,7 +420,7 @@
     {
      "type": "code",
      "title": "Find the mistake: NOT is in the wrong place",
-     "html": "<p>This circuit must do <strong>X = (NOT A) AND B</strong>. It has the right gates, but the NOT is in the wrong place.</p><ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Add a NOT gate again.</li><li>Join it between A and the AND gate.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “I moved one little gate. Nobody will see it!”</p></div><p>This circuit must do <strong>X = (NOT A) AND B</strong>. It has the right gates, but the NOT is in the wrong place.</p><ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Add a NOT gate again.</li><li>Join it between A and the AND gate.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -480,7 +481,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "(NOT L) AND N"
+      "answer": "(NOT L) AND N",
+      "scene": "shop"
      },
      "hint": "The word “not” is about the lock only. So only L goes through a NOT gate.",
      "checks": [
@@ -681,7 +683,7 @@
     {
      "type": "code",
      "title": "Find the mistake: NOT is on the wrong input",
-     "html": "<p>This circuit must do <strong>X = A OR (NOT B)</strong>. But the NOT gate is on the wrong input.</p><ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Join A straight to the OR gate.</li><li>Put a NOT gate between B and the OR gate.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Two inputs, one NOT. I picked the wrong one for you!”</p></div><p>This circuit must do <strong>X = A OR (NOT B)</strong>. But the NOT gate is on the wrong input.</p><ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Join A straight to the OR gate.</li><li>Put a NOT gate between B and the OR gate.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -742,7 +744,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "NOT (C OR G)"
+      "answer": "NOT (C OR G)",
+      "scene": "hotel"
      },
      "hint": "First ask if anyone is inside. Then turn the answer around.",
      "checks": [
@@ -956,7 +959,7 @@
     {
      "type": "code",
      "title": "Find the mistake: the wrong gate",
-     "html": "<p>This circuit must do <strong>X = (A AND B) AND C</strong>. But the lamp comes on too often.</p><ol><li>Tap <strong>C</strong> only. Is the lamp right?</li><li>Find the wrong gate. Delete it.</li><li>Add the right gate and join the wires.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Three checks are boring. With my gate, C is enough!”</p></div><p>This circuit must do <strong>X = (A AND B) AND C</strong>. But the lamp comes on too often.</p><ol><li>Tap <strong>C</strong> only. Is the lamp right?</li><li>Find the wrong gate. Delete it.</li><li>Add the right gate and join the wires.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -1018,7 +1021,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "(B AND D) AND S"
+      "answer": "(B AND D) AND S",
+      "scene": "coaster"
      },
      "hint": "Join two of the inputs first. Then join the result with the third input.",
      "checks": [
@@ -1222,7 +1226,7 @@
     {
      "type": "code",
      "title": "Find the mistake: the brackets moved",
-     "html": "<p>This circuit must do <strong>X = (A AND B) OR C</strong>. But it does A AND (B OR C).</p><ol><li>Read the brackets. Which gate must come first?</li><li>Delete both gates and start again.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “I picked up the brackets and ran. Catch me!”</p></div><p>This circuit must do <strong>X = (A AND B) OR C</strong>. But it does A AND (B OR C).</p><ol><li>Read the brackets. Which gate must come first?</li><li>Delete both gates and start again.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -1285,7 +1289,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "A AND (B OR C)"
+      "answer": "A AND (B OR C)",
+      "scene": "nightdoor"
      },
      "hint": "The button and the card belong together. Do that part first.",
      "checks": [
@@ -1566,7 +1571,8 @@
        "K",
        "C",
        "G"
-      ]
+      ],
+      "scene": "chest"
      },
      "hint": "The OR gate and G are the two inputs of the new gate.",
      "checks": [

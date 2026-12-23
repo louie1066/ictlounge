@@ -266,12 +266,12 @@ LESSONS = [
     fill("Tap the words to finish the expression and the sentences.", ["X = [[NOT]] A", "NOT has [[one]] input.", "If A = 0, then X = [[1]]."], ["two", "0", "WIRE"],
          "X = NOT A means that X is the opposite of A. NOT is the only gate with one input."),
     table("Fill in the truth table for X = NOT A.", "NOT A", "X is always the opposite of A. When A is 0, X is 1. When A is 1, X is 0."),
-    build("Find the mistake: the lamp is wrong", "<p>This circuit must do <strong>X = NOT A</strong>. But it has two NOT gates.</p>"
+    build("Find the mistake: the lamp is wrong", glitch("Hi, I am Glitch! I break circuits. One NOT gate is good, so I added one more.") + "<p>This circuit must do <strong>X = NOT A</strong>. But it has two NOT gates.</p>"
           "<p>The second NOT turns the signal back again. So X is the same as A.</p><ol><li>Tap one NOT gate. Tap <strong>Delete</strong>.</li><li>Join the wires again.</li></ol>",
           "NOT A", "Keep one NOT gate. It needs a wire from A, and a wire to X.", start="NOT (NOT A)",
           steps=["1. Tap one NOT gate, then tap Delete.", "2. Join the dot of A to the NOT gate that is left.", "3. Join the NOT gate to X."]),
     build("Your turn: a garden lamp", "<p>A garden lamp comes on when the sun is <strong>not</strong> up.</p><ul><li><strong>S</strong> = 1 when the sun is up.</li><li><strong>X</strong> = 1 when the lamp is on.</li></ul>"
-          "<p>Build the circuit. Then tap S to test it.</p>", "NOT S", "The lamp is the opposite of the sun. Which gate gives the opposite?"),
+          "<p>Build the circuit. Then tap S to test it.</p>", "NOT S", "The lamp is the opposite of the sun. Which gate gives the opposite?", scene="garden"),
     remember(2, "You know your first gate, and you can read its truth table.")]},
 
  {"id": "the-and-gate", "title": "The AND Gate", "summary": "Use a gate that needs both inputs to be 1, and find out why two inputs need four rows.", "steps": [
@@ -293,13 +293,13 @@ LESSONS = [
     fill("Tap the words to finish the expression and the sentences.", ["X = A [[AND]] B", "X is 1 only when [[both]] inputs are 1.", "Two inputs make [[4]] rows."], ["NOT", "one", "2"],
          "AND gives 1 only when both inputs are 1. Two inputs can be set in 4 ways, so there are 4 rows."),
     table("Fill in the truth table for X = A AND B.", "A AND B", "Only the last row gives 1, because only there are both inputs 1."),
-    build("Find the mistake: the wrong gate", "<p>This circuit must do <strong>X = A AND B</strong>. But the lamp comes on too often.</p>"
+    build("Find the mistake: the wrong gate", glitch("AND is so strict. I put in my favourite gate!") + "<p>This circuit must do <strong>X = A AND B</strong>. But the lamp comes on too often.</p>"
           "<ol><li>Tap the switches. Find a row that is wrong.</li><li>Tap the gate. Tap <strong>Delete</strong>.</li><li>Add the right gate and join the wires.</li></ol>",
           "A AND B", "Read the name on the gate. Is it the gate in the expression?", start="A OR B",
           steps=["1. Tap the OR gate, then tap Delete.", "2. Tap AND to add an AND gate.", "3. Join A and B to the AND gate.", "4. Join the AND gate to X."]),
     build("Your turn: a safe ride", "<p>A park ride starts when the gate is shut <strong>and</strong> the button is pressed.</p>"
           "<ul><li><strong>B</strong> = 1 when the button is pressed.</li><li><strong>G</strong> = 1 when the gate is shut.</li><li><strong>X</strong> = 1 when the ride starts.</li></ul><p>Build the circuit. Test all four rows.</p>",
-          "B AND G", "Both things must be true. Look for the small word in the story."),
+          "B AND G", "Both things must be true. Look for the small word in the story.", scene="ride"),
     remember(3, "You can use an AND gate and write four rows in the right order.")]},
 
  {"id": "the-or-gate", "title": "The OR Gate", "summary": "Use a gate that needs only one input to be 1, and compare it with AND.", "steps": [
@@ -319,13 +319,13 @@ LESSONS = [
     fill("Tap the words to finish the expression and the sentences.", ["X = A [[OR]] B", "X is 0 only when both inputs are [[0]].", "If both inputs are 1, X is [[1]]."], ["AND", "2", "NOT"],
          "OR gives 0 only when there is no 1 at all. When both inputs are 1, X is 1."),
     table("Fill in the truth table for X = A OR B.", "A OR B", "Every row with a 1 in it gives 1. Only the first row gives 0."),
-    build("Find the mistake: one gate too many", "<p>This circuit must do <strong>X = A OR B</strong>. But every row is wrong!</p>"
+    build("Find the mistake: one gate too many", glitch("You say yes, I say no! I changed every answer.") + "<p>This circuit must do <strong>X = A OR B</strong>. But every row is wrong!</p>"
           "<ol><li>Look at the gates. Which one should not be there?</li><li>Tap that gate. Tap <strong>Delete</strong>.</li><li>Join the wire again.</li></ol>",
           "A OR B", "The last gate changes every output to the opposite.", start="NOT (A OR B)",
           steps=["1. Tap the NOT gate, then tap Delete.", "2. Join the OR gate to X."]),
     build("Your turn: a car light", "<p>The light inside a car comes on when the left <strong>or</strong> right door is open.</p>"
           "<ul><li><strong>L</strong> = 1 when the left door is open.</li><li><strong>R</strong> = 1 when the right door is open.</li><li><strong>X</strong> = 1 when the light is on.</li></ul><p>Build the circuit. Test all four rows.</p>",
-          "L OR R", "One open door is enough. Look for the small word in the story."),
+          "L OR R", "One open door is enough. Look for the small word in the story.", scene="carlight"),
     remember(4, "You can use an OR gate, and you know how it is different from AND.")]},
 
  {"id": "which-gate-is-it", "title": "Which Gate Is It?", "summary": "Tell AND, OR and NOT apart from a symbol, a truth table or a story.", "steps": [
@@ -350,7 +350,7 @@ LESSONS = [
     fill("Match each shape with its gate.", ["Flat back, round front: [[AND]]", "Curved back, pointed front: [[OR]]", "Triangle, small circle: [[NOT]]"], ["LAMP", "WIRE"],
          "Look at the back first. A flat back is AND, a curved back is OR, and a triangle is NOT."),
     table("Read the symbol. Then fill in its truth table.", "A OR B", "The symbol has a curved back, so it is OR. X is 1 when one input is 1, or both are.", circuit=plain("A OR B", unnamed=True)),
-    build("Find the mistake: match the table", "<p>This circuit must match the truth table. At the moment it does not.</p><p>Work out which gate the table needs. Then change the gate.</p>",
+    build("Find the mistake: match the table", glitch("Your table and my circuit do not match. Oops!") + "<p>This circuit must match the truth table. At the moment it does not.</p><p>Work out which gate the table needs. Then change the gate.</p>",
           "A AND B", "Look at column X. It has only one 1, in the last row.", start="A OR B", circuit=only_table("A AND B"),
           steps=["1. The table is for AND. Tap the OR gate, then tap Delete.", "2. Tap AND to add an AND gate.", "3. Join A and B to the AND gate.", "4. Join the AND gate to X."]),
     build("Your turn: from table to circuit", "<p>Build a circuit with this truth table. You need only one gate.</p>", "A OR B", "X is 0 in only one row. Which gate does that?", circuit=only_table("A OR B")),
@@ -376,13 +376,13 @@ LESSONS = [
           title="Project: plan the night light", html="<ul><li><strong>D</strong> = 1 when it is dark.</li><li><strong>M</strong> = 1 when someone moves.</li><li><strong>X</strong> = 1 when the light is on.</li></ul>", project=True),
     build("Project 1 of 3: night light", "<p>The night light is on when it is dark <strong>and</strong> someone moves.</p>"
           "<ul><li><strong>D</strong> = 1 when it is dark.</li><li><strong>M</strong> = 1 when someone moves.</li><li><strong>X</strong> = 1 when the light is on.</li></ul><p>Build the circuit. Test every row with your table.</p>",
-          "D AND M", "Both things must be true.", project=True),
+          "D AND M", "Both things must be true.", scene="nightlight", project=True),
     build("Project 2 of 3: fan", "<p>The fan is on when the room is hot <strong>or</strong> the button is pressed.</p>"
           "<ul><li><strong>B</strong> = 1 when the button is pressed.</li><li><strong>H</strong> = 1 when the room is hot.</li><li><strong>X</strong> = 1 when the fan is on.</li></ul><p>Build the circuit. Test every row.</p>",
-          "B OR H", "One of them is enough.", project=True),
+          "B OR H", "One of them is enough.", scene="fan", project=True),
     build("Project 3 of 3: door alarm", "<p>The alarm is on when the door is <strong>not</strong> closed.</p>"
           "<ul><li><strong>C</strong> = 1 when the door is closed.</li><li><strong>X</strong> = 1 when the alarm is on.</li></ul><p>Build the circuit. Test both rows.</p>",
-          "NOT C", "The alarm does the opposite of C.", project=True),
+          "NOT C", "The alarm does the opposite of C.", scene="alarm", project=True),
     remember(6, "Your smart room works! You turned three stories into three circuits.")]},
 ]
 

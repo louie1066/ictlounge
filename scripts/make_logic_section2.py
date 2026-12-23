@@ -2,7 +2,7 @@
 Key words, Remember boxes and the project were approved by Mark (claude/logic-gates-basic-section2-proposal.md). Helpers, tests and the wording
 rule: see make_logic_section1.py. Diagrams: section_2 in make_logic_diagrams.py. Importing this file adds its key words, Remember points and alt
 text to the lists of Section 1 (Remember boxes 21 to 26), so the notes and diagrams scripts find them in one place."""
-from make_logic_section1 import T, REM, ALT, img, live, predict, plain, only_table, learn, quiz, true_false, fill, table, build, remember, save
+from make_logic_section1 import T, REM, ALT, glitch, img, live, predict, plain, only_table, learn, quiz, true_false, fill, table, build, remember, save
 
 T.update({
     "Working column": {"word": "Working column", "say": "An extra column in a truth table. It holds the output of a gate in the middle of the circuit. We call it P.", "eg": "P = A AND B"},
@@ -56,13 +56,13 @@ LESSONS = [
          "The AND gate comes first and gives P. Then the NOT gate changes P to its opposite."),
     table("P is filled in for you. Use it to fill in X.", "NOT (A AND B)", "X is the opposite of P in every row.", work=P_AND, work_given=True),
     table("Now fill in both columns for X = NOT (A AND B).", "NOT (A AND B)", "P is 1 only in the last row. X is the opposite of P, so X is 0 only in the last row.", work=P_AND),
-    build("Find the mistake: a gate is missing", "<p>This circuit must do <strong>X = NOT (A AND B)</strong>. But every row is wrong.</p>"
+    build("Find the mistake: a gate is missing", glitch("Yum! That gate tasted like cheese.") + "<p>This circuit must do <strong>X = NOT (A AND B)</strong>. But every row is wrong.</p>"
           "<ol><li>Read the expression. Which gate is missing?</li><li>Add the gate.</li><li>Join it between the AND gate and X.</li></ol>",
           "NOT (A AND B)", "The first word of the expression is NOT. Is there a NOT gate on the board?", start="A AND B", most=2,
           steps=["1. Tap NOT to add a NOT gate.", "2. Join the AND gate to the NOT gate.", "3. Join the NOT gate to X. The old wire goes away."]),
     build("Your turn: the car door beep", "<p>A car beeps when its two front doors are <strong>not both closed</strong>.</p>"
           "<ul><li><strong>L</strong> = 1 when the left door is closed.</li><li><strong>R</strong> = 1 when the right door is closed.</li><li><strong>X</strong> = 1 when the car beeps.</li></ul>"
-          "<p>Build the circuit. Then test all four rows.</p>", "NOT (L AND R)", "First check that both doors are closed. Then turn the answer around.", most=2),
+          "<p>Build the circuit. Then test all four rows.</p>", "NOT (L AND R)", "First check that both doors are closed. Then turn the answer around.", most=2, scene="beep"),
     remember(21, "You joined two gates and found the output one step at a time.")]},
 
  {"id": "where-the-not-goes", "title": "Where the NOT Goes", "summary": "Learn what brackets do, and see how moving a NOT gate changes the output.", "steps": [
@@ -81,13 +81,13 @@ LESSONS = [
     fill("Tap the words to finish each line.", ["X = (NOT A) AND B", "P = [[NOT]] A", "X = P [[AND]] B", "Work out the [[brackets]] first."], ["OR", "letters"],
          "The brackets hold NOT A, so P = NOT A. Then P goes into the AND gate with B."),
     table("Fill in both columns for X = (NOT A) AND B.", "(NOT A) AND B", "P is the opposite of A. X is 1 only when P and B are both 1.", work=["NOT A"]),
-    build("Find the mistake: NOT is in the wrong place", "<p>This circuit must do <strong>X = (NOT A) AND B</strong>. It has the right gates, but the NOT is in the wrong place.</p>"
+    build("Find the mistake: NOT is in the wrong place", glitch("I moved one little gate. Nobody will see it!") + "<p>This circuit must do <strong>X = (NOT A) AND B</strong>. It has the right gates, but the NOT is in the wrong place.</p>"
           "<ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Add a NOT gate again.</li><li>Join it between A and the AND gate.</li></ol>",
           "(NOT A) AND B", "Only A goes through the NOT gate. The AND gate goes straight to X.", start="NOT (A AND B)", most=2,
           steps=["1. Tap the NOT gate, then tap Delete.", "2. Join the AND gate to X.", "3. Tap NOT to add a NOT gate.", "4. Join A to the NOT gate.", "5. Join the NOT gate to the top dot of the AND gate."]),
     build("Your turn: a shop door", "<p>A shop door opens when it is <strong>not</strong> locked <strong>and</strong> someone is near.</p>"
           "<ul><li><strong>L</strong> = 1 when the door is locked.</li><li><strong>N</strong> = 1 when someone is near.</li><li><strong>X</strong> = 1 when the door opens.</li></ul>"
-          "<p>Build the circuit. Then test all four rows.</p>", "(NOT L) AND N", "The word \u201cnot\u201d is about the lock only. So only L goes through a NOT gate.", most=2),
+          "<p>Build the circuit. Then test all four rows.</p>", "(NOT L) AND N", "The word \u201cnot\u201d is about the lock only. So only L goes through a NOT gate.", most=2, scene="shop"),
     remember(22, "You can read brackets, and you put the NOT in the right place.")]},
 
  {"id": "or-with-not", "title": "OR with NOT", "summary": "Join an OR gate and a NOT gate in two ways, and compare the outputs.", "steps": [
@@ -107,13 +107,13 @@ LESSONS = [
          "The gate inside the brackets always comes first. NOT (0 OR 0) is NOT 0, and that is 1."),
     table("Fill in both columns for X = NOT (A OR B).", "NOT (A OR B)", "P is 0 only in the first row. So X is 1 only in the first row.", work=["A OR B"]),
     table("Fill in both columns for X = A OR (NOT B).", "A OR (NOT B)", "P is the opposite of B. X is 0 only when A is 0 and P is 0.", work=["NOT B"]),
-    build("Find the mistake: NOT is on the wrong input", "<p>This circuit must do <strong>X = A OR (NOT B)</strong>. But the NOT gate is on the wrong input.</p>"
+    build("Find the mistake: NOT is on the wrong input", glitch("Two inputs, one NOT. I picked the wrong one for you!") + "<p>This circuit must do <strong>X = A OR (NOT B)</strong>. But the NOT gate is on the wrong input.</p>"
           "<ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Join A straight to the OR gate.</li><li>Put a NOT gate between B and the OR gate.</li></ol>",
           "A OR (NOT B)", "Look inside the brackets. Which letter is next to NOT?", start="(NOT A) OR B", most=2,
           steps=["1. Tap the NOT gate, then tap Delete.", "2. Join A to the top dot of the OR gate.", "3. Tap NOT to add a NOT gate.", "4. Join B to the NOT gate.", "5. Join the NOT gate to the bottom dot of the OR gate."]),
     build("Your turn: the hotel sign", "<p>The \u201cFree\u201d sign is on when there is <strong>not</strong> a guest <strong>or</strong> a cleaner inside.</p>"
           "<ul><li><strong>C</strong> = 1 when a cleaner is inside.</li><li><strong>G</strong> = 1 when a guest is inside.</li><li><strong>X</strong> = 1 when the sign is on.</li></ul>"
-          "<p>Build the circuit. Then test all four rows.</p>", "NOT (C OR G)", "First ask if anyone is inside. Then turn the answer around.", most=2),
+          "<p>Build the circuit. Then test all four rows.</p>", "NOT (C OR G)", "First ask if anyone is inside. Then turn the answer around.", most=2, scene="hotel"),
     remember(23, "You joined OR and NOT in two ways, and you know how they are different.")]},
 
  {"id": "three-inputs", "title": "Three Inputs, Eight Rows", "summary": "Add a third input, list all eight rows in binary order and join three inputs with AND.", "steps": [
@@ -134,13 +134,13 @@ LESSONS = [
     fill("Tap the words to finish each line.", ["Three inputs make [[8]] rows.", "The first row is [[000]].", "The last row is [[111]]."], ["6", "001", "100"],
          "Count in binary from 000 to 111. That is 0 to 7, which is 8 rows."),
     table("Fill in P and X. The first two rows are done for you.", "(A AND B) AND C", "P is 1 in the last two rows. X is 1 only in the last row, where C is 1 too.", given=2, work=P_AND),
-    build("Find the mistake: the wrong gate", "<p>This circuit must do <strong>X = (A AND B) AND C</strong>. But the lamp comes on too often.</p>"
+    build("Find the mistake: the wrong gate", glitch("Three checks are boring. With my gate, C is enough!") + "<p>This circuit must do <strong>X = (A AND B) AND C</strong>. But the lamp comes on too often.</p>"
           "<ol><li>Tap <strong>C</strong> only. Is the lamp right?</li><li>Find the wrong gate. Delete it.</li><li>Add the right gate and join the wires.</li></ol>",
           "(A AND B) AND C", "All three inputs must be 1. So both gates are the same kind.", start=AB_C, most=2,
           steps=["1. Tap the OR gate, then tap Delete.", "2. Tap AND to add another AND gate.", "3. Join the first AND gate and C to the new AND gate.", "4. Join the new AND gate to X."]),
     build("Your turn: the roller coaster", "<p>The ride starts when the belt is closed, the bar is down <strong>and</strong> Start is pressed.</p>"
           "<ul><li><strong>B</strong> = 1 when the belt is closed.</li><li><strong>D</strong> = 1 when the bar is down.</li><li><strong>S</strong> = 1 when Start is pressed.</li><li><strong>X</strong> = 1 when the ride starts.</li></ul>"
-          "<p>Build the circuit with two gates.</p>", "(B AND D) AND S", "Join two of the inputs first. Then join the result with the third input.", most=2),
+          "<p>Build the circuit with two gates.</p>", "(B AND D) AND S", "Join two of the inputs first. Then join the result with the third input.", most=2, scene="coaster"),
     remember(24, "You can list eight rows in order, and you can join three inputs.")]},
 
  {"id": "and-with-or", "title": "AND with OR", "summary": "Mix AND and OR in one circuit, and see how moving the brackets changes the output.", "steps": [
@@ -161,12 +161,12 @@ LESSONS = [
          "A AND B is in brackets, so it gives P. Then P goes into the OR gate with C."),
     table("Fill in P and X. The first two rows are done for you.", AB_C, "P is 1 in the last two rows. X is 1 when P is 1, when C is 1, or both.", given=2, work=P_AND),
     table("P is filled in for you. Use A and P to fill in X.", A_BC, "X = A AND P. So X can be 1 only in the last four rows, where A is 1.", work=["B OR C"], work_given=True),
-    build("Find the mistake: the brackets moved", "<p>This circuit must do <strong>X = (A AND B) OR C</strong>. But it does A AND (B OR C).</p>"
+    build("Find the mistake: the brackets moved", glitch("I picked up the brackets and ran. Catch me!") + "<p>This circuit must do <strong>X = (A AND B) OR C</strong>. But it does A AND (B OR C).</p>"
           "<ol><li>Read the brackets. Which gate must come first?</li><li>Delete both gates and start again.</li></ol>",
           AB_C, "A and B go into the AND gate. C goes into the last gate.", start=A_BC, most=2),
     build("Your turn: a night door", "<p>At night, a shop door opens with a button <strong>or</strong> a card. It works only when the alarm is off.</p>"
           "<ul><li><strong>A</strong> = 1 when the alarm is off.</li><li><strong>B</strong> = 1 when the button is pressed.</li><li><strong>C</strong> = 1 when the card is right.</li><li><strong>X</strong> = 1 when the door opens.</li></ul>"
-          "<p>Build the circuit. Then test the rows.</p>", A_BC, "The button and the card belong together. Do that part first.", most=2),
+          "<p>Build the circuit. Then test the rows.</p>", A_BC, "The button and the card belong together. Do that part first.", most=2, scene="nightdoor"),
     remember(25, "You can mix AND and OR, and you know why brackets matter.")]},
 
  {"id": "treasure-chest", "title": "Quiz and Project: Treasure Chest", "summary": "Check what you know about pairs of gates, then build the lock of a treasure chest.", "steps": [
@@ -191,7 +191,7 @@ LESSONS = [
           "<ul><li><strong>C</strong> = 1 when the code is right.</li><li><strong>K</strong> = 1 when you have the key.</li></ul>", "K OR C", "One of them is enough. This part needs one gate.", order="KC", project=True),
     build("Project 2 of 3: add the guard", "<p>Now add the guard. The chest opens with the key or the code, <strong>and</strong> the guard must be away.</p>" + CHEST_KEY +
           "<p>The first gate is on the board. Add one more gate to make <strong>X = (K OR C) AND G</strong>.</p>",
-          CHEST, "The OR gate and G are the two inputs of the new gate.", start="K OR C", most=2, order="KCG", project=True,
+          CHEST, "The OR gate and G are the two inputs of the new gate.", start="K OR C", most=2, order="KCG", scene="chest", project=True,
           steps=["1. Tap AND to add an AND gate.", "2. Join the OR gate to the AND gate.", "3. Join G to the other dot of the AND gate.", "4. Join the AND gate to X. The old wire goes away."]),
     table("Fill in the truth table for your chest.", CHEST, "The chest opens in three rows: 011, 110 and 111. In each one, the guard is away and you have the key, the code or both.",
           title="Project 3 of 3: test the chest", work=["K OR C"], html=CHEST_KEY, circuit=plain(CHEST, work=["K OR C"], order=["K", "C", "G"]), project=True),

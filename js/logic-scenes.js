@@ -5,7 +5,7 @@
    One entry in SCENES:
      say    what each letter means in words, for 0 and for 1. The words are shown under the picture, so colour and movement are never the only sign
      art    the picture (320 x 140). data-when="L !M X" shows a part only when L is 1, M is 0 and X is 1. No output yet counts as 0
-            class "lbs-go" with style "--go:translateY(-60px)" moves a part when X is 1. class "lbs-spin", "lbs-wobble" moves it all the time while X is 1
+            class "lbs-go" with style "--go:translateY(-60px)" moves a part when X is 1. class "lbs-spin" or "lbs-wobble" moves it all the time while X is 1
    Visitors who ask for less movement see the same pictures without the movement (css .lbs). The letters must be the inputs of the circuit;
    scripts/test_logic_engine.js checks this. */
 (function () {
@@ -99,6 +99,182 @@
         rect(98, 72, 124, 54, "#475569", 'rx="6" stroke="' + INK + '" stroke-width="3"') + ["A", "B", "C"].map(function (n, k) { var x = 124 + k * 36; return either(n, rect(x - 13, 84, 26, 30, "#f8fafc", 'rx="4"') + word(x, 107, "0", 22), rect(x - 13, 84, 26, 30, "#bbf7d0", 'rx="4"') + word(x, 107, "1", 22, "#14532d")) + word(x, 82, n, 11, "#ffffff"); }).join("") +
         when("!X", rect(92, 56, 136, 17, "#64748b", 'rx="6" stroke="' + INK + '" stroke-width="3"')) + when("X", '<g transform="rotate(-24 226 72)">' + rect(226, 56, 80, 14, "#64748b", 'rx="6" stroke="' + INK + '" stroke-width="3"') + "</g>")
     }
+  };
+
+  /* ---- Sections 1 to 3 ---- */
+
+  var NONE = 'stroke="none"';
+  function tag(x, y, name) { return either(name, dot(x, y, 11, "#ffffff") + word(x, y + 5, name, 14), dot(x, y, 11, "#bbf7d0", 'stroke="#15803d" stroke-width="3"') + word(x, y + 5, name, 14, "#14532d")); }   // the letter of an input: white for 0, green for 1
+  function oval(x, y, rx, ry, fill, more) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill + '" ' + (more || 'stroke="' + INK + '" stroke-width="2"') + "/>"; }
+  function eyes(x, y, gap) { return dot(x - gap, y, 1.6, INK, NONE) + dot(x + gap, y, 1.6, INK, NONE); }
+  function go(move, art) { return '<g class="lbs-go" style="--go:translate(' + move + ')">' + art + "</g>"; }
+  function moves(kind, art) { return '<g class="lbs-' + kind + '">' + art + "</g>"; }
+  function glow(d, more) { return '<path d="' + d + '" fill="#fde047" opacity="' + (more || ".45") + '"/>'; }
+  function person(x, y, shirt, hair) {   // no arm on the right when the scene draws its own
+    return line("M" + (x - 5) + " " + (y + 40) + "V126M" + (x + 5) + " " + (y + 40) + "V126", INK, 9) + line("M" + (x - 5) + " " + (y + 40) + "V126M" + (x + 5) + " " + (y + 40) + "V126", "#334155", 6) + line("M" + (x - 11) + " " + (y + 24) + "l-6 20", INK, 9) + line("M" + (x - 11) + " " + (y + 24) + "l-6 20", shirt, 6) +
+      line("M" + (x - 10) + " " + (y + 48) + "V" + (y + 24) + "q0 -9 10 -9t10 9V" + (y + 48) + "Z", INK, 2, shirt) + dot(x, y, 14, "#fcd9b6") + line("M" + (x - 14) + " " + (y - 1) + "a14 14 0 0 1 28 0q-14 -9 -28 0z", INK, 2, hair) + eyes(x, y + 2, 5);
+  }
+  function arm(x, y, move, shirt) { return line("M" + x + " " + y + move, INK, 9) + line("M" + x + " " + y + move, shirt, 6); }
+  function button(x, y, name) { return rect(x - 17, y - 17, 34, 34, "#475569", 'rx="6" stroke="' + INK + '" stroke-width="2"') + either(name, dot(x, y, 11, "#ef4444"), dot(x, y, 9, "#22c55e", 'stroke="#ffffff" stroke-width="3"')); }
+  function heat(x, y, name) {   // a thermometer: blue and low for one value, red and high for the other
+    return rect(x - 6, y, 12, 52, "#ffffff", 'rx="6" stroke="' + INK + '" stroke-width="2"') + when(name[0], rect(x - 3, y + 36, 6, 18, "#2563eb", NONE) + dot(x, y + 56, 9, "#2563eb")) + when(name[1], rect(x - 3, y + 8, 6, 46, "#dc2626", NONE) + dot(x, y + 56, 9, "#dc2626"));
+  }
+  function note(x, y) { return line("M" + x + " " + y + "v-18l14 -4v18", "#db2777", 3) + oval(x - 4, y, 5, 4, "#db2777", NONE) + oval(x + 10, y - 4, 5, 4, "#db2777", NONE); }
+
+  // A car from behind, so its left door is on the left. open: the rules for an open door on each side
+  function car(colour, inside, open) {
+    return when(open[0], line("M94 78L56 68V108L94 112Z", INK, 2, colour) + line("M88 80L62 73V88L88 92Z", INK, 2, "#e0f2fe")) + when(open[1], line("M226 78L264 68V108L226 112Z", INK, 2, colour) + line("M232 80L258 73V88L232 92Z", INK, 2, "#e0f2fe")) +
+      rect(102, 112, 24, 20, "#0f172a", 'rx="4"') + rect(194, 112, 24, 20, "#0f172a", 'rx="4"') + line("M104 78L117 40H203L216 78Z", INK, 2, colour) + inside +
+      rect(90, 76, 140, 42, colour, 'rx="10" stroke="' + INK + '" stroke-width="2"') + rect(98, 84, 18, 11, "#dc2626") + rect(204, 84, 18, 11, "#dc2626");
+  }
+  var REAR = "M113 72L122 45H198L207 72Z";   // the back window
+
+  SCENES.garden = {
+    say: { S: ["The sun is down.", "The sun is up."], X: ["The lamp is off. The hedgehog sleeps.", "The lamp is on. The hedgehog can read!"] },
+    art: either("S", sky("#1e293b", "#14532d") + dot(272, 28, 15, "#fef9c3", NONE) + dot(279, 23, 13, "#1e293b", NONE) + [[30, 20], [150, 16], [200, 40], [232, 18]].map(function (p) { return dot(p[0], p[1], 1.8, "#fef9c3", NONE); }).join(""),
+      sky("#bae6fd", "#22c55e") + dot(272, 28, 15, "#facc15") + line("M272 6V2M294 28h5M250 28h-5M288 12l4 -4M256 12l-4 -4", "#ca8a04", 3)) + tag(272, 64, "S") +
+      when("X", glow("M82 34L24 124H216Z")) + line("M82 122V48", "#64748b", 6) + line("M66 48L73 24H91L98 48Z", INK, 2, "#64748b") + when("X", line("M66 48L73 24H91L98 48Z", INK, 2, "#fde047")) + line("M64 22H100", INK, 5) +
+      line("M150 122" + Array.from({ length: 15 }, function (_, k) { var a = Math.PI * (1 + (k + 1) / 16), r = k % 2 ? 26 : 34; return "L" + (182 + r * Math.cos(a)).toFixed(1) + " " + (120 + r * Math.sin(a)).toFixed(1); }).join("") + "L214 122Z", INK, 2, "#92400e") +
+      oval(154, 112, 14, 10, "#fcd9b6") + dot(141, 110, 3.5, INK, NONE) +
+      when("!X", line("M150 108q3 3 6 0", INK, 2) + word(134, 90, "z", 13, "#64748b") + word(145, 76, "z", 18, "#64748b")) + when("X", dot(153, 108, 2, INK, NONE) + line("M146 116q4 3 8 0", INK, 2) + line("M108 100q8 -5 13 0q5 -5 13 0v18q-8 -5 -13 0q-5 -5 -13 0zM121 100v18", INK, 2, "#ffffff") + line("M112 105h5M112 110h5M125 105h5M125 110h5", "#64748b", 1.5))
+  };
+
+  SCENES.ride = {
+    say: { B: ["The button is not pressed.", "The button is pressed."], G: ["The gate is open.", "The gate is shut."], X: ["The ride waits.", "Wheee! The ride starts."] },
+    art: sky("#bae6fd", "#4ade80") + line("M160 60L132 118M160 60L188 118", "#475569", 6) + moves("spin", dot(160, 60, 44, "none", 'stroke="#7c3aed" stroke-width="5"') +
+      line([0, 1, 2].map(function (k) { var a = k * Math.PI / 3, x = 44 * Math.cos(a), y = 44 * Math.sin(a); return "M" + (160 - x).toFixed(1) + " " + (60 - y).toFixed(1) + "L" + (160 + x).toFixed(1) + " " + (60 + y).toFixed(1); }).join(""), "#7c3aed", 3) +
+      [0, 1, 2, 3, 4, 5].map(function (k) { var a = k * Math.PI / 3; return dot((160 + 44 * Math.cos(a)).toFixed(1), (60 + 44 * Math.sin(a)).toFixed(1), 10, ["#ef4444", "#facc15", "#22c55e", "#3b82f6", "#ec4899", "#f97316"][k]); }).join("")) +
+      dot(160, 60, 15, "#fde047") + eyes(160, 57, 5) + when("!X", line("M154 66h12", INK, 2)) + when("X", line("M152 62q8 12 16 0z", INK, 2, "#7f1d1d")) +
+      button(44, 98, "B") + tag(44, 66, "B") + either("G", line("M240 84L226 78V122L240 112M240 95L226 91", "#b45309", 4), line("M240 86H296M240 106H296M254 86V106M268 86V106M282 86V106", "#b45309", 4)) + rect(236, 76, 7, 42, "#78350f") + rect(294, 76, 7, 42, "#78350f") + tag(268, 58, "G")
+  };
+
+  SCENES.carlight = {
+    say: { L: ["Left door closed.", "Left door open."], R: ["Right door closed.", "Right door open."], X: ["It is dark in the car.", "The light is on. A dog is in your seat!"] },
+    art: sky("#1e293b", "#475569") + dot(30, 24, 11, "#fef9c3", NONE) + car("#ef4444", when("!X", line(REAR, INK, 2, "#0f172a")) + when("X", line(REAR, INK, 2, "#fde68a") + dot(160, 47, 4, "#facc15") + line("M146 72q0 -20 14 -20t14 20z", INK, 2, "#b45309") + oval(146, 62, 5, 9, "#78350f") + oval(174, 62, 5, 9, "#78350f") + eyes(160, 61, 5) + dot(160, 67, 3, INK, NONE)), ["L", "R"]) +
+      rect(138, 98, 44, 14, "#fef9c3") + word(160, 109, "WOOF", 11) + tag(36, 88, "L") + tag(284, 88, "R")
+  };
+
+  SCENES.nightlight = {
+    say: { D: ["It is not dark.", "It is dark."], M: ["Nobody moves.", "Someone moves."], X: ["The night light is off.", "The night light is on. Now you can find the biscuits!"] },
+    art: either("D", sky("#fef3c7", "#d6a77a"), sky("#312e81", "#1e1b4b")) + when("X", dot(206, 92, 66, "#f59e0b", 'opacity=".35"') + dot(206, 92, 42, "#fde68a", 'opacity=".45"')) + either("D", rect(20, 12, 48, 40, "#7dd3fc", 'stroke="#78350f" stroke-width="4"') + dot(54, 26, 7, "#facc15", NONE), rect(20, 12, 48, 40, "#0f172a", 'stroke="#78350f" stroke-width="4"') + dot(54, 26, 7, "#fef9c3", NONE)) + tag(88, 30, "D") +
+      rect(14, 76, 8, 46, "#78350f") + rect(20, 98, 86, 18, "#f8fafc") + oval(38, 94, 15, 7, "#e2e8f0") + when("!M", dot(40, 84, 12, "#fcd9b6") + line("M28 83a12 12 0 0 1 24 0q-12 -8 -24 0z", INK, 2, "#7c2d12") + line("M33 87q2 2 4 0M43 87q2 2 4 0", INK, 1.5) + line("M52 114V96q26 -18 54 4V114Z", INK, 2, "#60a5fa")) +
+      when("M", line("M60 114V104q24 -8 46 2V114Z", INK, 2, "#60a5fa") + person(152, 60, "#22c55e", "#7c2d12") + either("X", line("M148 68h8", INK, 2), line("M147 67q5 6 10 0", INK, 2)) + arm(162, 86, "l17 -8", "#22c55e")) + tag(118, 72, "M") +
+      rect(200, 96, 12, 20, "#fef3c7") + line("M184 98a22 20 0 0 1 44 0z", INK, 2, "#64748b") + when("X", line("M184 98a22 20 0 0 1 44 0z", INK, 2, "#fb7185") + dot(198, 90, 3.5, "#ffffff", NONE) + dot(212, 88, 4, "#ffffff", NONE)) +
+      rect(252, 90, 58, 7, "#b45309") + rect(258, 97, 6, 20, "#b45309") + rect(298, 97, 6, 20, "#b45309") + rect(266, 60, 30, 30, "#e0f2fe", 'rx="5" stroke="' + INK + '" stroke-width="2"') + rect(270, 52, 22, 8, "#ef4444") + dot(275, 80, 6, "#d97706") + dot(287, 80, 6, "#d97706") + dot(281, 71, 6, "#d97706")
+  };
+
+  SCENES.fan = {
+    say: { B: ["The button is not pressed.", "The button is pressed."], H: ["The room is cool.", "The room is hot."], X: ["The fan is still.", "Whoosh! Your hat flies away."] },
+    art: either("H", sky("#e0f2fe", "#94a3b8"), sky("#fed7aa", "#c2410c")) + button(32, 98, "B") + tag(32, 66, "B") + line("M96 116V84", "#475569", 7) + rect(74, 112, 44, 8, "#475569", 'rx="4"') +
+      moves("spin", dot(96, 52, 34, "#f8fafc", 'stroke="#475569" stroke-width="4"') + oval(96, 36, 8, 14, "#38bdf8") + oval(96, 68, 8, 14, "#38bdf8") + oval(80, 52, 14, 8, "#38bdf8") + oval(112, 52, 14, 8, "#38bdf8")) + dot(96, 52, 6, "#475569") +
+      when("X", line("M140 34q10 -7 20 0t20 0M140 56q10 -7 20 0t20 0M140 78q10 -7 20 0t20 0", "#0284c7", 3)) + person(214, 64, "#a855f7", "#111827") + either("X", arm(225, 88, "l6 20", "#a855f7"), arm(225, 88, "l14 -20", "#a855f7")) + when("!X", line("M209 73h10", INK, 2)) + when("X", oval(214, 73, 4, 4, "#7f1d1d")) + when("H", line("M196 60l-3 6M232 60l3 6M194 74l-3 6", "#0284c7", 4)) +
+      go("34px,-22px", moves("wobble", oval(214, 52, 23, 5, "#facc15") + line("M202 51v-8q12 -10 24 0v8z", INK, 2, "#facc15"))) + heat(290, 14, ["!H", "H"]) + tag(290, 98, "H")
+  };
+
+  SCENES.alarm = {
+    say: { C: ["The door is open.", "The door is closed."], X: ["The alarm is quiet.", "Wee-oo! The alarm is on."] },
+    art: sky("#e2e8f0", "#b45309") + rect(112, 14, 80, 104, "#1e293b", 'stroke="#78350f" stroke-width="5"') +
+      when("!C", dot(174, 32, 7, "#fef9c3", NONE) + line("M134 116V94a18 18 0 0 1 36 0v22z", INK, 2, "#94a3b8") + line("M138 54l-2 -14l12 7M166 54l2 -14l-12 7", INK, 2, "#64748b") + oval(152, 62, 20, 16, "#cbd5e1") + oval(144, 60, 8, 6, INK, NONE) + oval(160, 60, 8, 6, INK, NONE) + dot(144, 60, 3, "#ffffff", NONE) + dot(160, 60, 3, "#ffffff", NONE) + dot(152, 68, 3, INK, NONE) +
+        line("M112 14L82 22V130L112 118Z", INK, 2, "#d97706") + dot(89, 78, 3.5, "#facc15")) +
+      when("!C !X", line("M136 98l10 4M168 98l-6 4", "#64748b", 7) + line("M144 90h24l-12 24z", INK, 2, "#fbbf24") + dot(153, 96, 3, "#dc2626", NONE) + dot(160, 97, 3, "#dc2626", NONE)) +
+      when("!C X", oval(152, 74, 3.5, 3.5, "#7f1d1d") + line("M136 98l-14 -18M168 98l14 -18", "#64748b", 7) + '<g transform="rotate(150 156 110)">' + line("M144 98h24l-12 24z", INK, 2, "#fbbf24") + "</g>") +
+      when("C", rect(113, 15, 78, 102, "#d97706") + rect(124, 26, 56, 34, "#fbbf24") + rect(124, 72, 56, 34, "#fbbf24") + dot(182, 66, 4, "#facc15")) + tag(56, 66, "C") +
+      rect(236, 42, 36, 12, "#475569") + either("X", line("M240 42v-8a14 14 0 0 1 28 0v8z", INK, 2, "#94a3b8"), moves("flash", line("M240 42v-8a14 14 0 0 1 28 0v8z", INK, 2, "#dc2626") + line("M228 34h-10M280 34h10M234 18l-7 -7M274 18l7 -7M254 12v-8", "#dc2626", 4)) + word(254, 82, "WEE-OO!", 17, "#b91c1c"))
+  };
+
+  SCENES.beep = {
+    say: { L: ["Left door open.", "Left door closed."], R: ["Right door open.", "Right door closed."], X: ["The car is quiet. The goose sleeps.", "BEEP! The goose jumps."] },
+    art: sky("#bae6fd", "#94a3b8") + car("#14b8a6", line(REAR, INK, 2, "#0f766e"), ["!L", "!R"]) + rect(138, 98, 44, 14, "#fef9c3") + word(160, 109, "HONK", 11) + tag(36, 88, "L") + tag(284, 88, "R") +
+      go("0,-7px", oval(156, 31, 18, 9, "#ffffff") + line("M140 30l-9 -5l3 9z", INK, 2, "#ffffff") + when("!X", dot(170, 27, 6, "#ffffff") + line("M175 28l8 2l-8 2z", INK, 1.5, "#f97316") + line("M168 27q2 2 4 0", INK, 1.5)) + when("X", line("M170 28V16", INK, 9) + line("M170 28V16", "#ffffff", 6) + dot(171, 14, 6, "#ffffff") + line("M176 11l9 -2l-7 5l7 4l-9 -1z", INK, 1.5, "#f97316") + dot(172, 12, 1.6, INK, NONE) + line("M150 28l-8 -14l16 10z", INK, 2, "#e2e8f0"))) +
+      when("!X", word(192, 22, "z", 13, "#475569") + word(202, 13, "z", 17, "#475569")) + when("X", word(62, 40, "BEEP!", 22, "#b91c1c") + word(260, 40, "BEEP!", 22, "#b91c1c"))
+  };
+
+  SCENES.shop = {
+    say: { L: ["The door is not locked.", "The door is locked."], N: ["Nobody is near.", "Someone is near."], X: ["The shop door is closed.", "Swish! The door opens. Doughnuts!"] },
+    art: sky("#e0f2fe", "#94a3b8") + rect(116, 38, 88, 80, "#fef3c7") + rect(120, 72, 80, 5, "#b45309") + rect(120, 104, 80, 5, "#b45309") + [[136, 62, "#ec4899"], [160, 62, "#7c2d12"], [184, 62, "#38bdf8"], [148, 94, "#facc15"], [172, 94, "#ec4899"]].map(function (d) { return dot(d[0], d[1], 7, "none", 'stroke="' + INK + '" stroke-width="8"') + dot(d[0], d[1], 7, "none", 'stroke="' + d[2] + '" stroke-width="5"'); }).join("") +
+      go("-36px,0", rect(116, 38, 44, 80, "#7dd3fc") + line("M124 60l18 -14M124 72l30 -23", "#e0f2fe", 3) + rect(150, 74, 5, 18, "#475569")) + go("36px,0", rect(160, 38, 44, 80, "#7dd3fc") + line("M170 60l18 -14M170 72l28 -22", "#e0f2fe", 3) + rect(165, 74, 5, 18, "#475569")) +
+      rect(74, 20, 42, 98, "#fb923c") + rect(204, 20, 42, 98, "#fb923c") + rect(74, 6, 172, 32, "#7c2d12") + word(160, 29, "DOUGHNUTS", 18, "#fef3c7") +
+      either("L", line("M88 66v-8a7 7 0 0 1 14 0", INK, 4), line("M88 72v-14a7 7 0 0 1 14 0v14", INK, 4)) + rect(83, 66, 24, 18, "#facc15", 'rx="3" stroke="' + INK + '" stroke-width="2"') + tag(95, 101, "L") +
+      when("N", person(276, 64, "#ec4899", "#7c2d12") + when("!X", line("M271 73h10", INK, 2) + arm(287, 88, "l6 20", "#ec4899")) + when("X", arm(287, 88, "l12 -20", "#ec4899") + line("M269 70q7 9 14 0z", INK, 2, "#7f1d1d"))) + tag(276, 32, "N")
+  };
+
+  SCENES.hotel = {
+    say: { C: ["No cleaner.", "A cleaner is inside."], G: ["No guest.", "A guest is inside."], X: ["The sign is off. The snail waits.", "The sign is on. The snail runs in!"] },
+    art: sky("#1e3a8a", "#475569") + rect(12, 10, 192, 108, "#fde68a", 'stroke="#78350f" stroke-width="5"') + rect(20, 72, 8, 44, "#78350f") + rect(26, 96, 94, 18, "#ffffff") + oval(46, 92, 16, 7, "#e2e8f0") +
+      when("G", line("M38 88v-14q0 -8 10 -8h10l26 8q8 6 0 12z", INK, 2, "#22c55e") + dot(50, 66, 6, "#22c55e") + dot(50, 65, 3, "#ffffff", NONE) + dot(51, 65, 1.6, INK, NONE) + line("M58 84l4 -5l4 5l4 -5l4 5l4 -5l4 5", INK, 1.5, "#ffffff") + line("M72 114V94q24 -14 48 2V114Z", INK, 2, "#ef4444")) + when("!G", line("M66 114V100q28 -5 54 0V114Z", INK, 2, "#ef4444")) + tag(36, 34, "G") +
+      when("C", person(160, 58, "#0ea5e9", "#f97316") + line("M155 67q5 4 10 0", INK, 2) + line("M186 40V108", "#92400e", 4) + line("M176 116l4 -12h12l4 12z", INK, 2, "#e2e8f0") + arm(170, 83, "l15 -4", "#0ea5e9")) + tag(130, 34, "C") +
+      rect(222, 14, 86, 34, "#0f172a", 'rx="6" stroke="#94a3b8" stroke-width="3"') + either("X", word(265, 40, "FREE", 25, "#475569"), rect(222, 14, 86, 34, "#14532d", 'rx="6" stroke="#4ade80" stroke-width="4"') + word(265, 40, "FREE", 25, "#bbf7d0")) +
+      go("-60px,0", line("M240 118q-2 -8 8 -9h44q8 2 12 9z", INK, 2, "#bef264") + line("M247 112V94", INK, 9) + line("M247 112V94", "#bef264", 6) + line("M244 92l-4 -11M250 92l3 -11", "#bef264", 3) + dot(240, 80, 3, "#ffffff") + dot(253, 80, 3, "#ffffff") + either("X", line("M243 98h5", INK, 2), line("M242 97q3 4 7 0", INK, 2)) + dot(276, 98, 15, "#f97316") + line("M276 98q5 -5 5 2t-9 4t-5 -11t15 -2", INK, 2) + rect(264, 66, 24, 17, "#92400e") + line("M271 66v-5h10v5", INK, 2)) + when("X", line("M242 88h18M238 98h28M244 108h16", "#e2e8f0", 3))
+  };
+
+  SCENES.coaster = {
+    say: { B: ["Belt open.", "Belt closed."], D: ["Bar up.", "Bar down."], S: ["Start is not pressed.", "Start is pressed."], X: ["The ride waits.", "Aaaah! Here we go!"] },
+    art: sky("#bae6fd", "#4ade80") + dot(272, 64, 40, "none", 'stroke="#94a3b8" stroke-width="6"') + line("M72 110H320M90 110V130M150 110V130M210 110V130M272 110V130", "#64748b", 5) + button(34, 98, "S") + tag(34, 66, "S") +
+      when("X", line("M66 60h22M58 76h26M66 92h18", "#475569", 3)) +
+      go("24px,0", moves("wobble", oval(142, 66, 24, 18, "#f8fafc") + when("B", line("M124 58L158 78", "#ea580c", 7)) + when("!B", line("M120 66l-10 10", "#ea580c", 6) + rect(104, 74, 9, 7, "#94a3b8")) +
+        [[126, 30], [134, 20], [147, 18], [158, 25], [160, 38], [124, 42]].map(function (p) { return dot(p[0], p[1], 9, "#f8fafc"); }).join("") + oval(143, 36, 14, 15, "#475569") + dot(138, 31, 4, "#ffffff", NONE) + dot(149, 31, 4, "#ffffff", NONE) + eyes(144, 31, 5.5) +
+        when("!X", line("M139 43h9", "#ffffff", 2)) + when("X", oval(144, 43, 5, 5, "#fca5a5") + line("M122 60l-14 -20M162 60l14 -20", INK, 7) + line("M122 60l-14 -20M162 60l14 -20", "#f8fafc", 4)) +
+        rect(98, 76, 94, 26, "#ef4444", 'rx="10" stroke="' + INK + '" stroke-width="2"') + star(116, 89, 8) + dot(116, 105, 6, INK) + dot(174, 105, 6, INK) + either("D", line("M186 80L198 40H186", "#1d4ed8", 6), line("M186 80V70H120", "#1d4ed8", 6)))) +
+      tag(100, 24, "B") + tag(216, 24, "D")
+  };
+
+  SCENES.nightdoor = {
+    say: { A: ["The alarm is on.", "The alarm is off."], B: ["Button not pressed.", "Button pressed."], C: ["The card is wrong.", "The card is right."], X: ["The door is closed.", "Creak! The shop bat says hello."] },
+    art: sky("#1e1b4b", "#334155") + dot(296, 22, 12, "#fef9c3", NONE) + dot(20, 30, 1.8, "#fef9c3", NONE) + dot(38, 60, 1.8, "#fef9c3", NONE) + rect(56, 2, 212, 116, "#9a3412") + rect(110, 10, 90, 108, "#fef3c7", 'stroke="' + INK + '" stroke-width="4"') +
+      line("M140 62q-20 -16 -24 4q8 -4 12 4q6 -4 12 2zM170 62q20 -16 24 4q-8 -4 -12 4q-6 -4 -12 2z", INK, 2, "#6d28d9") + line("M145 50l-3 -14l10 8M165 50l3 -14l-10 8", INK, 2, "#7c3aed") + dot(155, 58, 17, "#7c3aed") + dot(149, 54, 4, "#ffffff", NONE) + dot(161, 54, 4, "#ffffff", NONE) + eyes(155, 54, 6) + line("M147 63q8 7 16 0", "#ffffff", 2) + line("M150 65l2 5l2 -4M157 66l2 4l2 -5", "#ffffff", 1.5, "#ffffff") +
+      rect(112, 84, 86, 32, "#b45309") + rect(168, 66, 12, 18, "#ffffff") + rect(168, 71, 12, 7, "#38bdf8", NONE) +
+      '<g class="lbs-door">' + rect(113, 13, 84, 104, "#0f766e") + rect(124, 24, 62, 40, "#134e4a") + word(155, 49, "NIGHT", 16, "#fef9c3") + dot(186, 78, 5, "#facc15") + "</g>" +
+      either("A", moves("flash", line("M72 34v-8a11 11 0 0 1 22 0v8z", INK, 2, "#ef4444") + line("M66 14l-4 -4M100 14l4 -4M83 9V5", "#fca5a5", 3)), line("M72 34v-8a11 11 0 0 1 22 0v8z", INK, 2, "#94a3b8")) + rect(68, 34, 30, 8, INK, NONE) + tag(83, 62, "A") +
+      button(222, 30, "B") + tag(253, 30, "B") + rect(207, 60, 30, 46, "#334155", 'rx="4" stroke="' + INK + '" stroke-width="2"') + either("C", rect(212, 66, 20, 12, "#fecaca") + line("M218 69l7 6m0 -6l-7 6", "#b91c1c", 2), rect(212, 66, 20, 12, "#bbf7d0") + line("M217 72l4 4l7 -7", "#15803d", 3) + rect(211, 88, 22, 26, "#facc15", 'rx="2" stroke="' + INK + '" stroke-width="2"')) + line("M212 88h20", INK, 3) + tag(253, 78, "C")
+  };
+
+  SCENES.chest = {
+    say: { K: ["No key.", "You have the key."], C: ["Wrong code.", "The code is right."], G: ["The guard is here.", "The guard is away."], X: ["The chest is closed.", "The chest is open. Gold, and a very old sock!"] },
+    art: sky("#57534e", "#d6d3d1") + line("M20 0l10 22l10 -22zM70 0l7 14l7 -14zM238 0l9 18l9 -18z", "#44403c", 2, "#44403c") + when("X", glow("M160 76L82 0H238Z")) +
+      when("X", rect(106, 14, 108, 24, "#78350f", 'rx="6" stroke="' + INK + '" stroke-width="3"') + rect(118, 14, 8, 24, "#facc15") + rect(194, 14, 8, 24, "#facc15") + [[122, 72], [136, 66], [150, 60], [166, 60], [182, 66], [198, 72], [144, 74], [160, 72], [176, 74]].map(function (p) { return dot(p[0], p[1], 9, "#facc15"); }).join("") + line("M144 52l-3 -15l8 7l7 -10l7 10l8 -7l-3 15z", INK, 2, "#fbbf24") + moves("wobble", line("M184 68V42h13v16l12 7q4 8 -6 8q-14 0 -19 -5z", INK, 2, "#f8fafc") + line("M184 47h13M184 53h13", "#dc2626", 3) + dot(202, 67, 2.5, "#57534e", NONE))) +
+      rect(104, 76, 112, 46, "#92400e", 'rx="4" stroke="' + INK + '" stroke-width="3"') + rect(116, 76, 9, 46, "#facc15") + when("!X", line("M104 76V64q0 -18 18 -18H198q18 0 18 18V76Z", INK, 3, "#b45309") + rect(116, 47, 9, 29, "#facc15") + dot(160, 72, 7, "#facc15")) +
+      rect(134, 86, 46, 26, "#0f172a", 'rx="4" stroke="#facc15" stroke-width="2"') + either("C", word(157, 105, "* * *", 17, "#fca5a5"), word(157, 105, "4 2 7", 17, "#86efac")) + tag(198, 99, "C") +
+      either("K", dot(40, 62, 10, "none", 'stroke="#a8a29e" stroke-width="3" stroke-dasharray="4 4"') + '<path d="M50 62H80M72 62v9M80 62v9" fill="none" stroke="#a8a29e" stroke-width="3" stroke-dasharray="4 4"/>', line("M50 62H80M71 62v10M80 62v10", INK, 9) + dot(40, 62, 10, "none", 'stroke="' + INK + '" stroke-width="10"') + line("M50 62H80M71 62v10M80 62v10", "#facc15", 5) + dot(40, 62, 10, "none", 'stroke="#facc15" stroke-width="6"')) + tag(58, 98, "K") +
+      either("G", line("M250 100l-10 10M254 108l-8 10M288 100l10 10M284 108l8 10M262 84V70M276 84V70M250 92l-12 -14M288 92l12 -14", "#dc2626", 4) + oval(269, 98, 22, 15, "#ef4444") + dot(236, 72, 8, "#ef4444") + dot(302, 72, 8, "#ef4444") + line("M236 72l-3 -9M302 72l3 -9", "#57534e", 5) + dot(262, 68, 5, "#ffffff") + dot(276, 68, 5, "#ffffff") + eyes(269, 68, 7) + line("M262 102q7 -5 14 0", INK, 2) + line("M253 63a16 13 0 0 1 32 0z", INK, 2, "#94a3b8"),
+        line("M269 120V92", "#92400e", 5) + rect(240, 66, 58, 32, "#fef3c7") + word(269, 80, "BACK", 13) + word(269, 93, "SOON", 13)) + tag(269, 34, "G")
+  };
+
+  SCENES.speaker = {
+    say: { L: ["Laptop not connected.", "Laptop connected."], T: ["Tablet not connected.", "Tablet connected."], M: ["Mute is off.", "Mute is on."], X: ["No sound. The cactus is bored.", "Music! The cactus dances."] },
+    art: sky("#ede9fe", "#8b5cf6") + either("L", line("M66 46q14 2 12 12", INK, 3) + rect(74, 58, 8, 9, "#64748b"), line("M66 46C100 46 92 72 132 72", "#16a34a", 5)) + either("T", line("M58 96q16 -2 18 8", INK, 3) + rect(72, 104, 8, 9, "#64748b"), line("M58 96C96 96 96 90 132 90", "#16a34a", 5)) +
+      rect(20, 12, 44, 30, "#1e293b", 'rx="3" stroke="' + INK + '" stroke-width="2"') + rect(24, 16, 36, 22, "#7dd3fc", NONE) + line("M14 50l6 -8h44l6 8z", INK, 2, "#cbd5e1") + rect(26, 70, 32, 44, "#1e293b", 'rx="4" stroke="' + INK + '" stroke-width="2"') + rect(30, 75, 24, 32, "#fda4af", NONE) + tag(96, 28, "L") + tag(100, 112, "T") +
+      rect(132, 22, 56, 98, "#1e293b", 'rx="6" stroke="' + INK + '" stroke-width="2"') + moves("wobble", dot(160, 45, 12, "#94a3b8") + dot(160, 45, 4, INK) + dot(160, 87, 20, "#94a3b8") + dot(160, 87, 8, INK)) +
+      either("M", dot(216, 32, 15, "#ffffff"), dot(216, 32, 15, "#fecaca")) + line("M207 29h5l6 -6v18l-6 -6h-5z", INK, 2, INK) + either("M", line("M222 27q4 5 0 10", INK, 2), line("M206 22L227 42", "#b91c1c", 4)) + tag(216, 64, "M") +
+      moves("wobble", line("M278 94V54", INK, 28) + line("M264 84h-14V66M292 76h14V58", INK, 13) + line("M278 94V54", "#22c55e", 24) + line("M264 84h-14V66M292 76h14V58", "#22c55e", 9) + when("!X", line("M271 62h5M281 62h5M273 74h10", INK, 2.5)) + when("X", line("M268 58h20M268 58v5q5 5 9 -2q5 7 10 2v-5", INK, 3, INK) + line("M271 72q7 9 14 0z", INK, 2, "#7f1d1d"))) + line("M260 94h36l-5 26h-26z", INK, 2, "#f97316") +
+      when("X", '<g class="lbs-note">' + note(212, 106) + "</g>" + '<g class="lbs-note">' + note(246, 34) + "</g>")
+  };
+
+  SCENES.laptop = {
+    say: { B: ["The battery is fine.", "The battery is low."], F: ["The fan is broken.", "The fan works."], L: ["The lid is closed.", "The lid is open."], X: ["No warning.", "Warning! The laptop wants help."] },
+    art: sky("#e0f2fe", "#a16207") + rect(24, 34, 48, 26, "#ffffff", 'rx="4" stroke="' + INK + '" stroke-width="3"') + rect(73, 42, 6, 10, INK, NONE) + either("B", rect(28, 38, 40, 18, "#22c55e", NONE), rect(28, 38, 8, 18, "#dc2626", NONE)) + tag(48, 82, "B") +
+      either("L", rect(98, 98, 124, 9, "#64748b", 'rx="4" stroke="' + INK + '" stroke-width="2"'), rect(110, 40, 100, 66, "#334155", 'rx="5" stroke="' + INK + '" stroke-width="2"') + either("X", rect(117, 47, 86, 52, "#bbf7d0") + eyes(160, 66, 12) + line("M150 78q10 9 20 0", INK, 3), rect(117, 47, 86, 52, "#fecaca") + eyes(160, 68, 12) + line("M140 60l10 -4M180 60l-10 -4M150 84q10 -9 20 0", INK, 3) + line("M186 62q-6 9 0 11q6 -2 0 -11z", "#0284c7", 2, "#38bdf8"))) +
+      line("M104 106H216L228 120H92Z", INK, 2, "#cbd5e1") + when("X", moves("flash", line("M160 4L180 36H140Z", INK, 3, "#facc15") + line("M160 15v9M160 30v0.5", INK, 4))) + tag(78, 106, "L") +
+      dot(268, 46, 25, "#334155") + oval(268, 34, 6, 10, "#94a3b8", NONE) + oval(268, 58, 6, 10, "#94a3b8", NONE) + oval(256, 46, 10, 6, "#94a3b8", NONE) + oval(280, 46, 10, 6, "#94a3b8", NONE) + dot(268, 46, 5, INK) +
+      either("F", line("M252 30L284 62M284 30L252 62", "#ef4444", 5), line("M238 32q-6 14 0 28M298 32q6 14 0 28", "#0284c7", 3)) + tag(268, 90, "F")
+  };
+
+  SCENES.heater = {
+    say: { C: ["The room is warm.", "The room is cold."], H: ["Nobody is home.", "Someone is home."], W: ["The window is closed.", "A window is open."], X: ["The heater is off.", "The heater is on. The cat has warm paws!"] },
+    art: either("C", sky("#ffedd5", "#92400e"), sky("#bfdbfe", "#92400e")) + rect(26, 16, 60, 56, "#475569", 'stroke="#78350f" stroke-width="4"') + [[38, 28], [54, 40], [74, 26], [40, 56], [68, 58]].map(function (p) { return dot(p[0], p[1], 3, "#ffffff", NONE); }).join("") +
+      either("W", '<rect x="28" y="18" width="56" height="52" fill="#7dd3fc" opacity=".45"/>' + line("M56 16V72M26 44H86", "#78350f", 4), line("M26 16L8 24V80L26 72ZM86 16L104 24V80L86 72Z", "#78350f", 4, "#bae6fd") + [[96, 90], [112, 60], [116, 84]].map(function (p) { return line("M" + (p[0] - 5) + " " + p[1] + "h10M" + (p[0] - 3) + " " + (p[1] - 4) + "l6 8M" + (p[0] + 3) + " " + (p[1] - 4) + "l-6 8", "#0369a1", 2); }).join("")) + tag(56, 96, "W") +
+      heat(134, 12, ["C", "!C"]) + tag(134, 96, "C") + rect(164, 78, 72, 38, "#f1f5f9", 'rx="6" stroke="' + INK + '" stroke-width="2"') + either("X", line("M176 86V108M188 86V108M200 86V108M212 86V108M224 86V108", "#94a3b8", 6), line("M176 86V108M188 86V108M200 86V108M212 86V108M224 86V108", "#ea580c", 6) + line("M170 58q-5 -7 0 -14t0 -14M242 70q-5 -7 0 -14t0 -14", "#ea580c", 3)) +
+      line("M226 70q14 -2 10 -16", "#334155", 5) + oval(206, 68, 24, 10, "#334155") + line("M176 52l-1 -11l8 5M193 52l1 -11l-8 5", INK, 2, "#334155") + dot(184, 58, 11, "#334155") + when("!X", line("M178 57h4M187 57h4", "#fef9c3", 2) + line("M181 64q3 -2 6 0", "#fef9c3", 2)) + when("X", line("M177 58q3 -4 5 0M186 58q3 -4 5 0M180 63q4 4 8 0", "#fef9c3", 2)) +
+      when("H", person(276, 58, "#0d9488", "#7c2d12") + arm(287, 82, "l6 20", "#0d9488") + line("M264 76h24", INK, 10) + line("M264 76h24", "#ef4444", 7) + line("M271 67q5 4 10 0", INK, 2)) + tag(276, 26, "H")
+  };
+
+  SCENES.rocket = {
+    say: { C: ["The crew is not ready.", "The crew is ready."], W: ["Bad weather.", "Good weather."], L: ["No fuel leak.", "Fuel leak!"], X: ["The rocket waits.", "3, 2, 1, lift-off!"] },
+    art: either("W", sky("#64748b", "#94a3b8") + line("M262 52l-10 16h10l-6 14", "#facc15", 4) + dot(254, 36, 13, "#cbd5e1", NONE) + dot(272, 28, 17, "#cbd5e1", NONE) + dot(290, 38, 12, "#cbd5e1", NONE) + rect(252, 34, 40, 16, "#cbd5e1", NONE) + line("M284 56l-4 10M296 56l-4 10", "#e0f2fe", 3), sky("#7dd3fc", "#94a3b8") + dot(274, 34, 17, "#facc15") + line("M274 10V5M298 34h6M250 34h-6M291 17l4 -4M257 17l-4 -4M291 51l4 4M257 51l-4 4", "#ca8a04", 3)) + tag(274, 88, "W") +
+      rect(122, 106, 76, 14, "#475569") + when("X", [[112, 118, 12], [130, 124, 13], [190, 124, 13], [208, 118, 12]].map(function (p) { return dot(p[0], p[1], p[2], "#f8fafc", NONE); }).join("")) +
+      go("0,-20px", when("X", moves("wobble", line("M142 98q4 26 18 38q14 -12 18 -38z", "#b45309", 2, "#f97316") + line("M150 98q3 16 10 24q7 -8 10 -24z", "#facc15", 1, "#fde047"))) + line("M140 74L120 106H140ZM180 74L200 106H180Z", INK, 2, "#dc2626") + line("M160 24C178 38 182 62 182 100H138C138 62 142 38 160 24Z", INK, 2, "#f8fafc") + line("M160 24C167 30 171 36 174 44H146C149 36 153 30 160 24Z", INK, 2, "#dc2626") +
+        dot(160, 66, 15, "#1e3a8a", 'stroke="#64748b" stroke-width="4"') + when("C", dot(153, 57, 4, "#d97706") + dot(167, 57, 4, "#d97706") + dot(160, 67, 11, "#f59e0b") + eyes(160, 64, 4.5) + oval(160, 71, 5, 3.5, "#fef3c7", NONE) + dot(160, 69, 1.8, "#db2777", NONE)) + rect(150, 88, 20, 5, "#2563eb", NONE)) +
+      when("!C", dot(46, 74, 5, "#d97706") + dot(68, 74, 5, "#d97706") + oval(57, 104, 17, 18, "#f59e0b") + oval(57, 108, 10, 12, "#fef3c7", NONE) + dot(57, 84, 13, "#f59e0b") + eyes(57, 81, 5) + dot(57, 86, 2, "#db2777", NONE) + line("M53 90q4 3 8 0", INK, 1.5) + dot(80, 98, 6, "none", 'stroke="' + INK + '" stroke-width="8"') + dot(80, 98, 6, "none", 'stroke="#ec4899" stroke-width="5"')) + tag(57, 44, "C") +
+      when("L", oval(218, 124, 22, 7, "#4ade80") + line("M194 96q-6 9 0 11q6 -2 0 -11zM206 104q-6 9 0 11q6 -2 0 -11z", "#15803d", 2, "#4ade80")) + tag(226, 100, "L")
   };
 
   // Makes the picture. set(values, x) shows a row; x is null when the output is not known yet. win() adds the stars
