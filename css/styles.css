@@ -9742,6 +9742,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-edit .quiz-button { min-width: 5.5rem; min-height: 44px; }
 .lb-zoom { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .lb-zoom .quiz-button { min-width: 44px; }
+.lb-size { margin-left: 0; }
 .lb .lb-tools .hc-fullbtn { display: inline-flex; }   /* on phones too, as in the simulator */
 .lb-why { margin: 6px 0 10px; }
 .lb-bar[hidden], .lb .lg-bits[hidden] { display: none; }

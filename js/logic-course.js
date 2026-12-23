@@ -50,7 +50,7 @@
 
   /* ---------- 1. The circuit as data ---------- */
 
-  var GATES = ["AND", "OR", "NOT", "NAND", "NOR", "XOR"], MAX_GATES = 8, MAX_ROW = 11;
+  var GATES = ["AND", "OR", "NOT", "NAND", "NOR", "XOR"], MAX_GATES = 8, MAX_ROW = 14;
 
   function isGate(p) { return GATES.indexOf(p.type) >= 0; }
   function pinCount(p) { return p.type === "in" ? 0 : p.type === "out" || p.type === "NOT" ? 1 : 2; }
@@ -343,7 +343,7 @@
      there, so two signals never lie on top of each other. A signal that goes past a column takes a free height between the parts.
      Returns { w, h, x: {part id: left edge}, wires: [{ to, pin, d, curve }], dots: [{ x, y, from }] }. "d" is the right-angled line and "curve" the
      curved one. A curved wire keeps the same free height past a column, so it never goes behind a gate. */
-  function layout(c, room) {
+  function layout(c, room, more) {   // more: extra steps of board size, chosen with "Bigger board"
     var last = Math.max.apply(null, c.parts.map(function (p) { return p.col; }));
     var h = Math.max.apply(null, [TOP + 4 * ROW].concat(c.parts.map(midY))) + TOP;
     var channels = [], past = [], k;
@@ -425,7 +425,7 @@
     cols.push(W.out);
     function sum(l) { return l.reduce(function (a, b) { return a + b; }, 0); }
     var need = sum(cols) + sum(gaps) + 2 * EDGE, w = Math.max(need, room || 0);
-    var share = Math.min(70, (w - need) / gaps.length);
+    var share = Math.min(70 + 50 * (more || 0), (w - need) / gaps.length);
     gaps = gaps.map(function (g) { return g + share; });
     var left = (w - sum(cols) - sum(gaps)) / 2, starts = [], x = {};
     for (k = 0; k <= last; k++) { starts.push(left); left += cols[k] + (gaps[k] || 0); }
@@ -513,7 +513,7 @@
     var c = o.circuit, values = {}, undo = [];
     var picked = null;     // { part: id } or { to, pin } (a wire)
     var pending = null;    // the dot tapped first: { id, pin }. pin -1 is the dot on the right
-    var drag = null, rubber = null, red = null, big = false, zoomed = 1, autoFit = true, square = o.wires === "square", over = null, mode = o.mode || "", fixed = !!mode;
+    var drag = null, rubber = null, red = null, big = false, zoomed = 1, autoFit = true, size = 0, square = o.wires === "square", over = null, mode = o.mode || "", fixed = !!mode;
     o.inputs.forEach(function (n) { values[n] = o.at && o.at[n] ? 1 : 0; });
     function seen(id) { return mode === "plain" || (mode === "predict" && find(c, id).type !== "in") ? null : valueOf(c, id, values); }   // what the learner may see
 
@@ -541,7 +541,7 @@
     var swipe = elx("p", "lb-swipe", "\u2194 Swipe the board sideways to see all of it.");
     swipe.hidden = true;
     // Zoom, the 1s and 0s, and the reasons, as in the simulator
-    var ZOOMS = [0.5, 0.67, 0.8, 1, 1.25, 1.5, 2];
+    var ZOOMS = [0.33, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2];
     var zoomBox = elx("div", "lb-zoom");
     zoomBox.setAttribute("role", "group");
     zoomBox.setAttribute("aria-label", "Zoom");
@@ -556,6 +556,13 @@
       frame.scrollLeft = 0;
     })].forEach(function (x) { zoomBox.appendChild(x); });
     edit.appendChild(zoomBox);
+    // A bigger board has more room below and between the gates
+    var sizeBox = elx("div", "lb-zoom lb-size");
+    var smallBtn = button("quiz-button pdf-secondary", "Smaller board", function () { size = Math.max(0, size - 1); render(); });
+    var bigBtn = button("quiz-button pdf-secondary", "Bigger board", function () { size = Math.min(3, size + 1); render(); });
+    sizeBox.appendChild(bigBtn);
+    sizeBox.appendChild(smallBtn);
+    edit.appendChild(sizeBox);
     var bits = elx("input"), bitsRow = elx("label", "lg-bits");
     bits.type = "checkbox";
     bits.checked = true;
@@ -669,14 +676,16 @@
       if (autoFit) { zoomed = big ? 1 : Math.max(0.67, Math.min(1, box / map.need)); }   // the whole circuit is in view until the learner zooms
       var zoom = big ? Math.max(1, Math.min(1.6, box / (map.need + 60), (frame.clientHeight - 4) / map.h)) * zoomed : zoomed;
       if (mode === "plain") { zoom = Math.max(0.7, Math.min(1, box / map.need)); }   // a drawing with nothing to tap can shrink a little to fit
-      map = layout(c, Math.floor(box / zoom) - (big ? 1 : 0));
+      map = layout(c, Math.floor(box * (1 + 0.35 * size) / zoom) - (big ? 1 : 0), size);
       map.zoom = zoom;
-      if (fixed) { map.y0 = map.top; map.h = map.low - map.top; } else { map.y0 = 0; }   // a fixed circuit has no empty rows around it
+      if (fixed) { map.y0 = map.top; map.h = map.low - map.top; } else { map.y0 = 0; map.h += 108 * size; }   // a fixed circuit has no empty rows around it
       board.setAttribute("viewBox", "0 " + map.y0 + " " + map.w + " " + map.h);
       board.style.width = map.w * zoom + "px";
       board.style.height = map.h * zoom + "px";
       swipe.hidden = map.w * zoom <= box + 1;
       zoomText.textContent = Math.round(zoomed * 100) + "%";
+      smallBtn.disabled = !size;
+      bigBtn.disabled = size >= 3;
       outBtn.disabled = zoomed <= ZOOMS[0];
       inBtn.disabled = zoomed >= ZOOMS[ZOOMS.length - 1];
       while (board.firstChild) { board.removeChild(board.firstChild); }
