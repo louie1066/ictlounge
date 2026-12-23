@@ -1,0 +1,1400 @@
+{
+ "lessons": [
+  {
+   "id": "task-lists",
+   "title": "Task Lists",
+   "summary": "Make a list of jobs with tick boxes, and tick the ones that are done.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A list with boxes",
+     "html": "<p>A <strong>task list</strong> is a list of jobs, with a box beside each one.</p><!--term--><p>Type a dash, a space, then <code>[ ]</code> with one space inside. Type another space, then the job.</p><p>For a <strong>ticked box</strong>, type <code>x</code> between the brackets.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Task list",
+       "say": "A list with a box for each job. Start each line with - [ ] and a space.",
+       "eg": "- [ ] Maths",
+       "mark": "- [ ] "
+      },
+      {
+       "word": "Ticked box",
+       "say": "A box that shows a job is done. Type x between the brackets.",
+       "eg": "- [x] Science",
+       "mark": "[x]"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-task-list.svg",
+      "alt": "A task list. You type - [x] Maths, - [ ] Science and - [ ] Art. The page shows three tick boxes beside the jobs. Only the box beside Maths is ticked.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# To Do",
+      "",
+      "- [x] Feed the cat",
+      "- [ ] Pack my bag",
+      "- [ ] Read a chapter"
+     ],
+     "after": "<ul><li>Try it. One box is ticked and two are empty.</li><li>Tick <strong>Pack my bag</strong> and press Run.</li></ul><p>The boxes in the preview do not change when you click them. To tick a job, change your Markdown.</p>",
+     "cheat": [
+      {
+       "code": "- [ ] Job\n- [x] Done",
+       "say": "A task list: empty box and ticked box."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line makes a ticked box?",
+     "options": [
+      "- [x] Swim",
+      "- [ x ] Swim",
+      "- x Swim",
+      "[x]- Swim"
+     ],
+     "answer": 0,
+     "explain": "A dash, a space, then x between square brackets with no spaces inside.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Watch the spaces",
+     "html": "<p>A task box breaks easily. Check three things:</p><ul><li>There is a space after the dash.</li><li>An empty box has <strong>one space</strong> inside: <code>[ ]</code>.</li><li>There is a space after the <code>]</code>.</li></ul>",
+     "image": {
+      "src": "markdown-course/md-task-box.svg",
+      "alt": "Four ways to type a task box. - [ ] gives an empty box and - [x] gives a ticked box. - [] and -[ ] are wrong, and no box shows.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "- [] Water the plants",
+      "- [ x ] Tidy my desk",
+      "- [x]Call Gran"
+     ],
+     "after": "<ul><li>Try it. No boxes show.</li><li>Read the yellow box, fix all three lines and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "- [ ] Job",
+       "say": "One space inside the box, one space after it."
+      }
+     ],
+     "remember": [
+      "Type <code>- [ ]</code> with a space between the brackets.",
+      "Type <code>- [x]</code> for a job that is done.",
+      "Not every app has task lists."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "A ticked box and an empty box",
+      "Two empty boxes",
+      "A ticked box, and [] as text",
+      "Two lines of text with no boxes"
+     ],
+     "answer": 0,
+     "explain": "The first box is correct. The second has nothing inside, so it stays as text.",
+     "predict": true,
+     "code": [
+      "- [x] Sing",
+      "- [] Dance"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the list. The first job is done and the second is not.",
+     "code": [
+      "- [[[x]]] Make my bed",
+      "- [[[ ]]] Wash up"
+     ],
+     "extra": [
+      "[]",
+      "( )",
+      "{x}"
+     ],
+     "explain": "A ticked box is [x]. An empty box is [ ] with a space inside."
+    },
+    {
+     "type": "quiz",
+     "ask": "Every app that uses Markdown has task lists.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Task lists are an extra. GitHub has them, but many apps do not."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: missing boxes",
+     "html": "<p>This list should have three boxes, and only <strong>Charge the tablet</strong> should be ticked. Fix it.</p>",
+     "starter": [
+      "# Before School",
+      "",
+      "- [] Charge the tablet",
+      "-[ ] Find my PE kit",
+      "- [ ]Eat breakfast"
+     ],
+     "hint": "Line 3 needs an x. Line 4 needs a space after the dash. Line 5 needs a space after the ].",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "li.task-list-item",
+       "min": 3,
+       "label": "Has three tick boxes",
+       "fail": "Each line needs a dash, a space, a box and a space.",
+       "max": 3
+      },
+      {
+       "type": "count",
+       "selector": "li.task-list-item input[checked]",
+       "min": 1,
+       "label": "One box is ticked",
+       "fail": "Type <code>x</code> inside the first box only.",
+       "max": 1
+      },
+      {
+       "type": "code_has",
+       "pattern": "^- \\[[xX]\\] Charge",
+       "flags": "im",
+       "label": "Charge the tablet is the ticked job",
+       "fail": "Write <code>- [x] Charge the tablet</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Before School",
+      "",
+      "- [x] Charge the tablet",
+      "- [ ] Find my PE kit",
+      "- [ ] Eat breakfast"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my list",
+     "html": "<p>Make a task list for your day:</p><ul><li>At least <strong>three</strong> jobs.</li><li>At least <strong>one</strong> ticked box and <strong>one</strong> empty box.</li></ul>",
+     "starter": [
+      "# My Day",
+      ""
+     ],
+     "hint": "Type - [ ] and a job on each line. Put x in the box of a job you have done.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "li.task-list-item",
+       "min": 3,
+       "label": "Has at least three jobs with boxes",
+       "fail": "Write three lines that start with <code>- [ ]</code> or <code>- [x]</code>."
+      },
+      {
+       "type": "count",
+       "selector": "li.task-list-item input[checked]",
+       "min": 1,
+       "label": "Has a ticked job",
+       "fail": "Change one <code>[ ]</code> to <code>[x]</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^\\s*(?:[-*+]|\\d+[.)]) \\[ \\] \\S",
+       "flags": "im",
+       "label": "Has a job still to do",
+       "fail": "Keep one box empty: <code>[ ]</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Day",
+      "",
+      "- [x] Get up",
+      "- [ ] Go to club",
+      "- [ ] Draw a map"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "footnotes",
+   "title": "Footnotes",
+   "summary": "Add an extra note that shows at the bottom of the page, without breaking up your sentence.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A note at the bottom",
+     "html": "<p>A <strong>footnote</strong> gives extra facts, such as where you found something. A small number shows in the text, and the note goes to the bottom of the page.</p><!--term--><p>After the words, type <code>[^1]</code>. Then, on a new line at the bottom, type the <strong>note line</strong>: <code>[^1]:</code>, a space and your note.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Footnote",
+       "say": "An extra note that shows at the bottom of the page.",
+       "eg": "The Nile is long.[^1]\n\n[^1]: From my atlas.",
+       "mark": [
+        "[^1]",
+        "[^1]: From my atlas."
+       ]
+      },
+      {
+       "word": "Note line",
+       "say": "The line that holds the words of a footnote.",
+       "eg": "The Nile is long.[^1]\n\n[^1]: From my atlas.",
+       "mark": "[^1]: From my atlas."
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-footnote.svg",
+      "alt": "A footnote. You type The Nile is long.[^1] and, at the bottom, [^1]: From my atlas. The page shows a small number 1 after the sentence, and the note From my atlas at the bottom, under a line.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Rivers",
+      "",
+      "The Nile is very long.[^1]",
+      "",
+      "[^1]: From my school atlas."
+     ],
+     "after": "<ul><li>Try it. Click the small number to go to the note.</li><li>Change the words of the note and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "Fact.[^1]\n\n[^1]: The note.",
+       "say": "A footnote: a mark in the text and a note line."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line holds the words of footnote 1?",
+     "options": [
+      "[^1]: From a book.",
+      "[1]: From a book.",
+      "[^1] From a book.",
+      "^1: From a book."
+     ],
+     "answer": 0,
+     "explain": "A note line starts with [^1] and a colon.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Labels and numbers",
+     "html": "<p>The word after <code>^</code> is a label. It can be a number or a word with no spaces, such as <code>[^atlas]</code>. Use the <strong>same label</strong> in the text and in the note line.</p><p>The page numbers the notes in the order you use them in the text, so your labels do not show.</p>",
+     "image": {
+      "src": "markdown-course/md-footnote-order.svg",
+      "alt": "Footnote numbers follow the order in the text. The text uses [^bee] first and [^ant] second. The page numbers the bee note 1 and the ant note 2, whatever the labels say.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "Bees can see colours.[^bee]",
+      "",
+      "Ants are strong.[^ant]",
+      "",
+      "[^ant]: From a film.",
+      "[^bee]: From a library book."
+     ],
+     "after": "<ul><li>Try it. The bee note is number 1, although its line is last.</li><li>Change one <code>[^bee]</code> to <code>[^bees]</code> and press Run. Read the yellow box.</li></ul>",
+     "cheat": [
+      {
+       "code": "[^atlas]",
+       "say": "A label can be a word with no spaces."
+      }
+     ],
+     "remember": [
+      "Use the same label in the text and in the note line.",
+      "Put a colon after the label in the note line.",
+      "The page numbers footnotes in the order you use them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "Tea[1] and a note at the bottom",
+      "Tea[^tea] and no note",
+      "Tea[^tea] and a note at the bottom",
+      "Tea and no number"
+     ],
+     "answer": 0,
+     "explain": "The labels match, so the label becomes the number 1.",
+     "predict": true,
+     "code": [
+      "Tea[^tea]",
+      "",
+      "[^tea]: A hot drink."
+     ],
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the footnote.",
+     "code": [
+      "Our hall is old.[[[^1]]]",
+      "",
+      "[[[^1]:]] A made-up fact."
+     ],
+     "extra": [
+      "[1]",
+      "(^1)",
+      "^1"
+     ],
+     "explain": "The mark in the text is [^1]. The note line starts with [^1] and a colon."
+    },
+    {
+     "type": "quiz",
+     "ask": "A note line shows on the page even if nothing in the text points to it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A note with no mark in the text does not show at all."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: lost notes",
+     "html": "<p>This page should show <strong>two</strong> footnotes. Fix it.</p>",
+     "starter": [
+      "# Our Trip",
+      "",
+      "We went by bus.[^bus]",
+      "",
+      "We saw ten ducks.[^duck]",
+      "",
+      "[^bus] The number 12 bus.",
+      "[^ducks]: I counted them."
+     ],
+     "hint": "One note line has no colon. The other has a label that is spelled differently.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": ".footnotes li",
+       "min": 2,
+       "label": "Shows two footnotes",
+       "fail": "Each mark needs a note line with the same label and a colon.",
+       "max": 2
+      },
+      {
+       "type": "has",
+       "selector": ".footnotes li",
+       "text": "12 bus",
+       "label": "The bus note shows",
+       "fail": "Put a colon after <code>[^bus]</code> in the note line."
+      },
+      {
+       "type": "has",
+       "selector": ".footnotes li",
+       "text": "counted",
+       "label": "The duck note shows",
+       "fail": "Make both duck labels the same."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Our Trip",
+      "",
+      "We went by bus.[^bus]",
+      "",
+      "We saw ten ducks.[^duck]",
+      "",
+      "[^bus]: The number 12 bus.",
+      "[^duck]: I counted them."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: where I found it",
+     "html": "<p>Write a sentence with a fact, then add a footnote that says where the fact came from. You can make both up.</p>",
+     "starter": [
+      "# My Fact",
+      ""
+     ],
+     "hint": "Put [^1] straight after your sentence. Leave a blank line, then type [^1]: and your note.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "sup.footnote-ref",
+       "min": 1,
+       "label": "Has a footnote number in the text",
+       "fail": "Put <code>[^1]</code> after your sentence."
+      },
+      {
+       "type": "count",
+       "selector": ".footnotes li",
+       "min": 1,
+       "label": "Has a note at the bottom",
+       "fail": "Add a line such as <code>[^1]: From a library book.</code>"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Fact",
+      "",
+      "A snail is slow.[^1]",
+      "",
+      "[^1]: I watched one."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alert-boxes",
+   "title": "Alert Boxes",
+   "summary": "Make an important point stand out in a coloured box.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A quote with a kind",
+     "html": "<p>An <strong>alert box</strong> is a quote with one extra line at the top. It makes an important point stand out.</p><!--term--><p>On the first line, type <code>&gt; [!TIP]</code> and nothing else. The word is the <strong>alert type</strong>. Write your words on the next line, after another <code>&gt;</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Alert box",
+       "say": "A coloured box that makes an important point stand out.",
+       "eg": "> [!TIP]\n> Start early.",
+       "mark": [
+        "> [!TIP]",
+        "> Start early."
+       ]
+      },
+      {
+       "word": "Alert type",
+       "say": "The word in capitals that sets the kind of box, such as NOTE, TIP or WARNING.",
+       "eg": "> [!TIP]\n> Start early.",
+       "mark": "TIP"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-alert.svg",
+      "alt": "An alert box. You type > [!TIP] on the first line and > Start early. on the second. The page shows a green box with the word Tip and the words Start early.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "> [!TIP]",
+      "> Pack your bag at night."
+     ],
+     "after": "<ul><li>Try it. A green box shows, with the word Tip.</li><li>Change <code>TIP</code> to <code>WARNING</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "> [!TIP]\n> Your words.",
+       "say": "An alert box. Also NOTE and WARNING."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which first line makes a warning box?",
+     "options": [
+      "> [!WARNING]",
+      "> !WARNING",
+      "[!WARNING]",
+      "> (WARNING)"
+     ],
+     "answer": 0,
+     "explain": "It starts like a quote, then has ! and the type inside square brackets.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Three kinds to start with",
+     "html": "<ul><li><code>[!NOTE]</code>: something useful to know.</li><li><code>[!TIP]</code>: a good idea.</li><li><code>[!WARNING]</code>: a danger, or a mistake to avoid.</li></ul><p>GitHub has two more: <code>[!IMPORTANT]</code> and <code>[!CAUTION]</code>. In apps without alert boxes, you see a normal quote with <code>[!TIP]</code> in it.</p><p>Use only one or two on a page. If everything stands out, nothing does.</p>",
+     "image": {
+      "src": "markdown-course/md-alert-types.svg",
+      "alt": "Three kinds of alert box. NOTE makes a blue box for something useful to know. TIP makes a green box for a good idea. WARNING makes an orange box for a danger.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "> [!NOTE] The hall is closed.",
+      "",
+      "> [! WARNING]",
+      "> The floor is wet."
+     ],
+     "after": "<ul><li>Try it. Both show as plain quotes.</li><li>Fix both and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "> [!NOTE]\n> [!TIP]\n> [!WARNING]",
+       "say": "Alert types, in capitals, alone on the first line."
+      }
+     ],
+     "remember": [
+      "Put <code>[!NOTE]</code>, <code>[!TIP]</code> or <code>[!WARNING]</code> alone on the first line of a quote.",
+      "Start every line of the box with <code>&gt;</code>.",
+      "Keep alert boxes for points that matter."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "A blue box with the word Note",
+      "A green box with the word Tip",
+      "A normal quote that shows [!NOTE]",
+      "The words with no box"
+     ],
+     "answer": 0,
+     "explain": "The type is NOTE, so the box is blue and says Note.",
+     "predict": true,
+     "code": [
+      "> [!NOTE]",
+      "> Lunch is at one."
+     ],
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the alert box.",
+     "code": [
+      "> [[[!TIP]]]",
+      "[[>]] Save your work often."
+     ],
+     "extra": [
+      "[TIP]",
+      "!TIP",
+      "-"
+     ],
+     "explain": "The first line holds [!TIP]. Each line of the box starts with >."
+    },
+    {
+     "type": "quiz",
+     "ask": "You can type your words on the same line as [!TIP].",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The type goes alone on the first line. The words go on the next line."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: boxes that are not boxes",
+     "html": "<p>This page should have a <strong>tip</strong> box and a <strong>warning</strong> box. Fix it.</p>",
+     "starter": [
+      "# Baking Day",
+      "",
+      "> [!TIP] Read the steps first.",
+      "",
+      "[!WARNING]",
+      "Hot oven! Ask an adult."
+     ],
+     "hint": "Move the words of the tip to a new line that starts with >. Both lines of the warning need > at the start.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": ".md-alert-tip",
+       "min": 1,
+       "label": "Has a tip box",
+       "fail": "Put <code>[!TIP]</code> alone on its line.",
+       "max": 1
+      },
+      {
+       "type": "has",
+       "selector": ".md-alert-tip",
+       "text": "Read the steps",
+       "label": "The tip words are in the box",
+       "fail": "Start the next line with <code>&gt;</code>."
+      },
+      {
+       "type": "count",
+       "selector": ".md-alert-warning",
+       "min": 1,
+       "label": "Has a warning box",
+       "fail": "Start the line with <code>&gt; [!WARNING]</code>.",
+       "max": 1
+      },
+      {
+       "type": "has",
+       "selector": ".md-alert-warning",
+       "text": "oven",
+       "label": "The warning words are in the box",
+       "fail": "Start the line about the oven with <code>&gt;</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Baking Day",
+      "",
+      "> [!TIP]",
+      "> Read the steps first.",
+      "",
+      "> [!WARNING]",
+      "> Hot oven! Ask an adult."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one helpful box",
+     "html": "<p>Write a short guide to anything you like. Add <strong>one</strong> alert box: a note, a tip or a warning.</p>",
+     "starter": [
+      "# My Guide",
+      ""
+     ],
+     "hint": "For example: type > [!TIP] on one line, then > and your tip on the next.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": ".md-alert",
+       "min": 1,
+       "label": "Has one alert box",
+       "fail": "Start a quote with <code>&gt; [!TIP]</code>.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": ".md-alert p:not(.md-alert-title)",
+       "min": 1,
+       "label": "The box has words in it",
+       "fail": "Add a line that starts with <code>&gt;</code> under the type."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Guide",
+      "",
+      "Ride your bike to the park.",
+      "",
+      "> [!TIP]",
+      "> Check your brakes first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-little-html",
+   "title": "A Little HTML",
+   "summary": "Add a new line in a table cell, a hidden comment and a fold-out box with a few HTML tags.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A new line and a hidden note",
+     "html": "<p>Markdown cannot do everything. You can add a few <strong>HTML tags</strong> to it.</p><!--term--><p><code>&lt;br&gt;</code> starts a new line. It is useful in a table, where each row must stay on one line.</p><p>A <strong>comment</strong> starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>. It does not show on the page.</p><!--term-->",
+     "terms": [
+      {
+       "word": "HTML tag",
+       "say": "A word in angle brackets that tells a web page what to do.",
+       "eg": "Maths<br>Art",
+       "mark": "<br>"
+      },
+      {
+       "word": "Comment",
+       "say": "Words for the writer. They do not show on the page.",
+       "eg": "<!-- check this -->",
+       "mark": "<!-- check this -->"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-br-comment.svg",
+      "alt": "Two pieces of HTML in Markdown. Maths<br>Art in a table cell shows Maths and Art on two lines. A comment, <!-- check this -->, does not show on the page at all.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "| Day | Clubs |",
+      "|---|---|",
+      "| Monday | Art<br>Chess |",
+      "",
+      "<!-- Ask about Friday -->"
+     ],
+     "after": "<ul><li>Try it. Art and Chess are on two lines in one cell, and the comment is missing.</li><li>Press <strong>See the HTML</strong>. The comment is still there.</li></ul>",
+     "cheat": [
+      {
+       "code": "Art<br>Chess",
+       "say": "A new line inside a table cell."
+      },
+      {
+       "code": "<!-- note -->",
+       "say": "A comment does not show on the page."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where can people still read your comment?",
+     "options": [
+      "In your Markdown file",
+      "On the finished page",
+      "Nowhere at all",
+      "At the bottom of the page"
+     ],
+     "answer": 0,
+     "explain": "A comment is hidden on the page, but it stays in the file. Do not put secrets in it.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Fold it away",
+     "html": "<p>A <strong>fold-out box</strong> hides words until the reader clicks its title. It is good for quiz answers.</p><!--term--><p>Put the title between <code>&lt;summary&gt;</code> and <code>&lt;/summary&gt;</code>. Leave a <strong>blank line</strong> before your Markdown, or the marks are not read.</p>",
+     "terms": [
+      {
+       "word": "Fold-out box",
+       "say": "A box that opens when you click its title.",
+       "eg": "<details>\n<summary>Answer</summary>\n\nIt is 7.\n\n</details>",
+       "mark": [
+        "<details>",
+        "</details>"
+       ]
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-fold-out.svg",
+      "alt": "A fold-out box. The Markdown has <details>, then <summary>Answer</summary>, a blank line, It is **7**., a blank line and </details>. The page shows only the title Answer until you click it. Then it shows It is 7, with 7 in bold.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "What is 3 + 4?",
+      "",
+      "<details>",
+      "<summary>Answer</summary>",
+      "",
+      "It is **7**.",
+      "",
+      "</details>"
+     ],
+     "after": "<ul><li>Try it. Click <strong>Answer</strong> in the preview.</li><li>Delete the blank line under <code>&lt;/summary&gt;</code> and press Run. Open the box. Now the stars show.</li></ul>",
+     "cheat": [
+      {
+       "code": "<details>\n<summary>Title</summary>\n\nHidden words.\n\n</details>",
+       "say": "A fold-out box."
+      }
+     ],
+     "remember": [
+      "Use <code>&lt;br&gt;</code> for a new line inside a table cell.",
+      "A comment is hidden on the page, but people who open your file can read it.",
+      "Leave a blank line under <code>&lt;/summary&gt;</code> and above <code>&lt;/details&gt;</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "The word Hello",
+      "Nothing at all",
+      "<!-- Hello --> as text",
+      "Hello in grey"
+     ],
+     "answer": 0,
+     "explain": "The whole line is a comment, so the page is empty.",
+     "predict": true,
+     "code": [
+      "<!-- Hello -->"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the fold-out box.",
+     "code": [
+      "<[[details]]>",
+      "<[[summary]]>Clue</summary>",
+      "",
+      "Look up.",
+      "",
+      "</details>"
+     ],
+     "extra": [
+      "fold",
+      "title",
+      "br"
+     ],
+     "explain": "The box is details. Its title is summary."
+    },
+    {
+     "type": "quiz",
+     "ask": "<br> can start a new line inside a table cell.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "A table row must stay on one line, so <br> is the way to do it."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the box and the note",
+     "html": "<p>The answer should be <strong>bold</strong> inside a closed fold-out box. The words <em>check the date</em> should be hidden. Fix it.</p>",
+     "starter": [
+      "# Quiz",
+      "",
+      "<details>",
+      "<summary>Answer</summary>",
+      "It is **May**.",
+      "</details>",
+      "",
+      "<! check the date >"
+     ],
+     "hint": "Add a blank line under </summary>. A comment starts with <!-- and ends with -->.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "details strong",
+       "text": "May",
+       "label": "May is bold inside the box",
+       "fail": "Leave a blank line under <code>&lt;/summary&gt;</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<!--[\\s\\S]*check the date[\\s\\S]*?-->",
+       "flags": "im",
+       "label": "The note is a comment",
+       "fail": "Write <code>&lt;!-- check the date --&gt;</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Quiz",
+      "",
+      "<details>",
+      "<summary>Answer</summary>",
+      "",
+      "It is **May**.",
+      "",
+      "</details>",
+      "",
+      "<!-- check the date -->"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a riddle",
+     "html": "<p>Write a riddle or a question. Hide the answer in a fold-out box with a title.</p>",
+     "starter": [
+      "# My Riddle",
+      ""
+     ],
+     "hint": "Write the question. Then type <details>, <summary>Answer</summary>, a blank line, the answer, a blank line and </details>.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "details > summary",
+       "min": 1,
+       "label": "Has a fold-out box with a title",
+       "fail": "Add <code>&lt;details&gt;</code> and a <code>&lt;summary&gt;</code> line."
+      },
+      {
+       "type": "count",
+       "selector": "details > p",
+       "min": 1,
+       "label": "The box holds the answer",
+       "fail": "Leave a blank line under <code>&lt;/summary&gt;</code>, then write the answer."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Riddle",
+      "",
+      "What has hands, no arms?",
+      "",
+      "<details>",
+      "<summary>Answer</summary>",
+      "",
+      "A clock.",
+      "",
+      "</details>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "different-apps",
+   "title": "Same Idea, Different App",
+   "summary": "See what works in GitHub, Google Docs, Discord and WhatsApp.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Apps have their own ways",
+     "html": "<p>Many apps understand some Markdown, but not all in the same way. One app's own version is called a <strong>flavour</strong>.</p><!--term--><p>For example, <code>**bold**</code> works in GitHub and Discord. WhatsApp uses one star: <code>*bold*</code>.</p><p>In Google Docs, first turn Markdown on: <strong>Tools</strong>, then <strong>Preferences</strong>.</p>",
+     "terms": [
+      {
+       "word": "Flavour",
+       "say": "One app's own version of Markdown.",
+       "eg": "GitHub: **bold**\nWhatsApp: *bold*",
+       "mark": [
+        "**bold**",
+        "*bold*"
+       ]
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-app-bold.svg",
+      "alt": "Bold in different apps. In GitHub, Google Docs and Discord, two stars at each end make bold. In WhatsApp, one star at each end makes bold.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "In WhatsApp, which makes bold text?",
+     "options": [
+      "*Stop*",
+      "**Stop**",
+      "_Stop_",
+      "# Stop"
+     ],
+     "answer": 0,
+     "explain": "WhatsApp uses one star at each end for bold.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What works where",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table md-apps\"><thead><tr><th scope=\"col\">Format</th><th scope=\"col\">GitHub</th><th scope=\"col\">Google Docs</th><th scope=\"col\">Discord</th><th scope=\"col\">WhatsApp</th></tr></thead><tbody><tr><th scope=\"row\">Bold</th><td><code>**a**</code> or <code>__a__</code></td><td><code>**a**</code> or <code>__a__</code></td><td><code>**a**</code></td><td><code>*a*</code></td></tr><tr><th scope=\"row\">Italic</th><td><code>*a*</code> or <code>_a_</code></td><td><code>*a*</code> or <code>_a_</code></td><td><code>*a*</code> or <code>_a_</code></td><td><code>_a_</code></td></tr><tr><th scope=\"row\">Crossed out</th><td><code>~~a~~</code> or <code>~a~</code></td><td><code>~a~</code></td><td><code>~~a~~</code></td><td><code>~a~</code></td></tr><tr><th scope=\"row\">Headings</th><td><code>#</code> to <code>######</code></td><td><code>#</code> to <code>######</code></td><td><code>#</code> to <code>###</code></td><td>–</td></tr><tr><th scope=\"row\">Bullet list</th><td>Yes</td><td>–</td><td>Yes</td><td>Yes</td></tr><tr><th scope=\"row\">Numbered list</th><td>Yes</td><td>–</td><td>Yes</td><td>Yes</td></tr><tr><th scope=\"row\">Link with words</th><td>Yes</td><td>Yes</td><td>Yes</td><td>–</td></tr><tr><th scope=\"row\">Code in backticks</th><td>Yes</td><td>–</td><td>Yes</td><td>Yes</td></tr><tr><th scope=\"row\">Quote with &gt;</th><td>Yes</td><td>–</td><td>Yes</td><td>Yes</td></tr><tr><th scope=\"row\">Tables</th><td>Yes</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope=\"row\">Task lists</th><td>Yes</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope=\"row\">Footnotes</th><td>Yes, not in wikis</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope=\"row\">Alert boxes</th><td>Yes</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div><p><strong>–</strong> means that the app's Markdown help page did not list it when we checked (December 2026). The app may still do it in another way, such as with a button. Apps change, so check again.</p><p>In Discord, <code>__a__</code> does not make bold. It <strong>underlines</strong> the text.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Test before you send",
+     "html": "<p>Before you send something important:</p><ul><li>Check the app's help page.</li><li>Send a short test to yourself.</li><li>If a mark shows, try the app's buttons.</li></ul>",
+     "image": {
+      "src": "markdown-course/md-app-test.svg",
+      "alt": "Three steps before you send a message with marks. 1, check the app's help page. 2, send a short test to yourself. 3, send the real message.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Apps do not all use the same marks.",
+      "Send a short test first.",
+      "Check the app's help page."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these did only GitHub's help page list?",
+     "options": [
+      "Tables",
+      "Bold text",
+      "Italic text",
+      "Crossed-out text"
+     ],
+     "answer": 0,
+     "explain": "All four apps have some way to make bold, italic and crossed-out text.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete each line for the app it is for.",
+     "code": [
+      "WhatsApp bold: [[*]]Go*",
+      "GitHub bold: [[**]]Go**",
+      "WhatsApp italic: [[_]]Go_"
+     ],
+     "extra": [
+      "#",
+      "`",
+      ">"
+     ],
+     "explain": "WhatsApp uses one star for bold and _ for italic. GitHub uses two stars for bold."
+    },
+    {
+     "type": "quiz",
+     "ask": "In Discord, two underscores at each end underline the text.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "This is different from GitHub, where they make bold."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a message from a chat app",
+     "html": "<p>Kit copied a message from WhatsApp into a GitHub page. Fix it: <strong>Friday</strong> should be bold and <strong>Monday</strong> crossed out.</p>",
+     "starter": [
+      "# Club News",
+      "",
+      "Match: ~Monday~ *Friday*."
+     ],
+     "hint": "On this page, bold needs two stars at each end, and crossed-out text needs two ~ signs.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "strong",
+       "text": "Friday",
+       "label": "Friday is bold",
+       "fail": "Write <code>**Friday**</code>."
+      },
+      {
+       "type": "has",
+       "selector": "s",
+       "text": "Monday",
+       "label": "Monday is crossed out",
+       "fail": "Write <code>~~Monday~~</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Club News",
+      "",
+      "Match: ~~Monday~~ **Friday**."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a safe message",
+     "html": "<p>Write a message using marks that many chat apps share:</p><ul><li>One <strong>italic</strong> phrase with <code>_</code>.</li><li>At least two bullets with <code>-</code>.</li><li>One quote with <code>&gt;</code>.</li></ul>",
+     "starter": [
+      "# Picnic Plan",
+      ""
+     ],
+     "hint": "For example: _Saturday_ for italic, - Apples for a bullet, > See you there! for a quote.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "code_has",
+       "pattern": "(?<![\\w_])_[^_\\s][^_\\n]*_(?![\\w_])",
+       "flags": "im",
+       "label": "Has italic text with _",
+       "fail": "Put <code>_</code> at both ends of a phrase."
+      },
+      {
+       "type": "count",
+       "selector": "ul > li",
+       "min": 2,
+       "label": "Has at least two bullets",
+       "fail": "Start two lines with <code>-</code> and a space."
+      },
+      {
+       "type": "count",
+       "selector": "blockquote",
+       "min": 1,
+       "label": "Has a quote",
+       "fail": "Start a line with <code>&gt;</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Picnic Plan",
+      "",
+      "We meet on _Saturday_ morning.",
+      "",
+      "- Apples",
+      "- Water",
+      "",
+      "> See you there!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-project",
+   "title": "Quiz and Project: Homework Planner",
+   "summary": "Check what you know about the extras, then make a homework planner.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which line makes an empty tick box?",
+     "options": [
+      "- [ ] Maths",
+      "- [] Maths",
+      "-[ ] Maths",
+      "- [ ]Maths"
+     ],
+     "answer": 0,
+     "explain": "A space after the dash, one inside the box and one after it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do footnotes show?",
+     "options": [
+      "At the bottom of the page",
+      "Beside the word",
+      "At the top of the page",
+      "In a pop-up box"
+     ],
+     "answer": 0,
+     "explain": "The note moves to the bottom, under a line.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which first line makes a tip box?",
+     "options": [
+      "> [!TIP]",
+      "> TIP:",
+      "[TIP]",
+      "> [TIP!]"
+     ],
+     "answer": 0,
+     "explain": "A quote mark, then ! and TIP in square brackets.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is hidden on the page?",
+     "options": [
+      "<!-- Hi -->",
+      "<br>",
+      "<summary>Hi</summary>",
+      "> Hi"
+     ],
+     "answer": 0,
+     "explain": "A comment does not show on the page.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "How can you find out if a mark works in an app?",
+     "options": [
+      "Send a short test",
+      "Count the stars",
+      "Use capital letters",
+      "Add more spaces"
+     ],
+     "answer": 0,
+     "explain": "Test it, and check the app's help page.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "All apps use the same Markdown marks.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Each app has its own flavour."
+    },
+    {
+     "type": "learn",
+     "title": "Plan your homework planner",
+     "html": "<p>Your project is a <strong>homework planner</strong>. The homework can be real or made up. It uses a task list, a table, a footnote, an alert box, a fold-out box and a comment.</p><p><strong>Stay safe:</strong> do not type your full name, school name or any password.</p>",
+     "image": {
+      "src": "markdown-course/md-homework-plan.svg",
+      "alt": "The plan for the homework planner. A title, then ## This week with a task list, ## Timetable with a table of days, subjects and due dates, and ## Notes with a fold-out box and a hidden comment. A footnote and an alert box go where you like.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Use a task list for jobs and a table for times.",
+      "If a mark shows on the page, check its spaces."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project: Homework planner",
+     "project": true,
+     "html": "<p>Make the planner. Do one job at a time, and press Run after each one.</p><ol><li>Write a title and three sections, in this order: <strong>This week</strong>, <strong>Timetable</strong> and <strong>Notes</strong>.</li><li>In This week, make a task list of at least <strong>three</strong> jobs. Tick at least one.</li><li>In Timetable, make a table with the headings <strong>Day</strong>, <strong>Subject</strong> and <strong>Due</strong>, and at least <strong>two</strong> rows.</li><li>Add <strong>one</strong> footnote.</li><li>Add <strong>one</strong> TIP or WARNING alert box.</li><li>Under Notes, add a fold-out box and a hidden comment.</li></ol>",
+     "starter": [
+      "My planner"
+     ],
+     "hint": "Table: | Day | Subject | Due | then |---|---|---| then your rows. Put the footnote line at the very bottom.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Job 1: Has one title",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "This week",
+       "label": "Job 1: Has a section called This week",
+       "fail": "Add the line <code>## This week</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Timetable",
+       "label": "Job 1: Has a section called Timetable",
+       "fail": "Add the line <code>## Timetable</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Notes",
+       "label": "Job 1: Has a section called Notes",
+       "fail": "Add the line <code>## Notes</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+This week.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*[-*+] \\[[ xX]\\] \\S.*(?:\\n|$)(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*[-*+] \\[[ xX]\\] \\S.*(?:\\n|$)(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*[-*+] \\[[ xX]\\] \\S.*(?:\\n|$)",
+       "flags": "im",
+       "label": "Job 2: This week has at least three jobs with boxes",
+       "fail": "Under <code>## This week</code>, write three lines that start with <code>- [ ]</code>."
+      },
+      {
+       "type": "count",
+       "selector": "li.task-list-item input[checked]",
+       "min": 1,
+       "label": "Job 2: A job is ticked",
+       "fail": "Change one <code>[ ]</code> to <code>[x]</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Timetable.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*\\|?[ \\t]*Day[ \\t]*\\|[ \\t]*Subject[ \\t]*\\|[ \\t]*Due[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?(?:[ \\t]*:?-+:?[ \\t]*\\|){2}[ \\t]*:?-+:?[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)[ \\t]*\\|?[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)",
+       "flags": "im",
+       "label": "Job 3: Timetable has a Day, Subject and Due table with two rows",
+       "fail": "Under <code>## Timetable</code>, write the headings, the dash row and two full rows."
+      },
+      {
+       "type": "count",
+       "selector": "sup.footnote-ref",
+       "min": 1,
+       "label": "Job 4: Has one footnote",
+       "fail": "Put <code>[^1]</code> after some words.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": ".footnotes li",
+       "min": 1,
+       "label": "Job 4: The footnote has a note",
+       "fail": "Add a line such as <code>[^1]: Check the date.</code>",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": ".md-alert-tip, .md-alert-warning",
+       "min": 1,
+       "label": "Job 5: Has a tip or warning box",
+       "fail": "Start a quote with <code>&gt; [!TIP]</code> or <code>&gt; [!WARNING]</code>."
+      },
+      {
+       "type": "count",
+       "selector": "h2 ~ details > summary",
+       "min": 1,
+       "label": "Job 6: Has a fold-out box",
+       "fail": "Add <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> under Notes."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Notes.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*<details",
+       "flags": "im",
+       "label": "Job 6: The fold-out box is under Notes",
+       "fail": "Move the box under <code>## Notes</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<!--[\\s\\S]+?-->",
+       "flags": "i",
+       "label": "Job 6: Has a hidden comment",
+       "fail": "Add a line such as <code>&lt;!-- ask Sam --&gt;</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Homework Planner",
+      "",
+      "## This week",
+      "",
+      "- [x] Read chapter 2",
+      "- [ ] Maths sheet",
+      "- [ ] Art sketch",
+      "",
+      "## Timetable",
+      "",
+      "| Day | Subject | Due |",
+      "|---|---|---|",
+      "| Monday | Maths | Friday |",
+      "| Tuesday | Art | Monday |",
+      "",
+      "> [!TIP]",
+      "> Start the longest job first.",
+      "",
+      "## Notes",
+      "",
+      "Sketch in pencil.[^1]",
+      "",
+      "<details>",
+      "<summary>Ideas</summary>",
+      "",
+      "Draw a tree or a boat.",
+      "",
+      "</details>",
+      "",
+      "<!-- ask about paints -->",
+      "",
+      "[^1]: Or use charcoal."
+     ]
+    }
+   ]
+  }
+ ]
+}

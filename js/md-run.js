@@ -241,6 +241,44 @@
       else { add(at + run[0], "This table needs a blank line above it."); }
     }
 
+    // Section 5: footnotes, fold-out boxes and comments, read from the whole text with all code taken out
+    function checkExtras() {
+      var hidden = {}, k;
+      tokens.forEach(function (tok) { if (tok.map && (tok.type === "fence" || tok.type === "code_block")) { for (k = tok.map[0]; k < tok.map[1]; k++) { hidden[k] = true; } } });
+      var text = raw.map(function (l, n) { return hidden[n] ? "" : l.replace(/`+[^`]*`+/g, ""); });
+      function lineOf(re) { for (var n = 0; n < text.length; n++) { if (re.test(text[n])) { return n + 1; } } return 0; }
+      // a note line that no [^label] in the text uses does not show
+      var refs = (env.footnotes && env.footnotes.refs) || {};
+      Object.keys(refs).forEach(function (key) {
+        if (refs[key] >= 0) { return; }
+        var name = key.slice(1), line = lineOf({ test: function (l) { return l.replace(/^[\s>]+/, "").indexOf("[^" + name + "]:") === 0; } });
+        if (line) { add(line, "This note does not show, because no " + code("[^" + name + "]") + " in the text points to it. Put " + code("[^" + name + "]") + " after the words it is about."); }
+      });
+      text.forEach(function (l, n) {
+        var m = /\[\^([^\]\n]*\s[^\]\n]*)\]/.exec(l);
+        if (m) { add(n + 1, "A footnote label cannot have a space in it. Write " + code("[^" + m[1].trim().replace(/\s+/g, "-") + "]") + "."); }
+      });
+      // <details>, <summary> and <!-- need their endings
+      var all = text.join("\n").replace(/<!--[\s\S]*?-->/g, function (c) { return c.replace(/[^\n]/g, " "); }), open = all.indexOf("<!--");
+      if (open !== -1) { add(all.slice(0, open).split("\n").length, "This comment is never closed, so the text after it is hidden. Put " + code("-->") + " where the comment ends."); all = all.slice(0, open); }
+      ["details", "summary"].forEach(function (tag) {
+        var re = new RegExp("<(/?)" + tag + "(?=[\\s>])[^>]*>", "gi"), stack = [], m;
+        while ((m = re.exec(all)) !== null) { if (m[1]) { stack.pop(); } else { stack.push(all.slice(0, m.index).split("\n").length); } }
+        if (stack.length) { add(stack[0], "This " + code("<" + tag + ">") + " is never closed. Put " + code("</" + tag + ">") + " where it ends."); }
+      });
+      // Markdown straight under <summary> (no blank line) is not read
+      tokens.forEach(function (tok) {
+        if (tok.type !== "html_block" || !tok.map || !/<(details|summary)[\s>]/i.test(tok.content)) { return; }
+        for (k = tok.map[0]; k < tok.map[1]; k++) {
+          if (/\*\*|__|~~|`|^\s*([-+*]|\d+\.|#{1,6})\s|\*\S[^*]*\*|\]\(/.test(raw[k])) {
+            add(k + 1, "Markdown here is not read, so the marks show on the page. Leave a blank line under " + code("</summary>") + ".");
+            return;
+          }
+        }
+      });
+    }
+    checkExtras();
+
     var lastLevel = 0, titleLine = 0, listLine = 1, quoteOpen = false;
     tokens.forEach(function (tok, i) {
       if (tok.map) { rowLine = tok.map[0] + 1; }
@@ -305,8 +343,38 @@
         });
       }
 
+      var inItem = inText && tokens[i - 2] && tokens[i - 2].type === "list_item_open", inQuote = inText && tokens[i - 2] && tokens[i - 2].type === "blockquote_open";
       lines.forEach(function (t, k) {
         var line = start + k, src1 = raw[line - 1] || "";
+        // Task lists (Section 5): the box is [ ] or [x], after a list mark, with a space after it
+        if (inItem && k === 0 && /^\s*(>\s*)*([-+*]|\d{1,9}[.)])\s+\[/.test(src1)) {
+          if (/^(\[\]|\[\s+[xX]\s*\]|\[[xX]\s+\]|\[\s{2,}\])(?![(\[:])/.test(t)) {
+            add(line, "No tick box shows. Write " + code("[ ]") + " with one space inside, or " + code("[x]") + " with no spaces.");
+          } else if (/^\[[ xX]\][^\s(\[:]/.test(t)) {
+            add(line, "No tick box shows. Put a space after the " + code("]") + ".");
+          }
+        } else if (inText && !inItem && /^\s*\[[ xX]?\]\s+\S/.test(t)) {
+          add(line, "A task starts with a list mark. Write " + code("- [ ]") + " and then the job.");
+        }
+        // Footnotes (Section 5): a [^label] still on the page has no working note line
+        var note = /\[\^([^\]\s]+)\](:?)/g, fm;
+        while ((fm = note.exec(t)) !== null) {
+          var want = code("[^" + fm[1] + "]: Your note.");
+          if (!fm[2] && fm.index === 0 && /^\s*\[\^[^\]]+\]\s+\S/.test(t)) { add(line, "A note line needs a colon after the label. Write " + want); }
+          else if (!env.footnotes || !env.footnotes.refs || env.footnotes.refs[":" + fm[1]] === undefined) {
+            add(line, "No note line has the label " + code("[^" + fm[1] + "]") + ". At the bottom of the page, add " + want);
+          }
+        }
+        // Alert boxes (Section 5): [!TIP] still on the page
+        var al = /^\s*\[\s*!\s*([A-Za-z]+)\s*\](.*)$/.exec(t);
+        if (al) {
+          var kind = al[1].toUpperCase(), mark = code("> [!" + kind + "]");
+          if (!ALERTS[al[1].toLowerCase()]) { add(line, "There is no alert box called " + code(kind) + ". Use " + code("NOTE") + ", " + code("TIP") + " or " + code("WARNING") + "."); }
+          else if (!inQuote) { add(line, (/^\s*>/.test(src1) ? "The alert line must be the first line of its quote. Leave a blank line above " : "An alert box starts with " + code(">") + ". Write ") + mark + "."); }
+          else if (k === 0 && al[2].trim()) { add(line, "Nothing can follow the " + code("]") + " on this line. Move the words to the next line, and start it with " + code(">") + "."); }
+          else if (k === 0) { add(line, "No spaces go inside the brackets. Write " + mark + "."); }
+          else { add(line, "The alert line must be the first line of its quote. Leave a blank line above " + mark + "."); }
+        }
         if (inText && /^\s*('{3}|"{3}|[\u2018\u2019]{3})\s*[\w+#-]*\s*$/.test(src1)) {
           if (!quoteOpen) { add(line, "A code block starts and ends with three backticks, " + code("```") + ". These are quote marks."); }
           quoteOpen = !quoteOpen;

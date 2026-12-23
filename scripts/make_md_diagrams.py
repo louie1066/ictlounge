@@ -10,6 +10,7 @@ from make_md_section1 import ALT   # noqa: E402
 from make_md_section2 import ALT as ALT2   # noqa: E402
 from make_md_section3 import ALT as ALT3   # noqa: E402
 from make_md_section4 import ALT as ALT4   # noqa: E402
+from make_md_section5 import ALT as ALT5   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "markdown-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -498,8 +499,105 @@ def section_4():
     write("md-game-plan", ALT4["game"], parts)
 
 
+def section_5():
+    note = lambda t, y=452: text(320, y, t, size=22, bold=True, fill=PURPLE[1])
+    out_box = lambda x, y, w, h: box(x, y, w, h, PAPER, rx=8)
+
+    def check(x, y, on=False):
+        """A tick box as on the finished page."""
+        return [f'<rect x="{x}" y="{y}" width="24" height="24" rx="4" fill="{BLUE[1] if on else "#ffffff"}" stroke="{BLUE[1] if on else LINE}" stroke-width="3"/>'] + (
+            [f'<path d="M{x + 5} {y + 12}l5 6l9-11" fill="none" stroke="#ffffff" stroke-width="4"/>'] if on else [])
+
+    def alert(x, y, w, h, kind, words, fill, col):
+        return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"/><rect x="{x}" y="{y}" width="7" height="{h}" fill="{col}"/>',
+                text(x + 24, y + 34, kind, size=23, bold=True, anchor="start", fill=col), text(x + 24, y + 68, words, size=21, anchor="start")]
+
+    # 1. Task list
+    parts = [head("A list of jobs with boxes"), text(170, 92, "You type", size=21, bold=True, fill=BLUE[1]), text(490, 92, "The page shows", size=21, bold=True, fill=GREEN[1]),
+             *dark(20, 110, 300, ["{- [x]} Maths", "{- [ ]} Science", "{- [ ]} Art"], size=26, gap=56, pad=24), arrow("M330 205H362", width=5), out_box(374, 110, 246, 190)]
+    for k, w in enumerate(("Maths", "Science", "Art")):
+        parts += [*check(400, 132 + k * 56, k == 0), text(440, 152 + k * 56, w, size=24, anchor="start")]
+    write("md-task-list", ALT5["tasks"], parts + [text(320, 356, "[x] gives a ticked box.", size=22), text(320, 390, "[ ] gives an empty box.", size=22), note("A dash, a space, a box, a space.")])
+
+    # 2. Task boxes right and wrong
+    parts = [head("Type the box carefully")]
+    for k, (code, ok, why) in enumerate((("- [ ] Art", True, "an empty box"), ("- [x] Art", True, "a ticked box"), ("- [] Art", False, "nothing inside"), ("-[ ] Art", False, "no space after -"))):
+        y, col = 62 + k * 95, GREEN if ok else RED
+        parts += [box(20, y, 600, 84, col), (tick if ok else cross)(52, y + 42), *dark(84, y + 14, 210, [code], size=25, gap=34, pad=18), text(318, y + 50, why, size=23, bold=True, anchor="start", fill=col[1])]
+    write("md-task-box", ALT5["taskbox"], parts + [note("One space inside an empty box.", 462)])
+
+    # 3. Footnote
+    write("md-footnote", ALT5["footnote"], [
+        head("A note at the bottom"), text(320, 86, "You type", size=21, bold=True, fill=BLUE[1]),
+        *dark(100, 100, 440, ["The Nile is long.{[^1]}", "", "{[^1]:} From my atlas."], size=27, gap=36, pad=30), arrow("M320 236V266", width=5),
+        text(320, 296, "The page shows", size=21, bold=True, fill=GREEN[1]), out_box(100, 310, 440, 112),
+        text(130, 348, "The Nile is long.", size=24, anchor="start"), text(317, 338, "1", size=17, bold=True, anchor="start", fill=BLUE[1]),
+        f'<path d="M130 366H510" stroke="#94a3b8" stroke-width="2"/>', text(130, 402, "1. From my atlas.", size=22, anchor="start"), note("The same label goes in both places.", 456)])
+
+    # 4. Numbers follow the text
+    write("md-footnote-order", ALT5["footorder"], [
+        head("The page does the numbering"), text(170, 86, "You type", size=21, bold=True, fill=BLUE[1]), text(490, 86, "The page shows", size=21, bold=True, fill=GREEN[1]),
+        *dark(20, 104, 300, ["Bees.{[^bee]}", "Ants.{[^ant]}", "", "{[^ant]:} Film", "{[^bee]:} Book"], size=26, gap=50, pad=24), arrow("M330 240H362", width=5), out_box(374, 104, 246, 272),
+        text(396, 148, "Bees.", size=24, anchor="start"), text(463, 138, "1", size=17, bold=True, fill=BLUE[1]), text(396, 192, "Ants.", size=24, anchor="start"), text(455, 182, "2", size=17, bold=True, fill=BLUE[1]),
+        '<path d="M396 232H598" stroke="#94a3b8" stroke-width="2"/>', text(396, 276, "1. Book", size=24, anchor="start"), text(396, 318, "2. Film", size=24, anchor="start"),
+        note("Used first in the text? It is number 1.", 446)])
+
+    # 5. Alert box
+    write("md-alert", ALT5["alert"], [
+        head("A quote with a kind"), text(320, 88, "You type", size=21, bold=True, fill=BLUE[1]), *dark(130, 104, 380, ["{> [!TIP]}", "{>} Start early."], size=28, gap=48, pad=28),
+        arrow("M320 232V270", width=5), text(320, 304, "The page shows", size=21, bold=True, fill=GREEN[1]), *alert(130, 320, 380, 90, "Tip", "Start early.", "#f0fdf4", GREEN[1]),
+        note("The type goes alone on the first line.")])
+
+    # 6. Three kinds
+    parts = [head("Three kinds of box")]
+    for k, (kind, label, words, fill, col) in enumerate((("NOTE", "Note", "Something useful", "#eff6ff", BLUE[1]), ("TIP", "Tip", "A good idea", "#f0fdf4", GREEN[1]), ("WARNING", "Warning", "A danger", "#fffbeb", "#92400e"))):
+        y = 70 + k * 120
+        parts += [*dark(20, y + 22, 240, ["{> [!%s]}" % kind], size=23, gap=34, pad=18), arrow(f"M270 {y + 50}H316", width=5), *alert(330, y + 6, 290, 90, label, words, fill, col)]
+    write("md-alert-types", ALT5["kinds"], parts + [note("Use only one or two on a page.", 458)])
+
+    # 7. br and comment
+    write("md-br-comment", ALT5["html"], [
+        head("A little HTML"), *dark(20, 70, 330, ["| Maths{<br>}Art |"], size=23, gap=60, pad=20), arrow("M362 111H404", width=5),
+        out_box(416, 62, 204, 108), text(436, 104, "Maths", size=24, anchor="start"), text(436, 144, "Art", size=24, anchor="start"),
+        text(320, 206, "<br> starts a new line.", size=22, bold=True, fill=BLUE[1]),
+        *dark(20, 240, 380, ["{<!-- check this -->}"], size=25, gap=60, pad=24), arrow("M412 281H444", width=5), out_box(456, 240, 164, 82), text(538, 290, "(nothing)", size=22, fill=LINE),
+        text(320, 364, "A comment does not show on the page.", size=22, bold=True, fill=PURPLE[1]), text(320, 402, "It is still in your file.", size=22)])
+
+    # 8. Fold-out box
+    write("md-fold-out", ALT5["fold"], [
+        head("A fold-out box"), *dark(20, 62, 360, ["{<details>}", "{<summary>}Answer{</summary>}", "", "It is **7**.", "", "{</details>}"], size=21, gap=38, pad=20),
+        arrow("M390 130H420", width=5), out_box(430, 96, 190, 66), '<path d="M452 120l18 10l-18 10z" fill="#1e293b"/>', text(484, 137, "Answer", size=23, anchor="start"),
+        text(525, 196, "click", size=21, bold=True, fill=LINE), arrow("M525 208V242", width=5), out_box(430, 254, 190, 118),
+        '<path d="M450 284l20 0l-10 17z" fill="#1e293b"/>', text(484, 302, "Answer", size=23, anchor="start"), text(452, 348, "It is 7.", size=23, anchor="start"),
+        text(200, 340, "Blank lines around", size=21, bold=True, fill=PURPLE[1]), text(200, 370, "the Markdown", size=21, bold=True, fill=PURPLE[1]), note("Good for quiz answers.", 440)])
+
+    # 9. Bold in different apps
+    parts = [head("Bold is not the same everywhere")]
+    for y, col, apps, code in ((70, BLUE, "GitHub, Google Docs, Discord", "{**}Go{**}"), (250, GREEN, "WhatsApp", "{*}Go{*}")):
+        parts += [box(20, y, 600, 160, col), text(320, y + 38, apps, size=23, bold=True, fill=col[1]), *dark(70, y + 66, 220, [code], size=32, gap=44, pad=40), arrow(f"M304 {y + 99}H360", width=5),
+                  out_box(376, y + 66, 180, 66), text(466, y + 110, "Go", size=32, bold=True)]
+    write("md-app-bold", ALT5["bold"], parts + [note("Check which app you are in.")])
+
+    # 10. Test first
+    parts = [head("Test before you send")]
+    for k, (col, a, b) in enumerate(((BLUE, "Check the help page", "Which marks does it list?"), (PURPLE, "Send a short test", "Send it to yourself."), (GREEN, "Send the message", "Now you know it works."))):
+        y = 66 + k * 124
+        parts += [box(70, y, 500, 92, col), f'<circle cx="116" cy="{y + 46}" r="23" fill="{col[1]}"/>', text(116, y + 55, str(k + 1), size=26, bold=True, fill="#ffffff"),
+                  text(160, y + 40, a, size=24, bold=True, anchor="start", fill=col[1]), text(160, y + 72, b, size=21, anchor="start")]
+        if k < 2:
+            parts.append(arrow(f"M320 {y + 96}V{y + 118}", width=5))
+    write("md-app-test", ALT5["test"], parts)
+
+    # 11. Project plan
+    parts = [head("Plan: Homework planner"), box(20, 56, 600, 410, PAPER), text(44, 92, "# Homework Planner", size=24, bold=True, mono=True, anchor="start", fill=BLUE[1]), text(596, 92, "title", size=20, anchor="end", fill=LINE)]
+    for y, col, t, row in ((110, GREEN, "## This week", "a task list, at least one job ticked"), (222, AMBER, "## Timetable", "a table: Day, Subject, Due"), (334, PURPLE, "## Notes", "a fold-out box and a hidden comment")):
+        parts += [box(40, y, 560, 96, col), text(60, y + 40, t, size=23, bold=True, mono=True, anchor="start", fill=col[1]), text(60, y + 74, row, size=21, anchor="start")]
+    write("md-homework-plan", ALT5["plan"], parts + [text(320, 456, "Add a footnote and an alert box too.", size=20)])
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()

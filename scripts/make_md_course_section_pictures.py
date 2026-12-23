@@ -69,4 +69,22 @@ for r, row in enumerate((("Key", "Action"), ("A", "Jump"), ("D", "Duck"))):
         p.text(x + 12, 186 + r * 44, cell, 22, r == 0, anchor="start")
 c.add(4, "section-4-code-and-tables.svg", p)
 
+# 5 Extras and Different Apps: a page with tick boxes and a tip box, next to the marks that make them
+p = Pic("A finished page with a ticked box, an empty box and a green tip box, next to the marks that make them: square brackets for the boxes and an exclamation mark for the tip box")
+p.rect(14, 40, 170, 266, ("#0b1220", "#334155"), 8, 2)
+for y, mark in ((100, "- [x]"), (148, "- [ ]"), (232, "> [!TIP]"), (268, ">")):
+    p.text(30, y, mark, 22, True, mono=True, anchor="start", fill="#fcd34d")
+p.line("M190 118H220")
+p.line("M190 242H220")
+y0 = p.window(230, 40, 236, 266)
+for y, words, on in ((84, "Maths", True), (132, "Science", False)):
+    p.rect(250, y, 22, 22, ("#1d4ed8", "#1d4ed8") if on else ("#ffffff", "#64748b"), 4, 3)
+    p.text(286, y + 19, words, 22, anchor="start")
+p.raw('<path d="M254 95l5 6l9-11" fill="none" stroke="#ffffff" stroke-width="4"/>')
+p.rect(246, 196, 204, 90, ("#f0fdf4", "#f0fdf4"), 0, 1)
+p.rect(246, 196, 7, 90, ("#15803d", "#15803d"), 0, 1)
+p.text(268, 230, "Tip", 23, True, anchor="start", fill="#15803d")
+p.text(268, 264, "Start early.", 20, anchor="start")
+c.add(5, "section-5-extras.svg", p)
+
 c.patch()
