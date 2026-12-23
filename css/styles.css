@@ -9762,11 +9762,14 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lbs.is-on .lbs-door { transform: scaleX(0.16) skewY(24deg); }
 .lbs-wobble, .lbs-note { transform-box: fill-box; transform-origin: 50% 100%; }
 .lbs.is-on .lbs-wobble { animation: lbs-wobble 0.9s ease-in-out infinite alternate; }
+.lbs-spin { transform-box: fill-box; transform-origin: 50% 50%; }
+.lbs.is-on .lbs-spin { animation: lbs-spin 3s linear infinite; }
 .lbs-note { animation: lbs-wobble 0.6s ease-in-out infinite alternate; }
 .lbs-flash { animation: lbs-flash 1.2s ease-in-out infinite alternate; }   /* slower than three times a second, so it is safe */
 @keyframes lbs-wobble { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes lbs-spin { to { transform: rotate(360deg); } }
 @keyframes lbs-flash { from { opacity: 1; } to { opacity: 0.55; } }
-@media (prefers-reduced-motion: reduce) { .lbs-go, .lbs-door { transition: none; } .lbs.is-on .lbs-wobble, .lbs-note, .lbs-flash { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lbs-go, .lbs-door { transition: none; } .lbs.is-on .lbs-wobble, .lbs.is-on .lbs-spin, .lbs-note, .lbs-flash { animation: none; } }
 .lb--full .lbs { display: none; }   /* full screen is for the board */
 .lb-glitch { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 10px 14px; border: 2px dashed #7c3aed; border-radius: 8px; }
 .lb-glitch img { flex: none; width: 84px; height: 84px; }

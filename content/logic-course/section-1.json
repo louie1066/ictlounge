@@ -353,7 +353,7 @@
     {
      "type": "code",
      "title": "Find the mistake: the lamp is wrong",
-     "html": "<p>This circuit must do <strong>X = NOT A</strong>. But it has two NOT gates.</p><p>The second NOT turns the signal back again. So X is the same as A.</p><ol><li>Tap one NOT gate. Tap <strong>Delete</strong>.</li><li>Join the wires again.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Hi, I am Glitch! I break circuits. One NOT gate is good, so I added one more.”</p></div><p>This circuit must do <strong>X = NOT A</strong>. But it has two NOT gates.</p><p>The second NOT turns the signal back again. So X is the same as A.</p><ol><li>Tap one NOT gate. Tap <strong>Delete</strong>.</li><li>Join the wires again.</li></ol>",
      "logic": {
       "inputs": [
        "A"
@@ -410,7 +410,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "NOT S"
+      "answer": "NOT S",
+      "scene": "garden"
      },
      "hint": "The lamp is the opposite of the sun. Which gate gives the opposite?",
      "checks": [
@@ -594,7 +595,7 @@
     {
      "type": "code",
      "title": "Find the mistake: the wrong gate",
-     "html": "<p>This circuit must do <strong>X = A AND B</strong>. But the lamp comes on too often.</p><ol><li>Tap the switches. Find a row that is wrong.</li><li>Tap the gate. Tap <strong>Delete</strong>.</li><li>Add the right gate and join the wires.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “AND is so strict. I put in my favourite gate!”</p></div><p>This circuit must do <strong>X = A AND B</strong>. But the lamp comes on too often.</p><ol><li>Tap the switches. Find a row that is wrong.</li><li>Tap the gate. Tap <strong>Delete</strong>.</li><li>Add the right gate and join the wires.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -654,7 +655,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "B AND G"
+      "answer": "B AND G",
+      "scene": "ride"
      },
      "hint": "Both things must be true. Look for the small word in the story.",
      "checks": [
@@ -832,7 +834,7 @@
     {
      "type": "code",
      "title": "Find the mistake: one gate too many",
-     "html": "<p>This circuit must do <strong>X = A OR B</strong>. But every row is wrong!</p><ol><li>Look at the gates. Which one should not be there?</li><li>Tap that gate. Tap <strong>Delete</strong>.</li><li>Join the wire again.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “You say yes, I say no! I changed every answer.”</p></div><p>This circuit must do <strong>X = A OR B</strong>. But every row is wrong!</p><ol><li>Look at the gates. Which one should not be there?</li><li>Tap that gate. Tap <strong>Delete</strong>.</li><li>Join the wire again.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -890,7 +892,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "L OR R"
+      "answer": "L OR R",
+      "scene": "carlight"
      },
      "hint": "One open door is enough. Look for the small word in the story.",
      "checks": [
@@ -1119,7 +1122,7 @@
     {
      "type": "code",
      "title": "Find the mistake: match the table",
-     "html": "<p>This circuit must match the truth table. At the moment it does not.</p><p>Work out which gate the table needs. Then change the gate.</p>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Your table and my circuit do not match. Oops!”</p></div><p>This circuit must match the truth table. At the moment it does not.</p><p>Work out which gate the table needs. Then change the gate.</p>",
      "logic": {
       "inputs": [
        "A",
@@ -1423,7 +1426,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "D AND M"
+      "answer": "D AND M",
+      "scene": "nightlight"
      },
      "hint": "Both things must be true.",
      "checks": [
@@ -1469,7 +1473,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "B OR H"
+      "answer": "B OR H",
+      "scene": "fan"
      },
      "hint": "One of them is enough.",
      "checks": [
@@ -1514,7 +1519,8 @@
        "OR",
        "NOT"
       ],
-      "answer": "NOT C"
+      "answer": "NOT C",
+      "scene": "alarm"
      },
      "hint": "The alarm does the opposite of C.",
      "checks": [

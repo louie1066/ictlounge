@@ -147,7 +147,7 @@
     {
      "type": "code",
      "title": "Find the mistake: NOT is in the wrong place",
-     "html": "<p>This circuit must do <strong>X = (A OR B) AND (NOT C)</strong>. It has the right gates, but the NOT is in the wrong place.</p><ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Join the AND gate to X.</li><li>Add a NOT gate between C and the AND gate.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “I hid the NOT gate at the end. Hee hee!”</p></div><p>This circuit must do <strong>X = (A OR B) AND (NOT C)</strong>. It has the right gates, but the NOT is in the wrong place.</p><ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Join the AND gate to X.</li><li>Add a NOT gate between C and the AND gate.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -215,7 +215,8 @@
        "L",
        "T",
        "M"
-      ]
+      ],
+      "scene": "speaker"
      },
      "hint": "The laptop and the tablet belong together. The word “not” is about mute only.",
      "checks": [
@@ -413,7 +414,7 @@
     {
      "type": "code",
      "title": "Find the mistake: the last gate",
-     "html": "<p>This circuit must do <strong>X = (A AND B) OR (NOT C)</strong>. But its last gate is wrong.</p><ol><li>Find the gate that joins to X. Delete it.</li><li>Read the expression. Add the right gate.</li><li>Join the wires.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “The last gate is the best one to break!”</p></div><p>This circuit must do <strong>X = (A AND B) OR (NOT C)</strong>. But its last gate is wrong.</p><ol><li>Find the gate that joins to X. Delete it.</li><li>Read the expression. Add the right gate.</li><li>Join the wires.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -652,7 +653,7 @@
     {
      "type": "code",
      "title": "Find the mistake: the wrong last gate",
-     "html": "<p>This circuit must do <strong>X = (NOT A) AND (NOT B)</strong>. But it does (NOT A) OR (NOT B).</p><ol><li>Tap <strong>A</strong> only. The lamp should be off.</li><li>Find the wrong gate. Delete it.</li><li>Add the right gate and join the wires.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Only one row turns the lamp on? I want three!”</p></div><p>This circuit must do <strong>X = (NOT A) AND (NOT B)</strong>. But it does (NOT A) OR (NOT B).</p><ol><li>Tap <strong>A</strong> only. The lamp should be off.</li><li>Find the wrong gate. Delete it.</li><li>Add the right gate and join the wires.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -721,6 +722,53 @@
       "table": false,
       "unnamed": true
      }
+    },
+    {
+     "type": "code",
+     "title": "Bonus: only two gates",
+     "html": "<p><strong>Bonus:</strong> this one is extra. You can press Continue at any time.</p><p>The green light of the museum uses <strong>X = (NOT A) AND (NOT B)</strong>. That is three gates.</p><p>Glitch says that two gates are not enough. Show him that he is wrong!</p><p>Build a circuit with the same output. Use only <strong>two</strong> gates.</p>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "NOT (A OR B)"
+     },
+     "hint": "Think of the two expressions with the same output. The other one says: no input is on.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 2,
+       "label": "Uses 2 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap OR to add an OR gate.",
+      "2. Join A and B to the OR gate.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join the OR gate to the NOT gate.",
+      "5. Join the NOT gate to X."
+     ],
+     "optional": true
     },
     {
      "type": "learn",
@@ -914,7 +962,8 @@
        "B",
        "L",
        "F"
-      ]
+      ],
+      "scene": "laptop"
      },
      "hint": "OR is the last gate. Which two gates go into it?",
      "checks": [
@@ -968,7 +1017,8 @@
        "C",
        "H",
        "W"
-      ]
+      ],
+      "scene": "heater"
      },
      "hint": "All three parts must be true. “No” means that W goes through a NOT gate.",
      "checks": [
@@ -1147,7 +1197,7 @@
     {
      "type": "code",
      "title": "Mistake 1: wrong gate",
-     "html": "<p>This circuit must do <strong>X = (A AND B) OR (NOT C)</strong>. One gate is wrong.</p><ol><li>Turn on <strong>B</strong> and <strong>C</strong>. The lamp should be off.</li><li>Which gate gives the wrong output?</li><li>Delete it and add the right gate.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Round one! I swapped a gate. Can you find it?”</p></div><p>This circuit must do <strong>X = (A AND B) OR (NOT C)</strong>. One gate is wrong.</p><ol><li>Turn on <strong>B</strong> and <strong>C</strong>. The lamp should be off.</li><li>Which gate gives the wrong output?</li><li>Delete it and add the right gate.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -1194,7 +1244,7 @@
     {
      "type": "code",
      "title": "Mistake 2: missing NOT",
-     "html": "<p>This circuit must do <strong>X = (A OR B) AND (NOT C)</strong>. One gate is missing.</p><ol><li>Turn on only <strong>A</strong>. The lamp should be on.</li><li>Count the gate words in the expression. Then count the gates.</li><li>Add the missing gate.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Round two! I was hungry, so I ate a gate.”</p></div><p>This circuit must do <strong>X = (A OR B) AND (NOT C)</strong>. One gate is missing.</p><ol><li>Turn on only <strong>A</strong>. The lamp should be on.</li><li>Count the gate words in the expression. Then count the gates.</li><li>Add the missing gate.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -1240,7 +1290,7 @@
     {
      "type": "code",
      "title": "Mistake 3: swapped wires",
-     "html": "<p>This circuit must do <strong>X = (A AND B) OR (NOT C)</strong>. The gates are right, but two wires are swapped.</p><ol><li>Look at the NOT gate. Which input goes into it?</li><li>Join the right input to the NOT gate.</li><li>Join the other input to the AND gate.</li></ol>",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Round three! I mixed up your wires.”</p></div><p>This circuit must do <strong>X = (A AND B) OR (NOT C)</strong>. The gates are right, but two wires are swapped.</p><ol><li>Look at the NOT gate. Which input goes into it?</li><li>Join the right input to the NOT gate.</li><li>Join the other input to the AND gate.</li></ol>",
      "logic": {
       "inputs": [
        "A",
@@ -1494,7 +1544,8 @@
        "C",
        "W",
        "L"
-      ]
+      ],
+      "scene": "rocket"
      },
      "hint": "The crew and the weather go into one AND gate. The leak goes through a NOT gate.",
      "checks": [
