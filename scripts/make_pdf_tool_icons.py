@@ -559,6 +559,28 @@ def _(i):
     ])
 
 
+@tool("3d-designer")                  # a cube with a lit top, a blue side, a dark side and a hole in the front
+def _(i):
+    art(i, [
+        "................",
+        ".......SS.......",
+        ".....SSSSSS.....",
+        "...SSSSSSSSSS...",
+        ".SSSSSSSSSSSSSS.",
+        ".AASSSSSSSSSSBB.",
+        ".AAAASSSSSSBBBB.",
+        ".AAAAAASSBBBBBB.",
+        ".AAAAAAABBBBBBB.",
+        ".AAKKAAABBBBBBB.",
+        ".AAKKKAABBBBBBB.",
+        ".AAAKKAABBBBBBB.",
+        "...AAAAABBBBB...",
+        ".....AAABBB.....",
+        ".......AB.......",
+        "................",
+    ])
+
+
 @tool("qr-code-generator")            # a small QR code: three finder squares and a scatter of data squares
 def _(i):
     art(i, [

@@ -10172,3 +10172,93 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .explore-row > .explore-group:last-of-type > summary { border-radius: 0 0 6px 6px; }
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .explore-row > summary::after { transition: transform 0.2s ease; } }
+
+/* ---------- 3D Designer (tools/3d-designer.html, js/cad-designer.js and js/cad-view.js) ----------
+   The stage is a size container, so the same three layouts work on the page and in full screen:
+   narrow = a strip of shapes, the view, then the settings; 560px = settings in columns; 820px = shapes | view | settings. */
+.c3-stage { container: cad / inline-size; background: var(--surface); }
+.c3-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.c3-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.c3-bar--edit { gap: 6px; }
+.c3-group, .c3-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.c3-btn { min-height: 38px; padding: 5px 11px; border: 1px solid var(--btn-extra-border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.c3-btn:hover:not(:disabled) { background: var(--current-row); border-color: var(--text); }
+.c3-btn[aria-pressed="true"] { background: var(--current-row); border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.c3-btn--main { background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); }
+.c3-btn--main:hover:not(:disabled) { background: var(--btn-main-hover); border-color: var(--btn-main-hover); }
+.c3-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.c3 :is(.c3-btn, .c3-shape, .c3-colour, .c3-item, input, select, textarea, .c3-frame):focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+.c3-inline { display: inline-flex; gap: 6px; align-items: center; font-size: 0.88rem; font-weight: 700; }
+.c3 :is(select, textarea, input[type="number"], input[type="text"]) { min-height: 38px; padding: 4px 8px; border: 1px solid var(--btn-extra-border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.92rem; }
+.c3-check { display: inline-flex; gap: 7px; align-items: center; min-height: 38px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.c3-check input { width: 20px; height: 20px; margin: 0; }
+.c3-shapes { display: flex; gap: 6px; overflow-x: auto; padding: 3px 3px 8px; }
+.c3-shape { flex: 0 0 74px; min-height: 84px; padding: 4px 2px 5px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.c3-shape:hover { border-color: var(--text); background: var(--current-row); }
+.c3-shape img { display: block; width: 56px; height: 56px; margin: 0 auto; border: 0; }
+.c3-shape span { display: block; }
+.c3-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.c3-frame { position: relative; height: clamp(320px, 56vh, 560px); overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: linear-gradient(#f4f8fc, #dfe7ef); user-select: none; -webkit-user-select: none; }
+:root[data-theme="dark"] .c3-frame { background: linear-gradient(#172235, #0b1220); }
+.c3-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.c3-overlay { position: absolute; inset: 0; pointer-events: none; }
+.c3-loading { margin: 0; padding: 24px; text-align: center; }
+/* Handles: the pressable area is bigger than the mark. JavaScript moves each one with transform, so 0,0 is its centre. */
+.c3-handle { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; display: grid; place-items: center; pointer-events: auto; touch-action: none; cursor: pointer; }
+.c3-handle[hidden] { display: none; }
+.c3-handle span { width: 12px; height: 12px; border: 2px solid #111827; border-radius: 2px; background: #ffffff; }
+.c3-handle--e span { width: 9px; height: 9px; background: #111827; border-color: #ffffff; }
+.c3-handle--h span { background: #fbbf24; }
+.c3-handle svg { width: 24px; height: 24px; padding: 3px; border: 1px solid #ffffff; border-radius: 50%; background: #111827; }
+.c3-handle path { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.c3-handle--l path { fill: #ffffff; }
+.c3-handle.c3-axis0 svg { background: #c92a2a; }
+.c3-handle.c3-axis1 svg { background: #1f7a35; }
+.c3-handle.c3-axis2 svg { background: #1864ab; }
+.c3-handle:hover :is(span, svg) { box-shadow: 0 0 0 3px #38bdf8; }
+.c3-tag { position: absolute; left: 0; top: 0; padding: 2px 8px; border-radius: 6px; background: #111827; color: #ffffff; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.c3-band { position: absolute; border: 1.5px dashed #0284c7; background: rgba(2, 132, 199, 0.12); }
+.c3-status { min-height: 1.5em; margin: 0; font-size: 0.92rem; }
+.c3-status.c3-bad { color: var(--link-hover); font-weight: 700; }
+.c3-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 24px; align-content: start; }
+.c3-panel h3 { margin: 0 0 5px; font-size: 0.92rem; }
+.c3-panel .c3-title { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.c3-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.c3-field { display: block; min-width: 0; font-size: 0.8rem; }
+.c3-field > span { display: block; margin-bottom: 2px; line-height: 1.25; }
+.c3-field > :is(input, select, textarea) { box-sizing: border-box; width: 100%; }
+.c3-field textarea { resize: vertical; }
+.c3-row > :is(.c3-wide, .c3-check) { grid-column: 1 / -1; }
+.c3-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.c3-bold { font-weight: 800; }
+.c3-italic { font-style: italic; }
+.c3-underline { text-decoration: underline; }
+.c3-colours { display: grid; grid-template-columns: repeat(6, 32px); gap: 6px 5px; margin-bottom: 6px; }
+.c3-colour { width: 32px; height: 32px; padding: 0; border: 2px solid var(--btn-extra-border); border-radius: 50%; background: var(--c); cursor: pointer; }
+.c3-colour[aria-pressed="true"] { border-color: var(--surface); box-shadow: 0 0 0 3px var(--text); }
+.c3-align { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.c3-align .c3-btn { padding: 4px 2px; font-size: 0.82rem; }
+.c3-list { display: grid; gap: 3px; max-height: 180px; overflow-y: auto; padding: 3px; }
+.c3-item { min-height: 34px; padding: 4px 9px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--text); font: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; }
+.c3-item:hover { background: var(--current-row); }
+.c3-item[aria-pressed="true"] { background: var(--current-row); border-color: var(--text); font-weight: 700; }
+.c3-note { margin: 0; color: var(--text-muted); font-size: 0.86rem; }
+.c3 kbd, .tool-card kbd { padding: 1px 6px; border: 1px solid var(--btn-extra-border); border-radius: 4px; font: inherit; font-size: 0.88em; }
+.c3-stage.c3--full { position: fixed; inset: 0; z-index: 3000; padding: 10px; overflow: auto; }
+.c3--full .c3-frame { height: clamp(280px, 60vh, 900px); }
+.c3-no-scroll { overflow: hidden; }
+@container cad (min-width: 560px) {
+  .c3-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c3-panel .c3-title { grid-column: 1 / -1; }
+}
+@container cad (min-width: 820px) {
+  .c3-grid { grid-template-columns: 158px minmax(0, 1fr) 232px; gap: 12px; }
+  .c3-grid > .c3-bar { grid-column: 1 / -1; }
+  .c3-shapes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; overflow: hidden auto; padding: 3px; max-height: 680px; }
+  .c3-panel { grid-template-columns: minmax(0, 1fr); max-height: 680px; overflow-y: auto; padding: 3px 6px 3px 3px; }
+  .c3-frame { height: 540px; }
+  .c3--full .c3-grid { height: calc(100vh - 20px); grid-template-rows: auto minmax(0, 1fr); }
+  .c3--full .c3-frame { flex: 1 1 0; height: auto; min-height: 220px; }
+  .c3--full :is(.c3-shapes, .c3-panel) { max-height: none; }
+}
+@media print { .c3 { display: none; } }

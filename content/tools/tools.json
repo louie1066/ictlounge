@@ -477,5 +477,20 @@
       "cv-maker.js",
       "pdf-tools.js"
     ]
+  },
+  {
+    "id": "3d-designer",
+    "title": "3D Designer",
+    "group": "Design tools",
+    "blurb": "Make 3D shapes and export them for printing",
+    "page_title": "3D Designer: Free Online CAD Tool with STL Export",
+    "summary": "Build 3D shapes from blocks, cut holes in them, add text and choose colours. Save your design to your computer and open it again later, or export it as an STL file for 3D printing. It runs in your browser, so nothing is uploaded.",
+    "description": "Free online 3D design tool for beginners. Join boxes, cylinders and other shapes, cut holes, add 3D text and export an STL file for 3D printing. No sign-up.",
+    "pdf": false,
+    "scripts": [
+      "cad-shapes.js",
+      "cad-view.js",
+      "cad-designer.js"
+    ]
   }
 ]

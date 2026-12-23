@@ -646,6 +646,7 @@ HEADER_TIPS = {
     "Colour tools": "Convert colours and find accessible colour combinations",
     "Teacher tools": "Name picker, group maker and past paper question builder",
     "Career tools": "Make a modern CV with a choice of layouts",
+    "Design tools": "Build 3D shapes and export them for 3D printing",
     "Codes and ciphers": "Caesar cipher, Morse code and Base64",
     "Logic tools": "Truth table generator and logic gate simulator",
 }
@@ -5820,6 +5821,7 @@ TOOL_ICONS = {
     "video-converter": "M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4M10.5 9.5v5l4-2.5z",
     "ebook-converter": "M5 3h11v18H5zM8 7h5M8 10h5M8 13h3M18 8l3 3-3 3M21 11h-7",
     "cv-maker": "M5 3h14v18H5zM8 6.5h4v4H8zM14.5 7H16M14.5 10H16M8 14h8M8 17.5h5",
+    "3d-designer": "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
     "qr-code-generator": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM19 14h2M14 19h2M18 18h3v3h-3z",
 }
 
