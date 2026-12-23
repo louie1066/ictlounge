@@ -4658,7 +4658,7 @@ def bc_check_lesson(puzzle, where):
         raise SystemExit(f"{where}: lesson maps have \"power\" when the puzzle has it (the power box is on screen), and only then")
     # A step can show its own "program" (Code with Pip: the long way first, then the short way); the others show the lesson's
     programs = [bc_program(step["program"], where) if "program" in step else program for step in lesson["steps"]]
-    if any(("gift" in bc_used(p)) != ("gift" in bc_used(program)) or bc_uses_magic(p) and not routine for p in programs):
+    if any(("gift" in bc_used(p)) != ("gift" in bc_used(program)) and not step.get("oops") or bc_uses_magic(p) and not routine for p, step in zip(programs, lesson["steps"])):
         raise SystemExit(f"{where}: a step's own program uses pick up when the lesson's program does, and only then")
     maps = bc_boards({**lesson, "blocks": sorted(bc_used(program))})
     for n, step in enumerate(lesson["steps"], 1):
@@ -4667,14 +4667,14 @@ def bc_check_lesson(puzzle, where):
         if "ask" in step and not (len(step["ask"]) >= 2 and 0 <= step.get("right", -1) < len(step["ask"]) and step.get("yes") and step.get("no")):
             raise SystemExit(f"{where} lesson step {n}: a question needs 2 or more answers, right, yes and no")
         for a in step.get("ask", []):         # an answer is words, or a picture: {"dots": 3} or {"block": "up"}
-            if not (isinstance(a, str) or set(a) == {"dots"} and a["dots"] in range(1, 11) or set(a) == {"block"} and a["block"] in BC_MOVES):
-                raise SystemExit(f"{where} lesson step {n}: answer {a!r} is not words, dots (1 to 10) or an arrow block")
+            if not (isinstance(a, str) or set(a) == {"dots"} and a["dots"] in range(1, 11) or set(a) == {"block"} and a["block"] in {*BC_MOVES, "gift"}):
+                raise SystemExit(f"{where} lesson step {n}: answer {a!r} is not words, dots (1 to 10), an arrow block or pick up")
     for n, board in enumerate(maps, 1):
         places = [board["pip"]] + board["presents"] + ([board["tree"]] if board["tree"] else []) + [t["at"] for t in board["things"]]
         if len({tuple(p) for p in places}) != len(places) or not all(0 <= x < lesson["cols"] and 0 <= y < lesson["rows"] for x, y in places):
             raise SystemExit(f"{where} lesson map {n}: something is outside the grid or on top of something else")
-        shown = [p for p, step in zip(programs, lesson["steps"]) if step.get("map", 0) == n - 1]
-        ok, why = next(((o, w) for o, w in (bc_simulate(board, p, routine) for p in shown) if not o), (bool(shown), "no step shows this map"))
+        shown = [(p, bool(step.get("oops"))) for p, step in zip(programs, lesson["steps"]) if step.get("map", 0) == n - 1]     # "oops": a step whose program must go wrong
+        ok, why = next(((False, w or "an oops step must go wrong") for (o, w), oops in ((bc_simulate(board, p, routine), oops) for p, oops in shown) if o == oops), (bool(shown), "no step shows this map"))
         if not ok:
             raise SystemExit(f"{where} lesson: the program does not work on map {n} ({why})")
 
