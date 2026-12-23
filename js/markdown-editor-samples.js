@@ -1,0 +1,51 @@
+/* Sample pages for the Markdown Editor (js/markdown-editor.js). Each is a list of lines. */
+window.MarkdownEditorSamples = [
+  { id: "blank", name: "Blank page", lines: [""] },
+  { id: "notes", name: "Class notes", lines: [
+    "# The Water Cycle", "", "Class notes, lesson 3.", "",
+    "## Key words", "",
+    "- **Evaporation**: water turns into a gas",
+    "- **Condensation**: the gas cools into drops",
+    "- **Precipitation**: rain, snow or hail", "",
+    "## The four steps", "",
+    "1. The Sun heats the sea.", "2. Water vapour rises.", "3. Clouds form.", "4. Rain falls.", "",
+    "> Remember: the same water goes round again and again.", "",
+    "## My questions", "",
+    "- [x] Where does rain come from?", "- [ ] Why is the sea salty?"] },
+  { id: "readme", name: "README", lines: [
+    "# Times Table Game", "",
+    "A small quiz that helps you practise your times tables.", "",
+    "## How to run it", "", "1. Download the file.", "2. Open a terminal in the same folder.", "3. Type this command:", "",
+    "```", "python quiz.py", "```", "",
+    "## Controls", "", "| Key | What it does |", "|---|---|", "| `Enter` | Sends your answer |", "| `q` | Quits the game |", "",
+    "## Help", "", "[Get Python](https://www.python.org/)"] },
+  { id: "lesson", name: "Lesson plan", lines: [
+    "# Lesson plan: Strong Passwords", "", "**Class:** Year 8  ", "**Time:** 45 minutes", "",
+    "## Aims", "", "- Say what makes a password strong", "- Make a passphrase", "",
+    "## Activities", "",
+    "| Time | Activity |", "|---|---|", "| 10 min | Starter quiz |", "| 15 min | Sort weak and strong passwords |", "| 15 min | Make a passphrase |", "| 5 min | Exit question |", "",
+    "## Resources", "", "- [ ] Print the sorting cards", "- [ ] Test the projector", "",
+    "> [!TIP]", "> Tell students never to type a real password in class."] },
+  { id: "revision", name: "Revision table", lines: [
+    "# Revision: Storage", "",
+    "| Type | How it stores data | Example |", "|:---|:---:|:---|",
+    "| Magnetic | Magnetised spots | Hard disk |", "| Optical | Pits and lands | DVD |", "| Solid-state | Electric charge | Memory stick |", "",
+    "## Check yourself", "",
+    "- [ ] I can name the three types", "- [ ] I can give an example of each", "",
+    "<details>", "<summary>Which type has no moving parts?</summary>", "", "**Solid-state** storage.", "", "</details>"] },
+  { id: "cheat", name: "Every mark (cheat sheet)", lines: [
+    "# Heading 1", "## Heading 2", "### Heading 3", "",
+    "**Bold**, *italic*, ***both*** and ~~crossed out~~.", "",
+    "End a line with a backslash\\", "to start a new line.", "",
+    "- Bullet", "  - Inside a bullet", "", "1. Number", "2. Number", "",
+    "- [x] Done", "- [ ] Not done", "",
+    "> A quote", "", "---", "",
+    "[A link](https://example.com)", "", "![Words that describe the picture](https://example.com/picture.png)", "",
+    "Code in a sentence: `print()`", "", "```python", "print(\"Hello\")", "```", "",
+    "| Name | Score |", "|---|---:|", "| Sam | 10 |", "",
+    "A note at the bottom.[^1]", "",
+    "> [!NOTE]", "> An alert box.", "",
+    "<!-- A comment. It does not show. -->", "",
+    "\\* A star typed as a star.", "",
+    "[^1]: This is the footnote."] }
+];

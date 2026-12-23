@@ -330,6 +330,28 @@ def _(i):
     ])
 
 
+@tool("markdown-editor")              # a code window with "M" and a down arrow, the usual Markdown sign
+def _(i):
+    art(i, [
+        "................",
+        ".LLLLLLLLLLLLLL.",
+        ".LRLALNLLLLLLLL.",
+        ".KKKKKKKKKKKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".KSKKKSKKKAKKKK.",
+        ".KSSKSSKKKAKKKK.",
+        ".KSKSKSKKKAKKKK.",
+        ".KSKKKSKAKAKAKK.",
+        ".KSKKKSKKAAAKKK.",
+        ".KSKKKSKKKAKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".LLLLLLLLLLLLLL.",
+        "................",
+        "................",
+        "................",
+    ])
+
+
 @tool("colour-converter")             # four colour swatches in a 2 x 2 grid
 def _(i):
     art(i, [

@@ -293,6 +293,7 @@ lessons.append({"id": "section-6-quiz-and-project", "title": "Final Quiz and Pro
    "html": "<p>Well done! You finished Markdown Basic. You can now write a README that helps other people.</p>"
            "<ul><li>Go on to <a href=\"../html-course/index.html\">HTML Basic</a> to build web pages.</li>"
            "<li>Try <a href=\"../python-course/index.html\">Python Basic</a> to start coding.</li>"
+           "<li>Write your own notes and README files in the <a href=\"../tools/markdown-editor.html\">Markdown Editor</a>.</li>"
            "<li>Use the <a href=\"../tools/html-css-js-editor.html\">HTML, CSS and JavaScript Editor</a> to make your own pages.</li></ul>"
            "<p>Press <strong>Finish lesson</strong> to print your certificate.</p>"},
  ]})

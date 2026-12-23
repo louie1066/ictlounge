@@ -238,6 +238,25 @@
     ]
   },
   {
+    "id": "markdown-editor",
+    "title": "Markdown Editor",
+    "group": "Coding tools",
+    "blurb": "Write Markdown and see the finished page",
+    "page_title": "Markdown Editor with Preview: Write, Check and Copy HTML Free",
+    "summary": "Write notes, README files and lesson plans in Markdown and see the finished page. The editor points out marks that did not work, then lets you download the file or copy it into Word. It runs in your browser, so your text is never uploaded.",
+    "description": "Free online Markdown editor with preview. Check your Markdown line by line, then download .md or HTML, or copy into Word and Google Docs. No sign-up.",
+    "pdf": false,
+    "scripts": [
+      "scroll-reveal.js",
+      "vendor/markdown-it/markdown-it-15.2.0.umd.min.js",
+      "vendor/markdown-it/markdown-it-footnote-4.1.0.min.js",
+      "vendor/markdown-it/markdown-it-task-lists-2.1.1.min.js",
+      "md-run.js",
+      "markdown-editor-samples.js",
+      "markdown-editor.js"
+    ]
+  },
+  {
     "id": "python-editor",
     "title": "Python Editor",
     "group": "Coding tools",
