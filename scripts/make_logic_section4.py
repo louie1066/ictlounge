@@ -20,6 +20,7 @@ REM.update({
     46: ["Big circuits are made of small gates. AND, OR and NOT are enough to build them.", "Story, expression, circuit, truth table: you can start from one and find the others."],
 })
 ALT.update({
+    "write-pqr": "How to write the truth table for X = (A OR B) AND (NOT (A AND B)). First the four input rows. Then P, which is A OR B, Q, which is A AND B, and R, which is NOT Q. Last X, which is P AND R: 0, 1, 1, 0.",
     "junction": "Input A is 1. Its wire splits at a dot called a junction. One branch goes to an OR gate and the other goes to an AND gate. Both branches carry the same signal, 1.",
     "joined": "Two pairs of wires. On the left, the wires meet at a dot, so they are joined and share one signal. On the right, the wires cross with no dot, so they are not joined and carry two signals.",
     "column-r": "The circuit for X = (A OR B) AND (NOT (A AND B)) with its truth table. P is A OR B: 0, 1, 1, 1. Q is A AND B: 0, 0, 0, 1. Column R is marked. R is NOT Q: 1, 1, 1, 0. X is P AND R: 0, 1, 1, 0.",
@@ -56,8 +57,14 @@ LESSONS = [
           terms=[T["Junction"]], image=img("junction-one-wire-splits", "junction"), cheat=[{"code": "Junction", "say": "A dot where one wire splits"}]),
     learn("Joined, or only crossing?", "<p>Wires often cross in a big circuit. Look for the dot.</p><p><strong>Dot:</strong> the wires are joined. They carry the same signal.</p><p><strong>No dot:</strong> the wires only cross. They carry two signals.</p>"
           "<p>On our board, a wire can split at the dot of a switch or gate.</p>", image=img("joined-or-crossing", "joined"), cheat=[{"code": "No dot", "say": "The wires cross, but they are not joined"}]),
+    learn("Write \u201cbut not both\u201d", "<p>Now write the game as an expression. Write each part, then join the parts.</p>"
+          "<ol><li><strong>\u201cA or B presses\u201d</strong> is <code>(A OR B)</code></li><li><strong>\u201cBoth press\u201d</strong> is <code>(A AND B)</code></li><li><strong>\u201cNot both\u201d</strong> is NOT (A AND B). It is one part, so put brackets around all of it:<br><code>(NOT (A AND B))</code></li>"
+          "<li><strong>\u201cBut\u201d</strong> means that both parts must be true. So join them with AND.</li></ol><p><code>X = (A OR B) AND (NOT (A AND B))</code></p><p>The letter A is there two times. It is still one input with one value.</p>"),
     learn("Four gates, three working columns", "<p>The game is <strong>X = (A OR B) AND (NOT (A AND B))</strong>. It has four gates.</p><p>The last gate gives X. The other three gates need three working columns.</p><!--term-->",
           terms=[T["Column R"]], image=img("column-r", "column-r"), cheat=[{"code": XOR, "say": "1 when A or B is 1, but not both"}, {"code": "P, Q and R", "say": "Three working columns for four gates"}]),
+    learn("How to write the table", "<p>There are only two inputs, so the table has 4 rows. The three gates in the middle need the columns P, Q and R.</p>"
+          "<ol><li><strong>Headings:</strong> A, B, P, Q, R, X. Fill in 00, 01, 10, 11.</li><li><strong>Column P:</strong> A OR B.</li><li><strong>Column Q:</strong> A AND B.</li><li><strong>Column R:</strong> NOT Q. So look at column Q only.</li>"
+          "<li><strong>Column X:</strong> P AND R. Look at those two columns only.</li></ol>", image=img("write-a-table-p-q-r", "write-pqr")),
     learn("Worked example: both players press", "<p><strong>Question:</strong> X = (A OR B) AND (NOT (A AND B)). A is 1 and B is 1. What is X?</p>"
           "<ol><li><strong>Find P.</strong> P = 1 OR 1, so P is 1.</li><li><strong>Find Q.</strong> Q = 1 AND 1, so Q is 1.</li><li><strong>Find R.</strong> R = NOT Q. That is NOT 1, so R is 0.</li>"
           "<li><strong>Find X.</strong> X = P AND R. That is 1 AND 0, so X is 0.</li></ol><p><strong>Answer:</strong> X = 0. Both players pressed, so there is no point.</p>"),
@@ -81,6 +88,9 @@ LESSONS = [
           terms=[T["Sub-circuit"]], image=img("sub-circuit-in-a-box", "sub-circuit"), cheat=[{"code": "Sub-circuit", "say": "A small circuit inside a bigger circuit"}]),
     learn("One column for each part", "<p>The circuit is <strong>X = ((A OR B) AND C) OR (NOT A)</strong>.</p><p>Start with the brackets inside the other brackets. That is P = A OR B.</p><p>Now Q can use P. So Q = P AND C.</p>",
           image=img("big-circuit-table", "big-table"), cheat=[{"code": BIG, "say": "Inside brackets first: P, then Q, then R, then X"}]),
+    learn("Brackets inside brackets", "<p>How do you write a long expression? Start with the smallest part. Add one gate at a time.</p>"
+          "<ol><li><strong>First gate:</strong><br><code>(A OR B)</code></li><li><strong>AND joins it with C.</strong> Put new brackets around all of it:<br><code>((A OR B) AND C)</code></li><li><strong>The other part:</strong><br><code>(NOT A)</code></li><li><strong>The last gate joins the two parts:</strong><br><code>((A OR B) AND C) OR (NOT A)</code></li></ol>"
+          "<p>To read it, do the same. Find the inside brackets first. Then move out, one step at a time.</p><p><strong>Check:</strong> count ( and ). There are three of each.</p>", cheat=[{"code": "((A OR B) AND C)", "say": "Do the inside brackets first"}]),
     learn("Worked example: one part at a time", "<p><strong>Question:</strong> X = ((A OR B) AND C) OR (NOT A). A is 1, B is 0 and C is 0. What is X?</p>"
           "<ol><li><strong>Find P.</strong> P = 1 OR 0, so P is 1.</li><li><strong>Find Q.</strong> Q = P AND C. That is 1 AND 0, so Q is 0.</li><li><strong>Find R.</strong> R = NOT 1, so R is 0.</li>"
           "<li><strong>Find X.</strong> X = Q OR R. That is 0 OR 0, so X is 0.</li></ol><p><strong>Answer:</strong> X = 0.</p>"),
@@ -126,6 +136,9 @@ LESSONS = [
           terms=[T["Majority"]], image=img("majority-of-three", "majority"), cheat=[{"code": "Majority", "say": "More than half. With 3 inputs, 2 or 3 of them are 1"}]),
     learn("Check every pair", "<p>How can gates count votes? They check pairs.</p><p>There are three pairs: A and B, B and C, A and C. If one pair says yes, that is two votes.</p><p>So use three AND gates. Then join them with two OR gates.</p>",
           image=img("majority-circuit", "majority-circuit"), cheat=[{"code": MAJOR, "say": "1 when two or three inputs are 1"}]),
+    learn("Write it from the pairs", "<p>Write one part for each pair. Then join the parts.</p>"
+          "<ol><li><strong>The pairs:</strong> (A AND B), (B AND C) and (A AND C).</li><li><strong>Join the first two with OR.</strong> An OR gate has only two inputs. So put brackets around the result:<br><code>((A AND B) OR (B AND C))</code></li>"
+          "<li><strong>Join the last pair with OR:</strong><br><code>((A AND B) OR (B AND C)) OR (A AND C)</code></li></ol><p>The table uses P, Q and R for the three pairs. X is 1 when at least one of them is 1.</p>"),
     learn("Worked example: two votes", "<p><strong>Question:</strong> Judges A and C say yes. Judge B says no. Does the frog go to the final?</p>"
           "<ol><li><strong>Find P.</strong> P = A AND B. That is 1 AND 0, so P is 0.</li><li><strong>Find Q.</strong> Q = B AND C. That is 0 AND 1, so Q is 0.</li><li><strong>Find R.</strong> R = A AND C. That is 1 AND 1, so R is 1.</li>"
           "<li><strong>Find X.</strong> One of P, Q and R is 1. So X is 1.</li></ol><p><strong>Answer:</strong> Yes! The frog is in the final.</p>"),

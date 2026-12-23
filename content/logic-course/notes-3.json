@@ -24,10 +24,11 @@
     ]
    },
    "steps": [
-    "Write the inputs in binary order.",
-    "Fill in column P for all the rows.",
-    "Fill in column Q for all the rows.",
-    "Use P and Q to fill in column X."
+    "Write the headings: A, B, C, P, Q, X.",
+    "Fill in the eight input rows, from 000 to 111.",
+    "Column P: look at A and B only. Work out all eight rows.",
+    "Column Q: look at C only. Work out all eight rows.",
+    "Column X: look at P and Q only. Do not look at A, B and C."
    ],
    "images": [
     {
@@ -37,6 +38,14 @@
     {
      "src": "logic-course/working-columns-p-q.svg",
      "alt": "A truth table with columns A, B, C, P, Q and X. Step 1 fills in P, which is A OR B. Step 2 fills in Q, which is NOT C. Step 3 fills in X, which is P AND Q. X is 1 in the rows 010, 100 and 110."
+    },
+    {
+     "src": "logic-course/expression-parts-three-gates.svg",
+     "alt": "The expression X = (A OR B) AND (NOT C) with labels. X is the output. A OR B is part 1 and goes in column P. AND is the last gate. NOT C is part 2 and goes in column Q."
+    },
+    {
+     "src": "logic-course/write-a-table-p-q.svg",
+     "alt": "How to write the truth table for X = (A OR B) AND (NOT C) when the eight input rows are there. First P, which is A OR B, and Q, which is NOT C. Last X, which is P AND Q: 0, 0, 1, 0, 1, 0, 1, 0."
     }
    ],
    "example": {
@@ -426,7 +435,9 @@
     "Start with the gates next to the inputs.",
     "Write each part, such as NOT A, on its wire.",
     "Put brackets around each part.",
-    "Write the last gate between the two parts."
+    "Write the last gate between the two parts.",
+    "Write X = in front.",
+    "Check it: count the gates and count the brackets."
    ],
    "images": [
     {

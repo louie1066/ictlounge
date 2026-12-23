@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three ways to describe the same AND circuit. 1, a drawing of an AND gate with inputs A and B and output X. 2, the expression X = A AND B. 3, the truth table with column X 0, 0, 0, 1.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three ways to show one circuit</text>
+  <rect x="20" y="64" width="310" height="200" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="175" y="98" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">1. A drawing</text>
+  <path d="M96.0 156.0H124.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M96.0 196.0H124.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M220.0 176.0H252.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(100.0 126.0) scale(2.0)" fill="#ffffff" stroke="#1e293b" stroke-width="1.75" stroke-linejoin="round"/>
+  <text x="168.0" y="182.8" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="78" y="165.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="78" y="205.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="270.0" y="185" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="20" y="280" width="310" height="180" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="175" y="314" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">2. An expression</text>
+  <text x="175" y="392" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = A AND B</text>
+  <rect x="346" y="64" width="274" height="396" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="483" y="98" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">3. A truth table</text>
+  <rect x="378" y="124" width="70" height="56" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="413.0" y="162.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="448" y="124" width="70" height="56" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="483.0" y="162.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="518" y="124" width="70" height="56" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <text x="553.0" y="162.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="378" y="180" width="70" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="413.0" y="218.07999999999998" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="448" y="180" width="70" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="483.0" y="218.07999999999998" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="518" y="180" width="70" height="56" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="553.0" y="218.07999999999998" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="378" y="236" width="70" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="413.0" y="274.08" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="448" y="236" width="70" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="483.0" y="274.08" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="518" y="236" width="70" height="56" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="553.0" y="274.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="378" y="292" width="70" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="413.0" y="330.08" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="448" y="292" width="70" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="483.0" y="330.08" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="518" y="292" width="70" height="56" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="553.0" y="330.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="378" y="348" width="70" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="413.0" y="386.08" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="448" y="348" width="70" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="483.0" y="386.08" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="518" y="348" width="70" height="56" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="553.0" y="386.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="483" y="440" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Every input is there.</text>
+</svg>
