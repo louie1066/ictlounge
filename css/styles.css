@@ -9742,6 +9742,31 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-live tr.lg-now td.tt-in { background: #fef3c7; color: #1f2937; }
 .lb-live.has-table .lb-table tbody tr { cursor: default; }
 @media (min-width: 640px) { .lb-live.has-table { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; } .lb-live.has-table .lb-side { margin-top: 0; } }
+/* Live pictures (js/logic-scenes.js) and Glitch, the gremlin who breaks circuits. The pictures keep their own colours in light and dark mode */
+.lbs { max-width: 30rem; margin: 10px auto; border: 2px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.lbs svg { display: block; width: 100%; height: auto; font-family: Arial, Helvetica, sans-serif; }
+.lb .lbs-text { min-height: 4.2em; margin: 0; padding: 6px 12px; font-size: 0.95rem; line-height: 1.4; }
+.lbs-text strong { display: block; }
+.lbs.is-won { border-color: #16a34a; }
+.lbs-stars { display: none; }
+.lbs.is-won .lbs-stars { display: inline; }
+.lbs-go, .lbs-door { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.6, 1); }
+.lbs.is-on .lbs-go { transform: var(--go); }
+.lbs-door { transform-origin: 113px 13px; }
+.lbs.is-on .lbs-door { transform: scaleX(0.16) skewY(24deg); }
+.lbs-wobble, .lbs-note { transform-box: fill-box; transform-origin: 50% 100%; }
+.lbs.is-on .lbs-wobble { animation: lbs-wobble 0.9s ease-in-out infinite alternate; }
+.lbs-note { animation: lbs-wobble 0.6s ease-in-out infinite alternate; }
+.lbs-flash { animation: lbs-flash 1.2s ease-in-out infinite alternate; }   /* slower than three times a second, so it is safe */
+@keyframes lbs-wobble { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes lbs-flash { from { opacity: 1; } to { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .lbs-go, .lbs-door { transition: none; } .lbs.is-on .lbs-wobble, .lbs-note, .lbs-flash { animation: none; } }
+.lb--full .lbs { display: none; }   /* full screen is for the board */
+.lb-glitch { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 10px 14px; border: 2px dashed #7c3aed; border-radius: 8px; }
+.lb-glitch img { flex: none; width: 84px; height: 84px; }
+.lb-glitch p { margin: 0; }
+.lb-glitch.is-caught { border-style: solid; border-color: #16a34a; }
+@media print { .lbs { display: none; } }
 .lb-mystery { font: 700 28px Consolas, monospace; fill: var(--text); text-anchor: middle; pointer-events: none; }
 .lb-table-how { margin: 0 0 10px; }
 /* Working columns P, Q, R (Section 2 on): between the inputs and X, and the same letter at the gate's output */
@@ -9812,6 +9837,13 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 }
 .lb-q-list--six { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }   /* tables with P, Q and X */
 @media (max-width: 359.98px) { .lb-q-list--six .lb-fill .lb-table .lb-cell { width: 36px; } .lb-q-list--six .lb-fill .lb-table :is(th, td) { min-width: 1.7rem; } }
+.lb-q-list.lb-q-list--seven { grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); }   /* tables with P, Q, R and X (Section 4) */
+@media (min-width: 640px) { .lb-live.has-table .lb-side { max-width: 17.5rem; } }   /* the column notes wrap, so the circuit keeps its room */
+.lb-side .lb-table:has(th:nth-child(7)) :is(th, td) { min-width: 2.1rem; padding-left: 4px; padding-right: 4px; }
+.lb-fill .lb-table:has(th:nth-child(7)) :is(th, td) { min-width: 2.1rem; padding-left: 3px; padding-right: 3px; }
+.lb-fill .lb-table:has(th:nth-child(7)) .lb-cell { width: 44px; }
+@media (max-width: 479.98px) { .lb-fill .lb-table:has(th:nth-child(6)) .lb-cell { width: 40px; } .lb-fill .lb-table:has(th:nth-child(7)) :is(th, td) { min-width: 1.7rem; } .lb-fill .lb-table:has(th:nth-child(7)) .lb-cell { width: 38px; } }
+@media (max-width: 359.98px) { .lb-fill .lb-table:has(th:nth-child(6)) :is(th, td) { min-width: 1.4rem; padding-left: 2px; padding-right: 2px; } .lb-fill .lb-table:has(th:nth-child(6)) .lb-cell { width: 34px; } }
 @media (min-width: 640px) { .lb-q-list--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .lb-q-list--symbols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* narrower screens: one under the other, so the symbols stay big */
 @media (min-width: 640px) and (max-width: 1023.98px) { .lb-q-list--symbols .lb-live { max-width: 22rem; } }

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three judges vote in four ways. No judge says yes, so X is 0. One judge says yes, so X is 0. Two judges say yes, which is a majority, so X is 1. Three judges say yes, which is a majority, so X is 1.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A majority is more than half</text>
+  <rect x="20" y="62" width="600" height="90" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="66" cy="92" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M40 142q0 -30 26 -30q26 0 26 30z" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+  <text x="66" y="136" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <circle cx="150" cy="92" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M124 142q0 -30 26 -30q26 0 26 30z" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+  <text x="150" y="136" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <circle cx="234" cy="92" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M208 142q0 -30 26 -30q26 0 26 30z" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+  <text x="234" y="136" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="300" y="102" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">0 of 3 say yes</text>
+  <text x="300" y="134" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Not a majority</text>
+  <text x="534" y="117" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X =</text>
+  <circle cx="588" cy="108" r="21" fill="#475569"/><text x="588" y="115.98" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <rect x="20" y="162" width="600" height="90" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="66" cy="192" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M40 242q0 -30 26 -30q26 0 26 30z" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
+  <text x="66" y="236" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <circle cx="150" cy="192" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M124 242q0 -30 26 -30q26 0 26 30z" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+  <text x="150" y="236" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <circle cx="234" cy="192" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M208 242q0 -30 26 -30q26 0 26 30z" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+  <text x="234" y="236" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="300" y="202" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1 of 3 say yes</text>
+  <text x="300" y="234" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Not a majority</text>
+  <text x="534" y="217" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X =</text>
+  <circle cx="588" cy="208" r="21" fill="#475569"/><text x="588" y="215.98" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <rect x="20" y="262" width="600" height="90" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="66" cy="292" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M40 342q0 -30 26 -30q26 0 26 30z" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
+  <text x="66" y="336" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <circle cx="150" cy="292" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M124 342q0 -30 26 -30q26 0 26 30z" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
+  <text x="150" y="336" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <circle cx="234" cy="292" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M208 342q0 -30 26 -30q26 0 26 30z" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+  <text x="234" y="336" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="300" y="302" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2 of 3 say yes</text>
+  <text x="300" y="334" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Majority</text>
+  <text x="534" y="317" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X =</text>
+  <circle cx="588" cy="308" r="21" fill="#15803d"/><text x="588" y="315.98" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="20" y="362" width="600" height="90" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="66" cy="392" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M40 442q0 -30 26 -30q26 0 26 30z" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
+  <text x="66" y="436" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <circle cx="150" cy="392" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M124 442q0 -30 26 -30q26 0 26 30z" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
+  <text x="150" y="436" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <circle cx="234" cy="392" r="16" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M208 442q0 -30 26 -30q26 0 26 30z" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
+  <text x="234" y="436" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="300" y="402" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3 of 3 say yes</text>
+  <text x="300" y="434" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Majority</text>
+  <text x="534" y="417" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X =</text>
+  <circle cx="588" cy="408" r="21" fill="#15803d"/><text x="588" y="415.98" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+</svg>

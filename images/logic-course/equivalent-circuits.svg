@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two circuits with an equals sign between them. (A AND B) OR (A AND C) has three gates. A AND (B OR C) has two gates. Below them is one output for both: 0, 0, 0, 0, 0, 1, 1, 1.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Different gates, same output</text>
+  <rect x="10" y="62" width="296" height="232" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="346" y="62" width="284" height="232" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="158" y="98" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A AND B) OR (A AND C)</text>
+  <text x="488" y="98" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A AND (B OR C)</text>
+  <path d="M44.0 133.6H51.2V152.8H72.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M44.0 133.6H51.2V210.4H72.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M44.0 191.2H58.4V172.0H72.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M44.0 248.8H65.6V229.6H72.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M132.0 162.4H139.2V181.6H153.6" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M132.0 220.0H146.4V200.8H153.6" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M212.8 191.2H230.4" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <circle cx="51.2" cy="152.8" r="5.7" fill="#1e293b"/>
+  <text x="31.2" y="141.5" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="31.2" y="199.1" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="31.2" y="256.7" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="244.7" y="199.1" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M72.8 152.8H78.6" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M72.8 172.0H78.6" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M124.6 162.4H132.3" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(67.0 138.4) scale(0.96)" fill="#ffffff" stroke="#1e293b" stroke-width="3.12" stroke-linejoin="round"/>
+  <text x="99.67999999999999" y="165.66400000000002" font-size="9" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <path d="M72.8 210.4H78.6" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M72.8 229.6H78.6" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M124.6 220.0H132.3" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(67.0 196.0) scale(0.96)" fill="#ffffff" stroke="#1e293b" stroke-width="3.12" stroke-linejoin="round"/>
+  <text x="99.67999999999999" y="223.264" font-size="9" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <path d="M153.6 181.6H161.8" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M153.6 200.8H161.8" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M207.4 191.2H213.1" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(147.8 167.2) scale(0.96)" fill="#ffffff" stroke="#1e293b" stroke-width="3.12" stroke-linejoin="round"/>
+  <text x="181.44" y="194.464" font-size="9" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text x="364" y="145.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="364" y="189.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="364" y="233.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <path d="M378.9 182.0H387.4V192.8H396.4" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M378.9 226.0H387.4V215.2H396.4" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M395.4 192.8H413.9" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M395.4 215.2H413.9" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M467.1 204.0H482.8" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(397.6 176.0) scale(1.12)" fill="#ffffff" stroke="#1e293b" stroke-width="2.68" stroke-linejoin="round"/>
+  <text x="436.84" y="207.808" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <path d="M378.9 138.0H488.5V159.8H497.5" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M482.3 204.0H488.5V182.2H497.5" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M496.5 159.8H512.2" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M496.5 182.2H512.2" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M566.0 171.0H583.9" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(498.8 143.0) scale(1.12)" fill="#ffffff" stroke="#1e293b" stroke-width="2.68" stroke-linejoin="round"/>
+  <text x="536.84" y="174.808" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="598.18" y="178.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <text x="326" y="196" font-size="44" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">=</text>
+  <text x="158" y="278" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">3 gates</text>
+  <text x="488" y="278" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">2 gates</text>
+  <path d="M158 300V324" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M488 300V324" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="10" y="332" width="620" height="130" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="364" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">The same X in every row</text>
+  <rect x="26" y="376" width="70" height="74" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="61" y="401" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">000</text>
+  <text x="61" y="440" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="100" y="376" width="70" height="74" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="135" y="401" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">001</text>
+  <text x="135" y="440" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="174" y="376" width="70" height="74" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="209" y="401" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">010</text>
+  <text x="209" y="440" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="248" y="376" width="70" height="74" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="283" y="401" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">011</text>
+  <text x="283" y="440" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="322" y="376" width="70" height="74" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="357" y="401" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">100</text>
+  <text x="357" y="440" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="396" y="376" width="70" height="74" rx="4" fill="#bbf7d0" stroke="#475569" stroke-width="2"/>
+  <text x="431" y="401" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">101</text>
+  <text x="431" y="440" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="470" y="376" width="70" height="74" rx="4" fill="#bbf7d0" stroke="#475569" stroke-width="2"/>
+  <text x="505" y="401" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">110</text>
+  <text x="505" y="440" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="544" y="376" width="70" height="74" rx="4" fill="#bbf7d0" stroke="#475569" stroke-width="2"/>
+  <text x="579" y="401" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">111</text>
+  <text x="579" y="440" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+</svg>

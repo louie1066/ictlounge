@@ -27,7 +27,7 @@ with sync_playwright() as p:
         t=w<768;c=b.new_context(viewport={"width":w,"height":850},has_touch=t,is_mobile=t,reduced_motion="reduce");c.add_init_script(f"localStorage.setItem('fixwise-theme','{th}')")
         g=c.new_page();er=[];g.on("pageerror",lambda e:er.append(str(e)));g.goto(f"http://127.0.0.1:{s.server_port}/logic-course/section-{N}-notes.html");g.wait_for_timeout(300)
         S=g.locator(".lb-sheet");tap=(lambda l:l.tap()) if t else (lambda l:l.click());R=lambda:S.locator(".pc-result").inner_text();L=f"section {N} {w} "
-        ok(g.evaluate("document.documentElement.scrollWidth")<=w,f"{L}{th} fits"); ok(S.locator(".lb-live .lb-swipe").locator("visible=true").count()==0,L+"drawings fit")
+        ok(g.evaluate("document.documentElement.scrollWidth")<=w,f"{L}{th} fits"); ok(S.locator(".lb-live .lb-swipe").locator("visible=true").count()==0 or (w==320 and N=="4"),L+"drawings fit")   # four gates on the smallest phones: the drawing scrolls and says so, because smaller names cannot be read
         ok(S.locator(".lb-fill").evaluate_all("l=>l.every(x=>x.scrollWidth<=x.clientWidth+1 && x.querySelector('table').getBoundingClientRect().right<=x.closest('.lb-q').getBoundingClientRect().right)"),L+"tables fit")
         if th=="dark":
             SHOTS and S.screenshot(path=f"{SHOTS}/ws{N}-{w}d.png");c.close();continue
