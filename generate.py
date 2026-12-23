@@ -4706,8 +4706,11 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         raise SystemExit(f"{where}: forward, turn and repeat until blocks need \"facing\" (the way Tobbo looks at the start)")
     solution = bc_program(puzzle["solution"], where)
     start = bc_program(puzzle.get("start", []), where)
-    if "into" in puzzle and not (puzzle["into"] in range(len(start)) and isinstance(start[puzzle["into"]], dict) and "repeat" in start[puzzle["into"]]):
-        raise SystemExit(f"{where}: \"into\" is the place (from 0) of a repeat block in \"start\"")
+    if puzzle.get("into") == "routine":
+        if "magic" not in puzzle["blocks"]:
+            raise SystemExit(f"{where}: \"into\": \"routine\" (the pink box) needs the magic block")
+    elif "into" in puzzle and not (puzzle["into"] in range(len(start)) and isinstance(start[puzzle["into"]], dict) and "repeat" in start[puzzle["into"]]):
+        raise SystemExit(f"{where}: \"into\" is \"routine\", or the place (from 0) of a repeat block in \"start\"")
     # Magic move puzzles: "routine" is the move in the solution, "start_routine" the move the child starts with
     numbered = "magic-number" in puzzle["blocks"]
     magic = "magic" in puzzle["blocks"] or numbered
@@ -4784,16 +4787,17 @@ def bc_check_lesson(puzzle, where):
     if lesson.get("tell") not in (None, "turns", "repeat", "count", "until", "move", "power"):
         raise SystemExit(f"{where}: a lesson's \"tell\" is turns, repeat, count, until, move or power")
     program = bc_program(lesson["program"], where)
-    routine = bc_program(lesson.get("routine", []), where, routine=True)      # a lesson about my move with a number
-    if bool(routine) != ("magic-number" in bc_used(program)) or bc_uses_if(routine):
-        raise SystemExit(f"{where}: a lesson's \"routine\" is for a program with my move and a number, and has no questions in it")
+    routine = bc_program(lesson.get("routine", []), where, routine=True)      # a lesson about the magic move (with or without a number)
+    if bool(routine) != bc_uses_magic(program) or bc_uses_if(routine):
+        raise SystemExit(f"{where}: a lesson's \"routine\" is for a program with the magic move, and has no questions in it")
+    uses = lambda p: bc_used(p) | (bc_used(routine) if bc_uses_magic(p) else set())      # a program's blocks, with the ones in its magic move
     if any(("power" in b) != any("power" in m for m in bc_boards(puzzle)) for b in lesson["boards"]):
         raise SystemExit(f"{where}: lesson maps have \"power\" when the puzzle has it (the power box is on screen), and only then")
     # A step can show its own "program" (Code with Tobbo: the long way first, then the short way); the others show the lesson's
     programs = [bc_program(step["program"], where) if "program" in step else program for step in lesson["steps"]]
-    if any(("gift" in bc_used(p)) != ("gift" in bc_used(program)) and not step.get("oops") or bc_uses_magic(p) and not routine for p, step in zip(programs, lesson["steps"])):
+    if any(("gift" in uses(p)) != ("gift" in uses(program)) and not step.get("oops") or bc_uses_magic(p) and not routine for p, step in zip(programs, lesson["steps"])):
         raise SystemExit(f"{where}: a step's own program uses pick up when the lesson's program does, and only then")
-    maps = bc_boards({**lesson, "blocks": sorted(bc_used(program))})
+    maps = bc_boards({**lesson, "blocks": sorted(uses(program))})
     bc_check_lesson_steps(lesson, maps, where, {*BC_MOVES, "gift"})
     for n, board in enumerate(maps, 1):
         places = [board["pip"]] + board["presents"] + ([board["tree"]] if board["tree"] else []) + [t["at"] for t in board["things"]]

@@ -9481,6 +9481,11 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-app--lesson-small .bc-event-body { min-height: 0; padding: 4px; gap: 6px; }
 @media (max-width: 899px) { .bc-app--lesson-small .bc-board { width: min(56vw, 300px); } .bc-app--lesson-small .bc-play { gap: 4px; } }
 @media (max-width: 420px) { .bc-app--lesson-small .bc-board { width: 50vw; } .bc-app--lesson-small .bc-strip { zoom: .85; } }
+/* Tobbo's Coding Quest if lessons: a bigger picture of what Tobbo looks for and the arrow; on phones the block inside is as big as the ones beside it. */
+.bc-app--lesson .bc-if-look { width: 78px; min-height: 58px; }
+.bc-app--lesson .bc-if-pic { width: 34px; height: 34px; }
+.bc-app--lesson .bc-if-way { width: 32px; height: 32px; }
+@media (max-width: 420px) { .bc-app--lesson-small .bc-if:not(.bc-if--else) > .bc-loop-body > .bc-block:not(.bc-block--mini) { width: 60px; height: 60px; } }
 /* Code with Tobbo lessons (children who cannot read yet): picture answers, big buttons with an icon, and a quiet Skip for the grown-up. */
 .bc-app--lesson { scroll-margin-top: calc(var(--brand-h) + var(--nav-h) + 8px); }     /* room for the menu bar too, so it never covers Tobbo's words */
 :root[data-theme="dark"] .bc-app--young .bc-loop-dots, :root[data-theme="dark"] .bc-app--lesson .bc-loop-dots { color: var(--bc-repeat); }     /* the dots are for counting: brighter on dark */
@@ -9500,6 +9505,7 @@ html.ppt-showing { scrollbar-gutter: auto; }
 @keyframes bc-tap { from { transform: scale(.4); } to { transform: scale(1.1); opacity: .4; } }
 .bc-board .bc-point { outline-offset: -5px; }     /* inside the square: the edge of the snow cuts off anything outside it */
 .bc-point { outline: 5px solid #facc15; outline-offset: 2px; border-radius: 10px; }
+.bc-block--magic.bc-point { border-radius: 34px 16px 34px 16px; }     /* keeps its own shape */
 /* The block guide: a button above the blocks, and the list it opens */
 .bc-guide-btn { display: block; min-height: 44px; margin: 10px 0 0; padding: 6px 4px; border: 0; background: none; color: var(--link); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .bc-overlay-card--guide { max-width: 560px; padding: 12px 14px 18px; border: 2px solid var(--border); border-radius: 4px; background: var(--bg); }
