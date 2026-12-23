@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Plan A is cheap enough but too long, so No. Plan B passes both tests, so Yes. Plan C is short enough but costs too much, so No</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A plan must pass both tests</text>
+  <text x="230" y="90" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">450 or less</text>
+  <text x="412" y="90" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">48 months or less</text>
+  <text x="566" y="90" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OK?</text>
+  <rect x="20" y="106" width="600" height="82" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="86" y="159" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan A</text>
+  <rect x="170" y="120" width="132" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="236" y="157" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ 400</text>
+  <rect x="340" y="120" width="132" height="54" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="406" y="157" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ 52</text>
+  <text x="566" y="159" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No</text>
+  <rect x="20" y="200" width="600" height="82" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="86" y="253" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan B</text>
+  <rect x="170" y="214" width="132" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="236" y="251" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ 440</text>
+  <rect x="340" y="214" width="132" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="406" y="251" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ 46</text>
+  <text x="566" y="253" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes</text>
+  <rect x="20" y="294" width="600" height="82" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="86" y="347" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan C</text>
+  <rect x="170" y="308" width="132" height="54" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="236" y="345" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ 480</text>
+  <rect x="340" y="308" width="132" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="406" y="345" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ 41</text>
+  <text x="566" y="347" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND needs two green answers</text>
+</svg>

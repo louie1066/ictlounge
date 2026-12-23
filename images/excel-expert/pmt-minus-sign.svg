@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>With B1 in the formula, the payment is -347.99. With -B1, the payment is 347.99</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Money in is +, money out is -</text>
+  <rect x="20" y="64" width="600" height="154" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="108" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=PMT(B2/12,B3*12,B1)</text>
+  <path d="M320 120V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="176" font-size="33" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">-347.99</text>
+  <text x="320" y="206" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">You pay, so it is negative</text>
+  <rect x="20" y="234" width="600" height="154" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="278" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=PMT(B2/12,B3*12,-B1)</text>
+  <path d="M320 290V312" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="346" font-size="33" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">347.99</text>
+  <text x="320" y="376" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Easier to use</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Put the minus before the loan</text>
+</svg>

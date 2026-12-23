@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three bars show how long each plan takes: plan A 52 months, plan B 46 months, plan C 41 months. A line shows the limit of 48 months. Only plan A goes over it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How long does each plan take?</text>
+  <text x="44" y="154" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="76" y="112" width="499" height="62" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="94" y="152" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">400 a month</text>
+  <text x="457.59999999999997" y="153" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">52 months</text>
+  <text x="44" y="242" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="76" y="200" width="442" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="94" y="240" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">440 a month</text>
+  <text x="457.59999999999997" y="241" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">46 months</text>
+  <text x="44" y="330" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <rect x="76" y="288" width="394" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="94" y="328" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">480 a month</text>
+  <text x="457.59999999999997" y="329" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">41 months</text>
+  <path d="M537 98V376" stroke="#1e293b" stroke-width="4" stroke-dasharray="10 7"/>
+  <text x="537" y="84" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">limit: 48 months</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan A goes over the limit</text>
+</svg>

@@ -1,4 +1,5 @@
 /* Formulas that are easy to read (Excel Expert, Section 4): SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY and NETWORKDAYS.
+   Money and forecasts (Section 6): PMT, NPER and ROUNDUP. In PMT and NPER, money that you pay is negative and money that you get is positive, as in Excel.
    Only the excel-expert/ pages load it, before js/excel-advanced.js. js/excel-course.js calls it (see FN() there), so without this file the older
    courses work exactly as before.
 
@@ -16,11 +17,12 @@
      A named function cannot call itself here (#NUM!). Cells inside a named function are always the same cells, as if they had $ signs.
      The value of a LET name is worked out again each time it is used, so RANDARRAY in a LET name gives new numbers each time.
      The Name Manager here does not accept a LAMBDA with its call at the end. NOW changes only when you press F9, not after each change.
-     Too few parts in SWITCH, WORKDAY or NETWORKDAYS show #N/A; Excel does not accept the formula. */
+     Too few parts in SWITCH, WORKDAY, NETWORKDAYS, PMT, NPER or ROUNDUP show #N/A; Excel does not accept the formula.
+     PMT does not give its cell a currency format by itself. */
 (function () {
   "use strict";
   var X = null, DAY = 46463, START = 630, minutes = START, MOST = 50000;   // Wednesday 17 March 2027; 630 minutes after midnight is 10:30
-  var LIST = ["SWITCH", "LET", "LAMBDA", "TODAY", "NOW", "WORKDAY", "NETWORKDAYS"];
+  var LIST = ["SWITCH", "LET", "LAMBDA", "TODAY", "NOW", "WORKDAY", "NETWORKDAYS", "PMT", "NPER", "ROUNDUP"];
   function err(code) { return { type: "err", v: code }; }
   function up(s) { return String(s).toUpperCase(); }
 
@@ -145,6 +147,25 @@
       var from = date(0), to = date(1), free = holidays(2), n = 0;
       for (i = Math.min(from, to); i <= Math.max(from, to); i++) { if (!weekend(i) && !free[i]) { n++; } }
       return from > to ? -n : n;
+    }
+    function num(k) { return a[k] && a[k].type !== "blank" ? X.toNum(part(k)) : 0; }   // a part that is left out is 0
+    if (name === "PMT" || name === "NPER") {   // PMT(rate, nper, pv, [fv], [type]) and NPER(rate, pmt, pv, [fv], [type])
+      parts(3, 5);
+      var rate = num(0), second = num(1), pv = num(2), fv = num(3), start = num(4) ? 1 : 0, ans, z;   // start 1: the payment is at the start of each period
+      if (name === "PMT") {
+        z = Math.pow(1 + rate, second);
+        ans = rate === 0 ? -(pv + fv) / second : -(pv * z + fv) * rate / ((1 + rate * start) * (z - 1));
+      } else {
+        z = second * (1 + rate * start) / rate;
+        ans = rate === 0 ? -(pv + fv) / second : Math.log((z - fv) / (z + pv)) / Math.log(1 + rate);   // no answer when the payment does not cover the interest
+      }
+      if (!isFinite(ans)) { throw new X.XlError("#NUM!"); }
+      return ans;
+    }
+    if (name === "ROUNDUP") {   // away from 0. toPrecision(15) takes out the tiny errors of the computer, so ROUNDUP(1.1*10,0) is 11
+      parts(2, 2);
+      var x = num(0), ten = Math.pow(10, Math.trunc(num(1)));
+      return (x < 0 ? -1 : 1) * Math.ceil(Number((Math.abs(x) * ten).toPrecision(15))) / ten;
     }
     throw new X.XlError("#NAME?");
   }
