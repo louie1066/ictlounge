@@ -1591,31 +1591,37 @@ html.js .print-btn {
     display: none;
   }
 
-  /* The arrow on the right points down, and turns to point up while the row is open. */
+  /* Plus / minus, the same sign as the rest of the site: two bars make a +, and the upright bar turns a quarter turn
+     when the row opens, so it becomes a minus. */
+  .drawer-link.drawer-group-summary,
+  .drawer-link.drawer-section-summary { position: relative; padding-right: 40px; }
+
+  .drawer-group-summary::before,
   .drawer-group-summary::after,
+  .drawer-section-summary::before,
   .drawer-section-summary::after {
     content: "";
-    flex: none;
-    width: 9px;
-    height: 9px;
-    margin: -5px 4px 0 auto;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 16px;
+    height: 2px;
+    margin-top: -1px;
+    background: currentColor;
     opacity: 0.75;
-    transform: rotate(45deg);
-    transform-origin: 65% 65%;
   }
 
-  .drawer-section-summary::after { width: 8px; height: 8px; }
+  .drawer-group-summary::after,
+  .drawer-section-summary::after { transform: rotate(90deg); }
 
   .drawer-group[open]:not(.is-closing) > .drawer-group-summary::after,
   .drawer-section[open]:not(.is-closing) > .drawer-section-summary::after {
-    transform: rotate(225deg);
+    transform: none;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .drawer-group-summary::after,
-    .drawer-section-summary::after { transition: transform 0.25s ease; }
+    .drawer-section-summary::after { transition: transform 0.2s ease; }
   }
 
   @media (hover: hover) {
