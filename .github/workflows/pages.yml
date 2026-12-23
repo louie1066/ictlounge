@@ -43,3 +43,32 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Publishes the same build to Cloudflare. Skipped until the repository variable CLOUDFLARE_ACCOUNT_ID exists.
+  cloudflare:
+    needs: build
+    if: vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      DB_NAME: computelounge-views
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages   # the site made by the build job, packed as artifact.tar
+      - name: Unpack the site
+        run: mkdir build && tar -xf artifact.tar -C build && rm artifact.tar
+      - name: Install Cloudflare's deploy tool
+        run: npm install --no-save --no-package-lock wrangler@4.177.0
+      - name: Find or create the view count database
+        run: |
+          find_id() { npx wrangler d1 list --json | jq -r --arg n "$DB_NAME" '.[] | select(.name == $n) | .uuid'; }
+          id="$(find_id)"
+          if [ -z "$id" ]; then npx wrangler d1 create "$DB_NAME"; id="$(find_id)"; fi
+          test -n "$id"
+          sed -i "s/\"DATABASE_ID\"/\"$id\"/" wrangler.jsonc
+          npx wrangler d1 execute "$DB_NAME" --remote --yes --file functions/schema.sql
+      - name: Publish to Cloudflare
+        run: npx wrangler deploy
