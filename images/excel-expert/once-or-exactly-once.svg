@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two ways to use UNIQUE on Drill, Drill, Saw and Mixer. The normal way shows Drill, Saw and Mixer. Exactly once shows only Saw and Mixer</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Once, or exactly once?</text>
+  <rect x="30" y="176" width="124" height="52" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="92.0" y="210.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Drill</text>
+  <rect x="30" y="228" width="124" height="52" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="92.0" y="262.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Drill</text>
+  <rect x="30" y="280" width="124" height="52" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="92.0" y="314.4" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Saw</text>
+  <rect x="30" y="332" width="124" height="52" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="92.0" y="366.4" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mixer</text>
+  <text x="92" y="160" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the list</text>
+  <rect x="210" y="62" width="410" height="192" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="415" y="100" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=UNIQUE(B2:B5)</text>
+  <rect x="232" y="118" width="124" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="294.0" y="145.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Drill</text>
+  <rect x="232" y="158" width="124" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="294.0" y="185.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Saw</text>
+  <rect x="232" y="198" width="124" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="294.0" y="225.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mixer</text>
+  <text x="374" y="160" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">every value,</text>
+  <text x="374" y="190" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">one time each</text>
+  <rect x="210" y="266" width="410" height="192" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="415" y="304" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=UNIQUE(B2:B5,,TRUE)</text>
+  <rect x="232" y="322" width="124" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="294.0" y="349.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Saw</text>
+  <rect x="232" y="362" width="124" height="40" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="294.0" y="389.7" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mixer</text>
+  <text x="374" y="364" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">only values with</text>
+  <text x="374" y="394" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">no repeat</text>
+  <path d="M160 250L202 200" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M160 314L202 352" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+</svg>

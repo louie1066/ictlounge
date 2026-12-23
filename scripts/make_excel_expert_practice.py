@@ -1,5 +1,5 @@
 """Writes the Excel Expert practice files and model answers into files/excel-expert/ (one pair per section).
-Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl: pip install openpyxl)
+Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for section 3: pip install openpyxl XlsxWriter)
 Each practice file has the same task as the section's project, so learners can try it in Excel itself. All data is original."""
 import sys
 from pathlib import Path
@@ -136,6 +136,63 @@ def section_2():
         print("wrote", path)
 
 
+def section_3():
+    """Written with XlsxWriter: it can mark a formula as a dynamic array. With openpyxl, Excel would show { } around it, and D2# would give #REF!.
+    Each formula is saved with its results, so that a program without FILTER can show them too."""
+    import random
+    import xlsxwriter
+    from make_excel_expert_section3 import (ALL_CAMP, BOOK_HEAD, CABIN_F, CAMP, COST_F, DRAW_F, INCOME_F, OWED_F, PITCH_F, TOP_F, UNPAID_F, camp_cost, camp_income, owing)
+    steps = ["Project: Lakeside Campsite Bookings",
+             "Use the Report sheet. The list is already an Excel Table called Bookings.",
+             "You need Microsoft 365, Excel 2021, Excel 2024 or Excel for the web.",
+             "1. In H2, work out the cost of every booking with one formula: nights multiplied by the rate. Use the table names. In K7, add up the costs with H2#. It shows 1220.",
+             "2. In J2, list each type of pitch once, from A to Z. In K2, work out the income of each type with SUMIFS, H2# and J2#. Cabin 600, Caravan 350, Tent 270.",
+             "3. In L2, list the names of the guests who have not paid. If there are none, show None. In K8, add up what they owe with SUMIFS. It shows 519.",
+             "4. In M2, list the names of the guests with a cabin who have not paid. In K9, add up what they owe. It shows 300.",
+             "5. In N2, list all the names, with the highest cost first. Rossi is first and Mbeki is last.",
+             "6. Add this booking in row 12: 511, Moreau, Cabin, 1, 60, No. Every list grows. Now K7 shows 1280, K8 shows 579 and K9 shows 360.",
+             "7. On the Draw sheet, make the places 1 to 11 in A2 with SEQUENCE. In B2, put the names in a random order with SORTBY and RANDARRAY. Press F9 to mix them again.",
+             "8. Keep the result of the draw: copy the names and use Home > Paste > Values in the same cells.",
+             "9. Save your work: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        rows = ALL_CAMP if answer else CAMP
+        path = OUT / f"section-3-{'model-answer' if answer else 'practice'}.xlsx"
+        wb = xlsxwriter.Workbook(str(path))
+        bold, note = wb.add_format({"bold": True}), wb.add_format({"italic": True, "font_color": "#1F4E79"})
+        info, ws, dr = wb.add_worksheet("Task"), wb.add_worksheet("Report"), wb.add_worksheet("Draw")
+        info.set_column("A:A", 150)
+        lines = ["Model answer: compare it with your own work. Click any answer to see the blue line around its spill range.",
+                 "The Draw sheet still has its formula, so the names change each time Excel calculates. Your order will be different."] if answer else steps
+        for r, line in enumerate(lines):
+            info.write_string(r, 0, line, note if answer or r in (1, 2) else bold if r == 0 else None)
+        ws.add_table(0, 0, len(rows), 5, {"name": "Bookings", "style": "Table Style Medium 2", "columns": [{"header": h} for h in BOOK_HEAD],
+                                          "data": [[int(v) if v.isdigit() else v for v in r] for r in rows]})
+        for c, w in zip("ABCDEFGHIJKLMN", (11, 11, 11, 10, 9, 9, 4, 9, 4, 14, 10, 12, 12, 12)):
+            ws.set_column(f"{c}:{c}", w)
+        dr.set_column("A:B", 12)
+        for sh, key, word in ((ws, "H1", "Cost"), (ws, "J1", "Pitch"), (ws, "K1", "Income"), (ws, "L1", "Not paid"), (ws, "M1", "Cabins"), (ws, "N1", "By cost"), (ws, "J7", "Total"), (ws, "J8", "Owed"), (ws, "J9", "Owed, cabins"), (dr, "A1", "Place"), (dr, "B1", "Name")):
+            sh.write_string(key, word, bold)
+
+        def spill(sh, key, formula, results):
+            """One dynamic array formula with its results (a list goes down)."""
+            c, r = key[0], int(key[1:])
+            fx = formula.replace("H2#", "ANCHORARRAY(H2)").replace("J2#", "ANCHORARRAY(J2)")
+            sh.write_dynamic_array_formula(f"{key}:{c}{r + len(results) - 1}", fx, None, results[0])
+            for n, v in enumerate(results[1:], 1):
+                sh.write(f"{c}{r + n}", v)
+        if answer:
+            cost, inc, order = camp_cost(rows), camp_income(rows), sorted(rows, key=lambda x: -int(x[3]) * int(x[4]))
+            draw = [x[1] for x in rows]
+            random.Random(7).shuffle(draw)
+            for key, f, res in (("H2", COST_F, cost), ("J2", PITCH_F, list(inc)), ("K2", INCOME_F, list(inc.values())), ("L2", UNPAID_F, owing(rows)[0]), ("M2", CABIN_F, owing(rows, "Cabin")[0]), ("N2", TOP_F, [x[1] for x in order]),
+                                ("K7", "=SUM(H2#)", [sum(cost)]), ("K8", OWED_F, [owing(rows)[1]]), ("K9", '=SUMIFS(H2#,Bookings[Pitch],"Cabin",Bookings[Paid],"No")', [owing(rows, "Cabin")[1]])):
+                spill(ws, key, f, res)
+            spill(dr, "A2", "=SEQUENCE(11)", list(range(1, 12)))
+            spill(dr, "B2", DRAW_F, draw)
+        wb.close()
+        print("wrote", path)
+
+
 def add_ranges(path, sheet, ranges):
     """Allow Edit Ranges and Always Open Read-Only: openpyxl cannot write them, so they go into the XML, right after <sheetProtection> and before <workbookPr>."""
     import re
@@ -159,5 +216,5 @@ def add_ranges(path, sheet, ranges):
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2"]:
+    for n in sys.argv[1:] or ["1", "2", "3"]:
         globals()[f"section_{n}"]()

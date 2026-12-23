@@ -1,12 +1,14 @@
 """Builds content/excel-expert/section-3.json (Excel Expert, Section 3 Dynamic Arrays). Run: python3 scripts/make_excel_expert_section3.py
 Diagrams: scripts/make_excel_expert_diagrams.py. Test the tasks with: node scripts/test_excel_tasks.js excel-expert. Engine: js/excel-arrays.js.
-Lessons 1 to 3 are here (PR 3a). Lessons 4 to 7, the notes page and the practice files come next (PR 3b).
+Lessons 1 to 3 were PR 3a, lessons 4 to 7 PR 3b. Notes page: make_excel_expert_notes3.py. Practice files: make_excel_expert_practice.py 3.
 
 All data is original (a made-up tool hire shop). The key word cards (T) and Remember sentences (REM) are as Mark approved them on 23 Dec 2026
 (claude/excel-expert-section3-proposal.md): do not reword them. Cards that share a word (Array is in lessons 1 and 2) have a number after | in T.
 Checked on 23 Dec 2026. Microsoft support: only the first cell of a spill can be edited; a blue border shows around it, and a dashed one for #SPILL!; no spilling
 inside a table; A2# is the whole spill range and grows with it; FILTER's include is as high or as wide as the array; #CALC! when nothing passes; * is and,
-+ is or; a filter shows new results after Reapply. icaew.com: AND gives one result for a whole range, and each test needs brackets."""
++ is or; a filter shows new results after Reapply. icaew.com: AND gives one result for a whole range, and each test needs brackets.
+Lessons 4 to 7: Microsoft's SORT, SORTBY, UNIQUE and RANDARRAY pages (parts and defaults; by_array has the same size; SORTBY copes with new columns; exactly_once);
+fm-magazine.com: SEQUENCE goes across, then down, and SORTBY with RANDARRAY gives a random order; tech.yahoo.com: random numbers change at each calculation, and Paste Values keeps them."""
 import json
 import sys
 from pathlib import Path
@@ -35,6 +37,18 @@ T = {
     "+ (or)": ("One test or both must be true.", '(B2:B9="Drill")+(B2:B9="Saw")', "+"),
     "1 and 0": ("Excel counts TRUE as 1 and FALSE as 0.", "1*0 = 0, so the row is hidden", None),
     "Test in brackets": ("Each test needs its own pair of brackets.", "(D2:D9>20)", None),
+    "SORT": ("Puts a list in order in new cells.", "=SORT(A2:C9,3)", "SORT"),
+    "Sort index": ("The number of the column to sort by.", "3 = third column", None),
+    "Sort order": ("1 is smallest first or A to Z. -1 is the opposite.", "=SORT(A2:C9,3,-1)", "-1"),
+    "SORTBY": ("Sorts one list by the values in another list.", "=SORTBY(A2:A9,D2:D9,-1)", "SORTBY"),
+    "UNIQUE": ("Lists each different value once.", "=UNIQUE(B2:B9)", "UNIQUE"),
+    "Exactly once": ("Shows only the values that appear one time.", "=UNIQUE(B2:B9,,TRUE)", "TRUE"),
+    "Nested functions": ("One function inside another.", "=SORT(UNIQUE(B2:B9))", "UNIQUE(B2:B9)"),
+    "SEQUENCE": ("Makes a list of numbers that follow a rule.", "=SEQUENCE(5)", "SEQUENCE"),
+    "Rows and columns": ("The size of the block to fill.", "=SEQUENCE(3,4)", "3,4"),
+    "Start and step": ("The first number, and how much to add each time.", "=SEQUENCE(5,1,10,10)", "10,10"),
+    "RANDARRAY": ("Fills cells with random numbers.", "=RANDARRAY(5,1,1,6,TRUE)", "RANDARRAY"),
+    "Whole number": ("TRUE gives whole numbers. FALSE gives decimals.", "TRUE", None),
 }
 REM = [None,
        "Type the formula in one cell only. Excel fills the rest.",
@@ -47,7 +61,20 @@ REM = [None,
        "FILTER updates when the data changes. The filter buttons do not until you reapply them.",
        "Use * for \"and\". Use + for \"or\".",
        "Put each test in its own brackets.",
-       "Do not use AND or OR here. They give one answer for the whole list, not one for each row."]
+       "Do not use AND or OR here. They give one answer for the whole list, not one for each row.",
+       "SORT does not change the original list.",
+       "SORT uses a column number. SORTBY uses the column itself, so it still works if you add a column.",
+       "Use -1 for largest first.",
+       "In SORTBY, both lists must be the same length.",
+       "UNIQUE keeps the order of the list. Put SORT around it for A to Z.",
+       "\"Drill\" and \"Drill \" with an extra space are two different values. Clean the data first.",
+       "\"Exactly once\" leaves out every value that is repeated.",
+       "If you leave out columns, start or step, Excel uses 1.",
+       "SEQUENCE fills across each row first, then goes down.",
+       "Random numbers change every time Excel calculates.",
+       "To keep random numbers, copy them and paste them as values.",
+       "Without TRUE at the end, RANDARRAY gives decimals.",
+       "Use table names in your formulas, and the answers grow when you add a row."]
 
 
 def term(word):
@@ -76,6 +103,16 @@ EMPTY_BOX = {"path": "Formulas > Lookup & Reference > FILTER", "note": "To show 
 CELL_BOX = {"path": "Data > Data Tools > Data Validation", "note": "This puts a drop-down list in F1. Then people choose a tool and the list changes."}
 TEST_BOX = {"mouse": "In the formula bar, select one test and press <kbd>F9</kbd> to see its TRUE and FALSE values. Press <kbd>Esc</kbd> to go back.", "note": "Do not press Enter after F9, or Excel keeps the values and loses the test."}
 MIX_BOX = {"mouse": "You can use + and * together: ((B2:B9=\"Drill\") + (B2:B9=\"Saw\")) * (C2:C9=\"Out\").", "note": "This finds the drills and saws that are out. Put the <strong>or</strong> part in an extra pair of brackets, because Excel multiplies before it adds."}
+SORT_BOX = {"path": "Formulas > Lookup & Reference > SORT", "note": "Data > Sort moves the rows of the list itself. SORT makes a second list and leaves the first one alone."}
+SORTBY_BOX = {"path": "Formulas > Lookup & Reference > SORTBY", "note": "You can sort by two lists: <strong>=SORTBY(A2:D9,B2:B9,1,D2:D9,-1)</strong> sorts by tool from A to Z, and then by price, highest first."}
+UNIQUE_BOX = {"path": "Formulas > Lookup & Reference > UNIQUE", "note": "Data > Remove Duplicates deletes rows for good. UNIQUE leaves your list as it is."}
+NEST_BOX = {"mouse": "Click inside the formula bar. Excel gives each pair of brackets its own colour, so you can see where each function ends.", "note": "Count the brackets: every ( needs one )."}
+CASE_BOX = {"note": "UNIQUE treats <strong>Drill</strong> and <strong>drill</strong> as the same value. Only extra spaces and different spelling make a new value.", "path": "Formulas > Text > TRIM"}
+SEQ_BOX = {"path": "Formulas > Math & Trig > SEQUENCE", "note": "It works with dates too. <strong>=SEQUENCE(5,1,A1,7)</strong> gives a date every week from the date in A1. Format the cells as dates."}
+RAND_BOX = {"path": "Formulas > Math & Trig > RANDARRAY", "note": "Press <strong>F9</strong> to calculate now. On some laptops, press Fn + F9."}
+KEEP_BOX = {"path": "Home > Paste > Values", "win": "Ctrl + C, then Ctrl + Shift + V", "mac": "Command + C, then Command + Shift + V", "note": "Copy <strong>all</strong> the cells of the spill and paste in the same place."}
+DRAW_BOX = {"mouse": "In place of the 6, use <strong>COUNTA(A2:A7)</strong>. Then Excel counts the names for you.", "note": "Before you show the result to anyone, paste it as values. If you do not, the order changes again."}
+BEYOND = "<p><span class=\"xl-beyond\">Beyond the exam</span> {}</p>"
 
 
 # ---------- Sheets and checks ----------
@@ -103,6 +140,14 @@ def shows(cells, rows, label):
 
 def num(v):
     return int(v) if v.isdigit() else v
+
+
+def each_once(cells, names, label):
+    return fix(chk("each_once", cells, label, "{got}.", is_=names))
+
+
+def random_(cells, lo, hi, label, typed=False):
+    return chk("random", cells, label, "{got}.", lo=lo, hi=hi, whole=True) | ({"typed": True} if typed else {})
 
 
 def rows_of(data, test, *cols):
@@ -341,6 +386,375 @@ def lessons():
              "hint": "Take out OR. Both tests must be true, so which sign do you need between them? Give each test its own brackets.",
              "checks": [fn("F2", "FILTER"), spills("F2:G3"), shows("F2:G3", rows_of(KIT, lambda r: r[2] == "In" and int(r[3]) < 15, 0, 1), "The list shows the drill T03 and the sander T08")],
              "solution": ['F2: =FILTER(A2:B9,(C2:C9="In")*(D2:D9<15),"None")']},
+        ]})
+    return out + lessons_b()
+
+
+# ---------- The project: Lakeside Campsite Bookings (also used by the practice files) ----------
+BOOK_HEAD = ["Booking", "Name", "Pitch", "Nights", "Rate", "Paid"]
+RATE = {"Tent": 18, "Caravan": 25, "Cabin": 60}
+CAMP = [["501", "Ortiz", "Tent", "3", "18", "Yes"], ["502", "Lund", "Cabin", "2", "60", "No"], ["503", "Khan", "Caravan", "4", "25", "Yes"], ["504", "Mbeki", "Tent", "2", "18", "No"],
+        ["505", "Rossi", "Cabin", "5", "60", "Yes"], ["506", "Tanaka", "Tent", "6", "18", "No"], ["507", "Novak", "Caravan", "3", "25", "No"], ["508", "Silva", "Cabin", "3", "60", "No"],
+        ["509", "Evans", "Tent", "4", "18", "Yes"], ["510", "Farah", "Caravan", "7", "25", "Yes"]]
+NEW_CAMP = ["511", "Moreau", "Cabin", "1", "60", "No"]
+COST_F, PITCH_F, INCOME_F = "=Bookings[Nights]*Bookings[Rate]", "=SORT(UNIQUE(Bookings[Pitch]))", "=SUMIFS(H2#,Bookings[Pitch],J2#)"
+UNPAID_F, CABIN_F = '=FILTER(Bookings[Name],Bookings[Paid]="No","None")', '=FILTER(Bookings[Name],(Bookings[Pitch]="Cabin")*(Bookings[Paid]="No"),"None")'
+TOP_F, OWED_F, DRAW_F = "=SORTBY(Bookings[Name],H2#,-1)", '=SUMIFS(H2#,Bookings[Paid],"No")', "=SORTBY(Bookings[Name],RANDARRAY(11))"
+
+
+def camp_cost(rows):
+    return [int(r[3]) * int(r[4]) for r in rows]
+
+
+def camp_income(rows):
+    return {p: sum(c for r, c in zip(rows, camp_cost(rows)) if r[2] == p) for p in sorted(RATE)}
+
+
+def owing(rows, pitch=None):
+    """The names that have not paid, and how much they owe together."""
+    hit = [(r[1], c) for r, c in zip(rows, camp_cost(rows)) if r[5] == "No" and pitch in (None, r[2])]
+    return [n for n, _ in hit], sum(c for _, c in hit)
+
+
+ALL_CAMP = [*CAMP, NEW_CAMP]
+TOP = [n for _, n in sorted(((-c, r[1]) for r, c in zip(CAMP, camp_cost(CAMP))))]
+assert all(int(r[4]) == RATE[r[2]] for r in ALL_CAMP) and sum(camp_cost(CAMP)) == 1220 and sum(camp_cost(ALL_CAMP)) == 1280
+assert camp_income(CAMP) == {"Cabin": 600, "Caravan": 350, "Tent": 270} and camp_income(ALL_CAMP)["Cabin"] == 660
+assert owing(CAMP) == (["Lund", "Mbeki", "Tanaka", "Novak", "Silva"], 519) and owing(CAMP, "Cabin") == (["Lund", "Silva"], 300)
+assert (len(owing(ALL_CAMP)[0]), owing(ALL_CAMP)[1]) == (6, 579) and (len(owing(ALL_CAMP, "Cabin")[0]), owing(ALL_CAMP, "Cabin")[1]) == (3, 360)
+assert TOP == ["Rossi", "Silva", "Farah", "Lund", "Tanaka", "Khan", "Novak", "Evans", "Ortiz", "Mbeki"]
+
+
+def one(items):
+    return [[v] for v in items]
+
+
+def camp(extra, cols, target, rows=CAMP, **kw):
+    """The Bookings table with more cells beside it."""
+    w = {"A": 100, "B": 78, "C": 84, "D": 80, "E": 66, "F": 66, "G": 20, "H": 58, "I": 20, "J": 90, "K": 76, "L": 90, "M": 90}
+    last = len(rows) + 1
+    return arr(table(BOOK_HEAD, rows) | extra, cols, 14, w, **({"adv": ["tables", "arrays"], "tables": {"Bookings": {"box": f"A1:F{last}"}}, "filter": {"box": f"A1:F{last}"}, "sort": True,
+                                                              "bold": [k for k in extra if not extra[k].startswith("=") and k[1:] == "1"], "target": target} | kw))
+
+
+def lessons_b():
+    out = []
+    K3 = [[r[0], r[1], r[3]] for r in KIT]   # code, tool, price
+    price = sorted(K3, key=lambda r: int(r[2]))
+    kinds = list(dict.fromkeys(r[1] for r in KIT))
+    solo = [k for k in kinds if sum(r[1] == k for r in KIT) == 1]
+    assert [r[0] for r in price] == ["T04", "T08", "T01", "T03", "T02", "T06", "T07", "T05"] and kinds == ["Drill", "Saw", "Ladder", "Mixer", "Sander"] and solo == ["Ladder", "Mixer", "Sander"]
+    WS = {"A": 58, "B": 74, "C": 60, "D": 24, "E": 60, "F": 74, "G": 60}
+    H3 = {"E1": "Code", "F1": "Tool", "G1": "Price"}
+
+    # ---------- Lesson 4: SORT and SORTBY ----------
+    hires = [["Ana", "Drill", "3"], ["Ben", "Mixer", "8"], ["Chloe", "Saw", "1"], ["Dev", "Ladder", "12"], ["Ela", "Jack", "5"], ["Finn", "Saw", "7"], ["Gia", "Drill", "2"]]
+    spend = [["Ana", "4", "36"], ["Ben", "2", "160"], ["Chloe", "6", "15"], ["Dev", "1", "96"], ["Ela", "3", "45"], ["Finn", "5", "105"]]
+    rate = [["Jo", "Repairs", "4"], ["Kai", "Desk", "9"], ["Lia", "Repairs", "6"], ["Max", "Van", "3"], ["Nia", "Desk", "8"], ["Oli", "Van", "7"]]
+    small = [["Drill", "12"], ["Saw", "15"], ["Ladder", "8"], ["Sander", "10"], ["Mixer", "25"]]
+    out.append({
+        "id": "sort-and-sortby", "title": "SORT and SORTBY",
+        "summary": "Put a list in order with a formula, so that it stays in order when the data changes. Sort one list by another list with SORTBY.",
+        "steps": [
+            {"type": "learn", "title": "A list in order",
+             "html": BEYOND.format("SORT is not in the list of MO-211 exam topics, but SORTBY is. They belong together, so learn both.")
+                     + "<p>The shop wants its price list from cheap to expensive. The codes in column A must stay in order, so you cannot move the rows.</p><!--term--><!--term-->"
+                     "<ol><li>In <strong>E2</strong>, type <strong>=SORT(</strong> and drag from <strong>A2</strong> to <strong>C9</strong>.</li><li>Type <strong>,3)</strong> because the price is in the third column. Press <kbd>Enter</kbd>.</li><li>Change <strong>C2</strong> to <strong>30</strong>. Look at the new list.</li></ol>",
+             "terms": [term("SORT"), term("Sort index")],
+             "image": img("sort-makes-a-new-list", "A list in code order on the left. The formula =SORT(A2:C6,3) makes a new list on the right, from the lowest price to the highest. The first list does not change"),
+             "sheet": arr(table(["Code", "Tool", "Price"], K3) | H3, 7, 10, WS, open=["C2"], target=["E2"]),
+             "excel": SORT_BOX,
+             "after": "<p>First the ladder for 8 was at the top. When the drill went up to 30, it moved to the end by itself. If you leave out the sort index, Excel sorts by the first column.</p>",
+             "cheat": [{"code": "=SORT(A2:C9,3)", "say": "The list in order of its third column, smallest first"}],
+             "remember": rem(12)},
+            {"type": "learn", "title": "Largest first",
+             "html": "<p>SORT has a third part for the direction.</p><!--term-->"
+                     "<ol><li>Click <strong>E2</strong> and change the formula to <strong>=SORT(A2:C9,3,-1)</strong>. The mixer is at the top.</li><li>Now sort by tool from A to Z: change it to <strong>=SORT(A2:C9,2,1)</strong>.</li><li>Try <strong>-1</strong> with the tools too. Now they go from Z to A.</li></ol>",
+             "terms": [term("Sort order")],
+             "image": img("sort-order-one-or-minus-one", "Two lists with the same prices. With 1 they go up from 8 to 25. With -1 they go down from 25 to 8"),
+             "sheet": arr(table(["Code", "Tool", "Price"], K3) | H3 | {"E2": "=SORT(A2:C9,3)"}, 7, 10, WS, open=["E2"], target=["E2"]),
+             "after": "<p>For numbers, 1 is smallest first. For text, 1 is A to Z. For dates, 1 is the oldest first.</p>",
+             "cheat": [{"code": "=SORT(A2:C9,3,-1)", "say": "The same, with the largest first"}],
+             "remember": rem(14)},
+            {"type": "quiz", "ask": "A2:D20 holds name, town, age and score. Which formula shows the list with the highest score at the top?",
+             "options": ["=SORT(A2:D20,4,-1)", "=SORT(A2:D20,4,1)", "=SORT(A2:D20,-1,4)", "=SORT(D2:D20,4,-1)"], "answer": 0, "explain": "The score is in column 4 of the list, and -1 means largest first. The column number comes before the direction."},
+            {"type": "learn", "title": "Sort by another list",
+             "html": "<p>For a poster, you want only the <strong>codes</strong>, with the most expensive tool first. The prices must not show. SORT cannot do this, because the price is not in the list that you show. SORTBY can.</p><!--term-->"
+                     "<ol><li>In <strong>F2</strong>, type <strong>=SORTBY(</strong> and drag from <strong>A2</strong> to <strong>A9</strong>. This is what you see.</li><li>Type a comma and drag from <strong>D2</strong> to <strong>D9</strong>. This decides the order.</li><li>Type <strong>,-1)</strong> and press <kbd>Enter</kbd>.</li></ol>",
+             "terms": [term("SORTBY")],
+             "image": img("sortby-uses-two-lists", "The formula =SORTBY(A2:A9,D2:D9,-1) in parts: the list to show, the list that decides the order, and -1 for largest first"),
+             "sheet": arr(table(KH, KIT) | {"F1": "Poster"}, 6, 10, {"A": 58, "B": 74, "C": 64, "D": 60, "E": 24, "F": 70}, target=["F2"]),
+             "excel": SORTBY_BOX,
+             "after": "<p>T05 is first, because its price of 25 is the highest. T04 is last with 8. You can also show more columns: <strong>=SORTBY(A2:C9,D2:D9,-1)</strong>.</p>",
+             "cheat": [{"code": "=SORTBY(A2:A9,D2:D9,-1)", "say": "Shows column A in the order of column D, largest first"}],
+             "remember": rem(15)},
+            {"type": "learn", "title": "Somebody adds a column",
+             "html": "<p>Both formulas on this sheet sort the tools by price. Which one is safer?</p>"
+                     "<ol><li>Click <strong>B1</strong>, then click <strong>Insert Column</strong>. A new empty column comes before the price.</li><li>Look at the two lists. Empty cells show 0 in a spill.</li><li>Click <strong>E2</strong> and then <strong>I2</strong>, and read the formulas.</li></ol>",
+             "image": img("a-new-column", "Somebody adds a column before the price. SORT still uses column 2, which is now the wrong column. SORTBY still uses the price column"),
+             "sheet": arr(table(["Tool", "Price"], small) | {"D1": "SORT", "D2": "=SORT(A2:B6,2)", "H1": "SORTBY", "H2": "=SORTBY(A2:B6,B2:B6)"}, 11, 8, {"A": 70, "B": 60, "C": 24, "D": 72, "E": 60, "F": 60, "G": 24, "H": 76, "I": 60, "J": 60, "K": 60}, insdel=True, target=["B1"]),
+             "after": "<p>SORT still says <strong>2</strong>, but column 2 is the new empty column, so the prices are not in order any more. SORTBY says <strong>C2:C6</strong> now. Excel changed it for you, so that list is still correct.</p>",
+             "remember": rem(13)},
+            {"type": "quiz", "title": "Predict the result", "ask": "A2:A5 holds Red, Blue, Green, Pink. B2:B5 holds 7, 2, 9, 4. What does =SORTBY(A2:A5,B2:B5) show?",
+             "options": ["Blue, Pink, Red, Green", "Green, Red, Pink, Blue", "Blue, Green, Pink, Red", "2, 4, 7, 9"], "answer": 0, "explain": "The numbers decide the order: 2, 4, 7, 9. With no direction, Excel starts with the smallest. You see only the colours."},
+            {"type": "fill", "ask": "A2:C9 holds the code, the tool and the price. Fill in the gaps.",
+             "code": ["Cheapest first: =SORT(A2:C9,[[3]])", "Most expensive first: =SORT(A2:C9,3,[[-1]])", "Only the codes, cheapest first: =SORTBY([[A2:A9]],[[C2:C9]])"], "extra": ["2", "A2:C9"],
+             "explain": "SORT needs the number of the column. SORTBY needs the column itself."},
+            {"type": "code", "title": "Your turn: the longest hires",
+             "html": "<p>Which customers keep a tool for the longest time?</p><p>In <strong>E2</strong>, show the <strong>whole list</strong> (columns A to C) with the <strong>most days</strong> at the top. Use SORT.</p>",
+             "sheet": arr(table(["Name", "Tool", "Days"], hires) | {"E1": "Name", "F1": "Tool", "G1": "Days"}, 7, 10, WS | {"A": 66, "E": 66}, target=["E2"]),
+             "hint": "The days are in the third column of A2:C8. Largest first is -1.",
+             "checks": [fn("E2", "SORT"), spills("E2:G8"), shows("E2:G8", [[a, b, int(c)] for a, b, c in sorted(hires, key=lambda r: -int(r[2]))], "The longest hire is at the top and the shortest is at the bottom")],
+             "solution": ["E2: =SORT(A2:C8,3,-1)"]},
+            {"type": "code", "title": "Your turn: the best customers",
+             "html": "<p>The shop wants to thank its best customers, but it does not want to show how much they spent.</p><p>In <strong>E2</strong>, list only the <strong>names</strong>. The person who <strong>spent the most</strong> must be first.</p>",
+             "sheet": arr(table(["Name", "Visits", "Spent"], spend) | {"E1": "Thank you"}, 5, 9, {"A": 70, "B": 62, "C": 62, "D": 24, "E": 96}, target=["E2"]),
+             "hint": "Show A2:A7. Sort by C2:C7, not by the visits.",
+             "checks": [fn("E2", "SORTBY"), spills("E2:E7"), shows("E2:E7", one(r[0] for r in sorted(spend, key=lambda r: -int(r[2]))), "The names go from the most money to the least")],
+             "solution": ["E2: =SORTBY(A2:A7,C2:C7,-1)"]},
+            {"type": "code", "title": "Find the mistake: staff scores",
+             "html": "<p><strong>E2</strong> should list the names of the staff with the <strong>highest score first</strong>. It shows an error, and there is a second mistake too. Fix the formula.</p>",
+             "sheet": arr(table(["Name", "Team", "Score"], rate) | {"E1": "Best first", "E2": "=SORTBY(A2:A7,C2:C6,1)"}, 5, 9, {"A": 66, "B": 78, "C": 62, "D": 24, "E": 92}, open=["E2"], target=["E2"]),
+             "hint": "Count the rows in the two lists. Then look at the last part: does 1 give the highest score first?",
+             "checks": [fn("E2", "SORTBY"), spills("E2:E7"), shows("E2:E7", one(r[0] for r in sorted(rate, key=lambda r: -int(r[2]))), "All six names are there, with the highest score first")],
+             "solution": ["E2: =SORTBY(A2:A7,C2:C7,-1)"]},
+        ]})
+
+    # ---------- Lesson 5: UNIQUE ----------
+    messy = [[r[0], "Drill " if r[0] == "T03" else r[1]] for r in KIT]
+    paid = [["H1", "Saw", "30"], ["H2", "Drill", "36"], ["H3", "Mixer", "75"], ["H4", "Drill", "24"], ["H5", "Saw", "15"], ["H6", "Ladder", "40"], ["H7", "Drill", "12"], ["H8", "Mixer", "50"]]
+    by = {t: sum(int(p) for _, k, p in paid if k == t) for t in sorted({r[1] for r in paid})}
+    assert by == {"Drill": 72, "Ladder": 40, "Mixer": 125, "Saw": 45}
+    towns = [["Ana", "Westbury"], ["Ben", "Ashton"], ["Chloe", "Milford"], ["Dev", "Ashton"], ["Ela", "Westbury"], ["Finn", "Croft"], ["Gia", "Ashton"], ["Hugo", "Milford"]]
+    tset = sorted({t for _, t in towns})
+    buyers = [["Mon", "Kim"], ["Mon", "Raj"], ["Tue", "Kim"], ["Wed", "Sol"], ["Thu", "Raj"], ["Thu", "Tess"], ["Fri", "Kim"], ["Sat", "Uma"]]
+    once = [n for _, n in buyers if sum(b == n for _, b in buyers) == 1]
+    broken = [["Jan", "Drill"], ["Feb", "Saw"], ["Mar", "Drill"], ["Apr", "Mixer"], ["May", "Saw"], ["Jun", "Ladder"], ["Jul", "Drill"]]
+    WU = {"A": 58, "B": 78, "C": 24, "D": 84, "E": 70}
+    out.append({
+        "id": "unique-function", "title": "UNIQUE",
+        "summary": "List each different value once, put the list in A to Z order, and build a small report that grows by itself.",
+        "steps": [
+            {"type": "learn", "title": "Each value once",
+             "html": BEYOND.format("This lesson is not in the list of MO-211 exam topics, but people use it at work every day.")
+                     + "<p>The shop has eight tools. How many <strong>kinds</strong> of tool are there?</p><!--term-->"
+                     "<ol><li>In <strong>D2</strong>, type <strong>=UNIQUE(B2:B9)</strong> and press <kbd>Enter</kbd>.</li><li>In <strong>E2</strong>, type <strong>=COUNTA(D2#)</strong> to count them.</li><li>Change <strong>B9</strong> to <strong>Jack</strong>, and then to <strong>Saw</strong>. Look at D and E each time.</li></ol>",
+             "terms": [term("UNIQUE")],
+             "image": img("unique-each-value-once", "A list with Drill three times, Saw two times and three other tools. UNIQUE makes a list of five different tools"),
+             "sheet": arr(table(["Code", "Tool"], [r[:2] for r in KIT]) | {"D1": "Kinds", "E1": "Count"}, 5, 10, WU, open=["B9"], target=["D2", "E2"]),
+             "excel": UNIQUE_BOX,
+             "after": "<p>At first there were <strong>5</strong> kinds. A new tool, Jack, took the place of the sander, so there were still 5. With a second Saw at the bottom, there are only <strong>4</strong>.</p>",
+             "cheat": [{"code": "=UNIQUE(B2:B9)", "say": "Lists each different value in B2:B9 once"}]},
+            {"type": "learn", "title": "From A to Z",
+             "html": "<p>UNIQUE does not sort. Look: Saw comes before Ladder. Put SORT <strong>around</strong> UNIQUE.</p><!--term-->"
+                     "<ol><li>Click <strong>D2</strong> and change the formula to <strong>=SORT(UNIQUE(B2:B9))</strong>.</li><li>Check that there are <strong>two</strong> brackets at the end.</li></ol>",
+             "terms": [term("Nested functions")],
+             "image": img("nested-functions-inside-first", "The formula =SORT(UNIQUE(B2:B9)). Step 1: UNIQUE, on the inside, makes a list. Step 2: SORT, on the outside, puts it in order from A to Z"),
+             "sheet": arr(table(["Code", "Tool"], [r[:2] for r in KIT]) | {"D1": "Kinds", "D2": "=UNIQUE(B2:B9)"}, 5, 10, WU, open=["D2"], target=["D2"]),
+             "excel": NEST_BOX,
+             "after": "<p>Excel works from the <strong>inside</strong> to the <strong>outside</strong>. First UNIQUE makes a list of five tools. Then SORT puts that list in order.</p>",
+             "cheat": [{"code": "=SORT(UNIQUE(B2:B9))", "say": "Each different value once, from A to Z"}],
+             "remember": rem(16)},
+            {"type": "quiz", "ask": "C2:C50 holds the town of each customer. Which formula tells you how many different towns there are?",
+             "options": ["=COUNTA(UNIQUE(C2:C50))", "=UNIQUE(COUNTA(C2:C50))", "=COUNTA(SORT(C2:C50))", "=SUM(UNIQUE(C2:C50))"], "answer": 0, "explain": "The inside function works first: UNIQUE makes the list, then COUNTA counts it. SUM adds up numbers, but towns are text."},
+            {"type": "learn", "title": "Why is Drill there twice?",
+             "html": "<p>Here, UNIQUE shows Drill two times. One of the drills has an extra space at the end that you cannot see.</p>"
+                     "<ol><li>In <strong>E2</strong>, type <strong>=LEN(D2#)</strong>. It counts the letters. One Drill has 5 and the other one has 6.</li><li>Click <strong>B4</strong> and type <strong>Drill</strong> again, with no space. Look at column D.</li></ol>",
+             "image": img("an-extra-space", "Drill has 5 characters. Drill with an extra space has 6. For UNIQUE, they are two different values"),
+             "sheet": arr(table(["Code", "Tool"], messy) | {"D1": "Kinds", "E1": "Letters", "D2": "=UNIQUE(B2:B9)"}, 5, 10, WU, open=["B4"], target=["E2", "B4"]),
+             "excel": CASE_BOX,
+             "after": "<p>Is the list long? Then let TRIM take out the extra spaces: <strong>=UNIQUE(TRIM(B2:B9))</strong>.</p>",
+             "remember": rem(17)},
+            {"type": "learn", "title": "Only one of them",
+             "html": "<p>Now another question: which tools does the shop have only <strong>one</strong> of? If one of these breaks, there is no spare.</p><!--term-->"
+                     "<ol><li>In <strong>D2</strong>, type <strong>=UNIQUE(B2:B9,,TRUE)</strong>. There are <strong>two</strong> commas.</li><li>Press <kbd>Enter</kbd> and compare the answer with column B.</li></ol>",
+             "terms": [term("Exactly once")],
+             "image": img("once-or-exactly-once", "Two ways to use UNIQUE on Drill, Drill, Saw and Mixer. The normal way shows Drill, Saw and Mixer. Exactly once shows only Saw and Mixer"),
+             "sheet": arr(table(["Code", "Tool"], [r[:2] for r in KIT]) | {"D1": "Only one"}, 5, 10, WU, target=["D2"]),
+             "after": "<p>Drill and Saw are not in the list, because the shop has more than one. Between the two commas is the second part, for comparing columns. You do not need it here, so it stays empty.</p>",
+             "cheat": [{"code": "=UNIQUE(B2:B9,,TRUE)", "say": "Lists only the values that appear one time"}],
+             "remember": rem(18)},
+            {"type": "quiz", "title": "Predict the result", "ask": "A2:A7 holds Tea, Milk, Tea, Juice, Milk, Water. What does =UNIQUE(A2:A7,,TRUE) show?",
+             "options": ["Juice and Water", "Tea, Milk, Juice and Water", "Tea and Milk", "Juice, Milk, Tea and Water"], "answer": 0, "explain": "Tea and Milk appear two times, so they are left out. Without TRUE, you would see all four drinks."},
+            {"type": "learn", "title": "A report that grows by itself",
+             "html": "<p>How much money did each kind of tool bring in? Two formulas make the whole report.</p>"
+                     "<ol><li>In <strong>E2</strong>, type <strong>=SORT(UNIQUE(B2:B9))</strong>.</li><li>In <strong>F2</strong>, type <strong>=SUMIFS(C2:C9,B2:B9,E2#)</strong>. The # gives one total for every tool in the list.</li><li>Change <strong>B2</strong> to <strong>Jack</strong>. The report gets a new row.</li></ol>",
+             "image": img("a-report-with-two-formulas", "A report made by two formulas. SORT and UNIQUE make the list of tools. SUMIFS with E2# gives a total for each one: Drill 72, Ladder 40, Mixer 125, Saw 45"),
+             "sheet": arr(table(["Hire", "Tool", "Paid"], paid) | {"E1": "Tool", "F1": "Total"}, 6, 10, {"A": 54, "B": 74, "C": 58, "D": 24, "E": 76, "F": 66}, open=["B2"], target=["E2", "F2"]),
+             "after": "<p>At first the mixers brought in the most: <strong>125</strong>. You did not fill anything down, and the new tool got its own total at once.</p>",
+             "cheat": [{"code": "=SUMIFS(C2:C9,B2:B9,E2#)", "say": "One total for every value in the spill that starts in E2"}]},
+            {"type": "fill", "ask": "Column B holds the names of customers. Fill in the gaps.",
+             "code": ["Each name once: =UNIQUE([[B2:B40]])", "Each name once, from A to Z: =[[SORT]](UNIQUE(B2:B40))", "How many different names: =[[COUNTA]](UNIQUE(B2:B40))", "People who came only one time: =UNIQUE(B2:B40[[,,]]TRUE)"], "extra": [",", "SUM"],
+             "explain": "UNIQUE is on the inside, so it works first. Exactly once is the third part, so it needs two commas."},
+            {"type": "code", "title": "Your turn: where do they live?",
+             "html": "<p>The shop wants to send a van to every town where it has a customer.</p><ol><li>In <strong>D2</strong>, list each <strong>town</strong> once, from <strong>A to Z</strong>.</li><li>In <strong>E2</strong>, count the towns in your list. Use the <strong>#</strong> sign.</li></ol>",
+             "sheet": arr(table(["Name", "Town"], towns) | {"D1": "Towns", "E1": "Count"}, 5, 10, {"A": 66, "B": 84, "C": 24, "D": 88, "E": 66}, target=["D2", "E2"]),
+             "hint": "Put SORT around UNIQUE. To count text, use COUNTA.",
+             "checks": [fn("D2", "UNIQUE"), spills(f"D2:D{1 + len(tset)}"), shows(f"D2:D{1 + len(tset)}", one(tset), "Each town is there once, from A to Z"), hashes("E2", "D2#"), val("E2", len(tset), True)],
+             "solution": ["D2: =SORT(UNIQUE(B2:B9))", "E2: =COUNTA(D2#)"]},
+            {"type": "code", "title": "Your turn: only one visit",
+             "html": "<p>The shop wants to write to the people who came only <strong>one time</strong> this week, to ask them to come back.</p><p>In <strong>D2</strong>, list the names that are in column B <strong>exactly once</strong>.</p>",
+             "sheet": arr(table(["Day", "Name"], buyers) | {"D1": "Write to"}, 5, 10, WU, target=["D2"]),
+             "hint": "Use UNIQUE with TRUE as its third part. Leave the second part empty.",
+             "checks": [fn("D2", "UNIQUE"), spills(f"D2:D{1 + len(once)}"), shows(f"D2:D{1 + len(once)}", one(once), "The list shows Sol, Tess and Uma")],
+             "solution": ["D2: =UNIQUE(B2:B9,,TRUE)"]},
+            {"type": "code", "title": "Find the mistake: broken only once",
+             "html": "<p>Each month, the shop writes down one tool that broke. <strong>D2</strong> should list the tools that broke only <strong>one time</strong>. It shows the whole list. Find the small mistake and fix it.</p>",
+             "sheet": arr(table(["Month", "Broken"], broken) | {"D1": "One time", "D2": "=UNIQUE(B2:B8,TRUE)"}, 5, 10, WU | {"A": 66}, open=["D2"], target=["D2"]),
+             "hint": "TRUE is in the second place now. Which place does it need?",
+             "checks": [fn("D2", "UNIQUE"), spills("D2:D3"), shows("D2:D3", [["Mixer"], ["Ladder"]], "The list shows only the mixer and the ladder")],
+             "solution": ["D2: =UNIQUE(B2:B8,,TRUE)"]},
+        ]})
+
+    # ---------- Lesson 6: SEQUENCE and RANDARRAY ----------
+    crew = ["Ana", "Ben", "Chloe", "Dev", "Ela", "Finn"]
+    WQ = {"A": 70, "B": 66, "C": 66, "D": 66, "E": 66, "F": 66}
+    out.append({
+        "id": "sequence-and-randarray", "title": "SEQUENCE and RANDARRAY",
+        "summary": "Make number lists of any size with SEQUENCE, fill cells with random numbers, keep them, and put names in a random order.",
+        "steps": [
+            {"type": "learn", "title": "Numbers from one formula",
+             "html": BEYOND.format("SEQUENCE is not in the list of MO-211 exam topics, but RANDARRAY is. They work in the same way, so learn both.")
+                     + "<p>The shop needs numbers for its tickets and its shelves.</p><!--term--><!--term-->"
+                     "<ol><li>In <strong>A2</strong>, type <strong>=SEQUENCE(5)</strong>. You get five numbers, one under the other.</li><li>In <strong>C2</strong>, type <strong>=SEQUENCE(3,4)</strong>. You get 3 rows and 4 columns.</li><li>Look at the order of the numbers in the block.</li></ol>",
+             "terms": [term("SEQUENCE"), term("Rows and columns")],
+             "image": img("sequence-across-then-down", "The block of =SEQUENCE(3,4). An arrow goes across the first row, 1 to 4, then to the next row, 5 to 8, and then to 9 to 12"),
+             "sheet": arr({"A1": "Tickets", "C1": "Shelves"}, 6, 8, WQ | {"B": 24}, target=["A2", "C2"]),
+             "excel": SEQ_BOX,
+             "after": "<p>You read a page in the same way: across the line, and then down to the next one.</p>",
+             "cheat": [{"code": "=SEQUENCE(3,4)", "say": "The numbers 1 to 12 in 3 rows and 4 columns"}],
+             "remember": rem(20)},
+            {"type": "learn", "title": "Start and step",
+             "html": "<p>The third part is the first number. The fourth part is how much Excel adds each time.</p><!--term-->"
+                     "<ol><li>In <strong>A2</strong>, type <strong>=SEQUENCE(5,1,10,10)</strong>. This gives 10, 20, 30, 40 and 50.</li><li>In <strong>C2</strong>, type <strong>=SEQUENCE(5,1,100,-20)</strong> to count down from 100.</li><li>In <strong>E2</strong>, type <strong>=SEQUENCE(4,,0,5)</strong>. The second part is empty, so Excel uses 1 column.</li></ol>",
+             "terms": [term("Start and step")],
+             "image": img("sequence-four-parts", "The formula =SEQUENCE(5,1,10,10) in four parts: 5 rows, 1 column, start at 10, add 10 each time. The answers are 10, 20, 30, 40 and 50"),
+             "sheet": arr({"A1": "Tens", "C1": "Down", "E1": "Fives"}, 6, 8, WQ | {"B": 24, "D": 24}, target=["A2", "C2", "E2"]),
+             "after": "<p>A step below 0 makes the numbers go down. With a step of 0.5, you would get 10, 10.5, 11 and so on.</p>",
+             "cheat": [{"code": "=SEQUENCE(5,1,10,10)", "say": "5 rows, 1 column, start at 10, add 10 each time"}],
+             "remember": rem(19)},
+            {"type": "quiz", "ask": "Which formula gives 2, 4, 6, 8, 10 and 12, one under the other?",
+             "options": ["=SEQUENCE(6,1,2,2)", "=SEQUENCE(1,6,2,2)", "=SEQUENCE(12,1,2,2)", "=SEQUENCE(6,2)"], "answer": 0, "explain": "There are 6 numbers, so 6 rows and 1 column. Start at 2 and add 2 each time. The first part is how many rows, not the last number."},
+            {"type": "learn", "title": "Random numbers",
+             "html": "<p>For a game on its open day, the shop needs five throws of a <strong>dice</strong>. RANDARRAY has five parts: rows, columns, smallest number, biggest number, and TRUE for whole numbers.</p><!--term--><!--term-->"
+                     "<ol><li>In <strong>B2</strong>, type <strong>=RANDARRAY(5,1,1,6,TRUE)</strong> and press <kbd>Enter</kbd>.</li><li>Change the name in <strong>A2</strong>. Look at column B!</li><li>Click <strong>Calculate Now</strong> or press <kbd>F9</kbd> a few times.</li><li>Click <strong>B2</strong> and take out <strong>,TRUE</strong>. What do the numbers look like now?</li></ol>",
+             "terms": [term("RANDARRAY"), term("Whole number")],
+             "image": img("randarray-five-parts", "The formula =RANDARRAY(5,1,1,6,TRUE) in five parts: 5 rows, 1 column, smallest 1, biggest 6, and TRUE for whole numbers. Five dice show the results"),
+             "sheet": arr({"A1": "Player", "B1": "Dice"} | {f"A{r}": n for r, n in enumerate(crew[:5], 2)}, 4, 8, {"A": 74, "B": 92, "C": 60, "D": 60}, adv=["calc", "arrays"], open=["A2"], target=["B2"]),
+             "excel": RAND_BOX,
+             "after": "<p>Your numbers are different from everybody else's. A change anywhere on the sheet makes Excel calculate again, and then all the random numbers change.</p>",
+             "cheat": [{"code": "=RANDARRAY(5,1,1,6,TRUE)", "say": "Five random whole numbers from 1 to 6"}],
+             "remember": rem(21, 23)},
+            {"type": "learn", "title": "Keep the numbers",
+             "html": "<p>The game is over and you want to keep the results. Turn the formula into plain numbers.</p>"
+                     "<ol><li>Select <strong>B2:B6</strong> and copy the cells.</li><li>Leave the same cells selected and click <strong>Paste Values</strong>.</li><li>Click <strong>B2</strong> and look at the formula bar. Then change the name in <strong>A2</strong>. The numbers stay.</li></ol>",
+             "image": img("keep-random-numbers", "Before: a formula in B2, and the numbers change all the time. After copy and Paste Values: plain numbers that stay the same"),
+             "sheet": arr({"A1": "Player", "B1": "Dice", "B2": "=RANDARRAY(5,1,1,6,TRUE)"} | {f"A{r}": n for r, n in enumerate(crew[:5], 2)}, 4, 8, {"A": 74, "B": 70, "C": 60, "D": 60}, adv=["pvals", "arrays"], fill=True, target=["B2"]),
+             "excel": KEEP_BOX,
+             "after": "<p>B2 holds a number now, not a formula, so there is nothing left to calculate.</p>",
+             "remember": rem(22)},
+            {"type": "quiz", "title": "Predict the result", "ask": "What does =SUM(SEQUENCE(4)) show?",
+             "options": ["10", "4", "1", "24"], "answer": 0, "explain": "SEQUENCE(4) makes 1, 2, 3 and 4. SUM adds them up: 10."},
+            {"type": "learn", "title": "A random order",
+             "html": "<p>Six people want to try the new saw. Who goes first? Give each person a secret random number, and sort by it.</p>"
+                     "<ol><li>In <strong>C2</strong>, type <strong>=SEQUENCE(6)</strong> for the places.</li><li>In <strong>D2</strong>, type <strong>=SORTBY(A2:A7,RANDARRAY(6))</strong>.</li><li>Click <strong>Calculate Now</strong> to mix the names again.</li></ol>",
+             "image": img("random-order-of-names", "Each name gets a random number: Ana 0.71, Ben 0.12, Chloe 0.48. Sorted by these numbers, the order is Ben, Chloe, Ana"),
+             "sheet": arr({"A1": "Name", "C1": "Place", "D1": "Turn"} | {f"A{r}": n for r, n in enumerate(crew, 2)}, 4, 9, {"A": 74, "B": 24, "C": 62, "D": 80}, adv=["calc", "arrays"], target=["C2", "D2"]),
+             "excel": DRAW_BOX,
+             "after": "<p>Every name is there once, and everybody has the same chance. The random numbers never go on the sheet. RANDARRAY(6) needs only the number of rows: there must be one number for each name.</p>",
+             "cheat": [{"code": "=SORTBY(A2:A7,RANDARRAY(6))", "say": "Puts the six names in a random order"}]},
+            {"type": "fill", "ask": "Fill in the gaps.",
+             "code": ["The numbers 1 to 8, one under the other: =SEQUENCE([[8]])", "Start at 50 and add 5 each time, 4 rows: =SEQUENCE(4,1,[[50]],[[5]])", "Ten whole numbers from 1 to 100: =RANDARRAY(10,1,1,[[100]],[[TRUE]])"], "extra": ["FALSE", "1"],
+             "explain": "SEQUENCE: rows, columns, start, step. RANDARRAY: rows, columns, smallest, biggest, whole number."},
+            {"type": "code", "title": "Your turn: shelf labels",
+             "html": "<p>The shop has 6 new shelves. The numbers start at <strong>100</strong> and go up in steps of <strong>5</strong>.</p><p>In <strong>A2</strong>, make the six numbers with one formula.</p>",
+             "sheet": arr({"A1": "Shelf"}, 4, 9, {"A": 78, "B": 60, "C": 60, "D": 60}, target=["A2"]),
+             "hint": "The order is rows, columns, start, step.",
+             "checks": [fn("A2", "SEQUENCE"), spills("A2:A7"), shows("A2:A7", one(range(100, 126, 5)), "The shelves are 100, 105, 110, 115, 120 and 125")],
+             "solution": ["A2: =SEQUENCE(6,1,100,5)"]},
+            {"type": "code", "title": "Your turn: a test sheet",
+             "html": "<p>You want to try a new report, but you have no real data yet. Make some numbers.</p><p>In <strong>B2</strong>, fill <strong>4 rows and 3 columns</strong> with random <strong>whole</strong> numbers from <strong>10 to 50</strong>.</p>",
+             "sheet": arr({"A1": "Week", "B1": "Drills", "C1": "Saws", "D1": "Mixers", "A2": "1", "A3": "2", "A4": "3", "A5": "4"}, 5, 8, {"A": 62, "B": 66, "C": 66, "D": 70, "E": 60}, target=["B2"]),
+             "hint": "The order is rows, columns, smallest, biggest, TRUE.",
+             "checks": [spills("B2:D5"), random_("B2", 10, 50, "B2 gives whole numbers from 10 to 50")],
+             "solution": ["B2: =RANDARRAY(4,3,10,50,TRUE)"]},
+            {"type": "code", "title": "Your turn: lucky tickets",
+             "html": "<p>Every customer gets a lucky number from <strong>1 to 99</strong>. The numbers must not change later.</p><ol><li>In <strong>B2</strong>, make 5 random whole numbers from 1 to 99.</li><li>Turn them into plain values in the <strong>same cells</strong>, B2 to B6.</li></ol>",
+             "sheet": arr({"A1": "Name", "B1": "Lucky"} | {f"A{r}": n for r, n in enumerate(crew[:5], 2)}, 4, 8, {"A": 74, "B": 70, "C": 60, "D": 60}, adv=["pvals", "arrays"], fill=True, target=["B2"]),
+             "hint": "Use RANDARRAY with 5 rows and 1 column first. Then copy B2:B6 and click Paste Values.",
+             "checks": [random_("B2:B6", 1, 99, "B2 to B6 hold whole numbers from 1 to 99, with no formula", typed=True)],
+             "solution": ["B2: =RANDARRAY(5,1,1,99,TRUE)", "Paste values B2:B6 to B2"]},
+            {"type": "code", "title": "Find the mistake: ticket numbers",
+             "html": "<p><strong>A2</strong> should make the ticket numbers <strong>201 to 206</strong>, one <strong>under</strong> the other. The numbers go the wrong way, and they start with the wrong number. Fix the formula.</p>",
+             "sheet": arr({"A1": "Ticket", "A2": "=SEQUENCE(1,6,200)"}, 6, 9, {c: 66 for c in "ABCDEF"}, open=["A2"], target=["A2"]),
+             "hint": "Which part is the rows, and which part is the columns? Then look at the start.",
+             "checks": [fn("A2", "SEQUENCE"), spills("A2:A7"), shows("A2:A7", one(range(201, 207)), "The tickets are 201 to 206, one under the other")],
+             "solution": ["A2: =SEQUENCE(6,1,201)"]},
+        ]})
+
+    # ---------- Lesson 7: Quiz and project ----------
+    cost, inc, after = one(camp_cost(CAMP)), camp_income(CAMP), camp_income(ALL_CAMP)
+    names = [r[1] for r in ALL_CAMP]
+    out.append({
+        "id": "lakeside-campsite-bookings", "title": "Quiz and Project: Lakeside Campsite Bookings",
+        "summary": "Check the whole section with a quiz, then build a booking report for a campsite that grows by itself.",
+        "steps": [
+            {"type": "learn", "title": "Section 3 in a nutshell",
+             "html": "<ul><li>One formula can <strong>spill</strong> into many cells. <strong>D2#</strong> means all of its answers.</li><li><strong>FILTER</strong> shows the rows that pass a test. Use <strong>*</strong> for and, <strong>+</strong> for or.</li>"
+                     "<li><strong>SORT</strong> and <strong>SORTBY</strong> put a list in order in new cells.</li><li><strong>UNIQUE</strong> lists each value once.</li><li><strong>SEQUENCE</strong> makes number lists, and <strong>RANDARRAY</strong> makes random numbers.</li></ul>",
+             "remember": rem(24)},
+            {"type": "quiz", "ask": "D2 shows #SPILL!. What do you do first?",
+             "options": ["Look for a cell in the way and empty it", "Type the formula again in every row", "Add If empty to the formula", "Press F9 to calculate again"], "answer": 0, "explain": "The answers need empty cells. When the way is free, they come back at once."},
+            {"type": "quiz", "ask": "Which formula lists the names (A) of members who are under 18 (B) and have not paid (C)?",
+             "options": ["=FILTER(A2:A30,(B2:B30<18)*(C2:C30=\"No\"),\"None\")", "=FILTER(A2:A30,(B2:B30<18)+(C2:C30=\"No\"),\"None\")", "=FILTER(A2:A30,AND(B2:B30<18,C2:C30=\"No\"),\"None\")", "=FILTER(A2:A30,B2:B30<18,C2:C30=\"No\")"], "answer": 0, "explain": "Both tests must be true, so multiply them. AND gives one answer for the whole list."},
+            {"type": "quiz", "ask": "You want only the names, in the order of their scores. The scores must not show. Which function do you use?",
+             "options": ["SORTBY", "SORT", "UNIQUE", "SEQUENCE"], "answer": 0, "explain": "SORTBY shows one list and uses another list for the order."},
+            {"type": "quiz", "title": "Predict the result", "ask": "B2:B6 holds Oak, Elm, Oak, Ash, Elm. What does =SORT(UNIQUE(B2:B6)) show?",
+             "options": ["Ash, Elm, Oak", "Oak, Elm, Ash", "Ash", "Ash, Elm, Elm, Oak, Oak"], "answer": 0, "explain": "UNIQUE lists each tree once: Oak, Elm, Ash. Then SORT puts them in order from A to Z."},
+            {"type": "quiz", "ask": "What does =SEQUENCE(2,3,5) show in its first row?",
+             "options": ["5, 6, 7", "5, 7, 9", "2, 3, 5", "5, 10, 15"], "answer": 0, "explain": "There are 2 rows and 3 columns, and the start is 5. The step is left out, so Excel adds 1."},
+            {"type": "quiz", "ask": "You made a prize draw with RANDARRAY. Why do you paste the result as values?",
+             "options": ["The order changes at the next calculation", "RANDARRAY can show the same name two times", "Excel deletes random numbers when you save", "Other people cannot read a formula"], "answer": 0, "explain": "Each calculation gives new random numbers, so the winners would change. Values stay the same."},
+            {"type": "code", "title": "Project, part 1: the cost of each booking",
+             "html": "<p><strong>Lakeside Campsite.</strong> The bookings are in a table called <strong>Bookings</strong>. The rate is the price for one night.</p><ol><li>In <strong>H2</strong>, outside the table, work out the cost of every booking with <strong>one</strong> formula: nights multiplied by the rate. Use the <strong>table names</strong>.</li><li>In <strong>J2</strong>, add up all the costs. Use <strong>H2#</strong>.</li></ol>",
+             "sheet": camp({"H1": "Cost", "J1": "Total"}, 10, ["H2", "J2"]),
+             "hint": "The first formula starts with =Bookings[Nights]. You can also drag down the column, and Excel writes the name.",
+             "checks": [spills("H2:H11"), chk("uses_table", "H2", "H2 uses the table names", "{got}.", refs=["Bookings[Nights]", "Bookings[Rate]"]), shows("H2:H11", cost, "Every booking has the right cost"), hashes("J2", "H2#"), val("J2", 1220, True)],
+             "solution": [f"H2: {COST_F}", "J2: =SUM(H2#)"]},
+            {"type": "code", "title": "Project, part 2: income from each pitch",
+             "html": "<p>A <strong>pitch</strong> is a place at the campsite. There are three types.</p><ol><li>In <strong>J2</strong>, list each type of pitch once, from <strong>A to Z</strong>.</li><li>In <strong>K2</strong>, work out the income of every type with <strong>one</strong> SUMIFS formula. Add up <strong>H2#</strong>, and use <strong>J2#</strong> for the types.</li></ol>",
+             "sheet": camp({"H1": "Cost", "H2": COST_F, "J1": "Pitch", "K1": "Income"}, 11, ["J2", "K2"]),
+             "hint": "J2: SORT around UNIQUE. K2: =SUMIFS(H2#, the Pitch column of the table, J2#).",
+             "checks": [fn("J2", "UNIQUE"), spills("J2:J4"), shows("J2:J4", one(inc), "The three types are in order from A to Z"), fn("K2", "SUMIFS"), hashes("K2", "H2#", "J2#"), spills("K2:K4"), shows("K2:K4", one(inc.values()), "Each type has the right income")],
+             "solution": [f"J2: {PITCH_F}", f"K2: {INCOME_F}"]},
+            {"type": "code", "title": "Project, part 3: who has not paid?",
+             "html": "<p>The office wants to write to the guests who have not paid.</p><ol><li>In <strong>J2</strong>, list the <strong>names</strong> of all the guests with <strong>No</strong> in the Paid column.</li><li>In <strong>K2</strong>, list only the names of the guests with a <strong>Cabin</strong> who have not paid.</li></ol><p>If there are none, show <strong>None</strong>. In J13 and K13, you can see how much they owe.</p>",
+             "sheet": camp({"H1": "Cost", "H2": COST_F, "J1": "Not paid", "K1": "Cabins", "J12": "Owed", "K12": "Owed", "J13": OWED_F, "K13": '=SUMIFS(H2#,Bookings[Pitch],"Cabin",Bookings[Paid],"No")'}, 11, ["J2", "K2"]),
+             "hint": "Use FILTER with Bookings[Name]. For the cabins, multiply two tests, each in its own brackets.",
+             "checks": [spills("J2:J6"), shows("J2:J6", one(owing(CAMP)[0]), "The first list has the five guests who have not paid"), if_empty("J2"), spills("K2:K3"), shows("K2:K3", one(owing(CAMP, "Cabin")[0]), "The second list has the two cabin guests"), if_empty("K2")],
+             "solution": [f"J2: {UNPAID_F}", f"K2: {CABIN_F}"]},
+            {"type": "code", "title": "Project, part 4: the biggest bookings",
+             "html": "<p>In <strong>J2</strong>, list the <strong>names</strong> of all the guests. The guest with the <strong>highest cost</strong> must be first. Do not show the costs again.</p>",
+             "sheet": camp({"H1": "Cost", "H2": COST_F, "J1": "By cost"}, 10, ["J2"]),
+             "hint": "Show Bookings[Name] and sort it by H2#. Largest first is -1.",
+             "checks": [fn("J2", "SORTBY"), spills("J2:J11"), shows("J2:J11", one(TOP), "The names go from Rossi, the highest cost, to Mbeki, the lowest")],
+             "solution": [f"J2: {TOP_F}"]},
+            {"type": "code", "title": "Project, part 5: a new booking",
+             "html": "<p>The phone rings: a new guest! All your formulas are on this sheet. Do not change them.</p><ol><li>Type this booking in <strong>row 12</strong>, under the table: <strong>511</strong>, <strong>Moreau</strong>, <strong>Cabin</strong>, <strong>1</strong>, <strong>60</strong>, <strong>No</strong>.</li><li>Look at every list. Which ones got longer?</li></ol>",
+             "sheet": camp({"H1": "Cost", "H2": COST_F, "J1": "Pitch", "K1": "Income", "L1": "Not paid", "M1": "Cabins", "J2": PITCH_F, "K2": INCOME_F, "L2": UNPAID_F, "M2": CABIN_F, "J6": "Total", "K6": "=SUM(H2#)", "J7": "Owed", "K7": OWED_F}, 13, ["A12"]),
+             "hint": "Click A12 and type 511. The table grows when you press Enter. Then fill in the other cells of the row.",
+             "checks": [chk("table", "A1", "The table Bookings goes down to row 12", "{got}.", name="Bookings", box="A1:F12"), spills("H2:H12"), val("K6", 1280, True, label="The total is 1280"), shows("K2:K4", one(after.values()), "The cabins bring in 660"),
+                        shows("L2:L7", one(owing(ALL_CAMP)[0]), "Six guests have not paid"), shows("M2:M4", one(owing(ALL_CAMP, "Cabin")[0]), "Three of them have a cabin")],
+             "solution": [f"{c}12: {v}" for c, v in zip("ABCDEF", NEW_CAMP)]},
+            {"type": "code", "title": "Project, part 6: the prize draw",
+             "html": "<p>The campsite gives a free weekend to one of its 11 guests.</p><ol><li>In <strong>H2</strong>, make the places 1 to 11 with SEQUENCE.</li><li>In <strong>J2</strong>, put all the names in a <strong>random order</strong>. The first name wins.</li></ol>",
+             "sheet": camp({"H1": "Place", "J1": "Draw"}, 10, ["H2", "J2"], rows=ALL_CAMP, adv=["tables", "calc", "arrays"]),
+             "hint": "Sort Bookings[Name] by 11 random numbers. RANDARRAY needs only the number of rows.",
+             "checks": [fn("H2", "SEQUENCE"), spills("H2:H12"), shows("H2:H12", one(range(1, 12)), "The places are 1 to 11"), fn("J2", "SORTBY"), fn("J2", "RANDARRAY"), spills("J2:J12"), each_once("J2:J12", names, "Every guest is in the draw once")],
+             "solution": ["H2: =SEQUENCE(11)", f"J2: {DRAW_F}"]},
+            {"type": "learn", "title": "Try it in Excel", "practice": True,
+             "html": "<ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do the whole project again in Excel. You need Microsoft 365, Excel 2021, Excel 2024 or Excel for the web.</li>"
+                     "<li>Save your file and compare it with the model answer. The prize draw will be different, because it is random.</li></ol>"},
         ]})
     return out
 
