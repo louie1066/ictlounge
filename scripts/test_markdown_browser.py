@@ -11,8 +11,9 @@ B='http://localhost:8765/markdown-course/'
 LES=['what-markdown-is','headings','headings-in-order','paragraphs','line-breaks','section-1-quiz-and-project',
      'bold-and-italic','crossed-out-and-escape','bullet-lists','numbered-lists','lists-inside-lists','quotes-and-lines','section-2-quiz-and-project',
      'links','good-link-words','pictures','reference-links','jump-links','section-3-quiz-and-project',
-     'code-in-a-sentence','code-blocks','name-the-language','tables','line-up-columns','section-4-quiz-and-project']
-NOTES=[1,2,3,4]
+     'code-in-a-sentence','code-blocks','name-the-language','tables','line-up-columns','section-4-quiz-and-project',
+     'task-lists','footnotes','alert-boxes','a-little-html','different-apps','section-5-quiz-and-project']
+NOTES=[1,2,3,4,5]
 SHOW="document.querySelectorAll('[data-pc-step]').forEach(s=>{s.hidden=false;s.classList.add('is-current')});document.querySelectorAll('details').forEach(d=>d.open=true)"
 bad=n=0;errs=[]
 def chk(ok,*a):
@@ -105,6 +106,17 @@ with sync_playwright() as p:
           ('[![A b](tree.png)](https://a.com) Great! [Site](https://a.com)',None),('[see BBC (https://a.com)](https://a.com)',None),('[c m][map]',False),('[c m][map]\n\n[map] https://a.com',False),('[c m][map]\n[map]: https://a.com',False),('[c m] [map]'+REF,False),('[c m][map]\n\n[map]:',False),
           ('[E](#food)\n\n## Eat',False),('[E](#Eat)\n\n## Eat',False),('[E](#to eat)\n\n## To eat',False),('[E](eat)\n\n## Eat',False),('[BBC](www.bbc.co.uk)',False),('[](https://a.com)',False),('[BBC](https://a.com now',False),('[BBC(https://a.com)',False),('! [A b](tree.png)',False),('[A b](tree.png)',True)):
         r=pg.evaluate("s=>MdRun.problems(s).map(p=>p.tip)",src);chk(r==([] if want is None else [want]),'checker3',src,r)
+    # Section 5: other answers for the project, then the new checker messages (lines with a mistake)
+    pg.goto(B+'section-5-quiz-and-project.html')
+    tk=json.loads(pg.locator('[data-pc-task]').get_attribute('data-task'));sol=tk['solution']
+    for k,v in {'windows':sol.replace('\n','\r\n'),'stars':sol.replace('- [','* ['),'warning':sol.replace('[!TIP]','[!WARNING]'),'word label':sol.replace('[^1]','[^pencil]')}.items():
+        r=pg.evaluate(J,[tk['checks'],v]);chk(all(r),'alt5',k,r)
+    for k,v in {'no tick':sol.replace('[x]','[ ]'),'no comment':sol.replace('<!-- ask about paints -->',''),'no alert':sol.replace('> [!TIP]\n> Start the longest job first.\n\n','')}.items():
+        r=pg.evaluate(J,[tk['checks'],v]);chk(sum(not x for x in r)==1,'alt5',k,r)
+    for src,want in (('- [ ] a\n- [x] b',[]),('- [] a',[1]),('- [ x ] a',[1]),('- [x]a',[1]),('[ ] a',[1]),('`- []` `[^1]` `[!TIP]`',[]),('A.[^1]\n\n[^1]: hi',[]),('A.[^1]',[1]),('A.\n\n[^1]: hi',[3]),
+                     ('> [!TIP]\n> Go.',[]),('> [!TIP] Go.',[1]),('> [! NOTE]\n> x',[1]),('[!WARNING]\nx',[1]),('> Hi\n> [!TIP]\n> x',[2]),('<details>\n<summary>A</summary>\n\n**7**\n\n</details>',[]),
+                     ('<details>\n<summary>A</summary>\n**7**\n</details>',[3]),('<details>\n<summary>A</summary>\n\nx',[1]),('<!-- a\n\nb',[1]),('a <!-- <details> --> c',[])):
+        r=pg.evaluate("s=>MdRun.problems(s).filter(x=>!x.tip).map(x=>x.line)",src);chk(r==want,'checker5',repr(src),r)
     # pictures load in the preview, and a jump link stays inside it
     pg.goto(B+'pictures.html');pg.evaluate(SHOW);st=pg.locator('[data-pc-task]').first;chk(st.locator('.hc-addpic').is_visible(),'Add picture button')
     st.locator('textarea.ce-area').fill('# T\n\n[Go](#end) [Out](https://example.com/x)\n\n![Sun over sea](sunset.jpg)\n\n![No file here](nofile.jpg)\n\n'+'Text\n\n'*40+'## End');st.locator('.py-run').click();pg.wait_for_timeout(1200)

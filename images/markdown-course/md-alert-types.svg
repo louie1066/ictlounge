@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three kinds of alert box. NOTE makes a blue box for something useful to know. TIP makes a green box for a good idea. WARNING makes an orange box for a danger.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three kinds of box</text>
+  <rect x="20" y="92" width="240" height="56" rx="8" fill="#0b1220"/>
+  <text x="38.0" y="127.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">&gt;</text>
+  <text x="65.6" y="127.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">[</text>
+  <text x="79.4" y="127.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">!</text>
+  <text x="93.2" y="127.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">N</text>
+  <text x="107.0" y="127.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">O</text>
+  <text x="120.8" y="127.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">T</text>
+  <text x="134.6" y="127.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">E</text>
+  <text x="148.4" y="127.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">]</text>
+  <path d="M270 120H316" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="330" y="76" width="290" height="90" fill="#eff6ff"/><rect x="330" y="76" width="7" height="90" fill="#1d4ed8"/>
+  <text x="354" y="110" font-size="23" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Note</text>
+  <text x="354" y="144" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Something useful</text>
+  <rect x="20" y="212" width="240" height="56" rx="8" fill="#0b1220"/>
+  <text x="38.0" y="247.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">&gt;</text>
+  <text x="65.6" y="247.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">[</text>
+  <text x="79.4" y="247.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">!</text>
+  <text x="93.2" y="247.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">T</text>
+  <text x="107.0" y="247.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">I</text>
+  <text x="120.8" y="247.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">P</text>
+  <text x="134.6" y="247.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">]</text>
+  <path d="M270 240H316" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="330" y="196" width="290" height="90" fill="#f0fdf4"/><rect x="330" y="196" width="7" height="90" fill="#15803d"/>
+  <text x="354" y="230" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Tip</text>
+  <text x="354" y="264" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">A good idea</text>
+  <rect x="20" y="332" width="240" height="56" rx="8" fill="#0b1220"/>
+  <text x="38.0" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">&gt;</text>
+  <text x="65.6" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">[</text>
+  <text x="79.4" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">!</text>
+  <text x="93.2" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">W</text>
+  <text x="107.0" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">A</text>
+  <text x="120.8" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">R</text>
+  <text x="134.6" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">N</text>
+  <text x="148.4" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">I</text>
+  <text x="162.2" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">N</text>
+  <text x="176.0" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">G</text>
+  <text x="189.8" y="367.8" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#fcd34d">]</text>
+  <path d="M270 360H316" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="330" y="316" width="290" height="90" fill="#fffbeb"/><rect x="330" y="316" width="7" height="90" fill="#92400e"/>
+  <text x="354" y="350" font-size="23" text-anchor="start" fill="#92400e" font-weight="700" xml:space="preserve">Warning</text>
+  <text x="354" y="384" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">A danger</text>
+  <text x="320" y="458" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Use only one or two on a page.</text>
+</svg>
