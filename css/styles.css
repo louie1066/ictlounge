@@ -2005,10 +2005,12 @@ html.js .print-btn {
 }
 
 /* Light mode: a lighter shade of the slate, white text, a brighter and thicker arrow and a strong shadow.
-   Mouse over, focus or press: the button turns a clearly darker slate. */
-:root[data-theme="light"] .guide-nav-link { --nav-fill: #466789; --nav-fill-on: #223d59; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.36), 0 2px 4px rgba(0, 0, 0, 0.26); }
+   Mouse over, focus or press: the whole button, text and arrow fade. */
+:root[data-theme="light"] .guide-nav-link { --nav-fill: #466789; --nav-fill-on: #466789; transition: opacity 0.18s ease; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.36), 0 2px 4px rgba(0, 0, 0, 0.26); }
 :root[data-theme="light"] .guide-nav-label { color: #fff; }
 :root[data-theme="light"] .guide-nav-arrow { stroke: #ffd633; stroke-width: 3; }
+:root[data-theme="light"] .guide-nav-link:is(:active, :focus-visible) { opacity: 0.65; }
+@media (hover: hover) { :root[data-theme="light"] .guide-nav-link:hover { opacity: 0.65; } }
 
 /* Phones: smaller titles, and a third line on the narrowest screens, so shortened titles are never cut off. */
 @media (max-width: 767.98px) { .guide-nav-link { padding-inline: 10px; } .guide-nav-title { font-size: 0.875rem; } }
