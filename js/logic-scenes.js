@@ -207,15 +207,23 @@
       go("-60px,0", line("M240 118q-2 -8 8 -9h44q8 2 12 9z", INK, 2, "#bef264") + line("M247 112V94", INK, 9) + line("M247 112V94", "#bef264", 6) + line("M244 92l-4 -11M250 92l3 -11", "#bef264", 3) + dot(240, 80, 3, "#ffffff") + dot(253, 80, 3, "#ffffff") + either("X", line("M243 98h5", INK, 2), line("M242 97q3 4 7 0", INK, 2)) + dot(276, 98, 15, "#f97316") + line("M276 98q5 -5 5 2t-9 4t-5 -11t15 -2", INK, 2) + rect(264, 66, 24, 17, "#92400e") + line("M271 66v-5h10v5", INK, 2)) + when("X", line("M242 88h18M238 98h28M244 108h16", "#e2e8f0", 3))
   };
 
+  // A belt with a dark edge, and the big picture of its buckle: two parts with a gap (open), or joined with a green light (closed)
+  function strap(d) { return line(d, INK, 11) + line(d, "#f97316", 7); }
+  function buckle(x, y) {
+    var end = rect(x + 46, y + 9, 26, 20, "#334155", 'rx="4" stroke="' + INK + '" stroke-width="2"');
+    return rect(x, y, 84, 38, "#ffffff", 'rx="8" stroke="' + INK + '" stroke-width="2"') + rect(x + 70, y + 13, 13, 12, "#f97316") +
+      either("B", rect(x + 1, y + 13, 14, 12, "#f97316") + line("M" + (x + 15) + " " + (y + 11) + "h9v3h9v10h-9v3h-9z", INK, 2, "#cbd5e1") + end + dot(x + 60, y + 19, 5, "#ef4444"), rect(x + 1, y + 13, 32, 12, "#f97316") + rect(x + 33, y + 11, 14, 16, "#cbd5e1") + end + dot(x + 60, y + 19, 6, "#22c55e", 'stroke="#ffffff" stroke-width="2"'));
+  }
+
   SCENES.coaster = {
     say: { B: ["Belt open.", "Belt closed."], D: ["Bar up.", "Bar down."], S: ["Start is not pressed.", "Start is pressed."], X: ["The ride waits.", "Aaaah! Here we go!"] },
     art: sky("#bae6fd", "#4ade80") + dot(272, 64, 40, "none", 'stroke="#94a3b8" stroke-width="6"') + line("M72 110H320M90 110V130M150 110V130M210 110V130M272 110V130", "#64748b", 5) + button(34, 98, "S") + tag(34, 66, "S") +
       when("X", line("M66 60h22M58 76h26M66 92h18", "#475569", 3)) +
-      go("24px,0", moves("wobble", oval(142, 66, 24, 18, "#f8fafc") + when("B", line("M124 58L158 78", "#ea580c", 7)) + when("!B", line("M120 66l-10 10", "#ea580c", 6) + rect(104, 74, 9, 7, "#94a3b8")) +
+      go("24px,0", moves("wobble", oval(142, 72, 29, 24, "#f8fafc") + either("B", strap("M124 56V68") + rect(119, 69, 10, 11, "#cbd5e1") + strap("M163 88V78") + rect(155, 63, 16, 15, "#334155", 'rx="3" stroke="' + INK + '" stroke-width="2"') + dot(163, 70, 3.5, "#ef4444", NONE), strap("M119 58L166 78") + rect(138, 60, 16, 15, "#334155", 'rx="3" stroke="' + INK + '" stroke-width="2"') + dot(146, 67, 4, "#22c55e", 'stroke="#ffffff" stroke-width="1.5"')) +
         [[126, 30], [134, 20], [147, 18], [158, 25], [160, 38], [124, 42]].map(function (p) { return dot(p[0], p[1], 9, "#f8fafc"); }).join("") + oval(143, 36, 14, 15, "#475569") + dot(138, 31, 4, "#ffffff", NONE) + dot(149, 31, 4, "#ffffff", NONE) + eyes(144, 31, 5.5) +
         when("!X", line("M139 43h9", "#ffffff", 2)) + when("X", oval(144, 43, 5, 5, "#fca5a5") + line("M122 60l-14 -20M162 60l14 -20", INK, 7) + line("M122 60l-14 -20M162 60l14 -20", "#f8fafc", 4)) +
-        rect(98, 76, 94, 26, "#ef4444", 'rx="10" stroke="' + INK + '" stroke-width="2"') + star(116, 89, 8) + dot(116, 105, 6, INK) + dot(174, 105, 6, INK) + either("D", line("M186 80L198 40H186", "#1d4ed8", 6), line("M186 80V70H120", "#1d4ed8", 6)))) +
-      tag(100, 24, "B") + tag(216, 24, "D")
+        rect(98, 86, 94, 18, "#ef4444", 'rx="8" stroke="' + INK + '" stroke-width="2"') + star(145, 95, 7) + dot(116, 105, 6, INK) + dot(174, 105, 6, INK) + either("D", line("M186 90L198 42H184", "#1d4ed8", 6), line("M186 90V83H112", "#1d4ed8", 6)))) +
+      buckle(6, 6) + tag(104, 18, "B") + tag(218, 24, "D")
   };
 
   SCENES.nightdoor = {
