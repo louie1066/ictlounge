@@ -1,0 +1,72 @@
+"""Makes the practice and model answer .accdb files of Access Basic in files/access-course/, and reads them back with mdbtools to check them.
+Run: python3 scripts/make_access_practice.py [section numbers]     (left out: all built sections)
+Needs git, a Java JDK and mdbtools (apt install mdbtools). The first run gets Jackcess from GitHub and builds it in ~/.cache/jackcess-5.3.0; it is not part of the website.
+Give the section number of a new section only: a file that is made again is never byte for byte the same."""
+import csv
+import io
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from make_access_section1 import PROJECT, PROJECT_ROWS, animals
+
+OUT = Path(__file__).resolve().parent.parent / "files" / "access-course"
+LIB = Path.home() / ".cache" / "jackcess-5.3.0"
+
+
+def tool():
+    """Jackcess as a folder of classes, with MakeAccess in it."""
+    done = LIB / "classes"
+    if not (done / "io").exists():
+        LIB.mkdir(parents=True, exist_ok=True)
+        if not (LIB / "src").exists():
+            subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "jackcess-5.3.0", "https://github.com/spannm/jackcess", str(LIB / "src")], check=True)
+        src = LIB / "src" / "src" / "main"
+        # CompoundOleUtil needs another library that we do not use
+        files = [str(p) for p in (src / "java").rglob("*.java") if p.name not in ("CompoundOleUtil.java", "module-info.java")]
+        (LIB / "files.txt").write_text("\n".join(files))
+        subprocess.run(["javac", "-nowarn", "-d", str(done), f"@{LIB / 'files.txt'}"], check=True, stderr=subprocess.DEVNULL)
+        subprocess.run(["cp", "-r", f"{src / 'resources'}/.", str(done)], check=True)
+    subprocess.run(["javac", "-cp", str(done), "-d", str(done), str(Path(__file__).with_name("MakeAccess.java"))], check=True, stderr=subprocess.DEVNULL)
+    return done
+
+
+def cell(v):
+    return "\\N" if v is None else ("1" if v else "0") if isinstance(v, bool) else str(v)
+
+
+def make(name, *tables):
+    lines = []
+    for t in tables:
+        lines += [f"TABLE\t{t['name']}"] + [f"FIELD\t{n}\t{kind}" for n, kind in t["fields"]]
+        key = t.get("key") or next((n for n, kind in t["fields"] if kind == "auto"), None)
+        lines += [f"KEY\t{key}"] if key else []
+        lines += ["ROW\t" + "\t".join(cell(v) for v in r) for r in t["rows"]]
+    path = OUT / f"{name}.accdb"
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+        f.flush()
+        subprocess.run(["java", "-cp", str(CLASSES), "MakeAccess", f.name, str(path)], check=True, stderr=subprocess.DEVNULL)
+    for t in tables:   # read it back
+        got = list(csv.reader(io.StringIO(subprocess.run(["mdb-export", "-D", "%Y-%m-%d", str(path), t["name"]], check=True, capture_output=True, text=True).stdout)))
+        want = [[n for n, _ in t["fields"]]] + [["" if v is None else cell(v) for v in r] for r in t["rows"]]
+        if got != want:
+            sys.exit(f"{path.name}: {t['name']} is not what was written\n{got}\n{want}")
+    print("made", path.name, f"({path.stat().st_size // 1024} KB):", ", ".join(f'{t["name"]}, {len(t["rows"])} records' for t in tables))
+
+
+def section_1():   # the project of Lesson 7
+    make("section-1-practice", animals(PROJECT_ROWS))
+    done = [list(r) for r in PROJECT_ROWS[:8]] + [[10, "Poppy", "Goat", 2, False], [11, "Fern", "Cat", 1, False]]
+    done[5][3], done[3][4] = 9, True
+    make("section-1-model-answer", animals(done))
+    return PROJECT
+
+
+SECTIONS = {1: section_1}
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    CLASSES = tool()
+    for n in [int(x) for x in sys.argv[1:]] or SECTIONS:
+        SECTIONS[n]()

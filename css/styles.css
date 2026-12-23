@@ -9431,6 +9431,90 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .ppt-show-btn:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
 .ppt-show-n { min-width: 3.4rem; text-align: center; color: #ffffff; font-weight: 700; }
 @media print { .ppt .wd-ribbon, .ppt .wd-tools, .ppt .wd-keynote, .ppt .wd-status { display: none; } .ppt-slide { break-inside: avoid; } }
+/* ---------- Access Basic (24 Dec 2026): the database window (js/access-course.js). Window, ribbon and boxes that ask something: the .wd- rules above.
+   Every cell of the datasheet is a real text box or tick box. .is-pin: the first field, which stays in place when the table scrolls sideways ---------- */
+.acc, .acc-inacc { --wd-blue: #f0a3a5; --wd-bar: #8f2f33; --acc-cur: #4a2b36; }
+:root[data-theme="light"] .acc, :root[data-theme="light"] .acc-inacc { --wd-blue: #a4373a; --wd-bar: #a4373a; --acc-cur: #f6dfe0; }
+.acc { margin: 20px 0 0; }
+.acc-msgbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 6px 12px; font-size: 0.92rem; color: #1f1f1f; background: #fff4ce; border-bottom: 1px solid var(--wd-line); }
+.acc-msgbar[hidden], .acc-dialog[hidden], .acc-recbar[hidden], .acc-tabs[hidden] { display: none; }
+.acc-enable { min-height: 40px; padding: 2px 14px; font: inherit; color: #1f1f1f; background: #ffffff; border: 1px solid #6b5900; border-radius: 4px; cursor: pointer; }
+.acc-enable:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 1px; }
+.acc-work { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); background: var(--wd-desk); }
+.acc-side { grid-area: 1 / 1; border-right: 1px solid var(--wd-line); background: var(--surface); }
+.acc-main { grid-area: 1 / 2; display: flex; flex-direction: column; min-width: 0; min-height: 15rem; }
+.is-shut .acc-work { grid-template-columns: 2.6rem minmax(0, 1fr); }
+.is-shut .acc-sidelist { display: none; }
+.acc-sidehead { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 40px; padding: 4px 10px; box-sizing: border-box; font: inherit; font-size: 0.92rem; font-weight: 700; text-align: left; color: var(--title); background: var(--table-head); border: 0; border-bottom: 1px solid var(--wd-line); cursor: pointer; }
+.acc-shutter::before { content: "\00ab"; font-size: 1.3rem; line-height: 1; } .is-shut .acc-shutter::before { content: "\00bb"; }
+.is-shut:not(.is-small) .acc-sidehead { flex-direction: column; justify-content: flex-start; height: 100%; padding: 8px 4px; } .is-shut:not(.is-small) .acc-shutter { order: -1; }
+.is-shut:not(.is-small) .acc-sidename { font-size: 0; } .is-shut:not(.is-small) .acc-sidename::before { content: "Navigation Pane"; writing-mode: vertical-rl; font-size: 0.86rem; }
+.acc-sidehead:focus-visible, .acc-obj:focus-visible, .acc-tabname:focus-visible, .acc-tabclose:focus-visible, .acc-rec:focus-visible, .acc-recbox:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.lesson .acc-sidegroup, .acc-sidegroup { margin: 0; padding: 5px 10px; font-size: 0.88rem; font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--table-head) 55%, var(--surface)); }
+.lesson .lesson-card .acc-sidelist ul, .acc-sidelist ul { margin: 0 0 6px; padding: 0; list-style: none; }
+.lesson .lesson-card .acc-sidelist li, .acc-sidelist li { margin: 0; padding: 0; } .lesson .acc-sidelist li::before, .lesson .acc-sidelist li::marker { content: none; }
+.acc-obj { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 38px; padding: 3px 10px; box-sizing: border-box; font: inherit; font-size: 0.95rem; text-align: left; overflow-wrap: anywhere; color: var(--text); background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+.acc-obj svg { flex: 0 0 auto; width: 18px; height: 18px; fill: none; stroke: var(--wd-blue); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.acc-obj:hover { background: var(--current-row); } .acc-obj.is-act { font-weight: 700; } .acc-obj.is-picked { background: var(--acc-cur); }
+.acc-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 6px 0; }
+.acc-tab { display: inline-flex; align-items: stretch; border: 1px solid var(--wd-line); border-bottom: 0; border-radius: 5px 5px 0 0; background: var(--table-head); }
+.acc-tab.is-on { background: var(--surface); box-shadow: inset 0 3px 0 var(--wd-blue); }
+.acc-tabname, .acc-tabclose { min-height: 38px; padding: 2px 6px 2px 12px; font: inherit; font-size: 0.93rem; color: var(--text); background: none; border: 0; cursor: pointer; }
+.is-on .acc-tabname { font-weight: 700; } .acc-tabclose { min-width: 36px; padding: 0 8px; font-size: 1.15rem; line-height: 1; }
+.acc-sheet { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; background: var(--surface); }
+.acc-scroll { position: relative; overflow: auto; max-height: 24rem; -webkit-overflow-scrolling: touch; }
+.acc-scroll.is-view { padding: 14px; }
+.lesson .acc-none, .acc-none { margin: 0; padding: 26px 8px; text-align: center; color: var(--text); }
+.lesson .lesson-card table.acc-grid, table.acc-grid { table-layout: fixed; border-collapse: separate; border-spacing: 0; min-width: 0; margin: 0; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.acc-col-mark { width: 2.4rem; }
+.lesson .lesson-card .acc-grid :is(th, td), .acc-grid :is(th, td) { box-sizing: border-box; height: 36px; padding: 0; border: 0; border-right: 1px solid var(--wd-line); border-bottom: 1px solid var(--wd-line); background: var(--surface); color: var(--text); text-align: left; vertical-align: middle; }
+.lesson .lesson-card .acc-grid thead th, .acc-grid thead th { position: sticky; top: 0; z-index: 3; height: 34px; padding: 0 8px; font-size: 0.93rem; font-weight: 700; white-space: nowrap; overflow: hidden; background: var(--table-head); }
+.acc-grid .acc-mark, .lesson .lesson-card .acc-grid thead .acc-corner, .acc-grid thead .acc-corner { position: sticky; left: 0; z-index: 2; } .lesson .lesson-card .acc-grid thead .acc-corner, .acc-grid thead .acc-corner { z-index: 5; padding: 0; }
+.acc-grid td.is-pin, .lesson .lesson-card .acc-grid thead th.is-pin, .acc-grid thead th.is-pin { position: sticky; left: 2.4rem; z-index: 2; box-shadow: 1px 0 0 var(--wd-line); } .lesson .lesson-card .acc-grid thead th.is-pin, .acc-grid thead th.is-pin { z-index: 4; }
+.lesson .lesson-card .acc-grid td.acc-mark, .acc-grid td.acc-mark { background: var(--table-head); }
+.acc-pick { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 35px; padding: 0; font: inherit; font-size: 1.25rem; font-weight: 700; color: var(--title); background: none; border: 0; cursor: pointer; }
+.acc-pick svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.acc-pick:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.lesson .lesson-card .acc-grid tr.is-cur td.acc-mark, .acc-grid tr.is-cur td.acc-mark { background: var(--wd-bar); } .acc-grid tr.is-cur .acc-pick { color: #ffffff; }
+.lesson .lesson-card .acc-grid tr.is-cur td:not(.acc-mark), .acc-grid tr.is-cur td:not(.acc-mark) { background: var(--acc-cur); }
+.lesson .lesson-card .acc-grid tr.is-sel td:not(.acc-mark), .acc-grid tr.is-sel td:not(.acc-mark) { box-shadow: inset 0 2px 0 var(--wd-blue), inset 0 -2px 0 var(--wd-blue); }
+.acc-cell { display: block; width: 100%; height: 35px; box-sizing: border-box; margin: 0; padding: 0 8px; font: inherit; color: inherit; background: none; border: 0; border-radius: 0; text-overflow: ellipsis; }
+.acc-number .acc-cell, .acc-money .acc-cell, .acc-auto .acc-cell, .acc-date .acc-cell { text-align: right; }
+.acc-cell[readonly] { cursor: default; color: var(--text); }
+.acc-cell:focus { outline: 3px solid var(--wd-blue); outline-offset: -3px; background: var(--surface); }
+.acc-cell[aria-invalid], .acc-cell[aria-invalid]:focus { outline: 3px solid #dc2626; outline-offset: -3px; }
+.acc-yesno { text-align: center; } .lesson .lesson-card .acc-grid td.acc-yesno, .acc-grid td.acc-yesno { text-align: center; cursor: pointer; }
+.acc-tick { width: 20px; height: 20px; margin: 0; vertical-align: middle; accent-color: var(--wd-bar); } .acc-tick:focus-visible, .acc-tick:focus { outline: 3px solid var(--wd-blue); outline-offset: 2px; }
+.acc-recbar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; padding: 4px 8px; font-size: 0.93rem; color: var(--text); background: var(--table-head); border-top: 1px solid var(--wd-line); }
+.acc-recname { margin-right: 4px; }
+.acc-rec { min-width: 38px; min-height: 38px; padding: 0 6px; font: inherit; font-size: 1rem; line-height: 1; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; cursor: pointer; }
+.acc-rec svg { width: 20px; height: 20px; vertical-align: middle; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.acc-rec:disabled { opacity: 0.5; cursor: default; } .acc-rec:hover:not(:disabled) { border-color: var(--wd-blue); }
+.acc-recbox { width: 3rem; height: 38px; box-sizing: border-box; padding: 0 6px; font: inherit; font-size: 1rem; text-align: center; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; }
+.acc-recof { min-width: 3.2rem; padding: 0 4px; white-space: nowrap; }
+.acc-app .wd-statusbar { flex-wrap: wrap; gap: 2px 20px; } .acc-state.is-off { font-weight: 700; }
+.acc-dialog { grid-area: 1 / 1 / 2 / -1; z-index: 10; display: grid; align-items: start; justify-items: center; padding: 34px 12px 12px; background: rgba(15, 23, 42, 0.45); }
+.acc-card { width: min(100%, 25rem); box-sizing: border-box; padding: 14px 16px 16px; color: var(--text); background: var(--surface); border: 2px solid var(--wd-blue); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.lesson .acc-ask, .acc-ask { margin: 0 0 12px; }
+.acc-card .wd-field { display: flex; margin-right: 0; }
+/* A query, form or report to look at, and tables in questions and solutions */
+.lesson .lesson-card table.acc-static, table.acc-static { width: auto; min-width: 0; margin: 0; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.lesson .lesson-card .acc-static :is(th, td), .acc-static :is(th, td) { padding: 5px 10px; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); } .lesson .lesson-card .acc-static th, .acc-static th { font-weight: 700; background: var(--table-head); }
+.lesson .lesson-card .acc-static :is(.acc-number, .acc-money, .acc-auto, .acc-date), .acc-static :is(.acc-number, .acc-money, .acc-auto, .acc-date) { text-align: right; }
+.acc-staticbox { max-width: 100%; margin: 16px 0; overflow-x: auto; } .lesson .acc-staticname, .acc-staticname { margin: 0 0 4px; font-weight: 700; color: var(--title); }
+.acc-form, .acc-report { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 auto; padding: 14px 18px; border: 1px solid var(--wd-line); border-radius: 6px; } .acc-report { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); overflow-x: auto; }
+.lesson .acc-viewtitle, .acc-viewtitle { margin: 0 0 10px; font-size: 1.2rem; font-weight: 700; color: var(--title); } .lesson .acc-viewnote, .acc-viewnote { margin: 10px 0 0; font-size: 0.9rem; color: var(--text); }
+.acc-form dl { margin: 0; } .acc-form dl div { display: grid; grid-template-columns: 7.5rem minmax(7rem, 11rem); align-items: center; gap: 8px; margin: 0 0 6px; } .acc-form dt { font-weight: 700; } .acc-form dd { min-height: 1.6em; margin: 0; padding: 3px 8px; border: 1px solid var(--wd-line); border-radius: 3px; }
+.acc-example { margin: 14px 0; }
+.xl-inexcel.acc-inacc { border-color: var(--wd-blue); background: color-mix(in srgb, var(--wd-blue) 8%, var(--surface)); } .xl-inexcel.acc-inacc .xl-inexcel-icon { color: var(--wd-blue); }
+/* Small screens: the Navigation Pane is a bar above the table that opens and closes */
+.is-small .acc-work, .is-small.is-shut .acc-work { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .is-small .acc-side { grid-area: 1 / 1; border-right: 0; } .is-small .acc-main { grid-area: 2 / 1; min-height: 11rem; } .is-small .acc-dialog { grid-area: 1 / 1 / 3 / 2; padding-top: 16px; }
+.is-small .acc-sidehead, .is-small .acc-obj { min-height: 44px; } .is-small .acc-sidename::before { content: "Navigation Pane: "; } .is-small .acc-shutter { transform: rotate(90deg); }
+.is-small .acc-scroll { max-height: none; } .is-small .acc-recname { display: none; } .is-small .acc-rec, .is-small .acc-recbox { min-height: 42px; } .is-small .acc-recbox { width: 2.6rem; } .is-small .acc-recof { min-width: 0; }
+.is-small .acc-grid td { height: 42px !important; } .is-small .acc-cell { height: 41px; } .is-small .acc-recbar { justify-content: space-between; }
+@media (pointer: coarse) { .acc-keynote { display: none; } }
+.hc-full.acc-full .acc-scroll { max-height: calc(100dvh - 24rem); min-height: 12rem; } .hc-full.acc-full .acc-grid { font-size: 1.1rem; }
+@media print { .acc .wd-ribbon, .acc .wd-tools, .acc .wd-keynote, .acc .wd-status, .acc-recbar { display: none; } .acc-scroll { max-height: none; overflow: visible; } }
 
 /* ---------- Tobbo's Polar Expedition (/blocks-course-3/): Tobbo can turn, and blocks show their name (js/blocks-course.js) ----------
    .bc-way is a box the size of Tobbo's square with an arrowhead at its top edge; turning the box points the arrowhead the

@@ -1,0 +1,90 @@
+{
+ "title": "Access Basic: Databases for Beginners",
+ "page_title": "Learn Microsoft Access: Free Database Course for Beginners",
+ "intro": "New to databases? Start here. You work in tables like the ones in Microsoft Access right here in your browser, with instant checks, and each section ends with a practice file to try in Access. Start with reading and changing records, then build your own tables, ask questions with queries, make forms and reports, and finish with a whole database. You do not need to write any code.",
+ "description": "A free beginner Microsoft Access course for ages 12 and up and adults. Work in practice databases with instant checks, then try each section in Access with a practice file and model answer.",
+ "level": "Beginner",
+ "teaches": "Microsoft Access: tables, records and fields, data types, primary keys, validation, sorting and filtering, queries, forms, reports, relationships",
+ "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+ "trademark": "Microsoft and Access are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.",
+ "before": "No experience needed. Access runs on Windows only. You can do every lesson and get the certificate on this page without it. The lessons use Microsoft 365 Access. Would you like to ask questions by typing code? Try <a href=\"../sql-course/index.html\">SQL Basic</a>.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps, with a diagram. Many steps have a small database to try.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what will happen and fill in the gaps as you go.",
+  "<strong>Practise:</strong> each task gives you a database to work in, with buttons and keys like the ones in Access. <strong>Submit</strong> checks your data and tells you what to fix. Capital letters and extra spaces do not matter unless the task says so.",
+  "<strong>In Access:</strong> red <strong>In Access</strong> boxes show where to click on the ribbon and which keys to press. Each section has a practice file and a model answer to try in Access itself.",
+  "<strong>Save:</strong> your progress and your databases are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset database</strong> brings back the starting data."
+ ],
+ "next_course": {
+  "href": "../sql-course/index.html",
+  "label": "Next: SQL Basic",
+  "also": {
+   "href": "../excel-course/index.html",
+   "label": "Or go to Excel Basic"
+  }
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "Meet Access",
+   "summary": "Find out what a database is, find your way around the Access window, move around a table, and add, change, delete and save records.",
+   "picture": {
+    "src": "access-course/section-1-meet-access.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "An Access window with a list of objects on the left and a table of rescued animals: Biscuit, Misty and Pepper"
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "practice": {
+    "file": "access-course/section-1-practice.accdb",
+    "answer": "access-course/section-1-model-answer.accdb"
+   }
+  },
+  {
+   "number": 2,
+   "title": "Build a Table",
+   "summary": "Plan the fields, choose data types, and make a table of your own with a primary key."
+  },
+  {
+   "number": 3,
+   "title": "Keep Data Correct",
+   "summary": "Stop mistakes before they get in, with required fields, rules, helpful messages and drop-down lists."
+  },
+  {
+   "number": 4,
+   "title": "Find, Sort and Filter",
+   "summary": "Put records in order, find one record fast, and show only the records you need."
+  },
+  {
+   "number": 5,
+   "title": "Your First Queries",
+   "summary": "Ask your data a question, choose what to show, and save the question to use again."
+  },
+  {
+   "number": 6,
+   "title": "Better Questions",
+   "summary": "Use AND, OR, wildcards, dates and Yes/No fields to ask exactly what you mean."
+  },
+  {
+   "number": 7,
+   "title": "Forms",
+   "summary": "Make a clear screen for adding and finding records, one at a time."
+  },
+  {
+   "number": 8,
+   "title": "Reports",
+   "summary": "Turn records into a neat list to print, with groups, counts and totals."
+  },
+  {
+   "number": 9,
+   "title": "Two Tables",
+   "summary": "Link two tables, so you type each fact only once."
+  },
+  {
+   "number": 10,
+   "title": "Final Project: Toy Library",
+   "summary": "Plan and build a whole database with two tables, queries, a form and a report, then print your certificate."
+  }
+ ]
+}

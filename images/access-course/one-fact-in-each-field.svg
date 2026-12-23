@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two tables. In the wrong one, the Species field says Cat, 9 years and the Age field is empty. In the right one, Species says Cat and Age says 9</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One fact in each field</text>
+  <text x="40" y="92" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Wrong</text>
+  <rect x="40" y="106" width="160" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="138.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="200" y="106" width="240" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="209" y="138.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="440" y="106" width="160" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="449" y="138.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="40" y="154" width="160" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="186.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Smudge</text>
+  <rect x="200" y="154" width="240" height="48" rx="0" fill="#fee2e2" stroke="#64748b" stroke-width="2"/>
+  <text x="209" y="186.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat, 9 years</text>
+  <rect x="440" y="154" width="160" height="48" rx="0" fill="#fee2e2" stroke="#64748b" stroke-width="2"/>
+  <text x="40" y="236" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Access cannot find or sort the ages.</text>
+  <text x="40" y="292" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Right</text>
+  <rect x="40" y="306" width="160" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="338.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="200" y="306" width="240" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="209" y="338.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="440" y="306" width="160" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="449" y="338.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="40" y="354" width="160" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="386.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Smudge</text>
+  <rect x="200" y="354" width="240" height="48" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="209" y="386.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat</text>
+  <rect x="440" y="354" width="160" height="48" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="591" y="386.28" font-size="23" text-anchor="end" fill="#1e293b" xml:space="preserve">9</text>
+  <text x="40" y="436" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Each field holds one kind of fact.</text>
+</svg>
