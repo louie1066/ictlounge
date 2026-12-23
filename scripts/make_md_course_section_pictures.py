@@ -87,4 +87,20 @@ p.text(268, 230, "Tip", 23, True, anchor="start", fill="#15803d")
 p.text(268, 264, "Start early.", 20, anchor="start")
 c.add(5, "section-5-extras.svg", p)
 
+# 6 Write a README: a finished README next to the marks that make it
+p = Pic("A finished README page with a title, a description, numbered steps and a link, next to the marks #, ##, 1. and [ ]( ) that make them")
+p.rect(14, 40, 150, 266, ("#0b1220", "#334155"), 8, 2)
+for y, mark in ((90, "#"), (174, "##"), (214, "1."), (282, "[ ]( )")):
+    p.text(30, y, mark, 22, True, mono=True, anchor="start", fill="#fcd34d")
+for y in (82, 166, 206, 274):
+    p.line(f"M134 {y}H202")
+y0 = p.window(210, 40, 256, 266)
+p.text(228, 94, "Dice Quest", 30, True, anchor="start")
+p.text(228, 132, "A board game.", 19, anchor="start")
+p.text(228, 176, "How to play", 23, True, anchor="start")
+p.text(228, 214, "1. Roll the dice.", 19, anchor="start")
+p.text(228, 242, "2. Move.", 19, anchor="start")
+p.text(228, 282, "Read the rules", 19, anchor="start", fill="#1d4ed8", extra=' text-decoration="underline"')
+c.add(6, "section-6-readme.svg", p)
+
 c.patch()

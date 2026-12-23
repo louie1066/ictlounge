@@ -1,0 +1,494 @@
+{
+ "title": "Section 6 Notes: Write a README",
+ "summary": "Detailed notes for Section 6 of Markdown Basic: what a README is, planning headings, writing it and checking it, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-readme-is",
+   "lesson": "what-a-readme-is",
+   "title": "What a README is",
+   "intro": "<p>A <strong>README</strong> is the page that says what a <strong>project</strong> is and how to use it. Your <strong>reader</strong> may be seeing the project for the first time.</p>",
+   "terms": [
+    {
+     "term": "README",
+     "say": "A page that tells people what a project is and how to use it."
+    },
+    {
+     "term": "Project",
+     "say": "Something you make, such as a game, an app or a club."
+    },
+    {
+     "term": "Reader",
+     "say": "The person who uses your README. They may know nothing about your project."
+    }
+   ],
+   "steps": [
+    "Think about who will read it.",
+    "Type <code>#</code> and the project's name.",
+    "Under it, say what the project is.",
+    "Save the file as <code>README.md</code>."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-readme-parts.svg",
+     "alt": "A labelled README. The title is Dice Quest. Under it is a short description, A board game for two players. Then a heading, How to play, with two numbered steps, and a heading, Help, with a link. Labels name the title, description, heading, steps and link."
+    },
+    {
+     "src": "markdown-course/md-readme-reader.svg",
+     "alt": "A reader has two questions. What is it? The title and description answer this. How do I use it? The steps answer this."
+    }
+   ],
+   "example": {
+    "title": "a small README",
+    "intro": "<p>Click <strong>Try it</strong>. Change it so that it is about your own game.</p>",
+    "code": [
+     "# Word Hunt",
+     "",
+     "A word game for four.",
+     "",
+     "## How to play",
+     "",
+     "1. Pick a letter.",
+     "2. Write a word."
+    ],
+    "explain": [
+     "The title is the game's name.",
+     "The first sentence says what it is.",
+     "The steps say how to play."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "#Word Hunt",
+     "why": "There is no space after the #.",
+     "right": "# Word Hunt"
+    },
+    {
+     "wrong": "Word Hunt\nA word game.",
+     "why": "There is no title, and the two lines run together.",
+     "right": "# Word Hunt\nA word game."
+    },
+    {
+     "wrong": "# Word Hunt\n# A word game.",
+     "why": "The sentence is not a title.",
+     "right": "# Word Hunt\nA word game."
+    }
+   ],
+   "remember": [
+    "A README says what your project is and how to use it.",
+    "Write for someone who has never seen it.",
+    "The file is usually called README.md."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make the title",
+     "task": "<p>Make the name the title.</p>",
+     "starter": [
+      "Bike Club"
+     ],
+     "solution": [
+      "# Bike Club"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add # and a space.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Say what it is",
+     "task": "<p>Make the second line normal text.</p>",
+     "starter": [
+      "# Bike Club",
+      "## We ride on Sunday."
+     ],
+     "solution": [
+      "# Bike Club",
+      "We ride on Sunday."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Delete the # signs.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Answer two questions",
+     "task": "<p>Put the last two lines under a section called <strong>How to join</strong>, as steps.</p>",
+     "starter": [
+      "# Bike Club",
+      "Bring a bike.",
+      "Meet at the gate."
+     ],
+     "solution": [
+      "# Bike Club",
+      "## How to join",
+      "1. Bring a bike.",
+      "2. Meet at the gate."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add a ## heading and number the lines.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "plan-the-headings",
+   "lesson": "plan-the-headings",
+   "title": "Plan the headings",
+   "intro": "<p>Write an <strong>outline</strong> before the words. Each <strong>section</strong> answers one of your reader's questions.</p>",
+   "terms": [
+    {
+     "term": "Outline",
+     "say": "The list of headings, in order. It is the plan of your page."
+    },
+    {
+     "term": "Section",
+     "say": "A part of the page that starts with a ## heading."
+    }
+   ],
+   "steps": [
+    "Write the title with <code>#</code>.",
+    "List your reader's questions.",
+    "Turn each question into a <code>##</code> heading.",
+    "Use <code>###</code> only inside a section."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-readme-outline.svg",
+     "alt": "The outline of a README. The title, # Dice Quest, has two sections under it, ## How to play and ## Help. How to play has one smaller part, ### Winning."
+    },
+    {
+     "src": "markdown-course/md-readme-questions.svg",
+     "alt": "Three questions turned into headings. What do I need? becomes ## What you need. How do I start? becomes ## Getting started. Where can I get help? becomes ## Help."
+    }
+   ],
+   "example": {
+    "title": "an outline",
+    "intro": "<p>Click <strong>Try it</strong>. Add one more section.</p>",
+    "code": [
+     "# Plant Pal",
+     "",
+     "## What you need",
+     "",
+     "## Getting started",
+     "",
+     "## Help"
+    ],
+    "explain": [
+     "There is one title.",
+     "Each section uses two # signs."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "# Plant Pal\n### Help",
+     "why": "The heading jumps a level.",
+     "right": "# Plant Pal\n## Help"
+    },
+    {
+     "wrong": "# Plant Pal\n# Help",
+     "why": "A page has one title.",
+     "right": "# Plant Pal\n## Help"
+    },
+    {
+     "wrong": "# Plant Pal\n##Help",
+     "why": "There is no space after ##.",
+     "right": "# Plant Pal\n## Help"
+    }
+   ],
+   "remember": [
+    "Start with one <code>#</code> title.",
+    "Use <code>##</code> for sections and <code>###</code> for parts inside them.",
+    "Plan the headings before you write."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make a section",
+     "task": "<p>Make <strong>Help</strong> a section.</p>",
+     "starter": [
+      "# Robot",
+      "Help"
+     ],
+     "solution": [
+      "# Robot",
+      "## Help"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add ## and a space.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the levels",
+     "task": "<p>Fix both headings.</p>",
+     "starter": [
+      "# Robot",
+      "#### Parts",
+      "# Help"
+     ],
+     "solution": [
+      "# Robot",
+      "## Parts",
+      "## Help"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both are sections.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A part inside",
+     "task": "<p>Make <strong>Wheels</strong> a smaller part inside <strong>Parts</strong>.</p>",
+     "starter": [
+      "# Robot",
+      "## Parts",
+      "Wheels"
+     ],
+     "solution": [
+      "# Robot",
+      "## Parts",
+      "### Wheels"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use three # signs.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "write-it",
+   "lesson": "write-it",
+   "title": "Write it",
+   "intro": "<p>Start with the <strong>description</strong>. Then add <strong>steps</strong>, a table, a picture and links where they help. Give <strong>credit</strong> for things that other people made.</p>",
+   "terms": [
+    {
+     "term": "Description",
+     "say": "One or two sentences under the title that say what the project is."
+    },
+    {
+     "term": "Steps",
+     "say": "Instructions in order. Use a numbered list."
+    },
+    {
+     "term": "Credit",
+     "say": "Words that say who made something you used."
+    }
+   ],
+   "steps": [
+    "Write the description under the title.",
+    "Write the steps as a numbered list.",
+    "Put facts in a table.",
+    "Add a picture with alt text.",
+    "Add links with clear words."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-readme-top.svg",
+     "alt": "The top of a README. A title, # Dice Quest, a blank line, then one sentence that says what the project is, A board game for two players."
+    },
+    {
+     "src": "markdown-course/md-readme-choose.svg",
+     "alt": "Three ways to show facts. Use a numbered list for steps in order, a table for facts in rows, and a picture with alt text to show what something looks like."
+    }
+   ],
+   "example": {
+    "title": "steps and a table",
+    "intro": "<p>Click <strong>Try it</strong>. Add a row to the table.</p>",
+    "code": [
+     "## Getting started",
+     "",
+     "1. Open the app.",
+     "2. Tap Start.",
+     "",
+     "## Features",
+     "",
+     "| Button | Job |",
+     "|---|---|",
+     "| Start | Begins |"
+    ],
+    "explain": [
+     "The numbers show the order.",
+     "The table gives the facts at a glance."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Open it. Tap Start.",
+     "why": "Steps in one line are hard to follow.",
+     "right": "1. Open it.\n2. Tap Start."
+    },
+    {
+     "wrong": "![](star.svg)",
+     "why": "There is no alt text.",
+     "right": "![A gold star](star.svg)"
+    },
+    {
+     "wrong": "(Guide)[https://a.com]",
+     "why": "The brackets are the wrong way round.",
+     "right": "[Guide](https://a.com)"
+    }
+   ],
+   "remember": [
+    "Say what the project is straight under the title.",
+    "Use numbers for steps and a table for facts.",
+    "Give every picture alt text.",
+    "Use link words that say where the link goes."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Number the steps",
+     "task": "<p>Make a numbered list.</p>",
+     "starter": [
+      "Sit down.",
+      "Log in."
+     ],
+     "solution": [
+      "1. Sit down.",
+      "2. Log in."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start each line with a number and a full stop.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Give credit",
+     "task": "<p>Under the picture, add the credit <strong>Picture by Ana.</strong> as its own paragraph.</p>",
+     "starter": [
+      "![A star](star.svg)"
+     ],
+     "solution": [
+      "![A star](star.svg)",
+      "",
+      "Picture by Ana."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Leave a blank line first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Make a table",
+     "task": "<p>Turn these two facts into a table.</p>",
+     "starter": [
+      "Players: 2",
+      "Time: 10"
+     ],
+     "solution": [
+      "| Players | Time |",
+      "|---|---|",
+      "| 2 | 10 |"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Headings, dash row, then the facts.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "check-it",
+   "lesson": "check-it",
+   "title": "Check it",
+   "intro": "<p><strong>Proofread</strong> your page, look for a <strong>broken link</strong> and ask a <strong>test reader</strong> to try your steps. The yellow box does not find spelling mistakes.</p>",
+   "terms": [
+    {
+     "term": "Proofread",
+     "say": "To read your work slowly to find mistakes."
+    },
+    {
+     "term": "Broken link",
+     "say": "A link that goes nowhere, or to the wrong place."
+    },
+    {
+     "term": "Test reader",
+     "say": "A person who tries your steps to see if they work."
+    }
+   ],
+   "steps": [
+    "Read the page slowly, one line at a time.",
+    "Check that the headings go down one level at a time.",
+    "Check that each picture has alt text.",
+    "Click every link.",
+    "Ask a friend to follow your steps."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-readme-checks.svg",
+     "alt": "Four checks before you share a README. Headings go down one level at a time. Pictures have alt text. Every link goes to the right place. The spelling is correct."
+    },
+    {
+     "src": "markdown-course/md-readme-broken.svg",
+     "alt": "A broken jump link. The link [Rules](#rule) points to #rule, but the heading ## Rules has the address #rules. Adding the s fixes the link."
+    }
+   ],
+   "example": {
+    "title": "a checked page",
+    "intro": "<p>Click <strong>Try it</strong>. Click the jump link.</p>",
+    "code": [
+     "# Quiz Night",
+     "",
+     "[Rules](#rules)",
+     "",
+     "## Rules",
+     "",
+     "No phones."
+    ],
+    "explain": [
+     "The link address matches the heading.",
+     "The heading is one level below the title."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "[Rules](#Rules)\n\n## Rules",
+     "why": "A heading address uses small letters.",
+     "right": "[Rules](#rules)\n\n## Rules"
+    },
+    {
+     "wrong": "Bring you're own pen.",
+     "why": "The spelling is wrong: it should be your.",
+     "right": "Bring your own pen."
+    },
+    {
+     "wrong": "[here](https://a.com)",
+     "why": "The words do not say where the link goes.",
+     "right": "[Club page](https://a.com)"
+    }
+   ],
+   "remember": [
+    "Check heading order, alt text and every link.",
+    "Ask a friend to follow your steps.",
+    "The yellow box does not find spelling mistakes."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Proofread",
+     "task": "<p>Fix the spelling.</p>",
+     "starter": [
+      "Shake the dise."
+     ],
+     "solution": [
+      "Shake the dice."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Read one word at a time.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Mend the link",
+     "task": "<p>Make the jump link work.</p>",
+     "starter": [
+      "[Map](#maps)",
+      "",
+      "## Map"
+     ],
+     "solution": [
+      "[Map](#map)",
+      "",
+      "## Map"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The address must match the heading.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three problems",
+     "task": "<p>Fix the level, the link words and the spelling.</p>",
+     "starter": [
+      "# Fair",
+      "### Stals",
+      "[here](https://a.com)"
+     ],
+     "solution": [
+      "# Fair",
+      "## Stalls",
+      "[Fair map](https://a.com)"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Check headings, links, then words.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

@@ -1868,7 +1868,7 @@
     var task = JSON.parse(box.getAttribute("data-task"));
     var saved = progress.code[taskId];
     var title = step.querySelector(".pc-step-title").textContent.replace(/^(Your turn|Project):\s*/i, "");
-    var fileName = (title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || lessonId) + (LOGO_COURSE ? ".txt" : JSC ? ".js" : MDC ? ".md" : SQLC ? ".sql" : HTML_COURSE ? ".html" : ".py");
+    var fileName = task.save_as || (title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || lessonId) + (LOGO_COURSE ? ".txt" : JSC ? ".js" : MDC ? ".md" : SQLC ? ".sql" : HTML_COURSE ? ".html" : ".py");   // save_as: a fixed name, such as README.md
     var files = null;   // HTML Course 2: the task's other files, each saved under taskId|name
     if (task.files) {
       files = {};
