@@ -45,6 +45,7 @@
 
   // Excel Advanced's extra parts (js/excel-advanced.js, loaded before this file), or null
   function TBL() { return (typeof window !== "undefined" ? window.ExcelTables : typeof globalThis !== "undefined" ? globalThis.ExcelTables : null) || null; }   // Excel tables (js/excel-tables.js, Excel Expert only)
+  function ENT() { return (typeof window !== "undefined" ? window.ExcelEntry : typeof globalThis !== "undefined" ? globalThis.ExcelEntry : null) || null; }   // number format codes and the Rules Manager (js/excel-entry.js, Excel Expert only)
   function ADV() { return (typeof window !== "undefined" ? window.ExcelAdvanced : typeof globalThis !== "undefined" ? globalThis.ExcelAdvanced : null) || null; }
 
   var MAX_COL = 16384, MAX_ROW = 1048576;   // XFD1048576, the last cell of an Excel sheet
@@ -1126,7 +1127,8 @@
   var DAYNAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   function codeParts(code) {   // -> [{k: "d"|"m"|"y"|"h"|"n" (minutes)|"s"|"H"|"N" ([h], [mm])|"a" (AM/PM)|"t" (text)|"0" (number) , n: letters, t}] or null
     var out = [], re = /"([^"]*)"|\[(h+|m+)\]|(AM\/PM)|(d+|m+|y+|h+|s+)|([#0][#0,.]*)|([\s/:.,()\-])|([\s\S])/gi, m, ok = true;
-    var src = String(code).split(";")[0];
+    var src = String(code).split(";")[0], mine = ENT() ? ENT().read(code) : undefined;
+    if (mine !== undefined) { return mine && [{ k: "0", t: "0" }]; }   // Excel Expert: a number code with sections, such as 0;-0;"None"
     while ((m = re.exec(src))) {
       if (m[1] !== undefined) { out.push({ k: "t", t: m[1] }); }
       else if (m[2]) { out.push({ k: m[2].charAt(0).toLowerCase() === "h" ? "H" : "N", n: m[2].length }); }
@@ -1144,6 +1146,7 @@
   function fmtCustom(v, code) {
     var parts = codeParts(code);
     if (!parts) { return fmtNumber(v); }
+    if (ENT() && ENT().read(code)) { return ENT().show(v, code); }
     if (parts.some(function (x) { return x.k === "0"; })) {
       return parts.map(function (x) { if (x.k !== "0") { return x.t; } var t = fixed(v, (x.t.split(".")[1] || "").length); return x.t.indexOf(",") === -1 ? t : grouped(t); }).join("");
     }
@@ -1175,7 +1178,7 @@
   }
   // What a cell shows: its value in its number format (f: the cell's formats, raw: what was typed)
   function fmtValue(v, f, raw) {
-    if (typeof v !== "number") { return display(v); }
+    if (typeof v !== "number") { return typeof v === "string" && f && f.nf === "custom" && ENT() && ENT().read(f.code) ? ENT().show(v, f.code) : display(v); }
     var e = effFmt(f, raw);
     switch (e.nf) {
       case "number": var s = fixed(v, e.dp); return e.sep ? grouped(s) : s;
@@ -1294,7 +1297,7 @@
     var out = [];
     String(lines || "").split("\n").forEach(function (line) {
       var m = /^\s*Format\s+([A-Za-z]{1,3}\d+(?::[A-Za-z]{1,3}\d+)?)\s*:\s*(.+)$/i.exec(line);
-      if (m) { out.push({ range: m[1].toUpperCase(), ops: m[2].split(/\s*,\s*/).map(phraseOp) }); }
+      if (m) { out.push({ range: m[1].toUpperCase(), ops: ENT() && /^custom /i.test(m[2]) ? [phraseOp(m[2])] : m[2].split(/\s*,\s*/).map(phraseOp) }); }
     });
     return out;
   }
@@ -1931,6 +1934,7 @@
   var CF_STYLES = { red: ["Light Red Fill with Dark Red Text", "#FFC7CE", "#9C0006", "light red fill"],
                     yellow: ["Yellow Fill with Dark Yellow Text", "#FFEB9C", "#9C5700", "yellow fill"],
                     green: ["Green Fill with Dark Green Text", "#C6EFCE", "#006100", "green fill"] };
+  if (ENT()) { CF_STYLES.none = ["No Format Set", "", "", "no format"]; }   // a rule that only stops the rules below it ("stop": Stop If True)
   function cfCrit(text) {   // what is typed in the rule's value box: 5, 50%, "Reorder" or Reorder
     var t = String(text == null ? "" : text).trim();
     if (/^".*"$/.test(t)) { return t.slice(1, -1); }
@@ -1939,7 +1943,7 @@
   }
   function normCf(list) {
     return (Array.isArray(list) ? list : []).filter(function (r) { return r && CF_OPS[r.op] && boxOf(r.range) && r.v != null && r.v !== ""; })
-      .map(function (r) { return { range: boxText(boxOf(r.range)), op: r.op, v: typeof r.v === "number" ? r.v : String(r.v), style: CF_STYLES[r.style] ? r.style : "red" }; });
+      .map(function (r) { return Object.assign({ range: boxText(boxOf(r.range)), op: r.op, v: typeof r.v === "number" ? r.v : String(r.v), style: CF_STYLES[r.style] ? r.style : "red" }, r.stop ? { stop: true } : {}); });
   }
   function startCf(sheet) { return normCf(sheet && sheet.cf); }   // the starting rules of a sheet: "cf": [{range, op, v, style}]
   function cfPass(rule, v) {
@@ -1959,7 +1963,7 @@
     var hit = "";
     (rules || []).some(function (r) {
       if (!inBox(boxOf(r.range), key)) { return false; }
-      if (cfMeets(r, sh, cells, key)) { hit = r.style; return true; }
+      if (cfMeets(r, sh, cells, key)) { if (r.style === "none") { return !!r.stop; } hit = r.style; return true; }
       return false;
     });
     return hit;
@@ -2774,7 +2778,7 @@
         sel: function () { return { col: sel.col, row: sel.row }; }, box: box, select: select, commit: commit, format: format, editing: function () { return editing; },
         pushUndo: function (g) { undo.push(g); if (undo.length > 100) { undo.shift(); } }, clearUndo: function () { undo = newUndo(); }, clearClip: function () { clip = null; }, clip: function () { return clip; },
         changed: function () { paint(); if (o.onChange) { o.onChange(edits()); } }, second: function () { return second; },
-        paint: paint, markSel: markSel, say: say, panel: function () { return panel; }, panelOpen: panelOpen, panelButtons: panelButtons, closePanel: closePanel, focusGrid: focusGrid
+        paint: paint, markSel: markSel, say: say, setCf: setCf, styles: CF_STYLES, panel: function () { return panel; }, panelOpen: panelOpen, panelButtons: panelButtons, closePanel: closePanel, focusGrid: focusGrid
       });
       help.textContent += adv.help();
     }
@@ -5290,6 +5294,7 @@
       quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr, typedValue: typedValue, currentRegion: currentRegion, shiftFormula: shiftFormula, insDelCells: insDelCells, startFilter: startFilter, rowsOff: rowsOff,
       parseDataOps: parseDataOps, applyDataOps: applyDataOps, parseFormatOps: parseFormatOps, applyFormatOps: applyFormatOps,
       chartSvg: chartSvg, chartWords: chartWords, checkChart: checkChart,
+      fixed: fixed, fmtDate: fmtDate, ymd: ymd, dateSerial: dateSerial, cfStyleAt: cfStyleAt, cfCrit: cfCrit, syntaxProblem: syntaxProblem,   // js/excel-entry.js
       chartKit: { fit: fitText, text: svgText, tick: tickText, colours: CHART_COLOURS, light: lightColour } });
   }
 

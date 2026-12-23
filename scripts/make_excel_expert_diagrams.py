@@ -147,5 +147,147 @@ def section_1():
     write("parts-with-a-hash.svg", svg(alt, parts))
 
 
+def cell(x, y, w, h, t, fill="#ffffff", size=22, bold=False, end=True, mono=False, ink=INK):
+    """One cell of a sheet, with its text on the right (numbers) or on the left."""
+    return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{EDGE}" stroke-width="2"/>',
+            text(x + (w - 12 if end else 12), y + h / 2 + size * 0.35, t, size=size, bold=bold, anchor="end" if end else "start", mono=mono, fill=ink)]
+
+
+Y, G, R = "#FFEB9C", "#C6EFCE", "#FFC7CE"
+YT, GT, RT = "#7a4300", "#006100", "#9C0006"
+
+
+def section_1b():
+    """Lessons 3 to 6 (PR 1b)."""
+    # L3, 1. Step and stop
+    alt = "The numbers 5, 10, 15 and 20 in a row, with an arrow marked + 5 between each pair. The first number is the start and the last one is the stop value"
+    parts = [text(320, 40, "One rule makes the whole series", size=26, bold=True)]
+    for k, n in enumerate((5, 10, 15, 20)):
+        x = 40 + k * 150
+        parts += [box(x, 170, 110, 80, AMBER if k == 0 else GREEN if k == 3 else WHITE_BOX, rx=8, sw=3), text(x + 55, 223, str(n), size=36, bold=True)]
+        if k < 3:
+            parts += [f'<path d="M{x + 62} 164C{x + 80} 118 {x + 170} 118 {x + 194} 154" fill="none" stroke="{LINE}" stroke-width="4"/><path d="M{x + 184} 146l12 16 3-19z" fill="{LINE}"/>', text(x + 130, 116, "+ 5", size=25, bold=True)]
+    parts += [text(95, 286, "first number", size=21, bold=True), text(545, 286, "stop value", size=21, bold=True), text(320, 286, "step value: 5", size=21, bold=True),
+              box(20, 330, 600, 124, BLUE, rx=12, sw=2), text(320, 366, "Home > Fill > Series", size=24, bold=True), text(320, 402, "Columns, Linear", size=22), text(320, 434, "Step value 5, stop value 20", size=22)]
+    write("step-and-stop.svg", svg(alt, parts))
+
+    # L3, 2. Linear or Growth
+    alt = "Two rows of bars that both start at 2. Linear goes 2, 4, 6, 8, 10. Growth goes 2, 4, 8, 16, 32 and gets tall quickly"
+    parts = [text(320, 38, "The same start and the same step", size=26, bold=True)]
+    for x, name, how, ns, fill in ((20, "Linear", "+ 2 each time", (2, 4, 6, 8, 10), "#7fb2d6"), (330, "Growth", "× 2 each time", (2, 4, 8, 16, 32), "#e0a44a")):
+        parts += [box(x, 58, 290, 66, BLUE if x == 20 else AMBER, rx=8, sw=2), text(x + 145, 86, name, size=24, bold=True), text(x + 145, 113, how, size=20)]
+        for k, n in enumerate(ns):
+            bx, bh = x + 12 + k * 54, n * 8
+            parts += [f'<rect x="{bx}" y="{430 - bh}" width="42" height="{bh}" fill="{fill}" stroke="{INK}" stroke-width="1.5"/>', text(bx + 21, 422 - bh, str(n), size=21, bold=True)]
+        parts.append(f'<path d="M{x} 430H{x + 290}" stroke="{INK}" stroke-width="3"/>')
+    parts += [text(165, 460, "2 + 2 + 2 + 2 + 2", size=20), text(475, 460, "2 × 2 × 2 × 2 × 2", size=20)]
+    write("linear-or-growth.svg", svg(alt, parts))
+
+    # L3, 3. Weekdays
+    alt = "A calendar week from Monday 4 to Monday 11 January 2027. The weekday series uses Monday to Friday, jumps over Saturday and Sunday, and goes on with Monday"
+    parts = [text(320, 40, "Date unit: Weekday", size=26, bold=True), text(320, 76, "January 2027", size=21)]
+    for k, (d, n) in enumerate((("Mon", 4), ("Tue", 5), ("Wed", 6), ("Thu", 7), ("Fri", 8), ("Sat", 9), ("Sun", 10), ("Mon", 11))):
+        x, off = 16 + k * 77, k in (5, 6)
+        parts += [box(x, 110, 69, 110, GREY_BOX if off else GREEN, rx=8, sw=2), text(x + 34, 144, d, size=20, bold=True), text(x + 34, 190, str(n), size=30, bold=True)]
+        if off:
+            parts.append(f'<path d="M{x + 10} 206L{x + 59} 156" stroke="#b91c1c" stroke-width="5"/>')
+    parts += [f'<path d="M358 228C390 290 540 290 582 238" fill="none" stroke="{LINE}" stroke-width="4"/><path d="M572 236l16-10 2 19z" fill="{LINE}"/>', text(472, 302, "jumps over the weekend", size=21, bold=True),
+              box(20, 334, 600, 120, BLUE, rx=12, sw=2), text(320, 374, "Fri 08/01/2027  →  Mon 11/01/2027", size=24, bold=True), text(320, 416, "Day would also use Saturday and Sunday", size=21)]
+    write("series-with-weekdays.svg", svg(alt, parts))
+
+    # L4, 1. Flash Fill copies a pattern
+    alt = "Before and after. Ana is typed beside Ana Reyes. After Ctrl + E, the cells under it say Ben, Cara and Dev"
+    people = ("Ana Reyes", "Ben Okoro", "Cara Holm", "Dev Patel")
+    parts = [text(320, 38, "One example is enough", size=26, bold=True), text(150, 80, "You type one answer", size=21, bold=True), text(490, 80, "Excel does the rest", size=21, bold=True)]
+    for x, done in ((14, False), (354, True)):
+        for r, who in enumerate(people):
+            first = who.split()[0]
+            parts += cell(x, 96 + r * 54, 150, 54, who, end=False, size=21)
+            parts += cell(x + 150, 96 + r * 54, 122, 54, first if done or r == 0 else "", fill="#fde68a" if r == 0 else G if done else "#ffffff", end=False, size=21, bold=True)
+    parts += [arrow("M292 204H346", width=5),
+              box(20, 344, 600, 112, BLUE, rx=12, sw=2), text(320, 386, "Ctrl + E", size=30, bold=True), text(320, 430, "The pattern: take the first word", size=22)]
+    write("flash-fill-copies-a-pattern.svg", svg(alt, parts))
+
+    # L4, 2. Check every row
+    alt = "One example, Reyes, makes Excel take the second word, so Ella May Novak becomes May. A second example, Novak, shows Excel to take the last word"
+    parts = [text(320, 38, "Which word do you want?", size=26, bold=True)]
+    for y, head, col, a, b, note in ((60, "One example: the second word?", RED, "Reyes", "May", "✗ wrong"), (262, "Two examples: the last word!", GREEN, "Reyes", "Novak", "✓ right")):
+        parts += [box(20, y, 600, 182, col, rx=12, sw=2), text(40, y + 36, head, size=23, bold=True, anchor="start"),
+                  *cell(40, y + 54, 210, 52, "Ana Reyes", end=False), *cell(250, y + 54, 140, 52, a, fill="#fde68a", end=False, bold=True), text(410, y + 88, "your example", size=20, anchor="start"),
+                  *cell(40, y + 106, 210, 52, "Ella May Novak", end=False), *cell(250, y + 106, 140, 52, b, fill="#fde68a" if y > 100 else "#ffffff", end=False, bold=True), text(410, y + 140, note if y < 100 else "second example", size=20, bold=y < 100, anchor="start")]
+    write("check-every-row.svg", svg(alt, parts))
+
+    # L5, 1. 0 or #
+    alt = "The number 7 with two codes. 000 has three digit places, so it shows 007. ### shows only 7. Below, 1500 with the code #,##0 shows 1,500"
+    parts = [text(320, 38, "Digit places in a format code", size=26, bold=True)]
+    for y, n, code, shown, why, col in ((64, "7", "000", "007", "0 always shows a digit", AMBER), (196, "7", "###", "7", "# shows only the digits it needs", BLUE), (328, "1500", "#,##0", "1,500", "the comma splits the thousands", GREEN)):
+        parts += [box(20, y, 600, 120, col, rx=12, sw=2), *cell(40, y + 18, 110, 50, n), text(172, y + 51, "+", size=28, bold=True), text(290, y + 54, code, size=34, bold=True, mono=True), arrow(f"M380 {y + 43}H440", width=4),
+                  *cell(456, y + 18, 140, 50, shown, bold=True, size=26), text(320, y + 102, why, size=21, bold=True)]
+    write("zero-or-hash.svg", svg(alt, parts))
+
+    # L5, 2. Same value, new look
+    alt = "A cell shows 5 kg, but the formula bar shows 5. Text typed as 5 kg cannot be added up. The number 5 with a format can"
+    parts = [text(320, 38, "The look changes. The value does not.", size=25, bold=True)]
+    for x, head, col, bar, bold, l1, l2 in ((20, "Type 5, use a format", GREEN, "5", True, "a number", "✓ SUM works"), (330, "Type 5 kg", RED, "5 kg", False, "text", "✗ SUM leaves it out")):
+        parts += [box(x, 60, 290, 394, col, rx=12, sw=2), text(x + 145, 98, head, size=22, bold=True),
+                  text(x + 20, 142, "formula bar", size=19, anchor="start"), box(x + 20, 152, 250, 50, WHITE_BOX, rx=3, sw=2), text(x + 36, 185, "fx", size=20, anchor="start", fill="#475569"), text(x + 76, 186, bar, size=24, bold=True, anchor="start"),
+                  text(x + 20, 246, "cell", size=19, anchor="start"), *cell(x + 20, 256, 250, 60, "5 kg", size=28, bold=True, end=bold),
+                  text(x + 145, 366, l1, size=23), text(x + 145, 412, l2, size=24, bold=True)]
+    write("same-value-new-look.svg", svg(alt, parts))
+
+    # L5, 3. Sections
+    alt = "A format code with four sections in order: positive, negative, zero and text, with semicolons between them. Examples show 4, -3, None and the word closed"
+    parts = [text(320, 40, "Always in this order", size=26, bold=True)]
+    for k, (code, name, value, shown, col) in enumerate((("0", "positive", "4", "4", GREEN), ("-0", "negative", "-3", "-3", RED), ('"None"', "zero", "0", "None", AMBER), ("@", "text", "closed", "closed", BLUE))):
+        x = 16 + k * 154
+        parts += [box(x + 6, 74, 124, 72, col, rx=8, sw=3), text(x + 68, 120, code, size=28, bold=True, mono=True), text(x + 68, 180, name, size=22, bold=True), arrow(f"M{x + 68} 192V222", width=4),
+                  text(x + 68, 250, "value", size=18), *cell(x + 8, 258, 120, 46, value, end=k < 3), text(x + 68, 336, "looks like", size=18), *cell(x + 8, 344, 120, 46, shown, end=k < 3, bold=True)]
+        if k < 3:
+            parts.append(text(x + 145, 122, ";", size=34, bold=True, mono=True))
+    parts += [box(20, 410, 600, 52, GREY_BOX, rx=10, sw=2), text(320, 444, "The text section is optional", size=22, bold=True)]
+    write("format-code-sections.svg", svg(alt, parts))
+
+    # L6, 1. The top rule wins
+    alt = "The number 120 meets two rules. With over 50 at the top, it is yellow. With over 100 at the top, it is green"
+    parts = [text(320, 38, "120 meets both rules", size=26, bold=True)]
+    for x, rs, col, ink, verdict in ((20, (("over 50", Y, YT), ("over 100", G, GT)), Y, YT, "✗ not what we want"), (330, (("over 100", G, GT), ("over 50", Y, YT)), G, GT, "✓ strictest at the top")):
+        parts += [box(x, 60, 290, 398, GREY_BOX, rx=12, sw=2), text(x + 145, 96, "Rule order", size=22, bold=True)]
+        for k, (t, f, c) in enumerate(rs):
+            parts += [text(x + 34, 146 + k * 68, str(k + 1), size=24, bold=True), f'<rect x="{x + 56}" y="{112 + k * 68}" width="212" height="54" rx="6" fill="{f}" stroke="{INK}" stroke-width="{3 if k == 0 else 1.5}"/>', text(x + 162, 147 + k * 68, t, size=23, bold=k == 0, fill=c)]
+        parts += [arrow(f"M{x + 145} 252V296", width=5), *cell(x + 75, 304, 140, 64, "120", fill=col, size=32, bold=True, ink=ink), text(x + 145, 420, verdict, size=21, bold=True)]
+    write("the-top-rule-wins.svg", svg(alt, parts))
+
+    # L6, 2. The Rules Manager
+    alt = "The Rules Manager box with two rules. Labels show the buttons, the rule, its colours, the Applies to box and the Stop If True tick box"
+    parts = [text(320, 36, "The Rules Manager", size=26, bold=True), box(14, 54, 612, 250, WHITE_BOX, rx=8, sw=3)]
+    for x, w, t in ((26, 100, "Edit Rule"), (134, 118, "Delete Rule"), (260, 112, "Move Up"), (380, 134, "Move Down")):
+        parts += [box(x, 68, w, 40, GREY_BOX, rx=5, sw=2), text(x + w / 2, 95, t, size=19, bold=True)]
+    for x, t in ((26, "Rule"), (222, "Format"), (358, "Applies to"), (532, "Stop")):
+        parts.append(text(x, 140, t, size=19, bold=True, anchor="start"))
+    for k, (t, f, c) in enumerate((("Value > 100", G, GT), ("Value > 50", Y, YT))):
+        y = 152 + k * 72
+        parts += [f'<rect x="22" y="{y}" width="596" height="62" rx="4" fill="{"#dcebf6" if k == 0 else "#ffffff"}" stroke="{EDGE}" stroke-width="2"/>', text(34, y + 39, t, size=20, bold=True, anchor="start"),
+                  f'<rect x="222" y="{y + 11}" width="118" height="40" fill="{f}" stroke="{EDGE}"/>', text(281, y + 38, "AaBbCc", size=20, fill=c), box(356, y + 11, 158, 40, WHITE_BOX, rx=3, sw=2), text(366, y + 38, "=$B$2:$B$7", size=19, anchor="start"),
+                  f'<rect x="546" y="{y + 18}" width="26" height="26" fill="#ffffff" stroke="{INK}" stroke-width="2.5"/>']
+    for x, w, l1, l2, tip, col in ((14, 150, "The top rule", "comes first", 90, BLUE), (174, 142, "The colours", "it gives", 281, GREEN), (326, 150, "The cells", "it checks", 430, AMBER), (486, 140, "Tick it to", "stop here", 559, RED)):
+        parts += [arrow(f"M{x + w / 2} 346L{tip} 300", width=4), box(x, 350, w, 86, col, rx=8, sw=2), text(x + w / 2, 386, l1, size=20, bold=True), text(x + w / 2, 416, l2, size=20, bold=True)]
+    write("rules-manager-parts.svg", svg(alt, parts))
+
+    # L6, 3. Stop If True
+    alt = "A path with two rules. If the first rule, paid is Yes, is true, Excel stops and adds no colour. If it is not true, Excel checks the second rule, over 50"
+    parts = [text(320, 38, "Stop If True", size=26, bold=True),
+             box(30, 66, 330, 96, BLUE, rx=10, sw=3), text(195, 104, "Rule 1: is it paid?", size=23, bold=True), text(195, 140, "☑ Stop If True", size=22),
+             arrow("M362 114H436", width=5), text(398, 100, "yes", size=21, bold=True), box(442, 66, 178, 96, RED, rx=10, sw=3), text(531, 106, "Stop here", size=23, bold=True), text(531, 138, "no colour", size=21),
+             arrow("M195 164V222", width=5), text(222, 202, "no", size=21, bold=True, anchor="start"),
+             box(30, 228, 330, 80, AMBER, rx=10, sw=3), text(195, 276, "Rule 2: is it over 50?", size=23, bold=True),
+             arrow("M362 268H436", width=5), text(398, 254, "yes", size=21, bold=True), f'<rect x="442" y="228" width="178" height="80" rx="10" fill="{Y}" stroke="{INK}" stroke-width="3"/>', text(531, 276, "yellow", size=24, bold=True, fill=YT),
+             box(20, 338, 600, 120, GREY_BOX, rx=12, sw=2)]
+    for k, (a, b, c, fill, ink) in enumerate((("120", "Yes", "no colour", "#ffffff", INK), ("80", "No", "yellow", Y, YT))):
+        y = 350 + k * 50
+        parts += [*cell(44, y, 110, 46, a, fill=fill, ink=ink, bold=True), *cell(154, y, 110, 46, b, end=False), text(290, y + 31, f"Paid: {b}, so {c}", size=21, bold=True, anchor="start")]
+    write("stop-if-true.svg", svg(alt, parts))
+
+
 if __name__ == "__main__":
     section_1()
+    section_1b()
