@@ -179,8 +179,12 @@ with sync_playwright() as p:
                 ok(g.locator(live + ".lb-revealed").count() == 0 and g.locator(live + ".lb-mystery").count() > 0, les["id"] + ": the gates are hidden while the box is locked")
                 if v == "1": g.locator(live + f'[data-part="{name}"]').tap()
             ok(g.locator(live + ".lb-revealed").count() == 1 and g.locator(live + ".lb-mystery").count() == 0, les["id"] + ": the gates are shown when the box opens")
+            first = g.locator(live + ".lg-switch").first
+            first.tap(); ok(g.locator(live + ".lb-revealed").count() == 0 and g.locator(live + ".lb-mystery").count() > 0 and g.locator(live + ".lb-why").count() == 0, les["id"] + ": the gates are hidden again when the box locks")
+            first.tap(); ok(g.locator(live + ".lb-revealed").count() == 1 and g.locator(live + ".lb-mystery").count() == 0, les["id"] + ": the gates come back when the box opens again")
             g.locator(CUR + ".quiz-option").nth(int(g.locator(CUR + "[data-pc-quiz]").get_attribute("data-answer"))).click(); g.locator(CUR + "[data-pc-action]").first.tap()
             ok(g.locator(live + ".lb-revealed").count() == 1 and not g.errs, les["id"] + ": they are shown only once", g.errs)
+            first.tap(); ok(g.locator(live + ".lb-revealed").count() == 1 and g.locator(live + ".lb-mystery").count() == 0, les["id"] + ": they stay on show after the right answer")
 
     # 3. The notes page: every practice task
     for name in NOTES:

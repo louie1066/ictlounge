@@ -31,7 +31,8 @@
                right, then the switches work), "plain" (letters and symbols only, as in an exam paper) or "table" (only the truth table)
      "unnamed" true hides the names on the gates. "mystery": true hides the gates themselves, so the learner has to
                test them. When the question is right, the gates and the expression are shown.
-               "opens": true shows them as soon as the switches give X = 1. Leave it out when the question asks for the gate
+               "opens": true shows them as soon as the switches give X = 1, and hides them again when X goes back to 0, until the
+               question is right. Leave it out when the question asks for the gate
      "work"    ["A AND B"]: working columns in the truth table, named P, Q, R in this order. The same letter is written at the gate's output
      "order"   as above
    For a table step: "table": { "expr": "A OR B", "given": 1 }. "given" rows are filled in already. "work" adds working columns to fill in,
@@ -952,6 +953,7 @@
     render();
     startTip();
 
+    var answer = null;   // the line with the expression of a solved puzzle
     return {
       root: root, say: say, values: function () { return values; },
       setValues: function (v) { o.inputs.forEach(function (n) { values[n] = v[n]; }); render(); if (o.onFlip) { o.onFlip(values); } },
@@ -959,10 +961,19 @@
         o.mystery = false;
         root.classList.add("lb-reveal");   // only for the turn: every render draws the gates again
         setTimeout(function () { root.classList.remove("lb-reveal"); }, 900);
-        var p = elx("p", "lb-revealed", "The hidden circuit: ");
-        p.appendChild(elx("code", null, "X = " + text));
-        root.appendChild(p);
+        answer = elx("p", "lb-revealed", "The hidden circuit: ");
+        answer.appendChild(elx("code", null, "X = " + text));
+        root.appendChild(answer);
         if (o.why) { root.appendChild(why); why.hidden = false; }
+        render();
+      },
+      conceal: function () {   // the switches no longer solve the puzzle: the gates, the expression and the reasons are hidden again
+        o.mystery = true;
+        root.classList.remove("lb-reveal");
+        if (answer) { answer.remove(); answer = null; }
+        why.open = false;
+        why.remove();
+        hidePop();
         render();
       },
       setMode: function (m) { mode = m; why.hidden = m !== "live"; render(); },
@@ -1166,8 +1177,9 @@
     var o = JSON.parse(box.getAttribute("data-lb-circuit")), tree = parse(o.expr), inputs = inputsIn(o.expr), mode = o.mode || "live", tt = null, bd = null, work = workList(o.work, inputs);
     box.textContent = "";
     box.classList.add("is-ready");
-    var shown = false;
-    function showGates() { if (!shown) { shown = true; bd.reveal(expression(tree, false)); } }   // once, whichever comes first
+    var shown = false, solved = false;   // solved: the question is right, so the gates stay on show
+    function showGates() { if (!shown) { shown = true; bd.reveal(expression(tree, false)); } }
+    function hideGates() { if (shown && !solved) { shown = false; bd.conceal(); } }
     function mark(v) {   // the row that matches the switches
       if (tt) { tt.rows.forEach(function (r) { var on = mode === "live" && inputs.every(function (n) { return r.values[n] === v[n]; }); r.tr.classList.toggle("lg-now", on); if (on) { r.tr.setAttribute("aria-current", "true"); } else { r.tr.removeAttribute("aria-current"); } }); }
     }
@@ -1175,7 +1187,7 @@
       bd = buildBoard(box, { inputs: o.order || inputs, outputs: ["X"], gates: [], wires: o.wires || (mode === "plain" ? "square" : ""), circuit: fromExpression(o.expr, o.order || inputs, ["X"]), mode: mode, at: o.at,
         unnamed: o.unnamed, mystery: o.mystery, scene: o.scene, work: work, why: gatesIn(tree) > 0 && mode !== "plain", onFlip: function (v) {
           mark(v);
-          if (o.opens && LE.evaluate(tree, v) === 1) { showGates(); }
+          if (o.opens) { if (LE.evaluate(tree, v) === 1) { showGates(); } else { hideGates(); } }
         } });
     }
     if (o.table || mode === "table") {
@@ -1193,7 +1205,7 @@
       new MutationObserver(function (m, me) {
         if (!step.classList.contains("is-right")) { return; }
         me.disconnect();
-        if (o.mystery) { showGates(); return; }
+        if (o.mystery) { solved = true; showGates(); return; }
         mode = "live";
         bd.setMode("live");
         mark(bd.values());
