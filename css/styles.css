@@ -9818,7 +9818,23 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-proof { margin-top: 10px; }
 .lb-proof .lesson-table { width: auto; min-width: 0; margin: 8px 0 0; }
 .lb-proof :is(th, td) { width: 3.2rem; padding: 6px 8px; text-align: center; }
-.lb--full .lb-frame { height: calc(100dvh - 21rem); min-height: 230px; overflow: auto; }
+/* Full screen: a shorter board, and Undo, zoom and Submit share a row, so the buttons stay on screen. The picture stays in view */
+.lb--full { display: flex; flex-flow: row wrap; align-content: flex-start; align-items: flex-start; gap: 8px 16px; }
+.lb--full > * { flex: 1 1 100%; min-width: 0; margin-top: 0; margin-bottom: 0; }
+.lb--full > .lb-bar { flex: 0 1 auto; }
+.lb--full > .lb-tip { flex: 1 1 16rem; }
+.lb--full > .lb-frame { height: calc(100dvh - 17rem); min-height: 200px; overflow: auto; }
+.lb--full > .lb-edit { flex: 1 1 36rem; }
+.lb--full > .lb-tools { flex: 0 1 auto; }
+.lb--full > .lbs { flex: 0 0 auto; width: min(100%, 15rem); margin: 0 auto; }
+@media (min-width: 1024px) {
+  .lb--full > .lbs { width: 20rem; margin: 0; }
+  .lb--full > .lbs ~ .lb-swipe { display: none; }
+  .lb--full:has(> .lbs) > .lb-frame { flex: 1 1 calc(100% - 21rem); }   /* one row with the picture */
+}
+@media (max-width: 1023.98px) { .lb--full:has(> .lbs) > .lb-frame { height: calc(100dvh - 32rem); } }
+@media (min-width: 640px) { .lb--full > .lb-bar:not(.lb-edit) { flex: 0 0 auto; flex-wrap: nowrap; } .lb--full .lb-add { flex: 0 0 8rem; } }   /* the gate buttons stay on one row */
+@media (max-width: 639.98px) { .lb--full > .lbs { width: 12rem; } }
 @media (max-width: 767.98px) { .lb-add { flex: 1 1 0; padding: 2px 4px; gap: 3px; font-size: 0.95rem; } .lb-tools .pc-submit { flex: 1 1 auto; } .lb-zoom { margin-left: 0; gap: 4px; } .lb-edit { gap: 6px; } .lb-edit .quiz-button { min-width: 44px; padding-left: 8px; padding-right: 8px; } .lb .lg-zoom-level { min-width: 2.8rem; } }
 
 /* Circuits in lessons and notes, and the truth table to fill in */
@@ -9838,11 +9854,12 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lbs-text strong { display: block; }
 .lbs.is-won { border-color: #16a34a; }
 .lbs-stars { display: none; }
-/* Task pages on desktop (js/logic-course.js moves the picture there): the text wraps beside it and the board starts below both. */
+/* Task pages on desktop (js/logic-course.js moves the picture there): the checks and gate buttons sit beside it, with the board right below. */
 .lbs.lbs--side { float: right; width: 42%; max-width: 24rem; margin: 0 0 12px 20px; }
 .pc-step--code .lbs { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
 @media (max-width: 767.98px) { .pc-step--code .lbs { scroll-margin-top: calc(var(--brand-h, 64px) + 16px); } }
-.pc-step--code:has(.lbs--side) [data-pc-editor] { clear: both; }
+.pc-step--code:has(.lbs--side) .pc-hint { display: flow-root; }
+.pc-step--code:has(.lbs--side) .lb-frame { clear: both; }
 .lbs.is-won .lbs-stars { display: inline; }
 .lbs-go, .lbs-door { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.6, 1); }
 .lbs.is-on .lbs-go { transform: var(--go); }
@@ -9858,7 +9875,6 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 @keyframes lbs-spin { to { transform: rotate(360deg); } }
 @keyframes lbs-flash { from { opacity: 1; } to { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .lbs-go, .lbs-door { transition: none; } .lbs.is-on .lbs-wobble, .lbs.is-on .lbs-spin, .lbs-note, .lbs-flash { animation: none; } }
-.lb--full .lbs { display: none; }   /* full screen is for the board */
 .lb-glitch { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 10px 14px; border: 2px dashed #7c3aed; border-radius: 8px; }
 .lb-glitch img { flex: none; width: 84px; height: 84px; }
 .lb-glitch p { margin: 0; }
