@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A path with two rules. If the first rule, paid is Yes, is true, Excel stops and adds no colour. If it is not true, Excel checks the second rule, over 50</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Stop If True</text>
+  <rect x="30" y="66" width="330" height="96" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="195" y="104" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rule 1: is it paid?</text>
+  <text x="195" y="140" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">☑ Stop If True</text>
+  <path d="M362 114H436" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="398" y="100" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="442" y="66" width="178" height="96" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="531" y="106" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Stop here</text>
+  <text x="531" y="138" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">no colour</text>
+  <path d="M195 164V222" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="222" y="202" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">no</text>
+  <rect x="30" y="228" width="330" height="80" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="195" y="276" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rule 2: is it over 50?</text>
+  <path d="M362 268H436" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="398" y="254" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="442" y="228" width="178" height="80" rx="10" fill="#FFEB9C" stroke="#1e293b" stroke-width="3"/>
+  <text x="531" y="276" font-size="24" text-anchor="middle" fill="#7a4300" font-weight="700" xml:space="preserve">yellow</text>
+  <rect x="20" y="338" width="600" height="120" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="44" y="350" width="110" height="46" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="142" y="380.7" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">120</text>
+  <rect x="154" y="350" width="110" height="46" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="166" y="380.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Yes</text>
+  <text x="290" y="381" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Paid: Yes, so no colour</text>
+  <rect x="44" y="400" width="110" height="46" fill="#FFEB9C" stroke="#9db8cb" stroke-width="2"/>
+  <text x="142" y="430.7" font-size="22" text-anchor="end" fill="#7a4300" font-weight="700" xml:space="preserve">80</text>
+  <rect x="154" y="400" width="110" height="46" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="166" y="430.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">No</text>
+  <text x="290" y="431" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Paid: No, so yellow</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The Rules Manager box with two rules. Labels show the buttons, the rule, its colours, the Applies to box and the Stop If True tick box</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The Rules Manager</text>
+  <rect x="14" y="54" width="612" height="250" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="26" y="68" width="100" height="40" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="76.0" y="95" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Edit Rule</text>
+  <rect x="134" y="68" width="118" height="40" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="193.0" y="95" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Delete Rule</text>
+  <rect x="260" y="68" width="112" height="40" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="316.0" y="95" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Move Up</text>
+  <rect x="380" y="68" width="134" height="40" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="447.0" y="95" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Move Down</text>
+  <text x="26" y="140" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Rule</text>
+  <text x="222" y="140" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Format</text>
+  <text x="358" y="140" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Applies to</text>
+  <text x="532" y="140" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Stop</text>
+  <rect x="22" y="152" width="596" height="62" rx="4" fill="#dcebf6" stroke="#9db8cb" stroke-width="2"/>
+  <text x="34" y="191" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Value &gt; 100</text>
+  <rect x="222" y="163" width="118" height="40" fill="#C6EFCE" stroke="#9db8cb"/>
+  <text x="281" y="190" font-size="20" text-anchor="middle" fill="#006100" xml:space="preserve">AaBbCc</text>
+  <rect x="356" y="163" width="158" height="40" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="366" y="190" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">=$B$2:$B$7</text>
+  <rect x="546" y="170" width="26" height="26" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="22" y="224" width="596" height="62" rx="4" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="34" y="263" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Value &gt; 50</text>
+  <rect x="222" y="235" width="118" height="40" fill="#FFEB9C" stroke="#9db8cb"/>
+  <text x="281" y="262" font-size="20" text-anchor="middle" fill="#7a4300" xml:space="preserve">AaBbCc</text>
+  <rect x="356" y="235" width="158" height="40" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="366" y="262" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">=$B$2:$B$7</text>
+  <rect x="546" y="242" width="26" height="26" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <path d="M89.0 346L90 300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="14" y="350" width="150" height="86" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="89.0" y="386" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The top rule</text>
+  <text x="89.0" y="416" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">comes first</text>
+  <path d="M245.0 346L281 300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="174" y="350" width="142" height="86" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="245.0" y="386" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The colours</text>
+  <text x="245.0" y="416" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">it gives</text>
+  <path d="M401.0 346L430 300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="326" y="350" width="150" height="86" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="401.0" y="386" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The cells</text>
+  <text x="401.0" y="416" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">it checks</text>
+  <path d="M556.0 346L559 300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="486" y="350" width="140" height="86" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="556.0" y="386" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tick it to</text>
+  <text x="556.0" y="416" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">stop here</text>
+</svg>

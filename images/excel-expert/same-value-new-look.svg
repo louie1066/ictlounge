@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A cell shows 5 kg, but the formula bar shows 5. Text typed as 5 kg cannot be added up. The number 5 with a format can</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The look changes. The value does not.</text>
+  <rect x="20" y="60" width="290" height="394" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="165" y="98" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Type 5, use a format</text>
+  <text x="40" y="142" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">formula bar</text>
+  <rect x="40" y="152" width="250" height="50" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="56" y="185" font-size="20" text-anchor="start" fill="#475569" xml:space="preserve">fx</text>
+  <text x="96" y="186" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="40" y="246" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">cell</text>
+  <rect x="40" y="256" width="250" height="60" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="278" y="295.8" font-size="28" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">5 kg</text>
+  <text x="165" y="366" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">a number</text>
+  <text x="165" y="412" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ SUM works</text>
+  <rect x="330" y="60" width="290" height="394" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="475" y="98" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Type 5 kg</text>
+  <text x="350" y="142" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">formula bar</text>
+  <rect x="350" y="152" width="250" height="50" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="366" y="185" font-size="20" text-anchor="start" fill="#475569" xml:space="preserve">fx</text>
+  <text x="406" y="186" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">5 kg</text>
+  <text x="350" y="246" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">cell</text>
+  <rect x="350" y="256" width="250" height="60" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="362" y="295.8" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">5 kg</text>
+  <text x="475" y="366" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">text</text>
+  <text x="475" y="412" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ SUM leaves it out</text>
+</svg>

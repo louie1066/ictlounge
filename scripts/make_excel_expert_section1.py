@@ -1,13 +1,16 @@
 """Builds content/excel-expert/section-1.json (Excel Expert, Section 1 Tables and Fast Data Entry). Run: python3 scripts/make_excel_expert_section1.py
 Diagrams: scripts/make_excel_expert_diagrams.py. Test the tasks with: node scripts/test_excel_tasks.js excel-expert
-Built so far: lessons 1 and 2 (PR 1a). Lessons 3 to 7, the notes page and the practice files come in PR 1b.
+Lessons 1 and 2 are in lessons(), lessons 3 to 7 in more_lessons(). Notes: make_excel_expert_notes1.py. Practice files: make_excel_expert_practice.py.
 
-All data is original (a made-up pottery studio). The key word cards (T) and Remember sentences (REM) are as Mark approved them on 23 Dec 2026
+All data is original (a made-up pottery studio, swimming club, choir, honey farm, bike ride and candle workshop). The key word cards (T) and Remember sentences (REM) are as Mark approved them on 23 Dec 2026
 (claude/excel-expert-section1-proposal.md): do not reword them. Sheet options, solution lines and checks for tables: see the top of js/excel-tables.js.
 Microsoft support pages (checked 23 Dec 2026): typing under the last row makes a table grow; names in structured references adjust when rows are added; a
 table or column that gets a new name changes in every formula; the Total Row uses SUBTOTAL; one formula fills a calculated column; Convert to Range keeps
 the colours and changes structured references to absolute ones; Ctrl + T or Ctrl + L makes a table (Mac: Command + T or Control + T).
-Tab in the last cell above a Total Row adds a row: icaew.com and Microsoft's community forum."""
+Tab in the last cell above a Total Row adds a row: icaew.com and Microsoft's community forum.
+Lessons 3 to 6: the step is added (Linear) or multiplied (Growth) each time; Flash Fill gives static text (Microsoft's Excel blog); up to four format sections in the
+order positive, negative, zero, text; a higher rule wins a conflict, a new rule goes to the top, and pasting cells makes a new rule for the pasted cells.
+Sheet options, solution lines and checks for these lessons: see the top of js/excel-entry.js."""
 import json
 import sys
 from pathlib import Path
@@ -31,6 +34,22 @@ T = {
     "Column specifier": ("The column heading in square brackets.", "Orders[Total]", "[Total]"),
     "@ (this row)": ("Takes only the value on the same row as the formula.", "[@Price]", "@"),
     "Item specifier": ("Picks one part of the table, such as the headings or the Total Row.", "Orders[#Totals]", "#Totals"),
+    "Number series": ("Numbers that follow a rule.", "5, 10, 15, 20", None),
+    "Step value": ("How much the series changes each time.", "5", None),
+    "Stop value": ("The number where the series must stop.", "100", None),
+    "Linear": ("Adds the step value each time.", "2, 4, 6, 8", None),
+    "Growth": ("Multiplies by the step value each time.", "2, 4, 8, 16", None),
+    "Flash Fill": ("Fills a column by copying the pattern in your example.", "Ctrl + E", None),
+    "Example cell": ("The first answer, which you type yourself to show the pattern.", "Ana from Ana Reyes", None),
+    "Preview": ("The grey answers that Excel suggests before you press Enter.", "Ben, Cara, Dev", None),
+    "Format code": ("Symbols that tell Excel how to show a number.", "#,##0.00", None),
+    "0 (zero)": ("Always shows a digit, even if it is only a 0.", "000 shows 7 as 007", "000"),
+    "# (hash)": ("Shows a digit only if the number needs one.", "#,##0 shows 1500 as 1,500", "#,##0"),
+    "Section": ("One part of a format code. A semicolon (;) splits the parts.", '0;-0;"None"', None),
+    "Rules Manager": ("The box that lists all your colour rules. You can edit, delete or move them there.", "Conditional Formatting > Manage Rules", None),
+    "Rule order": ("The order of the rules in the list. The top rule comes first.", "Move Up, Move Down", None),
+    "Applies to": ("The cells that a rule checks.", "=$E$2:$E$7", None),
+    "Stop If True": ("If this rule is true for a cell, Excel does not check the rules below it.", "tick box", None),
 }
 REM = [None,
        "Click one cell in your list and press Ctrl + T to make a table.",
@@ -40,7 +59,21 @@ REM = [None,
        "Orders[Total] means the whole Total column. [@Total] means only this row.",
        "If a heading has a space, use two pairs of brackets after @, as in [@[Unit price]].",
        "When the table grows, formulas that use its names include the new rows.",
-       "If you rename the table or a heading, Excel updates the formulas for you."]
+       "If you rename the table or a heading, Excel updates the formulas for you.",
+       "Type the first number, then choose Home > Fill > Series.",
+       "Linear adds the step. Growth multiplies by it.",
+       "Use a negative step to count down.",
+       "Type one or two examples next to the data, then press Ctrl + E.",
+       "Check every row. Flash Fill can guess the pattern wrongly.",
+       "Flash Fill types values, not formulas. They do not change when the data changes.",
+       "A number format changes how a number looks, not its value.",
+       "The order is positive; negative; zero; text.",
+       "Put words inside quotation marks, as in 0 \"kg\".",
+       "Use zeros to show leading zeros, so 000 shows 7 as 007.",
+       "If two rules want to change the same thing, the higher rule wins.",
+       "Put the strictest rule at the top: over 100 goes above over 50.",
+       "Check Applies to after you copy or move cells.",
+       "Delete rules that you no longer need."]
 
 
 def term(word):
@@ -66,6 +99,14 @@ RANGE_BOX = {"path": "Table Design > Tools > Convert to Range", "note": "Excel c
 NAME_BOX = {"path": "Table Design > Properties > Table Name", "note": "When you type <strong>=SUM(Or</strong>, Excel suggests the table name. Press <strong>Tab</strong> to accept it, then type <strong>[</strong> to see the list of columns."}
 CLICK_BOX = {"mouse": "Type =, then click a cell in the same row. Excel writes the column name for you.", "note": "A name with a sign in it, such as [Price ($)], needs an extra pair of brackets too. Clicking the cells is the easy way to get them right."}
 FOLLOW_BOX = {"path": "Formulas > Defined Names > Name Manager", "note": "Every table is in this list, with its name and its cells."}
+SERIES_BOX = {"path": "Home > Editing > Fill > Series", "note": "When only one cell is selected, Excel chooses <strong>Rows</strong>, which goes across the sheet. Click <strong>Columns</strong> to go down."}
+DATE_BOX = {"path": "Home > Editing > Fill > Series > Date", "note": "<strong>Weekday</strong> leaves out Saturday and Sunday. <strong>Month</strong> keeps the same day of the month."}
+FLASH_BOX = {"path": "Data > Data Tools > Flash Fill", "win": "Ctrl + E", "mac": "Control + E", "note": "The examples must be in a column right beside the data."}
+PREVIEW_BOX = {"mouse": "Type the second answer slowly and watch the cells under it.", "note": "No preview? Look in <strong>File > Options > Advanced > Automatically Flash Fill</strong>. Ctrl + E still works."}
+CODE_BOX = {"path": "Home > Number > Number Format list > More Number Formats > Custom", "win": "Ctrl + 1", "mac": "Command + 1", "note": "Choose <strong>Custom</strong> at the bottom of the list, then type the code in the <strong>Type</strong> box. The sample shows the result before you click OK."}
+RULES_BOX = {"path": "Home > Conditional Formatting > Manage Rules", "note": "Is a rule missing from the list? Change <strong>Show formatting rules for</strong> to <strong>This Worksheet</strong>."}
+APPLY_BOX = {"path": "Home > Conditional Formatting > Manage Rules > Applies to", "note": "When you paste cells that have a rule, Excel makes a new rule for the pasted cells. After a lot of copying, the list can be long and messy."}
+STOP_BOX = {"path": "Home > Conditional Formatting > New Rule > Use a formula to determine which cells to format", "note": "If you do not choose a format, the box says <strong>No Format Set</strong>. Such a rule changes nothing by itself."}
 PART_BOX = {"mouse": "While you type a formula, click a heading or a Total Row cell. Excel writes the #Headers or #Totals part for you.", "note": "In Excel, <strong>#Data</strong> means only the data rows. You need it less often, because Orders[Total] already means the data."}
 
 
@@ -75,7 +116,7 @@ W4 = {"A": 76, "B": 74, "C": 76, "D": 76}   # wide enough for each heading and i
 
 def list_(cells, cols=5, rows=10, widths=None, **kw):
     """An ordinary list, with the buttons for tables."""
-    return sheet(cells, cols, rows, adv=["tables"], widths=widths or W4, **({"bold": [f"{c}1" for c in "ABCDEFG" if f"{c}1" in cells], "sort": True} | kw))
+    return sheet(cells, cols, rows, widths=widths or W4, **({"adv": ["tables"], "bold": [f"{c}1" for c in "ABCDEFG" if f"{c}1" in cells], "sort": True} | kw))
 
 
 def tabled(cells, box, name="Orders", total=False, **kw):
@@ -264,8 +305,370 @@ def lessons():
     return out
 
 
+GREEN, YELLOW, RED = "Green Fill with Dark Green Text", "Yellow Fill with Dark Yellow Text", "Light Red Fill with Dark Red Text"
+
+
+def looks(cells, rows, label):
+    """How the numbers look. They must still be numbers."""
+    return fix(chk("shown", cells, label, "{got}.", is_=[[x] for x in rows]))
+
+
+def coloured(cells, colours, label, **kw):
+    return fix(chk("coloured", cells, label, "{got}.", is_=colours, **kw))
+
+
+def rules(label, *want):
+    return fix(chk("rules", "A1", label, "{got}.", is_=[{"range": a, "op": o, "v": v, "style": st} for a, o, v, st in want]))
+
+
+def cf(cells, *rs):
+    """Starting rules, top rule first: (op, value, colour)."""
+    return [{"range": cells, "op": o, "v": v, "style": st} for o, v, st in rs]
+
+
+JOBS = [["101", "Nina Costa", "Nina", "Small candles", "40", "1.50"], ["102", "Omar Haddad", "Omar", "Tealights", "500", "0.08"], ["103", "Priya Nair", "Priya", "Gift tags", "120", "0.25"],
+        ["104", "Luca Moretti", "Luca", "Gift boxes", "3", "25.00"], ["105", "Grace Owens", "Grace", "Tall candles", "60", "2.25"]]
+NEW_JOB = ["106", "Theo Lind", "Theo", "Tealights", "800", "0.08"]
+JOB_HEAD = ["Job", "Customer", "First name", "Item", "Quantity", "Price each"]
+JOB_W = {"A": 76, "B": 116, "C": 124, "D": 112, "E": 108, "F": 124, "G": 84}
+JOB_FX = "=[@Quantity]*[@[Price each]]"
+TOTALS = [60, 40, 30, 75, 135, 64]
+
+
+def jobs(rows, first=True, total=False):
+    """The candle workshop list. first: with the first names; total: with the Total column."""
+    out = table(JOB_HEAD + (["Total"] if total else []), [[a, b, c if first else "", *rest] + ([JOB_FX] if total else []) for a, b, c, *rest in rows])
+    return out
+
+
+def price(rows):
+    return {f"F{r}": {"nf": "number", "dp": 2} for r in range(2, len(rows) + 2)}
+
+
+def more_lessons():
+    """Lessons 3 to 7 (PR 1b)."""
+    out = []
+    W2 = {"A": 104, "B": 104, "C": 104}
+
+    # ---------- Lesson 3: Fill Series ----------
+    S = {"adv": ["series"]}
+    out.append({
+        "id": "fill-series", "title": "Fill Series",
+        "summary": "Fill a row or a column with numbers or dates that follow a rule, without typing each one.",
+        "steps": [
+            {"type": "learn", "title": "Give Excel the rule",
+             "html": "<p>A swimming club puts a marker at every 5 metres of a 50-metre pool. You need the numbers 5, 10, 15 and so on, up to 50. Type only the first one.</p><!--term--><!--term--><!--term-->"
+                     "<ol><li>Click <strong>A2</strong>, then <strong>Fill > Series</strong>.</li><li>Choose <strong>Columns</strong>, so that the numbers go down.</li><li>Type <strong>5</strong> for the step value and <strong>50</strong> for the stop value. Click <strong>OK</strong>.</li></ol>",
+             "terms": [term("Number series"), term("Step value"), term("Stop value")],
+             "image": img("step-and-stop", "The numbers 5, 10, 15 and 20 in a row, with an arrow marked + 5 between each pair. The first number is the start and the last one is the stop value"),
+             "sheet": list_({"A1": "Marker (m)", "A2": "5"}, 3, 12, W2, sort=False, target=["A2"], **S),
+             "excel": SERIES_BOX,
+             "after": "<p>Excel filled nine cells and stopped at <strong>50</strong>. You did not count the rows or drag anything. For a list of 1,000 numbers, the steps are the same.</p>",
+             "cheat": [{"code": "Home > Fill > Series", "say": "Fills cells with numbers or dates that follow a rule"}],
+             "remember": rem(9)},
+            {"type": "quiz", "title": "Predict the result", "ask": "A series starts at 3. The type is Linear, the step value is 4 and the stop value is 20. What is the last number?",
+             "options": ["19", "20", "23", "15"], "answer": 0, "explain": "The numbers are 3, 7, 11, 15 and 19. The next one, 23, is past the stop value, so Excel leaves it out."},
+            {"type": "learn", "title": "Add or multiply?",
+             "html": "<p>The step can work in two ways. Try both with the same step and see how different the results are.</p><!--term--><!--term-->"
+                     "<ol><li>Select <strong>A2:A7</strong> and open <strong>Fill > Series</strong>. Keep <strong>Linear</strong>, type the step <strong>2</strong> and click <strong>OK</strong>.</li>"
+                     "<li>Select <strong>B2:B7</strong> and open it again. Choose <strong>Growth</strong>, type the step <strong>2</strong> and click <strong>OK</strong>.</li></ol>",
+             "terms": [term("Linear"), term("Growth")],
+             "image": img("linear-or-growth", "Two rows of bars that both start at 2. Linear goes 2, 4, 6, 8, 10. Growth goes 2, 4, 8, 16, 32 and gets tall quickly"),
+             "sheet": list_({"A1": "Linear", "B1": "Growth", "A2": "2", "B2": "2"}, 3, 8, W2, sort=False, **S),
+             "excel": SERIES_BOX,
+             "after": "<p>Linear ends at <strong>12</strong>, but Growth ends at <strong>64</strong>. You selected the cells first, so you did not need a stop value: Excel stops at the end of the selection.</p>",
+             "remember": rem(10)},
+            {"type": "quiz", "ask": "Each week a video gets three times as many views as the week before. Which settings show this?",
+             "options": ["Growth, step 3", "Linear, step 3", "Growth, step 1", "Linear, step 0.3"], "answer": 0, "explain": "Three times as many means multiply by 3 each time. That is Growth with a step value of 3."},
+            {"type": "learn", "title": "Count down, and fill dates",
+             "html": "<p>A series can go down too, and it can use dates.</p>"
+                     "<ol><li>Click <strong>A2</strong>. Fill a <strong>Columns</strong> series with the step <strong>-2</strong> and the stop <strong>0</strong>.</li>"
+                     "<li>Select <strong>B2:B7</strong>, which starts with a Monday. Open the box again. Excel has chosen <strong>Date</strong> for you.</li><li>Choose the date unit <strong>Weekday</strong>, keep the step <strong>1</strong> and click <strong>OK</strong>.</li></ol>",
+             "image": img("series-with-weekdays", "A calendar week from Monday 4 to Monday 11 January 2027. The weekday series uses Monday to Friday, jumps over Saturday and Sunday, and goes on with Monday"),
+             "sheet": list_({"A1": "Places left", "B1": "Lesson day", "A2": "10", "B2": "04/01/2027"}, 3, 8, W2 | {"B": 112}, sort=False, **S),
+             "excel": DATE_BOX,
+             "after": "<p>The places go from 10 down to 0. The dates go from Friday <strong>08/01/2027</strong> to Monday <strong>11/01/2027</strong>, because the pool has no lessons at the weekend.</p>",
+             "cheat": [{"code": "Series > Date > Weekday", "say": "Fills dates and leaves out Saturday and Sunday"}],
+             "remember": rem(11)},
+            {"type": "fill", "ask": "Which settings make each series?",
+             "code": ["7, 14, 21, 28: Linear, step [[7]]", "50, 40, 30, 20: Linear, step [[-10]]", "1, 5, 25, 125: Growth, step [[5]]", "80, 40, 20, 10: Growth, step [[0.5]]"], "extra": ["10", "-0.5"],
+             "explain": "Linear adds the step, so a negative step counts down. Growth multiplies, so a step of 0.5 halves the number each time."},
+            {"type": "code", "title": "Your turn: the swim challenge",
+             "html": "<p>Swimmers who go further win more points.</p><ol><li>Fill the <strong>Metres</strong> column down from 50 to <strong>400</strong>, in steps of <strong>50</strong>.</li><li>The points <strong>double</strong> each time. Fill the <strong>Points</strong> column in the same rows.</li></ol>",
+             "sheet": list_({"A1": "Metres", "B1": "Points", "A2": "50", "B2": "5"}, 3, 10, W2, sort=False, target=["A2", "B2"], **S),
+             "hint": "Metres is Linear and points are Growth. For Points, select B2:B9 first, or use the stop value 640.",
+             "checks": [fix(chk("values", "A2:A9", "Metres goes from 50 to 400 in steps of 50", "{got}.", is_=[[50 * n] for n in range(1, 9)])), fix(chk("values", "B2:B9", "The points double in every row", "{got}.", is_=[[5 * 2 ** n] for n in range(8)]))],
+             "solution": ["Fill series A2: Columns, Linear, step 50, stop 400", "Fill series B2:B9: Columns, Growth, step 2"]},
+            {"type": "code", "title": "Your turn: lanes and fee days",
+             "html": "<ol><li>Fill the lane numbers <strong>across</strong> row 1, from 6 in <strong>B1</strong> down to <strong>1</strong> in <strong>G1</strong>.</li><li>The club fee is due on the 15th of every month. Fill <strong>A4:A9</strong> with the next dates.</li></ol>",
+             "sheet": list_({"A1": "Lane", "B1": "6", "A3": "Fee day", "A4": "15/01/2027"}, 7, 9, {"A": 108} | {k: 46 for k in "BCDEFG"}, sort=False, bold=["A1", "A3"], target=["B1", "A4"], **S),
+             "hint": "Lanes: Series in Rows, with a negative step. Fee days: select A4:A9, choose Date, then Month.",
+             "checks": [fix(chk("values", "B1:G1", "The lanes go 6, 5, 4, 3, 2, 1 across row 1", "{got}.", is_=[[6, 5, 4, 3, 2, 1]])),
+                        fix(chk("values", "A4:A9", "There is a fee day on the 15th of each month from January to June", "{got}.", show="dd/mm/yyyy", is_=[[n] for n in (46402, 46433, 46461, 46492, 46522, 46553)]))],
+             "solution": ["Fill series B1: Rows, Linear, step -1, stop 1", "Fill series A4:A9: Columns, Month, step 1"]},
+            {"type": "code", "title": "Find the mistake: the wrong type",
+             "html": "<p>These locker numbers should go up by 10 each time: 10, 20, 30 and so on. Someone chose the wrong type in the Series box.</p><p>Fill <strong>A2:A7</strong> again with the right settings.</p>",
+             "sheet": list_({"A1": "Locker"} | {f"A{n + 2}": str(10 * 2 ** n) for n in range(6)}, 3, 8, W2, sort=False, target=["A2"], **S),
+             "hint": "The numbers double, so someone used Growth with a step of 2. You need Linear with a different step.",
+             "checks": [fix(chk("values", "A2:A7", "The lockers go from 10 to 60 in steps of 10", "{got}.", is_=[[10 * n] for n in range(1, 7)]))],
+             "solution": ["Fill series A2:A7: Columns, Linear, step 10"]},
+        ]})
+
+    # ---------- Lesson 4: Flash Fill ----------
+    F = {"adv": ["flash"]}
+    WN = {"A": 134, "B": 118, "C": 90}
+    choir = ["Ana Reyes", "Ben Okoro", "Cara Holm", "Dev Patel", "Ella Novak"]
+    firsts, lasts = [x.split()[0] for x in choir], [x.split()[-1] for x in choir]
+    long_ = ["Ana Reyes", "Ben Okoro", "Cara Holm", "Dev Patel", "Ella May Novak"]
+    band = [["Ana Reyes", "Reyes"], ["Ivy Rose Moss", "Rose"], ["Ben Okoro", "Okoro"], ["Tom Lee Grant", "Lee"], ["Dev Patel", "Patel"]]
+    seats = [["C12-Adult", "C12", "Adult"], ["A7-Child", "A7", "Child"], ["F20-Adult", "F20", "Adult"], ["B3-Student", "B3", "Student"], ["D15-Child", "D15", "Child"]]
+
+    def names(head, people, cols=3, more=None, w=None, **kw):
+        return list_(table(["Name", *head], [[x] for x in people]) | (more or {}), cols, len(people) + 3, w or WN, sort=False, **F, **kw)
+
+    out.append({
+        "id": "flash-fill", "title": "Flash Fill",
+        "summary": "Type one example, and Excel fills the rest of the column by copying your pattern.",
+        "steps": [
+            {"type": "learn", "title": "Show Excel one example",
+             "html": "<p>A choir has a list of full names. You want the first names in their own column. You know how to do this with LEFT and FIND, but there is a faster way.</p><!--term--><!--term-->"
+                     "<ol><li>In <strong>B2</strong>, type <strong>Ana</strong> and press <kbd>Enter</kbd>.</li><li>Click the <strong>Flash Fill</strong> button, or press <kbd>Ctrl</kbd> + <kbd>E</kbd>.</li></ol>",
+             "terms": [term("Flash Fill"), term("Example cell")],
+             "image": img("flash-fill-copies-a-pattern", "Before and after. Ana is typed beside Ana Reyes. After Ctrl + E, the cells under it say Ben, Cara and Dev"),
+             "sheet": names(["First name"], choir, target=["B2"]),
+             "excel": FLASH_BOX,
+             "after": "<p>Excel compared <strong>Ana</strong> with <strong>Ana Reyes</strong> and saw the pattern: take the first word. Then it did the same in every row.</p>",
+             "cheat": [{"code": "Ctrl + E", "say": "Flash Fill: fill the column by copying your example"}],
+             "remember": rem(12)},
+            {"type": "learn", "title": "Watch for the grey preview",
+             "html": "<p>Sometimes Excel sees the pattern before you ask. It happens while you type the second example.</p><!--term-->"
+                     "<ol><li>In <strong>B2</strong>, type <strong>A. Reyes</strong> and press <kbd>Enter</kbd>.</li><li>In <strong>B3</strong>, type only <strong>B</strong> and stop. Look at the grey answers.</li><li>Press <kbd>Enter</kbd> to accept them.</li></ol>",
+             "terms": [term("Preview")],
+             "sheet": names(["Short name"], choir, target=["B2", "B3"]),
+             "excel": PREVIEW_BOX,
+             "after": "<p>One letter was enough. The pattern has three parts: the first letter, a full stop and a space, then the last name. To say no to a preview, keep typing or press <kbd>Esc</kbd>.</p>"},
+            {"type": "quiz", "title": "Predict the result", "ask": "A2 holds Ana Reyes and A3 holds Ben Okoro. You type REYES in B2 and press Ctrl + E. What does B3 show?",
+             "options": ["OKORO", "Okoro", "BEN", "REYES"], "answer": 0, "explain": "Your example takes the last name and writes it in capital letters. Flash Fill copies both parts of the pattern."},
+            {"type": "learn", "title": "Check every row",
+             "html": "<p>Flash Fill is only a guess. This list has one name that is not like the others.</p>"
+                     "<ol><li>In <strong>B2</strong>, type <strong>Reyes</strong>, then use <strong>Flash Fill</strong>. Look at row 6.</li><li>Click <strong>Undo</strong>. Now type <strong>Novak</strong> in <strong>B6</strong>, as a second example.</li><li>Use <strong>Flash Fill</strong> again and check every row.</li></ol>",
+             "image": img("check-every-row", "One example, Reyes, makes Excel take the second word, so Ella May Novak becomes May. A second example, Novak, shows Excel to take the last word"),
+             "sheet": names(["Last name"], long_, target=["B2", "B6"]),
+             "excel": FLASH_BOX,
+             "after": "<p>From <strong>Reyes</strong> alone, Excel could think \"the second word\" or \"the last word\". Your second example made it clear. Real Excel may guess differently from this page, so always look at the odd rows: long names, short names and empty cells.</p>",
+             "remember": rem(13)},
+            {"type": "learn", "title": "Values, not formulas",
+             "html": "<p>Column B was made with Flash Fill. Column C has a formula. Both show the first name.</p>"
+                     "<ol><li>In <strong>A3</strong>, change Ben Okoro to <strong>Bola Okoro</strong>. Look at B3 and C3.</li><li>Click <strong>B3</strong>, then <strong>C3</strong>, and look at the formula bar.</li></ol>",
+             "sheet": names(["Flash Fill", "Formula"], choir, more={f"B{r}": x for r, x in enumerate(firsts, 2)} | {f"C{r}": f'=LEFT(A{r},FIND(" ",A{r})-1)' for r in range(2, 7)}, w=WN | {"B": 88, "C": 88}),
+             "after": "<p>C3 changed to <strong>Bola</strong>, but B3 still says <strong>Ben</strong>. Use Flash Fill to clean a list once. Use a formula when the data will change.</p>",
+             "remember": rem(14)},
+            {"type": "quiz", "ask": "Which job is better with a formula than with Flash Fill?",
+             "options": ["A report where the names change every week", "Splitting an old list of names, only once", "Adding dots to a list of finished codes", "Making initials for one set of name badges"], "answer": 0, "explain": "Flash Fill types values that never change. When the data changes every week, a formula stays right."},
+            {"type": "code", "title": "Your turn: an email address for everyone",
+             "html": "<p>Every singer gets an email address like this one: <strong>ana.reyes@choir.example</strong>. It uses only small letters.</p><p>Fill <strong>B2:B6</strong> with the addresses.</p>",
+             "sheet": names(["Email"], choir, cols=2, target=["B2"], w={"A": 108, "B": 196}),
+             "hint": "Type the whole address for Ana in B2, with a dot between the names. Then press Ctrl + E.",
+             "checks": [fix(chk("values", "B2:B6", "Every singer has the right address in small letters", "{got}.", exact=True, is_=[[x.lower().replace(" ", ".") + "@choir.example"] for x in choir]))],
+             "solution": ["B2: ana.reyes@choir.example", "Flash fill B2"]},
+            {"type": "code", "title": "Your turn: split the ticket codes",
+             "html": "<p>Each concert ticket has a code with the seat and the type of ticket. Put the seat in column B and the type in column C.</p>",
+             "sheet": list_(table(["Code", "Seat", "Type"], [[x[0]] for x in seats]), 3, 8, {"A": 112, "B": 84, "C": 96}, sort=False, target=["B2", "C2"], **F),
+             "hint": "Do one column at a time. Type C12 in B2 and use Flash Fill. Then type Adult in C2 and use it again.",
+             "checks": [fix(chk("values", "B2:B6", "Column B has the seats", "{got}.", exact=True, is_=[[x[1]] for x in seats])), fix(chk("values", "C2:C6", "Column C has the types", "{got}.", exact=True, is_=[[x[2]] for x in seats]))],
+             "solution": ["B2: C12", "Flash fill B2", "C2: Adult", "Flash fill C2"]},
+            {"type": "code", "title": "Find the mistake: two wrong last names",
+             "html": "<p>Someone filled column B with Flash Fill and did not check it. The column should show the <strong>last</strong> name of each singer. Find the two wrong cells and correct them.</p>",
+             "sheet": list_(table(["Name", "Last name"], band), 3, 8, WN, sort=False, **F),
+             "hint": "Look at the people with three names.",
+             "checks": [fix(chk("values", "B2:B6", "Every last name is right", "{got}.", exact=True, is_=[[x[0].split()[-1]] for x in band]))],
+             "solution": ["B3: Moss", "B5: Grant"]},
+        ]})
+
+    # ---------- Lesson 5: Custom Number Formats ----------
+    N = {"adv": ["codes"]}
+    out.append({
+        "id": "custom-number-formats", "title": "Custom Number Formats",
+        "summary": "Write your own format code to show units, leading zeros, minus numbers and zeros as you want them.",
+        "steps": [
+            {"type": "learn", "title": "Digits: 0 and #",
+             "html": "<p>A honey farm numbers its jars and weighs its boxes. Jar 7 should look like <strong>007</strong>, and 1500 grams should look like <strong>1,500</strong>. A format code can do both.</p><!--term--><!--term--><!--term-->"
+                     "<ol><li>Select <strong>A2:A4</strong> and click <strong>Custom</strong>. In the box, type <strong>000</strong> and click <strong>OK</strong>.</li><li>Select <strong>B2:B4</strong>. Use the code <strong>#,##0</strong>.</li><li>Click <strong>A2</strong> and look at the formula bar.</li></ol>",
+             "terms": [term("Format code"), term("0 (zero)"), term("# (hash)")],
+             "image": img("zero-or-hash", "The number 7 with two codes. 000 has three digit places, so it shows 007. ### shows only 7. Below, 1500 with the code #,##0 shows 1,500"),
+             "sheet": list_(table(["Jar", "Grams"], [["7", "1500"], ["12", "800"], ["105", "12500"]]), 3, 6, W2, sort=False, target=["A2", "A3", "A4", "B2", "B3", "B4"], **N),
+             "excel": CODE_BOX,
+             "after": "<p>The cell shows <strong>007</strong>, but the formula bar still says <strong>7</strong>. The code only changes the look. In <strong>#,##0</strong>, the comma asks for thousands separators, and the 0 at the end makes sure that a zero still shows.</p>",
+             "cheat": [{"code": "000", "say": "At least three digits: 7 looks like 007"}, {"code": "#,##0", "say": "Thousands separators: 1500 looks like 1,500"}],
+             "remember": rem(15, 18)},
+            {"type": "quiz", "title": "Predict the result", "ask": "A cell holds 42 and has the format code 0000. What do you see in the cell?",
+             "options": ["0042", "42", "4200", "42.00"], "answer": 0, "explain": "The code has four zeros, so Excel shows at least four digits. The value is still 42."},
+            {"type": "learn", "title": "Add a word or a unit",
+             "html": "<p>What happens if you type <strong>5 kg</strong> in a cell? It becomes text, and Excel cannot add it up. Type only 5, and let the format add the unit.</p>"
+                     "<ol><li>Select <strong>B2:B5</strong> and click <strong>Custom</strong>.</li><li>Type <strong>0 \"kg\"</strong>, with the quotation marks, and click <strong>OK</strong>.</li></ol>",
+             "image": img("same-value-new-look", "A cell shows 5 kg, but the formula bar shows 5. Text typed as 5 kg cannot be added up. The number 5 with a format can"),
+             "sheet": list_({"A1": "Box", "B1": "Weight", "A2": "Clover", "B2": "5", "A3": "Heather", "B3": "12", "A4": "Lime", "B4": "8", "A5": "Total", "B5": "=SUM(B2:B4)"}, 3, 7, W2, sort=False, bold=["A1", "B1", "A5", "B5"], target=["B2", "B3", "B4", "B5"], **N),
+             "excel": CODE_BOX,
+             "after": "<p>Every cell says kg, and the total is <strong>25 kg</strong>. The formula still works, because the cells hold numbers.</p>",
+             "cheat": [{"code": '0 "kg"', "say": "Adds a unit, but the cell still holds a number"}],
+             "remember": rem(17)},
+            {"type": "learn", "title": "One code with several parts",
+             "html": "<p>This sheet shows how the number of jars changed in a week. A 0 is easy to miss, so you want the word <strong>None</strong> there.</p><!--term-->"
+                     "<ol><li>Select <strong>B2:B6</strong> and click <strong>Custom</strong>.</li><li>Type <strong>0;-0;\"None\"</strong> and click <strong>OK</strong>.</li><li>Change <strong>B3</strong> to <strong>0</strong> and see what it shows.</li></ol>",
+             "terms": [term("Section")],
+             "image": img("format-code-sections", "A format code with four sections in order: positive, negative, zero and text, with semicolons between them. Examples show 4, -3, None and the word closed"),
+             "sheet": list_(table(["Honey", "Change"], [["Clover", "4"], ["Heather", "-3"], ["Lime", "0"], ["Acacia", "6"], ["Thyme", "0"]]), 3, 8, W2, sort=False, open=["B3"], target=[f"B{r}" for r in range(2, 7)], **N),
+             "excel": CODE_BOX,
+             "after": "<p>The first section is for 4 and 6, the second is for -3, and the third is for 0. We did not write a fourth section, so words look the same as always. With only <strong>one</strong> section, Excel uses it for every number.</p>",
+             "cheat": [{"code": '0;-0;"None"', "say": "Positive; negative; zero"}],
+             "remember": rem(16)},
+            {"type": "quiz", "ask": "The format code is #,##0;(#,##0);\"zero\". How does -2500 look?",
+             "options": ["(2,500)", "-2,500", "zero", "(-2,500)"], "answer": 0, "explain": "The second section is for negative numbers. It has brackets and no minus sign, so Excel shows (2,500)."},
+            {"type": "fill", "ask": "Which code gives each look?",
+             "code": ["8 looks like 008: [[000]]", "8 looks like 8 jars: [[0 \"jars\"]]", "8000 looks like 8,000: [[#,##0]]", "8 looks like 8.00: [[0.00]]"], "extra": ["###", "0 jars"],
+             "explain": "### does not add zeros at the front, and 0 jars does not work, because words need quotation marks."},
+            {"type": "code", "title": "Your turn: the hive list",
+             "html": "<ol><li>In <strong>A2:A5</strong>, show the hive numbers like this: <strong>Hive 03</strong>.</li><li>In <strong>B2:B5</strong>, show the bees like this: <strong>8,500 bees</strong>.</li></ol><p>Do not type in the cells. Use format codes.</p>",
+             "sheet": list_(table(["Hive", "Bees"], [["3", "8500"], ["4", "12000"], ["9", "950"], ["11", "20400"]]), 3, 7, {"A": 104, "B": 124, "C": 80}, sort=False, target=[f"{c}{r}" for r in range(2, 6) for c in "AB"], **N),
+             "hint": "Put the word Hive and a space in quotation marks, then two zeros: \"Hive \"00. For the bees, start with #,##0.",
+             "checks": [looks("A2:A5", ["Hive 03", "Hive 04", "Hive 09", "Hive 11"], "The hives look like Hive 03"), looks("B2:B5", ["8,500 bees", "12,000 bees", "950 bees", "20,400 bees"], "The bees look like 8,500 bees")],
+             "solution": ['Format A2:A5: Custom "Hive "00', 'Format B2:B5: Custom #,##0 "bees"']},
+            {"type": "code", "title": "Your turn: money in and out",
+             "html": "<p>Column B shows the money of a honey stall each day.</p><p>Use <strong>one</strong> format code for <strong>B2:B6</strong>:</p><ul><li>money in looks like <strong>$45.00</strong>;</li><li>money out looks like <strong>-$12.50</strong>;</li><li>zero looks like <strong>Closed</strong>.</li></ul>",
+             "sheet": list_(table(["Day", "Money"], [["Mon", "45"], ["Tue", "-12.5"], ["Wed", "0"], ["Thu", "80.25"], ["Fri", "0"]]), 3, 8, W2, sort=False, target=[f"B{r}" for r in range(2, 7)], **N),
+             "hint": "You need three sections with a semicolon between them. The second one starts with -$.",
+             "checks": [looks("B2:B6", ["$45.00", "-$12.50", "Closed", "$80.25", "Closed"], "Money in, money out and zero all look right")],
+             "solution": ['Format B2:B6: Custom $0.00;-$0.00;"Closed"']},
+            {"type": "code", "title": "Find the mistake: a total that is too small",
+             "html": "<p>There are 6, 10 and 9 jars, but the total says 15. Someone typed the word <strong>jars</strong> in one of the cells.</p><ol><li>Correct that cell.</li><li>Then use a format code, so that all four cells in <strong>B2:B5</strong> look like <strong>6 jars</strong>.</li></ol>",
+             "sheet": list_({"A1": "Shelf", "B1": "Honey", "A2": "Top", "B2": "6", "A3": "Middle", "B3": "10 jars", "A4": "Bottom", "B4": "9", "A5": "Total", "B5": "=SUM(B2:B4)"}, 3, 7, W2, sort=False, bold=["A1", "B1", "A5", "B5"], open=["B3"], target=["B3"], **N),
+             "hint": "B3 holds text. Type only 10 there. The code is 0 \"jars\".",
+             "checks": [val("B3", 10), val("B5", 25, True), looks("B2:B5", ["6 jars", "10 jars", "9 jars", "25 jars"], "All four cells show the word jars")],
+             "solution": ["B3: 10", 'Format B2:B5: Custom 0 "jars"']},
+        ]})
+
+    # ---------- Lesson 6: Manage Colour Rules ----------
+    M = {"cond": True, "adv": ["manage"]}
+    riders = [["Asha", "120"], ["Beto", "60"], ["Chen", "35"], ["Dina", "150"], ["Eli", "80"], ["Fay", "20"]]
+    raised = list_(table(["Rider", "Raised"], riders), 3, 8, W2, sort=False, cf=cf("B2:B7", ("gt", 50, "yellow"), ("gt", 100, "green")), **M)
+    BL = ""
+    out.append({
+        "id": "manage-colour-rules", "title": "Manage Colour Rules",
+        "summary": "See all your conditional formatting rules in one list, put them in the right order and fix them.",
+        "steps": [
+            {"type": "learn", "title": "Which rule comes first?",
+             "html": "<p>Six riders raise money for charity. More than $50 should be yellow, and more than $100 should be green. But nothing is green. Why not?</p><!--term--><!--term-->"
+                     "<ol><li>Click <strong>Manage Rules</strong>. Look at the order of the two rules.</li><li>Choose the rule for <strong>100</strong>, the second one. Click <strong>Move Up</strong>.</li><li>Click <strong>OK</strong> and look at the sheet.</li></ol>",
+             "terms": [term("Rules Manager"), term("Rule order")],
+             "image": img("the-top-rule-wins", "The number 120 meets two rules. With over 50 at the top, it is yellow. With over 100 at the top, it is green"),
+             "sheet": raised,
+             "excel": RULES_BOX,
+             "after": "<p>120 is more than 50 <strong>and</strong> more than 100, so both rules want to colour it. The top rule wins. Now 120 and 150 are green, and 60 and 80 are yellow. Excel puts each new rule at the top, so the order depends on which one you made last.</p>",
+             "cheat": [{"code": "Conditional Formatting > Manage Rules", "say": "Lists every colour rule, with buttons to edit, delete and move them"}],
+             "remember": rem(19, 20)},
+            {"type": "quiz", "title": "Predict the result", "ask": "The top rule colours numbers over 10 red. The rule under it colours numbers over 20 green. What colour is 30?",
+             "options": ["Red", "Green", "Half red and half green", "No colour"], "answer": 0, "explain": "30 meets both rules. Both change the fill colour, so the higher rule wins."},
+            {"type": "learn", "title": "Which cells does it check?",
+             "html": "<p>Three new riders joined at the bottom of the list. Hugo raised $140, but his cell has no colour.</p><!--term-->"
+                     "<ol><li>Click <strong>Manage Rules</strong> and look at the <strong>Applies to</strong> box.</li><li>Change it to <strong>=$B$2:$B$7</strong>.</li><li>Click <strong>OK</strong>.</li></ol>",
+             "terms": [term("Applies to")],
+             "image": img("rules-manager-parts", "The Rules Manager box with two rules. Labels show the buttons, the rule, its colours, the Applies to box and the Stop If True tick box"),
+             "sheet": list_(table(["Rider", "Raised"], [["Asha", "120"], ["Beto", "60"], ["Chen", "35"], ["Gia", "90"], ["Hugo", "140"], ["Ines", "15"]]), 3, 8, W2, sort=False, cf=cf("B2:B4", ("gt", 100, "green")), **M),
+             "excel": APPLY_BOX,
+             "after": "<p>The rule checked only B2:B4. Now it checks the whole list, and Hugo is green too. You did not have to make the rule again.</p>",
+             "remember": rem(21)},
+            {"type": "learn", "title": "Edit and delete",
+             "html": "<p>The target has changed. Green now means more than <strong>$130</strong>, and nobody needs the red rule any more.</p>"
+                     "<ol><li>Click <strong>Manage Rules</strong>. Choose the red rule and click <strong>Delete Rule</strong>.</li><li>Choose the green rule and click <strong>Edit Rule</strong>. Change 100 to <strong>130</strong>.</li><li>Click <strong>OK</strong>.</li></ol>",
+             "sheet": list_(table(["Rider", "Raised"], riders), 3, 8, W2, sort=False, cf=cf("B2:B7", ("lt", 40, "red"), ("gt", 100, "green")), **M),
+             "excel": RULES_BOX,
+             "after": "<p>Only 150 is green now. Without the red rule, 35 and 20 have no colour. If you delete the wrong rule, click <strong>Undo</strong>.</p>",
+             "remember": rem(22)},
+            {"type": "learn", "title": "Stop before the next rule",
+             "html": "<p>The club colours every promise over $50, so that nobody forgets to collect it. But when the money is paid, the colour should go. The top rule finds the rows with <strong>Yes</strong> and has no format of its own.</p><!--term-->"
+                     "<ol><li>Click <strong>Manage Rules</strong>. Tick <strong>Stop If True</strong> for the top rule.</li><li>Click <strong>OK</strong>.</li><li>Change <strong>C6</strong> to <strong>Yes</strong> and look at B6.</li></ol>",
+             "terms": [term("Stop If True")],
+             "image": img("stop-if-true", "A path with two rules. If the first rule, paid is Yes, is true, Excel stops and adds no colour. If it is not true, Excel checks the second rule, over 50"),
+             "sheet": list_(table(["Rider", "Promise", "Paid"], [[a, b, p] for (a, b), p in zip(riders, ("Yes", "No", "No", "Yes", "No", "No"))]), 3, 8, W2, sort=False, open=["C6"],
+                            cf=[{"range": "B2:B7", "op": "formula", "v": '=$C2="Yes"', "style": "none"}, {"range": "B2:B7", "op": "gt", "v": 50, "style": "yellow"}], **M | {"adv": ["rules", "manage"]}),
+             "excel": STOP_BOX,
+             "after": "<p>For Asha and Dina, the top rule is true. Excel stops there and never reaches the yellow rule. When two rules change the fill colour, you do not need this box: the higher rule wins anyway.</p>"},
+            {"type": "fill", "ask": "Which part of the Rules Manager do you use?",
+             "code": ["A rule misses the last two rows: [[Applies to]]", "Over 50 hides over 100: [[Move Down]]", "The limit is now 80, not 100: [[Edit Rule]]", "Nobody needs this rule: [[Delete Rule]]"], "extra": ["Stop If True", "New Rule"],
+             "explain": "If over 50 is above over 100, move over 50 down or move over 100 up. Both give the same order."},
+            {"type": "code", "title": "Your turn: three colours in order",
+             "html": "<p>These quiz scores need three colours:</p><ul><li>more than <strong>75</strong>: green</li><li>more than <strong>50</strong>: yellow</li><li>more than <strong>25</strong>: red</li></ul><p>The three rules are there, but they are in the wrong order. Correct the order.</p>",
+             "sheet": list_(table(["Team", "Score"], [["Owls", "82"], ["Foxes", "55"], ["Bears", "31"], ["Crows", "76"], ["Hares", "20"], ["Otters", "48"]]), 3, 8, W2, sort=False, cf=cf("B2:B7", ("gt", 25, "red"), ("gt", 75, "green"), ("gt", 50, "yellow")), **M),
+             "hint": "The strictest rule goes at the top. The rule for 25 is the easiest to meet, so it goes to the bottom.",
+             "checks": [rules("The rules are in the order 75, 50, 25", ("B2:B7", "gt", 75, "green"), ("B2:B7", "gt", 50, "yellow"), ("B2:B7", "gt", 25, "red")), coloured("B2:B7", ["green", "yellow", "red", "green", BL, "red"], "Every score has the right colour")],
+             "solution": ["Rule 1: move down", "Rule 2: move down"]},
+            {"type": "code", "title": "Your turn: tidy an old sheet",
+             "html": "<p>This sheet shows how many sandwiches are left. Someone made the rules last year.</p><ol><li>Delete the <strong>green</strong> rule.</li><li>The red rule should colour numbers less than <strong>10</strong>, not less than 5.</li><li>The red rule should check the whole list, <strong>B2:B7</strong>.</li></ol>",
+             "sheet": list_(table(["Filling", "Left"], [["Egg", "4"], ["Cheese", "22"], ["Tuna", "8"], ["Salad", "15"], ["Hummus", "9"], ["Jam", "3"]]), 3, 8, W2, sort=False, cf=cf("B2:B7", ("gt", 20, "green")) + cf("B2:B4", ("lt", 5, "red")), **M),
+             "hint": "Use Edit Rule for the number and the Applies to box for the cells. Type =$B$2:$B$7.",
+             "checks": [rules("There is one rule: less than 10, red, for B2:B7", ("B2:B7", "lt", 10, "red")), coloured("B2:B7", ["red", BL, "red", BL, "red", "red"], "Every number below 10 is red")],
+             "solution": ["Rule 1: delete", "Rule 1: less than 10 (red)", "Rule 1: applies to B2:B7"]},
+            {"type": "code", "title": "Find the mistake: nothing is red",
+             "html": "<p>These are the minutes left on parking tickets. <strong>Less than 30</strong> should be yellow, and <strong>less than 10</strong> should be red. But nothing is red. Find out why and correct it.</p>",
+             "sheet": list_(table(["Car", "Minutes"], [["Blue", "25"], ["Black", "6"], ["White", "48"], ["Green", "9"], ["Silver", "14"]]), 3, 7, W2, sort=False, cf=cf("B2:B6", ("lt", 30, "yellow"), ("lt", 10, "red")), **M),
+             "hint": "6 is less than 30 and less than 10. Which rule is stricter?",
+             "checks": [rules("The rule for less than 10 is at the top", ("B2:B6", "lt", 10, "red"), ("B2:B6", "lt", 30, "yellow")), coloured("B2:B6", ["yellow", "red", BL, "red", "yellow"], "Black and Green are red, and Blue and Silver are yellow")],
+             "solution": ["Rule 2: move up"]},
+        ]})
+
+    # ---------- Lesson 7: quiz and project ----------
+    five, six = JOBS, [*JOBS, NEW_JOB]
+    out.append({
+        "id": "candle-workshop-jobs", "title": "Quiz and Project: Candle Workshop Jobs",
+        "summary": "Check the whole section with a quiz, then build a job list that numbers, totals and colours itself.",
+        "steps": [
+            {"type": "learn", "title": "Section 1 in a nutshell",
+             "html": "<ul><li>A <strong>table</strong> has a name, grows by itself and fills its own formulas.</li><li><strong>Jobs[Total]</strong> is the whole column. <strong>[@Total]</strong> is only this row.</li>"
+                     "<li><strong>Fill Series</strong> follows a rule. <strong>Flash Fill</strong> copies an example.</li><li>A <strong>format code</strong> changes the look of a number, not its value.</li><li>In the <strong>Rules Manager</strong>, the top rule comes first.</li></ul>"},
+            {"type": "quiz", "ask": "Which formula adds up the whole Hours column of a table called Shifts?",
+             "options": ["=SUM(Shifts[Hours])", "=SUM(Shifts[@Hours])", "=SUM([@Hours])", "=Shifts(SUM[Hours])"], "answer": 0, "explain": "The table name comes first, then the column in square brackets. With @, you would get only one row."},
+            {"type": "quiz", "ask": "You type a new row just under a table that has a calculated column. What do you need to do about the formula?",
+             "options": ["Nothing, because Excel fills it in", "Copy it down from the row above", "Type it again in the new row", "Convert the table to a range first"], "answer": 0, "explain": "The table grows to include the new row, and the calculated column fills in its formula."},
+            {"type": "quiz", "ask": "Which settings give the numbers 100, 90, 80, 70?",
+             "options": ["Linear, step -10", "Linear, step 10", "Growth, step -10", "Growth, step 0.9"], "answer": 0, "explain": "Each number is 10 less than the one before. That is Linear with a negative step."},
+            {"type": "quiz", "ask": "A list of codes changes every day. Why is Flash Fill a bad choice for splitting them?",
+             "options": ["Its answers do not change with the data", "It works only with names of people", "It needs a formula in the first cell", "It can fill only ten rows at a time"], "answer": 0, "explain": "Flash Fill types values. When the codes change, the old answers stay."},
+            {"type": "quiz", "ask": "A cell holds 0 and has the code 0;-0;\"Sold out\". What do you see?",
+             "options": ["Sold out", "0", "-0", "An empty cell"], "answer": 0, "explain": "The third section is for zero, so Excel shows the words in the quotation marks."},
+            {"type": "quiz", "ask": "Cells over 200 should be green and cells over 100 should be yellow. Which rule goes at the top?",
+             "options": ["Over 200", "Over 100", "The order does not matter", "The one with Stop If True"], "answer": 0, "explain": "Over 200 is stricter. If over 100 were at the top, it would also colour the cells over 200."},
+            {"type": "code", "title": "Project, part 1: fill the list",
+             "html": "<p><strong>Candle Workshop Jobs.</strong> A small workshop makes candles for shops and parties. This is its list of jobs.</p>"
+                     "<ol><li>Fill the job numbers in <strong>A2:A6</strong>. They go from <strong>101</strong> to <strong>105</strong>.</li><li>Fill <strong>C2:C6</strong> with the first names from the Customer column.</li></ol>",
+             "sheet": list_({k: v for k, v in jobs(five, first=False).items() if k not in ("A3", "A4", "A5", "A6")}, 6, 8, JOB_W, sort=False, target=["A2", "C2"], fmt=price(five), adv=["series", "flash"]),
+             "hint": "Click A2, open Fill > Series and choose Columns, step 1, stop 105. Then type Nina in C2 and use Flash Fill.",
+             "checks": [fix(chk("values", "A2:A6", "The job numbers go from 101 to 105", "{got}.", is_=[[n] for n in range(101, 106)])), fix(chk("values", "C2:C6", "Every row has the first name", "{got}.", exact=True, is_=[[x[2]] for x in five]))],
+             "solution": ["Fill series A2: Columns, Linear, step 1, stop 105", "C2: Nina", "Flash fill C2"]},
+            {"type": "code", "title": "Project, part 2: make it a table",
+             "html": "<ol><li>Make the list a table, and name it <strong>Jobs</strong>.</li><li>In <strong>G1</strong>, type the heading <strong>Total</strong>. In <strong>G2</strong>, multiply Quantity by Price each. Use names with <strong>@</strong>.</li>"
+                     "<li>In <strong>B9</strong>, add up the whole Total column. Use the name of the table. It should show <strong>340</strong>.</li><li>Add a new job in row 7: <strong>106</strong>, <strong>Theo Lind</strong>, <strong>Theo</strong>, <strong>Tealights</strong>, <strong>800</strong>, <strong>0.08</strong>. Look at B9 again.</li></ol>",
+             "sheet": list_(jobs(five) | {"A9": "All jobs"}, 7, 10, JOB_W, fmt=price(five), bold=[f"{c}1" for c in "ABCDEF"] + ["A9"], target=["B9"], sort=True),
+             "hint": f"The formula in G2 is {JOB_FX}. Click E2 and F2 while you type, and Excel writes the names. In B9, use SUM with Jobs[Total].",
+             "checks": [is_table("The table is called Jobs and covers A1:G7", name="Jobs", box="A1:G7"), uses("G2:G7", "[@Quantity]", "[@[Price each]]"), filled("G2:G7", [[n] for n in TOTALS], "Every job has the right total"),
+                        fix(chk("values", "A7:F7", "Row 7 holds the new job", "{got}.", is_=[[106, "Theo Lind", "Theo", "Tealights", 800, 0.08]])), uses("B9", "Jobs[Total]"), val("B9", sum(TOTALS), True)],
+             "solution": ["Table A1:F6 as Jobs", "G1: Total", f"G2: {JOB_FX}", "B9: =SUM(Jobs[Total])"] + [f"{c}7: {v}" for c, v in zip("ABCDEF", NEW_JOB)]},
+            {"type": "code", "title": "Project, part 3: numbers and colours",
+             "html": "<ol><li>Show the job numbers in <strong>A2:A7</strong> like this: <strong>Job 101</strong>. Use a format code.</li>"
+                     f"<li>In <strong>G2:G7</strong>, colour totals over <strong>100</strong> green ({GREEN}) and totals over <strong>50</strong> amber ({YELLOW}). Put the rules in the right order.</li></ol>",
+             "sheet": tabled(jobs(six, total=True) | {"A9": "All jobs", "B9": "=SUM(Jobs[Total])"}, "A1:G7", name="Jobs", cols=7, rows=10, widths=JOB_W | {"A": 84}, fmt=price(six), bold=["A9"], cond=True, adv=["tables", "codes", "manage"]),
+             "hint": "The code is \"Job \"000. For the colours, select G2:G7 and use Greater Than twice. Then look in Manage Rules: over 100 must be at the top.",
+             "checks": [looks("A2:A7", [f"Job {n}" for n in range(101, 107)], "The jobs look like Job 101"), coloured("G2:G7", ["yellow", BL, BL, "yellow", "green", "yellow"], "135 is green, and 60, 75 and 64 are amber"),
+                        rules("Over 100 is at the top and over 50 is under it", ("G2:G7", "gt", 100, "green"), ("G2:G7", "gt", 50, "yellow"))],
+             "solution": ['Format A2:A7: Custom "Job "000', "Highlight G2:G7: greater than 50 (yellow)", "Highlight G2:G7: greater than 100 (green)"]},
+            {"type": "learn", "title": "Try it in Excel", "practice": True,
+             "html": "<ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do the whole project again in Excel, on the <strong>Jobs list</strong> sheet.</li>"
+                     "<li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>), then compare with the model answer.</li></ol>"},
+        ]})
+    return out
+
+
 def main():
-    data = {"lessons": lessons()}
+    data = {"lessons": lessons() + more_lessons()}
     balance(data["lessons"])
     used = [t["word"] for les in data["lessons"] for st in les["steps"] for t in st.get("terms", [])]
     said = [r for les in data["lessons"] for st in les["steps"] for r in st.get("remember", [])]

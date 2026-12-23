@@ -23,9 +23,9 @@ COURSE = {
     "title": "Excel Expert: Spreadsheets for Professionals",
     "page_title": "Excel Expert: Free Course for Professionals",
     "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
-    "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables and structured references, and practise on the page with instant checks.",
+    "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables, Flash Fill and custom number formats, and practise on the page with instant checks.",
     "level": "Professional",
-    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row and structured references such as Orders[Total] and [@Price]",
+    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats and conditional formatting rules",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
     "before": "Best after Excel Advanced, or if you already use Excel at work. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -57,10 +57,11 @@ COURSE = {
         ],
     },
     "sections": [
-        {"number": 1, "title": "Tables and Fast Data Entry", "summary": "Turn a list into an Excel Table that grows by itself, and use its names in formulas. Lessons on Fill Series, Flash Fill, number formats and colour rules are coming next.",
+        {"number": 1, "title": "Tables and Fast Data Entry", "summary": "Turn a list into an Excel Table that grows by itself, and use its names in formulas. Then fill cells fast with Fill Series and Flash Fill, write your own number formats and manage colour rules.",
          "picture": {"src": "excel-expert/section-1-tables-and-fast-data-entry.svg", "width": 480, "height": 340,
                      "alt": "A blue and white Excel Table called Orders with a new row being added at the bottom. Under it is the formula =SUM(Orders[Total])"},
-         "file": "section-1.json"},
+         "file": "section-1.json", "notes": "notes-1.json",
+         "practice": {"file": "excel-expert/section-1-practice.xlsx", "answer": "excel-expert/section-1-model-answer.xlsx"}},
     ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 2)],
 }
 
