@@ -10200,7 +10200,7 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .c3-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .c3-frame { position: relative; height: clamp(320px, 56vh, 560px); overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: linear-gradient(#f4f8fc, #dfe7ef); user-select: none; -webkit-user-select: none; }
 :root[data-theme="dark"] .c3-frame { background: linear-gradient(#172235, #0b1220); }
-.c3-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.c3-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: default; }
 .c3-overlay { position: absolute; inset: 0; pointer-events: none; }
 .c3-loading { margin: 0; padding: 24px; text-align: center; }
 /* Handles: the pressable area is bigger than the mark. JavaScript moves each one with transform, so 0,0 is its centre. */

@@ -1,7 +1,7 @@
 /* 3D Designer, part 2: the 3D view (tools/3d-designer.html). Draws the shapes with three.js (js/vendor/three) and turns mouse,
    touch and pen actions into changes. It does not keep the design itself: js/cad-designer.js gives it the shapes and the selection.
    window.CadView(THREE, core, frame, app) where core comes from js/cad-shapes.js, frame is the box on the page, and app has:
-     shapes(), selection() (a Set of ids), step(), pick(id, add), pickMany(ids), begin(), live(), end(), say(text).
+     shapes(), selection() (a Set of ids), step(), pick(id, add), pickMany(ids, add), begin(), live(), end(), say(text).
    The handles are small page elements placed over the picture, so they stay easy to press on a phone.
    It draws only when something changes, so an open page does not use the battery. */
 (function () {
@@ -325,7 +325,7 @@
       if (drag) { return; }
       const free = e.button !== 0, found = free ? null : hit(e);
       drag = { kind: "wait", id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, hit: found, add: e.shiftKey || e.ctrlKey || e.metaKey,
-        then: free ? (e.button === 1 || e.shiftKey ? "pan" : "orbit") : found ? "move" : e.shiftKey ? "band" : "orbit" };
+        then: free ? (e.button === 1 || e.shiftKey ? "pan" : "orbit") : found ? "move" : e.pointerType === "mouse" ? "band" : "orbit" };   // left button selects, right button turns the view; a finger turns it
       listen(true);
     });
     function spread() {
@@ -394,7 +394,7 @@
       else if (d.kind === "wait" && !cancelled && d.then !== "pan") { if (d.hit || d.then === "orbit" || d.then === "band") { app.pick(d.hit ? d.hit.object.userData.id : null, d.add); } }
       else if (d.kind === "band" && e) {
         const b = frame.getBoundingClientRect(), x = [d.x - b.left, e.clientX - b.left].sort(function (p, q) { return p - q; }), y = [d.y - b.top, e.clientY - b.top].sort(function (p, q) { return p - q; });
-        app.pickMany(app.shapes().filter(function (o) { const s = toScreen(V(o.pos[0], o.pos[1], o.pos[2])); return s[0] >= x[0] && s[0] <= x[1] && s[1] >= y[0] && s[1] <= y[1]; }).map(function (o) { return o.id; }));
+        app.pickMany(app.shapes().filter(function (o) { const s = toScreen(V(o.pos[0], o.pos[1], o.pos[2])); return s[0] >= x[0] && s[0] <= x[1] && s[1] >= y[0] && s[1] <= y[1]; }).map(function (o) { return o.id; }), d.add);
       }
       draw();
     }
