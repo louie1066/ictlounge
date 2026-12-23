@@ -4590,6 +4590,8 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         raise SystemExit(f"{where}: forward, turn and repeat until blocks need \"facing\" (the way Pip looks at the start)")
     solution = bc_program(puzzle["solution"], where)
     start = bc_program(puzzle.get("start", []), where)
+    if "into" in puzzle and not (puzzle["into"] in range(len(start)) and isinstance(start[puzzle["into"]], dict) and "repeat" in start[puzzle["into"]]):
+        raise SystemExit(f"{where}: \"into\" is the place (from 0) of a repeat block in \"start\"")
     # Magic move puzzles: "routine" is the move in the solution, "start_routine" the move the child starts with
     numbered = "magic-number" in puzzle["blocks"]
     magic = "magic" in puzzle["blocks"] or numbered
@@ -4628,8 +4630,8 @@ def bc_check_puzzle(puzzle, where, need_present=True):
 def bc_check_lesson(puzzle, where):
     """A puzzle's "lesson" (Pip's Polar Expedition: "Watch Pip" before the puzzle). Its program must work on every map a step shows."""
     lesson = puzzle["lesson"]
-    if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3 and lesson.get("facing") in BC_CLOCK):
-        raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards and facing")
+    if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3) or (lesson.get("facing") in BC_CLOCK) != bool(puzzle.get("facing")):
+        raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards, and facing when the puzzle has it")
     if lesson.get("tell") not in (None, "turns", "repeat", "until", "move", "power"):
         raise SystemExit(f"{where}: a lesson's \"tell\" is turns, repeat, until, move or power")
     program = bc_program(lesson["program"], where)
@@ -4638,17 +4640,25 @@ def bc_check_lesson(puzzle, where):
         raise SystemExit(f"{where}: a lesson's \"routine\" is for a program with my move and a number, and has no questions in it")
     if any(("power" in b) != any("power" in m for m in bc_boards(puzzle)) for b in lesson["boards"]):
         raise SystemExit(f"{where}: lesson maps have \"power\" when the puzzle has it (the power box is on screen), and only then")
+    # A step can show its own "program" (Code with Pip: the long way first, then the short way); the others show the lesson's
+    programs = [bc_program(step["program"], where) if "program" in step else program for step in lesson["steps"]]
+    if any(("gift" in bc_used(p)) != ("gift" in bc_used(program)) or bc_uses_magic(p) and not routine for p in programs):
+        raise SystemExit(f"{where}: a step's own program uses pick up when the lesson's program does, and only then")
     maps = bc_boards({**lesson, "blocks": sorted(bc_used(program))})
     for n, step in enumerate(lesson["steps"], 1):
         if not step.get("say") or not 0 <= step.get("map", 0) < len(maps):
             raise SystemExit(f"{where} lesson step {n}: needs \"say\", and a map that exists")
         if "ask" in step and not (len(step["ask"]) >= 2 and 0 <= step.get("right", -1) < len(step["ask"]) and step.get("yes") and step.get("no")):
             raise SystemExit(f"{where} lesson step {n}: a question needs 2 or more answers, right, yes and no")
+        for a in step.get("ask", []):         # an answer is words, or a picture: {"dots": 3} or {"block": "up"}
+            if not (isinstance(a, str) or set(a) == {"dots"} and a["dots"] in range(1, 11) or set(a) == {"block"} and a["block"] in BC_MOVES):
+                raise SystemExit(f"{where} lesson step {n}: answer {a!r} is not words, dots (1 to 10) or an arrow block")
     for n, board in enumerate(maps, 1):
         places = [board["pip"]] + board["presents"] + ([board["tree"]] if board["tree"] else []) + [t["at"] for t in board["things"]]
         if len({tuple(p) for p in places}) != len(places) or not all(0 <= x < lesson["cols"] and 0 <= y < lesson["rows"] for x, y in places):
             raise SystemExit(f"{where} lesson map {n}: something is outside the grid or on top of something else")
-        ok, why = bc_simulate(board, program, routine)
+        shown = [p for p, step in zip(programs, lesson["steps"]) if step.get("map", 0) == n - 1]
+        ok, why = next(((o, w) for o, w in (bc_simulate(board, p, routine) for p in shown) if not o), (bool(shown), "no step shows this map"))
         if not ok:
             raise SystemExit(f"{where} lesson: the program does not work on map {n} ({why})")
 
