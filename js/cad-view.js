@@ -1,13 +1,13 @@
 /* 3D Designer, part 2: the 3D view (tools/3d-designer.html). Draws the shapes with three.js (js/vendor/three) and turns mouse,
    touch and pen actions into changes. It does not keep the design itself: js/cad-designer.js gives it the shapes and the selection.
    window.CadView(THREE, core, frame, app) where core comes from js/cad-shapes.js, frame is the box on the page, and app has:
-     shapes(), selection() (a Set of ids), step(), pick(id, add), pickMany(ids, add), begin(), live(), end(), say(text).
+     shapes(), selection() (a Set of ids), step(), pick(id, add), drawn(), pickMany(ids, add), begin(), live(), end(), say(text).
    The handles are small page elements placed over the picture, so they stay easy to press on a phone.
    It draws only when something changes, so an open page does not use the battery. */
 (function () {
   "use strict";
 
-  const ARROW = "M8 1l5 6H3z", TURN = "M3 9a5 5 0 1 1 3 4.2M3 13.5V9h4.5";
+  const ARROW = "M8 1l5 6H3z";
   const HANDLES = [["c", -1, -1], ["c", 1, -1], ["c", 1, 1], ["c", -1, 1], ["e", 0, -1], ["e", 1, 0], ["e", 0, 1], ["e", -1, 0], ["h"], ["l"], ["r", 0], ["r", 1], ["r", 2]];
   const TITLES = { c: "Drag to change width and depth. Hold Shift to keep the proportions.", e: "Drag to change one side", h: "Drag to change the height", l: "Drag to lift or lower", r: "Drag to turn. Hold Shift for 1 degree steps." };
 
@@ -44,11 +44,13 @@
       camera.updateMatrixWorld();
       renderer.render(scene, camera);
       placeHandles();
+      paintInk();
     }
     function resize() {
       const w = frame.clientWidth, h = frame.clientHeight;
       if (!w || !h || (w === width && h === height)) { return; }
       width = w; height = h;
+      screenSize.value.set(w, h);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       paint();
@@ -102,6 +104,22 @@
       draw();
     }
 
+    // ---------- The outline round selected shapes ----------
+    // The back of the shape is drawn again a few pixels bigger, so only a rim shows. Two rims (a light one inside a strong one, or
+    // the other way round in dark mode) stand out against every shape colour and the base plate.
+    const screenSize = { value: new THREE.Vector2(1, 1) }, marked = new Set();   // marked: shapes inside the box that is being dragged
+    function rim(pixels, back) {
+      const m = new THREE.MeshBasicMaterial({ side: 1 });                       // 1 = back faces only
+      m.onBeforeCompile = function (s) {
+        s.uniforms.screenSize = screenSize;
+        s.vertexShader = "attribute vec3 outward;\nuniform vec2 screenSize;\n" + s.vertexShader.replace("#include <project_vertex>", "#include <project_vertex>\n" +
+          "vec2 away = (normalMatrix * normalize(outward + vec3(1e-6))).xy;\ngl_Position.xy += away / max(length(away), 0.001) * " + (pixels * 2).toFixed(1) + " / screenSize * gl_Position.w;\ngl_Position.z += " + back.toFixed(5) + " * gl_Position.w;");
+      };
+      m.customProgramCacheKey = function () { return "rim" + pixels; };
+      return m;
+    }
+    const rims = [rim(2.5, 0.0001), rim(6, 0.0004)];
+
     // ---------- Shapes on the screen ----------
     const shown = new Map();                  // id -> { key, group, mesh, edges, built: size when it was built, points }
     function look(o) { return JSON.stringify([o.type, o.params, o.size, o.bsize, o.base, o.flip, o.children, o.color, o.hole]); }
@@ -115,16 +133,18 @@
       }
       g.setAttribute("position", new THREE.BufferAttribute(data.pos, 3));
       g.setAttribute("normal", new THREE.BufferAttribute(data.nor, 3));
+      g.setAttribute("outward", new THREE.BufferAttribute(data.out, 3));
       g.setAttribute("color", new THREE.BufferAttribute(tint, 3));
       const mesh = new THREE.Mesh(g, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 18, specular: 0x222222, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
         transparent: hole, opacity: hole ? 0.42 : 1, depthWrite: !hole }));
       mesh.renderOrder = hole ? 2 : 0;
       return mesh;
     }
-    function drop(entry) { scene.remove(entry.group); entry.group.children.forEach(function (c) { c.geometry.dispose(); c.material.dispose(); }); }
+    function drop(entry) { scene.remove(entry.group); entry.group.children.forEach(function (c) { c.geometry.dispose(); if (rims.indexOf(c.material) < 0) { c.material.dispose(); } }); }
     let resizing = false;
     function sync() {
       const seen = new Set(), chosen = app.selection();
+      rims[0].color.set(dark() ? 0x0b1220 : 0xffffff); rims[1].color.set(dark() ? 0x7df9ff : 0x0b4fd6);
       app.shapes().forEach(function (o) {
         seen.add(o.id);
         let s = shown.get(o.id);
@@ -138,7 +158,8 @@
             s.mesh.userData.id = o.id;
             s.edges = new THREE.LineSegments(data.colors.length < 40000 ? new THREE.EdgesGeometry(s.mesh.geometry, 32) : new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ transparent: true }));
             s.edges.renderOrder = 1;
-            s.group.add(s.mesh, s.edges);
+            s.rims = rims.map(function (m) { return new THREE.Mesh(s.mesh.geometry, m); });
+            s.group.add(s.mesh, s.edges, s.rims[0], s.rims[1]);
           }
           s.group.matrixAutoUpdate = false;
           scene.add(s.group);
@@ -148,7 +169,9 @@
         s.group.matrix.set(R[0][0] * k[0], R[0][1] * k[1], R[0][2] * k[2], o.pos[0], R[1][0] * k[0], R[1][1] * k[1], R[1][2] * k[2], o.pos[1], R[2][0] * k[0], R[2][1] * k[1], R[2][2] * k[2], o.pos[2], 0, 0, 0, 1);
         s.group.matrixWorldNeedsUpdate = true;
         if (s.edges) {
-          const on = chosen.has(o.id);
+          const on = chosen.has(o.id) || marked.has(o.id);
+          s.rims.forEach(function (r) { r.visible = on; });
+          s.mesh.material.emissive.set(on ? 0x2a2a2a : 0x000000);   // a selected shape is also a little brighter
           s.edges.material.color.set(on ? (dark() ? 0x7df9ff : 0x0b4fd6) : 0x10151d);
           s.edges.material.opacity = on ? 1 : o.hole ? 0.55 : 0.4;
         }
@@ -181,9 +204,9 @@
       const el = document.createElement("div");
       el.className = "c3-handle c3-handle--" + h[0] + (h[0] === "r" ? " c3-axis" + h[1] : "");
       el.title = TITLES[h[0]];
-      if (h[0] === "l" || h[0] === "r") {
-        el.innerHTML = '<svg viewBox="0 0 16 16"><path d="' + (h[0] === "l" ? ARROW : TURN) + '"/></svg>';
-      } else { el.appendChild(document.createElement("span")); }
+      if (h[0] === "l") {
+        el.innerHTML = '<svg viewBox="0 0 16 16"><path d="' + ARROW + '"/></svg>';
+      } else if (h[0] === "r") { el.appendChild(document.createElement("b")).textContent = "XYZ"[h[1]]; } else { el.appendChild(document.createElement("span")); }
       el.hidden = true;
       el.addEventListener("pointerdown", function (e) { if (e.button === 0) { grab(e, h); } });
       overlay.appendChild(el);
@@ -206,6 +229,35 @@
       if (h[1] === 1) { return V(box.max[0] + 30 * px, mid.y, box.max[2] + 8 * px); }
       return V(box.min[0] - 24 * px, box.min[1] - 24 * px, box.min[2]);
     }
+    // Curved arrows: each turn handle has an arrow along the path it will move on. The whole ring shows while it is pointed at or dragged.
+    const turns = document.createElementNS("http://www.w3.org/2000/svg", "svg"), HUES = ["#e03131", "#2b8a3e", "#1971c2"];
+    turns.setAttribute("class", "c3-turns");
+    overlay.prepend(turns);
+    let pointed = -1;
+    const arcs = [0, 1, 2].map(function (axis) {
+      const make = function (cls) { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("class", cls); p.style.setProperty("--hue", HUES[axis]); turns.append(p); return p; };
+      const a = { ring: make("c3-ring"), back: make("c3-arc-back"), line: make("c3-arc"), tips: make("c3-arc-tips"), grab: make("c3-arc-grab") }, h = HANDLES[10 + axis];
+      const over = function (on) { return function () { pointed = on ? axis : -1; draw(); }; };
+      [a.grab, marks[10 + axis]].forEach(function (el) { el.addEventListener("pointerenter", over(true)); el.addEventListener("pointerleave", over(false)); });
+      a.grab.addEventListener("pointerdown", function (e) { if (e.button === 0) { grab(e, h); } });
+      return a;
+    });
+    function placeArc(axis, o, p) {
+      const a = arcs[axis], all = [a.ring, a.back, a.line, a.tips, a.grab];
+      if (!p) { all.forEach(function (el) { el.setAttribute("d", ""); }); return; }
+      const n = V(axis === 0 ? 1 : 0, axis === 1 ? 1 : 0, axis === 2 ? 1 : 0), c = V(o.pos[0], o.pos[1], o.pos[2]), r = p.clone().sub(c);
+      c.addScaledVector(n, r.dot(n)); r.addScaledVector(n, -r.dot(n));
+      const side = n.clone().cross(r), at = function (t) { return toScreen(c.clone().addScaledVector(r, Math.cos(t)).addScaledVector(side, Math.sin(t))); };
+      const text = function (from, to, steps) { let d = ""; for (let i = 0; i <= steps; i++) { const s = at(from + (to - from) * i / steps); d += (i ? "L" : "M") + s[0].toFixed(1) + " " + s[1].toFixed(1); } return d; };
+      const reach = Math.min(1, 46 * perPixel(p) / Math.max(r.length(), 1e-6));     // about 46 pixels each way
+      const ends = [-1, 1].map(function (k) {
+        const tip = at(k * reach), from = at(k * reach * 0.8), l = Math.hypot(tip[0] - from[0], tip[1] - from[1]) || 1, x = (tip[0] - from[0]) / l, y = (tip[1] - from[1]) / l;
+        return "M" + (tip[0] + x * 9) + " " + (tip[1] + y * 9) + "L" + (tip[0] - x * 4 - y * 8) + " " + (tip[1] - y * 4 + x * 8) + "L" + (tip[0] - x * 4 + y * 8) + " " + (tip[1] - y * 4 - x * 8) + "Z";
+      }).join("");
+      const line = text(-reach, reach, 16), busy = pointed === axis || (drag && drag.kind === "handle");
+      a.ring.setAttribute("d", busy ? text(0, Math.PI * 2, 72) : "");
+      a.back.setAttribute("d", line); a.line.setAttribute("d", line); a.grab.setAttribute("d", line); a.tips.setAttribute("d", ends);
+    }
     let drag = null;
     function placeHandles() {
       const list = chosenShapes(), hide = !list.length || (drag && drag.kind === "place"), box = hide ? null : boxOfAll(list);
@@ -215,6 +267,7 @@
         // Lift and turn handles just outside the picture are kept at its edge, so they can always be reached.
         if (s && (h[0] === "l" || h[0] === "r") && s[0] > -150 && s[0] < width + 150 && s[1] > -150 && s[1] < height + 150) { s[0] = core.clamp(s[0], 16, width - 16); s[1] = core.clamp(s[1], 16, height - 16); }
         el.hidden = !s || s[2] > 1 || s[0] < -20 || s[1] < -20 || s[0] > width + 20 || s[1] > height + 20;
+        if (h[0] === "r") { placeArc(h[1], list[0], el.hidden ? null : p); }
         if (!el.hidden) { el.style.transform = "translate(" + s[0].toFixed(1) + "px," + s[1].toFixed(1) + "px)"; }
       });
     }
@@ -304,6 +357,42 @@
       }
     }
 
+    // ---------- Free drawing: lines are drawn on the base plate and shown on top of the picture until Done is pressed ----------
+    let pen = null;                           // { fill, width, strokes: [[x, y], ...] in mm, now: the line being drawn }
+    const NS = "http://www.w3.org/2000/svg", ink = document.createElementNS(NS, "svg");
+    ink.setAttribute("class", "c3-ink");
+    overlay.prepend(ink);
+    function paintInk() {
+      const all = pen ? pen.strokes.concat(pen.now ? [pen.now] : []) : [];
+      while (ink.childNodes.length > all.length) { ink.lastChild.remove(); }
+      while (ink.childNodes.length < all.length) { ink.append(document.createElementNS(NS, "path")); }
+      all.forEach(function (s, i) {
+        const path = ink.childNodes[i], pts = s.map(function (p) { const q = toScreen(V(p[0], p[1], 0)); return q[0].toFixed(1) + " " + q[1].toFixed(1); });
+        path.setAttribute("d", "M" + pts.join("L") + (pts.length === 1 ? "L" + pts[0] : "") + (pen.fill ? "Z" : ""));
+        path.setAttribute("class", pen.fill ? "c3-ink-fill" : "c3-ink-line");
+        path.style.strokeWidth = pen.fill ? "" : Math.max(1.5, pen.width / perPixel(V(s[0][0], s[0][1], 0))) + "px";
+      });
+    }
+    function penPoint(e) {
+      const p = onPlane(aim(e), V(0, 0, 1), V(0, 0, 0));
+      return p && Math.abs(p.x) <= core.LIMIT / 2 && Math.abs(p.y) <= core.LIMIT / 2 ? [p.x, p.y] : null;
+    }
+    function tidyLine(list) {                 // takes out the shake of the hand, then the points that are not needed
+      let s = list;
+      for (let n = 0; n < 2; n++) { s = s.map(function (p, i) { return i && i < s.length - 1 ? [(s[i - 1][0] + 2 * p[0] + s[i + 1][0]) / 4, (s[i - 1][1] + 2 * p[1] + s[i + 1][1]) / 4] : p; }); }
+      const slack = perPixel() * 0.4, keep = new Set([0, s.length - 1]), todo = [[0, s.length - 1]];
+      while (todo.length) {
+        const r = todo.pop(), a = s[r[0]], b = s[r[1]], dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
+        let far = slack, at = -1;
+        for (let i = r[0] + 1; i < r[1]; i++) {
+          const t = l ? core.clamp(((s[i][0] - a[0]) * dx + (s[i][1] - a[1]) * dy) / l, 0, 1) : 0, d = Math.hypot(s[i][0] - a[0] - t * dx, s[i][1] - a[1] - t * dy);
+          if (d > far) { far = d; at = i; }
+        }
+        if (at > 0) { keep.add(at); todo.push([r[0], at], [at, r[1]]); }
+      }
+      return s.filter(function (p, i) { return keep.has(i); });
+    }
+
     // ---------- Moving shapes, turning the view ----------
     const fingers = new Map();
     let pinch = null;
@@ -313,7 +402,8 @@
       shown.forEach(function (s) { if (s.mesh) { meshes.push(s.mesh); } });
       return ray.intersectObjects(meshes, false)[0] || null;
     }
-    canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    let quiet = 0;                            // no right-click menu over the view, or just after a drag that ended outside it
+    window.addEventListener("contextmenu", function (e) { if (drag || frame.contains(e.target) || Date.now() - quiet < 200) { e.preventDefault(); } });
     canvas.addEventListener("pointerdown", function (e) {
       e.preventDefault();
       frame.focus({ preventScroll: true });
@@ -323,6 +413,14 @@
         if (fingers.size > 2) { return; }
       }
       if (drag) { return; }
+      if (pen && e.button === 0) {
+        const p = penPoint(e);
+        if (!p) { return; }
+        pen.now = [p];
+        drag = { kind: "pen", id: e.pointerId, lastX: e.clientX, lastY: e.clientY };
+        listen(true); draw();
+        return;
+      }
       const free = e.button !== 0, found = free ? null : hit(e);
       drag = { kind: "wait", id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, hit: found, add: e.shiftKey || e.ctrlKey || e.metaKey,
         then: free ? (e.button === 1 || e.shiftKey ? "pan" : "orbit") : found ? "move" : e.pointerType === "mouse" ? "band" : "orbit" };   // left button selects, right button turns the view; a finger turns it
@@ -357,7 +455,19 @@
       }
       if (!drag || drag.id !== e.pointerId) { return; }
       const d = drag;
+      if ((e.buttons & 3) === 3 && ["wait", "band", "orbit", "pen"].indexOf(d.kind) >= 0) {   // left and right together: slide the view
+        d.kind = "pan"; d.lastX = e.clientX; d.lastY = e.clientY;
+        band.hidden = tag.hidden = true;
+        if (pen) { pen.now = null; }
+        if (marked.size) { marked.clear(); sync(); }
+        return;
+      }
       if (d.kind === "handle") { d.moved = true; dragHandle(e); return; }
+      if (d.kind === "pen") {
+        const p = penPoint(e);
+        if (p && Math.hypot(e.clientX - d.lastX, e.clientY - d.lastY) >= 2) { pen.now.push(p); d.lastX = e.clientX; d.lastY = e.clientY; draw(); }
+        return;
+      }
       if (d.kind === "wait") {
         if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < (e.pointerType === "touch" ? 8 : 4)) { return; }
         if (d.then === "move") {
@@ -373,6 +483,9 @@
         const b = frame.getBoundingClientRect();
         band.hidden = false;
         band.style.cssText = "left:" + (Math.min(d.x, e.clientX) - b.left) + "px;top:" + (Math.min(d.y, e.clientY) - b.top) + "px;width:" + Math.abs(e.clientX - d.x) + "px;height:" + Math.abs(e.clientY - d.y) + "px";
+        const now = inBand(d, e);          // outline the shapes straight away, before the button is released
+        if (now.length !== marked.size || now.some(function (id) { return !marked.has(id); })) { marked.clear(); now.forEach(function (id) { marked.add(id); }); sync(); }
+        showTag(e, now.length === 1 ? "1 shape" : now.length + " shapes");
       } else if (d.kind === "move") {
         const p = onPlane(aim(e), d.normal, d.at);
         if (p) {
@@ -385,16 +498,26 @@
       }
       d.lastX = e.clientX; d.lastY = e.clientY;
     }
+    function inBand(d, e) {                   // shapes whose middle is inside the box
+      const b = frame.getBoundingClientRect(), x = [d.x - b.left, e.clientX - b.left].sort(function (p, q) { return p - q; }), y = [d.y - b.top, e.clientY - b.top].sort(function (p, q) { return p - q; });
+      return app.shapes().filter(function (o) { const s = toScreen(V(o.pos[0], o.pos[1], o.pos[2])); return s[0] >= x[0] && s[0] <= x[1] && s[1] >= y[0] && s[1] <= y[1]; }).map(function (o) { return o.id; });
+    }
     function finish(e, cancelled) {
       const d = drag;
       if (!d) { return; }
-      drag = null; resizing = false;
+      drag = null; resizing = false; quiet = Date.now();
       tag.hidden = band.hidden = true;
+      if (marked.size) { marked.clear(); sync(); }
+      if (d.kind === "pen") {
+        const line = pen.now;
+        pen.now = null;
+        if (!cancelled && (!pen.fill || line.length > 3)) { pen.strokes.push(line.length > 1 ? tidyLine(line) : [line[0], line[0]]); }
+        app.drawn();
+      }
       if (d.kind === "handle" || d.kind === "move") { app.end(); }
       else if (d.kind === "wait" && !cancelled && d.then !== "pan") { if (d.hit || d.then === "orbit" || d.then === "band") { app.pick(d.hit ? d.hit.object.userData.id : null, d.add); } }
       else if (d.kind === "band" && e) {
-        const b = frame.getBoundingClientRect(), x = [d.x - b.left, e.clientX - b.left].sort(function (p, q) { return p - q; }), y = [d.y - b.top, e.clientY - b.top].sort(function (p, q) { return p - q; });
-        app.pickMany(app.shapes().filter(function (o) { const s = toScreen(V(o.pos[0], o.pos[1], o.pos[2])); return s[0] >= x[0] && s[0] <= x[1] && s[1] >= y[0] && s[1] <= y[1]; }).map(function (o) { return o.id; }), d.add);
+        app.pickMany(inBand(d, e), d.add);
       }
       draw();
     }
@@ -431,7 +554,7 @@
         const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 32), new THREE.LineBasicMaterial({ color: 0x10151d, transparent: true, opacity: 0.45 }));
         stage.add(mesh, edges);
         eye.position.set(-0.75, -1.7, 1.35);
-        if (type === "text") { eye.position.set(-0.25, -1.5, 1.9); }
+        if (type === "text" || core.ART[type]) { eye.position.set(-0.25, -1.5, 1.9); }
         eye.position.setLength(big * 2.15);
         eye.lookAt(0, 0, 0);
         renderer.render(stage, eye);
@@ -466,7 +589,10 @@
     canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); app.say("The 3D view stopped for a moment. Your shapes are safe: press Save if it does not come back."); });
     canvas.addEventListener("webglcontextrestored", draw);
 
-    return { sync: sync, draw: draw, resize: resize, setPlate: setPlate, pictures: pictures, fit: function () { fit(); }, reveal: reveal, box: boxFor, boxOfAll: boxOfAll,
+    return { sync: sync,
+      pen: function () { return pen; },
+      startPen: function (fill, width) { pen = { fill: fill, width: width, strokes: [], now: null }; frame.classList.add("c3-drawing"); draw(); },
+      stopPen: function () { pen = null; frame.classList.remove("c3-drawing"); draw(); }, draw: draw, resize: resize, setPlate: setPlate, pictures: pictures, fit: function () { fit(); }, reveal: reveal, box: boxFor, boxOfAll: boxOfAll,
       look: function (name) { cam.turn = VIEWS[name][0]; cam.tilt = VIEWS[name][1]; draw(); },
       zoom: function (k) { cam.far *= k; draw(); },
       inside: function (e) { const b = canvas.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; },

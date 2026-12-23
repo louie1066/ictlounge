@@ -77,6 +77,7 @@
       const list = picked();
       say(list.length > 1 ? list.length + " shapes selected. Press Group to join them." : list.length ? list[0].name + " selected." : "");
     },
+    drawn: function () { drawButtons(); },
     pickMany: function (ids, add) { if (!add && !many.checked) { chosen = new Set(); } ids.forEach(function (id) { chosen.add(id); }); refresh(); say(ids.length ? chosen.size + " shapes selected." : "No shapes in that box."); }
   };
 
@@ -97,7 +98,7 @@
   }
   function add(type, at) {
     if (!room(1)) { return null; }
-    const o = core.create(type), names = shapes.filter(function (s) { return s.type === type; }).length;
+    const o = core.create(type), first = o.name, names = shapes.filter(function (s) { return s.name.indexOf(first) === 0; }).length;
     if (names) { o.name += " " + (names + 1); }
     const place = at || freePlace(o);
     o.pos[0] = place[0]; o.pos[1] = place[1];
@@ -113,13 +114,61 @@
   }
   function lift(o, by) { o.pos[2] = core.tidy(o.pos[2] + by); }
 
+  // ---------- Free draw ----------
+  const drawBar = find("[data-drawbar]"), editBar = find("[data-editbar]"), kindBox = find("[data-drawkind]"), wideBox = find("[data-drawwidth]");
+  function startDraw() {
+    if (view.pen()) { return; }
+    chosen = new Set();
+    refresh();
+    view.startPen(kindBox.value === "fill", Number(wideBox.value) || 3);
+    view.look("top"); find("[data-view]").value = "top";
+    drawBar.hidden = false; editBar.hidden = true;
+    drawButtons();
+    frame.focus({ preventScroll: true });
+    say("Draw on the base plate with the left mouse button or your finger. Press Done to turn it into a 3D shape.");
+  }
+  function drawButtons() {
+    const pen = view.pen();
+    if (!pen) { return; }
+    button("undraw").disabled = button("drawdone").disabled = !pen.strokes.length;
+    wideBox.parentElement.hidden = pen.fill;
+    if (pen.strokes.length >= core.MAX_STROKES || pen.strokes.reduce(function (n, s) { return n + s.length; }, 0) > core.MAX_POINTS * 0.8) { say("This drawing is nearly full. Press Done, then start another one."); }
+  }
+  function endDraw(keep) {                // leaves drawing mode; keep = make the 3D shape
+    const pen = view.pen();
+    if (!pen) { return; }
+    let o = null;
+    if (keep && pen.strokes.length && room(1)) {
+      o = core.sketch(pen.strokes.slice(0, core.MAX_STROKES), pen.fill, pen.width);
+      if (!o) { say("That drawing is too small. Draw a bigger shape.", true); return; }
+    }
+    view.stopPen();
+    drawBar.hidden = true; editBar.hidden = false;
+    view.look("home"); find("[data-view]").value = "home";
+    if (!o) { say(""); return; }
+    const names = shapes.filter(function (s) { return s.name.indexOf(o.name) === 0; }).length;
+    if (names) { o.name += " " + (names + 1); }
+    change(function () { shapes.push(o); chosen = new Set([o.id]); });
+    view.reveal(o);
+    say("Your drawing is now a 3D shape. Change its height, colour or size like any other shape.");
+  }
+  function undraw() { view.pen().strokes.pop(); view.draw(); drawButtons(); }
+  kindBox.addEventListener("change", function () {
+    const pen = view.pen();
+    pen.fill = kindBox.value === "fill";
+    if (pen.fill) { pen.strokes = pen.strokes.filter(function (s) { return s.length > 2; }); }
+    view.draw(); drawButtons();
+  });
+  wideBox.addEventListener("input", function () { const v = parseFloat(wideBox.value); if (v > 0) { view.pen().width = core.clamp(v, 0.4, 50); view.draw(); } });
+
   const actions = {
+    undraw: undraw, drawdone: function () { endDraw(true); }, drawcancel: function () { endDraw(false); },
     new: function () {
       confirmLoss("Start a new design?").then(function (yes) { if (yes) { load([], "my-design", 200); say("New design. Press a shape to begin."); } });
     },
     open: function () { fileBox.click(); },
     save: function () {
-      const data = { app: "computelounge-3d-designer", version: 1, name: title, plate: plate, shapes: shapes };
+      const data = { app: "computelounge-3d-designer", version: 1, name: title, plate: plate, shapes: shapes, meshes: core.saveMeshes(shapes) };
       download(new Blob([JSON.stringify(data)], { type: "application/json" }), fileName() + ".json");
       savedAt = JSON.stringify(shapes);
       say("Saved as " + fileName() + ".json. Use Open to carry on later.");
@@ -202,13 +251,13 @@
     const file = fileBox.files[0];
     fileBox.value = "";
     if (!file) { return; }
-    if (/\.stl$/i.test(file.name)) { say("STL files cannot be opened here. Choose the .json file you made with Save.", true); return; }
-    if (file.size > 5e6) { say("That file is too big to be a design from this tool.", true); return; }
+    if (/\.stl$/i.test(file.name)) { addStl(file); return; }
+    if (file.size > 60e6) { say("That file is too big to be a design from this tool.", true); return; }
     let list, data;
     file.text().then(function (text) {
       data = JSON.parse(text);
       if (data.app !== "computelounge-3d-designer") { throw new Error("file"); }
-      list = core.clean(data.shapes);
+      list = core.clean(data.shapes, core.loadMeshes(data.meshes));
       return confirmLoss("Open " + file.name + "?");
     }).then(function (yes) {
       if (!yes) { return; }
@@ -216,8 +265,24 @@
         load(list, String(data.name || "my-design").slice(0, 60), data.plate);
         say("Opened " + file.name + ".");
       });
-    }).catch(function (e) { window.console.error(e); say("That file could not be opened. Choose a .json file that was saved from this tool.", true); });
+    }).catch(function (e) { window.console.error(e); say("That file could not be opened. Choose a .json file that was saved from this tool, or an STL file.", true); });
   });
+  const STL_PROBLEMS = {
+    file: "That file is not a working STL file.", big: "That STL file has too many triangles for this tool. The most it can open is 200,000.",
+    size: "That STL model is too big or too small. It must be between 0.1 mm and 2,000 mm.", gaps: "That STL model has gaps or crossed surfaces that could not be mended, so it cannot be opened here."
+  };
+  function addStl(file) {                 // an STL model is added to the design, so it can be joined to other shapes or cut
+    if (file.size > 60e6) { say(STL_PROBLEMS.big, true); return; }
+    if (!room(1)) { return; }
+    say("Opening " + file.name + "…");
+    file.arrayBuffer().then(function (buffer) { return new Promise(function (done) { setTimeout(function () { done(buffer); }, 30); }); }).then(function (buffer) {
+      const got = core.openStl(buffer, file.name.replace(/\.stl$/i, "").slice(0, 40) || "STL model"), place = freePlace(got.shape);
+      got.shape.pos[0] = place[0]; got.shape.pos[1] = place[1];
+      change(function () { shapes.push(got.shape); chosen = new Set([got.shape.id]); });
+      view.fit();
+      say("Added " + file.name + ": " + got.shape.size.map(function (v) { return round(v, 1); }).join(" × ") + " mm." + (got.filled ? " It had gaps in its surface, and these were closed. Check that it looks right." : ""));
+    }).catch(function (e) { window.console.warn(e); say(STL_PROBLEMS[e.message] || STL_PROBLEMS.file, true); });
+  }
   function loadFonts(list) {
     return Promise.all(core.fontsNeeded(list).map(function (name) {
       return fetch(new URL("cad-fonts/" + name + ".json", VENDOR)).then(function (r) { if (!r.ok) { throw new Error("font"); } return r.json(); }).then(function (d) { core.fonts[name] = d; });
@@ -307,7 +372,7 @@
     panelFor = key; live = [];
     const parts = [];
     if (list.length === 1) { oneShape(list[0].id, parts); }
-    if (list.length > 1) { parts.push(colours(list)); }
+    if (list.length > 1) { parts.push(make("h3", { className: "c3-title", textContent: list.length + " shapes selected" }), colours(list)); }
     if (list.length) { parts.push(aligner(list)); }
     parts.push(designPart());
     panel.replaceChildren.apply(panel, parts);
@@ -330,7 +395,14 @@
     parts.push(section("Size (mm)", names.map(function (n, i) { return numberBox(n, function () { return me().size[i]; }, side(i), small); })
       .concat(check("Keep the proportions", keepRatio, function (on) { keepRatio = on; }))));
     parts.push(colours([start]));
-    if (t && t.fields.length) {
+    if (start.type === "sketch") {
+      parts.push(section("Drawing", [pick("Kind", [["fill", "Filled"], ["line", "Line"]], start.params.fill ? "fill" : "line", function (v) {
+        let ok = true;
+        change(function () { ok = core.setParams(me(), { fill: v === "fill" }); });
+        if (!ok) { say("This line cannot be filled in.", true); }
+        panelFor = ""; fillPanel(picked());
+      })].concat(start.params.fill ? [] : [numberBox("Line thickness (mm)", function () { return me().params.width; }, function (v) { core.setParams(me(), { width: v }); }, { min: 0.4, max: 50 })])));
+    } else if (t && t.fields.length) {
       parts.push(section("Shape", t.fields.map(function (f) {
         return numberBox(f[1] + (f[5] ? " (" + f[5] + ")" : ""), function () { return me().params[f[0]]; }, function (v) { const c = {}; c[f[0]] = f[4] === 1 ? Math.round(v) : v; core.setParams(me(), c); }, { min: f[2], max: f[3], step: f[4] === 1 ? 1 : "any" });
       })));
@@ -450,7 +522,14 @@
   // ---------- Buttons, keys and full screen ----------
   root.addEventListener("click", function (e) {
     const b = e.target.closest("[data-do]");
-    if (b && view) { actions[b.dataset.do](); }
+    if (b && view) {
+      const name = b.dataset.do;
+      if (view.pen() && name === "undo") { if (view.pen().strokes.length) { undraw(); } }
+      else {
+        if (view.pen() && ["in", "out", "fit", "full", "undraw", "drawdone", "drawcancel"].indexOf(name) < 0) { endDraw(true); }   // a drawing is never lost by pressing another button
+        actions[name]();
+      }
+    }
     // After a mouse or touch press the 3D view gets the focus, so the arrow keys and shortcuts work straight away.
     if (e.detail && view && e.target.closest(".c3-btn, .c3-shape, .c3-item, .c3-colour") && !document.querySelector("dialog[open]")) { frame.focus({ preventScroll: true }); }
   });
@@ -475,6 +554,11 @@
     const ctrl = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(), inView = e.target === frame;
     const arrows = { arrowleft: [-1, 0, 0], arrowright: [1, 0, 0], arrowup: ctrl ? [0, 0, 1] : [0, 1, 0], arrowdown: ctrl ? [0, 0, -1] : [0, -1, 0] };
     let done = true;
+    if (view.pen()) {
+      if (k === "escape" && !document.fullscreenElement) { endDraw(false); } else if (k === "enter" && inView) { endDraw(true); } else if (ctrl && k === "z") { if (view.pen().strokes.length) { undraw(); } } else { return; }
+      e.preventDefault();
+      return;
+    }
     if (arrows[k] && inView && chosen.size) { nudge.apply(null, arrows[k]); }
     else if (ctrl && k === "z") { actions[e.shiftKey ? "redo" : "undo"](); }
     else if (ctrl && k === "y") { actions.redo(); }
@@ -495,9 +579,12 @@
 
   // ---------- Shape buttons: press to add, or drag into the view with a mouse ----------
   function shapeButtons() {
-    const pics = view.pictures(Object.keys(core.TYPES)), box = find("[data-shapes]");
-    Object.keys(core.TYPES).forEach(function (type) {
-      const b = make("button", { type: "button", className: "c3-shape" }, [make("img", { src: pics[type], alt: "", width: 56, height: 56, draggable: false }), make("span", { textContent: core.TYPES[type].label })]);
+    // The flat pictures come just before Text, which stays last with Free draw.
+    const types = Object.keys(core.TYPES).filter(function (t) { return !core.TYPES[t].unlisted && t !== "text"; }).concat(Object.keys(core.ART), "text");
+    const pics = view.pictures(types), box = find("[data-shapes]"), pencil = find("[data-drawstart]");
+    pencil.addEventListener("click", startDraw);
+    types.forEach(function (type) {
+      const b = make("button", { type: "button", className: "c3-shape" }, [make("img", { src: pics[type], alt: "", width: 56, height: 56, draggable: false }), make("span", { textContent: (core.TYPES[type] || core.ART[type]).label })]);
       let from = null, dragged = false;
       b.addEventListener("pointerdown", function (e) { dragged = false; from = e.pointerType === "mouse" && e.button === 0 ? [e.clientX, e.clientY] : null; if (from) { window.addEventListener("pointermove", carry); window.addEventListener("pointerup", stop); } });
       function stop() { from = null; window.removeEventListener("pointermove", carry); window.removeEventListener("pointerup", stop); }
@@ -505,6 +592,7 @@
         if (!from || !view.inside(e)) { return; }
         dragged = true;
         stop();
+        endDraw(true);
         begin();
         const g = view.ground(e), s = app.step() || 0.1, o = add(type, [Math.round(g[0] / s) * s, Math.round(g[1] / s) * s]);
         refresh();
@@ -512,12 +600,14 @@
       }
       b.addEventListener("click", function () {
         if (dragged) { dragged = false; return; }
+        endDraw(true);
         let o = null;
         change(function () { o = add(type); });
         if (o) { view.reveal(o); say(o.name + " added. Drag it to move it, or type its size in the boxes."); }
       });
-      box.append(b);
+      box.insertBefore(b, pencil);
     });
+    pencil.hidden = false;
   }
 
   // ---------- Start ----------
