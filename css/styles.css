@@ -1349,7 +1349,7 @@ html.js .print-btn {
   /* The search field slides out to the left over the hamburger and brand (they stay where they are
      underneath and show again when it closes). It stops at the left edge of the page column. */
   .search-box.is-open {
-    width: calc(100vw - 2 * var(--gutter) - 92px);   /* 92px = search and menu buttons, less the 8px overhang */
+    width: calc(100vw - 2 * var(--gutter) - 84px);   /* 84px = search and menu buttons, less 8px on each side, so the field covers the whole logo */
   }
 
   html.js .drawer {
@@ -1360,12 +1360,12 @@ html.js .print-btn {
     bottom: 0;
     left: 0;
     z-index: 40;
-    width: 100%;
-    max-width: 420px;
+    width: 86%;             /* leaves a strip of the darkened page on the right; tapping it closes the menu */
+    max-width: 380px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--bg);
-    border-right: 2px solid var(--border);
+    background: var(--surface);
+    box-shadow: 8px 0 32px rgba(2, 10, 20, 0.35);
     /* Off screen to the left. visibility keeps its links out of the tab order until it is open. */
     transform: translateX(-100%);
     visibility: hidden;
@@ -1386,7 +1386,7 @@ html.js .print-btn {
     bottom: 0;
     left: 0;
     z-index: 35;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(8, 15, 26, 0.72);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.4s ease, visibility 0s linear 0.4s;
@@ -1479,97 +1479,169 @@ html.js .print-btn {
   .drawer-nav {
     display: flex;
     flex-direction: column;
-    padding: 8px 0;
+    gap: 4px;
+    padding: 12px 10px 28px;
   }
+
+  /* Each main row has its own colour: --dc fills the icon square, --dc-ink is for text and lines
+     (a paler version in dark mode, below). */
+  .drawer-home, .drawer-group--info { --dc: #435d75; --dc-ink: #435d75; }
+  .drawer-group--courses { --dc: #1565c0; --dc-ink: #1565c0; }
+  .drawer-group--coding { --dc: #6d28d9; --dc-ink: #6d28d9; }
+  .drawer-group--skills { --dc: #107c41; --dc-ink: #0e6b38; }
+  .drawer-group--news { --dc: #c2410c; --dc-ink: #b03a0a; }
+  .drawer-group--blog { --dc: #be185d; --dc-ink: #be185d; }
+  .drawer-group--tools { --dc: #0f766e; --dc-ink: #0f6b64; }
+  .drawer-group--games { --dc: #8a5a00; --dc-ink: #7a5000; }
+  :root[data-theme="dark"] .drawer-home,
+  :root[data-theme="dark"] .drawer-group--info { --dc-ink: #cbd5e1; }
+  :root[data-theme="dark"] .drawer-group--courses { --dc-ink: #93c5fd; }
+  :root[data-theme="dark"] .drawer-group--coding { --dc-ink: #c4b5fd; }
+  :root[data-theme="dark"] .drawer-group--skills { --dc-ink: #86efac; }
+  :root[data-theme="dark"] .drawer-group--news { --dc-ink: #fdba74; }
+  :root[data-theme="dark"] .drawer-group--blog { --dc-ink: #f9a8d4; }
+  :root[data-theme="dark"] .drawer-group--tools { --dc-ink: #5eead4; }
+  :root[data-theme="dark"] .drawer-group--games { --dc-ink: #fcd34d; }
 
   .drawer-link {
     display: flex;
     align-items: center;
-    min-height: 54px;
-    padding: 0 var(--gutter);
-    border-bottom: 1px solid var(--border);
+    gap: 14px;
+    min-height: 56px;
+    padding: 8px 12px 8px 10px;
+    border-radius: 12px;
     color: var(--text);
-    font-size: 1.05rem;
-    letter-spacing: 0.05em;
+    font-size: 1.06rem;
+    font-weight: 600;
+    line-height: 1.3;
     text-decoration: none;
-    text-transform: uppercase;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  .drawer-link:hover,
-  .drawer-link:focus-visible {
-    color: var(--accent-cyan);
+  .drawer-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--dc);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 5px rgba(2, 10, 20, 0.2);
   }
 
-  .drawer-link[aria-current="page"] {
-    color: var(--accent-yellow);
+  .drawer-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  /* Groups in the phone menu: a <details> block whose title is a row with a + / minus sign, and
-     whose links are indented below it. */
-  .drawer-group-summary {
-    position: relative; /* the + sign is drawn from two bars placed against the right edge */
-    justify-content: space-between;
+  /* An open main row and its links sit on a faint wash of the row's colour. */
+  .drawer-group {
+    border-radius: 14px;
+    transition: background-color 0.25s ease;
+  }
+
+  .drawer-group[open]:not(.is-closing) {
+    background: color-mix(in srgb, var(--dc) 8%, transparent);
+  }
+
+  :root[data-theme="dark"] .drawer-group[open]:not(.is-closing) {
+    background: color-mix(in srgb, var(--dc) 24%, transparent);
+  }
+
+  .drawer-group[open]:not(.is-closing) > .drawer-group-summary,
+  .drawer-section[open]:not(.is-closing) > .drawer-section-summary {
+    color: var(--dc-ink);
+  }
+
+  /* The links inside a row hang from a thin line in the row's colour, under the middle of its icon. */
+  .drawer-list {
+    margin: 0 8px 0 28px;
+    padding: 0 0 0 8px;
+    border-left: 2px solid color-mix(in srgb, var(--dc-ink) 40%, transparent);
+  }
+
+  .drawer-group > .drawer-list { margin-bottom: 12px; }
+  .drawer-list .drawer-list { margin: 0 0 6px 12px; }
+
+  .drawer-sub {
+    min-height: 46px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .drawer-section-summary { font-weight: 600; }
+
+  .drawer-group-summary,
+  .drawer-section-summary {
+    scroll-margin: 12px 0;
     cursor: pointer;
     list-style: none;
   }
 
-  .drawer-group-summary::-webkit-details-marker {
+  .drawer-group-summary::-webkit-details-marker,
+  .drawer-section-summary::-webkit-details-marker {
     display: none;
   }
 
-  /* The + / minus sign is two bars. The horizontal bar stays still; the upright bar turns a quarter
-     turn to the left when the group opens, so it lies flat and the plus becomes a minus. */
-  .drawer-group-summary::before,
-  .drawer-group-summary::after {
+  /* The arrow on the right points down, and turns to point up while the row is open. */
+  .drawer-group-summary::after,
+  .drawer-section-summary::after {
     content: "";
-    position: absolute;
-    right: var(--gutter);
-    top: 50%;
-    width: 16px;
-    height: 2px;
-    border-radius: 1px;
-    background: currentColor;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin: -5px 4px 0 auto;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    opacity: 0.75;
+    transform: rotate(45deg);
+    transform-origin: 65% 65%;
   }
 
-  .drawer-group-summary::before {
-    transform: translateY(-50%);
-  }
+  .drawer-section-summary::after { width: 8px; height: 8px; }
 
-  .drawer-group-summary::after {
-    transform: translateY(-50%) rotate(90deg);
-  }
-
-  .drawer-group[open] > .drawer-group-summary::before {
-    transform: translateY(-50%) rotate(45deg);
-  }
-
-  .drawer-group[open] > .drawer-group-summary::after {
-    transform: translateY(-50%) rotate(135deg);
-  }
-
-  /* While a group slides shut, turn the bar back straight away (the open attribute is only
-     removed when the slide ends). */
-  .drawer-group.is-closing > .drawer-group-summary::before {
-    transform: translateY(-50%) rotate(0deg);
-  }
-
-  .drawer-group.is-closing > .drawer-group-summary::after {
-    transform: translateY(-50%) rotate(90deg);
+  .drawer-group[open]:not(.is-closing) > .drawer-group-summary::after,
+  .drawer-section[open]:not(.is-closing) > .drawer-section-summary::after {
+    transform: rotate(225deg);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .drawer-group-summary::before,
-    .drawer-group-summary::after {
-      transition: transform 0.25s ease;
-    }
+    .drawer-group-summary::after,
+    .drawer-section-summary::after { transition: transform 0.25s ease; }
   }
 
-  .drawer-sub {
-    padding-left: calc(var(--gutter) + 18px);
-    background: var(--surface);
-    font-size: 0.98rem;
+  @media (hover: hover) {
+    .drawer-link:hover { background: color-mix(in srgb, var(--dc-ink) 10%, transparent); }
   }
 
+  .drawer-link:active { background: color-mix(in srgb, var(--dc-ink) 16%, transparent); }
+  .drawer-link:focus-visible { outline: 2px solid var(--dc-ink); outline-offset: -2px; }
+
+  /* The page being read. */
+  .drawer-link[aria-current="page"] {
+    background: color-mix(in srgb, var(--dc-ink) 15%, transparent);
+    color: var(--dc-ink);
+    font-weight: 700;
+  }
+
+  .drawer-soon,
+  .drawer-soon:hover {
+    background: none;
+    color: var(--text-muted);
+    font-style: italic;
+    cursor: default;
+  }
+
+  /* Site Information is set apart from the learning sections above it. */
+  .drawer-group--info { margin-top: 10px; }
 }
 
 @media (max-width: 359.98px) {
@@ -2589,11 +2661,6 @@ ol li::marker { color: #EF5D15; }
   }
 }
 
-/* Phone menu: nested sections and their topics. */
-.drawer-section-summary { cursor: pointer; list-style: none; }
-.drawer-section-summary::-webkit-details-marker { display: none; }
-.drawer-topic { padding-left: calc(var(--gutter) + 34px); }
-
 /* ---------- Unit box and body text size (v159) ---------- */
 /* The "In this unit" box uses the subheading font of the page, is centred, and its links use body size. */
 .unit-box {
@@ -2632,47 +2699,9 @@ ol li::marker { color: #EF5D15; }
 /* The new logo has white lettering on a transparent background, so it sits directly on the blue header. */
 .brand { background: none; padding: 0; }
 
-/* ---------- Unit box text and phone menu sections (v160) ---------- */
+/* ---------- Unit box text (v160) ---------- */
 /* Under the "In this unit" heading: body size, not bold. */
 .unit-name { font-size: 1.05rem; font-weight: 400; }
-
-/* Phone menu: the sections (Theory, Practical, Year 7...) get the same animated + / minus sign as the courses,
-   and the rows are a little shorter so the menu has less empty space. */
-.drawer-section { margin: 0; padding: 0; }
-.drawer-section-summary {
-  position: relative;
-  justify-content: space-between;
-  min-height: 46px;
-}
-.drawer-section-summary::before,
-.drawer-section-summary::after {
-  content: "";
-  position: absolute;
-  right: var(--gutter);
-  top: 50%;
-  width: 16px;
-  height: 2px;
-  background: currentColor;
-}
-.drawer-section-summary::before { transform: translateY(-50%); }
-.drawer-section-summary::after { transform: translateY(-50%) rotate(90deg); }
-.drawer-section[open] > .drawer-section-summary::before { transform: translateY(-50%) rotate(45deg); }
-.drawer-section[open] > .drawer-section-summary::after { transform: translateY(-50%) rotate(135deg); }
-@media (prefers-reduced-motion: no-preference) {
-  .drawer-section-summary::before,
-  .drawer-section-summary::after { transition: transform 0.25s ease; }
-}
-.drawer-topic { min-height: 44px; }
-
-/* Phone menu: each course sits inside the Courses group, so its links are indented one step further than
-   the course row. Course row 18px, its sections and "All" link 34px, topics 50px (from the gutter). */
-.drawer-course .drawer-sub { padding-left: calc(var(--gutter) + 34px); }
-.drawer-course .drawer-topic { padding-left: calc(var(--gutter) + 50px); }
-.drawer-course > .drawer-section-summary { padding-left: calc(var(--gutter) + 18px); }
-/* Phone menu: the PDF tool groups sit inside "PDF Tools". Each group name is indented like a course section (34px),
-   and its tool links one step further (50px). Placed after the rules above so it wins. */
-.drawer-tools-group .drawer-sub { padding-left: calc(var(--gutter) + 50px); }
-.drawer-tools-group > .drawer-section-summary { padding-left: calc(var(--gutter) + 34px); }
 
 /* ---------- v161: numbered sections, end of topic bar, unit cards ---------- */
 :root { --info-heading: #7dd3fc; }                 /* information headings, dark mode (10.7:1 on the dark background) */
@@ -4908,9 +4937,6 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
   html.js .nav-tool:hover .nav-tool-blurb, html.js .nav-tool:focus-visible .nav-tool-blurb { color: inherit; }
   html.js .nav-group-panel--tools > .nav-chip:last-child { grid-column: 1 / -1; text-align: center; font-weight: 700; }
 }
-/* Phone menu: a small heading above each group of tools. */
-.drawer-heading { margin: 0; padding: 12px var(--gutter) 4px calc(var(--gutter) + 16px); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--text-muted); }
 /* Tools landing page: an icon beside each tool in its group's card. */
 .tool-entry { display: flex; align-items: flex-start; gap: 14px; }
 .tool-ico--big { width: 40px; height: 40px; margin-top: 2px; padding: 8px; box-sizing: border-box; color: var(--title); border: 2px solid var(--border); border-radius: 8px; background: var(--surface); }
@@ -8698,7 +8724,6 @@ button.pv-chip { cursor: pointer; }
 /* Computer Skills menu: a course that is not built yet */
 .nav-tool--soon { opacity: 0.7; cursor: default; }
 .nav-tool--soon:hover { background: none; }
-.drawer-soon { display: block; color: var(--text-muted); font-style: italic; cursor: default; }
 
 /* Video Converter (tools/video-converter.html): a film reel turns while its film strip runs into a green MP4 file.
    The still picture (reduced motion) shows the reel, the strip and the file. */
