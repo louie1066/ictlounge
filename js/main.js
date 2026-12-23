@@ -933,7 +933,6 @@ document.addEventListener("click", function (event) {
     button.type = "button";
     button.className = "clamp-toggle";
     button.hidden = true;
-    button.textContent = "+";
     button.setAttribute("aria-label", "Show more");
     button.setAttribute("aria-expanded", "false");
     lead.parentNode.insertBefore(button, lead.nextSibling);
@@ -956,7 +955,6 @@ document.addEventListener("click", function (event) {
     };
     button.addEventListener("click", function () {
       expanded = !expanded;
-      button.textContent = expanded ? "\u2212" : "+";
       button.setAttribute("aria-label", expanded ? "Show less" : "Show more");
       button.setAttribute("aria-expanded", expanded ? "true" : "false");
       updateLead();
