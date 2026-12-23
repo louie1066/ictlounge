@@ -8424,6 +8424,11 @@ def main():
     for page_file in OUT_DIR.rglob("*.html"):
         finish_page_images(page_file)
 
+    # Cloudflare serves files by their exact name (html_handling "none" in wrangler.jsonc), so each folder address needs a
+    # line that shows its index.html, plus one that adds a missing end slash. GitHub Pages ignores this file.
+    folders = sorted(f.parent.relative_to(OUT_DIR).as_posix() for f in OUT_DIR.rglob("index.html") if f.parent != OUT_DIR)
+    write(OUT_DIR / "_redirects", "/ /index.html 200\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders))
+
     fill_site_stats(OUT_DIR)   # counts the finished pages, so it runs last (after alt text is finalised)
 
     print(f"Built {len(guides)} guide(s) and {page_count} page(s) plus search index and sitemap in {OUT_DIR.name}/" + (" (PREVIEW: includes drafts, do not upload)" if preview else ""))

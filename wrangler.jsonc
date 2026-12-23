@@ -1,0 +1,17 @@
+{
+  // Cloudflare settings for computelounge.com. Published by the "cloudflare" job in .github/workflows/pages.yml.
+  "name": "computelounge",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true, // test address: computelounge.<account>.workers.dev
+  "assets": {
+    "directory": "./build",
+    "html_handling": "none", // keep every address exactly as it is now (/news/2026-11-15.html); folders are handled by build/_redirects
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"] // only the view counter runs code; everything else is a free static file
+  },
+  "d1_databases": [
+    // The workflow finds (or creates) this database by name and fills in its id.
+    { "binding": "DB", "database_name": "computelounge-views", "database_id": "DATABASE_ID" }
+  ]
+}
