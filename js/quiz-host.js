@@ -107,8 +107,8 @@
 
   /* ---------- Flight map: ships fly up as they score, and the class fills one fuel tank together ---------- */
   function map(m) {
-    const end = m.n + 1 >= m.total, top = Math.max(1, ...m.board.map((p) => p.score)), goal = Math.max(top, m.total * 150), high = (s) => Math.max(0, Math.min(1, s / goal));
-    show('<div class="bq-map"><div class="bq-sky"><span class="bq-moon" aria-hidden="true"></span><ol class="bq-lanes">' + m.board.map((p, i) => '<li><span class="bq-climb" style="--from:' + high(before[p.id] || 0) + ";--to:" + high(p.score) + '">' + BQ.ship(p.ship) + (p.streak > 2 ? '<i class="bq-streak">' + p.streak + " in a row</i>" : "") + "</span><b>" + (i + 1) + ". " + esc(p.name) + "</b><small>" + p.score + "</small></li>").join("") + "</ol></div>" +
+    const end = m.n + 1 >= m.total, top = Math.max(1, ...m.board.map((p) => p.score)), goal = Math.max(top, m.total * 1500), high = (s) => Math.max(0, Math.min(1, s / goal));
+    show('<div class="bq-map"><div class="bq-sky"><span class="bq-moon" aria-hidden="true"></span><ol class="bq-lanes">' + m.board.map((p, i) => '<li><span class="bq-climb" style="--from:' + high(before[p.id] || 0) + ";--to:" + high(p.score) + '">' + BQ.ship(p.ship) + (p.streak > 2 ? '<i class="bq-streak">' + p.streak + " in a row</i>" : "") + "</span><b>" + (i + 1) + ". " + esc(p.name) + "</b><small>" + BQ.points(p.score) + "</small></li>").join("") + "</ol></div>" +
       '<aside class="bq-tank"><h2>Class fuel</h2><div class="bq-tank-tube" role="img" aria-label="' + Math.round(m.fuel * 100) + ' percent of answers right. The mission needs ' + Math.round(m.mission * 100) + ' percent."><i style="--to:' + m.fuel + '"></i><span style="bottom:' + m.mission * 100 + '%">Moon</span></div><p><b>' + Math.round(m.fuel * 100) + "%</b> of answers right</p></aside></div>", "map",
       '<button type="button" class="bq-btn bq-btn--plain" data-stop' + (end ? " hidden" : "") + '>Finish early</button><button type="button" class="bq-btn bq-btn--go" data-main>' + (end ? "Final launch" : "Next question") + "</button>");
     m.board.forEach((p) => { before[p.id] = p.score; });
@@ -121,7 +121,7 @@
     finalData = m; const won = m.fuel >= m.mission, played = m.questions.filter((q) => q.played), n = m.results.length;
     const hard = played.map((q, i) => ({ q: q, i: i })).filter((x) => x.q.right < n).sort((a, b) => a.q.right - b.q.right).slice(0, 3);
     show('<div class="bq-final ' + (won ? "is-won" : "is-lost") + '"><div class="bq-launch" aria-hidden="true"><span class="bq-moon"></span><span class="bq-rocket">' + BQ.ship(0) + '</span></div><h2 class="bq-mission">' + (won ? "Mission complete!" : "So close to the Moon!") + "</h2><p>The class got " + Math.round(m.fuel * 100) + "% of answers right. " + (won ? "That is enough fuel to reach the Moon." : "The Moon needs " + Math.round(m.mission * 100) + "%. Try again to get there.") + "</p>" +
-      '<ol class="bq-podium">' + m.results.slice(0, 3).map((p, i) => '<li class="bq-p' + (i + 1) + '">' + BQ.ship(p.ship) + "<b>" + esc(p.name) + "</b><span>" + p.score + '</span><i>' + BQ.place(i + 1) + "</i></li>").join("") + "</ol>" +
+      '<ol class="bq-podium">' + m.results.slice(0, 3).map((p, i) => '<li class="bq-p' + (i + 1) + '">' + BQ.ship(p.ship) + "<b>" + esc(p.name) + "</b><span>" + BQ.points(p.score) + '</span><i>' + BQ.place(i + 1) + "</i></li>").join("") + "</ol>" +
       (hard.length ? '<section class="bq-hard"><h3>Worth going over again</h3><ul>' + hard.map((x) => "<li><b>" + x.q.right + " of " + n + " right</b> " + esc(x.q.q) + "<br>Answer: " + esc(x.q.options[x.q.correct]) + "</li>").join("") + "</ul></section>" : "") + "</div>", "end",
       '<button type="button" class="bq-btn bq-btn--plain" data-save>Download the results</button><button type="button" class="bq-btn bq-btn--go" data-main>Close the game</button>');
     press("[data-save]", save); press("[data-main]", quit);
