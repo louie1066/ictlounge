@@ -2,7 +2,7 @@
 """Section pictures for Logic Gates Basic (images/logic-course/section-N-*.svg). Edit and re-run; never hand-edit the SVGs.
 Add one picture with each new section."""
 from section_pics_lib import *
-from make_logic_diagrams import circuit, gate, lamp, rocket, wire, ON, OFF
+from make_logic_diagrams import circuit, gate, lamp, rocket, split_circuit, wire, ON, OFF
 
 c = Course("logic-course")
 
@@ -45,5 +45,24 @@ p.path("M350 70a18 18 0 0 1 22 -24a24 24 0 0 1 45 3a17 17 0 0 1 4 33H359a15 15 0
 for s in rocket(240, 12, .86) + circuit("(C AND W) AND (NOT L)", 60, 206, 1.55, row=45, gap=30, sw=3.2, size=28)[0]:
     p.raw(s)
 c.add(3, "section-3-rocket.svg", p)
+
+# 4 Bigger Circuits: the escape room door and its lock, four gates
+p = Pic("A lab door that swings open to a sunny garden, with a red alarm light and a lever. Below it is its lock: L and NOT A go into an AND gate, A and C go into another AND gate, and an OR gate joins them to give X")
+p.rect(186, 8, 112, 146, ("#7dd3fc", INK), 3)
+p.rect(188, 118, 108, 34, ("#4ade80", "#4ade80"), 0)
+p.circle(268, 36, 13, ("#facc15", "#a16207"))
+p.path("M226 122V92", "#92400e", sw=6)
+p.circle(226, 80, 18, ("#16a34a", INK))
+p.path("M186 8L150 24V170L186 154Z", INK, "#94a3b8", 3)
+p.circle(158, 98, 5, ("#facc15", INK))
+p.path("M70 66a22 22 0 0 1 44 0z", INK, "#dc2626", 3)
+p.rect(64, 66, 56, 10, (INK, INK), 2)
+p.path("M58 40l-14 -9M92 32V16M126 40l14 -9", "#dc2626", sw=5)
+p.rect(352, 62, 38, 62, ("#475569", INK), 6)
+p.path("M371 86L402 116", INK, sw=9)
+p.circle(405, 119, 9, ("#ef4444", INK))
+for s in split_circuit("(L AND (NOT A)) OR (A AND C)", 50, 184, 0.84, ins=["L", "A", "C"], room=440, sw=3.2, size=26)[0]:
+    p.raw(s)
+c.add(4, "section-4-escape-door.svg", p)
 
 c.patch()

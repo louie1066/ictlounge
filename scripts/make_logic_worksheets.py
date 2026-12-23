@@ -9,11 +9,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.sync_api import sync_playwright   # noqa: E402
-from make_logic_diagrams import circuit, gate, tt, text   # noqa: E402
+from make_logic_diagrams import circuit, gate, split_circuit, tt, text   # noqa: E402
 from make_logic_section1 import LC   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "logic-course"
 INK = "#111827"
+
+
+ORDER = {"(NOT M) AND (B OR (NOT D))": ["M", "B", "D"], "((A AND B) OR C) AND (NOT A)": ["C", "B", "A"]}   # where the letters sit, so that wires do not cross
 
 
 def pic(parts, w, h, scale=1.0):
@@ -28,13 +31,16 @@ def symbol(kind, name=False, a="", b="", x="", scale=1.0):
 
 def table(expr, done, work=()):
     ins = len(set(re.findall(r"\b[A-Z]\b", expr)))
-    n, rows, cw, rh = ins + len(work) + 1, 2 ** ins, *((35, 26) if len(work) > 1 else (40, 26) if work else (46, 31))
+    n, rows, cw, rh = ins + len(work) + 1, 2 ** ins, *((30, 23) if len(work) > 2 else (35, 26) if len(work) > 1 else (40, 26) if work else (46, 31))
     grey = {"#bfdbfe": "#e5e7eb", "#dbeafe": "#ffffff", "#e2e8f0": "#e5e7eb", "#ddd6fe": "#e5e7eb", "#ede9fe": "#ffffff"}
     return pic([re.sub("#bfdbfe|#dbeafe|#e2e8f0|#ddd6fe|#ede9fe", lambda m: grey[m.group()], p) for p in tt(expr, 2, 2, cw=cw, rh=rh, size=18, blank=not done, work=work)], cw * n + 4, rh * (rows + 1) + 4)
 
 
 def drawing(expr, w=212, h=100):
-    """A circuit of two or three gates as an exam drawing (Section 2 on)."""
+    """A circuit of two or more gates as an exam drawing (Section 2 on)."""
+    if len(re.findall("AND|OR|NOT", expr)) > 3 or len(re.findall(r"\b[A-Z]\b", expr)) > len(set(re.findall(r"\b[A-Z]\b", expr))):   # one input goes to many gates (Section 4)
+        parts, right, _, low, _, _ = split_circuit(expr, -14, 10, 0.75, sw=2.4, size=22, name=False, ink=INK, ins=ORDER.get(expr))
+        return f'<svg viewBox="0 0 {right + 4:.0f} {low + 10:.0f}" width="{w}" height="{h}" font-family="Arial, Helvetica, sans-serif">{"".join(parts)}</svg>'
     n, nots = len(re.findall(r"\b[A-Z]\b", expr)), expr.count("NOT")
     parts, right, _ = circuit(expr, 12, 16 if n == 3 else 24 if nots == 2 else 30, 0.85 if n == 3 and nots else 0.95, row=32 if n == 3 and nots else 28 if n == 3 else 46 if nots == 2 else 36, gap=16, sw=2, size=17, ink=INK)
     k = max(right + 6, w)
@@ -87,7 +93,21 @@ SHEETS = {1: {
                 ["A \u201cFree\u201d sign is on when there is no car in the space and no cone in the space.", ["C = 1 when a car is in the space.", "N = 1 when a cone is in the space."], "(NOT C) AND (NOT N)"]],
     "mistake": {"text": "Leo tests a circuit with 8 rows. He writes: \u201cSeven rows are right and one row is wrong. So my circuit is correct.\u201d What is wrong?",
                 "options": ["Every row must be right. One wrong row means that the circuit has a mistake.", "He needs only four rows, because the circuit has three inputs.",
-                            "He must change the expected output in the wrong row.", "Nothing is wrong. Most of the rows are right."]}}}
+                            "He must change the expected output in the wrong row.", "Nothing is wrong. Most of the rows are right."]}},
+          4: {
+    "write": ["(A OR B) AND (NOT (A AND B))", "(A AND B) OR (B AND C)", "((A AND B) OR C) AND (NOT A)"],
+    "outputs": [["(1 OR 0) AND (NOT (1 AND 0))", 1], ["(1 OR 1) AND (NOT (1 AND 1))", 0], ["((0 OR 1) AND 1) OR (NOT 1)", 1], ["(0 AND (NOT 1)) OR (1 AND 0)", 0], ["(NOT 1) AND (1 OR (NOT 0))", 0], ["((0 AND 1) OR 1) AND (NOT 0)", 1]],
+    "tables": [{"expr": "(A AND B) OR (NOT (A OR B))", "work": ["A AND B", "A OR B", "NOT (A OR B)"]}, {"expr": "(A AND B) OR (B AND C)", "work": ["A AND B", "B AND C"]}, {"expr": "((A AND B) OR C) AND (NOT A)", "work": ["A AND B", "(A AND B) OR C", "NOT A"]}],
+    "words": [["A dot where one wire splits is a", ".", ["junction", "lamp", "gate"]],
+              ["A small circuit inside a bigger circuit is a", ".", ["sub-circuit", "truth table", "symbol"]],
+              ["Circuits that give the same output in every row are", ".", ["equivalent", "broken", "opposite"]],
+              ["Two of three votes is a", ".", ["majority", "junction", "column"]]],
+    "stories": [["A night light turns on when the main light is not on, and the baby cries or the door is not closed.", ["B = 1 when the baby cries.", "D = 1 when the door is closed.", "M = 1 when the main light is on."], "(NOT M) AND (B OR (NOT D))"],
+                ["Two friends play \u201cdo not laugh\u201d. There is a winner when one of them laughs, but not both.", ["J = 1 when Jo laughs.", "K = 1 when Kai laughs."], "(J OR K) AND (NOT (J AND K))"],
+                ["A toy machine works with a coin and a red token, or with a coin and a green token. Can you do it with only two gates?", ["C = 1 when there is a coin.", "G = 1 when there is a green token.", "R = 1 when there is a red token."], "C AND (G OR R)"]],
+    "mistake": {"text": "Zara has two circuits. She writes: \u201cThey have different gates, so they cannot be equivalent.\u201d What is wrong?",
+                "options": ["Different gates can give the same output. She must compare every row of the two truth tables.", "Equivalent circuits must have the same number of gates. She must count them.",
+                            "Only circuits with a NOT gate can be equivalent. She must add one.", "Nothing is wrong. Different gates always give different outputs."]}}}
 
 
 def sheet_html(q, done):
@@ -112,7 +132,7 @@ def sheet_html(q, done):
                     f'<div class="draw">{drawn if done else "<small>Draw the circuit here.</small>"}</div></div></div>')
     return f'''{first}<div class="three">{names}</div>
 <h2>2. Work out the output</h2><ol class="cols{" cols--two" if len(q["outputs"][0][0]) > 16 else ""}" type="a">{sums}</ol>
-<h2>3. Fill in {"columns P, Q and X" if working > 1 else "columns P and X" if working else "column X"}</h2><div class="three">{tables}</div>
+<h2>3. Fill in {"the working columns and column X" if working > 2 else "columns P, Q and X" if working > 1 else "columns P and X" if working else "column X"}</h2><div class="three">{tables}</div>
 <h2>4. Finish the sentences</h2><ol type="a">{words}</ol>
 <h2 class="new">5. Read the story. Write the expression and draw the circuit</h2>{stories}
 <h2>6. Find the mistake</h2><p>{q["mistake"]["text"]}</p>{line(q["mistake"]["options"][0] if done else "", done)}{"" if done else line("", False)}'''
@@ -136,7 +156,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         g = b.new_page()
-        for number, title in ((1, "One Gate at a Time"), (2, "Pairs"), (3, "Threes")):
+        for number, title in ((1, "One Gate at a Time"), (2, "Pairs"), (3, "Threes"), (4, "Bigger Circuits")):
             (LC / f"worksheet-{number}.json").write_text(json.dumps(SHEETS[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             for done, end in ((False, "worksheet"), (True, "answers")):
                 g.set_content(page(number, title, sheet_html(SHEETS[number], done), done))

@@ -163,13 +163,22 @@ def solution(answer):
     return long_solution(answer) if " " in answer else [f"Join the dot of {answer} to the dot of X."]
 
 
-def build(title, html, answer, hint, gates=("AND", "OR", "NOT"), start=None, steps=None, most=1, order=None, **more):
-    """A circuit to build ("start": a circuit with a mistake to fix)."""
+def glitch(says):
+    """Glitch, our own small gremlin who breaks circuits: put this first in the html of a "find the mistake" task. js/logic-course.js catches him when the
+    circuit is right. says: his line, plain text."""
+    return ('<div class="lb-glitch" data-lb-glitch><img src="../images/logic-course/glitch-loose.svg" width="84" height="84" alt="Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.">'
+            f"<p><strong>Glitch was here!</strong> \u201c{says}\u201d</p></div>")
+
+
+def build(title, html, answer, hint, gates=("AND", "OR", "NOT"), start=None, steps=None, most=1, order=None, scene=None, **more):
+    """A circuit to build ("start": a circuit with a mistake to fix). scene: a live picture from js/logic-scenes.js."""
     logic = {"inputs": sorted(set(re.findall(r"\b[A-Z]\b", answer))), "outputs": ["X"], "gates": list(gates), "answer": answer}
     if start:
         logic["start"] = start
     if order:   # where the switches sit, so that wires do not cross
         logic["order"] = list(order)
+    if scene:
+        logic["scene"] = scene
     checks = [{"type": "joined", "label": "Has a wire at every dot", "fail": "A part has no wire."},
               {"type": "output", "label": "Gives the right output in every row", "fail": "A row is wrong."}]
     if gates:

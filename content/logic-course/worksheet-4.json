@@ -1,0 +1,133 @@
+{
+ "write": [
+  "(A OR B) AND (NOT (A AND B))",
+  "(A AND B) OR (B AND C)",
+  "((A AND B) OR C) AND (NOT A)"
+ ],
+ "outputs": [
+  [
+   "(1 OR 0) AND (NOT (1 AND 0))",
+   1
+  ],
+  [
+   "(1 OR 1) AND (NOT (1 AND 1))",
+   0
+  ],
+  [
+   "((0 OR 1) AND 1) OR (NOT 1)",
+   1
+  ],
+  [
+   "(0 AND (NOT 1)) OR (1 AND 0)",
+   0
+  ],
+  [
+   "(NOT 1) AND (1 OR (NOT 0))",
+   0
+  ],
+  [
+   "((0 AND 1) OR 1) AND (NOT 0)",
+   1
+  ]
+ ],
+ "tables": [
+  {
+   "expr": "(A AND B) OR (NOT (A OR B))",
+   "work": [
+    "A AND B",
+    "A OR B",
+    "NOT (A OR B)"
+   ]
+  },
+  {
+   "expr": "(A AND B) OR (B AND C)",
+   "work": [
+    "A AND B",
+    "B AND C"
+   ]
+  },
+  {
+   "expr": "((A AND B) OR C) AND (NOT A)",
+   "work": [
+    "A AND B",
+    "(A AND B) OR C",
+    "NOT A"
+   ]
+  }
+ ],
+ "words": [
+  [
+   "A dot where one wire splits is a",
+   ".",
+   [
+    "junction",
+    "lamp",
+    "gate"
+   ]
+  ],
+  [
+   "A small circuit inside a bigger circuit is a",
+   ".",
+   [
+    "sub-circuit",
+    "truth table",
+    "symbol"
+   ]
+  ],
+  [
+   "Circuits that give the same output in every row are",
+   ".",
+   [
+    "equivalent",
+    "broken",
+    "opposite"
+   ]
+  ],
+  [
+   "Two of three votes is a",
+   ".",
+   [
+    "majority",
+    "junction",
+    "column"
+   ]
+  ]
+ ],
+ "stories": [
+  [
+   "A night light turns on when the main light is not on, and the baby cries or the door is not closed.",
+   [
+    "B = 1 when the baby cries.",
+    "D = 1 when the door is closed.",
+    "M = 1 when the main light is on."
+   ],
+   "(NOT M) AND (B OR (NOT D))"
+  ],
+  [
+   "Two friends play “do not laugh”. There is a winner when one of them laughs, but not both.",
+   [
+    "J = 1 when Jo laughs.",
+    "K = 1 when Kai laughs."
+   ],
+   "(J OR K) AND (NOT (J AND K))"
+  ],
+  [
+   "A toy machine works with a coin and a red token, or with a coin and a green token. Can you do it with only two gates?",
+   [
+    "C = 1 when there is a coin.",
+    "G = 1 when there is a green token.",
+    "R = 1 when there is a red token."
+   ],
+   "C AND (G OR R)"
+  ]
+ ],
+ "mistake": {
+  "text": "Zara has two circuits. She writes: “They have different gates, so they cannot be equivalent.” What is wrong?",
+  "options": [
+   "Different gates can give the same output. She must compare every row of the two truth tables.",
+   "Equivalent circuits must have the same number of gates. She must count them.",
+   "Only circuits with a NOT gate can be equivalent. She must add one.",
+   "Nothing is wrong. Different gates always give different outputs."
+  ]
+ }
+}
