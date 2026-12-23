@@ -74,8 +74,8 @@ def plain(expr, table=False, **more):
     return {"expr": expr, "mode": "plain", "table": table, **more}
 
 
-def only_table(expr):
-    return {"expr": expr, "mode": "table"}
+def only_table(expr, **more):
+    return {"expr": expr, "mode": "table", **more}
 
 
 def learn(title, html, **more):
@@ -94,16 +94,60 @@ def fill(ask, lines, extra, explain):
     return {"type": "fill", "title": "Fill in the blanks", "ask": ask, "code": lines, "extra": extra, "explain": explain}
 
 
-def table(ask, expr, explain, given=0, **more):
-    return {"type": "table", "ask": ask, "table": {"expr": expr, "given": given}, "explain": explain, **more}
+def table(ask, expr, explain, given=0, work=None, work_given=False, **more):
+    """work: the working columns, such as ["A AND B"]. work_given: they are filled in already, so only X is asked."""
+    spec = {"expr": expr, "given": given, **({"work": work} if work else {}), **({"workGiven": True} if work_given else {})}
+    return {"type": "table", "ask": ask, "table": spec, "explain": explain, **more}
 
 
 def an(gate):
     return ("an " if gate[0] in "AO" else "a ") + gate
 
 
+def tree(expr):
+    """"NOT (A AND B)" as ("NOT", ("AND", "A", "B")). Mixed gates always have brackets, so there is no order to work out."""
+    words = re.findall(r"[A-Z]+|[()]", expr)
+
+    def part():
+        w = words.pop(0)
+        if w == "NOT":
+            return ("NOT", part())
+        if w == "(":
+            t = whole()
+            words.pop(0)
+            return t
+        return w
+
+    def whole():
+        a = part()
+        while words and words[0] in ("AND", "OR"):
+            a = (words.pop(0), a, part())
+        return a
+    return whole()
+
+
+def gates_in(t):
+    """The gates of a tree, in the order to build them."""
+    return [] if isinstance(t, str) else [g for kid in t[1:] for g in gates_in(kid)] + [t]
+
+
+def long_solution(answer):
+    """The help ladder for two or more gates. Gates of the same kind are numbered as on the board: AND gate 1, AND gate 2."""
+    order, names, lines = gates_in(tree(answer)), {}, []
+    for g in order:
+        same = [x for x in order if x[0] == g[0]]
+        names[g] = f"{g[0]} gate {same.index(g) + 1}" if len(same) > 1 else f"the {g[0]} gate"
+    for g in order:
+        again = [x for x in order[:order.index(g)] if x[0] == g[0]]
+        lines.append(f"Tap {g[0]} to add {'another' if again else an(g[0])[:-len(g[0]) - 1]} {g[0]} gate.")
+        kids = [k if isinstance(k, str) else names[k] for k in g[1:]]
+        lines.append(f"Join {' and '.join(kids)} to {names[g]}.")
+    lines.append(f"Join {names[order[-1]]} to X.")
+    return [f"{k}. {x}" for k, x in enumerate(lines, 1)]
+
+
 def solution(answer):
-    """The help ladder for a circuit of one gate, one move on each line."""
+    """The help ladder for a circuit, one move on each line."""
     m = re.fullmatch(r"([A-Z]) (AND|OR) ([A-Z])", answer)
     if m:
         a, gate, b = m.groups()
@@ -111,14 +155,16 @@ def solution(answer):
     m = re.fullmatch(r"NOT ([A-Z])", answer)
     if m:
         return ["1. Tap NOT to add a NOT gate.", f"2. Join the dot of {m.group(1)} to the NOT gate.", "3. Join the NOT gate to X."]
-    return [f"Join the dot of {answer} to the dot of X."]
+    return long_solution(answer) if " " in answer else [f"Join the dot of {answer} to the dot of X."]
 
 
-def build(title, html, answer, hint, gates=("AND", "OR", "NOT"), start=None, steps=None, most=1, **more):
+def build(title, html, answer, hint, gates=("AND", "OR", "NOT"), start=None, steps=None, most=1, order=None, **more):
     """A circuit to build ("start": a circuit with a mistake to fix)."""
     logic = {"inputs": sorted(set(re.findall(r"\b[A-Z]\b", answer))), "outputs": ["X"], "gates": list(gates), "answer": answer}
     if start:
         logic["start"] = start
+    if order:   # where the switches sit, so that wires do not cross
+        logic["order"] = list(order)
     checks = [{"type": "joined", "label": "Has a wire at every dot", "fail": "A part has no wire."},
               {"type": "output", "label": "Gives the right output in every row", "fail": "A row is wrong."}]
     if gates:

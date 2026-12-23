@@ -98,6 +98,12 @@ ok(oks(res(loose)) === "0000" && /OR gate has no wires/.test(res(loose)[0].messa
 ok(L.join(L.fromExpression("(A AND B) OR C", ["A", "B", "C"], ["X"]), "g2", "g1", 0) !== "", "a loop is refused");
 ["", "{}", "[]", '{"g":[["g1","AND",1,2]],"w":[["g1","g1",0]]}', '{"g":[["x","AND",1,2]],"w":[]}', '{"g":[],"w":[["A","Z",0]]}', '{"g":[],"w":[["X","X",0]]}'].forEach(s => ok(L.read(s, ["A", "B"], ["X"]) === null, "bad saved work is refused: " + s));
 
+// Working columns: P is left out when it is an input, and X is written with P
+const work = (t, w, ins) => L.workLines(parse(t), L.workList(w, ins)).join("; ");
+ok(work("NOT (A AND B)", ["A AND B"], ["A", "B"]) === "P = A AND B; X = NOT P", "working column P");
+ok(work("(A OR B) AND (NOT C)", ["A OR B", "NOT C"], ["A", "B", "C"]) === "P = A OR B; Q = NOT C; X = P AND Q", "working columns P and Q");
+ok(work("(P AND W) AND (NOT L)", ["P AND W"], ["L", "P", "W"]) === "Q = P AND W; X = Q AND (NOT L)", "P is an input, so the column is Q");
+
 // --- 4. 4000 circuits built at random, as a learner might: gates added, joined, moved and deleted in any order
 let seed = 7;
 const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % k; };
@@ -126,6 +132,10 @@ fs.readdirSync(dir).filter(f => /^(section|notes)-\d+\.json$/.test(f)).forEach(f
     ok(!run(g.start ? L.fromExpression(g.start, g.inputs, g.outputs) : L.newCircuit(g.inputs, g.outputs)), f + " " + name + ": the starter must fail");
     ok(run(L.fromExpression(g.answer, g.inputs, g.outputs)), f + " " + name + ": the answer must pass");
     ok(L.inputsIn(g.answer).join() === g.inputs.join(), f + " " + name + ": the inputs are the ones in the answer");
+  });
+  JSON.stringify(d, (k, v) => {   // every working column is a gate inside its circuit
+    if (v && v.work) { const gates = window.LogicExpression.collect(parse(v.expr)).parts.map(p => L.expression(p.node, false)); v.work.forEach(w => ok(gates.slice(0, -1).includes(w), f + ": " + w + " is not a gate in the middle of " + v.expr)); }
+    return v;
   });
   console.log(f + ": " + tasks.length + " circuit tasks");
 });

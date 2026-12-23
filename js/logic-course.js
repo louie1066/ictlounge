@@ -22,13 +22,17 @@
      "logic": { "inputs": ["A", "B"], "outputs": ["X"], "gates": ["AND", "OR", "NOT"], "start": "A OR B", "answer": "A AND B" }
      "gates"   the gates on the buttons
      "start"   the circuit on the board at the beginning, as an expression. Leave it out for switches and a lamp with no gates
+     "order"   ["K", "C", "G"]: where the switches sit, from top to bottom, so that wires do not cross. The truth table stays in A to Z order
      "wires"   "square" for right angles. Leave it out for curved wires
      "answer"  what the circuit must do. It is also the solution for the help ladder
    For any other step: "circuit": { "expr": "A AND B", "mode": "live", "table": true }. The inputs come from the expression.
      "mode"    "live" (switches work, the default), "predict" (fixed at "at": {"A": 1, "B": 0}, the lamp shows ? until the question is
                right, then the switches work), "plain" (letters and symbols only, as in an exam paper) or "table" (only the truth table)
      "unnamed" true hides the names on the gates. "mystery": true hides the gate itself, so the learner has to test it
-   For a table step: "table": { "expr": "A OR B", "given": 1 }. "given" rows are filled in already.
+     "work"    ["A AND B"]: working columns in the truth table, named P, Q, R in this order. The same letter is written at the gate's output
+     "order"   as above
+   For a table step: "table": { "expr": "A OR B", "given": 1 }. "given" rows are filled in already. "work" adds working columns to fill in,
+   and "workGiven": true fills them in for the learner.
    Checks: joined (no loose parts), output (every row is right), gates ("max": n), given (the circuit is exactly the answer; A AND B or
    B AND A). Each has "label", as in the other courses. */
 (function () {
@@ -214,6 +218,22 @@
       out.push(v);
     }
     return out;
+  }
+
+  // Working columns: the output of each gate in the middle, named P, Q, R. A letter that is an input already is left out.
+  function workList(texts, inputs) {
+    var names = ["P", "Q", "R", "S", "T"].filter(function (n) { return inputs.indexOf(n) < 0; });
+    return (texts || []).map(function (t, k) { return { name: names[k], tree: parse(t), text: expression(parse(t), false) }; });
+  }
+  function withWork(tree, work, inside) {   // the expression with P in place of the part that P stands for: X = NOT P
+    var w = work.filter(function (x) { return x.text === expression(tree, false); })[0];
+    if (w) { return w.name; }
+    if (tree.input) { return tree.input; }
+    var t = tree.op === "NOT" ? "NOT " + withWork(tree.a, work, true) : withWork(tree.a, work, true) + " " + tree.op + " " + withWork(tree.b, work, true);
+    return inside ? "(" + t + ")" : t;
+  }
+  function workLines(tree, work) {   // ["P = A AND B", "X = NOT P"]
+    return work.map(function (w, k) { return w.name + " = " + withWork(w.tree, work.slice(0, k)); }).concat(["X = " + withWork(tree, work)]);
   }
 
   /* ---------- 3. A circuit from an expression ---------- */
@@ -664,6 +684,7 @@
       c.parts.forEach(drawPart);
       if (!fixed) { c.parts.forEach(drawDots); }   // on top of every part, so a dot is never covered
       if (bits.checked && (!fixed || mode === "live")) { gatesOf(c).forEach(drawBits); }
+      if (o.work && o.work.length) { gatesOf(c).forEach(drawName); }
       rubber = svg("path", { "class": "lb-rubber", d: "" }, board);
       showWhy();
       showPop();
@@ -722,6 +743,10 @@
       }
       inputsOf(p).forEach(function (i, pin) { bit(map.x[p.id], pinY(p, pin) + (pin ? 14 : -14), i.value); });
       bit(map.x[p.id] + W.gate - 3, midY(p) - 15, valueOf(c, p.id, values));
+    }
+    function drawName(p) {   // P, Q or R under the output of a gate that has a working column
+      var text = expression(treeOf(c, p.id), false), w = o.work.filter(function (x) { return x.text === text; })[0];
+      if (w) { svg("text", { x: map.x[p.id] + W.gate, y: midY(p) + 20, "class": "lb-work-name" }, board, w.name); }
     }
     function inputsOf(p) {   // { name, value } for each input. The value is null when it is not known yet
       var l = [];
@@ -940,31 +965,25 @@
       p.appendChild(elx("code", null, o + " = " + expression(treeOf(c, o), false)));
       wrap.appendChild(p);
     });
-    var t = elx("table", "lesson-table tt-table"), head = elx("tr"), th = elx("thead"), tb = elx("tbody");
-    t.setAttribute("aria-label", "Truth table for your circuit");
-    inputs.concat(outputs).forEach(function (n, k) { var h = elx("th", k < inputs.length ? "tt-in" : "tt-out" + (k === inputs.length ? " tt-first" : ""), n); h.scope = "col"; head.appendChild(h); });
-    th.appendChild(head);
-    rowsOf(inputs).forEach(function (v) {
-      var tr = elx("tr");
-      inputs.forEach(function (n) { tr.appendChild(elx("td", "tt-in", v[n])); });
-      outputs.forEach(function (o, k) { var x = valueOf(c, o, v); tr.appendChild(elx("td", "tt-out" + (k ? "" : " tt-first") + (x ? " tt-one" : ""), x)); });
-      tb.appendChild(tr);
-    });
-    t.appendChild(th);
-    t.appendChild(tb);
-    wrap.appendChild(t);
+    var middle = outputs.length > 1 ? [] : gatesOf(c).sort(function (a, b) { return a.col - b.col || a.row - b.row; }).slice(0, -1);   // the last gate gives X
+    var work = middle.length > 3 ? [] : workList(middle.map(function (g) { return expression(treeOf(c, g.id), false); }), inputs);
+    if (work.length) { wrap.appendChild(workNote(treeOf(c, outputs[0]), work)); }
+    wrap.appendChild(truthTable(inputs, function (v, k, name) {
+      var w = work.filter(function (x) { return x.name === name; })[0], x = w ? LE.evaluate(w.tree, v) : valueOf(c, name, v);
+      return elx("td", w ? "lb-work" : "tt-out" + (name === outputs[0] ? " tt-first" : "") + (x ? " tt-one" : ""), x);
+    }, "Truth table for your circuit", work, outputs).table);
     return wrap;
   }
 
   /* The task editor used by js/py-course.js. kit: its helpers (el, progress, saveProgress, reveal, revealFinish).
      opts: { code (the learner's work), task: { logic, checks }, taskId, onPass }. */
   function makeEditor(mount, opts, kit) {
-    var task = opts.task, L = { inputs: task.logic.inputs, outputs: task.logic.outputs || ["X"], gates: task.logic.gates || ["AND", "OR", "NOT"], answer: task.logic.answer };
+    var task = opts.task, L = { inputs: task.logic.inputs, outputs: task.logic.outputs || ["X"], gates: task.logic.gates || ["AND", "OR", "NOT"], answer: task.logic.answer }, places = task.logic.order || L.inputs;
     var box = mount.closest("[data-pc-task]"), beforeReset = null;
-    function start() { return task.logic.start ? fromExpression(task.logic.start, L.inputs, L.outputs) : newCircuit(L.inputs, L.outputs); }
+    function start() { return task.logic.start ? fromExpression(task.logic.start, places, L.outputs) : newCircuit(places, L.outputs); }
     function keep(text, now) { kit.progress.code[opts.taskId] = text; kit.saveProgress(!now); }
-    var saved = opts.code ? read(opts.code, L.inputs, L.outputs) : null;
-    var bd = buildBoard(mount, { inputs: L.inputs, outputs: L.outputs, gates: L.gates, wires: task.logic.wires, circuit: saved || start(), onChange: function (text) {
+    var saved = opts.code ? read(opts.code, places, L.outputs) : null;
+    var bd = buildBoard(mount, { inputs: places, outputs: L.outputs, gates: L.gates, wires: task.logic.wires, circuit: saved || start(), onChange: function (text) {
       keep(text);
       undoReset.hidden = true;
       clear();
@@ -980,7 +999,7 @@
     result.tabIndex = -1;
     var resetRow = kit.el("p", "pc-reset-row");
     var undoReset = button("py-linkbtn", "Undo reset", function () {
-      bd.set(read(beforeReset, L.inputs, L.outputs));
+      bd.set(read(beforeReset, places, L.outputs));
       keep(beforeReset, true);
       undoReset.hidden = true;
       bd.say("Your circuit is back.");
@@ -1034,8 +1053,8 @@
     if (box) {
       box.wdPage = {
         get: function () { return write(bd.circuit()); },
-        set: function (v) { bd.set(read(v, L.inputs, L.outputs) || start()); keep(write(bd.circuit()), true); },
-        solve: function () { bd.replace(fromExpression(L.answer, L.inputs, L.outputs)); keep(write(bd.circuit()), true); }
+        set: function (v) { bd.set(read(v, places, L.outputs) || start()); keep(write(bd.circuit()), true); },
+        solve: function () { bd.replace(fromExpression(L.answer, places, L.outputs)); keep(write(bd.circuit()), true); }
       };
     }
 
@@ -1062,16 +1081,20 @@
 
   function inputsIn(expr) { return LE.collect(parse(expr)).inputs; }
 
-  // A truth table. rows: what to put in the output column (a function of the row's values and its number)
-  function truthTable(inputs, cell, label) {
+  // A truth table: inputs, then working columns, then outputs. cell(values, row number, column name) makes each box after the inputs
+  function truthTable(inputs, cell, label, work, outputs) {
     var t = elx("table", "lesson-table tt-table lb-table"), head = elx("tr"), th = elx("thead"), tb = elx("tbody"), rows = [];
+    var names = (work || []).map(function (w) { return w.name; }), outs = outputs || ["X"];
     t.setAttribute("aria-label", label);
-    inputs.concat(["X"]).forEach(function (n, k) { var h = elx("th", k < inputs.length ? "tt-in" : "tt-out tt-first", n); h.scope = "col"; head.appendChild(h); });
+    function heading(n, cls) { var h = elx("th", cls, n); h.scope = "col"; head.appendChild(h); }
+    inputs.forEach(function (n) { heading(n, "tt-in"); });
+    names.forEach(function (n) { heading(n, "lb-work"); });
+    outs.forEach(function (n, k) { heading(n, "tt-out" + (k ? "" : " tt-first")); });
     th.appendChild(head);
     rowsOf(inputs).forEach(function (v, k) {
       var tr = elx("tr");
       inputs.forEach(function (n) { tr.appendChild(elx("td", "tt-in", v[n])); });
-      tr.appendChild(cell(v, k));
+      names.concat(outs).forEach(function (n) { tr.appendChild(cell(v, k, n)); });
       tb.appendChild(tr);
       rows.push({ tr: tr, values: v });
     });
@@ -1079,24 +1102,45 @@
     t.appendChild(tb);
     return { table: t, rows: rows };
   }
-  function outCell(tree) {
-    return function (v) { var x = LE.evaluate(tree, v); return elx("td", "tt-out tt-first" + (x ? " tt-one" : ""), x); };
+  function valueIn(tree, work, v, name) {   // the right value for column P, Q, R or X
+    var w = work.filter(function (x) { return x.name === name; })[0];
+    return LE.evaluate(w ? w.tree : tree, v);
+  }
+  function outCell(tree, work) {
+    return function (v, k, name) { var x = valueIn(tree, work, v, name); return elx("td", name === "X" ? "tt-out tt-first" + (x ? " tt-one" : "") : "lb-work", x); };
+  }
+  function workNote(tree, work) {   // what each letter stands for
+    var p = elx("p", "lb-work-note");
+    workLines(tree, work).forEach(function (t) { p.appendChild(elx("code", null, t)); p.appendChild(DOC.createTextNode(" ")); });
+    return p;
+  }
+  // The boxes to fill in, one for each row and column. Adds { b, want } to cells
+  function askCell(tree, work, inputs, cells, onChange, given) {
+    return function (v, k, name) {
+      var x = valueIn(tree, work, v, name), td = elx("td", name === "X" ? "tt-out tt-first" : "lb-work");
+      if (given && given(k, name)) { td.textContent = x; return td; }
+      var b = bitBox(inputs.map(function (n) { return n + " = " + v[n]; }).join(", ") + ". " + name + " is ", onChange);
+      cells.push({ b: b, want: String(x) });
+      td.appendChild(b);
+      return td;
+    };
   }
 
   function initCircuit(box) {
-    var o = JSON.parse(box.getAttribute("data-lb-circuit")), tree = parse(o.expr), inputs = inputsIn(o.expr), mode = o.mode || "live", tt = null, bd = null;
+    var o = JSON.parse(box.getAttribute("data-lb-circuit")), tree = parse(o.expr), inputs = inputsIn(o.expr), mode = o.mode || "live", tt = null, bd = null, work = workList(o.work, inputs);
     box.textContent = "";
     box.classList.add("is-ready");
     function mark(v) {   // the row that matches the switches
       if (tt) { tt.rows.forEach(function (r) { var on = mode === "live" && inputs.every(function (n) { return r.values[n] === v[n]; }); r.tr.classList.toggle("lg-now", on); if (on) { r.tr.setAttribute("aria-current", "true"); } else { r.tr.removeAttribute("aria-current"); } }); }
     }
     if (mode !== "table") {
-      bd = buildBoard(box, { inputs: inputs, outputs: ["X"], gates: [], wires: o.wires || (mode === "plain" ? "square" : ""), circuit: fromExpression(o.expr, inputs, ["X"]), mode: mode, at: o.at,
-        unnamed: o.unnamed, mystery: o.mystery, why: gatesIn(tree) > 0 && mode !== "plain", onFlip: mark });
+      bd = buildBoard(box, { inputs: o.order || inputs, outputs: ["X"], gates: [], wires: o.wires || (mode === "plain" ? "square" : ""), circuit: fromExpression(o.expr, o.order || inputs, ["X"]), mode: mode, at: o.at,
+        unnamed: o.unnamed, mystery: o.mystery, work: work, why: gatesIn(tree) > 0 && mode !== "plain", onFlip: mark });
     }
     if (o.table || mode === "table") {
-      tt = truthTable(inputs, outCell(tree), "Truth table" + (o.unnamed || o.mystery || mode === "table" ? "" : " for " + expression(tree, false)));
+      tt = truthTable(inputs, outCell(tree, work), "Truth table" + (o.unnamed || o.mystery || mode === "table" ? "" : " for " + expression(tree, false)), work);
       var side = elx("div", "lb-side");
+      if (work.length) { side.appendChild(workNote(tree, work)); }
       side.appendChild(tt.table);
       box.appendChild(side);
       if (bd) { box.classList.add("has-table"); }
@@ -1132,17 +1176,14 @@
 
   // The truth table. kit: el and reveal (js/py-course.js). feedback: the step's feedback box
   function fillTable(box, feedback, onPass, kit) {
-    var o = JSON.parse(box.getAttribute("data-lb-table")), tree = parse(o.expr), inputs = inputsIn(o.expr), cells = [], tries = 0;
+    var o = JSON.parse(box.getAttribute("data-lb-table")), tree = parse(o.expr), inputs = inputsIn(o.expr), cells = [], tries = 0, work = workList(o.work, inputs);
     box.textContent = "";
-    var tt = truthTable(inputs, function (v, k) {
-      var x = LE.evaluate(tree, v), td = elx("td", "tt-out tt-first");
-      if (k < (o.given || 0)) { td.textContent = x; return td; }
-      var b = bitBox(inputs.map(function (n) { return n + " = " + v[n]; }).join(", ") + ". X is ", function () { if (!check.hidden) { feedback.hidden = true; } });
-      cells.push({ b: b, want: String(x) });
-      td.appendChild(b);
-      return td;
-    }, "Truth table to fill in");
-    box.appendChild(elx("p", "lb-table-how", "Tap a box in column X. It changes from empty to 0, then to 1."));
+    var tt = truthTable(inputs, askCell(tree, work, inputs, cells, function () { if (!check.hidden) { feedback.hidden = true; } }, function (k, name) {
+      return k < (o.given || 0) || (o.workGiven && name !== "X");
+    }), "Truth table to fill in", work);
+    var asked = (o.workGiven ? [] : work.map(function (w) { return w.name; })).concat(["X"]);
+    if (work.length) { box.appendChild(workNote(tree, work)); }
+    box.appendChild(elx("p", "lb-table-how", (asked.length > 1 ? "Fill in column " + asked[0] + " first. " : "") + "Tap a box" + (asked.length > 1 ? "" : " in column X") + ". It changes from empty to 0, then to 1."));
     box.appendChild(tt.table);
     var row = elx("p", "quiz-buttons"), check = button("quiz-button", "Check", go), showBtn = button("quiz-button pdf-secondary", "Show the answers", function () {
       cells.forEach(function (c) { c.b.setBit(c.want); });
@@ -1229,11 +1270,19 @@
     }
     var ABC = "abcdef";
 
-    var list = part("Name each gate", "lb-q-list--symbols");
-    q.names.forEach(function (gate, k) {
+    var list;
+    if (q.names) { list = part("Name each gate", "lb-q-list--symbols"); }
+    (q.names || []).forEach(function (gate, k) {
       var item = add(list, ABC[k]), c = item.put(elx("div", "lb-live"));
       c.setAttribute("data-lb-circuit", JSON.stringify({ expr: gate === "NOT" ? "NOT A" : "A " + gate + " B", mode: "plain", unnamed: true }));
       choices(item, ["AND", "OR", "NOT"], gate);
+    });
+
+    if (q.match) { list = part("Which expression matches the circuit?", "lb-q-list--wide"); }
+    (q.match || []).forEach(function (m, k) {   // [right expression, two wrong ones]; shown in A to Z order
+      var item = add(list, ABC[k]), c = item.put(elx("div", "lb-live"));
+      c.setAttribute("data-lb-circuit", JSON.stringify({ expr: m[0], mode: "plain" }));
+      choices(item, m.slice().sort(), m[0], true);
     });
 
     list = part("Work out the output", "lb-q-list--three");
@@ -1246,17 +1295,14 @@
       item.show = function () { b.setBit(String(o[1])); };
     });
 
-    list = part("Fill in column X", "lb-q-list--three");
-    q.tables.forEach(function (expr, k) {
-      var item = add(list, ABC[k]), tree = parse(expr), ins = inputsIn(expr), cells = [];
+    var working = q.tables.some(function (t) { return t.work; });   // a table is an expression, or { expr, work } with working columns
+    list = part(working ? "Fill in columns P and X" : "Fill in column X", working ? "lb-q-list--wide" : "lb-q-list--tables");
+    q.tables.forEach(function (t, k) {
+      var expr = t.expr || t, item = add(list, ABC[k]), tree = parse(expr), ins = inputsIn(expr), cells = [], work = workList(t.work, ins);
       item.put(elx("p", "lb-sum", "X = " + expr));
       var wrap = item.put(elx("div", "lb-fill"));
-      wrap.appendChild(truthTable(ins, function (v) {
-        var td = elx("td", "tt-out tt-first"), b = bitBox(ins.map(function (i) { return i + " = " + v[i]; }).join(", ") + ". X is ", changed(item));
-        cells.push({ b: b, want: String(LE.evaluate(tree, v)) });
-        td.appendChild(b);
-        return td;
-      }, "Truth table for X = " + expr).table);
+      if (work.length) { wrap.appendChild(workNote(tree, work)); }
+      wrap.appendChild(truthTable(ins, askCell(tree, work, ins, cells, changed(item)), "Truth table for X = " + expr, work).table);
       item.get = function () { return cells.map(function (c) { return c.b.textContent || "-"; }).join(""); };
       item.set = function (v) { cells.forEach(function (c, i) { c.b.setBit(/[01]/.test(String(v)[i]) ? String(v)[i] : ""); }); };
       item.empty = function () { return /^-+$/.test(item.get()); };
@@ -1376,7 +1422,7 @@
 
   var api = { initTable: initTable, inputsIn: inputsIn, colour: function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }, editor: makeEditor, buildBoard: buildBoard,
     newCircuit: newCircuit, addGate: addGate, join: join, removePart: removePart, settle: settle, read: read, write: write, valueOf: valueOf, treeOf: treeOf, expression: expression,
-    fromExpression: fromExpression, looseEnd: looseEnd, wrongRow: wrongRow, runChecks: runChecks, rowsOf: rowsOf, reason: reason, shortReason: shortReason, layout: layout, drawGate: drawGate };
+    fromExpression: fromExpression, looseEnd: looseEnd, wrongRow: wrongRow, runChecks: runChecks, rowsOf: rowsOf, workList: workList, workLines: workLines, reason: reason, shortReason: shortReason, layout: layout, drawGate: drawGate };
   window.LogicCourse = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

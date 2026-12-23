@@ -27,14 +27,15 @@ def board(level, title, text, answer, *explain, **more):
     start = {"logic": b["logic"], "checks": b["checks"]}
     if more.get("circuit"):
         start["circuit"] = more["circuit"]
-    return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": plain(answer, table=True), "explain": points(*explain)}
+    return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": plain(answer, table=True, **({"work": more["work"]} if more.get("work") else {})), "explain": points(*explain)}
 
 
 def fill_in(level, title, text, expr, *explain, **more):
-    start = {"table": {"expr": expr}}
+    work = {"work": more["work"]} if more.get("work") else {}
+    start = {"table": {"expr": expr, **work}}
     if more.get("circuit"):
         start["circuit"] = more["circuit"]
-    return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": only_table(expr), "explain": points(*explain)}
+    return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": only_table(expr, **work), "explain": points(*explain)}
 
 
 def save_notes(number, title, summary, concepts):

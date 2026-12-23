@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The circuit for X = A OR (NOT B). Input A goes straight to the OR gate and does not change. Input B goes through a NOT gate first, so it becomes the opposite.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The NOT gate changes B only</text>
+  <text x="60" y="162.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="60" y="280.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M84.7 268.0H128.2" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M127.2 268.0H168.8" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M288.4 268.0H330.0" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(132.4 203.0) scale(2.6)" fill="#ffffff" stroke="#1e293b" stroke-width="1.54" stroke-linejoin="round"/>
+  <circle cx="278.0" cy="268.0" r="10.4" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <text x="202.60000000000002" y="276.84" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <path d="M84.7 150.0H345.8V183.0H367.8" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M329.5 268.0H345.8V235.0H367.8" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M366.8 183.0H409.7" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M366.8 235.0H409.7" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M533.2 209.0H569.6" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(372.0 144.0) scale(2.6)" fill="#ffffff" stroke="#1e293b" stroke-width="1.54" stroke-linejoin="round"/>
+  <text x="463.0" y="217.84" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text x="593.0" y="221.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <text x="336.0" y="306.0" font-size="32" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">P</text>
+  <text x="176" y="128" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">A does not change</text>
+  <text x="176" y="354" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">B becomes the opposite</text>
+  <rect x="20" y="384" width="290" height="62" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="165" y="424" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">P = NOT B</text>
+  <rect x="330" y="384" width="290" height="62" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="475" y="424" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = A OR P</text>
+</svg>

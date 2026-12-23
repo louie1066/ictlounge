@@ -6434,7 +6434,7 @@ def load_pycourse(slug):
                 if step.get("remember") and not (isinstance(step["remember"], list) and 1 <= len(step["remember"]) <= 4):
                     sys.exit(f"{where}: \"remember\" is a list of 1 to 4 short points")
                 if course["lang"] == "logic":   # Logic Gates: circuits, truth tables and tasks need an expression the script can read
-                    logic, spec = step.get("logic") or {}, [step[k].get("expr") for k in ("circuit", "table") if isinstance(step.get(k), dict)]
+                    logic, spec = step.get("logic") or {}, [x for k in ("circuit", "table") if isinstance(step.get(k), dict) for x in [step[k].get("expr")] + step[k].get("work", [])]
                     if step["type"] == "code" and not (logic.get("inputs") and logic.get("answer") and step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: a circuit task needs \"logic\" (with inputs and answer), \"checks\" and \"solution\"")
                     if step["type"] == "table" and not (step.get("table") and step.get("ask") and step.get("explain")):

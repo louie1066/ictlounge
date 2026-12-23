@@ -1,0 +1,139 @@
+{
+ "match": [
+  [
+   "(NOT A) AND B",
+   "NOT (A AND B)",
+   "A AND (NOT B)"
+  ],
+  [
+   "NOT (A OR B)",
+   "(NOT A) OR B",
+   "A OR (NOT B)"
+  ],
+  [
+   "A AND (B OR C)",
+   "(A AND B) OR C",
+   "(A OR B) AND C"
+  ]
+ ],
+ "outputs": [
+  [
+   "NOT (1 AND 0)",
+   1
+  ],
+  [
+   "(NOT 1) AND 1",
+   0
+  ],
+  [
+   "NOT (0 OR 0)",
+   1
+  ],
+  [
+   "0 OR (NOT 1)",
+   0
+  ],
+  [
+   "(1 AND 0) OR 1",
+   1
+  ],
+  [
+   "0 AND (1 OR 1)",
+   0
+  ]
+ ],
+ "tables": [
+  {
+   "expr": "NOT (A OR B)",
+   "work": [
+    "A OR B"
+   ]
+  },
+  {
+   "expr": "A AND (NOT B)",
+   "work": [
+    "NOT B"
+   ]
+  },
+  {
+   "expr": "(A AND B) OR C",
+   "work": [
+    "A AND B"
+   ]
+  }
+ ],
+ "words": [
+  [
+   "The output of a gate in the middle goes in a",
+   "column.",
+   [
+    "working",
+    "input",
+    "final"
+   ]
+  ],
+  [
+   "The part of an expression to work out first is in",
+   ".",
+   [
+    "brackets",
+    "column X",
+    "the last row"
+   ]
+  ],
+  [
+   "A truth table with three inputs has",
+   "rows.",
+   [
+    "8",
+    "4",
+    "6"
+   ]
+  ],
+  [
+   "In binary order, the row after 011 is",
+   ".",
+   [
+    "100",
+    "101",
+    "010"
+   ]
+  ]
+ ],
+ "stories": [
+  [
+   "A phone screen is on when the phone is not locked and someone holds it.",
+   [
+    "H = 1 when someone holds it.",
+    "L = 1 when it is locked."
+   ],
+   "H AND (NOT L)"
+  ],
+  [
+   "A freezer beeps when the lid and the drawer are not both closed.",
+   [
+    "D = 1 when the drawer is closed.",
+    "L = 1 when the lid is closed."
+   ],
+   "NOT (D AND L)"
+  ],
+  [
+   "A school gate opens with a card or a code, but only on a school day.",
+   [
+    "C = 1 when the card is right.",
+    "N = 1 when the code number is right.",
+    "S = 1 when it is a school day."
+   ],
+   "(C OR N) AND S"
+  ]
+ ],
+ "mistake": {
+  "text": "Mia writes: “(A AND B) OR C and A AND (B OR C) are the same, because they use the same gates.” What is wrong?",
+  "options": [
+   "The brackets change the order. When only C is 1, the first gives 1 and the second gives 0.",
+   "The brackets change the letters. The second circuit does not use A.",
+   "The gates are different. The second circuit has two OR gates.",
+   "Nothing is wrong. They give the same output in every row."
+  ]
+ }
+}

@@ -31,8 +31,16 @@
   },
   {
    "number": 2,
+     "picture": {"src": "logic-course/section-2-treasure-chest.svg", "width": 480, "height": 340,
+                 "alt": "An open treasure chest full of gold coins. Below it is its lock: K and C go into an OR gate, and the result and G go into an AND gate that gives X"},
    "title": "Pairs",
-   "summary": "Join two gates together, use three inputs and learn why brackets matter."
+   "summary": "Join two gates together, use three inputs and learn why brackets matter.",
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "worksheet": {
+    "online": "worksheet-2.json", "file": "logic-course/section-2-worksheet.pdf",
+    "answer": "logic-course/section-2-answers.pdf"
+   }
   },
   {
    "number": 3,
