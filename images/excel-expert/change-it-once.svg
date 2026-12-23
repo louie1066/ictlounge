@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One change in the Name Manager, from 0.02 to 0.03. Arrows go to five cells, and all of them show the new price</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One change, five new prices</text>
+  <rect x="20" y="130" width="270" height="210" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="155" y="168" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Name Manager</text>
+  <text x="155" y="212" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">FRAMEPRICE</text>
+  <text x="155" y="266" font-size="26" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">... *0.02)</text>
+  <path d="M154 258H219" stroke="#dc2626" stroke-width="4"/>
+  <text x="155" y="312" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">... *0.03)</text>
+  <rect x="420" y="76" width="200" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="466" y="113" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">40</text>
+  <path d="M494 104H530" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="576" y="114" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">60</text>
+  <path d="M296 200L410 104" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="420" y="144" width="200" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="466" y="181" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">24</text>
+  <path d="M494 172H530" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="576" y="182" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">36</text>
+  <path d="M296 218L410 172" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="420" y="212" width="200" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="466" y="249" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">96</text>
+  <path d="M494 240H530" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="576" y="250" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">144</text>
+  <path d="M296 236L410 240" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="420" y="280" width="200" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="466" y="317" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">70</text>
+  <path d="M494 308H530" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="576" y="318" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">105</text>
+  <path d="M296 254L410 308" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="420" y="348" width="200" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="466" y="385" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">12</text>
+  <path d="M494 376H530" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="576" y="386" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">18</text>
+  <path d="M296 272L410 376" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="320" y="452" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You do not touch the formulas in the cells</text>
+</svg>

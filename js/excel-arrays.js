@@ -32,7 +32,7 @@
   var RANGES = { SUM: "+r", AVERAGE: "+r", MIN: "+r", MAX: "+r", COUNT: "+r", COUNTA: "+r", AND: "+r", OR: "+r", MAXA: "+r", COUNTBLANK: "r", SUBTOTAL: "s+r",
     COUNTIF: "rs", SUMIF: "rsr", AVERAGEIF: "rsr", COUNTIFS: "+rs", SUMIFS: "r+rs", AVERAGEIFS: "r+rs", MAXIFS: "r+rs", MINIFS: "r+rs",
     VLOOKUP: "srss", HLOOKUP: "srss", XLOOKUP: "srrsss", MATCH: "srs", INDEX: "rss", LOOKUP: "srr", FILTER: "rrs", TRANSPOSE: "r",
-    SORT: "rsss", SORTBY: "r+rs", UNIQUE: "rss" };
+    SORT: "rsss", SORTBY: "r+rs", UNIQUE: "rss", WORKDAY: "ssr", NETWORKDAYS: "ssr" };
   var CELLS_ONLY = /^(COUNTIF|SUMIF|AVERAGEIF|COUNTIFS|SUMIFS|AVERAGEIFS|MAXIFS|MINIFS|COUNTBLANK|SUBTOTAL)$/;   // Excel takes only cells of the sheet here, not worked-out arrays
   var PASSES = 20, MOST = 100000;
   var drawn = Math.floor(Math.random() * 1e9);   // changes with F9, and each time the page opens
@@ -125,6 +125,7 @@
     function lift(list, fn) { return list.some(isArr) ? each(list, fn) : fn(list); }
     function call(n) {
       if (ARRAYS.indexOf(n.name) !== -1) { return give(n); }
+      if (/^(NET)?WORKDAYS?$/.test(n.name) && n.args.slice(0, 2).some(function (a) { return a.type === "range" || a.type === "spill"; })) { throw new X.XlError("#VALUE!"); }   // Excel takes one date here, not a range
       var args = n.args.map(function (a, i) {
         if (a.type === "blank") { return a; }
         if (kind(n.name, i) === "s") { return safe(a); }

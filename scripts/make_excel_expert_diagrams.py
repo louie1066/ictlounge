@@ -703,9 +703,209 @@ def section_3b():
     write("random-order-of-names.svg", svg(alt, parts))
 
 
+def month(x, y, days, w=84, h=74, heads=True):
+    """A row of days from a calendar. days: [(weekday, number, colour, line under it)]"""
+    out = []
+    for k, (wd, n, col, under) in enumerate(days):
+        cx = x + k * (w + 6)
+        out += [box(cx, y, w, h, col, rx=8, sw=2), text(cx + w / 2, y + 26, wd, size=20), text(cx + w / 2, y + 60, str(n), size=29, bold=True)]
+        if under:
+            out.append(text(cx + w / 2, y + h + 26, under, size=20, bold=True))
+    return out
+
+
+def cross(x, y, w, h):
+    return f'<path d="M{x + 8} {y + 8}L{x + w - 8} {y + h - 8}M{x + w - 8} {y + 8}L{x + 8} {y + h - 8}" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>'
+
+
+def section_4():
+    # Course page picture
+    alt = "A long formula with cell names only, and under it the same formula with LET and clear words"
+    parts = [text(240, 36, "Say what you mean", size=26, bold=True), box(30, 56, 420, 78, RED, rx=10, sw=2), text(240, 88, "=IF(B2*C2>50,", size=22, bold=True, mono=True), text(240, 118, "B2*C2*0.9,B2*C2)", size=22, bold=True, mono=True), arrow("M240 140V172", width=6),
+             box(30, 182, 420, 138, GREEN, rx=10, sw=2), text(54, 218, "=LET(price,B2*C2,", size=22, bold=True, mono=True, anchor="start"), text(54, 252, "  IF(price>50,", size=22, bold=True, mono=True, anchor="start"), text(54, 286, "  price*0.9,price))", size=22, bold=True, mono=True, anchor="start")]
+    write("section-4-easy-to-read.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. SWITCH
+    alt = "The code M goes into SWITCH. SWITCH goes down a list: S gives Small, M gives Medium, L gives Large. M matches, so the answer is Medium"
+    parts = [text(320, 40, "SWITCH looks for a match", size=26, bold=True), box(20, 206, 110, 96, AMBER, rx=10, sw=2), text(75, 240, "B2", size=20), text(75, 282, "M", size=36, bold=True), arrow("M136 254H186", width=6),
+             box(196, 70, 270, 330, BLUE, rx=12, sw=2), text(331, 106, "SWITCH", size=25, bold=True, mono=True)]
+    for k, (a, b) in enumerate((("S", "Small"), ("M", "Medium"), ("L", "Large"))):
+        y = 126 + k * 88
+        parts += [f'<rect x="212" y="{y}" width="238" height="70" rx="6" fill="{"#fde68a" if k == 1 else "#ffffff"}" stroke="{EDGE}" stroke-width="2"/>', text(246, y + 46, a, size=30, bold=True), arrow(f"M272 {y + 36}H306", width=4), text(376, y + 45, b, size=27, bold=k == 1)]
+    parts += [arrow("M472 254H506", width=6), box(516, 206, 112, 96, GREEN, rx=10, sw=2), text(572, 262, "Medium", size=25, bold=True), text(320, 446, "M is in the second pair, so SWITCH shows Medium", size=23, bold=True)]
+    write("switch-matches-a-code.svg", svg(alt, parts))
+
+    # L1, 2. The default
+    alt = "Without a default, the code X gives #N/A. With the default Check at the end, the code X gives Check"
+    parts = [text(320, 40, "The code X is not in the list", size=26, bold=True)]
+    for y, col, head, f, end, ans in ((64, RED, "No default", '"L","Large")', "✗", "#N/A"), (268, GREEN, "With a default", '"L","Large","Check")', "✓", "Check")):
+        parts += [box(20, y, 600, 190, col, rx=12, sw=2), text(320, y + 40, head, size=25, bold=True), box(40, y + 60, 560, 50, WHITE_BOX, rx=6, sw=2), text(320, y + 94, "=SWITCH(B2, ... " + f, size=25, bold=True, mono=True), text(200, y + 158, "X", size=32, bold=True), arrow(f"M232 {y + 148}H316", width=6), text(420, y + 159, f"{end} {ans}", size=30, bold=True)]
+    write("switch-default.svg", svg(alt, parts))
+
+    # L1, 3. The first match
+    alt = "A list with Plain 8, Plain 99 and Matt 14. SWITCH stops at the first Plain and gives 8. It never gets to 99"
+    parts = [text(320, 40, "The first match wins", size=26, bold=True), text(135, 104, "looking for", size=22), text(135, 140, "Plain", size=32, bold=True), arrow("M190 150H262", width=6)]
+    for k, (a, b, col) in enumerate((("Plain", "8", GREEN), ("Plain", "99", GREY_BOX), ("Matt", "14", GREY_BOX))):
+        y = 76 + k * 108
+        parts += [box(272, y, 330, 88, col, rx=10, sw=2), text(362, y + 55, a, size=29, bold=k == 0), arrow(f"M420 {y + 45}H480", width=4), text(540, y + 56, b, size=32, bold=k == 0)]
+    parts += [text(135, 258, "SWITCH does", size=22), text(135, 288, "not look here", size=22), arrow("M210 268H262", width=4), box(20, 408, 600, 54, GREEN, rx=10, sw=2), text(320, 443, "The answer is 8. SWITCH never gets to 99.", size=24, bold=True)]
+    write("switch-first-match.svg", svg(alt, parts))
+
+    # L1, 4. SWITCH or IFS
+    alt = "Two questions. Is it exactly this code? Use SWITCH. Is it more or less than a number? Use IFS"
+    parts = [text(320, 40, "Which one do you need?", size=26, bold=True)]
+    for x, col, q1, q2, name, l1, l2 in ((20, BLUE, "Is it exactly", "this code?", "SWITCH", "P is Post", "V is Van"), (330, AMBER, "Is it more or less", "than a number?", "IFS", "over 50 is Large", "over 25 is Medium")):
+        parts += [box(x, 66, 290, 390, col, rx=12, sw=2), text(x + 145, 116, q1, size=26, bold=True), text(x + 145, 150, q2, size=26, bold=True), arrow(f"M{x + 145} 172V220", width=6), box(x + 40, 230, 210, 74, WHITE_BOX, rx=10, sw=2), text(x + 145, 280, name, size=34, bold=True, mono=True), text(x + 145, 360, l1, size=24), text(x + 145, 400, l2, size=24)]
+    write("switch-or-ifs.svg", svg(alt, parts))
+
+    # L2, 1. LET
+    alt = "The formula =LET(area,B2*C2,area*0.02) in three parts: the name area, its value B2*C2, and the calculation area*0.02"
+    parts = [text(320, 40, "Name, value, calculation", size=26, bold=True), *flow("=LET(area,B2*C2,area*0.02)", [("area", "the name", ""), ("B2*C2", "its value", ""), ("area*0.02", "the", "calculation")]),
+             *tbl(120, 304, [110, 110, 130], [["Width", "Height", "Price"], [40, 50, 40]], h=46, size=23, plain=True, hot=[(1, 2)]), text(492, 364, "2000 × 0.02", size=22, bold=True, anchor="start"), box(20, 412, 600, 52, GREEN, rx=10, sw=2), text(320, 446, "Let area be B2*C2. Show area*0.02.", size=24, bold=True)]
+    write("let-three-parts.svg", svg(alt, parts))
+
+    # L2, 2. Write it once
+    alt = "Without LET, B2*C2*0.02 is in the formula three times. With LET, it is there once and has the name price"
+    parts = [text(320, 40, "Write it once", size=26, bold=True), box(20, 60, 600, 186, RED, rx=12, sw=2), text(40, 100, "=IF(", size=25, bold=True, mono=True, anchor="start")]
+    for x, y, after in ((104, 74, ">50,"), (104, 120, "*0.9,"), (104, 166, ")")):
+        parts += [f'<rect x="{x}" y="{y}" width="190" height="38" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2"/>', text(x + 95, y + 27, "B2*C2*0.02", size=25, bold=True, mono=True), text(x + 198, y + 27, after, size=25, bold=True, mono=True, anchor="start")]
+    parts += [text(500, 132, "✗ the same", size=23, bold=True), text(500, 162, "sum, 3 times", size=23, bold=True), text(320, 232, "", size=20),
+              box(20, 266, 600, 196, GREEN, rx=12, sw=2), text(40, 308, "=LET(price,", size=25, bold=True, mono=True, anchor="start"), '<rect x="212" y="281" width="190" height="38" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2"/>', text(307, 308, "B2*C2*0.02", size=25, bold=True, mono=True), text(406, 308, ",", size=25, bold=True, mono=True, anchor="start"),
+              text(104, 356, "IF(price>50,", size=25, bold=True, mono=True, anchor="start"), text(104, 402, "price*0.9,price))", size=25, bold=True, mono=True, anchor="start"), text(510, 366, "✓ only", size=23, bold=True), text(510, 396, "one time", size=23, bold=True)]
+    write("let-write-it-once.svg", svg(alt, parts))
+
+    # L2, 3. Names
+    alt = "Good names: area, price, tax, total_cost. Names that do not work: tax1 looks like a cell, 2nd starts with a number, unit price has a space"
+    parts = [text(320, 40, "Choose a good name", size=26, bold=True), box(20, 62, 250, 400, GREEN, rx=12, sw=2), text(145, 102, "✓ These work", size=25, bold=True), *[text(145, 166 + k * 72, n, size=30, bold=True, mono=True) for k, n in enumerate(("area", "price", "tax", "total_cost"))],
+             box(290, 62, 330, 400, RED, rx=12, sw=2), text(455, 102, "✗ These do not", size=25, bold=True)]
+    for k, (n, why) in enumerate((("tax1", "It looks like a cell"), ("2nd", "It starts with a number"), ("unit price", "It has a space"))):
+        parts += [text(455, 166 + k * 104, n, size=30, bold=True, mono=True), text(455, 200 + k * 104, why, size=23)]
+    write("let-good-names.svg", svg(alt, parts))
+
+    # L2, 4. Two names
+    alt = "A LET formula on three lines. Line 1: glass is B2*C2*0.01. Line 2: wood is (B2+C2)*0.2. Line 3: show glass+wood"
+    parts = [text(320, 40, "One line for each name", size=26, bold=True)]
+    for y, f, col, a in ((70, "=LET(glass,B2*C2*0.01,", BLUE, "glass is 20"), (184, "wood,(B2+C2)*0.2,", AMBER, "wood is 18"), (298, "glass+wood)", GREEN, "show 20 + 18")):
+        parts += [box(20, y, 390, 92, col, rx=10, sw=2), text(40, y + 56, f, size=26, bold=True, mono=True, anchor="start"), arrow(f"M416 {y + 46}H452", width=5), text(462, y + 54, a, size=24, bold=True, anchor="start")]
+    parts += [text(320, 446, "For a frame of 40 × 50, the cost is 38", size=24, bold=True)]
+    write("let-two-names.svg", svg(alt, parts))
+
+    # L3, 1. The machine
+    alt = "A machine called LAMBDA. The values 40 and 50 go in as width and height. The machine works out width*height, and 2000 comes out"
+    parts = [text(320, 40, "A function is like a machine", size=26, bold=True), box(20, 118, 90, 66, AMBER, rx=10, sw=2), text(65, 162, "40", size=31, bold=True), box(20, 256, 90, 66, AMBER, rx=10, sw=2), text(65, 300, "50", size=31, bold=True), arrow("M116 151H176", width=6), arrow("M116 289H176", width=6),
+             box(186, 76, 290, 288, BLUE, rx=16, sw=4), text(331, 116, "LAMBDA", size=28, bold=True, mono=True), text(204, 160, "width", size=26, bold=True, anchor="start"), text(204, 298, "height", size=26, bold=True, anchor="start"), box(206, 196, 250, 56, WHITE_BOX, rx=8, sw=2), text(331, 233, "width*height", size=28, bold=True, mono=True),
+             arrow("M482 224H520", width=6), box(530, 186, 96, 76, GREEN, rx=10, sw=2), text(578, 235, "2000", size=32, bold=True), box(20, 398, 600, 62, GREY_BOX, rx=10, sw=2), text(320, 438, "=LAMBDA(width,height,width*height)(40,50)", size=23, bold=True, mono=True)]
+    write("lambda-machine.svg", svg(alt, parts))
+
+    # L3, 2. The call
+    alt = "Without a call, the LAMBDA shows #CALC!. With the call (40,50) at the end, it shows 2000"
+    parts = [text(320, 40, "Call it with real values", size=26, bold=True)]
+    for y, col, head, call, ans in ((64, RED, "No call", "", "✗ #CALC!"), (268, GREEN, "With a call", "(40,50)", "✓ 2000")):
+        parts += [box(20, y, 600, 190, col, rx=12, sw=2), text(320, y + 38, head, size=25, bold=True), text(34, y + 92, "=LAMBDA(width,height,width*height)", size=22, bold=True, mono=True, anchor="start"), text(320, y + 158, ans, size=32, bold=True)]
+        if call:
+            parts += [f'<rect x="492" y="{y + 66}" width="112" height="40" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2"/>', text(548, y + 93, call, size=22, bold=True, mono=True)]
+    write("lambda-needs-a-call.svg", svg(alt, parts))
+
+    # L3, 3. The order
+    alt = "The first value goes to the first parameter and the second value to the second. (50,40) gives 10. (40,50) gives -10. (50) gives #VALUE!"
+    parts = [text(320, 40, "First to first, second to second", size=26, bold=True), box(20, 60, 600, 150, BLUE, rx=12, sw=2), text(170, 104, "frame", size=28, bold=True, mono=True), text(330, 104, "picture", size=28, bold=True, mono=True), text(170, 188, "50", size=30, bold=True), text(330, 188, "40", size=30, bold=True), arrow("M170 160V118", width=5), arrow("M330 160V118", width=5), text(516, 104, "frame-picture", size=23, bold=True, mono=True), text(516, 188, "50 - 40 = 10", size=24, bold=True)]
+    for k, (c, a, col) in enumerate((("(50,40)", "10", GREEN), ("(40,50)", "-10", AMBER), ("(50)", "#VALUE!", RED))):
+        x = 20 + k * 205
+        parts += [box(x, 236, 190, 150, col, rx=12, sw=2), text(x + 95, 286, c, size=28, bold=True, mono=True), text(x + 95, 350, a, size=32, bold=True)]
+    parts += [text(115, 424, "right", size=24, bold=True), text(320, 424, "mixed up", size=24, bold=True), text(525, 424, "one is missing", size=24, bold=True)]
+    write("lambda-order-matters.svg", svg(alt, parts))
+
+    # L3, 4. LET inside LAMBDA
+    alt = "A LAMBDA with a LET inside. LAMBDA names the values that come from outside: width and height. LET names a step on the way: price"
+    parts = [text(320, 40, "LET inside LAMBDA", size=26, bold=True), box(20, 62, 600, 296, BLUE, rx=14, sw=3), text(40, 104, "LAMBDA(width,height,", size=27, bold=True, mono=True, anchor="start"), text(40, 140, "names the values from outside", size=22, anchor="start"),
+             box(60, 162, 530, 176, AMBER, rx=12, sw=3), text(80, 204, "LET(price,width*height*0.02,", size=26, bold=True, mono=True, anchor="start"), text(80, 238, "names a step on the way", size=22, anchor="start"), text(80, 284, "IF(price>50,", size=26, bold=True, mono=True, anchor="start"), text(80, 320, "price*0.9,price)))", size=26, bold=True, mono=True, anchor="start"),
+             arrow("M320 364V396", width=5), box(180, 404, 280, 58, GREEN, rx=10, sw=2), text(320, 442, "(60,80) gives 86.4", size=26, bold=True)]
+    write("let-inside-lambda.svg", svg(alt, parts))
+
+    # L4, 1. Define Name
+    alt = "The New Name box. Name: FRAMEPRICE. Comment: Price from width and height in cm. Refers to: the LAMBDA with no call at the end"
+    parts = [text(320, 38, "Save your function", size=26, bold=True), f'<rect x="20" y="56" width="600" height="330" rx="8" fill="#f8fafc" stroke="{INK}" stroke-width="3"/><path d="M20 98H620" stroke="{INK}" stroke-width="2"/>', text(40, 86, "New Name", size=23, bold=True, anchor="start")]
+    for y, lab, v, mono in ((116, "Name:", "FRAMEPRICE", False), (180, "Comment:", "Price from width and height in cm", False), (244, "Refers to:", "=LAMBDA(width,height,", True)):
+        hh = 48 if not mono else 76
+        parts += [text(40, y + 32, lab, size=22, anchor="start"), box(160, y, 440, hh, WHITE_BOX, rx=4, sw=2), text(174, y + 32, v, size=24 if not mono else 23, bold=True, mono=mono, anchor="start")]
+    parts += [text(174, 306, "width*height*0.02)", size=23, bold=True, mono=True, anchor="start"), box(488, 334, 112, 40, BLUE, rx=6, sw=2), text(544, 362, "OK", size=23, bold=True), box(20, 406, 600, 56, GREEN, rx=10, sw=2), text(320, 442, "Now =FRAMEPRICE(B2,C2) works in any cell", size=24, bold=True)]
+    write("save-a-function.svg", svg(alt, parts))
+
+    # L4, 2. Change it once
+    alt = "One change in the Name Manager, from 0.02 to 0.03. Arrows go to five cells, and all of them show the new price"
+    parts = [text(320, 40, "One change, five new prices", size=26, bold=True), box(20, 130, 270, 210, BLUE, rx=12, sw=2), text(155, 168, "Name Manager", size=24, bold=True), text(155, 212, "FRAMEPRICE", size=25, bold=True), text(155, 266, "... *0.02)", size=26, mono=True), f'<path d="M154 258H219" stroke="#dc2626" stroke-width="4"/>', text(155, 312, "... *0.03)", size=28, bold=True, mono=True)]
+    for r, (a, b) in enumerate(((40, 60), (24, 36), (96, 144), (70, 105), (12, 18))):
+        y = 76 + r * 68
+        parts += [f'<rect x="420" y="{y}" width="200" height="56" fill="#ffffff" stroke="{EDGE}" stroke-width="2"/>', text(466, y + 37, str(a), size=24), arrow(f"M494 {y + 28}H530", width=4), text(576, y + 38, str(b), size=28, bold=True), arrow(f"M296 {200 + r * 18}L410 {y + 28}", width=3)]
+    parts += [text(320, 452, "You do not touch the formulas in the cells", size=23, bold=True)]
+    write("change-it-once.svg", svg(alt, parts))
+
+    # L4, 3. It spills
+    alt = "One formula, =FRAMEPRICE(B2:B6,C2:C6), fills five cells with 40, 24, 96, 70 and 12"
+    parts = [text(320, 40, "Your function can spill", size=26, bold=True), box(60, 60, 520, 54, BLUE, rx=10, sw=2), text(320, 96, "=FRAMEPRICE(B2:B6,C2:C6)", size=28, bold=True, mono=True), *tbl(130, 138, [120, 120, 140], [["Width", "Height", "Price"], [40, 50, 40], [30, 40, 24], [60, 80, 96], [50, 70, 70], [20, 30, 12]], h=46, size=23, plain=True, hot=[(1, 2)]), spill_line(370, 184, 140, 230), text(320, 452, "One formula in D2, and five prices", size=23, bold=True)]
+    write("own-function-spills.svg", svg(alt, parts))
+
+    # L5, 1. TODAY or NOW
+    alt = "TODAY gives the date only: 17/03/2027. NOW gives the date and the time: 17/03/2027 10:30"
+    parts = [text(320, 40, "The date, or the date and time", size=26, bold=True)]
+    for y, col, f, v, w in ((70, BLUE, "=TODAY()", "17/03/2027", "the date"), (262, AMBER, "=NOW()", "17/03/2027 10:30", "the date and the time")):
+        parts += [box(20, y, 600, 172, col, rx=12, sw=2), text(150, y + 98, f, size=34, bold=True, mono=True), arrow(f"M262 {y + 86}H318", width=6), box(328, y + 46, 274, 70, WHITE_BOX, rx=8, sw=2), text(465, y + 92, v, size=30, bold=True), text(465, y + 150, w, size=22)]
+    write("today-or-now.svg", svg(alt, parts))
+
+    # L5, 2. Not a clock
+    alt = "NOW shows 10:30 and stays like that. After F9 it shows 10:35. The same file, opened the next day, shows a new date"
+    parts = [text(320, 40, "NOW waits for a calculation", size=26, bold=True)]
+    for k, (a, b, c, d, col) in enumerate((("You type it", "17/03", "10:30", "", BLUE), ("5 minutes later", "17/03", "10:30", "no change", GREY_BOX), ("You press F9", "17/03", "10:35", "new time", GREEN), ("Open it tomorrow", "18/03", "09:00", "new date", GREEN))):
+        x, y = 20 + (k % 2) * 310, 64 + (k // 2) * 202
+        parts += [box(x, y, 290, 184, col, rx=12, sw=2), text(x + 145, y + 38, f"{k + 1}. {a}", size=24, bold=True), box(x + 45, y + 56, 200, 62, WHITE_BOX, rx=8, sw=2), text(x + 145, y + 97, f"{b}  {c}", size=28, bold=True), text(x + 145, y + 156, d, size=23, bold=True)]
+    write("now-is-not-a-clock.svg", svg(alt, parts))
+
+    # L5, 3. One cell
+    alt = "TODAY is in one cell, E2. Three formulas use $E$2. To try another day, you change only E2"
+    parts = [text(320, 40, "Put TODAY in one cell", size=26, bold=True), text(500, 100, "E2", size=24, bold=True), box(410, 114, 190, 68, AMBER, rx=8, sw=3), text(505, 158, "=TODAY()", size=28, bold=True, mono=True)]
+    for r in range(3):
+        y = 88 + r * 96
+        parts += [box(40, y, 220, 68, WHITE_BOX, rx=6, sw=2), text(150, y + 45, f"=B{r + 2}-$E$2", size=28, bold=True, mono=True), arrow(f"M402 {148 + (r - 1) * 14}L270 {y + 34}", width=4)]
+    parts += [text(505, 250, "To try another day,", size=22), text(505, 280, "change only E2", size=22, bold=True), box(20, 404, 600, 56, GREEN, rx=10, sw=2), text(320, 440, "$E$2 stays the same when you fill down", size=24, bold=True)]
+    write("today-in-one-cell.svg", svg(alt, parts))
+
+    # L5, 4. Stamp or formula
+    alt = "An order on 17 March. With =TODAY(), the sheet shows 18 March the next day, which is wrong. With a typed date, it still shows 17 March"
+    parts = [text(320, 40, "The order came on 17 March", size=26, bold=True), text(330, 96, "on 17 March", size=22, bold=True), text(520, 96, "the next day", size=22, bold=True)]
+    for y, col, a, b, v, end in ((112, RED, "Formula", "=TODAY()", "18/03", "✗ wrong"), (290, GREEN, "Typed", "17/3/2027", "17/03", "✓ still right")):
+        parts += [box(20, y, 600, 160, col, rx=12, sw=2), text(135, y + 66, a, size=26, bold=True), text(135, y + 104, b, size=25, bold=True, mono=True), box(262, y + 44, 136, 64, WHITE_BOX, rx=8, sw=2), text(330, y + 87, "17/03", size=30, bold=True), arrow(f"M404 {y + 76}H442", width=5), box(452, y + 44, 136, 64, WHITE_BOX, rx=8, sw=2), text(520, y + 87, v, size=30, bold=True), text(520, y + 140, end, size=23, bold=True)]
+    write("stamp-or-formula.svg", svg(alt, parts))
+
+    # L6, 1. WORKDAY
+    alt = "A calendar from Wednesday 17 to Monday 22 March. Thursday is day 1, Friday is day 2. Saturday and Sunday are left out. Monday is day 3"
+    parts = [text(320, 40, "Three working days after 17 March", size=26, bold=True), box(120, 62, 400, 54, BLUE, rx=10, sw=2), text(320, 98, "=WORKDAY(B2,3)", size=28, bold=True, mono=True),
+             *month(23, 156, [("Wed", 17, AMBER, "start"), ("Thu", 18, WHITE_BOX, "1"), ("Fri", 19, WHITE_BOX, "2"), ("Sat", 20, GREY_BOX, ""), ("Sun", 21, GREY_BOX, ""), ("Mon", 22, GREEN, "3")], w=94, h=92), cross(323, 156, 94, 92), cross(423, 156, 94, 92),
+             text(420, 278, "weekend", size=21, bold=True), box(20, 320, 600, 62, GREY_BOX, rx=10, sw=2), text(320, 359, "The start day is not counted", size=24, bold=True), box(20, 398, 600, 62, GREEN, rx=10, sw=2), text(320, 437, "The answer is Monday 22 March", size=24, bold=True)]
+    write("workday-jumps-the-weekend.svg", svg(alt, parts))
+
+    # L6, 2. WORKDAY or NETWORKDAYS
+    alt = "The week from Monday to Friday. WORKDAY from Monday with 4 gives Friday: Monday is not counted. NETWORKDAYS from Monday to Friday gives 5: both days are counted"
+    parts = [text(320, 40, "Do you count the first day?", size=26, bold=True)]
+    for y, col, f, nums, end in ((60, BLUE, "WORKDAY: a date", ["start", "1", "2", "3", "4"], "4 working days after Monday is Friday"), (264, GREEN, "NETWORKDAYS: a number", ["1", "2", "3", "4", "5"], "From Monday to Friday there are 5 days")):
+        parts += [box(20, y, 600, 196, col, rx=12, sw=2), text(320, y + 36, f, size=25, bold=True)]
+        for k, (d, n) in enumerate(zip(("Mon", "Tue", "Wed", "Thu", "Fri"), nums)):
+            x = 50 + k * 110
+            parts += [box(x, y + 52, 100, 90, AMBER if (k == 4 if y == 60 else True) else WHITE_BOX, rx=8, sw=2), text(x + 50, y + 82, d, size=22), text(x + 50, y + 124, n, size=28, bold=True)]
+        parts.append(text(320, y + 178, end, size=22, bold=True))
+    write("workday-or-networkdays.svg", svg(alt, parts))
+
+    # L6, 3. Holidays
+    alt = "A calendar with the weekend and two holidays, 26 and 29 March, crossed out. The holidays are in the cells F2 and F3, and the formula uses $F$2:$F$3"
+    parts = [text(320, 40, "Tell Excel about your holidays", size=26, bold=True), box(20, 60, 600, 54, BLUE, rx=10, sw=2), text(320, 96, "=WORKDAY(B2,C2,$F$2:$F$3)", size=28, bold=True, mono=True),
+             *month(23, 142, [("Thu", 25, WHITE_BOX, ""), ("Fri", 26, RED, "holiday"), ("Sat", 27, GREY_BOX, ""), ("Sun", 28, GREY_BOX, ""), ("Mon", 29, RED, "holiday"), ("Tue", 30, WHITE_BOX, "")], w=94, h=92), *[cross(23 + k * 100, 142, 94, 92) for k in (1, 2, 3, 4)], text(320, 260, "weekend", size=20, bold=True),
+             *tbl(60, 296, [180], [["Holidays"], ["26/03/2027"], ["29/03/2027"]], h=46, size=23, plain=True, hot=[(1, 0), (2, 0)]), text(46, 373, "F2", size=21, bold=True, anchor="end"), text(46, 419, "F3", size=21, bold=True, anchor="end"), text(440, 340, "After Thursday 25,", size=23), text(440, 372, "the next working day", size=23), text(440, 404, "is Tuesday 30", size=23, bold=True)]
+    write("list-your-holidays.svg", svg(alt, parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
     section_2()
     section_3()
     section_3b()
+    section_4()

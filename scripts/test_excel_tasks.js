@@ -12,6 +12,8 @@ const teamFile = path.join(ROOT, "js", "excel-team.js");
 if (fs.existsSync(teamFile)) { globalThis.ExcelTeam = require(teamFile); }   // workbooks for a team (Excel Expert)
 const arrFile = path.join(ROOT, "js", "excel-arrays.js"), arrays = fs.existsSync(arrFile) ? require(arrFile) : null;
 if (arrays) { globalThis.ExcelArrays = arrays; }   // dynamic arrays (Excel Expert)
+const fnFile = path.join(ROOT, "js", "excel-functions.js"), functions = fs.existsSync(fnFile) ? require(fnFile) : null;
+if (functions) { globalThis.ExcelFunctions = functions; }   // LET, LAMBDA and working days (Excel Expert)
 const advFile = path.join(ROOT, "js", "excel-advanced.js");
 if (fs.existsSync(advFile)) { globalThis.ExcelAdvanced = require(advFile); }
 const X = require(path.join(ROOT, "js", "excel-course.js"));
@@ -40,7 +42,7 @@ const values = (sheet) => { const n = X.normSheet(sheet), sh = X.makeSheet(n.cel
 
 let tasks = 0, bad = 0; const out = {};
 for (const course of courses) {
-  globalThis.ExcelArrays = course === "excel-expert" ? arrays : null;   // only the Excel Expert pages load it
+  globalThis.ExcelArrays = course === "excel-expert" ? arrays : null; globalThis.ExcelFunctions = course === "excel-expert" ? functions : null;   // only the Excel Expert pages load it
   const dir = path.join(ROOT, "content", course);
   for (const file of fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f))) {
     for (const les of JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")).lessons) {

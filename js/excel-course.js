@@ -48,6 +48,8 @@
   function ENT() { return (typeof window !== "undefined" ? window.ExcelEntry : typeof globalThis !== "undefined" ? globalThis.ExcelEntry : null) || null; }   // number format codes and the Rules Manager (js/excel-entry.js, Excel Expert only)
   // Dynamic arrays (js/excel-arrays.js, Excel Expert only): null on the pages of the other courses
   function ARR() { return (typeof window !== "undefined" ? window.ExcelArrays : typeof globalThis !== "undefined" ? globalThis.ExcelArrays : null) || null; }
+  // LET, LAMBDA, named functions, SWITCH and working days (js/excel-functions.js, Excel Expert only): null on the pages of the other courses
+  function FN() { return (typeof window !== "undefined" ? window.ExcelFunctions : typeof globalThis !== "undefined" ? globalThis.ExcelFunctions : null) || null; }
   function ADV() { return (typeof window !== "undefined" ? window.ExcelAdvanced : typeof globalThis !== "undefined" ? globalThis.ExcelAdvanced : null) || null; }
 
   var MAX_COL = 16384, MAX_ROW = 1048576;   // XFD1048576, the last cell of an Excel sheet
@@ -227,6 +229,16 @@
     if (peek(p, "+")) { p.pos++; return unary(p); }
     return primary(p);
   }
+  function argList(p) {   // the parts of a function, from ( to )
+    var args = [];
+    p.pos++;
+    if (!peek(p, ")")) {
+      args.push(peek(p, ",") ? { type: "blank" } : cmp(p));
+      while (peek(p, ",")) { p.pos++; args.push(peek(p, ",") || peek(p, ")") ? { type: "blank" } : cmp(p)); }
+    }
+    take(p, ")");
+    return args;
+  }
   function primary(p) {
     var t = p.tokens[p.pos];
     if (!t) { throw new SyntaxErr("The formula ends too soon. Something is missing after the last sign."); }
@@ -257,14 +269,10 @@
     if (t.t === "id") {
       p.pos++;
       if (peek(p, "(")) {
-        p.pos++;
-        var args = [];
-        if (!peek(p, ")")) {
-          args.push(peek(p, ",") ? { type: "blank" } : cmp(p));
-          while (peek(p, ",")) { p.pos++; args.push(peek(p, ",") || peek(p, ")") ? { type: "blank" } : cmp(p)); }
-        }
-        take(p, ")");
-        return { type: "call", name: t.v, args: args };
+        var call = { type: "call", name: t.v, args: argList(p) }, why = FN() ? FN().problem(call) : "";
+        if (why) { throw new SyntaxErr(why); }
+        while (FN() && peek(p, "(")) { call = { type: "apply", fn: call, args: argList(p) }; }   // =LAMBDA(a,b,a*b)(2,3): the last brackets call it
+        return call;
       }
       if (t.v === "TRUE" || t.v === "FALSE") { return { type: "bool", v: t.v === "TRUE" }; }
       return { type: "name", v: t.v };   // a word Excel does not know: #NAME?
@@ -670,6 +678,7 @@
   }
   function callFn(node, get) {
     var name = node.name, args = node.args;
+    if (FN() && FN().list.indexOf(name) !== -1) { return FN().work(node, get); }
     if (FUNCS.indexOf(name) === -1) { throw new XlError("#NAME?"); }
     var nums, total;
     switch (name) {
@@ -808,6 +817,8 @@
   function makeSheet(cells, names, other, off) {   // other: the second sheet, { key: "PRICES", cells } (only typed values, no formulas); off: the hidden rows, for SUBTOTAL (see rowsOff)
     var cache = {}, busy = {}, notes = {};
     var hasNames = !!names && Object.keys(names).length > 0, spills = {}, AR = ARR(), seen = null;   // AR: null once the formulas with arrays are worked out
+    // A formula with its names worked out: first LET, LAMBDA and named functions, then the names of cells
+    function named(ast, here) { if (FN()) { ast = FN().expand(ast, names); } return hasNames ? resolveNames(ast, names, here) : ast; }
     /* Spilling: =TRANSPOSE(A1:B4) in one cell fills a block of cells. at: each filled cell, with the cell its value comes from and the cell
        that holds the formula. bad: a formula that shows #SPILL!, because one of those cells is not empty. loop: the block covers its own data. */
     function spillOf(far) {
@@ -819,7 +830,7 @@
         var ast, home = parseRef(k), b;
         try {
           ast = parseFormula(src[k].slice(1));
-          if (hasNames) { ast = resolveNames(ast, names, { cells: src, key: k }); }
+          ast = named(ast, { cells: src, key: k });
           if (ast.type !== "call" || ast.args.length !== 1 || ast.args[0].type !== "range") { return; }
           b = sizeOf(ast.args[0]);
         } catch (e) { return; }   // the cell itself shows what is wrong
@@ -845,7 +856,7 @@
         Object.keys(src).forEach(function (k) {
           if (!isFormula(src[k]) || !/[:#[]|FILTER|TRANSPOSE|SORT|UNIQUE|SEQUENCE|RANDARRAY/i.test(src[k]) && !hasNames) { return; }
           var ast;
-          try { ast = parseFormula(src[k].slice(1)); if (hasNames) { ast = resolveNames(ast, names, { cells: src, key: k }); } } catch (e) { return; }   // the cell itself shows what is wrong
+          try { ast = named(parseFormula(src[k].slice(1)), { cells: src, key: k }); } catch (e) { return; }   // the cell itself shows what is wrong
           if (id) { ast = onSheet(ast, id); }
           if (lib.needs(ast)) { list.push({ id: id, key: k, ast: ast, home: parseRef(k), table: !id && !!TBL() && !!TBL().at(names, k) }); }
         });
@@ -890,7 +901,7 @@
         try {
           if (sp.at[here]) { v = sp.at[here].arr ? sp.at[here].v : value(sp.at[here].from); }   // filled by TRANSPOSE; an empty cell gives 0 below
           else {
-          var ast = hasNames ? resolveNames(parseFormula(raw.slice(1)), names, { cells: far ? other.cells : cells, key: here }) : parseFormula(raw.slice(1));
+          var ast = named(parseFormula(raw.slice(1)), { cells: far ? other.cells : cells, key: here });
           v = evalNode(far ? onSheet(ast, other.key) : ast, value);
           }
           if (v === null) { v = 0; }   // =B5 where B5 is empty shows 0, as in Excel
@@ -907,7 +918,7 @@
     value.off = off || null;
     value.raw = function (key) { var i = key.lastIndexOf("!"); return String((i === -1 || !other || key.slice(0, i) !== other.key ? cells[key.slice(i + 1)] : other.cells[key.slice(i + 1)]) || ""); };
     function calc(raw) {   // a formula that is not in a cell (a conditional formatting rule): its result, or an XlError
-      try { var ast = parseFormula(raw.slice(1)); return evalNode(hasNames ? resolveNames(ast, names, { cells: cells, key: "" }) : ast, value); }
+      try { return evalNode(named(parseFormula(raw.slice(1)), { cells: cells, key: "" }), value); }
       catch (e) { if (e instanceof XlError) { return e; } return new XlError("#NAME?"); }
     }
     // The cell whose TRANSPOSE fills this cell of the sheet itself, or "" (the cell with the formula is not counted)
@@ -1034,7 +1045,7 @@
     return "";
   }
   // What a name refers to: "B2:B9", or with two sheets that can be changed "Prices!B2:B9" -> { sheet: "Prices", box: "B2:B9" }
-  function nameParts(ref) { var t = String(ref), i = t === "#REF!" ? -1 : t.lastIndexOf("!"); return { sheet: i < 0 ? "" : t.slice(0, i), box: t.slice(i + 1).replace(/\|.*$/, "") }; }   // what follows a | belongs to js/excel-tables.js
+  function nameParts(ref) { if (isFormula(ref)) { return { sheet: "", box: "" }; } var t = String(ref), i = t === "#REF!" ? -1 : t.lastIndexOf("!"); return { sheet: i < 0 ? "" : t.slice(0, i), box: t.slice(i + 1).replace(/\|.*$/, "") }; }   // what follows a | belongs to js/excel-tables.js
   function quoteSheet(name) { return /^(\[[A-Za-z0-9_.]+\])?[A-Za-z_][A-Za-z0-9_.]*$/.test(name) ? name : "'" + String(name).replace(/'/g, "''") + "'"; }
   // Puts the cells a name refers to in place of the name in a parsed formula (a name for one cell becomes a reference, for more a range)
   // (here: { cells, key }, the sheet and the cell with the formula, for structured references)
@@ -1060,12 +1071,12 @@
     var out = {};
     Object.keys(names || {}).forEach(function (k) {
       var b = names[k];
-      out[k] = b === "#REF!" ? b : adjustRefs("=" + b, axis, at, kind).slice(1).replace(/^#REF!.*$/, "#REF!");
+      out[k] = b === "#REF!" ? b : isFormula(b) ? adjustRefs(b, axis, at, kind) : adjustRefs("=" + b, axis, at, kind).slice(1).replace(/^#REF!.*$/, "#REF!");
     });
     return out;
   }
   // What the Name Manager shows in "Refers to": B2:B9 as =Sheet1!$B$2:$B$9 (the sheet is always Sheet1 here)
-  function referText(ref) { var np = nameParts(ref), box = np.box; return box === "#REF!" ? "=Sheet1!#REF!" : "=" + quoteSheet(np.sheet || "Sheet1") + "!" + String(box).split(":").map(function (r) { var p = parseRef(r); return "$" + numToCol(p.col) + "$" + p.row; }).join(":"); }
+  function referText(ref) { if (isFormula(ref)) { return FN() ? FN().text(ref) : ref; } var np = nameParts(ref), box = np.box; return box === "#REF!" ? "=Sheet1!#REF!" : "=" + quoteSheet(np.sheet || "Sheet1") + "!" + String(box).split(":").map(function (r) { var p = parseRef(r); return "$" + numToCol(p.col) + "$" + p.row; }).join(":"); }
 
   // How Excel's General format shows a number: up to about 10 significant figures, no noise from binary maths (0.1 + 0.2)
   function fmtNumber(n) {
@@ -1550,6 +1561,8 @@
         out.push(boxOf(m[1]) && !nameProblem(m[2], {}) ? { name: { box: boxText(boxOf(m[1])), name: m[2] } } : null);
         return;
       }
+      var fl = FN() ? FN().parseLine(line) : undefined;   // Excel Expert, Section 4: "Define FRAMEPRICE: =LAMBDA(width,height,width*height)"
+      if (fl !== undefined) { out.push(fl); return; }
       if ((m = /^\s*Delete\s+name\s+(\S+)\s*$/i.exec(line))) { out.push({ delname: m[1] }); return; }
       if (/^\s*Clear filter\s*$/i.test(line)) { out.push({ clear: true }); return; }
       // Page setup and printing (Excel for IGCSE ICT, Section 8): see parsePageLine
@@ -1627,7 +1640,7 @@
         if (st.names) { st.names = adjustNames(st.names, op.insdel.axis, op.insdel.at, op.insdel.kind); }
         return;
       }
-      if (op.name) { st.names = st.names || {}; var old = findName(st.names, op.name.name); if (old !== null) { delete st.names[old]; } st.names[op.name.name] = (st.tab ? st.tab + "!" : "") + op.name.box; return; }
+      if (op.name) { st.names = st.names || {}; var old = findName(st.names, op.name.name); if (old !== null) { delete st.names[old]; } st.names[op.name.name] = (st.tab && !isFormula(op.name.box) ? st.tab + "!" : "") + op.name.box; return; }
       if (op.delname) { var gone = findName(st.names, op.delname); if (gone !== null) { delete st.names[gone]; } return; }
       if (op.file) { st.file = op.file; return; }
       if (op.nochart) { st.chart = null; return; }
@@ -2546,7 +2559,7 @@
   // The starting names of a sheet: "named": {"Sold": "B2:B9"} -> {Sold: "B2:B9"}
   function startNames(sheet) {
     var out = {}, two = sheet && sheet.other && sheet.other.edit && ADV() ? String(sheet.other.tab || "Sheet1") : "";   // two sheets: a name keeps its sheet, Prices!B2
-    Object.keys((sheet && sheet.named) || {}).forEach(function (k) { var np = nameParts(String(sheet.named[k]).replace(/\$/g, "")), b = boxOf(np.box); if (b && !nameProblem(k, out)) { out[k] = (two ? (np.sheet || two) + "!" : "") + boxText(b); } });
+    Object.keys((sheet && sheet.named) || {}).forEach(function (k) { if (FN() && isFormula(sheet.named[k])) { if (!nameProblem(k, out)) { out[k] = String(sheet.named[k]); } return; } var np = nameParts(String(sheet.named[k]).replace(/\$/g, "")), b = boxOf(np.box); if (b && !nameProblem(k, out)) { out[k] = (two ? (np.sheet || two) + "!" : "") + boxText(b); } });
     if (TBL() && sheet && sheet.tables) { TBL().start(sheet, out); }
     return out;
   }
@@ -3327,6 +3340,7 @@
       if (nb.c2 > nb.c1 || nb.r2 > nb.r1) { extendTo(nb.c2, nb.r2); }
     }
     function goName(k) {
+      if (isFormula(names[k])) { say(k + " is a function: " + FN().text(names[k]) + ". Use it in a cell, such as =" + k + "(" + FN().params(names[k]).join(",") + ")."); return; }
       var np = nameParts(names[k]), nb = boxOf(np.box);
       if (nb && adv && np.sheet) { adv.goTab(np.sheet); }
       if (!nb) { say("The name " + k + " refers to cells that were deleted, so it shows #REF!. Delete the name in the Name Manager.", true); return; }
@@ -3345,7 +3359,7 @@
         var bt = elx("button", "quiz-button pdf-secondary xl-nl-item");
         bt.type = "button";
         bt.appendChild(elx("strong", null, k));
-        bt.appendChild(elx("span", null, " " + (names[k] === "#REF!" ? "#REF!" : names[k])));
+        bt.appendChild(elx("span", null, " " + (names[k] === "#REF!" ? "#REF!" : isFormula(names[k]) ? "function" : names[k])));
         bt.addEventListener("click", function () { closePanel(false); goName(k); focusGrid(); });
         list.appendChild(bt);
       });
@@ -3357,19 +3371,29 @@
       panel.appendChild(row);
       (list.firstChild || cl).focus();
     }
-    function openDefineName() {   // Formulas > Define Name
+    function openDefineName(old) {   // Formulas > Define Name. old: the named function to change (Name Manager > Edit)
       if (namesLocked() || editing && !commit()) { return; }
-      var b = box();
-      panelOpen("New Name", "xl-defname");
+      var b = box(), fns = FN() && cfg.adv.indexOf("functions") !== -1, i3 = null;
+      panelOpen(old ? "Edit Name" : "New Name", "xl-defname");
       var l1 = elx("label", "xl-cf-lead", "Name:"), i1 = elx("input", "xl-cf-value xl-dn-name");
       i1.type = "text"; i1.id = "xl-dnn-" + n; l1.setAttribute("for", i1.id);
       var l2 = elx("label", "xl-cf-lead", "Refers to:"), i2 = elx("input", "xl-cf-value xl-dn-refers");
       i2.type = "text"; i2.id = "xl-dnr-" + n; l2.setAttribute("for", i2.id);
-      i2.value = referText((adv ? adv.prefix() : "") + boxText(b));
+      i2.value = old ? referText(names[old]) : referText((adv ? adv.prefix() : "") + boxText(b));
+      if (old) { i1.value = old; }
       [i1, i2].forEach(function (i) { i.setAttribute("autocomplete", "off"); i.setAttribute("autocapitalize", "off"); i.setAttribute("spellcheck", "false"); });
-      panel.appendChild(l1); panel.appendChild(i1); panel.appendChild(l2); panel.appendChild(i2);
-      panel.appendChild(elx("p", "xl-ce-note", "A name starts with a letter or an underscore and has no spaces, such as Sold or Tax_rate. Refers to shows the selected cells and can be changed."));
+      panel.appendChild(l1); panel.appendChild(i1);
+      if (fns) {
+        var l3 = elx("label", "xl-cf-lead", "Comment:");
+        i3 = elx("input", "xl-cf-value xl-dn-comment");
+        i3.type = "text"; i3.maxLength = 255; i3.id = "xl-dnc-" + n; l3.setAttribute("for", i3.id); i3.setAttribute("autocomplete", "off");
+        if (old) { i3.value = FN().note(names[old]); }
+        panel.appendChild(l3); panel.appendChild(i3);
+      }
+      panel.appendChild(l2); panel.appendChild(i2);
+      panel.appendChild(elx("p", "xl-ce-note", fns ? "A name starts with a letter or an underscore and has no spaces, such as FRAMEPRICE. For your own function, type or paste the LAMBDA in Refers to, without the call at the end." : "A name starts with a letter or an underscore and has no spaces, such as Sold or Tax_rate. Refers to shows the selected cells and can be changed."));
       function ok() {
+        if (fns && /^=?\s*[A-Za-z]+\s*\(/.test(i2.value.trim())) { okFunction(); return; }
         var typed2 = i2.value.trim().replace(/^=/, ""), on2 = adv ? adv.readTab(typed2) : "";
         var nb = boxOf(typed2.replace(on2 ? /^.*!/ : /^'?Sheet1'?!/i, "").replace(/\$/g, ""));
         if (!nb) { say("Refers to needs cells such as =Sheet1!$B$2:$B$9.", true); i2.focus(); return; }
@@ -3380,9 +3404,19 @@
         closePanel();
         defineName(nm, nb, on2);
       }
-      [i1, i2].forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } }); });
+      function okFunction() {   // Refers to holds a LAMBDA (js/excel-functions.js)
+        var f = i2.value.trim().replace(/^=?\s*/, "="), name2 = i1.value.trim(), next = JSON.parse(JSON.stringify(names)), said = FN().refersProblem(f);
+        if (old) { delete next[old]; }
+        var why2 = nameProblem(name2, next) || FN().nameProblem(name2);
+        if (why2) { say(why2, true); i1.focus(); return; }
+        if (said) { say(said, true); i2.focus(); return; }
+        next[name2] = f + (i3.value.trim() ? "\n" + i3.value.trim() : "");
+        closePanel();
+        setNames(next, old ? "Changed " + name2 + ". Every cell that uses it is calculated again." : "You made the function " + name2 + ". Use it in a cell, such as =" + name2 + "(" + FN().params(f).join(",") + "), with your own cells or values.");
+      }
+      [i1, i2, i3].forEach(function (i) { if (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } }); } });
       panelButtons("OK", ok);
-      i1.focus();
+      (old ? i2 : i1).focus();
       say("Define Name: type the name, check Refers to, then click OK.");
     }
     function openNameManager() {   // Formulas > Name Manager
@@ -3406,6 +3440,15 @@
             setNames(next, "Deleted the name " + k + ". A formula that used it now shows #NAME?. " + (coarse ? "Undo" : "Ctrl + Z") + " brings it back.");
             openNameManager();
           });
+          if (isFormula(names[k])) {
+            tdr.classList.add("is-fn");
+            var ed = elx("button", "quiz-button pdf-secondary xl-nm-del", "Edit");
+            ed.type = "button";
+            ed.setAttribute("aria-label", "Edit the function " + k);
+            ed.addEventListener("click", function () { openDefineName(k); });
+            tdb.appendChild(ed);
+            if (FN().note(names[k])) { tdr.appendChild(elx("span", "xl-nm-note", FN().note(names[k]))); }
+          }
           tdb.appendChild(del);
           tr.appendChild(tdn); tr.appendChild(tdr); tr.appendChild(tdb);
           tbody.appendChild(tr);
@@ -5337,6 +5380,7 @@
   if (ADV()) {
     if (ARR()) { ARR().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, toBool: toBool, sizeOf: sizeOf, parseRef: parseRef, refKey: refKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, isFormula: isFormula, parseFormula: parseFormula, MAX_COL: MAX_COL, MAX_ROW: MAX_ROW, sortCmp: sortCmp, display: display, loose: loose,
       formulaText: function (raw) { return raw.replace(/"[^"]*"/g, '""').replace(/[$\s]/g, "").toUpperCase(); } }); }
+    if (FN()) { FN().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, argValues: argValues, compare: compare, toNum: toNum, refKey: refKey, isFormula: isFormula, parseFormula: parseFormula, syntaxProblem: syntaxProblem, nameProblem: nameProblem, display: display, FUNCS: FUNCS }); }
     ADV().use({ startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
       startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey, nameProblem: nameProblem,
       quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr, typedValue: typedValue, currentRegion: currentRegion, shiftFormula: shiftFormula, insDelCells: insDelCells, startFilter: startFilter, rowsOff: rowsOff,

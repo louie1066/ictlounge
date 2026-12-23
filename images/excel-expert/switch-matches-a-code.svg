@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The code M goes into SWITCH. SWITCH goes down a list: S gives Small, M gives Medium, L gives Large. M matches, so the answer is Medium</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SWITCH looks for a match</text>
+  <rect x="20" y="206" width="110" height="96" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="75" y="240" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">B2</text>
+  <text x="75" y="282" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">M</text>
+  <path d="M136 254H186" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="196" y="70" width="270" height="330" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="331" y="106" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SWITCH</text>
+  <rect x="212" y="126" width="238" height="70" rx="6" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="246" y="172" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">S</text>
+  <path d="M272 162H306" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="376" y="171" font-size="27" text-anchor="middle" fill="#1e293b" xml:space="preserve">Small</text>
+  <rect x="212" y="214" width="238" height="70" rx="6" fill="#fde68a" stroke="#9db8cb" stroke-width="2"/>
+  <text x="246" y="260" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">M</text>
+  <path d="M272 250H306" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="376" y="259" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Medium</text>
+  <rect x="212" y="302" width="238" height="70" rx="6" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="246" y="348" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">L</text>
+  <path d="M272 338H306" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="376" y="347" font-size="27" text-anchor="middle" fill="#1e293b" xml:space="preserve">Large</text>
+  <path d="M472 254H506" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="516" y="206" width="112" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="572" y="262" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Medium</text>
+  <text x="320" y="446" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">M is in the second pair, so SWITCH shows Medium</text>
+</svg>

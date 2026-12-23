@@ -8,8 +8,7 @@ from pathlib import Path
 XC = Path(__file__).resolve().parent.parent / "content" / "excel-expert"
 A = "../excel-advanced/"
 
-SOON = [("Formulas That Are Easy to Read", "Use SWITCH, LET and LAMBDA, make your own functions, and work with today's date and working days."),
-        ("Find and Fix Errors", "Trace a formula, go through it step by step, watch important cells and find circular references."),
+SOON = [("Find and Fix Errors", "Trace a formula, go through it step by step, watch important cells and find circular references."),
         ("Money and Forecasts", "Work out loan payments with PMT and NPER, and compare plans with Scenario Manager and Data Tables."),
         ("Expert Pivot Tables", "Group dates, add calculated fields and slicers, and build a dashboard."),
         ("Expert Charts", "Draw histograms, box and whisker, waterfall, funnel and sunburst charts, and choose the right one."),
@@ -23,7 +22,7 @@ COURSE = {
     "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
     "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables, Flash Fill and custom number formats, and practise on the page with instant checks.",
     "level": "Professional",
-    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE and RANDARRAY",
+    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY and NETWORKDAYS",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
     "before": "Best after Excel Advanced, or if you already use Excel at work. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -70,7 +69,12 @@ COURSE = {
                      "alt": "One formula in the top cell of a column. A blue line and an arrow show that it fills all five cells"},
          "file": "section-3.json", "notes": "notes-3.json",
          "practice": {"file": "excel-expert/section-3-practice.xlsx", "answer": "excel-expert/section-3-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 4)],
+        {"number": 4, "title": "Formulas That Are Easy to Read", "summary": "Turn codes into words with SWITCH, name the parts of a formula with LET, and make your own functions with LAMBDA. Then work with today's date, working days and holidays.",
+         "picture": {"src": "excel-expert/section-4-easy-to-read.svg", "width": 480, "height": 340,
+                     "alt": "A long formula with cell names only, and under it the same formula with LET and clear words"},
+         "file": "section-4.json", "notes": "notes-4.json",
+         "practice": {"file": "excel-expert/section-4-practice.xlsx", "answer": "excel-expert/section-4-model-answer.xlsx"}},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 5)],
 }
 
 

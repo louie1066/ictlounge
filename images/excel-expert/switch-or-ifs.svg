@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two questions. Is it exactly this code? Use SWITCH. Is it more or less than a number? Use IFS</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which one do you need?</text>
+  <rect x="20" y="66" width="290" height="390" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="165" y="116" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is it exactly</text>
+  <text x="165" y="150" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">this code?</text>
+  <path d="M165 172V220" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="60" y="230" width="210" height="74" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="165" y="280" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SWITCH</text>
+  <text x="165" y="360" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">P is Post</text>
+  <text x="165" y="400" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">V is Van</text>
+  <rect x="330" y="66" width="290" height="390" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="475" y="116" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is it more or less</text>
+  <text x="475" y="150" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">than a number?</text>
+  <path d="M475 172V220" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="370" y="230" width="210" height="74" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="475" y="280" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">IFS</text>
+  <text x="475" y="360" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">over 50 is Large</text>
+  <text x="475" y="400" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">over 25 is Medium</text>
+</svg>
