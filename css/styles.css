@@ -8064,17 +8064,9 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 /* A unit link in the right-hand menu stops the card below the fixed header. */
 .course-card--tiles .card-unit[id] { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
 
-/* v501 (19 Dec 2026): course landing pages. The longer introduction, and the Explore the Site list that stops at 16 links and scrolls the rest. */
+/* v501 (19 Dec 2026): course landing pages. The longer introduction. */
 .course-card--tiles .course-intro { max-width: 78ch; margin: 0 0 12px; line-height: 1.65; }
 .course-card--tiles .intro .lead + .course-intro { margin-top: 12px; }
-/* js/main.js adds is-capped and sets --rows-h (the height of 16 links) only when the list has more than 16 links. The viewport cap keeps the sticky card on screen. */
-.course-side .unit-list.is-capped {
-  max-height: min(var(--rows-h), calc(100vh - var(--brand-h, 64px) - var(--nav-h, 48px) - 120px));
-  max-height: min(var(--rows-h), calc(100dvh - var(--brand-h, 64px) - var(--nav-h, 48px) - 120px));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
 /* v502 (19 Dec 2026): course landing pages. Every unit card is the same size. js/main.js measures the tallest closed card
    (long unit titles wrap to 2-5 lines depending on the column width) and sets --unit-card-h on the page card; each card then
    gets that as its minimum height, and the button inside fills it (2px less = the card's top and bottom border). Open cards still grow. */
@@ -10046,3 +10038,29 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .xl-selfcheck > summary { padding-right: 48px; }
 .xl-selfcheck > summary::before,
 .xl-selfcheck > summary::after { right: 18px; color: var(--link); }
+
+/* ---------- Explore the Site card (23 Dec 2026): the site links in groups that open and close, one at a time.
+   Same plus and minus as the other collapsible boxes. The sign turns back as soon as a group starts to close (is-closing). ---------- */
+.explore-group { border-bottom: 1px solid var(--border); }
+.explore-group:last-child { border-bottom: 0; }
+.explore-group > summary {
+  position: relative; list-style: none; cursor: pointer; display: flex; align-items: center;
+  min-height: 44px; padding: 6px 30px 6px 4px; font-weight: 700; font-size: 1rem; line-height: 1.25; color: var(--title);
+}
+.explore-group > summary::-webkit-details-marker { display: none; }
+.explore-group > summary::before,
+.explore-group > summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; background: currentColor;
+}
+.explore-group > summary::after { transform: rotate(90deg); }
+.explore-group[open]:not(.is-closing) > summary::after { transform: none; }
+.explore-group > summary:hover { background: var(--current-row); }
+.explore-group > summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.explore-group > .unit-list { padding: 2px 0 8px; }
+@media (prefers-reduced-motion: no-preference) { .explore-group > summary::after { transition: transform 0.2s ease; } }
+/* Desktop: compact rows, so the longest group (8 links) fits a 720px high laptop screen without a scroll bar. */
+@media (min-width: 1024px) {
+  .explore-group > summary { min-height: 34px; padding-top: 4px; padding-bottom: 4px; font-size: 0.8rem; }
+  .lesson-layout .unit-box .explore-group > .unit-list > li,
+  .lesson-layout .unit-box .explore-group > .unit-list > li:hover { margin-bottom: 0; }
+}

@@ -2134,7 +2134,7 @@ def unit_page(key, topic, lessons, preview):
     else:
         # No lessons yet: the "Explore the Site" card replaces the empty "In this unit" box (Mark, 22 Dec 2026).
         # On phones it is ordered after the syllabus (css .unit-side-explore).
-        box = explore_card(f"{key}/index.html", sticky=False)
+        box = explore_card(inside=f"{key}/index.html")
         side_class = "lesson-side unit-side-explore"
     side = (
         f'<aside class="{side_class}" aria-label="Explore the site">\n'
@@ -2239,22 +2239,28 @@ def course_intro(key):
     return "".join(f'<p class="course-intro">{text}</p>' for text in COURSE_INTRO.get(key, ()))
 
 
-def explore_card(here, sticky=True):
-    """The "Explore the Site" card: the site links in FOOTER_EXPLORE. The page at address `here` (e.g. "igcse-ict/index.html")
-    is shown but not linked. sticky: the card stays on screen on desktop (course pages)."""
-    explore = "".join(
-        f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
-        else f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
+def explore_card(here="", inside="", root="../", sticky=False):
+    """The "Explore the Site" card: the FOOTER_EXPLORE groups, each a <details> that opens and closes (js/main.js slides it and
+    keeps one open at a time). here: the address of the page itself, shown but not linked. inside: the address of the section
+    the page belongs to, still a link. The group that holds either one starts open. root: the path back to the site root.
+    sticky: the card stays on screen on desktop."""
+    groups = []
+    for heading, links in FOOTER_EXPLORE:
+        rows = "".join(
+            f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
+            else f'<li><a href="{root}{href}">{esc(label)}</a></li>' for label, href in links)
+        opened = " open" if any(href in (here, inside) for _, href in links) else ""
+        groups.append(f'<details class="explore-group"{opened}><summary>{esc(heading)}</summary><ul class="unit-list">{rows}</ul></details>')
     sticky_class = " news-box--sticky" if sticky else ""
     return (f'<div class="unit-box news-box{sticky_class} explore-box">\n'
-            '<h2 class="unit-box-title" id="course-explore-title">Explore the Site</h2>\n'
-            f'<ul class="unit-list" data-max-rows="16">{explore}</ul>\n</div>\n')
+            '<h2 class="unit-box-title" id="explore-box-title">Explore the Site</h2>\n'
+            + "\n".join(groups) + '\n</div>\n')
 
 
 def course_side(key):
     """Right-hand column beside a course landing page (KS3, IGCSE ICT, IGCSE CS): one sticky card, "Explore the Site"
     (the site links). Mark removed the Theory / Practical / Year cards on 19 Dec 2026. The course being viewed is shown but
-    not linked. data-max-rows makes js/main.js stop the list at 16 links and scroll the rest."""
+    not linked."""
     card = explore_card(f"{key}/index.html", sticky=True)
     return f'<aside class="lesson-side page-side course-side" aria-label="Explore the site">\n{card}</aside>\n'
 
@@ -2740,38 +2746,52 @@ GAMES_DIR = ROOT / "content" / "games"
 GAMES = []   # filled by main() from content/games/games.json: [{"id", "title", "blurb", "summary", "description", "body", ...}]
 
 
-# Links in the "Explore" box beside the footer pages (paths from the site root).
+# Links in the "Explore the Site" card, in collapsible groups (paths from the site root). Add a new course or section here.
 FOOTER_EXPLORE = [
-    ("KS3 ICT", "ks3-ict/index.html"),
-    ("IGCSE ICT", "igcse-ict/index.html"),
-    ("IGCSE Computer Science", "igcse-cs/index.html"),
-    ("Code with Tobbo", "blocks-course/index.html"),
-    ("Tobbo's Coding Quest", "blocks-course-2/index.html"),
-    ("Tobbo's Polar Expedition", "blocks-course-3/index.html"),
-    ("Logo Basic", "logo-course/index.html"),
-    ("Logo Intermediate", "logo-course-2/index.html"),
-    ("HTML Basic", "html-course/index.html"),
-    ("CSS Basic", "css-course/index.html"),
-    ("HTML and CSS Advanced", "html-course-2/index.html"),
-    ("Markdown Basic", "markdown-course/index.html"),
-    ("JavaScript Basic", "js-course/index.html"),
-    ("SQL Basic", "sql-course/index.html"),
-    ("SQL Intermediate", "sql-course-2/index.html"),
-    ("SQL Advanced", "sql-course-3/index.html"),
-    ("Python Basic", "python-course/index.html"),
-    ("Python Intermediate", "python-course-2/index.html"),
-    ("Logic Gates Basic", "logic-course/index.html"),
-    ("Excel Basic", "excel-course/index.html"),
-    ("Excel for IGCSE ICT", "excel-igcse/index.html"),
-    ("Excel Advanced", "excel-advanced/index.html"),
-    ("Excel Expert", "excel-expert/index.html"),
-    ("Word Basic", "word-course/index.html"),
-    ("PowerPoint Basic", "powerpoint-course/index.html"),
-    ("Blog", "blog/index.html"),
-    ("Tech News", "news/index.html"),
-    ("Gaming News", "gaming/index.html"),
-    ("Tools", "tools/index.html"),
-    (GAME_VAULT_NAME, f"{GAME_VAULT_DIR}/index.html"),
+    ("School Lessons", [
+        ("KS3 ICT", "ks3-ict/index.html"),
+        ("IGCSE ICT", "igcse-ict/index.html"),
+        ("IGCSE Computer Science", "igcse-cs/index.html"),
+    ]),
+    ("Starter Coding", [
+        ("Code with Tobbo", "blocks-course/index.html"),
+        ("Tobbo's Coding Quest", "blocks-course-2/index.html"),
+        ("Tobbo's Polar Expedition", "blocks-course-3/index.html"),
+        ("Logo Basic", "logo-course/index.html"),
+        ("Logo Intermediate", "logo-course-2/index.html"),
+    ]),
+    ("Web Coding", [
+        ("HTML Basic", "html-course/index.html"),
+        ("CSS Basic", "css-course/index.html"),
+        ("HTML and CSS Advanced", "html-course-2/index.html"),
+        ("Markdown Basic", "markdown-course/index.html"),
+        ("JavaScript Basic", "js-course/index.html"),
+        ("SQL Basic", "sql-course/index.html"),
+        ("SQL Intermediate", "sql-course-2/index.html"),
+        ("SQL Advanced", "sql-course-3/index.html"),
+    ]),
+    ("Programming and Logic", [
+        ("Python Basic", "python-course/index.html"),
+        ("Python Intermediate", "python-course-2/index.html"),
+        ("Logic Gates Basic", "logic-course/index.html"),
+    ]),
+    ("Computer Skills", [
+        ("Excel Basic", "excel-course/index.html"),
+        ("Excel for IGCSE ICT", "excel-igcse/index.html"),
+        ("Excel Advanced", "excel-advanced/index.html"),
+        ("Excel Expert", "excel-expert/index.html"),
+        ("Word Basic", "word-course/index.html"),
+        ("PowerPoint Basic", "powerpoint-course/index.html"),
+    ]),
+    ("News and Blog", [
+        ("Tech News", "news/index.html"),
+        ("Gaming News", "gaming/index.html"),
+        ("Blog", "blog/index.html"),
+    ]),
+    ("Tools and Games", [
+        ("Tools", "tools/index.html"),
+        (GAME_VAULT_NAME, f"{GAME_VAULT_DIR}/index.html"),
+    ]),
 ]
 
 
@@ -2781,12 +2801,9 @@ def static_side(current_slug):
         f'<li><span class="unit-current" aria-current="page">{esc(title)}</span></li>' if slug == current_slug
         else f'<li><a href="{slug}.html">{esc(title)}</a></li>'
         for slug, title, _ in PAGES) + '<li><a href="sitemap.html">Site map</a></li>'
-    explore = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
     return ('<aside class="lesson-side page-side static-side" aria-label="Page menus">\n'
             '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="page-box-title">Compute Lounge</h2>\n'
-            f'<ul class="unit-list">{rows}</ul>\n</div>\n'
-            '<div class="unit-box news-box explore-box">\n<h2 class="unit-box-title" id="explore-box-title">Explore</h2>\n'
-            f'<ul class="unit-list">{explore}</ul>\n</div>\n</aside>\n')
+            f'<ul class="unit-list">{rows}</ul>\n</div>\n{explore_card(root="")}</aside>\n')
 
 
 def static_pages():
@@ -5832,21 +5849,20 @@ def tool_categories():
 
 def tools_side(current=None):
     """Right-hand column beside every tool page: three cards.
-    1. Explore (the main sections), which scrolls away with the page.
-    2. Tool categories: a link to each category's place on the Tools landing page. It scrolls away too.
-    3. The category of the tool being viewed, with a link to each tool in it (the current tool is not linked). This is the
-    sticky card. A card with more than six links is collapsible. It is the last card, so nothing slides under it."""
-    explore = "".join(f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
+    1. Tool categories: a link to each category's place on the Tools landing page. It scrolls away with the page.
+    2. The category of the tool being viewed, with a link to each tool in it (the current tool is not linked). This is the
+    sticky card. A card with more than six links is collapsible.
+    3. Explore the Site, on phones only, so it comes after the menus of the tool itself. It is hidden from 768px up
+    (css .explore-box), so nothing slides under the sticky card."""
     cats = tool_categories()
     rows = "".join(f'<li><a href="index.html#{anchor}">{esc(title)}</a></li>' for title, anchor, _, _ in cats)
-    cards = ('<div class="unit-box news-box explore-box">\n<h2 class="unit-box-title" id="tools-site-title">Explore</h2>\n'
-             f'<ul class="unit-list">{explore}</ul>\n</div>\n'
-             '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-cats-title">Tool categories</h2>\n'
+    cards = ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-cats-title">Tool categories</h2>\n'
              f'<ul class="unit-list">{rows}</ul>\n</div>\n')
     for title, _, groups, is_pdf in cats:
         if any(tool["id"] == current for _, tools in groups for tool in tools):
             cards += tools_side_card(title, groups, current, "tools-current", sticky=True, subheadings=is_pdf)
             break
+    cards += explore_card(inside="tools/index.html")
     return f'<aside class="lesson-side page-side tools-side" aria-label="Tools menus">\n{cards}</aside>\n'
 
 
