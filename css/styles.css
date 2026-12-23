@@ -9713,6 +9713,15 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-pick--long label { font-weight: 400; }
 .lb-select, .lb-expr { min-height: 44px; padding: 6px 10px; font: 700 1rem Consolas, monospace; color: var(--text); background: var(--surface); border: 2px solid var(--text-muted); border-radius: 6px; }
 .lb-expr { width: min(16rem, calc(100% - 3rem)); }
+.lb-write { margin-top: 14px; }
+.lb-write .lb-sum { margin: 0 0 12px; font-weight: 700; }   /* the "write an expression" step */
+.lb-write .lb-expr { width: min(26rem, calc(100% - 3rem)); }
+.lb-write .lb-tiles[hidden] { display: none !important; }
+.lb-write .lb-tile-edit { font-family: inherit; }
+.lb-expr.is-wrong { border-color: #dc2626; }
+.lb-expr.is-right { border-color: #15803d; }
+:root[data-theme="dark"] .lb-expr.is-wrong { border-color: #f87171; }
+:root[data-theme="dark"] .lb-expr.is-right { border-color: #4ade80; }
 .lb-select:focus-visible, .lb-expr:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .lb-sheet-bar { margin-top: 20px; }
 .lb-sheet-bar .quiz-button { min-height: 44px; }
@@ -9725,6 +9734,8 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
   .lb-fill .lb-table :is(th, td) { min-width: 2.1rem; padding-left: 3px; padding-right: 3px; }
   .lb-fill .lb-table .lb-cell { width: 44px; }
 }
+.lb-q-list--six { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }   /* tables with P, Q and X */
+@media (max-width: 359.98px) { .lb-q-list--six .lb-fill .lb-table .lb-cell { width: 36px; } .lb-q-list--six .lb-fill .lb-table :is(th, td) { min-width: 1.7rem; } }
 @media (min-width: 640px) { .lb-q-list--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .lb-q-list--symbols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* narrower screens: one under the other, so the symbols stay big */
 @media (min-width: 640px) and (max-width: 1023.98px) { .lb-q-list--symbols .lb-live { max-width: 22rem; } }

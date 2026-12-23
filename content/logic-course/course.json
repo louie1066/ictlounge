@@ -9,7 +9,7 @@
  "how": [
   "<strong>Learn:</strong> each lesson explains one idea with a story, a picture and a worked example.",
   "<strong>Try:</strong> tap the switches in a real circuit. The lamp and the truth table change at once.",
-  "<strong>Check:</strong> answer quick quiz questions, fill in the blanks and fill in truth tables.",
+  "<strong>Check:</strong> answer quick quiz questions, fill in the blanks, fill in truth tables and write expressions.",
   "<strong>Build:</strong> tap a gate to add it. Tap a dot, then another dot, to join them with a wire. <strong>Submit</strong> tests every row. If a row is wrong, it shows you which one.",
   "<strong>Stuck?</strong> Open the hint, or ask for more help under the board.",
   "<strong>Save:</strong> your progress and your circuits are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
@@ -18,34 +18,57 @@
  "sections": [
   {
    "number": 1,
-     "picture": {"src": "logic-course/section-1-one-gate.svg", "width": 480, "height": 340,
-                 "alt": "Three small circuits. An AND gate with inputs 1 and 1 turns its lamp on. An OR gate with inputs 1 and 0 turns its lamp on. A NOT gate with input 1 turns its lamp off"},
+   "picture": {
+    "src": "logic-course/section-1-one-gate.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Three small circuits. An AND gate with inputs 1 and 1 turns its lamp on. An OR gate with inputs 1 and 0 turns its lamp on. A NOT gate with input 1 turns its lamp off"
+   },
    "title": "One Gate at a Time",
    "summary": "Learn what 1 and 0 mean, then meet the NOT, AND and OR gates one by one.",
    "file": "section-1.json",
    "notes": "notes-1.json",
    "worksheet": {
-    "online": "worksheet-1.json", "file": "logic-course/section-1-worksheet.pdf",
+    "online": "worksheet-1.json",
+    "file": "logic-course/section-1-worksheet.pdf",
     "answer": "logic-course/section-1-answers.pdf"
    }
   },
   {
    "number": 2,
-     "picture": {"src": "logic-course/section-2-treasure-chest.svg", "width": 480, "height": 340,
-                 "alt": "An open treasure chest full of gold coins. Below it is its lock: K and C go into an OR gate, and the result and G go into an AND gate that gives X"},
+   "picture": {
+    "src": "logic-course/section-2-treasure-chest.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "An open treasure chest full of gold coins. Below it is its lock: K and C go into an OR gate, and the result and G go into an AND gate that gives X"
+   },
    "title": "Pairs",
    "summary": "Join two gates together, use three inputs and learn why brackets matter.",
    "file": "section-2.json",
    "notes": "notes-2.json",
    "worksheet": {
-    "online": "worksheet-2.json", "file": "logic-course/section-2-worksheet.pdf",
+    "online": "worksheet-2.json",
+    "file": "logic-course/section-2-worksheet.pdf",
     "answer": "logic-course/section-2-answers.pdf"
    }
   },
   {
    "number": 3,
+   "picture": {
+    "src": "logic-course/section-3-rocket.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A rocket lifting off. Below it is its launch circuit: C and W go into an AND gate, L goes into a NOT gate, and a second AND gate joins them to give X"
+   },
    "title": "Threes",
-   "summary": "Build circuits with three gates, and turn stories and expressions into circuits."
+   "summary": "Build circuits with three gates, and turn stories and expressions into circuits.",
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "worksheet": {
+    "online": "worksheet-3.json",
+    "file": "logic-course/section-3-worksheet.pdf",
+    "answer": "logic-course/section-3-answers.pdf"
+   }
   },
   {
    "number": 4,

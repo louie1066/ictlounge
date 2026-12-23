@@ -2,7 +2,7 @@
 """Section pictures for Logic Gates Basic (images/logic-course/section-N-*.svg). Edit and re-run; never hand-edit the SVGs.
 Add one picture with each new section."""
 from section_pics_lib import *
-from make_logic_diagrams import circuit, gate, lamp, wire, ON, OFF
+from make_logic_diagrams import circuit, gate, lamp, rocket, wire, ON, OFF
 
 c = Course("logic-course")
 
@@ -37,5 +37,13 @@ p.path("M240 108V121", INK, sw=5)
 for s in circuit("(K OR C) AND G", 52, 206, 1.75, row=46, gap=30, sw=3.2, size=28)[0]:
     p.raw(s)
 c.add(2, "section-2-treasure-chest.svg", p)
+
+# 3 Threes: the rocket and its launch circuit, three gates
+p = Pic("A rocket lifting off. Below it is its launch circuit: C and W go into an AND gate, L goes into a NOT gate, and a second AND gate joins them to give X")
+p.circle(92, 56, 22, ("#facc15", "#a16207"))
+p.path("M350 70a18 18 0 0 1 22 -24a24 24 0 0 1 45 3a17 17 0 0 1 4 33H359a15 15 0 0 1 -9 -12z", "#0369a1", "#e0f2fe", 3)
+for s in rocket(240, 12, .86) + circuit("(C AND W) AND (NOT L)", 60, 206, 1.55, row=45, gap=30, sw=3.2, size=28)[0]:
+    p.raw(s)
+c.add(3, "section-3-rocket.svg", p)
 
 c.patch()

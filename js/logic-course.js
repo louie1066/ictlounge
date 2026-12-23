@@ -15,7 +15,7 @@
    6. The board: drawing, tapping, dragging, keyboard, Undo
    7. Task editor (Submit, Reset, Full screen), with the same buttons as the other courses
    8. Circuits in the lessons and notes ([data-lb-circuit]): live, predict, plain or only the truth table
-   9. The truth table to fill in ([data-lb-table]), and practice tasks on notes pages ([data-lb-practice])
+   9. The truth table to fill in ([data-lb-table]), the expression to write ([data-lb-write]), and practice tasks on notes pages ([data-lb-practice])
    10. The worksheet on a notes page ([data-lb-sheet]): all its questions, one Check button, a score, and answers kept in the browser
 
    Content format (content/logic-course/section-N.json), for a code step:
@@ -33,6 +33,8 @@
      "order"   as above
    For a table step: "table": { "expr": "A OR B", "given": 1 }. "given" rows are filled in already. "work" adds working columns to fill in,
    and "workGiven": true fills them in for the learner.
+   For a write step: "write": { "expr": "(A AND B) OR (NOT C)" }. The learner types the expression or taps word tiles. Any expression that gives
+   the same output in every row passes. "gates": ["AND", "OR", "NOT"] sets the gate tiles (these three if left out).
    Checks: joined (no loose parts), output (every row is right), gates ("max": n), given (the circuit is exactly the answer; A AND B or
    B AND A). Each has "label", as in the other courses. */
 (function () {
@@ -1218,6 +1220,135 @@
       if (kit.reveal) { kit.reveal(feedback); }
     }
   }
+  /* The expression to write. */
+
+  // What is wrong with an expression, as { message, row }, or null when it gives the right output in every row. "X =" can be written or left out
+  function expressionProblem(text, want, gates) {
+    var ins = inputsIn(want), t, used, seen = {}, odd = null, wrong = null, words = list(gates), body;
+    try { body = LE.splitName(text).expression; } catch (e) { return { message: e.text }; }
+    if (!body.trim()) { return { message: "Write the expression first. Type it, or tap the tiles." }; }
+    (body.match(/[A-Za-z]{2,}/g) || []).forEach(function (w) { if (!odd && gates.indexOf(w.toUpperCase()) < 0) { odd = w; } });
+    if (odd) { return { message: "\u201c" + odd + "\u201d is not one of the gates here. Use " + words + ", with a space on each side." }; }
+    odd = (/[^A-Za-z()\s!~\u00ac&.*\u2227\u00b7|+\u2228^\u2295]/.exec(body) || [])[0];
+    if (odd) { return { message: "\u201c" + odd + "\u201d does not belong here. Use letters, brackets and " + words + "." }; }
+    var open = (body.match(/\(/g) || []).length, shut = (body.match(/\)/g) || []).length;
+    if (open !== shut) { return { message: "The brackets do not match. You have " + open + " of ( and " + shut + " of )." }; }
+    try { t = parse(body); } catch (e) { return { message: e.text || "Part of the expression is missing. Read it again from left to right." }; }
+    used = LE.collect(t);
+    used.inputs.forEach(function (i) { seen[i] = 1; if (!odd && ins.indexOf(i) < 0) { odd = i; } });
+    if (odd) { return { message: "There is no input " + odd + " here. Use " + list(ins) + "." }; }
+    used.parts.forEach(function (p) { if (!odd && gates.indexOf(p.node.op) < 0) { odd = p.node.op; } });
+    if (odd) { return { message: "Use only " + words + " here." }; }
+    var missing = ins.filter(function (i) { return !seen[i]; });
+    if (missing.length) { return { message: "Input " + list(missing) + (missing.length > 1 ? " are" : " is") + " not in your expression yet." }; }
+    rowsOf(ins).forEach(function (v) {
+      var a = LE.evaluate(parse(want), v), b = LE.evaluate(t, v);
+      if (!wrong && a !== b) { wrong = { row: v, message: "When " + list(ins.map(function (i) { return i + " = " + v[i]; })) + ", X should be " + a + ". Yours gives " + b + "." }; }
+    });
+    return wrong;
+  }
+
+  // The box to type in. label: what it is for. Returns { row, input }
+  function expressionBox(id, onChange) {
+    var row = elx("p", "lb-sum"), label = elx("label", null, "X = "), input = elx("input", "lb-expr");
+    label.htmlFor = input.id = id;
+    input.type = "text";
+    input.maxLength = 60;
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.setAttribute("autocapitalize", "characters");
+    input.setAttribute("aria-label", "X equals. Write the expression");
+    row.appendChild(label);
+    row.appendChild(input);
+    input.addEventListener("input", onChange);
+    return { row: row, input: input };
+  }
+
+  function fillWrite(box, feedback, onPass, kit, id) {
+    var o = JSON.parse(box.getAttribute("data-lb-write")), gates = o.gates || ["AND", "OR", "NOT"], tries = 0;
+    var answer = expression(parse(o.expr), false), said = elx("p", "visually-hidden");
+    box.textContent = "";
+    box.classList.add("is-ready");
+    box.appendChild(elx("p", "lb-table-how", "Tap the tiles in order, or type in the box."));
+    var line = expressionBox(id, changed), input = line.input;
+    box.appendChild(line.row);
+    said.setAttribute("role", "status");
+    box.appendChild(said);
+    function changed() { if (!check.hidden) { feedback.hidden = true; input.classList.remove("is-wrong"); } }
+    function put(before, after) {   // the cursor stays where the tile went in, so a learner can work in the middle too
+      input.value = before + after;
+      input.setSelectionRange(before.length, before.length);
+      said.textContent = "X = " + (input.value || "empty");
+      changed();
+    }
+    var tiles = elx("ul", "pc-tiles lb-tiles");
+    function tile(text, label, act, cls) {
+      var li = elx("li"), b = button("pc-tile" + (cls ? " " + cls : ""), text, act);
+      if (label) { b.setAttribute("aria-label", label); }
+      li.appendChild(b);
+      tiles.appendChild(li);
+    }
+    function add(text) {
+      return function () {
+        var at = input.selectionStart === null ? input.value.length : input.selectionStart, a = input.value.slice(0, at).trimEnd(), b = input.value.slice(input.selectionEnd || at).trimStart();
+        var lead = !a || /\($/.test(a) || text === ")" ? "" : " ", tail = !b || /^\)/.test(b) || text === "(" ? "" : " ";
+        if ((a + lead + text + tail + b).length <= input.maxLength) { put(a + lead + text, tail + b); }
+      };
+    }
+    inputsIn(o.expr).forEach(function (n) { tile(n, "Input " + n, add(n)); });
+    gates.forEach(function (n) { tile(n, "", add(n)); });
+    tile("(", "Open bracket", add("("));
+    tile(")", "Close bracket", add(")"));
+    tile("\u232b Delete", "Delete the last part", function () {
+      var at = input.selectionStart === null ? input.value.length : input.selectionStart;
+      put(input.value.slice(0, at).replace(/\s*([A-Za-z]+|\S)\s*$/, ""), input.value.slice(at));
+    }, "lb-tile-edit");
+    tile("Clear", "", function () { put("", ""); }, "lb-tile-edit");
+    box.appendChild(tiles);
+    var row = elx("p", "quiz-buttons"), check = button("quiz-button", "Check", go), showBtn = button("quiz-button pdf-secondary", "Show the answer", function () {
+      input.value = answer;
+      done("<strong>Here is one right answer.</strong> Compare it with yours.");
+    });
+    check.setAttribute("data-pc-action", "");
+    showBtn.hidden = true;
+    row.appendChild(check);
+    row.appendChild(showBtn);
+    box.appendChild(row);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (!check.hidden) { go(); } } });
+    var verdict = feedback.querySelector("[data-pc-verdict]"), explain = verdict.nextElementSibling;
+    function done(text) {
+      input.readOnly = true;
+      input.classList.remove("is-wrong");
+      input.classList.add("is-right");
+      tiles.hidden = check.hidden = showBtn.hidden = true;
+      feedback.hidden = false;
+      feedback.className = "pc-feedback is-right";
+      verdict.innerHTML = text;
+      if (explain) { explain.hidden = false; }
+      if (kit.reveal) { kit.reveal(feedback); }
+      if (onPass) { onPass(); }
+    }
+    function go() {
+      var bad = expressionProblem(input.value, o.expr, gates);
+      if (!bad) {   // the letters are checked by now, so the text is safe to show
+        var clear = expression(parse(LE.splitName(input.value).expression), false), same = clear === answer, tidy = clear === LE.splitName(input.value).expression.toUpperCase().replace(/\s+/g, " ").trim();
+        done("<strong>Correct!</strong> It gives the right output in every row." + (tidy ? "" : " With all its brackets, yours is <strong>X = " + clear + "</strong>.") +
+          (same ? "" : " Another right answer is <strong>X = " + answer + "</strong>."));
+        return;
+      }
+      tries++;
+      input.classList.add("is-wrong");
+      feedback.hidden = false;
+      feedback.className = "pc-feedback is-wrong";
+      verdict.textContent = "";
+      verdict.appendChild(elx("strong", null, "Not quite."));
+      verdict.appendChild(DOC.createTextNode(" " + bad.message + (tries > 1 ? " Still stuck? Tap Show the answer." : "")));
+      if (explain) { explain.hidden = true; }
+      showBtn.hidden = tries < 2;
+      if (kit.reveal) { kit.reveal(feedback); }
+    }
+  }
+  function initWrite(step, onPass, kit) { fillWrite(step.querySelector("[data-lb-write]"), step.querySelector("[data-pc-feedback]"), onPass, kit, step.id + "-x"); }
   function initTable(step, onPass, kit) { fillTable(step.querySelector("[data-lb-table]"), step.querySelector("[data-pc-feedback]"), onPass, kit); }
 
   /* ---------- 10. The worksheet ---------- */
@@ -1285,7 +1416,18 @@
       choices(item, m.slice().sort(), m[0], true);
     });
 
-    list = part("Work out the output", "lb-q-list--three");
+    if (q.write) { list = part("Write the expression for each circuit", "lb-q-list--wide"); }
+    (q.write || []).forEach(function (expr, k) {
+      var item = add(list, ABC[k]), c = item.put(elx("div", "lb-live")), line = expressionBox(item.box.id + "-x", changed(item));
+      c.setAttribute("data-lb-circuit", JSON.stringify({ expr: expr, mode: "plain" }));
+      item.put(line.row);
+      item.get = function () { return line.input.value; };
+      item.set = function (v) { line.input.value = v; };
+      item.right = function () { return !expressionProblem(line.input.value, expr, ["AND", "OR", "NOT"]); };
+      item.show = function () { line.input.value = expr; };
+    });
+
+    list = part("Work out the output", q.outputs[0][0].length > 16 ? "lb-q-list--wide" : "lb-q-list--three");   // long sums need wider boxes
     q.outputs.forEach(function (o, k) {
       var item = add(list, ABC[k]), p = item.put(elx("p", "lb-sum", o[0] + " = ")), b = bitBox(o[0] + " is ", changed(item));
       p.appendChild(b);
@@ -1295,8 +1437,8 @@
       item.show = function () { b.setBit(String(o[1])); };
     });
 
-    var working = q.tables.some(function (t) { return t.work; });   // a table is an expression, or { expr, work } with working columns
-    list = part(working ? "Fill in columns P and X" : "Fill in column X", working ? "lb-q-list--wide" : "lb-q-list--tables");
+    var working = Math.max.apply(null, q.tables.map(function (t) { return (t.work || []).length; }));   // a table is an expression, or { expr, work } with working columns
+    list = part(working > 1 ? "Fill in columns P, Q and X" : working ? "Fill in columns P and X" : "Fill in column X", working > 1 ? "lb-q-list--wide lb-q-list--six" : working ? "lb-q-list--wide" : "lb-q-list--tables");
     q.tables.forEach(function (t, k) {
       var expr = t.expr || t, item = add(list, ABC[k]), tree = parse(expr), ins = inputsIn(expr), cells = [], work = workList(t.work, ins);
       item.put(elx("p", "lb-sum", "X = " + expr));
@@ -1330,25 +1472,12 @@
       item.put(elx("p", "lb-story", s[0]));
       s[1].forEach(function (m) { means.appendChild(elx("li", null, m)); });
       item.put(means);
-      var row = item.put(elx("p", "lb-sum")), label = elx("label", null, "X = "), input = elx("input", "lb-expr");
-      label.htmlFor = input.id = id;
-      input.type = "text";
-      input.maxLength = 60;
-      input.autocomplete = "off";
-      input.spellcheck = false;
-      input.setAttribute("autocapitalize", "characters");
-      input.setAttribute("aria-label", "X equals. Write the expression");
-      row.appendChild(label);
-      row.appendChild(input);
-      input.addEventListener("input", changed(item));
+      var line = expressionBox(id, changed(item)), input = line.input;
+      item.put(line.row);
       item.name += ", the expression";
       item.get = function () { return input.value; };
       item.set = function (v) { input.value = v; };
-      item.right = function () {   // any expression that gives the same output, with "X =" or without it
-        var t;
-        try { t = parse(LE.splitName(input.value).expression); } catch (e) { return false; }
-        return LE.collect(t).inputs.every(function (i) { return ins.indexOf(i) >= 0; }) && rowsOf(ins).every(function (v) { return LE.evaluate(t, v) === LE.evaluate(parse(s[2]), v); });
-      };
+      item.right = function () { return !expressionProblem(input.value, s[2], ["AND", "OR", "NOT"]); };
       item.show = function () { input.value = s[2]; };
       var two = add(list, "");
       two.box.id = item.box.id + "-circuit";
@@ -1417,10 +1546,11 @@
       makeEditor(box, { task: JSON.parse(box.getAttribute("data-lb-practice")), taskId: "notes-" + k }, kit);
     });
     DOC.querySelectorAll("[data-pc-notes] [data-lb-table]").forEach(function (box) { fillTable(box, box.parentNode.querySelector("[data-pc-feedback]"), null, kit); });
+    DOC.querySelectorAll("[data-pc-notes] [data-lb-write]").forEach(function (box, k) { fillWrite(box, box.parentNode.querySelector("[data-pc-feedback]"), null, kit, "notes-write-" + k); });
   }
   if (DOC) { if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initPage); } else { initPage(); } }
 
-  var api = { initTable: initTable, inputsIn: inputsIn, colour: function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }, editor: makeEditor, buildBoard: buildBoard,
+  var api = { initTable: initTable, initWrite: initWrite, expressionProblem: expressionProblem, inputsIn: inputsIn, colour: function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }, editor: makeEditor, buildBoard: buildBoard,
     newCircuit: newCircuit, addGate: addGate, join: join, removePart: removePart, settle: settle, read: read, write: write, valueOf: valueOf, treeOf: treeOf, expression: expression,
     fromExpression: fromExpression, looseEnd: looseEnd, wrongRow: wrongRow, runChecks: runChecks, rowsOf: rowsOf, workList: workList, workLines: workLines, reason: reason, shortReason: shortReason, layout: layout, drawGate: drawGate };
   window.LogicCourse = api;

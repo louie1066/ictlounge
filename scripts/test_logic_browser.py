@@ -111,6 +111,20 @@ with sync_playwright() as p:
                             for _ in range(v + 1): cells.nth(i).tap()
                         else: cells.nth(i).focus(); g.keyboard.press(str(v))
                     press(CUR + "[data-pc-action]"); ok(cont.is_enabled(), where + ": the right table passes")
+                if st["type"] == "write":   # an expression: empty, wrong, then right. By tiles on the phone, by typing on the computer
+                    ans, box = st["write"]["expr"], g.locator(CUR + ".lb-expr")
+                    press(CUR + "[data-pc-action]"); ok(not cont.is_enabled() and "Write the expression first" in g.inner_text(CUR + "[data-pc-feedback]"), where + ": an empty box fails")
+                    box.fill(re.sub(r"\bNOT\b", "", ans)); press(CUR + "[data-pc-action]"); ok(not cont.is_enabled() and "should be" in g.inner_text(CUR + "[data-pc-feedback]"), where + ": a wrong expression names its first wrong row", g.inner_text(CUR + "[data-pc-feedback]"))
+                    ok(g.locator(CUR + "button:has-text('Show the answer')").is_visible(), where + ": help after two tries")
+                    if w < 768:
+                        tap = lambda t: g.locator(CUR + ".lb-tiles .pc-tile").get_by_text(t, exact=True).tap()
+                        tap("Clear"); ok(box.input_value() == "", where + ": Clear")
+                        for word in re.findall(r"[A-Z]+|[()]", ans): tap(word)
+                        ok(box.input_value() == ans, where + ": the tiles write it with the right spaces", box.input_value())
+                        g.locator(CUR + ".lb-tile-edit").first.tap(); ok(box.input_value() == ans[:-1], where + ": Delete", box.input_value()); tap(")")
+                        press(CUR + "[data-pc-action]")
+                    else: box.fill("x = " + ans.lower()); box.press("Enter")
+                    ok(cont.is_enabled(), where + ": the right expression passes", g.inner_text(CUR + "[data-pc-feedback]"))
                 if st["type"] == "code":
                     press(CUR + ".pc-submit"); ok(not cont.is_enabled() and g.locator(CUR + ".pc-result.is-fail").count() == 1, where + ": the starting circuit fails")
                     ok("stuck" not in g.inner_text(CUR + ".pc-ladder").lower(), where + ": the help ladder opens")
@@ -144,6 +158,10 @@ with sync_playwright() as p:
         g.goto(B + name + ".html"); g.wait_for_timeout(300)
         ok(g.locator("[data-lb-practice] .lb").count() == g.locator("[data-lb-practice]").count() > 0, name + ": the boards work")
         g.locator("[data-lb-table] .quiz-button").first.tap(); ok(g.locator(".lb-cell.is-wrong").count() > 0, name + ": the tables are checked")
+        for i in range(g.locator("[data-lb-write]").count()):   # the expressions to write
+            wr = g.locator("[data-lb-write]").nth(i)
+            wr.locator(".lb-expr").fill(json.loads(wr.get_attribute("data-lb-write"))["expr"]); wr.locator(".quiz-button").first.tap()
+            ok("Correct" in wr.evaluate("e => e.nextElementSibling.innerText"), name + f": expression {i + 1} is marked")
         g.locator("[data-lb-practice] .pc-submit").first.tap(); ok(g.locator("[data-lb-practice] .pc-result.is-fail").count() == 1, name + ": an empty board fails")
         ok(not g.errs, name + ": no script errors", g.errs)
         ws = g.locator("a[href$='.pdf']")

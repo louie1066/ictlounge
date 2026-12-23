@@ -1319,6 +1319,7 @@
       return kind === "quiz" ? "Answer the question to continue." : kind === "fill" ? "Fill in every gap correctly to continue."
         : kind === "trace" ? "Complete the trace table correctly to continue."
         : kind === "table" ? "Fill in the truth table correctly to continue."
+        : kind === "write" ? "Write an expression that gives the right output to continue."
         : kind === "code" && LOGIC ? "Submit a circuit that passes every check to continue." : kind === "code" && PPT ? "Submit slides that pass every check to continue." : kind === "code" && WORD ? "Submit a page that passes every check to continue." : kind === "code" ? "Submit a program that passes every check to continue." : "";
     }
 
@@ -1409,6 +1410,7 @@
       if (kind === "fill") { initFill(step, function () { complete(i); }); }
       if (kind === "trace") { initTrace(step, function () { complete(i); }); }
       if (kind === "table" && H.initTable) { H.initTable(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: a truth table to tap in
+      if (kind === "write" && H.initWrite) { H.initWrite(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: an expression to type or tap
       if (kind === "code") { initTask(step, id, function () { complete(i); }); }
       step.querySelectorAll("[data-pc-try]").forEach(initTry);
     });

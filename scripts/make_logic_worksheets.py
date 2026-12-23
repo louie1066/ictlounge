@@ -28,15 +28,15 @@ def symbol(kind, name=False, a="", b="", x="", scale=1.0):
 
 def table(expr, done, work=()):
     ins = len(set(re.findall(r"\b[A-Z]\b", expr)))
-    n, rows, cw, rh = ins + len(work) + 1, 2 ** ins, *((40, 26) if work else (46, 31))
+    n, rows, cw, rh = ins + len(work) + 1, 2 ** ins, *((35, 26) if len(work) > 1 else (40, 26) if work else (46, 31))
     grey = {"#bfdbfe": "#e5e7eb", "#dbeafe": "#ffffff", "#e2e8f0": "#e5e7eb", "#ddd6fe": "#e5e7eb", "#ede9fe": "#ffffff"}
     return pic([re.sub("#bfdbfe|#dbeafe|#e2e8f0|#ddd6fe|#ede9fe", lambda m: grey[m.group()], p) for p in tt(expr, 2, 2, cw=cw, rh=rh, size=18, blank=not done, work=work)], cw * n + 4, rh * (rows + 1) + 4)
 
 
 def drawing(expr, w=212, h=100):
-    """A circuit of two gates as an exam drawing (Section 2 on)."""
-    n = len(re.findall(r"\b[A-Z]\b", expr))
-    parts, right, _ = circuit(expr, 12, 22 if n == 3 else 30, 0.95, row=28 if n == 3 else 36, gap=16, sw=2, size=17, ink=INK)
+    """A circuit of two or three gates as an exam drawing (Section 2 on)."""
+    n, nots = len(re.findall(r"\b[A-Z]\b", expr)), expr.count("NOT")
+    parts, right, _ = circuit(expr, 12, 16 if n == 3 else 24 if nots == 2 else 30, 0.85 if n == 3 and nots else 0.95, row=32 if n == 3 and nots else 28 if n == 3 else 46 if nots == 2 else 36, gap=16, sw=2, size=17, ink=INK)
     k = max(right + 6, w)
     return f'<svg viewBox="0 0 {k:.0f} {h}" width="{w}" height="{h * w / k:.0f}" font-family="Arial, Helvetica, sans-serif">{"".join(parts)}</svg>'
 
@@ -73,18 +73,34 @@ SHEETS = {1: {
                 ["A school gate opens with a card or a code, but only on a school day.", ["C = 1 when the card is right.", "N = 1 when the code number is right.", "S = 1 when it is a school day."], "(C OR N) AND S"]],
     "mistake": {"text": "Mia writes: \u201c(A AND B) OR C and A AND (B OR C) are the same, because they use the same gates.\u201d What is wrong?",
                 "options": ["The brackets change the order. When only C is 1, the first gives 1 and the second gives 0.", "The brackets change the letters. The second circuit does not use A.",
-                            "The gates are different. The second circuit has two OR gates.", "Nothing is wrong. They give the same output in every row."]}}}
+                            "The gates are different. The second circuit has two OR gates.", "Nothing is wrong. They give the same output in every row."]}},
+          3: {
+    "write": ["(A OR B) AND (NOT C)", "(NOT A) OR (NOT B)", "(A AND B) OR (NOT C)"],
+    "outputs": [["(1 OR 0) AND (NOT 0)", 1], ["(1 AND 0) OR (NOT 1)", 0], ["(NOT 0) AND (NOT 0)", 1], ["(NOT 1) OR (NOT 0)", 1], ["(1 AND 1) AND (NOT 1)", 0], ["(NOT 0) AND (0 OR 0)", 0]],
+    "tables": [{"expr": "(NOT A) AND (NOT B)", "work": ["NOT A", "NOT B"]}, {"expr": "(A AND B) OR (NOT C)", "work": ["A AND B", "NOT C"]}, {"expr": "(NOT A) AND (B OR C)", "work": ["NOT A", "B OR C"]}],
+    "words": [["The gate that gives X is the", "gate.", ["last", "first", "NOT"]],
+              ["A circuit with three gates needs", "working columns.", ["2", "1", "8"]],
+              ["The output that a circuit should give is the", "output.", ["expected", "working", "wrong"]],
+              ["The words \u201cbut only if\u201d can mean", ".", ["AND", "OR", "NOT"]]],
+    "stories": [["A shop door opens when the shop is open and someone is near. But it does not open when the door is locked.", ["L = 1 when the door is locked.", "N = 1 when someone is near.", "S = 1 when the shop is open."], "(S AND N) AND (NOT L)"],
+                ["A fish tank alarm is on when the heater or the light is broken. It is also on when the pump is not working.", ["G = 1 when the light is broken.", "H = 1 when the heater is broken.", "W = 1 when the pump works."], "(H OR G) OR (NOT W)"],
+                ["A \u201cFree\u201d sign is on when there is no car in the space and no cone in the space.", ["C = 1 when a car is in the space.", "N = 1 when a cone is in the space."], "(NOT C) AND (NOT N)"]],
+    "mistake": {"text": "Leo tests a circuit with 8 rows. He writes: \u201cSeven rows are right and one row is wrong. So my circuit is correct.\u201d What is wrong?",
+                "options": ["Every row must be right. One wrong row means that the circuit has a mistake.", "He needs only four rows, because the circuit has three inputs.",
+                            "He must change the expected output in the wrong row.", "Nothing is wrong. Most of the rows are right."]}}}
 
 
 def sheet_html(q, done):
     cells = lambda items: "".join(f'<div class="cell"><b>{"abcdef"[k]}</b>{x}</div>' for k, x in enumerate(items))
-    if q.get("match"):   # circle the expression that matches the circuit (the answers show it in a box)
+    if q.get("write"):   # the expression for each drawing
+        first, names = "<h2>1. Write the expression for each circuit</h2>", cells(drawing(e) + "X =" + line(e, done, "86%") for e in q["write"])
+    elif q.get("match"):   # circle the expression that matches the circuit (the answers show it in a box)
         first = "<h2>1. Circle the expression that matches the circuit</h2>"
         names = cells(drawing(m[0]) + "".join(f'<div class="opt{" yes" if done and o == m[0] else ""}">{o}</div>' for o in sorted(m)) for m in q["match"])
     else:
         first, names = "<h2>1. Name each gate</h2>", cells(symbol(k) + line(k, done, "70%") for k in q["names"])
-    working = any(isinstance(e, dict) for e in q["tables"])
-    tables = cells(f" X = {e['expr']}<br>P = {e['work'][0]}<br>{table(e['expr'], done, e['work'])}" if isinstance(e, dict) else f" X = {e}<br>{table(e, done)}" for e in q["tables"])
+    working = max(len(e["work"]) if isinstance(e, dict) else 0 for e in q["tables"])
+    tables = cells(f" X = {e['expr']}<br>{", ".join(f"{n} = {w}" for n, w in zip("PQR", e["work"]))}<br>{table(e['expr'], done, e['work'])}" if isinstance(e, dict) else f" X = {e}<br>{table(e, done)}" for e in q["tables"])
     sums = "".join(f'<li>{e} = {line(str(a), done, "3rem")}</li>' for e, a in q["outputs"])
     words = "".join(f'<li>{a} {line(o[0], done, f"{max(4, len(o[0]) * .8):.0f}rem")}{" " if b[0].isalpha() else ""}{b}</li>' for a, b, o in q["words"])
     stories = ""
@@ -92,11 +108,11 @@ def sheet_html(q, done):
         kind = next(g for g in ("AND", "OR", "NOT") if g in expr.split() or "(" in expr)
         ins = [x for x in expr.split() if x != kind]
         drawn = drawing(expr, 250) if "(" in expr else symbol(kind, True, *(ins + [""])[:2], "X")
-        stories += (f'<div class="story"><p><b>{"abc"[k]}</b> {story} {" ".join(m.replace(" = ", "&nbsp;=&nbsp;") for m in means)}</p><div class="two"><div>Expression: {line("X = " + expr, done, "11rem")}</div>'
+        stories += (f'<div class="story"><p><b>{"abc"[k]}</b> {story} {" ".join(m.replace(" = ", "&nbsp;=&nbsp;") for m in means)}</p><div class="two"><div>Expression: {line("X = " + expr, done, "15.5rem" if len(expr) > 17 else "11rem")}</div>'
                     f'<div class="draw">{drawn if done else "<small>Draw the circuit here.</small>"}</div></div></div>')
     return f'''{first}<div class="three">{names}</div>
-<h2>2. Work out the output</h2><ol class="cols" type="a">{sums}</ol>
-<h2>3. Fill in {"columns P and X" if working else "column X"}</h2><div class="three">{tables}</div>
+<h2>2. Work out the output</h2><ol class="cols{" cols--two" if len(q["outputs"][0][0]) > 16 else ""}" type="a">{sums}</ol>
+<h2>3. Fill in {"columns P, Q and X" if working > 1 else "columns P and X" if working else "column X"}</h2><div class="three">{tables}</div>
 <h2>4. Finish the sentences</h2><ol type="a">{words}</ol>
 <h2 class="new">5. Read the story. Write the expression and draw the circuit</h2>{stories}
 <h2>6. Find the mistake</h2><p>{q["mistake"]["text"]}</p>{line(q["mistake"]["options"][0] if done else "", done)}{"" if done else line("", False)}'''
@@ -104,7 +120,7 @@ def sheet_html(q, done):
 
 CSS = '''@page{size:A4;margin:14mm 15mm}body{font:15px/1.45 Arial,Helvetica,sans-serif;color:#111827;margin:0}h1{font-size:23px;margin:0 0 2px}h2{font-size:17px;margin:17px 0 7px;padding-top:9px;border-top:1.5px solid #9ca3af;break-after:avoid}
 .new{break-before:page;border-top:0;padding-top:0}.top{display:flex;justify-content:space-between;gap:24px;margin:6px 0 0}.line{display:inline-block;border-bottom:1.5px solid #374151;min-height:1.35em;padding:0 6px;font-weight:700;box-sizing:border-box}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cell svg{display:block;margin:5px 0}.opt{width:max-content;padding:1px 8px;margin:0 0 2px;border:2px solid transparent;border-radius:12px}.yes{border-color:#111827;font-weight:700}.cols{columns:3}li{margin:0 0 8px;break-inside:avoid}ol{margin:0;padding-left:22px}.story{break-inside:avoid;margin:0 0 14px}.story p{margin:0 0 6px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cell svg{display:block;margin:5px 0}.opt{width:max-content;padding:1px 8px;margin:0 0 2px;border:2px solid transparent;border-radius:12px}.yes{border-color:#111827;font-weight:700}.cols{columns:3}.cols--two{columns:2}li{margin:0 0 8px;break-inside:avoid}ol{margin:0;padding-left:22px}.story{break-inside:avoid;margin:0 0 14px}.story p{margin:0 0 6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.draw{border:1.5px solid #9ca3af;border-radius:6px;height:112px;padding:6px}small{color:#4b5563;font-size:13px}.foot{margin-top:18px;font-size:13px;color:#4b5563}'''
 
 
@@ -120,7 +136,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         g = b.new_page()
-        for number, title in ((1, "One Gate at a Time"), (2, "Pairs")):
+        for number, title in ((1, "One Gate at a Time"), (2, "Pairs"), (3, "Threes")):
             (LC / f"worksheet-{number}.json").write_text(json.dumps(SHEETS[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             for done, end in ((False, "worksheet"), (True, "answers")):
                 g.set_content(page(number, title, sheet_html(SHEETS[number], done), done))

@@ -23,7 +23,7 @@ def points(*explain):
 
 def board(level, title, text, answer, *explain, **more):
     """A circuit to build on the notes page. The solution is the circuit as an exam drawing, with its truth table."""
-    b = build("", "", answer, "", **{k: v for k, v in more.items() if k in ("gates", "start", "most")})
+    b = build("", "", answer, "", **{k: v for k, v in more.items() if k in ("gates", "start", "most", "order")})
     start = {"logic": b["logic"], "checks": b["checks"]}
     if more.get("circuit"):
         start["circuit"] = more["circuit"]
@@ -36,6 +36,14 @@ def fill_in(level, title, text, expr, *explain, **more):
     if more.get("circuit"):
         start["circuit"] = more["circuit"]
     return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": only_table(expr, **work), "explain": points(*explain)}
+
+
+def write_in(level, title, text, expr, *explain, **more):
+    """An expression to write (Section 3 on). The solution is the circuit with its truth table."""
+    start = {"write": {"expr": expr}}
+    if more.get("circuit"):
+        start["circuit"] = more["circuit"]
+    return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": plain(expr, table=True, **({"work": more["work"]} if more.get("work") else {})), "explain": points(f"X = {expr}", *explain)}
 
 
 def save_notes(number, title, summary, concepts):

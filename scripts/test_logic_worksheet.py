@@ -19,7 +19,7 @@ def ok(x,l,e=""):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome")
     for f in sorted((ROOT/"content/logic-course").glob("worksheet-*.json")):
-     N=f.stem[-1];q=json.loads(f.read_text(encoding="utf-8"));first=q.get("names") or [m[0] for m in q["match"]]
+     N=f.stem[-1];q=json.loads(f.read_text(encoding="utf-8"));first=q.get("names") or q.get("write") or [m[0] for m in q["match"]]
      total=len(first)+len(q["outputs"])+len(q["tables"])+len(q["words"])+2*len(q["stories"])+1;full=f"{total} out of {total}"
      for e,v in q["outputs"]: ok(truth(e,{})==v,f"section {N}: {e} = {v}")
      for w in (320,390,768,1280):
@@ -32,7 +32,7 @@ with sync_playwright() as p:
         if th=="dark":
             SHOTS and S.screenshot(path=f"{SHOTS}/ws{N}-{w}d.png");c.close();continue
         chk=S.locator("text=Check my answers");tap(chk);ok(f"0 out of {total}" in R(),L+"empty: 0",R())
-        for i,k in zip("abc",first): tap(g.locator(f"#q1{i} label").get_by_text(k,exact=True))
+        for i,k in zip("abc",first): g.locator(f"#q1{i} input").fill(k.lower()) if q.get("write") else tap(g.locator(f"#q1{i} label").get_by_text(k,exact=True))
         for i,(e,v) in zip("abcdef",q["outputs"]):
             for _ in range(v+1): tap(g.locator(f"#q2{i} .lb-cell"))
         for i,x in zip("abc",q["tables"]):
@@ -52,7 +52,7 @@ with sync_playwright() as p:
         tap(g.locator("#q6 label",has_text=q["mistake"]["options"][0]));tap(chk);ok(full in R(),L+"all right",R()+str(S.locator(".is-wrong").evaluate_all("l=>l.map(x=>x.id)")))
         SHOTS and S.screenshot(path=f"{SHOTS}/ws{N}-{w}.png")
         g.reload();g.wait_for_timeout(300);tap(chk);ok(full in R(),L+"answers are saved")
-        g.locator("#q5a input").fill("C OR T");tap(g.locator("#q1a label").nth(0 if first[0]!=g.locator("#q1a label").nth(0).inner_text() else 1));tap(chk);ok(f"{total-2} out of {total}" in R() and "question 1a" in R(),L+"wrong answers found",R())
+        g.locator("#q5a input").first.fill("C OR T");g.locator("#q1a input").fill("A OR B") if q.get("write") else tap(g.locator("#q1a label").nth(0 if first[0]!=g.locator("#q1a label").nth(0).inner_text() else 1));tap(chk);ok(f"{total-2} out of {total}" in R() and "question 1a" in R(),L+"wrong answers found",R())
         tap(S.locator("text=Show the answers"));tap(chk);ok(full in R(),L+"shown answers are right")
         tap(S.locator("text=Start again"));tap(chk);ok(f"0 out of {total}" in R(),L+"start again",R())
         g.emulate_media(media="print");ok(not g.locator("#worksheet").is_visible(),L+"not in Print notes");ok(not er,L+"no script errors",er);c.close()

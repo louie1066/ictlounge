@@ -1,0 +1,1571 @@
+{
+ "lessons": [
+  {
+   "id": "three-gates",
+   "title": "Three Gates, Two Working Columns",
+   "summary": "Follow the signals through three gates, and use columns P and Q to find the output.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three gates, one output",
+     "html": "<p>A speaker plays when a laptop <strong>or</strong> a tablet is connected, <strong>and</strong> the sound is <strong>not</strong> muted.</p><p>This story has the words or, and, not. So the circuit has three gates.</p><p>In the picture, A is the laptop, B is the tablet and C is mute.</p>",
+     "image": {
+      "src": "logic-course/three-gates-p-q.svg",
+      "alt": "The circuit for X = (A OR B) AND (NOT C). A and B go into an OR gate, and its output is called P. C goes into a NOT gate, and its output is called Q. P and Q go into an AND gate, which gives X.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "(A OR B) AND (NOT C)",
+       "say": "OR and NOT first, then AND"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One more working column",
+     "html": "<p>There are two gates in the middle now. So we need two working columns.</p><!--term--><p>P holds A OR B. Q holds NOT C. Then X is P AND Q.</p>",
+     "terms": [
+      {
+       "word": "Column Q",
+       "say": "A second working column. It holds the output of another gate in the middle of the circuit.",
+       "eg": "Q = NOT C"
+      }
+     ],
+     "image": {
+      "src": "logic-course/working-columns-p-q.svg",
+      "alt": "A truth table with columns A, B, C, P, Q and X. Step 1 fills in P, which is A OR B. Step 2 fills in Q, which is NOT C. Step 3 fills in X, which is P AND Q. X is 1 in the rows 010, 100 and 110.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "P and Q",
+       "say": "Two working columns for three gates"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: find P, Q and X",
+     "html": "<p><strong>Question:</strong> X = (A OR B) AND (NOT C). A is 0, B is 1 and C is 0. What is X?</p><ol><li><strong>Find P.</strong> P = A OR B. That is 0 OR 1, so P is 1.</li><li><strong>Find Q.</strong> Q = NOT C. That is NOT 0, so Q is 1.</li><li><strong>Find X.</strong> X = P AND Q. That is 1 AND 1, so X is 1.</li></ol><p><strong>Answer:</strong> X = 1.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Tap <strong>A</strong>. The lamp comes on. Then tap <strong>C</strong>. The lamp goes off.</p><p>Watch P and Q each time.</p>",
+     "circuit": {
+      "expr": "(A OR B) AND (NOT C)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "A OR B",
+       "NOT C"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "X = (A OR B) AND (NOT C). What does column Q hold?",
+     "options": [
+      "NOT C",
+      "A OR B",
+      "The final output",
+      "Input C"
+     ],
+     "answer": 0,
+     "explain": "P holds the first part in brackets. Q holds the second part, NOT C.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 1, B is 1 and C is 1. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "111"
+     ],
+     "answer": 0,
+     "explain": "P = 1 OR 1, so P is 1. Q = NOT 1, so Q is 0. X = 1 AND 0, so X is 0.",
+     "pos": 3,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(A OR B) AND (NOT C)",
+      "mode": "predict",
+      "at": {
+       "A": 1,
+       "B": 1,
+       "C": 1
+      }
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "X = (A OR B) AND (NOT C)",
+      "P = A [[OR]] B",
+      "Q = [[NOT]] C",
+      "X = P [[AND]] Q"
+     ],
+     "extra": [
+      "X",
+      "1"
+     ],
+     "explain": "Each part in brackets gets its own column. Then the last gate joins P and Q."
+    },
+    {
+     "type": "table",
+     "ask": "P and Q are filled in for you. Use them to fill in X.",
+     "table": {
+      "expr": "(A OR B) AND (NOT C)",
+      "given": 0,
+      "work": [
+       "A OR B",
+       "NOT C"
+      ],
+      "workGiven": true
+     },
+     "explain": "X is 1 only when P and Q are both 1. That is in the rows 010, 100 and 110."
+    },
+    {
+     "type": "table",
+     "ask": "Now fill in P, Q and X. The first two rows are done for you.",
+     "table": {
+      "expr": "(A AND B) OR (NOT C)",
+      "given": 2,
+      "work": [
+       "A AND B",
+       "NOT C"
+      ]
+     },
+     "explain": "P is 1 in the last two rows. Q is the opposite of C. X is 1 when P is 1, when Q is 1, or both."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: NOT is in the wrong place",
+     "html": "<p>This circuit must do <strong>X = (A OR B) AND (NOT C)</strong>. It has the right gates, but the NOT is in the wrong place.</p><ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Join the AND gate to X.</li><li>Add a NOT gate between C and the AND gate.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(A OR B) AND (NOT C)",
+      "start": "NOT ((A OR B) AND C)"
+     },
+     "hint": "Read the brackets. Which letter is next to NOT?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the NOT gate, then tap Delete.",
+      "2. Join the AND gate to X.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join C to the NOT gate.",
+      "5. Join the NOT gate to the bottom dot of the AND gate."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the speaker",
+     "html": "<p>A speaker plays when a laptop <strong>or</strong> a tablet is connected, <strong>and</strong> the sound is <strong>not</strong> muted.</p><ul><li><strong>L</strong> = 1 when the laptop is connected.</li><li><strong>M</strong> = 1 when the sound is muted.</li><li><strong>T</strong> = 1 when the tablet is connected.</li><li><strong>X</strong> = 1 when the speaker plays.</li></ul><p>Build the circuit with three gates.</p>",
+     "logic": {
+      "inputs": [
+       "L",
+       "M",
+       "T"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(L OR T) AND (NOT M)",
+      "order": [
+       "L",
+       "T",
+       "M"
+      ]
+     },
+     "hint": "The laptop and the tablet belong together. The word “not” is about mute only.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap OR to add an OR gate.",
+      "2. Join L and T to the OR gate.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join M to the NOT gate.",
+      "5. Tap AND to add an AND gate.",
+      "6. Join the OR gate and the NOT gate to the AND gate.",
+      "7. Join the AND gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You followed the signals through three gates.</p>",
+     "remember": [
+      "Three gates need two working columns, P and Q.",
+      "Fill in P and Q first. Then use them to find X."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expression-to-circuit",
+   "title": "From Expression to Circuit",
+   "summary": "Read a logic expression, find its last gate and build the circuit.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Find the last gate",
+     "html": "<p>An expression tells you how to draw a circuit. But where do you start?</p><p>Start at the end. Find the gate that gives X.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Last gate",
+       "say": "The gate that gives X. In the expression, it is outside the brackets.",
+       "eg": "(A AND B) OR (NOT C): the last gate is OR",
+       "mark": "OR"
+      }
+     ],
+     "image": {
+      "src": "logic-course/find-the-last-gate.svg",
+      "alt": "The expression (A AND B) OR (NOT C). The two parts in brackets are purple. The word OR is between them, outside the brackets, and it is marked as the last gate. Its output goes to X.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Last gate",
+       "say": "Outside the brackets. It joins to X"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Draw it in three steps",
+     "html": "<p>Now draw the circuit from right to left.</p><ol><li><strong>Draw the last gate.</strong> Join it to X.</li><li><strong>Draw a gate for each part in brackets.</strong> Join them to the last gate.</li><li><strong>Add the inputs.</strong> Join each letter to its gate.</li></ol>",
+     "image": {
+      "src": "logic-course/draw-in-three-steps.svg",
+      "alt": "Three drawings of the same circuit. In drawing 1 there is only the last gate, OR, joined to X. In drawing 2 an AND gate and a NOT gate are added on its left. In drawing 3 the inputs A, B and C are joined too.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Draw a circuit",
+       "say": "Last gate, then the brackets, then the inputs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from expression to circuit",
+     "html": "<p><strong>Question:</strong> Draw the circuit for X = (NOT A) AND (B OR C).</p><ol><li><strong>Last gate.</strong> AND is outside the brackets. So AND joins to X.</li><li><strong>Brackets.</strong> They hold NOT A and B OR C. So draw a NOT gate and an OR gate.</li><li><strong>Inputs.</strong> A goes into the NOT gate. B and C go into the OR gate.</li></ol><p><strong>Answer:</strong></p>",
+     "circuit": {
+      "expr": "(NOT A) AND (B OR C)",
+      "mode": "plain",
+      "table": false,
+      "work": [
+       "NOT A",
+       "B OR C"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the last gate in X = (A OR B) AND (NOT C)?",
+     "options": [
+      "AND",
+      "OR",
+      "NOT",
+      "There is no last gate"
+     ],
+     "answer": 0,
+     "explain": "AND is outside the brackets. So its output goes to X.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "How many gates do you need for X = (NOT A) OR (B AND C)?",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Count the gate words: NOT, OR, AND. That is three gates.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "X = (A AND B) OR (NOT C). Which gate does input C go into?",
+     "options": [
+      "The NOT gate",
+      "The AND gate",
+      "The OR gate",
+      "No gate"
+     ],
+     "answer": 0,
+     "explain": "The brackets hold NOT C. So C goes into the NOT gate first.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>This is <strong>X = (A AND B) OR (NOT C)</strong>. The lamp is on at the start, because NOT C is 1.</p><p>Find the three rows that turn the lamp off.</p>",
+     "circuit": {
+      "expr": "(A AND B) OR (NOT C)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "A AND B",
+       "NOT C"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 0, B is 1 and C is 1. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "011"
+     ],
+     "answer": 0,
+     "explain": "P = 0 AND 1, so P is 0. Q = NOT 1, so Q is 0. X = 0 OR 0, so X is 0.",
+     "pos": 1,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(A AND B) OR (NOT C)",
+      "mode": "predict",
+      "at": {
+       "A": 0,
+       "B": 1,
+       "C": 1
+      }
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "X = (A AND B) OR (NOT C)",
+      "The last gate is [[OR]].",
+      "A and B go into the [[AND]] gate.",
+      "C goes into the [[NOT]] gate."
+     ],
+     "extra": [
+      "X",
+      "lamp"
+     ],
+     "explain": "OR is outside the brackets, so it is the last gate. The other two gates are inside the brackets."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the last gate",
+     "html": "<p>This circuit must do <strong>X = (A AND B) OR (NOT C)</strong>. But its last gate is wrong.</p><ol><li>Find the gate that joins to X. Delete it.</li><li>Read the expression. Add the right gate.</li><li>Join the wires.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(A AND B) OR (NOT C)",
+      "start": "(A AND B) AND (NOT C)"
+     },
+     "hint": "The last gate is the word between the two brackets.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the AND gate that joins to X, then tap Delete.",
+      "2. Tap OR to add an OR gate.",
+      "3. Join the AND gate and the NOT gate to the OR gate.",
+      "4. Join the OR gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: build it from the expression",
+     "html": "<p>Build the circuit for <strong>X = (NOT A) OR (B AND C)</strong>.</p><ol><li>Find the last gate.</li><li>Add the gates for the two parts in brackets.</li><li>Join the inputs.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(NOT A) OR (B AND C)"
+     },
+     "hint": "OR is the last gate. NOT A and B AND C go into it.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NOT to add a NOT gate.",
+      "2. Join A to the NOT gate.",
+      "3. Tap AND to add an AND gate.",
+      "4. Join B and C to the AND gate.",
+      "5. Tap OR to add an OR gate.",
+      "6. Join the NOT gate and the AND gate to the OR gate.",
+      "7. Join the OR gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You turned an expression into a circuit.</p>",
+     "remember": [
+      "Find the last gate first. It joins to X.",
+      "Each AND, OR or NOT in the expression is one gate in the circuit."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "circuit-to-expression",
+   "title": "From Circuit to Expression",
+   "summary": "Read a circuit from its inputs to its output, and write its logic expression.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Start at the inputs",
+     "html": "<p>Now go the other way. You have a circuit, and you write its expression.</p><p>Start on the left. Write what each gate does on the wire after it.</p><p>Then join the parts at the last gate.</p>",
+     "image": {
+      "src": "logic-course/read-from-the-inputs.svg",
+      "alt": "The circuit for X = (NOT A) AND (NOT B). The wire after the first NOT gate is labelled NOT A. The wire after the second NOT gate is labelled NOT B. The AND gate joins the two parts.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Read a circuit",
+       "say": "Start at the inputs. Write each part on its wire"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from circuit to expression",
+     "html": "<p><strong>Question:</strong> Write the expression for this circuit.</p><!--circuit--><ol><li><strong>Top gate.</strong> A and B go into an OR gate. Write (A OR B).</li><li><strong>Bottom gate.</strong> C goes into a NOT gate. Write (NOT C).</li><li><strong>Last gate.</strong> An AND gate joins the two parts.</li></ol><p><strong>Answer:</strong> X = (A OR B) AND (NOT C).</p>",
+     "circuit": {
+      "expr": "(A OR B) AND (NOT C)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>A museum has a green light. It is on when the door is <strong>not</strong> open <strong>and</strong> the alarm is <strong>not</strong> on.</p><p>A = 1 means that the door is open. B = 1 means that the alarm is on.</p><p>How many rows turn the green light on?</p>",
+     "circuit": {
+      "expr": "(NOT A) AND (NOT B)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "NOT A",
+       "NOT B"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Different expression, same output",
+     "html": "<p>Look at <strong>(NOT A) AND (NOT B)</strong>. It says: A is off and B is off.</p><p>Now look at <strong>NOT (A OR B)</strong>. It says: no input is on.</p><p>They mean the same thing. So their X columns are the same.</p>",
+     "image": {
+      "src": "logic-course/same-output-two-ways.svg",
+      "alt": "Two circuits side by side. (NOT A) AND (NOT B) has three gates. NOT (A OR B) has two gates. Their truth tables are the same: X is 1, 0, 0, 0.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "(NOT A) AND (NOT B)",
+       "say": "Same output as NOT (A OR B)"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which expression matches this circuit?",
+     "options": [
+      "(NOT A) OR (NOT B)",
+      "(NOT A) AND (NOT B)",
+      "NOT (A OR B)",
+      "(NOT A) OR B"
+     ],
+     "answer": 0,
+     "explain": "Each input goes through its own NOT gate. Then an OR gate joins the two parts.",
+     "pos": 0,
+     "title": "Read the circuit",
+     "circuit": {
+      "expr": "(NOT A) OR (NOT B)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 0 and B is 1. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "01"
+     ],
+     "answer": 0,
+     "explain": "P = NOT 0, so P is 1. Q = NOT 1, so Q is 0. X = 1 AND 0, so X is 0.",
+     "pos": 2,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(NOT A) AND (NOT B)",
+      "mode": "predict",
+      "at": {
+       "A": 0,
+       "B": 1
+      }
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "Start at the [[inputs]].",
+      "Put [[brackets]] around each part.",
+      "Write the [[last]] gate outside them."
+     ],
+     "extra": [
+      "lamps",
+      "first"
+     ],
+     "explain": "Work from left to right. The gate that joins to X comes last."
+    },
+    {
+     "type": "table",
+     "ask": "Fill in P, Q and X for X = (NOT A) AND (NOT B).",
+     "table": {
+      "expr": "(NOT A) AND (NOT B)",
+      "given": 0,
+      "work": [
+       "NOT A",
+       "NOT B"
+      ]
+     },
+     "explain": "P is the opposite of A. Q is the opposite of B. X is 1 only in the first row."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong last gate",
+     "html": "<p>This circuit must do <strong>X = (NOT A) AND (NOT B)</strong>. But it does (NOT A) OR (NOT B).</p><ol><li>Tap <strong>A</strong> only. The lamp should be off.</li><li>Find the wrong gate. Delete it.</li><li>Add the right gate and join the wires.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(NOT A) AND (NOT B)",
+      "start": "(NOT A) OR (NOT B)"
+     },
+     "hint": "The two NOT gates are right. Look at the gate that joins to X.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the OR gate, then tap Delete.",
+      "2. Tap AND to add an AND gate.",
+      "3. Join the two NOT gates to the AND gate.",
+      "4. Join the AND gate to X."
+     ]
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit.",
+     "write": {
+      "expr": "(A AND B) OR (NOT C)"
+     },
+     "explain": "The AND gate gives A AND B. The NOT gate gives NOT C. The last gate is OR.",
+     "circuit": {
+      "expr": "(A AND B) OR (NOT C)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. The gates have no names this time.",
+     "write": {
+      "expr": "(NOT A) AND (B OR C)"
+     },
+     "explain": "The top gate is NOT, so it gives NOT A. The bottom gate gives B OR C. The last gate is AND.",
+     "circuit": {
+      "expr": "(NOT A) AND (B OR C)",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can read a circuit and write its expression.</p>",
+     "remember": [
+      "Start at the inputs and move towards X. Write what each gate does.",
+      "Put brackets around each part before you join it to the next part.",
+      "Two different expressions can give the same output. (NOT A) AND (NOT B) gives the same output as NOT (A OR B)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story-to-circuit",
+   "title": "From Story to Circuit",
+   "summary": "Find the gates that hide in a story, write the expression and build the circuit.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A story is a problem to solve",
+     "html": "<p>In an exam, a story like this is called a problem statement.</p><!--term--><p>Work in three steps.</p><ol><li><strong>Give each input a letter.</strong> Write what 1 means.</li><li><strong>Underline the gate words:</strong> and, or, not.</li><li><strong>Put the parts that belong together in brackets.</strong></li></ol>",
+     "terms": [
+      {
+       "word": "Problem statement",
+       "say": "A story that tells you what a circuit must do.",
+       "eg": "The pump is on when the soil is dry and it is not raining."
+      }
+     ],
+     "image": {
+      "src": "logic-course/garden-sprinkler.svg",
+      "alt": "A garden sprinkler next to dry soil, with a sun and no rain. B is 0, because the button is not pressed. D is 1, because the soil is dry. W is 0, because it is not raining. So X is 1 and the sprinkler is on.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Problem statement",
+       "say": "Letters first, then gate words, then brackets"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Look for hidden gates",
+     "html": "<p>Some stories do not say and, or, not. The gates hide in other words.</p><p>“There is <strong>no</strong> rain” means NOT rain.</p><p>“<strong>But only if</strong> it is dry” means AND it is dry.</p>",
+     "image": {
+      "src": "logic-course/hidden-gate-words.svg",
+      "alt": "Words in a story and the gates that they can mean. No can mean NOT. But only if can mean AND. But not can mean AND with NOT. Either can mean OR.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "no",
+       "say": "Can mean NOT"
+      },
+      {
+       "code": "but only if",
+       "say": "Can mean AND"
+      },
+      {
+       "code": "but not",
+       "say": "Can mean AND with NOT"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: the sprinkler",
+     "html": "<p><strong>Story:</strong> A sprinkler is on when the button is pressed or the soil is dry. But it is not on when it rains.</p><ol><li><strong>Letters.</strong> B = 1 the button is pressed. D = 1 the soil is dry. W = 1 it is raining.</li><li><strong>First part.</strong> “Button or dry” gives (B OR D).</li><li><strong>Second part.</strong> “Not when it rains” gives (NOT W).</li><li><strong>Last gate.</strong> “But” means that both parts must be true. So use AND.</li></ol><p><strong>Answer:</strong> X = (B OR D) AND (NOT W).</p>",
+     "circuit": {
+      "expr": "(B OR D) AND (NOT W)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "B OR D",
+       "NOT W"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "“You can swim, but only if a lifeguard is here.” Which gate is “but only if”?",
+     "options": [
+      "AND",
+      "OR",
+      "NOT",
+      "No gate"
+     ],
+     "answer": 0,
+     "explain": "Both things must be true. So the gate is AND.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You win when you have a coin and a star, or when you find the key. Which expression is right?",
+     "options": [
+      "(C AND S) OR K",
+      "C AND (S OR K)",
+      "(C OR S) AND K",
+      "(C AND S) AND K"
+     ],
+     "answer": 0,
+     "explain": "The coin and the star belong together, so they go in brackets. The key is enough on its own.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "The sprinkler: B is 1, D is 0 and W is 1. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "101"
+     ],
+     "answer": 0,
+     "explain": "P = 1 OR 0, so P is 1. Q = NOT 1, so Q is 0. X = 1 AND 0, so X is 0. It is raining, so the sprinkler stays off.",
+     "pos": 0,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(B OR D) AND (NOT W)",
+      "mode": "predict",
+      "at": {
+       "B": 1,
+       "D": 0,
+       "W": 1
+      }
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "A light is on when it is dark, but only if there is no guest asleep. Tap the words to finish each line.",
+     "code": [
+      "D = 1 when it is dark.",
+      "S = 1 when a guest is asleep.",
+      "“But only if” means [[AND]].",
+      "“No” means [[NOT]].",
+      "X = [[D]] AND (NOT S)"
+     ],
+     "extra": [
+      "OR",
+      "X"
+     ],
+     "explain": "Both parts must be true: it is dark, and no guest is asleep."
+    },
+    {
+     "type": "table",
+     "ask": "Fill in the truth table for the sprinkler. The first two rows are done for you.",
+     "table": {
+      "expr": "(B OR D) AND (NOT W)",
+      "given": 2,
+      "work": [
+       "B OR D",
+       "NOT W"
+      ]
+     },
+     "explain": "P is 0 only when B and D are both 0. Q is the opposite of W. X is 1 when both are 1."
+    },
+    {
+     "type": "write",
+     "ask": "Read the story. Write the expression.",
+     "write": {
+      "expr": "(B AND L) OR (NOT F)"
+     },
+     "explain": "“Battery low and lid open” gives B AND L. “Fan is not working” gives NOT F. The word “or” joins the two parts.",
+     "html": "<p>A laptop shows a warning when the battery is low <strong>and</strong> the lid is open. <strong>Or</strong> it shows a warning when the fan is <strong>not</strong> working.</p><ul><li><strong>B</strong> = 1 when the battery is low.</li><li><strong>F</strong> = 1 when the fan works.</li><li><strong>L</strong> = 1 when the lid is open.</li><li><strong>X</strong> = 1 when the warning is on.</li></ul>",
+     "title": "Your turn: write it"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: build it",
+     "html": "<p>Now build the circuit for the laptop warning: <strong>X = (B AND L) OR (NOT F)</strong>.</p><ul><li><strong>B</strong> = 1 when the battery is low.</li><li><strong>F</strong> = 1 when the fan works.</li><li><strong>L</strong> = 1 when the lid is open.</li><li><strong>X</strong> = 1 when the warning is on.</li></ul>",
+     "logic": {
+      "inputs": [
+       "B",
+       "F",
+       "L"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(B AND L) OR (NOT F)",
+      "order": [
+       "B",
+       "L",
+       "F"
+      ]
+     },
+     "hint": "OR is the last gate. Which two gates go into it?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap AND to add an AND gate.",
+      "2. Join B and L to the AND gate.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join F to the NOT gate.",
+      "5. Tap OR to add an OR gate.",
+      "6. Join the AND gate and the NOT gate to the OR gate.",
+      "7. Join the OR gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a heater",
+     "html": "<p>A heater is on when the room is cold <strong>and</strong> someone is home. <strong>But only if</strong> there is <strong>no</strong> open window.</p><ul><li><strong>C</strong> = 1 when the room is cold.</li><li><strong>H</strong> = 1 when someone is home.</li><li><strong>W</strong> = 1 when a window is open.</li><li><strong>X</strong> = 1 when the heater is on.</li></ul><p>Write the expression on paper first. Then build the circuit.</p>",
+     "logic": {
+      "inputs": [
+       "C",
+       "H",
+       "W"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(C AND H) AND (NOT W)",
+      "order": [
+       "C",
+       "H",
+       "W"
+      ]
+     },
+     "hint": "All three parts must be true. “No” means that W goes through a NOT gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap AND to add an AND gate.",
+      "2. Join C and H to AND gate 1.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join W to the NOT gate.",
+      "5. Tap AND to add another AND gate.",
+      "6. Join AND gate 1 and the NOT gate to AND gate 2.",
+      "7. Join AND gate 2 to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You found the gates in a story and built the circuit.</p>",
+     "remember": [
+      "Give each input a letter. Write what 1 means.",
+      "Look for hidden gates. “No” can mean NOT. “But only if” can mean AND."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-the-mistake",
+   "title": "Find the Mistake",
+   "summary": "Test every row of a circuit, find the row that is wrong and fix the gate or wire.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Compare every row",
+     "html": "<p>How do you know that a circuit is right? You test it.</p><!--term--><p>Look at each row. Compare the output of your circuit with the expected output.</p><p>If they are different, there is a mistake.</p>",
+     "terms": [
+      {
+       "word": "Expected output",
+       "say": "The output that the circuit should give.",
+       "eg": "A = 1, B = 1: X should be 1"
+      }
+     ],
+     "image": {
+      "src": "logic-course/compare-every-row.svg",
+      "alt": "Two lists of outputs side by side, for the eight rows from 000 to 111. The expected output is 1, 0, 1, 0, 1, 0, 1, 1. The circuit gives 1, 0, 1, 1, 1, 1, 1, 1. Rows 011 and 101 are different, and they have a cross.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Expected output",
+       "say": "What X should be in each row"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three common mistakes",
+     "html": "<p>Most mistakes are one of these three.</p><ol><li><strong>Wrong gate.</strong> For example, OR in place of AND.</li><li><strong>Missing NOT.</strong> The signal is not changed to its opposite.</li><li><strong>Swapped wires.</strong> Two inputs go to the wrong gates.</li></ol>",
+     "image": {
+      "src": "logic-course/three-common-mistakes.svg",
+      "alt": "Three mistakes in the circuit for (A AND B) OR (NOT C). In the first, an OR gate is in the place of the AND gate. In the second, the NOT gate is missing. In the third, the wires of B and C are swapped.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "3 mistakes",
+       "say": "Wrong gate, missing NOT, swapped wires"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: use P and Q",
+     "html": "<p><strong>Question:</strong> A circuit must do X = (A AND B) OR (NOT C). When A is 0, B is 1 and C is 1, it gives 1. What is wrong?</p><ol><li><strong>Expected output.</strong> P should be 0 AND 1, which is 0. Q should be NOT 1, which is 0. So X should be 0.</li><li><strong>Look at the circuit.</strong> Its Q is 0, which is right. But its P is 1.</li><li><strong>Find the gate.</strong> The gate that makes P is wrong. 0 OR 1 is 1, so it is an OR gate.</li></ol><p><strong>Answer:</strong> The first gate is OR. It should be AND.</p>",
+     "circuit": {
+      "expr": "(A OR B) OR (NOT C)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "A OR B",
+       "NOT C"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A circuit is right in seven rows and wrong in one row. So the circuit is correct.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "One wrong row means that there is a mistake. Every row must be right."
+    },
+    {
+     "type": "quiz",
+     "ask": "A circuit must do (A OR B) AND (NOT C). Its NOT gate is missing. A is 1, B is 0 and C is 0. X should be 1. What does this circuit give?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "100"
+     ],
+     "answer": 0,
+     "explain": "P = 1 OR 0, so P is 1. C goes straight to the AND gate, so X = 1 AND 0. That is 0, and it should be 1.",
+     "pos": 2,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(A OR B) AND C",
+      "mode": "predict",
+      "at": {
+       "A": 1,
+       "B": 0,
+       "C": 0
+      }
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "In a wrong row, P is right but Q is wrong. Where do you look first?",
+     "options": [
+      "At the gate that makes Q",
+      "At the gate that makes P",
+      "At the lamp",
+      "At all the switches"
+     ],
+     "answer": 0,
+     "explain": "P is right, so its gate is right. The mistake is in the part that makes Q.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "Test [[every]] row.",
+      "Compare X with the [[expected]] output.",
+      "In a wrong row, look at P and [[Q]]."
+     ],
+     "extra": [
+      "one",
+      "first"
+     ],
+     "explain": "Test all the rows. Then P and Q show you which part to check."
+    },
+    {
+     "type": "table",
+     "ask": "Work out the expected output of X = (A AND B) AND (NOT C).",
+     "table": {
+      "expr": "(A AND B) AND (NOT C)",
+      "given": 0,
+      "work": [
+       "A AND B",
+       "NOT C"
+      ]
+     },
+     "explain": "X is 1 in only one row: 110. A and B are 1, and C is 0."
+    },
+    {
+     "type": "code",
+     "title": "Mistake 1: wrong gate",
+     "html": "<p>This circuit must do <strong>X = (A AND B) OR (NOT C)</strong>. One gate is wrong.</p><ol><li>Turn on <strong>B</strong> and <strong>C</strong>. The lamp should be off.</li><li>Which gate gives the wrong output?</li><li>Delete it and add the right gate.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(A AND B) OR (NOT C)",
+      "start": "(A OR B) OR (NOT C)"
+     },
+     "hint": "Read the first brackets. Which gate do A and B need?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the OR gate that A and B go into, then tap Delete.",
+      "2. Tap AND to add an AND gate.",
+      "3. Join A and B to the AND gate.",
+      "4. Join the AND gate to the top dot of the OR gate."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Mistake 2: missing NOT",
+     "html": "<p>This circuit must do <strong>X = (A OR B) AND (NOT C)</strong>. One gate is missing.</p><ol><li>Turn on only <strong>A</strong>. The lamp should be on.</li><li>Count the gate words in the expression. Then count the gates.</li><li>Add the missing gate.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(A OR B) AND (NOT C)",
+      "start": "(A OR B) AND C"
+     },
+     "hint": "C goes straight to the AND gate. What does the expression say about C?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NOT to add a NOT gate.",
+      "2. Join C to the NOT gate.",
+      "3. Join the NOT gate to the bottom dot of the AND gate. The old wire goes away."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Mistake 3: swapped wires",
+     "html": "<p>This circuit must do <strong>X = (A AND B) OR (NOT C)</strong>. The gates are right, but two wires are swapped.</p><ol><li>Look at the NOT gate. Which input goes into it?</li><li>Join the right input to the NOT gate.</li><li>Join the other input to the AND gate.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(A AND B) OR (NOT C)",
+      "start": "(A AND C) OR (NOT B)"
+     },
+     "hint": "The expression says NOT C. So C goes into the NOT gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Join C to the NOT gate. The old wire goes away.",
+      "2. Join B to the bottom dot of the AND gate. The old wire goes away."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You tested circuits, found three mistakes and fixed them.</p>",
+     "remember": [
+      "Test every row. One wrong row means there is a mistake.",
+      "Look at P and Q in the wrong row. They help you find the wrong gate."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocket-launch",
+   "title": "Quiz and Project: Rocket Launch",
+   "summary": "Check what you know about three gates, then plan, build and test the launch circuit of a rocket.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four steps for every problem",
+     "html": "<p>You will soon build the launch circuit of a rocket. Use these four steps.</p><ol><li><strong>Story:</strong> find the inputs and the gate words.</li><li><strong>Expression:</strong> write it with brackets.</li><li><strong>Circuit:</strong> start with the last gate.</li><li><strong>Truth table:</strong> test every row.</li></ol>",
+     "image": {
+      "src": "logic-course/rocket-three-checks.svg",
+      "alt": "A rocket on its launch pad with three checks. The crew is ready, so C is 1. There is no fuel leak, so L is 0. The weather is good, so W is 1. The rocket launches, so X is 1.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "4 steps",
+       "say": "Story, expression, circuit, truth table"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How many working columns do you need for a circuit with three gates?",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "8"
+     ],
+     "answer": 0,
+     "explain": "The last gate gives X. The other two gates give P and Q.",
+     "pos": 1,
+     "title": "Question 1 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the last gate in X = (NOT A) OR (B AND C)?",
+     "options": [
+      "OR",
+      "AND",
+      "NOT",
+      "X"
+     ],
+     "answer": 0,
+     "explain": "OR is outside the brackets, so it gives X.",
+     "pos": 3,
+     "title": "Question 2 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "X = (A OR B) AND (NOT C). A is 1, B is 0 and C is 0. What is X?",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "100"
+     ],
+     "answer": 0,
+     "explain": "P = 1 OR 0, so P is 1. Q = NOT 0, so Q is 1. X = 1 AND 1, so X is 1.",
+     "pos": 0,
+     "title": "Question 3 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "(NOT A) AND (NOT B) gives the same output as NOT (A OR B).",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Both give 1 only when A and B are both 0.",
+     "title": "Question 4 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which expression matches this circuit?",
+     "options": [
+      "(A AND B) OR (NOT C)",
+      "(A OR B) AND (NOT C)",
+      "(A AND B) AND (NOT C)",
+      "(A AND C) OR (NOT B)"
+     ],
+     "answer": 0,
+     "explain": "A and B go into an AND gate. C goes into a NOT gate. The last gate is OR.",
+     "pos": 2,
+     "title": "Question 5 of 10",
+     "circuit": {
+      "expr": "(A AND B) OR (NOT C)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "X = (NOT A) AND (NOT B). Which inputs make X = 1?",
+     "options": [
+      "A = 0 and B = 0",
+      "A = 0 and B = 1",
+      "A = 1 and B = 0",
+      "A = 1 and B = 1"
+     ],
+     "answer": 0,
+     "explain": "Both NOT gates must give 1. So both inputs must be 0.",
+     "pos": 1,
+     "title": "Question 6 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A door opens with a card or a code, but not when the alarm is on. A = 1 alarm on. C = 1 card. N = 1 code number. Which expression is right?",
+     "options": [
+      "(C OR N) AND (NOT A)",
+      "(C AND N) OR (NOT A)",
+      "NOT ((C OR N) AND A)",
+      "(C OR N) AND A"
+     ],
+     "answer": 0,
+     "explain": "The card or the code is enough, so use OR. “But not” means AND with NOT.",
+     "pos": 3,
+     "title": "Question 7 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Your circuit gives the wrong output in one row. What do you do?",
+     "options": [
+      "Find the mistake and fix it",
+      "Leave it, because one row is not important",
+      "Delete the row",
+      "Change the expected output"
+     ],
+     "answer": 0,
+     "explain": "Every row must be right. Look at P and Q in the wrong row.",
+     "pos": 0,
+     "title": "Question 8 of 10"
+    },
+    {
+     "type": "fill",
+     "title": "Question 9 of 10: fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "X = (NOT A) AND (B OR C)",
+      "P = [[NOT]] A",
+      "Q = B [[OR]] C",
+      "X = P [[AND]] Q"
+     ],
+     "extra": [
+      "X",
+      "1"
+     ],
+     "explain": "Each part in brackets gets its own column. AND joins P and Q."
+    },
+    {
+     "type": "fill",
+     "title": "Question 10 of 10: fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "To draw a circuit, start with the [[last]] gate.",
+      "To read a circuit, start at the [[inputs]].",
+      "To test a circuit, check every [[row]]."
+     ],
+     "extra": [
+      "lamp",
+      "middle"
+     ],
+     "explain": "Draw from right to left. Read from left to right. Then test all the rows."
+    },
+    {
+     "type": "write",
+     "ask": "Read the story. Write the expression.",
+     "write": {
+      "expr": "(C AND W) AND (NOT L)"
+     },
+     "explain": "All three parts must be true, so AND joins them. “But not if there is a leak” means AND (NOT L).",
+     "html": "<p>The rocket launches when the crew is ready <strong>and</strong> the weather is good. <strong>But not</strong> if there is a fuel leak.</p><ul><li><strong>C</strong> = 1 when the crew is ready.</li><li><strong>L</strong> = 1 when there is a fuel leak.</li><li><strong>W</strong> = 1 when the weather is good.</li><li><strong>X</strong> = 1 when the rocket launches.</li></ul>",
+     "title": "Project 1 of 3: write the expression",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project 2 of 3: build the circuit",
+     "html": "<p>Now build the launch circuit: <strong>X = (C AND W) AND (NOT L)</strong>.</p><ul><li><strong>C</strong> = 1 when the crew is ready.</li><li><strong>L</strong> = 1 when there is a fuel leak.</li><li><strong>W</strong> = 1 when the weather is good.</li><li><strong>X</strong> = 1 when the rocket launches.</li></ul><p>Use three gates. Start with the last gate, if you like.</p>",
+     "logic": {
+      "inputs": [
+       "C",
+       "L",
+       "W"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "(C AND W) AND (NOT L)",
+      "order": [
+       "C",
+       "W",
+       "L"
+      ]
+     },
+     "hint": "The crew and the weather go into one AND gate. The leak goes through a NOT gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap AND to add an AND gate.",
+      "2. Join C and W to AND gate 1.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join L to the NOT gate.",
+      "5. Tap AND to add another AND gate.",
+      "6. Join AND gate 1 and the NOT gate to AND gate 2.",
+      "7. Join AND gate 2 to X."
+     ],
+     "project": true
+    },
+    {
+     "type": "table",
+     "ask": "Fill in the truth table for your rocket.",
+     "table": {
+      "expr": "(C AND W) AND (NOT L)",
+      "given": 0,
+      "work": [
+       "C AND W",
+       "NOT L"
+      ]
+     },
+     "explain": "The rocket launches in only one row: 101. The crew is ready, there is no leak and the weather is good.",
+     "title": "Project 3 of 3: test the rocket",
+     "html": "<ul><li><strong>C</strong> = 1 when the crew is ready.</li><li><strong>L</strong> = 1 when there is a fuel leak.</li><li><strong>W</strong> = 1 when the weather is good.</li><li><strong>X</strong> = 1 when the rocket launches.</li></ul>",
+     "circuit": {
+      "expr": "(C AND W) AND (NOT L)",
+      "mode": "plain",
+      "table": false,
+      "work": [
+       "C AND W",
+       "NOT L"
+      ],
+      "order": [
+       "C",
+       "W",
+       "L"
+      ]
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Lift-off! You turned one story into three gates and eight rows.</p>",
+     "remember": [
+      "Work in this order: story, expression, circuit, truth table.",
+      "Test all 8 rows before you submit."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A rocket lifting off. Below it is its launch circuit: C and W go into an AND gate, L goes into a NOT gate, and a second AND gate joins them to give X</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <circle cx="92" cy="56" r="22" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+  <path d="M350 70a18 18 0 0 1 22 -24a24 24 0 0 1 45 3a17 17 0 0 1 4 33H359a15 15 0 0 1 -9 -12z" fill="#e0f2fe" stroke="#0369a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(240 12) scale(0.86)" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"><path d="M-22 160Q-26 186 0 206Q26 186 22 160Z" fill="#f97316"/><path d="M-10 160Q-12 178 0 190Q12 178 10 160Z" fill="#facc15" stroke="none"/><path d="M-34 96L-62 150V168L-28 150Z" fill="#dc2626"/><path d="M34 96L62 150V168L28 150Z" fill="#dc2626"/><path d="M0 0Q38 44 36 104Q34 140 24 160H-24Q-34 140 -36 104Q-38 44 0 0Z" fill="#f1f5f9"/><path d="M0 0Q20 22 29 50H-29Q-20 22 0 0Z" fill="#dc2626"/><circle cx="0" cy="84" r="16" fill="#60a5fa"/><path d="M-32 130H32" fill="none"/></g>
+  <text x="60" y="216.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="60" y="261.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">W</text>
+  <path d="M79.1 206.0H94.6V213.0H110.6" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M79.1 251.0H94.6V244.0H110.6" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M109.6 213.0H131.3" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M109.6 244.0H131.3" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M205.7 228.5H230.5" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(112.7 189.8) scale(1.55)" fill="#ffffff" stroke="#1e293b" stroke-width="2.06" stroke-linejoin="round"/>
+  <text x="165.39999999999998" y="233.77" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="60" y="306.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">L</text>
+  <path d="M79.1 296.0H110.6" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M109.6 296.0H134.4" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M205.7 296.0H230.5" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(112.7 257.2) scale(1.55)" fill="#ffffff" stroke="#1e293b" stroke-width="2.06" stroke-linejoin="round"/>
+  <circle cx="199.5" cy="296.0" r="6.2" fill="#ffffff" stroke="#1e293b" stroke-width="3.2"/>
+  <text x="154.54999999999998" y="301.27" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <path d="M230.0 228.5H242.4V246.8H258.4" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M230.0 296.0H242.4V277.8H258.4" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M257.4 246.8H279.1" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M257.4 277.8H279.1" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M353.5 262.2H378.3" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(260.5 223.5) scale(1.55)" fill="#ffffff" stroke="#1e293b" stroke-width="2.06" stroke-linejoin="round"/>
+  <text x="313.2" y="267.52" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="396.5" y="272.33" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+</svg>
