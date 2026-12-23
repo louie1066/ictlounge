@@ -3421,10 +3421,36 @@ def calculator_card():
     )
 
 
+def on_page_card(body):
+    """The "On this page" card on an IGCSE lesson or unit summary: a link to each h2 section, in page order. It is the last card
+    in the right column, so it is the sticky one (desktop only, css .onpage-box). Returns (body with an id on each linked h2, card).
+    A "(continued)" heading belongs to the section before it, so it gets no link. A page with fewer than two sections has no card."""
+    rows, used = [], set()
+
+    def mark(m):
+        label = re.sub(r"<[^>]+>", "", m.group(2)).strip().rstrip(":")
+        if not label or re.search(r"\(continued\)", label, re.I):
+            return m.group(0)
+        base = anchor = "sec-" + slug(html.unescape(label))
+        n = 2
+        while anchor in used:
+            anchor, n = f"{base}-{n}", n + 1
+        used.add(anchor)
+        rows.append(f'<li><a href="#{anchor}">{label}</a></li>')
+        return f'<h2 id="{anchor}"{m.group(1)}>{m.group(2)}</h2>'
+
+    marked = re.sub(r"<h2((?:\s[^>]*)?)>(.*?)</h2>", mark, body, flags=re.S)
+    if len(rows) < 2:
+        return body, ""
+    return marked, ('<nav class="unit-box onpage-box" aria-labelledby="onpage-title">\n'
+                    '<h2 class="unit-box-title" id="onpage-title">On this page</h2>\n'
+                    f'<ul class="unit-list">{"".join(rows)}</ul>\n</nav>\n')
+
+
 def lesson_content(lesson, lessons, preview=False):
     """Body of one teaching lesson: breadcrumb, title, summary, key words, the converted lesson body,
-    and an "In this unit" box. The box sits in a sticky right column on desktop (see the lesson
-    layout in styles.css). lessons is the full list, used to build the unit's list of lessons."""
+    and the right column: course units, "In this unit" and "On this page". On desktop the last card is sticky (see the
+    lesson layout in styles.css). lessons is the full list, used to build the unit's list of lessons."""
     if lesson.get("is_test"):
         body = ""
     elif lesson.get("is_summary"):
@@ -3444,7 +3470,8 @@ def lesson_content(lesson, lessons, preview=False):
         objectives = f'<div class="lesson-objectives">\n{first.strip()}\n</div>\n'
     body = test_body(lesson) if lesson.get("is_test") else wrap_cards("".join(parts))
     head_body = body if lesson.get("is_test") else ""   # test: inside the header card
-    tail_body = "" if lesson.get("is_test") else body   # lesson: its own cards after the header
+    # lesson: its own cards after the header, and the "On this page" card (a test is one card, so it has none)
+    tail_body, on_page = ("", "") if lesson.get("is_test") else on_page_card(body)
     unit_items = []
     place_no = 0
     for item in lessons:
@@ -3516,6 +3543,7 @@ def lesson_content(lesson, lessons, preview=False):
         f'{unit_list_html(unit_items, current_at)}'
         f'{unit_back}'
         '</div>\n'
+        f'{on_page}'
         '</aside>\n'
         '</div>\n'
         # The calculator floats (fixed position), so it sits outside the side column.
