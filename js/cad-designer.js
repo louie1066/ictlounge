@@ -77,7 +77,7 @@
       const list = picked();
       say(list.length > 1 ? list.length + " shapes selected. Press Group to join them." : list.length ? list[0].name + " selected." : "");
     },
-    pickMany: function (ids) { ids.forEach(function (id) { chosen.add(id); }); refresh(); say(ids.length ? chosen.size + " shapes selected." : "No shapes in that box."); }
+    pickMany: function (ids, add) { if (!add && !many.checked) { chosen = new Set(); } ids.forEach(function (id) { chosen.add(id); }); refresh(); say(ids.length ? chosen.size + " shapes selected." : "No shapes in that box."); }
   };
 
   // ---------- Actions ----------
