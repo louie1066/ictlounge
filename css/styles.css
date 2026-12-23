@@ -1614,6 +1614,10 @@ html.js .print-btn {
   .drawer-group-summary::after,
   .drawer-section-summary::after { transform: rotate(90deg); }
 
+  /* Submenu rows sit inside a list with an 8px right margin, so their signs move out by 8px to line up with the main rows. */
+  .drawer-list .drawer-section-summary::before,
+  .drawer-list .drawer-section-summary::after { right: 6px; }
+
   .drawer-group[open]:not(.is-closing) > .drawer-group-summary::after,
   .drawer-section[open]:not(.is-closing) > .drawer-section-summary::after {
     transform: none;
