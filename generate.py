@@ -3933,7 +3933,8 @@ VGA_CONSOLES = [("biggest-master-system-games", "Sega Master System"), ("best-se
                 ("best-selling-game-gear-games", "Game Gear"),
                 ("best-selling-sega-saturn-games", "Sega Saturn"),
                 ("best-selling-dreamcast-games", "Dreamcast"),
-                ("best-selling-atari-2600-games", "Atari 2600")]
+                ("best-selling-atari-2600-games", "Atari 2600"),
+                ("biggest-pc-engine-games", "PC Engine")]
 # Card photo used instead of the article's own top picture (file, alt text). Mark, 21 Dec 2026.
 VGA_CARD_IMAGES = {
     "best-selling-mega-drive-games": ("images/blog/vga-card-mega-drive.webp",
