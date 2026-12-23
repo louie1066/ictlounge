@@ -2004,12 +2004,9 @@ html.js .print-btn {
   .guide-nav-link:hover .guide-nav-label { color: #fff; }
 }
 
-/* Light mode: pale blue buttons with dark text, a thin border and a soft shadow (less contrast than the dark slate). */
-:root[data-theme="light"] .guide-nav-link { --nav-fill: #dde8f3; --nav-fill-on: #cbdcee; border: 1px solid #b9cbde; box-shadow: 0 2px 6px rgba(30, 50, 80, 0.14); }
-:root[data-theme="light"] .guide-nav-title { color: #1f3a56; }
-:root[data-theme="light"] .guide-nav-label,
-:root[data-theme="light"] .guide-nav-link:is(:hover, :active, :focus-visible) .guide-nav-label { color: #43566a; }
-:root[data-theme="light"] .guide-nav-arrow { stroke: #b84a00; }
+/* Light mode: a lighter shade of the slate, with a softer shadow. The label is brighter so it stays readable. */
+:root[data-theme="light"] .guide-nav-link { --nav-fill: #4a6c8e; --nav-fill-on: #537799; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); }
+:root[data-theme="light"] .guide-nav-label { color: #f1f5f9; }
 :root[data-theme="light"] .guide-nav-link:is(:active, :focus-visible) { box-shadow: none; }
 @media (hover: hover) { :root[data-theme="light"] .guide-nav-link:hover { box-shadow: none; } }
 
