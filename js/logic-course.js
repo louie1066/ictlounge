@@ -466,13 +466,13 @@
   /* ---------- 6. The board ---------- */
 
   var NS = "http://www.w3.org/2000/svg";
-  // The simulator's gate shapes (js/logic-gates.js), in a 74 x 50 box. Here the box is cut to x = 6 to 68 and drawn 1.2 times bigger.
+  // Gate symbols in a 74 x 50 box. The box is cut to x = 6 to 68 and drawn 1.2 times bigger.
   var SHAPES = {
     AND:  { body: "M12 5H40A20 20 0 0 1 40 45H12Z", inX: 12, outX: 60, text: 33 },
-    NAND: { body: "M10 5H36A20 20 0 0 1 36 45H10Z", inX: 10, outX: 64, bubble: 60, text: 32 },
-    OR:   { body: "M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z", inX: 14.5, outX: 62, text: 34 },
-    NOR:  { body: "M8 5Q22 25 8 45Q38 45 56 25Q38 5 8 5Z", inX: 12.5, outX: 64, bubble: 60, text: 32 },
-    XOR:  { body: "M16 5Q30 25 16 45Q46 45 64 25Q46 5 16 5Z", extra: "M9 5Q23 25 9 45", inX: 13.5, outX: 64, text: 38 },
+    NAND: { body: "M10 5H36A20 20 0 0 1 36 45H10Z", inX: 10, outX: 64, bubble: 60, text: 31 },
+    OR:   { body: "M11 5C19 16 19 34 11 45H27C44 45 56 37 62 25C56 13 44 5 27 5Z", inX: 15.5, outX: 62, text: 35 },
+    NOR:  { body: "M9 5C17 16 17 34 9 45H24C39 45 50 37 56 25C50 13 39 5 24 5Z", inX: 13.5, outX: 64, bubble: 60, text: 32 },
+    XOR:  { body: "M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5Z", extra: "M10 5C18 16 18 34 10 45", inX: 14.5, outX: 64, text: 40 },
     NOT:  { body: "M14 6L52 25L14 44Z", inX: 14, outX: 60, bubble: 56, text: 27 }
   };
 
@@ -732,9 +732,9 @@
         svg("rect", { x: 0, y: 0, width: 74, height: 60, rx: 6, "class": mine ? "lg-select-box" : "lb-body" }, g);
         if (o.mystery) {
           svg("line", { x1: 0, y1: 30, x2: 74, y2: 30, "class": "lg-line" }, g);
-          svg("rect", { x: 8, y: 6, width: 58, height: 48, rx: 8, "class": "lg-gate" }, g);
+          svg("rect", { x: 7, y: 6, width: 60, height: 48, rx: 10, "class": "lg-gate" }, g);
           svg("text", { x: 37, y: 40, "class": "lb-mystery" }, g, "?");
-          if (pinCount(p) === 2) { [18, 42].forEach(function (y) { svg("line", { x1: 0, y1: y, x2: 8, y2: y, "class": "lg-line" }, g); }); g.querySelector("line").setAttribute("x1", 66); }
+          if (pinCount(p) === 2) { [18, 42].forEach(function (y) { svg("line", { x1: 0, y1: y, x2: 7, y2: y, "class": "lg-line" }, g); }); g.querySelector("line").setAttribute("x1", 67); }
         } else { drawGate(g, p.type, o.unnamed); }
         if (fixed) { g.setAttribute("role", "img"); g.setAttribute("aria-label", o.mystery ? "A hidden gate" : o.unnamed ? "A gate with its name hidden" : gateName(c, p)); return; }
         g.setAttribute("tabindex", "0");
@@ -957,10 +957,8 @@
     return {
       root: root, say: say, values: function () { return values; },
       setValues: function (v) { o.inputs.forEach(function (n) { values[n] = v[n]; }); render(); if (o.onFlip) { o.onFlip(values); } },
-      reveal: function (text) {   // a puzzle is solved: the hidden gates turn over, and the expression is written under the board
+      reveal: function (text) {   // a puzzle is solved: the real gates replace the blank ones, and the expression is written under the board
         o.mystery = false;
-        root.classList.add("lb-reveal");   // only for the turn: every render draws the gates again
-        setTimeout(function () { root.classList.remove("lb-reveal"); }, 900);
         answer = elx("p", "lb-revealed", "The hidden circuit: ");
         answer.appendChild(elx("code", null, "X = " + text));
         root.appendChild(answer);
@@ -969,7 +967,6 @@
       },
       conceal: function () {   // the switches no longer solve the puzzle: the gates, the expression and the reasons are hidden again
         o.mystery = true;
-        root.classList.remove("lb-reveal");
         if (answer) { answer.remove(); answer = null; }
         why.open = false;
         why.remove();

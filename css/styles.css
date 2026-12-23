@@ -9792,9 +9792,9 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-glitch.is-caught { border-style: solid; border-color: #16a34a; }
 @media print { .lbs { display: none; } }
 .lb-revealed { margin: 10px 0; }
-.lb-reveal .lb-part--gate { transform-box: fill-box; transform-origin: center; animation: lb-turn 0.8s ease-out; }   /* a solved puzzle: the hidden gates turn over like cards */
-@keyframes lb-turn { from { scale: 0 1; } to { scale: 1 1; } }
-@media (prefers-reduced-motion: reduce) { .lb-reveal .lb-part--gate { animation: none; } }
+/* Course gate symbols: smooth joins, round ends and a soft shadow. The Logic Gate Simulator keeps its own look. */
+.lb .lg-gate, .lb .lg-gate-extra, .lb .lg-line { stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; shape-rendering: geometricPrecision; }
+.lb .lg-gate { filter: drop-shadow(0 1.5px 1.5px rgb(15 23 42 / 0.22)); }
 .lb-mystery { font: 700 28px Consolas, monospace; fill: var(--text); text-anchor: middle; pointer-events: none; }
 .lb-table-how { margin: 0 0 10px; }
 /* Working columns P, Q, R (Section 2 on): between the inputs and X, and the same letter at the gate's output */
