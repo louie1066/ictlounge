@@ -16,7 +16,7 @@ const MAX_PLAYERS = 50, MAX_QUESTIONS = 30, MAX_IMAGE = 160000, MAX_MESSAGE = 20
 const SETUP_MS = 10 * 60e3, GAME_MS = 2 * 3600e3, AFTER_MS = 20 * 60e3;
 const READ_MS = 4000;        // the question is shown for this long before the answers open
 const GRACE_MS = 400;        // allows for a slow connection at the end of the timer
-const POINTS = 100, SPEED = 50, MISSION = 0.6;   // right answer, most speed points, share of right answers the class needs
+const POINTS = 1000, SPEED = 500, MISSION = 0.6;   // right answer, most speed points, share of right answers the class needs
 
 const text = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 const random = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
@@ -301,7 +301,7 @@ export class QuizRoom extends DurableObject {
     if (on.size && [...on].every((id) => { const p = this.players.get(id); return !p || p.answers[this.game.n]; })) return this.reveal();
   }
 
-  // Marks the question. Right: 100 points, plus up to 50 for speed. A booster doubles the 100, but a boosted wrong answer loses 100.
+  // Marks the question. Right: 1,000 points, plus up to 500 for speed. A booster doubles the 1,000, but a boosted wrong answer loses 1,000.
   async reveal() {
     const g = this.game, q = this.quiz.questions[g.n];
     if (g.phase !== "question") return;

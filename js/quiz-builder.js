@@ -196,13 +196,27 @@
   $("[data-undo-all]").addEventListener("click", (e) => { if (undoAll) { quiz = undoAll; undoAll = null; open = -1; draw(); say("Your last quiz is back."); } e.target.hidden = true; });
 
   /* ---------- 6. Launch ---------- */
+  // Mixes the answers and spreads the right ones evenly over A to D. The places are dealt like cards: all four letters are used
+  // once, in a random order, before any is used again. Some questions keep their order: True/False, Yes/No, and any with an
+  // answer that depends on its place, such as "All of the above" or "Both A and B".
+  function spread(questions) {
+    let deck = [];
+    return questions.map((q) => {
+      if (/^(true|false|yes|no)$/i.test(q.options[0]) || q.options.some((o) => /\b(all|none|both|neither|either|any) of (the above|these|them)\b|\b[A-D] (and|or|&) [A-D]\b/i.test(o))) return q;
+      let at = deck.findIndex((place) => place < q.options.length);   // a question with 2 or 3 answers skips the places it does not have
+      if (at < 0) { deck = deck.concat(mix([0, 1, 2, 3])); at = deck.findIndex((place) => place < q.options.length); }
+      const place = deck.splice(at, 1)[0], options = mix(q.options.filter((o, i) => i !== q.correct));
+      options.splice(place, 0, q.options[q.correct]);
+      return Object.assign({}, q, { options: options, correct: place });
+    });
+  }
   $("[data-launch]").addEventListener("click", async (e) => {
     const used = quiz.questions.filter((q) => !empty(q)), bad = quiz.questions.findIndex((q) => !empty(q) && problem(q));
     if (!used.length) { open = 0; draw("textarea"); return say("Add at least one question first.", true); }
     if (bad >= 0) { open = bad; draw("textarea"); return say("Question " + (bad + 1) + " is not finished. " + problem(quiz.questions[bad]), true); }
     let qs = used.map(tidy);
     if ($("[data-mix-q]").checked) qs = mix(qs);
-    if ($("[data-mix-a]").checked) qs = qs.map((q) => { if (/^(true|false)$/i.test(q.options[0])) return q; const o = mix(q.options); return Object.assign({}, q, { options: o, correct: o.indexOf(q.options[q.correct]) }); });
+    if ($("[data-mix-a]").checked) qs = spread(qs);
     e.target.disabled = true; say("Starting your game...");
     const error = await BQ.host({ title: quiz.title.trim() || "Quiz", madeUp: $("[data-made-up]").checked, questions: qs });
     e.target.disabled = false; say(error, !!error);

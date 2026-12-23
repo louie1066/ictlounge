@@ -13,7 +13,7 @@
   const store = { get: () => { try { return JSON.parse(sessionStorage.getItem("bq-" + code)) || {}; } catch (e) { return {}; } }, set: (v) => { try { sessionStorage.setItem("bq-" + code, JSON.stringify(v)); } catch (e) { /* storage is off */ } } };
   const show = (html, screen) => { if (stopTimer) { stopTimer(); stopTimer = null; } main.innerHTML = html; main.dataset.screen = screen; window.scrollTo(0, 0); };
   const $ = (s) => main.querySelector(s);
-  const drawBar = () => { bar.innerHTML = me ? '<span class="bp-me">' + BQ.ship(me.ship) + "<b>" + esc(me.name) + '</b></span><span class="bp-score">' + me.score + "</span>" : ""; };
+  const drawBar = () => { bar.innerHTML = me ? '<span class="bp-me">' + BQ.ship(me.ship) + "<b>" + esc(me.name) + '</b></span><span class="bp-score">' + BQ.points(me.score) + "</span>" : ""; };
 
   /* --- joining --- */
   function askCode(message) {
@@ -51,7 +51,7 @@
   /* --- the game --- */
   function waiting() {
     show('<div class="bp-hero bp-hero--float">' + BQ.ship(me.ship) + '</div><h1 class="bp-title">You\'re aboard, ' + esc(me.name) + "!</h1><p>Look for your ship on the big screen.</p>" +
-      '<div class="bp-rules"><p><b>Right answer:</b> 100 points, and up to 50 more for speed.</p><p><b>Booster:</b> you have ' + me.boosts + '. Use one when you are sure. A right answer earns 100 extra, but a wrong one loses 100.</p></div>', "lobby");
+      '<div class="bp-rules"><p><b>Right answer:</b> 1,000 points, and up to 500 more for speed.</p><p><b>Booster:</b> you have ' + me.boosts + '. Use one when you are sure. A right answer earns 1,000 extra, but a wrong one loses 1,000.</p></div>', "lobby");
   }
   function ask(m) {
     question = m; boost = false;
@@ -80,7 +80,7 @@
     me.score = m.score; drawBar();
     BQ.sound.play(m.right ? "right" : "wrong");
     const head = m.right ? "Correct!" : m.answered ? "Not this time" : "No answer";
-    show('<div class="bp-verdict ' + (m.right ? "is-right" : "is-wrong") + '"><h1>' + head + '</h1><p class="bp-gain">' + (m.gain > 0 ? "+" : "") + m.gain + "</p>" + (m.boosted ? "<p>" + (m.right ? "Your booster paid off." : "Your booster burned out.") + "</p>" : "") + (m.right && m.streak > 1 ? "<p>" + m.streak + " in a row!</p>" : "") + "</div>" +
+    show('<div class="bp-verdict ' + (m.right ? "is-right" : "is-wrong") + '"><h1>' + head + '</h1><p class="bp-gain">' + (m.gain > 0 ? "+" : "") + BQ.points(m.gain) + "</p>" + (m.boosted ? "<p>" + (m.right ? "Your booster paid off." : "Your booster burned out.") + "</p>" : "") + (m.right && m.streak > 1 ? "<p>" + m.streak + " in a row!</p>" : "") + "</div>" +
       (m.right ? "" : '<p class="bp-answer-was">Answer: <b>' + esc(m.answer) + "</b></p>") + (m.explain ? '<p class="bp-explain">' + esc(m.explain) + "</p>" : "") + '<p class="bp-rank">You are <b>' + BQ.place(m.rank) + "</b> of " + m.of + "</p>", "result");
     if (m.right) BQ.confetti(document.body, 28);
   }
@@ -88,7 +88,7 @@
     me.score = m.score; drawBar();
     const won = m.fuel >= m.mission;
     BQ.sound.play("win"); BQ.confetti(document.body, m.rank <= 3 ? 90 : 40);
-    show('<div class="bp-hero bp-hero--launch">' + BQ.ship(me.ship) + '</div><h1 class="bp-title">' + (m.rank === 1 ? "You won!" : "You finished " + BQ.place(m.rank)) + "</h1><p>" + m.right + " of " + m.total + " right, with " + m.score + " points.</p><p><b>" + (won ? "Mission complete: your class reached the Moon!" : "Your class ran out of fuel this time.") + '</b></p><button type="button" class="bq-btn bq-btn--plain" data-new>Join another game</button>', "end");
+    show('<div class="bp-hero bp-hero--launch">' + BQ.ship(me.ship) + '</div><h1 class="bp-title">' + (m.rank === 1 ? "You won!" : "You finished " + BQ.place(m.rank)) + "</h1><p>" + m.right + " of " + m.total + " right, with " + BQ.points(m.score) + " points.</p><p><b>" + (won ? "Mission complete: your class reached the Moon!" : "Your class ran out of fuel this time.") + '</b></p><button type="button" class="bq-btn bq-btn--plain" data-new>Join another game</button>', "end");
     $("[data-new]").addEventListener("click", () => { history.replaceState(null, "", location.pathname); askCode(); });
   }
 

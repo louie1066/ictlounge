@@ -11,6 +11,7 @@
   BQ.esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   BQ.LETTERS = ["A", "B", "C", "D"];
   BQ.plural = (n, one, many) => n + " " + (n === 1 ? one : many || one + "s");
+  BQ.points = (n) => Number(n).toLocaleString("en-GB");   // 12450 is shown as 12,450
   BQ.place = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
 
   /* ---------- 2. Drawings ---------- */
