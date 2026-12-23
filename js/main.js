@@ -324,6 +324,17 @@
     });
   });
 
+  // Right-hand cards that scroll inside: start with the current page's row in the middle of the card, so it is in view.
+  // Only the card moves, never the page. Cards that show their whole list are left alone.
+  Array.prototype.forEach.call(document.querySelectorAll(".lesson-side > .unit-box, .lesson-side > .quick-links"), function (card) {
+    var row = card.querySelector('[aria-current="page"], .unit-current');
+    if (!row || card.scrollHeight <= card.clientHeight) return;
+    var cardBox = card.getBoundingClientRect();
+    var rowBox = row.getBoundingClientRect();
+    if (rowBox.top >= cardBox.top && rowBox.bottom <= cardBox.bottom) return;
+    card.scrollTop += rowBox.top - cardBox.top - (card.clientHeight - rowBox.height) / 2;
+  });
+
   // 1c. Phone menu: the hamburger opens a panel that slides in from the left (the CSS does the
   //     sliding; this only toggles a class on <html>). Tablet and up use the category row instead.
   var menuBtn = document.getElementById("menuToggle");
