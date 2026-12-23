@@ -10089,3 +10089,14 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .unit-side-explore > .quick-links { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); transition: top 0.25s ease; }
   :root.nav-row-hidden .unit-side-explore > .quick-links { top: calc(var(--brand-h) + 6px); }
 }
+
+/* ---------- "On this page" card on IGCSE lessons and unit summaries (23 Dec 2026), desktop only ----------
+   It is the last card in the column, so it is the sticky one (the block above limits its height). "In this unit" above it
+   scrolls away. On phones and tablets the column comes after the whole lesson, so the card is hidden there. */
+@media (max-width: 1023.98px) { .onpage-box { display: none; } }
+@media (min-width: 1024px) {
+  .lesson-side > .unit-box:has(+ .onpage-box) { position: static; margin-bottom: 12px; }
+  /* The section being read (js/main.js): the same look as the current lesson in "In this unit". */
+  .onpage-box .unit-list a[aria-current="location"] { background: var(--current-row); border-left-color: #EF5D15; color: var(--title); font-weight: 700; }
+}
+.lesson h2[id^="sec-"] { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 24px); }

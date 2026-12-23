@@ -335,6 +335,37 @@
     card.scrollTop += rowBox.top - cardBox.top - (card.clientHeight - rowBox.height) / 2;
   });
 
+  // "On this page" card (IGCSE lessons, desktop): marks the section being read, and keeps its row in view when the card scrolls.
+  var onPage = document.querySelector(".onpage-box");
+  if (onPage) {
+    var pageLinks = Array.prototype.slice.call(onPage.querySelectorAll('a[href^="#"]'));
+    var pageHeads = pageLinks.map(function (link) { return document.getElementById(link.getAttribute("href").slice(1)); });
+    var readingLink = null, onPageWaiting = false, clickedLink = null, clickedAt = 0;
+    var markSection = function () {
+      onPageWaiting = false;
+      if (!onPage.offsetParent) return;   // hidden on phones and tablets
+      // The last heading above a line 40% of the way down the window is the section being read.
+      var line = window.innerHeight * 0.4, now = null;
+      pageHeads.forEach(function (head, i) { if (head && head.getBoundingClientRect().top <= line) now = pageLinks[i]; });
+      // Just after a click, the clicked section is the one being read, even when it is so short that the next heading is close behind.
+      if (clickedLink && Date.now() - clickedAt < 800) now = clickedLink;
+      if (now === readingLink) return;
+      if (readingLink) readingLink.removeAttribute("aria-current");
+      if (now) now.setAttribute("aria-current", "location");
+      readingLink = now;
+      if (!now || onPage.scrollHeight <= onPage.clientHeight) return;
+      var box = onPage.getBoundingClientRect(), row = now.getBoundingClientRect();
+      if (row.top < box.top || row.bottom > box.bottom) onPage.scrollTop += row.top - box.top - (onPage.clientHeight - row.height) / 2;
+    };
+    var queueMark = function () { if (!onPageWaiting) { onPageWaiting = true; requestAnimationFrame(markSection); } };
+    window.addEventListener("scroll", queueMark, { passive: true });
+    window.addEventListener("resize", queueMark);
+    pageLinks.forEach(function (link) {
+      link.addEventListener("click", function () { clickedLink = link; clickedAt = Date.now(); queueMark(); });
+    });
+    markSection();
+  }
+
   // 1c. Phone menu: the hamburger opens a panel that slides in from the left (the CSS does the
   //     sliding; this only toggles a class on <html>). Tablet and up use the category row instead.
   var menuBtn = document.getElementById("menuToggle");
