@@ -5711,7 +5711,7 @@ html.js .share { display: block; }
 .pdf-preview-num { font-size: 0.9rem; font-weight: 700; }
 .pdf-preview-big { max-width: min(92vw, 800px); max-height: 92vh; padding: 12px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 .pdf-preview-big::backdrop { background: rgba(0, 0, 0, 0.6); }
-.pdf-preview-big canvas { display: block; width: 100%; height: auto; margin-top: 10px; background: #fff; }
+.pdf-preview-big canvas { display: block; max-width: 100%; max-height: calc(92vh - 100px); margin: 10px auto 0; background: #fff; }
 
 /* ---------- Tools menus: separate cards ---------- */
 /* Tools landing page: the title and each category of tools are separate white cards (all widths), with space between them.
