@@ -4266,8 +4266,8 @@ def games_index_content():
         '<div class="course-card course-card--split tools-cat"><h2 class="section-title">About the collection</h2>'
         '<p>The Game Vault is for games that people shared freely and that deserve to stay playable. Every game here is open source, '
         'which means its authors allow it to be copied and played. Each page gives credit to the people who made the game and shows its licence.</p>'
-        '<p>The games run inside the page. Nothing is installed, nothing is sent to a server and you do not need an account.</p></div>'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+        '<p>The games run inside the page. Nothing is installed, nothing is sent to a server and you do not need an account.</p>'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p></div>')
 
 
 def game_page_content(game):
@@ -4280,7 +4280,7 @@ def game_page_content(game):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<h1>{esc(game["title"])}</h1>\n'
         f'<p class="lead no-clamp">{esc(game["summary"])}</p>\n'
-        f'<hr class="tool-divider">\n{game["body"]}\n</section>\n'
+        f'<hr class="tool-divider">\n{game["body"]}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
         '</article>\n</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>')
 
@@ -6077,7 +6077,7 @@ def tool_page_content(tool):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'{tool_heading(tool)}'
         f'<p class="lead no-clamp">{esc(tool["summary"])}</p>\n'
-        f'<hr class="tool-divider">\n{tool["body"]}\n</section>\n'
+        f'<hr class="tool-divider">\n{tool["body"]}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
         '</article>\n'
         f'{tools_side(tool["id"])}'
         '</div>\n'
@@ -7700,6 +7700,7 @@ def pycourse_lesson_content(section, lesson):
         'To load it again, even after clearing your browser, use <a href="index.html#your-progress">Load progress on the course start page</a>.</p>\n'
         '<p class="quiz-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-save-progress>Save progress</button></p>\n'
         '<p class="pc-status" role="status" aria-live="polite" data-pc-progress-status></p>\n</div>\n'
+        f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n'
         '</section>\n</article>\n'
         f'{pc_side(section, lesson["id"])}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>\n'
@@ -7938,6 +7939,9 @@ def pycourse_notes_content(section):
     toc += '<li><a href="#worksheet">Worksheet</a></li>' if (section.get("worksheet") or {}).get("online") else ""
     first = section["lessons"][0]["id"] if section["lessons"] else ""
     concepts = "\n".join(pc_notes_concept(section, c, n) for n, c in enumerate(notes["concepts"], 1))
+    # the bottom breadcrumb goes inside the last white card, whichever card that is (a concept or the online worksheet)
+    cards, end, after = f'{concepts}\n{pc_worksheet_online(section)}'.rpartition("</section>")
+    cards += f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n' + end + after
     return (
         '<div class="lesson-layout">\n<article class="lesson pc-notes" data-pc-notes>\n'
         '<section class="lesson-card lesson-head">\n'
@@ -7966,7 +7970,7 @@ def pycourse_notes_content(section):
         + pc_practice_files(section) + pc_worksheet(section) +
         f'<nav class="pc-notes-toc" aria-labelledby="pc-toc-title"><h2 id="pc-toc-title" class="pc-notes-toc-title">In these notes</h2><ul>{toc}</ul></nav>\n'
         '</section>\n'
-        f'{concepts}\n{pc_worksheet_online(section)}'
+        f'{cards}'
         '</article>\n'
         f'{pc_side(section, "notes")}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>\n'
