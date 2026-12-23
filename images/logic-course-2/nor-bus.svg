@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two buses. The first has both doors closed. F is 0 and B is 0, so X is 1 and the bus can leave. The second has its front door open. F is 1 and B is 0, so X is 0 and the bus must wait.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One open door is enough to stop the bus</text>
+  <rect x="16" y="60" width="608" height="194" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="34" y="86" width="270" height="118" rx="16" fill="#ef4444" stroke="#1e293b" stroke-width="3.5"/>
+  <rect x="108" y="114" width="34" height="34" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2.5"/><rect x="150" y="114" width="34" height="34" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2.5"/><rect x="192" y="114" width="34" height="34" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="54" y="124" width="40" height="76" fill="#7dd3fc" stroke="#1e293b" stroke-width="3"/><path d="M74 124v76" stroke="#1e293b" stroke-width="3"/>
+  <rect x="242" y="124" width="40" height="76" fill="#7dd3fc" stroke="#1e293b" stroke-width="3"/><path d="M262 124v76" stroke="#1e293b" stroke-width="3"/>
+  <circle cx="124" cy="204" r="18" fill="#1e293b"/><circle cx="214" cy="204" r="18" fill="#1e293b"/><circle cx="124" cy="204" r="7" fill="#cbd5e1"/><circle cx="214" cy="204" r="7" fill="#cbd5e1"/>
+  <text x="560" y="114" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Front door open?  F</text>
+  <circle cx="592" cy="106" r="19" fill="#475569"/><text x="592" y="113.22" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="560" y="166" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Back door open?  B</text>
+  <circle cx="592" cy="158" r="19" fill="#475569"/><text x="592" y="165.22" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="560" y="218" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Can it leave?  X</text>
+  <circle cx="592" cy="210" r="19" fill="#15803d"/><text x="592" y="217.22" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="16" y="264" width="608" height="194" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="34" y="290" width="270" height="118" rx="16" fill="#ef4444" stroke="#1e293b" stroke-width="3.5"/>
+  <rect x="108" y="318" width="34" height="34" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2.5"/><rect x="150" y="318" width="34" height="34" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2.5"/><rect x="192" y="318" width="34" height="34" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="54" y="328" width="40" height="76" fill="#7dd3fc" stroke="#1e293b" stroke-width="3"/><path d="M74 328v76" stroke="#1e293b" stroke-width="3"/>
+  <rect x="242" y="328" width="40" height="76" fill="#1e293b" stroke="#1e293b" stroke-width="3"/><path d="M246 404h32v9h-32z" fill="#facc15"/>
+  <circle cx="124" cy="408" r="18" fill="#1e293b"/><circle cx="214" cy="408" r="18" fill="#1e293b"/><circle cx="124" cy="408" r="7" fill="#cbd5e1"/><circle cx="214" cy="408" r="7" fill="#cbd5e1"/>
+  <text x="560" y="318" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Front door open?  F</text>
+  <circle cx="592" cy="310" r="19" fill="#15803d"/><text x="592" y="317.22" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="560" y="370" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Back door open?  B</text>
+  <circle cx="592" cy="362" r="19" fill="#475569"/><text x="592" y="369.22" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="560" y="422" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Can it leave?  X</text>
+  <circle cx="592" cy="414" r="19" fill="#475569"/><text x="592" y="421.22" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+</svg>

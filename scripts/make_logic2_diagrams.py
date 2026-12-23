@@ -1,0 +1,179 @@
+"""Draws the SVG diagrams for Logic Gates Advanced into images/logic-course-2/. Run: python3 scripts/make_logic2_diagrams.py
+The helpers and the look come from make_logic_diagrams.py (Logic Gates Basic). The alt text is ALT2 in make_logic2_section1.py.
+Add a function for each new section. New file names only (browser cache)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import make_logic_diagrams as D   # noqa: E402
+from make_logic_diagrams import AMBER, BLUE, GREEN, GREY, INK, LINE, ON, PURPLE, RED, WHITE, arrow, bit, box, circuit, gate, head, lamp, split_circuit, switch, table_stages, text, tt, wire   # noqa: E402,F401
+from make_logic2_section1 import ALT2   # noqa: E402
+
+OUT2 = Path(__file__).resolve().parent.parent / "images" / "logic-course-2"
+D.ALT.update(ALT2)
+
+
+def write(name, key, parts):
+    D.write(name, ALT2[key], parts, folder=OUT2)
+
+
+def mono(x, y, t, size=26, **more):
+    return text(x, y, t, size=size, bold=True, mono=True, **more)
+
+
+def ring(x, y, r=22):
+    """A red ring around the part of a symbol to look at."""
+    return f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="none" stroke="{RED[1]}" stroke-width="4" stroke-dasharray="7 5"/>'
+
+
+def car(x, y, colour):
+    """A car from above, 70 x 112, with its top left corner at x, y."""
+    return (f'<rect x="{x}" y="{y}" width="70" height="112" rx="20" fill="{colour}" stroke="{INK}" stroke-width="3"/><path d="M{x + 11} {y + 36}q24 -12 48 0l-6 14h-36zM{x + 14} {y + 88}h42l4 11q-25 8 -50 0z" fill="#475569"/>'
+            f'<circle cx="{x + 14}" cy="{y + 9}" r="5" fill="#fef9c3"/><circle cx="{x + 56}" cy="{y + 9}" r="5" fill="#fef9c3"/>')
+
+
+def bus(x, y, front_open):
+    """A bus from the side, 270 x 130. The front door is on the right."""
+    def door(dx, is_open):
+        leaf = f'<rect x="{x + dx}" y="{y + 38}" width="40" height="76" fill="{"#1e293b" if is_open else "#7dd3fc"}" stroke="{INK}" stroke-width="3"/>'
+        return leaf + (f'<path d="M{x + dx + 4} {y + 114}h32v9h-32z" fill="#facc15"/>' if is_open else f'<path d="M{x + dx + 20} {y + 38}v76" stroke="{INK}" stroke-width="3"/>')
+    windows = "".join(f'<rect x="{x + dx}" y="{y + 28}" width="34" height="34" rx="4" fill="#e0f2fe" stroke="{INK}" stroke-width="2.5"/>' for dx in (74, 116, 158))
+    return [f'<rect x="{x}" y="{y}" width="270" height="118" rx="16" fill="#ef4444" stroke="{INK}" stroke-width="3.5"/>', windows, door(20, False), door(208, front_open),
+            f'<circle cx="{x + 90}" cy="{y + 118}" r="18" fill="{INK}"/><circle cx="{x + 180}" cy="{y + 118}" r="18" fill="{INK}"/><circle cx="{x + 90}" cy="{y + 118}" r="7" fill="#cbd5e1"/><circle cx="{x + 180}" cy="{y + 118}" r="7" fill="#cbd5e1"/>']
+
+
+def cup(x, y, liquid, on=True):
+    return (f'<path d="M{x} {y}h70v34q0 26 -35 26t-35 -26z" fill="#ffffff" stroke="{INK}" stroke-width="3"/><path d="M{x + 70} {y + 8}q22 0 18 18t-22 12" fill="none" stroke="{INK}" stroke-width="4"/>'
+            f'<ellipse cx="{x + 35}" cy="{y}" rx="35" ry="9" fill="{liquid}" stroke="{INK}" stroke-width="3"/>' + (f'<path d="M{x + 24} {y - 16}q-7 -9 0 -18M{x + 46} {y - 16}q-7 -9 0 -18" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' if on else ""))
+
+
+def symbol_page(name, key, title, kind, back, front, tip, foot):
+    """One big symbol with labels: back, front and tip are label lines. The tip label is red when the gate has a small circle."""
+    s = 4.0
+    g, ox, ys = gate(kind, 150, 226, s, sw=5, name=False)
+    left = 150 + 2 * s
+    tip_x = left + ({"NAND": 60, "NOR": 60, "XOR": 66}[kind]) * s
+    circle = kind != "XOR"
+    parts = [head(title), *g, text(120, ys[0] + 13, "A", size=38, bold=True), text(120, ys[1] + 13, "B", size=38, bold=True), text(ox + 28, 239, "X", size=38, bold=True)]
+    parts += [text(150, 90 + k * 27, t, size=23, bold=True, fill=BLUE[1]) for k, t in enumerate(back)] + [arrow(f"M160 {98 + 27 * (len(back) - 1)}L{left + 14 * s - 4:.0f} 152", color=BLUE[1], width=3)]
+    parts += [text(424, 90 + k * 27, t, size=23, bold=True, fill=GREEN[1]) for k, t in enumerate(front)] + [arrow(f"M400 {98 + 27 * (len(front) - 1)}L{left + 46 * s:.0f} 160", color=GREEN[1], width=3)]
+    colour = RED[1] if circle else PURPLE[1]
+    parts += [text(478, 336 + k * 28, t, size=22, bold=True, fill=colour) for k, t in enumerate(tip)] + [arrow(f"M462 312L{tip_x + 8:.0f} {250 if circle else 240}", color=colour, width=3)]
+    if circle:
+        parts.append(ring(tip_x, 226, 25))
+    parts += [box(40, 394, 560, 66, PURPLE), text(320, 436, foot, size=27, bold=True)]
+    write(name, key, parts)
+
+
+def section_1():
+    # 1. Invert
+    parts = [head("To invert is to change to the opposite")]
+    for y, v in ((64, 0), (226, 1)):
+        g, ox, _ = gate("NOT", 200, y + 72, 3.0, sw=4)
+        parts += [box(20, y, 600, 146, GREY), bit(90, y + 72, v, 34), wire(f"M126 {y + 72}H206", v), *g, wire(f"M{ox - 6:.0f} {y + 72}H510", 1 - v), bit(550, y + 72, 1 - v, 34)]
+    write("invert-a-signal", "invert", parts + [box(120, 392, 400, 66, PURPLE), text(320, 434, "0 becomes 1, and 1 becomes 0", size=25, bold=True)])
+
+    # 2. The small circle
+    parts = [head("The small circle inverts the output")]
+    for x, kind, a, b in ((20, "NOT", "A triangle", "and a circle"), (330, "NAND", "The AND shape", "and a circle")):
+        s = 2.4
+        g, ox, _ = gate(kind, x + 50, 214, s, sw=4, name=False)
+        tip = x + 50 + 2 * s + {"NOT": 56, "NAND": 60}[kind] * s
+        parts += [box(x, 66, 290, 300, WHITE), text(x + 145, 104, a, size=24, bold=True), text(x + 145, 134, b, size=24, bold=True, fill=RED[1]), *g, ring(tip, 214, 20), arrow(f"M{tip:.0f} 300V242", color=RED[1], width=4),
+                  text(x + 145, 336, "opposite of A" if kind == "NOT" else "AND, then NOT", size=24, bold=True, fill=PURPLE[1])]
+    write("small-circle", "circle", parts + [box(60, 386, 520, 72, RED), text(320, 431, "Small circle = the output is inverted", size=26, bold=True)])
+
+    # 3. The car park
+    parts = [head("The sign is on unless both spaces are full")]
+    for x, b, col in ((20, 0, GREEN), (330, 1, GREY)):
+        out = 1 - b
+        parts += [box(x, 62, 290, 398, col), f'<rect x="{x + 45}" y="78" width="200" height="52" rx="8" fill="{ON if out else "#475569"}" stroke="{INK}" stroke-width="3.5"/>', text(x + 145, 115, "SPACE", size=31, bold=True, fill="#ffffff" if out else "#94a3b8"),
+                  f'<rect x="{x + 30}" y="146" width="230" height="142" fill="#64748b"/><path d="M{x + 34} 288V150M{x + 145} 288V150M{x + 256} 288V150" stroke="#ffffff" stroke-width="6"/>', car(x + 54, 164, "#60a5fa"), car(x + 166, 164, "#f97316") if b else ""]
+        for k, (label, v) in enumerate((("Car in space A?", 1), ("Car in space B?", b), ("Sign on?  X", out))):
+            parts += [text(x + 226, 332 + k * 46, label, size=22, bold=k == 2, anchor="end"), bit(x + 256, 324 + k * 46, v, 18)]
+    write("nand-car-park", "car-park", parts)
+
+    # 4, 8 and 12. The three new symbols
+    symbol_page("nand-symbol", "nand-symbol", "The NAND symbol", "NAND", ["Flat back,", "like AND"], ["Round front,", "like AND"], ["Small circle:", "inverts"], "NAND = AND, then NOT")
+    symbol_page("nor-symbol", "nor-symbol", "The NOR symbol", "NOR", ["Curved back,", "like OR"], ["Pointed front,", "like OR"], ["Small circle:", "inverts"], "NOR = OR, then NOT")
+    symbol_page("xor-symbol", "xor-symbol", "The XOR symbol", "XOR", ["Extra line", "at the back"], ["Pointed front,", "like OR"], ["No circle:", "not inverted"], "XOR = are the inputs different?")
+
+    # 5, 9 and 13. The parts of each expression
+    for kind, foot in (("NAND", "X is 0 only when A and B are both 1."), ("NOR", "X is 1 only when A and B are both 0."), ("XOR", "X is 1 only when A and B are different.")):
+        D.expression_parts(f"expression-parts-{kind.lower()}", f"parts-{kind.lower()}", "The gate goes between two inputs", [("X", AMBER, ["Output"], "up"), ("=", GREY, ["\u201cis\u201d"], "down"), ("A", BLUE, ["Input 1"], "up"), (kind, PURPLE, ["Gate"], "down"), ("B", BLUE, ["Input 2"], "up")],
+                           [(foot, GREEN)], 58, folder=OUT2)
+
+    # 6, 10 and 14. The truth tables, step by step
+    note = lambda y, *lines: [text(320, y + k * 29, t, size=22, bold=k == 0, fill=PURPLE[1] if k == 0 else INK) for k, t in enumerate(lines)]
+    for kind, first, one in (("NAND", "AND", "A AND B"), ("NOR", "OR", "A OR B")):
+        p, low = table_stages("", "", f"X = A {kind} B, step by step", f"NOT ({one})", [one], rows_first="head")
+        write(f"write-a-table-{kind.lower()}", f"write-{kind.lower()}", p + note(low + 36, "Yellow boxes show what you write in each step.", f"3. P is a helper. It is {one}.", "4. X is the opposite of P."))
+    p, low = table_stages("", "", "X = A XOR B, step by step", "A XOR B", rows_first="head")
+    write("write-a-table-xor", "write-xor", p + note(min(low + 44, 390), "Yellow boxes show what you write in each step.", "3. Are A and B different?", "Yes: write 1. No: write 0."))
+
+    # 7. The bus
+    parts = [head("One open door is enough to stop the bus")]
+    for y, f, col in ((60, 0, GREEN), (264, 1, GREY)):
+        parts += [box(16, y, 608, 194, col), *bus(34, y + 26, f)]
+        for k, (label, v) in enumerate((("Front door open?  F", f), ("Back door open?  B", 0), ("Can it leave?  X", 1 - f))):
+            parts += [text(560, y + 54 + k * 52, label, size=22, bold=k == 2, anchor="end"), bit(592, y + 46 + k * 52, v, 19)]
+    write("nor-bus", "bus", parts)
+
+    # 11. Four gates or one
+    four, right, *_ = split_circuit("(A OR B) AND (NOT (A AND B))", 40, 108, 1.1, room=430, sw=3.2, size=27)
+    one, ox, ys = gate("XOR", 90, 396, 1.9, sw=3.5)
+    parts = [head("Four gates, or only one"), box(16, 60, 608, 220, GREY), text(36, 94, "Logic Gates Basic: four gates", size=23, bold=True, anchor="start"), *four,
+             box(16, 296, 430, 160, GREEN), text(36, 330, "Now: one XOR gate", size=23, bold=True, anchor="start"), *one, text(72, ys[0] + 9, "A", size=26, bold=True), text(72, ys[1] + 9, "B", size=26, bold=True), text(ox + 20, 405, "X", size=26, bold=True),
+             box(462, 296, 162, 160, PURPLE), text(543, 334, "Both give", size=22, bold=True), text(543, 378, "0, 1, 1, 0", size=27, bold=True), text(543, 420, "in column X", size=22)]
+    write("four-gates-or-one", "one-gate", parts)
+
+    # 15. Drinks
+    sugar = lambda x, y: "".join(f'<rect x="{x + dx}" y="{y + dy}" width="28" height="28" rx="4" fill="#ffffff" stroke="{INK}" stroke-width="3"/>' for dx, dy in ((0, 32), (32, 32), (16, 2)))
+    jug = lambda x, y: f'<path d="M{x} {y}h48l6 60h-60zM{x + 48} {y + 10}q24 4 6 36" fill="#93c5fd" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="{x + 24}" cy="{y + 2}" rx="22" ry="6" fill="#ffffff" stroke="{INK}" stroke-width="2.5"/>'
+    write("tea-or-coffee", "drinks", [
+        head("Two kinds of \u201cor\u201d"),
+        box(16, 60, 298, 400, GREEN), text(165, 100, "Milk or sugar?", size=27, bold=True), jug(66, 146), sugar(188, 144), text(165, 262, "Milk only: yes", size=23), text(165, 294, "Sugar only: yes", size=23), text(165, 326, "Both: yes", size=25, bold=True, fill=GREEN[1]),
+        box(36, 356, 258, 84, WHITE), text(165, 392, "This is OR", size=27, bold=True, fill=GREEN[1]), text(165, 424, "one, or both", size=22),
+        box(326, 60, 298, 400, PURPLE), text(475, 100, "Tea or coffee?", size=27, bold=True), cup(362, 158, "#d97706"), cup(494, 158, "#451a03"), text(475, 262, "Tea only: yes", size=23), text(475, 294, "Coffee only: yes", size=23), text(475, 326, "Both: no", size=25, bold=True, fill=RED[1]),
+        box(346, 356, 258, 84, WHITE), text(475, 392, "This is XOR", size=27, bold=True, fill=PURPLE[1]), text(475, 424, "one, but not both", size=22)])
+
+    # 16. OR and XOR tables
+    parts = [head("OR and XOR: one row is different")]
+    for x, k, rule in ((40, "OR", "one, or both"), (350, "XOR", "one, but not both")):
+        parts += [mono(x + 125, 98, f"A {k} B", 28), text(x + 125, 128, rule, size=21, fill=LINE), *tt(f"A {k} B", x + 5, 146, cw=80, rh=50, size=27, marks=(3,))]
+    write("or-and-xor-tables", "or-xor", parts + [box(90, 414, 40, 32, ("#fef3c7", LINE), rx=4, sw=2), text(146, 438, "Only row 11 is different.", size=24, bold=True, anchor="start")])
+
+    # 17. Six symbols
+    parts = [head("Six gates, six symbols")]
+    for k, (kind, a, b, col) in enumerate((("AND", "Flat back", "No circle", BLUE), ("NAND", "Flat back", "Small circle", BLUE), ("OR", "Curved back", "No circle", GREEN), ("NOR", "Curved back", "Small circle", GREEN), ("XOR", "Curved back", "Extra line", PURPLE), ("NOT", "Triangle", "Small circle", AMBER))):
+        x, y = 16 + k % 2 * 308, 60 + k // 2 * 136
+        g, _, _ = gate(kind, x + 8, y + 62, 1.75, name=False, sw=3.5)
+        parts += [box(x, y, 300, 126, col), *g, text(x + 218, y + 40, kind, size=28, bold=True, fill=col[1]), text(x + 218, y + 73, a, size=21), text(x + 218, y + 101, b, size=21, bold=True, fill=RED[1] if "Small" in b else INK)]
+    write("six-gate-symbols", "six", parts)
+
+    # 18. Name a symbol in two steps
+    parts = [head("Name a symbol in two steps"), box(16, 58, 196, 40, GREY, rx=8), text(114, 86, "1. The back", size=22, bold=True), box(226, 58, 398, 40, GREY, rx=8), text(425, 86, "2. The output", size=22, bold=True)]
+    for k, (label, col, plain, circle) in enumerate((("Flat", BLUE, "AND", "NAND"), ("Curved", GREEN, "OR", "NOR"), ("Extra line", PURPLE, "XOR", ""), ("Triangle", AMBER, "", "NOT"))):
+        y = 108 + k * 90
+        parts += [box(16, y, 196, 80, col), text(114, y + 49, label, size=26, bold=True, fill=col[1])]
+        for x, kind, words in ((226, plain, "no circle"), (430, circle, "small circle")):
+            if kind:
+                g, _, _ = gate(kind, x + 4, y + 40, 1.0, name=False, sw=3)
+                parts += [box(x, y, 194, 80, col if kind != "NOT" else AMBER, sw=2), *g, text(x + 137, y + 37, kind, size=25, bold=True), text(x + 137, y + 63, words, size=18)]
+    write("name-a-symbol", "name-steps", parts)
+
+    # 19. The six boxes, with Glitch on top
+    art = (D.OUT / "glitch-loose.svg").read_text(encoding="utf-8")
+    art = art[art.index("</title>") + 8:art.rindex("</svg>")]
+    parts = [head("What is in the six boxes?"), f'<g transform="translate(270 58) scale(1.05)">{art}</g>']
+    for k in range(6):
+        x, y = 40 + k % 3 * 196, 156 + k // 3 * 156
+        parts += [f'<rect x="{x}" y="{y}" width="168" height="126" rx="10" fill="#475569" stroke="{INK}" stroke-width="3.5"/>', text(x + 84, y + 60, "?", size=52, bold=True, fill="#fde047"), text(x + 24, y + 32, k + 1, size=24, bold=True, fill="#ffffff"), *lamp(x + 142, y + 28, 0, 12)]
+        for j in range(1 if k == 0 else 2):
+            sx = x + (63 if k == 0 else 34 + j * 58)
+            parts += [f'<rect x="{sx}" y="{y + 82}" width="42" height="30" rx="5" fill="#f8fafc" stroke="{INK}" stroke-width="2.5"/>', text(sx + 21, y + 105, "AB"[j], size=22, bold=True)]
+    write("six-hidden-gates", "boxes", parts)
+
+
+if __name__ == "__main__":
+    section_1()

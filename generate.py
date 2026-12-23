@@ -7520,7 +7520,7 @@ SELFCHECK_POS = [1, 3, 0, 2, 3, 1, 2, 0]   # the place (0 = A) of the right answ
 def pc_before_you_start(course):
     """Excel for IGCSE ICT landing page: "Before you start" with the skills the course assumes (course.json "should_know": {"intro",
     "items": [{"text", "link", "href"}]}) and a short "Check what you know" quiz ("selfcheck": {"intro", "questions": [{"ask", "options"
-    (the right one first), "skill", "href"}]}). A wrong answer points to the Excel Basic lesson that teaches the skill (js/self-check.js, loaded on the start page of a course with this quiz)."""
+    (the right one first), "skill", "href", "circuit" (Logic Gates only)}]}). A wrong answer points to the Excel Basic lesson that teaches the skill (js/self-check.js, loaded on the start page of a course with this quiz)."""
     know, check = course.get("should_know"), course.get("selfcheck")
     if not (know or check):
         return ""
@@ -7537,7 +7537,7 @@ def pc_before_you_start(course):
             lis = "".join(f'<li><label class="quiz-option"><input type="radio" name="sc-{n}" value="{k}"><span class="quiz-letter">{"ABCD"[k]}</span>'
                           f'<span class="quiz-text">{esc(t)}</span></label></li>' for k, t in enumerate(opts))
             qs += (f'<li class="xl-sc-q" data-answer="{pos}" data-skill="{esc(q["skill"])}" data-href="{esc(q["href"])}">'
-                   f'<p class="pc-ask">{esc(q["ask"])}</p><ul class="quiz-options">{lis}</ul><p class="quiz-feedback xl-sc-fb" hidden></p></li>')
+                   f'<p class="pc-ask">{esc(q["ask"])}</p>{pc_circuit(q.get("circuit"))}<ul class="quiz-options">{lis}</ul><p class="quiz-feedback xl-sc-fb" hidden></p></li>')
         # Closed on every page load; the visitor opens it if they want it
         out += (f'<details class="xl-selfcheck" data-xl-selfcheck="{esc(course["slug"])}"><summary><h3>Check what you know</h3></summary><p>{check["intro"]}</p>'
                 f'<ol class="xl-sc-list">{qs}</ol><p class="quiz-buttons"><button type="button" class="quiz-button" data-xl-sc-check>Check my answers</button></p>'

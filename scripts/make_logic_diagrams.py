@@ -178,7 +178,7 @@ def fridge(x, y, is_open):
     return p
 
 
-def expression_parts(name, key, title, words, foot, size=52):
+def expression_parts(name, key, title, words, foot, size=52, folder=OUT):
     """A big expression with a coloured box and a label for each part. words: [(text, colour, label lines, "up" or "down")]; a colour of None has no label.
     foot: [(text, colour)] lines under it."""
     cw, gap = size * .6, size * .34
@@ -198,7 +198,7 @@ def expression_parts(name, key, title, words, foot, size=52):
         h = 58
         yy = 474 - (len(foot) - k) * (h + 8)
         parts += [box(40, yy, 560, h, col), text(320, yy + 38, t, size=25, bold=True)]
-    write(name, ALT[key], parts)
+    write(name, ALT[key], parts, folder=folder)
 
 
 def table_stages(name, key, title, expr, work=(), rows_first="", cols=None):
