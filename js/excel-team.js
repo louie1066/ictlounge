@@ -222,7 +222,9 @@
     if (op.mode) { setMode(doc, op.mode); return ""; }
     if (op.now) {
       if (doc.calc === "manual") { calculate(doc, op.now === "sheet" ? doc.active : null); }
-      var n = late(doc).length, AY = typeof window !== "undefined" ? window.ExcelArrays : globalThis.ExcelArrays;
+      var n = late(doc).length, AY = typeof window !== "undefined" ? window.ExcelArrays : globalThis.ExcelArrays, FX = typeof window !== "undefined" ? window.ExcelFunctions : globalThis.ExcelFunctions;
+      var time = FX ? FX.tick(doc.sheets.map(function (x) { return x.cells; })) : "";
+      if (time) { said = "Excel has calculated again. NOW shows the new time, " + time + "."; return ""; }
       said = doc.calc !== "manual" && AY && AY.redraw(doc.sheets.map(function (x) { return x.cells; })) ? "Excel has calculated again, so there are new random numbers." : doc.calc !== "manual" ? "Excel is in Automatic, so every answer is up to date already." : op.now === "sheet" && n ? "This sheet is calculated. Another sheet still has old answers." : "Every answer is up to date.";
       return "";
     }

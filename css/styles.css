@@ -8870,7 +8870,7 @@ button.pv-chip { cursor: pointer; }
 .xl-namelist:hover { border-color: var(--xl-green); }
 .xl-namelist:focus-visible { outline: 2px solid var(--xl-green); outline-offset: 0; }
 .xl-bar .xl-namebox:has(+ .xl-namelist) { border-radius: 4px 0 0 4px; }
-.xl-dn-name, .xl-dn-refers { display: block; width: 100%; max-width: 24rem; min-height: 36px; margin: 0 0 8px; padding: 2px 6px; box-sizing: border-box; font: inherit; color: var(--text);
+.xl-dn-name, .xl-dn-comment, .xl-dn-refers { display: block; width: 100%; max-width: 24rem; min-height: 36px; margin: 0 0 8px; padding: 2px 6px; box-sizing: border-box; font: inherit; color: var(--text);
   background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
 .xl-dn-refers { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; }
 .xl-nl-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
@@ -8882,6 +8882,13 @@ button.pv-chip { cursor: pointer; }
 .xl-panel .xl-nm-table th { font-size: 0.85rem; color: var(--text-muted); }
 .xl-nm-name { font-weight: 700; }
 .xl-nm-refers { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; white-space: nowrap; }
+.xl-nm-refers.is-fn { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 767px) {   /* phones: a function goes on its own line, so that Edit and Delete stay in view */
+  .xl-nm-table tr:has(> .is-fn) { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--xl-grid); }
+  .xl-panel .xl-nm-table tr:has(> .is-fn) td { border-bottom: 0; }
+}
+.xl-nm-note { display: block; font-family: inherit; font-size: 0.85rem; color: var(--text-muted); }   /* the comment of a named function */
+.xl-nm-del + .xl-nm-del { margin-left: 6px; }
 .xl-nm-del { min-height: 36px; padding: 2px 10px; }
 .xl-nm-del:hover { border-color: #c00000; }
 

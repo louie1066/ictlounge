@@ -26,6 +26,7 @@
                     "tables"   Insert > Table and Table Design (js/excel-tables.js, Excel Expert, which also explains "tables": {...}, its solution lines and checks)
                     "series", "flash", "codes", "manage"   Fill Series, Flash Fill, format codes and the Rules Manager (js/excel-entry.js, Excel Expert, which also explains them)
                     "links", "calc", "ranges", "consol"   Workbook Links, Calculation Options, Allow Edit Ranges and Consolidate (js/excel-team.js, Excel Expert, which also explains them)
+                    "functions", "clock"   a Define Name box that takes a LAMBDA, and a line about the clock (js/excel-functions.js, Excel Expert, which also explains them)
                     With "outline", "subt", "pivot", "tables", "series" or "flash", every cell of the sheet can be changed as well.
      "state": {"fz": "B2", "unlocked": ["B4:B8"], "prot": true, "notes": {"B2": {"t": "note", "says": ["Text"]}}, "wprot": true,
               "groups": {"2:9": 1, "2:4": 2} (rows and their outline level), "hidden": [5, 6] (rows hidden by hand), "level": 2 (the level button that was clicked)}: how the sheet starts
@@ -62,6 +63,7 @@
   var TB = typeof window !== "undefined" ? window.ExcelTables : require("./excel-tables.js");   // Excel tables (Excel Expert only, so it can be missing)
   var EN = typeof window !== "undefined" ? window.ExcelEntry : require("./excel-entry.js");   // fast data entry (Excel Expert only, so it can be missing)
   var TM = typeof window !== "undefined" ? window.ExcelTeam : require("./excel-team.js");   // workbooks for a team (Excel Expert only, so it can be missing)
+  var FX = typeof window !== "undefined" ? window.ExcelFunctions : globalThis.ExcelFunctions;   // LET, LAMBDA and working days (Excel Expert only, so it can be missing)
   var AY = typeof window !== "undefined" ? window.ExcelArrays : globalThis.ExcelArrays;   // dynamic arrays (Excel Expert only, so it can be missing)
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
 
@@ -537,7 +539,7 @@
 
   /* ---------- 3. Checks ---------- */
 
-  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"].concat(PV.checks, CX.checks, GS.checks, TB ? TB.checks : [], EN ? EN.checks : [], TM ? TM.checks : [], AY ? AY.checks : []);
+  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"].concat(PV.checks, CX.checks, GS.checks, TB ? TB.checks : [], EN ? EN.checks : [], TM ? TM.checks : [], AY ? AY.checks : [], FX ? FX.checks : []);
   // Marks a task: runs the checks on the first sheet ("on": 2 runs one on the second)
   function mark(checks, doc) {
     var ex = doc.sheets.map(function (s, i) {
@@ -550,6 +552,7 @@
   function check(c, cells, ex, sh) {
     var doc = ex.doc, s = doc && doc.sheets[ex.at], got = "";
     if (AY && AY.checks.indexOf(c.type) !== -1) { return AY.check(c, cells, sh); }
+    if (FX && FX.checks.indexOf(c.type) !== -1) { return FX.check(c, ex.names, sh); }
     if (!doc) { return { ok: false, got: "" }; }
     if (PV.checks.indexOf(c.type) !== -1) { return PV.check(c, s, lister(doc, s)); }
     if (CX.checks.indexOf(c.type) !== -1) { return CX.check(c, s, lister(doc, s)); }
@@ -656,7 +659,8 @@
         return n.op === "-" && a && b && X.dateKind(a) === "date" && X.dateKind(b) === "date" ? null : a || b;
       }
       if (n.type !== "call") { return null; }
-      if (n.name === "DATE") { return { nf: "shortdate" }; }
+      if (n.name === "DATE" || FX && n.name === "TODAY") { return { nf: "shortdate" }; }
+      if (FX && n.name === "NOW") { return { nf: "custom", code: "dd/mm/yyyy hh:mm" }; }
       if (n.name === "TIME") { return { nf: "custom", code: "h:mm AM/PM" }; }
       if (n.name === "IF") { return look(n.args[1]) || look(n.args[2]); }
       return /^(SUM|MIN|MAX|AVERAGE)$/.test(n.name) ? look(n.args[0]) : null;
@@ -1429,6 +1433,7 @@
         if (en) { h += en.help(); }
         if (tm) { h += tm.help(); }
         if (on.arrays && AY) { h += AY.help(c.coarse); }
+        if (on.clock && FX) { h += FX.help(); }
         if (on.protect) { h += " Protection: pick the cells, open Protection\u2026 and untick Locked, then " + t + " Protect Sheet."; }
         return h;
       }

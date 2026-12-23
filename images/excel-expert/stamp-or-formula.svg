@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An order on 17 March. With =TODAY(), the sheet shows 18 March the next day, which is wrong. With a typed date, it still shows 17 March</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The order came on 17 March</text>
+  <text x="330" y="96" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">on 17 March</text>
+  <text x="520" y="96" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the next day</text>
+  <rect x="20" y="112" width="600" height="160" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="135" y="178" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Formula</text>
+  <text x="135" y="216" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=TODAY()</text>
+  <rect x="262" y="156" width="136" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="330" y="199" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">17/03</text>
+  <path d="M404 188H442" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="452" y="156" width="136" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="520" y="199" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">18/03</text>
+  <text x="520" y="252" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ wrong</text>
+  <rect x="20" y="290" width="600" height="160" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="135" y="356" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Typed</text>
+  <text x="135" y="394" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">17/3/2027</text>
+  <rect x="262" y="334" width="136" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="330" y="377" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">17/03</text>
+  <path d="M404 366H442" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="452" y="334" width="136" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="520" y="377" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">17/03</text>
+  <text x="520" y="430" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ still right</text>
+</svg>

@@ -1,5 +1,5 @@
 """Writes the Excel Expert practice files and model answers into files/excel-expert/ (one pair per section).
-Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for section 3: pip install openpyxl XlsxWriter)
+Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 and 4: pip install openpyxl XlsxWriter)
 Each practice file has the same task as the section's project, so learners can try it in Excel itself. All data is original."""
 import sys
 from pathlib import Path
@@ -193,6 +193,68 @@ def section_3():
         print("wrote", path)
 
 
+def section_4():
+    """Written with XlsxWriter too. LET and its names, and LAMBDA and its parameters, need prefixes in the file (_xlfn. and _xlpm.), or Excel shows #NAME?."""
+    import re
+    from datetime import date, datetime, time
+    import xlsxwriter
+    from make_excel_expert_section4 import DESK_F, DUE_F, FREE, JOB_HEAD, JOBS, LATER, LEFT_F, PRICE_F, PRICES, DUE, ITEMS, REPAIR, STARTS, TODAY, left
+    steps = ["Project: Oak Lane Furniture Repairs",
+             "Use the Jobs sheet. You need Microsoft 365, Excel 2024 or Excel for the web.",
+             "The date today is typed in L2 (17 March 2027), so your answers will match ours. The holidays are in L4 and L5.",
+             "1. In H2, show the item with SWITCH: C is Chair, T is Table, B is Bookcase. Show Check for any other code. Fill it down to H9. Job 706 shows Check.",
+             "2. In I2, work out the price of job 701 with LET. One hour costs 25. Add the materials. If the total is more than 250, take 10% off. I2 shows 118.",
+             "3. In N2, write the same rule as a LAMBDA with the parameters hours and materials. Test it with (12,60). N2 shows 324.",
+             "4. Save the LAMBDA with the name REPAIRPRICE: Formulas > Define Name. Leave out the call (12,60). Add a comment.",
+             "5. In I2, use =REPAIRPRICE(F2,G2) and fill it down to I9. In I11, add up the prices. The total is 1615.5.",
+             "6. In J2, find the due date with WORKDAY. Leave out the holidays. Fill it down to J9 and format the answers as dates. Job 707 is due on 5 April 2027.",
+             "7. In K2, show Passed if the due date is before today. If not, count the working days from today to the due date with NETWORKDAYS. Leave out the holidays. Fill it down to K9.",
+             "8. The shop now repairs desks. Add D and Desk to the formula in H2 and fill it down. Then change L2 to 22 March 2027. Jobs 701, 702, 704 and 706 show Passed.",
+             "9. Save your work: Ctrl + S (Mac: Command + S)."]
+
+    def midnight(d):
+        return datetime.combine(d, time())
+
+    def raw(f, r=2):
+        """The formula as it must be in the file."""
+        f = re.sub(r"\b(hours|materials|total)\b", r"_xlpm.\1", f.replace("{r}", str(r)))
+        return re.sub(r"\b(LAMBDA|LET|SWITCH)\(", r"_xlfn.\1(", f)
+    for answer in (False, True):
+        path = OUT / f"section-4-{'model-answer' if answer else 'practice'}.xlsx"
+        wb = xlsxwriter.Workbook(str(path))
+        bold, note, day = wb.add_format({"bold": True}), wb.add_format({"italic": True, "font_color": "#1F4E79"}), wb.add_format({"num_format": "dd/mm/yyyy"})
+        info, ws = wb.add_worksheet("Task"), wb.add_worksheet("Jobs")
+        info.set_column("A:A", 150)
+        lines = ["Model answer: compare it with your own work. Step 8 is done here too, so today is 22 March 2027 in L2.", "Open Formulas > Name Manager to see the function REPAIRPRICE."] if answer else steps
+        for r, line in enumerate(lines):
+            info.write_string(r, 0, line, note if answer or r in (1, 2) else bold if r == 0 else None)
+        for c, w in zip("ABCDEFGHIJKLMN", (8, 12, 8, 12, 8, 8, 11, 11, 10, 12, 11, 12, 4, 10)):
+            ws.set_column(f"{c}:{c}", w)
+        for c, h in enumerate([*JOB_HEAD, "Item", "Price", "Due", "Days left", "Today"]):
+            ws.write_string(0, c, h, bold)
+        ws.write_string("N1", "Test", bold)
+        ws.write_string("H11", "Total", bold)
+        ws.write_string("L3", "Holidays", bold)
+        ws.write_datetime("L2", midnight(LATER if answer else TODAY), day)
+        for r, d in enumerate(FREE, 4):
+            ws.write_datetime(f"L{r}", midnight(d), day)
+        for r, (j, s) in enumerate(zip(JOBS, STARTS), 2):
+            for c, v in zip("ABCEFG", (j[0], j[1], j[2], *j[4:])):
+                ws.write(f"{c}{r}", int(v) if v.isdigit() else v)
+            ws.write_datetime(f"D{r}", midnight(s), day)
+        if answer:
+            wb.define_name("REPAIRPRICE", raw(REPAIR))
+            for r, (item, price, due, lf) in enumerate(zip(ITEMS, PRICES, DUE, left(LATER)), 2):
+                ws.write_formula(f"H{r}", raw(DESK_F, r), None, "Desk" if item == "Check" else item)
+                ws.write_formula(f"I{r}", raw(PRICE_F, r), None, price)
+                ws.write_formula(f"J{r}", raw(DUE_F, r), day, (due - date(1899, 12, 30)).days)
+                ws.write_formula(f"K{r}", raw(LEFT_F, r), None, lf)
+            ws.write_formula("I11", "=SUM(I2:I9)", None, sum(PRICES))
+            ws.write_dynamic_array_formula("N2:N2", raw(REPAIR + "(12,60)"), None, 324)
+        wb.close()
+        print("wrote", path)
+
+
 def add_ranges(path, sheet, ranges):
     """Allow Edit Ranges and Always Open Read-Only: openpyxl cannot write them, so they go into the XML, right after <sheetProtection> and before <workbookPr>."""
     import re
@@ -216,5 +278,5 @@ def add_ranges(path, sheet, ranges):
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4"]:
         globals()[f"section_{n}"]()
