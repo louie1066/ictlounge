@@ -2004,6 +2004,15 @@ html.js .print-btn {
   .guide-nav-link:hover .guide-nav-label { color: #fff; }
 }
 
+/* Light mode: pale blue buttons with dark text, a thin border and a soft shadow (less contrast than the dark slate). */
+:root[data-theme="light"] .guide-nav-link { --nav-fill: #dde8f3; --nav-fill-on: #cbdcee; border: 1px solid #b9cbde; box-shadow: 0 2px 6px rgba(30, 50, 80, 0.14); }
+:root[data-theme="light"] .guide-nav-title { color: #1f3a56; }
+:root[data-theme="light"] .guide-nav-label,
+:root[data-theme="light"] .guide-nav-link:is(:hover, :active, :focus-visible) .guide-nav-label { color: #43566a; }
+:root[data-theme="light"] .guide-nav-arrow { stroke: #b84a00; }
+:root[data-theme="light"] .guide-nav-link:is(:active, :focus-visible) { box-shadow: none; }
+@media (hover: hover) { :root[data-theme="light"] .guide-nav-link:hover { box-shadow: none; } }
+
 /* Phones: smaller titles, and a third line on the narrowest screens, so shortened titles are never cut off. */
 @media (max-width: 767.98px) { .guide-nav-link { padding-inline: 10px; } .guide-nav-title { font-size: 0.875rem; } }
 @media (max-width: 359.98px) { .guide-nav-title { min-height: 3.9em; -webkit-line-clamp: 3; } }
