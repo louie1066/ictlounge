@@ -8,8 +8,7 @@ from pathlib import Path
 XC = Path(__file__).resolve().parent.parent / "content" / "excel-expert"
 A = "../excel-advanced/"
 
-SOON = [("Find and Fix Errors", "Trace a formula, go through it step by step, watch important cells and find circular references."),
-        ("Money and Forecasts", "Work out loan payments with PMT and NPER, and compare plans with Scenario Manager and Data Tables."),
+SOON = [("Money and Forecasts", "Work out loan payments with PMT and NPER, and compare plans with Scenario Manager and Data Tables."),
         ("Expert Pivot Tables", "Group dates, add calculated fields and slicers, and build a dashboard."),
         ("Expert Charts", "Draw histograms, box and whisker, waterfall, funnel and sunburst charts, and choose the right one."),
         ("Macros and VBA", "Record a macro, read and change its code, and stay safe with files that hold macros."),
@@ -74,7 +73,12 @@ COURSE = {
                      "alt": "A long formula with cell names only, and under it the same formula with LET and clear words"},
          "file": "section-4.json", "notes": "notes-4.json",
          "practice": {"file": "excel-expert/section-4-practice.xlsx", "answer": "excel-expert/section-4-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 5)],
+        {"number": 5, "title": "Find and Fix Errors", "summary": "Trace where a number comes from, go through a formula step by step, and read the green triangles. Then watch important cells, find circular references and repair a broken workbook.",
+         "picture": {"src": "excel-expert/section-5-find-and-fix-errors.svg", "width": 480, "height": 340,
+                     "alt": "Two cells with blue arrows to a total. The total has a green triangle, and a magnifying glass is over it"},
+         "file": "section-5.json", "notes": "notes-5.json",
+         "practice": {"file": "excel-expert/section-5-practice.xlsx", "answer": "excel-expert/section-5-model-answer.xlsx"}},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 6)],
 }
 
 

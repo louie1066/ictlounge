@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>B7 shows #DIV/0!. A red arrow leads back to B5, which has the same error. B5 divides by B4, and B4 is empty</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Go back to where the error starts</text>
+  <rect x="30" y="90" width="140" height="62" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="100.0" y="130.8" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">120</text>
+  <text x="100.0" y="81" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B2 + B3</text>
+  <rect x="30" y="256" width="140" height="62" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="100.0" y="296.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve"></text>
+  <text x="100.0" y="247" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B4</text>
+  <text x="100" y="348" font-size="24" text-anchor="middle" fill="#dc2626" font-weight="700" xml:space="preserve">empty!</text>
+  <rect x="250" y="172" width="150" height="70" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="325.0" y="216.8" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">#DIV/0!</text>
+  <text x="325.0" y="163" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B5</text>
+  <rect x="470" y="172" width="150" height="70" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="545.0" y="216.8" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">#DIV/0!</text>
+  <text x="545.0" y="163" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B7</text>
+  <path d="M152 121L233.7 183.1" stroke="#1d4ed8" stroke-width="4"/><circle cx="152" cy="121" r="7" fill="#1d4ed8"/>
+  <path d="M248 194L228.2 190.3L239.1 175.9Z" fill="#1d4ed8"/>
+  <path d="M152 287L233.1 232.1" stroke="#1d4ed8" stroke-width="4"/><circle cx="152" cy="287" r="7" fill="#1d4ed8"/>
+  <path d="M248 222L238.1 239.5L228.0 224.6Z" fill="#1d4ed8"/>
+  <path d="M382 207L450.0 207.0" stroke="#dc2626" stroke-width="4"/><circle cx="382" cy="207" r="7" fill="#dc2626"/>
+  <path d="M468 207L450.0 216.0L450.0 198.0Z" fill="#dc2626"/>
+  <text x="325" y="280" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=(B2+B3)/B4</text>
+  <text x="545" y="280" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B5+B6</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The red arrow leads to B5. The problem is B4.</text>
+</svg>

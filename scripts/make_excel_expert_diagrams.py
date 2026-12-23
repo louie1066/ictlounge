@@ -902,6 +902,188 @@ def section_4():
     write("list-your-holidays.svg", svg(alt, parts))
 
 
+def cellbox(x, y, w, h, v, name="", col=WHITE_BOX, size=26, mono=False, tri=False):
+    """One big cell with its name above it. tri: a green triangle in the top left corner."""
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{col[0]}" stroke="{col[1]}" stroke-width="2"/>', text(x + w / 2, y + h / 2 + size * 0.35, v, size=size, bold=True, mono=mono)]
+    if name:
+        out.append(text(x + w / 2, y - 9, name, size=20, bold=True))
+    if tri:
+        out.append(f'<path d="M{x + 1} {y + 1}h20l-20 20z" fill="#15803d"/>')
+    return out
+
+
+def tracer(x1, y1, x2, y2, col="#1d4ed8"):
+    """A tracer arrow as Excel draws it: a dot at the start and a head at the end."""
+    from math import atan2, cos, sin
+    r = atan2(y2 - y1, x2 - x1)
+    bx, by = x2 - 18 * cos(r), y2 - 18 * sin(r)
+    return [f'<path d="M{x1} {y1}L{bx:.1f} {by:.1f}" stroke="{col}" stroke-width="4"/><circle cx="{x1}" cy="{y1}" r="7" fill="{col}"/>',
+            f'<path d="M{x2} {y2}L{bx - 9 * sin(r):.1f} {by + 9 * cos(r):.1f}L{bx + 9 * sin(r):.1f} {by - 9 * cos(r):.1f}Z" fill="{col}"/>']
+
+
+def banner(t, y=404, col=GREEN, size=24):
+    return [box(20, y, 600, 58, col, rx=10, sw=2), text(320, y + 38, t, size=size, bold=True)]
+
+
+def section_5():
+    red = "#dc2626"
+    # Course page picture
+    alt = "Two cells with blue arrows to a total. The total has a green triangle, and a magnifying glass is over it"
+    parts = [text(240, 36, "Find it and fix it", size=26, bold=True), *cellbox(30, 90, 110, 56, "84", "B2"), *cellbox(30, 214, 110, 56, "36", "B3"), *cellbox(270, 152, 150, 60, "102", "B4", AMBER, size=30, tri=True), *tracer(120, 118, 268, 172), *tracer(120, 242, 268, 194),
+             f'<circle cx="352" cy="184" r="62" fill="none" stroke="{INK}" stroke-width="8"/><path d="M396 230L446 284" stroke="{INK}" stroke-width="14" stroke-linecap="round"/>', text(240, 322, "84 + 36 is not 102", size=24, bold=True)]
+    write("section-5-find-and-fix-errors.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. Precedents
+    alt = "Arrows go from the cells B2, C2 and D2 to the formula in E2. These three cells are the precedents of E2"
+    parts = [text(320, 40, "Three precedents of E2", size=26, bold=True)]
+    for k, (n, h, v) in enumerate((("B2", "Kilos", "4"), ("C2", "Price", "3"), ("D2", "Ironing", "2"))):
+        y = 96 + k * 104
+        parts += [*cellbox(150, y, 130, 58, v, "", BLUE, size=30), text(136, y + 26, n, size=22, bold=True, anchor="end"), text(136, y + 50, h, size=20, anchor="end"), *tracer(262, y + 29, 432, 200 + k * 26 + 0)]
+    parts += [*cellbox(436, 184, 160, 84, "14", "E2", AMBER, size=36), text(516, 306, "=B2*C2+D2", size=26, bold=True, mono=True), *banner("Precedents are the cells that a formula uses")]
+    write("trace-precedents-arrows.svg", svg(alt, parts))
+
+    # L1, 2. Before and after
+    alt = "One cell in the middle, E2. On the left are its precedents B2 and C2. On the right are its dependents F2 and E7"
+    parts = [text(320, 40, "Before and after a formula", size=26, bold=True), text(100, 92, "Precedents", size=24, bold=True), text(540, 92, "Dependents", size=24, bold=True)]
+    for y, a, b in ((136, "B2", "F2"), (290, "C2", "E7")):
+        parts += [*cellbox(40, y, 120, 62, a, "", BLUE, size=28), *cellbox(480, y, 120, 62, b, "", GREEN, size=28)]
+    parts += [*cellbox(250, 208, 140, 72, "E2", "", AMBER, size=32), *tracer(142, 167, 248, 232), *tracer(142, 321, 248, 258), *tracer(372, 232, 478, 170), *tracer(372, 258, 478, 318), *banner("B2 and C2 feed E2. F2 and E7 need E2.")]
+    write("precedents-or-dependents.svg", svg(alt, parts))
+
+    # L1, 3. The red arrow
+    alt = "B7 shows #DIV/0!. A red arrow leads back to B5, which has the same error. B5 divides by B4, and B4 is empty"
+    parts = [text(320, 40, "Go back to where the error starts", size=26, bold=True), *cellbox(30, 90, 140, 62, "120", "B2 + B3", BLUE, size=28), *cellbox(30, 256, 140, 62, "", "B4", RED), text(100, 348, "empty!", size=24, bold=True, fill=red),
+             *cellbox(250, 172, 150, 70, "#DIV/0!", "B5", AMBER, size=28), *cellbox(470, 172, 150, 70, "#DIV/0!", "B7", AMBER, size=28), *tracer(152, 121, 248, 194), *tracer(152, 287, 248, 222), *tracer(382, 207, 468, 207, red),
+             text(325, 280, "=(B2+B3)/B4", size=22, bold=True, mono=True), text(545, 280, "=B5+B6", size=22, bold=True, mono=True), *banner("The red arrow leads to B5. The problem is B4.")]
+    write("follow-the-red-arrow.svg", svg(alt, parts))
+
+    # L2, 1. Step by step
+    alt = "The formula (B2+C2)*D2 in steps. First (3+2)*D2, then 5*D2, then 5*4, and the answer is 20"
+    parts = [text(320, 40, "One step at a time", size=26, bold=True)]
+    for k, (f, a, n, say) in enumerate((("(B2+C2)*D2", 1, 5, "the cells first"), ("(3+2)*D2", 0, 5, "then the brackets"), ("5*D2", 2, 2, "the next cell"), ("5*4", 0, 3, "the last sum"), ("20", 0, 0, "the answer"))):
+        y, w = 58 + k * 68, 18.6
+        parts += [box(40, y, 270, 56, GREEN if k == 4 else WHITE_BOX, rx=6, sw=2), text(60, y + 38, f, size=31, bold=True, mono=True, anchor="start"), text(340, y + 37, f"{k + 1}. {say}", size=24, anchor="start")]
+        if n:
+            parts.append(f'<path d="M{60 + a * w:.0f} {y + 46}h{n * w:.0f}" stroke="#1d4ed8" stroke-width="4"/>')
+    parts += banner("The underlined part is next", 410, BLUE)
+    write("evaluate-step-by-step.svg", svg(alt, parts))
+
+    # L2, 2. Order
+    alt = "With brackets, (3+2)*4 gives 5*4, which is 20. Without brackets, 3+2*4 gives 3+8, which is 11"
+    parts = [text(320, 40, "Brackets change the order", size=26, bold=True)]
+    for x, col, h, rows in ((20, GREEN, "With brackets", ("(3+2)*4", "5*4", "20 ✓")), (330, RED, "No brackets", ("3+2*4", "3+8", "11 ✗"))):
+        parts += [box(x, 62, 290, 326, col, rx=12, sw=2), text(x + 145, 104, h, size=25, bold=True)]
+        for k, r in enumerate(rows):
+            parts.append(text(x + 145, 170 + k * 92, r, size=36, bold=True, mono=True))
+            if k:
+                parts.append(arrow(f"M{x + 145} {94 + k * 92}V{124 + k * 92}", width=5))
+    parts += banner("Brackets first, then * and /, then + and -")
+    write("order-of-calculation.svg", svg(alt, parts))
+
+    # L2, 3. Step In
+    alt = "The formula of B7 is B4*B5-B6. Step In opens the formula of B4, which is B2+B3. Step Out goes back with the answer 10"
+    parts = [text(320, 40, "Go inside a cell", size=26, bold=True), box(20, 66, 600, 84, WHITE_BOX, rx=8, sw=2), text(44, 118, "B7 = B4*B5-B6", size=32, bold=True, mono=True, anchor="start"), '<path d="M140 130h39" stroke="#1d4ed8" stroke-width="4"/>',
+             arrow("M160 156V214", width=6), text(180, 194, "Step In", size=25, bold=True, anchor="start"), box(100, 224, 440, 84, AMBER, rx=8, sw=2), text(124, 276, "B4 = B2+B3 = 10", size=32, bold=True, mono=True, anchor="start"),
+             arrow("M480 218V160", width=6), text(462, 194, "Step Out", size=25, bold=True, anchor="end"), box(20, 336, 600, 52, WHITE_BOX, rx=8, sw=2), text(44, 372, "B7 = 10*B5-B6", size=30, bold=True, mono=True, anchor="start"), *banner("Step Out brings the answer back: 10", 410)]
+    write("step-in-step-out.svg", svg(alt, parts))
+
+    # L2, 4. IF
+    alt = "IF asks if B2 is more than 5. If TRUE, Excel works out B2*3. If FALSE, it works out B2*4. It never does both"
+    parts = [text(320, 40, "IF chooses one way", size=26, bold=True), box(200, 66, 240, 84, BLUE, rx=12, sw=3), text(320, 120, "B2>5 ?", size=34, bold=True, mono=True), arrow("M250 156L160 236", width=6), arrow("M390 156L480 236", width=6), text(150, 196, "TRUE", size=25, bold=True), text(496, 196, "FALSE", size=25, bold=True)]
+    for x, f, a in ((40, "B2*3", "8 kilos: 24"), (350, "B2*4", "3 kilos: 12")):
+        parts += [box(x, 246, 250, 124, GREEN, rx=12, sw=2), text(x + 125, 296, f, size=34, bold=True, mono=True), text(x + 125, 346, a, size=25)]
+    parts += banner("Excel never works out both answers", 400)
+    write("if-goes-one-way.svg", svg(alt, parts))
+
+    # L3, 1. The triangle
+    alt = "A cell with 5 and a green triangle in its top left corner. The warning sign opens a menu: Number Stored as Text, Convert to Number, Ignore Error"
+    parts = [text(320, 40, "A green triangle and its menu", size=26, bold=True), f'<rect x="150" y="100" width="150" height="76" fill="#ffffff" stroke="{INK}" stroke-width="3"/>', '<path d="M152 102h30l-30 30z" fill="#15803d"/>', text(190, 152, "5", size=36, bold=True), text(225, 86, "B4", size=22, bold=True),
+             '<rect x="94" y="116" width="46" height="44" rx="6" fill="#ffd54a" stroke="#7a5a00" stroke-width="2"/>', text(117, 149, "!", size=32, bold=True), text(320, 128, "The 5 is on the left,", size=24, anchor="start"), text(320, 160, "like a word", size=24, anchor="start"),
+             arrow("M117 168V208", width=5), f'<rect x="60" y="218" width="380" height="162" fill="#f8fafc" stroke="{INK}" stroke-width="2"/>', text(80, 254, "Number Stored as Text", size=24, bold=True, anchor="start"), f'<rect x="62" y="270" width="376" height="48" fill="#dcfce7"/>', text(80, 303, "Convert to Number", size=24, anchor="start"), text(80, 356, "Ignore Error", size=24, anchor="start"),
+             arrow("M448 294H494", width=5), text(560, 304, "26 ✓", size=32, bold=True), text(560, 262, "the total", size=22), *banner("Click the cell, then the warning sign")]
+    write("green-triangle-and-sign.svg", svg(alt, parts))
+
+    # L3, 2. Inconsistent
+    alt = "Three formulas in a column. The first and the last are B3*C3+D3 and B5*C5+D5. The one in the middle is B4*C4, so it does not match"
+    parts = [text(320, 40, "One formula is different", size=26, bold=True)]
+    for k, (n, f) in enumerate((("E3", "=B3*C3+D3"), ("E4", "=B4*C4"), ("E5", "=B5*C5+D5"))):
+        y = 72 + k * 104
+        parts += [text(70, y + 52, n, size=25, bold=True), *cellbox(110, y, 300, 82, f, "", RED if k == 1 else WHITE_BOX, size=31, mono=True, tri=k == 1), text(430, y + 52, "no ironing ✗" if k == 1 else "the same ✓", size=25, bold=True, anchor="start")]
+    parts += banner("Excel compares each formula with its neighbours")
+    write("inconsistent-formula.svg", svg(alt, parts))
+
+    # L3, 3. Omits
+    alt = "The total adds up only the first four numbers. The fifth number is next to the range but outside it"
+    parts = [text(320, 40, "The range stops too soon", size=26, bold=True)]
+    for k, v in enumerate(("14", "18", "26", "28", "12")):
+        parts += [text(116, 100 + k * 50, f"E{k + 2}", size=22, bold=True, anchor="end"), *cellbox(130, 68 + k * 50, 140, 50, v, "", RED if k == 4 else WHITE_BOX, size=27)]
+    parts += ['<rect x="127" y="65" width="146" height="206" fill="none" stroke="#1d4ed8" stroke-width="5"/>', text(300, 170, "=SUM(E2:E5)", size=29, bold=True, mono=True, anchor="start"), text(300, 204, "only these four", size=24, anchor="start"), text(300, 302, "12 is outside!", size=26, bold=True, anchor="start", fill=red),
+              text(116, 366, "E7", size=22, bold=True, anchor="end"), *cellbox(130, 332, 140, 54, "86", "", AMBER, size=29, tri=True), text(300, 368, "It should be 98", size=26, bold=True, anchor="start"), *banner("Update the range to E2:E6")]
+    write("total-misses-a-cell.svg", svg(alt, parts))
+
+    # L3, 4. Fix or ignore
+    alt = "A green triangle leads to a question: is the formula right? If yes, choose Ignore Error. If no, fix it"
+    parts = [text(320, 40, "Read the formula first", size=26, bold=True), *cellbox(255, 62, 130, 60, "13", "", WHITE_BOX, size=30, tri=True), arrow("M320 128V160", width=5), box(150, 170, 340, 76, BLUE, rx=14, sw=3), text(320, 217, "Is the formula right?", size=27, bold=True), arrow("M240 252L170 296", width=5), arrow("M400 252L470 296", width=5),
+             text(150, 276, "yes", size=25, bold=True), text(488, 276, "no", size=25, bold=True), box(30, 306, 270, 82, GREEN, rx=12, sw=2), text(165, 356, "Ignore Error", size=28, bold=True), box(340, 306, 270, 82, AMBER, rx=12, sw=2), text(475, 356, "Fix it", size=28, bold=True), *banner("A triangle is a warning, not always a mistake")]
+    write("fix-it-or-ignore-it.svg", svg(alt, parts))
+
+    # L3, 5. What Excel checks
+    alt = "Excel checks for text numbers, different neighbours, short totals and error codes. It does not see a typed number over a formula, a wrong price or a wrong cell"
+    parts = [text(320, 40, "What do the triangles find?", size=26, bold=True)]
+    for x, col, h, rows in ((20, GREEN, "✓ Excel sees", ("numbers as text", "a different formula", "a total too short", "error codes")), (330, RED, "✗ Excel does not see", ("a typed number", "over a formula", "a wrong price", "the wrong cell"))):
+        parts += [box(x, 62, 290, 322, col, rx=12, sw=2), text(x + 145, 106, h, size=25, bold=True), *[text(x + 145, 168 + k * 58 - (18 if x == 330 and k == 1 else 0), r, size=25) for k, r in enumerate(rows)]]
+    parts += banner("No triangle does not mean no mistake")
+    write("what-excel-checks.svg", svg(alt, parts))
+
+    # L4, 1. The box
+    alt = "You change a number at the top of a long sheet. The Watch Window shows the total in D20, far down the same sheet, and its new value"
+    parts = [text(320, 40, "See a cell that is far away", size=26, bold=True), *tbl(30, 66, [90, 90], [["Order", "Kilos"], ["921", "10"], ["922", "4"], ["923", "2"]], h=44, size=22, plain=True, hot=[(1, 1)]), text(120, 274, "...", size=36, bold=True), text(120, 322, "D20 is down here", size=22), arrow("M120 334V372", width=5),
+             f'<rect x="250" y="84" width="370" height="200" rx="6" fill="#f8fafc" stroke="{INK}" stroke-width="3"/>', text(268, 116, "Watch Window", size=23, bold=True, anchor="start"), f'<path d="M250 130h370" stroke="{INK}" stroke-width="2"/>',
+             text(268, 164, "Cell", size=21, anchor="start"), text(350, 164, "Value", size=21, anchor="start"), text(452, 164, "Formula", size=21, anchor="start"), text(268, 210, "D20", size=24, bold=True, anchor="start"), box(342, 182, 96, 42, AMBER, rx=6, sw=2), text(390, 211, "182.5", size=24, bold=True), text(446, 210, "=SUM(D2:D19)", size=20, mono=True, anchor="start"),
+             text(435, 324, "You type at the top", size=23), text(435, 354, "and see the total change", size=23), *banner("The box stays in view")]
+    write("watch-window-box.svg", svg(alt, parts))
+
+    # L4, 2. Two sheets
+    alt = "You type on the Prices sheet. The Watch Window shows the total on the Orders sheet at the same time"
+    parts = [text(320, 40, "Watch a cell on another sheet", size=26, bold=True), box(20, 70, 260, 300, BLUE, rx=10, sw=2), text(150, 108, "Prices sheet", size=25, bold=True), *tbl(55, 136, [100, 90], [["Wash", "Price"], ["Cold", "3"], ["Hot", "5"]], h=50, size=24, plain=True, hot=[(2, 1)]), text(150, 336, "you are here", size=23),
+             arrow("M288 220H346", width=6), f'<rect x="356" y="120" width="264" height="200" rx="6" fill="#f8fafc" stroke="{INK}" stroke-width="3"/>', text(374, 154, "Watch Window", size=23, bold=True, anchor="start"), f'<path d="M356 168h264" stroke="{INK}" stroke-width="2"/>', text(374, 206, "Sheet: Orders", size=23, anchor="start"), text(374, 242, "Cell: D6", size=23, anchor="start"),
+             box(370, 258, 150, 46, AMBER, rx=6, sw=2), text(445, 290, "91", size=29, bold=True), *banner("Change a price here, see the total there")]
+    write("watch-another-sheet.svg", svg(alt, parts))
+
+    # L4, 3. Names
+    alt = "Two lines in a Watch Window. The first says only D8. The second says Big_total, D8, so you know what it is"
+    parts = [text(320, 40, "A name tells you what it is", size=26, bold=True)]
+    for y, col, n, say in ((80, GREY_BOX, "", "What is D8?"), (240, GREEN, "Big_total", "Now it is clear ✓")):
+        parts += [box(20, y, 600, 136, col, rx=12, sw=2), box(40, y + 22, 240, 50, WHITE_BOX, rx=4, sw=2), text(160, y + 56, n or "(no name)", size=26, bold=bool(n)), box(290, y + 22, 120, 50, WHITE_BOX, rx=4, sw=2), text(350, y + 56, "D8", size=26, bold=True), box(420, y + 22, 180, 50, WHITE_BOX, rx=4, sw=2), text(510, y + 56, "86", size=26, bold=True), text(320, y + 112, say, size=25, bold=True)]
+    parts += banner("Name the cells that matter")
+    write("watch-with-a-name.svg", svg(alt, parts))
+
+    # L5, 1. The loop
+    alt = "The total in B10 adds up B2 to B10, so it needs its own answer. The right range stops at B9"
+    parts = [text(320, 40, "A total must not add itself", size=26, bold=True)]
+    for x, col, f, v, end, say in ((20, RED, "=SUM(B2:B10)", "0", 5, "✗ B10 needs B10"), (330, GREEN, "=SUM(B2:B9)", "40", 4, "✓ stops at B9")):
+        parts += [box(x, 62, 290, 326, col, rx=12, sw=2), text(x + 145, 100, f, size=27, bold=True, mono=True)]
+        for k, (n, c) in enumerate((("B2", "4"), ("B3", "6"), ("...", "..."), ("B9", "5"), ("B10", v))):
+            parts += [text(x + 90, 145 + k * 42, n, size=22, bold=True, anchor="end"), *cellbox(x + 104, 118 + k * 42, 110, 42, c, "", AMBER if k == 4 else WHITE_BOX, size=24)]
+        parts += [f'<rect x="{x + 101}" y="115" width="116" height="{end * 42 + 6}" fill="none" stroke="#1d4ed8" stroke-width="5"/>', text(x + 145, 366, say, size=25, bold=True)]
+    parts += banner("The range must end above the total")
+    write("total-uses-itself.svg", svg(alt, parts))
+
+    # L5, 2. Indirect
+    alt = "Profit needs Bonus, and Bonus needs Profit. The arrows make a circle"
+    parts = [text(320, 40, "Which one comes first?", size=26, bold=True), box(30, 170, 210, 110, BLUE, rx=14, sw=3), text(135, 216, "Profit (B5)", size=27, bold=True), text(135, 256, "=B2-B3-B4", size=26, bold=True, mono=True), box(400, 170, 210, 110, AMBER, rx=14, sw=3), text(505, 216, "Bonus (B4)", size=27, bold=True), text(505, 256, "=B5*10%", size=26, bold=True, mono=True),
+             arrow("M150 162C200 70 430 70 486 158", color=red, width=6), arrow("M490 288C430 380 200 380 154 294", color=red, width=6), text(320, 132, "B4 needs B5", size=24, bold=True), text(320, 330, "B5 needs B4", size=24, bold=True), *banner("Excel cannot finish this. Break the circle.")]
+    write("indirect-loop.svg", svg(alt, parts))
+
+    # L5, 3. Iterative calculation
+    alt = "With iterative calculation off, Excel warns you about a loop. With it on, there is no warning, and a mistake can hide"
+    parts = [text(320, 40, "Iterative calculation", size=26, bold=True)]
+    for x, col, h, a, b, c in ((20, GREEN, "Off", "Excel finds a loop", "and warns you", "✓ you can fix it"), (330, RED, "On", "Excel repeats the loop", "and says nothing", "✗ a mistake can hide")):
+        parts += [box(x, 62, 290, 322, col, rx=12, sw=2), text(x + 145, 122, h, size=38, bold=True), text(x + 145, 190, a, size=25), text(x + 145, 224, b, size=25), arrow(f"M{x + 145} 244V288", width=6), text(x + 145, 336, c, size=26, bold=True)]
+    parts += banner("Leave it off for normal work")
+    write("iterative-calculation-off.svg", svg(alt, parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -909,3 +1091,4 @@ if __name__ == "__main__":
     section_3()
     section_3b()
     section_4()
+    section_5()
