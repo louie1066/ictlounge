@@ -3903,6 +3903,19 @@ BLOG_CATEGORIES = {
         "image_alt": 'A dark upright arcade cabinet with two joysticks and coloured buttons, its screen showing rows of blue Space Invaders aliens above four green shields',
         "image_caption": 'Space Invaders running in an upright arcade cabinet. Photo: Scalleja, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Space_Invader_Cabinet.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
+    "games-that-made-history": {   # third Video Game Articles series: influential arcade games and famous flops (24 Dec 2026)
+        "label": "Games That Made History",
+        "description": "A series on the video games that changed gaming, for better or worse: the ones everybody copied and the famous flops.",
+        "menu_blurb": "The games everybody copied, and the famous flops",
+        "intro": "The video games that changed gaming, for better or worse: what they were, what happened to them and what they left behind. Every article lists its sources and the credit for every picture.",
+        "body": [
+            "Some games matter because they sold millions. Others matter because everyone copied them, or because they failed so badly that the whole industry learned from it. This series tells their stories, ten at a time.",
+        ],
+        "image": "images/blog/vga-hist-pac-man.webp",
+        "image_size": (400, 300),   # 4:3 photo: width and height attributes must match the file
+        "image_alt": "People in the dark watching a Pac-Man maze shown several feet tall on a blue wall",
+        "image_caption": 'Pac-Man at The Art of Video Games exhibition. Photo: Blake Patterson, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, cropped, via <a href="https://commons.wikimedia.org/wiki/File:The_Art_of_Video_Games_2012_(6848237506).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
+    },
 }
 # The Video Game Articles landing page (Mark, 21 Dec 2026): a level above the "video-game-articles" category, which is now
 # called Top 10 Bestselling Games. The articles keep their addresses (blog/video-game-articles/...); this page is blog/video-games/.
@@ -3942,7 +3955,7 @@ VGA_CARD_IMAGES = {
 }
 
 
-VGA_SERIES = ("video-game-articles", "highest-grossing-games")   # series shown on the Video Game Articles page
+VGA_SERIES = ("video-game-articles", "highest-grossing-games", "games-that-made-history")   # series shown on the Video Game Articles page
 
 
 def series_only():
