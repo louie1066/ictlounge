@@ -4401,21 +4401,20 @@ html.js .carousel-btn { display: flex; }
 .quiz-page:has(.quiz-result:not([hidden])) .quiz-actions { border-bottom: 0; }
 .quiz-status { margin: 0; font-weight: 700; color: var(--text); }
 .quiz-status:empty { display: none; }
-/* Test buttons: a light green with dark green text in both themes (about 10:1 contrast). */
+/* Every main button on the site: solid blue, from the --btn- colours (light and dark). Extra buttons (.pdf-secondary) are white with a grey outline. */
 .quiz-button {
   padding: 8px 14px;
-  border: 2px solid #22c55e;
+  border: 1px solid var(--btn-main-bg);
   border-radius: 6px;
-  background: #f0fdf4;
-  color: #14532d;
+  background: var(--btn-main-bg);
+  color: var(--btn-main-text);
   font: inherit;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
-.quiz-button:hover, .quiz-button:focus-visible { background: #dcfce7; border-color: #16a34a; }
-.quiz-button:focus-visible { outline: 3px solid #16a34a; outline-offset: 2px; }
+.quiz-button:hover { background: var(--btn-main-hover); border-color: var(--btn-main-hover); color: var(--btn-main-text); }
+.quiz-button:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
 .quiz-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
 /* After marking: a dividing line under the result buttons, the same line used above Submit (.quiz-actions). */
 .quiz-result .quiz-buttons { border-bottom: 1px solid var(--border); padding-bottom: 18px; }
@@ -4516,12 +4515,12 @@ html.js .carousel-btn { display: flex; }
 /* Activity drop-down (.activity-drop): the title row opens and closes the questions, with a + / minus at the
    right like the key words box. Open on tablet and desktop; js/activity.js closes it on phones. */
 .activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 12px 14px;
-  background: #dcfce7; border: 2px solid #22c55e; color: #14532d;
+  background: var(--current-row); border: 1px solid var(--btn-extra-border); color: var(--title);
   border-radius: 8px; cursor: pointer; list-style: none; }
-.activity-summary:hover { background: #bbf7d0; border-color: #16a34a; }
+.activity-summary:hover { border-color: var(--text); }
 .activity-summary::-webkit-details-marker { display: none; }
-.activity-summary .activity-title { margin: 0; color: #14532d; }
-.activity-count { color: #166534; font-size: 0.9rem; }
+.activity-summary .activity-title { margin: 0; color: var(--title); }
+.activity-count { color: var(--text); font-size: 0.9rem; }
 .activity-summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .activity:has(> .activity-drop:not([open])) { padding-bottom: 8px; }
 /* An activity box starts below any picture floated beside the text above it. */
@@ -4578,11 +4577,11 @@ html.js .carousel-btn { display: flex; }
    bottom-right of the screen; it opens the panel just above it. Being fixed, the panel stays on screen however long the
    "In this unit" list is. On phones the panel is nearly full width. */
 .calc-fab { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px;
-  padding: 10px 16px; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; border: 2px solid #16a34a;
-  border-radius: 999px; background: #22c55e; color: #fff; box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); }
-.calc-fab:hover { background: #16a34a; }
+  padding: 10px 16px; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; border: 1px solid var(--btn-main-bg);
+  border-radius: 999px; background: var(--btn-main-bg); color: var(--btn-main-text); box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); }
+.calc-fab:hover { background: var(--btn-main-hover); }
 .calc-fab:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
-.calc-fab.is-open { background: #15803d; }
+.calc-fab.is-open { background: var(--btn-main-hover); }
 .calc-fab-icon { flex: none; }
 .calc-panel { position: fixed; right: 16px; bottom: 76px; z-index: 60; width: 260px; margin: 0;
   max-height: calc(100vh - var(--brand-h) - 100px); max-height: calc(100dvh - var(--brand-h) - 100px); overflow-y: auto;
@@ -4614,11 +4613,10 @@ html.js .carousel-btn { display: flex; }
 .calc-key:active { transform: translateY(1px); }
 .calc-key:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
 .calc-fn { background: #e5e7eb; color: #111827; }
-.calc-op { background: #dcfce7; border-color: #22c55e; color: #14532d; }
-.calc-eq { grid-row: span 2; background: #22c55e; border-color: #16a34a; color: #fff; }
+.calc-op { background: var(--current-row); border-color: var(--btn-extra-border); }
+.calc-eq { grid-row: span 2; background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); }
 .calc-zero { grid-column: span 2; }
 :root[data-theme="dark"] .calc-fn { background: #334155; color: #fff; }
-:root[data-theme="dark"] .calc-eq { background: #15803d; }
 .calculator-warning { margin: 8px 0 0; padding: 4px 8px; font-size: 0.75rem; line-height: 1.3; text-align: left; border: 1px solid var(--panel-red-border);
   border-left-width: 4px; border-radius: 4px; background: var(--panel-red-bg); }
 .calc-notes { margin-top: 8px; }
@@ -4703,11 +4701,12 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 .pdf-summary { margin: 10px 0 0; font-weight: 700; }
 .pdf-status { min-height: 1.4em; margin: 12px 0 0; }
 .pdf-result { margin: 12px 0 0; }
-.pdf-result a.quiz-button, .pdf-result a.quiz-button:visited, .pdf-result a.quiz-button:hover, .pdf-result a.quiz-button:focus { display: inline-block; text-decoration: none; color: #14532d; }
+.pdf-result a.quiz-button, .pdf-result a.quiz-button:visited, .pdf-result a.quiz-button:hover, .pdf-result a.quiz-button:focus { display: inline-block; text-decoration: none; }
 /* Secondary buttons (Choose a different file): the page's own text colour on the card colour, so they read in dark mode too.
    The hover rule keeps the light background with the dark text, as the green buttons do. */
 .quiz-button.pdf-secondary, .quiz-button.pdf-secondary:hover, .quiz-button.pdf-secondary:focus-visible {
   background: var(--surface);
+  border-color: var(--btn-extra-border);
   color: var(--text);
 }
 .quiz-button.pdf-secondary:hover, .quiz-button.pdf-secondary:focus-visible { background: var(--current-row); }
@@ -6793,7 +6792,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 :root[data-theme="dark"] .ppf-kept { color: #4ade80; }
 .ppf-kept:empty { display: none; }
 .ppf-downloads a[hidden] { display: none; }
-.ppf-downloads a.quiz-button, .ppf-downloads a.quiz-button:visited { display: inline-block; text-decoration: none; color: #14532d; }
+.ppf-downloads a.quiz-button, .ppf-downloads a.quiz-button:visited { display: inline-block; text-decoration: none; }
 /* Phones: the key words sit under the question number instead of in their own column */
 .ppf-words-inline { display: none; }
 @media (max-width: 767.98px) {
@@ -7277,7 +7276,6 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 }
 :is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) .quiz-button {
   background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); text-decoration: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 :is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) .quiz-button:hover:not(:disabled) {
   background: var(--btn-main-hover); border-color: var(--btn-main-hover); color: var(--btn-main-text);
@@ -7307,7 +7305,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
    main (Try the test again, the chosen Question set): solid blue; extra (the other Question set): white with a grey outline;
    next (Submit answers): solid orange, with no pulsing glow because pupils spend a long time answering. The chosen set also shows a tick. */
 .quiz-page .quiz-button {
-  background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text);
 }
 .quiz-page .quiz-button:hover:not(:disabled) { background: var(--btn-main-hover); border-color: var(--btn-main-hover); color: var(--btn-main-text); }
 .quiz-page .quiz-button:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
@@ -9604,7 +9602,6 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .eb-mail label { flex-basis: 100%; font-weight: 700; }
 .eb-mail .pdf-text { flex: 1 1 14rem; min-width: 0; margin: 0; }
 .eb-done a.quiz-button, .eb-done a.quiz-button:visited { display: inline-block; text-decoration: none; }
-.eb-done a.quiz-button:not(.pdf-secondary), .eb-done a.quiz-button:not(.pdf-secondary):visited { color: #14532d; }
 
 /* ---------- CV Maker (tools/cv-maker.html, js/cv-maker.js) ---------- */
 /* The animation reuses the E-book Converter's moving parts (.eb-*): a page flies from the form to the CV, and its lines fill in. */
@@ -10281,3 +10278,19 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .c3--full :is(.c3-shapes, .c3-panel) { max-height: none; }
 }
 @media print { .c3 { display: none; } }
+
+/* ---------- Tool pages: small buttons and chosen options, in the same style as .quiz-button and the 3D Designer (.c3-btn) ----------
+   Small buttons: white with a thin grey outline. Chosen (a pressed button or picked option): blue-grey with a dark outline. */
+.tool-card :is(.pdf-small, .cc-copy, .cc-eyedropper, .pe-tool, .cv-steps button) { border-color: var(--btn-extra-border); border-radius: 6px; }
+.tool-card .cc-primary { border-color: var(--btn-main-bg); background: var(--btn-main-bg); color: var(--btn-main-text); }
+.tool-card .cc-primary:hover { border-color: var(--btn-main-hover); background: var(--btn-main-hover); color: var(--btn-main-text); }
+.tool-card .ce-file::file-selector-button { border: 1px solid var(--btn-extra-border); background: var(--surface); color: var(--text); box-shadow: none; }
+.tool-card .ce-file::file-selector-button:hover { border-color: var(--text); background: var(--current-row); }
+.tool-card :is(.pe-tool, .pe-ink .pdf-small, .quiz-button.pdf-secondary)[aria-pressed="true"],
+.tool-card .cv-steps [aria-current="step"], .tool-card .cv-choice input:checked + span,
+.tool-card :is(.bk-type, .cv-layout):has(input:checked) { border-color: var(--text); background: var(--current-row); box-shadow: inset 0 0 0 1px var(--text); }
+.lesson .tool-card .quiz-button.pdf-secondary[aria-pressed="true"]:not(:hover) { border-color: var(--text); background: var(--current-row); }
+.tool-card .cv-steps [aria-current="step"] span { background: var(--btn-main-bg); color: var(--btn-main-text); }
+.tool-card .cv-colours input:checked + span { box-shadow: 0 0 0 3px var(--text); }
+.tool-card .cv-look:hover { background: #dfe7ef; }
+.tool-card :is(.quiz-button, .pdf-small, .cc-copy, .cc-eyedropper, .pe-tool, .cv-steps button):focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
