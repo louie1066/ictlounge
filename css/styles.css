@@ -3402,12 +3402,12 @@ main ul:not([class]) > li + li {
 
 /* Unit lists as button rows: "Lessons in this unit" on overview pages and "In this unit" on lesson pages look the same.
    Tint, border and hover colours come from the same teal as the Previous / Next boxes (guide-nav). */
-.unit-box .unit-list li,
-.unit-box .unit-list li:hover,
-.unit-box .unit-list li:has(> .unit-current) { border-top: 0; padding: 0; margin: 0 0 8px; background: transparent; }
-.unit-box .unit-list a,
-.unit-box .unit-list .unit-current,
-.unit-box .unit-list .unit-todo {
+:is(.unit-box, .explore-row) .unit-list li,
+:is(.unit-box, .explore-row) .unit-list li:hover,
+:is(.unit-box, .explore-row) .unit-list li:has(> .unit-current) { border-top: 0; padding: 0; margin: 0 0 8px; background: transparent; }
+:is(.unit-box, .explore-row) .unit-list a,
+:is(.unit-box, .explore-row) .unit-list .unit-current,
+:is(.unit-box, .explore-row) .unit-list .unit-todo {
   display: block;
   position: relative;
   padding: 10px 34px 10px 14px;
@@ -3418,12 +3418,12 @@ main ul:not([class]) > li + li {
   text-decoration: none;
   font-weight: 600;
 }
-.unit-box .unit-list a::after { content: "\203A"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.4em; line-height: 1; }
-.unit-box .unit-list a:hover,
-.unit-box .unit-list a:focus-visible { background: color-mix(in srgb, var(--accent-cyan) 28%, var(--surface)); text-decoration: underline; }
+:is(.unit-box, .explore-row) .unit-list a::after { content: "\203A"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.4em; line-height: 1; }
+:is(.unit-box, .explore-row) .unit-list a:hover,
+:is(.unit-box, .explore-row) .unit-list a:focus-visible { background: color-mix(in srgb, var(--accent-cyan) 28%, var(--surface)); text-decoration: underline; }
 /* The lesson you are on: a stronger tint and border, no arrow. Lessons not built yet: plain and dashed. */
-.unit-box .unit-list .unit-current { background: color-mix(in srgb, var(--accent-cyan) 32%, var(--surface)); border: 2px solid var(--accent-cyan); padding: 9px 13px; color: var(--title); font-weight: 700; }
-.unit-box .unit-list .unit-todo { background: transparent; border-style: dashed; font-weight: 400; }
+:is(.unit-box, .explore-row) .unit-list .unit-current { background: color-mix(in srgb, var(--accent-cyan) 32%, var(--surface)); border: 2px solid var(--accent-cyan); padding: 9px 13px; color: var(--title); font-weight: 700; }
+:is(.unit-box, .explore-row) .unit-list .unit-todo { background: transparent; border-style: dashed; font-weight: 400; }
 .unit-box .unit-back { border-top: 0; padding: 4px 0 0; }
 .unit-layout .unit-box .unit-back a {
   display: block;
@@ -3460,16 +3460,16 @@ main ul:not([class]) > li + li {
   color: var(--title);
   font-weight: 700;
 }
-.lesson-layout:not(.unit-layout) .unit-box .unit-list li { margin-bottom: 6px; }
-.lesson-layout:not(.unit-layout) .unit-box .unit-list a,
-.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-todo { padding-top: 6px; padding-bottom: 6px; }
-.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-current { padding-top: 5px; padding-bottom: 5px; }
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list li { margin-bottom: 6px; }
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list a,
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list .unit-todo { padding-top: 6px; padding-bottom: 6px; }
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list .unit-current { padding-top: 5px; padding-bottom: 5px; }
 
 /* Option A: lesson and unit link rows are white (the card colour) with a coloured bar on the left.
    The bar is navy (teal in dark mode) at rest and orange on hover and for the current lesson. */
-.unit-box .unit-list a,
-.unit-box .unit-list .unit-current,
-.unit-box .unit-list .unit-todo,
+:is(.unit-box, .explore-row) .unit-list a,
+:is(.unit-box, .explore-row) .unit-list .unit-current,
+:is(.unit-box, .explore-row) .unit-list .unit-todo,
 .quick-links li > a,
 .quick-links li > a[aria-current="page"] {
   background: var(--surface);
@@ -3480,42 +3480,42 @@ main ul:not([class]) > li + li {
 }
 .quick-links li > a,
 .quick-links li > a[aria-current="page"] { padding: 6px 10px; }
-.unit-box .unit-list a:hover,
-.unit-box .unit-list a:focus-visible,
+:is(.unit-box, .explore-row) .unit-list a:hover,
+:is(.unit-box, .explore-row) .unit-list a:focus-visible,
 .quick-links li > a:hover,
 .quick-links li > a:focus-visible {
   background: var(--current-row);
   border-left-color: #EF5D15;
 }
-.unit-box .unit-list .unit-current,
+:is(.unit-box, .explore-row) .unit-list .unit-current,
 .quick-links li > a[aria-current="page"] {
   background: var(--current-row);
   border-left-color: #EF5D15;
   color: var(--title);
   font-weight: 700;
 }
-.unit-box .unit-list .unit-todo {
+:is(.unit-box, .explore-row) .unit-list .unit-todo {
   background: transparent;
   border-left: 5px dashed var(--text-muted);
   color: var(--text-muted);
   font-weight: 400;
 }
-.lesson-layout:not(.unit-layout) .unit-box .unit-list a,
-.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-todo,
-.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-current { padding-top: 6px; padding-bottom: 6px; }
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list a,
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list .unit-todo,
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list .unit-current { padding-top: 6px; padding-bottom: 6px; }
 
 /* Option E: numbered lesson rows. The number badge is the lesson's place in the unit. Rows are white with a hairline border;
    hover turns the border and badge orange; the current lesson has a navy (teal in dark mode) badge and border. */
-.unit-box .unit-list a,
-.unit-box .unit-list .unit-current,
-.unit-box .unit-list .unit-todo {
+:is(.unit-box, .explore-row) .unit-list a,
+:is(.unit-box, .explore-row) .unit-list .unit-current,
+:is(.unit-box, .explore-row) .unit-list .unit-todo {
   display: flex;
   align-items: center;
   gap: 10px;
   border: 1px solid var(--border);
   padding: 8px 10px;
 }
-.unit-box .unit-list a::after { content: none; }
+:is(.unit-box, .explore-row) .unit-list a::after { content: none; }
 .unit-num {
   flex: none;
   width: 24px;
@@ -3528,19 +3528,19 @@ main ul:not([class]) > li + li {
   line-height: 24px;
   text-align: center;
 }
-.unit-box .unit-list a:hover,
-.unit-box .unit-list a:focus-visible { background: var(--surface); border-color: #EF5D15; }
-.unit-box .unit-list a:hover .unit-num,
-.unit-box .unit-list a:focus-visible .unit-num { background: #FFA66B; color: #0f172a; }
-:root[data-theme="light"] .unit-box .unit-list a:hover .unit-num,
-:root[data-theme="light"] .unit-box .unit-list a:focus-visible .unit-num { background: #B84A00; color: #ffffff; }
-.unit-box .unit-list .unit-current { background: var(--current-row); border: 1px solid var(--accent-cyan); }
-.unit-box .unit-list .unit-current .unit-num { background: var(--accent-cyan); color: var(--bg); }
-.unit-box .unit-list .unit-todo { border: 1px dashed var(--text-muted); }
-.unit-box .unit-list .unit-todo .unit-num { background: transparent; border: 1px dashed var(--text-muted); color: var(--text-muted); line-height: 22px; }
-.lesson-layout:not(.unit-layout) .unit-box .unit-list a,
-.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-todo,
-.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-current { padding-top: 6px; padding-bottom: 6px; }
+:is(.unit-box, .explore-row) .unit-list a:hover,
+:is(.unit-box, .explore-row) .unit-list a:focus-visible { background: var(--surface); border-color: #EF5D15; }
+:is(.unit-box, .explore-row) .unit-list a:hover .unit-num,
+:is(.unit-box, .explore-row) .unit-list a:focus-visible .unit-num { background: #FFA66B; color: #0f172a; }
+:root[data-theme="light"] :is(.unit-box, .explore-row) .unit-list a:hover .unit-num,
+:root[data-theme="light"] :is(.unit-box, .explore-row) .unit-list a:focus-visible .unit-num { background: #B84A00; color: #ffffff; }
+:is(.unit-box, .explore-row) .unit-list .unit-current { background: var(--current-row); border: 1px solid var(--accent-cyan); }
+:is(.unit-box, .explore-row) .unit-list .unit-current .unit-num { background: var(--accent-cyan); color: var(--bg); }
+:is(.unit-box, .explore-row) .unit-list .unit-todo { border: 1px dashed var(--text-muted); }
+:is(.unit-box, .explore-row) .unit-list .unit-todo .unit-num { background: transparent; border: 1px dashed var(--text-muted); color: var(--text-muted); line-height: 22px; }
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list a,
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list .unit-todo,
+.lesson-layout:not(.unit-layout) :is(.unit-box, .explore-row) .unit-list .unit-current { padding-top: 6px; padding-bottom: 6px; }
 
 /* v300: phones (under 768px): a 1px dividing line above the "In this unit" box on lesson pages, with the same
    24px of space above and below it. Unit overview pages (.unit-layout) keep their own layout. */
@@ -3579,14 +3579,14 @@ main ul:not([class]) > li + li {
   .quick-links li > a[aria-current="page"] { padding: 3px 8px; line-height: 1.25; }
 
   /* "In this unit" box: smaller text, smaller numbers, tighter rows */
-  .unit-box .unit-list li,
-  .unit-box .unit-list li:hover,
-  .unit-box .unit-list li:has(> .unit-current) { margin: 0 0 4px; }
-  .unit-box .unit-list a,
-  .unit-box .unit-list .unit-current,
-  .unit-box .unit-list .unit-todo { padding: 4px 8px 4px 6px; font-size: 0.8rem; line-height: 1.25; gap: 6px; }
+  :is(.unit-box, .explore-row) .unit-list li,
+  :is(.unit-box, .explore-row) .unit-list li:hover,
+  :is(.unit-box, .explore-row) .unit-list li:has(> .unit-current) { margin: 0 0 4px; }
+  :is(.unit-box, .explore-row) .unit-list a,
+  :is(.unit-box, .explore-row) .unit-list .unit-current,
+  :is(.unit-box, .explore-row) .unit-list .unit-todo { padding: 4px 8px 4px 6px; font-size: 0.8rem; line-height: 1.25; gap: 6px; }
   .unit-box .unit-num,
-  .unit-box .unit-list .unit-todo .unit-num { width: 20px; height: 20px; font-size: 0.7rem; line-height: 20px; }
+  :is(.unit-box, .explore-row) .unit-list .unit-todo .unit-num { width: 20px; height: 20px; font-size: 0.7rem; line-height: 20px; }
   .unit-box .unit-back { padding: 4px 0 0; font-size: 0.8rem; }
 
   /* Long lists: the first half shows, and a button shows the rest (js/main.js). Off unless the page runs JS. */
@@ -3619,11 +3619,11 @@ main ul:not([class]) > li + li {
 /* v304 (2026-12-05): desktop only. Links keep one weight and one border width in every state, so nothing moves on
    hover or when a row is current (only colour changes). Rows are condensed further, and the show-more button is solid. */
 @media (min-width: 1024px) {
-  .unit-box .unit-list a,
-  .unit-box .unit-list a:hover,
-  .unit-box .unit-list a:focus-visible,
-  .unit-box .unit-list .unit-current,
-  .unit-box .unit-list .unit-todo,
+  :is(.unit-box, .explore-row) .unit-list a,
+  :is(.unit-box, .explore-row) .unit-list a:hover,
+  :is(.unit-box, .explore-row) .unit-list a:focus-visible,
+  :is(.unit-box, .explore-row) .unit-list .unit-current,
+  :is(.unit-box, .explore-row) .unit-list .unit-todo,
   .quick-links li > a,
   .quick-links li > a:hover,
   .quick-links li > a:focus-visible,
@@ -3639,14 +3639,14 @@ main ul:not([class]) > li + li {
   .quick-links li,
   .quick-links li:hover,
   .quick-links li:has(> a[aria-current="page"]) { margin: 0 0 2px; }
-  .unit-box .unit-list a,
-  .unit-box .unit-list .unit-current,
-  .unit-box .unit-list .unit-todo { padding: 3px 6px; font-size: 0.75rem; line-height: 1.2; gap: 5px; }
+  :is(.unit-box, .explore-row) .unit-list a,
+  :is(.unit-box, .explore-row) .unit-list .unit-current,
+  :is(.unit-box, .explore-row) .unit-list .unit-todo { padding: 3px 6px; font-size: 0.75rem; line-height: 1.2; gap: 5px; }
   .unit-box .unit-num,
-  .unit-box .unit-list .unit-todo .unit-num { width: 18px; height: 18px; font-size: 0.65rem; line-height: 18px; }
-  .unit-box .unit-list li,
-  .unit-box .unit-list li:hover,
-  .unit-box .unit-list li:has(> .unit-current) { margin: 0 0 3px; }
+  :is(.unit-box, .explore-row) .unit-list .unit-todo .unit-num { width: 18px; height: 18px; font-size: 0.65rem; line-height: 18px; }
+  :is(.unit-box, .explore-row) .unit-list li,
+  :is(.unit-box, .explore-row) .unit-list li:hover,
+  :is(.unit-box, .explore-row) .unit-list li:has(> .unit-current) { margin: 0 0 3px; }
   .unit-box .unit-back { font-size: 0.75rem; }
 
   /* Show-more button: solid, so it reads as a control. Dark mode uses the light cyan. */
@@ -3666,9 +3666,9 @@ main ul:not([class]) > li + li {
    Hover, focus and current rows change colour and an inset outline (box-shadow), which takes no room, so no row moves.
    Rows are condensed further. */
 @media (min-width: 1024px) {
-  .unit-box .unit-list a,
-  .unit-box .unit-list .unit-current,
-  .unit-box .unit-list .unit-todo,
+  :is(.unit-box, .explore-row) .unit-list a,
+  :is(.unit-box, .explore-row) .unit-list .unit-current,
+  :is(.unit-box, .explore-row) .unit-list .unit-todo,
   .quick-links li > a,
   .quick-links li > a[aria-current="page"] {
     border: 1px solid var(--border);
@@ -3680,8 +3680,8 @@ main ul:not([class]) > li + li {
     line-height: 1.2;
     font-weight: 600;
   }
-  .unit-box .unit-list a:hover,
-  .unit-box .unit-list a:focus-visible,
+  :is(.unit-box, .explore-row) .unit-list a:hover,
+  :is(.unit-box, .explore-row) .unit-list a:focus-visible,
   .quick-links li > a:hover,
   .quick-links li > a:focus-visible {
     background: var(--surface);
@@ -3690,7 +3690,7 @@ main ul:not([class]) > li + li {
     text-decoration: none;
     font-weight: 600;
   }
-  .unit-box .unit-list .unit-current,
+  :is(.unit-box, .explore-row) .unit-list .unit-current,
   .quick-links li > a[aria-current="page"] {
     background: var(--current-row);
     border-color: var(--border);
@@ -3698,16 +3698,16 @@ main ul:not([class]) > li + li {
     color: var(--title);
     font-weight: 600;
   }
-  .unit-box .unit-list .unit-todo { background: transparent; border-style: dashed; }
-  .unit-box .unit-list a::after { content: none; }
+  :is(.unit-box, .explore-row) .unit-list .unit-todo { background: transparent; border-style: dashed; }
+  :is(.unit-box, .explore-row) .unit-list a::after { content: none; }
   .unit-box .unit-num,
-  .unit-box .unit-list .unit-todo .unit-num { width: 16px; height: 16px; font-size: 0.6rem; line-height: 16px; }
-  .unit-box .unit-list a,
-  .unit-box .unit-list .unit-current,
-  .unit-box .unit-list .unit-todo { gap: 4px; }
-  .unit-box .unit-list li,
-  .unit-box .unit-list li:hover,
-  .unit-box .unit-list li:has(> .unit-current),
+  :is(.unit-box, .explore-row) .unit-list .unit-todo .unit-num { width: 16px; height: 16px; font-size: 0.6rem; line-height: 16px; }
+  :is(.unit-box, .explore-row) .unit-list a,
+  :is(.unit-box, .explore-row) .unit-list .unit-current,
+  :is(.unit-box, .explore-row) .unit-list .unit-todo { gap: 4px; }
+  :is(.unit-box, .explore-row) .unit-list li,
+  :is(.unit-box, .explore-row) .unit-list li:hover,
+  :is(.unit-box, .explore-row) .unit-list li:has(> .unit-current),
   .quick-links li,
   .quick-links li:hover,
   .quick-links li:has(> a[aria-current="page"]) { margin: 0 0 2px; padding: 0; background: transparent; }
@@ -3718,16 +3718,16 @@ main ul:not([class]) > li + li {
    so rows moved when hovered. Desktop menus now use the same 2px spacing in every state. */
 @media (min-width: 1024px) {
   main .quick-links ul > li + li,
-  main .unit-box .unit-list > li + li,
+  main :is(.unit-box, .explore-row) .unit-list > li + li,
   main .quick-links ul > li + li:hover,
-  main .unit-box .unit-list > li + li:hover { margin-top: 2px !important; }
+  main :is(.unit-box, .explore-row) .unit-list > li + li:hover { margin-top: 2px !important; }
 }
 
 /* v305c (2026-12-05): an earlier desktop rule gave hovered and current rows a 4px left border, which pushed the text
    3px to the right. Every state now has the same 1px left border, so the text stays still. */
 @media (min-width: 1024px) {
-  .unit-box .unit-list a,
-  .unit-box .unit-list a:hover,
+  :is(.unit-box, .explore-row) .unit-list a,
+  :is(.unit-box, .explore-row) .unit-list a:hover,
   .unit-box .unit-list a:focus-visible,
   .unit-box .unit-list .unit-current,
   .unit-box .unit-list .unit-todo,
@@ -4459,7 +4459,7 @@ html.js .carousel-btn { display: flex; }
 /* Desktop, footer pages (About us, licence and so on): the Explore card is the sticky one. The first card
    (Compute Lounge) scrolls away, so the two cards do not stack on top of each other. */
 @media (min-width: 1024px) {
-  .page-side > .unit-box:first-child { position: static; }
+  .page-side > .unit-box:first-of-type { position: static; }
   .page-side > .explore-box { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); }
   :root.nav-row-hidden .page-side > .explore-box { position: sticky; top: calc(var(--brand-h) + 6px); }   /* the news-box rule above sets static when the nav row is hidden; this keeps Explore sticky */
 }
@@ -6753,8 +6753,6 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 }
 /* 23 Dec 2026: right-hand menus on the course home pages (More courses above Course sections), the Tools landing page and the
    site map. The last card is the sticky one; the card above it scrolls away. */
-@media (min-width: 1024px) { :root .page-side.tools-home-side > .explore-box:first-child { position: static; } }
-@media (min-width: 768px) { .tools-home-side > .explore-box { display: block; } }
 /* Links that jump down the same page: desktop only, because on phones and tablets the card comes after the whole page. */
 @media (max-width: 1023.98px) { .jump-box { display: none; } }
 .sitemap > li[id] { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
@@ -10108,3 +10106,27 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .onpage-box .unit-list a[aria-current="location"] { background: var(--current-row); border-left-color: #EF5D15; color: var(--title); font-weight: 700; }
 }
 .lesson h2[id^="sec-"] { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 24px); }
+
+/* ---------- "Explore the Site" row at the top of a right-hand column (23 Dec 2026), desktop only ----------
+   One closed row that opens to the same groups as the card. It scrolls away, so the card below it stays the sticky one.
+   On phones and tablets the column comes after the page, where the header menu does this job. */
+.explore-row { display: none; }
+@media (min-width: 1024px) {
+  .explore-row { display: block; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .explore-row > summary {
+    position: relative; list-style: none; cursor: pointer; display: flex; align-items: center; min-height: 46px;
+    padding: 8px 40px 8px 14px; font-weight: 700; color: var(--title); border-radius: 10px;
+  }
+  .explore-row > summary::-webkit-details-marker { display: none; }
+  .explore-row > summary::before,
+  .explore-row > summary::after { content: ""; position: absolute; right: 14px; top: 50%; width: 14px; height: 2px; margin-top: -1px; background: currentColor; }
+  .explore-row > summary::after { transform: rotate(90deg); }
+  .explore-row[open]:not(.is-closing) > summary::after { transform: none; }
+  .explore-row > summary:hover { background: var(--current-row); }
+  .explore-row > summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+  .explore-row > .explore-group { margin: 0 10px; }
+  .explore-row > .explore-group:first-of-type { border-top: 1px solid var(--border); }
+  .explore-row > .explore-group > .unit-list { padding: 4px 0 2px; }
+  .explore-row > .explore-group:last-of-type > summary { border-radius: 0 0 6px 6px; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .explore-row > summary::after { transition: transform 0.2s ease; } }

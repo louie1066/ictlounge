@@ -324,6 +324,14 @@
     });
   });
 
+  // The closed "Explore the Site" row at the top of a right-hand column uses the same slide.
+  Array.prototype.forEach.call(document.querySelectorAll(".explore-row"), function (row) {
+    row.querySelector("summary").addEventListener("click", function (event) {
+      event.preventDefault();
+      slideGroup(row, !row.open || row.classList.contains("is-closing"));
+    });
+  });
+
   // Right-hand cards that scroll inside: start with the current page's row in the middle of the card, so it is in view.
   // Only the card moves, never the page. Cards that show their whole list are left alone.
   Array.prototype.forEach.call(document.querySelectorAll(".lesson-side > .unit-box, .lesson-side > .quick-links"), function (card) {

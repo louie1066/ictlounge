@@ -440,11 +440,29 @@ def folder_links(html):
     return INDEX_LINK.sub(lambda m: f'href="{m.group(1) or "./"}{m.group(2)}"', html)
 
 
+SIDE_COLUMN = re.compile(r'<aside class="(lesson-side[^"]*)"[^>]*>\n')
+
+
+def add_explore_row(path, text):
+    """Put a closed "Explore the Site" row at the top of a right-hand column (desktop only, css .explore-row).
+    Left out on course landing pages (course-side: the full Explore card is already there) and coding lessons (pc-side)."""
+    found = SIDE_COLUMN.search(text)
+    if not found:
+        return text
+    classes = found.group(1).split()
+    if "course-side" in classes or ("pc-side" in classes and "pc-side--home" not in classes):
+        return text
+    here = path.relative_to(OUT_DIR).as_posix()
+    row = ('<details class="explore-row">\n<summary>Explore the Site</summary>\n'
+           + explore_groups(here=here, root="../" * here.count("/")) + '\n</details>\n')
+    return text[:found.end()] + row + text[found.end():]
+
+
 def write(path, text):
     """Create the folder if needed, then write the file as UTF-8."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == ".html":
-        text = folder_links(text)
+        text = folder_links(add_explore_row(path, text))
     path.write_text(text, encoding="utf-8")
 
 
@@ -2239,11 +2257,8 @@ def course_intro(key):
     return "".join(f'<p class="course-intro">{text}</p>' for text in COURSE_INTRO.get(key, ()))
 
 
-def explore_card(here="", inside="", root="../", sticky=False):
-    """The "Explore the Site" card: the FOOTER_EXPLORE groups, each a <details> that opens and closes (js/main.js slides it and
-    keeps one open at a time). here: the address of the page itself, shown but not linked. inside: the address of the section
-    the page belongs to, still a link. The group that holds either one starts open. root: the path back to the site root.
-    sticky: the card stays on screen on desktop."""
+def explore_groups(here="", inside="", root="../"):
+    """The FOOTER_EXPLORE links as <details> groups. The arguments are those of explore_card()."""
     groups = []
     for heading, links in FOOTER_EXPLORE:
         rows = "".join(
@@ -2251,10 +2266,18 @@ def explore_card(here="", inside="", root="../", sticky=False):
             else f'<li><a href="{root}{href}">{esc(label)}</a></li>' for label, href in links)
         opened = " open" if any(href in (here, inside) for _, href in links) else ""
         groups.append(f'<details class="explore-group"{opened}><summary>{esc(heading)}</summary><ul class="unit-list">{rows}</ul></details>')
+    return "\n".join(groups)
+
+
+def explore_card(here="", inside="", root="../", sticky=False):
+    """The "Explore the Site" card: the FOOTER_EXPLORE groups, each a <details> that opens and closes (js/main.js slides it and
+    keeps one open at a time). here: the address of the page itself, shown but not linked. inside: the address of the section
+    the page belongs to, still a link. The group that holds either one starts open. root: the path back to the site root.
+    sticky: the card stays on screen on desktop."""
     sticky_class = " news-box--sticky" if sticky else ""
     return (f'<div class="unit-box news-box{sticky_class} explore-box">\n'
             '<h2 class="unit-box-title" id="explore-box-title">Explore the Site</h2>\n'
-            + "\n".join(groups) + '\n</div>\n')
+            + explore_groups(here, inside, root) + '\n</div>\n')
 
 
 def more_courses_card(here):
