@@ -9380,6 +9380,7 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-counter.is-yes { border-color: #15803d; box-shadow: 0 0 0 5px rgba(21, 128, 61, .45); }
 /* Section 6: the longer lines of real code fit on a phone (win card and certificate); on small laptops the
    real code goes under the blocks, so its lines are not cut off. */
+@media (max-width: 480px) { .bc-remake:not([hidden]) ~ .bc-hint-btn { padding: 6px 12px; } .bc-code-head:has(.bc-remake:not([hidden])) { flex-wrap: wrap; row-gap: 8px; } }     /* build your own: Change my puzzle and Hint */
 @media (max-width: 420px) { [data-bc-course="blocks-course-3"] .bc-realcode { padding: 10px; font-size: .95rem; } }
 @media (min-width: 1024px) and (max-width: 1199px) { [data-bc-course="blocks-course-3"] .bc-reveal { grid-template-columns: minmax(0, 1fr); } }
 /* "Watch Pip" lessons (startLesson in js/blocks-course.js): the puzzle's own board and code box, with the lesson's buttons above
@@ -9393,6 +9394,7 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-teach .bc-small-button { min-height: 48px; padding: 6px 16px; }
 .bc-teach-next { min-height: 48px; padding: 6px 26px; font-size: 1.2rem; margin-left: auto; }
 .bc-teach-next[hidden] { display: none; }
+.bc-big-button.bc-teach-next:hover:not(:disabled) { transform: none; }     /* no lift: with the mouse on its bottom edge the button flickered */
 .bc-teach-answer { border-color: var(--bc-arrow); font-weight: 700; }
 .bc-teach-answer:disabled { opacity: .55; }
 .bc-teach-answer.is-right { opacity: 1; border-color: #15803d; box-shadow: 0 0 0 4px rgba(21, 128, 61, .45); }
@@ -9401,6 +9403,15 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-app--lesson .bc-say { min-height: 4.05em; }     /* three lines, so the snow does not jump when the words change */
 @media (max-width: 420px) { .bc-teach .bc-teach-row { gap: 6px; } .bc-teach .bc-teach-row button { padding: 6px 10px; font-size: 1rem; } .bc-teach .bc-teach-next { padding: 6px 16px; } }     /* four buttons on one row */
 @media (max-width: 420px) { .bc-app--lesson .bc-loop-body > .bc-block:not(.bc-block--mini) { width: 70px; height: 66px; } .bc-app--lesson .bc-loop-body { column-gap: 4px; } }     /* two blocks side by side, so both boxes are on screen */
+@media (max-width: 420px) { .bc-app--lesson .bc-loop-body > .bc-block--power-down:not(.bc-block--mini) { width: 84px; } }     /* the words Power down fit */
+/* A lesson about my move or snow power: tighter boxes (and a smaller map where the code is under the snow), so the snow, the numbers
+   and the code are on screen together. No Menu button (Skip is right there), and no plus and minus (they do nothing in a lesson). */
+.bc-app--lesson-small .bc-back, .bc-app--lesson-small .bc-code-head, .bc-app--lesson-small .bc-loop-steps { display: none; }
+.bc-app--lesson-small .bc-magic-card { padding: 4px 6px; }
+.bc-app--lesson-small .bc-magic-card .bc-event-head { min-height: 34px; padding-block: 2px; }
+.bc-app--lesson-small .bc-event-body { min-height: 0; padding: 4px; gap: 6px; }
+@media (max-width: 899px) { .bc-app--lesson-small .bc-board { width: min(56vw, 300px); } .bc-app--lesson-small .bc-play { gap: 4px; } }
+@media (max-width: 420px) { .bc-app--lesson-small .bc-board { width: 50vw; } .bc-app--lesson-small .bc-strip { zoom: .85; } }
 .bc-point { outline: 5px solid #facc15; outline-offset: 2px; border-radius: 10px; }
 /* The block guide: a button above the blocks, and the list it opens */
 .bc-guide-btn { display: block; min-height: 44px; margin: 10px 0 0; padding: 6px 4px; border: 0; background: none; color: var(--link); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }

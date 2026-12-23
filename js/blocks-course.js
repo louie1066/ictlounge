@@ -1041,7 +1041,7 @@
     g.tool = "gift";
     g.hintLevel = 0; g.shown = false; g.tipped = false;
     g.hintBox.hidden = true; g.hintBox.innerHTML = "";
-    if (g.hintBtn) g.hintBtn.hidden = !(p.solution && !p.kind);       // only puzzles with a worked answer (not the hello, free path and build puzzles)
+    if (g.hintBtn) g.hintBtn.hidden = !(p.tip || p.solution && !p.kind);       // only puzzles with a tip or a worked answer (not the hello, free path and build puzzles)
     g.program = fromJSON(p.start);
     g.target = null;
     // a puzzle with a magic move of the child's own (Pip's Coding Quest Section 6: the free path and build-your-own too)
@@ -2000,11 +2000,11 @@
     SOUND.tap();
     if (g.running) return;
     g.hintBox.innerHTML = "";
-    if (p.tip && !g.tipped) {                // a puzzle with a "tip": the idea first (why, not which block)
+    if (p.tip && (p.kind || !g.tipped)) {    // a puzzle with a "tip": the idea first (why, not which block). Free path, build and real code: only the tip
       g.tipped = true;
       g.hintBox.appendChild(el("p", "bc-hint-text", words(p.tip)));
-      g.hintBox.appendChild(el("p", "bc-hint-small", "Still stuck? Tap Hint again."));
-      g.tell(p.tip);
+      if (!p.kind) g.hintBox.appendChild(el("p", "bc-hint-small", "Still stuck? Tap Hint again."));
+      if (p.kind) speak(p.tip); else g.tell(p.tip);      // the real code question stays on screen
       g.hintBox.hidden = false;
       g.showHint();
       return;
@@ -2054,11 +2054,14 @@
     g.root.classList.add("bc-app--lesson");
     g.strip.setAttribute("inert", "");
     g.teach.hidden = false;
-    g.magic = g.event = g.path = g.reveal = false;
-    g.target = null;
+    g.event = g.path = g.reveal = false;
+    g.magic = g.numbered = !!g.lesson.routine;           // a lesson about my move shows the pink box too
+    g.root.classList.toggle("bc-app--lesson-small", g.magic || g.power);      // CSS: tighter boxes and a smaller map on phones, so all of it is on screen
+    g.target = null; g.into = "";
     g.program = fromJSON(g.lesson.program);
+    g.routine = fromJSON(g.lesson.routine);
     g.code.hidden = false;
-    g.code.querySelector(".bc-code-label").textContent = "Pip's code";
+    g.code.querySelector(".bc-code-label").textContent = g.magic ? "My code" : "Pip's code";
     g.drawMaps();
     g.drawStrip();
     g.lessonStep(0);
@@ -2069,8 +2072,9 @@
   Game.prototype.closeLesson = function () {
     var g = this;
     g.quiet();
+    g.point("");
     g.lesson = null;
-    g.root.classList.remove("bc-app--lesson");
+    g.root.classList.remove("bc-app--lesson", "bc-app--lesson-small");
     g.strip.removeAttribute("inert");
     g.teach.hidden = true;
     g.teach.innerHTML = "";
@@ -2111,31 +2115,41 @@
       if (parts[k] === "e") list = b.not.body; else { b = list[+parts[k]]; list = b.body || []; }
     }
     var box = step.yes ? b.body : b.not.body;
-    if (this.lesson.brief) return (b.see === "gift" ? "{gift}" : b.see === "edge" ? "Edge" : "Snowman") + " ahead? " + (step.yes ? "Yes! " : "No. ") + (box.length ? "So " + planWords(box) + "." : "");
+    if (this.lesson.brief) return (b.see === "zero" ? "Is the power 0? " : (b.see === "gift" ? "{gift}" : b.see === "edge" ? "Edge" : "Snowman") + " ahead? ") + (step.yes ? "Yes! " : "No. ") + (box.length ? "So " + planWords(box) + "." : "");
     var ask = b.see === "zero" ? "Is the power 0?" : b.see === "edge" ? "Is the edge ahead?" : "Is there a " + SEE_WORD[b.see] + " ahead?";
     return ask + (step.yes ? " Yes! Pip does the yes box" : " No. Pip does the else box") + (box.length ? ": " + planWords(box) + "." : ". It is empty, so Pip does nothing.");
   };
 
-  // What Pip says at a turn, a repeat or a repeat until block, for a lesson with "tell": "turns", "repeat" or
+  // What Pip says at a turn, a repeat or a repeat until block, for a lesson with "tell": "turns", "repeat", "move" (the number my move
+  // was given, then each time round its repeat number), "power" (every new power, and the until questions) or
   // "until" (one repeat or until block, not one inside another). "" = say nothing. time: how many times the first block of the repeat has started.
   Game.prototype.stepTell = function (step, time) {
     var tell = this.lesson && this.lesson.tell;
     if (tell === "turns" && TURNS[step.op]) return BLOCK_NAME[step.op] + ". Now Pip is facing " + step.face + ".";
     if (tell === "repeat" && time) return "Time " + time + " of " + this.program[+step.path.split(".")[0]].n + ".";
-    if (tell === "until" && step.op === "until") {
+    if (tell === "move" && step.op === "call") {
+      this.given = step.n; this.lap = 0;
+      return "My move " + step.n + "." + (this.lesson.brief ? "" : " The number is " + step.n + ".");
+    }
+    if (tell === "move" && step.path === "m.0.0" && !this.lesson.brief) return ++this.lap + " of " + this.given + ".";
+    if (tell === "power" && step.count !== undefined) return "Now the power is " + step.count + ".";
+    if ((tell === "until" || tell === "power") && step.op === "until") {
       var see = this.program[+step.path].see;
-      return (see === "tree" ? "At the {home}? " : see === "edge" ? "Edge ahead? " : "Snowman ahead? ") + (step.yes ? "Yes! Stop repeating." : "No. Pip does the box.");
+      return (see === "zero" ? "Is the power 0? " : see === "tree" ? "At the {home}? " : see === "edge" ? "Edge ahead? " : "Snowman ahead? ") + (step.yes ? "Yes! Stop repeating." : "No. Pip does the box.");
     }
     return "";
   };
 
   // The part of the code a step points at: "0" is the block at path 0, "0:ask" its question, "0:times" its number, "0:yes" and "0:no" its boxes.
+  // "m" is the pink box ("m.0" its first block, "m:number" its number), "main" is Pip's code box and "power" is the power box.
   Game.prototype.point = function (where) {
     var g = this;
-    g.strip.querySelectorAll(".bc-point").forEach(function (n) { n.classList.remove("bc-point"); });
+    g.root.querySelectorAll(".bc-point").forEach(function (n) { n.classList.remove("bc-point"); });
     if (!where) return;
-    var bit = where.split(":"), box = g.strip.querySelector('[data-path="' + bit[0] + '"]');
-    var part = { ask: ".bc-asks", times: ".bc-loop-count", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
+    if (where === "power") { g.counter.classList.add("bc-point"); return; }
+    var bit = where.split(":"), card = { m: "routine", main: "main" }[bit[0]];
+    var box = g.strip.querySelector(card ? '[data-card="' + card + '"]' : '[data-path="' + bit[0] + '"]');
+    var part = { number: ".bc-move-num", ask: ".bc-asks", times: ".bc-loop-count", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
     if (box && part) box = box.querySelector(part);
     if (box) box.classList.add("bc-point");
   };
@@ -2171,7 +2185,7 @@
       return g.read(msg).then(function () {
         if (id !== g.runId) return;
         g.point("");
-        return g.animate(p, simulate(p, g.program, []));
+        return g.animate(p, simulate(p, g.program, g.routine));
       }).then(function () {
         if (id !== g.runId) return;
         g.light(null);
@@ -2317,12 +2331,12 @@
         var told = g.stepTell(step, /^\d+\.0$/.test(step.path) ? ++times : 0), heard = null;      // a lesson: Pip says what this block does
         if (told) { g.lessonTell(told); heard = g.read(told); }
         if (step.count !== undefined) {          // Section 5: the counter goes up (or the power goes up or down) and Pip says the number
-          g.setCounter(step.count); g.counter.classList.add("is-pop"); SOUND.yes(); speak(String(step.count));
-          return g.pause(g.power ? 450 : 700).then(function () { g.counter.classList.remove("is-pop"); });
+          g.setCounter(step.count); g.counter.classList.add("is-pop"); SOUND.yes(); if (!told) speak(String(step.count));
+          return (heard || g.pause(g.power ? 450 : 700)).then(function () { g.counter.classList.remove("is-pop"); });
         }
         if (step.op === "call") {                // my move starts: its number goes into the pink card, and Pip says it
-          g.setNumber(step.n); SOUND.yes(); speak("My move " + step.n);
-          return g.pause(900);
+          g.setNumber(step.n); SOUND.yes(); if (!told) speak("My move " + step.n);
+          return heard || g.pause(900);
         }
         if (step.op === "counter") {             // a repeat counter block starts: it reads the counter
           g.setCounter(step.n, true);

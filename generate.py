@@ -4626,9 +4626,14 @@ def bc_check_lesson(puzzle, where):
     lesson = puzzle["lesson"]
     if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3 and lesson.get("facing") in BC_CLOCK):
         raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards and facing")
-    if lesson.get("tell") not in (None, "turns", "repeat", "until"):
-        raise SystemExit(f"{where}: a lesson's \"tell\" is turns, repeat or until")
+    if lesson.get("tell") not in (None, "turns", "repeat", "until", "move", "power"):
+        raise SystemExit(f"{where}: a lesson's \"tell\" is turns, repeat, until, move or power")
     program = bc_program(lesson["program"], where)
+    routine = bc_program(lesson.get("routine", []), where, routine=True)      # a lesson about my move with a number
+    if bool(routine) != ("magic-number" in bc_used(program)) or bc_uses_if(routine):
+        raise SystemExit(f"{where}: a lesson's \"routine\" is for a program with my move and a number, and has no questions in it")
+    if any(("power" in b) != any("power" in m for m in bc_boards(puzzle)) for b in lesson["boards"]):
+        raise SystemExit(f"{where}: lesson maps have \"power\" when the puzzle has it (the power box is on screen), and only then")
     maps = bc_boards({**lesson, "blocks": sorted(bc_used(program))})
     for n, step in enumerate(lesson["steps"], 1):
         if not step.get("say") or not 0 <= step.get("map", 0) < len(maps):
@@ -4639,7 +4644,7 @@ def bc_check_lesson(puzzle, where):
         places = [board["pip"]] + board["presents"] + ([board["tree"]] if board["tree"] else []) + [t["at"] for t in board["things"]]
         if len({tuple(p) for p in places}) != len(places) or not all(0 <= x < lesson["cols"] and 0 <= y < lesson["rows"] for x, y in places):
             raise SystemExit(f"{where} lesson map {n}: something is outside the grid or on top of something else")
-        ok, why = bc_simulate(board, program)
+        ok, why = bc_simulate(board, program, routine)
         if not ok:
             raise SystemExit(f"{where} lesson: the program does not work on map {n} ({why})")
 
