@@ -824,6 +824,8 @@ PYTHON_CARDS = [
      "M3 4h8v5H3zM6 9v3h9M15 9h6v6h-6zM6 12v4h3M9 15h6v5H9z"),
     ("blocks-course-3", "Tobbo's Polar Expedition", "Block coding for ages 8 to 9",
      "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7l3 8-3-2-3 2z"),
+    ("blocks-course-4", "Tobbo's Game Workshop", "Make games with blocks for ages 9 to 10",
+     "M7 7h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a5 5 0 0 1 5-5zM7.5 9v3M6 10.5h3M16 10.5h2"),
     ("logo-course", "Logo Basic", "Draw shapes and patterns with the turtle",
      "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5"),
     ("logo-course-2", "Logo Intermediate", "Algorithms, logic, lists and games",
@@ -855,14 +857,14 @@ PYTHON_CARDS = [
 
 def python_courses():
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
-             "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3}
+             "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
 
 # The Coding Courses menu is split into three headings, each with its two courses.
 # Each heading has sub-headings (like the PDF Tools groups in the Tools menu), shown on the right of the desktop panel.
 COURSE_SUBGROUPS = [
-    ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2", "blocks-course-3")), ("Logo", ("logo-course", "logo-course-2"))]),
+    ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2", "blocks-course-3", "blocks-course-4")), ("Logo", ("logo-course", "logo-course-2"))]),
     ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("Markdown", ("markdown-course",)), ("JavaScript", ("js-course",)), ("Databases", ("sql-course", "sql-course-2", "sql-course-3"))]),
     ("Programming", [("Python", ("python-course", "python-course-2"))]),
     ("Computer Science", [("Logic Gates", ("logic-course",))]),
@@ -2431,6 +2433,7 @@ HOME_COURSE_LINES = {
     "blocks-course": "Tap picture blocks to guide Tobbo the Penguin. Every instruction is spoken. Ages 4 to 5.",
     "blocks-course-2": "Bigger snowy maps with repeats, choices and counting. Ages 6 to 7.",
     "blocks-course-3": "Turn Tobbo left and right and steer across the ice, one step closer to typed code. Ages 8 to 9.",
+    "blocks-course-4": "Make your own games with blocks, test them and play them. Ages 9 to 10.",
     "logo-course": "Type simple commands, watch the turtle draw, and build up to stars and spirals.",
     "logo-course-2": "Algorithms, flowcharts, decisions and loops, for ages 10 to 14 and adults.",
     "html-course": "Build your own web pages from the first tag, with a live preview.",
@@ -2516,7 +2519,7 @@ def home_content(lessons=(), news=()):
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
                "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE}
-    puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3}
+    puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
     labels.update({key: plural(sum(len(s["puzzles"]) for s in course["sections"]), "puzzle") for key, course in puzzles.items() if course})
@@ -2795,6 +2798,7 @@ FOOTER_EXPLORE = [
         ("Code with Tobbo", "blocks-course/index.html"),
         ("Tobbo's Coding Quest", "blocks-course-2/index.html"),
         ("Tobbo's Polar Expedition", "blocks-course-3/index.html"),
+        ("Tobbo's Game Workshop", "blocks-course-4/index.html"),
         ("Logo Basic", "logo-course/index.html"),
         ("Logo Intermediate", "logo-course-2/index.html"),
     ]),
@@ -2921,7 +2925,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             + "".join(f'<li><a href="{course["slug"]}/{l["id"]}.html">{esc(l["title"])}</a></li>' for l in sec["lessons"]) + '</ul></li>'
             for sec in course["sections"] if sec["lessons"])
         sections.append(f'<li><a href="{course["slug"]}/index.html">{esc(course["crumb"])}</a><ul>{groups}</ul></li>')
-    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3):
+    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4):
         if not bc:
             continue
         items = "".join(f'<li><a href="{bc["slug"]}/{s["id"]}.html">Section {s["number"]}: {esc(s["title"])}</a></li>' for s in bc_built(bc))
@@ -3073,7 +3077,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
                                       section["notes_data"]["summary"], unit=f"{where}Section {section['number']}: {section['title']}",
                                       body=pycourse_notes_content(section)))
     # Code with Tobbo: the landing page and each section page (spoken instructions and the Grown-up corner).
-    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3):
+    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4):
         if not bc:
             continue
         records.append(record("Course", "python-course", bc["crumb"], f'{bc["slug"]}/index.html', bc["intro"]))
@@ -4311,6 +4315,7 @@ def game_scripts(game):
 BLOCKSCOURSE = {}
 BLOCKSCOURSE2 = {}     # Tobbo's Coding Quest (/blocks-course-2/), ages 6 to 7: same engine, limits from its course.json
 BLOCKSCOURSE3 = {}     # Tobbo's Polar Expedition (/blocks-course-3/), ages 8 to 9: same engine; Tobbo turns ("facing" puzzles)
+BLOCKSCOURSE4 = {}     # Tobbo's Game Workshop (/blocks-course-4/), ages 9 to 10: the child makes games ("kind": "game", js/blocks-game.js)
 BC_DIR = ROOT / "content" / "blocks-course"
 # Limits a course can raise in its course.json ("max_grid", "repeat_max", "nest", "max_blocks"). Code with Tobbo uses these.
 BC_DEFAULTS = {"max_grid": 6, "repeat_max": 9, "nest": 0, "max_blocks": 14}
@@ -4355,7 +4360,8 @@ BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS)
 BC_THINGS = {"snowman", "ice", "star", "bell"}       # snowman and ice block the way; a star is a bonus; a bell is for events
 BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal",
                "compass", "loops", "magic", "signpost", "abacus", "sleigh",     # Tobbo's Coding Quest
-               "turn", "flag", "fork", "dial", "power", "mountain"}     # Tobbo's Polar Expedition
+               "turn", "flag", "fork", "dial", "power", "mountain",     # Tobbo's Polar Expedition
+               "gamepad", "seal", "trophy", "dice", "switches", "toolbox"}     # Tobbo's Game Workshop
 
 
 def bc_kids(block):
@@ -4628,6 +4634,129 @@ def bc_check_event_puzzle(puzzle, where):
         raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
 
 
+# ---------- Tobbo's Game Workshop: "kind": "game" (rules and format: the comment at the top of js/blocks-game.js) ----------
+BC_KEYS = {"key-up", "key-down", "key-left", "key-right", "key-star"}
+
+
+def bc_game_begin(puzzle):
+    """Tobbo's square and what is still on the snow."""
+    return tuple(puzzle["pip"]), frozenset(tuple(p) for p in puzzle.get("presents", []))
+
+
+def bc_game_tap(puzzle, now, program):
+    """One tap runs one card. Returns (reason, now): "empty", "edge", "bump" or "". Same rules as tap() in js/blocks-game.js."""
+    (x, y), left = now
+    blocked = {tuple(t["at"]) for t in puzzle.get("things", []) if t["type"] in ("snowman", "ice")}
+    ops = bc_flatten(program)
+    if not ops:
+        return "empty", now
+    for op in ops:
+        if op not in BC_MOVES:          # an action such as dance: Tobbo stays on the square
+            continue
+        nx, ny = x + BC_MOVES[op][0], y + BC_MOVES[op][1]
+        if not (0 <= nx < puzzle["cols"] and 0 <= ny < puzzle["rows"]):
+            return "edge", ((x, y), left)
+        if (nx, ny) in blocked:
+            return "bump", ((x, y), left)
+        x, y, left = nx, ny, left - {(nx, ny)}
+    return "", ((x, y), left)
+
+
+def bc_game_goal(puzzle, now):
+    return not now[1] and (not puzzle.get("tree") or now[0] == tuple(puzzle["tree"]))
+
+
+def bc_game_test(puzzle, scripts):
+    """(True, "") when every test play works: after each tap Tobbo is where the solution puts Tobbo. Same as test() in js/blocks-game.js."""
+    if any(not bc_flatten(scripts[src]) for src in puzzle.get("own", [])):
+        return False, "empty"
+    for taps in puzzle["plays"]:
+        mine = right = bc_game_begin(puzzle)
+        for src in taps:
+            why, mine = bc_game_tap(puzzle, mine, scripts.get(src, []))
+            _, right = bc_game_tap(puzzle, right, puzzle["solution"][src])
+            if why or mine[0] != right[0] or len(mine[1]) != len(right[1]):
+                return False, why or "wrong"
+    return True, ""
+
+
+def bc_one_less(program):
+    """Every program with one block taken away (blocks inside a repeat too)."""
+    out = [program[:i] + program[i + 1:] for i in range(len(program))]
+    for i, b in enumerate(program):
+        if isinstance(b, dict):
+            out += [program[:i] + [{**b, "do": inner}] + program[i + 1:] for inner in bc_one_less(b["do"])]
+    return out
+
+
+def bc_check_game(puzzle, where):
+    """A game can be won, its test plays use every button, and they fail for the starter and for code with one block missing."""
+    events, own = puzzle.get("events") or [], puzzle.get("own", [])
+    if not events or not set(events) <= BC_KEYS or len(set(events)) != len(events) or not set(own) <= set(events):
+        raise SystemExit(f"{where}: \"events\" lists the buttons, from {sorted(BC_KEYS)}, and \"own\" is some of them")
+    if puzzle.get("into", events[0]) not in events:
+        raise SystemExit(f"{where}: \"into\" is the button whose card gets the first new blocks")
+    for key in ("tip", "win", "play"):
+        if not puzzle.get(key):
+            raise SystemExit(f"{where}: a game needs \"{key}\"")
+    if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat"} | ({"jump", "dance", "sing"} if own else set()):
+        raise SystemExit(f"{where}: a game uses arrow blocks and repeat (and jump, dance and sing when it has an \"own\" card)")
+    if not puzzle.get("presents"):
+        raise SystemExit(f"{where}: a game needs at least one present to get")
+    solution = {src: bc_program(puzzle["solution"].get(src, []), where) for src in events}
+    start = {src: bc_program((puzzle.get("start") or {}).get(src, []), where) for src in events}
+    if set(puzzle["solution"]) != set(events) or not set(puzzle.get("start") or {}) <= set(events):
+        raise SystemExit(f"{where}: \"solution\" needs one list of blocks for each button")
+    if any(bc_count(p) > BC_RULES["max_blocks"] for p in [*solution.values(), *start.values()]):
+        raise SystemExit(f"{where}: more than {BC_RULES['max_blocks']} blocks in one card")
+    if not set().union(*(bc_used(p) for p in [*solution.values(), *start.values()])) <= set(puzzle["blocks"]):
+        raise SystemExit(f"{where}: the solution or the starter uses a block the child does not have")
+    plays = puzzle.get("plays") or []
+    if not 1 <= len(plays) <= 3 or {s for taps in plays for s in taps} != set(events) - set(own):
+        raise SystemExit(f"{where}: \"plays\" is 1 to 3 lists of taps that use every button (not the \"own\" ones)")
+    puzzle = {**puzzle, "solution": solution}
+    won = False
+    for taps in plays:
+        now = bc_game_begin(puzzle)
+        for src in taps:
+            why, now = bc_game_tap(puzzle, now, solution[src])
+            if why:
+                raise SystemExit(f"{where}: the solution does not work in a test play ({src}: {why})")
+        won = won or bc_game_goal(puzzle, now)
+    if not won:
+        raise SystemExit(f"{where}: one test play must win the game, so the child knows it can be won")
+    if not bc_game_test(puzzle, solution)[0]:
+        raise SystemExit(f"{where}: the solution does not work")
+    if bc_game_test(puzzle, start)[0]:
+        raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
+    for src in set(events) - set(own):
+        if any(bc_game_test(puzzle, {**solution, src: less})[0] for less in bc_one_less(solution[src])):
+            raise SystemExit(f"{where}: the test plays also work with a block missing from {src}")
+
+
+def bc_check_game_lesson(lesson, where):
+    """A lesson about buttons: one map, "events" and "program" (the cards). "tap" is one button or a list of taps."""
+    if not (lesson.get("title") and lesson.get("steps") and set(lesson.get("events") or ["?"]) <= BC_KEYS) or "boards" in lesson:
+        raise SystemExit(f"{where}: a lesson about buttons needs a title, steps and events, and has one map")
+    bc_check_lesson_steps(lesson, [lesson], where, set(BC_MOVES))
+    places = [lesson["pip"]] + lesson.get("presents", []) + [t["at"] for t in lesson.get("things", [])]
+    if len({tuple(p) for p in places}) != len(places) or not all(0 <= x < lesson["cols"] and 0 <= y < lesson["rows"] for x, y in places):
+        raise SystemExit(f"{where} lesson: something is outside the grid or on top of something else")
+    for n, step in enumerate(lesson["steps"], 1):
+        cards = {src: bc_program(p, where) for src, p in step.get("program", lesson["program"]).items()}
+        acts = [k for k in ("run", "try", "ask") if k in step]
+        taps = [step["tap"]] if isinstance(step.get("tap"), str) else step.get("tap", [])
+        if set(cards) != set(lesson["events"]) or len(acts) > 1 or bool(acts) != bool(taps) or acts and not step.get("end") or "try" in step and not isinstance(step["tap"], str):
+            raise SystemExit(f"{where} lesson step {n}: every button has a card, and run, try or ask (only one) needs \"tap\" and \"end\"")
+        if step.get("point") and step["point"].split(".")[0] not in lesson["events"]:
+            raise SystemExit(f"{where} lesson step {n}: \"point\" is a card or a block in it, like key-up or key-up.0")
+        now = bc_game_begin(lesson)
+        for src in taps:
+            why, now = bc_game_tap(lesson, now, cards.get(src, []))
+            if why:
+                raise SystemExit(f"{where} lesson step {n}: the tap on {src} does not work ({why})")
+
+
 def bc_check_free_puzzle(puzzle, kind, where):
     """Section 6. "path": Tobbo walks anywhere on the snow (any arrows win if Tobbo stays on the snow).
     "build": the child puts one present and up to "snowmen" snowmen on the snow, then a grown-up writes the code.
@@ -4666,8 +4795,8 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         if not puzzle.get(key):
             raise SystemExit(f"{where}: missing \"{key}\"")
     kind = puzzle.get("kind", "code")
-    if kind not in ("code", "hello", "event", "path", "build", "reveal"):
-        raise SystemExit(f"{where}: kind is code, hello, event, path, build or reveal")
+    if kind not in ("code", "hello", "event", "path", "build", "reveal", "game"):
+        raise SystemExit(f"{where}: kind is code, hello, event, path, build, reveal or game")
     if kind == "hello":
         return
     if kind in ("path", "build", "reveal"):
@@ -4707,6 +4836,8 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         raise SystemExit(f"{where}: power blocks need \"power\" (0 to {BC_MOST_POWER}) in the puzzle or on every map, and the other way round")
     if kind == "event":
         return bc_check_event_puzzle(puzzle, where)
+    if kind == "game":
+        return bc_check_game(puzzle, where)
     if need_present and len(maps) == 1 and not puzzle.get("presents"):
         raise SystemExit(f"{where}: every puzzle needs at least one present")
     if any(t["type"] not in BC_THINGS for t in puzzle.get("things", [])):
@@ -4797,6 +4928,8 @@ def bc_check_lesson(puzzle, where):
     lesson = puzzle["lesson"]
     if puzzle.get("kind") == "event":
         return bc_check_event_lesson(lesson, where)
+    if puzzle.get("kind") == "game":
+        return bc_check_game_lesson(lesson, where)
     if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3) or (lesson.get("facing") in BC_CLOCK) != bool(puzzle.get("facing")):
         raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards, and facing when the puzzle has it")
     if lesson.get("tell") not in (None, "turns", "repeat", "count", "until", "move", "power"):
@@ -5046,8 +5179,9 @@ def blocks_json_ld(course):
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
 
 
-def blocks_scripts():
-    return '<script src="../js/confirm-dialog.js" defer></script>\n  <script src="../js/blocks-course.js" defer></script>\n  '
+def blocks_scripts(course):
+    game = '<script src="../js/blocks-game.js" defer></script>\n  ' if course.get("game") else ""      # before blocks-course.js, which starts the page
+    return '<script src="../js/confirm-dialog.js" defer></script>\n  ' + game + '<script src="../js/blocks-course.js" defer></script>\n  '
 
 
 def bc_section_text(section):
@@ -8070,7 +8204,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('logic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('logic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -8137,6 +8271,7 @@ def main():
     BLOCKSCOURSE.update(load_blocks_course("blocks-course"))
     BLOCKSCOURSE2.update(load_blocks_course("blocks-course-2"))
     BLOCKSCOURSE3.update(load_blocks_course("blocks-course-3"))
+    BLOCKSCOURSE4.update(load_blocks_course("blocks-course-4"))
     NAV_TARGETS.update(topic_targets(lessons, preview))
     OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
     UNIT_LESSON_COUNT.clear()
@@ -8359,14 +8494,14 @@ def main():
             page_count += 1
 
     # Code with Tobbo and Tobbo's Coding Quest: the landing page and one page per built section (content/<slug>).
-    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3):
+    for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4):
         if not bc:
             continue
         slug = bc["slug"]
         write(OUT_DIR / slug / "index.html", render_page(
             template, root="../", title=f"{bc['page_title']} | Compute Lounge", description=bc["description"],
             nav_active=slug, content=blocks_index_content(bc), path=f"{slug}/",
-            extra_head=blocks_json_ld(bc) + blocks_scripts()))
+            extra_head=blocks_json_ld(bc) + blocks_scripts(bc)))
         paths.append(f"{slug}/")
         page_count += 1
         for sec in bc_built(bc):
@@ -8374,7 +8509,7 @@ def main():
             write(OUT_DIR / page, render_page(
                 template, root="../", title=f"{sec['title']}: {bc['title']} Section {sec['number']}, Coding for {bc.get('ages', 'Ages 4 to 5')} | Compute Lounge",
                 description=sec["description"], nav_active=slug, content=blocks_section_content(bc, sec),
-                path=page, share=True, extra_head=blocks_scripts()))
+                path=page, share=True, extra_head=blocks_scripts(bc)))
             paths.append(page)
             page_count += 1
             if sec.get("was"):        # the section's old address: a small page that sends visitors and search engines to the new one

@@ -521,7 +521,19 @@
     power: '<rect x="20" y="30" width="54" height="40" rx="7" fill="#fff" stroke="#6d28d9" stroke-width="6"/><rect x="76" y="42" width="8" height="16" rx="3" fill="#6d28d9"/>' +
       '<path d="M50 32 L34 54 H46 L42 69 L60 46 H48Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>',
     mountain: '<path d="M10 80 L40 28 L58 58 L66 46 L90 80Z" fill="#5b8fc9"/><path d="M40 28 L51 47 L43 44 L37 50 L30 45Z" fill="#fff"/>' +
-      '<rect x="38.5" y="10" width="4" height="20" rx="2" fill="#92400e"/><path d="M42 10 L58 16 L42 22Z" fill="#d93636"/>'
+      '<rect x="38.5" y="10" width="4" height="20" rx="2" fill="#92400e"/><path d="M42 10 L58 16 L42 22Z" fill="#d93636"/>',
+    // Tobbo's Game Workshop: gamepad (You Are in Control), seal, trophy, dice, two switches, toolbox.
+    gamepad: '<path d="M28 34 H72 Q88 34 90 56 Q91 74 80 74 Q74 74 66 62 H34 Q26 74 20 74 Q9 74 10 56 Q12 34 28 34Z" fill="#5b21b6"/>' +
+      '<path d="M27 42 H34 V48 H40 V55 H34 V61 H27 V55 H21 V48 H27Z" fill="#fff"/><circle cx="66" cy="54" r="5" fill="#facc15"/><circle cx="77" cy="46" r="5" fill="#4ade80"/>',
+    seal: '<path d="M8 66 Q14 58 26 62 Q42 64 52 48 Q54 26 70 24 Q86 24 87 38 Q88 50 80 62 Q74 78 52 78 Q30 79 20 72 Q12 78 6 76 Q4 70 8 66Z" fill="#64748b"/>' +
+      '<path d="M58 68 L50 86 Q62 88 70 72Z" fill="#475569"/><path d="M62 46 Q66 62 78 60 Q86 50 87 40 Q78 50 62 46Z" fill="#cbd5e1"/>' +
+      '<circle cx="73" cy="34" r="3.5" fill="#0f172a"/><ellipse cx="86" cy="38" rx="4.5" ry="3.5" fill="#0f172a"/><path d="M80 43 L70 45 M80 46 L71 50" stroke="#0f172a" stroke-width="1.5"/>',
+    trophy: '<path d="M30 18 H70 V40 Q70 60 50 60 Q30 60 30 40Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><path d="M30 24 H18 Q18 44 33 46 M70 24 H82 Q82 44 67 46" stroke="#b45309" stroke-width="5" fill="none"/>' +
+      '<rect x="46" y="60" width="8" height="12" fill="#b45309"/><rect x="32" y="72" width="36" height="10" rx="3" fill="#92400e"/>',
+    dice: '<rect x="22" y="22" width="56" height="56" rx="11" fill="#fff" stroke="#be185d" stroke-width="6"/><g fill="#be185d"><circle cx="37" cy="37" r="5.5"/><circle cx="63" cy="37" r="5.5"/><circle cx="50" cy="50" r="5.5"/>' +
+      '<circle cx="37" cy="63" r="5.5"/><circle cx="63" cy="63" r="5.5"/></g>',
+    switches: '<rect x="18" y="26" width="64" height="20" rx="10" fill="#15803d"/><circle cx="71" cy="36" r="8" fill="#fff"/><rect x="18" y="54" width="64" height="20" rx="10" fill="#64748b"/><circle cx="29" cy="64" r="8" fill="#fff"/>',
+    toolbox: '<path d="M38 36 V26 H62 V36" stroke="#1f2937" stroke-width="6" fill="none"/><rect x="16" y="36" width="68" height="40" rx="5" fill="#d93636"/><rect x="16" y="50" width="68" height="6" fill="#8f1f28"/><rect x="44" y="46" width="12" height="14" rx="2" fill="#fbbf24"/>'
   };
   function stickerSVG(name) {
     return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#fff8e1" stroke="#f59e0b" stroke-width="3"/>' +
@@ -1061,14 +1073,14 @@
     g.hintLevel = 0; g.shown = false; g.tipped = false;
     g.hintBox.hidden = true; g.hintBox.innerHTML = "";
     if (g.hintBtn) g.hintBtn.hidden = !(p.tip || p.solution && !p.kind);       // only puzzles with a tip or a worked answer (not the hello, free path and build puzzles)
-    g.program = fromJSON(p.start);
+    g.program = fromJSON(Array.isArray(p.start) ? p.start : []);      // cards: a starter for each card (below)
     g.target = null;
     // a puzzle with a magic move of the child's own (Tobbo's Coding Quest Section 6: the free path and build-your-own too)
     g.magic = (!p.kind || p.kind === "path" || p.kind === "build") && (p.blocks || []).some(function (b) { return b.indexOf("magic") === 0; });
     g.numbered = g.magic && p.blocks.indexOf("magic-number") >= 0;      // Polar Expedition Section 4: the move takes a number
     g.routine = fromJSON(p.start_routine);
     g.into = "main";
-    g.event = p.kind === "event";
+    g.event = p.kind === "event" || p.kind === "game";      // a game (js/blocks-game.js) has "When I tap" cards too
     g.done = {}; g.ranAs = {};             // event puzzles: which things already did the right thing, and with which code
     if (g.event) {
       g.scripts = scriptsFromJSON(p.start, p.events);
@@ -2823,6 +2835,10 @@
     setTimeout(function () { document.documentElement.classList.remove(cls); }, 500);
   });
   window.addEventListener("afterprint", function () { document.documentElement.classList.remove("bc-printing", "bc-printing-cert"); });
+
+  // Tobbo's Game Workshop: js/blocks-game.js (level 4 pages only) adds game puzzles to the class above.
+  if (window.BlocksGame) window.BlocksGame.install({ Game: Game, rules: API, el: el, wait: wait, words: words, speak: speak, unlockAudio: unlockAudio, SOUND: SOUND,
+    ART: ART, BLOCK_ICON: BLOCK_ICON, BLOCK_NAME: BLOCK_NAME, SRC_NAME: SRC_NAME, sameKind: sameKind, hintChips: hintChips, planWords: planWords });
 
   // ---------- Start ----------
   function start() {
