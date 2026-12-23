@@ -30,7 +30,8 @@
      "mode"    "live" (switches work, the default), "predict" (fixed at "at": {"A": 1, "B": 0}, the lamp shows ? until the question is
                right, then the switches work), "plain" (letters and symbols only, as in an exam paper) or "table" (only the truth table)
      "unnamed" true hides the names on the gates. "mystery": true hides the gates themselves, so the learner has to
-               test them. When the question is right, the gates and the expression are shown
+               test them. When the question is right, the gates and the expression are shown.
+               "opens": true shows them as soon as the switches give X = 1. Leave it out when the question asks for the gate
      "work"    ["A AND B"]: working columns in the truth table, named P, Q, R in this order. The same letter is written at the gate's output
      "order"   as above
    For a table step: "table": { "expr": "A OR B", "given": 1 }. "given" rows are filled in already. "work" adds working columns to fill in,
@@ -1165,12 +1166,17 @@
     var o = JSON.parse(box.getAttribute("data-lb-circuit")), tree = parse(o.expr), inputs = inputsIn(o.expr), mode = o.mode || "live", tt = null, bd = null, work = workList(o.work, inputs);
     box.textContent = "";
     box.classList.add("is-ready");
+    var shown = false;
+    function showGates() { if (!shown) { shown = true; bd.reveal(expression(tree, false)); } }   // once, whichever comes first
     function mark(v) {   // the row that matches the switches
       if (tt) { tt.rows.forEach(function (r) { var on = mode === "live" && inputs.every(function (n) { return r.values[n] === v[n]; }); r.tr.classList.toggle("lg-now", on); if (on) { r.tr.setAttribute("aria-current", "true"); } else { r.tr.removeAttribute("aria-current"); } }); }
     }
     if (mode !== "table") {
       bd = buildBoard(box, { inputs: o.order || inputs, outputs: ["X"], gates: [], wires: o.wires || (mode === "plain" ? "square" : ""), circuit: fromExpression(o.expr, o.order || inputs, ["X"]), mode: mode, at: o.at,
-        unnamed: o.unnamed, mystery: o.mystery, scene: o.scene, work: work, why: gatesIn(tree) > 0 && mode !== "plain", onFlip: mark });
+        unnamed: o.unnamed, mystery: o.mystery, scene: o.scene, work: work, why: gatesIn(tree) > 0 && mode !== "plain", onFlip: function (v) {
+          mark(v);
+          if (o.opens && LE.evaluate(tree, v) === 1) { showGates(); }
+        } });
     }
     if (o.table || mode === "table") {
       tt = truthTable(inputs, outCell(tree, work), "Truth table" + (o.unnamed || o.mystery || mode === "table" ? "" : " for " + expression(tree, false)), work);
@@ -1187,7 +1193,7 @@
       new MutationObserver(function (m, me) {
         if (!step.classList.contains("is-right")) { return; }
         me.disconnect();
-        if (o.mystery) { bd.reveal(expression(tree, false)); return; }
+        if (o.mystery) { showGates(); return; }
         mode = "live";
         bd.setMode("live");
         mark(bd.values());
