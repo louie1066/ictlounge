@@ -1134,7 +1134,7 @@
     if (g.event) {
       p.events.forEach(function (src) {
         var t = g.srcEl[src];
-        if (src === "pip" || !t) return;
+        if (src === "pip" || !t || g.lesson && src !== g.childTaps) return;      // a lesson: only the thing the child is asked to tap
         t.classList.add("bc-tappable");
         t.setAttribute("role", "button");
         t.tabIndex = 0;
@@ -1150,7 +1150,7 @@
     g.pip.type = "button";
     g.pip.setAttribute("aria-label", "Tobbo the Penguin");
     g.srcEl.pip = g.pip;
-    var tapPip = p.kind === "hello" || (g.event && p.events.indexOf("pip") >= 0);
+    var tapPip = p.kind === "hello" || (g.event && (g.lesson ? g.childTaps === "pip" : p.events.indexOf("pip") >= 0));
     g.pip.tabIndex = tapPip ? 0 : -1;
     g.pip.classList.toggle("bc-tappable", g.event && tapPip);
     if (g.event && tapPip) g.pip.setAttribute("aria-label", "Tobbo the Penguin. Tap to run Tobbo's code.");
@@ -2004,7 +2004,7 @@
   // Hint 1: the next block to use (and that block in the palette wiggles). Hint 2: the whole plan in pictures and words.
   // Then the box offers "Show me the answer", which puts the answer in Tobbo's code for 1 star.
   Game.prototype.hint = function () {
-    var g = this, p = g.puzzle(), answer = fromJSON(p.solution), mine = fromJSON(p.routine);
+    var g = this, p = g.puzzle(), answer = g.event ? [] : fromJSON(p.solution), mine = fromJSON(p.routine);
     var own = g.magic && (!g.routine.length || (g.numbered && JSON.stringify(g.routine) !== JSON.stringify(mine)));     // a magic move puzzle: the move comes first
     var list = own ? mine : answer, have = own ? g.routine : g.program, k = 0;
     SOUND.tap();
@@ -2061,12 +2061,13 @@
   Game.prototype.startLesson = function (i) {
     var g = this;
     g.load(i, true);
-    var own = g.data.puzzles[i].lesson, picks = flatten(fromJSON(own.program)).some(function (s) { return s.op === "gift"; });
+    var own = g.data.puzzles[i].lesson, picks = !own.events && flatten(fromJSON(own.program)).some(function (s) { return s.op === "gift"; });
     g.lesson = Object.assign({ blocks: picks ? ["gift"] : [] }, own);       // a lesson with the pick up block: Tobbo only picks up when told
     g.root.classList.add("bc-app--lesson");
     g.strip.setAttribute("inert", "");
     g.teach.hidden = false;
-    g.event = g.path = g.reveal = false;
+    g.event = !!own.events;                              // a lesson about "When I tap" cards has its own cards
+    g.path = g.reveal = false;
     g.magic = g.numbered = !!g.lesson.routine;           // a lesson about my move shows the pink box too
     g.root.classList.toggle("bc-app--lesson-small", g.magic || g.power || FIRST);      // CSS: tighter boxes and a smaller map on phones, so all of it is on screen
     g.root.classList.toggle("bc-app--lesson-row", g.lesson.rows === 1);       // a map of one row can be as wide as the screen
@@ -2084,7 +2085,7 @@
     var g = this;
     g.quiet();
     g.point("");
-    g.lesson = null;
+    g.lesson = null; g.childTaps = "";
     g.root.classList.remove("bc-app--lesson", "bc-app--lesson-small", "bc-app--lesson-row");
     g.strip.removeAttribute("inert");
     g.teach.hidden = true;
@@ -2153,6 +2154,7 @@
   };
 
   // The part of the code a step points at: "0" is the block at path 0, "0:ask" its question, "0:times" its number, "0:yes" and "0:no" its boxes.
+  // "pip" or "bell" is that thing's card ("pip.0" its first block).
   // "m" is the pink box ("m.0" its first block, "m:number" its number), "main" is Tobbo's code box and "power" is the power box.
   Game.prototype.point = function (where) {
     var g = this;
@@ -2160,7 +2162,7 @@
     if (!where) return;
     if (where === "power") { g.counter.classList.add("bc-point"); return; }
     var bit = where.split(":"), card = { m: "routine", main: "main" }[bit[0]];
-    var box = g.strip.querySelector(card ? '[data-card="' + card + '"]' : '[data-path="' + bit[0] + '"]');
+    var box = g.strip.querySelector(card ? '[data-card="' + card + '"]' : '[data-path="' + bit[0] + '"], .bc-event[data-src="' + bit[0] + '"]');
     var part = { number: ".bc-move-num", ask: ".bc-asks", times: ".bc-loop-count", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
     if (box && part) box = box.querySelector(part);
     if (box) box.classList.add("bc-point");
@@ -2179,9 +2181,11 @@
     var g = this, L = g.lesson, s = L.steps[n], last = n === L.steps.length - 1;
     g.quiet();
     g.map = s.map || 0;
+    g.childTaps = s["try"] ? s.tap : "";                 // "try": the child taps this thing ("tap") on the snow
     g.drawBoard();
     g.setCounter(g.puzzle().power || 0);
-    g.program = fromJSON(s.program || L.program);        // a step can show another program: the long way first, then the short way
+    if (g.event) { g.scripts = scriptsFromJSON(s.program || L.program, L.events); g.done = {}; g.current = ""; }
+    g.program = g.event ? [] : fromJSON(s.program || L.program);        // a step can show another program: the long way first, then the short way
     g.drawStrip();
     g.point(s.point);
     g.teach.innerHTML = "";
@@ -2208,7 +2212,7 @@
       return g.read(msg).then(function () {
         if (id !== g.runId) return;
         g.point("");
-        return g.animate(p, simulate(p, g.program, g.routine));
+        return g.event ? g.tapCard(s.tap) : g.animate(p, simulate(p, g.program, g.routine));
       }).then(function () {
         if (id !== g.runId) return;
         g.light(null);
@@ -2236,10 +2240,50 @@
       });
       g.teach.appendChild(answers);
       g.lessonTell(s.say);
+    } else if (s["try"]) {                               // the child taps; Next comes after the first tap, and more taps are fine
+      next.hidden = true;
+      g.srcEl[s.tap].classList.add("bc-point");
+      g.lessonTell(s.say);
+      var busy = false;
+      g.onTap = function () {
+        if (busy) return;
+        busy = true;
+        g.quiet();
+        var id = g.runId;
+        g.tapCard(s.tap).then(function () {
+          busy = false;
+          if (id !== g.runId) return;
+          g.light(null);
+          SOUND.pick();
+          next.hidden = false;
+          g.lessonTell(s.end);
+        });
+      };
     } else if (s.run) show(s.say);
     else g.lessonTell(s.say);
     g.teach.appendChild(row);
     if (!next.hidden) next.focus({ preventScroll: true });
+  };
+
+  // A lesson about "When I tap" cards: a ring shows the tap, then that thing's card lights up and runs. Tobbo says each block.
+  Game.prototype.tapCard = function (src) {
+    var g = this, id = g.runId, ring = el("span", "bc-tap-ring", TAP_ICON), chain;
+    g.srcEl[src].appendChild(ring);
+    if (g.childTaps) chain = g.pause(300);               // the child's own tap: no need to say it
+    else { SOUND.tap(); g.lessonTell("Tap!"); chain = g.read("Tap!"); }
+    chain = chain.then(function () {
+      ring.remove();
+      if (id === g.runId) g.strip.querySelector('[data-src="' + src + '"]').classList.add("is-target");
+    });
+    flatten(g.scripts[src], src).forEach(function (step) {
+      chain = chain.then(function () {
+        if (id !== g.runId) return;
+        g.light(step);
+        g.lessonTell(BLOCK_NAME[step.op] + ".");
+        return g.act(step.op);
+      });
+    });
+    return chain;
   };
 
   // "What do these blocks do?": every block of this puzzle with its meaning (tap one to hear it), and the lessons so far.
@@ -2452,6 +2496,7 @@
   Game.prototype.fire = function (src) {
     var g = this, p = g.puzzle();
     unlockAudio();
+    if (g.lesson) { if (src === g.childTaps) g.onTap(); return; }
     if (g.running || !g.event || p.events.indexOf(src) < 0) return;
     if (g.current !== src || g.target) { g.current = src; g.program = g.scripts[src]; g.target = null; g.drawStrip(); }
     var script = g.scripts[src], result = simulateEvent(p, src, script);

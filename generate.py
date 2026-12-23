@@ -4643,9 +4643,42 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
 
 
+def bc_check_lesson_steps(lesson, maps, where, pictures):
+    """Each step has words and a map that exists; a question has answers (words or pictures), right, yes and no."""
+    for n, step in enumerate(lesson["steps"], 1):
+        if not step.get("say") or not 0 <= step.get("map", 0) < len(maps):
+            raise SystemExit(f"{where} lesson step {n}: needs \"say\", and a map that exists")
+        if "ask" in step and not (len(step["ask"]) >= 2 and 0 <= step.get("right", -1) < len(step["ask"]) and step.get("yes") and step.get("no")):
+            raise SystemExit(f"{where} lesson step {n}: a question needs 2 or more answers, right, yes and no")
+        for a in step.get("ask", []):         # an answer is words, or a picture: {"dots": 3} or {"block": "up"}
+            if not (isinstance(a, str) or set(a) == {"dots"} and a["dots"] in range(1, 11) or set(a) == {"block"} and a["block"] in pictures):
+                raise SystemExit(f"{where} lesson step {n}: answer {a!r} is not words, dots (1 to 10) or one of the blocks {sorted(pictures)}")
+
+
+def bc_check_event_lesson(lesson, where):
+    """A lesson about "When I tap" cards (Code with Tobbo Section 5). "events" and "program" are the cards, one map, and "tap" is the
+    thing that is tapped: by Tobbo ("run"), after a question ("ask"), or by the child ("try")."""
+    if not (lesson.get("title") and lesson.get("steps") and lesson.get("events")) or "boards" in lesson:
+        raise SystemExit(f"{where}: a lesson about cards needs a title, steps and events, and has one map")
+    bc_check_lesson_steps(lesson, [lesson], where, set(BC_ACTIONS))
+    places = [lesson["pip"]] + [t["at"] for t in lesson.get("things", [])] + ([lesson["tree"]] if lesson.get("tree") else [])
+    if len({tuple(p) for p in places}) != len(places) or not all(0 <= x < lesson["cols"] and 0 <= y < lesson["rows"] for x, y in places):
+        raise SystemExit(f"{where} lesson: something is outside the grid or on top of something else")
+    for n, step in enumerate(lesson["steps"], 1):
+        cards = step.get("program", lesson["program"])
+        bc_check_event_puzzle({**lesson, "blocks": sorted({b for blocks in cards.values() for b in blocks}), "solution": cards}, f"{where} lesson step {n}")
+        acts = [k for k in ("run", "try", "ask") if k in step]
+        if len(acts) > 1 or bool(acts) != ("tap" in step) or acts and (step["tap"] not in lesson["events"] or not step.get("end")):
+            raise SystemExit(f"{where} lesson step {n}: run, try or ask (only one) needs \"tap\" (a thing in \"events\") and \"end\"")
+        if step.get("point") and step["point"].split(".")[0] not in lesson["events"]:
+            raise SystemExit(f"{where} lesson step {n}: \"point\" is a card or a block in it, like pip or pip.0")
+
+
 def bc_check_lesson(puzzle, where):
     """A puzzle's "lesson" (Tobbo's Polar Expedition: "Watch Tobbo" before the puzzle). Its program must work on every map a step shows."""
     lesson = puzzle["lesson"]
+    if puzzle.get("kind") == "event":
+        return bc_check_event_lesson(lesson, where)
     if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3) or (lesson.get("facing") in BC_CLOCK) != bool(puzzle.get("facing")):
         raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards, and facing when the puzzle has it")
     if lesson.get("tell") not in (None, "turns", "repeat", "until", "move", "power"):
@@ -4661,14 +4694,7 @@ def bc_check_lesson(puzzle, where):
     if any(("gift" in bc_used(p)) != ("gift" in bc_used(program)) and not step.get("oops") or bc_uses_magic(p) and not routine for p, step in zip(programs, lesson["steps"])):
         raise SystemExit(f"{where}: a step's own program uses pick up when the lesson's program does, and only then")
     maps = bc_boards({**lesson, "blocks": sorted(bc_used(program))})
-    for n, step in enumerate(lesson["steps"], 1):
-        if not step.get("say") or not 0 <= step.get("map", 0) < len(maps):
-            raise SystemExit(f"{where} lesson step {n}: needs \"say\", and a map that exists")
-        if "ask" in step and not (len(step["ask"]) >= 2 and 0 <= step.get("right", -1) < len(step["ask"]) and step.get("yes") and step.get("no")):
-            raise SystemExit(f"{where} lesson step {n}: a question needs 2 or more answers, right, yes and no")
-        for a in step.get("ask", []):         # an answer is words, or a picture: {"dots": 3} or {"block": "up"}
-            if not (isinstance(a, str) or set(a) == {"dots"} and a["dots"] in range(1, 11) or set(a) == {"block"} and a["block"] in {*BC_MOVES, "gift"}):
-                raise SystemExit(f"{where} lesson step {n}: answer {a!r} is not words, dots (1 to 10), an arrow block or pick up")
+    bc_check_lesson_steps(lesson, maps, where, {*BC_MOVES, "gift"})
     for n, board in enumerate(maps, 1):
         places = [board["pip"]] + board["presents"] + ([board["tree"]] if board["tree"] else []) + [t["at"] for t in board["things"]]
         if len({tuple(p) for p in places}) != len(places) or not all(0 <= x < lesson["cols"] and 0 <= y < lesson["rows"] for x, y in places):
