@@ -135,7 +135,7 @@
       if (n.a !== "") { var z = n.z; n.a = headText(cells, colOf(cells, t, n.a), t.head); n.z = headText(cells, colOf(cells, t, z), t.head); }
       return print(n);
     });
-    if (!why) {
+    if (!why && (inT || !(typeof window !== "undefined" ? window.ExcelArrays : globalThis.ExcelArrays))) {   // outside a table, a whole column spills (js/excel-arrays.js)
       var bad = null, look = function (n, inCall) {
         if (!n || bad) { return; }
         if (n.type === "sref" && !inCall && resolve(n, names, here).type === "range") { bad = n; }
@@ -518,7 +518,7 @@
     };
   }
 
-  var api = { use: function (lib) { X = lib; }, start: start, token: token, resolve: resolve, tidy: tidy, typed: typed, apply: apply, said: function () { return said; }, parseLine: parseLine, checks: CHECKS, check: check, attach: attach, list: list, print: print };
+  var api = { use: function (lib) { X = lib; }, start: start, token: token, resolve: resolve, tidy: tidy, typed: typed, apply: apply, said: function () { return said; }, parseLine: parseLine, checks: CHECKS, check: check, attach: attach, list: list, print: print, at: at };
   if (typeof window !== "undefined") { window.ExcelTables = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

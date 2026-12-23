@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Before and after. The word ask is in D5, so D2 shows #SPILL!. When D5 is empty, the answers fill D2 to D6</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A spill needs empty cells</text>
+  <rect x="20" y="60" width="290" height="402" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="165" y="98" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D5 is not empty</text>
+  <rect x="105" y="116" width="130" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="152.75" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">#SPILL!</text>
+  <rect x="105" y="172" width="130" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="208.75" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="105" y="228" width="130" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="264.75" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="105" y="284" width="130" height="56" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="320.75" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">ask</text>
+  <rect x="105" y="340" width="130" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="170.0" y="376.75" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="105" y="116" width="130" height="280" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray='12 8'/>
+  <text x="165" y="440" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ no answers</text>
+  <text x="94" y="152" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D2</text>
+  <text x="94" y="208" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D3</text>
+  <text x="94" y="264" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D4</text>
+  <text x="94" y="320" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D5</text>
+  <text x="94" y="376" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D6</text>
+  <rect x="330" y="60" width="290" height="402" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="475" y="98" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D5 is empty</text>
+  <rect x="415" y="116" width="130" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="480.0" y="152.75" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">36</text>
+  <rect x="415" y="172" width="130" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="480.0" y="208.75" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">30</text>
+  <rect x="415" y="228" width="130" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="480.0" y="264.75" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">40</text>
+  <rect x="415" y="284" width="130" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="480.0" y="320.75" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">10</text>
+  <rect x="415" y="340" width="130" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="480.0" y="376.75" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">80</text>
+  <rect x="415" y="116" width="130" height="280" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <text x="475" y="440" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ five answers</text>
+  <text x="404" y="152" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D2</text>
+  <text x="404" y="208" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D3</text>
+  <text x="404" y="264" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D4</text>
+  <text x="404" y="320" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D5</text>
+  <text x="404" y="376" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">D6</text>
+</svg>

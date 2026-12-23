@@ -5982,7 +5982,8 @@ EXCELCOURSE2 = {}
 EXCELCOURSE3 = {}
 # Excel Expert "for Professionals" (/excel-expert/, 23 Dec 2026): the same player and engine, for the topics of the Excel Expert exam (MO-211) and tools for
 # work. Its pages also load js/excel-tables.js (Excel Tables and structured references: "adv": ["tables"], "tables": {...}; see the top of that file)
-# js/excel-entry.js (Fill Series, Flash Fill, number format codes and the Rules Manager) and js/excel-team.js (links, calculation, edit ranges, Consolidate).
+# js/excel-entry.js (Fill Series, Flash Fill, number format codes and the Rules Manager) js/excel-team.js (links, calculation, edit ranges, Consolidate) and js/excel-arrays.js
+# (formulas that work on whole ranges and spill, D2# and FILTER).
 EXCELCOURSE4 = {}
 # Word Basic "Word Processing for Beginners" (/word-course/, 22 Dec 2026): the same lesson player with "lang" "word". Code steps are pages to
 # type on (js/word-course.js): "doc" gives the starting paragraphs, "solution" is the finished page (one line for each paragraph), and checks
@@ -6123,8 +6124,9 @@ SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note
                     "goal_seek",   # Section 9: see js/excel-goalseek.js
                     "table", "uses_table",   # Excel Expert, Section 1: see js/excel-tables.js
                     "rules", "coloured",   # Excel Expert, Section 1: see js/excel-entry.js
-                    "uses_link", "calc_mode", "calculated", "edit_ranges", "sheet_password", "consolidated"}   # Excel Expert, Section 2: see js/excel-team.js
-SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules", "import", "split", "dups", "pvals", "replace", "hide", "outline", "subt", "pivot", "charts", "goalseek", "tables", "series", "flash", "codes", "manage", "links", "calc", "ranges", "consol"}   # Excel Advanced: see js/excel-advanced.js, js/excel-pivot.js and js/excel-charts.js
+                    "uses_link", "calc_mode", "calculated", "edit_ranges", "sheet_password", "consolidated",   # Excel Expert, Section 2: see js/excel-team.js
+                    "spills", "uses_spill", "if_empty"}   # Excel Expert, Section 3: see js/excel-arrays.js
+SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules", "import", "split", "dups", "pvals", "replace", "hide", "outline", "subt", "pivot", "charts", "goalseek", "tables", "series", "flash", "codes", "manage", "links", "calc", "ranges", "consol", "arrays"}   # Excel Advanced: see js/excel-advanced.js, js/excel-pivot.js and js/excel-charts.js
 SHEET_CHECK_TYPES |= SHEET_ADV_CHECKS
 SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
@@ -6357,7 +6359,7 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
-                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation", "values", "shown", "unlocked", "input_message", "no_formulas", "uses_table", "coloured", "calculated") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
+                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation", "values", "shown", "unlocked", "input_message", "no_formulas", "uses_table", "coloured", "calculated", "spills") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
                                if check["type"] in ("sorted", "filtered") else r"[A-Z]{1,2}[1-9]\d?")
                     if check["type"] == "chart":
                         kinds = [check["kind"]] if isinstance(check.get("kind"), str) else check.get("kind", [])
@@ -7825,7 +7827,7 @@ def pc_scripts(course):
     runner = ('<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else   # JavaScript Basic: runs the code safely
               '<script src="../js/sql-run.js" defer></script>\n  ' if course["lang"] == "sql" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in MD_SCRIPTS) if course["lang"] == "md" else   # Markdown Basic: the converter and its add-ons
-              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
+              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
               '<script src="../js/logic-expression.js" defer></script>\n  ' if course["lang"] == "logic" else
               '<script src="../js/word-course.js" defer></script>\n  ' if course["lang"] == "slides" else "")   # SQL Basic: SQLite in a worker
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
