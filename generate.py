@@ -4730,8 +4730,8 @@ def bc_check_lesson(puzzle, where):
         return bc_check_event_lesson(lesson, where)
     if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3) or (lesson.get("facing") in BC_CLOCK) != bool(puzzle.get("facing")):
         raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards, and facing when the puzzle has it")
-    if lesson.get("tell") not in (None, "turns", "repeat", "until", "move", "power"):
-        raise SystemExit(f"{where}: a lesson's \"tell\" is turns, repeat, until, move or power")
+    if lesson.get("tell") not in (None, "turns", "repeat", "count", "until", "move", "power"):
+        raise SystemExit(f"{where}: a lesson's \"tell\" is turns, repeat, count, until, move or power")
     program = bc_program(lesson["program"], where)
     routine = bc_program(lesson.get("routine", []), where, routine=True)      # a lesson about my move with a number
     if bool(routine) != ("magic-number" in bc_used(program)) or bc_uses_if(routine):
