@@ -13,6 +13,7 @@
       "start": [{ "repeat": 3, "do": ["magic"] }, "right"],
       "start_routine": ["up", "right", "gift"],
       "say": "Help Tobbo load Santa's sleigh! Each {gift} is up one, then right two. The magic move is not quite right. Fix it, then press Go.",
+      "tip": "Look at the first {gift}. Tobbo goes up 1, then right 2. Count the right arrows in the pink box. One is missing, and it goes before pick up.",
       "win": "You fixed the magic move! Every {gift} is on the sleigh."
     },
     {
@@ -25,6 +26,7 @@
       "solution": [{ "repeat": 3, "do": ["magic"] }],
       "routine": ["right", "right", "down", "down"],
       "say": "Draw a picture in the snow! First make your own magic move. Then use it in Tobbo's code with a repeat. Tobbo leaves footprints. Then press Go.",
+      "tip": "Try a small magic move first, like right, right, down. Then put the magic move in a repeat block, and Tobbo draws it again and again.",
       "win": "Look at Tobbo's footprints! Your magic move made a picture."
     },
     {
@@ -43,6 +45,7 @@
       "routine": ["up", "right"],
       "say": "Make a sleigh run for a grown-up! Tap the {gift}, then tap the snow. Add snowmen too. Then tap Ready.",
       "solve": "Great! Now a grown-up makes Tobbo's code. They can make a magic move too. You can help! Then press Go.",
+      "tip": "Look for steps that Tobbo does again and again, like up and right. Put those in the pink box. Then use the magic move in a repeat block.",
       "win": "Sleigh run done! You are a great puzzle maker!"
     },
     {
@@ -60,6 +63,7 @@
       "start": [{ "repeat": 7, "do": ["right", "magic"] }],
       "start_routine": ["down", "gift", "up"],
       "say": "Santa's last run! Tobbo goes along the top row. Tobbo only goes down when there is a {gift} below. Use an if block with the magic move. The code must work on both maps.",
+      "tip": "Tobbo goes down at every square, even when nothing is there! Take away the magic move. Add an if block that looks down, and put the magic move inside it.",
       "win": "Both maps work! Santa's sleigh run is done."
     },
     {
@@ -72,6 +76,7 @@
       "solution": [{ "repeat": 3, "do": ["magic"] }],
       "routine": ["right", "right", "down", "down"],
       "say": "This is your snow picture code. Coders write it like this, in real code. Press Go and watch each line light up.",
+      "tip": "Each line of real code is one of your blocks. The lines under my move are the blocks from your pink box. To find an arrow, look for its word.",
       "win": "Yes! You can read real code. You are a coder!"
     }
   ],

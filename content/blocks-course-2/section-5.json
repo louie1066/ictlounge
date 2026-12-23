@@ -1,6 +1,153 @@
 {
  "puzzles": [
   {
+   "id": "count-1a",
+   "cols": 4,
+   "rows": 1,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "count": "gift",
+   "blocks": [
+    "right",
+    "gift",
+    "count"
+   ],
+   "solution": [
+    "right",
+    "gift",
+    "count",
+    "right",
+    "right",
+    "gift",
+    "count"
+   ],
+   "start": [
+    "right",
+    "gift",
+    "count",
+    "right",
+    "right",
+    "gift"
+   ],
+   "say": "Tobbo picks up 2, but only counts 1. Oops! Put one more add one block at the end, so the counter says 2.",
+   "tip": "Tobbo does not count by magic. After each pick up, Tobbo needs an add one block.",
+   "win": "Pick up, add one. Pick up, add one. The counter says 2!",
+   "lesson": {
+    "title": "Add one",
+    "tell": "count",
+    "cols": 4,
+    "rows": 1,
+    "pip": [
+     0,
+     0
+    ],
+    "count": "gift",
+    "boards": [
+     {
+      "presents": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     },
+     {
+      "presents": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     }
+    ],
+    "program": [
+     "right",
+     "gift",
+     "count",
+     "right",
+     "gift",
+     "count"
+    ],
+    "steps": [
+     {
+      "say": "The counter box shows a number. Watch it when Tobbo picks up.",
+      "point": "counter",
+      "program": [
+       "right",
+       "gift",
+       "right",
+       "gift"
+      ],
+      "run": true,
+      "oops": true,
+      "end": "Oops! Tobbo picked up 2, but the counter still says 0."
+     },
+     {
+      "say": "This is the add one block. It makes the counter go up by 1.",
+      "point": "2"
+     },
+     {
+      "say": "So after each pick up, Tobbo adds one. Watch the counter now!",
+      "run": true,
+      "end": "Tobbo picked up 2, and the counter says 2!"
+     },
+     {
+      "say": "Now add one is in a repeat block. What will the counter say at the end?",
+      "program": [
+       {
+        "repeat": 3,
+        "do": [
+         "right",
+         "gift",
+         "count"
+        ]
+       }
+      ],
+      "map": 1,
+      "ask": [
+       {
+        "dots": 1
+       },
+       {
+        "dots": 2
+       },
+       {
+        "dots": 3
+       }
+      ],
+      "right": 2,
+      "no": "Tobbo adds one every time the repeat goes round. Look at the repeat number.",
+      "yes": "Yes! Tobbo adds one 3 times, so the counter says 3. Watch!",
+      "end": "The repeat did the counting for us. Now you try!"
+     }
+    ]
+   }
+  },
+  {
    "id": "count-1",
    "cols": 7,
    "rows": 2,
@@ -45,13 +192,13 @@
     "right",
     "right",
     "gift",
+    "count",
     "right",
-    "right",
-    "gift",
     "right",
     "gift"
    ],
-   "say": "New block! The add one block makes the counter go up by one. Each time Tobbo picks up a {gift}, add one. Then the counter shows how many Tobbo has.",
+   "say": "Tobbo counted the first {gift}. Now finish the code. Each time Tobbo picks up a {gift}, add one. The counter must say 3 at the end.",
+   "tip": "Tobbo has just picked up the second one, so add one now. Then walk 1 step to the last one, pick up and add one again.",
    "win": "Well counted! The counter says 3, and Tobbo has 3."
   },
   {
@@ -111,7 +258,263 @@
     }
    ],
    "say": "Tobbo picks up a {gift} 5 times. Put an add one block inside the repeat, so the counter counts each one.",
+   "into": 0,
+   "tip": "Add one goes inside the repeat block, after pick up. Then Tobbo adds one every time the repeat goes round.",
    "win": "Super! The repeat counted to 5 for you."
+  },
+  {
+   "id": "count-3a",
+   "cols": 5,
+   "rows": 4,
+   "pip": [
+    0,
+    3
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "tree": [
+      4,
+      1
+     ]
+    },
+    {
+     "presents": [
+      [
+       2,
+       3
+      ]
+     ],
+     "tree": [
+      4,
+      2
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "repeat",
+    "if-gift",
+    "count",
+    "repeat-counter"
+   ],
+   "solution": [
+    {
+     "repeat": 4,
+     "do": [
+      {
+       "if": "right",
+       "see": "gift",
+       "do": [
+        "count"
+       ]
+      },
+      "right"
+     ]
+    },
+    {
+     "repeat": "counter",
+     "do": [
+      "up"
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 4,
+     "do": [
+      {
+       "if": "right",
+       "see": "gift",
+       "do": [
+        "count"
+       ]
+      },
+      "right"
+     ]
+    },
+    {
+     "repeat": "counter",
+     "do": []
+    }
+   ],
+   "say": "Tobbo counts on the way. Then the repeat counter block uses the number, but it is empty! Fill it, so Tobbo goes up to the {home}.",
+   "tip": "Tap the plus in the repeat counter block, then tap the up arrow. One arrow is enough, because the counter says how many times.",
+   "win": "Tobbo went up 2 on Map 1 and up 1 on Map 2. The counter knew how many!",
+   "lesson": {
+    "title": "Repeat counter",
+    "tell": "count",
+    "brief": true,
+    "cols": 4,
+    "rows": 3,
+    "pip": [
+     0,
+     2
+    ],
+    "boards": [
+     {
+      "presents": [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "tree": [
+       3,
+       0
+      ]
+     },
+     {
+      "presents": [
+       [
+        2,
+        2
+       ]
+      ],
+      "tree": [
+       3,
+       1
+      ]
+     },
+     {
+      "presents": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "tree": [
+       3,
+       0
+      ]
+     }
+    ],
+    "program": [
+     {
+      "repeat": 3,
+      "do": [
+       {
+        "if": "right",
+        "see": "gift",
+        "do": [
+         "count"
+        ]
+       },
+       "right"
+      ]
+     },
+     {
+      "repeat": "counter",
+      "do": [
+       "up"
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "say": "Tobbo counts on the way. Then a repeat block goes up 2.",
+      "program": [
+       {
+        "repeat": 3,
+        "do": [
+         {
+          "if": "right",
+          "see": "gift",
+          "do": [
+           "count"
+          ]
+         },
+         "right"
+        ]
+       },
+       {
+        "repeat": 2,
+        "do": [
+         "up"
+        ]
+       }
+      ],
+      "run": true,
+      "end": "The counter says 2, and Tobbo went up 2. It works on this map!"
+     },
+     {
+      "say": "Here is a new map. Tobbo counts 1 this time. Watch the same code.",
+      "program": [
+       {
+        "repeat": 3,
+        "do": [
+         {
+          "if": "right",
+          "see": "gift",
+          "do": [
+           "count"
+          ]
+         },
+         "right"
+        ]
+       },
+       {
+        "repeat": 2,
+        "do": [
+         "up"
+        ]
+       }
+      ],
+      "map": 1,
+      "run": true,
+      "oops": true,
+      "end": "Oops! That is too far. The counter says 1, but the repeat block says 2."
+     },
+     {
+      "say": "This is the repeat counter block. It uses the number in the counter box.",
+      "map": 1,
+      "point": "1"
+     },
+     {
+      "say": "Watch! First Tobbo counts. Then Tobbo goes up that many times.",
+      "map": 1,
+      "run": true,
+      "end": "The counter said 1, so Tobbo went up 1 time!"
+     },
+     {
+      "say": "The code is the same, but the map is new. How many times will Tobbo go up?",
+      "map": 2,
+      "ask": [
+       {
+        "dots": 1
+       },
+       {
+        "dots": 3
+       },
+       {
+        "dots": 2
+       }
+      ],
+      "right": 2,
+      "no": "Count what Tobbo will pick up on the way. The counter will say that number.",
+      "yes": "Yes! Tobbo counts 2, so Tobbo goes up 2 times. Watch!",
+      "end": "One code works on all the maps. Now you try!"
+     }
+    ]
+   }
   },
   {
    "id": "count-3",
@@ -207,7 +610,8 @@
      ]
     }
    ],
-   "say": "New block! The repeat counter block repeats as many times as the counter says. Tobbo counts each {gift}. Put an up arrow in a repeat counter block to go up to the {home}.",
+   "say": "Now you add the repeat counter block. Tobbo counts each {gift} on the way. Then Tobbo must go up to the {home}, as many times as the counter says.",
+   "tip": "Tap the repeat counter block to put it at the end of the code. Then put one up arrow inside it.",
    "win": "Brilliant! Tobbo went up as many squares as the counter said, on both maps."
   },
   {
@@ -301,8 +705,8 @@
        "do": [
         "down",
         "gift",
-        "count",
-        "up"
+        "up",
+        "count"
        ]
       }
      ]
@@ -331,8 +735,108 @@
      ]
     }
    ],
-   "say": "Tobbo picks up each {gift} below. Add one each time. Then use the repeat counter block to go up to the {home}. Make it work on all 3 maps.",
+   "say": "Tobbo picks up each {gift} below, but does not count. Add one each time. Then use the repeat counter block to go up to the {home}. Make it work on all 3 maps.",
+   "tip": "Tobbo only counts when Tobbo picks up, so add one goes inside the if block, at the end. Tap the big plus at the end before you add the repeat counter block.",
    "win": "Great counting! The counter told Tobbo how far to go."
+  },
+  {
+   "id": "count-5a",
+   "cols": 5,
+   "rows": 4,
+   "pip": [
+    0,
+    3
+   ],
+   "boards": [
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        2,
+        2
+       ]
+      }
+     ],
+     "tree": [
+      4,
+      1
+     ]
+    },
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        3,
+        2
+       ]
+      }
+     ],
+     "tree": [
+      4,
+      2
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "repeat",
+    "if-snowman",
+    "count",
+    "repeat-counter"
+   ],
+   "solution": [
+    {
+     "repeat": 4,
+     "do": [
+      "right",
+      {
+       "if": "up",
+       "see": "snowman",
+       "do": [
+        "count"
+       ]
+      }
+     ]
+    },
+    {
+     "repeat": "counter",
+     "do": [
+      "up"
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 4,
+     "do": [
+      "right",
+      {
+       "if": "up",
+       "see": "snowman",
+       "do": []
+      }
+     ]
+    },
+    {
+     "repeat": "counter",
+     "do": [
+      "up"
+     ]
+    }
+   ],
+   "say": "A counter can count snowmen too! The if block looks up. If there is a snowman above Tobbo, add one. Fill the if block.",
+   "tip": "Tap the plus in the if block, then tap add one. Tobbo does not walk to the snowman. Tobbo only counts it.",
+   "win": "You counted the snowmen! Then Tobbo used the number to go up."
   },
   {
    "id": "count-5",
@@ -454,7 +958,8 @@
     }
    ],
    "start": [],
-   "say": "Now count the snowmen! Tobbo walks to the right. If a snowman is above Tobbo, add one. Then go up as many squares as the counter says.",
+   "say": "Now you make all the code. Tobbo walks to the right. If a snowman is above Tobbo, add one. Then go up as many squares as the counter says.",
+   "tip": "Make two parts. First a repeat: walk right, then an if block that looks up, with add one inside. After it, a repeat counter block with an up arrow.",
    "win": "Snow-tastic! A counter can count anything, even snowmen."
   },
   {
@@ -551,13 +1056,22 @@
      ]
     }
    ],
-   "start": [],
-   "say": "Big finish! Pick up each {gift} below and count it. Then go up and left, as many times as the counter says, to get to the {home}.",
+   "start": [
+    {
+     "repeat": 6,
+     "do": [
+      "right"
+     ]
+    }
+   ],
+   "say": "Big finish! Tobbo walks along the path. Pick up each {gift} below and count it. Then go up and left, as many times as the counter says, to get to the {home}.",
+   "into": 0,
+   "tip": "The if block goes in the repeat and looks down. Put four blocks in it: down, pick up, add one, up. Then the repeat counter block comes last, with up and left inside.",
    "win": "You did it! One code, 3 maps. You are a counting coder!"
   }
  ],
  "grownups": {
-  "learn": "Now your child's code can count. The counter is a box with a number in it. The add one block makes the number go up by one, so Tobbo can count each present (or snowman) Tobbo finds. The repeat counter block then uses that number: it repeats as many times as the counter says. Each map has a different number of things, so the same code walks a different distance on each map. Coders call a box that keeps a number a variable.",
+  "learn": "Now your child's code can count. The counter is a box with a number in it. The add one block makes the number go up by one, so Tobbo can count each present (or snowman) Tobbo finds. The repeat counter block then uses that number: it repeats as many times as the counter says. Each map has a different number of things, so the same code walks a different distance on each map. Coders call a box that keeps a number a variable. The section has two short \"Watch Tobbo\" lessons. In the first, Tobbo picks things up but the counter stays at 0, so your child sees why the add one block is needed. In the second, a repeat block with a fixed number works on one map and goes wrong on the next, and the repeat counter block puts it right.",
   "words": [
    [
     "Variable",
@@ -577,6 +1091,7 @@
    ]
   ],
   "help": [
+   "Watch the lessons together. Ask \"What does the counter say now?\" To see them again, tap \"What do these blocks do?\"",
    "Before pressing Go, count the presents on each map together, then guess what the counter will say.",
    "Watch the counter box above the snow. It goes up by one and Tobbo says the number.",
    "When the repeat counter block starts, the counter box glows and Tobbo says how many times it will repeat.",

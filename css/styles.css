@@ -9486,6 +9486,7 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-app--lesson .bc-if-pic { width: 34px; height: 34px; }
 .bc-app--lesson .bc-if-way { width: 32px; height: 32px; }
 @media (max-width: 420px) { .bc-app--lesson-small .bc-if:not(.bc-if--else) > .bc-loop-body > .bc-block:not(.bc-block--mini) { width: 60px; height: 60px; } }
+@media (max-width: 420px) { [data-bc-course="blocks-course-2"] .bc-app--lesson-small:not(.bc-app--lesson-row) .bc-stage--counter .bc-board { width: 44vw; } [data-bc-course="blocks-course-2"] .bc-app--lesson-small:not(.bc-app--lesson-row):has(.bc-stage--counter) .bc-strip { zoom: .76; } }     /* repeat counter lesson: the counter, the snow and the code on one screen */
 /* Code with Tobbo lessons (children who cannot read yet): picture answers, big buttons with an icon, and a quiet Skip for the grown-up. */
 .bc-app--lesson { scroll-margin-top: calc(var(--brand-h) + var(--nav-h) + 8px); }     /* room for the menu bar too, so it never covers Tobbo's words */
 :root[data-theme="dark"] .bc-app--young .bc-loop-dots, :root[data-theme="dark"] .bc-app--lesson .bc-loop-dots { color: var(--bc-repeat); }     /* the dots are for counting: brighter on dark */

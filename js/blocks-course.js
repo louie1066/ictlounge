@@ -1961,7 +1961,7 @@
 
   // The block in the palette that matches a block of the answer.
   function paletteOp(b) { return b.op === "until" ? "until-" + b.see : b.op === "if" ? "if-" + b.see : b.op === "repeat" && b.n === "counter" ? "repeat-counter" : b.n === "number" ? "repeat-number" : b.op === "magic" && b.n ? "magic-number" : b.op; }
-  function sameKind(a, b) { return a.op === b.op && (a.op === "if" ? a.dir === b.dir && a.see === b.see : a.op === "until" ? a.see === b.see : (a.n === "number") === (b.n === "number")); }     // a repeat counts even when its number is different
+  function sameKind(a, b) { return a.op === b.op && (a.op === "if" ? a.dir === b.dir && a.see === b.see : a.op === "until" ? a.see === b.see : ["number", "counter"].every(function (w) { return (a.n === w) === (b.n === w); })); }     // a repeat counts even when its number is different
 
   // Pictures of the answer, small and not tappable.
   function hintChips(list) {
@@ -2052,10 +2052,10 @@
       if (wrong) { msg = "Good start! Change the " + (wrong.op === "magic" ? "My move" : "Repeat") + " number to " + wrong.n + "."; next = wrong; }
       else if (arrowHint(have[k], list[k])) { msg = arrowHint(have[k], list[k]); next = null; }
       else if (own && !g.numbered && have.length > k) { msg = "Block " + (k + 1) + " in the pink box is not right. Tap it to take it away."; next = null; }
-      else if ((k >= list.length ? g.data.guide : FIRST && k) && (msg = boxHint(have, list))) next = null;      // the big blocks are right: name the box to look in (Code with Tobbo: before the next big block)
+      else if ((k >= list.length ? g.data.guide : !p.facing && k) && (msg = boxHint(have, list))) next = null;      // the big blocks are right: name the box to look in (levels 1 and 2: before the next big block)
       else if (FIRST && have.length > k && (p.start || k >= list.length)) { msg = "Look at block " + (k + 1) + " in Tobbo's code. Tap it to take it away."; next = null; }      // Code with Tobbo: a wrong or extra block goes first
       else if (k >= list.length) msg = "All the big blocks are there. Check the numbers and the blocks inside, then tap Go.";
-      else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" && !g.data.guide ? "If" : next.op === "if" || next.op === "until" || next.n === "number" || next.n && next.op === "magic" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
+      else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" && !g.data.guide ? "If" : next.op === "if" || next.op === "until" || typeof next.n === "string" || next.n && next.op === "magic" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
         (next.n && next.n !== "counter" && next.n !== "number" ? " Make it " + next.n + "." : "") + (next.op !== "if" || p.facing ? "" : next.see === "zero" ? " It asks if the power is 0." : " Tobbo looks " + WAY[next.dir] + ".");
       if (own && (next || g.numbered)) msg = (g.routine.length && !g.numbered ? "Finish the pink box first. " : "First make your own move. ") + msg;
       g.hintBox.appendChild(el("p", "bc-hint-text", msg));
@@ -2151,7 +2151,8 @@
     for (var k = 0; k < parts.length; k++) {
       if (parts[k] === "e") list = b.not.body; else { b = list[+parts[k]]; list = b.body || []; }
     }
-    if (!b.not) return (b.see === "gift" ? "{gift} " : "Snowman ") + WAY[b.dir] + "? " + (step.yes ? "Yes! Do the blocks inside." : "No.");      // Tobbo's Coding Quest: an arrow and no else box
+    if (!b.not && this.lesson.brief) return step.yes ? "A " + SEE_WORD[b.see] + " " + WAY[b.dir] + "? Yes!" : "";
+    if (!b.not) return "A " + SEE_WORD[b.see] + " " + WAY[b.dir] + "? " + (step.yes ? "Yes! Do the blocks inside." : "No.");      // Tobbo's Coding Quest: an arrow and no else box
     var box = step.yes ? b.body : b.not.body;
     if (this.lesson.brief) return (b.see === "zero" ? "Is the power 0? " : (b.see === "gift" ? "{gift}" : b.see === "edge" ? "Edge" : "Snowman") + " ahead? ") + (step.yes ? "Yes! " : "No. ") + (box.length ? "So " + planWords(box) + "." : "");
     var ask = b.see === "zero" ? "Is the power 0?" : b.see === "edge" ? "Is the edge ahead?" : "Is there a " + SEE_WORD[b.see] + " ahead?";
@@ -2164,13 +2165,16 @@
   Game.prototype.stepTell = function (step, time) {
     var tell = this.lesson && this.lesson.tell;
     if (tell === "turns" && TURNS[step.op]) return BLOCK_NAME[step.op] + ". Now Tobbo is facing " + step.face + ".";
+    if (step.op === "counter") return "";      // the repeat counter block says its number itself (animate)
     if (tell === "repeat" && FIRST) return time ? time + "." : /\./.test(step.path) ? "" : BLOCK_NAME[step.op] + ".";      // "Right. Right." the long way, "1. 2." in a repeat
     if (tell === "repeat" && time) return "Time " + time + " of " + this.program[+step.path.split(".")[0]].n + ".";
     if (tell === "count") {
       if (step.op === "if") return "";      // ifTell says the question
       if (step.call) return (step.path === "m.0" ? "Magic move! " : "") + BLOCK_NAME[step.op] + ".";
+      if (step.op === "count") return "Add one. The counter says " + step.count + ".";
       var at = step.path.split("."), box = this.program[+at[0]], big = at.length > 2;
-      if (at.length < 2 || box.op === "if" || +at[at.length - 1]) return BLOCK_NAME[step.op] + ".";      // not in a repeat, or not the first block in it
+      if (this.lesson.brief && hasOp(this.program, "count") && box.n !== "counter") return "";      // only the counting is said, not every step
+      if (at.length < 2 || box.op === "if" || hasOp(box.body, "count") || +at[at.length - 1]) return BLOCK_NAME[step.op] + ".";      // not in a repeat, or not the first block in it
       this.lap = this.lapOf === at[0] ? this.lap + 1 : 1;      // the next repeat block starts at 1 again
       this.lapOf = at[0];
       if (!big) return this.lap + ".";
@@ -2192,12 +2196,12 @@
 
   // The part of the code a step points at: "0" is the block at path 0, "0:ask" its question, "0:times" its number, "0:yes" and "0:no" its boxes.
   // "pip" or "bell" is that thing's card ("pip.0" its first block).
-  // "m" is the pink box ("m.0" its first block, "m:number" its number), "main" is Tobbo's code box and "power" is the power box.
+  // "m" is the pink box ("m.0" its first block, "m:number" its number), "main" is Tobbo's code box, "power" is the power box and "counter" is the counter box.
   Game.prototype.point = function (where) {
     var g = this;
     g.root.querySelectorAll(".bc-point").forEach(function (n) { n.classList.remove("bc-point"); });
     if (!where) return;
-    if (where === "power") { g.counter.classList.add("bc-point"); return; }
+    if (where === "power" || where === "counter") { g.counter.classList.add("bc-point"); return; }
     var bit = where.split(":"), card = { m: "routine", main: "main" }[bit[0]];
     var box = g.strip.querySelector(card ? '[data-card="' + card + '"]' : '[data-path="' + bit[0] + '"], .bc-event[data-src="' + bit[0] + '"]');
     var part = { number: ".bc-move-num", ask: ".bc-asks, .bc-if-look", times: ".bc-loop-count", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
@@ -2449,12 +2453,13 @@
         }
         if (step.op === "counter") {             // a repeat counter block starts: it reads the counter
           g.setCounter(step.n, true);
-          g.tell("The counter says " + step.n + ". Repeat " + step.n + (step.n === 1 ? " time." : " times."));
-          return g.pause(2200).then(function () { g.setCounter(step.n); });
+          var now = "The counter says " + step.n + ". Repeat " + step.n + (step.n === 1 ? " time." : " times.");
+          if (g.lesson) g.lessonTell(now); else g.tell(now);
+          return (g.lesson ? g.read(now) : g.pause(2200)).then(function () { g.setCounter(step.n); });
         }
         if (step.op === "if") {                  // Section 4: show where Tobbo looks, and what Tobbo sees
           g.look(step);
-          if (g.lesson) { var why = g.ifTell(step); g.lessonTell(why); return g.read(why).then(function () { g.look(null); }); }
+          if (g.lesson) { var why = g.ifTell(step); if (why) g.lessonTell(why); return (why ? g.read(why) : g.pause(700)).then(function () { g.look(null); }); }
           return g.pause(700).then(function () { g.look(null); });
         }
         if (step.op === "until") {               // repeat until: a quick look before each go, and a longer one when it is time to stop
