@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The number 120 meets two rules. With over 50 at the top, it is yellow. With over 100 at the top, it is green</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">120 meets both rules</text>
+  <rect x="20" y="60" width="290" height="398" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="165" y="96" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rule order</text>
+  <text x="54" y="146" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="76" y="112" width="212" height="54" rx="6" fill="#FFEB9C" stroke="#1e293b" stroke-width="3"/>
+  <text x="182" y="147" font-size="23" text-anchor="middle" fill="#7a4300" font-weight="700" xml:space="preserve">over 50</text>
+  <text x="54" y="214" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="76" y="180" width="212" height="54" rx="6" fill="#C6EFCE" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="182" y="215" font-size="23" text-anchor="middle" fill="#006100" xml:space="preserve">over 100</text>
+  <path d="M165 252V296" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="95" y="304" width="140" height="64" fill="#FFEB9C" stroke="#9db8cb" stroke-width="2"/>
+  <text x="223" y="347.2" font-size="32" text-anchor="end" fill="#7a4300" font-weight="700" xml:space="preserve">120</text>
+  <text x="165" y="420" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ not what we want</text>
+  <rect x="330" y="60" width="290" height="398" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="475" y="96" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rule order</text>
+  <text x="364" y="146" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="386" y="112" width="212" height="54" rx="6" fill="#C6EFCE" stroke="#1e293b" stroke-width="3"/>
+  <text x="492" y="147" font-size="23" text-anchor="middle" fill="#006100" font-weight="700" xml:space="preserve">over 100</text>
+  <text x="364" y="214" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="386" y="180" width="212" height="54" rx="6" fill="#FFEB9C" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="492" y="215" font-size="23" text-anchor="middle" fill="#7a4300" xml:space="preserve">over 50</text>
+  <path d="M475 252V296" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="405" y="304" width="140" height="64" fill="#C6EFCE" stroke="#9db8cb" stroke-width="2"/>
+  <text x="533" y="347.2" font-size="32" text-anchor="end" fill="#006100" font-weight="700" xml:space="preserve">120</text>
+  <text x="475" y="420" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ strictest at the top</text>
+</svg>

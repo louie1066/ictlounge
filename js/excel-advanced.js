@@ -24,7 +24,8 @@
                     "charts"   Insert > Charts with separate ranges, combo charts, axis scales and pie sectors (js/excel-charts.js, which also explains "state": {"chart": {...}}, its solution lines and checks)
                     "goalseek" Data > Forecast > What-If Analysis > Goal Seek (js/excel-goalseek.js, which also explains its solution line and check)
                     "tables"   Insert > Table and Table Design (js/excel-tables.js, Excel Expert, which also explains "tables": {...}, its solution lines and checks)
-                    With "outline", "subt", "pivot" or "tables", every cell of the sheet can be changed as well.
+                    "series", "flash", "codes", "manage"   Fill Series, Flash Fill, format codes and the Rules Manager (js/excel-entry.js, Excel Expert, which also explains them)
+                    With "outline", "subt", "pivot", "tables", "series" or "flash", every cell of the sheet can be changed as well.
      "state": {"fz": "B2", "unlocked": ["B4:B8"], "prot": true, "notes": {"B2": {"t": "note", "says": ["Text"]}}, "wprot": true,
               "groups": {"2:9": 1, "2:4": 2} (rows and their outline level), "hidden": [5, 6] (rows hidden by hand), "level": 2 (the level button that was clicked)}: how the sheet starts
      "other": {..., "edit": true}: the second sheet can be changed too. It takes "cells", "open", "target", "bold", "fmt", "dv", "widths" and "state".
@@ -47,7 +48,7 @@
      input_message ("cell": every cell in the range shows a message), no_formulas ("cell": no cell in the range holds a formula),
      groups ("is": ["2:5", "7:9"], the groups at outline level 2, or at "level"; [] for none), rows_shown ("is": [1, 6, 11], the only rows with data that show).
 
-   Pivot tables and pivot charts are in js/excel-pivot.js, exam charts are in js/excel-charts.js and Goal Seek is in js/excel-goalseek.js. All three must load first. Excel tables are in js/excel-tables.js (Excel Expert only).
+   Pivot tables and pivot charts are in js/excel-pivot.js, exam charts are in js/excel-charts.js and Goal Seek is in js/excel-goalseek.js. All three must load first. Excel tables are in js/excel-tables.js and fast data entry is in js/excel-entry.js (both Excel Expert only).
 
    Parts: 1. State of the sheets   2. Solution lines   3. Checks   4. The sheet on the page
           1b. Data tools (Section 6): text files, Text to Columns, Remove Duplicates, Paste Values and Replace   1c. Hidden rows, groups and subtotals (Section 7) */
@@ -58,6 +59,7 @@
   var CX = typeof window !== "undefined" ? window.ExcelExamCharts : require("./excel-charts.js");   // exam charts (Section 8)
   var GS = typeof window !== "undefined" ? window.ExcelGoalSeek : require("./excel-goalseek.js");   // Goal Seek (Section 9)
   var TB = typeof window !== "undefined" ? window.ExcelTables : require("./excel-tables.js");   // Excel tables (Excel Expert only, so it can be missing)
+  var EN = typeof window !== "undefined" ? window.ExcelEntry : require("./excel-entry.js");   // fast data entry (Excel Expert only, so it can be missing)
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
 
   /* ---------- 1. State ----------
@@ -128,7 +130,7 @@
   }
 
   /* ---------- 1b. Data tools ---------- */
-  var DATA = ["import", "split", "dups", "pvals", "replace", "outline", "subt", "pivot", "tables"];
+  var DATA = ["import", "split", "dups", "pvals", "replace", "outline", "subt", "pivot", "tables", "series", "flash"];
   function hasData(adv) { return (adv || []).some(function (k) { return DATA.indexOf(k) !== -1; }); }
   var DELIMS = [["tab", "Tab", "\t"], ["semicolon", "Semicolon", ";"], ["comma", "Comma", ","], ["space", "Space", " "]];
   var COLTYPES = [["general", "General"], ["text", "Text"], ["date dmy", "Date: DMY"], ["date mdy", "Date: MDY"], ["date ymd", "Date: YMD"], ["skip", "Do not import (skip)"]];
@@ -397,6 +399,7 @@
     if (op.cx) { return CX.apply(s, op.cx, lister(doc, s)); }
     if (op.gs) { return GS.apply(s, op.gs, doc.names, otherOf(doc, doc.active)); }
     if (op.tb) { return TB.apply(s, op.tb, doc.names, { cols: s.start.cols, rows: s.start.rows }, op.at); }
+    if (op.en) { return EN.apply(s, op.en, doc, { cols: s.start.cols, rows: s.start.rows }); }
     if (op.imp || op.split || op.dup || op.cp || op.rep) { return dataOp(doc, op); }
     if (op.hide || op.group || op.sub || op.level || op.tog) { return lineOp(doc, op); }
     if (op.lock) { X.boxKeys(X.boxOf(op.lock.box)).forEach(function (k) { if (op.lock.on) { delete s.un[k]; } else { s.un[k] = true; } }); return ""; }
@@ -433,6 +436,8 @@
     if (pl !== undefined) { return pl && { gs: pl }; }
     pl = TB ? TB.parseLine(t) : undefined;
     if (pl !== undefined) { return pl && { tb: pl }; }
+    pl = EN ? EN.parseLine(t) : undefined;
+    if (pl !== undefined) { return pl && { en: pl }; }
     if ((m = /^Go to (.+)$/i.exec(t))) { return { go: m[1] }; }
     if ((m = /^Freeze panes at ([A-Za-z]{1,3}\d+)$/i.exec(t))) { return X.parseRef(m[1]) && m[1].toUpperCase() !== "A1" ? { fz: m[1].toUpperCase() } : null; }
     if (/^Freeze top row$/i.test(t)) { return { fz: "A2" }; }
@@ -524,7 +529,7 @@
 
   /* ---------- 3. Checks ---------- */
 
-  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"].concat(PV.checks, CX.checks, GS.checks, TB ? TB.checks : []);
+  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"].concat(PV.checks, CX.checks, GS.checks, TB ? TB.checks : [], EN ? EN.checks : []);
   // Marks a task: runs the checks on the first sheet ("on": 2 runs one on the second)
   function mark(checks, doc) {
     var ex = doc.sheets.map(function (s, i) {
@@ -541,6 +546,7 @@
     if (CX.checks.indexOf(c.type) !== -1) { return CX.check(c, s, lister(doc, s)); }
     if (GS.checks.indexOf(c.type) !== -1) { return GS.check(c, s, doc.names, otherOf(doc, ex.at)); }
     if (TB && TB.checks.indexOf(c.type) !== -1) { return TB.check(c, s, doc.names); }
+    if (EN && EN.checks.indexOf(c.type) !== -1) { return EN.check(c, s, doc, otherOf(doc, ex.at)); }
     if (c.type === "uses_ref" || c.type === "uses_sheet") {
       var raw = cells[c.cell] || "", toks = [];
       if (!X.isFormula(raw)) { return { ok: false, got: raw === "" ? "nothing" : raw }; }
@@ -670,7 +676,7 @@
   function attach(c) {
     var on = {}, first = start(c.sheet), ps = first.sheets.map(function (s) { return s.start; }), doc = start(c.sheet), ctl = {}, elx = c.elx, callout = null, tip = null, sizes = { h: 0, w: 0 };
     c.cfg.adv.forEach(function (k) { on[k] = true; });
-    var two = ps.length > 1, ot = two ? c.cfg.other : null, pv = null, cx = null, gs = null, tb = null;
+    var two = ps.length > 1, ot = two ? c.cfg.other : null, pv = null, cx = null, gs = null, tb = null, en = null;
     c.cfg.cols = ps[0].cols; c.cfg.rows = ps[0].rows;
     if (ot) { ot.cols = ps[0].cols; ot.rows = ps[0].rows; }
     c.cfg.open = ps[0].open;
@@ -708,10 +714,17 @@
     function run(op, said, what) {
       pull();
       if ("go" in op) { var t = tabNamed(doc, op.go); if (t >= 0) { go(t, true); } return true; }
-      var before = copy(meta(doc)), dv0 = copy(cur().dv), data = op.imp || op.split || op.dup || op.cp || op.rep || op.sub || op.gs || op.tb;
+      if (op.en && op.en.rule) {   // the rules have their own Undo step
+        var rl = EN.changeRule(doc.cf || [], op.en.rule);
+        if (typeof rl === "string") { c.say(rl, true); return false; }
+        c.setCf(rl, "The rules have changed.");
+        return true;
+      }
+      var before = copy(meta(doc)), dv0 = copy(cur().dv), data = op.imp || op.split || op.dup || op.cp || op.rep || op.sub || op.gs || op.tb || op.en;
       var snap = data ? { snap: true, cells: copy(cur().cells), fmts: copy(cur().fmts), names0: copy(doc.names), adv0: before, what: what || "the cells are back as they were" } : null, flt0 = copy(cur().flt || null), why = applyOp(doc, op);
       if (why) { c.say(why, true); return false; }
       if (op.tb) { snap.flt0 = flt0; c.setNames(doc.names); c.setFlt(cur().flt || null); doc.said = TB.said(); }
+      if (op.en) { doc.said = EN.said(); }
       if (data) { c.pushUndo([snap]); said = said || doc.said; }
       else if (op.input) { c.pushUndo([{ dv: true, before: dv0 }]); c.setDv(cur().dv); }
       else if (what) { var u = [{ adv0: before, what: what }]; c.pushUndo(u); }
@@ -758,6 +771,7 @@
       }
       if (!c.cfg.lockAll) { dataButtons(group, btn, pick); }
       if (gs && !c.cfg.lockAll) { gs.ribbon(group, btn); }
+      if (en && !c.cfg.lockAll) { en.ribbon(group, btn, pick); }
       if (on.book) {
         g = group("Sheet tab");
         ctl.ren = btn(g, "xl-rb-adv", "Rename Sheet", "Rename the sheet you are on (in Excel, double-click its tab)", function () { rename(); });
@@ -765,6 +779,7 @@
     }
     function refresh() {
       if (tb) { tb.refresh(); }
+      if (en) { en.refresh(); }
       var s = cur(), k = key();
       if (ctl.nf) { ctl.nf.value = X.effFmt(s.fmts[k], c.get().cells[k] || "").nf; }
       if (ctl.fz) { ctl.fz.textContent = s.fz ? "Unfreeze Panes" : "Freeze Panes"; ctl.fz.title = s.fz ? "Let every row and column scroll again" : "Freeze the rows above and the columns to the left of the selected cell"; }
@@ -1300,6 +1315,7 @@
     }
     if (on.goalseek) { gs = GS.attach(c, { sheet: function () { pull(); return cur(); }, names: function () { return doc.names; }, other: function () { return otherOf(doc, doc.active); }, run: function (op, said, what) { return run({ gs: op }, said, what); } }); }
     if (on.tables && TB) { tb = TB.attach(c, { sheet: function () { pull(); return cur(); }, names: function () { return c.get().names; }, run: function (op, said, what) { return run({ tb: op, at: key() }, said, what); } }); }
+    if (EN && (on.series || on.flash || on.codes || on.manage)) { en = EN.attach(c, { on: on, sheet: function () { pull(); return cur(); }, names: function () { return c.get().names; }, run: function (op, said, what) { return run({ en: op }, said, what); } }); }
     return {
       tidy: tb && function (k, raw) { var g = c.get(); return TB.tidy(g.names, g.cells, k, raw); },
       word: tb && tb.word,
@@ -1393,13 +1409,14 @@
         if (on.charts) { h += cx.help(); }
         if (gs) { h += gs.help(); }
         if (tb) { h += tb.help(); }
+        if (en) { h += en.help(); }
         if (on.protect) { h += " Protection: pick the cells, open Protection\u2026 and untick Locked, then " + t + " Protect Sheet."; }
         return h;
       }
     };
   }
 
-  var api = { use: function (lib) { X = lib; PV.use(lib); CX.use(lib); GS.use(lib); if (TB) { TB.use(lib); } }, parseLine: parseLine, applyOp: applyOp, start: start, solve: solve, mark: mark, check: check, checks: CHECKS, cycle: cycle, attach: attach, otherOf: otherOf };
+  var api = { use: function (lib) { X = lib; PV.use(lib); CX.use(lib); GS.use(lib); if (TB) { TB.use(lib); } if (EN) { EN.use(lib); } }, parseLine: parseLine, applyOp: applyOp, start: start, solve: solve, mark: mark, check: check, checks: CHECKS, cycle: cycle, attach: attach, otherOf: otherOf };
   if (typeof window !== "undefined") { window.ExcelAdvanced = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

@@ -8563,6 +8563,24 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl .xl-cell.is-tbrow.is-target:not(.is-sel) { outline: 2px dashed #b7791f; outline-offset: -3px; }   /* the cell to fill in, on top of the bands */
 .xl-tb-name { display: inline-flex; align-items: center; gap: 5px; font-size: 0.85rem; }
 .xl-tb-name .xl-dv-in { width: 7.5rem; min-height: 36px; }
+/* Fast data entry (js/excel-entry.js): the Flash Fill preview, the Series and Custom boxes and the Rules Manager */
+.xl td.xl-ghost .xl-v { color: #6b7280; font-style: italic; }
+.xl-seriesbox .xl-panel-row { margin: 0; }
+.xl-seriesbox .xl-panel-field .xl-dv-in { width: 8rem; }
+.xl-panel .xl-code-sample { margin: 0 0 8px; font-weight: 700; }
+.xl-code-type { flex: 0 1 18rem; }
+.xl-rm-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.xl-panel .xl-rm-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.xl-panel .xl-rm-list > li { margin: 0; padding: 8px 10px; border: 1px solid var(--xl-grid); border-radius: 6px; }
+.xl-panel .xl-rm-list > li::before { content: none; }
+.xl-panel .xl-rm-list > li.is-at { border-color: var(--xl-green); box-shadow: inset 4px 0 0 var(--xl-green); }
+.xl-rm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 32px; cursor: pointer; }
+.xl-rm-head input { width: 18px; height: 18px; margin: 0; accent-color: var(--xl-green); }
+.xl-rm-swatch { padding: 2px 12px; border: 1px solid var(--xl-grid); border-radius: 3px; font-size: 0.95rem; }
+.xl-rm-low, .xl-rm-edit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 14px; margin-top: 6px; }
+.xl-rm-low .xl-dv-in { width: 9.5rem; }
+.xl-rm-edit .xl-dv-in { width: 8rem; }
+.xl-rm-edit .xl-rsel { min-height: 36px; }
 .xl-rs-tbfn .xl-rsel { width: 9.5rem; }
 .xl-beyond { display: inline-block; margin: 0 6px 0 0; padding: 2px 10px; font-size: 0.85rem; font-weight: 700; color: #4c1d95; background: #ede9fe; border: 1px solid #6d28d9; border-radius: 999px; }
 /* Pivot tables and pivot charts (Excel Advanced, Section 7): js/excel-pivot.js. The fields pane is beside the table from 768px, and under it on a phone */

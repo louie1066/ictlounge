@@ -6,6 +6,8 @@
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, "..");
 const tabFile = path.join(ROOT, "js", "excel-tables.js");
 if (fs.existsSync(tabFile)) { globalThis.ExcelTables = require(tabFile); }   // Excel tables (Excel Expert)
+const entFile = path.join(ROOT, "js", "excel-entry.js");
+if (fs.existsSync(entFile)) { globalThis.ExcelEntry = require(entFile); }   // fast data entry (Excel Expert)
 const advFile = path.join(ROOT, "js", "excel-advanced.js");
 if (fs.existsSync(advFile)) { globalThis.ExcelAdvanced = require(advFile); }
 const X = require(path.join(ROOT, "js", "excel-course.js"));

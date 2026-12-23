@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The number 7 with two codes. 000 has three digit places, so it shows 007. ### shows only 7. Below, 1500 with the code #,##0 shows 1,500</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Digit places in a format code</text>
+  <rect x="20" y="64" width="600" height="120" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <rect x="40" y="82" width="110" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="138" y="114.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">7</text>
+  <text x="172" y="115" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <text x="290" y="118" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">000</text>
+  <path d="M380 107H440" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="456" y="82" width="140" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="584" y="116.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">007</text>
+  <text x="320" y="166" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0 always shows a digit</text>
+  <rect x="20" y="196" width="600" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="40" y="214" width="110" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="138" y="246.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">7</text>
+  <text x="172" y="247" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <text x="290" y="250" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">###</text>
+  <path d="M380 239H440" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="456" y="214" width="140" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="584" y="248.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <text x="320" y="298" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve"># shows only the digits it needs</text>
+  <rect x="20" y="328" width="600" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="40" y="346" width="110" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="138" y="378.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">1500</text>
+  <text x="172" y="379" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <text x="290" y="382" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">#,##0</text>
+  <path d="M380 371H440" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="456" y="346" width="140" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="584" y="380.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">1,500</text>
+  <text x="320" y="430" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the comma splits the thousands</text>
+</svg>
