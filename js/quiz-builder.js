@@ -14,9 +14,12 @@
   let quiz = { title: "", questions: [] }, open = 0, saveTimer = 0;
   const blank = () => ({ q: "", options: ["", "", "", ""], correct: 0, secs: Number($("[data-secs]").value), explain: "", img: "", alt: "" });
   const empty = (q) => !q.q.trim() && !q.options.some((o) => o.trim()) && !q.img;
+  // A short text that changes whenever the quiz does, used to see if there is anything to save. Long pictures are sampled.
+  const mark = () => JSON.stringify([quiz.title.trim(), quiz.questions.filter((q) => !empty(q)).map((q) => [q.q, q.options, q.correct, q.secs, q.explain, q.alt, q.img.length, q.img.slice(q.img.length / 2, q.img.length / 2 + 60), q.img.slice(-60)])]);
   function keep() {   // the draft is saved a moment after the last change
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
+      if (BQ.quizChanged) BQ.quizChanged();   // js/quiz-teacher.js shows "Saved" or "Not saved"
       try { localStorage.setItem(DRAFT, JSON.stringify(quiz)); } catch (e) {
         try { localStorage.setItem(DRAFT, JSON.stringify({ title: quiz.title, questions: quiz.questions.map((q) => Object.assign({}, q, { img: "" })) })); } catch (e2) { /* storage is off or full */ }
       }
@@ -222,6 +225,9 @@
     e.target.disabled = false; say(error, !!error);
   });
 
-  try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.questions) && d.questions.length) load(d); else draw(); } catch (e) { draw(); }
+  try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.questions) && d.questions.length) { load(d); quiz.saved = d.saved; } else draw(); } catch (e) { draw(); }
+  // For js/quiz-teacher.js. quiz.saved says which saved quiz this is ({ id, updated, mark }). It travels with the draft and with
+  // "Bring back my last quiz", but a new quiz or a quiz file starts without it, so it can never overwrite the wrong one.
+  BQ.builder = { quiz: () => quiz, load: load, mark: mark, keep: keep, isEmpty: () => !quiz.questions.some((q) => !empty(q)), filled: () => quiz.questions.filter((q) => !empty(q)) };
   if (BQ.hostSaved()) { const b = $("[data-resume]"); b.hidden = false; b.addEventListener("click", () => { b.hidden = true; BQ.hostResume(); }); }
 })();

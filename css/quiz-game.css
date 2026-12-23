@@ -50,6 +50,22 @@
 .bb-launch:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .bb-launch:disabled { opacity: 0.6; cursor: wait; }
 
+/* Teacher sign in and My quizzes (js/quiz-teacher.js) */
+.bb-mine-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bb-mine-top .pdf-small, .bb-mine-list .pdf-small { min-height: 40px; }
+.bb-start { justify-self: start; }
+.bb-panel p:empty { display: none; }
+.lesson ul.bb-mine-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 24rem; overflow: auto; }
+.lesson .bb-mine-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.lesson .bb-mine-list li.is-current { border: 2px solid #6a35e8; }
+.bb-mine-list li > span { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.bb-mine-list small { display: block; }
+@media (max-width: 600px) { .bb-mine-list li > span { flex-basis: 100%; } }   /* phones: the buttons share a row under the name */
+.bb-signin-link { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
+.bb-signin-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.bb-signin-note, .bb-saved, [data-mine-note] { font-weight: 700; }
+.bb-panel p.is-bad { color: var(--warn-title); }
+
 /* ---------- Shared by the big screen and the players' page ---------- */
 .bq-a0 { --ans: #c81e6a; --ans-dark: #860f43; }
 .bq-a1 { --ans: #6a35e8; --ans-dark: #3b1696; }

@@ -2,6 +2,7 @@
 // and never reach this file. It only answers /api/* (see run_worker_first in wrangler.jsonc).
 import { onRequestPost as countView } from "../functions/api/views.js";
 import { handleGame, QuizRoom } from "./quiz-room.js";   // Blast Off Quiz: live games
+import { handleTeacher } from "./teacher.js";            // Blast Off Quiz: teacher sign in and saved quizzes
 
 export { QuizRoom };
 
@@ -9,6 +10,7 @@ export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (path === "/api/game" || path.startsWith("/api/game/")) return handleGame(request, env);
+    if (path.startsWith("/api/teacher/")) return handleTeacher(request, env);
     if (path === "/api/views") {
       if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
       return countView({ request, env });
