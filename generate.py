@@ -4270,8 +4270,8 @@ def games_index_content():
         '<div class="course-card course-card--split tools-cat"><h2 class="section-title">About the collection</h2>'
         '<p>The Game Vault is for games that people shared freely and that deserve to stay playable. Every game here is open source, '
         'which means its authors allow it to be copied and played. Each page gives credit to the people who made the game and shows its licence.</p>'
-        '<p>The games run inside the page. Nothing is installed, nothing is sent to a server and you do not need an account.</p></div>'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+        '<p>The games run inside the page. Nothing is installed, nothing is sent to a server and you do not need an account.</p>'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p></div>')
 
 
 def game_page_content(game):
@@ -4284,7 +4284,7 @@ def game_page_content(game):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<h1>{esc(game["title"])}</h1>\n'
         f'<p class="lead no-clamp">{esc(game["summary"])}</p>\n'
-        f'<hr class="tool-divider">\n{game["body"]}\n</section>\n'
+        f'<hr class="tool-divider">\n{game["body"]}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
         '</article>\n</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>')
 
@@ -5914,7 +5914,7 @@ def timeline_index_json_ld(tl):
 TOOLS_DIR = ROOT / "content" / "tools"
 TOOLS = []   # filled by main() from content/tools/tools.json: [{"id", "title", "summary", "description", "body"}]
 TOOLS_INTRO = ("Free tools for working with PDF files, for converting numbers, such as binary, hexadecimal and text codes, and for writing web pages and Python programs. "
-               "Each one runs in your own browser, so your files and numbers are never uploaded and nothing is stored on our servers.")
+               "Each one runs in your own browser, so your files and numbers are never uploaded. The one exception is Blast Off Quiz, which holds a live game on our server until it ends.")
 
 # One small line icon for each tool (24 x 24, drawn with strokes like the Edit PDF toolbar). A tool without an entry here is shown without an icon.
 TOOL_ICONS = {
@@ -5947,6 +5947,7 @@ TOOL_ICONS = {
     "accessible-colour-finder": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7a5 5 0 0 1 0 10",
     "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",
     "group-maker": "M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8zM5 7.5h4M15 7.5h4M5 16.5h4M15 16.5h4",
+    "blast-off-quiz": "M12 2.5c3.5 3 4.500 7 4 11l-1.500 3h-5L8 13.500c-.5-4 .5-8 4-11zM12 7.500a1.500 1.500 0 1 0 .01 0zM8 12l-3.500 4.500 4 0M16 12l3.500 4.500-4 0M10.500 19l1.500 3 1.500-3",
     "past-paper-finder": "M5 3h9l4 4v5M14 3v4h4M5 3v18h7M8 9h6M8 12h4M16 13a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM18.5 18.5l2.5 2.5",
     "logic-gate-simulator": "M2 9h5M2 15h5M7 5h5a7 7 0 0 1 0 14H7zM19 12h3",
     "truth-table": "M3 4h18v16H3zM3 9h18M9 4v16M5 6.5h2M11 6.5h2M5 12.5h2M5 16.5h2M14 11v3M14 15.5v3M17 11v3M17 15.5v3",
@@ -6162,6 +6163,28 @@ SHARE_ICON = ('<svg class="tool-share-ico" viewBox="0 0 24 24" aria-hidden="true
               '<path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>')
 
 
+def write_blast_off(template_dir):
+    """Blast Off Quiz: the players' page (/play/, from content/play/index.html) and the ready-made question sets, one small
+    JSON file for each unit test (tools/quiz-sets/<unit>.json). q = question, c = right answer, w = wrong answers, e = why."""
+    write(OUT_DIR / "play" / "index.html", (template_dir / "index.html").read_text(encoding="utf-8").replace("{{version}}", asset_version()))
+    options = []
+    for path in sorted((ROOT / "content" / "tests").glob("*.json")):
+        test = json.loads(path.read_text(encoding="utf-8"))
+        rows = []
+        for q in test["questions"] + test.get("questions_b", []):
+            row = {"q": q["q"], "c": ("True" if q["tf"] else "False") if "tf" in q else q["correct"], "e": q.get("explain", "")}
+            if "tf" not in q:
+                row["w"] = q["wrong"]
+            if len(row["q"]) <= 240 and all(len(a) <= 120 for a in [row["c"], *row.get("w", [])]):   # what fits on the game screen
+                rows.append(row)
+        write(OUT_DIR / "tools" / "quiz-sets" / f"{path.stem}.json", json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+        options.append((path.stem, path.stem.replace("-", " ").capitalize().replace("ict", "ICT").replace("Ict", "ICT")))
+    for tool in TOOLS:   # the list of units, and the stylesheet's version, on the tool page
+        if tool["id"] == "blast-off-quiz":
+            tool["body"] = (tool["body"].replace("{{version}}", asset_version())
+                            .replace("{{quiz_sets}}", "".join(f'<option value="{value}">{esc(label)}</option>' for value, label in options)))
+
+
 def tool_heading(tool):
     """The tool's title. A tool with "share": true in tools.json gets a Share button at its right, and the
     share messages and link box (filled in by the tool's script) sit under the title row."""
@@ -6188,7 +6211,7 @@ def tool_page_content(tool):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'{tool_heading(tool)}'
         f'<p class="lead no-clamp">{esc(tool["summary"])}</p>\n'
-        f'<hr class="tool-divider">\n{tool["body"]}\n</section>\n'
+        f'<hr class="tool-divider">\n{tool["body"]}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
         '</article>\n'
         f'{tools_side(tool["id"])}'
         '</div>\n'
@@ -7811,6 +7834,7 @@ def pycourse_lesson_content(section, lesson):
         'To load it again, even after clearing your browser, use <a href="index.html#your-progress">Load progress on the course start page</a>.</p>\n'
         '<p class="quiz-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-save-progress>Save progress</button></p>\n'
         '<p class="pc-status" role="status" aria-live="polite" data-pc-progress-status></p>\n</div>\n'
+        f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n'
         '</section>\n</article>\n'
         f'{pc_side(section, lesson["id"])}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>\n'
@@ -8049,6 +8073,9 @@ def pycourse_notes_content(section):
     toc += '<li><a href="#worksheet">Worksheet</a></li>' if (section.get("worksheet") or {}).get("online") else ""
     first = section["lessons"][0]["id"] if section["lessons"] else ""
     concepts = "\n".join(pc_notes_concept(section, c, n) for n, c in enumerate(notes["concepts"], 1))
+    # the bottom breadcrumb goes inside the last white card, whichever card that is (a concept or the online worksheet)
+    cards, end, after = f'{concepts}\n{pc_worksheet_online(section)}'.rpartition("</section>")
+    cards += f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n' + end + after
     return (
         '<div class="lesson-layout">\n<article class="lesson pc-notes" data-pc-notes>\n'
         '<section class="lesson-card lesson-head">\n'
@@ -8077,7 +8104,7 @@ def pycourse_notes_content(section):
         + pc_practice_files(section) + pc_worksheet(section) +
         f'<nav class="pc-notes-toc" aria-labelledby="pc-toc-title"><h2 id="pc-toc-title" class="pc-notes-toc-title">In these notes</h2><ul>{toc}</ul></nav>\n'
         '</section>\n'
-        f'{concepts}\n{pc_worksheet_online(section)}'
+        f'{cards}'
         '</article>\n'
         f'{pc_side(section, "notes")}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>\n'
@@ -8435,6 +8462,7 @@ def main():
 
     # Tools: the landing page and one page per tool (content/tools).
     if TOOLS:
+        write_blast_off(ROOT / "content" / "play")
         write(OUT_DIR / "tools" / "index.html", render_page(
             template, root="../", title="Free Online Tools: PDF and Number Converters | Compute Lounge", description=TOOLS_INTRO,
             nav_active="tools", content=tools_index_content(), path="tools/"))

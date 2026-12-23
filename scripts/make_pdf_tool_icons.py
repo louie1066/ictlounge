@@ -440,6 +440,28 @@ def _(i):
     ])
 
 
+@tool("blast-off-quiz")               # a rocket with a flame, flying between stars
+def _(i):
+    art(i, [
+        "................",
+        ".A.....WW.......",
+        "......WWWW....A.",
+        "......WGGW......",
+        ".....WWWWWW.....",
+        "..A..WNNNNW.....",
+        ".....WNSSNW...A.",
+        ".....WNNNNW.....",
+        ".....WWWWWW.....",
+        "....RWWWWWWR....",
+        "...RRWWWWWWRR...",
+        "...RRWGGGGWRR...",
+        "...R..OOOO..R...",
+        ".A....OAAO......",
+        ".......AA....A..",
+        "................",
+    ])
+
+
 @tool("python-editor")                # a code window with a ">>>" prompt, text lines and a green Run arrow
 def _(i):
     art(i, [
