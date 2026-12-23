@@ -92,6 +92,14 @@ with sync_playwright() as p:
                         g.locator(CUR + ".quiz-option").nth(pick).click()
                         press(CUR + "[data-pc-action]")
                         ok(cont.is_enabled() == (pick == right), where + f": option {pick}")
+                        if st.get("circuit", {}).get("mystery"):   # hidden gates: shown only when the answer is right
+                            many, live = len(gates_in(tree(st["circuit"]["expr"]))), CUR + ".lb-live "
+                            shown = [g.locator(live + ".lb-mystery").count(), g.locator(live + ".lb-label").count(), g.locator(live + ".lb-revealed").count()]
+                            ok(shown == ([0, many, 1] if pick == right else [many, 0, 0]), where + ": the hidden gates", shown)
+                            if pick == right:
+                                ok(st["circuit"]["expr"] in g.inner_text(live + ".lb-revealed"), where + ": the expression is shown")
+                                was = g.locator(live + ".lg-switch-value").first.text_content()
+                                g.locator(live + ".lg-switch").first.click(); ok(g.locator(live + ".lg-switch-value").first.text_content() != was, where + ": the switches still work")
                     if st.get("circuit", {}).get("mode") == "predict":
                         ok(g.locator(CUR + ".lb-live .lg-lamp-value").text_content() == st["options"][0], where + ": the lamp shows the answer")
                         was = g.locator(CUR + ".lb-live .lg-switch-value").first.text_content()

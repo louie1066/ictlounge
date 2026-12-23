@@ -29,7 +29,8 @@
    For any other step: "circuit": { "expr": "A AND B", "mode": "live", "table": true }. The inputs come from the expression.
      "mode"    "live" (switches work, the default), "predict" (fixed at "at": {"A": 1, "B": 0}, the lamp shows ? until the question is
                right, then the switches work), "plain" (letters and symbols only, as in an exam paper) or "table" (only the truth table)
-     "unnamed" true hides the names on the gates. "mystery": true hides the gate itself, so the learner has to test it
+     "unnamed" true hides the names on the gates. "mystery": true hides the gates themselves, so the learner has to
+               test them. When the question is right, the gates and the expression are shown
      "work"    ["A AND B"]: working columns in the truth table, named P, Q, R in this order. The same letter is written at the gate's output
      "order"   as above
    For a table step: "table": { "expr": "A OR B", "given": 1 }. "given" rows are filled in already. "work" adds working columns to fill in,
@@ -953,6 +954,16 @@
     return {
       root: root, say: say, values: function () { return values; },
       setValues: function (v) { o.inputs.forEach(function (n) { values[n] = v[n]; }); render(); if (o.onFlip) { o.onFlip(values); } },
+      reveal: function (text) {   // a puzzle is solved: the hidden gates turn over, and the expression is written under the board
+        o.mystery = false;
+        root.classList.add("lb-reveal");   // only for the turn: every render draws the gates again
+        setTimeout(function () { root.classList.remove("lb-reveal"); }, 900);
+        var p = elx("p", "lb-revealed", "The hidden circuit: ");
+        p.appendChild(elx("code", null, "X = " + text));
+        root.appendChild(p);
+        if (o.why) { root.appendChild(why); why.hidden = false; }
+        render();
+      },
       setMode: function (m) { mode = m; why.hidden = m !== "live"; render(); },
       circuit: function () { return c; },
       set: function (next) { c = next; undo = []; picked = pending = red = null; render(); startTip(); },
@@ -1172,10 +1183,11 @@
     }
     if (bd) { mark(bd.values()); }
     var step = box.closest("[data-pc-step]");
-    if (mode === "predict" && step) {   // the question is right: now the learner can switch on
+    if ((mode === "predict" || o.mystery) && step) {   // the question is right: now the learner can switch on, or see the hidden gates
       new MutationObserver(function (m, me) {
         if (!step.classList.contains("is-right")) { return; }
         me.disconnect();
+        if (o.mystery) { bd.reveal(expression(tree, false)); return; }
         mode = "live";
         bd.setMode("live");
         mark(bd.values());
