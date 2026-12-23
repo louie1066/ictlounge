@@ -288,6 +288,160 @@ def section_1b():
     write("stop-if-true.svg", svg(alt, parts))
 
 
+def key(x, y, fill, s=1.0):
+    """A small key, about 60 x 26."""
+    return f'<g transform="translate({x} {y}) scale({s})"><circle cx="13" cy="13" r="10" fill="none" stroke="{fill}" stroke-width="6"/><path d="M24 13H60M48 13v10M58 13v10" stroke="{fill}" stroke-width="6" fill="none"/></g>'
+
+
+def lock(x, y, fill=INK, s=1.0):
+    """A closed padlock, about 32 x 42."""
+    return f'<g transform="translate({x} {y}) scale({s})"><path d="M7 20V12a9 9 0 0 1 18 0v8" fill="none" stroke="{fill}" stroke-width="5"/><rect x="0" y="19" width="32" height="23" rx="4" fill="{fill}"/></g>'
+
+
+def section_2():
+    # Course page picture
+    alt = "Three sheets, Harbour, Park and Station, with arrows into one summary sheet. A key and a padlock are beside it"
+    parts = [text(240, 34, "One workbook, many people", size=26, bold=True)]
+    for k, (name, col) in enumerate((("Harbour", BLUE), ("Park", GREEN), ("Station", AMBER))):
+        x = 24 + k * 150
+        parts += [box(x, 54, 132, 96, col, rx=8, sw=2), text(x + 66, 84, name, size=21, bold=True), f'<path d="M{x + 16} 102H{x + 116}M{x + 16} 120H{x + 116}M{x + 16} 136H{x + 80}" stroke="{EDGE}" stroke-width="5"/>', arrow(f"M{x + 66} 156L{180 + k * 60} 206", width=5)]
+    parts += [box(110, 214, 260, 100, WHITE_BOX, rx=10, sw=3), text(240, 256, "Summary", size=26, bold=True), text(240, 292, "600 + 450 + 600", size=22), key(30, 250, "#b45309", 1.1), lock(400, 238, INK, 1.2)]
+    write("section-2-workbooks-for-a-team.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. Parts of a link
+    alt = "The link =[Costs.xlsx]June!$B$6 in three parts: the file in square brackets, the sheet with an exclamation mark, and the cell"
+    parts = [text(320, 40, "File, sheet, cell", size=26, bold=True), text(30, 124, "=", size=34, bold=True, mono=True)]
+    for x, w, code, name, col in ((52, 280, "[Costs.xlsx]", "the file", BLUE), (342, 128, "June!", "the sheet", AMBER), (480, 136, "$B$6", "the cell", GREEN)):
+        parts += [box(x, 82, w, 64, col, rx=8, sw=3), text(x + w / 2, 125, code, size=33, bold=True, mono=True), text(x + w / 2, 180, name, size=23, bold=True)]
+    parts += [box(20, 222, 280, 226, GREY_BOX, rx=12, sw=2), text(160, 258, "Costs.xlsx", size=23, bold=True), text(160, 286, "source", size=20), *tbl(50, 304, [120, 100], [["Cost", "Amount"], ["Parts", 420], ["Total", 850]], h=42, size=20, plain=True, hot=[(2, 1)]),
+              arrow("M306 366H334", width=6), box(340, 222, 280, 226, GREY_BOX, rx=12, sw=2), text(480, 258, "Summary.xlsx", size=23, bold=True), text(480, 286, "destination", size=20), *tbl(370, 304, [120, 100], [["June", "Amount"], ["Sales", 1400], ["Costs", 850]], h=42, size=20, plain=True, hot=[(2, 1)])]
+    write("parts-of-a-workbook-link.svg", svg(alt, parts))
+
+    # L1, 2. Open or closed
+    alt = "The same link twice. With the file open, it starts with [Costs.xlsx]. With the file closed, it starts with the folder C:\\Team"
+    parts = [text(320, 40, "One link, two looks", size=26, bold=True)]
+    for y, head, col, code, note in ((66, "Costs.xlsx is open", GREEN, "=[Costs.xlsx]June!$B$6", "only the file name"), (266, "Costs.xlsx is closed", AMBER, "='C:\\Team\\[Costs.xlsx]June'!$B$6", "the folder comes first: the full path")):
+        parts += [box(20, y, 600, 176, col, rx=12, sw=2), text(320, y + 40, head, size=24, bold=True), box(34, y + 60, 572, 56, WHITE_BOX, rx=4, sw=2), text(320, y + 97, code, size=26, bold=True, mono=True), text(320, y + 152, note, size=22)]
+    write("open-or-closed-source.svg", svg(alt, parts))
+
+    # L1, 3. $ signs
+    alt = "Fill down with $B$2 gives 45 in every row. Fill down with B2 gives 45, 20 and 35, because the row number changes"
+    parts = [text(320, 40, "Fill a link down", size=26, bold=True)]
+    for x, head, col, refs, vals, note in ((20, "With $ signs", RED, ("$B$2", "$B$2", "$B$2"), (45, 45, 45), "✗ always the same cell"), (330, "Without $ signs", GREEN, ("B2", "B3", "B4"), (45, 20, 35), "✓ one row down each time")):
+        parts += [box(x, 62, 290, 390, col, rx=12, sw=2), text(x + 145, 102, head, size=24, bold=True), text(x + 90, 144, "reads", size=20), text(x + 220, 144, "shows", size=20)]
+        for k in range(3):
+            y = 158 + k * 70
+            parts += [box(x + 20, y, 140, 56, WHITE_BOX, rx=4, sw=2), text(x + 90, y + 37, refs[k], size=26, bold=True, mono=True), *cell(x + 172, y, 96, 56, str(vals[k]), size=26, bold=True)]
+        parts.append(text(x + 145, 422, note, size=21, bold=True))
+    write("dollar-signs-in-a-link.svg", svg(alt, parts))
+
+    # L1, 4. Break a link
+    alt = "Before, the cell holds a link and shows 850. After Break link, the cell holds only the number 850"
+    parts = [text(320, 40, "Break link", size=26, bold=True)]
+    for x, head, col, bar, note, note2 in ((20, "Before", BLUE, "=[Costs.xlsx]…", "a formula", "it can change"), (350, "After", AMBER, "850", "a value", "it stays 850")):
+        parts += [box(x, 64, 270, 300, col, rx=12, sw=2), text(x + 135, 104, head, size=25, bold=True), text(x + 18, 142, "formula bar", size=19, anchor="start"), box(x + 16, 152, 238, 50, WHITE_BOX, rx=3, sw=2), text(x + 28, 185, bar, size=23, bold=True, mono=True, anchor="start"),
+                  text(x + 18, 236, "cell", size=19, anchor="start"), *cell(x + 16, 246, 238, 54, "850", size=27, bold=True), text(x + 135, 344, f"{note}: {note2}", size=20, bold=True)]
+    parts += [arrow("M294 230H344", width=6), box(20, 386, 600, 70, RED, rx=10, sw=2), text(320, 430, "You cannot undo this. Save a copy first.", size=24, bold=True)]
+    write("break-a-link.svg", svg(alt, parts))
+
+    # L2, 1. Manual
+    alt = "Three steps in Manual. B2 is 3 and the income is 270. B2 changes to 10, but the income is still 270. After F9, the income is 900"
+    parts = [text(320, 40, "Manual: Excel waits for you", size=26, bold=True)]
+    for k, (head, jobs, inc, note, col, hot) in enumerate((("1. Start", 3, 270, "up to date", GREEN, None), ("2. You change the jobs", 10, 270, "old answer!", RED, 1), ("3. You press F9", 10, 900, "up to date", GREEN, 2))):
+        y = 62 + k * 134
+        parts += [box(20, y, 600, 122, col, rx=12, sw=2), text(40, y + 34, head, size=22, bold=True, anchor="start"), text(120, y + 66, "jobs", size=19), text(265, y + 66, "price", size=19), text(420, y + 66, "income", size=19)]
+        for x, v, h in ((70, jobs, hot == 1), (215, 90, False), (360, inc, hot == 2)):
+            parts += cell(x, y + 72, 110, 42, str(v), fill="#fde68a" if h else "#ffffff", size=23, bold=True)
+        parts += [text(198, y + 101, "×", size=26, bold=True), text(343, y + 101, "=", size=26, bold=True), text(480, y + 101, note, size=21, bold=True, anchor="start")]
+    write("manual-keeps-old-answers.svg", svg(alt, parts))
+
+    # L2, 2. F9 or Shift + F9
+    alt = "F9 works out all the sheets in all the open files. Shift + F9 works out only the sheet you are on"
+    parts = [text(320, 40, "How much do you want to calculate?", size=26, bold=True)]
+    for x, keys, name, on in ((20, "F9", "Calculate Now", (1, 1, 1, 1)), (330, "Shift + F9", "Calculate Sheet", (1, 0, 0, 0))):
+        parts += [box(x, 62, 290, 388, GREY_BOX, rx=12, sw=2), box(x + 45, 78, 200, 52, WHITE_BOX, rx=8, sw=3), text(x + 145, 113, keys, size=26, bold=True), text(x + 145, 162, name, size=22, bold=True)]
+        for f, y in (("File 1", 178), ("File 2", 312)):
+            parts += [text(x + 20, y + 24, f, size=20, bold=True, anchor="start")]
+            for s in range(2):
+                ok = on[(0 if f == "File 1" else 2) + s]
+                parts += [box(x + 20 + s * 128, y + 34, 120, 76, GREEN if ok else WHITE_BOX, rx=6, sw=2), text(x + 80 + s * 128, y + 66, f"Sheet {s + 1}", size=20, bold=True), text(x + 80 + s * 128, y + 96, "✓ new" if ok else "waits", size=20)]
+    write("f9-or-shift-f9.svg", svg(alt, parts))
+
+    # L3, 1. A range for each team
+    alt = "A protected sheet with three coloured columns, Central, Airport and Mall. Each column has its own key. The headings and the parts are locked for everyone"
+    parts = [text(320, 40, "Each team has its own key", size=26, bold=True), lock(66, 72, INK, 1.3), text(88, 160, "locked", size=20, bold=True)]
+    cols = (("Central", "#cfe3f2", "#1f5f8b", (8, 12, 4)), ("Airport", "#d9efcf", "#3f7d20", (5, 9, 3)), ("Mall", "#fde9b8", "#b45309", (6, 7, 5)))
+    for r, t in enumerate(("Part", "Screens", "Batteries", "Cameras")):
+        parts += cell(20, 178 + r * 56, 138, 56, t, fill="#e5e7eb", end=False, size=21, bold=r == 0)
+    for k, (name, fill, ink, vals) in enumerate(cols):
+        x = 158 + k * 154
+        parts += [key(x + 42, 84, ink, 1.2), text(x + 77, 160, name.lower() + "1", size=20, bold=True, fill=ink), *cell(x, 178, 154, 56, name, fill="#e5e7eb", end=False, size=21, bold=True)]
+        for r, v in enumerate(vals):
+            parts += cell(x, 234 + r * 56, 154, 56, str(v), fill=fill, size=23)
+    parts += [box(20, 416, 600, 48, GREY_BOX, rx=10, sw=2), text(320, 447, "Grey cells: only the owner can change them", size=21, bold=True)]
+    write("a-range-for-each-team.svg", svg(alt, parts))
+
+    # L3, 2. Locked or unlocked
+    alt = "Two ways. A locked cell in a range asks for the password. An unlocked cell in a range does not ask, so anyone can change it"
+    parts = [text(320, 40, "A range with a password", size=26, bold=True)]
+    for x, head, col, l1, l2, verdict in ((20, "The cells are locked", GREEN, "Excel asks for", "the password", "✓ only the team"), (330, "The cells are unlocked", RED, "Excel does", "not ask", "✗ anyone can type")):
+        parts += [box(x, 62, 290, 390, col, rx=12, sw=2), text(x + 145, 104, head, size=23, bold=True), *cell(x + 65, 128, 160, 66, "6", size=30, bold=True), arrow(f"M{x + 145} 204V240", width=5),
+                  box(x + 25, 246, 240, 96, WHITE_BOX, rx=8, sw=3), text(x + 145, 286, l1, size=23, bold=True), text(x + 145, 320, l2, size=23, bold=True), text(x + 145, 410, verdict, size=24, bold=True)]
+        parts.append(lock(x + 78, 138, INK, 1.05) if x == 20 else f'<g transform="translate({x + 78} 138) scale(1.05)"><path d="M7 20V12a9 9 0 0 1 18 0" transform="translate(18 0)" fill="none" stroke="{INK}" stroke-width="5"/><rect x="0" y="19" width="32" height="23" rx="4" fill="{INK}"/></g>')
+    write("locked-cells-and-ranges.svg", svg(alt, parts))
+
+    # L4, 1. Version History
+    alt = "A list of three versions of Stock.xlsx: today 10:40 with half the list gone, yesterday 16:05 with the full list, and Monday 09:12. An arrow shows that Restore brings back the version from yesterday"
+    parts = [text(320, 40, "Version History: Stock.xlsx", size=26, bold=True)]
+    for k, (when, who, what, col) in enumerate((("Today, 10:40", "Ben", "half the list is gone", RED), ("Yesterday, 16:05", "Ana", "the full list", GREEN), ("Monday, 09:12", "Ana", "an early list", GREY_BOX))):
+        y = 64 + k * 104
+        parts += [box(20, y, 400, 90, col, rx=10, sw=3 if k == 1 else 2), text(40, y + 38, when, size=24, bold=True, anchor="start"), text(40, y + 70, f"{who}: {what}", size=21, anchor="start")]
+    parts += [f'<path d="M424 213H530V118H440" fill="none" stroke="{LINE}" stroke-width="6"/><path d="M446 106l-20 12 20 12z" fill="{LINE}"/>', box(452, 144, 170, 52, AMBER, rx=8, sw=3), text(537, 178, "Restore", size=24, bold=True),
+              box(20, 384, 600, 72, BLUE, rx=10, sw=2), text(320, 428, "Only for files in OneDrive or SharePoint", size=24, bold=True)]
+    write("version-history.svg", svg(alt, parts))
+
+    # L4, 2. Ask, tell or lock
+    alt = "Three signs. Always Open Read-Only asks a question. Mark as Final shows a message. A password to open is a real lock"
+    parts = [text(320, 40, "Ask, tell or lock?", size=26, bold=True)]
+    for k, (name, does, says, end, col) in enumerate((("Always Open Read-Only", "asks", "Open as read-only?", "People can say no", AMBER), ("Mark as Final", "tells", "This file is final", "People can click Edit Anyway", AMBER), ("Password to open", "locks", "Type the password", "No password, no file", GREEN))):
+        y = 62 + k * 134
+        parts += [box(20, y, 600, 122, col, rx=12, sw=2), text(40, y + 40, name, size=24, bold=True, anchor="start"), text(600, y + 40, does, size=24, bold=True, anchor="end"),
+                  box(40, y + 58, 250, 48, WHITE_BOX, rx=6, sw=2), text(165, y + 89, says, size=21), text(308, y + 89, end, size=21, bold=True, anchor="start")]
+    write("ask-or-lock.svg", svg(alt, parts))
+
+    # L5, 1. By position
+    alt = "Three sheets on top of each other. B2 on every sheet goes into B2 of the summary: 5 + 3 + 4 = 12"
+    parts = [text(320, 40, "By position: the same place", size=26, bold=True)]
+    for k, (name, v) in enumerate((("Central", (5, 8)), ("Airport", (3, 6)), ("Mall", (4, 2)))):
+        x = 20 + k * 206
+        parts += [text(x + 94, 82, name, size=22, bold=True), *tbl(x, 94, [118, 70], [["Part", "Sold"], ["Screens", v[0]], ["Batteries", v[1]]], h=42, size=20, plain=True, hot=[(1, 1)]), arrow(f"M{x + 150} 226L{300 + k * 50} 270", width=5)]
+    parts += [text(320, 304, "Summary", size=22, bold=True), *tbl(210, 316, [130, 90], [["Part", "All"], ["Screens", 12], ["Batteries", 16]], h=42, size=21, plain=True, hot=[(1, 1)]),
+              text(446, 386, "5 + 3 + 4", size=23, bold=True, anchor="start"), text(320, 472, "Excel does not read the labels", size=21)]
+    write("consolidate-by-position.svg", svg(alt, parts))
+
+    # L5, 2. By category
+    alt = "Two lists in a different order. Lines join the same labels, so Batteries 8 and Batteries 6 give 14 in the summary"
+    parts = [text(320, 40, "By category: the same label", size=26, bold=True), text(120, 82, "Central", size=22, bold=True), text(520, 82, "Airport", size=22, bold=True),
+             *tbl(20, 94, [130, 70], [["Part", "Sold"], ["Screens", 5], ["Batteries", 8]], h=42, size=21, plain=True, hot=[(0, 0), (0, 1), (1, 0), (2, 0), (2, 1)]),
+             *tbl(420, 94, [130, 70], [["Part", "Sold"], ["Batteries", 6], ["Cameras", 2], ["Screens", 3]], h=42, size=21, plain=True, hot=[(0, 0), (0, 1), (1, 0), (2, 0), (3, 0), (1, 1)]),
+             f'<path d="M224 199C320 199 320 157 416 157" fill="none" stroke="{LINE}" stroke-width="5"/>', text(320, 150, "same label", size=20, bold=True), arrow("M320 190V276", width=5),
+             text(320, 300, "Summary", size=22, bold=True), *tbl(210, 310, [140, 80], [["", "Sold"], ["Screens", 8], ["Batteries", 14], ["Cameras", 2]], h=38, size=21, plain=True, hot=[(2, 1)]),
+             text(448, 412, "8 + 6", size=23, bold=True, anchor="start"), text(20, 370, "Tick Top row", size=20, bold=True, anchor="start"), text(20, 398, "and Left column", size=20, bold=True, anchor="start")]
+    write("consolidate-by-category.svg", svg(alt, parts))
+
+    # L5, 3. Labels must match
+    alt = "Batteries and Batteries make one row with 14. Batteries and Battery make two rows, with 8 and 6"
+    parts = [text(320, 40, "The labels must match", size=26, bold=True)]
+    for y, col, b, rows, verdict in ((62, GREEN, "Batteries", [["Batteries", 14]], "✓ one row"), (266, RED, "Battery", [["Batteries", 8], ["Battery", 6]], "✗ two rows")):
+        parts += [box(20, y, 600, 186, col, rx=12, sw=2), text(130, y + 34, "the two sheets", size=20), *tbl(40, y + 48, [124, 60], [["Batteries", 8]], h=48, size=21, plain=True), *tbl(40, y + 112, [124, 60], [[b, 6]], h=48, size=21, plain=True, hot=[(0, 0)] if b == "Battery" else ()),
+                  arrow(f"M240 {y + 104}H330", width=6), text(445, y + 34, "the summary", size=20)]
+        for k, r in enumerate(rows):
+            parts += tbl(346, y + 48 + k * 48, [130, 70], [r], h=48, size=21, plain=True)
+        parts.append(text(446, y + 172, verdict, size=22, bold=True))
+    write("labels-must-match.svg", svg(alt, parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
+    section_2()
