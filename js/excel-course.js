@@ -44,6 +44,7 @@
   "use strict";
 
   // Excel Advanced's extra parts (js/excel-advanced.js, loaded before this file), or null
+  function TBL() { return (typeof window !== "undefined" ? window.ExcelTables : typeof globalThis !== "undefined" ? globalThis.ExcelTables : null) || null; }   // Excel tables (js/excel-tables.js, Excel Expert only)
   function ADV() { return (typeof window !== "undefined" ? window.ExcelAdvanced : typeof globalThis !== "undefined" ? globalThis.ExcelAdvanced : null) || null; }
 
   var MAX_COL = 16384, MAX_ROW = 1048576;   // XFD1048576, the last cell of an Excel sheet
@@ -162,9 +163,12 @@
   function nodeKey(node, col, row) { return (node.sheet ? node.sheet + "!" : "") + refKey(col, row); }
 
   function tokenize(src) {
-    var tokens = [], i = 0, m;
+    var tokens = [], i = 0, m, tb = src.indexOf("[") === -1 ? null : TBL(), sr;
     while (i < src.length) {
       var ch = src.charAt(i), rest = src.slice(i);
+      sr = null;
+      if (tb) { try { sr = tb.token(rest); } catch (e) { throw new SyntaxErr(e); } }   // Orders[Total] or [@Price]
+      if (sr) { tokens.push({ t: "sref", v: rest.slice(0, sr.len), node: sr.node }); i += sr.len; continue; }
       if (/\s/.test(ch)) { i++; continue; }
       if (/^#REF!/i.test(rest)) { tokens.push({ t: "err", v: "#REF!" }); m = ["#REF!"]; }
       else if ((m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(rest))) { tokens.push({ t: "num", v: parseFloat(m[0]), s: m[0] }); }
@@ -225,6 +229,7 @@
     if (!t) { throw new SyntaxErr("The formula ends too soon. Something is missing after the last sign."); }
     if (t.t === "num") { p.pos++; return { type: "num", v: t.v }; }
     if (t.t === "str") { p.pos++; return { type: "str", v: t.v }; }
+    if (t.t === "sref") { p.pos++; return t.node; }   // a structured reference: resolveNames turns it into cells
     if (t.t === "err") { p.pos++; return { type: "err", v: t.v }; }   // a reference that was copied off the sheet
     if (t.t === "(") { p.pos++; var inner = cmp(p); take(p, ")"); return inner; }
     var sheet = "";
@@ -343,7 +348,7 @@
       case "num": case "str": case "bool": return node.v;
       case "blank": return null;
       case "err": throw new XlError(node.v);
-      case "name": throw new XlError("#NAME?");
+      case "name": case "sref": throw new XlError("#NAME?");
       case "ref": return get(nodeKey(node, node.ref.col, node.ref.row));
       case "range": throw new XlError("#VALUE!");   // a range on its own, outside a function
       case "neg": return -toNum(evalNode(node.a, get));
@@ -810,7 +815,7 @@
         var ast, home = parseRef(k), b;
         try {
           ast = parseFormula(src[k].slice(1));
-          if (hasNames) { ast = resolveNames(ast, names); }
+          if (hasNames) { ast = resolveNames(ast, names, { cells: src, key: k }); }
           if (ast.type !== "call" || ast.args.length !== 1 || ast.args[0].type !== "range") { return; }
           b = sizeOf(ast.args[0]);
         } catch (e) { return; }   // the cell itself shows what is wrong
@@ -853,7 +858,7 @@
         try {
           if (sp.at[here]) { v = value(sp.at[here].from); }   // filled by TRANSPOSE; an empty cell gives 0 below
           else {
-          var ast = hasNames ? resolveNames(parseFormula(raw.slice(1)), names) : parseFormula(raw.slice(1));
+          var ast = hasNames ? resolveNames(parseFormula(raw.slice(1)), names, { cells: far ? other.cells : cells, key: here }) : parseFormula(raw.slice(1));
           v = evalNode(far ? onSheet(ast, other.key) : ast, value);
           }
           if (v === null) { v = 0; }   // =B5 where B5 is empty shows 0, as in Excel
@@ -870,7 +875,7 @@
     value.off = off || null;
     value.raw = function (key) { var i = key.lastIndexOf("!"); return String((i === -1 || !other || key.slice(0, i) !== other.key ? cells[key.slice(i + 1)] : other.cells[key.slice(i + 1)]) || ""); };
     function calc(raw) {   // a formula that is not in a cell (a conditional formatting rule): its result, or an XlError
-      try { var ast = parseFormula(raw.slice(1)); return evalNode(hasNames ? resolveNames(ast, names) : ast, value); }
+      try { var ast = parseFormula(raw.slice(1)); return evalNode(hasNames ? resolveNames(ast, names, { cells: cells, key: "" }) : ast, value); }
       catch (e) { if (e instanceof XlError) { return e; } return new XlError("#NAME?"); }
     }
     // The cell whose TRANSPOSE fills this cell of the sheet itself, or "" (the cell with the formula is not counted)
@@ -901,7 +906,7 @@
      Anything that is not a formula is copied as it is. Example: shiftFormula("=B2*$E$1", 0, 1) is "=B3*$E$1". */
   function shiftFormula(raw, dc, dr) {
     if (!isFormula(raw)) { return raw; }
-    var out = "", parts = raw.split(/("(?:[^"]|"")*")/);   // odd parts are text in quotes
+    var out = "", parts = raw.split(/("(?:[^"]|"")*"|\[[^\[\]]*\])/);   // odd parts are text in quotes, or a column name such as [Q1]
     parts.forEach(function (part, i) {
       if (i % 2) { out += part; return; }
       out += part.replace(/(^|[^A-Za-z0-9_$.])(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7})(?![A-Za-z0-9_(])/g, function (all, pre, dC, letters, dR, digits) {
@@ -923,7 +928,7 @@
     if (!isFormula(raw)) { return raw; }
     var R = "(\\$?)([A-Za-z]{1,3})(\\$?)(\\d{1,7})";
     var re = new RegExp("(^|[^A-Za-z0-9_$.])" + R + "(?::" + R + ")?(?![A-Za-z0-9_(])", "g");
-    var out = "", parts = raw.split(/("(?:[^"]|"")*")/);
+    var out = "", parts = raw.split(/("(?:[^"]|"")*"|\[[^\[\]]*\])/);
     parts.forEach(function (part, i) {
       if (i % 2) { out += part; return; }
       out += part.replace(re, function (all, pre, d1, l1, e1, n1, d2, l2, e2, n2) {
@@ -991,10 +996,11 @@
     return "";
   }
   // What a name refers to: "B2:B9", or with two sheets that can be changed "Prices!B2:B9" -> { sheet: "Prices", box: "B2:B9" }
-  function nameParts(ref) { var t = String(ref), i = t === "#REF!" ? -1 : t.lastIndexOf("!"); return { sheet: i < 0 ? "" : t.slice(0, i), box: t.slice(i + 1) }; }
+  function nameParts(ref) { var t = String(ref), i = t === "#REF!" ? -1 : t.lastIndexOf("!"); return { sheet: i < 0 ? "" : t.slice(0, i), box: t.slice(i + 1).replace(/\|.*$/, "") }; }   // what follows a | belongs to js/excel-tables.js
   function quoteSheet(name) { return /^[A-Za-z_][A-Za-z0-9_.]*$/.test(name) ? name : "'" + String(name).replace(/'/g, "''") + "'"; }
   // Puts the cells a name refers to in place of the name in a parsed formula (a name for one cell becomes a reference, for more a range)
-  function resolveNames(node, names) {
+  // (here: { cells, key }, the sheet and the cell with the formula, for structured references)
+  function resolveNames(node, names, here) {
     if (!node) { return node; }
     switch (node.type) {
       case "name":
@@ -1004,9 +1010,10 @@
         if (!b) { return { type: "err", v: "#REF!" }; }
         return b.c1 === b.c2 && b.r1 === b.r2 ? { type: "ref", ref: { col: b.c1, row: b.r1 }, sheet: on }
           : { type: "range", from: { col: b.c1, row: b.r1 }, to: { col: b.c2, row: b.r2 }, sheet: on };
-      case "bin": return { type: "bin", op: node.op, l: resolveNames(node.l, names), r: resolveNames(node.r, names) };
-      case "neg": case "pct": return { type: node.type, a: resolveNames(node.a, names) };
-      case "call": return { type: "call", name: node.name, args: node.args.map(function (a) { return resolveNames(a, names); }) };
+      case "sref": return TBL() ? TBL().resolve(node, names, here || { cells: {}, key: "" }) : node;
+      case "bin": return { type: "bin", op: node.op, l: resolveNames(node.l, names, here), r: resolveNames(node.r, names, here) };
+      case "neg": case "pct": return { type: node.type, a: resolveNames(node.a, names, here) };
+      case "call": return { type: "call", name: node.name, args: node.args.map(function (a) { return resolveNames(a, names, here); }) };
     }
     return node;
   }
@@ -1362,8 +1369,8 @@
   function rowsOf(b) { var out = []; for (var r = b.r1; r <= b.r2; r++) { out.push(r); } return out; }
   /* The changes that sort the rows of box b (data only, no header) by column col: [[key, raw, formats]]. rows: the rows that take part
      (the rows a filter shows; all of b if left out). Equal values keep their order. Formulas move as if copied to their new row. */
-  function sortChanges(cells, fmts, b, col, desc, rows, more) {   // more: the levels under the first one, [{col, desc}] ("Then by" in the Sort box)
-    var sh = makeSheet(cells);
+  function sortChanges(cells, fmts, b, col, desc, rows, more, names) {   // more: the levels under the first one, [{col, desc}] ("Then by" in the Sort box)
+    var sh = makeSheet(cells, names);
     rows = rows || rowsOf(b);
     var levels = [{ col: col, desc: desc }].concat(more || []);
     var items = rows.map(function (r, i) { return { r: r, i: i, v: levels.map(function (lv) { var k = refKey(lv.col, r); return (cells[k] || "") === "" ? null : sh.value(k); }) }; });
@@ -1439,10 +1446,10 @@
     return true;
   }
   // The rows a filter hides: {row: true}
-  function hiddenRows(cells, fmts, flt) {
+  function hiddenRows(cells, fmts, flt, names) {
     var out = {}, b = flt && boxOf(flt.box);
     if (!b) { return out; }
-    var sh = makeSheet(cells);
+    var sh = makeSheet(cells, names);
     Object.keys(flt.crit || {}).forEach(function (L) {
       for (var r = b.r1 + 1; r <= b.r2; r++) {
         var k = L + r, raw = cells[k] || "", v = raw === "" ? null : sh.value(k);
@@ -1452,8 +1459,8 @@
     return out;
   }
   // Every row that does not show: {row: "f"} for a filter, {row: "h"} for rows hidden by hand or in a closed group (byHand: {row: true})
-  function rowsOff(cells, fmts, flt, byHand) {
-    var out = {}, f = hiddenRows(cells, fmts, flt);
+  function rowsOff(cells, fmts, flt, byHand, names) {
+    var out = {}, f = hiddenRows(cells, fmts, flt, names);
     Object.keys(byHand || {}).forEach(function (r) { out[r] = "h"; });
     Object.keys(f).forEach(function (r) { out[r] = "f"; });
     return out;
@@ -1604,8 +1611,8 @@
         if (op.filter.col) { st.flt.crit[op.filter.col] = JSON.parse(JSON.stringify(op.filter.crit)); }
         return;
       }
-      var b = boxOf(op.sort.box), hid = hiddenRows(st.cells, st.fmts, st.flt);
-      sortChanges(st.cells, st.fmts, b, op.sort.col, op.sort.desc, rowsOf(b).filter(function (r) { return !hid[r]; }), op.sort.more).forEach(function (ch) {
+      var b = boxOf(op.sort.box), hid = hiddenRows(st.cells, st.fmts, st.flt, st.names);
+      sortChanges(st.cells, st.fmts, b, op.sort.col, op.sort.desc, rowsOf(b).filter(function (r) { return !hid[r]; }), op.sort.more, st.names).forEach(function (ch) {
         if (ch[1] === "") { delete st.cells[ch[0]]; } else { st.cells[ch[0]] = ch[1]; }
         if (Object.keys(ch[2]).length) { st.fmts[ch[0]] = ch[2]; } else { delete st.fmts[ch[0]]; }
       });
@@ -1624,8 +1631,8 @@
      every filled cell in that column holds a number, not a number stored as text). Rows a filter hides
      are left out of the order, as Excel leaves them where they are. */
   function checkSorted(c, cells, fmts, ex) {
-    var b = boxOf(c.cell), col = colToNum(String(c.by).toUpperCase()), sh = makeSheet(cells);
-    var st = ex.start || { cells: cells, fmts: {} }, sh0 = makeSheet(st.cells);
+    var b = boxOf(c.cell), col = colToNum(String(c.by).toUpperCase()), sh = makeSheet(cells, ex.names);
+    var st = ex.start || { cells: cells, fmts: {} }, sh0 = makeSheet(st.cells, ex.names);
     var sig = function (shx, cl, fm, r, withF) {
       var parts = [];
       for (var cc = b.c1; cc <= b.c2; cc++) {
@@ -1657,7 +1664,7 @@
       rowsOf(b).some(function (r) { var k = refKey(col, r); if ((cells[k] || "") !== "" && typeof sh.value(k) !== "number") { bad = k + " (" + display(sh.value(k)) + ") is text, not a number"; return true; } return false; });
       if (bad) { return { ok: false, got: bad }; }
     }
-    var hid = hiddenRows(cells, fmts, ex.filter), desc = c.order === "desc", prev = null;
+    var hid = hiddenRows(cells, fmts, ex.filter, ex.names), desc = c.order === "desc", prev = null;
     var shown = function (v) { return v === null ? "empty" : display(v); };
     var levels = [{ col: col, desc: desc }].concat((c.then || []).map(function (t) { return { col: colToNum(String(t.by).toUpperCase()), desc: t.order === "desc" }; }));
     rowsOf(b).filter(function (r) { return !hid[r]; }).some(function (r) {   // "then": the lower sort levels, which only count when the levels above are equal
@@ -1684,7 +1691,7 @@
     if (fb.r1 !== b.r1 || fb.c1 > b.c1 || fb.c2 < b.c2 || fb.r2 < b.r2) { return { ok: false, got: "the filter arrows are on " + boxText({ c1: fb.c1, c2: fb.c2, r1: fb.r1, r2: fb.r1 }) }; }
     var w = c.where;
     if (!w) { return { ok: true, got: "" }; }
-    var hid = hiddenRows(cells, fmts, f), sh = makeSheet(cells), bad = null;
+    var hid = hiddenRows(cells, fmts, f, ex.names), sh = makeSheet(cells, ex.names), bad = null;
     var label = function (r) { var t = display(sh.value(refKey(b.c1, r))); return "row " + r + (t ? " (" + t + ")" : ""); };
     rowsOf({ r1: b.r1 + 1, r2: b.r2 }).some(function (r) {
       var want = true;
@@ -2336,7 +2343,7 @@
   function runChecks(checks, cells, fmts, ex) {
     ex = ex || {};
     fmts = fmts || {};
-    var sheet = makeSheet(cells, ex.names, ex.other, ex.off || rowsOff(cells, fmts, ex.filter));
+    var sheet = makeSheet(cells, ex.names, ex.other, ex.off || rowsOff(cells, fmts, ex.filter, null, ex.names));
     return (checks || []).map(function (c) {
       if (c.on === 2 && ex.second) { return runChecks([Object.assign({}, c, { on: 0 })], ex.second.cells, ex.second.fmts, ex.second)[0]; }   // Excel Advanced: a check on the second sheet
       if (ADV() && ADV().checks.indexOf(c.type) !== -1) {
@@ -2499,6 +2506,7 @@
   function startNames(sheet) {
     var out = {}, two = sheet && sheet.other && sheet.other.edit && ADV() ? String(sheet.other.tab || "Sheet1") : "";   // two sheets: a name keeps its sheet, Prices!B2
     Object.keys((sheet && sheet.named) || {}).forEach(function (k) { var np = nameParts(String(sheet.named[k]).replace(/\$/g, "")), b = boxOf(np.box); if (b && !nameProblem(k, out)) { out[k] = (two ? (np.sheet || two) + "!" : "") + boxText(b); } });
+    if (TBL() && sheet && sheet.tables) { TBL().start(sheet, out); }
     return out;
   }
 
@@ -2762,7 +2770,7 @@
       adv = ADV().attach({
         cfg: cfg, sheet: o.sheet, n: n, coarse: coarse, root: root, scroll: scroll, tds: tds, colHeads: colHeads, rowHeads: rowHeads, cellIn: cellIn, bar: bar, elx: elx,
         get: function () { return { cells: cells, fmts: fmts, dv: dv, cf: cf, names: names, w: widths, flt: flt }; }, hidden: function () { return hidden; },
-        setNames: function (v) { names = v; }, setDv: function (v) { dv = v; }, use: useSheet, given: given,
+        setNames: function (v) { names = v; }, setDv: function (v) { dv = v; }, setFlt: function (v) { flt = v; }, use: useSheet, given: given,
         sel: function () { return { col: sel.col, row: sel.row }; }, box: box, select: select, commit: commit, format: format, editing: function () { return editing; },
         pushUndo: function (g) { undo.push(g); if (undo.length > 100) { undo.shift(); } }, clearUndo: function () { undo = newUndo(); }, clearClip: function () { clip = null; }, clip: function () { return clip; },
         changed: function () { paint(); if (o.onChange) { o.onChange(edits()); } }, second: function () { return second; },
@@ -3416,7 +3424,7 @@
       if (data.r2 <= data.r1) { say("There is only one row to sort. Select a cell in a table with more rows.", true); return; }
       if (mergesIn(fmts, data).length) { say("Excel cannot sort these rows because some of the cells are merged. Unmerge them first.", true); return; }
       var words = ORDER[colType(col, data.r1, data.r2)][desc ? 1 : 0];
-      var changes = sortChanges(cells, fmts, data, col, desc, visibleRows(data), more);
+      var changes = sortChanges(cells, fmts, data, col, desc, visibleRows(data), more, names);
       (more || []).forEach(function (lv) { words += ", then by column " + numToCol(lv.col) + ", " + ORDER[colType(lv.col, data.r1, data.r2)][lv.desc ? 1 : 0]; });
       var u0 = undo.length;
       setMany(changes, true);
@@ -3992,7 +4000,7 @@
     }
     function paint() {
       paintFile();
-      off = rowsOff(cells, fmts, flt, adv ? adv.handRows() : null);
+      off = rowsOff(cells, fmts, flt, adv ? adv.handRows() : null, names);
       var sh = makeSheet(cells, names, cfg.other, off);
       var anyCirc = false;
       Object.keys(tds).forEach(function (key) {
@@ -4451,6 +4459,11 @@
       var raw = current();
       var prob = syntaxProblem(raw);
       if (prob) { say("There's a problem with this formula. " + prob, true); return false; }
+      if (adv && adv.tidy) {   // Excel tables: checks and tidies references such as [@Price]
+        var td0 = adv.tidy(editing.key, raw);
+        if (td0.why) { say("There's a problem with this formula. " + td0.why, true); return false; }
+        raw = td0.raw;
+      }
       var key = editing.key, rule = force || raw === "" ? null : dvAt(dv, key);
       if (rule && raw !== editing.before) {   // data validation checks what was typed, before it goes into the cell
         var tryCells = Object.assign({}, cells);
@@ -4469,6 +4482,7 @@
       bar.value = cells[selKey()] || "";
       var v = makeSheet(cells, names, cfg.other, off).value(key);
       if (raw !== "") { say(key + " now shows " + ((dateKind(effFmt(fmts[key], raw)) ? fmtValue(v, fmts[key], raw) : display(v)) || "nothing") + (isFormula(raw) ? " (formula " + raw + ")" : "") + "."); }
+      if (adv && adv.typed) { adv.typed(key, raw, editing0); }   // Excel tables grow and fill their columns by themselves
       return true;
     }
     function cancel() {
@@ -4533,9 +4547,10 @@
       }
       root.classList.toggle("is-pointing", !!spot);
     }
+    function refWord(b) { return adv && adv.word && adv.word(b, editing.key) || boxName(b); }   // B2, or [@Price] in an Excel table
     function insertRef(key) {
-      var at = parseRef(key);
-      putRef(key, refSpot(), { c1: at.col, c2: at.col, r1: at.row, r2: at.row });
+      var at = parseRef(key), b = { c1: at.col, c2: at.col, r1: at.row, r2: at.row };
+      putRef(refWord(b), refSpot(), b);
     }
     if (adv) { [cellIn, bar].forEach(function (x) { x.addEventListener("keydown", function (e) { if (e.key === "F4") { e.preventDefault(); adv.f4(); } }); }); }
     [cellIn, bar].forEach(function (box) {
@@ -4621,7 +4636,7 @@
         last = at;
         refDragged = true;
         var b = { c1: Math.min(start.col, at.col), c2: Math.max(start.col, at.col), r1: Math.min(start.row, at.row), r2: Math.max(start.row, at.row) };
-        putRef(boxName(b), spot, b);
+        putRef(refWord(b), spot, b);
         spot = { a: lastRef.a, b: lastRef.p };   // the next move replaces this range
         keepInView(refKey(at.col, at.row));
         var h = b.r2 - b.r1 + 1, w = b.c2 - b.c1 + 1;
@@ -4947,6 +4962,7 @@
         Object.keys(u[0].cells).forEach(function (k) { cells[k] = u[0].cells[k]; });
         Object.keys(u[0].fmts).forEach(function (k) { fmts[k] = u[0].fmts[k]; });
         names = JSON.parse(JSON.stringify(u[0].names0 || {}));
+        if ("flt0" in u[0]) { flt = JSON.parse(JSON.stringify(u[0].flt0)); }
         if (u[0].adv0) { adv.restore(u[0].adv0); }
         paint();
         if (o.onChange) { o.onChange(edits()); }
@@ -5270,7 +5286,7 @@
 
   if (ADV()) {
     ADV().use({ startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
-      startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey,
+      startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey, nameProblem: nameProblem,
       quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr, typedValue: typedValue, currentRegion: currentRegion, shiftFormula: shiftFormula, insDelCells: insDelCells, startFilter: startFilter, rowsOff: rowsOff,
       parseDataOps: parseDataOps, applyDataOps: applyDataOps, parseFormatOps: parseFormatOps, applyFormatOps: applyFormatOps,
       chartSvg: chartSvg, chartWords: chartWords, checkChart: checkChart,

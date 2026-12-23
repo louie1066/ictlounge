@@ -1,14 +1,16 @@
 /* Runs every Excel course task in node: the starting sheet must fail its checks and the solution must pass them.
-   Run: node scripts/test_excel_tasks.js [excel-course excel-igcse excel-advanced] [--dump file.json]
+   Run: node scripts/test_excel_tasks.js [excel-course excel-igcse excel-advanced excel-expert] [--dump file.json]
    --dump writes each task's check results and every worked-out cell of every example sheet, so two versions of the engine can be compared
    (run it before and after a change to js/excel-course.js, then compare the two files). */
 "use strict";
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, "..");
+const tabFile = path.join(ROOT, "js", "excel-tables.js");
+if (fs.existsSync(tabFile)) { globalThis.ExcelTables = require(tabFile); }   // Excel tables (Excel Expert)
 const advFile = path.join(ROOT, "js", "excel-advanced.js");
 if (fs.existsSync(advFile)) { globalThis.ExcelAdvanced = require(advFile); }
 const X = require(path.join(ROOT, "js", "excel-course.js"));
 const args = process.argv.slice(2), at = args.indexOf("--dump"), dump = at >= 0 ? args.splice(at, 2)[1] : null;
-const courses = args.length ? args : ["excel-course", "excel-igcse", "excel-advanced"].filter((c) => fs.existsSync(path.join(ROOT, "content", c)));
+const courses = args.length ? args : ["excel-course", "excel-igcse", "excel-advanced", "excel-expert"].filter((c) => fs.existsSync(path.join(ROOT, "content", c)));
 
 function start(sheet) {   // the state a sheet starts in, as buildSheet makes it
   const n = X.normSheet(sheet);

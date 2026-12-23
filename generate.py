@@ -876,13 +876,15 @@ SKILLS_CARDS = {
                     "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16M14 11.5l2 2 3.5-4"),
     "excel-advanced": ("Excel Advanced (for A-Level IT)", "Bigger workbooks, analysis and models",
                        "M4 4h16v16H4zM4 9h16M10 4v16M13 17l2.5-3 2 1.5 2-3"),
+    "excel-expert": ("Excel Expert (for Professionals)", "Tables, automation and expert tools",
+                     "M4 4h16v16H4zM4 9h16M10 4v16M15 11.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"),
     "word-course": ("Word Basic", "Word processing for beginners",
                     "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14.5h7M9 18h4"),
     "powerpoint-course": ("PowerPoint Basic", "Presentations for beginners",
                           "M3 4h18v12H3zM12 16v4M8 20h8M7 8h6M7 11.5h9"),
 }
 SKILLS_GROUPS = [
-    ("Spreadsheets", ("excel-course", "excel-igcse", "excel-advanced"), "Excel"),
+    ("Spreadsheets", ("excel-course", "excel-igcse", "excel-advanced", "excel-expert"), "Excel"),
     ("Word Processing", ("word-course",), "Word"),
     ("Presentations", ("powerpoint-course",), "PowerPoint"),
     ("Databases", (), "Access"),
@@ -892,7 +894,7 @@ SOON_ICON = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2"
 
 def skills_groups():
     """[(heading, program, [(key, label, blurb, icon, built), ...]), ...]: a heading with no built course gets one "Coming soon" card."""
-    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE}
+    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
         cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys]
@@ -1237,7 +1239,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     # No Home chip in the desktop and tablet bar: the logo links to the home page. The phone menu (drawer) keeps Home.
     nav = [courses_nav_group(root, nav_active)]
     nav += [python_nav_group(root, nav_active)] if PYCOURSE else []
-    nav += [skills_nav_group(root, nav_active)] if (EXCELCOURSE or EXCELCOURSE2 or EXCELCOURSE3 or WORDCOURSE or PPTCOURSE) else []
+    nav += [skills_nav_group(root, nav_active)] if (EXCELCOURSE or EXCELCOURSE2 or EXCELCOURSE3 or EXCELCOURSE4 or WORDCOURSE or PPTCOURSE) else []
     nav += [news_nav_group(root, nav_active)] if LIVE_SECTIONS else []
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
@@ -1245,7 +1247,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [courses_drawer_group(root, nav_active)]
     drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
-    drawer += [skills_drawer_group(root, nav_active)] if (EXCELCOURSE or EXCELCOURSE2 or EXCELCOURSE3 or WORDCOURSE or PPTCOURSE) else []
+    drawer += [skills_drawer_group(root, nav_active)] if (EXCELCOURSE or EXCELCOURSE2 or EXCELCOURSE3 or EXCELCOURSE4 or WORDCOURSE or PPTCOURSE) else []
     drawer += [news_drawer_group(root, nav_active)] if LIVE_SECTIONS else []
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
@@ -2382,6 +2384,7 @@ HOME_COURSE_LINES = {
     "excel-course": "Never used a spreadsheet? Practise on the page, with instant checks.",
     "excel-igcse": "Models, lookups and CSV files, with tasks in the style of the exam.",
     "excel-advanced": "Several sheets, protection and grid formulas, for A-Level IT and adults.",
+    "excel-expert": "Excel Tables and expert tools for people who use Excel at work.",
     "word-course": "New to Word? Type on a page like Word's, with instant checks.",
     "powerpoint-course": "New to PowerPoint? Make slides and run the show, with instant checks.",
 }
@@ -2426,7 +2429,7 @@ def home_photo_tile(href, slide, title, label, text, cls=""):
 def home_course_list(lesson_counts):
     """The coding and spreadsheet courses as four lists, in the same groups and order as the header menus."""
     groups = [(heading, [(key, label, icon) for key, label, _, icon in items]) for heading, items in course_groups()]
-    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("word-course", WORDCOURSE), ("powerpoint-course", PPTCOURSE)) if course]
+    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("powerpoint-course", PPTCOURSE)) if course]
     groups += [("Computer Skills", office)] if office else []
     out = []   # one block per heading; the third column holds Programming with Computer Skills under it, so the columns end level
     for heading, items in groups:
@@ -2449,7 +2452,7 @@ def home_content(lessons=(), news=()):
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
-               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE}
+               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
@@ -2742,6 +2745,7 @@ FOOTER_EXPLORE = [
     ("Excel Basic", "excel-course/index.html"),
     ("Excel for IGCSE ICT", "excel-igcse/index.html"),
     ("Excel Advanced", "excel-advanced/index.html"),
+    ("Excel Expert", "excel-expert/index.html"),
     ("Word Basic", "word-course/index.html"),
     ("PowerPoint Basic", "powerpoint-course/index.html"),
     ("Blog", "blog/index.html"),
@@ -2965,7 +2969,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "word-course": "Word Basic, ", "powerpoint-course": "PowerPoint Basic, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "powerpoint-course": "PowerPoint Basic, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -5949,6 +5953,9 @@ EXCELCOURSE2 = {}
 # js/excel-advanced.js, which adds the sheet options "adv" (f4, freeze, notes, protect, book, input, dates), "state" and a second sheet that can be
 # changed ("other" with "edit": true). The options, solution lines and checks are listed at the top of that file.
 EXCELCOURSE3 = {}
+# Excel Expert "for Professionals" (/excel-expert/, 23 Dec 2026): the same player and engine, for the topics of the Excel Expert exam (MO-211) and tools for
+# work. Its pages also load js/excel-tables.js (Excel Tables and structured references: "adv": ["tables"], "tables": {...}; see the top of that file).
+EXCELCOURSE4 = {}
 # Word Basic "Word Processing for Beginners" (/word-course/, 22 Dec 2026): the same lesson player with "lang" "word". Code steps are pages to
 # type on (js/word-course.js): "doc" gives the starting paragraphs, "solution" is the finished page (one line for each paragraph), and checks
 # are the WORD_CHECK_TYPES below. Learn steps can show a "doc" to try, and any step can have a "word" box (ribbon path and shortcuts).
@@ -5973,7 +5980,7 @@ SQLCOURSE3 = {}
 # js/logic-expression.js). Code steps are circuits to build: "logic" gives the switches, the gate buttons, a starting circuit and the answer, and checks are
 # the LOGIC_CHECK_TYPES. Any step can show a "circuit", and a "table" step is a truth table to tap in. A section can have a "worksheet" (two PDF files).
 LOGICCOURSE = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, WORDCOURSE, PPTCOURSE, LOGICCOURSE]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, PPTCOURSE, LOGICCOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -6005,6 +6012,8 @@ PC_COURSE_SETUP = {
                     "app": "computelounge-excel-igcse", "script_course": "excel-igcse", "lang": "sheet"},
     "excel-advanced": {"nav": "excel-advanced", "crumb": "Excel Advanced", "store": "computelounge-excelcourse3-v1",
                        "app": "computelounge-excel-advanced", "script_course": "excel-advanced", "lang": "sheet"},
+    "excel-expert": {"nav": "excel-expert", "crumb": "Excel Expert", "store": "computelounge-excelcourse4-v1",
+                     "app": "computelounge-excel-expert", "script_course": "excel-expert", "lang": "sheet"},
     "logic-course": {"nav": "logic-course", "crumb": "Logic Gates Basic", "store": "computelounge-logicgates-v1",
                      "app": "computelounge-logic-course", "script_course": "logic-course", "lang": "logic"},
     "word-course": {"nav": "word-course", "crumb": "Word Basic", "store": "computelounge-wordcourse-v1",
@@ -6083,8 +6092,9 @@ SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "tex
 SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown",
                     "pivot_fields", "pivot_values", "pivot_shows", "pivot_cell", "pivot_source", "pivot_format", "pivot_fresh", "pivot_chart",   # the pivot checks: see js/excel-pivot.js
                     "exam_chart",   # Section 8: see js/excel-charts.js
-                    "goal_seek"}   # Section 9: see js/excel-goalseek.js
-SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules", "import", "split", "dups", "pvals", "replace", "hide", "outline", "subt", "pivot", "charts", "goalseek"}   # Excel Advanced: see js/excel-advanced.js, js/excel-pivot.js and js/excel-charts.js
+                    "goal_seek",   # Section 9: see js/excel-goalseek.js
+                    "table", "uses_table"}   # Excel Expert, Section 1: see js/excel-tables.js
+SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules", "import", "split", "dups", "pvals", "replace", "hide", "outline", "subt", "pivot", "charts", "goalseek", "tables"}   # Excel Advanced: see js/excel-advanced.js, js/excel-pivot.js and js/excel-charts.js
 SHEET_CHECK_TYPES |= SHEET_ADV_CHECKS
 SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
@@ -6317,7 +6327,7 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
-                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation", "values", "shown", "unlocked", "input_message", "no_formulas") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
+                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format", "validation", "values", "shown", "unlocked", "input_message", "no_formulas", "uses_table") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
                                if check["type"] in ("sorted", "filtered") else r"[A-Z]{1,2}[1-9]\d?")
                     if check["type"] == "chart":
                         kinds = [check["kind"]] if isinstance(check.get("kind"), str) else check.get("kind", [])
@@ -7771,7 +7781,7 @@ def pc_scripts(course):
     runner = ('<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else   # JavaScript Basic: runs the code safely
               '<script src="../js/sql-run.js" defer></script>\n  ' if course["lang"] == "sql" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in MD_SCRIPTS) if course["lang"] == "md" else   # Markdown Basic: the converter and its add-ons
-              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  <script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") == "excel-advanced" else
+              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-tables.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
               '<script src="../js/logic-expression.js" defer></script>\n  ' if course["lang"] == "logic" else
               '<script src="../js/word-course.js" defer></script>\n  ' if course["lang"] == "slides" else "")   # SQL Basic: SQLite in a worker
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
@@ -7825,7 +7835,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('logic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('logic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -7883,6 +7893,7 @@ def main():
     EXCELCOURSE.update(load_pycourse("excel-course"))
     EXCELCOURSE2.update(load_pycourse("excel-igcse"))
     EXCELCOURSE3.update(load_pycourse("excel-advanced"))
+    EXCELCOURSE4.update(load_pycourse("excel-expert"))
     WORDCOURSE.update(load_pycourse("word-course"))
     PPTCOURSE.update(load_pycourse("powerpoint-course"))
     LOGICCOURSE.update(load_pycourse("logic-course"))

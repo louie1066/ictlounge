@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The formula =SUM(Orders[Total]) in parts: Orders is the table name and Total in square brackets is the column. An arrow goes to the Total column of the table</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Read it like a sentence</text>
+  <text x="118" y="104" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(</text>
+  <rect x="176" y="64" width="160" height="60" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="256" y="105" font-size="33" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Orders</text>
+  <rect x="346" y="64" width="170" height="60" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="431" y="105" font-size="33" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">[Total]</text>
+  <text x="538" y="104" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
+  <text x="256" y="152" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the table</text>
+  <text x="431" y="152" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the column</text>
+  <rect x="60" y="190" width="150" height="44" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="69" y="219.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Item</text>
+  <rect x="210" y="190" width="120" height="44" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="219" y="219.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Sold</text>
+  <rect x="330" y="190" width="120" height="44" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="339" y="219.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Price</text>
+  <rect x="450" y="190" width="130" height="44" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="459" y="219.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Total</text>
+  <rect x="60" y="234" width="150" height="44" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="69" y="263.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Mug</text>
+  <rect x="210" y="234" width="120" height="44" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="321" y="263.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="330" y="234" width="120" height="44" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="441" y="263.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="450" y="234" width="130" height="44" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="571" y="263.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">48</text>
+  <rect x="60" y="278" width="150" height="44" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="69" y="307.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Bowl</text>
+  <rect x="210" y="278" width="120" height="44" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="321" y="307.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="330" y="278" width="120" height="44" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="441" y="307.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">15</text>
+  <rect x="450" y="278" width="130" height="44" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="571" y="307.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">30</text>
+  <rect x="60" y="322" width="150" height="44" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="69" y="351.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Vase</text>
+  <rect x="210" y="322" width="120" height="44" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="321" y="351.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="330" y="322" width="120" height="44" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="441" y="351.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">30</text>
+  <rect x="450" y="322" width="130" height="44" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="571" y="351.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">30</text>
+  <path d="M431 160L508 186" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="390" width="600" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="419" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Add up the Total column of Orders:</text>
+  <text x="320" y="447" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">48 + 30 + 30 = 108</text>
+</svg>

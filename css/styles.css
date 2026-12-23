@@ -8553,6 +8553,18 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-ol-btn { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1rem; }
 .xl-ol-btn:hover, .xl-ol-num:hover { background: var(--xl-head-sel); }
 .xl-ol-btn:focus-visible, .xl-ol-num:focus-visible { outline: 3px solid var(--focus); outline-offset: -1px; }
+/* Excel Tables (Excel Expert, Section 1): js/excel-tables.js. A cell's own colours win over the table's */
+.xl .xl-cell.is-tbhead:not(.has-bg) { color: #ffffff; background-color: #1f5f8b; font-weight: 700; }
+.xl .xl-cell.is-tbhead:not(.has-bg).is-sel, .xl .xl-cell.is-tbhead:not(.has-bg).is-inrange { background-image: linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)); }
+.xl .xl-cell.is-tbhead .xl-farrow { color: #1f1f1f; background: #ffffff; }
+.xl .xl-cell.is-tbrow:not(.has-bg):not(.is-sel):not(.is-inrange):not(.is-refsel) { background-color: var(--surface); }
+.xl .xl-cell.is-tbband:not(.has-bg):not(.is-sel):not(.is-inrange):not(.is-refsel) { background-color: color-mix(in srgb, #2f83bd 20%, var(--surface)); }
+.xl .xl-cell.is-tbtotal { font-weight: 700; border-top: 3px double currentColor; }
+.xl .xl-cell.is-tbrow.is-target:not(.is-sel) { outline: 2px dashed #b7791f; outline-offset: -3px; }   /* the cell to fill in, on top of the bands */
+.xl-tb-name { display: inline-flex; align-items: center; gap: 5px; font-size: 0.85rem; }
+.xl-tb-name .xl-dv-in { width: 7.5rem; min-height: 36px; }
+.xl-rs-tbfn .xl-rsel { width: 9.5rem; }
+.xl-beyond { display: inline-block; margin: 0 6px 0 0; padding: 2px 10px; font-size: 0.85rem; font-weight: 700; color: #4c1d95; background: #ede9fe; border: 1px solid #6d28d9; border-radius: 999px; }
 /* Pivot tables and pivot charts (Excel Advanced, Section 7): js/excel-pivot.js. The fields pane is beside the table from 768px, and under it on a phone */
 .pv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 14px; margin: 14px 0 8px; padding: 10px; border: 1px solid var(--xl-grid); border-top: 4px solid var(--xl-green); border-radius: 6px; }
 .pv[hidden], .pv-chart[hidden] { display: none; }

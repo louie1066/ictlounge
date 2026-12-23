@@ -1,0 +1,75 @@
+"""Writes content/excel-expert/course.json (Excel Expert for Professionals: course page text, "Before you start", the self-check quiz and the section list).
+Run: python3 scripts/make_excel_expert_course.py
+Plan: claude/excel-expert-course-plan.md in the project (approved by Mark, 23 Dec 2026). Basis: the Microsoft Excel Expert exam MO-211, plus work tools that the
+exam leaves out. Only sections with a "file" have lessons; the others show as "Coming soon". The right answer is always listed first (generate.py places it)."""
+import json
+from pathlib import Path
+
+XC = Path(__file__).resolve().parent.parent / "content" / "excel-expert"
+A = "../excel-advanced/"
+
+SOON = [("Workbooks for a Team", "Link workbooks, control when Excel calculates, let other people edit some cells, and bring several sheets together."),
+        ("Dynamic Arrays", "Write one formula that fills many cells with FILTER, SORT, SORTBY, UNIQUE, SEQUENCE and RANDARRAY."),
+        ("Formulas That Are Easy to Read", "Use SWITCH, LET and LAMBDA, make your own functions, and work with today's date and working days."),
+        ("Find and Fix Errors", "Trace a formula, go through it step by step, watch important cells and find circular references."),
+        ("Money and Forecasts", "Work out loan payments with PMT and NPER, and compare plans with Scenario Manager and Data Tables."),
+        ("Expert Pivot Tables", "Group dates, add calculated fields and slicers, and build a dashboard."),
+        ("Expert Charts", "Draw histograms, box and whisker, waterfall, funnel and sunburst charts, and choose the right one."),
+        ("Macros and VBA", "Record a macro, read and change its code, and stay safe with files that hold macros."),
+        ("Practice Exams and Certificate", "Do two full practice exams, take the final quiz and get your certificate."),
+        ("Bonus: Power Query", "Clean and combine lists with steps that Excel remembers. You need Excel for this section."),
+        ("Bonus: Power Pivot and Python", "Build a data model, write your first measures and try a little Python. You need Excel for this section.")]
+COURSE = {
+    "title": "Excel Expert: Spreadsheets for Professionals",
+    "page_title": "Excel Expert: Free Course for Professionals",
+    "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
+    "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables and structured references, and practise on the page with instant checks.",
+    "level": "Professional",
+    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row and structured references such as Orders[Total] and [@Price]",
+    "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+    "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
+    "before": "Best after Excel Advanced, or if you already use Excel at work. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
+    "how": [
+        "<strong>Learn:</strong> each lesson explains one idea in short steps, with a diagram and a small spreadsheet to try.",
+        "<strong>Check:</strong> answer quick quiz questions, predict what a sheet will show and fill in the gaps as you go.",
+        "<strong>Practise:</strong> each task gives you a spreadsheet with a <strong>Name Box</strong>, a <strong>formula bar</strong> and the Excel buttons you need. <strong>Submit</strong> checks your work and tells you what to fix.",
+        "<strong>Beyond the exam:</strong> lessons with this label teach tools that are useful at work but are not in the list of MO-211 exam topics.",
+        "<strong>Save:</strong> your progress and your sheets are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset sheet</strong> brings back the starting cells.",
+    ],
+    "should_know": {
+        "intro": "This course takes the Excel Advanced skills for granted. You should be able to:",
+        "items": [
+            {"text": "use a formula across sheets and lock part of a reference, such as $A3;", "link": "Excel Advanced, Section 1", "href": A + "index.html#section-1"},
+            {"text": "write IFS and IFERROR, and colour cells with your own rule;", "link": "Excel Advanced, Section 4", "href": A + "index.html#section-4"},
+            {"text": "look up a value with INDEX and MATCH;", "link": "Excel Advanced, Section 5", "href": A + "index.html#section-5"},
+            {"text": "use SUBTOTAL and make a simple pivot table.", "link": "Excel Advanced, Section 7", "href": A + "index.html#section-7"},
+        ],
+    },
+    "selfcheck": {
+        "intro": "Six quick questions. Answer them all, then click the button. Each wrong answer links to the lesson that teaches it.",
+        "questions": [
+            {"ask": "B3 holds =$A3*B$2. You copy it to C4. What does C4 hold?", "options": ["=$A4*C$2", "=$A3*B$2", "=$B4*C$3", "=$A4*C$3"], "skill": "Mixed References", "href": A + "mixed-references.html"},
+            {"ask": "A filter hides some rows. Which formula adds up only the rows that show?", "options": ["=SUBTOTAL(9,C2:C20)", "=SUM(C2:C20)", "=COUNT(C2:C20)", "=SUBTOTAL(1,C2:C20)"], "skill": "The SUBTOTAL Function", "href": A + "the-subtotal-function.html"},
+            {"ask": "What does =MATCH(\"Tea\",A2:A9,0) give you?", "options": ["The position of Tea in the list", "The price of Tea", "TRUE or FALSE", "The number of cells that say Tea"], "skill": "MATCH: Find the Position", "href": A + "match-find-the-position.html"},
+            {"ask": "Which formula shows \"No sales\" instead of #DIV/0!?", "options": ["=IFERROR(B2/C2,\"No sales\")", "=IF(B2/C2,\"No sales\")", "=ISERROR(B2/C2)", "=IFS(B2/C2,\"No sales\")"], "skill": "IFERROR: Clear Messages", "href": A + "iferror.html"},
+            {"ask": "You want the total sales for each town, without typing a formula. Which tool is best?", "options": ["Pivot table", "Freeze Panes", "Text to Columns", "Data Validation"], "skill": "Your First Pivot Table", "href": A + "your-first-pivot-table.html"},
+            {"ask": "A model gives a profit of 200. Which tool finds the price that gives a profit of 500?", "options": ["Goal Seek", "Subtotal", "Remove Duplicates", "Custom Sort"], "skill": "Goal Seek", "href": A + "goal-seek.html"},
+        ],
+    },
+    "sections": [
+        {"number": 1, "title": "Tables and Fast Data Entry", "summary": "Turn a list into an Excel Table that grows by itself, and use its names in formulas. Lessons on Fill Series, Flash Fill, number formats and colour rules are coming next.",
+         "picture": {"src": "excel-expert/section-1-tables-and-fast-data-entry.svg", "width": 480, "height": 340,
+                     "alt": "A blue and white Excel Table called Orders with a new row being added at the bottom. Under it is the formula =SUM(Orders[Total])"},
+         "file": "section-1.json"},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 2)],
+}
+
+
+def main():
+    XC.mkdir(parents=True, exist_ok=True)
+    (XC / "course.json").write_text(json.dumps(COURSE, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("wrote", XC / "course.json")
+
+
+if __name__ == "__main__":
+    main()
