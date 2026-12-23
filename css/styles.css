@@ -8695,8 +8695,6 @@ button.pv-chip { cursor: pointer; }
 .xl-selfcheck[open] > summary { margin-bottom: 14px; }
 .xl-selfcheck > summary::-webkit-details-marker { display: none; }
 .xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; }
-.xl-selfcheck > summary::after { content: "Show"; margin-left: auto; font-weight: 700; color: var(--link); text-decoration: underline; }
-.xl-selfcheck[open] > summary::after { content: "Hide"; }
 .xl-selfcheck > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Computer Skills menu: a course that is not built yet */
@@ -9885,7 +9883,7 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .news-more > summary::after,
 .lead + .clamp-toggle::after,
 .xl-selfcheck > summary::before,
-.xl-selfcheck > summary h3::before {
+.xl-selfcheck > summary::after {
   content: ""; position: absolute; top: 50%; width: 16px; height: 2px; margin: -1px 0 0; background: currentColor;
 }
 .calc-notes-label::before,
@@ -9927,7 +9925,7 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .news-year > summary::after,
 .news-more > summary::after,
 .lead + .clamp-toggle::after,
-.xl-selfcheck > summary h3::before { transform: rotate(90deg); }
+.xl-selfcheck > summary::after { transform: rotate(90deg); }
 .calc-notes[open] > .calc-notes-label::after,
 .pc-hint[open] > summary::after,
 .pc-solution[open] > summary::after,
@@ -9941,7 +9939,7 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .news-year[open] > summary::after,
 .news-more[open] > summary::after,
 .lead + .clamp-toggle[aria-expanded="true"]::after,
-.xl-selfcheck[open] > summary h3::before { transform: none; }
+.xl-selfcheck[open] > summary::after { transform: none; }
 @media (prefers-reduced-motion: no-preference) {
 .calc-notes-label::after,
 .pc-hint > summary::after,
@@ -9956,7 +9954,7 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .news-year > summary::after,
 .news-more > summary::after,
 .lead + .clamp-toggle::after,
-.xl-selfcheck > summary h3::before { transition: transform 0.2s ease; }
+.xl-selfcheck > summary::after { transition: transform 0.2s ease; }
 }
 /* room for the sign */
 .calc-notes-label { padding-left: 30px; --sign-x: 8px; }
@@ -9967,6 +9965,6 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .keywords > summary, .news-year > summary, .news-more > summary { padding-right: 28px; }
 .activity-summary { padding-right: 42px; --sign-x: 14px; }
 .lead + .clamp-toggle { min-width: 44px; --sign-x: 14px; }
+.xl-selfcheck > summary { padding-right: 48px; }
 .xl-selfcheck > summary::before,
-.xl-selfcheck > summary h3::before { left: 16px; color: var(--link); }
-.xl-selfcheck > summary h3 { padding-left: 26px; }
+.xl-selfcheck > summary::after { right: 18px; color: var(--link); }
