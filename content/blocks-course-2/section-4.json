@@ -1,6 +1,182 @@
 {
  "puzzles": [
   {
+   "id": "if-1a",
+   "cols": 4,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "boards": [
+    {
+     "tree": [
+      3,
+      1
+     ]
+    },
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        1,
+        1
+       ]
+      }
+     ],
+     "tree": [
+      3,
+      0
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "if-snowman"
+   ],
+   "solution": [
+    {
+     "if": "right",
+     "see": "snowman",
+     "do": [
+      "up"
+     ]
+    },
+    "right",
+    "right",
+    "right"
+   ],
+   "start": [
+    {
+     "if": "right",
+     "see": "snowman",
+     "do": []
+    },
+    "right",
+    "right",
+    "right"
+   ],
+   "say": "The if block asks: is there a snowman to the right? If yes, what must Tobbo do? Tap the plus in the if block, then add an arrow.",
+   "tip": "Tap Map 2 to see the snowman. Tobbo can go up to get past it. On Map 1 there is no snowman, so Tobbo skips the if block.",
+   "win": "One code works on two maps! Tobbo only went up when a snowman was in the way.",
+   "lesson": {
+    "title": "The if block",
+    "tell": "count",
+    "cols": 3,
+    "rows": 2,
+    "pip": [
+     0,
+     1
+    ],
+    "boards": [
+     {
+      "tree": [
+       2,
+       1
+      ]
+     },
+     {
+      "things": [
+       {
+        "type": "snowman",
+        "at": [
+         1,
+         1
+        ]
+       }
+      ],
+      "tree": [
+       2,
+       0
+      ]
+     },
+     {
+      "things": [
+       {
+        "type": "snowman",
+        "at": [
+         1,
+         0
+        ]
+       }
+      ],
+      "tree": [
+       2,
+       1
+      ]
+     }
+    ],
+    "program": [
+     {
+      "if": "right",
+      "see": "snowman",
+      "do": [
+       "up"
+      ]
+     },
+     "right",
+     "right"
+    ],
+    "steps": [
+     {
+      "say": "Tobbo walks right 2 times. Watch!",
+      "program": [
+       "right",
+       "right"
+      ],
+      "run": true,
+      "end": "This code works on this map."
+     },
+     {
+      "say": "Here is a new map with a snowman. Watch the same code.",
+      "program": [
+       "right",
+       "right"
+      ],
+      "map": 1,
+      "run": true,
+      "oops": true,
+      "end": "Oops! We want one code that works on both maps."
+     },
+     {
+      "say": "The if block asks a question. Is there a snowman to the right?",
+      "map": 1,
+      "point": "0:ask"
+     },
+     {
+      "say": "If the answer is yes, Tobbo does the blocks inside. Watch!",
+      "map": 1,
+      "point": "0.0",
+      "run": true,
+      "end": "Yes! There was a snowman, so Tobbo went up."
+     },
+     {
+      "say": "The code is the same, but there is no snowman now. Watch!",
+      "run": true,
+      "end": "No snowman, so Tobbo skipped the up block. One code, two maps!"
+     },
+     {
+      "say": "The snowman is in a new place. What will Tobbo do first?",
+      "map": 2,
+      "ask": [
+       {
+        "block": "up"
+       },
+       {
+        "block": "right"
+       }
+      ],
+      "right": 1,
+      "no": "Tobbo only looks at the square to the right. Is the snowman there?",
+      "yes": "Yes! The snowman is not to the right, so Tobbo skips the up block.",
+      "end": "Tobbo asks first, then chooses. Now you try!"
+     }
+    ]
+   }
+  },
+  {
    "id": "if-1",
    "cols": 7,
    "rows": 2,
@@ -65,8 +241,80 @@
      ]
     }
    ],
-   "say": "New block! The if block asks: is there a snowman to the right? If yes, Tobbo does what is inside it. Put an up arrow in the if block. It must work on both maps.",
+   "say": "On Map 2 the snowman is far away, so Tobbo asks after every step. That is why the if block is in a repeat. Put an up arrow in the if block.",
+   "tip": "Tap the plus in the if block, then tap the up arrow. Tobbo walks 1 step and asks. Then Tobbo does it all again.",
    "win": "Super! Tobbo only went up when a snowman was in the way."
+  },
+  {
+   "id": "if-2a",
+   "cols": 6,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "boards": [
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        3,
+        1
+       ]
+      }
+     ],
+     "tree": [
+      5,
+      0
+     ]
+    },
+    {
+     "tree": [
+      5,
+      1
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "repeat",
+    "if-snowman"
+   ],
+   "solution": [
+    {
+     "repeat": 5,
+     "do": [
+      {
+       "if": "right",
+       "see": "snowman",
+       "do": [
+        "up"
+       ]
+      },
+      "right"
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 5,
+     "do": [
+      {
+       "if": "right",
+       "see": "snowman",
+       "do": [
+        "up"
+       ]
+      }
+     ]
+    }
+   ],
+   "into": 0,
+   "say": "Tobbo asks the question, but never walks! Add a right arrow after the if block, in the repeat.",
+   "tip": "Tobbo must walk every time, with or without a snowman. So the right arrow goes after the if block, not inside it.",
+   "win": "Ask, then walk. Ask, then walk. That works on both maps!"
   },
   {
    "id": "if-2",
@@ -161,8 +409,202 @@
     }
    ],
    "start": [],
-   "say": "Now you make all the code. Tobbo walks to the right. If a snowman is in the way, Tobbo goes up. Get to the {home} on all 3 maps.",
+   "say": "Now you make all the code. Tobbo asks first, then walks right. If a snowman is in the way, Tobbo goes up. Get to the {home} on all 3 maps.",
+   "tip": "Start with a repeat. Put two things in it: the if block with an up arrow inside, then a right arrow after it. Count 6 steps to the {home}.",
    "win": "One code, 3 maps! Tobbo got to the {home} every time."
+  },
+  {
+   "id": "if-3a",
+   "cols": 3,
+   "rows": 5,
+   "pip": [
+    0,
+    4
+   ],
+   "boards": [
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        0,
+        2
+       ]
+      }
+     ],
+     "tree": [
+      1,
+      0
+     ]
+    },
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        1,
+        2
+       ]
+      }
+     ],
+     "tree": [
+      0,
+      0
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "repeat",
+    "if-snowman"
+   ],
+   "solution": [
+    {
+     "repeat": 4,
+     "do": [
+      {
+       "if": "up",
+       "see": "snowman",
+       "do": [
+        "right"
+       ]
+      },
+      "up"
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 4,
+     "do": [
+      {
+       "if": "right",
+       "see": "snowman",
+       "do": [
+        "right"
+       ]
+      },
+      "up"
+     ]
+    }
+   ],
+   "say": "Now Tobbo walks up, but the if block looks right. Oops! Tap the arrow in the if block until it points up.",
+   "tip": "Tobbo needs to look the way Tobbo walks. Tobbo walks up, so the arrow must point up.",
+   "win": "You turned the arrow. Now Tobbo looks up before every step!",
+   "lesson": {
+    "title": "Turn the arrow",
+    "tell": "count",
+    "cols": 3,
+    "rows": 3,
+    "pip": [
+     0,
+     2
+    ],
+    "boards": [
+     {
+      "things": [
+       {
+        "type": "snowman",
+        "at": [
+         0,
+         1
+        ]
+       }
+      ],
+      "tree": [
+       1,
+       0
+      ]
+     },
+     {
+      "things": [
+       {
+        "type": "snowman",
+        "at": [
+         1,
+         2
+        ]
+       }
+      ],
+      "tree": [
+       0,
+       0
+      ]
+     }
+    ],
+    "program": [
+     {
+      "if": "up",
+      "see": "snowman",
+      "do": [
+       "right"
+      ]
+     },
+     "up",
+     "up"
+    ],
+    "steps": [
+     {
+      "say": "The arrow in the if block shows where Tobbo looks. This one points right.",
+      "program": [
+       {
+        "if": "right",
+        "see": "snowman",
+        "do": [
+         "right"
+        ]
+       },
+       "up",
+       "up"
+      ],
+      "point": "0:ask",
+      "oops": true
+     },
+     {
+      "say": "But Tobbo wants to walk up! Watch where Tobbo looks.",
+      "program": [
+       {
+        "if": "right",
+        "see": "snowman",
+        "do": [
+         "right"
+        ]
+       },
+       "up",
+       "up"
+      ],
+      "run": true,
+      "oops": true,
+      "end": "Oops! Tobbo looked right, and did not see the snowman above."
+     },
+     {
+      "say": "So we turn the arrow. Now it points up, and Tobbo looks up.",
+      "point": "0:ask"
+     },
+     {
+      "say": "Watch where Tobbo looks now.",
+      "run": true,
+      "end": "Tobbo saw the snowman, and went right to get past it."
+     },
+     {
+      "say": "Here is a new map. The arrow still points up. What will Tobbo do first?",
+      "map": 1,
+      "ask": [
+       {
+        "block": "right"
+       },
+       {
+        "block": "up"
+       }
+      ],
+      "right": 1,
+      "no": "The arrow points up, so Tobbo looks up. Is there a snowman above Tobbo?",
+      "yes": "Yes! There is no snowman above, so Tobbo walks up.",
+      "end": "The arrow tells Tobbo where to look. Now you try!"
+     }
+    ]
+   }
   },
   {
    "id": "if-3",
@@ -257,8 +699,81 @@
     }
    ],
    "start": [],
-   "say": "Tobbo walks up this time. If a snowman is above Tobbo, Tobbo goes right. Tap the arrow in the if block to turn it.",
+   "say": "Now you make all the code. Tobbo walks up. If a snowman is above Tobbo, Tobbo goes right. Tap the arrow in the if block to turn it.",
+   "tip": "In the repeat, ask first, then walk up. A new if block always looks right, so tap its arrow until it points up. Count 5 steps to the top.",
    "win": "Well done! You turned the if block to look up."
+  },
+  {
+   "id": "if-4a",
+   "cols": 5,
+   "rows": 2,
+   "pip": [
+    0,
+    0
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    {
+     "presents": [
+      [
+       1,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "gift",
+    "repeat",
+    "if-gift"
+   ],
+   "solution": [
+    {
+     "repeat": 4,
+     "do": [
+      "right",
+      {
+       "if": "down",
+       "see": "gift",
+       "do": [
+        "down",
+        "gift",
+        "up"
+       ]
+      }
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 4,
+     "do": [
+      "right",
+      {
+       "if": "down",
+       "see": "gift",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "say": "New block! This if block looks for a {gift}. The arrow points down, so Tobbo looks below. Fill the if block: go down, pick up, come back up.",
+   "tip": "Tap the plus in the if block first. Three blocks go inside it: down, pick up and up. Tobbo must come back up to walk on.",
+   "win": "Tobbo only went down when there was a {gift} below!"
   },
   {
    "id": "if-4",
@@ -339,8 +854,100 @@
      ]
     }
    ],
-   "say": "New block! This if block looks for a {gift}. Tobbo walks along the top. If there is a {gift} below, go down, pick it up and come back up.",
+   "say": "Now you add the if block. Tobbo walks along the top. If there is a {gift} below, go down, pick it up and come back up.",
+   "into": 0,
+   "tip": "The if block goes in the repeat, after the right arrow. Turn its arrow until it points down. Then fill it: down, pick up, up.",
    "win": "Super! Tobbo picked up every {gift} on every map."
+  },
+  {
+   "id": "if-5a",
+   "cols": 5,
+   "rows": 3,
+   "pip": [
+    0,
+    1
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    {
+     "presents": [
+      [
+       2,
+       2
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "gift",
+    "repeat",
+    "if-gift"
+   ],
+   "solution": [
+    {
+     "repeat": 4,
+     "do": [
+      "right",
+      {
+       "if": "up",
+       "see": "gift",
+       "do": [
+        "up",
+        "gift",
+        "down"
+       ]
+      },
+      {
+       "if": "down",
+       "see": "gift",
+       "do": [
+        "down",
+        "gift",
+        "up"
+       ]
+      }
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 4,
+     "do": [
+      "right",
+      {
+       "if": "up",
+       "see": "gift",
+       "do": [
+        "up",
+        "gift",
+        "down"
+       ]
+      }
+     ]
+    }
+   ],
+   "into": 0,
+   "say": "This if block looks up. But a {gift} can be below Tobbo too! Add one more if block that looks down.",
+   "tip": "The new if block goes after the first one, in the repeat. Turn its arrow down. Then fill it: down, pick up, up.",
+   "win": "Two if blocks ask two questions. Tobbo looks up and down!"
   },
   {
    "id": "if-5",
@@ -423,7 +1030,8 @@
     }
    ],
    "start": [],
-   "say": "Tobbo walks along the middle. A {gift} can be above Tobbo or below Tobbo. Use two if blocks: one looks up and one looks down.",
+   "say": "Now you make all the code. Tobbo walks along the middle. A {gift} can be above Tobbo or below Tobbo. Use two if blocks: one looks up and one looks down.",
+   "tip": "Three things go in the repeat: the right arrow, an if block that looks up, and an if block that looks down. Tap the big plus in the repeat before you add the next one.",
    "win": "Brilliant! Two questions, and Tobbo got it all."
   },
   {
@@ -519,6 +1127,7 @@
    ],
    "start": [],
    "say": "Hop over! If there is a snowman to the right, Tobbo hops over it: up, right, right, down. Get to the {home} on both maps.",
+   "tip": "Tobbo walks 1 step, then asks. The whole hop goes inside the if block: up, right, right, down. Try repeat 5, because a hop goes 2 steps to the right.",
    "win": "What a hop! Tobbo jumped over the snowman on both maps."
   },
   {
@@ -639,11 +1248,12 @@
    ],
    "start": [],
    "say": "Big finish! Use two if blocks. If a snowman is to the right, go up. If a {gift} is above, go up, pick it up and come back down.",
+   "tip": "Three things go in the repeat: ask about the snowman, walk right, then ask about the {gift}. Turn the arrow in the second if block, so it points up.",
    "win": "You did it! One code for 3 maps. You are an if block star!"
   }
  ],
  "grownups": {
-  "learn": "Now your child's code makes choices. The if block asks a question about the square next to Tobbo, such as \"Is there a snowman to the right?\". If the answer is yes, Tobbo does the blocks inside the if block. If the answer is no, Tobbo skips them. Each puzzle has 2 or 3 maps, and one code must work on all of them. That is why the code has to ask a question, not just follow one path. Coders call this selection, or an if statement.",
+  "learn": "Now your child's code makes choices. The if block asks a question about the square next to Tobbo, such as \"Is there a snowman to the right?\". If the answer is yes, Tobbo does the blocks inside the if block. If the answer is no, Tobbo skips them. Each puzzle has 2 or 3 maps, and one code must work on all of them. That is why the code has to ask a question, not just follow one path. Coders call this selection, or an if statement. The section has two short \"Watch Tobbo\" lessons. In the first, the same code works on one map and goes wrong on the next, so your child sees why the if block is needed. The second shows that the arrow in the if block is where Tobbo looks.",
   "words": [
    [
     "If (selection)",
@@ -663,6 +1273,7 @@
    ]
   ],
   "help": [
+   "Watch the lessons together. Ask \"Why did the first code go wrong on the new map?\" To see them again, tap \"What do these blocks do?\"",
    "Before building, look at every map together. Tap Map 1, Map 2 and Map 3 above the snow. Ask: what is different? What is the same?",
    "Tap the arrow in the if block to change where Tobbo looks. Tobbo says the question out loud.",
    "When Tobbo runs, watch the snow: a ring shows the square Tobbo looks at. A green ring with a tick means yes.",

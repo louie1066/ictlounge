@@ -68,6 +68,9 @@
     return program.reduce(function (n, b) { return n + 1 + countBlocks(kids(b)); }, 0);   // a repeat or an if counts its inside too
   }
 
+  // True when a program has this block, in its boxes too.
+  function hasOp(program, op) { return program.some(function (b) { return b.op === op || hasOp(kids(b), op); }); }
+
   function usesMagic(program) {
     return program.some(function (b) { return b.op === "magic" || ((b.op === "repeat" || b.op === "until" || b.not) && usesMagic(kids(b))); });
   }
@@ -1076,6 +1079,7 @@
     if (saved) g.restore(saved);
     var box = g.program[p.into];             // "into": 0 = the first block of the starter is a repeat, and new blocks go straight into it
     if (box && box.body) g.target = box;
+    if (p.into === "routine") g.into = "routine";      // new blocks go into the pink box first
     if (g.reveal) g.useMine(p);
     state.last = { page: pageName(), index: i, id: p.id };
     save();
@@ -1978,6 +1982,12 @@
     return wrap;
   }
 
+  // Tobbo's Coding Quest: the right if block, but its arrow points the wrong way.
+  function arrowHint(have, want) {
+    return have && want && have.op === "if" && want.op === "if" && have.see === want.see && have.dir !== want.dir
+      ? "Look at the " + words(BLOCK_NAME[paletteOp(want)]) + " block. Tap its arrow until it points " + want.dir + "." : "";
+  }
+
   // The first box whose blocks are not right yet, in words ("" when every box is right).
   function boxHint(have, list, inner) {
     for (var i = 0; i < list.length; i++) {
@@ -1989,6 +1999,7 @@
         while (k < got.length && k < want.length && sameKind(got[k], want[k])) k++;
         var rep = function (x) { return x.op === "repeat" && x.n > 1; };      // a repeat inside a repeat: "big" and "small", as in the lesson
         var box = pairs[j][2] + (rep(b) ? inner ? "small " : b.body.some(rep) ? "big " : "" : "") + words(BLOCK_NAME[paletteOp(b)]) + " block";
+        if (arrowHint(got[k], want[k])) return arrowHint(got[k], want[k]);
         if (k < want.length) return "Look in " + box + ". " + (k < got.length ? "Block " + (k + 1) + " in there is not right yet." : "It needs the " + (rep(b) && rep(want[k]) ? "small " : "") + words(BLOCK_NAME[paletteOp(want[k])]) + " block" + (k ? " next." : "."));
         if (got.length > want.length) return "Look in " + box + ". There are too many blocks in there.";
         var deeper = boxHint(got, want, true);
@@ -2015,7 +2026,8 @@
   // Then the box offers "Show me the answer", which puts the answer in Tobbo's code for 1 star.
   Game.prototype.hint = function () {
     var g = this, p = g.puzzle(), answer = g.event ? [] : fromJSON(p.solution), mine = fromJSON(p.routine);
-    var own = g.magic && (!g.routine.length || (g.numbered && JSON.stringify(g.routine) !== JSON.stringify(mine)));     // a magic move puzzle: the move comes first
+    var own = g.magic && (!g.routine.length || (g.numbered ? JSON.stringify(g.routine) !== JSON.stringify(mine)
+      : !simulateAll(g.data.puzzles[g.index], answer, g.routine).ok));     // a magic move puzzle: the move comes first, until it works
     var list = own ? mine : answer, have = own ? g.routine : g.program, k = 0;
     SOUND.tap();
     if (g.running) return;
@@ -2038,12 +2050,14 @@
       }
       var next = list[Math.min(k, list.length - 1)], msg;
       if (wrong) { msg = "Good start! Change the " + (wrong.op === "magic" ? "My move" : "Repeat") + " number to " + wrong.n + "."; next = wrong; }
+      else if (arrowHint(have[k], list[k])) { msg = arrowHint(have[k], list[k]); next = null; }
+      else if (own && !g.numbered && have.length > k) { msg = "Block " + (k + 1) + " in the pink box is not right. Tap it to take it away."; next = null; }
       else if ((k >= list.length ? g.data.guide : FIRST && k) && (msg = boxHint(have, list))) next = null;      // the big blocks are right: name the box to look in (Code with Tobbo: before the next big block)
       else if (FIRST && have.length > k && (p.start || k >= list.length)) { msg = "Look at block " + (k + 1) + " in Tobbo's code. Tap it to take it away."; next = null; }      // Code with Tobbo: a wrong or extra block goes first
       else if (k >= list.length) msg = "All the big blocks are there. Check the numbers and the blocks inside, then tap Go.";
       else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" && !g.data.guide ? "If" : next.op === "if" || next.op === "until" || next.n === "number" || next.n && next.op === "magic" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
         (next.n && next.n !== "counter" && next.n !== "number" ? " Make it " + next.n + "." : "") + (next.op !== "if" || p.facing ? "" : next.see === "zero" ? " It asks if the power is 0." : " Tobbo looks " + WAY[next.dir] + ".");
-      if (own) msg = "First make your own move. " + msg;
+      if (own && (next || g.numbered)) msg = (g.routine.length && !g.numbered ? "Finish the pink box first. " : "First make your own move. ") + msg;
       g.hintBox.appendChild(el("p", "bc-hint-text", msg));
       g.tell(msg);
       var btn = wrong || !next || k >= list.length ? null : g.palette.querySelector(".bc-block--" + paletteOp(next));
@@ -2071,14 +2085,15 @@
   Game.prototype.startLesson = function (i) {
     var g = this;
     g.load(i, true);
-    var own = g.data.puzzles[i].lesson, picks = !own.events && flatten(fromJSON(own.program)).some(function (s) { return s.op === "gift"; });
+    var own = g.data.puzzles[i].lesson, picks = !own.events && hasOp(fromJSON(own.program).concat(fromJSON(own.routine)), "gift");
     g.lesson = Object.assign({ blocks: picks ? ["gift"] : [] }, own);       // a lesson with the pick up block: Tobbo only picks up when told
     g.root.classList.add("bc-app--lesson");
     g.strip.setAttribute("inert", "");
     g.teach.hidden = false;
     g.event = !!own.events;                              // a lesson about "When I tap" cards has its own cards
     g.path = g.reveal = false;
-    g.magic = g.numbered = !!g.lesson.routine;           // a lesson about my move shows the pink box too
+    g.magic = !!g.lesson.routine;                        // a lesson about my move shows the pink box too
+    g.numbered = g.magic && givesNumber(fromJSON(own.program));
     g.root.classList.toggle("bc-app--lesson-small", g.magic || g.power || FIRST || g.lesson.tell === "count");      // CSS: tighter boxes and a smaller map on phones, so all of it is on screen
     g.root.classList.toggle("bc-app--lesson-row", g.lesson.rows === 1);       // a map of one row can be as wide as the screen
     g.target = null; g.into = "";
@@ -2136,6 +2151,7 @@
     for (var k = 0; k < parts.length; k++) {
       if (parts[k] === "e") list = b.not.body; else { b = list[+parts[k]]; list = b.body || []; }
     }
+    if (!b.not) return (b.see === "gift" ? "{gift} " : "Snowman ") + WAY[b.dir] + "? " + (step.yes ? "Yes! Do the blocks inside." : "No.");      // Tobbo's Coding Quest: an arrow and no else box
     var box = step.yes ? b.body : b.not.body;
     if (this.lesson.brief) return (b.see === "zero" ? "Is the power 0? " : (b.see === "gift" ? "{gift}" : b.see === "edge" ? "Edge" : "Snowman") + " ahead? ") + (step.yes ? "Yes! " : "No. ") + (box.length ? "So " + planWords(box) + "." : "");
     var ask = b.see === "zero" ? "Is the power 0?" : b.see === "edge" ? "Is the edge ahead?" : "Is there a " + SEE_WORD[b.see] + " ahead?";
@@ -2151,8 +2167,10 @@
     if (tell === "repeat" && FIRST) return time ? time + "." : /\./.test(step.path) ? "" : BLOCK_NAME[step.op] + ".";      // "Right. Right." the long way, "1. 2." in a repeat
     if (tell === "repeat" && time) return "Time " + time + " of " + this.program[+step.path.split(".")[0]].n + ".";
     if (tell === "count") {
+      if (step.op === "if") return "";      // ifTell says the question
+      if (step.call) return (step.path === "m.0" ? "Magic move! " : "") + BLOCK_NAME[step.op] + ".";
       var at = step.path.split("."), box = this.program[+at[0]], big = at.length > 2;
-      if (at.length < 2 || +at[at.length - 1]) return BLOCK_NAME[step.op] + ".";      // not in a repeat, or not the first block in it
+      if (at.length < 2 || box.op === "if" || +at[at.length - 1]) return BLOCK_NAME[step.op] + ".";      // not in a repeat, or not the first block in it
       this.lap = this.lapOf === at[0] ? this.lap + 1 : 1;      // the next repeat block starts at 1 again
       this.lapOf = at[0];
       if (!big) return this.lap + ".";
@@ -2182,7 +2200,7 @@
     if (where === "power") { g.counter.classList.add("bc-point"); return; }
     var bit = where.split(":"), card = { m: "routine", main: "main" }[bit[0]];
     var box = g.strip.querySelector(card ? '[data-card="' + card + '"]' : '[data-path="' + bit[0] + '"], .bc-event[data-src="' + bit[0] + '"]');
-    var part = { number: ".bc-move-num", ask: ".bc-asks", times: ".bc-loop-count", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
+    var part = { number: ".bc-move-num", ask: ".bc-asks, .bc-if-look", times: ".bc-loop-count", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
     if (box && part) box = box.querySelector(part);
     if (box) box.classList.add("bc-point");
   };
@@ -2205,6 +2223,7 @@
     g.setCounter(g.puzzle().power || 0);
     if (g.event) { g.scripts = scriptsFromJSON(s.program || L.program, L.events); g.done = {}; g.current = ""; }
     g.program = g.event ? [] : fromJSON(s.program || L.program);        // a step can show another program: the long way first, then the short way
+    if (L.routine) g.magic = usesMagic(g.program);       // the long way has no pink box
     g.drawStrip();
     g.point(s.point);
     g.teach.innerHTML = "";
