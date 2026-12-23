@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Section pictures for Pip's Polar Expedition (images/blocks-course-3/section-N-*.svg). Edit and re-run; never hand-edit the SVGs."""
+"""Section pictures for Tobbo's Polar Expedition (images/blocks-course-3/section-N-*.svg). Edit and re-run; never hand-edit the SVGs."""
 from section_pics_lib import *
 
 c = Course("blocks-course-3")
@@ -12,7 +12,7 @@ def board(p, x, y, cols, rows, s):
             p.rect(x + k * s, y + r * s, s, s, SNOW if (r + k) % 2 == 0 else SNOW2, 0, 2)
 
 
-# 1 Which Way, Pip?
+# 1 Which Way, Tobbo?
 p = Pic("A path across a snowy grid: forward two squares, turn left on the spot, then forward two squares up to a fish")
 S, X, Y = 66, 14, 38
 board(p, X, Y, 4, 4, S)
@@ -30,7 +30,7 @@ for k, (t, col) in enumerate([("Forward 2", BLUE), ("Turn left", GREEN), ("Forwa
 c.add(1, "section-1-which-way.svg", p)
 
 # 2 Keep Going Until
-p = Pic("A program that says repeat until snowman ahead, forward. It works on a short path and on a long path, because Pip stops at the snowman each time")
+p = Pic("A program that says repeat until snowman ahead, forward. It works on a short path and on a long path, because Tobbo stops at the snowman each time")
 p.rect(14, 14, 452, 112, AMBER, 14); p.text(34, 56, "Repeat until snowman ahead", 30, True, anchor="start")
 p.rect(60, 70, 170, 44, BLUE, 10); p.text(145, 102, "Forward", 30, True)
 
@@ -50,7 +50,7 @@ for y, n in ((150, 3), (246, 6)):                    # the same program on a sho
 c.add(2, "section-2-until.svg", p)
 
 # 3 This or That
-p = Pic("A program that says if snowman ahead, turn right, else forward. With a snowman Pip turns, and with a clear path Pip walks on")
+p = Pic("A program that says if snowman ahead, turn right, else forward. With a snowman Tobbo turns, and with a clear path Tobbo walks on")
 p.rect(14, 14, 452, 160, AMBER, 14); p.text(34, 52, "If snowman ahead", 30, True, anchor="start")
 p.rect(60, 66, 210, 40, GREEN, 10); p.text(165, 96, "Turn right", 28, True)
 p.text(34, 132, "else", 28, True, anchor="start")
@@ -82,8 +82,8 @@ for y, n in ((156, 2), (252, 5)):                    # the same move with two di
     p.tick(x1, cy, 19)
 c.add(4, "section-4-number.svg", p)
 
-# 5 Pip's Snow Power
-p = Pic("A program that says repeat until power is 0, forward, power down. Pip starts with power 3 and walks three squares while the power goes down to 0")
+# 5 Tobbo's Snow Power
+p = Pic("A program that says repeat until power is 0, forward, power down. Tobbo starts with power 3 and walks three squares while the power goes down to 0")
 VIOLET = ("#ede9fe", "#6d28d9")
 p.rect(14, 14, 452, 126, AMBER, 14); p.text(34, 54, "Repeat until power is 0", 30, True, anchor="start")
 p.rect(34, 72, 186, 56, BLUE, 10); p.text(127, 109, "Forward", 30, True)
@@ -100,7 +100,7 @@ p.tick(x1, cy, 28)
 c.add(5, "section-5-power.svg", p)
 
 # 6 The Great Expedition
-p = Pic("A maze with walls of snowmen. Pip keeps the wall on the right and follows it all the way to the flag at the end")
+p = Pic("A maze with walls of snowmen. Tobbo keeps the wall on the right and follows it all the way to the flag at the end")
 S, X, Y = 66, 9, 5
 MAZE = ("####...", "o..###.", "##...#.", ".###.#.", "...#.F#")
 board(p, X, Y, 7, 5, S)

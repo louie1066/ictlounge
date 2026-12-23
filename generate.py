@@ -585,7 +585,7 @@ def search_title(title):
     return title
 
 TITLE_TRIMS = [re.compile(p) for p in (
-    r",\s*Coding for Ages \d+ to \d+$",                                      # ", Coding for Ages 6 to 7" (Pip courses)
+    r",\s*Coding for Ages \d+ to \d+$",                                      # ", Coding for Ages 6 to 7" (Tobbo courses)
     r"\s\|\s(?:Computing|Gaming) History Timeline$",                           # " | Computing History Timeline"
     r"\s\|\s(?:HTML and CSS Advanced|Python Intermediate|Logo Intermediate)$",  # " | Python Intermediate" (notes pages)
     r":\s[^:|]+? Section \d+$",                                                # ": HTML and CSS Advanced Section 8"
@@ -799,11 +799,11 @@ def courses_nav_group(root, nav_active):
 # The Coding Courses entry in the header: a dropdown with a card for each HTML and Python course (same style as the Blog and Tools panels).
 # A course is listed only once its content exists. Icons are 24x24 stroke paths drawn by .tool-ico.
 PYTHON_CARDS = [
-    ("blocks-course", "Code with Pip", "Block coding for ages 4 to 5",
+    ("blocks-course", "Code with Tobbo", "Block coding for ages 4 to 5",
      "M3 6h8v5H3zM13 6h8v5h-8zM3 13h8v5H3zM14 15.5h6M17 12.5v6"),
-    ("blocks-course-2", "Pip's Coding Quest", "Block coding for ages 6 to 7",
+    ("blocks-course-2", "Tobbo's Coding Quest", "Block coding for ages 6 to 7",
      "M3 4h8v5H3zM6 9v3h9M15 9h6v6h-6zM6 12v4h3M9 15h6v5H9z"),
-    ("blocks-course-3", "Pip's Polar Expedition", "Block coding for ages 8 to 9",
+    ("blocks-course-3", "Tobbo's Polar Expedition", "Block coding for ages 8 to 9",
      "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7l3 8-3-2-3 2z"),
     ("logo-course", "Logo Basic", "Draw shapes and patterns with the turtle",
      "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5"),
@@ -2384,9 +2384,9 @@ HOME_FAQ = (
 
 # Short lines for the course list on the home page (one sentence each).
 HOME_COURSE_LINES = {
-    "blocks-course": "Tap picture blocks to guide Pip the Penguin. Every instruction is spoken. Ages 4 to 5.",
+    "blocks-course": "Tap picture blocks to guide Tobbo the Penguin. Every instruction is spoken. Ages 4 to 5.",
     "blocks-course-2": "Bigger snowy maps with repeats, choices and counting. Ages 6 to 7.",
-    "blocks-course-3": "Turn Pip left and right and steer across the ice, one step closer to typed code. Ages 8 to 9.",
+    "blocks-course-3": "Turn Tobbo left and right and steer across the ice, one step closer to typed code. Ages 8 to 9.",
     "logo-course": "Type simple commands, watch the turtle draw, and build up to stars and spirals.",
     "logo-course-2": "Algorithms, flowcharts, decisions and loops, for ages 10 to 14 and adults.",
     "html-course": "Build your own web pages from the first tag, with a live preview.",
@@ -2745,9 +2745,9 @@ FOOTER_EXPLORE = [
     ("KS3 ICT", "ks3-ict/index.html"),
     ("IGCSE ICT", "igcse-ict/index.html"),
     ("IGCSE Computer Science", "igcse-cs/index.html"),
-    ("Code with Pip", "blocks-course/index.html"),
-    ("Pip's Coding Quest", "blocks-course-2/index.html"),
-    ("Pip's Polar Expedition", "blocks-course-3/index.html"),
+    ("Code with Tobbo", "blocks-course/index.html"),
+    ("Tobbo's Coding Quest", "blocks-course-2/index.html"),
+    ("Tobbo's Polar Expedition", "blocks-course-3/index.html"),
     ("Logo Basic", "logo-course/index.html"),
     ("Logo Intermediate", "logo-course-2/index.html"),
     ("HTML Basic", "html-course/index.html"),
@@ -2999,7 +2999,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
                 records.append(record("Course", "python-course", section["notes_data"]["title"], f"{folder}/{pc_notes_href(section)}",
                                       section["notes_data"]["summary"], unit=f"{where}Section {section['number']}: {section['title']}",
                                       body=pycourse_notes_content(section)))
-    # Code with Pip: the landing page and each section page (spoken instructions and the Grown-up corner).
+    # Code with Tobbo: the landing page and each section page (spoken instructions and the Grown-up corner).
     for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3):
         if not bc:
             continue
@@ -4188,41 +4188,41 @@ def game_scripts(game):
 
 
 
-# ---------- Code with Pip (/blocks-course/): block coding for ages 4 to 5 (plan: project doc claude/blocks-course-plan.md) ----------
-# Children tap picture blocks (arrows, present, repeat) to make Pip the Penguin's code, then press Go. The game runs in
+# ---------- Code with Tobbo (/blocks-course/): block coding for ages 4 to 5 (plan: project doc claude/blocks-course-plan.md) ----------
+# Children tap picture blocks (arrows, present, repeat) to make Tobbo the Penguin's code, then press Go. The game runs in
 # js/blocks-course.js; each section page holds its puzzles as JSON. content/blocks-course/course.json lists the sections;
 # a section with no "file" is shown as Coming soon. Every puzzle is checked here when the site is built: its solution
 # must reach the goal and its starter blocks must not (bc_simulate is the same rules as simulate() in js/blocks-course.js).
 BLOCKSCOURSE = {}
-BLOCKSCOURSE2 = {}     # Pip's Coding Quest (/blocks-course-2/), ages 6 to 7: same engine, limits from its course.json
-BLOCKSCOURSE3 = {}     # Pip's Polar Expedition (/blocks-course-3/), ages 8 to 9: same engine; Pip turns ("facing" puzzles)
+BLOCKSCOURSE2 = {}     # Tobbo's Coding Quest (/blocks-course-2/), ages 6 to 7: same engine, limits from its course.json
+BLOCKSCOURSE3 = {}     # Tobbo's Polar Expedition (/blocks-course-3/), ages 8 to 9: same engine; Tobbo turns ("facing" puzzles)
 BC_DIR = ROOT / "content" / "blocks-course"
-# Limits a course can raise in its course.json ("max_grid", "repeat_max", "nest", "max_blocks"). Code with Pip uses these.
+# Limits a course can raise in its course.json ("max_grid", "repeat_max", "nest", "max_blocks"). Code with Tobbo uses these.
 BC_DEFAULTS = {"max_grid": 6, "repeat_max": 9, "nest": 0, "max_blocks": 14}
 BC_RULES = dict(BC_DEFAULTS)        # the limits of the course being loaded (set by load_blocks_course)
 BC_MOVES = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
-BC_CODE_BLOCKS = set(BC_MOVES) | {"gift", "repeat", "magic"}   # "magic": run the puzzle's own move (routine), Pip's Coding Quest Section 3
-# Pip's Coding Quest Section 4: "if" blocks. Puzzle JSON {"if": "right", "see": "snowman", "do": [...]}: when the next
-# square that way holds the thing, Pip does the blocks inside. The palette block is "if-snowman" or "if-gift".
+BC_CODE_BLOCKS = set(BC_MOVES) | {"gift", "repeat", "magic"}   # "magic": run the puzzle's own move (routine), Tobbo's Coding Quest Section 3
+# Tobbo's Coding Quest Section 4: "if" blocks. Puzzle JSON {"if": "right", "see": "snowman", "do": [...]}: when the next
+# square that way holds the thing, Tobbo does the blocks inside. The palette block is "if-snowman" or "if-gift".
 BC_IF_SEE = {"snowman", "gift"}
 BC_CODE_BLOCKS |= {"if-" + s for s in BC_IF_SEE}
-# Pip's Coding Quest Section 5: a counter. "count" adds one to it; {"repeat": "counter", "do": [...]} repeats its inside as
+# Tobbo's Coding Quest Section 5: a counter. "count" adds one to it; {"repeat": "counter", "do": [...]} repeats its inside as
 # many times as the counter says (palette block "repeat-counter"). A puzzle with "count": "gift" also needs the counter
-# to match the presents Pip picked up at the end.
+# to match the presents Tobbo picked up at the end.
 BC_CODE_BLOCKS |= {"count", "repeat-counter"}
-# Pip's Polar Expedition: a puzzle with "facing" (up, right, down or left) is a turning puzzle. "forward" goes one square
-# the way Pip faces; the turn blocks turn Pip a quarter turn on the spot. Such a puzzle has no up/down/left/right blocks.
+# Tobbo's Polar Expedition: a puzzle with "facing" (up, right, down or left) is a turning puzzle. "forward" goes one square
+# the way Tobbo faces; the turn blocks turn Tobbo a quarter turn on the spot. Such a puzzle has no up/down/left/right blocks.
 BC_CLOCK = ["up", "right", "down", "left"]
 BC_TURNS = {"turn-left": 3, "turn-right": 1}
 BC_CODE_BLOCKS |= {"forward"} | set(BC_TURNS)
 # Section 2: {"until": "snowman", "do": [...]} asks, does the inside and asks again until the answer is yes: a snowman ahead,
-# the edge of the snow ahead, or Pip is at the tree (palette blocks "until-snowman", "until-edge", "until-tree").
+# the edge of the snow ahead, or Tobbo is at the tree (palette blocks "until-snowman", "until-edge", "until-tree").
 # In turning puzzles an if block looks ahead and has an else: {"if": "ahead", "see": "snowman", "do": [...], "else": [...]}.
 BC_UNTIL_SEE = {"snowman", "edge", "tree"}
 BC_AHEAD_SEE = BC_IF_SEE | {"edge"}
 BC_CODE_BLOCKS |= {"until-" + s for s in BC_UNTIL_SEE} | {"if-edge"}
 BC_MOST_CHECKS = 1000      # repeat until: more questions than this in one run counts as "never stops" (MOST_CHECKS in the JS)
-# Section 4: the magic move with a number. {"magic": 3} in Pip's code gives the move the number 3; {"repeat": "number", "do": [...]}
+# Section 4: the magic move with a number. {"magic": 3} in Tobbo's code gives the move the number 3; {"repeat": "number", "do": [...]}
 # in the move repeats that many times (palette blocks "magic-number" and "repeat-number", always together).
 BC_CODE_BLOCKS |= {"magic-number", "repeat-number"}
 BC_MOST_NUMBER = 8         # the biggest number a move can be given (mostFor in the JS)
@@ -4239,8 +4239,8 @@ BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap t
 BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS)
 BC_THINGS = {"snowman", "ice", "star", "bell"}       # snowman and ice block the way; a star is a bonus; a bell is for events
 BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal",
-               "compass", "loops", "magic", "signpost", "abacus", "sleigh",     # Pip's Coding Quest
-               "turn", "flag", "fork", "dial", "power", "mountain"}     # Pip's Polar Expedition
+               "compass", "loops", "magic", "signpost", "abacus", "sleigh",     # Tobbo's Coding Quest
+               "turn", "flag", "fork", "dial", "power", "mountain"}     # Tobbo's Polar Expedition
 
 
 def bc_kids(block):
@@ -4312,8 +4312,8 @@ def bc_count(program):
 
 
 def bc_simulate(puzzle, program, routine=None):
-    """(True, "") when the program brings Pip to the goal, else (False, reason). Same rules as js/blocks-course.js.
-    routine: the blocks of the child's magic move (Section 3 of Pip's Coding Quest)."""
+    """(True, "") when the program brings Tobbo to the goal, else (False, reason). Same rules as js/blocks-course.js.
+    routine: the blocks of the child's magic move (Section 3 of Tobbo's Coding Quest)."""
     x, y = puzzle["pip"]
     cols, rows = puzzle["cols"], puzzle["rows"]
     presents = [tuple(p) for p in puzzle.get("presents", [])]
@@ -4326,7 +4326,7 @@ def bc_simulate(puzzle, program, routine=None):
         return False, "nomagic"
 
     def step(op):
-        """Do one block; "" when it worked, else why Pip stopped."""
+        """Do one block; "" when it worked, else why Tobbo stopped."""
         nonlocal x, y, counter, face
         if op == "count":
             counter += 1
@@ -4356,7 +4356,7 @@ def bc_simulate(puzzle, program, routine=None):
     checks = 0
 
     def sees(see, look):
-        """One question about a square ("tree" asks about Pip's own square)."""
+        """One question about a square ("tree" asks about Tobbo's own square)."""
         if see == "edge":
             return not (0 <= look[0] < cols and 0 <= look[1] < rows)
         if see == "zero":
@@ -4383,7 +4383,7 @@ def bc_simulate(puzzle, program, routine=None):
         return ""
 
     def walk(prog):
-        """Programs with "if" run block by block, because the answer depends on where Pip is at that moment."""
+        """Programs with "if" run block by block, because the answer depends on where Tobbo is at that moment."""
         nonlocal num
         for b in prog:
             if isinstance(b, dict) and "if" in b:
@@ -4431,7 +4431,7 @@ def bc_program(raw, where, depth=1, routine=False):
     repeats go inside each other (the course's "nest"; 0 = no limit). A routine cannot hold a magic block (no loops)."""
     out, most, nest = [], BC_RULES["repeat_max"], BC_RULES["nest"]
     for block in raw:
-        if isinstance(block, dict) and ("until" in block or block.get("if") == "ahead"):     # turning puzzles (Pip's Polar Expedition)
+        if isinstance(block, dict) and ("until" in block or block.get("if") == "ahead"):     # turning puzzles (Tobbo's Polar Expedition)
             if "until" in block and (set(block) != {"until", "do"} or block["until"] not in BC_UNTIL_SEE):
                 raise SystemExit(f"{where}: a repeat until block needs \"until\" ({sorted(BC_UNTIL_SEE)}) and \"do\"")
             if "if" in block and (set(block) != {"if", "see", "do", "else"} or block["see"] not in BC_AHEAD_SEE):
@@ -4445,9 +4445,9 @@ def bc_program(raw, where, depth=1, routine=False):
             if nest and depth > nest:
                 raise SystemExit(f"{where}: blocks go only {nest} deep inside each other")
             out.append({"if": block["if"], "see": block["see"], "do": bc_program(block["do"], where, depth + 1, routine)})
-        elif isinstance(block, dict) and "magic" in block:     # my move with a number (Pip's Polar Expedition Section 4)
+        elif isinstance(block, dict) and "magic" in block:     # my move with a number (Tobbo's Polar Expedition Section 4)
             if routine or set(block) != {"magic"} or not isinstance(block["magic"], int) or not 2 <= block["magic"] <= BC_MOST_NUMBER:
-                raise SystemExit(f"{where}: a magic move with a number is {{\"magic\": 2 to {BC_MOST_NUMBER}}}, in Pip's code only")
+                raise SystemExit(f"{where}: a magic move with a number is {{\"magic\": 2 to {BC_MOST_NUMBER}}}, in Tobbo's code only")
             out.append(block)
         elif isinstance(block, dict):
             if set(block) != {"repeat", "do"} or not (block["repeat"] == "counter" or routine and block["repeat"] == "number" or isinstance(block["repeat"], int) and 2 <= block["repeat"] <= most):
@@ -4514,20 +4514,20 @@ def bc_check_event_puzzle(puzzle, where):
 
 
 def bc_check_free_puzzle(puzzle, kind, where):
-    """Section 6. "path": Pip walks anywhere on the snow (any arrows win if Pip stays on the snow).
+    """Section 6. "path": Tobbo walks anywhere on the snow (any arrows win if Tobbo stays on the snow).
     "build": the child puts one present and up to "snowmen" snowmen on the snow, then a grown-up writes the code.
     A build puzzle has an "example" (presents and things) that its solution must solve, so the rules are still checked.
-    Pip's Coding Quest: these may offer the magic block too (then the solution uses a "routine" at least twice).
+    Tobbo's Coding Quest: these may offer the magic block too (then the solution uses a "routine" at least twice).
     "reveal": the child's own path code shown as real code (same board as an earlier path puzzle, checked in
     load_blocks_course); its solution and routine are the code shown when the child has no saved path code.
-    Pip's Polar Expedition: with "facing" they use forward, turns, repeat and my move with a number, and "build" may also offer
+    Tobbo's Polar Expedition: with "facing" they use forward, turns, repeat and my move with a number, and "build" may also offer
     repeat until snowman / edge and up to 10 snowmen (enough for a maze)."""
     facing = bool(puzzle.get("facing"))
     allowed = {"forward", "repeat", "magic-number", "repeat-number"} | set(BC_TURNS) if facing else set(BC_MOVES) | {"repeat", "magic"}
     if facing and kind == "build":
         allowed |= {"until-snowman", "until-edge"}
     if puzzle.get("presents") or puzzle.get("tree") or puzzle.get("things"):
-        raise SystemExit(f"{where}: a {kind} puzzle starts with only Pip on the snow")
+        raise SystemExit(f"{where}: a {kind} puzzle starts with only Tobbo on the snow")
     if not set(puzzle["blocks"]) <= allowed:
         raise SystemExit(f"{where}: a {kind} puzzle uses only {sorted(allowed)}")
     if kind == "reveal" and "start" in puzzle:
@@ -4565,7 +4565,7 @@ def bc_check_puzzle(puzzle, where, need_present=True):
     if "boards" in puzzle:
         if kind != "code" or not 2 <= len(puzzle["boards"]) <= 3 or any(k in puzzle for k in ("presents", "things", "tree")):
             raise SystemExit(f"{where}: \"boards\" holds 2 or 3 maps, and the maps hold the presents, things and tree")
-        own = {"presents", "things", "tree"} | ({"pip", "facing", "power"} if puzzle.get("facing") else set())     # turning puzzles: Pip can start in another place on each map
+        own = {"presents", "things", "tree"} | ({"pip", "facing", "power"} if puzzle.get("facing") else set())     # turning puzzles: Tobbo can start in another place on each map
         if any(not set(b) <= own for b in puzzle["boards"]):
             raise SystemExit(f"{where}: a map can only have {sorted(own)}")
         if any(b.get("facing", "up") not in BC_CLOCK for b in puzzle["boards"]):
@@ -4603,7 +4603,7 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         if puzzle["facing"] not in BC_CLOCK or "forward" not in puzzle["blocks"] or set(puzzle["blocks"]) & set(BC_MOVES):
             raise SystemExit(f"{where}: \"facing\" is up, right, down or left, with the forward block and no arrow blocks")
     elif set(puzzle["blocks"]) & turning:
-        raise SystemExit(f"{where}: forward, turn and repeat until blocks need \"facing\" (the way Pip looks at the start)")
+        raise SystemExit(f"{where}: forward, turn and repeat until blocks need \"facing\" (the way Tobbo looks at the start)")
     solution = bc_program(puzzle["solution"], where)
     start = bc_program(puzzle.get("start", []), where)
     if "into" in puzzle and not (puzzle["into"] in range(len(start)) and isinstance(start[puzzle["into"]], dict) and "repeat" in start[puzzle["into"]]):
@@ -4644,7 +4644,7 @@ def bc_check_puzzle(puzzle, where, need_present=True):
 
 
 def bc_check_lesson(puzzle, where):
-    """A puzzle's "lesson" (Pip's Polar Expedition: "Watch Pip" before the puzzle). Its program must work on every map a step shows."""
+    """A puzzle's "lesson" (Tobbo's Polar Expedition: "Watch Tobbo" before the puzzle). Its program must work on every map a step shows."""
     lesson = puzzle["lesson"]
     if not (lesson.get("title") and lesson.get("steps") and 2 <= len(lesson.get("boards", [])) <= 3) or (lesson.get("facing") in BC_CLOCK) != bool(puzzle.get("facing")):
         raise SystemExit(f"{where}: a lesson needs a title, steps, 2 or 3 boards, and facing when the puzzle has it")
@@ -4656,7 +4656,7 @@ def bc_check_lesson(puzzle, where):
         raise SystemExit(f"{where}: a lesson's \"routine\" is for a program with my move and a number, and has no questions in it")
     if any(("power" in b) != any("power" in m for m in bc_boards(puzzle)) for b in lesson["boards"]):
         raise SystemExit(f"{where}: lesson maps have \"power\" when the puzzle has it (the power box is on screen), and only then")
-    # A step can show its own "program" (Code with Pip: the long way first, then the short way); the others show the lesson's
+    # A step can show its own "program" (Code with Tobbo: the long way first, then the short way); the others show the lesson's
     programs = [bc_program(step["program"], where) if "program" in step else program for step in lesson["steps"]]
     if any(("gift" in bc_used(p)) != ("gift" in bc_used(program)) and not step.get("oops") or bc_uses_magic(p) and not routine for p, step in zip(programs, lesson["steps"])):
         raise SystemExit(f"{where}: a step's own program uses pick up when the lesson's program does, and only then")
@@ -4738,7 +4738,7 @@ def bc_grownups_menu():
 
 
 def bc_side(course):
-    """Right-hand column on a Code with Pip / Pip's Coding Quest landing page: a card of the Starter Coding courses (the course
+    """Right-hand column on a Code with Tobbo / Tobbo's Coding Quest landing page: a card of the Starter Coding courses (the course
     being viewed is shown but not linked), then a sticky "Course sections" card with a link to each built section.
     The sections card is hidden on phones (the section cards are right there); css .bc-side."""
     here = course["slug"]
@@ -4840,7 +4840,7 @@ def blocks_section_content(course, section):
     data = {"course": course["slug"], "section": section["number"], "title": section["title"], "sticker": section["sticker"],
             "next": f'{later[0]["id"]}.html' if later else "", "home": "index.html", "puzzles": section["puzzles"],
             "certificate": bool(section.get("certificate"))}
-    for k in ("repeat_max", "nest", "max_blocks", "reorder", "scroll_to_board", "help", "calm_snow", "words", "guide"):     # a course's own limits and settings for the game (Code with Pip has none)
+    for k in ("repeat_max", "nest", "max_blocks", "reorder", "scroll_to_board", "help", "calm_snow", "words", "guide"):     # a course's own limits and settings for the game (Code with Tobbo has none)
         if k in course:
             data[k] = course[k]
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -4861,8 +4861,8 @@ def blocks_section_content(course, section):
 
 def bc_certificate(section, course=None):
     """Last section only: the "I am a coder!" certificate, locked until the section sticker is won. js/blocks-course.js
-    shows it and fills in Pip, the date and the child's own snow path as real code; it prints on its own.
-    "stickers": true (Pip's Coding Quest) puts the course's stickers on it too."""
+    shows it and fills in Tobbo, the date and the child's own snow path as real code; it prints on its own.
+    "stickers": true (Tobbo's Coding Quest) puts the course's stickers on it too."""
     cert = section.get("certificate")
     if not cert:
         return ""
@@ -8168,7 +8168,7 @@ def main():
             paths.append(page)
             page_count += 1
 
-    # Code with Pip and Pip's Coding Quest: the landing page and one page per built section (content/<slug>).
+    # Code with Tobbo and Tobbo's Coding Quest: the landing page and one page per built section (content/<slug>).
     for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3):
         if not bc:
             continue
@@ -8187,6 +8187,10 @@ def main():
                 path=page, share=True, extra_head=blocks_scripts()))
             paths.append(page)
             page_count += 1
+            if sec.get("was"):        # the section's old address: a small page that sends visitors and search engines to the new one
+                write(OUT_DIR / slug / f"{sec['was']}.html", '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+                      f'<title>{esc(sec["title"])} | Compute Lounge</title>\n<meta http-equiv="refresh" content="0; url={sec["id"]}.html">\n'
+                      f'<link rel="canonical" href="{SITE_URL}/{page}">\n</head>\n<body>\n<p>This page has moved: <a href="{sec["id"]}.html">{esc(sec["title"])}</a></p>\n</body>\n</html>\n')
 
     # Python Courses: each course has a landing page, one page per written lesson and optional section notes pages (content/<course>).
     for course in PYCOURSES:

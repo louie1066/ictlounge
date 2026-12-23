@@ -7512,7 +7512,7 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
 .cd-dialog .cd-confirm:focus-visible, .cd-dialog .cd-cancel:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 479.98px) { .cd-buttons .quiz-button { flex: 1 1 100%; } }   /* on a phone each button is full width and easy to tap */
 
-/* ---------- Code with Pip (/blocks-course/): block coding for ages 4 to 5 (js/blocks-course.js) ---------- */
+/* ---------- Code with Tobbo (/blocks-course/): block coding for ages 4 to 5 (js/blocks-course.js) ---------- */
 /* Big, round, chunky blocks for small fingers (64px). The snowy board keeps the same light colours in both modes;
    blocks have their own colour AND their own picture, so colour-blind children can tell them apart. */
 .bc-page { --bc-snow: #eaf5ff; --bc-snow-2: #dcecfb; --bc-line: #ffffff; --bc-ink: #0f2a44;
@@ -7718,12 +7718,12 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .bc-dot { min-width: 44px; padding: 4px 3px; }
 }
 
-/* Code with Pip: Grown-up peek (Pip's code written as words, off by default) */
+/* Code with Tobbo: Grown-up peek (Tobbo's code written as words, off by default) */
 .bc-peek { margin: 8px 0 0; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
   color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; overflow-wrap: anywhere; }
 .bc-peek[hidden] { display: none; }
 
-/* Code with Pip Section 5: event puzzles ("When I tap [picture]" cards, action blocks, tappable things) */
+/* Code with Tobbo Section 5: event puzzles ("When I tap [picture]" cards, action blocks, tappable things) */
 .bc-page { --bc-act: #6d28d9; --bc-act-edge: #4c1d95; --bc-world: #0f766e; --bc-world-edge: #134e4a; }
 .bc-block--jump, .bc-block--dance, .bc-block--sing { background: var(--bc-act); box-shadow: 0 5px 0 var(--bc-act-edge); border-radius: 16px 4px 16px 4px; }
 .bc-block--ring, .bc-block--lights, .bc-block--snow { background: var(--bc-world); box-shadow: 0 5px 0 var(--bc-world-edge); border-radius: 4px 16px 4px 16px; }
@@ -7784,7 +7784,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .bc-event-pic { width: 42px; height: 42px; }
 }
 
-/* Snow drifting down around Pip on the first screen ("Let's play with Pip!", "Welcome back!") and on the course page */
+/* Snow drifting down around Tobbo on the first screen ("Let's play with Tobbo!", "Welcome back!") and on the course page */
 .bc-snowdrift { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
 .bc-snowdrift span { position: absolute; top: -6%; left: 0; width: var(--size, 8px); height: var(--size, 8px); border-radius: 50%; background: #fff;
   box-shadow: 0 0 0 1.5px #93c5fd; animation: bc-drift 7s linear infinite; }
@@ -7792,7 +7792,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-overlay-card { position: relative; z-index: 1; }
 .bc-hero-pip { position: relative; }
 .bc-hero-pip .bc-snowdrift { inset: -14% -22%; z-index: 0; overflow: hidden; }
-.bc-hero-pip .bc-snowdrift--front { z-index: 2; }     /* the line above has more weight than .bc-snowdrift--front, so these flakes sat behind Pip */
+.bc-hero-pip .bc-snowdrift--front { z-index: 2; }     /* the line above has more weight than .bc-snowdrift--front, so these flakes sat behind Tobbo */
 .bc-hero-pip svg { position: relative; z-index: 1; }
 .bc-pip-big { position: relative; }
 .bc-pip-big .bc-snowdrift { inset: -14% -22%; }
@@ -7801,7 +7801,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 @media (prefers-reduced-motion: reduce) { .bc-snowdrift span { animation-name: bc-drift-calm; animation-duration: 18s !important; } }
 @keyframes bc-drift-calm { from { top: -6%; } to { top: 104%; } }
 
-/* Pip's Coding Quest Section 3: the magic move block (pink) and its card above Pip's code */
+/* Tobbo's Coding Quest Section 3: the magic move block (pink) and its card above Tobbo's code */
 .bc-page { --bc-magic: #be185d; --bc-magic-edge: #831843; }
 .bc-block--magic { background: var(--bc-magic); box-shadow: 0 5px 0 var(--bc-magic-edge); border-radius: 34px 16px 34px 16px; }
 .bc-block--magic:active { box-shadow: 0 2px 0 var(--bc-magic-edge); }
@@ -7813,14 +7813,14 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-magic-card--routine .bc-event-body > .bc-loop-hint:not(.bc-loop-hint--end) { color: var(--bc-magic); }
 :root:not([data-theme="light"]) .bc-magic-card--routine .bc-event-body > .bc-loop-hint:not(.bc-loop-hint--end) { color: #f9a8d4; }
 
-/* Code with Pip: drag a block out of the code to take it away */
+/* Code with Tobbo: drag a block out of the code to take it away */
 .bc-block--placed { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .bc-block--placed.is-dragging { opacity: .3; }
 .bc-ghost { position: fixed; z-index: 60; margin: 0; pointer-events: none; transform: translate(-50%, -50%) scale(1.15);
   box-shadow: 0 10px 18px rgba(0, 30, 60, .35); transition: none; }
 .bc-ghost.is-leaving { outline: 4px dashed #ef4444; outline-offset: 3px; opacity: .8; transform: translate(-50%, -50%) scale(.85); }
 
-/* Code with Pip Section 6: free path footprints, build-your-own puzzle, real code reveal, certificate */
+/* Code with Tobbo Section 6: free path footprints, build-your-own puzzle, real code reveal, certificate */
 .bc-maker { background: var(--bg); border-radius: 14px; padding: 10px; }
 .bc-maker[hidden], .bc-remake[hidden], .bc-cert [hidden] { display: none; }
 .bc-tools { flex: 1; display: flex; flex-wrap: wrap; gap: 12px; align-content: flex-start; }
@@ -7856,7 +7856,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   html.bc-printing-cert .bc-realcode { background: #fff; color: #000; border: 2px solid #0f2a44; }
 }
 
-/* ---------- Pip's Coding Quest (/blocks-course-2/): repeat numbers up to 10 ----------
+/* ---------- Tobbo's Coding Quest (/blocks-course-2/): repeat numbers up to 10 ----------
    A minus and a plus button under the repeat number (js/blocks-course.js setRepeat); dots come in rows of five. */
 .bc-loop-steps { display: flex; gap: 4px; }
 .bc-loop-step { width: 44px; height: 44px; padding: 0; border: 2px solid var(--bc-repeat); border-radius: 10px; background: var(--surface);
@@ -7864,9 +7864,9 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-loop-step:disabled { opacity: .35; cursor: default; }
 .bc-loop-step:focus-visible { outline: 3px solid var(--bc-repeat-edge); outline-offset: 2px; }
 
-/* ---------- Pip's Coding Quest Section 4: if blocks and maps (js/blocks-course.js) ----------
-   The if block is teal with a question mark; in Pip's code it is a box like a repeat, with a button showing the thing
-   Pip looks for and an arrow for the way (tap to turn it). Puzzles with several maps get Map 1/2/3 buttons above the board. */
+/* ---------- Tobbo's Coding Quest Section 4: if blocks and maps (js/blocks-course.js) ----------
+   The if block is teal with a question mark; in Tobbo's code it is a box like a repeat, with a button showing the thing
+   Tobbo looks for and an arrow for the way (tap to turn it). Puzzles with several maps get Map 1/2/3 buttons above the board. */
 .bc-page { --bc-if: #0e7490; --bc-if-edge: #155e75; }
 .bc-block--if, .bc-block--if-snowman, .bc-block--if-gift { background: var(--bc-if); box-shadow: 0 5px 0 var(--bc-if-edge); border-radius: 8px 24px 8px 24px; }
 .bc-block--if:active, .bc-block--if-snowman:active, .bc-block--if-gift:active { box-shadow: 0 2px 0 var(--bc-if-edge); }
@@ -7900,11 +7900,11 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .bc-map { min-width: 76px; padding: 6px 10px; }
 }
 
-/* Pip's Coding Quest: press and drag a block to move it. The bar shows where it will land (fixed, so nothing shifts while dragging). */
+/* Tobbo's Coding Quest: press and drag a block to move it. The bar shows where it will land (fixed, so nothing shifts while dragging). */
 .bc-drop-mark { position: fixed; z-index: 61; width: 8px; margin-left: -4px; border-radius: 4px; pointer-events: none; background: #f59e0b; box-shadow: 0 0 0 2px #fff; }
 .bc-reorder .bc-block--placed { cursor: grab; }
 
-/* ---------- Pip's Coding Quest Section 5: the counter (js/blocks-course.js setCounter) ----------
+/* ---------- Tobbo's Coding Quest Section 5: the counter (js/blocks-course.js setCounter) ----------
    Add one is a purple block with a bead and +1; repeat counter is the orange repeat with a bead in the middle and the word
    "counter" where the number goes. The counter box sits above the board; it pops when it goes up and glows when a repeat reads it. */
 .bc-page { --bc-count: #6d28d9; --bc-count-edge: #4c1d95; }
@@ -7930,7 +7930,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-counter.is-lit { box-shadow: 0 0 0 5px rgba(109, 40, 217, .4); }
 @media (prefers-reduced-motion: reduce) { .bc-counter { transition: none; } .bc-counter.is-pop { transform: none; } }
 
-/* Pip's Coding Quest: calm snow ("calm_snow"), Stop, Back and hints ("help") */
+/* Tobbo's Coding Quest: calm snow ("calm_snow"), Stop, Back and hints ("help") */
 .bc-snowdrift--calm span { animation: bc-calm-fall var(--fall, 9s) linear infinite, bc-calm-sway var(--sway-time, 3s) ease-in-out infinite alternate; }
 @keyframes bc-calm-fall { from { top: -6%; } to { top: 104%; } }
 @keyframes bc-calm-sway { from { translate: calc(var(--sway, 8px) * -1) 0; } to { translate: var(--sway, 8px) 0; } }
@@ -7958,7 +7958,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 @media (prefers-reduced-motion: reduce) { .bc-hint-pulse { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .bc-snowdrift--calm span { animation: bc-drift-calm 18s linear infinite !important; translate: none; } }
 
-/* Pip's Coding Quest Section 6: the reveal step (the child's blocks beside the same code as real code; js drawReveal)
+/* Tobbo's Coding Quest Section 6: the reveal step (the child's blocks beside the same code as real code; js drawReveal)
    and the stickers on the certificate. */
 .bc-app--reveal .bc-palette, .bc-app--reveal .bc-strip, .bc-app--reveal .bc-peek, .bc-app--reveal .bc-clear { display: none; }
 .bc-app--reveal .bc-controls { justify-content: center; }
@@ -7983,13 +7983,14 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-cert-stickers .bc-sticker-slot { font-size: .8rem; color: #0f2a44; }
 .bc-cert-stickers .bc-sticker-art { width: 64px; height: 64px; }
 
-/* Pip's Coding Quest: the Menu button (back to the course page) sits above the puzzle numbers, not in the instruction row. */
+/* Tobbo's Coding Quest: the Menu button (back to the course page) sits above the puzzle numbers, not in the instruction row. */
 .bc-back { min-height: 48px; padding: 6px 18px 6px 12px; margin: 0 0 10px; }
 .bc-back svg { width: 24px; height: 24px; }
 
 /* The Restart button (next to Hint and the bin): on the narrowest phones the row wraps instead of pushing the page sideways. */
 .bc-restart { margin-left: 8px; }
 @media (max-width: 380px) { .bc-code-head { flex-wrap: wrap; row-gap: 8px; justify-content: flex-end; } .bc-code-head .bc-code-label { margin-right: auto; } }
+@media (min-width: 381px) and (max-width: 440px) { .bc-app--help .bc-code-label { white-space: normal; line-height: 1.2; } .bc-app--help .bc-hint-btn { flex: none; padding: 8px 10px; } }     /* "Tobbo's code" on two lines, so all the buttons fit beside it */
 
 /* ---------- v500 (19 Dec 2026): course landing pages (KS3, IGCSE ICT, IGCSE CS) ---------- */
 /* generate.py course_content(): the carousel (moved from the home page) sits under the top breadcrumb, the unit cards
@@ -8169,7 +8170,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .course-card--tiles .card-static .card-title,
 .course-card--tiles .card-link .card-title { color: var(--accent-cyan); }
 
-/* 2026-12-20: Code with Pip and Pip's Coding Quest landing pages: a main card and a right-hand column (as the Tools and Python
+/* 2026-12-20: Code with Tobbo and Tobbo's Coding Quest landing pages: a main card and a right-hand column (as the Tools and Python
    course pages). First card: the Starter Coding courses (scrolls away). Second card: the course sections, sticky; hidden on phones. */
 .bc-side .unit-box-title { margin-bottom: 8px; }
 .bc-side .news-box--sticky { z-index: 2; }
@@ -8180,7 +8181,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 }
 @media (max-width: 767.98px) { .bc-side-sections { display: none; } }
 @media (max-width: 1023.98px) { .course-card.bc-home { margin-bottom: 16px; } .lesson-layout > .page-side.bc-side { margin-top: 16px; padding-top: 0; border-top: 0; } }     /* one column: the same 16px gap before the side cards */
-/* The Pip landing card now sits inside .lesson (for the right-hand column), so keep its own look: no lesson h2 line or colour,
+/* The Tobbo landing card now sits inside .lesson (for the right-hand column), so keep its own look: no lesson h2 line or colour,
    the sticker grid without lesson bullets and indent, and the plain bullets in "For grown-ups". */
 .lesson .bc-home h2 { border-top: 0; padding-top: 0; margin-top: 0; color: var(--accent-cyan); }
 .lesson .bc-home ul.bc-stickers { list-style: none; padding: 0; margin: 12px 0 8px; }
@@ -9355,9 +9356,9 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .ppt-show-n { min-width: 3.4rem; text-align: center; color: #ffffff; font-weight: 700; }
 @media print { .ppt .wd-ribbon, .ppt .wd-tools, .ppt .wd-keynote, .ppt .wd-status { display: none; } .ppt-slide { break-inside: avoid; } }
 
-/* ---------- Pip's Polar Expedition (/blocks-course-3/): Pip can turn, and blocks show their name (js/blocks-course.js) ----------
-   .bc-way is a box the size of Pip's square with an arrowhead at its top edge; turning the box points the arrowhead the
-   way Pip faces (turnPip). .bc-app--words: the block's name under its picture ("words" in the course's course.json). */
+/* ---------- Tobbo's Polar Expedition (/blocks-course-3/): Tobbo can turn, and blocks show their name (js/blocks-course.js) ----------
+   .bc-way is a box the size of Tobbo's square with an arrowhead at its top edge; turning the box points the arrowhead the
+   way Tobbo faces (turnPip). .bc-app--words: the block's name under its picture ("words" in the course's course.json). */
 .bc-page { --bc-turn: #0f766e; --bc-turn-edge: #134e4a; }
 .bc-way { position: absolute; inset: 0; pointer-events: none; transform: rotate(var(--turn, 0deg)); transition: transform .35s ease; }
 .bc-no-move .bc-way { transition: none; }
@@ -9375,7 +9376,7 @@ html.ppt-showing { scrollbar-gutter: auto; }
   .bc-block-word { font-size: .82rem; }
 }
 @media (prefers-reduced-motion: reduce) { .bc-way { transition: none; } }
-/* Section 2: repeat until blocks (orange like repeat, a little wider for the longer name), the picture of what Pip looks for
+/* Section 2: repeat until blocks (orange like repeat, a little wider for the longer name), the picture of what Tobbo looks for
    (.bc-asks) and the if / else box: blocks for yes, the word "else", blocks for no. */
 .bc-block--until-snowman, .bc-block--until-edge, .bc-block--until-tree { background: var(--bc-repeat); box-shadow: 0 5px 0 var(--bc-repeat-edge); color: #3b1d00; border-radius: 16px 16px 16px 4px; }
 .bc-block--until-snowman:active, .bc-block--until-edge:active, .bc-block--until-tree:active { box-shadow: 0 2px 0 var(--bc-repeat-edge); }
@@ -9423,7 +9424,7 @@ html.ppt-showing { scrollbar-gutter: auto; }
   .bc-app--words .bc-magic-card .bc-event-when { font-size: .95rem; }
 }
 /* Section 5: power up and power down (purple like the counter), the two questions about the power, and the power box (the counter
-   box of Pip's Coding Quest, with a bolt), which turns green when the answer is yes. */
+   box of Tobbo's Coding Quest, with a bolt), which turns green when the answer is yes. */
 .bc-block--power-up, .bc-block--power-down { background: var(--bc-count); box-shadow: 0 5px 0 var(--bc-count-edge); border-radius: 30px; }
 .bc-block--power-up:active, .bc-block--power-down:active { box-shadow: 0 2px 0 var(--bc-count-edge); }
 .bc-app--words .bc-block--power-up:not(.bc-block--mini), .bc-app--words .bc-block--power-down:not(.bc-block--mini) { width: 96px; }
@@ -9438,8 +9439,8 @@ html.ppt-showing { scrollbar-gutter: auto; }
 @media (max-width: 480px) { .bc-remake:not([hidden]) ~ .bc-hint-btn { padding: 6px 12px; } .bc-code-head:has(.bc-remake:not([hidden])) { flex-wrap: wrap; row-gap: 8px; } }     /* build your own: Change my puzzle and Hint */
 @media (max-width: 420px) { [data-bc-course="blocks-course-3"] .bc-realcode { padding: 10px; font-size: .95rem; } }
 @media (min-width: 1024px) and (max-width: 1199px) { [data-bc-course="blocks-course-3"] .bc-reveal { grid-template-columns: minmax(0, 1fr); } }
-/* "Watch Pip" lessons (startLesson in js/blocks-course.js): the puzzle's own board and code box, with the lesson's buttons above
-   and everything else hidden. .bc-point: the part of the code Pip is talking about. */
+/* "Watch Tobbo" lessons (startLesson in js/blocks-course.js): the puzzle's own board and code box, with the lesson's buttons above
+   and everything else hidden. .bc-point: the part of the code Tobbo is talking about. */
 .bc-teach { margin: 0 0 12px; padding: 10px 12px; border: 3px solid #facc15; border-radius: 14px; background: var(--bg); }
 .bc-teach[hidden] { display: none; }
 .bc-teach-title { margin: 0 0 8px; font-weight: 700; color: var(--title); }
@@ -9467,8 +9468,8 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-app--lesson-small .bc-event-body { min-height: 0; padding: 4px; gap: 6px; }
 @media (max-width: 899px) { .bc-app--lesson-small .bc-board { width: min(56vw, 300px); } .bc-app--lesson-small .bc-play { gap: 4px; } }
 @media (max-width: 420px) { .bc-app--lesson-small .bc-board { width: 50vw; } .bc-app--lesson-small .bc-strip { zoom: .85; } }
-/* Code with Pip lessons (children who cannot read yet): picture answers, big buttons with an icon, and a quiet Skip for the grown-up. */
-.bc-app--lesson { scroll-margin-top: calc(var(--brand-h) + var(--nav-h) + 8px); }     /* room for the menu bar too, so it never covers Pip's words */
+/* Code with Tobbo lessons (children who cannot read yet): picture answers, big buttons with an icon, and a quiet Skip for the grown-up. */
+.bc-app--lesson { scroll-margin-top: calc(var(--brand-h) + var(--nav-h) + 8px); }     /* room for the menu bar too, so it never covers Tobbo's words */
 :root[data-theme="dark"] .bc-app--young .bc-loop-dots { color: var(--bc-repeat); }     /* the dots are for counting: brighter on dark */
 .bc-teach-answer--pic { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 84px; min-height: 84px; }
 .bc-teach-answer--pic .bc-loop-num { font-size: 1.6rem; }
@@ -9853,7 +9854,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 @media (min-width: 640px) and (max-width: 1023.98px) { .lb-q-list--symbols .lb-live { max-width: 22rem; } }
 @media print { .lb-sheet-card { display: none; } }
 
-/* ---------- Pip pages: one white card, sections split by a dividing line, breadcrumb at the bottom ---------- */
+/* ---------- Tobbo pages: one white card, sections split by a dividing line, breadcrumb at the bottom ---------- */
 .bc-one > .bc-app, .bc-one > .bc-card { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; margin: 16px 0 0; padding: 16px 0 0; }
 .bc-one > :has(+ .bc-grownups) { padding-bottom: 16px; border-bottom: 1px solid var(--border); }
 .bc-one > .breadcrumb--bottom, .bc-home > .breadcrumb--bottom { border-top: 1px solid var(--border); margin: 16px 0 -6px; padding-top: 6px; }
