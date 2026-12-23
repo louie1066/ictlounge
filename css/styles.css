@@ -10063,3 +10063,13 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .lesson-layout .unit-box .explore-group > .unit-list > li,
   .lesson-layout .unit-box .explore-group > .unit-list > li:hover { margin-bottom: 0; }
 }
+
+/* ---------- Right-hand cards on ICT, CS and KS3 pages (23 Dec 2026), desktop only ---------- */
+@media (min-width: 1024px) {
+  /* "In this unit" on a short screen: a long list scrolls inside the card instead of running off the screen. */
+  .lesson-side > .unit-box:last-child:not(.news-box),
+  .unit-side-explore > .quick-links { max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 24px); overflow-y: auto; }
+  /* Unit pages with no lessons yet: the course units card is the only one shown, so it is the sticky one. */
+  .unit-side-explore > .quick-links { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); transition: top 0.25s ease; }
+  :root.nav-row-hidden .unit-side-explore > .quick-links { top: calc(var(--brand-h) + 6px); }
+}
