@@ -462,6 +462,22 @@
     ]
   },
   {
+    "id": "blast-off-quiz",
+    "title": "Blast Off Quiz",
+    "group": "Teacher tools",
+    "blurb": "Run a live quiz game with your class",
+    "page_title": "Blast Off Quiz: Free Live Quiz Game Maker for Classrooms",
+    "summary": "Make a quiz, show the code on your screen and let the class race into space on their phones or computers. Type your own questions, import them from a CSV file, or start with a ready-made IGCSE ICT set.",
+    "description": "Free live quiz game for classrooms. Write questions or import a CSV, share a 6-number code and play together on any device. No accounts, up to 50 players.",
+    "pdf": false,
+    "scripts": [
+      "qr-code.js",
+      "quiz-fx.js",
+      "quiz-host.js",
+      "quiz-builder.js"
+    ]
+  },
+  {
     "id": "cv-maker",
     "title": "CV Maker",
     "group": "Career tools",
