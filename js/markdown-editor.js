@@ -24,7 +24,7 @@
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* storage is off or full: the page still works */ } }
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-  var area = $("[data-area]"), pre = $("[data-highlight]"), gutter = $("[data-gutter]"), measure = $("[data-measure]");
+  var area = $("[data-area]"), pre = $("[data-highlight]"), gutter = $("[data-gutter]");
   var frame = $("[data-preview]"), htmlView = $("[data-htmlview]"), cover = $("[data-cover]");
   var statusLine = $("[data-status]"), runButton = $("[data-run]"), nameBox = $("[data-filename]");
   var help = $("[data-help]"), helpList = $("[data-helplist]"), gotoButton = $("[data-goto]");
@@ -35,32 +35,47 @@
 
   var showSpaces = false;
 
+  // The coloured copy holds one <div> per line. Only the lines that changed are redrawn and measured, so typing stays quick in a long file.
+  var drawn = [], rows = [], sizeKey = "";   // each line's colours and number of rows, and the box size they were measured at
+
   function paint() {
-    pre.innerHTML = MR.colour(area.value, showSpaces) + "\n";
-    numberLines();
+    var next = MR.colour(area.value, showSpaces).split("\n"), top = 0, end = 0, most = Math.min(next.length, drawn.length);
+    var resized = measureBox();   // read before the lines change, so the browser works out the layout once
+    while (top < most && next[top] === drawn[top]) { top++; }
+    while (end < most - top && next[next.length - 1 - end] === drawn[drawn.length - 1 - end]) { end++; }
+    var fresh = next.slice(top, next.length - end), old = drawn.length - end - top;
+    if (fresh.length || old) {
+      var after = pre.children[top + old] || null, holder = document.createElement("template");
+      for (; old > 0; old--) { pre.removeChild(pre.children[top]); }
+      holder.innerHTML = fresh.map(function (html) { return "<div>" + (html || "<br>") + "</div>"; }).join("");
+      pre.insertBefore(holder.content, after);
+    }
+    numberLines(top, drawn.length - end - top, fresh.length, resized);
+    drawn = next;
     syncScroll();
   }
 
-  // A long line wraps onto more than one row, so its number is followed by empty rows. .ce-measure is an invisible copy
-  // of the same width, used to count the rows each line takes.
-  function numberLines() {
-    var lines = area.value.split("\n"), numbers = [], i;
-    var cs = window.getComputedStyle(area);
-    var padRight = parseFloat(cs.paddingRight) || 0;
-    var width = area.clientWidth - (parseFloat(cs.paddingLeft) || 0) - padRight;
-    if (width <= 0) { return; }
-    pre.style.paddingRight = (area.parentNode.clientWidth - area.clientWidth + padRight) + "px";
-    var row = parseFloat(cs.lineHeight) || 20, html = "";
-    measure.style.width = width + "px";
-    ["fontFamily", "fontSize", "lineHeight", "letterSpacing", "tabSize"].forEach(function (p) { measure.style[p] = cs[p]; });
-    for (i = 0; i < lines.length; i++) { html += "<div>" + (esc(lines[i]) || " ") + "</div>"; }
-    measure.innerHTML = html;
-    for (i = 0; i < lines.length; i++) {
-      numbers.push(i + 1);
-      for (var extra = Math.round(measure.children[i].offsetHeight / row) - 1; extra > 0; extra--) { numbers.push(""); }
-    }
-    measure.innerHTML = "";
-    gutter.textContent = numbers.join("\n");
+  // True when the width or text size is not the one the rows were counted at, so every line must be counted again
+  function measureBox() {
+    var cs = window.getComputedStyle(area), padRight = parseFloat(cs.paddingRight) || 0;
+    var key = [area.clientWidth, area.parentNode.clientWidth, cs.fontSize, cs.lineHeight].join(" ");
+    if (key === sizeKey) { return false; }
+    sizeKey = key;
+    pre.style.paddingRight = (area.parentNode.clientWidth - area.clientWidth + padRight) + "px";   // the same width as the typing box, with or without a scroll bar
+    return true;
+  }
+
+  // A long line wraps onto more than one row, so its number is followed by empty rows.
+  // from, removed, added: the lines that changed. all: count every line again.
+  function numberLines(from, removed, added, all) {
+    if (!area.clientWidth) { sizeKey = ""; return; }   // hidden: counted when it shows
+    var row = parseFloat(window.getComputedStyle(area).lineHeight) || 20, counts = [], i, line;
+    if (all) { from = 0; removed = rows.length; added = pre.children.length; }
+    line = pre.children[from];
+    for (i = 0; i < added; i++, line = line.nextElementSibling) { counts.push(Math.max(1, Math.round(line.offsetHeight / row))); }
+    if (!all && removed === added && counts.every(function (n, k) { return n === rows[from + k]; })) { return; }   // the numbers have not moved
+    rows = rows.slice(0, from).concat(counts, rows.slice(from + removed));
+    gutter.textContent = rows.map(function (n, k) { return (k + 1) + new Array(n + 1).join("\n"); }).join("");
   }
 
   function syncScroll() {
