@@ -1130,7 +1130,7 @@
       "A = 1, B = 1, C = 1"
      ],
      "answer": 0,
-     "explain": "Only one row gives X = 1. A and C must be 1, and B must be 0. A golden duck gives you the plan of the door.",
+     "explain": "Look at the gates. A and C go into an AND gate, so both must be 1. B goes into a NOT gate, so B must be 0. The duck gives you the plan of the door.",
      "pos": 1,
      "title": "Job 1 of 5: crack the box",
      "circuit": {
