@@ -29,9 +29,10 @@
   var LOGO2 = LOGO_COURSE && document.currentScript.getAttribute("data-course") === "logo-course-2";
   // Excel Basic (data-course="excel-course") and Excel for IGCSE ICT ("excel-igcse"): js/excel-course.js (window.ExcelCourse) gives them a
   // spreadsheet in place of a code editor.
-  var EXCEL = document.currentScript && /^excel-(course|igcse|advanced)$/.test(document.currentScript.getAttribute("data-course") || "");
+  var EXCEL = document.currentScript && /^excel-(course|igcse|advanced|expert)$/.test(document.currentScript.getAttribute("data-course") || "");
   var EXCEL2 = EXCEL && document.currentScript.getAttribute("data-course") === "excel-igcse";   // Excel for IGCSE ICT: own progress and file name
   var EXCEL3 = EXCEL && document.currentScript.getAttribute("data-course") === "excel-advanced";   // Excel Advanced (also loads js/excel-advanced.js)
+  var EXCEL4 = EXCEL && document.currentScript.getAttribute("data-course") === "excel-expert";   // Excel Expert (also loads js/excel-tables.js)
   // Word Basic (data-course="word-course"): js/word-course.js (window.WordCourse) gives it a page to type on in place of a code editor.
   var WORD = document.currentScript && document.currentScript.getAttribute("data-course") === "word-course";
   // PowerPoint Basic (data-course="powerpoint-course"): js/powerpoint-course.js (window.PowerPointCourse) gives it slides to work on.
@@ -53,7 +54,7 @@
   // nothing for Course 1. Each course keeps its own progress in its own localStorage key and its own Save progress file type.
   var COURSE = (document.currentScript && document.currentScript.getAttribute("data-course")) || "";
   var COURSE2 = COURSE === "python-course-2";
-  var STORE = LOGIC ? "computelounge-logicgates-v1" : PPT ? "computelounge-powerpointcourse-v1" : WORD ? "computelounge-wordcourse-v1" : EXCEL3 ? "computelounge-excelcourse3-v1" : EXCEL2 ? "computelounge-excelcourse2-v1" : EXCEL ? "computelounge-excelcourse-v1" : LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML2 ? "computelounge-htmlcourse2-v1" : CSSC ? "computelounge-csscourse-v1" : JSC ? "computelounge-jscourse-v1" : MDC ? "computelounge-mdcourse-v1" : SQL3 ? "computelounge-sqlcourse3-v1" : SQL2 ? "computelounge-sqlcourse2-v1" : SQLC ? "computelounge-sqlcourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
+  var STORE = LOGIC ? "computelounge-logicgates-v1" : PPT ? "computelounge-powerpointcourse-v1" : WORD ? "computelounge-wordcourse-v1" : EXCEL4 ? "computelounge-excelcourse4-v1" : EXCEL3 ? "computelounge-excelcourse3-v1" : EXCEL2 ? "computelounge-excelcourse2-v1" : EXCEL ? "computelounge-excelcourse-v1" : LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML2 ? "computelounge-htmlcourse2-v1" : CSSC ? "computelounge-csscourse-v1" : JSC ? "computelounge-jscourse-v1" : MDC ? "computelounge-mdcourse-v1" : SQL3 ? "computelounge-sqlcourse3-v1" : SQL2 ? "computelounge-sqlcourse2-v1" : SQLC ? "computelounge-sqlcourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
   var progress = (function () {
     var p = null;
     try { p = JSON.parse(localStorage.getItem(STORE)); } catch (e) { p = null; }
@@ -1885,8 +1886,8 @@
      small .json file; Load progress reads that file back and adds it to this browser (finished lessons are kept,
      the furthest step wins, and code from the file replaces code here). */
 
-  var PROGRESS_APP = LOGIC ? "computelounge-logic-course" : PPT ? "computelounge-powerpoint-course" : WORD ? "computelounge-word-course" : EXCEL3 ? "computelounge-excel-advanced" : EXCEL2 ? "computelounge-excel-igcse" : EXCEL ? "computelounge-excel-course" : LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : CSSC ? "computelounge-css-course" : JSC ? "computelounge-js-course" : MDC ? "computelounge-markdown-course" : SQL3 ? "computelounge-sql-course-3" : SQL2 ? "computelounge-sql-course-2" : SQLC ? "computelounge-sql-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
-  var COURSE_NAME = LOGIC ? "Logic Gates Basic" : PPT ? "PowerPoint Basic" : WORD ? "Word Basic" : EXCEL3 ? "Excel Advanced" : EXCEL2 ? "Excel for IGCSE ICT" : EXCEL ? "Excel Basic" : LOGO2 ? "Logo Intermediate" : LOGO_COURSE ? "Logo Basic" : HTML2 ? "HTML and CSS Advanced" : CSSC ? "CSS Basic" : JSC ? "JavaScript Basic" : MDC ? "Markdown Basic" : SQL3 ? "SQL Advanced" : SQL2 ? "SQL Intermediate" : SQLC ? "SQL Basic" : HTML_COURSE ? "HTML Basic" : COURSE2 ? "Python Intermediate" : "Python Basic";
+  var PROGRESS_APP = LOGIC ? "computelounge-logic-course" : PPT ? "computelounge-powerpoint-course" : WORD ? "computelounge-word-course" : EXCEL4 ? "computelounge-excel-expert" : EXCEL3 ? "computelounge-excel-advanced" : EXCEL2 ? "computelounge-excel-igcse" : EXCEL ? "computelounge-excel-course" : LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : CSSC ? "computelounge-css-course" : JSC ? "computelounge-js-course" : MDC ? "computelounge-markdown-course" : SQL3 ? "computelounge-sql-course-3" : SQL2 ? "computelounge-sql-course-2" : SQLC ? "computelounge-sql-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
+  var COURSE_NAME = LOGIC ? "Logic Gates Basic" : PPT ? "PowerPoint Basic" : WORD ? "Word Basic" : EXCEL4 ? "Excel Expert" : EXCEL3 ? "Excel Advanced" : EXCEL2 ? "Excel for IGCSE ICT" : EXCEL ? "Excel Basic" : LOGO2 ? "Logo Intermediate" : LOGO_COURSE ? "Logo Basic" : HTML2 ? "HTML and CSS Advanced" : CSSC ? "CSS Basic" : JSC ? "JavaScript Basic" : MDC ? "Markdown Basic" : SQL3 ? "SQL Advanced" : SQL2 ? "SQL Intermediate" : SQLC ? "SQL Basic" : HTML_COURSE ? "HTML Basic" : COURSE2 ? "Python Intermediate" : "Python Basic";
 
   function initProgressTools(box) {
     var saveBtn = box.querySelector("[data-pc-save-progress]");
@@ -1910,7 +1911,7 @@
       var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = (LOGIC ? "logic-gates-basic-progress-" : PPT ? "powerpoint-course-progress-" : WORD ? "word-course-progress-" : EXCEL3 ? "excel-advanced-progress-" : EXCEL2 ? "excel-igcse-progress-" : EXCEL ? "excel-course-progress-" : LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML2 ? "html-course-2-progress-" : CSSC ? "css-course-progress-" : JSC ? "js-course-progress-" : MDC ? "markdown-course-progress-" : SQL3 ? "sql-course-3-progress-" : SQL2 ? "sql-course-2-progress-" : SQLC ? "sql-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = (LOGIC ? "logic-gates-basic-progress-" : PPT ? "powerpoint-course-progress-" : WORD ? "word-course-progress-" : EXCEL4 ? "excel-expert-progress-" : EXCEL3 ? "excel-advanced-progress-" : EXCEL2 ? "excel-igcse-progress-" : EXCEL ? "excel-course-progress-" : LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML2 ? "html-course-2-progress-" : CSSC ? "css-course-progress-" : JSC ? "js-course-progress-" : MDC ? "markdown-course-progress-" : SQL3 ? "sql-course-3-progress-" : SQL2 ? "sql-course-2-progress-" : SQLC ? "sql-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();

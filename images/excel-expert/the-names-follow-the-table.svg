@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The formula =SUM(Orders[Total]) gives 213. After a new row it gives 267. After the table gets the name Sales, the formula says =SUM(Sales[Total])</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You change the table. Excel does the rest.</text>
+  <rect x="20" y="66" width="600" height="104" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="44" y="102" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">At the start</text>
+  <text x="44" y="144" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(Orders[Total])</text>
+  <rect x="500" y="92" width="100" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="550" y="127" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">213</text>
+  <path d="M320 172V198" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="202" width="600" height="104" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="44" y="238" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Add a row worth 54</text>
+  <text x="44" y="280" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(Orders[Total])</text>
+  <rect x="500" y="228" width="100" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="550" y="263" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">267</text>
+  <path d="M320 308V334" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="338" width="600" height="104" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="44" y="374" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name the table Sales</text>
+  <text x="44" y="416" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(Sales[Total])</text>
+  <rect x="500" y="364" width="100" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="550" y="399" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">267</text>
+</svg>
