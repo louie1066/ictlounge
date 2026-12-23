@@ -50,6 +50,8 @@
   function ARR() { return (typeof window !== "undefined" ? window.ExcelArrays : typeof globalThis !== "undefined" ? globalThis.ExcelArrays : null) || null; }
   // LET, LAMBDA, named functions, SWITCH and working days (js/excel-functions.js, Excel Expert only): null on the pages of the other courses
   function FN() { return (typeof window !== "undefined" ? window.ExcelFunctions : typeof globalThis !== "undefined" ? globalThis.ExcelFunctions : null) || null; }
+  // Tracing, Evaluate Formula, green triangles and the Watch Window (js/excel-audit.js, Excel Expert only): null on the pages of the other courses
+  function AUD() { return (typeof window !== "undefined" ? window.ExcelAudit : typeof globalThis !== "undefined" ? globalThis.ExcelAudit : null) || null; }
   function ADV() { return (typeof window !== "undefined" ? window.ExcelAdvanced : typeof globalThis !== "undefined" ? globalThis.ExcelAdvanced : null) || null; }
 
   var MAX_COL = 16384, MAX_ROW = 1048576;   // XFD1048576, the last cell of an Excel sheet
@@ -246,7 +248,7 @@
     if (t.t === "str") { p.pos++; return { type: "str", v: t.v }; }
     if (t.t === "sref") { p.pos++; return t.node; }   // a structured reference: resolveNames turns it into cells
     if (t.t === "err") { p.pos++; return { type: "err", v: t.v }; }   // a reference that was copied off the sheet
-    if (t.t === "(") { p.pos++; var inner = cmp(p); take(p, ")"); return inner; }
+    if (t.t === "(") { p.pos++; var inner = cmp(p); take(p, ")"); return AUD() ? Object.assign({}, inner, { par: true }) : inner; }   // par and src: how it was typed, for Evaluate Formula
     var sheet = "";
     if (t.t === "sheet") {
       sheet = t.v;
@@ -261,10 +263,10 @@
         var nt = p.tokens[p.pos];
         if (!nt || nt.t !== "ref") { throw new SyntaxErr("A range needs a cell on both sides of the colon, like B2:B6."); }
         p.pos++;
-        return { type: "range", from: from, to: parseRef(nt.v), sheet: sheet };
+        return Object.assign({ type: "range", from: from, to: parseRef(nt.v), sheet: sheet }, AUD() ? { src: t.v + ":" + nt.v } : null);
       }
       if (peek(p, "#")) { p.pos++; return { type: "spill", ref: from, sheet: sheet }; }   // D2#: the cells that the formula in D2 fills
-      return { type: "ref", ref: from, sheet: sheet };
+      return Object.assign({ type: "ref", ref: from, sheet: sheet }, AUD() ? { src: t.v } : null);
     }
     if (t.t === "id") {
       p.pos++;
@@ -921,6 +923,7 @@
       try { return evalNode(named(parseFormula(raw.slice(1)), { cells: cells, key: "" }), value); }
       catch (e) { if (e instanceof XlError) { return e; } return new XlError("#NAME?"); }
     }
+    function known(ast) { return named(ast, { cells: cells, key: "" }); }   // a formula with its names worked out (js/excel-audit.js)
     // The cell whose TRANSPOSE fills this cell of the sheet itself, or "" (the cell with the formula is not counted)
     function spill(key) { if (AR) { arrays(); } var x = spillOf(false).at[key]; return x && x.home !== key ? x.home : ""; }
     // The cells that a formula with an array fills: { box, why }, for any one of them, or null. why: the cell in the way of a #SPILL! formula
@@ -929,7 +932,7 @@
       var m = spillOf(false), home = m.at[key] ? m.at[key].home : key, z = m.size && m.size[home], r = parseRef(home);
       return !z || m.loop[home] ? null : { home: home, why: m.why[home] || "", box: { c1: r.col, c2: r.col + z.w - 1, r1: r.row, r2: r.row + z.h - 1 } };
     }
-    return { value: value, calc: calc, spill: spill, block: block, info: function (key) { value(key); return notes[key] || {}; } };
+    return { value: value, calc: calc, names: known, spill: spill, block: block, info: function (key) { value(key); return notes[key] || {}; } };
   }
 
   // A parsed formula from the second sheet: B2 there means the second sheet's B2, so every reference with no sheet name gets that sheet's name
@@ -5381,6 +5384,8 @@
     if (ARR()) { ARR().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, toBool: toBool, sizeOf: sizeOf, parseRef: parseRef, refKey: refKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, isFormula: isFormula, parseFormula: parseFormula, MAX_COL: MAX_COL, MAX_ROW: MAX_ROW, sortCmp: sortCmp, display: display, loose: loose,
       formulaText: function (raw) { return raw.replace(/"[^"]*"/g, '""').replace(/[$\s]/g, "").toUpperCase(); } }); }
     if (FN()) { FN().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, argValues: argValues, compare: compare, toNum: toNum, refKey: refKey, isFormula: isFormula, parseFormula: parseFormula, syntaxProblem: syntaxProblem, nameProblem: nameProblem, display: display, FUNCS: FUNCS }); }
+    if (AUD()) { AUD().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, isFormula: isFormula, parseFormula: parseFormula, parseRef: parseRef, refKey: refKey, numToCol: numToCol, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, inBox: inBox,
+      makeSheet: makeSheet, display: display, fmtValue: fmtValue, shiftFormula: shiftFormula, findName: findName, nameParts: nameParts, quoteSheet: quoteSheet, sheetKey: sheetKey }); }
     ADV().use({ startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
       startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey, nameProblem: nameProblem,
       quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr, typedValue: typedValue, currentRegion: currentRegion, shiftFormula: shiftFormula, insDelCells: insDelCells, startFilter: startFilter, rowsOff: rowsOff,

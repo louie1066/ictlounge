@@ -1,5 +1,5 @@
 """Writes the Excel Expert practice files and model answers into files/excel-expert/ (one pair per section).
-Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 and 4: pip install openpyxl XlsxWriter)
+Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 5: pip install openpyxl XlsxWriter)
 Each practice file has the same task as the section's project, so learners can try it in Excel itself. All data is original."""
 import sys
 from pathlib import Path
@@ -255,6 +255,61 @@ def section_4():
         print("wrote", path)
 
 
+def section_5():
+    """The broken workbook of the project. It has a real circular reference in H10, so Excel shows a warning when it opens; the Task sheet says so. The stored answers
+    are what Excel shows at first (0 in H10), so that the file also looks right in a preview."""
+    import xlsxwriter
+    from make_excel_expert_section5 import COST, HIRE, HIRE_HEAD, RIGHT, SLIPS
+    steps = ["Project: Starlight Costume Hire",
+             "When you open this file, Excel shows a warning about a circular reference. This is one of the mistakes. Click OK.",
+             "The owner says: The numbers look wrong. There are 7 mistakes on the Hire sheet. Find and fix them one at a time. The tools are in Formulas > Formula Auditing.",
+             "1. Add watches for F10 and K9: Formulas > Watch Window > Add Watch. Then find the number stored as text in column C and convert it. C10 shows 40.",
+             "2. The cost is days x price per day + extras. One formula in column F does not match the others. Fix it. F6 shows 183.",
+             "3. The total in F10 misses a booking. Fix it. F10 shows 1,150.",
+             "4. Click K2 and use Trace Dependents. One cell in column G gets no arrow, because somebody typed a number over its formula. Put the formula back. G10 shows 287.50.",
+             "5. The total in H10 uses its own cell. Fix it. H10 shows 862.50.",
+             "6. K8 shows an error. Use Trace Precedents and find the empty cell. The average is the total cost divided by the total days. K8 shows 28.75.",
+             "7. Four partners share the money that is left after the cleaning costs. K9 is much too high. Use Evaluate Formula (Windows) to see what Excel works out first. Fix it. K9 shows 210.",
+             "8. Test your work: change the deposit rate in K2 to 30%. G10 shows 345 and H10 shows 805.",
+             "9. Save your work: Ctrl + S (Mac: Command + S)."]
+    n = [h[2] for h in HIRE]
+
+    def answers(cost, dep, bad):
+        bal = [c - d for c, d in zip(cost, dep)]
+        out = {f"{c}{r}": v for c, col in (("F", cost), ("G", dep), ("H", bal)) for r, v in enumerate(col, 2)}
+        days, total = sum(n) - (6 if bad else 0), sum(cost[:7] if bad else cost)
+        return out | {"C10": days, "F10": total, "G10": sum(dep), "H10": 0 if bad else sum(bal), "K6": total, "K7": days, "K8": "#DIV/0!" if bad else total / days, "K9": total - 310 / 4 if bad else (total - 310) / 4}
+    for answer in (False, True):
+        path = OUT / f"section-5-{'model-answer' if answer else 'practice'}.xlsx"
+        cells = RIGHT | ({"K2": "30%"} if answer else SLIPS)
+        cost = [c - (15 if i == 4 and not answer else 0) for i, c in enumerate(COST)]
+        dep = [20 if i == 3 and not answer else c * (0.3 if answer else 0.25) for i, c in enumerate(cost)]
+        known = answers(cost, dep, not answer)
+        wb = xlsxwriter.Workbook(str(path))
+        bold, note, money, pct = wb.add_format({"bold": True}), wb.add_format({"italic": True, "font_color": "#1F4E79"}), wb.add_format({"num_format": "#,##0.00"}), wb.add_format({"num_format": "0%"})
+        info, ws = wb.add_worksheet("Task"), wb.add_worksheet("Hire")
+        info.set_column("A:A", 150)
+        lines = ["Model answer: compare it with your own work. Step 8 is done here too, so the deposit rate in K2 is 30%.", "All 7 mistakes are fixed. Click a cell to read its formula."] if answer else steps
+        for r, line in enumerate(lines):
+            info.write_string(r, 0, line, note if answer or r in (1, 2) else bold if r == 0 else None)
+        for c, w in zip("ABCDEFGHIJK", (10, 12, 7, 9, 8, 11, 11, 11, 3, 18, 11)):
+            ws.set_column(f"{c}:{c}", w)
+        for k, v in cells.items():
+            fmt = money if k[0] in "FGH" or k in ("K6", "K8", "K9") else None
+            if v.startswith("="):
+                ws.write_formula(k, v, fmt, known[k])
+            elif v.startswith("'"):
+                ws.write_string(k, v[1:])
+            elif v.endswith("%"):
+                ws.write_number(k, int(v[:-1]) / 100, pct)
+            elif v.isdigit():
+                ws.write_number(k, int(v), fmt)
+            else:
+                ws.write_string(k, v, bold if k[1:] == "1" or k == "A10" else None)
+        wb.close()
+        print("wrote", path)
+
+
 def add_ranges(path, sheet, ranges):
     """Allow Edit Ranges and Always Open Read-Only: openpyxl cannot write them, so they go into the XML, right after <sheetProtection> and before <workbookPr>."""
     import re
@@ -278,5 +333,5 @@ def add_ranges(path, sheet, ranges):
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "5"]:
         globals()[f"section_{n}"]()

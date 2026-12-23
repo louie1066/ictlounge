@@ -184,7 +184,19 @@
   {
    "number": 5,
    "title": "Find and Fix Errors",
-   "summary": "Trace a formula, go through it step by step, watch important cells and find circular references."
+   "summary": "Trace where a number comes from, go through a formula step by step, and read the green triangles. Then watch important cells, find circular references and repair a broken workbook.",
+   "picture": {
+    "src": "excel-expert/section-5-find-and-fix-errors.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Two cells with blue arrows to a total. The total has a green triangle, and a magnifying glass is over it"
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "excel-expert/section-5-practice.xlsx",
+    "answer": "excel-expert/section-5-model-answer.xlsx"
+   }
   },
   {
    "number": 6,

@@ -8382,7 +8382,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl--paper .xl-scroll { --surface: #ffffff; --text: #1f1f1f; --title: #1f1f1f; --table-head: #f0f0f0; --xl-grid: #d4d4d4; --xl-given: #ffffff;
   --xl-target: #ffffff; --xl-sel-bg: rgba(16, 124, 65, 0.10); --xl-head-sel: #d3ecdc; --xl-green: #107c41; --xl-spill: #1d4ed8; color-scheme: light; }
 .xl--paper .xl-cell.is-target { outline: 1px dashed #8a8a8a; outline-offset: -4px; }
-.xl--paper .xl-k-error { color: #c00000; }
+.xl--paper .xl-cell.xl-k-error { color: #c00000; }   /* also in dark mode: the sheet stays white */
 .xl-cell.is-italic { font-style: italic; }
 .xl-cell.is-wrap, .xl-cell.is-wrap .xl-v { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
 .xl-cell.is-wrap { height: auto; padding-top: 4px; padding-bottom: 4px; vertical-align: bottom; }
@@ -8613,6 +8613,40 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-cons-ref { flex: 1 1 11rem; max-width: 20rem; }
 .xl-src { margin: 0 0 10px; }
 .xl-src-book { margin-top: 14px; }
+/* Find and fix errors (Excel Expert, Section 5; js/excel-audit.js): green triangles, tracer arrows, Evaluate Formula and the Watch Window */
+.xl .xl-cell.has-err { background-image: linear-gradient(135deg, #15803d 8px, transparent 8.5px); }
+.xl-errsign { position: absolute; z-index: 5; width: 26px; height: 24px; padding: 0; font: 700 1rem/1 Arial, sans-serif; color: #1f1f1f; background: #ffd54a; border: 1px solid #7a5a00; border-radius: 4px; cursor: pointer; }
+.xl-errsign[hidden], .xl .xl-traced[hidden], .xl-watch[hidden] { display: none; }
+.xl-errsign:focus-visible, .xl-watch-go:focus-visible { outline: 3px solid var(--xl-green); outline-offset: 1px; }
+.xl-em-list { display: grid; gap: 8px; justify-items: start; }
+.xl-em-list .quiz-button { margin: 0; text-align: left; overflow-wrap: anywhere; }
+.xl-arrows { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; overflow: visible; max-width: none; --xl-arrow: var(--xl-spill); }
+.xl-arrow.is-bad { --xl-arrow: #dc2626; }
+.xl-arrow.is-far { --xl-arrow: var(--text); }
+.xl-arrow-line { fill: none; stroke: var(--xl-arrow); stroke-width: 2; }
+.is-far .xl-arrow-line { stroke-dasharray: 5 4; }
+.xl-arrow-dot { fill: var(--xl-arrow); }
+.xl-arrow-box { fill: none; stroke: var(--xl-arrow); stroke-width: 2; }
+.xl-arrow-sheet { fill: var(--surface); stroke: var(--xl-arrow); stroke-width: 2; }
+.xl-ev-line { margin: 0 0 8px; padding: 8px 10px; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-ev-line u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.xl-watch { margin-top: 10px; padding: 8px 10px; background: var(--table-head); border: 1px solid var(--xl-grid); border-radius: 6px; }
+.xl-watch-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: 6px; }
+.lesson .xl-watch-table, .xl-watch-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+.xl .xl-watch-table th, .xl .xl-watch-table td { padding: 5px 8px; text-align: left; vertical-align: middle; border: 1px solid var(--xl-grid); }
+.xl-watch-v { font-weight: 700; }
+.xl-watch-f { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; }
+.xl-watch-go { min-width: 40px; min-height: 30px; padding: 2px 8px; font: inherit; font-weight: 700; color: var(--text); background: var(--xl-sel-bg); border: 1px solid var(--xl-green); border-radius: 4px; cursor: pointer; }
+.xl-watch .xl-er-none { margin: 0; }
+@media (max-width: 767.98px) {   /* phones: each watch is a small card, so that nothing goes off the screen */
+  .xl-errsign { width: 32px; height: 30px; }
+  .xl-watch-table thead { display: none; }
+  .xl-watch-table, .xl-watch-table tbody { display: block; }
+  .xl-watch-table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 8px; border-bottom: 1px solid var(--xl-grid); }
+  .xl .xl-watch-table td { padding: 0; border: 0; }
+  .xl .xl-watch-table td.is-none { display: none; }
+  .xl .xl-watch-table td:not([data-l=""])::before { content: attr(data-l) ": "; font-weight: 400; font-family: Verdana, Geneva, Helvetica, Arial, sans-serif; font-size: 0.85rem; color: var(--text-muted); }
+}
 .xl .xl-src-name { margin: 0 0 6px; font-weight: 700; color: var(--title); }
 .xl-src-grid { max-height: 16rem; }
 .xl-src-grid.is-pick .xl-cell { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>You type on the Prices sheet. The Watch Window shows the total on the Orders sheet at the same time</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Watch a cell on another sheet</text>
+  <rect x="20" y="70" width="260" height="300" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="150" y="108" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Prices sheet</text>
+  <rect x="55" y="136" width="100" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="64" y="169.4" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Wash</text>
+  <rect x="155" y="136" width="90" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="164" y="169.4" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Price</text>
+  <rect x="55" y="186" width="100" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="64" y="219.4" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Cold</text>
+  <rect x="155" y="186" width="90" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="236" y="219.4" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="55" y="236" width="100" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="64" y="269.4" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Hot</text>
+  <rect x="155" y="236" width="90" height="50" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="236" y="269.4" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="150" y="336" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">you are here</text>
+  <path d="M288 220H346" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="356" y="120" width="264" height="200" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
+  <text x="374" y="154" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Watch Window</text>
+  <path d="M356 168h264" stroke="#1e293b" stroke-width="2"/>
+  <text x="374" y="206" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Sheet: Orders</text>
+  <text x="374" y="242" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Cell: D6</text>
+  <rect x="370" y="258" width="150" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="445" y="290" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">91</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change a price here, see the total there</text>
+</svg>
