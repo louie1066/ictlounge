@@ -222,8 +222,8 @@
     if (op.mode) { setMode(doc, op.mode); return ""; }
     if (op.now) {
       if (doc.calc === "manual") { calculate(doc, op.now === "sheet" ? doc.active : null); }
-      var n = late(doc).length;
-      said = doc.calc !== "manual" ? "Excel is in Automatic, so every answer is up to date already." : op.now === "sheet" && n ? "This sheet is calculated. Another sheet still has old answers." : "Every answer is up to date.";
+      var n = late(doc).length, AY = typeof window !== "undefined" ? window.ExcelArrays : globalThis.ExcelArrays;
+      said = doc.calc !== "manual" && AY && AY.redraw(doc.sheets.map(function (x) { return x.cells; })) ? "Excel has calculated again, so there are new random numbers." : doc.calc !== "manual" ? "Excel is in Automatic, so every answer is up to date already." : op.now === "sheet" && n ? "This sheet is calculated. Another sheet still has old answers." : "Every answer is up to date.";
       return "";
     }
     if (op.range) { return rangeOp(s, op.range); }

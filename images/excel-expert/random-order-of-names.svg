@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Each name gets a random number: Ana 0.71, Ben 0.12, Chloe 0.48. Sorted by these numbers, the order is Ben, Chloe, Ana</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sort by random numbers</text>
+  <rect x="20" y="60" width="600" height="54" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="320" y="96" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SORTBY(A2:A4,RANDARRAY(3))</text>
+  <text x="150" y="156" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Random numbers</text>
+  <rect x="50" y="174" width="110" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="59" y="211.75" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <rect x="160" y="174" width="90" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="241" y="211.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">0.71</text>
+  <rect x="50" y="232" width="110" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="59" y="269.75" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Ben</text>
+  <rect x="160" y="232" width="90" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="241" y="269.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">0.12</text>
+  <rect x="50" y="290" width="110" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="59" y="327.75" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Chloe</text>
+  <rect x="160" y="290" width="90" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="241" y="327.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">0.48</text>
+  <path d="M272 260H378" fill="none" stroke="#475569" stroke-width="7" marker-end="url(#a)"/>
+  <text x="325" y="236" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">sort</text>
+  <text x="490" y="156" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. The new order</text>
+  <rect x="420" y="174" width="130" height="58" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="485.0" y="212.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ben</text>
+  <rect x="420" y="232" width="130" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="485.0" y="270.1" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">Chloe</text>
+  <rect x="420" y="290" width="130" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="485.0" y="328.1" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ana</text>
+  <rect x="420" y="174" width="130" height="174" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <text x="568" y="212" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">0.12</text>
+  <text x="568" y="270" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">0.48</text>
+  <text x="568" y="328" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">0.71</text>
+  <rect x="20" y="392" width="600" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="435" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every name is there once, in a random order</text>
+</svg>

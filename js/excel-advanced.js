@@ -62,6 +62,7 @@
   var TB = typeof window !== "undefined" ? window.ExcelTables : require("./excel-tables.js");   // Excel tables (Excel Expert only, so it can be missing)
   var EN = typeof window !== "undefined" ? window.ExcelEntry : require("./excel-entry.js");   // fast data entry (Excel Expert only, so it can be missing)
   var TM = typeof window !== "undefined" ? window.ExcelTeam : require("./excel-team.js");   // workbooks for a team (Excel Expert only, so it can be missing)
+  var AY = typeof window !== "undefined" ? window.ExcelArrays : globalThis.ExcelArrays;   // dynamic arrays (Excel Expert only, so it can be missing)
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
 
   /* ---------- 1. State ----------
@@ -536,7 +537,7 @@
 
   /* ---------- 3. Checks ---------- */
 
-  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"].concat(PV.checks, CX.checks, GS.checks, TB ? TB.checks : [], EN ? EN.checks : [], TM ? TM.checks : []);
+  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"].concat(PV.checks, CX.checks, GS.checks, TB ? TB.checks : [], EN ? EN.checks : [], TM ? TM.checks : [], AY ? AY.checks : []);
   // Marks a task: runs the checks on the first sheet ("on": 2 runs one on the second)
   function mark(checks, doc) {
     var ex = doc.sheets.map(function (s, i) {
@@ -548,6 +549,7 @@
   function words(list) { return list.length > 4 ? list.slice(0, 4).join(", ") + " and " + (list.length - 4) + " more" : list.join(", "); }
   function check(c, cells, ex, sh) {
     var doc = ex.doc, s = doc && doc.sheets[ex.at], got = "";
+    if (AY && AY.checks.indexOf(c.type) !== -1) { return AY.check(c, cells, sh); }
     if (!doc) { return { ok: false, got: "" }; }
     if (PV.checks.indexOf(c.type) !== -1) { return PV.check(c, s, lister(doc, s)); }
     if (CX.checks.indexOf(c.type) !== -1) { return CX.check(c, s, lister(doc, s)); }
@@ -1426,6 +1428,7 @@
         if (tb) { h += tb.help(); }
         if (en) { h += en.help(); }
         if (tm) { h += tm.help(); }
+        if (on.arrays && AY) { h += AY.help(c.coarse); }
         if (on.protect) { h += " Protection: pick the cells, open Protection\u2026 and untick Locked, then " + t + " Protect Sheet."; }
         return h;
       }

@@ -51,8 +51,8 @@
     "right",
     "gift"
    ],
-   "say": "New block! The add one block makes the counter go up by one. Each time Pip picks up a {gift}, add one. Then the counter shows how many Pip has.",
-   "win": "Well counted! The counter says 3, and Pip has 3."
+   "say": "New block! The add one block makes the counter go up by one. Each time Tobbo picks up a {gift}, add one. Then the counter shows how many Tobbo has.",
+   "win": "Well counted! The counter says 3, and Tobbo has 3."
   },
   {
    "id": "count-2",
@@ -110,7 +110,7 @@
      ]
     }
    ],
-   "say": "Pip picks up a {gift} 5 times. Put an add one block inside the repeat, so the counter counts each one.",
+   "say": "Tobbo picks up a {gift} 5 times. Put an add one block inside the repeat, so the counter counts each one.",
    "win": "Super! The repeat counted to 5 for you."
   },
   {
@@ -207,8 +207,8 @@
      ]
     }
    ],
-   "say": "New block! The repeat counter block repeats as many times as the counter says. Pip counts each {gift}. Put an up arrow in a repeat counter block to go up to the {home}.",
-   "win": "Brilliant! Pip went up as many squares as the counter said, on both maps."
+   "say": "New block! The repeat counter block repeats as many times as the counter says. Tobbo counts each {gift}. Put an up arrow in a repeat counter block to go up to the {home}.",
+   "win": "Brilliant! Tobbo went up as many squares as the counter said, on both maps."
   },
   {
    "id": "count-4",
@@ -331,8 +331,8 @@
      ]
     }
    ],
-   "say": "Pip picks up each {gift} below. Add one each time. Then use the repeat counter block to go up to the {home}. Make it work on all 3 maps.",
-   "win": "Great counting! The counter told Pip how far to go."
+   "say": "Tobbo picks up each {gift} below. Add one each time. Then use the repeat counter block to go up to the {home}. Make it work on all 3 maps.",
+   "win": "Great counting! The counter told Tobbo how far to go."
   },
   {
    "id": "count-5",
@@ -454,7 +454,7 @@
     }
    ],
    "start": [],
-   "say": "Now count the snowmen! Pip walks to the right. If a snowman is above Pip, add one. Then go up as many squares as the counter says.",
+   "say": "Now count the snowmen! Tobbo walks to the right. If a snowman is above Tobbo, add one. Then go up as many squares as the counter says.",
    "win": "Snow-tastic! A counter can count anything, even snowmen."
   },
   {
@@ -557,7 +557,7 @@
   }
  ],
  "grownups": {
-  "learn": "Now your child's code can count. The counter is a box with a number in it. The add one block makes the number go up by one, so Pip can count each present (or snowman) Pip finds. The repeat counter block then uses that number: it repeats as many times as the counter says. Each map has a different number of things, so the same code walks a different distance on each map. Coders call a box that keeps a number a variable.",
+  "learn": "Now your child's code can count. The counter is a box with a number in it. The add one block makes the number go up by one, so Tobbo can count each present (or snowman) Tobbo finds. The repeat counter block then uses that number: it repeats as many times as the counter says. Each map has a different number of things, so the same code walks a different distance on each map. Coders call a box that keeps a number a variable.",
   "words": [
    [
     "Variable",
@@ -578,9 +578,9 @@
   ],
   "help": [
    "Before pressing Go, count the presents on each map together, then guess what the counter will say.",
-   "Watch the counter box above the snow. It goes up by one and Pip says the number.",
-   "When the repeat counter block starts, the counter box glows and Pip says how many times it will repeat.",
-   "If the counter is wrong, ask: did Pip add one after every present? Did Pip add one when there was no present?",
+   "Watch the counter box above the snow. It goes up by one and Tobbo says the number.",
+   "When the repeat counter block starts, the counter box glows and Tobbo says how many times it will repeat.",
+   "If the counter is wrong, ask: did Tobbo add one after every present? Did Tobbo add one when there was no present?",
    "Stop after 15 to 20 minutes, while it is still fun."
   ],
   "activity": {
@@ -593,7 +593,7 @@
     "Now use the number: your child hops that many times, or claps that many times.",
     "Hide the toys again, in a different number, and play again with the same rules."
    ],
-   "why": "The box with the lines is like Pip's counter, a variable. The rules stay the same every time, but the number changes, and the hops change with it. Real coders keep numbers in variables in the same way."
+   "why": "The box with the lines is like Tobbo's counter, a variable. The rules stay the same every time, but the number changes, and the hops change with it. Real coders keep numbers in variables in the same way."
   }
  }
 }

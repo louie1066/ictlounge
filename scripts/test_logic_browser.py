@@ -92,6 +92,14 @@ with sync_playwright() as p:
                         g.locator(CUR + ".quiz-option").nth(pick).click()
                         press(CUR + "[data-pc-action]")
                         ok(cont.is_enabled() == (pick == right), where + f": option {pick}")
+                        if st.get("circuit", {}).get("mystery"):   # hidden gates: shown only when the answer is right
+                            many, live = len(gates_in(tree(st["circuit"]["expr"]))), CUR + ".lb-live "
+                            shown = [g.locator(live + ".lb-mystery").count(), g.locator(live + ".lb-label").count(), g.locator(live + ".lb-revealed").count()]
+                            ok(shown == ([0, many, 1] if pick == right else [many, 0, 0]), where + ": the hidden gates", shown)
+                            if pick == right:
+                                ok(st["circuit"]["expr"] in g.inner_text(live + ".lb-revealed"), where + ": the expression is shown")
+                                was = g.locator(live + ".lg-switch-value").first.text_content()
+                                g.locator(live + ".lg-switch").first.click(); ok(g.locator(live + ".lg-switch-value").first.text_content() != was, where + ": the switches still work")
                     if st.get("circuit", {}).get("mode") == "predict":
                         ok(g.locator(CUR + ".lb-live .lg-lamp-value").text_content() == st["options"][0], where + ": the lamp shows the answer")
                         was = g.locator(CUR + ".lb-live .lg-switch-value").first.text_content()
@@ -157,6 +165,22 @@ with sync_playwright() as p:
     g.click(CUR + "button:has-text('Undo reset')"); ok(g.locator(CUR + ".lb-part--gate").count() == count, "Undo reset")
     g.click(CUR + ".pc-submit"); g.click(CUR + "button:has-text('Show the next line')"); g.click(CUR + "button:has-text('Show the full solution')"); g.click(CUR + "button:has-text('Put it on my board')")
     g.click(CUR + ".pc-submit"); ok(g.locator(".pc-continue").is_enabled(), "the solution from the help ladder passes")
+
+    # A locked box: the hidden gates are shown as soon as the switches open it, and only once
+    for les in LESSONS:
+        for k, st in enumerate(les["steps"]):
+            if not st.get("circuit", {}).get("opens"): continue
+            g = page(390, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}})
+            g.goto(B + les["id"] + ".html"); g.wait_for_timeout(200)
+            expr, live = st["circuit"]["expr"], CUR + ".lb-live "
+            names = sorted(set(re.findall(r"\b[A-Z]\b", expr)))
+            row = f"{values(expr).index(1):0{len(names)}b}"
+            for name, v in zip(names, row):
+                ok(g.locator(live + ".lb-revealed").count() == 0 and g.locator(live + ".lb-mystery").count() > 0, les["id"] + ": the gates are hidden while the box is locked")
+                if v == "1": g.locator(live + f'[data-part="{name}"]').tap()
+            ok(g.locator(live + ".lb-revealed").count() == 1 and g.locator(live + ".lb-mystery").count() == 0, les["id"] + ": the gates are shown when the box opens")
+            g.locator(CUR + ".quiz-option").nth(int(g.locator(CUR + "[data-pc-quiz]").get_attribute("data-answer"))).click(); g.locator(CUR + "[data-pc-action]").first.tap()
+            ok(g.locator(live + ".lb-revealed").count() == 1 and not g.errs, les["id"] + ": they are shown only once", g.errs)
 
     # 3. The notes page: every practice task
     for name in NOTES:

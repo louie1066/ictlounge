@@ -1,0 +1,5505 @@
+{
+ "lessons": [
+  {
+   "id": "one-formula-many-cells",
+   "title": "One Formula, Many Cells",
+   "summary": "Write one formula that fills a whole column, use all of its answers with the # sign, and fix the #SPILL! error.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One formula for the whole list",
+     "html": "<p><strong>What you need:</strong> Microsoft 365, Excel 2021, Excel 2024 or Excel for the web. Older versions, such as Excel 2019, cannot do this.</p><p>A tool hire shop wants the cost of each hire: days multiplied by the price for a day. You know how to write =B2*C2 and fill it down. There is a shorter way.</p><!--term--><!--term--><ol><li>Click <strong>D2</strong> and type <strong>=</strong></li><li>Drag from <strong>B2</strong> to <strong>B6</strong>. Type <strong>*</strong>, then drag from <strong>C2</strong> to <strong>C6</strong>.</li><li>Press <kbd>Enter</kbd>. Do not fill it down.</li></ol>",
+     "terms": [
+      {
+       "word": "Array",
+       "say": "A block of values that Excel works on together.",
+       "eg": "B2:B6"
+      },
+      {
+       "word": "Dynamic array formula",
+       "say": "One formula that can give many answers.",
+       "eg": "=B2:B6*C2:C6"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/one-formula-many-cells.svg",
+      "alt": "The formula =B2:B6*C2:C6 is typed in D2 only. An arrow shows that it fills all five cells from D2 to D6 with 36, 30, 40, 10 and 80",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Days",
+       "C1": "Price",
+       "D1": "Cost",
+       "A2": "Drill",
+       "B2": "3",
+       "C2": "12",
+       "A3": "Saw",
+       "B3": "2",
+       "C3": "15",
+       "A4": "Ladder",
+       "B4": "5",
+       "C4": "8",
+       "A5": "Sander",
+       "B5": "1",
+       "C5": "10",
+       "A6": "Mixer",
+       "B6": "4",
+       "C6": "20"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 74,
+       "B": 56,
+       "C": 56,
+       "D": 78,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "excel": {
+      "mouse": "Type =, drag down the first column, type *, then drag down the second column.",
+      "note": "Just press <strong>Enter</strong>. Do you see curly brackets { } around a formula in an old file? That is the old way, with Ctrl + Shift + Enter."
+     },
+     "after": "<p>You typed <strong>one</strong> formula and got <strong>five</strong> answers. Excel multiplied B2 by C2, B3 by C3 and so on. There are no $ signs and nothing to copy.</p>",
+     "cheat": [
+      {
+       "code": "=B2:B6*C2:C6",
+       "say": "Multiplies the two columns, row by row"
+      }
+     ],
+     "remember": [
+      "Type the formula in one cell only. Excel fills the rest."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The answers spill",
+     "html": "<p>Where is the formula? Only in D2.</p><!--term--><!--term--><ol><li>Click <strong>D4</strong>. Look at the blue line, and at the grey formula in the formula bar.</li><li>Change the days in <strong>B3</strong> to <strong>6</strong>. Look at D3.</li><li>Click <strong>D2</strong>. Change the formula to <strong>=B2:B6*C2:C6+5</strong> to add a cleaning fee of 5 to every hire. Look at the whole column.</li></ol>",
+     "terms": [
+      {
+       "word": "Spill",
+       "say": "The answers fill the empty cells next to the formula.",
+       "eg": "Type in D2, fills D2:D6"
+      },
+      {
+       "word": "Spill range",
+       "say": "All the cells that the answers fill.",
+       "eg": "D2:D6"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/the-spill-range.svg",
+      "alt": "D2 holds the formula. D3 to D6 only show its answers. A blue line goes around D2 to D6, with the words: edit here beside D2",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Days",
+       "C1": "Price",
+       "D1": "Cost",
+       "A2": "Drill",
+       "B2": "3",
+       "C2": "12",
+       "A3": "Saw",
+       "B3": "2",
+       "C3": "15",
+       "A4": "Ladder",
+       "B4": "5",
+       "C4": "8",
+       "A5": "Sander",
+       "B5": "1",
+       "C5": "10",
+       "A6": "Mixer",
+       "B6": "4",
+       "C6": "20",
+       "D2": "=B2:B6*C2:C6"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 74,
+       "B": 56,
+       "C": 56,
+       "D": 78,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "B3",
+       "D2"
+      ],
+      "target": [
+       "B3",
+       "D2"
+      ]
+     },
+     "excel": {
+      "mouse": "Click any of the answers to see a blue line around the spill range.",
+      "note": "In the other cells, the formula bar shows the formula in <strong>grey</strong>, because you cannot change it there."
+     },
+     "after": "<p>One change in D2 changed every answer, so no row can be forgotten. Saw now shows <strong>95</strong>: 6 × 15, plus 5.</p>",
+     "remember": [
+      "To change the answers, edit the first cell. You cannot edit the others."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "=B2:B20*C2:C20 is in D2, and the answers are in D2:D20. You want to change the formula. Which cell do you edit?",
+     "options": [
+      "D2 only",
+      "D20 only",
+      "All the cells from D2 to D20",
+      "Any cell in the blue line"
+     ],
+     "answer": 0,
+     "explain": "The formula is only in the first cell. The other cells just show its answers.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Something is in the way",
+     "html": "<p>A spill needs empty cells. Here, somebody typed a word in the Cost column.</p><!--term--><ol><li>In <strong>D2</strong>, type <strong>=B2:B6*C2:C6</strong> and press <kbd>Enter</kbd>.</li><li>Click <strong>D2</strong> and look at the line with dashes. It shows the cells that the formula needs. The message under the sheet tells you what is in the way.</li><li>Click <strong>D5</strong> and press <kbd>Delete</kbd>. (On a phone, empty the formula bar and press Enter.)</li></ol>",
+     "terms": [
+      {
+       "word": "#SPILL!",
+       "say": "The error you see when something is in the way.",
+       "eg": "Clear the cell in the way"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/something-in-the-way.svg",
+      "alt": "Before and after. The word ask is in D5, so D2 shows #SPILL!. When D5 is empty, the answers fill D2 to D6",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Days",
+       "C1": "Price",
+       "D1": "Cost",
+       "A2": "Drill",
+       "B2": "3",
+       "C2": "12",
+       "A3": "Saw",
+       "B3": "2",
+       "C3": "15",
+       "A4": "Ladder",
+       "B4": "5",
+       "C4": "8",
+       "A5": "Sander",
+       "B5": "1",
+       "C5": "10",
+       "A6": "Mixer",
+       "B6": "4",
+       "C6": "20",
+       "D5": "ask"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 74,
+       "B": 56,
+       "C": 56,
+       "D": 78,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D5"
+      ],
+      "target": [
+       "D2",
+       "D5"
+      ]
+     },
+     "excel": {
+      "mouse": "Click the warning sign beside #SPILL!, then <strong>Select Obstructing Cells</strong>. Excel takes you to the cell in the way.",
+      "note": "Merged cells are in the way too. Unmerge them first."
+     },
+     "after": "<p>As soon as D5 is empty, all the answers come back. Excel never writes over your data: it shows an error instead.</p>",
+     "remember": [
+      "If you see #SPILL!, clear or move what is in the way."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Use all the answers: #",
+     "html": "<p>Now the shop wants the total. You could type =SUM(D2:D6), but a spill can change its size. The # sign always means all of it.</p><!--term--><ol><li>In <strong>F2</strong>, type <strong>=SUM(D2#)</strong> and press <kbd>Enter</kbd>.</li><li>In <strong>F3</strong>, type <strong>=MAX(</strong>, then drag from D2 to D6. Excel writes D2# for you. Press <kbd>Enter</kbd>.</li><li>Click <strong>D2</strong> and change both 6s to <strong>4</strong>. Look at F2 and F3.</li></ol>",
+     "terms": [
+      {
+       "word": "# (spill sign)",
+       "say": "Means the whole spill range, whatever its size.",
+       "eg": "=SUM(D2#)",
+       "mark": "#"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/the-spill-sign.svg",
+      "alt": "The formula =SUM(D2#) in parts. D2 is the cell with the formula and # means all of its answers. An arrow goes to a blue line around D2 to D6",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Days",
+       "C1": "Price",
+       "D1": "Cost",
+       "A2": "Drill",
+       "B2": "3",
+       "C2": "12",
+       "A3": "Saw",
+       "B3": "2",
+       "C3": "15",
+       "A4": "Ladder",
+       "B4": "5",
+       "C4": "8",
+       "A5": "Sander",
+       "B5": "1",
+       "C5": "10",
+       "A6": "Mixer",
+       "B6": "4",
+       "C6": "20",
+       "D2": "=B2:B6*C2:C6",
+       "E2": "Total",
+       "E3": "Biggest"
+      },
+      "cols": 6,
+      "rows": 8,
+      "widths": {
+       "A": 74,
+       "B": 56,
+       "C": 56,
+       "D": 78,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E2",
+       "E3"
+      ],
+      "open": [
+       "D2"
+      ],
+      "target": [
+       "F2",
+       "F3"
+      ]
+     },
+     "excel": {
+      "mouse": "While you type a formula, drag across all the answers. Excel writes D2# for you.",
+      "note": "D2# works only when D2 holds the formula that spills."
+     },
+     "after": "<p>With five rows, the total was <strong>196</strong> and the biggest was <strong>80</strong>. With three rows, they are <strong>106</strong> and <strong>40</strong>. You did not change F2 or F3.</p>",
+     "cheat": [
+      {
+       "code": "=SUM(D2#)",
+       "say": "Adds up all the answers that spill from D2"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2, A3 and A4 hold 5, 10 and 20. C2 holds =A2:A4*2. What does =SUM(C2#) show?",
+     "options": [
+      "70",
+      "35",
+      "10",
+      "#REF!"
+     ],
+     "answer": 0,
+     "explain": "The answers are 10, 20 and 40. C2# means all three, so the total is 70.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Beside a table, not in it",
+     "html": "<p>This list is an Excel table called <strong>Hire</strong>. Try the formula in both places.</p><ol><li>In <strong>D2</strong>, inside the table, type <strong>=B2:B6*C2:C6</strong>. Press <kbd>Enter</kbd> and read the message under the sheet.</li><li>In <strong>F2</strong>, outside the table, type <strong>=Hire[Days]*Hire[Price]</strong>.</li><li>Add a new row to the table: <strong>Jack</strong>, <strong>2</strong>, <strong>9</strong> in row 7. Look at F7.</li></ol>",
+     "image": {
+      "src": "excel-expert/beside-a-table.svg",
+      "alt": "Two places for a spilling formula. Inside the table it shows #SPILL!. Beside the table it works, and it grows when the table gets a new row",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Days",
+       "C1": "Price",
+       "D1": "Paid",
+       "A2": "Drill",
+       "B2": "3",
+       "C2": "12",
+       "A3": "Saw",
+       "B3": "2",
+       "C3": "15",
+       "A4": "Ladder",
+       "B4": "5",
+       "C4": "8",
+       "A5": "Sander",
+       "B5": "1",
+       "C5": "10",
+       "A6": "Mixer",
+       "B6": "4",
+       "C6": "20",
+       "F1": "Cost"
+      },
+      "cols": 6,
+      "rows": 9,
+      "widths": {
+       "A": 80,
+       "B": 78,
+       "C": 80,
+       "D": 78,
+       "E": 24,
+       "F": 64
+      },
+      "adv": [
+       "tables",
+       "arrays"
+      ],
+      "bold": [
+       "F1"
+      ],
+      "tables": {
+       "Hire": {
+        "box": "A1:D6"
+       }
+      },
+      "filter": {
+       "box": "A1:D6"
+      },
+      "sort": true,
+      "target": [
+       "D2",
+       "F2"
+      ]
+     },
+     "excel": {
+      "path": "Table Design > Tools > Convert to Range",
+      "note": "Use this only if the formula must be inside the list. It is usually better to keep the table and put the formula beside it."
+     },
+     "after": "<p>Column D shows <strong>#SPILL!</strong>, but F2 works, and F7 filled itself with <strong>18</strong>. A table for the data and a spilling formula beside it are a good team.</p>",
+     "cheat": [
+      {
+       "code": "=Hire[Days]*Hire[Price]",
+       "say": "The same, with table names, so it grows with the table"
+      }
+     ],
+     "remember": [
+      "A formula cannot spill inside an Excel table. Put it outside the table."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "D2 holds =B2:B9*C2:C9. Fill in the gaps.",
+     "code": [
+      "The answers fill the cells D2 to [[D9]].",
+      "Add them all up: =SUM([[D2#]])",
+      "A word in D5 gives the error [[#SPILL!]]",
+      "To change the formula, edit cell [[D2]]."
+     ],
+     "extra": [
+      "C9",
+      "#REF!"
+     ],
+     "explain": "The formula is in D2, and D2# means everything that it fills."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: prices with tax",
+     "html": "<p>The shop also sells old tools. Work out the prices with 20% tax.</p><ol><li>In <strong>C2</strong>, write <strong>one</strong> formula that multiplies all the prices by <strong>1.2</strong>. It must fill C2 to C7.</li><li>In <strong>E2</strong>, add up all the answers. Use the <strong>#</strong> sign.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Price",
+       "C1": "With tax",
+       "A2": "Drill",
+       "B2": "40",
+       "A3": "Saw",
+       "B3": "60",
+       "A4": "Ladder",
+       "B4": "90",
+       "A5": "Sander",
+       "B5": "50",
+       "A6": "Mixer",
+       "B6": "200",
+       "A7": "Jack",
+       "B7": "30",
+       "E1": "Total"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 78,
+       "B": 64,
+       "C": 86,
+       "D": 30,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "target": [
+       "C2",
+       "E2"
+      ]
+     },
+     "hint": "The formula in C2 starts with =B2:B7. The one in E2 starts with =SUM(C2.",
+     "checks": [
+      {
+       "type": "spills",
+       "cell": "C2:C7",
+       "label": "One formula in C2 fills C2 to C7",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "C2:C7",
+       "label": "Every price has 20% tax",
+       "fail": "{got}.",
+       "is": [
+        [
+         48
+        ],
+        [
+         72
+        ],
+        [
+         108
+        ],
+        [
+         60
+        ],
+        [
+         240
+        ],
+        [
+         36
+        ]
+       ]
+      },
+      {
+       "type": "uses_spill",
+       "cell": "E2",
+       "label": "E2 uses C2#",
+       "fail": "{got}.",
+       "refs": [
+        "C2#"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "E2",
+       "label": "E2 shows 564",
+       "fail": "E2 should show 564. It shows {got}.",
+       "formula": true,
+       "is": 564
+      }
+     ],
+     "solution": [
+      "C2: =B2:B7*1.2",
+      "E2: =SUM(C2#)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: down and across",
+     "html": "<p>A spill can go in two directions. The prices go <strong>down</strong> in column B. The numbers of days go <strong>across</strong> in row 1.</p><p>In <strong>C2</strong>, multiply the prices by the days with one formula. It must fill the whole block, C2 to E4.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Price",
+       "C1": "1",
+       "D1": "3",
+       "E1": "7",
+       "A2": "Drill",
+       "A3": "Saw",
+       "A4": "Mixer",
+       "B2": "12",
+       "B3": "15",
+       "B4": "20"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 70,
+       "B": 64,
+       "C": 60,
+       "D": 60,
+       "E": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "target": [
+       "C2"
+      ]
+     },
+     "hint": "Drag down the three prices, type *, then drag across the three numbers of days.",
+     "checks": [
+      {
+       "type": "spills",
+       "cell": "C2:E4",
+       "label": "One formula in C2 fills C2 to E4",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "C2:E4",
+       "label": "Every tool has the right price for 1, 3 and 7 days",
+       "fail": "{got}.",
+       "is": [
+        [
+         12,
+         36,
+         84
+        ],
+        [
+         15,
+         45,
+         105
+        ],
+        [
+         20,
+         60,
+         140
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =B2:B4*C1:E1"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: late fees",
+     "html": "<p>People pay a fee for each day that a tool is late. The formula in <strong>D2</strong> has two problems. Fix them, so that every person has a fee.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Days",
+       "C1": "Fee",
+       "D1": "To pay",
+       "A2": "Ben",
+       "B2": "2",
+       "C2": "5",
+       "A3": "Chloe",
+       "B3": "1",
+       "C3": "8",
+       "A4": "Dev",
+       "B4": "4",
+       "C4": "5",
+       "A5": "Ela",
+       "B5": "3",
+       "C5": "10",
+       "A6": "Finn",
+       "B6": "2",
+       "C6": "8",
+       "D2": "=B2:B6*C2:C5",
+       "D4": "?"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 74,
+       "B": 56,
+       "C": 56,
+       "D": 78,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2",
+       "D4"
+      ],
+      "target": [
+       "D2",
+       "D4"
+      ]
+     },
+     "hint": "First clear the cell in the way. Then look at the two ranges in D2: do they have the same number of rows?",
+     "checks": [
+      {
+       "type": "spills",
+       "cell": "D2:D6",
+       "label": "One formula in D2 fills D2 to D6",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "Every person has the right fee",
+       "fail": "{got}.",
+       "is": [
+        [
+         10
+        ],
+        [
+         8
+        ],
+        [
+         20
+        ],
+        [
+         30
+        ],
+        [
+         16
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D4:",
+      "D2: =B2:B6*C2:C6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filter-function",
+   "title": "FILTER",
+   "summary": "Pull out only the rows that you need with one formula. The result changes by itself when the data changes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Show only some of the rows",
+     "html": "<p>Some of the shop's tools are <strong>Out</strong> with a customer, and some are <strong>In</strong> the shop. You want a list of the tools that are out.</p><!--term--><!--term--><!--term--><ol><li>In <strong>E2</strong>, type <strong>=FILTER(</strong> and drag from <strong>A2</strong> to <strong>C9</strong>.</li><li>Type a comma, then drag from <strong>C2</strong> to <strong>C9</strong>.</li><li>Type <strong>=\"Out\")</strong> and press <kbd>Enter</kbd>.</li></ol>",
+     "terms": [
+      {
+       "word": "FILTER",
+       "say": "Shows only the rows that pass a test.",
+       "eg": "=FILTER(A2:C9,C2:C9=\"Out\")",
+       "mark": "FILTER"
+      },
+      {
+       "word": "Array",
+       "say": "The first part: the cells you want to show.",
+       "eg": "=FILTER(A2:C9,C2:C9=\"Out\")",
+       "mark": "A2:C9"
+      },
+      {
+       "word": "Include",
+       "say": "The second part: the test for each row.",
+       "eg": "=FILTER(A2:C9,C2:C9=\"Out\")",
+       "mark": "C2:C9=\"Out\""
+      }
+     ],
+     "image": {
+      "src": "excel-expert/filter-takes-some-rows.svg",
+      "alt": "A list of eight tools. The five rows that say Out are yellow. Arrows go to a new list with only those five rows",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "E1": "Code",
+       "F1": "Tool",
+       "G1": "Where"
+      },
+      "cols": 7,
+      "rows": 11,
+      "widths": {
+       "A": 62,
+       "B": 74,
+       "C": 64,
+       "D": 24,
+       "E": 66,
+       "F": 74,
+       "G": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Lookup & Reference > FILTER",
+      "note": "FILTER copies the values, not the colours or number formats. Format the result cells yourself."
+     },
+     "after": "<p>Five rows passed the test. The answer has three columns, because you asked for A to C. The original list did not change.</p>",
+     "cheat": [
+      {
+       "code": "=FILTER(A2:C9,C2:C9=\"Out\")",
+       "say": "Shows the rows of A2:C9 where column C is Out"
+      }
+     ],
+     "remember": [
+      "The test must have the same number of rows as the data.",
+      "Put text in quotation marks, as in \"Out\". Do not put them around numbers."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The names are in A2:A30 and the ages are in B2:B30. Which formula lists the names of people aged 18 or over?",
+     "options": [
+      "=FILTER(A2:A30,B2:B30>=18)",
+      "=FILTER(A2:A30,B2:B30>=\"18\")",
+      "=FILTER(B2:B30,A2:A30>=18)",
+      "=FILTER(A2:A30,B2:B10>=18)"
+     ],
+     "answer": 0,
+     "explain": "First the cells to show, then the test. Both have 29 rows, and there are no quotation marks around a number.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "It keeps up with the data",
+     "html": "<p>Customers bring tools back all day. Watch the list.</p><ol><li>Change <strong>C2</strong> to <strong>In</strong>. The drill leaves the list.</li><li>Change <strong>C3</strong> to <strong>Out</strong>. The saw joins it.</li><li>In <strong>E2</strong>, change the word <strong>Out</strong> to <strong>In</strong>. Now you have the tools in the shop.</li></ol>",
+     "image": {
+      "src": "excel-expert/filter-keeps-up.svg",
+      "alt": "Two ways to filter. The FILTER function updates at once when a tool comes back. The filter buttons still show the old rows until you click Reapply",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "E1": "Code",
+       "F1": "Tool",
+       "G1": "Where",
+       "E2": "=FILTER(A2:C9,C2:C9=\"Out\")"
+      },
+      "cols": 7,
+      "rows": 11,
+      "widths": {
+       "A": 62,
+       "B": 74,
+       "C": 64,
+       "D": 24,
+       "E": 66,
+       "F": 74,
+       "G": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "open": [
+       "C2",
+       "C3",
+       "E2"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "E2"
+      ]
+     },
+     "excel": {
+      "path": "Data > Sort & Filter > Reapply",
+      "win": "Ctrl + Alt + L",
+      "note": "This is for the filter buttons. FILTER does not need it."
+     },
+     "after": "<p>The list got shorter and longer by itself. This is why FILTER is good for a report that you use every day.</p>",
+     "remember": [
+      "FILTER updates when the data changes. The filter buttons do not until you reapply them."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When no row passes",
+     "html": "<p>The test can look at a cell, so you do not have to change the formula. But what if there is nothing to show?</p><!--term--><!--term--><ol><li>In <strong>F1</strong>, change Drill to <strong>Saw</strong>. Look at the list.</li><li>Change F1 to <strong>Axe</strong>. The shop has no axe, so you see an error.</li><li>Click <strong>E3</strong>. Add <strong>,\"None\"</strong> before the last bracket and press <kbd>Enter</kbd>.</li></ol>",
+     "terms": [
+      {
+       "word": "If empty",
+       "say": "The third part: what to show when no row passes.",
+       "eg": "\"None\""
+      },
+      {
+       "word": "#CALC!",
+       "say": "The error you see when no row passes and If empty is missing.",
+       "eg": "Add \"None\""
+      }
+     ],
+     "image": {
+      "src": "excel-expert/filter-if-empty.svg",
+      "alt": "Two formulas that look for an axe. Without the third part, FILTER shows #CALC!. With None as the third part, it shows None",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "E1": "Tool:",
+       "F1": "Drill",
+       "E3": "=FILTER(A2:C9,B2:B9=F1)"
+      },
+      "cols": 7,
+      "rows": 11,
+      "widths": {
+       "A": 62,
+       "B": 74,
+       "C": 64,
+       "D": 24,
+       "E": 66,
+       "F": 74,
+       "G": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "open": [
+       "F1",
+       "E3"
+      ],
+      "target": [
+       "F1",
+       "E3"
+      ]
+     },
+     "excel": {
+      "path": "Data > Data Tools > Data Validation",
+      "note": "This puts a drop-down list in F1. Then people choose a tool and the list changes."
+     },
+     "after": "<p>Now the formula is <strong>=FILTER(A2:C9,B2:B9=F1,\"None\")</strong>. A clear word is much better than an error, above all when other people read your sheet.</p>",
+     "cheat": [
+      {
+       "code": "=FILTER(A2:C9,B2:B9=F1,\"None\")",
+       "say": "Uses the word in F1, and shows None if nothing passes"
+      }
+     ],
+     "remember": [
+      "Always add If empty, so you never see #CALC!."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Numbers, and other functions",
+     "html": "<p>A test can use <strong>&gt;</strong>, <strong>&lt;</strong>, <strong>&gt;=</strong>, <strong>&lt;=</strong> and <strong>&lt;&gt;</strong> too. And you can put FILTER inside another function.</p><ol><li>In <strong>F2</strong>, type <strong>=FILTER(B2:B9,D2:D9&gt;=15,\"None\")</strong>. It lists the tools that cost 15 or more.</li><li>In <strong>G2</strong>, type <strong>=SUM(FILTER(D2:D9,C2:C9=\"Out\",0))</strong>. It adds up the prices of the tools that are out.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "D1": "Price",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "D2": "12",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "D3": "15",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "D4": "12",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "D5": "8",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "D6": "25",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "D7": "15",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "D8": "22",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "D9": "10",
+       "F1": "15 or more",
+       "G1": "Out, total"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 56,
+       "B": 70,
+       "C": 64,
+       "D": 56,
+       "E": 20,
+       "F": 92,
+       "G": 90
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1"
+      ],
+      "target": [
+       "F2",
+       "G2"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Lookup & Reference > FILTER",
+      "note": "To show an empty cell, use two quotation marks with nothing between them: <strong>\"\"</strong>."
+     },
+     "after": "<p>F2 lists 4 tools, and G2 shows <strong>82</strong>. In G2 the list never goes on the sheet: SUM adds it up and shows one answer. For numbers, use <strong>0</strong> as If empty.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2:A5 holds Red, Blue, Red, Green, and B2:B5 holds 4, 7, 9, 2. What does =FILTER(B2:B5,A2:A5=\"Red\",\"None\") show?",
+     "options": [
+      "4 and 9",
+      "Red and Red",
+      "13",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "The array is column B, so you see numbers. Rows 1 and 3 of the list are Red: 4 and 9.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Show the tools in A2:B9 that are in the shop. Column B holds In or Out. Show the word None if there are none.",
+     "code": [
+      "=FILTER([[A2:B9]],[[B2:B9]]=[[\"In\"]],[[\"None\"]])"
+     ],
+     "extra": [
+      "A2:A9",
+      "In",
+      "B2:B8"
+     ],
+     "explain": "Array, include, if empty. Text needs quotation marks."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready for Saturday",
+     "html": "<p>Some bookings start on Saturday.</p><p>In <strong>E2</strong>, list the <strong>names and tools</strong> (columns A and B) of all the bookings for <strong>Sat</strong>. If there are none, show <strong>None</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Tool",
+       "C1": "Day",
+       "A2": "Ana",
+       "B2": "Drill",
+       "C2": "Fri",
+       "A3": "Ben",
+       "B3": "Saw",
+       "C3": "Sat",
+       "A4": "Chloe",
+       "B4": "Mixer",
+       "C4": "Sat",
+       "A5": "Dev",
+       "B5": "Drill",
+       "C5": "Sun",
+       "A6": "Ela",
+       "B6": "Ladder",
+       "C6": "Sat",
+       "A7": "Finn",
+       "B7": "Saw",
+       "C7": "Fri",
+       "A8": "Gia",
+       "B8": "Jack",
+       "C8": "Sat",
+       "E1": "Name",
+       "F1": "Tool"
+      },
+      "cols": 6,
+      "rows": 10,
+      "widths": {
+       "A": 62,
+       "B": 74,
+       "C": 64,
+       "D": 24,
+       "E": 66,
+       "F": 74,
+       "G": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1"
+      ],
+      "target": [
+       "E2"
+      ],
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7",
+       "C8"
+      ]
+     },
+     "hint": "Show A2:B8. Test C2:C8. Put Sat and None in quotation marks.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses FILTER",
+       "fail": "E2 should use FILTER. It shows {got}.",
+       "name": "FILTER"
+      },
+      {
+       "type": "spills",
+       "cell": "E2:F5",
+       "label": "One formula in E2 fills E2 to F5",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "E2:F5",
+       "label": "The list has the four bookings for Saturday",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Ben",
+         "Saw"
+        ],
+        [
+         "Chloe",
+         "Mixer"
+        ],
+        [
+         "Ela",
+         "Ladder"
+        ],
+        [
+         "Gia",
+         "Jack"
+        ]
+       ]
+      },
+      {
+       "type": "if_empty",
+       "cell": "E2",
+       "label": "FILTER has an If empty part, such as None",
+       "fail": "{got}. Add ,\"None\" before the last bracket."
+      }
+     ],
+     "solution": [
+      "E2: =FILTER(A2:B8,C2:C8=\"Sat\",\"None\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: search for a tool",
+     "html": "<p>Make a small search box.</p><ol><li>In <strong>E3</strong>, list the code, tool and place (columns A to C) of every tool with the name in <strong>F1</strong>. Use F1 in the formula, not the word. If there are none, show <strong>None</strong>.</li><li>Then change <strong>F1</strong> to <strong>Drill</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "E1": "Tool:",
+       "F1": "Saw"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 62,
+       "B": 74,
+       "C": 64,
+       "D": 24,
+       "E": 66,
+       "F": 74,
+       "G": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "open": [
+       "F1"
+      ],
+      "target": [
+       "F1",
+       "E3"
+      ]
+     },
+     "hint": "The test is B2:B9=F1. A cell needs no quotation marks.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E3",
+       "label": "E3 uses FILTER",
+       "fail": "E3 should use FILTER. It shows {got}.",
+       "name": "FILTER"
+      },
+      {
+       "type": "uses_ref",
+       "cell": "E3",
+       "label": "The formula uses F1",
+       "fail": "Use F1 in the test. E3 holds {got}.",
+       "refs": [
+        "F1"
+       ]
+      },
+      {
+       "type": "text",
+       "cell": "F1",
+       "label": "F1 says Drill",
+       "fail": "F1 should say Drill. It has {got}.",
+       "is": "Drill"
+      },
+      {
+       "type": "values",
+       "cell": "E3:G5",
+       "label": "The list shows the three drills",
+       "fail": "{got}.",
+       "is": [
+        [
+         "T01",
+         "Drill",
+         "Out"
+        ],
+        [
+         "T03",
+         "Drill",
+         "In"
+        ],
+        [
+         "T07",
+         "Drill",
+         "Out"
+        ]
+       ]
+      },
+      {
+       "type": "if_empty",
+       "cell": "E3",
+       "label": "FILTER has an If empty part, such as None",
+       "fail": "{got}. Add ,\"None\" before the last bracket."
+      }
+     ],
+     "solution": [
+      "E3: =FILTER(A2:C9,B2:B9=F1,\"None\")",
+      "F1: Drill"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: late repairs",
+     "html": "<p><strong>E2</strong> should list the tools with a <strong>Late</strong> repair and the cost of each one (columns A to C). It shows an error. There are two mistakes in the formula. Fix them.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Repair",
+       "C1": "Cost",
+       "A2": "Drill",
+       "B2": "Late",
+       "C2": "12",
+       "A3": "Saw",
+       "B3": "Done",
+       "C3": "20",
+       "A4": "Mixer",
+       "B4": "Late",
+       "C4": "45",
+       "A5": "Ladder",
+       "B5": "Done",
+       "C5": "8",
+       "A6": "Jack",
+       "B6": "Late",
+       "C6": "15",
+       "A7": "Sander",
+       "B7": "Done",
+       "C7": "18",
+       "E2": "=FILTER(A2:C7,B2:B5=Late)",
+       "E1": "Late"
+      },
+      "cols": 7,
+      "rows": 9,
+      "widths": {
+       "A": 62,
+       "B": 74,
+       "C": 64,
+       "D": 24,
+       "E": 66,
+       "F": 74,
+       "G": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "open": [
+       "E2"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "hint": "Late is a word, so it needs something around it. Then count the rows: A2:C7 has six, but how many has the test?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses FILTER",
+       "fail": "E2 should use FILTER. It shows {got}.",
+       "name": "FILTER"
+      },
+      {
+       "type": "spills",
+       "cell": "E2:G4",
+       "label": "One formula in E2 fills E2 to G4",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "E2:G4",
+       "label": "The list shows the three late repairs",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Drill",
+         "Late",
+         12
+        ],
+        [
+         "Mixer",
+         "Late",
+         45
+        ],
+        [
+         "Jack",
+         "Late",
+         15
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =FILTER(A2:C7,B2:B7=\"Late\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filter-with-two-conditions",
+   "title": "FILTER with Two Conditions",
+   "summary": "Use * for and, use + for or, and find out why the AND and OR functions do not work inside FILTER.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Both tests must pass: *",
+     "html": "<p>Which <strong>drills</strong> are <strong>out</strong>? Now there are two tests. First, see what Excel does with them.</p><!--term--><!--term--><!--term--><ol><li>In <strong>F2</strong>, type <strong>=(B2:B9=\"Drill\")*(C2:C9=\"Out\")</strong> and press <kbd>Enter</kbd>. Look at the 1s and 0s beside the list.</li><li>In <strong>G2</strong>, type <strong>=FILTER(A2:A9,(B2:B9=\"Drill\")*(C2:C9=\"Out\"),\"None\")</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "* (and)",
+       "say": "Both tests must be true.",
+       "eg": "(B2:B9=\"Drill\")*(C2:C9=\"Out\")",
+       "mark": "*"
+      },
+      {
+       "word": "1 and 0",
+       "say": "Excel counts TRUE as 1 and FALSE as 0.",
+       "eg": "1*0 = 0, so the row is hidden"
+      },
+      {
+       "word": "Test in brackets",
+       "say": "Each test needs its own pair of brackets.",
+       "eg": "(D2:D9>20)"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/and-with-ones-and-zeros.svg",
+      "alt": "Three tools and two tests. A drill that is out gives 1 times 1, which is 1, so it shows. A drill that is in gives 1 times 0, and a saw that is out gives 0 times 1. Both are 0, so they are hidden",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "D1": "Price",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "D2": "12",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "D3": "15",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "D4": "12",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "D5": "8",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "D6": "25",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "D7": "15",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "D8": "22",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "D9": "10",
+       "F1": "Both?",
+       "G1": "Drills out"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 54,
+       "B": 68,
+       "C": 62,
+       "D": 54,
+       "E": 22,
+       "F": 60,
+       "G": 90,
+       "H": 64,
+       "I": 54
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1"
+      ],
+      "target": [
+       "F2",
+       "G2"
+      ]
+     },
+     "excel": {
+      "mouse": "In the formula bar, select one test and press <kbd>F9</kbd> to see its TRUE and FALSE values. Press <kbd>Esc</kbd> to go back.",
+      "note": "Do not press Enter after F9, or Excel keeps the values and loses the test."
+     },
+     "after": "<p>Only rows 2 and 8 have a <strong>1</strong>, so FILTER shows <strong>T01</strong> and <strong>T07</strong>. If one test is false, you multiply by 0, and the answer is 0.</p>",
+     "cheat": [
+      {
+       "code": "(B2:B9=\"Drill\")*(C2:C9=\"Out\")",
+       "say": "And: both tests must be true"
+      }
+     ],
+     "remember": [
+      "Put each test in its own brackets."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Column B holds the day and column C holds the price. Which formula lists the names for Saturday that cost more than 20?",
+     "options": [
+      "=FILTER(A2:A9,(B2:B9=\"Sat\")*(C2:C9>20))",
+      "=FILTER(A2:A9,(B2:B9=\"Sat\")+(C2:C9>20))",
+      "=FILTER(A2:A9,B2:B9=\"Sat\"*C2:C9>20)",
+      "=FILTER(A2:A9,(B2:B9=\"Sat\"),(C2:C9>20))"
+     ],
+     "answer": 0,
+     "explain": "Both tests must be true, so use *. Each test has its own brackets. After a second comma, Excel expects If empty, not a test.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "One test is enough: +",
+     "html": "<p>A customer needs a <strong>drill or a saw</strong>. A tool cannot be both, so * would find nothing. Use + instead.</p><!--term--><ol><li>In <strong>F2</strong>, type <strong>=FILTER(A2:D9,(B2:B9=\"Drill\")+(B2:B9=\"Saw\"),\"None\")</strong>.</li><li>Click <strong>F2</strong> again and change the <strong>+</strong> to <strong>*</strong>. Now you see None. Change it back.</li></ol>",
+     "terms": [
+      {
+       "word": "+ (or)",
+       "say": "One test or both must be true.",
+       "eg": "(B2:B9=\"Drill\")+(B2:B9=\"Saw\")",
+       "mark": "+"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/or-adds-the-tests.svg",
+      "alt": "Two circles, Drill and Saw. With plus, everything in the two circles shows: one test is enough. Any answer that is not 0 counts as true",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "D1": "Price",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "D2": "12",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "D3": "15",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "D4": "12",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "D5": "8",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "D6": "25",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "D7": "15",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "D8": "22",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "D9": "10",
+       "F1": "Code",
+       "G1": "Tool",
+       "H1": "Where",
+       "I1": "Price"
+      },
+      "cols": 9,
+      "rows": 10,
+      "widths": {
+       "A": 54,
+       "B": 68,
+       "C": 62,
+       "D": 54,
+       "E": 22,
+       "F": 60,
+       "G": 70,
+       "H": 64,
+       "I": 54
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1",
+       "H1"
+      ],
+      "target": [
+       "F2"
+      ]
+     },
+     "excel": {
+      "mouse": "You can use + and * together: ((B2:B9=\"Drill\") + (B2:B9=\"Saw\")) * (C2:C9=\"Out\").",
+      "note": "This finds the drills and saws that are out. Put the <strong>or</strong> part in an extra pair of brackets, because Excel multiplies before it adds."
+     },
+     "after": "<p>With +, you get <strong>5 tools</strong>. Can both tests be true at the same time, as in \"a drill <strong>or</strong> out\"? Then 1 + 1 = 2. That is fine: FILTER shows every row that is not 0.</p>",
+     "cheat": [
+      {
+       "code": "(B2:B9=\"Drill\")+(B2:B9=\"Saw\")",
+       "say": "Or: one test or both must be true"
+      }
+     ],
+     "remember": [
+      "Use * for \"and\". Use + for \"or\"."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why not AND?",
+     "html": "<p>You know the AND function from IF. It looks right here, but it does not work.</p><ol><li>Look at <strong>F2</strong>. It holds <strong>=FILTER(A2:D9,AND(B2:B9=\"Drill\",C2:C9=\"Out\"),\"None\")</strong>.</li><li>In <strong>F4</strong>, type <strong>=AND(B2:B9=\"Drill\",C2:C9=\"Out\")</strong>. How many answers do you get?</li><li>Fix <strong>F2</strong>: use <strong>*</strong> and brackets. First delete F4, or it will be in the way.</li></ol>",
+     "image": {
+      "src": "excel-expert/and-gives-one-answer.svg",
+      "alt": "AND looks at all eight rows and gives one answer, FALSE. The star gives eight answers, one for each row, so FILTER can use them",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "D1": "Price",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "D2": "12",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "D3": "15",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "D4": "12",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "D5": "8",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "D6": "25",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "D7": "15",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "D8": "22",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "D9": "10",
+       "F1": "Code",
+       "G1": "Tool",
+       "H1": "Where",
+       "I1": "Price",
+       "F2": "=FILTER(A2:D9,AND(B2:B9=\"Drill\",C2:C9=\"Out\"),\"None\")"
+      },
+      "cols": 9,
+      "rows": 10,
+      "widths": {
+       "A": 54,
+       "B": 68,
+       "C": 62,
+       "D": 54,
+       "E": 22,
+       "F": 78,
+       "G": 70,
+       "H": 64,
+       "I": 54
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1",
+       "H1"
+      ],
+      "open": [
+       "F2"
+      ],
+      "target": [
+       "F2",
+       "F4"
+      ]
+     },
+     "after": "<p>AND asked: is <strong>every</strong> row a drill, and is <strong>every</strong> row out? The answer is one FALSE. But FILTER needs eight answers, one for each row. OR has the same problem.</p>",
+     "remember": [
+      "Do not use AND or OR here. They give one answer for the whole list, not one for each row."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2:A5 holds Ana, Ben, Cy, Di. B2:B5 holds 5, 12, 18, 30. What does =FILTER(A2:A5,(B2:B5>10)*(B2:B5<20)) show?",
+     "options": [
+      "Ben and Cy",
+      "Ben, Cy and Di",
+      "Ana and Di",
+      "All four names"
+     ],
+     "answer": 0,
+     "explain": "The number must be more than 10 and less than 20. Only 12 and 18 pass both tests.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Show the tools that are out and cost less than 20. Then show the tools that are out or cost less than 20.",
+     "code": [
+      "And: =FILTER(A2:A9,(C2:C9=\"Out\")[[*]](D2:D9<20))",
+      "Or: =FILTER(A2:A9,(C2:C9=\"Out\")[[+]](D2:D9<20))",
+      "In Excel, TRUE counts as [[1]] and FALSE counts as [[0]]."
+     ],
+     "extra": [
+      "&",
+      "2"
+     ],
+     "explain": "Multiply for and. Add for or."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: long hires, not paid",
+     "html": "<p>The shop wants to phone some customers.</p><p>In <strong>F2</strong>, list the <strong>names</strong> of the people who hire for <strong>more than 5 days</strong> and have <strong>not paid</strong> (No). If there are none, show <strong>None</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Tool",
+       "C1": "Days",
+       "D1": "Paid",
+       "A2": "Ana",
+       "B2": "Drill",
+       "C2": "3",
+       "D2": "Yes",
+       "A3": "Ben",
+       "B3": "Mixer",
+       "C3": "8",
+       "D3": "No",
+       "A4": "Chloe",
+       "B4": "Saw",
+       "C4": "1",
+       "D4": "No",
+       "A5": "Dev",
+       "B5": "Mixer",
+       "C5": "2",
+       "D5": "Yes",
+       "A6": "Ela",
+       "B6": "Drill",
+       "C6": "9",
+       "D6": "No",
+       "A7": "Finn",
+       "B7": "Ladder",
+       "C7": "7",
+       "D7": "Yes",
+       "A8": "Gia",
+       "B8": "Saw",
+       "C8": "6",
+       "D8": "No",
+       "F1": "Phone"
+      },
+      "cols": 6,
+      "rows": 10,
+      "widths": {
+       "A": 66,
+       "B": 72,
+       "C": 56,
+       "D": 56,
+       "E": 24,
+       "F": 80
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ],
+      "target": [
+       "F2"
+      ]
+     },
+     "hint": "Two tests: (C2:C8>5) and (D2:D8=\"No\"). Both must be true.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "F2",
+       "label": "F2 uses FILTER",
+       "fail": "F2 should use FILTER. It shows {got}.",
+       "name": "FILTER"
+      },
+      {
+       "type": "spills",
+       "cell": "F2:F4",
+       "label": "One formula in F2 fills F2 to F4",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "F2:F4",
+       "label": "The list shows Ben, Ela and Gia",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Ben"
+        ],
+        [
+         "Ela"
+        ],
+        [
+         "Gia"
+        ]
+       ]
+      },
+      {
+       "type": "if_empty",
+       "cell": "F2",
+       "label": "FILTER has an If empty part, such as None",
+       "fail": "{got}. Add ,\"None\" before the last bracket."
+      }
+     ],
+     "solution": [
+      "F2: =FILTER(A2:A8,(C2:C8>5)*(D2:D8=\"No\"),\"None\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: weekend hires",
+     "html": "<ol><li>In <strong>E2</strong>, list the names, days and prices (columns A to C) of the hires on <strong>Sat or Sun</strong>. If there are none, show <strong>None</strong>.</li><li>In <strong>E8</strong>, add up the prices of the weekend hires with <strong>one</strong> formula: put a FILTER inside SUM.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Day",
+       "C1": "Price",
+       "A2": "Ana",
+       "B2": "Mon",
+       "C2": "12",
+       "A3": "Ben",
+       "B3": "Sat",
+       "C3": "30",
+       "A4": "Chloe",
+       "B4": "Tue",
+       "C4": "18",
+       "A5": "Dev",
+       "B5": "Sun",
+       "C5": "24",
+       "A6": "Ela",
+       "B6": "Sat",
+       "C6": "15",
+       "A7": "Finn",
+       "B7": "Wed",
+       "C7": "36",
+       "E1": "Weekend",
+       "E7": "Total"
+      },
+      "cols": 7,
+      "rows": 9,
+      "widths": {
+       "A": 68,
+       "B": 56,
+       "C": 60,
+       "D": 24,
+       "E": 82,
+       "F": 56,
+       "G": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "E7"
+      ],
+      "target": [
+       "E2",
+       "E8"
+      ]
+     },
+     "hint": "A day is Sat or Sun, so add the two tests. In E8, FILTER only the prices, C2:C7, with the same tests.",
+     "checks": [
+      {
+       "type": "spills",
+       "cell": "E2:G4",
+       "label": "One formula in E2 fills E2 to G4",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "E2:G4",
+       "label": "The list shows Ben, Dev and Ela",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Ben",
+         "Sat",
+         30
+        ],
+        [
+         "Dev",
+         "Sun",
+         24
+        ],
+        [
+         "Ela",
+         "Sat",
+         15
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "E8",
+       "label": "E8 uses FILTER",
+       "fail": "E8 should use FILTER. It shows {got}.",
+       "name": "FILTER"
+      },
+      {
+       "type": "value",
+       "cell": "E8",
+       "label": "E8 shows 69",
+       "fail": "E8 should show 69. It shows {got}.",
+       "formula": true,
+       "is": 69
+      }
+     ],
+     "solution": [
+      "E2: =FILTER(A2:C7,(B2:B7=\"Sat\")+(B2:B7=\"Sun\"),\"None\")",
+      "E8: =SUM(FILTER(C2:C7,(B2:B7=\"Sat\")+(B2:B7=\"Sun\"),0))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: cheap tools in the shop",
+     "html": "<p><strong>F2</strong> should list the code and the tool (columns A and B) of the tools that are <strong>In</strong> and cost <strong>less than 15</strong>. Now it shows an error. Fix the formula.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "D1": "Price",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "D2": "12",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "D3": "15",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "D4": "12",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "D5": "8",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "D6": "25",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "D7": "15",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "D8": "22",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "D9": "10",
+       "F1": "Code",
+       "G1": "Tool",
+       "F2": "=FILTER(A2:B9,OR(C2:C9=\"In\",D2:D9<15),\"None\")"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 54,
+       "B": 68,
+       "C": 62,
+       "D": 54,
+       "E": 22,
+       "F": 78,
+       "G": 70,
+       "H": 64,
+       "I": 54
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "G1"
+      ],
+      "open": [
+       "F2"
+      ],
+      "target": [
+       "F2"
+      ]
+     },
+     "hint": "Take out OR. Both tests must be true, so which sign do you need between them? Give each test its own brackets.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "F2",
+       "label": "F2 uses FILTER",
+       "fail": "F2 should use FILTER. It shows {got}.",
+       "name": "FILTER"
+      },
+      {
+       "type": "spills",
+       "cell": "F2:G3",
+       "label": "One formula in F2 fills F2 to G3",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "F2:G3",
+       "label": "The list shows the drill T03 and the sander T08",
+       "fail": "{got}.",
+       "is": [
+        [
+         "T03",
+         "Drill"
+        ],
+        [
+         "T08",
+         "Sander"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "F2: =FILTER(A2:B9,(C2:C9=\"In\")*(D2:D9<15),\"None\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sort-and-sortby",
+   "title": "SORT and SORTBY",
+   "summary": "Put a list in order with a formula, so that it stays in order when the data changes. Sort one list by another list with SORTBY.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A list in order",
+     "html": "<p><span class=\"xl-beyond\">Beyond the exam</span> SORT is not in the list of MO-211 exam topics, but SORTBY is. They belong together, so learn both.</p><p>The shop wants its price list from cheap to expensive. The codes in column A must stay in order, so you cannot move the rows.</p><!--term--><!--term--><ol><li>In <strong>E2</strong>, type <strong>=SORT(</strong> and drag from <strong>A2</strong> to <strong>C9</strong>.</li><li>Type <strong>,3)</strong> because the price is in the third column. Press <kbd>Enter</kbd>.</li><li>Change <strong>C2</strong> to <strong>30</strong>. Look at the new list.</li></ol>",
+     "terms": [
+      {
+       "word": "SORT",
+       "say": "Puts a list in order in new cells.",
+       "eg": "=SORT(A2:C9,3)",
+       "mark": "SORT"
+      },
+      {
+       "word": "Sort index",
+       "say": "The number of the column to sort by.",
+       "eg": "3 = third column"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/sort-makes-a-new-list.svg",
+      "alt": "A list in code order on the left. The formula =SORT(A2:C6,3) makes a new list on the right, from the lowest price to the highest. The first list does not change",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Price",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "12",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "15",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "12",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "8",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "25",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "15",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "22",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "10",
+       "E1": "Code",
+       "F1": "Tool",
+       "G1": "Price"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 58,
+       "B": 74,
+       "C": 60,
+       "D": 24,
+       "E": 60,
+       "F": 74,
+       "G": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "open": [
+       "C2"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Lookup & Reference > SORT",
+      "note": "Data > Sort moves the rows of the list itself. SORT makes a second list and leaves the first one alone."
+     },
+     "after": "<p>First the ladder for 8 was at the top. When the drill went up to 30, it moved to the end by itself. If you leave out the sort index, Excel sorts by the first column.</p>",
+     "cheat": [
+      {
+       "code": "=SORT(A2:C9,3)",
+       "say": "The list in order of its third column, smallest first"
+      }
+     ],
+     "remember": [
+      "SORT does not change the original list."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Largest first",
+     "html": "<p>SORT has a third part for the direction.</p><!--term--><ol><li>Click <strong>E2</strong> and change the formula to <strong>=SORT(A2:C9,3,-1)</strong>. The mixer is at the top.</li><li>Now sort by tool from A to Z: change it to <strong>=SORT(A2:C9,2,1)</strong>.</li><li>Try <strong>-1</strong> with the tools too. Now they go from Z to A.</li></ol>",
+     "terms": [
+      {
+       "word": "Sort order",
+       "say": "1 is smallest first or A to Z. -1 is the opposite.",
+       "eg": "=SORT(A2:C9,3,-1)",
+       "mark": "-1"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/sort-order-one-or-minus-one.svg",
+      "alt": "Two lists with the same prices. With 1 they go up from 8 to 25. With -1 they go down from 25 to 8",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Price",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "12",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "15",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "12",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "8",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "25",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "15",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "22",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "10",
+       "E1": "Code",
+       "F1": "Tool",
+       "G1": "Price",
+       "E2": "=SORT(A2:C9,3)"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 58,
+       "B": 74,
+       "C": 60,
+       "D": 24,
+       "E": 60,
+       "F": 74,
+       "G": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "open": [
+       "E2"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "after": "<p>For numbers, 1 is smallest first. For text, 1 is A to Z. For dates, 1 is the oldest first.</p>",
+     "cheat": [
+      {
+       "code": "=SORT(A2:C9,3,-1)",
+       "say": "The same, with the largest first"
+      }
+     ],
+     "remember": [
+      "Use -1 for largest first."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A2:D20 holds name, town, age and score. Which formula shows the list with the highest score at the top?",
+     "options": [
+      "=SORT(A2:D20,4,-1)",
+      "=SORT(A2:D20,4,1)",
+      "=SORT(A2:D20,-1,4)",
+      "=SORT(D2:D20,4,-1)"
+     ],
+     "answer": 0,
+     "explain": "The score is in column 4 of the list, and -1 means largest first. The column number comes before the direction.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Sort by another list",
+     "html": "<p>For a poster, you want only the <strong>codes</strong>, with the most expensive tool first. The prices must not show. SORT cannot do this, because the price is not in the list that you show. SORTBY can.</p><!--term--><ol><li>In <strong>F2</strong>, type <strong>=SORTBY(</strong> and drag from <strong>A2</strong> to <strong>A9</strong>. This is what you see.</li><li>Type a comma and drag from <strong>D2</strong> to <strong>D9</strong>. This decides the order.</li><li>Type <strong>,-1)</strong> and press <kbd>Enter</kbd>.</li></ol>",
+     "terms": [
+      {
+       "word": "SORTBY",
+       "say": "Sorts one list by the values in another list.",
+       "eg": "=SORTBY(A2:A9,D2:D9,-1)",
+       "mark": "SORTBY"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/sortby-uses-two-lists.svg",
+      "alt": "The formula =SORTBY(A2:A9,D2:D9,-1) in parts: the list to show, the list that decides the order, and -1 for largest first",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "C1": "Where",
+       "D1": "Price",
+       "A2": "T01",
+       "B2": "Drill",
+       "C2": "Out",
+       "D2": "12",
+       "A3": "T02",
+       "B3": "Saw",
+       "C3": "In",
+       "D3": "15",
+       "A4": "T03",
+       "B4": "Drill",
+       "C4": "In",
+       "D4": "12",
+       "A5": "T04",
+       "B5": "Ladder",
+       "C5": "Out",
+       "D5": "8",
+       "A6": "T05",
+       "B6": "Mixer",
+       "C6": "Out",
+       "D6": "25",
+       "A7": "T06",
+       "B7": "Saw",
+       "C7": "Out",
+       "D7": "15",
+       "A8": "T07",
+       "B8": "Drill",
+       "C8": "Out",
+       "D8": "22",
+       "A9": "T08",
+       "B9": "Sander",
+       "C9": "In",
+       "D9": "10",
+       "F1": "Poster"
+      },
+      "cols": 6,
+      "rows": 10,
+      "widths": {
+       "A": 58,
+       "B": 74,
+       "C": 64,
+       "D": 60,
+       "E": 24,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ],
+      "target": [
+       "F2"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Lookup & Reference > SORTBY",
+      "note": "You can sort by two lists: <strong>=SORTBY(A2:D9,B2:B9,1,D2:D9,-1)</strong> sorts by tool from A to Z, and then by price, highest first."
+     },
+     "after": "<p>T05 is first, because its price of 25 is the highest. T04 is last with 8. You can also show more columns: <strong>=SORTBY(A2:C9,D2:D9,-1)</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=SORTBY(A2:A9,D2:D9,-1)",
+       "say": "Shows column A in the order of column D, largest first"
+      }
+     ],
+     "remember": [
+      "In SORTBY, both lists must be the same length."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Somebody adds a column",
+     "html": "<p>Both formulas on this sheet sort the tools by price. Which one is safer?</p><ol><li>Click <strong>B1</strong>, then click <strong>Insert Column</strong>. A new empty column comes before the price.</li><li>Look at the two lists. Empty cells show 0 in a spill.</li><li>Click <strong>E2</strong> and then <strong>I2</strong>, and read the formulas.</li></ol>",
+     "image": {
+      "src": "excel-expert/a-new-column.svg",
+      "alt": "Somebody adds a column before the price. SORT still uses column 2, which is now the wrong column. SORTBY still uses the price column",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Tool",
+       "B1": "Price",
+       "A2": "Drill",
+       "B2": "12",
+       "A3": "Saw",
+       "B3": "15",
+       "A4": "Ladder",
+       "B4": "8",
+       "A5": "Sander",
+       "B5": "10",
+       "A6": "Mixer",
+       "B6": "25",
+       "D1": "SORT",
+       "D2": "=SORT(A2:B6,2)",
+       "H1": "SORTBY",
+       "H2": "=SORTBY(A2:B6,B2:B6)"
+      },
+      "cols": 11,
+      "rows": 8,
+      "widths": {
+       "A": 70,
+       "B": 60,
+       "C": 24,
+       "D": 72,
+       "E": 60,
+       "F": 60,
+       "G": 24,
+       "H": 76,
+       "I": 60,
+       "J": 60,
+       "K": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "H1"
+      ],
+      "insdel": true,
+      "target": [
+       "B1"
+      ]
+     },
+     "after": "<p>SORT still says <strong>2</strong>, but column 2 is the new empty column, so the prices are not in order any more. SORTBY says <strong>C2:C6</strong> now. Excel changed it for you, so that list is still correct.</p>",
+     "remember": [
+      "SORT uses a column number. SORTBY uses the column itself, so it still works if you add a column."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2:A5 holds Red, Blue, Green, Pink. B2:B5 holds 7, 2, 9, 4. What does =SORTBY(A2:A5,B2:B5) show?",
+     "options": [
+      "Blue, Pink, Red, Green",
+      "Green, Red, Pink, Blue",
+      "Blue, Green, Pink, Red",
+      "2, 4, 7, 9"
+     ],
+     "answer": 0,
+     "explain": "The numbers decide the order: 2, 4, 7, 9. With no direction, Excel starts with the smallest. You see only the colours.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "A2:C9 holds the code, the tool and the price. Fill in the gaps.",
+     "code": [
+      "Cheapest first: =SORT(A2:C9,[[3]])",
+      "Most expensive first: =SORT(A2:C9,3,[[-1]])",
+      "Only the codes, cheapest first: =SORTBY([[A2:A9]],[[C2:C9]])"
+     ],
+     "extra": [
+      "2",
+      "A2:C9"
+     ],
+     "explain": "SORT needs the number of the column. SORTBY needs the column itself."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the longest hires",
+     "html": "<p>Which customers keep a tool for the longest time?</p><p>In <strong>E2</strong>, show the <strong>whole list</strong> (columns A to C) with the <strong>most days</strong> at the top. Use SORT.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Tool",
+       "C1": "Days",
+       "A2": "Ana",
+       "B2": "Drill",
+       "C2": "3",
+       "A3": "Ben",
+       "B3": "Mixer",
+       "C3": "8",
+       "A4": "Chloe",
+       "B4": "Saw",
+       "C4": "1",
+       "A5": "Dev",
+       "B5": "Ladder",
+       "C5": "12",
+       "A6": "Ela",
+       "B6": "Jack",
+       "C6": "5",
+       "A7": "Finn",
+       "B7": "Saw",
+       "C7": "7",
+       "A8": "Gia",
+       "B8": "Drill",
+       "C8": "2",
+       "E1": "Name",
+       "F1": "Tool",
+       "G1": "Days"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 66,
+       "B": 74,
+       "C": 60,
+       "D": 24,
+       "E": 66,
+       "F": 74,
+       "G": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "hint": "The days are in the third column of A2:C8. Largest first is -1.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses SORT",
+       "fail": "E2 should use SORT. It shows {got}.",
+       "name": "SORT"
+      },
+      {
+       "type": "spills",
+       "cell": "E2:G8",
+       "label": "One formula in E2 fills E2 to G8",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "E2:G8",
+       "label": "The longest hire is at the top and the shortest is at the bottom",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Dev",
+         "Ladder",
+         12
+        ],
+        [
+         "Ben",
+         "Mixer",
+         8
+        ],
+        [
+         "Finn",
+         "Saw",
+         7
+        ],
+        [
+         "Ela",
+         "Jack",
+         5
+        ],
+        [
+         "Ana",
+         "Drill",
+         3
+        ],
+        [
+         "Gia",
+         "Drill",
+         2
+        ],
+        [
+         "Chloe",
+         "Saw",
+         1
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =SORT(A2:C8,3,-1)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the best customers",
+     "html": "<p>The shop wants to thank its best customers, but it does not want to show how much they spent.</p><p>In <strong>E2</strong>, list only the <strong>names</strong>. The person who <strong>spent the most</strong> must be first.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Visits",
+       "C1": "Spent",
+       "A2": "Ana",
+       "B2": "4",
+       "C2": "36",
+       "A3": "Ben",
+       "B3": "2",
+       "C3": "160",
+       "A4": "Chloe",
+       "B4": "6",
+       "C4": "15",
+       "A5": "Dev",
+       "B5": "1",
+       "C5": "96",
+       "A6": "Ela",
+       "B6": "3",
+       "C6": "45",
+       "A7": "Finn",
+       "B7": "5",
+       "C7": "105",
+       "E1": "Thank you"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 70,
+       "B": 62,
+       "C": 62,
+       "D": 24,
+       "E": 96
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "hint": "Show A2:A7. Sort by C2:C7, not by the visits.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses SORTBY",
+       "fail": "E2 should use SORTBY. It shows {got}.",
+       "name": "SORTBY"
+      },
+      {
+       "type": "spills",
+       "cell": "E2:E7",
+       "label": "One formula in E2 fills E2 to E7",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "E2:E7",
+       "label": "The names go from the most money to the least",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Ben"
+        ],
+        [
+         "Finn"
+        ],
+        [
+         "Dev"
+        ],
+        [
+         "Ela"
+        ],
+        [
+         "Ana"
+        ],
+        [
+         "Chloe"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =SORTBY(A2:A7,C2:C7,-1)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: staff scores",
+     "html": "<p><strong>E2</strong> should list the names of the staff with the <strong>highest score first</strong>. It shows an error, and there is a second mistake too. Fix the formula.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Team",
+       "C1": "Score",
+       "A2": "Jo",
+       "B2": "Repairs",
+       "C2": "4",
+       "A3": "Kai",
+       "B3": "Desk",
+       "C3": "9",
+       "A4": "Lia",
+       "B4": "Repairs",
+       "C4": "6",
+       "A5": "Max",
+       "B5": "Van",
+       "C5": "3",
+       "A6": "Nia",
+       "B6": "Desk",
+       "C6": "8",
+       "A7": "Oli",
+       "B7": "Van",
+       "C7": "7",
+       "E1": "Best first",
+       "E2": "=SORTBY(A2:A7,C2:C6,1)"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 66,
+       "B": 78,
+       "C": 62,
+       "D": 24,
+       "E": 92
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "open": [
+       "E2"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "hint": "Count the rows in the two lists. Then look at the last part: does 1 give the highest score first?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses SORTBY",
+       "fail": "E2 should use SORTBY. It shows {got}.",
+       "name": "SORTBY"
+      },
+      {
+       "type": "spills",
+       "cell": "E2:E7",
+       "label": "One formula in E2 fills E2 to E7",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "E2:E7",
+       "label": "All six names are there, with the highest score first",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Kai"
+        ],
+        [
+         "Nia"
+        ],
+        [
+         "Oli"
+        ],
+        [
+         "Lia"
+        ],
+        [
+         "Jo"
+        ],
+        [
+         "Max"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =SORTBY(A2:A7,C2:C7,-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unique-function",
+   "title": "UNIQUE",
+   "summary": "List each different value once, put the list in A to Z order, and build a small report that grows by itself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Each value once",
+     "html": "<p><span class=\"xl-beyond\">Beyond the exam</span> This lesson is not in the list of MO-211 exam topics, but people use it at work every day.</p><p>The shop has eight tools. How many <strong>kinds</strong> of tool are there?</p><!--term--><ol><li>In <strong>D2</strong>, type <strong>=UNIQUE(B2:B9)</strong> and press <kbd>Enter</kbd>.</li><li>In <strong>E2</strong>, type <strong>=COUNTA(D2#)</strong> to count them.</li><li>Change <strong>B9</strong> to <strong>Jack</strong>, and then to <strong>Saw</strong>. Look at D and E each time.</li></ol>",
+     "terms": [
+      {
+       "word": "UNIQUE",
+       "say": "Lists each different value once.",
+       "eg": "=UNIQUE(B2:B9)",
+       "mark": "UNIQUE"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/unique-each-value-once.svg",
+      "alt": "A list with Drill three times, Saw two times and three other tools. UNIQUE makes a list of five different tools",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "A2": "T01",
+       "B2": "Drill",
+       "A3": "T02",
+       "B3": "Saw",
+       "A4": "T03",
+       "B4": "Drill",
+       "A5": "T04",
+       "B5": "Ladder",
+       "A6": "T05",
+       "B6": "Mixer",
+       "A7": "T06",
+       "B7": "Saw",
+       "A8": "T07",
+       "B8": "Drill",
+       "A9": "T08",
+       "B9": "Sander",
+       "D1": "Kinds",
+       "E1": "Count"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 58,
+       "B": 78,
+       "C": 24,
+       "D": 84,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "open": [
+       "B9"
+      ],
+      "target": [
+       "D2",
+       "E2"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Lookup & Reference > UNIQUE",
+      "note": "Data > Remove Duplicates deletes rows for good. UNIQUE leaves your list as it is."
+     },
+     "after": "<p>At first there were <strong>5</strong> kinds. A new tool, Jack, took the place of the sander, so there were still 5. With a second Saw at the bottom, there are only <strong>4</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=UNIQUE(B2:B9)",
+       "say": "Lists each different value in B2:B9 once"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "From A to Z",
+     "html": "<p>UNIQUE does not sort. Look: Saw comes before Ladder. Put SORT <strong>around</strong> UNIQUE.</p><!--term--><ol><li>Click <strong>D2</strong> and change the formula to <strong>=SORT(UNIQUE(B2:B9))</strong>.</li><li>Check that there are <strong>two</strong> brackets at the end.</li></ol>",
+     "terms": [
+      {
+       "word": "Nested functions",
+       "say": "One function inside another.",
+       "eg": "=SORT(UNIQUE(B2:B9))",
+       "mark": "UNIQUE(B2:B9)"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/nested-functions-inside-first.svg",
+      "alt": "The formula =SORT(UNIQUE(B2:B9)). Step 1: UNIQUE, on the inside, makes a list. Step 2: SORT, on the outside, puts it in order from A to Z",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "A2": "T01",
+       "B2": "Drill",
+       "A3": "T02",
+       "B3": "Saw",
+       "A4": "T03",
+       "B4": "Drill",
+       "A5": "T04",
+       "B5": "Ladder",
+       "A6": "T05",
+       "B6": "Mixer",
+       "A7": "T06",
+       "B7": "Saw",
+       "A8": "T07",
+       "B8": "Drill",
+       "A9": "T08",
+       "B9": "Sander",
+       "D1": "Kinds",
+       "D2": "=UNIQUE(B2:B9)"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 58,
+       "B": 78,
+       "C": 24,
+       "D": 84,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1"
+      ],
+      "open": [
+       "D2"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "excel": {
+      "mouse": "Click inside the formula bar. Excel gives each pair of brackets its own colour, so you can see where each function ends.",
+      "note": "Count the brackets: every ( needs one )."
+     },
+     "after": "<p>Excel works from the <strong>inside</strong> to the <strong>outside</strong>. First UNIQUE makes a list of five tools. Then SORT puts that list in order.</p>",
+     "cheat": [
+      {
+       "code": "=SORT(UNIQUE(B2:B9))",
+       "say": "Each different value once, from A to Z"
+      }
+     ],
+     "remember": [
+      "UNIQUE keeps the order of the list. Put SORT around it for A to Z."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "C2:C50 holds the town of each customer. Which formula tells you how many different towns there are?",
+     "options": [
+      "=COUNTA(UNIQUE(C2:C50))",
+      "=UNIQUE(COUNTA(C2:C50))",
+      "=COUNTA(SORT(C2:C50))",
+      "=SUM(UNIQUE(C2:C50))"
+     ],
+     "answer": 0,
+     "explain": "The inside function works first: UNIQUE makes the list, then COUNTA counts it. SUM adds up numbers, but towns are text.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Why is Drill there twice?",
+     "html": "<p>Here, UNIQUE shows Drill two times. One of the drills has an extra space at the end that you cannot see.</p><ol><li>In <strong>E2</strong>, type <strong>=LEN(D2#)</strong>. It counts the letters. One Drill has 5 and the other one has 6.</li><li>Click <strong>B4</strong> and type <strong>Drill</strong> again, with no space. Look at column D.</li></ol>",
+     "image": {
+      "src": "excel-expert/an-extra-space.svg",
+      "alt": "Drill has 5 characters. Drill with an extra space has 6. For UNIQUE, they are two different values",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "A2": "T01",
+       "B2": "Drill",
+       "A3": "T02",
+       "B3": "Saw",
+       "A4": "T03",
+       "B4": "Drill ",
+       "A5": "T04",
+       "B5": "Ladder",
+       "A6": "T05",
+       "B6": "Mixer",
+       "A7": "T06",
+       "B7": "Saw",
+       "A8": "T07",
+       "B8": "Drill",
+       "A9": "T08",
+       "B9": "Sander",
+       "D1": "Kinds",
+       "E1": "Letters",
+       "D2": "=UNIQUE(B2:B9)"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 58,
+       "B": 78,
+       "C": 24,
+       "D": 84,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "open": [
+       "B4"
+      ],
+      "target": [
+       "E2",
+       "B4"
+      ]
+     },
+     "excel": {
+      "note": "UNIQUE treats <strong>Drill</strong> and <strong>drill</strong> as the same value. Only extra spaces and different spelling make a new value.",
+      "path": "Formulas > Text > TRIM"
+     },
+     "after": "<p>Is the list long? Then let TRIM take out the extra spaces: <strong>=UNIQUE(TRIM(B2:B9))</strong>.</p>",
+     "remember": [
+      "\"Drill\" and \"Drill \" with an extra space are two different values. Clean the data first."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Only one of them",
+     "html": "<p>Now another question: which tools does the shop have only <strong>one</strong> of? If one of these breaks, there is no spare.</p><!--term--><ol><li>In <strong>D2</strong>, type <strong>=UNIQUE(B2:B9,,TRUE)</strong>. There are <strong>two</strong> commas.</li><li>Press <kbd>Enter</kbd> and compare the answer with column B.</li></ol>",
+     "terms": [
+      {
+       "word": "Exactly once",
+       "say": "Shows only the values that appear one time.",
+       "eg": "=UNIQUE(B2:B9,,TRUE)",
+       "mark": "TRUE"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/once-or-exactly-once.svg",
+      "alt": "Two ways to use UNIQUE on Drill, Drill, Saw and Mixer. The normal way shows Drill, Saw and Mixer. Exactly once shows only Saw and Mixer",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Tool",
+       "A2": "T01",
+       "B2": "Drill",
+       "A3": "T02",
+       "B3": "Saw",
+       "A4": "T03",
+       "B4": "Drill",
+       "A5": "T04",
+       "B5": "Ladder",
+       "A6": "T05",
+       "B6": "Mixer",
+       "A7": "T06",
+       "B7": "Saw",
+       "A8": "T07",
+       "B8": "Drill",
+       "A9": "T08",
+       "B9": "Sander",
+       "D1": "Only one"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 58,
+       "B": 78,
+       "C": 24,
+       "D": 84,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "after": "<p>Drill and Saw are not in the list, because the shop has more than one. Between the two commas is the second part, for comparing columns. You do not need it here, so it stays empty.</p>",
+     "cheat": [
+      {
+       "code": "=UNIQUE(B2:B9,,TRUE)",
+       "say": "Lists only the values that appear one time"
+      }
+     ],
+     "remember": [
+      "\"Exactly once\" leaves out every value that is repeated."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2:A7 holds Tea, Milk, Tea, Juice, Milk, Water. What does =UNIQUE(A2:A7,,TRUE) show?",
+     "options": [
+      "Juice and Water",
+      "Tea, Milk, Juice and Water",
+      "Tea and Milk",
+      "Juice, Milk, Tea and Water"
+     ],
+     "answer": 0,
+     "explain": "Tea and Milk appear two times, so they are left out. Without TRUE, you would see all four drinks.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A report that grows by itself",
+     "html": "<p>How much money did each kind of tool bring in? Two formulas make the whole report.</p><ol><li>In <strong>E2</strong>, type <strong>=SORT(UNIQUE(B2:B9))</strong>.</li><li>In <strong>F2</strong>, type <strong>=SUMIFS(C2:C9,B2:B9,E2#)</strong>. The # gives one total for every tool in the list.</li><li>Change <strong>B2</strong> to <strong>Jack</strong>. The report gets a new row.</li></ol>",
+     "image": {
+      "src": "excel-expert/a-report-with-two-formulas.svg",
+      "alt": "A report made by two formulas. SORT and UNIQUE make the list of tools. SUMIFS with E2# gives a total for each one: Drill 72, Ladder 40, Mixer 125, Saw 45",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Hire",
+       "B1": "Tool",
+       "C1": "Paid",
+       "A2": "H1",
+       "B2": "Saw",
+       "C2": "30",
+       "A3": "H2",
+       "B3": "Drill",
+       "C3": "36",
+       "A4": "H3",
+       "B4": "Mixer",
+       "C4": "75",
+       "A5": "H4",
+       "B5": "Drill",
+       "C5": "24",
+       "A6": "H5",
+       "B6": "Saw",
+       "C6": "15",
+       "A7": "H6",
+       "B7": "Ladder",
+       "C7": "40",
+       "A8": "H7",
+       "B8": "Drill",
+       "C8": "12",
+       "A9": "H8",
+       "B9": "Mixer",
+       "C9": "50",
+       "E1": "Tool",
+       "F1": "Total"
+      },
+      "cols": 6,
+      "rows": 10,
+      "widths": {
+       "A": 54,
+       "B": 74,
+       "C": 58,
+       "D": 24,
+       "E": 76,
+       "F": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1"
+      ],
+      "open": [
+       "B2"
+      ],
+      "target": [
+       "E2",
+       "F2"
+      ]
+     },
+     "after": "<p>At first the mixers brought in the most: <strong>125</strong>. You did not fill anything down, and the new tool got its own total at once.</p>",
+     "cheat": [
+      {
+       "code": "=SUMIFS(C2:C9,B2:B9,E2#)",
+       "say": "One total for every value in the spill that starts in E2"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Column B holds the names of customers. Fill in the gaps.",
+     "code": [
+      "Each name once: =UNIQUE([[B2:B40]])",
+      "Each name once, from A to Z: =[[SORT]](UNIQUE(B2:B40))",
+      "How many different names: =[[COUNTA]](UNIQUE(B2:B40))",
+      "People who came only one time: =UNIQUE(B2:B40[[,,]]TRUE)"
+     ],
+     "extra": [
+      ",",
+      "SUM"
+     ],
+     "explain": "UNIQUE is on the inside, so it works first. Exactly once is the third part, so it needs two commas."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: where do they live?",
+     "html": "<p>The shop wants to send a van to every town where it has a customer.</p><ol><li>In <strong>D2</strong>, list each <strong>town</strong> once, from <strong>A to Z</strong>.</li><li>In <strong>E2</strong>, count the towns in your list. Use the <strong>#</strong> sign.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Town",
+       "A2": "Ana",
+       "B2": "Westbury",
+       "A3": "Ben",
+       "B3": "Ashton",
+       "A4": "Chloe",
+       "B4": "Milford",
+       "A5": "Dev",
+       "B5": "Ashton",
+       "A6": "Ela",
+       "B6": "Westbury",
+       "A7": "Finn",
+       "B7": "Croft",
+       "A8": "Gia",
+       "B8": "Ashton",
+       "A9": "Hugo",
+       "B9": "Milford",
+       "D1": "Towns",
+       "E1": "Count"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 66,
+       "B": 84,
+       "C": 24,
+       "D": 88,
+       "E": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "target": [
+       "D2",
+       "E2"
+      ]
+     },
+     "hint": "Put SORT around UNIQUE. To count text, use COUNTA.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses UNIQUE",
+       "fail": "D2 should use UNIQUE. It shows {got}.",
+       "name": "UNIQUE"
+      },
+      {
+       "type": "spills",
+       "cell": "D2:D5",
+       "label": "One formula in D2 fills D2 to D5",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "D2:D5",
+       "label": "Each town is there once, from A to Z",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Ashton"
+        ],
+        [
+         "Croft"
+        ],
+        [
+         "Milford"
+        ],
+        [
+         "Westbury"
+        ]
+       ]
+      },
+      {
+       "type": "uses_spill",
+       "cell": "E2",
+       "label": "E2 uses D2#",
+       "fail": "{got}.",
+       "refs": [
+        "D2#"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "E2",
+       "label": "E2 shows 4",
+       "fail": "E2 should show 4. It shows {got}.",
+       "formula": true,
+       "is": 4
+      }
+     ],
+     "solution": [
+      "D2: =SORT(UNIQUE(B2:B9))",
+      "E2: =COUNTA(D2#)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only one visit",
+     "html": "<p>The shop wants to write to the people who came only <strong>one time</strong> this week, to ask them to come back.</p><p>In <strong>D2</strong>, list the names that are in column B <strong>exactly once</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Name",
+       "A2": "Mon",
+       "B2": "Kim",
+       "A3": "Mon",
+       "B3": "Raj",
+       "A4": "Tue",
+       "B4": "Kim",
+       "A5": "Wed",
+       "B5": "Sol",
+       "A6": "Thu",
+       "B6": "Raj",
+       "A7": "Thu",
+       "B7": "Tess",
+       "A8": "Fri",
+       "B8": "Kim",
+       "A9": "Sat",
+       "B9": "Uma",
+       "D1": "Write to"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 58,
+       "B": 78,
+       "C": 24,
+       "D": 84,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "hint": "Use UNIQUE with TRUE as its third part. Leave the second part empty.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses UNIQUE",
+       "fail": "D2 should use UNIQUE. It shows {got}.",
+       "name": "UNIQUE"
+      },
+      {
+       "type": "spills",
+       "cell": "D2:D4",
+       "label": "One formula in D2 fills D2 to D4",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "D2:D4",
+       "label": "The list shows Sol, Tess and Uma",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Sol"
+        ],
+        [
+         "Tess"
+        ],
+        [
+         "Uma"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =UNIQUE(B2:B9,,TRUE)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: broken only once",
+     "html": "<p>Each month, the shop writes down one tool that broke. <strong>D2</strong> should list the tools that broke only <strong>one time</strong>. It shows the whole list. Find the small mistake and fix it.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Broken",
+       "A2": "Jan",
+       "B2": "Drill",
+       "A3": "Feb",
+       "B3": "Saw",
+       "A4": "Mar",
+       "B4": "Drill",
+       "A5": "Apr",
+       "B5": "Mixer",
+       "A6": "May",
+       "B6": "Saw",
+       "A7": "Jun",
+       "B7": "Ladder",
+       "A8": "Jul",
+       "B8": "Drill",
+       "D1": "One time",
+       "D2": "=UNIQUE(B2:B8,TRUE)"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 66,
+       "B": 78,
+       "C": 24,
+       "D": 84,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1"
+      ],
+      "open": [
+       "D2"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "hint": "TRUE is in the second place now. Which place does it need?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses UNIQUE",
+       "fail": "D2 should use UNIQUE. It shows {got}.",
+       "name": "UNIQUE"
+      },
+      {
+       "type": "spills",
+       "cell": "D2:D3",
+       "label": "One formula in D2 fills D2 to D3",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "D2:D3",
+       "label": "The list shows only the mixer and the ladder",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Mixer"
+        ],
+        [
+         "Ladder"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =UNIQUE(B2:B8,,TRUE)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sequence-and-randarray",
+   "title": "SEQUENCE and RANDARRAY",
+   "summary": "Make number lists of any size with SEQUENCE, fill cells with random numbers, keep them, and put names in a random order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Numbers from one formula",
+     "html": "<p><span class=\"xl-beyond\">Beyond the exam</span> SEQUENCE is not in the list of MO-211 exam topics, but RANDARRAY is. They work in the same way, so learn both.</p><p>The shop needs numbers for its tickets and its shelves.</p><!--term--><!--term--><ol><li>In <strong>A2</strong>, type <strong>=SEQUENCE(5)</strong>. You get five numbers, one under the other.</li><li>In <strong>C2</strong>, type <strong>=SEQUENCE(3,4)</strong>. You get 3 rows and 4 columns.</li><li>Look at the order of the numbers in the block.</li></ol>",
+     "terms": [
+      {
+       "word": "SEQUENCE",
+       "say": "Makes a list of numbers that follow a rule.",
+       "eg": "=SEQUENCE(5)",
+       "mark": "SEQUENCE"
+      },
+      {
+       "word": "Rows and columns",
+       "say": "The size of the block to fill.",
+       "eg": "=SEQUENCE(3,4)",
+       "mark": "3,4"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/sequence-across-then-down.svg",
+      "alt": "The block of =SEQUENCE(3,4). An arrow goes across the first row, 1 to 4, then to the next row, 5 to 8, and then to 9 to 12",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Tickets",
+       "C1": "Shelves"
+      },
+      "cols": 6,
+      "rows": 8,
+      "widths": {
+       "A": 70,
+       "B": 24,
+       "C": 66,
+       "D": 66,
+       "E": 66,
+       "F": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "C1"
+      ],
+      "target": [
+       "A2",
+       "C2"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Math & Trig > SEQUENCE",
+      "note": "It works with dates too. <strong>=SEQUENCE(5,1,A1,7)</strong> gives a date every week from the date in A1. Format the cells as dates."
+     },
+     "after": "<p>You read a page in the same way: across the line, and then down to the next one.</p>",
+     "cheat": [
+      {
+       "code": "=SEQUENCE(3,4)",
+       "say": "The numbers 1 to 12 in 3 rows and 4 columns"
+      }
+     ],
+     "remember": [
+      "SEQUENCE fills across each row first, then goes down."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Start and step",
+     "html": "<p>The third part is the first number. The fourth part is how much Excel adds each time.</p><!--term--><ol><li>In <strong>A2</strong>, type <strong>=SEQUENCE(5,1,10,10)</strong>. This gives 10, 20, 30, 40 and 50.</li><li>In <strong>C2</strong>, type <strong>=SEQUENCE(5,1,100,-20)</strong> to count down from 100.</li><li>In <strong>E2</strong>, type <strong>=SEQUENCE(4,,0,5)</strong>. The second part is empty, so Excel uses 1 column.</li></ol>",
+     "terms": [
+      {
+       "word": "Start and step",
+       "say": "The first number, and how much to add each time.",
+       "eg": "=SEQUENCE(5,1,10,10)",
+       "mark": "10,10"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/sequence-four-parts.svg",
+      "alt": "The formula =SEQUENCE(5,1,10,10) in four parts: 5 rows, 1 column, start at 10, add 10 each time. The answers are 10, 20, 30, 40 and 50",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Tens",
+       "C1": "Down",
+       "E1": "Fives"
+      },
+      "cols": 6,
+      "rows": 8,
+      "widths": {
+       "A": 70,
+       "B": 24,
+       "C": 66,
+       "D": 24,
+       "E": 66,
+       "F": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "C1",
+       "E1"
+      ],
+      "target": [
+       "A2",
+       "C2",
+       "E2"
+      ]
+     },
+     "after": "<p>A step below 0 makes the numbers go down. With a step of 0.5, you would get 10, 10.5, 11 and so on.</p>",
+     "cheat": [
+      {
+       "code": "=SEQUENCE(5,1,10,10)",
+       "say": "5 rows, 1 column, start at 10, add 10 each time"
+      }
+     ],
+     "remember": [
+      "If you leave out columns, start or step, Excel uses 1."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula gives 2, 4, 6, 8, 10 and 12, one under the other?",
+     "options": [
+      "=SEQUENCE(6,1,2,2)",
+      "=SEQUENCE(1,6,2,2)",
+      "=SEQUENCE(12,1,2,2)",
+      "=SEQUENCE(6,2)"
+     ],
+     "answer": 0,
+     "explain": "There are 6 numbers, so 6 rows and 1 column. Start at 2 and add 2 each time. The first part is how many rows, not the last number.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Random numbers",
+     "html": "<p>For a game on its open day, the shop needs five throws of a <strong>dice</strong>. RANDARRAY has five parts: rows, columns, smallest number, biggest number, and TRUE for whole numbers.</p><!--term--><!--term--><ol><li>In <strong>B2</strong>, type <strong>=RANDARRAY(5,1,1,6,TRUE)</strong> and press <kbd>Enter</kbd>.</li><li>Change the name in <strong>A2</strong>. Look at column B!</li><li>Click <strong>Calculate Now</strong> or press <kbd>F9</kbd> a few times.</li><li>Click <strong>B2</strong> and take out <strong>,TRUE</strong>. What do the numbers look like now?</li></ol>",
+     "terms": [
+      {
+       "word": "RANDARRAY",
+       "say": "Fills cells with random numbers.",
+       "eg": "=RANDARRAY(5,1,1,6,TRUE)",
+       "mark": "RANDARRAY"
+      },
+      {
+       "word": "Whole number",
+       "say": "TRUE gives whole numbers. FALSE gives decimals.",
+       "eg": "TRUE"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/randarray-five-parts.svg",
+      "alt": "The formula =RANDARRAY(5,1,1,6,TRUE) in five parts: 5 rows, 1 column, smallest 1, biggest 6, and TRUE for whole numbers. Five dice show the results",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Player",
+       "B1": "Dice",
+       "A2": "Ana",
+       "A3": "Ben",
+       "A4": "Chloe",
+       "A5": "Dev",
+       "A6": "Ela"
+      },
+      "cols": 4,
+      "rows": 8,
+      "widths": {
+       "A": 74,
+       "B": 92,
+       "C": 60,
+       "D": 60
+      },
+      "adv": [
+       "calc",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "open": [
+       "A2"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Math & Trig > RANDARRAY",
+      "note": "Press <strong>F9</strong> to calculate now. On some laptops, press Fn + F9."
+     },
+     "after": "<p>Your numbers are different from everybody else's. A change anywhere on the sheet makes Excel calculate again, and then all the random numbers change.</p>",
+     "cheat": [
+      {
+       "code": "=RANDARRAY(5,1,1,6,TRUE)",
+       "say": "Five random whole numbers from 1 to 6"
+      }
+     ],
+     "remember": [
+      "Random numbers change every time Excel calculates.",
+      "Without TRUE at the end, RANDARRAY gives decimals."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keep the numbers",
+     "html": "<p>The game is over and you want to keep the results. Turn the formula into plain numbers.</p><ol><li>Select <strong>B2:B6</strong> and copy the cells.</li><li>Leave the same cells selected and click <strong>Paste Values</strong>.</li><li>Click <strong>B2</strong> and look at the formula bar. Then change the name in <strong>A2</strong>. The numbers stay.</li></ol>",
+     "image": {
+      "src": "excel-expert/keep-random-numbers.svg",
+      "alt": "Before: a formula in B2, and the numbers change all the time. After copy and Paste Values: plain numbers that stay the same",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Player",
+       "B1": "Dice",
+       "B2": "=RANDARRAY(5,1,1,6,TRUE)",
+       "A2": "Ana",
+       "A3": "Ben",
+       "A4": "Chloe",
+       "A5": "Dev",
+       "A6": "Ela"
+      },
+      "cols": 4,
+      "rows": 8,
+      "widths": {
+       "A": 74,
+       "B": 70,
+       "C": 60,
+       "D": 60
+      },
+      "adv": [
+       "pvals",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "target": [
+       "B2"
+      ]
+     },
+     "excel": {
+      "path": "Home > Paste > Values",
+      "win": "Ctrl + C, then Ctrl + Shift + V",
+      "mac": "Command + C, then Command + Shift + V",
+      "note": "Copy <strong>all</strong> the cells of the spill and paste in the same place."
+     },
+     "after": "<p>B2 holds a number now, not a formula, so there is nothing left to calculate.</p>",
+     "remember": [
+      "To keep random numbers, copy them and paste them as values."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "What does =SUM(SEQUENCE(4)) show?",
+     "options": [
+      "10",
+      "4",
+      "1",
+      "24"
+     ],
+     "answer": 0,
+     "explain": "SEQUENCE(4) makes 1, 2, 3 and 4. SUM adds them up: 10.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "A random order",
+     "html": "<p>Six people want to try the new saw. Who goes first? Give each person a secret random number, and sort by it.</p><ol><li>In <strong>C2</strong>, type <strong>=SEQUENCE(6)</strong> for the places.</li><li>In <strong>D2</strong>, type <strong>=SORTBY(A2:A7,RANDARRAY(6))</strong>.</li><li>Click <strong>Calculate Now</strong> to mix the names again.</li></ol>",
+     "image": {
+      "src": "excel-expert/random-order-of-names.svg",
+      "alt": "Each name gets a random number: Ana 0.71, Ben 0.12, Chloe 0.48. Sorted by these numbers, the order is Ben, Chloe, Ana",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "C1": "Place",
+       "D1": "Turn",
+       "A2": "Ana",
+       "A3": "Ben",
+       "A4": "Chloe",
+       "A5": "Dev",
+       "A6": "Ela",
+       "A7": "Finn"
+      },
+      "cols": 4,
+      "rows": 9,
+      "widths": {
+       "A": 74,
+       "B": 24,
+       "C": 62,
+       "D": 80
+      },
+      "adv": [
+       "calc",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "C1",
+       "D1"
+      ],
+      "target": [
+       "C2",
+       "D2"
+      ]
+     },
+     "excel": {
+      "mouse": "In place of the 6, use <strong>COUNTA(A2:A7)</strong>. Then Excel counts the names for you.",
+      "note": "Before you show the result to anyone, paste it as values. If you do not, the order changes again."
+     },
+     "after": "<p>Every name is there once, and everybody has the same chance. The random numbers never go on the sheet. RANDARRAY(6) needs only the number of rows: there must be one number for each name.</p>",
+     "cheat": [
+      {
+       "code": "=SORTBY(A2:A7,RANDARRAY(6))",
+       "say": "Puts the six names in a random order"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Fill in the gaps.",
+     "code": [
+      "The numbers 1 to 8, one under the other: =SEQUENCE([[8]])",
+      "Start at 50 and add 5 each time, 4 rows: =SEQUENCE(4,1,[[50]],[[5]])",
+      "Ten whole numbers from 1 to 100: =RANDARRAY(10,1,1,[[100]],[[TRUE]])"
+     ],
+     "extra": [
+      "FALSE",
+      "1"
+     ],
+     "explain": "SEQUENCE: rows, columns, start, step. RANDARRAY: rows, columns, smallest, biggest, whole number."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: shelf labels",
+     "html": "<p>The shop has 6 new shelves. The numbers start at <strong>100</strong> and go up in steps of <strong>5</strong>.</p><p>In <strong>A2</strong>, make the six numbers with one formula.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Shelf"
+      },
+      "cols": 4,
+      "rows": 9,
+      "widths": {
+       "A": 78,
+       "B": 60,
+       "C": 60,
+       "D": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "target": [
+       "A2"
+      ]
+     },
+     "hint": "The order is rows, columns, start, step.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "A2",
+       "label": "A2 uses SEQUENCE",
+       "fail": "A2 should use SEQUENCE. It shows {got}.",
+       "name": "SEQUENCE"
+      },
+      {
+       "type": "spills",
+       "cell": "A2:A7",
+       "label": "One formula in A2 fills A2 to A7",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "A2:A7",
+       "label": "The shelves are 100, 105, 110, 115, 120 and 125",
+       "fail": "{got}.",
+       "is": [
+        [
+         100
+        ],
+        [
+         105
+        ],
+        [
+         110
+        ],
+        [
+         115
+        ],
+        [
+         120
+        ],
+        [
+         125
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "A2: =SEQUENCE(6,1,100,5)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a test sheet",
+     "html": "<p>You want to try a new report, but you have no real data yet. Make some numbers.</p><p>In <strong>B2</strong>, fill <strong>4 rows and 3 columns</strong> with random <strong>whole</strong> numbers from <strong>10 to 50</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Drills",
+       "C1": "Saws",
+       "D1": "Mixers",
+       "A2": "1",
+       "A3": "2",
+       "A4": "3",
+       "A5": "4"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 66,
+       "C": 66,
+       "D": 70,
+       "E": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "hint": "The order is rows, columns, smallest, biggest, TRUE.",
+     "checks": [
+      {
+       "type": "spills",
+       "cell": "B2:D5",
+       "label": "One formula in B2 fills B2 to D5",
+       "fail": "{got}."
+      },
+      {
+       "type": "random",
+       "cell": "B2",
+       "label": "B2 gives whole numbers from 10 to 50",
+       "fail": "{got}.",
+       "lo": 10,
+       "hi": 50,
+       "whole": true
+      }
+     ],
+     "solution": [
+      "B2: =RANDARRAY(4,3,10,50,TRUE)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: lucky tickets",
+     "html": "<p>Every customer gets a lucky number from <strong>1 to 99</strong>. The numbers must not change later.</p><ol><li>In <strong>B2</strong>, make 5 random whole numbers from 1 to 99.</li><li>Turn them into plain values in the <strong>same cells</strong>, B2 to B6.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Lucky",
+       "A2": "Ana",
+       "A3": "Ben",
+       "A4": "Chloe",
+       "A5": "Dev",
+       "A6": "Ela"
+      },
+      "cols": 4,
+      "rows": 8,
+      "widths": {
+       "A": 74,
+       "B": 70,
+       "C": 60,
+       "D": 60
+      },
+      "adv": [
+       "pvals",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "target": [
+       "B2"
+      ]
+     },
+     "hint": "Use RANDARRAY with 5 rows and 1 column first. Then copy B2:B6 and click Paste Values.",
+     "checks": [
+      {
+       "type": "random",
+       "cell": "B2:B6",
+       "label": "B2 to B6 hold whole numbers from 1 to 99, with no formula",
+       "fail": "{got}.",
+       "lo": 1,
+       "hi": 99,
+       "whole": true,
+       "typed": true
+      }
+     ],
+     "solution": [
+      "B2: =RANDARRAY(5,1,1,99,TRUE)",
+      "Paste values B2:B6 to B2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: ticket numbers",
+     "html": "<p><strong>A2</strong> should make the ticket numbers <strong>201 to 206</strong>, one <strong>under</strong> the other. The numbers go the wrong way, and they start with the wrong number. Fix the formula.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Ticket",
+       "A2": "=SEQUENCE(1,6,200)"
+      },
+      "cols": 6,
+      "rows": 9,
+      "widths": {
+       "A": 66,
+       "B": 66,
+       "C": 66,
+       "D": 66,
+       "E": 66,
+       "F": 66
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "open": [
+       "A2"
+      ],
+      "target": [
+       "A2"
+      ]
+     },
+     "hint": "Which part is the rows, and which part is the columns? Then look at the start.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "A2",
+       "label": "A2 uses SEQUENCE",
+       "fail": "A2 should use SEQUENCE. It shows {got}.",
+       "name": "SEQUENCE"
+      },
+      {
+       "type": "spills",
+       "cell": "A2:A7",
+       "label": "One formula in A2 fills A2 to A7",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "A2:A7",
+       "label": "The tickets are 201 to 206, one under the other",
+       "fail": "{got}.",
+       "is": [
+        [
+         201
+        ],
+        [
+         202
+        ],
+        [
+         203
+        ],
+        [
+         204
+        ],
+        [
+         205
+        ],
+        [
+         206
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "A2: =SEQUENCE(6,1,201)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lakeside-campsite-bookings",
+   "title": "Quiz and Project: Lakeside Campsite Bookings",
+   "summary": "Check the whole section with a quiz, then build a booking report for a campsite that grows by itself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 3 in a nutshell",
+     "html": "<ul><li>One formula can <strong>spill</strong> into many cells. <strong>D2#</strong> means all of its answers.</li><li><strong>FILTER</strong> shows the rows that pass a test. Use <strong>*</strong> for and, <strong>+</strong> for or.</li><li><strong>SORT</strong> and <strong>SORTBY</strong> put a list in order in new cells.</li><li><strong>UNIQUE</strong> lists each value once.</li><li><strong>SEQUENCE</strong> makes number lists, and <strong>RANDARRAY</strong> makes random numbers.</li></ul>",
+     "remember": [
+      "Use table names in your formulas, and the answers grow when you add a row."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "D2 shows #SPILL!. What do you do first?",
+     "options": [
+      "Look for a cell in the way and empty it",
+      "Type the formula again in every row",
+      "Add If empty to the formula",
+      "Press F9 to calculate again"
+     ],
+     "answer": 0,
+     "explain": "The answers need empty cells. When the way is free, they come back at once.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula lists the names (A) of members who are under 18 (B) and have not paid (C)?",
+     "options": [
+      "=FILTER(A2:A30,(B2:B30<18)*(C2:C30=\"No\"),\"None\")",
+      "=FILTER(A2:A30,(B2:B30<18)+(C2:C30=\"No\"),\"None\")",
+      "=FILTER(A2:A30,AND(B2:B30<18,C2:C30=\"No\"),\"None\")",
+      "=FILTER(A2:A30,B2:B30<18,C2:C30=\"No\")"
+     ],
+     "answer": 0,
+     "explain": "Both tests must be true, so multiply them. AND gives one answer for the whole list.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You want only the names, in the order of their scores. The scores must not show. Which function do you use?",
+     "options": [
+      "SORTBY",
+      "SORT",
+      "UNIQUE",
+      "SEQUENCE"
+     ],
+     "answer": 0,
+     "explain": "SORTBY shows one list and uses another list for the order.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2:B6 holds Oak, Elm, Oak, Ash, Elm. What does =SORT(UNIQUE(B2:B6)) show?",
+     "options": [
+      "Ash, Elm, Oak",
+      "Oak, Elm, Ash",
+      "Ash",
+      "Ash, Elm, Elm, Oak, Oak"
+     ],
+     "answer": 0,
+     "explain": "UNIQUE lists each tree once: Oak, Elm, Ash. Then SORT puts them in order from A to Z.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What does =SEQUENCE(2,3,5) show in its first row?",
+     "options": [
+      "5, 6, 7",
+      "5, 7, 9",
+      "2, 3, 5",
+      "5, 10, 15"
+     ],
+     "answer": 0,
+     "explain": "There are 2 rows and 3 columns, and the start is 5. The step is left out, so Excel adds 1.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You made a prize draw with RANDARRAY. Why do you paste the result as values?",
+     "options": [
+      "The order changes at the next calculation",
+      "RANDARRAY can show the same name two times",
+      "Excel deletes random numbers when you save",
+      "Other people cannot read a formula"
+     ],
+     "answer": 0,
+     "explain": "Each calculation gives new random numbers, so the winners would change. Values stay the same.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: the cost of each booking",
+     "html": "<p><strong>Lakeside Campsite.</strong> The bookings are in a table called <strong>Bookings</strong>. The rate is the price for one night.</p><ol><li>In <strong>H2</strong>, outside the table, work out the cost of every booking with <strong>one</strong> formula: nights multiplied by the rate. Use the <strong>table names</strong>.</li><li>In <strong>J2</strong>, add up all the costs. Use <strong>H2#</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Booking",
+       "B1": "Name",
+       "C1": "Pitch",
+       "D1": "Nights",
+       "E1": "Rate",
+       "F1": "Paid",
+       "A2": "501",
+       "B2": "Ortiz",
+       "C2": "Tent",
+       "D2": "3",
+       "E2": "18",
+       "F2": "Yes",
+       "A3": "502",
+       "B3": "Lund",
+       "C3": "Cabin",
+       "D3": "2",
+       "E3": "60",
+       "F3": "No",
+       "A4": "503",
+       "B4": "Khan",
+       "C4": "Caravan",
+       "D4": "4",
+       "E4": "25",
+       "F4": "Yes",
+       "A5": "504",
+       "B5": "Mbeki",
+       "C5": "Tent",
+       "D5": "2",
+       "E5": "18",
+       "F5": "No",
+       "A6": "505",
+       "B6": "Rossi",
+       "C6": "Cabin",
+       "D6": "5",
+       "E6": "60",
+       "F6": "Yes",
+       "A7": "506",
+       "B7": "Tanaka",
+       "C7": "Tent",
+       "D7": "6",
+       "E7": "18",
+       "F7": "No",
+       "A8": "507",
+       "B8": "Novak",
+       "C8": "Caravan",
+       "D8": "3",
+       "E8": "25",
+       "F8": "No",
+       "A9": "508",
+       "B9": "Silva",
+       "C9": "Cabin",
+       "D9": "3",
+       "E9": "60",
+       "F9": "No",
+       "A10": "509",
+       "B10": "Evans",
+       "C10": "Tent",
+       "D10": "4",
+       "E10": "18",
+       "F10": "Yes",
+       "A11": "510",
+       "B11": "Farah",
+       "C11": "Caravan",
+       "D11": "7",
+       "E11": "25",
+       "F11": "Yes",
+       "H1": "Cost",
+       "J1": "Total"
+      },
+      "cols": 10,
+      "rows": 14,
+      "widths": {
+       "A": 100,
+       "B": 78,
+       "C": 84,
+       "D": 80,
+       "E": 66,
+       "F": 66,
+       "G": 20,
+       "H": 58,
+       "I": 20,
+       "J": 90,
+       "K": 76,
+       "L": 90,
+       "M": 90
+      },
+      "adv": [
+       "tables",
+       "arrays"
+      ],
+      "bold": [
+       "H1",
+       "J1"
+      ],
+      "tables": {
+       "Bookings": {
+        "box": "A1:F11"
+       }
+      },
+      "filter": {
+       "box": "A1:F11"
+      },
+      "sort": true,
+      "target": [
+       "H2",
+       "J2"
+      ]
+     },
+     "hint": "The first formula starts with =Bookings[Nights]. You can also drag down the column, and Excel writes the name.",
+     "checks": [
+      {
+       "type": "spills",
+       "cell": "H2:H11",
+       "label": "One formula in H2 fills H2 to H11",
+       "fail": "{got}."
+      },
+      {
+       "type": "uses_table",
+       "cell": "H2",
+       "label": "H2 uses the table names",
+       "fail": "{got}.",
+       "refs": [
+        "Bookings[Nights]",
+        "Bookings[Rate]"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "H2:H11",
+       "label": "Every booking has the right cost",
+       "fail": "{got}.",
+       "is": [
+        [
+         54
+        ],
+        [
+         120
+        ],
+        [
+         100
+        ],
+        [
+         36
+        ],
+        [
+         300
+        ],
+        [
+         108
+        ],
+        [
+         75
+        ],
+        [
+         180
+        ],
+        [
+         72
+        ],
+        [
+         175
+        ]
+       ]
+      },
+      {
+       "type": "uses_spill",
+       "cell": "J2",
+       "label": "J2 uses H2#",
+       "fail": "{got}.",
+       "refs": [
+        "H2#"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "J2",
+       "label": "J2 shows 1220",
+       "fail": "J2 should show 1220. It shows {got}.",
+       "formula": true,
+       "is": 1220
+      }
+     ],
+     "solution": [
+      "H2: =Bookings[Nights]*Bookings[Rate]",
+      "J2: =SUM(H2#)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: income from each pitch",
+     "html": "<p>A <strong>pitch</strong> is a place at the campsite. There are three types.</p><ol><li>In <strong>J2</strong>, list each type of pitch once, from <strong>A to Z</strong>.</li><li>In <strong>K2</strong>, work out the income of every type with <strong>one</strong> SUMIFS formula. Add up <strong>H2#</strong>, and use <strong>J2#</strong> for the types.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Booking",
+       "B1": "Name",
+       "C1": "Pitch",
+       "D1": "Nights",
+       "E1": "Rate",
+       "F1": "Paid",
+       "A2": "501",
+       "B2": "Ortiz",
+       "C2": "Tent",
+       "D2": "3",
+       "E2": "18",
+       "F2": "Yes",
+       "A3": "502",
+       "B3": "Lund",
+       "C3": "Cabin",
+       "D3": "2",
+       "E3": "60",
+       "F3": "No",
+       "A4": "503",
+       "B4": "Khan",
+       "C4": "Caravan",
+       "D4": "4",
+       "E4": "25",
+       "F4": "Yes",
+       "A5": "504",
+       "B5": "Mbeki",
+       "C5": "Tent",
+       "D5": "2",
+       "E5": "18",
+       "F5": "No",
+       "A6": "505",
+       "B6": "Rossi",
+       "C6": "Cabin",
+       "D6": "5",
+       "E6": "60",
+       "F6": "Yes",
+       "A7": "506",
+       "B7": "Tanaka",
+       "C7": "Tent",
+       "D7": "6",
+       "E7": "18",
+       "F7": "No",
+       "A8": "507",
+       "B8": "Novak",
+       "C8": "Caravan",
+       "D8": "3",
+       "E8": "25",
+       "F8": "No",
+       "A9": "508",
+       "B9": "Silva",
+       "C9": "Cabin",
+       "D9": "3",
+       "E9": "60",
+       "F9": "No",
+       "A10": "509",
+       "B10": "Evans",
+       "C10": "Tent",
+       "D10": "4",
+       "E10": "18",
+       "F10": "Yes",
+       "A11": "510",
+       "B11": "Farah",
+       "C11": "Caravan",
+       "D11": "7",
+       "E11": "25",
+       "F11": "Yes",
+       "H1": "Cost",
+       "H2": "=Bookings[Nights]*Bookings[Rate]",
+       "J1": "Pitch",
+       "K1": "Income"
+      },
+      "cols": 11,
+      "rows": 14,
+      "widths": {
+       "A": 100,
+       "B": 78,
+       "C": 84,
+       "D": 80,
+       "E": 66,
+       "F": 66,
+       "G": 20,
+       "H": 58,
+       "I": 20,
+       "J": 90,
+       "K": 76,
+       "L": 90,
+       "M": 90
+      },
+      "adv": [
+       "tables",
+       "arrays"
+      ],
+      "bold": [
+       "H1",
+       "J1",
+       "K1"
+      ],
+      "tables": {
+       "Bookings": {
+        "box": "A1:F11"
+       }
+      },
+      "filter": {
+       "box": "A1:F11"
+      },
+      "sort": true,
+      "target": [
+       "J2",
+       "K2"
+      ]
+     },
+     "hint": "J2: SORT around UNIQUE. K2: =SUMIFS(H2#, the Pitch column of the table, J2#).",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "J2",
+       "label": "J2 uses UNIQUE",
+       "fail": "J2 should use UNIQUE. It shows {got}.",
+       "name": "UNIQUE"
+      },
+      {
+       "type": "spills",
+       "cell": "J2:J4",
+       "label": "One formula in J2 fills J2 to J4",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "J2:J4",
+       "label": "The three types are in order from A to Z",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Cabin"
+        ],
+        [
+         "Caravan"
+        ],
+        [
+         "Tent"
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "K2",
+       "label": "K2 uses SUMIFS",
+       "fail": "K2 should use SUMIFS. It shows {got}.",
+       "name": "SUMIFS"
+      },
+      {
+       "type": "uses_spill",
+       "cell": "K2",
+       "label": "K2 uses H2# and J2#",
+       "fail": "{got}.",
+       "refs": [
+        "H2#",
+        "J2#"
+       ]
+      },
+      {
+       "type": "spills",
+       "cell": "K2:K4",
+       "label": "One formula in K2 fills K2 to K4",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "K2:K4",
+       "label": "Each type has the right income",
+       "fail": "{got}.",
+       "is": [
+        [
+         600
+        ],
+        [
+         350
+        ],
+        [
+         270
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "J2: =SORT(UNIQUE(Bookings[Pitch]))",
+      "K2: =SUMIFS(H2#,Bookings[Pitch],J2#)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: who has not paid?",
+     "html": "<p>The office wants to write to the guests who have not paid.</p><ol><li>In <strong>J2</strong>, list the <strong>names</strong> of all the guests with <strong>No</strong> in the Paid column.</li><li>In <strong>K2</strong>, list only the names of the guests with a <strong>Cabin</strong> who have not paid.</li></ol><p>If there are none, show <strong>None</strong>. In J13 and K13, you can see how much they owe.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Booking",
+       "B1": "Name",
+       "C1": "Pitch",
+       "D1": "Nights",
+       "E1": "Rate",
+       "F1": "Paid",
+       "A2": "501",
+       "B2": "Ortiz",
+       "C2": "Tent",
+       "D2": "3",
+       "E2": "18",
+       "F2": "Yes",
+       "A3": "502",
+       "B3": "Lund",
+       "C3": "Cabin",
+       "D3": "2",
+       "E3": "60",
+       "F3": "No",
+       "A4": "503",
+       "B4": "Khan",
+       "C4": "Caravan",
+       "D4": "4",
+       "E4": "25",
+       "F4": "Yes",
+       "A5": "504",
+       "B5": "Mbeki",
+       "C5": "Tent",
+       "D5": "2",
+       "E5": "18",
+       "F5": "No",
+       "A6": "505",
+       "B6": "Rossi",
+       "C6": "Cabin",
+       "D6": "5",
+       "E6": "60",
+       "F6": "Yes",
+       "A7": "506",
+       "B7": "Tanaka",
+       "C7": "Tent",
+       "D7": "6",
+       "E7": "18",
+       "F7": "No",
+       "A8": "507",
+       "B8": "Novak",
+       "C8": "Caravan",
+       "D8": "3",
+       "E8": "25",
+       "F8": "No",
+       "A9": "508",
+       "B9": "Silva",
+       "C9": "Cabin",
+       "D9": "3",
+       "E9": "60",
+       "F9": "No",
+       "A10": "509",
+       "B10": "Evans",
+       "C10": "Tent",
+       "D10": "4",
+       "E10": "18",
+       "F10": "Yes",
+       "A11": "510",
+       "B11": "Farah",
+       "C11": "Caravan",
+       "D11": "7",
+       "E11": "25",
+       "F11": "Yes",
+       "H1": "Cost",
+       "H2": "=Bookings[Nights]*Bookings[Rate]",
+       "J1": "Not paid",
+       "K1": "Cabins",
+       "J12": "Owed",
+       "K12": "Owed",
+       "J13": "=SUMIFS(H2#,Bookings[Paid],\"No\")",
+       "K13": "=SUMIFS(H2#,Bookings[Pitch],\"Cabin\",Bookings[Paid],\"No\")"
+      },
+      "cols": 11,
+      "rows": 14,
+      "widths": {
+       "A": 100,
+       "B": 78,
+       "C": 84,
+       "D": 80,
+       "E": 66,
+       "F": 66,
+       "G": 20,
+       "H": 58,
+       "I": 20,
+       "J": 90,
+       "K": 76,
+       "L": 90,
+       "M": 90
+      },
+      "adv": [
+       "tables",
+       "arrays"
+      ],
+      "bold": [
+       "H1",
+       "J1",
+       "K1"
+      ],
+      "tables": {
+       "Bookings": {
+        "box": "A1:F11"
+       }
+      },
+      "filter": {
+       "box": "A1:F11"
+      },
+      "sort": true,
+      "target": [
+       "J2",
+       "K2"
+      ]
+     },
+     "hint": "Use FILTER with Bookings[Name]. For the cabins, multiply two tests, each in its own brackets.",
+     "checks": [
+      {
+       "type": "spills",
+       "cell": "J2:J6",
+       "label": "One formula in J2 fills J2 to J6",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "J2:J6",
+       "label": "The first list has the five guests who have not paid",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Lund"
+        ],
+        [
+         "Mbeki"
+        ],
+        [
+         "Tanaka"
+        ],
+        [
+         "Novak"
+        ],
+        [
+         "Silva"
+        ]
+       ]
+      },
+      {
+       "type": "if_empty",
+       "cell": "J2",
+       "label": "FILTER has an If empty part, such as None",
+       "fail": "{got}. Add ,\"None\" before the last bracket."
+      },
+      {
+       "type": "spills",
+       "cell": "K2:K3",
+       "label": "One formula in K2 fills K2 to K3",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "K2:K3",
+       "label": "The second list has the two cabin guests",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Lund"
+        ],
+        [
+         "Silva"
+        ]
+       ]
+      },
+      {
+       "type": "if_empty",
+       "cell": "K2",
+       "label": "FILTER has an If empty part, such as None",
+       "fail": "{got}. Add ,\"None\" before the last bracket."
+      }
+     ],
+     "solution": [
+      "J2: =FILTER(Bookings[Name],Bookings[Paid]=\"No\",\"None\")",
+      "K2: =FILTER(Bookings[Name],(Bookings[Pitch]=\"Cabin\")*(Bookings[Paid]=\"No\"),\"None\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 4: the biggest bookings",
+     "html": "<p>In <strong>J2</strong>, list the <strong>names</strong> of all the guests. The guest with the <strong>highest cost</strong> must be first. Do not show the costs again.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Booking",
+       "B1": "Name",
+       "C1": "Pitch",
+       "D1": "Nights",
+       "E1": "Rate",
+       "F1": "Paid",
+       "A2": "501",
+       "B2": "Ortiz",
+       "C2": "Tent",
+       "D2": "3",
+       "E2": "18",
+       "F2": "Yes",
+       "A3": "502",
+       "B3": "Lund",
+       "C3": "Cabin",
+       "D3": "2",
+       "E3": "60",
+       "F3": "No",
+       "A4": "503",
+       "B4": "Khan",
+       "C4": "Caravan",
+       "D4": "4",
+       "E4": "25",
+       "F4": "Yes",
+       "A5": "504",
+       "B5": "Mbeki",
+       "C5": "Tent",
+       "D5": "2",
+       "E5": "18",
+       "F5": "No",
+       "A6": "505",
+       "B6": "Rossi",
+       "C6": "Cabin",
+       "D6": "5",
+       "E6": "60",
+       "F6": "Yes",
+       "A7": "506",
+       "B7": "Tanaka",
+       "C7": "Tent",
+       "D7": "6",
+       "E7": "18",
+       "F7": "No",
+       "A8": "507",
+       "B8": "Novak",
+       "C8": "Caravan",
+       "D8": "3",
+       "E8": "25",
+       "F8": "No",
+       "A9": "508",
+       "B9": "Silva",
+       "C9": "Cabin",
+       "D9": "3",
+       "E9": "60",
+       "F9": "No",
+       "A10": "509",
+       "B10": "Evans",
+       "C10": "Tent",
+       "D10": "4",
+       "E10": "18",
+       "F10": "Yes",
+       "A11": "510",
+       "B11": "Farah",
+       "C11": "Caravan",
+       "D11": "7",
+       "E11": "25",
+       "F11": "Yes",
+       "H1": "Cost",
+       "H2": "=Bookings[Nights]*Bookings[Rate]",
+       "J1": "By cost"
+      },
+      "cols": 10,
+      "rows": 14,
+      "widths": {
+       "A": 100,
+       "B": 78,
+       "C": 84,
+       "D": 80,
+       "E": 66,
+       "F": 66,
+       "G": 20,
+       "H": 58,
+       "I": 20,
+       "J": 90,
+       "K": 76,
+       "L": 90,
+       "M": 90
+      },
+      "adv": [
+       "tables",
+       "arrays"
+      ],
+      "bold": [
+       "H1",
+       "J1"
+      ],
+      "tables": {
+       "Bookings": {
+        "box": "A1:F11"
+       }
+      },
+      "filter": {
+       "box": "A1:F11"
+      },
+      "sort": true,
+      "target": [
+       "J2"
+      ]
+     },
+     "hint": "Show Bookings[Name] and sort it by H2#. Largest first is -1.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "J2",
+       "label": "J2 uses SORTBY",
+       "fail": "J2 should use SORTBY. It shows {got}.",
+       "name": "SORTBY"
+      },
+      {
+       "type": "spills",
+       "cell": "J2:J11",
+       "label": "One formula in J2 fills J2 to J11",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "J2:J11",
+       "label": "The names go from Rossi, the highest cost, to Mbeki, the lowest",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Rossi"
+        ],
+        [
+         "Silva"
+        ],
+        [
+         "Farah"
+        ],
+        [
+         "Lund"
+        ],
+        [
+         "Tanaka"
+        ],
+        [
+         "Khan"
+        ],
+        [
+         "Novak"
+        ],
+        [
+         "Evans"
+        ],
+        [
+         "Ortiz"
+        ],
+        [
+         "Mbeki"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "J2: =SORTBY(Bookings[Name],H2#,-1)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 5: a new booking",
+     "html": "<p>The phone rings: a new guest! All your formulas are on this sheet. Do not change them.</p><ol><li>Type this booking in <strong>row 12</strong>, under the table: <strong>511</strong>, <strong>Moreau</strong>, <strong>Cabin</strong>, <strong>1</strong>, <strong>60</strong>, <strong>No</strong>.</li><li>Look at every list. Which ones got longer?</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Booking",
+       "B1": "Name",
+       "C1": "Pitch",
+       "D1": "Nights",
+       "E1": "Rate",
+       "F1": "Paid",
+       "A2": "501",
+       "B2": "Ortiz",
+       "C2": "Tent",
+       "D2": "3",
+       "E2": "18",
+       "F2": "Yes",
+       "A3": "502",
+       "B3": "Lund",
+       "C3": "Cabin",
+       "D3": "2",
+       "E3": "60",
+       "F3": "No",
+       "A4": "503",
+       "B4": "Khan",
+       "C4": "Caravan",
+       "D4": "4",
+       "E4": "25",
+       "F4": "Yes",
+       "A5": "504",
+       "B5": "Mbeki",
+       "C5": "Tent",
+       "D5": "2",
+       "E5": "18",
+       "F5": "No",
+       "A6": "505",
+       "B6": "Rossi",
+       "C6": "Cabin",
+       "D6": "5",
+       "E6": "60",
+       "F6": "Yes",
+       "A7": "506",
+       "B7": "Tanaka",
+       "C7": "Tent",
+       "D7": "6",
+       "E7": "18",
+       "F7": "No",
+       "A8": "507",
+       "B8": "Novak",
+       "C8": "Caravan",
+       "D8": "3",
+       "E8": "25",
+       "F8": "No",
+       "A9": "508",
+       "B9": "Silva",
+       "C9": "Cabin",
+       "D9": "3",
+       "E9": "60",
+       "F9": "No",
+       "A10": "509",
+       "B10": "Evans",
+       "C10": "Tent",
+       "D10": "4",
+       "E10": "18",
+       "F10": "Yes",
+       "A11": "510",
+       "B11": "Farah",
+       "C11": "Caravan",
+       "D11": "7",
+       "E11": "25",
+       "F11": "Yes",
+       "H1": "Cost",
+       "H2": "=Bookings[Nights]*Bookings[Rate]",
+       "J1": "Pitch",
+       "K1": "Income",
+       "L1": "Not paid",
+       "M1": "Cabins",
+       "J2": "=SORT(UNIQUE(Bookings[Pitch]))",
+       "K2": "=SUMIFS(H2#,Bookings[Pitch],J2#)",
+       "L2": "=FILTER(Bookings[Name],Bookings[Paid]=\"No\",\"None\")",
+       "M2": "=FILTER(Bookings[Name],(Bookings[Pitch]=\"Cabin\")*(Bookings[Paid]=\"No\"),\"None\")",
+       "J6": "Total",
+       "K6": "=SUM(H2#)",
+       "J7": "Owed",
+       "K7": "=SUMIFS(H2#,Bookings[Paid],\"No\")"
+      },
+      "cols": 13,
+      "rows": 14,
+      "widths": {
+       "A": 100,
+       "B": 78,
+       "C": 84,
+       "D": 80,
+       "E": 66,
+       "F": 66,
+       "G": 20,
+       "H": 58,
+       "I": 20,
+       "J": 90,
+       "K": 76,
+       "L": 90,
+       "M": 90
+      },
+      "adv": [
+       "tables",
+       "arrays"
+      ],
+      "bold": [
+       "H1",
+       "J1",
+       "K1",
+       "L1",
+       "M1"
+      ],
+      "tables": {
+       "Bookings": {
+        "box": "A1:F11"
+       }
+      },
+      "filter": {
+       "box": "A1:F11"
+      },
+      "sort": true,
+      "target": [
+       "A12"
+      ]
+     },
+     "hint": "Click A12 and type 511. The table grows when you press Enter. Then fill in the other cells of the row.",
+     "checks": [
+      {
+       "type": "table",
+       "cell": "A1",
+       "label": "The table Bookings goes down to row 12",
+       "fail": "{got}.",
+       "name": "Bookings",
+       "box": "A1:F12"
+      },
+      {
+       "type": "spills",
+       "cell": "H2:H12",
+       "label": "One formula in H2 fills H2 to H12",
+       "fail": "{got}."
+      },
+      {
+       "type": "value",
+       "cell": "K6",
+       "label": "The total is 1280",
+       "fail": "K6 should show 1280. It shows {got}.",
+       "formula": true,
+       "is": 1280
+      },
+      {
+       "type": "values",
+       "cell": "K2:K4",
+       "label": "The cabins bring in 660",
+       "fail": "{got}.",
+       "is": [
+        [
+         660
+        ],
+        [
+         350
+        ],
+        [
+         270
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "L2:L7",
+       "label": "Six guests have not paid",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Lund"
+        ],
+        [
+         "Mbeki"
+        ],
+        [
+         "Tanaka"
+        ],
+        [
+         "Novak"
+        ],
+        [
+         "Silva"
+        ],
+        [
+         "Moreau"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "M2:M4",
+       "label": "Three of them have a cabin",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Lund"
+        ],
+        [
+         "Silva"
+        ],
+        [
+         "Moreau"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "A12: 511",
+      "B12: Moreau",
+      "C12: Cabin",
+      "D12: 1",
+      "E12: 60",
+      "F12: No"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 6: the prize draw",
+     "html": "<p>The campsite gives a free weekend to one of its 11 guests.</p><ol><li>In <strong>H2</strong>, make the places 1 to 11 with SEQUENCE.</li><li>In <strong>J2</strong>, put all the names in a <strong>random order</strong>. The first name wins.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Booking",
+       "B1": "Name",
+       "C1": "Pitch",
+       "D1": "Nights",
+       "E1": "Rate",
+       "F1": "Paid",
+       "A2": "501",
+       "B2": "Ortiz",
+       "C2": "Tent",
+       "D2": "3",
+       "E2": "18",
+       "F2": "Yes",
+       "A3": "502",
+       "B3": "Lund",
+       "C3": "Cabin",
+       "D3": "2",
+       "E3": "60",
+       "F3": "No",
+       "A4": "503",
+       "B4": "Khan",
+       "C4": "Caravan",
+       "D4": "4",
+       "E4": "25",
+       "F4": "Yes",
+       "A5": "504",
+       "B5": "Mbeki",
+       "C5": "Tent",
+       "D5": "2",
+       "E5": "18",
+       "F5": "No",
+       "A6": "505",
+       "B6": "Rossi",
+       "C6": "Cabin",
+       "D6": "5",
+       "E6": "60",
+       "F6": "Yes",
+       "A7": "506",
+       "B7": "Tanaka",
+       "C7": "Tent",
+       "D7": "6",
+       "E7": "18",
+       "F7": "No",
+       "A8": "507",
+       "B8": "Novak",
+       "C8": "Caravan",
+       "D8": "3",
+       "E8": "25",
+       "F8": "No",
+       "A9": "508",
+       "B9": "Silva",
+       "C9": "Cabin",
+       "D9": "3",
+       "E9": "60",
+       "F9": "No",
+       "A10": "509",
+       "B10": "Evans",
+       "C10": "Tent",
+       "D10": "4",
+       "E10": "18",
+       "F10": "Yes",
+       "A11": "510",
+       "B11": "Farah",
+       "C11": "Caravan",
+       "D11": "7",
+       "E11": "25",
+       "F11": "Yes",
+       "A12": "511",
+       "B12": "Moreau",
+       "C12": "Cabin",
+       "D12": "1",
+       "E12": "60",
+       "F12": "No",
+       "H1": "Place",
+       "J1": "Draw"
+      },
+      "cols": 10,
+      "rows": 14,
+      "widths": {
+       "A": 100,
+       "B": 78,
+       "C": 84,
+       "D": 80,
+       "E": 66,
+       "F": 66,
+       "G": 20,
+       "H": 58,
+       "I": 20,
+       "J": 90,
+       "K": 76,
+       "L": 90,
+       "M": 90
+      },
+      "adv": [
+       "tables",
+       "calc",
+       "arrays"
+      ],
+      "bold": [
+       "H1",
+       "J1"
+      ],
+      "tables": {
+       "Bookings": {
+        "box": "A1:F12"
+       }
+      },
+      "filter": {
+       "box": "A1:F12"
+      },
+      "sort": true,
+      "target": [
+       "H2",
+       "J2"
+      ]
+     },
+     "hint": "Sort Bookings[Name] by 11 random numbers. RANDARRAY needs only the number of rows.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "H2",
+       "label": "H2 uses SEQUENCE",
+       "fail": "H2 should use SEQUENCE. It shows {got}.",
+       "name": "SEQUENCE"
+      },
+      {
+       "type": "spills",
+       "cell": "H2:H12",
+       "label": "One formula in H2 fills H2 to H12",
+       "fail": "{got}."
+      },
+      {
+       "type": "values",
+       "cell": "H2:H12",
+       "label": "The places are 1 to 11",
+       "fail": "{got}.",
+       "is": [
+        [
+         1
+        ],
+        [
+         2
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         6
+        ],
+        [
+         7
+        ],
+        [
+         8
+        ],
+        [
+         9
+        ],
+        [
+         10
+        ],
+        [
+         11
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "J2",
+       "label": "J2 uses SORTBY",
+       "fail": "J2 should use SORTBY. It shows {got}.",
+       "name": "SORTBY"
+      },
+      {
+       "type": "uses_function",
+       "cell": "J2",
+       "label": "J2 uses RANDARRAY",
+       "fail": "J2 should use RANDARRAY. It shows {got}.",
+       "name": "RANDARRAY"
+      },
+      {
+       "type": "spills",
+       "cell": "J2:J12",
+       "label": "One formula in J2 fills J2 to J12",
+       "fail": "{got}."
+      },
+      {
+       "type": "each_once",
+       "cell": "J2:J12",
+       "label": "Every guest is in the draw once",
+       "fail": "{got}.",
+       "is": [
+        "Ortiz",
+        "Lund",
+        "Khan",
+        "Mbeki",
+        "Rossi",
+        "Tanaka",
+        "Novak",
+        "Silva",
+        "Evans",
+        "Farah",
+        "Moreau"
+       ]
+      }
+     ],
+     "solution": [
+      "H2: =SEQUENCE(11)",
+      "J2: =SORTBY(Bookings[Name],RANDARRAY(11))"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": true,
+     "html": "<ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do the whole project again in Excel. You need Microsoft 365, Excel 2021, Excel 2024 or Excel for the web.</li><li>Save your file and compare it with the model answer. The prize draw will be different, because it is random.</li></ol>"
+    }
+   ]
+  }
+ ]
+}
