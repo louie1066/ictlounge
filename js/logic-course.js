@@ -337,7 +337,7 @@
   var W = { in: 50, gate: 74, out: 48 }, ROW = 36, TOP = 38, HALF = 30, EDGE = 8, GAP = 22, TRACK = 9;
   function widthOf(p) { return p.type === "in" ? W.in : p.type === "out" ? W.out : W.gate; }
   function midY(p) { return TOP + p.row * ROW; }
-  function pinY(p, pin) { return midY(p) + (pin < 0 || pinCount(p) === 1 ? 0 : pin ? 12 : -12); }
+  function pinY(p, pin) { return midY(p) + (pin < 0 || pinCount(p) === 1 ? 0 : pin ? 10 : -10); }
 
   /* The space between two columns is a channel. Every signal that has to change height in a channel gets its own upright line (a track)
      there, so two signals never lie on top of each other. A signal that goes past a column takes a free height between the parts.
@@ -466,7 +466,7 @@
   /* ---------- 6. The board ---------- */
 
   var NS = "http://www.w3.org/2000/svg";
-  // Gate symbols in a 74 x 50 box. The box is cut to x = 6 to 68 and drawn 1.2 times bigger.
+  // Gate symbols in a 74 x 50 box, drawn at the same size as in the simulator.
   var SHAPES = {
     AND:  { body: "M12 5H40A20 20 0 0 1 40 45H12Z", inX: 12, outX: 60, text: 33 },
     NAND: { body: "M10 5H36A20 20 0 0 1 36 45H10Z", inX: 10, outX: 64, bubble: 60, text: 31 },
@@ -498,13 +498,13 @@
 
   // One gate, with its top left corner at 0, 0 and 74 x 60 pixels
   function drawGate(g, type, unnamed) {
-    var sh = SHAPES[type], in1 = svg("g", { transform: "scale(1.2) translate(-6 0)" }, g);
-    (type === "NOT" ? [25] : [15, 35]).forEach(function (y) { svg("line", { x1: 6, y1: y, x2: sh.inX, y2: y, "class": "lg-line" }, in1); });
-    svg("line", { x1: sh.outX, y1: 25, x2: 68, y2: 25, "class": "lg-line" }, in1);
+    var sh = SHAPES[type], in1 = svg("g", { transform: "translate(0 5)" }, g);
+    (type === "NOT" ? [25] : [15, 35]).forEach(function (y) { svg("line", { x1: 0, y1: y, x2: sh.inX, y2: y, "class": "lg-line" }, in1); });
+    svg("line", { x1: sh.outX, y1: 25, x2: 74, y2: 25, "class": "lg-line" }, in1);
     if (sh.extra) { svg("path", { d: sh.extra, "class": "lg-gate-extra" }, in1); }
     svg("path", { d: sh.body, "class": "lg-gate" }, in1);
     if (sh.bubble) { svg("circle", { cx: sh.bubble, cy: 25, r: 4, "class": "lg-gate" }, in1); }
-    if (!unnamed) { svg("text", { x: (sh.text - 6) * 1.2, y: 34, "class": "lb-label" }, g, type); }
+    if (!unnamed) { svg("text", { x: sh.text, y: 33, "class": "lb-label" }, g, type); }
   }
 
   /* o: { inputs, outputs, gates, circuit, onChange(saved text) }. Returns the board and what the editor needs from it.
@@ -513,7 +513,7 @@
     var c = o.circuit, values = {}, undo = [];
     var picked = null;     // { part: id } or { to, pin } (a wire)
     var pending = null;    // the dot tapped first: { id, pin }. pin -1 is the dot on the right
-    var drag = null, rubber = null, red = null, big = false, zoomed = 1, square = o.wires === "square", over = null, mode = o.mode || "", fixed = !!mode;
+    var drag = null, rubber = null, red = null, big = false, zoomed = 1, autoFit = true, square = o.wires === "square", over = null, mode = o.mode || "", fixed = !!mode;
     o.inputs.forEach(function (n) { values[n] = o.at && o.at[n] ? 1 : 0; });
     function seen(id) { return mode === "plain" || (mode === "predict" && find(c, id).type !== "in") ? null : valueOf(c, id, values); }   // what the learner may see
 
@@ -545,13 +545,13 @@
     var zoomBox = elx("div", "lb-zoom");
     zoomBox.setAttribute("role", "group");
     zoomBox.setAttribute("aria-label", "Zoom");
-    function stepZoom(up) { var l = ZOOMS.filter(function (z) { return up ? z > zoomed + 0.01 : z < zoomed - 0.01; }); if (l.length) { zoomed = up ? l[0] : l[l.length - 1]; render(); } }
+    function stepZoom(up) { var l = ZOOMS.filter(function (z) { return up ? z > zoomed + 0.01 : z < zoomed - 0.01; }); if (l.length) { autoFit = false; zoomed = up ? l[0] : l[l.length - 1]; render(); } }
     var outBtn = button("quiz-button pdf-secondary", "\u2212", function () { stepZoom(false); }), zoomText = elx("span", "lg-zoom-level"), inBtn = button("quiz-button pdf-secondary", "+", function () { stepZoom(true); });
     outBtn.setAttribute("aria-label", "Zoom out");
     inBtn.setAttribute("aria-label", "Zoom in");
     zoomText.setAttribute("aria-live", "polite");
     [outBtn, zoomText, inBtn, button("quiz-button pdf-secondary", "Fit", function () {   // all of the circuit in view
-      zoomed = Math.max(0.5, Math.min(1, frame.clientWidth / map.need));
+      autoFit = true;
       render();
       frame.scrollLeft = 0;
     })].forEach(function (x) { zoomBox.appendChild(x); });
@@ -666,6 +666,7 @@
     function render() {
       var box = frame.clientWidth || 320, key = DOC.activeElement && board.contains(DOC.activeElement) ? DOC.activeElement.getAttribute("data-key") : null;
       map = layout(c, 0);
+      if (autoFit) { zoomed = big ? 1 : Math.max(0.67, Math.min(1, box / map.need)); }   // the whole circuit is in view until the learner zooms
       var zoom = big ? Math.max(1, Math.min(1.6, box / (map.need + 60), (frame.clientHeight - 4) / map.h)) * zoomed : zoomed;
       if (mode === "plain") { zoom = Math.max(0.7, Math.min(1, box / map.need)); }   // a drawing with nothing to tap can shrink a little to fit
       map = layout(c, Math.floor(box / zoom) - (big ? 1 : 0));
@@ -818,7 +819,7 @@
           tabindex: "0", role: "button", "aria-pressed": now ? "true" : "false",
           "aria-label": upper(partName(p)) + ", " + dotName(p, pin) + ", " + (w ? "joined to " + partName(find(c, w.from)) : joined ? "joined" : "no wire") }, board);
         svg("rect", { x: pin < 0 ? x - inner : x - gap, y: two && pin ? y - 12 : y - 22, width: inner + gap, height: two ? 34 : 44, "class": "lb-hit" }, g);
-        svg("circle", { cx: x, cy: y, r: now ? 7 : 5 }, g);
+        svg("circle", { cx: x, cy: y, r: now ? 6 : 4 }, g);
       }
     }
 

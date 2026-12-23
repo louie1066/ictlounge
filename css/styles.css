@@ -9716,7 +9716,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-part--gate { cursor: grab; touch-action: none; }
 .lb-part--in, .lb-part--in .lg-switch { cursor: pointer; }
 .lb-body, .lb-hit { fill: transparent; }
-.lb-label { font: 700 12px Consolas, monospace; fill: var(--text); text-anchor: middle; pointer-events: none; }
+.lb-label { font: 700 10px Consolas, monospace; fill: var(--text-muted); text-anchor: middle; pointer-events: none; }
 .lb-part:focus-visible :is(.lb-body, .lg-select-box) { fill: none; stroke: var(--focus); stroke-width: 3; stroke-dasharray: none; }
 .lb-red { fill: none; stroke: #dc2626; stroke-width: 2.5; }
 :root[data-theme="dark"] .lb-red { stroke: #f87171; }
@@ -9728,7 +9728,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 :root[data-theme="dark"] .lb-join { fill: #94a3b8; }
 :root[data-theme="dark"] .lb-join.lg-on { fill: #4ade80; }
 .lb-dot { cursor: crosshair; touch-action: none; outline: none; }
-.lb-dot circle { fill: var(--text); stroke: var(--text); stroke-width: 2; pointer-events: none; }
+.lb-dot circle { fill: var(--text); stroke: var(--text); stroke-width: 1.5; pointer-events: none; }
 .lb-dot.is-free circle { fill: var(--surface); }
 .lb-from .lb-dot--in circle, .lb-to .lb-dot--out circle { fill: #bfdbfe; stroke: #2563eb; stroke-width: 3; }
 .lb-dot.is-now circle { fill: #2563eb; stroke: #2563eb; }
@@ -9749,7 +9749,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-proof .lesson-table { width: auto; min-width: 0; margin: 8px 0 0; }
 .lb-proof :is(th, td) { width: 3.2rem; padding: 6px 8px; text-align: center; }
 .lb--full .lb-frame { height: calc(100dvh - 21rem); min-height: 230px; overflow: auto; }
-@media (max-width: 767.98px) { .lb-add { flex: 1 1 0; padding: 2px 4px; gap: 3px; font-size: 0.95rem; } .lb-tools .pc-submit { flex: 1 1 auto; } .lb-zoom { margin-left: 0; } }
+@media (max-width: 767.98px) { .lb-add { flex: 1 1 0; padding: 2px 4px; gap: 3px; font-size: 0.95rem; } .lb-tools .pc-submit { flex: 1 1 auto; } .lb-zoom { margin-left: 0; gap: 4px; } .lb-edit { gap: 6px; } .lb-edit .quiz-button { min-width: 44px; padding-left: 8px; padding-right: 8px; } .lb .lg-zoom-level { min-width: 2.8rem; } }
 
 /* Circuits in lessons and notes, and the truth table to fill in */
 .lb-live { margin: 14px 0; }
@@ -9790,9 +9790,9 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-glitch.is-caught { border-style: solid; border-color: #16a34a; }
 @media print { .lbs { display: none; } }
 .lb-revealed { margin: 10px 0; }
-/* Course gate symbols: smooth joins, round ends and a soft shadow. The Logic Gate Simulator keeps its own look. */
+/* Course gate symbols: the simulator's line weight, with smooth joins and round ends. */
 .lb .lg-gate, .lb .lg-gate-extra, .lb .lg-line { stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; shape-rendering: geometricPrecision; }
-.lb .lg-gate { filter: drop-shadow(0 1.5px 1.5px rgb(15 23 42 / 0.22)); }
+.lb .pc-reset-row { justify-content: flex-start; }   /* clear of the floating notes button */
 .lb-mystery { font: 700 28px Consolas, monospace; fill: var(--text); text-anchor: middle; pointer-events: none; }
 .lb-table-how { margin: 0 0 10px; }
 /* Working columns P, Q, R (Section 2 on): between the inputs and X, and the same letter at the gate's output */
