@@ -17,9 +17,18 @@
 <button type="button" class="c3-btn" data-do="full" aria-pressed="false">Full screen</button>
 <input type="file" data-file accept=".json,application/json" hidden>
 </div>
-<div class="c3-shapes" data-shapes role="group" aria-label="Add a shape"></div>
+<div class="c3-shapes" data-shapes role="group" aria-label="Add a shape">
+<button type="button" class="c3-shape" data-drawstart hidden><svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><path class="c3-pen-line" d="M7 44C12 28 20 50 26 38S36 44 40 36"/><path class="c3-pen-body" d="M30 34L45 12L51 16L36 38L29 41Z"/></svg><span>Free draw</span></button>
+</div>
 <div class="c3-main">
-<div class="c3-bar c3-bar--edit" role="group" aria-label="Change the selected shapes">
+<div class="c3-bar c3-bar--edit" data-drawbar role="group" aria-label="Free draw" hidden>
+<label class="c3-inline">Draw <select data-drawkind><option value="fill">Filled shape</option><option value="line">Line</option></select></label>
+<label class="c3-inline">Thickness (mm) <input type="number" class="c3-short" data-drawwidth value="3" min="0.4" max="50" step="0.5"></label>
+<button type="button" class="c3-btn" data-do="undraw">Undo line</button>
+<button type="button" class="c3-btn" data-do="drawcancel">Cancel</button>
+<button type="button" class="c3-btn c3-btn--main" data-do="drawdone">Done</button>
+</div>
+<div class="c3-bar c3-bar--edit" data-editbar role="group" aria-label="Change the selected shapes">
 <button type="button" class="c3-btn" data-do="hole" aria-pressed="false" disabled>Make a hole</button>
 <button type="button" class="c3-btn" data-do="group" disabled>Group</button>
 <button type="button" class="c3-btn" data-do="ungroup" disabled>Ungroup</button>
@@ -75,6 +84,15 @@
 <li>For raised letters, put the text on top of a shape. For letters that are cut in, make the text a hole, sink it into the shape and group them.</li>
 </ol>
 <p>The <strong>Stencil</strong> font is best for letters cut all the way through, because the middles of letters such as O and A stay joined on.</p>
+
+<h2>How to draw your own shape</h2>
+<ol>
+<li>Press <strong>Free draw</strong>. You now look straight down at the base plate.</li>
+<li>Choose <strong>Filled shape</strong> to draw round the edge of a solid shape. Choose <strong>Line</strong> to draw with a thick pen.</li>
+<li>Draw with the left mouse button or your finger. You can draw more than one line. Press <strong>Undo line</strong> to take the last one away.</li>
+<li>Press <strong>Done</strong>. Your drawing turns into a 3D shape. You can change its height, size and colour, or make it a hole.</li>
+</ol>
+<p>Puppy, Santa and Shark are flat pictures made from coloured parts. Press <strong>Ungroup</strong> to change the parts one by one.</p>
 
 <h2>How to save your work and print it</h2>
 <ul>

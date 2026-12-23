@@ -1,7 +1,7 @@
 /* 3D Designer, part 2: the 3D view (tools/3d-designer.html). Draws the shapes with three.js (js/vendor/three) and turns mouse,
    touch and pen actions into changes. It does not keep the design itself: js/cad-designer.js gives it the shapes and the selection.
    window.CadView(THREE, core, frame, app) where core comes from js/cad-shapes.js, frame is the box on the page, and app has:
-     shapes(), selection() (a Set of ids), step(), pick(id, add), pickMany(ids, add), begin(), live(), end(), say(text).
+     shapes(), selection() (a Set of ids), step(), pick(id, add), drawn(), pickMany(ids, add), begin(), live(), end(), say(text).
    The handles are small page elements placed over the picture, so they stay easy to press on a phone.
    It draws only when something changes, so an open page does not use the battery. */
 (function () {
@@ -44,6 +44,7 @@
       camera.updateMatrixWorld();
       renderer.render(scene, camera);
       placeHandles();
+      paintInk();
     }
     function resize() {
       const w = frame.clientWidth, h = frame.clientHeight;
@@ -326,6 +327,42 @@
       }
     }
 
+    // ---------- Free drawing: lines are drawn on the base plate and shown on top of the picture until Done is pressed ----------
+    let pen = null;                           // { fill, width, strokes: [[x, y], ...] in mm, now: the line being drawn }
+    const NS = "http://www.w3.org/2000/svg", ink = document.createElementNS(NS, "svg");
+    ink.setAttribute("class", "c3-ink");
+    overlay.prepend(ink);
+    function paintInk() {
+      const all = pen ? pen.strokes.concat(pen.now ? [pen.now] : []) : [];
+      while (ink.childNodes.length > all.length) { ink.lastChild.remove(); }
+      while (ink.childNodes.length < all.length) { ink.append(document.createElementNS(NS, "path")); }
+      all.forEach(function (s, i) {
+        const path = ink.childNodes[i], pts = s.map(function (p) { const q = toScreen(V(p[0], p[1], 0)); return q[0].toFixed(1) + " " + q[1].toFixed(1); });
+        path.setAttribute("d", "M" + pts.join("L") + (pts.length === 1 ? "L" + pts[0] : "") + (pen.fill ? "Z" : ""));
+        path.setAttribute("class", pen.fill ? "c3-ink-fill" : "c3-ink-line");
+        path.style.strokeWidth = pen.fill ? "" : Math.max(1.5, pen.width / perPixel(V(s[0][0], s[0][1], 0))) + "px";
+      });
+    }
+    function penPoint(e) {
+      const p = onPlane(aim(e), V(0, 0, 1), V(0, 0, 0));
+      return p && Math.abs(p.x) <= core.LIMIT / 2 && Math.abs(p.y) <= core.LIMIT / 2 ? [p.x, p.y] : null;
+    }
+    function tidyLine(list) {                 // takes out the shake of the hand, then the points that are not needed
+      let s = list;
+      for (let n = 0; n < 2; n++) { s = s.map(function (p, i) { return i && i < s.length - 1 ? [(s[i - 1][0] + 2 * p[0] + s[i + 1][0]) / 4, (s[i - 1][1] + 2 * p[1] + s[i + 1][1]) / 4] : p; }); }
+      const slack = perPixel() * 0.4, keep = new Set([0, s.length - 1]), todo = [[0, s.length - 1]];
+      while (todo.length) {
+        const r = todo.pop(), a = s[r[0]], b = s[r[1]], dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
+        let far = slack, at = -1;
+        for (let i = r[0] + 1; i < r[1]; i++) {
+          const t = l ? core.clamp(((s[i][0] - a[0]) * dx + (s[i][1] - a[1]) * dy) / l, 0, 1) : 0, d = Math.hypot(s[i][0] - a[0] - t * dx, s[i][1] - a[1] - t * dy);
+          if (d > far) { far = d; at = i; }
+        }
+        if (at > 0) { keep.add(at); todo.push([r[0], at], [at, r[1]]); }
+      }
+      return s.filter(function (p, i) { return keep.has(i); });
+    }
+
     // ---------- Moving shapes, turning the view ----------
     const fingers = new Map();
     let pinch = null;
@@ -345,6 +382,14 @@
         if (fingers.size > 2) { return; }
       }
       if (drag) { return; }
+      if (pen && e.button === 0) {
+        const p = penPoint(e);
+        if (!p) { return; }
+        pen.now = [p];
+        drag = { kind: "pen", id: e.pointerId, lastX: e.clientX, lastY: e.clientY };
+        listen(true); draw();
+        return;
+      }
       const free = e.button !== 0, found = free ? null : hit(e);
       drag = { kind: "wait", id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, hit: found, add: e.shiftKey || e.ctrlKey || e.metaKey,
         then: free ? (e.button === 1 || e.shiftKey ? "pan" : "orbit") : found ? "move" : e.pointerType === "mouse" ? "band" : "orbit" };   // left button selects, right button turns the view; a finger turns it
@@ -380,6 +425,11 @@
       if (!drag || drag.id !== e.pointerId) { return; }
       const d = drag;
       if (d.kind === "handle") { d.moved = true; dragHandle(e); return; }
+      if (d.kind === "pen") {
+        const p = penPoint(e);
+        if (p && Math.hypot(e.clientX - d.lastX, e.clientY - d.lastY) >= 2) { pen.now.push(p); d.lastX = e.clientX; d.lastY = e.clientY; draw(); }
+        return;
+      }
       if (d.kind === "wait") {
         if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < (e.pointerType === "touch" ? 8 : 4)) { return; }
         if (d.then === "move") {
@@ -420,6 +470,12 @@
       drag = null; resizing = false;
       tag.hidden = band.hidden = true;
       if (marked.size) { marked.clear(); sync(); }
+      if (d.kind === "pen") {
+        const line = pen.now;
+        pen.now = null;
+        if (!cancelled && (!pen.fill || line.length > 3)) { pen.strokes.push(line.length > 1 ? tidyLine(line) : [line[0], line[0]]); }
+        app.drawn();
+      }
       if (d.kind === "handle" || d.kind === "move") { app.end(); }
       else if (d.kind === "wait" && !cancelled && d.then !== "pan") { if (d.hit || d.then === "orbit" || d.then === "band") { app.pick(d.hit ? d.hit.object.userData.id : null, d.add); } }
       else if (d.kind === "band" && e) {
@@ -460,7 +516,7 @@
         const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 32), new THREE.LineBasicMaterial({ color: 0x10151d, transparent: true, opacity: 0.45 }));
         stage.add(mesh, edges);
         eye.position.set(-0.75, -1.7, 1.35);
-        if (type === "text") { eye.position.set(-0.25, -1.5, 1.9); }
+        if (type === "text" || core.ART[type]) { eye.position.set(-0.25, -1.5, 1.9); }
         eye.position.setLength(big * 2.15);
         eye.lookAt(0, 0, 0);
         renderer.render(stage, eye);
@@ -495,7 +551,10 @@
     canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); app.say("The 3D view stopped for a moment. Your shapes are safe: press Save if it does not come back."); });
     canvas.addEventListener("webglcontextrestored", draw);
 
-    return { sync: sync, draw: draw, resize: resize, setPlate: setPlate, pictures: pictures, fit: function () { fit(); }, reveal: reveal, box: boxFor, boxOfAll: boxOfAll,
+    return { sync: sync,
+      pen: function () { return pen; },
+      startPen: function (fill, width) { pen = { fill: fill, width: width, strokes: [], now: null }; frame.classList.add("c3-drawing"); draw(); },
+      stopPen: function () { pen = null; frame.classList.remove("c3-drawing"); draw(); }, draw: draw, resize: resize, setPlate: setPlate, pictures: pictures, fit: function () { fit(); }, reveal: reveal, box: boxFor, boxOfAll: boxOfAll,
       look: function (name) { cam.turn = VIEWS[name][0]; cam.tilt = VIEWS[name][1]; draw(); },
       zoom: function (k) { cam.far *= k; draw(); },
       inside: function (e) { const b = canvas.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; },

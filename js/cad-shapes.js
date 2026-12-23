@@ -37,9 +37,13 @@
     star: { label: "Star", color: "#f5c211", size: [25, 25, 5], params: { points: 5, inner: 45 }, natural: true,
       fields: [["points", "Points", 3, 24, 1, ""], ["inner", "Inner size", 10, 95, 5, "%"]] },
     heart: { label: "Heart", color: "#e03131", size: [25, 25, 5], params: {}, natural: true, fields: [] },
+    sketch: { label: "Drawing", color: "#7048e8", size: [10, 10, 3], natural: true, unlisted: true, params: { strokes: [], fill: true, width: 3 },
+      fields: [["width", "Line thickness", 0.4, 50, 0.1, "mm"]] },
     text: { label: "Text", color: "#e03131", size: [10, 10, 3], natural: true, fields: [],
       params: { text: "Text", font: "sans", bold: true, italic: false, underline: false, align: "center", spacing: 0, line: 100 } }
   };
+  const ART = window.CadArt || {};         // the flat pictures (js/cad-art.js)
+  const MAX_STROKES = 80, MAX_POINTS = 5000;   // in one drawing
   const FONTS = { sans: "Plain", serif: "Book", rounded: "Rounded", script: "Handwriting", stencil: "Stencil", pixel: "Pixel" };
   const BOLD_FILES = { sans: true, serif: true, rounded: true };   // the other fonts are thickened instead
   const MAX_TEXT = 200;
@@ -181,7 +185,27 @@
         }
         return flat(list);
       }
+      if (type === "sketch") { return sketchSection(p); }
       return textSection(p);
+    }
+
+    // A free drawing. Filled: each line is closed and filled in. Line: a rounded band is drawn along each line.
+    function sketchSection(p) {
+      if (p.fill) {
+        const rings = p.strokes.filter(function (s) { return s.length > 2; }).map(function (s) { return T(CrossSection.nonZero([s])); });
+        // 0.03 mm wider: where a line crosses itself the two sides would touch at one point only, which a printer cannot make
+        return rings.length ? T(T(T(CrossSection.union(rings)).offset(0.03, "Round")).simplify(0.005)) : T(CrossSection.nonZero([]));
+      }
+      const r = p.width / 2, bands = [];
+      p.strokes.forEach(function (s) {
+        for (let i = 1; i < s.length; i++) {
+          const a = Math.atan2(s[i][1] - s[i - 1][1], s[i][0] - s[i - 1][0]), band = [];
+          for (let k = 0; k <= 8; k++) { const t = a - Math.PI / 2 + Math.PI * k / 8; band.push([s[i][0] + r * Math.cos(t), s[i][1] + r * Math.sin(t)]); }
+          for (let k = 0; k <= 8; k++) { const t = a + Math.PI / 2 + Math.PI * k / 8; band.push([s[i - 1][0] + r * Math.cos(t), s[i - 1][1] + r * Math.sin(t)]); }
+          bands.push(band);
+        }
+      });
+      return T(T(T(CrossSection.nonZero(bands)).offset(0.005, "Miter")).simplify(0.005));
     }
 
     // Width and depth of a "natural" shape before it is stretched. Text: 1 = the height of a capital letter.
@@ -285,7 +309,35 @@
     // ---------- Making, grouping and ungrouping ----------
     let next = 1;
     function newId() { return "s" + (next++) + Math.random().toString(36).slice(2, 6); }
+    function sketch(strokes, fill, width, more) {   // a drawing where it was drawn, or null when nothing would be left
+      return scope(function () {
+        const s = sketchSection({ strokes: strokes, fill: fill, width: width });
+        if (s.isEmpty() || s.area() < 0.05) { return null; }
+        const b = s.bounds(), c = [(b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2], m = Object.assign({ name: "Drawing", color: TYPES.sketch.color, bottom: 0, high: 3 }, more);
+        return { id: newId(), name: m.name, type: "sketch", size: [b.max[0] - b.min[0], b.max[1] - b.min[1], m.high], pos: [c[0], c[1], m.bottom + m.high / 2], rot: [0, 0, 0], flip: [1, 1, 1], hole: false, color: m.color,
+          params: { fill: fill, width: width, strokes: strokes.map(function (q) { return q.map(function (v) { return [round3(v[0] - c[0]), round3(v[1] - c[1])]; }); }) } };
+      });
+    }
+    function round3(v) { return Math.round(v * 1000) / 1000; }
+    function picture(name) {               // a flat picture: a group of drawings
+      const art = ART[name], k = art.width / 100;
+      const g = group(art.parts.map(function (p) {
+        const strokes = p[4].map(function (path) {
+          let ring;
+          if (path[0] === "E") {
+            const n = path.slice(2).split(" ").map(Number);
+            ring = ringPoints(40, 1).map(function (v) { return [n[0] + v[0] * n[2], n[1] + v[1] * n[3]]; });
+          } else { ring = outline(path, 0, 0)[0]; }
+          return ring.map(function (v) { return [(v[0] - 50) * k, (50 - v[1]) * k]; });
+        });
+        return sketch(strokes, true, 3, { name: p[0], color: p[1], bottom: p[2], high: p[3] });
+      }));
+      g.name = art.label;
+      g.pos[0] = g.pos[1] = 0;
+      return g;
+    }
     function create(type, params) {
+      if (ART[type]) { return picture(type); }
       const t = TYPES[type], p = Object.assign({}, t.params, params || {}), size = t.size.slice();
       if (t.natural) {
         const n = natural(type, p), k = type === "text" ? 10 : size[0];
@@ -410,7 +462,7 @@
         const solids = [];
         list.forEach(function (o) { if (!o.hole) { placed(o).forEach(function (p) { solids.push(p.m); }); } });
         if (!solids.length) { return null; }
-        const all = join(solids), mesh = all.getMesh(), pos = positions(mesh), tri = mesh.triVerts, box = all.boundingBox(), n = tri.length / 3;
+        const all = T(join(solids).simplify(0.002)), mesh = all.getMesh(), pos = positions(mesh), tri = mesh.triVerts, box = all.boundingBox(), n = tri.length / 3;
         const pieces = all.decompose(), count = pieces.length;
         pieces.forEach(T);
         const data = new DataView(new ArrayBuffer(84 + n * 50)), title = "Made with the Compute Lounge 3D Designer, units mm";
@@ -453,6 +505,16 @@
         const p = o.params || {};
         out.params = Object.assign({}, t.params);
         t.fields.forEach(function (f) { out.params[f[0]] = number(p[f[0]], f[2], f[3], t.params[f[0]]); if (f[4] === 1) { out.params[f[0]] = Math.round(out.params[f[0]]); } });
+        if (o.type === "sketch") {
+          let left = MAX_POINTS;
+          out.params.fill = p.fill !== false;
+          out.params.strokes = (Array.isArray(p.strokes) ? p.strokes : []).slice(0, MAX_STROKES).map(function (s) {
+            const list = (Array.isArray(s) ? s : []).slice(0, left).map(function (v) { return [0, 1].map(function (i) { return number(Array.isArray(v) ? v[i] : 0, -LIMIT, LIMIT, 0); }); });
+            left -= list.length;
+            return list;
+          }).filter(function (s) { return s.length > 1; });
+          if (!natural("sketch", out.params)) { throw new Error("file"); }
+        }
         if (o.type === "text") {
           out.params = { text: String(p.text || "Text").slice(0, MAX_TEXT), font: Object.prototype.hasOwnProperty.call(FONTS, p.font) ? p.font : "sans", bold: p.bold === true, italic: p.italic === true,
             underline: p.underline === true, align: ["left", "center", "right"].indexOf(p.align) < 0 ? "center" : p.align,
@@ -480,7 +542,7 @@
     }
     function countAll(list) { return list.reduce(function (n, o) { return n + 1 + (o.children ? countAll(o.children) : 0); }, 0); }
 
-    return { TYPES: TYPES, FONTS: FONTS, LIMIT: LIMIT, MIN: MIN, MAX_SHAPES: MAX_SHAPES, MAX_TEXT: MAX_TEXT, fonts: fonts, create: create, setParams: setParams,
+    return { TYPES: TYPES, ART: ART, MAX_STROKES: MAX_STROKES, MAX_POINTS: MAX_POINTS, sketch: sketch, FONTS: FONTS, LIMIT: LIMIT, MIN: MIN, MAX_SHAPES: MAX_SHAPES, MAX_TEXT: MAX_TEXT, fonts: fonts, create: create, setParams: setParams,
       natural: natural, group: group, ungroup: ungroup, screenMesh: screenMesh, stl: stl, clean: clean, fontsNeeded: fontsNeeded, missingLetters: missingLetters,
       countAll: countAll, newId: newId, rotation: rotation, angles: angles, mul: mul, apply: apply, clamp: clamp, tidy: tidy };
   };
