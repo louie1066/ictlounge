@@ -2024,6 +2024,7 @@
       var next = list[Math.min(k, list.length - 1)], msg;
       if (wrong) { msg = "Good start! Change the " + (wrong.op === "magic" ? "My move" : "Repeat") + " number to " + wrong.n + "."; next = wrong; }
       else if ((k >= list.length ? g.data.guide : FIRST && k) && (msg = boxHint(have, list))) next = null;      // the big blocks are right: name the box to look in (Code with Pip: before the next big block)
+      else if (FIRST && have.length > k && (p.start || k >= list.length)) { msg = "Look at block " + (k + 1) + " in Pip's code. Tap it to take it away."; next = null; }      // Code with Pip: a wrong or extra block goes first
       else if (k >= list.length) msg = "All the big blocks are there. Check the numbers and the blocks inside, then tap Go.";
       else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" && !g.data.guide ? "If" : next.op === "if" || next.op === "until" || next.n === "number" || next.n && next.op === "magic" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
         (next.n && next.n !== "counter" && next.n !== "number" ? " Make it " + next.n + "." : "") + (next.op !== "if" || g.data.guide ? "" : next.see === "zero" ? " It asks if the power is 0." : " Pip looks " + WAY[next.dir] + ".");
@@ -2206,7 +2207,7 @@
       }).then(function () {
         if (id !== g.runId) return;
         g.light(null);
-        SOUND.pick();
+        (s.oops ? SOUND.oops : SOUND.pick)();        // "oops": this step's program goes wrong on purpose, to show why
         if (after || s.end) g.lessonTell(after || s.end);
       });
     }
