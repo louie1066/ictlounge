@@ -6238,6 +6238,16 @@ html.js .share { display: block; }
 .pc-ask { margin: 12px 0 0; font-size: 1.08rem; font-weight: 700; color: var(--title); }
 .pc-figure { margin: 16px 0; max-width: 560px; }
 .pc-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; }
+/* Logic Gates on wide screens: the lesson picture beside the text (logic-course.js moves it up), and a quiz picture beside its circuit */
+.pc-step--side > .pc-figure { float: right; width: 400px; margin: 0 0 12px 24px; }
+.pc-step--side > :is(aside, pre, table) { display: flow-root; }
+.pc-step--side::after { content: ""; display: block; clear: both; }
+@media (min-width: 1200px) {
+  .pc-step--quiz .lb:has(> .lbs) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 16px; align-items: center; }
+  .pc-step--quiz .lb:has(> .lbs) > * { grid-column: 1; }
+  .pc-step--quiz .lb:has(> .lbs) > .lbs { grid-column: 2; grid-row: 1; width: 100%; margin: 0; }
+  .pc-step--quiz .lb:has(> .lbs) > .lb-frame { grid-row: 1; min-width: 0; }
+}
 
 /* Code shown on the page (examples, quiz code and code with gaps): the dark code colours of the editor. */
 .ce.pc-example, .ce.pc-fill { margin: 14px 0 0; }
