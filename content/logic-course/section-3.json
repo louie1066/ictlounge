@@ -24,6 +24,17 @@
     },
     {
      "type": "learn",
+     "title": "Read the expression in parts",
+     "html": "<p>This is the expression for the speaker: <strong>X = (A OR B) AND (NOT C)</strong>. Do not read it all at once.</p><ol><li><strong>Find the brackets.</strong> There are two parts: (A OR B) and (NOT C).</li><li><strong>Find the gate between them.</strong> It is AND. This is the last gate.</li><li><strong>Say what each part means.</strong> “A or B is on”, and “C is off”.</li></ol><p>Both parts must be true, because the last gate is AND.</p>",
+     "image": {
+      "src": "logic-course/expression-parts-three-gates.svg",
+      "alt": "The expression X = (A OR B) AND (NOT C) with labels. X is the output. A OR B is part 1 and goes in column P. AND is the last gate. NOT C is part 2 and goes in column Q.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
      "title": "One more working column",
      "html": "<p>There are two gates in the middle now. So we need two working columns.</p><!--term--><p>P holds A OR B. Q holds NOT C. Then X is P AND Q.</p>",
      "terms": [
@@ -43,6 +54,23 @@
       {
        "code": "P and Q",
        "say": "Two working columns for three gates"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to write the table",
+     "html": "<p>Write the truth table for <strong>X = (A OR B) AND (NOT C)</strong>. Work on one column at a time, from left to right.</p><ol><li><strong>Headings:</strong> A, B, C, P, Q, X. Fill in the eight input rows.</li><li><strong>Column P:</strong> look at A and B only. P = A OR B.</li><li><strong>Column Q:</strong> look at C only. Q = NOT C.</li><li><strong>Column X:</strong> now cover A, B and C with your hand. Look at P and Q only. X = P AND Q.</li></ol>",
+     "image": {
+      "src": "logic-course/write-a-table-p-q.svg",
+      "alt": "How to write the truth table for X = (A OR B) AND (NOT C) when the eight input rows are there. First P, which is A OR B, and Q, which is NOT C. Last X, which is P AND Q: 0, 0, 1, 0, 1, 0, 1, 0.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Column X",
+       "say": "Use the working columns, not the inputs"
       }
      ]
     },
@@ -549,6 +577,17 @@
       "mode": "plain",
       "table": false
      }
+    },
+    {
+     "type": "learn",
+     "title": "Check your expression",
+     "html": "<p>You wrote an expression. Is it right? Use these four checks.</p><ol><li><strong>Output:</strong> does it start with X = ?</li><li><strong>Gates:</strong> count the gate words. Then count the gates in the drawing. They must match.</li><li><strong>Brackets:</strong> count ( and ). You need the same number of each.</li><li><strong>One row:</strong> choose a row and put in the numbers. Does your expression give the same X as the circuit?</li></ol>",
+     "cheat": [
+      {
+       "code": "Check it",
+       "say": "Output, gates, brackets, one row"
+      }
+     ]
     },
     {
      "type": "learn",
@@ -1088,6 +1127,11 @@
        "say": "What X should be in each row"
       }
      ]
+    },
+    {
+     "type": "learn",
+     "title": "How to write the expected output",
+     "html": "<p>You need the expected output before you test. It comes from the expression, not from the circuit.</p><ol><li>Write the truth table for the expression. Use P and Q.</li><li>Set the switches to row 1. Look at the lamp.</li><li>Is it the same as X in your table? Then go to the next row.</li><li>Is it different? Stop. You found a wrong row.</li></ol>"
     },
     {
      "type": "learn",

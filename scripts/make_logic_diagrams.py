@@ -178,6 +178,125 @@ def fridge(x, y, is_open):
     return p
 
 
+def expression_parts(name, key, title, words, foot, size=52):
+    """A big expression with a coloured box and a label for each part. words: [(text, colour, label lines, "up" or "down")]; a colour of None has no label.
+    foot: [(text, colour)] lines under it."""
+    cw, gap = size * .6, size * .34
+    total = sum(len(w[0]) * cw for w in words) + gap * (len(words) - 1)
+    x, y, parts = 320 - total / 2, 236, [head(title)]
+    for t, col, label, side in words:
+        w = len(t) * cw
+        if col:
+            up, mid = side == "up", x + w / 2
+            parts.append(f'<rect x="{x - 6:.0f}" y="{y - size:.0f}" width="{w + 12:.0f}" height="{size * 1.4:.0f}" rx="8" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>')
+            parts.append(arrow(f"M{mid:.0f} {y - size - 46 if up else y + size * .4 + 46:.0f}V{y - size - 8 if up else y + size * .4 + 8:.0f}", color=col[1], width=3))
+            for k, line in enumerate(label):
+                parts.append(text(round(mid), round((y - size - 56 - (len(label) - 1 - k) * 25) if up else y + size * .4 + 70 + k * 25), line, size=22, bold=k == 0, fill=col[1] if k == 0 else INK))
+        parts.append(text(f"{x:.1f}", y, t, size=size, bold=True, mono=True, anchor="start").replace(" xml:space", f' textLength="{w:.0f}" xml:space'))
+        x += w + gap
+    for k, (t, col) in enumerate(foot):
+        h = 58
+        yy = 474 - (len(foot) - k) * (h + 8)
+        parts += [box(40, yy, 560, h, col), text(320, yy + 38, t, size=25, bold=True)]
+    write(name, ALT[key], parts)
+
+
+def table_stages(name, key, title, expr, work=(), rows_first="", cols=None):
+    """A truth table written in steps, side by side: the headings and inputs, then the working columns, then X. rows_first: "head" shows an empty first step.
+    Eight rows: step 1, the inputs, has its own diagram, so the steps start at 2 and the numbers can be bigger."""
+    n, rows = len(values(expr)[0][0]), len(values(expr))
+    stages = ([("Headings", 0)] if rows_first else []) + ([("Inputs", 1)] if rows < 8 else []) + ([("P" if len(work) == 1 else "P, Q" if len(work) == 2 else "P, Q, R", 2)] if work else []) + [("X", 3)]
+    across, wide = n + len(work) + 1, 640 / len(stages)
+    cw = min(50, (wide - 22) / across)
+    rh = min(46, 300 / (rows + 1))
+    size = round(min(cw * .72, rh * .62, 26))
+    parts = [head(title)]
+    for k, (label, stage) in enumerate(stages):
+        x, y = wide * k + (wide - cw * across) / 2, 128
+        if len(work) > 1:   # the lesson has a step for each column, so no step numbers here
+            parts.append(text(round(wide * k + wide / 2), 96, {1: "Inputs", 2: "Then " + label, 3: "Last, X"}[stage] if rows < 8 or stage > 2 else "First " + label, size=24, bold=True, fill=PURPLE[1]))
+        else:
+            parts += [f'<circle cx="{wide * k + wide / 2 - 58:.0f}" cy="88" r="18" fill="{PURPLE[1]}"/>', text(round(wide * k + wide / 2 - 58), 96, k + (2 if rows == 8 else 1), size=22, bold=True, fill="#ffffff"), text(round(wide * k + wide / 2 - 32), 96, label, size=24, bold=True, anchor="start", fill=PURPLE[1])]
+        done = tt(expr, x, y, cw=cw, rh=rh, size=size, work=work)   # two shapes for each heading and each cell, row by row
+        for r in range(rows + 1):
+            for c in range(across):
+                cell, value = done[2 * (r * across + c)], done[2 * (r * across + c) + 1]
+                kind = 1 if c < n else 2 if c < across - 1 else 3
+                shown = r == 0 or kind <= stage
+                if shown and r and kind == stage:   # the part that this step fills in
+                    cell = re.sub(r'fill="[^"]+"', 'fill="#fef3c7"', cell, count=1)
+                elif not r and not stage:
+                    cell = re.sub(r'fill="[^"]+"', 'fill="#fef3c7"', cell, count=1)
+                elif r and not shown:
+                    cell = re.sub(r'fill="[^"]+"', 'fill="#ffffff"', cell, count=1)
+                parts += [cell, value if shown else ""]
+    low = 128 + rh * (rows + 1)
+    return parts, low
+
+
+def section_1_expressions():
+    """Expressions and truth tables, step by step (23 Dec 2026)."""
+    note = lambda y, *lines: [text(320, y + k * 30, t, size=22, bold=k == 0, fill=PURPLE[1] if k == 0 else INK) for k, t in enumerate(lines)]
+    expression_parts("expression-parts-not", "parts-not", "The parts of an expression", [("X", AMBER, ["Output", "comes first"], "up"), ("=", GREY, ["Equals", "say \u201cis\u201d"], "down"), ("NOT", PURPLE, ["Gate", "the rule"], "up"), ("A", BLUE, ["Input", "1 or 0"], "down")],
+                     [("X is the opposite of A.", GREEN)], 64)
+    expression_parts("expression-parts-and", "parts-and", "The gate goes between two inputs", [("X", AMBER, ["Output"], "up"), ("=", GREY, ["\u201cis\u201d"], "down"), ("A", BLUE, ["Input 1"], "up"), ("AND", PURPLE, ["Gate"], "down"), ("B", BLUE, ["Input 2"], "up")],
+                     [("X is 1 only when A and B are both 1.", GREEN)], 60)
+    p, low = table_stages("", "", "Write a truth table in three steps", "NOT A", rows_first="head")
+    write("write-a-table-not", ALT["write-not"], p + note(low + 62, "Yellow boxes show what you write in each step.", "1. The letters: input first, output last.", "2. Every input: 0 and 1.", "3. The output: the opposite of A."))
+    p, low = table_stages("", "", "Write a truth table in three steps", "A AND B", rows_first="head")
+    write("write-a-table-and", ALT["write-and"], p + note(min(low + 44, 390), "Yellow boxes show what you write in each step.", "2. All the inputs: 00, 01, 10, 11.", "3. The output: work out A AND B in each row."))
+
+    # Three ways to show one circuit
+    g, ox, ys = gate("AND", 96, 176, 2.0, sw=3.5)
+    write("three-ways", ALT["three-ways"], [
+        head("Three ways to show one circuit"), box(20, 64, 310, 200, BLUE), text(175, 98, "1. A drawing", size=24, bold=True, fill=BLUE[1]), *g, text(78, ys[0] + 9, "A", size=26, bold=True), text(78, ys[1] + 9, "B", size=26, bold=True), text(ox + 18, 185, "X", size=26, bold=True),
+        box(20, 280, 310, 180, PURPLE), text(175, 314, "2. An expression", size=24, bold=True, fill=PURPLE[1]), text(175, 392, "X = A AND B", size=34, bold=True, mono=True),
+        box(346, 64, 274, 396, GREEN), text(483, 98, "3. A truth table", size=24, bold=True, fill=GREEN[1]), *tt("A AND B", 378, 124, cw=70, rh=56, size=28), text(483, 440, "Every input is there.", size=21)])
+
+    # The parts of a truth table with two inputs
+    x, y, cw, rh = 176, 142, 96, 50
+    write("truth-table-map", ALT["table-map"], [
+        head("The truth table for X = A OR B"), *tt("A OR B", x, y, cw=cw, rh=rh, size=30, marks=(2,)),
+        text(x + cw, 92, "Input columns", size=23, bold=True, fill=BLUE[1]), f'<path d="M{x + 6} 128V112H{x + 2 * cw - 6}V128" fill="none" stroke="{BLUE[1]}" stroke-width="3.5"/>',
+        text(x + 2.5 * cw + 26, 92, "Output column", size=23, bold=True, fill=AMBER[1]), f'<path d="M{x + 2 * cw + 6} 128V112H{x + 3 * cw - 6}V128" fill="none" stroke="{AMBER[1]}" stroke-width="3.5"/>',
+        text(84, y + 34, "Headings", size=23, bold=True, fill=PURPLE[1]), arrow(f"M140 {y + 26}H168", color=PURPLE[1], width=3), text(88, y + 3 * rh + 34, "One row", size=23, bold=True, fill=PURPLE[1]), arrow(f"M140 {y + 3 * rh + 26}H168", color=PURPLE[1], width=3),
+        box(60, 410, 520, 56, AMBER), text(320, 446, "When A is 1 and B is 0, X is 1.", size=25, bold=True)])
+
+
+def section_2_expressions():
+    note = lambda y, *lines: [text(320, y + k * 28, t, size=22, bold=k == 0, fill=PURPLE[1] if k == 0 else INK) for k, t in enumerate(lines)]
+    expression_parts("expression-parts-two-gates", "parts-two", "An expression with two gates", [("X", AMBER, ["Output"], "up"), ("=", None, [], ""), ("NOT", BLUE, ["Second gate"], "down"), ("(A AND B)", PURPLE, ["First gate", "in brackets"], "up")],
+                     [("1. Do the brackets: A AND B", PURPLE), ("2. Then do NOT", BLUE)], 46)
+    p, low = table_stages("", "", "Finish one column, then start the next", "NOT (A AND B)", ["A AND B"])
+    write("write-a-table-p", ALT["write-p"], p + note(low + 44, "Yellow boxes show what you write in each step.", "2. P = A AND B. Look at A and B.", "3. X = NOT P. Look at P only."))
+
+    # Eight rows, one column at a time
+    parts, x, y, cw, rh = [head("Eight rows, one column at a time")], 60, 70, 82, 38
+    for c, letter in enumerate("ABC"):
+        parts += [f'<rect x="{x + c * cw}" y="{y}" width="{cw}" height="{rh}" fill="#e2e8f0" stroke="{LINE}" stroke-width="2"/>', text(x + (c + .5) * cw, y + 28, letter, size=25, bold=True)]
+        for r in range(8):
+            v = r >> (2 - c) & 1
+            parts += [f'<rect x="{x + c * cw}" y="{y + (r + 1) * rh}" width="{cw}" height="{rh}" fill="{"#dcfce7" if v else "#ffffff"}" stroke="{LINE}" stroke-width="2"/>', text(x + (c + .5) * cw, y + (r + 1) * rh + 28, v, size=24, bold=True)]
+    for k, (a, b) in enumerate((("Column A", "four 0s, four 1s"), ("Column B", "two 0s, two 1s, again"), ("Column C", "0, 1, 0, 1, to the end"))):
+        parts += [box(340, 74 + k * 116, 280, 100, (BLUE, GREEN, AMBER)[k]), text(480, 114 + k * 116, a, size=25, bold=True), text(480, 148 + k * 116, b, size=22)]
+    parts.append(text(320, 454, "Check: the first row is 000. The last row is 111.", size=23, bold=True, fill=PURPLE[1]))
+    write("write-eight-rows", ALT["write-eight"], parts)
+    p, low = table_stages("", "", "X = (A AND B) OR C, step by step", "(A AND B) OR C", ["A AND B"])
+    write("write-a-table-eight", ALT["write-eight-x"], p + note(min(low + 26, 454), "2. P = A AND B.  3. X = P OR C."))
+
+
+def section_3_expressions():
+    expression_parts("expression-parts-three-gates", "parts-three", "An expression with three gates", [("X =", AMBER, ["Output"], "down"), ("(A OR B)", PURPLE, ["Part 1", "column P"], "up"), ("AND", BLUE, ["Last gate"], "down"), ("(NOT C)", PURPLE, ["Part 2", "column Q"], "up")],
+                     [("The last gate is AND: both parts must be 1.", GREEN)], 38)
+    p, low = table_stages("", "", "X = (A OR B) AND (NOT C), step by step", "(A OR B) AND (NOT C)", ["A OR B", "NOT C"])
+    write("write-a-table-p-q", ALT["write-pq"], p + [text(320, min(low + 26, 456), "P = A OR B, and Q = NOT C. Then X = P AND Q.", size=22, bold=True, fill=PURPLE[1])])
+
+
+def section_4_expressions():
+    p, low = table_stages("", "", "Four gates, step by step", "(A OR B) AND (NOT (A AND B))", ["A OR B", "A AND B", "NOT (A AND B)"])
+    write("write-a-table-p-q-r", ALT["write-pqr"], p + [text(320, low + 40 + k * 29, t, size=22, bold=True, fill=PURPLE[1]) for k, t in enumerate(("P = A OR B. Q = A AND B. R = NOT Q.", "Then X = P AND R."))])
+
+
 def section_1():
     # 1. On and off
     parts = [head("Off is 0, on is 1")]
@@ -673,6 +792,11 @@ def rocket(x, y, s=1.0):
 
 
 if __name__ == "__main__":
+    import make_logic_section2, make_logic_section3, make_logic_section4   # noqa: E401,F401  (they add their alt text to ALT)
+    for draw in (section_1_expressions, section_2_expressions, section_3_expressions, section_4_expressions):
+        draw()
+    if "new" in sys.argv:   # only the diagrams above
+        sys.exit()
     section_1()
     section_2()
     section_3()

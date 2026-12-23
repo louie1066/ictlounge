@@ -2,7 +2,7 @@
 Key words, Remember boxes and the project were approved by Mark (claude/logic-gates-basic-section2-proposal.md). Helpers, tests and the wording
 rule: see make_logic_section1.py. Diagrams: section_2 in make_logic_diagrams.py. Importing this file adds its key words, Remember points and alt
 text to the lists of Section 1 (Remember boxes 21 to 26), so the notes and diagrams scripts find them in one place."""
-from make_logic_section1 import T, REM, ALT, glitch, img, live, predict, plain, only_table, learn, quiz, true_false, fill, table, build, remember, save
+from make_logic_section1 import T, REM, ALT, glitch, img, live, predict, plain, only_table, learn, quiz, true_false, fill, table, build, write_expr, remember, save
 
 T.update({
     "Working column": {"word": "Working column", "say": "An extra column in a truth table. It holds the output of a gate in the middle of the circuit. We call it P.", "eg": "P = A AND B"},
@@ -18,6 +18,10 @@ REM.update({
     26: ["Find the part of the story that belongs together. Put it in brackets.", "Test all 8 rows before you submit."],
 })
 ALT.update({
+    "parts-two": "The expression X = NOT (A AND B) with labels. X is the output. NOT is the second gate. A AND B is in brackets, and it is the first gate. Below: do the brackets first, then NOT.",
+    "write-p": "How to write the truth table for X = NOT (A AND B) in three steps. Step 1: write the headings A, B, P, X and the four input rows. Step 2: fill in P, which is A AND B: 0, 0, 0, 1. Step 3: fill in X, which is NOT P: 1, 1, 1, 0.",
+    "write-eight": "How to write the inputs of a table with eight rows. Column A is four 0s, then four 1s. Column B is two 0s, then two 1s, and again. Column C is 0, 1, 0, 1 all the way down.",
+    "write-eight-x": "How to write the truth table for X = (A AND B) OR C when the eight input rows are there. Step 2: fill in P, which is A AND B. It is 1 in the last two rows. Step 3: fill in X, which is P OR C: 0, 1, 0, 1, 0, 1, 1, 1.",
     "car-doors": "A car seen from above with its left door closed and its right door open. L is 1 and R is 0. An AND gate gives 0, because both doors are not closed. A NOT gate changes the 0 to 1, so the car beeps and X is 1.",
     "two-gates": "The circuit for X = NOT (A AND B). A and B go into an AND gate. The wire that leaves the AND gate is called P. P goes into a NOT gate, and the NOT gate gives X.",
     "work-column": "A truth table with columns A, B, P and X. P is A AND B, and it gives 0, 0, 0, 1. X is NOT P, and it gives 1, 1, 1, 0. Step 1 is to fill in P from A and B. Step 2 is to fill in X from P.",
@@ -43,8 +47,15 @@ LESSONS = [
     learn("The circuit and the expression", "<p>The output of the AND gate goes into the NOT gate. We call this middle wire <strong>P</strong>.</p>"
           "<p>The logic expression is <strong>X = NOT (A AND B)</strong>. The brackets show the part that comes first.</p>",
           image=img("join-two-gates", "two-gates"), cheat=[{"code": "NOT (A AND B)", "say": "AND first, then NOT"}, {"code": "P", "say": "The wire between two gates"}]),
+    learn("How to write it", "<p>You know how to write an expression with one gate. For two gates, start at the gate next to the inputs.</p>"
+          "<ol><li><strong>Write the first gate.</strong><br><code>A AND B</code></li><li><strong>Put brackets around it.</strong> Now it is one part.<br><code>(A AND B)</code></li><li><strong>Write the next gate.</strong> NOT goes in front of the part.<br><code>NOT (A AND B)</code></li>"
+          "<li><strong>Write the output in front.</strong><br><code>X = NOT (A AND B)</code></li></ol><p>Say: \u201cX is NOT, open bracket, A AND B, close bracket\u201d. It means \u201cnot both\u201d.</p>",
+          image=img("expression-parts-two-gates", "parts-two"), cheat=[{"code": "(A AND B)", "say": "Brackets make one part out of a gate and its inputs"}]),
     learn("A column for P", "<p>It is hard to do two gates in your head. So we write down the middle step.</p><!--term--><p>Now each step uses only one gate.</p>",
           terms=[T["Working column"]], image=img("working-column", "work-column"), cheat=[{"code": "Working column", "say": "Fill in P first, then use P to find X"}]),
+    learn("How to write the table", "<p>Write the truth table for <strong>X = NOT (A AND B)</strong>. Finish one column before you start the next.</p>"
+          "<ol><li><strong>Headings and inputs.</strong> Write A, B, P and X. Fill in 00, 01, 10, 11.</li><li><strong>Column P.</strong> Look at A and B only. Work out A AND B for all four rows.</li>"
+          "<li><strong>Column X.</strong> Now look at P only. Write the opposite of P in every row.</li></ol>", image=img("write-a-table-p", "write-p"), cheat=[{"code": "A, B, P, X", "say": "The order of the headings: inputs, working column, output"}]),
     learn("Worked example: find P, then X", "<p><strong>Question:</strong> X = NOT (A AND B). A is 1 and B is 0. What is X?</p>"
           "<ol><li><strong>Do the first gate.</strong> P = A AND B. That is 1 AND 0, so P is 0.</li><li><strong>Do the next gate.</strong> X = NOT P. That is NOT 0, so X is 1.</li></ol>"
           "<p><strong>Answer:</strong> X = 1.</p>"),
@@ -56,6 +67,7 @@ LESSONS = [
          "The AND gate comes first and gives P. Then the NOT gate changes P to its opposite."),
     table("P is filled in for you. Use it to fill in X.", "NOT (A AND B)", "X is the opposite of P in every row.", work=P_AND, work_given=True),
     table("Now fill in both columns for X = NOT (A AND B).", "NOT (A AND B)", "P is 1 only in the last row. X is the opposite of P, so X is 0 only in the last row.", work=P_AND),
+    write_expr("Write the expression for this circuit. Write the first gate in brackets, then put NOT in front.", "NOT (A AND B)", "The AND gate comes first, so A AND B goes in brackets. NOT comes next. So X = NOT (A AND B).", circuit=plain("NOT (A AND B)")),
     build("Find the mistake: a gate is missing", glitch("Yum! That gate tasted like cheese.") + "<p>This circuit must do <strong>X = NOT (A AND B)</strong>. But every row is wrong.</p>"
           "<ol><li>Read the expression. Which gate is missing?</li><li>Add the gate.</li><li>Join it between the AND gate and X.</li></ol>",
           "NOT (A AND B)", "The first word of the expression is NOT. Is there a NOT gate on the board?", start="A AND B", most=2,
@@ -71,6 +83,8 @@ LESSONS = [
     learn("A NOT on one input", "<p>Look at <strong>X = (NOT A) AND B</strong>. The brackets say: do NOT A first.</p><p>Only input A goes through the NOT gate. B goes straight to the AND gate.</p><p>So here, P = NOT A.</p>",
           circuit=plain("(NOT A) AND B", work=["NOT A"]), cheat=[{"code": "(NOT A) AND B", "say": "NOT on A only, then AND"}]),
     learn("Same gates, different output", "<p>Both circuits have one NOT gate and one AND gate. But the NOT is in a different place.</p><p>Read the two X columns. They are not the same.</p>", image=img("not-in-two-places", "not-place")),
+    learn("Read the brackets aloud", '<p>First find the brackets. Then ask: is NOT inside them, or outside?</p><div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">Expression</th><th scope="col">What it says</th><th scope="col">First gate</th></tr></thead><tbody><tr><td><strong>NOT&nbsp;(A&nbsp;AND&nbsp;B)</strong></td><td>Not both of them</td><td>AND</td></tr><tr><td><strong>(NOT&nbsp;A)&nbsp;AND&nbsp;B</strong></td><td>A is off, and B is on</td><td>NOT, on A</td></tr><tr><td><strong>A&nbsp;AND&nbsp;(NOT&nbsp;B)</strong></td><td>A is on, and B is off</td><td>NOT, on B</td></tr></tbody></table></div><p>When you write an expression, use the same idea. Put brackets around the part that comes first.</p>',
+          cheat=[{"code": "NOT ( ... )", "say": "NOT changes the whole part in the brackets"}, {"code": "(NOT A)", "say": "NOT changes A only"}]),
     learn("Worked example: brackets first", "<p><strong>Question:</strong> X = (NOT A) AND B. A is 0 and B is 1. What is X?</p>"
           "<ol><li><strong>Find the brackets.</strong> They hold NOT A.</li><li><strong>Work them out.</strong> P = NOT 0, so P is 1.</li><li><strong>Do the next gate.</strong> X = P AND B. That is 1 AND 1, so X is 1.</li></ol>"
           "<p><strong>Answer:</strong> X = 1.</p>"),
@@ -81,6 +95,7 @@ LESSONS = [
     fill("Tap the words to finish each line.", ["X = (NOT A) AND B", "P = [[NOT]] A", "X = P [[AND]] B", "Work out the [[brackets]] first."], ["OR", "letters"],
          "The brackets hold NOT A, so P = NOT A. Then P goes into the AND gate with B."),
     table("Fill in both columns for X = (NOT A) AND B.", "(NOT A) AND B", "P is the opposite of A. X is 1 only when P and B are both 1.", work=["NOT A"]),
+    write_expr("Write the expression for this circuit. Look with care: which input does the NOT gate change?", "A AND (NOT B)", "B goes through the NOT gate, so write (NOT B). A goes straight to the AND gate. So X = A AND (NOT B).", circuit=plain("A AND (NOT B)")),
     build("Find the mistake: NOT is in the wrong place", glitch("I moved one little gate. Nobody will see it!") + "<p>This circuit must do <strong>X = (NOT A) AND B</strong>. It has the right gates, but the NOT is in the wrong place.</p>"
           "<ol><li>Tap the NOT gate. Tap <strong>Delete</strong>.</li><li>Add a NOT gate again.</li><li>Join it between A and the AND gate.</li></ol>",
           "(NOT A) AND B", "Only A goes through the NOT gate. The AND gate goes straight to X.", start="NOT (A AND B)", most=2,
@@ -105,6 +120,7 @@ LESSONS = [
     quiz("How many rows of X = NOT (A OR B) give 1?", ["1", "2", "3", "4"], 1, "Only the row 00 gives 1. In the other rows, OR gives 1 and NOT changes it to 0."),
     fill("Tap the words to finish each line.", ["NOT (A OR B): do [[OR]] first.", "A OR (NOT B): do [[NOT]] first.", "NOT (0 OR 0) = [[1]]"], ["AND", "0", "2"],
          "The gate inside the brackets always comes first. NOT (0 OR 0) is NOT 0, and that is 1."),
+    write_expr("Write the expression for this circuit. Start with the part in brackets.", "A OR (NOT B)", "The NOT gate is on B, so write (NOT B). Then OR joins it with A. So X = A OR (NOT B).", circuit=plain("A OR (NOT B)")),
     table("Fill in both columns for X = NOT (A OR B).", "NOT (A OR B)", "P is 0 only in the first row. So X is 1 only in the first row.", work=["A OR B"]),
     table("Fill in both columns for X = A OR (NOT B).", "A OR (NOT B)", "P is the opposite of B. X is 0 only when A is 0 and P is 0.", work=["NOT B"]),
     build("Find the mistake: NOT is on the wrong input", glitch("Two inputs, one NOT. I picked the wrong one for you!") + "<p>This circuit must do <strong>X = A OR (NOT B)</strong>. But the NOT gate is on the wrong input.</p>"
@@ -125,6 +141,10 @@ LESSONS = [
           terms=[T["Binary order"]], image=img("eight-rows", "eight-rows"), cheat=[{"code": "000 to 111", "say": "The 8 rows for three inputs: count from 0 to 7"}]),
     learn("Why does it double?", "<p>Take the 4 rows for A and B. Now add C.</p><p>Each old row becomes two rows. One has C = 0 and one has C = 1.</p><p>So 4 rows become 8 rows.</p>",
           image=img("rows-double", "doubling"), cheat=[{"code": "2, 4, 8", "say": "Rows for 1, 2 and 3 inputs"}]),
+    learn("How to write the eight rows", "<p>You do not need to remember the rows. Fill in one column at a time, from top to bottom.</p>"
+          "<ol><li><strong>Column A:</strong> write four 0s, then four 1s.</li><li><strong>Column B:</strong> write two 0s, then two 1s. Then do it again.</li><li><strong>Column C:</strong> write 0, 1, 0, 1, 0, 1, 0, 1.</li>"
+          "<li><strong>Check:</strong> the first row is 000. The last row is 111. No row is there two times.</li></ol>", image=img("write-eight-rows", "write-eight"),
+          cheat=[{"code": "Column A", "say": "Four 0s, then four 1s"}, {"code": "Column B", "say": "Two 0s, two 1s, two 0s, two 1s"}, {"code": "Column C", "say": "0, 1, 0, 1, all the way down"}]),
     learn("Worked example: three inputs", "<p><strong>Question:</strong> X = (A AND B) AND C. A is 1, B is 1 and C is 0. What is X?</p>"
           "<ol><li><strong>Work out the brackets.</strong> P = 1 AND 1, so P is 1.</li><li><strong>Do the next gate.</strong> X = P AND C. That is 1 AND 0, so X is 0.</li></ol><p><strong>Answer:</strong> X = 0.</p>"),
     learn("Try the switches", "<p>Tap the three switches. Turn the lamp on.</p><p>How many of the eight rows give 1?</p>", circuit=live("(A AND B) AND C", work=P_AND)),
@@ -134,6 +154,7 @@ LESSONS = [
     fill("Tap the words to finish each line.", ["Three inputs make [[8]] rows.", "The first row is [[000]].", "The last row is [[111]]."], ["6", "001", "100"],
          "Count in binary from 000 to 111. That is 0 to 7, which is 8 rows."),
     table("Fill in P and X. The first two rows are done for you.", "(A AND B) AND C", "P is 1 in the last two rows. X is 1 only in the last row, where C is 1 too.", given=2, work=P_AND),
+    write_expr("Write the expression for this circuit. Put the first gate in brackets.", "(A OR B) OR C", "A and B go into the first gate, so write (A OR B). Then the second OR gate joins it with C. So X = (A OR B) OR C.", circuit=plain("(A OR B) OR C")),
     build("Find the mistake: the wrong gate", glitch("Three checks are boring. With my gate, C is enough!") + "<p>This circuit must do <strong>X = (A AND B) AND C</strong>. But the lamp comes on too often.</p>"
           "<ol><li>Tap <strong>C</strong> only. Is the lamp right?</li><li>Find the wrong gate. Delete it.</li><li>Add the right gate and join the wires.</li></ol>",
           "(A AND B) AND C", "All three inputs must be 1. So both gates are the same kind.", start=AB_C, most=2,
@@ -149,6 +170,13 @@ LESSONS = [
           circuit=plain(AB_C, work=P_AND), cheat=[{"code": AB_C, "say": "AND first, then OR"}]),
     learn("Move the brackets", "<p>Now put the brackets around B OR C. The OR gate comes first.</p><p>The letters and the gates are the same. But the output is different.</p>",
           image=img("move-the-brackets", "move"), cheat=[{"code": A_BC, "say": "OR first, then AND"}]),
+    learn("How to write the expression", "<p><strong>Story:</strong> You can play when your homework is done and your room is tidy. Or you can play on a holiday.</p>"
+          "<ol><li><strong>Letters.</strong> A = 1 homework done. B = 1 room tidy. C = 1 holiday.</li><li><strong>Find the two things that belong together.</strong> They are A and B. Put them in brackets with their gate:<br><code>(A AND B)</code></li>"
+          "<li><strong>Add the other gate and the last letter.</strong> The story says \u201cor\u201d:<br><code>(A AND B) OR C</code></li><li><strong>Write the output in front:</strong><br><code>X = (A AND B) OR C</code></li></ol>"
+          "<p>Say: \u201cX is A AND B, in brackets, OR C\u201d.</p>"),
+    learn("How to write the table", "<p>Write the truth table for <strong>X = (A AND B) OR C</strong>.</p>"
+          "<ol><li><strong>Headings:</strong> A, B, C, P, X. Fill in the eight input rows.</li><li><strong>Column P:</strong> look at A and B. Write 1 where both are 1. C does not matter yet.</li>"
+          "<li><strong>Column X:</strong> look at P and C. Write 1 where one of them is 1, or both.</li></ol>", image=img("write-a-table-eight", "write-eight-x")),
     learn("Worked example: AND first", "<p><strong>Question:</strong> X = (A AND B) OR C. A is 0, B is 1 and C is 1. What is X?</p>"
           "<ol><li><strong>Work out the brackets.</strong> P = 0 AND 1, so P is 0.</li><li><strong>Do the next gate.</strong> X = P OR C. That is 0 OR 1, so X is 1.</li></ol><p><strong>Answer:</strong> X = 1.</p>"),
     learn("Worked example: OR first", "<p><strong>Question:</strong> X = A AND (B OR C). The inputs are the same: A is 0, B is 1 and C is 1. What is X?</p>"
@@ -161,6 +189,7 @@ LESSONS = [
          "A AND B is in brackets, so it gives P. Then P goes into the OR gate with C."),
     table("Fill in P and X. The first two rows are done for you.", AB_C, "P is 1 in the last two rows. X is 1 when P is 1, when C is 1, or both.", given=2, work=P_AND),
     table("P is filled in for you. Use A and P to fill in X.", A_BC, "X = A AND P. So X can be 1 only in the last four rows, where A is 1.", work=["B OR C"], work_given=True),
+    write_expr("Write the expression for this circuit. Which gate comes first?", "(A OR B) AND C", "A and B go into the OR gate first, so write (A OR B). Then AND joins it with C. So X = (A OR B) AND C.", circuit=plain("(A OR B) AND C")),
     build("Find the mistake: the brackets moved", glitch("I picked up the brackets and ran. Catch me!") + "<p>This circuit must do <strong>X = (A AND B) OR C</strong>. But it does A AND (B OR C).</p>"
           "<ol><li>Read the brackets. Which gate must come first?</li><li>Delete both gates and start again.</li></ol>",
           AB_C, "A and B go into the AND gate. C goes into the last gate.", start=A_BC, most=2),
@@ -186,6 +215,8 @@ LESSONS = [
             "B OR C is in brackets, so it gives P. Then A AND P gives X."), "title": "Question 9 of 10: fill in the blanks"},
     {**fill("Tap the words to finish each line.", ["Work out the [[brackets]] first.", "Count the rows in [[binary]].", "Each new input [[doubles]] the rows."], ["lamps", "halves"],
             "Brackets show what comes first. Binary order means that you never miss a row."), "title": "Question 10 of 10: fill in the blanks"},
+    write_expr("Read the story. Write the expression for the lock.", CHEST, "The key and the code belong together, so write (K OR C). Then AND joins them with G. So X = (K OR C) AND G.", title="Project: plan the lock",
+               html="<p>A treasure chest opens with the key <strong>or</strong> the code. But the guard must be away too.</p>" + CHEST_KEY, project=True),
     build("Project 1 of 3: the key or the code", "<p>A treasure chest opens with the key <strong>or</strong> the code. But it opens only if the guard is away.</p>"
           "<p>Start with the first part. Build <strong>X = K OR C</strong>.</p>"
           "<ul><li><strong>C</strong> = 1 when the code is right.</li><li><strong>K</strong> = 1 when you have the key.</li></ul>", "K OR C", "One of them is enough. This part needs one gate.", order="KC", project=True),

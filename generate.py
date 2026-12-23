@@ -8354,7 +8354,7 @@ def main():
         write(OUT_DIR / slug / "index.html", render_page(
             template, root="../", title=f"{course['page_title']} | Compute Lounge", description=course["description"],
             nav_active=course["nav"], content=pycourse_index_content(course), path=f"{slug}/",
-            extra_head=pycourse_json_ld(course) + scripts))
+            extra_head=pycourse_json_ld(course) + pc_scripts(course, start=True)))
         paths.append(f"{slug}/")
         page_count += 1
         for section, lesson in pc_lessons(course):

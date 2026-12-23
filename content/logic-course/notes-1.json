@@ -166,7 +166,7 @@
    "id": "not-gate",
    "lesson": "the-not-gate",
    "title": "The NOT gate",
-   "intro": "<p>A <strong>NOT gate</strong> gives the opposite of its input. It changes 0 to 1 and 1 to 0. It is the only gate with one input.</p><p>The <strong>logic expression</strong> is X = NOT A. The symbol is a triangle with a small circle. The circle means “the opposite”.</p>",
+   "intro": "<p>A <strong>NOT gate</strong> gives the opposite of its input. It changes 0 to 1 and 1 to 0. It is the only gate with one input.</p><p>The <strong>logic expression</strong> is X = NOT A. X is the output, = means “is”, NOT is the gate and A is the input. Say: “X is NOT A”.</p><p>The <strong>truth table</strong> has two rows, because A can be 0 or 1. Row 1 says: when A is 0, X is 1. Row 2 says: when A is 1, X is 0.</p><p>The symbol is a triangle with a small circle. The circle means “the opposite”.</p>",
    "terms": [
     {
      "term": "NOT gate",
@@ -357,7 +357,7 @@
    "id": "and-gate",
    "lesson": "the-and-gate",
    "title": "The AND gate",
-   "intro": "<p>An <strong>AND gate</strong> gives 1 only when both inputs are 1. If one input is 0, the output is 0.</p><p>The logic expression is X = A AND B. The symbol has a flat back and a round front.</p>",
+   "intro": "<p>An <strong>AND gate</strong> gives 1 only when both inputs are 1. If one input is 0, the output is 0.</p><p>The logic expression is X = A AND B. The gate word goes between the two inputs.</p><p>The truth table has four rows. Only the last row gives 1. It says: when A is 1 and B is 1, X is 1.</p><p>The symbol has a flat back and a round front.</p>",
    "terms": [
     {
      "term": "AND gate",
@@ -532,7 +532,7 @@
    "id": "or-gate",
    "lesson": "the-or-gate",
    "title": "The OR gate",
-   "intro": "<p>An <strong>OR gate</strong> gives 1 when one input is 1, or both are. It gives 0 only when both inputs are 0.</p><p>The logic expression is X = A OR B. The symbol has a curved back and a pointed front.</p>",
+   "intro": "<p>An <strong>OR gate</strong> gives 1 when one input is 1, or both are. It gives 0 only when both inputs are 0.</p><p>The logic expression is X = A OR B. It means that X is 1 when A is 1, when B is 1, or both.</p><p>The truth table has four rows. Only the first row gives 0. It says: when A is 0 and B is 0, X is 0.</p><p>The symbol has a curved back and a pointed front.</p>",
    "terms": [
     {
      "term": "OR gate",
@@ -700,6 +700,310 @@
       "table": true
      },
      "explain": "<ul class=\"pc-points\"><li>The gate was AND. Rows 01 and 10 were wrong.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "logic-expressions",
+   "lesson": "write-a-logic-expression",
+   "title": "Logic expressions",
+   "intro": "<p>A <strong>logic expression</strong> says what a circuit does in one short line. For example: X = A AND B.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Name</th><th scope=\"col\">What it tells you</th></tr></thead><tbody><tr><td>X</td><td>Output</td><td>The answer. It comes first.</td></tr><tr><td>=</td><td>Equals</td><td>Say “is”. The rule for X comes next.</td></tr><tr><td>A, B</td><td>Inputs</td><td>Letters. Each one stands for 1 or 0.</td></tr><tr><td>AND</td><td>Gate</td><td>The rule, in capital letters.</td></tr></tbody></table></div><p>AND and OR go between two inputs. NOT goes in front of one input.</p><p>To use an expression, put 1 or 0 in place of each letter. When A is 1 and B is 0, X = 1 AND 0. So X = 0.</p>",
+   "steps": [
+    "Write the output and an equals sign: X =",
+    "Write the first input: X = A",
+    "Write the gate word: X = A AND",
+    "Write the second input: X = A AND B",
+    "For NOT, write the gate word first, then the input: X = NOT A"
+   ],
+   "images": [
+    {
+     "src": "logic-course/three-ways.svg",
+     "alt": "Three ways to describe the same AND circuit. 1, a drawing of an AND gate with inputs A and B and output X. 2, the expression X = A AND B. 3, the truth table with column X 0, 0, 0, 1."
+    },
+    {
+     "src": "logic-course/expression-parts-not.svg",
+     "alt": "The expression X = NOT A with a label for each part. X is the output. The equals sign means: is. NOT is the gate. A is the input. Below, the same thing in words: X is the opposite of A."
+    },
+    {
+     "src": "logic-course/expression-parts-and.svg",
+     "alt": "The expression X = A AND B with a label for each part. X is the output. The equals sign means: is. A is the first input. AND is the gate, between the two inputs. B is the second input."
+    }
+   ],
+   "example": {
+    "title": "write an expression from a circuit",
+    "intro": "<p><strong>Question:</strong> Write the expression for this circuit.</p>",
+    "circuit": {
+     "expr": "D AND M",
+     "mode": "plain",
+     "table": false,
+     "unnamed": true
+    },
+    "explain": [
+     "The output is X, so write X =",
+     "A flat back and a round front mean AND.",
+     "The inputs are D and M. The gate word goes between them.",
+     "So the answer is <strong>X = D AND M</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "X = AND A B",
+     "why": "AND goes between its two inputs.",
+     "right": "X = A AND B"
+    },
+    {
+     "wrong": "X = A NOT",
+     "why": "NOT goes in front of its input.",
+     "right": "X = NOT A"
+    },
+    {
+     "wrong": "X = A B",
+     "why": "There is no gate, so there is no rule.",
+     "right": "X = A OR B"
+    }
+   ],
+   "remember": [
+    "An expression starts with the output and an equals sign: X =",
+    "A gate word goes between two inputs: A AND B.",
+    "NOT goes in front of its input: NOT A."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Read the symbol",
+     "task": "<p>Write the expression for this circuit.</p>",
+     "starter": {
+      "write": {
+       "expr": "A OR B"
+      },
+      "circuit": {
+       "expr": "A OR B",
+       "mode": "plain",
+       "table": false,
+       "unnamed": true
+      }
+     },
+     "solution": {
+      "expr": "A OR B",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = A OR B</li><li>The curved back and the pointed front mean OR.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The gym door",
+     "task": "<p>A gym door opens when a card is right <strong>and</strong> the gym is open. C = 1 when the card is right. G = 1 when the gym is open. Write the expression.</p>",
+     "starter": {
+      "write": {
+       "expr": "C AND G"
+      }
+     },
+     "solution": {
+      "expr": "C AND G",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = C AND G</li><li>The word “and” is the gate. It goes between C and G.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "From expression to circuit",
+     "task": "<p>Read X = N OR W. Build its circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "N",
+        "W"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "N OR W"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "N OR W",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>The gate word is OR. Its inputs are N and W.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "truth-tables",
+   "lesson": "read-and-write-truth-tables",
+   "title": "Truth tables",
+   "intro": "<p>A <strong>truth table</strong> tests a circuit with every possible input. The inputs are on the left. The output X is on the right. Each row is one test.</p><p><strong>To read a row</strong>, start with “when” and end with X. The row 1, 0, 1 says: when A is 1 and B is 0, X is 1.</p><p><strong>To find one answer</strong>, look at the input columns first. Find the row with your inputs. Then look across to column X.</p><p><strong>To write a table</strong>, use the steps below.</p>",
+   "terms": [
+    {
+     "term": "Row",
+     "say": "A line that goes across a truth table. Each row is one test of the circuit.",
+     "eg": "A = 0, X = 1"
+    },
+    {
+     "term": "Column",
+     "say": "A line that goes down a truth table. Each column belongs to one letter.",
+     "eg": "Column X holds the outputs"
+    }
+   ],
+   "steps": [
+    "Count the inputs. One input makes 2 rows. Two inputs make 4 rows.",
+    "Write the headings. Inputs first, then X.",
+    "Fill in column A: 0, 0, 1, 1.",
+    "Fill in column B: 0, 1, 0, 1.",
+    "Work out X, one row at a time. Put the inputs into the expression."
+   ],
+   "images": [
+    {
+     "src": "logic-course/truth-table-map.svg",
+     "alt": "The truth table for X = A OR B with labels. The top row holds the headings. Columns A and B are the inputs. Column X is the output. The row 1, 0, 1 is marked and says: when A is 1 and B is 0, X is 1."
+    },
+    {
+     "src": "logic-course/write-a-table-not.svg",
+     "alt": "How to write the truth table for X = NOT A in three steps. Step 1: write the headings A and X. Step 2: write 0 and 1 in column A. Step 3: work out each row, so column X is 1 and 0."
+    },
+    {
+     "src": "logic-course/write-a-table-and.svg",
+     "alt": "How to write the truth table for X = A AND B in three steps. Step 1: write the headings A, B and X. Step 2: write the four rows of inputs, 00, 01, 10 and 11. Step 3: work out column X, which is 0, 0, 0, 1."
+    }
+   ],
+   "example": {
+    "title": "write the table for X = A OR B",
+    "intro": "<p><strong>Question:</strong> Write the truth table for X = A OR B.</p>",
+    "circuit": {
+     "expr": "A OR B",
+     "mode": "table"
+    },
+    "explain": [
+     "There are two inputs, so there are 4 rows: 00, 01, 10, 11.",
+     "Row 1 is 0 OR 0. There is no 1, so X = 0.",
+     "Row 2 is 0 OR 1. There is a 1, so X = 1.",
+     "Row 3 is 1 OR 0. There is a 1, so X = 1.",
+     "Row 4 is 1 OR 1. There is a 1, so X = 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Rows: 00, 01, 11",
+     "why": "Row 10 is missing. Two inputs always make 4 rows.",
+     "right": "Rows: 00, 01, 10, 11"
+    },
+    {
+     "wrong": "Headings: X, A, B",
+     "why": "The output goes last, on the right.",
+     "right": "Headings: A, B, X"
+    }
+   ],
+   "remember": [
+    "The inputs are on the left. The output X is on the right.",
+    "One row is one test. Read it from left to right.",
+    "Write all the input rows first. Then fill in column X."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One input",
+     "task": "<p>Write column X for X = NOT S.</p>",
+     "starter": {
+      "table": {
+       "expr": "NOT S"
+      }
+     },
+     "solution": {
+      "expr": "NOT S",
+      "mode": "table"
+     },
+     "explain": "<ul class=\"pc-points\"><li>There is one input, so there are 2 rows.</li><li>X is the opposite of S.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two inputs",
+     "task": "<p>Write column X for X = H OR L. Work out one row at a time.</p>",
+     "starter": {
+      "table": {
+       "expr": "H OR L"
+      }
+     },
+     "solution": {
+      "expr": "H OR L",
+      "mode": "table"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Only the first row has no 1 in it. So only the first row gives 0.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Read the table",
+     "task": "<p>Read this truth table. Build a circuit that gives the same output.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "A AND B"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ],
+      "circuit": {
+       "expr": "A AND B",
+       "mode": "table"
+      }
+     },
+     "solution": {
+      "expr": "A AND B",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>X is 1 in only one row. It says: when A is 1 and B is 1, X is 1.</li></ul>"
     }
    ]
   },

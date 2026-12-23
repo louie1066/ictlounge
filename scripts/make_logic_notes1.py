@@ -46,8 +46,13 @@ def write_in(level, title, text, expr, *explain, **more):
     return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": plain(expr, table=True, **({"work": more["work"]} if more.get("work") else {})), "explain": points(f"X = {expr}", *explain)}
 
 
+def table_html(heads, *rows):
+    return ('<div class="table-wrap"><table class="lesson-table"><thead><tr>' + "".join(f'<th scope="col">{h}</th>' for h in heads) + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div>")
+
+
 def save_notes(number, title, summary, concepts, folder=LC):
-    (folder / f"notes-{number}.json").write_text(json.dumps({"title": title, "summary": summary, "concepts": concepts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (LC / f"notes-{number}.json").write_text(json.dumps({"title": title, "summary": summary, "concepts": concepts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"notes {number}: {len(concepts)} parts, {sum(len(c['practice']) for c in concepts)} practice tasks")
 
 
@@ -69,7 +74,8 @@ CONCEPTS = [
     board("Challenge", "Other letters", "The input can have any letter. Join door switch D to lamp X.", "D", "The letter is only a name. It helps you remember what the input is.", gates=())]},
  {"id": "not-gate", "lesson": "the-not-gate", "title": "The NOT gate",
   "intro": "<p>A <strong>NOT gate</strong> gives the opposite of its input. It changes 0 to 1 and 1 to 0. It is the only gate with one input.</p>"
-           "<p>The <strong>logic expression</strong> is X = NOT A. The symbol is a triangle with a small circle. The circle means \u201cthe opposite\u201d.</p>",
+           "<p>The <strong>logic expression</strong> is X = NOT A. X is the output, = means \u201cis\u201d, NOT is the gate and A is the input. Say: \u201cX is NOT A\u201d.</p>"
+           "<p>The <strong>truth table</strong> has two rows, because A can be 0 or 1. Row 1 says: when A is 0, X is 1. Row 2 says: when A is 1, X is 0.</p><p>The symbol is a triangle with a small circle. The circle means \u201cthe opposite\u201d.</p>",
   "terms": terms("NOT gate", "Logic expression", "Truth table"),
   "circuit": plain("NOT A", table=True),
   "steps": ["Read the input.", "Change it to the opposite.", "Write the answer in column X."],
@@ -87,7 +93,7 @@ CONCEPTS = [
           "Two NOT gates turn the signal back to how it was.", "So three NOT gates do the same as one.", start="NOT (NOT (NOT A))")]},
  {"id": "and-gate", "lesson": "the-and-gate", "title": "The AND gate",
   "intro": "<p>An <strong>AND gate</strong> gives 1 only when both inputs are 1. If one input is 0, the output is 0.</p>"
-           "<p>The logic expression is X = A AND B. The symbol has a flat back and a round front.</p>",
+           "<p>The logic expression is X = A AND B. The gate word goes between the two inputs.</p><p>The truth table has four rows. Only the last row gives 1. It says: when A is 1 and B is 1, X is 1.</p><p>The symbol has a flat back and a round front.</p>",
   "terms": terms("AND gate"),
   "circuit": plain("A AND B", table=True),
   "steps": ["Write the inputs in order: 00, 01, 10, 11.", "Look at one row at a time.", "Ask: are both inputs 1?", "Write 1 for yes and 0 for no."],
@@ -104,7 +110,7 @@ CONCEPTS = [
           "The NOT gate changed every output to the opposite.", "Delete it and join the AND gate to X.", start="NOT (A AND B)")]},
  {"id": "or-gate", "lesson": "the-or-gate", "title": "The OR gate",
   "intro": "<p>An <strong>OR gate</strong> gives 1 when one input is 1, or both are. It gives 0 only when both inputs are 0.</p>"
-           "<p>The logic expression is X = A OR B. The symbol has a curved back and a pointed front.</p>",
+           "<p>The logic expression is X = A OR B. It means that X is 1 when A is 1, when B is 1, or both.</p><p>The truth table has four rows. Only the first row gives 0. It says: when A is 0 and B is 0, X is 0.</p><p>The symbol has a curved back and a pointed front.</p>",
   "terms": terms("OR gate"),
   "circuit": plain("A OR B", table=True),
   "steps": ["Write the inputs in order: 00, 01, 10, 11.", "Look at one row at a time.", "Ask: is there a 1 in this row?", "Write 1 for yes and 0 for no."],
@@ -118,6 +124,38 @@ CONCEPTS = [
     fill_in("Easy", "The OR table", "Fill in the truth table for X = A OR B.", "A OR B", "Every row with a 1 in it gives 1."),
     board("Medium", "The phone", "A phone buzzes when there is a call <strong>or</strong> a message. C = 1 for a call. M = 1 for a message. Build the circuit.", "C OR M", "One of them is enough, so use OR."),
     board("Challenge", "The wrong gate", "This circuit must do X = A OR B. Test it, find the mistake and fix it.", "A OR B", "The gate was AND. Rows 01 and 10 were wrong.", start="A AND B")]},
+ {"id": "logic-expressions", "lesson": "write-a-logic-expression", "title": "Logic expressions",
+  "intro": "<p>A <strong>logic expression</strong> says what a circuit does in one short line. For example: X = A AND B.</p>"
+           + table_html(("Part", "Name", "What it tells you"), ("X", "Output", "The answer. It comes first."), ("=", "Equals", "Say \u201cis\u201d. The rule for X comes next."), ("A, B", "Inputs", "Letters. Each one stands for 1 or 0."), ("AND", "Gate", "The rule, in capital letters."))
+           + "<p>AND and OR go between two inputs. NOT goes in front of one input.</p><p>To use an expression, put 1 or 0 in place of each letter. When A is 1 and B is 0, X = 1 AND 0. So X = 0.</p>",
+  "steps": ["Write the output and an equals sign: X =", "Write the first input: X = A", "Write the gate word: X = A AND", "Write the second input: X = A AND B", "For NOT, write the gate word first, then the input: X = NOT A"],
+  "images": [im("three-ways", "three-ways"), im("expression-parts-not", "parts-not"), im("expression-parts-and", "parts-and")],
+  "example": {"title": "write an expression from a circuit", "intro": "<p><strong>Question:</strong> Write the expression for this circuit.</p>", "circuit": plain("D AND M", unnamed=True),
+              "explain": ["The output is X, so write X =", "A flat back and a round front mean AND.", "The inputs are D and M. The gate word goes between them.", "So the answer is <strong>X = D AND M</strong>."]},
+  "mistakes": [{"wrong": "X = AND A B", "why": "AND goes between its two inputs.", "right": "X = A AND B"}, {"wrong": "X = A NOT", "why": "NOT goes in front of its input.", "right": "X = NOT A"},
+               {"wrong": "X = A B", "why": "There is no gate, so there is no rule.", "right": "X = A OR B"}],
+  "remember": REM[15],
+  "practice": [
+    write_in("Easy", "Read the symbol", "Write the expression for this circuit.", "A OR B", "The curved back and the pointed front mean OR.", circuit=plain("A OR B", unnamed=True)),
+    write_in("Medium", "The gym door", "A gym door opens when a card is right <strong>and</strong> the gym is open. C = 1 when the card is right. G = 1 when the gym is open. Write the expression.", "C AND G", "The word \u201cand\u201d is the gate. It goes between C and G."),
+    board("Challenge", "From expression to circuit", "Read X = N OR W. Build its circuit.", "N OR W", "The gate word is OR. Its inputs are N and W.")]},
+ {"id": "truth-tables", "lesson": "read-and-write-truth-tables", "title": "Truth tables",
+  "intro": "<p>A <strong>truth table</strong> tests a circuit with every possible input. The inputs are on the left. The output X is on the right. Each row is one test.</p>"
+           "<p><strong>To read a row</strong>, start with \u201cwhen\u201d and end with X. The row 1, 0, 1 says: when A is 1 and B is 0, X is 1.</p>"
+           "<p><strong>To find one answer</strong>, look at the input columns first. Find the row with your inputs. Then look across to column X.</p>"
+           "<p><strong>To write a table</strong>, use the steps below.</p>",
+  "terms": terms("Row", "Column"),
+  "steps": ["Count the inputs. One input makes 2 rows. Two inputs make 4 rows.", "Write the headings. Inputs first, then X.", "Fill in column A: 0, 0, 1, 1.", "Fill in column B: 0, 1, 0, 1.", "Work out X, one row at a time. Put the inputs into the expression."],
+  "images": [im("truth-table-map", "table-map"), im("write-a-table-not", "write-not"), im("write-a-table-and", "write-and")],
+  "example": {"title": "write the table for X = A OR B", "intro": "<p><strong>Question:</strong> Write the truth table for X = A OR B.</p>", "circuit": only_table("A OR B"),
+              "explain": ["There are two inputs, so there are 4 rows: 00, 01, 10, 11.", "Row 1 is 0 OR 0. There is no 1, so X = 0.", "Row 2 is 0 OR 1. There is a 1, so X = 1.", "Row 3 is 1 OR 0. There is a 1, so X = 1.", "Row 4 is 1 OR 1. There is a 1, so X = 1."]},
+  "mistakes": [{"wrong": "Rows: 00, 01, 11", "why": "Row 10 is missing. Two inputs always make 4 rows.", "right": "Rows: 00, 01, 10, 11"},
+               {"wrong": "Headings: X, A, B", "why": "The output goes last, on the right.", "right": "Headings: A, B, X"}],
+  "remember": REM[16],
+  "practice": [
+    fill_in("Easy", "One input", "Write column X for X = NOT S.", "NOT S", "There is one input, so there are 2 rows.", "X is the opposite of S."),
+    fill_in("Medium", "Two inputs", "Write column X for X = H OR L. Work out one row at a time.", "H OR L", "Only the first row has no 1 in it. So only the first row gives 0."),
+    board("Challenge", "Read the table", "Read this truth table. Build a circuit that gives the same output.", "A AND B", "X is 1 in only one row. It says: when A is 1 and B is 1, X is 1.", circuit=only_table("A AND B"))]},
  {"id": "choose-the-gate", "lesson": "which-gate-is-it", "title": "Choose the right gate",
   "intro": "<p>You can recognise a gate in three ways: from its <strong>symbol</strong>, from its <strong>truth table</strong>, or from a <strong>story</strong>.</p>"
            "<p>In a story, look for the words \u201cand\u201d, \u201cor\u201d and \u201cnot\u201d.</p>",
