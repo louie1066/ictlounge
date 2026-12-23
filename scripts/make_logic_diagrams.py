@@ -10,13 +10,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_html_diagrams import INK, LINE, GREY, BLUE, PURPLE, GREEN, AMBER, RED, WHITE, svg, text as _text, box, arrow   # noqa: E402
-from make_logic_section1 import ALT, tree, values   # noqa: E402
+from make_logic_section1 import ALT, run, tree, values   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "logic-course"
 ON, OFF = "#16a34a", "#94a3b8"
 LAMP = ("#facc15", "#a16207")
 # The shapes in js/logic-gates.js and js/logic-course.js, in a 74 x 50 box: body, where the inputs meet it, where the output leaves, the small circle
-SHAPES = {"AND": ("M12 5H40A20 20 0 0 1 40 45H12Z", 12, 60, None), "OR": ("M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z", 14.5, 62, None), "NOT": ("M14 6L52 25L14 44Z", 14, 60, 56)}
+SHAPES = {"AND": ("M12 5H40A20 20 0 0 1 40 45H12Z", 12, 60, None), "OR": ("M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z", 14.5, 62, None), "NOT": ("M14 6L52 25L14 44Z", 14, 60, 56),
+          "NAND": ("M10 5H36A20 20 0 0 1 36 45H10Z", 10, 64, 60), "NOR": ("M9 5C17 16 17 34 9 45H24C39 45 50 37 56 25C50 13 39 5 24 5Z", 13.5, 64, 60),
+          "XOR": ("M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z", 14.5, 64, None)}   # XOR: the last part is the extra line at its back
 
 
 def text(x, y, s, **more):
@@ -36,7 +38,7 @@ def gate(kind, x, y, s=2.4, name=True, sw=3, fill="#ffffff", ink=INK, lead=14):
     if bub:
         parts.append(f'<circle cx="{ox + bub * s:.1f}" cy="{y}" r="{4 * s:.1f}" fill="{fill}" stroke="{ink}" stroke-width="{sw}"/>')
     if name:
-        parts.append(text(ox + {"AND": 34, "OR": 35, "NOT": 27}[kind] * s, y + 3.4 * s, kind, size=round(9.5 * s), bold=True))
+        parts.append(text(ox + {"AND": 34, "OR": 35, "NOT": 27, "NAND": 31, "NOR": 32, "XOR": 40}[kind] * s, y + 3.4 * s, kind, size=round(9.5 * s), bold=True))
     return parts, ox + (74 + lead - 12) * s, [ty + k * s for k in ys]
 
 
@@ -69,7 +71,7 @@ def bit(x, y, v, r=20):
 def tt(expr, x, y, cw=62, rh=44, size=24, marks=(), blank=False, work=()):
     """A truth table with its top left corner at x, y. marks: rows to colour. work: the expressions of working columns P, Q, R."""
     rows = values(expr)
-    mid = [[int(bool(eval(re.sub(r"\b(AND|OR|NOT)\b", lambda m: m.group(1).lower(), w), {}, v))) for w in work] for v, _ in rows]
+    mid = [[run(tree(w), v) for w in work] for v, _ in rows]
     names = list(rows[0][0]) + list("PQR"[:len(work)]) + ["X"]
     is_work = lambda k: len(rows[0][0]) <= k < len(names) - 1
     out = []
@@ -158,9 +160,9 @@ def head(s):
     return text(320, 42, s, size=27, bold=True)
 
 
-def write(name, title, parts):
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{name}.svg").write_text(svg(title, [p for p in parts if p]), encoding="utf-8")
+def write(name, title, parts, folder=OUT):
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{name}.svg").write_text(svg(title, [p for p in parts if p]), encoding="utf-8")
     print("wrote", name)
 
 

@@ -125,7 +125,7 @@ def sheet_html(q, done):
     words = "".join(f'<li>{a} {line(o[0], done, f"{max(4, len(o[0]) * .8):.0f}rem")}{" " if b[0].isalpha() else ""}{b}</li>' for a, b, o in q["words"])
     stories = ""
     for k, (story, means, expr) in enumerate(q["stories"]):
-        kind = next(g for g in ("AND", "OR", "NOT") if g in expr.split() or "(" in expr)
+        kind = next(g for g in ("AND", "OR", "NOT", "NAND", "NOR", "XOR") if g in expr.split() or "(" in expr)
         ins = [x for x in expr.split() if x != kind]
         drawn = drawing(expr, 250) if "(" in expr else symbol(kind, True, *(ins + [""])[:2], "X")
         stories += (f'<div class="story"><p><b>{"abc"[k]}</b> {story} {" ".join(m.replace(" = ", "&nbsp;=&nbsp;") for m in means)}</p><div class="two"><div>Expression: {line("X = " + expr, done, "15.5rem" if len(expr) > 17 else "11rem")}</div>'
@@ -144,11 +144,11 @@ CSS = '''@page{size:A4;margin:14mm 15mm}body{font:15px/1.45 Arial,Helvetica,sans
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.draw{border:1.5px solid #9ca3af;border-radius:6px;height:112px;padding:6px}small{color:#4b5563;font-size:13px}.foot{margin-top:18px;font-size:13px;color:#4b5563}'''
 
 
-def page(number, title, body, done):
+def page(number, title, body, done, course="Logic Gates Basic"):
     name = "" if done else '<div class="top"><div>Name: <span class="line" style="width:16rem">&nbsp;</span></div><div>Date: <span class="line" style="width:9rem">&nbsp;</span></div></div>'
     kind = "Answers" if done else "Worksheet"
-    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Logic Gates Basic, Section {number}: {title}. {kind}</title><style>{CSS}</style></head><body>'
-            f'<h1>Section {number}: {title}. {kind}</h1><div>Logic Gates Basic</div>{name}{body}<p class="foot">Compute Lounge, computelounge.com</p></body></html>')
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{course}, Section {number}: {title}. {kind}</title><style>{CSS}</style></head><body>'
+            f'<h1>Section {number}: {title}. {kind}</h1><div>{course}</div>{name}{body}<p class="foot">Compute Lounge, computelounge.com</p></body></html>')
 
 
 if __name__ == "__main__":

@@ -526,7 +526,7 @@
       var s = svg("svg", { viewBox: "0 0 74 60", "aria-hidden": "true" }, b);
       drawGate(s, type, true);   // the name is beside the symbol
       b.appendChild(elx("span", null, type));
-      b.setAttribute("aria-label", "Add " + (/^[AO]/.test(type) ? "an " : "a ") + type + " gate");
+      b.setAttribute("aria-label", "Add " + (/^[AOX]/.test(type) ? "an " : "a ") + type + " gate");
       bar.appendChild(b);
     });
     var edit = elx("div", "lb-bar lb-edit");
@@ -1458,14 +1458,14 @@
       item.right = function () { return item.get() === right; };
       item.show = function () { item.set(right); };
     }
-    var ABC = "abcdef";
+    var ABC = "abcdef", kinds = q.gates || ["AND", "OR", "NOT"];   // "gates": the gates of this course (Advanced has all six)
 
     var list;
     if (q.names) { list = part("Name each gate", "lb-q-list--symbols"); }
     (q.names || []).forEach(function (gate, k) {
       var item = add(list, ABC[k]), c = item.put(elx("div", "lb-live"));
       c.setAttribute("data-lb-circuit", JSON.stringify({ expr: gate === "NOT" ? "NOT A" : "A " + gate + " B", mode: "plain", unnamed: true }));
-      choices(item, ["AND", "OR", "NOT"], gate);
+      choices(item, kinds, gate);
     });
 
     if (q.match) { list = part("Which expression matches the circuit?", "lb-q-list--wide"); }
@@ -1482,7 +1482,7 @@
       item.put(line.row);
       item.get = function () { return line.input.value; };
       item.set = function (v) { line.input.value = v; };
-      item.right = function () { return !expressionProblem(line.input.value, expr, ["AND", "OR", "NOT"]); };
+      item.right = function () { return !expressionProblem(line.input.value, expr, kinds); };
       item.show = function () { line.input.value = expr; };
     });
 
@@ -1536,14 +1536,14 @@
       item.name += ", the expression";
       item.get = function () { return input.value; };
       item.set = function (v) { input.value = v; };
-      item.right = function () { return !expressionProblem(input.value, s[2], ["AND", "OR", "NOT"]); };
+      item.right = function () { return !expressionProblem(input.value, s[2], kinds); };
       item.show = function () { input.value = s[2]; };
       var two = add(list, "");
       two.box.id = item.box.id + "-circuit";
       two.name = "question " + n + ABC[k] + ", the circuit";
       two.box.setAttribute("aria-label", "Question " + n + ABC[k] + ", the circuit");
       two.box.classList.add("lb-q--more");
-      var bd = buildBoard(two.put(elx("div")), { inputs: ins, outputs: ["X"], gates: ["AND", "OR", "NOT"], circuit: newCircuit(ins, ["X"]), onChange: changed(two) });
+      var bd = buildBoard(two.put(elx("div")), { inputs: ins, outputs: ["X"], gates: kinds, circuit: newCircuit(ins, ["X"]), onChange: changed(two) });
       two.get = function () { var t = write(bd.circuit()); return t === write(newCircuit(ins, ["X"])) ? "" : t; };
       two.set = function (v) { bd.set((v && read(v, ins, ["X"])) || newCircuit(ins, ["X"])); };
       two.right = function () { return !looseEnd(bd.circuit()) && !wrongRow(bd.circuit(), s[2], ins, ["X"]); };
