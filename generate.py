@@ -2257,6 +2257,20 @@ def explore_card(here="", inside="", root="../", sticky=False):
             + "\n".join(groups) + '\n</div>\n')
 
 
+def more_courses_card(here):
+    """The "More courses" card on a coding or office course home page: the courses in the same FOOTER_EXPLORE group (the course
+    being viewed is shown but not linked). It scrolls away; the "Course sections" card under it is the sticky one."""
+    page = f"{here}/index.html"
+    links = next((links for _, links in FOOTER_EXPLORE if any(href == page for _, href in links)), [])
+    if not links:
+        return ""
+    rows = "".join(
+        f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == page
+        else f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in links)
+    return ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="more-courses-title">More courses</h2>\n'
+            f'<ul class="unit-list">{rows}</ul>\n</div>\n')
+
+
 def course_side(key):
     """Right-hand column beside a course landing page (KS3, IGCSE ICT, IGCSE CS): one sticky card, "Explore the Site"
     (the site links). Mark removed the Theory / Practical / Year cards on 19 Dec 2026. The course being viewed is shown but
@@ -2795,15 +2809,30 @@ FOOTER_EXPLORE = [
 ]
 
 
-def static_side(current_slug):
-    """Right-hand column beside a footer page: the footer pages (current one not linked) and the main sections."""
+def jump_card(anchors):
+    """The "Jump to" card on the site map: the FOOTER_EXPLORE groups again, but each link goes to that course or section in the
+    list on this page. anchors: the folders that have a place in the list (id "map-<folder>"); any other link is left out."""
+    groups = []
+    for heading, links in FOOTER_EXPLORE:
+        rows = "".join(f'<li><a href="#map-{href.split("/")[0]}">{esc(label)}</a></li>'
+                       for label, href in links if href.split("/")[0] in anchors)
+        if rows:
+            groups.append(f'<details class="explore-group"{"" if groups else " open"}><summary>{esc(heading)}</summary>'
+                          f'<ul class="unit-list">{rows}</ul></details>')
+    return ('<div class="unit-box news-box news-box--sticky jump-box">\n'
+            '<h2 class="unit-box-title" id="jump-box-title">Jump to</h2>\n' + "\n".join(groups) + '\n</div>\n')
+
+
+def static_side(current_slug, jump=""):
+    """Right-hand column beside a footer page: the footer pages (current one not linked) and the main sections.
+    jump: the site map's "Jump to" card. It is then the sticky card, and the footer pages card above it scrolls away."""
     rows = "".join(
         f'<li><span class="unit-current" aria-current="page">{esc(title)}</span></li>' if slug == current_slug
         else f'<li><a href="{slug}.html">{esc(title)}</a></li>'
         for slug, title, _ in PAGES) + '<li><a href="sitemap.html">Site map</a></li>'
-    return ('<aside class="lesson-side page-side static-side" aria-label="Page menus">\n'
+    return (f'<aside class="lesson-side page-side {"map-side" if jump else "static-side"}" aria-label="Page menus">\n'
             '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="page-box-title">Compute Lounge</h2>\n'
-            f'<ul class="unit-list">{rows}</ul>\n</div>\n{explore_card(root="")}</aside>\n')
+            f'<ul class="unit-list">{rows}</ul>\n</div>\n{jump}{explore_card(root="")}</aside>\n')
 
 
 def static_pages():
@@ -2879,6 +2908,9 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
     if GAMES:
         items = "".join(f'<li><a href="{GAME_VAULT_DIR}/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in GAMES)
         sections.append(f'<li><a href="{GAME_VAULT_DIR}/index.html">{esc(GAME_VAULT_NAME)}</a><ul>{items}</ul></li>')
+    # Each course or section gets an id from its folder (map-news, map-python-course), for the "Jump to" card.
+    anchors = [re.match(r'<li><a href="([^/"]+)/index\.html"', item).group(1) for item in sections]
+    sections = [item.replace("<li>", f'<li id="map-{folder}">', 1) for folder, item in zip(anchors, sections)]
     # Same as the About us and licence pages: one white lesson card holding the whole page.
     return static_card("Site map", (
         '<h1>Site map</h1><p class="lead">Every page on Compute Lounge.</p>'
@@ -2887,7 +2919,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
         f'{page_links}<li><a href="sitemap.html">Site map</a></li></ul>'
         '<h2 class="section-title">Courses and lessons</h2>'
         f'<ul class="sitemap">{"".join(sections)}</ul>\n'
-    ), static_side(None))
+    ), static_side(None, jump_card(anchors)))
 
 
 # ---------- Index and sitemap ----------
@@ -5866,6 +5898,17 @@ def tools_side(current=None):
     return f'<aside class="lesson-side page-side tools-side" aria-label="Tools menus">\n{cards}</aside>\n'
 
 
+def tools_home_side():
+    """Right-hand column on the Tools landing page: "Explore the Site" (scrolls away), then "Tool categories", which jumps to a
+    section of the page and is the sticky card. The jump list is for desktop only (css .jump-box)."""
+    rows = "".join(f'<li><a href="#{anchor}">{esc(title)}</a></li>' for title, anchor, _, _ in tool_categories())
+    return ('<aside class="lesson-side page-side tools-home-side" aria-label="Tools menus">\n'
+            f'{explore_card("tools/index.html")}'
+            '<div class="unit-box news-box news-box--sticky jump-box">\n'
+            '<h2 class="unit-box-title" id="tools-cats-title">Tool categories</h2>\n'
+            f'<ul class="unit-list">{rows}</ul>\n</div>\n</aside>\n')
+
+
 def tool_card(tool):
     """One tool card on the Tools landing page: the same card as a unit on the IGCSE course pages (icon, title, then the one-line description).
     The icon is images/pdf-tools/<tool id>.svg (drawn by scripts/make_pdf_tool_icons.py)."""
@@ -5879,7 +5922,7 @@ def tool_card(tool):
 def tools_index_content():
     """The Tools landing page, built like the course landing pages (course_content): one white card with the breadcrumb, title
     and introduction, then a section for each category with the tool tiles (home page tile style, .course-card--tiles), and
-    the sticky "Explore the Site" card on the right (course_side). The PDF groups sit under one "PDF Tools" section with a
+    the menus on the right (tools_home_side). The PDF groups sit under one "PDF Tools" section with a
     small heading for each group. Each section has an id (#pdf-tools, #number-conversion ...) that the header Tools menu and
     the phone menu link to."""
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
@@ -5903,7 +5946,7 @@ def tools_index_content():
         f'{"".join(sections)}'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
         '</div>\n</article>\n'
-        f'{course_side("tools")}</div>\n'
+        f'{tools_home_side()}</div>\n'
     )
 
 
@@ -7604,6 +7647,7 @@ def pycourse_index_content(course):
         else f'<li><span class="unit-current">{sec["number"]}. {esc(sec["title"])} (coming soon)</span></li>'
         for sec in course["sections"])
     side = (f'<aside class="lesson-side page-side pc-side pc-side--home" aria-label="{esc(course["crumb"])} menu">\n'
+            f'{more_courses_card(course["slug"])}'
             '<div class="unit-box news-box news-box--sticky">\n'
             '<h2 class="unit-box-title" id="pc-side-title">Course sections</h2>\n'
             f'<ul class="unit-list">{side_rows}</ul>\n'

@@ -6736,13 +6736,20 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 /* A new lesson step starts with its progress bar at the top of the screen, under the header (py-course.js). */
 .pc-progress { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
 @media (max-width: 767.98px) { .pc-progress { scroll-margin-top: 16px; } }
-/* The section list is the only card in the column, so it is the sticky one (the site rule makes a first card scroll away).
+/* On lessons the section list is the only card in the column, so it is the sticky one (the site rule makes a first card scroll away).
    2026-12-19: .pc-side covers the course home page and every lesson and Section notes page (HTML, Python, Logo). */
-@media (min-width: 1024px) { .page-side.pc-side > .unit-box:first-child { position: sticky; } }
+@media (min-width: 1024px) { .page-side.pc-side:not(.pc-side--home) > .unit-box:first-child { position: sticky; } }
 @media (max-width: 767.98px) {
   .pc-section[id] { scroll-margin-top: 16px; }
-  .pc-side--home { display: none; }
+  .pc-side--home > .news-box--sticky { display: none; }
 }
+/* 23 Dec 2026: right-hand menus on the course home pages (More courses above Course sections), the Tools landing page and the
+   site map. The last card is the sticky one; the card above it scrolls away. */
+@media (min-width: 1024px) { :root .page-side.tools-home-side > .explore-box:first-child { position: static; } }
+@media (min-width: 768px) { .tools-home-side > .explore-box { display: block; } }
+/* Links that jump down the same page: desktop only, because on phones and tablets the card comes after the whole page. */
+@media (max-width: 1023.98px) { .jump-box { display: none; } }
+.sitemap > li[id] { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
 
 /* Past Paper Question Builder (js/past-paper-finder.js, Teacher tools). Drop boxes, file list and buttons reuse the PDF tool classes. */
 .ppf { display: grid; gap: 24px; }
