@@ -49,6 +49,7 @@
       const w = frame.clientWidth, h = frame.clientHeight;
       if (!w || !h || (w === width && h === height)) { return; }
       width = w; height = h;
+      screenSize.value.set(w, h);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       paint();
@@ -102,6 +103,22 @@
       draw();
     }
 
+    // ---------- The outline round selected shapes ----------
+    // The back of the shape is drawn again a few pixels bigger, so only a rim shows. Two rims (a light one inside a strong one, or
+    // the other way round in dark mode) stand out against every shape colour and the base plate.
+    const screenSize = { value: new THREE.Vector2(1, 1) }, marked = new Set();   // marked: shapes inside the box that is being dragged
+    function rim(pixels, back) {
+      const m = new THREE.MeshBasicMaterial({ side: 1 });                       // 1 = back faces only
+      m.onBeforeCompile = function (s) {
+        s.uniforms.screenSize = screenSize;
+        s.vertexShader = "attribute vec3 outward;\nuniform vec2 screenSize;\n" + s.vertexShader.replace("#include <project_vertex>", "#include <project_vertex>\n" +
+          "vec2 away = (normalMatrix * normalize(outward + vec3(1e-6))).xy;\ngl_Position.xy += away / max(length(away), 0.001) * " + (pixels * 2).toFixed(1) + " / screenSize * gl_Position.w;\ngl_Position.z += " + back.toFixed(5) + " * gl_Position.w;");
+      };
+      m.customProgramCacheKey = function () { return "rim" + pixels; };
+      return m;
+    }
+    const rims = [rim(2.5, 0.0001), rim(6, 0.0004)];
+
     // ---------- Shapes on the screen ----------
     const shown = new Map();                  // id -> { key, group, mesh, edges, built: size when it was built, points }
     function look(o) { return JSON.stringify([o.type, o.params, o.size, o.bsize, o.base, o.flip, o.children, o.color, o.hole]); }
@@ -115,16 +132,18 @@
       }
       g.setAttribute("position", new THREE.BufferAttribute(data.pos, 3));
       g.setAttribute("normal", new THREE.BufferAttribute(data.nor, 3));
+      g.setAttribute("outward", new THREE.BufferAttribute(data.out, 3));
       g.setAttribute("color", new THREE.BufferAttribute(tint, 3));
       const mesh = new THREE.Mesh(g, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 18, specular: 0x222222, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
         transparent: hole, opacity: hole ? 0.42 : 1, depthWrite: !hole }));
       mesh.renderOrder = hole ? 2 : 0;
       return mesh;
     }
-    function drop(entry) { scene.remove(entry.group); entry.group.children.forEach(function (c) { c.geometry.dispose(); c.material.dispose(); }); }
+    function drop(entry) { scene.remove(entry.group); entry.group.children.forEach(function (c) { c.geometry.dispose(); if (rims.indexOf(c.material) < 0) { c.material.dispose(); } }); }
     let resizing = false;
     function sync() {
       const seen = new Set(), chosen = app.selection();
+      rims[0].color.set(dark() ? 0x0b1220 : 0xffffff); rims[1].color.set(dark() ? 0x7df9ff : 0x0b4fd6);
       app.shapes().forEach(function (o) {
         seen.add(o.id);
         let s = shown.get(o.id);
@@ -138,7 +157,8 @@
             s.mesh.userData.id = o.id;
             s.edges = new THREE.LineSegments(data.colors.length < 40000 ? new THREE.EdgesGeometry(s.mesh.geometry, 32) : new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ transparent: true }));
             s.edges.renderOrder = 1;
-            s.group.add(s.mesh, s.edges);
+            s.rims = rims.map(function (m) { return new THREE.Mesh(s.mesh.geometry, m); });
+            s.group.add(s.mesh, s.edges, s.rims[0], s.rims[1]);
           }
           s.group.matrixAutoUpdate = false;
           scene.add(s.group);
@@ -148,7 +168,9 @@
         s.group.matrix.set(R[0][0] * k[0], R[0][1] * k[1], R[0][2] * k[2], o.pos[0], R[1][0] * k[0], R[1][1] * k[1], R[1][2] * k[2], o.pos[1], R[2][0] * k[0], R[2][1] * k[1], R[2][2] * k[2], o.pos[2], 0, 0, 0, 1);
         s.group.matrixWorldNeedsUpdate = true;
         if (s.edges) {
-          const on = chosen.has(o.id);
+          const on = chosen.has(o.id) || marked.has(o.id);
+          s.rims.forEach(function (r) { r.visible = on; });
+          s.mesh.material.emissive.set(on ? 0x2a2a2a : 0x000000);   // a selected shape is also a little brighter
           s.edges.material.color.set(on ? (dark() ? 0x7df9ff : 0x0b4fd6) : 0x10151d);
           s.edges.material.opacity = on ? 1 : o.hole ? 0.55 : 0.4;
         }
@@ -373,6 +395,9 @@
         const b = frame.getBoundingClientRect();
         band.hidden = false;
         band.style.cssText = "left:" + (Math.min(d.x, e.clientX) - b.left) + "px;top:" + (Math.min(d.y, e.clientY) - b.top) + "px;width:" + Math.abs(e.clientX - d.x) + "px;height:" + Math.abs(e.clientY - d.y) + "px";
+        const now = inBand(d, e);          // outline the shapes straight away, before the button is released
+        if (now.length !== marked.size || now.some(function (id) { return !marked.has(id); })) { marked.clear(); now.forEach(function (id) { marked.add(id); }); sync(); }
+        showTag(e, now.length === 1 ? "1 shape" : now.length + " shapes");
       } else if (d.kind === "move") {
         const p = onPlane(aim(e), d.normal, d.at);
         if (p) {
@@ -385,16 +410,20 @@
       }
       d.lastX = e.clientX; d.lastY = e.clientY;
     }
+    function inBand(d, e) {                   // shapes whose middle is inside the box
+      const b = frame.getBoundingClientRect(), x = [d.x - b.left, e.clientX - b.left].sort(function (p, q) { return p - q; }), y = [d.y - b.top, e.clientY - b.top].sort(function (p, q) { return p - q; });
+      return app.shapes().filter(function (o) { const s = toScreen(V(o.pos[0], o.pos[1], o.pos[2])); return s[0] >= x[0] && s[0] <= x[1] && s[1] >= y[0] && s[1] <= y[1]; }).map(function (o) { return o.id; });
+    }
     function finish(e, cancelled) {
       const d = drag;
       if (!d) { return; }
       drag = null; resizing = false;
       tag.hidden = band.hidden = true;
+      if (marked.size) { marked.clear(); sync(); }
       if (d.kind === "handle" || d.kind === "move") { app.end(); }
       else if (d.kind === "wait" && !cancelled && d.then !== "pan") { if (d.hit || d.then === "orbit" || d.then === "band") { app.pick(d.hit ? d.hit.object.userData.id : null, d.add); } }
       else if (d.kind === "band" && e) {
-        const b = frame.getBoundingClientRect(), x = [d.x - b.left, e.clientX - b.left].sort(function (p, q) { return p - q; }), y = [d.y - b.top, e.clientY - b.top].sort(function (p, q) { return p - q; });
-        app.pickMany(app.shapes().filter(function (o) { const s = toScreen(V(o.pos[0], o.pos[1], o.pos[2])); return s[0] >= x[0] && s[0] <= x[1] && s[1] >= y[0] && s[1] <= y[1]; }).map(function (o) { return o.id; }), d.add);
+        app.pickMany(inBand(d, e), d.add);
       }
       draw();
     }

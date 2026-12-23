@@ -379,7 +379,7 @@
     function screenMesh(o) {
       const raw = rawMesh(o);
       if (!raw) { return null; }
-      const tri = raw.tri, src = raw.pos, count = tri.length, pos = new Float32Array(count * 3), nor = new Float32Array(count * 3), face = new Float32Array(count);
+      const tri = raw.tri, src = raw.pos, count = tri.length, pos = new Float32Array(count * 3), nor = new Float32Array(count * 3), face = new Float32Array(count), out = new Float32Array(count * 3);   // out: one outward direction for each corner point, used to draw the selection outline
       const heads = new Int32Array(src.length / 3).fill(-1), links = new Int32Array(count);
       for (let t = 0; t < count; t += 3) {
         const a = tri[t] * 3, b = tri[t + 1] * 3, c = tri[t + 2] * 3;
@@ -390,16 +390,18 @@
       const limit = Math.cos(32 * RAD);
       for (let i = 0; i < count; i++) {
         const v = tri[i], f = i - i % 3, fl = Math.hypot(face[f], face[f + 1], face[f + 2]) || 1;
-        let x = 0, y = 0, z = 0;
+        let x = 0, y = 0, z = 0, ox = 0, oy = 0, oz = 0;
         for (let j = heads[v]; j !== -1; j = links[j]) {
           const g = j - j % 3, gl = Math.hypot(face[g], face[g + 1], face[g + 2]);
+          ox += face[g]; oy += face[g + 1]; oz += face[g + 2];
           if (gl > 0 && (face[f] * face[g] + face[f + 1] * face[g + 1] + face[f + 2] * face[g + 2]) / (fl * gl) > limit) { x += face[g]; y += face[g + 1]; z += face[g + 2]; }
         }
         const l = Math.hypot(x, y, z) || 1;
         for (let k = 0; k < 3; k++) { pos[i * 3 + k] = src[v * 3 + k]; }
+        out[i * 3] = ox; out[i * 3 + 1] = oy; out[i * 3 + 2] = oz;
         nor[i * 3] = x / l; nor[i * 3 + 1] = y / l; nor[i * 3 + 2] = z / l;
       }
-      return { pos: pos, nor: nor, colors: raw.colors, points: src };
+      return { pos: pos, nor: nor, out: out, colors: raw.colors, points: src };
     }
 
     // One solid made from all the shapes that are not holes, as a binary STL file (sizes in mm, z up).

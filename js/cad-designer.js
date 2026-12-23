@@ -307,7 +307,7 @@
     panelFor = key; live = [];
     const parts = [];
     if (list.length === 1) { oneShape(list[0].id, parts); }
-    if (list.length > 1) { parts.push(colours(list)); }
+    if (list.length > 1) { parts.push(make("h3", { className: "c3-title", textContent: list.length + " shapes selected" }), colours(list)); }
     if (list.length) { parts.push(aligner(list)); }
     parts.push(designPart());
     panel.replaceChildren.apply(panel, parts);
