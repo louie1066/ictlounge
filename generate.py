@@ -650,6 +650,36 @@ def drawer_link(href, label, active, extra=""):
     return f'<a class="drawer-link{extra}" href="{href}"{current}>{esc(label)}</a>'
 
 
+# Icon for each main row of the phone menu (24 x 24 stroke paths). The colour of each row is set in styles.css
+# (.drawer-group--courses and so on). Site Information has its row in templates/layout.html.
+DRAWER_ICONS = {
+    "home": "M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z",
+    "courses": "M12 5L2 10l10 5 10-5zM6 12.2V17c2 1.6 4 2.2 6 2.2s4-.6 6-2.2v-4.8",
+    "coding": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
+    "skills": "M3 5h18v11H3zM9 20h6M12 16v4",
+    "news": "M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h4",
+    "blog": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M13 20h7",
+    "tools": "M15 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-2.5 2.5-3-3z",
+    "games": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10v3M5.5 11.5h3M16 11.5h.01M18 13h.01",
+}
+
+
+def drawer_icon(key):
+    return (f'<span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{DRAWER_ICONS[key]}"/></svg></span>')
+
+
+def drawer_main(key, label, inner):
+    """One main row of the phone menu (icon, name, arrow) that opens to show its links. Every row starts closed."""
+    return (f'<details class="drawer-group drawer-group--{key}"><summary class="drawer-link drawer-group-summary">{drawer_icon(key)}'
+            f'<span>{esc(label)}</span></summary><div class="drawer-list">{inner}</div></details>')
+
+
+def drawer_sublist(label, inner):
+    """A list inside a main row that opens and closes on its own, e.g. Web Coding inside Coding Courses."""
+    return (f'<details class="drawer-section"><summary class="drawer-link drawer-sub drawer-section-summary"><span>{esc(label)}</span></summary>'
+            f'<div class="drawer-list">{inner}</div></details>')
+
+
 CHEVRON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" '
            'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
@@ -859,12 +889,10 @@ def python_nav_group(root, nav_active):
 
 
 def python_drawer_group(root, nav_active):
-    """The Coding Courses entry in the phone menu: a small heading for each kind of course, then its courses."""
-    inner = "".join(
-        f'<p class="drawer-heading">{esc(heading)}</p>'
-        + "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") for key, label, _, _ in items)
-        for heading, items in course_groups())
-    return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">Coding Courses</summary>{inner}</details>')
+    """The Coding Courses entry in the phone menu: a list that opens for each kind of course."""
+    return drawer_main("coding", "Coding Courses", "".join(
+        drawer_sublist(heading, "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") for key, label, _, _ in items))
+        for heading, items in course_groups()))
 
 
 # The Computer Skills entry in the header (Excel Basic, 20 Dec 2026): office courses, one heading per program. A course with
@@ -922,37 +950,28 @@ def skills_nav_group(root, nav_active):
 
 
 def skills_drawer_group(root, nav_active):
-    """The Computer Skills entry in the phone menu: a small heading for each program, then its course (or "coming soon")."""
-    inner = "".join(
-        f'<p class="drawer-heading">{esc(heading)} ({esc(program)})</p>'
-        + "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") if live
+    """The Computer Skills entry in the phone menu: a list that opens for each program, with its courses (or "coming soon")."""
+    return drawer_main("skills", "Computer Skills", "".join(
+        drawer_sublist(f"{heading} ({program})", "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") if live
                   else f'<span class="drawer-link drawer-sub drawer-soon">{esc(label)}: coming soon</span>'
-                  for key, label, _, _, live in cards)
-        for heading, program, cards in skills_groups())
-    return f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">Computer Skills</summary>{inner}</details>'
+                  for key, label, _, _, live in cards))
+        for heading, program, cards in skills_groups()))
 
 
 def drawer_group(root, key, nav_active):
-    """One course in the phone menu, nested inside the Courses group. Each section is a nested <details>, so it opens and closes with no JavaScript.
-    The course itself is a drawer-section (not drawer-group), so main.js does not animate it; the .drawer-course rules in styles.css indent it."""
+    """One course in the phone menu, nested inside the Courses group. Each section is a list that opens inside it."""
     name = CATEGORIES[key][0]
-    opened = ""   # every group in the phone menu starts closed
     inner = [drawer_link(f"{root}{key}/index.html", f"All {name}", nav_active == key, " drawer-sub")]
     for heading, topics in MENU.get(key, []):
-        links = "".join(drawer_link(topic_url(root, key, topic), topic, False, " drawer-sub drawer-topic")
+        links = "".join(drawer_link(topic_url(root, key, topic), topic, False, " drawer-sub")
                         for topic in topics)
-        inner.append(f'<details class="drawer-section"><summary class="drawer-link drawer-sub drawer-section-summary">'
-                     f'{esc(heading)}</summary>{links}</details>')
-    return (f'<details class="drawer-section drawer-course"{opened}><summary class="drawer-link drawer-sub drawer-section-summary">'
-            f'{esc(name)}</summary>{"".join(inner)}</details>')
+        inner.append(drawer_sublist(heading, links))
+    return drawer_sublist(name, "".join(inner))
 
 
 def courses_drawer_group(root, nav_active):
     """The Courses entry in the phone menu: one group holding KS3, IGCSE ICT and IGCSE Computer Science, as the header does on tablets."""
-    opened = ""   # every group in the phone menu starts closed
-    courses = "".join(drawer_group(root, key, nav_active) for key in CATEGORIES)
-    return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Courses</summary>'
-            f'{courses}</details>')
+    return drawer_main("courses", "Courses", "".join(drawer_group(root, key, nav_active) for key in CATEGORIES))
 
 
 # The CSS and JavaScript links in the layout get "?v=<fingerprint>" added. The fingerprint changes
@@ -1244,7 +1263,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
     nav += [games_nav_group(root, nav_active)] if GAMES else []
-    drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
+    drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home", " drawer-home").replace(">Home<", f">{drawer_icon('home')}<span>Home</span><")]
     drawer += [courses_drawer_group(root, nav_active)]
     drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
     drawer += [skills_drawer_group(root, nav_active)] if (EXCELCOURSE or EXCELCOURSE2 or EXCELCOURSE3 or EXCELCOURSE4 or WORDCOURSE or PPTCOURSE) else []
@@ -4034,18 +4053,17 @@ def blog_nav_group(root, nav_active):
 
 
 def blog_drawer_group(root, nav_active):
-    """The Blog entry in the phone menu: All Blog Posts, then a small heading for each group with its links."""
-    opened = ""   # every group in the phone menu starts closed
+    """The Blog entry in the phone menu: All Blog Posts, then a list that opens for each group. A group with its own page has that link first."""
     inner = [drawer_link(f"{root}blog/index.html", "All Blog Posts", False, " drawer-sub")]
     for heading, links in blog_menu_rows(root):
-        inner.append(f'<p class="drawer-heading">{esc(heading)}</p>')
-        if heading == VGA_LANDING["label"]:   # phone menu: the Video Game Articles page first, then its card
-            inner.append(drawer_link(vga_landing_url(root), VGA_LANDING["label"], False, " drawer-sub"))
+        rows = []
+        if heading == VGA_LANDING["label"]:
+            rows.append(drawer_link(vga_landing_url(root), f"All {heading}", False, " drawer-sub"))
         if heading in BLOG_GROUP_PAGES:
-            inner.append(drawer_link(blog_group_url(heading, root), heading, False, " drawer-sub"))
-        inner += [drawer_link(href, title, False, " drawer-sub") for href, _, title, _ in links]
-    return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Blog</summary>'
-            f'{"".join(inner)}</details>')
+            rows.append(drawer_link(blog_group_url(heading, root), f"All {heading}", False, " drawer-sub"))
+        rows += [drawer_link(href, title, False, " drawer-sub") for href, _, title, _ in links]
+        inner.append(drawer_sublist(heading, "".join(rows)))
+    return drawer_main("blog", "Blog", "".join(inner))
 
 
 # One line under each News menu name (the Tech News and Gaming News cards in the header panel).
@@ -4071,8 +4089,7 @@ def news_drawer_group(root, nav_active):
     """The News entry in the phone menu: a closed group with a link for each news section."""
     inner = [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key, " drawer-sub")
              for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
-    return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">News</summary>'
-            f'{"".join(inner)}</details>')
+    return drawer_main("news", "News", "".join(inner))
 
 
 # ---------- Game Vault: a section that keeps old open source games playable in the browser ----------
@@ -4114,8 +4131,7 @@ def games_drawer_group(root, nav_active):
     """The Game Vault entry in the phone menu: a closed group with a link to the section and to each game."""
     inner = [drawer_link(f"{root}{GAME_VAULT_DIR}/index.html", f"All of the {GAME_VAULT_NAME}", False, " drawer-sub")]
     inner += [drawer_link(f"{root}{GAME_VAULT_DIR}/{g['id']}.html", g["title"], False, " drawer-sub") for g in GAMES]
-    return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">{esc(GAME_VAULT_NAME)}</summary>'
-            f'{"".join(inner)}</details>')
+    return drawer_main("games", GAME_VAULT_NAME, "".join(inner))
 
 
 def games_index_content():
@@ -5728,22 +5744,17 @@ def tools_nav_group(root, nav_active):
 def tools_drawer_group(root, nav_active):
     """The Tools entry in the phone menu. The PDF tool groups sit inside one "PDF Tools" section; the other groups
     (tools with "pdf": false in tools.json) sit at the top level. Each group is a collapsible section, with no separate heading line."""
-    opened = ""   # every group in the phone menu starts closed
     inner = [drawer_link(f"{root}tools/index.html", "All Tools", False, " drawer-sub")]
     pdf_groups = []
     for group, tools in tool_groups():
         links = "".join(drawer_link(f"{root}tools/{tool['id']}.html", tool["title"], False, " drawer-sub") for tool in tools)
         if all(tool.get("pdf", True) for tool in tools):
-            pdf_groups.append(f'<details class="drawer-section drawer-tools-group"><summary class="drawer-link drawer-sub drawer-section-summary">'
-                              f'{esc(group)}</summary>{links}</details>')
+            pdf_groups.append(drawer_sublist(group, links))
         else:
-            inner.append(f'<details class="drawer-section drawer-course"><summary class="drawer-link drawer-sub drawer-section-summary">'
-                         f'{esc(group)}</summary>{links}</details>')
+            inner.append(drawer_sublist(group, links))
     if pdf_groups:
-        inner.insert(1, f'<details class="drawer-section drawer-course"><summary class="drawer-link drawer-sub drawer-section-summary">'
-                        f'PDF Tools</summary>{"".join(pdf_groups)}</details>')
-    return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Tools</summary>'
-            f'{"".join(inner)}</details>')
+        inner.insert(1, drawer_sublist("PDF Tools", "".join(pdf_groups)))
+    return drawer_main("tools", "Tools", "".join(inner))
 
 
 TOOLS_SIDE_VISIBLE = 6   # a card with more tool links than this shows this many, and a button for the rest (like "In this unit")
