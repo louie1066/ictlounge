@@ -55,7 +55,7 @@ def main():
             G.load_pycourse(folder)
         except SystemExit as e:
             errors.append(f"{folder}: {e}")
-    for folder in ("blocks-course", "blocks-course-2", "blocks-course-3"):   # Code with Tobbo, Tobbo's Coding Quest and Tobbo's Polar Expedition: every solution works, no starter does
+    for folder in ("blocks-course", "blocks-course-2", "blocks-course-3", "blocks-course-4"):   # the four Tobbo courses: every solution works, no starter does
         try:
             G.load_blocks_course(folder)
         except SystemExit as e:

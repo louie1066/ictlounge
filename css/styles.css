@@ -3251,7 +3251,7 @@ select,
 @media (min-width: 1024px) {
   /* Top breadcrumb on desktop: 8px less space above, 4px more below (3 Dec 2026; above changed from 4px to 8px). */
   .lesson-head .lesson-crumb { margin-top: -8px; margin-bottom: 20px; }
-  .lesson-crumb--card { margin-top: 28px; }
+  .lesson-crumb--card, .lesson-head .lesson-crumb--card { margin-top: 28px; margin-bottom: 12px; }
 }
 
 /* Pictures marked lesson-figure--pair (with their captions) always sit two per row, on every width.
@@ -4401,21 +4401,20 @@ html.js .carousel-btn { display: flex; }
 .quiz-page:has(.quiz-result:not([hidden])) .quiz-actions { border-bottom: 0; }
 .quiz-status { margin: 0; font-weight: 700; color: var(--text); }
 .quiz-status:empty { display: none; }
-/* Test buttons: a light green with dark green text in both themes (about 10:1 contrast). */
+/* Every main button on the site: solid blue, from the --btn- colours (light and dark). Extra buttons (.pdf-secondary) are white with a grey outline. */
 .quiz-button {
   padding: 8px 14px;
-  border: 2px solid #22c55e;
+  border: 1px solid var(--btn-main-bg);
   border-radius: 6px;
-  background: #f0fdf4;
-  color: #14532d;
+  background: var(--btn-main-bg);
+  color: var(--btn-main-text);
   font: inherit;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
-.quiz-button:hover, .quiz-button:focus-visible { background: #dcfce7; border-color: #16a34a; }
-.quiz-button:focus-visible { outline: 3px solid #16a34a; outline-offset: 2px; }
+.quiz-button:hover { background: var(--btn-main-hover); border-color: var(--btn-main-hover); color: var(--btn-main-text); }
+.quiz-button:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
 .quiz-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
 /* After marking: a dividing line under the result buttons, the same line used above Submit (.quiz-actions). */
 .quiz-result .quiz-buttons { border-bottom: 1px solid var(--border); padding-bottom: 18px; }
@@ -4516,12 +4515,12 @@ html.js .carousel-btn { display: flex; }
 /* Activity drop-down (.activity-drop): the title row opens and closes the questions, with a + / minus at the
    right like the key words box. Open on tablet and desktop; js/activity.js closes it on phones. */
 .activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 12px 14px;
-  background: #dcfce7; border: 2px solid #22c55e; color: #14532d;
+  background: var(--current-row); border: 1px solid var(--btn-extra-border); color: var(--title);
   border-radius: 8px; cursor: pointer; list-style: none; }
-.activity-summary:hover { background: #bbf7d0; border-color: #16a34a; }
+.activity-summary:hover { border-color: var(--text); }
 .activity-summary::-webkit-details-marker { display: none; }
-.activity-summary .activity-title { margin: 0; color: #14532d; }
-.activity-count { color: #166534; font-size: 0.9rem; }
+.activity-summary .activity-title { margin: 0; color: var(--title); }
+.activity-count { color: var(--text); font-size: 0.9rem; }
 .activity-summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .activity:has(> .activity-drop:not([open])) { padding-bottom: 8px; }
 /* An activity box starts below any picture floated beside the text above it. */
@@ -4578,11 +4577,11 @@ html.js .carousel-btn { display: flex; }
    bottom-right of the screen; it opens the panel just above it. Being fixed, the panel stays on screen however long the
    "In this unit" list is. On phones the panel is nearly full width. */
 .calc-fab { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px;
-  padding: 10px 16px; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; border: 2px solid #16a34a;
-  border-radius: 999px; background: #22c55e; color: #fff; box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); }
-.calc-fab:hover { background: #16a34a; }
+  padding: 10px 16px; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; border: 1px solid var(--btn-main-bg);
+  border-radius: 999px; background: var(--btn-main-bg); color: var(--btn-main-text); box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); }
+.calc-fab:hover { background: var(--btn-main-hover); }
 .calc-fab:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
-.calc-fab.is-open { background: #15803d; }
+.calc-fab.is-open { background: var(--btn-main-hover); }
 .calc-fab-icon { flex: none; }
 .calc-panel { position: fixed; right: 16px; bottom: 76px; z-index: 60; width: 260px; margin: 0;
   max-height: calc(100vh - var(--brand-h) - 100px); max-height: calc(100dvh - var(--brand-h) - 100px); overflow-y: auto;
@@ -4614,11 +4613,10 @@ html.js .carousel-btn { display: flex; }
 .calc-key:active { transform: translateY(1px); }
 .calc-key:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
 .calc-fn { background: #e5e7eb; color: #111827; }
-.calc-op { background: #dcfce7; border-color: #22c55e; color: #14532d; }
-.calc-eq { grid-row: span 2; background: #22c55e; border-color: #16a34a; color: #fff; }
+.calc-op { background: var(--current-row); border-color: var(--btn-extra-border); }
+.calc-eq { grid-row: span 2; background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); }
 .calc-zero { grid-column: span 2; }
 :root[data-theme="dark"] .calc-fn { background: #334155; color: #fff; }
-:root[data-theme="dark"] .calc-eq { background: #15803d; }
 .calculator-warning { margin: 8px 0 0; padding: 4px 8px; font-size: 0.75rem; line-height: 1.3; text-align: left; border: 1px solid var(--panel-red-border);
   border-left-width: 4px; border-radius: 4px; background: var(--panel-red-bg); }
 .calc-notes { margin-top: 8px; }
@@ -4703,11 +4701,12 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 .pdf-summary { margin: 10px 0 0; font-weight: 700; }
 .pdf-status { min-height: 1.4em; margin: 12px 0 0; }
 .pdf-result { margin: 12px 0 0; }
-.pdf-result a.quiz-button, .pdf-result a.quiz-button:visited, .pdf-result a.quiz-button:hover, .pdf-result a.quiz-button:focus { display: inline-block; text-decoration: none; color: #14532d; }
+.pdf-result a.quiz-button, .pdf-result a.quiz-button:visited, .pdf-result a.quiz-button:hover, .pdf-result a.quiz-button:focus { display: inline-block; text-decoration: none; }
 /* Secondary buttons (Choose a different file): the page's own text colour on the card colour, so they read in dark mode too.
    The hover rule keeps the light background with the dark text, as the green buttons do. */
 .quiz-button.pdf-secondary, .quiz-button.pdf-secondary:hover, .quiz-button.pdf-secondary:focus-visible {
   background: var(--surface);
+  border-color: var(--btn-extra-border);
   color: var(--text);
 }
 .quiz-button.pdf-secondary:hover, .quiz-button.pdf-secondary:focus-visible { background: var(--current-row); }
@@ -5687,6 +5686,7 @@ html.js .share { display: block; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 .share-menu[hidden] { display: none; }
+.lesson ul.share-menu { margin: 0; padding: 6px; list-style: none; }   /* no bullets: beats the square bullet rule for lesson lists */
 .share-menu li { margin: 0; }
 .share-item {
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 10px;
@@ -5695,6 +5695,23 @@ html.js .share { display: block; }
 }
 .share-item:hover { background: var(--current-row); }
 @media print { .share { display: none !important; } }
+
+/* Split PDF: pictures of the pages that will be saved (js/pdf-split-preview.js). */
+.pdf-preview { margin: 16px 0; }
+.pdf-preview[hidden] { display: none; }
+.pdf-preview-title { margin: 0 0 8px; font-weight: 700; }
+.pdf-preview-scroll { max-height: 26rem; overflow-y: auto; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.pdf-preview-file { margin: 0 0 6px; font-weight: 700; overflow-wrap: anywhere; }
+.pdf-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 10px; margin-bottom: 14px; }
+.pdf-preview-grid:last-child { margin-bottom: 0; }
+.pdf-preview-page { display: grid; gap: 4px; padding: 6px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; cursor: zoom-in; }
+.pdf-preview-page:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pdf-preview-pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; }
+.pdf-preview-pic canvas { max-width: 100%; max-height: 100%; background: #fff; box-shadow: 0 0 0 1px var(--border); }
+.pdf-preview-num { font-size: 0.9rem; font-weight: 700; }
+.pdf-preview-big { max-width: min(92vw, 800px); max-height: 92vh; padding: 12px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.pdf-preview-big::backdrop { background: rgba(0, 0, 0, 0.6); }
+.pdf-preview-big canvas { display: block; max-width: 100%; max-height: calc(92vh - 100px); margin: 10px auto 0; background: #fff; }
 
 /* ---------- Tools menus: separate cards ---------- */
 /* Tools landing page: the title and each category of tools are separate white cards (all widths), with space between them.
@@ -5858,6 +5875,9 @@ html.js .share { display: block; }
 .lg-tip { position: fixed; z-index: 3001; white-space: nowrap; padding: 3px 8px; border-radius: 6px; background: #1f2937; color: #fff; border: 1px solid #94a3b8;
   font-size: 0.85rem; font-weight: 700; line-height: 1.3; pointer-events: none; }
 .lg-tip[hidden] { display: none; }
+/* Logic Gates lessons: the "why each gate" drop-down has the purple edge and top row of the "Check what you know" cards. */
+.nt-working.lb-why { border: 2px solid var(--panel-purple-border); border-left-width: 8px; border-radius: 4px; }
+.nt-working.lb-why > summary { background: var(--panel-purple-bg); }
 .lg-why-list { margin: 8px 0 0; }
 .lg-why-list li { margin: 0 0 6px; padding: 6px 10px; border-left: 3px solid transparent; }
 .lg-why-list li p { margin: 2px 0; }
@@ -6218,6 +6238,16 @@ html.js .share { display: block; }
 .pc-ask { margin: 12px 0 0; font-size: 1.08rem; font-weight: 700; color: var(--title); }
 .pc-figure { margin: 16px 0; max-width: 560px; }
 .pc-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; }
+/* Logic Gates on wide screens: the lesson picture beside the text (logic-course.js moves it up), and a quiz picture beside its circuit */
+.pc-step--side > .pc-figure { float: right; width: 400px; margin: 0 0 12px 24px; }
+.pc-step--side > :is(aside, pre, table) { display: flow-root; }
+.pc-step--side::after { content: ""; display: block; clear: both; }
+@media (min-width: 1200px) {
+  .pc-step--quiz .lb:has(> .lbs) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 16px; align-items: center; }
+  .pc-step--quiz .lb:has(> .lbs) > * { grid-column: 1; }
+  .pc-step--quiz .lb:has(> .lbs) > .lbs { grid-column: 2; grid-row: 1; width: 100%; margin: 0; }
+  .pc-step--quiz .lb:has(> .lbs) > .lb-frame { grid-row: 1; min-width: 0; }
+}
 
 /* Code shown on the page (examples, quiz code and code with gaps): the dark code colours of the editor. */
 .ce.pc-example, .ce.pc-fill { margin: 14px 0 0; }
@@ -6793,7 +6823,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 :root[data-theme="dark"] .ppf-kept { color: #4ade80; }
 .ppf-kept:empty { display: none; }
 .ppf-downloads a[hidden] { display: none; }
-.ppf-downloads a.quiz-button, .ppf-downloads a.quiz-button:visited { display: inline-block; text-decoration: none; color: #14532d; }
+.ppf-downloads a.quiz-button, .ppf-downloads a.quiz-button:visited { display: inline-block; text-decoration: none; }
 /* Phones: the key words sit under the question number instead of in their own column */
 .ppf-words-inline { display: none; }
 @media (max-width: 767.98px) {
@@ -7277,7 +7307,6 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 }
 :is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) .quiz-button {
   background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); text-decoration: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 :is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) .quiz-button:hover:not(:disabled) {
   background: var(--btn-main-hover); border-color: var(--btn-main-hover); color: var(--btn-main-text);
@@ -7307,7 +7336,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
    main (Try the test again, the chosen Question set): solid blue; extra (the other Question set): white with a grey outline;
    next (Submit answers): solid orange, with no pulsing glow because pupils spend a long time answering. The chosen set also shows a tick. */
 .quiz-page .quiz-button {
-  background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text);
 }
 .quiz-page .quiz-button:hover:not(:disabled) { background: var(--btn-main-hover); border-color: var(--btn-main-hover); color: var(--btn-main-text); }
 .quiz-page .quiz-button:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
@@ -8382,7 +8411,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl--paper .xl-scroll { --surface: #ffffff; --text: #1f1f1f; --title: #1f1f1f; --table-head: #f0f0f0; --xl-grid: #d4d4d4; --xl-given: #ffffff;
   --xl-target: #ffffff; --xl-sel-bg: rgba(16, 124, 65, 0.10); --xl-head-sel: #d3ecdc; --xl-green: #107c41; --xl-spill: #1d4ed8; color-scheme: light; }
 .xl--paper .xl-cell.is-target { outline: 1px dashed #8a8a8a; outline-offset: -4px; }
-.xl--paper .xl-k-error { color: #c00000; }
+.xl--paper .xl-cell.xl-k-error { color: #c00000; }   /* also in dark mode: the sheet stays white */
 .xl-cell.is-italic { font-style: italic; }
 .xl-cell.is-wrap, .xl-cell.is-wrap .xl-v { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
 .xl-cell.is-wrap { height: auto; padding-top: 4px; padding-bottom: 4px; vertical-align: bottom; }
@@ -8613,6 +8642,40 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-cons-ref { flex: 1 1 11rem; max-width: 20rem; }
 .xl-src { margin: 0 0 10px; }
 .xl-src-book { margin-top: 14px; }
+/* Find and fix errors (Excel Expert, Section 5; js/excel-audit.js): green triangles, tracer arrows, Evaluate Formula and the Watch Window */
+.xl .xl-cell.has-err { background-image: linear-gradient(135deg, #15803d 8px, transparent 8.5px); }
+.xl-errsign { position: absolute; z-index: 5; width: 26px; height: 24px; padding: 0; font: 700 1rem/1 Arial, sans-serif; color: #1f1f1f; background: #ffd54a; border: 1px solid #7a5a00; border-radius: 4px; cursor: pointer; }
+.xl-errsign[hidden], .xl .xl-traced[hidden], .xl-watch[hidden] { display: none; }
+.xl-errsign:focus-visible, .xl-watch-go:focus-visible { outline: 3px solid var(--xl-green); outline-offset: 1px; }
+.xl-em-list { display: grid; gap: 8px; justify-items: start; }
+.xl-em-list .quiz-button { margin: 0; text-align: left; overflow-wrap: anywhere; }
+.xl-arrows { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; overflow: visible; max-width: none; --xl-arrow: var(--xl-spill); }
+.xl-arrow.is-bad { --xl-arrow: #dc2626; }
+.xl-arrow.is-far { --xl-arrow: var(--text); }
+.xl-arrow-line { fill: none; stroke: var(--xl-arrow); stroke-width: 2; }
+.is-far .xl-arrow-line { stroke-dasharray: 5 4; }
+.xl-arrow-dot { fill: var(--xl-arrow); }
+.xl-arrow-box { fill: none; stroke: var(--xl-arrow); stroke-width: 2; }
+.xl-arrow-sheet { fill: var(--surface); stroke: var(--xl-arrow); stroke-width: 2; }
+.xl-ev-line { margin: 0 0 8px; padding: 8px 10px; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-ev-line u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.xl-watch { margin-top: 10px; padding: 8px 10px; background: var(--table-head); border: 1px solid var(--xl-grid); border-radius: 6px; }
+.xl-watch-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: 6px; }
+.lesson .xl-watch-table, .xl-watch-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+.xl .xl-watch-table th, .xl .xl-watch-table td { padding: 5px 8px; text-align: left; vertical-align: middle; border: 1px solid var(--xl-grid); }
+.xl-watch-v { font-weight: 700; }
+.xl-watch-f { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; }
+.xl-watch-go { min-width: 40px; min-height: 30px; padding: 2px 8px; font: inherit; font-weight: 700; color: var(--text); background: var(--xl-sel-bg); border: 1px solid var(--xl-green); border-radius: 4px; cursor: pointer; }
+.xl-watch .xl-er-none { margin: 0; }
+@media (max-width: 767.98px) {   /* phones: each watch is a small card, so that nothing goes off the screen */
+  .xl-errsign { width: 32px; height: 30px; }
+  .xl-watch-table thead { display: none; }
+  .xl-watch-table, .xl-watch-table tbody { display: block; }
+  .xl-watch-table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 8px; border-bottom: 1px solid var(--xl-grid); }
+  .xl .xl-watch-table td { padding: 0; border: 0; }
+  .xl .xl-watch-table td.is-none { display: none; }
+  .xl .xl-watch-table td:not([data-l=""])::before { content: attr(data-l) ": "; font-weight: 400; font-family: Verdana, Geneva, Helvetica, Arial, sans-serif; font-size: 0.85rem; color: var(--text-muted); }
+}
 .xl .xl-src-name { margin: 0 0 6px; font-weight: 700; color: var(--title); }
 .xl-src-grid { max-height: 16rem; }
 .xl-src-grid.is-pick .xl-cell { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -9481,6 +9544,12 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-app--lesson-small .bc-event-body { min-height: 0; padding: 4px; gap: 6px; }
 @media (max-width: 899px) { .bc-app--lesson-small .bc-board { width: min(56vw, 300px); } .bc-app--lesson-small .bc-play { gap: 4px; } }
 @media (max-width: 420px) { .bc-app--lesson-small .bc-board { width: 50vw; } .bc-app--lesson-small .bc-strip { zoom: .85; } }
+/* Tobbo's Coding Quest if lessons: a bigger picture of what Tobbo looks for and the arrow; on phones the block inside is as big as the ones beside it. */
+.bc-app--lesson .bc-if-look { width: 78px; min-height: 58px; }
+.bc-app--lesson .bc-if-pic { width: 34px; height: 34px; }
+.bc-app--lesson .bc-if-way { width: 32px; height: 32px; }
+@media (max-width: 420px) { .bc-app--lesson-small .bc-if:not(.bc-if--else) > .bc-loop-body > .bc-block:not(.bc-block--mini) { width: 60px; height: 60px; } }
+@media (max-width: 420px) { [data-bc-course="blocks-course-2"] .bc-app--lesson-small:not(.bc-app--lesson-row) .bc-stage--counter .bc-board { width: 44vw; } [data-bc-course="blocks-course-2"] .bc-app--lesson-small:not(.bc-app--lesson-row):has(.bc-stage--counter) .bc-strip { zoom: .76; } }     /* repeat counter lesson: the counter, the snow and the code on one screen */
 /* Code with Tobbo lessons (children who cannot read yet): picture answers, big buttons with an icon, and a quiet Skip for the grown-up. */
 .bc-app--lesson { scroll-margin-top: calc(var(--brand-h) + var(--nav-h) + 8px); }     /* room for the menu bar too, so it never covers Tobbo's words */
 :root[data-theme="dark"] .bc-app--young .bc-loop-dots, :root[data-theme="dark"] .bc-app--lesson .bc-loop-dots { color: var(--bc-repeat); }     /* the dots are for counting: brighter on dark */
@@ -9500,6 +9569,7 @@ html.ppt-showing { scrollbar-gutter: auto; }
 @keyframes bc-tap { from { transform: scale(.4); } to { transform: scale(1.1); opacity: .4; } }
 .bc-board .bc-point { outline-offset: -5px; }     /* inside the square: the edge of the snow cuts off anything outside it */
 .bc-point { outline: 5px solid #facc15; outline-offset: 2px; border-radius: 10px; }
+.bc-block--magic.bc-point { border-radius: 34px 16px 34px 16px; }     /* keeps its own shape */
 /* The block guide: a button above the blocks, and the list it opens */
 .bc-guide-btn { display: block; min-height: 44px; margin: 10px 0 0; padding: 6px 4px; border: 0; background: none; color: var(--link); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .bc-overlay-card--guide { max-width: 560px; padding: 12px 14px 18px; border: 2px solid var(--border); border-radius: 4px; background: var(--bg); }
@@ -9563,7 +9633,6 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .eb-mail label { flex-basis: 100%; font-weight: 700; }
 .eb-mail .pdf-text { flex: 1 1 14rem; min-width: 0; margin: 0; }
 .eb-done a.quiz-button, .eb-done a.quiz-button:visited { display: inline-block; text-decoration: none; }
-.eb-done a.quiz-button:not(.pdf-secondary), .eb-done a.quiz-button:not(.pdf-secondary):visited { color: #14532d; }
 
 /* ---------- CV Maker (tools/cv-maker.html, js/cv-maker.js) ---------- */
 /* The animation reuses the E-book Converter's moving parts (.eb-*): a page flies from the form to the CV, and its lines fill in. */
@@ -9749,7 +9818,23 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-proof { margin-top: 10px; }
 .lb-proof .lesson-table { width: auto; min-width: 0; margin: 8px 0 0; }
 .lb-proof :is(th, td) { width: 3.2rem; padding: 6px 8px; text-align: center; }
-.lb--full .lb-frame { height: calc(100dvh - 21rem); min-height: 230px; overflow: auto; }
+/* Full screen: a shorter board, and Undo, zoom and Submit share a row, so the buttons stay on screen. The picture stays in view */
+.lb--full { display: flex; flex-flow: row wrap; align-content: flex-start; align-items: flex-start; gap: 8px 16px; }
+.lb--full > * { flex: 1 1 100%; min-width: 0; margin-top: 0; margin-bottom: 0; }
+.lb--full > .lb-bar { flex: 0 1 auto; }
+.lb--full > .lb-tip { flex: 1 1 16rem; }
+.lb--full > .lb-frame { height: calc(100dvh - 17rem); min-height: 200px; overflow: auto; }
+.lb--full > .lb-edit { flex: 1 1 36rem; }
+.lb--full > .lb-tools { flex: 0 1 auto; }
+.lb--full > .lbs { flex: 0 0 auto; width: min(100%, 15rem); margin: 0 auto; }
+@media (min-width: 1024px) {
+  .lb--full > .lbs { width: 20rem; margin: 0; }
+  .lb--full > .lbs ~ .lb-swipe { display: none; }
+  .lb--full:has(> .lbs) > .lb-frame { flex: 1 1 calc(100% - 21rem); }   /* one row with the picture */
+}
+@media (max-width: 1023.98px) { .lb--full:has(> .lbs) > .lb-frame { height: calc(100dvh - 32rem); } }
+@media (min-width: 640px) { .lb--full > .lb-bar:not(.lb-edit) { flex: 0 0 auto; flex-wrap: nowrap; } .lb--full .lb-add { flex: 0 0 8rem; } }   /* the gate buttons stay on one row */
+@media (max-width: 639.98px) { .lb--full > .lbs { width: 12rem; } }
 @media (max-width: 767.98px) { .lb-add { flex: 1 1 0; padding: 2px 4px; gap: 3px; font-size: 0.95rem; } .lb-tools .pc-submit { flex: 1 1 auto; } .lb-zoom { margin-left: 0; gap: 4px; } .lb-edit { gap: 6px; } .lb-edit .quiz-button { min-width: 44px; padding-left: 8px; padding-right: 8px; } .lb .lg-zoom-level { min-width: 2.8rem; } }
 
 /* Circuits in lessons and notes, and the truth table to fill in */
@@ -9765,10 +9850,16 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 /* Live pictures (js/logic-scenes.js) and Glitch, the gremlin who breaks circuits. The pictures keep their own colours in light and dark mode */
 .lbs { max-width: 30rem; margin: 10px auto; border: 2px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
 .lbs svg { display: block; width: 100%; height: auto; font-family: Arial, Helvetica, sans-serif; }
-.lb .lbs-text { min-height: 4.2em; margin: 0; padding: 6px 12px; font-size: 0.95rem; line-height: 1.4; }
+.lb .lbs-text, .lbs--side .lbs-text { min-height: 4.2em; margin: 0; padding: 6px 12px; font-size: 0.95rem; line-height: 1.4; }
 .lbs-text strong { display: block; }
 .lbs.is-won { border-color: #16a34a; }
 .lbs-stars { display: none; }
+/* Task pages on desktop (js/logic-course.js moves the picture there): the checks and gate buttons sit beside it, with the board right below. */
+.lbs.lbs--side { float: right; width: 42%; max-width: 24rem; margin: 0 0 12px 20px; }
+.pc-step--code .lbs { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
+@media (max-width: 767.98px) { .pc-step--code .lbs { scroll-margin-top: calc(var(--brand-h, 64px) + 16px); } }
+.pc-step--code:has(.lbs--side) .pc-hint { display: flow-root; }
+.pc-step--code:has(.lbs--side) .lb-frame { clear: both; }
 .lbs.is-won .lbs-stars { display: inline; }
 .lbs-go, .lbs-door { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.6, 1); }
 .lbs.is-on .lbs-go { transform: var(--go); }
@@ -9784,7 +9875,6 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 @keyframes lbs-spin { to { transform: rotate(360deg); } }
 @keyframes lbs-flash { from { opacity: 1; } to { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .lbs-go, .lbs-door { transition: none; } .lbs.is-on .lbs-wobble, .lbs.is-on .lbs-spin, .lbs-note, .lbs-flash { animation: none; } }
-.lb--full .lbs { display: none; }   /* full screen is for the board */
 .lb-glitch { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 10px 14px; border: 2px dashed #7c3aed; border-radius: 8px; }
 .lb-glitch img { flex: none; width: 84px; height: 84px; }
 .lb-glitch p { margin: 0; }
@@ -10131,3 +10221,185 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .explore-row > .explore-group:last-of-type > summary { border-radius: 0 0 6px 6px; }
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .explore-row > summary::after { transition: transform 0.2s ease; } }
+
+/* ---------- 3D Designer (tools/3d-designer.html, js/cad-designer.js and js/cad-view.js) ----------
+   The stage is a size container, so the same three layouts work on the page and in full screen:
+   narrow = a strip of shapes, the view, then the settings; 560px = settings in columns; 820px = shapes | view | settings. */
+.c3-stage { container: cad / inline-size; background: var(--surface); }
+.c3-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.c3-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.c3-bar--edit { gap: 6px; }
+.c3-group, .c3-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.c3-btn { min-height: 38px; padding: 5px 11px; border: 1px solid var(--btn-extra-border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.c3-btn:hover:not(:disabled) { background: var(--current-row); border-color: var(--text); }
+.c3-btn[aria-pressed="true"] { background: var(--current-row); border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.c3-btn--main { background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); }
+.c3-btn--main:hover:not(:disabled) { background: var(--btn-main-hover); border-color: var(--btn-main-hover); }
+.c3-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.c3 :is(.c3-btn, .c3-shape, .c3-colour, .c3-item, input, select, textarea, .c3-frame):focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+.c3-inline { display: inline-flex; gap: 6px; align-items: center; font-size: 0.88rem; font-weight: 700; }
+.c3 :is(select, textarea, input[type="number"], input[type="text"]) { min-height: 38px; padding: 4px 8px; border: 1px solid var(--btn-extra-border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.92rem; }
+.c3-check { display: inline-flex; gap: 7px; align-items: center; min-height: 38px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.c3-check input { width: 20px; height: 20px; margin: 0; }
+.c3-shapes { display: flex; gap: 6px; overflow-x: auto; padding: 3px 3px 8px; }
+.c3-shape { flex: 0 0 74px; min-height: 84px; padding: 4px 2px 5px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.c3-shape:hover { border-color: var(--text); background: var(--current-row); }
+.c3 .c3-short { width: 4.6rem; }
+.c3-shape :is(img, svg) { display: block; width: 56px; height: 56px; margin: 0 auto; border: 0; }
+.c3-shape span { display: block; }
+.c3-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.c3-frame { position: relative; height: clamp(320px, 56vh, 560px); overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: linear-gradient(#f4f8fc, #dfe7ef); user-select: none; -webkit-user-select: none; }
+:root[data-theme="dark"] .c3-frame { background: linear-gradient(#172235, #0b1220); }
+.c3-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: default; }
+.c3-overlay { position: absolute; inset: 0; pointer-events: none; }
+.c3-loading { margin: 0; padding: 24px; text-align: center; }
+/* Handles: the pressable area is bigger than the mark. JavaScript moves each one with transform, so 0,0 is its centre. */
+.c3-handle { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; display: grid; place-items: center; pointer-events: auto; touch-action: none; cursor: pointer; }
+.c3-handle[hidden] { display: none; }
+.c3-handle span { width: 12px; height: 12px; border: 2px solid #111827; border-radius: 2px; background: #ffffff; }
+.c3-handle--e span { width: 9px; height: 9px; background: #111827; border-color: #ffffff; }
+.c3-handle--h span { background: #fbbf24; }
+.c3-handle svg { width: 24px; height: 24px; padding: 3px; border: 1px solid #ffffff; border-radius: 50%; background: #111827; }
+.c3-handle path { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.c3-handle--l path { fill: #ffffff; }
+.c3-handle b { display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid #ffffff; border-radius: 50%; background: var(--hue); color: #ffffff; font-size: 0.75rem; line-height: 1; }
+.c3-axis0 { --hue: #c92a2a; }
+.c3-axis1 { --hue: #1f7a35; }
+.c3-axis2 { --hue: #1864ab; }
+/* Curved arrows beside the turn handles: a coloured line on a white edge, and a wider see-through line to press. */
+.c3-turns { position: absolute; inset: 0; width: 100%; height: 100%; }
+.c3-turns path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.c3-turns .c3-arc-back { stroke: #ffffff; stroke-width: 9px; }
+.c3-turns .c3-arc { stroke: var(--hue); stroke-width: 5px; }
+.c3-turns .c3-arc-tips { fill: var(--hue); stroke: #ffffff; stroke-width: 1.5px; }
+.c3-turns .c3-arc-grab { stroke: transparent; stroke-width: 24px; pointer-events: stroke; cursor: grab; touch-action: none; }
+.c3-turns .c3-ring { stroke: var(--hue); stroke-width: 2.5px; stroke-dasharray: 7 5; }
+.c3-handle:hover :is(span, svg, b) { box-shadow: 0 0 0 3px #38bdf8; }
+.c3-ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.c3-ink-fill { fill: rgba(112, 72, 232, 0.45); stroke: #5f3dc4; stroke-width: 2.5px; stroke-linejoin: round; }
+.c3-ink-line { fill: none; stroke: #7048e8; stroke-linecap: round; stroke-linejoin: round; }
+.c3-drawing .c3-canvas { cursor: crosshair; }
+.c3-pen-line { fill: none; stroke: #7048e8; stroke-width: 4; stroke-linecap: round; }
+:root[data-theme="dark"] .c3-pen-line { stroke: #a78bfa; }
+.c3-pen-body { fill: #f5c211; stroke: #10151d; stroke-width: 1.5; stroke-linejoin: round; }
+.c3-tag { position: absolute; left: 0; top: 0; padding: 2px 8px; border-radius: 6px; background: #111827; color: #ffffff; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.c3-band { position: absolute; border: 2px solid #0284c7; background: rgba(2, 132, 199, 0.2); }
+.c3-status { min-height: 1.5em; margin: 0; font-size: 0.92rem; }
+.c3-status.c3-bad { color: var(--link-hover); font-weight: 700; }
+.c3-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 24px; align-content: start; }
+.c3-panel h3 { margin: 0 0 5px; font-size: 0.92rem; }
+.c3-panel .c3-title { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.c3-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.c3-field { display: block; min-width: 0; font-size: 0.8rem; }
+.c3-field > span { display: block; margin-bottom: 2px; line-height: 1.25; }
+.c3-field > :is(input, select, textarea) { box-sizing: border-box; width: 100%; }
+.c3-field textarea { resize: vertical; }
+.c3-row > :is(.c3-wide, .c3-check) { grid-column: 1 / -1; }
+.c3-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.c3-bold { font-weight: 800; }
+.c3-italic { font-style: italic; }
+.c3-underline { text-decoration: underline; }
+.c3-colours { display: grid; grid-template-columns: repeat(6, 32px); gap: 6px 5px; margin-bottom: 6px; }
+.c3-colour { width: 32px; height: 32px; padding: 0; border: 2px solid var(--btn-extra-border); border-radius: 50%; background: var(--c); cursor: pointer; }
+.c3-colour[aria-pressed="true"] { border-color: var(--surface); box-shadow: 0 0 0 3px var(--text); }
+.c3-align { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.c3-align .c3-btn { padding: 4px 2px; font-size: 0.82rem; }
+.c3-list { display: grid; gap: 3px; max-height: 180px; overflow-y: auto; padding: 3px; }
+.c3-item { min-height: 34px; padding: 4px 9px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--text); font: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; }
+.c3-item:hover { background: var(--current-row); }
+.c3-item[aria-pressed="true"] { background: var(--current-row); border-color: var(--text); font-weight: 700; }
+.c3-note { margin: 0; color: var(--text-muted); font-size: 0.86rem; }
+.c3 kbd, .tool-card kbd { padding: 1px 6px; border: 1px solid var(--btn-extra-border); border-radius: 4px; font: inherit; font-size: 0.88em; }
+.c3-stage.c3--full { position: fixed; inset: 0; z-index: 3000; padding: 10px; overflow: auto; }
+.c3--full .c3-frame { height: clamp(280px, 60vh, 900px); }
+.c3-no-scroll { overflow: hidden; }
+@container cad (min-width: 560px) {
+  .c3-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c3-panel .c3-title { grid-column: 1 / -1; }
+}
+@container cad (min-width: 820px) {
+  .c3-grid { grid-template-columns: 158px minmax(0, 1fr) 232px; gap: 12px; }
+  .c3-grid > .c3-bar { grid-column: 1 / -1; }
+  .c3-shapes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; overflow: hidden auto; padding: 3px; max-height: 720px; }
+  .c3-shape { min-height: 72px; padding: 3px 2px 4px; }
+  .c3-shape :is(img, svg) { width: 47px; height: 47px; }
+  .c3-panel { grid-template-columns: minmax(0, 1fr); max-height: 720px; overflow-y: auto; padding: 3px 6px 3px 3px; }
+  .c3-frame { height: 540px; }
+  .c3--full .c3-grid { height: calc(100vh - 20px); grid-template-rows: auto minmax(0, 1fr); }
+  .c3--full .c3-frame { flex: 1 1 0; height: auto; min-height: 220px; }
+  .c3--full :is(.c3-shapes, .c3-panel) { max-height: none; }
+}
+@media print { .c3 { display: none; } }
+
+/* ---------- Tool pages: small buttons and chosen options, in the same style as .quiz-button and the 3D Designer (.c3-btn) ----------
+   Small buttons: white with a thin grey outline. Chosen (a pressed button or picked option): blue-grey with a dark outline. */
+.tool-card :is(.pdf-small, .cc-copy, .cc-eyedropper, .pe-tool, .cv-steps button) { border-color: var(--btn-extra-border); border-radius: 6px; }
+.tool-card .cc-primary { border-color: var(--btn-main-bg); background: var(--btn-main-bg); color: var(--btn-main-text); }
+.tool-card .cc-primary:hover { border-color: var(--btn-main-hover); background: var(--btn-main-hover); color: var(--btn-main-text); }
+.tool-card .ce-file::file-selector-button { border: 1px solid var(--btn-extra-border); background: var(--surface); color: var(--text); box-shadow: none; }
+.tool-card .ce-file::file-selector-button:hover { border-color: var(--text); background: var(--current-row); }
+.tool-card :is(.pe-tool, .pe-ink .pdf-small, .quiz-button.pdf-secondary)[aria-pressed="true"],
+.tool-card .cv-steps [aria-current="step"], .tool-card .cv-choice input:checked + span,
+.tool-card :is(.bk-type, .cv-layout):has(input:checked) { border-color: var(--text); background: var(--current-row); box-shadow: inset 0 0 0 1px var(--text); }
+.lesson .tool-card .quiz-button.pdf-secondary[aria-pressed="true"]:not(:hover) { border-color: var(--text); background: var(--current-row); }
+.tool-card .cv-steps [aria-current="step"] span { background: var(--btn-main-bg); color: var(--btn-main-text); }
+.tool-card .cv-colours input:checked + span { box-shadow: 0 0 0 3px var(--text); }
+.tool-card .cv-look:hover { background: #dfe7ef; }
+.tool-card :is(.quiz-button, .pdf-small, .cc-copy, .cc-eyedropper, .pe-tool, .cv-steps button):focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+
+/* ---------- Tobbo's Game Workshop (/blocks-course-4/): the child makes a game and plays it (js/blocks-game.js) ----------
+   .bc-tests: the test plays above the snow. .bc-pad: the game's buttons under it. .bc-want: the square Tobbo should be on. */
+.bc-stage--game { flex-direction: column; align-items: center; gap: 10px; }
+.bc-app--game .bc-pip { transition-duration: .28s; }
+.bc-tests { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bc-tests[hidden], .bc-pad[hidden] { display: none; }
+.bc-test { position: relative; display: flex; align-items: center; gap: 8px; margin: 0; padding: 5px 12px; border: 3px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text); font-weight: 700; }
+.bc-test.is-current { border-color: var(--bc-if); box-shadow: 0 0 0 3px rgba(14, 116, 144, .35); }
+.bc-test.is-done { border-color: var(--bc-go); }
+.bc-test .bc-map-tick { top: -10px; right: -10px; width: 22px; height: 22px; font-size: .85rem; line-height: 22px; }
+.bc-test.is-done .bc-map-tick { display: block; }
+.bc-test-taps { display: flex; gap: 3px; }
+.bc-test-taps svg { width: 22px; height: 22px; }
+.bc-pad { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 6px 8px; }
+.bc-key { width: 60px; height: 60px; padding: 0; border: 0; border-radius: 16px; background: none; cursor: pointer; touch-action: manipulation; }
+.bc-key svg { display: block; width: 100%; height: 100%; }
+.bc-key:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.bc-key.is-down, .bc-key:active:not(:disabled) { transform: scale(.88); }
+.bc-key.is-down { box-shadow: 0 0 0 5px #facc15; }
+.bc-key:disabled { cursor: default; }
+.bc-key-up { grid-area: 1 / 2; }
+.bc-key-left { grid-area: 2 / 1; }
+.bc-key-down { grid-area: 2 / 2; }
+.bc-key-right { grid-area: 2 / 3; }
+.bc-key-star { grid-area: 2 / 4; margin-left: 12px; }
+.bc-pad .bc-pad-home { grid-area: 1 / 3 / auto / 5; min-height: 44px; padding: 4px 14px; font-size: .95rem; white-space: nowrap; }
+.bc-pad-keys { display: none; grid-area: 3 / 1 / auto / -1; margin: 2px 0 0; text-align: center; color: var(--text-muted); font-size: .95rem; }
+@media (hover: hover) and (pointer: fine) { .bc-pad-keys { display: block; } }
+.is-your-turn .bc-key { animation: bc-invite 1.8s ease-in-out infinite; }
+.is-your-turn .bc-board { border-color: var(--bc-go); }
+.bc-want { z-index: 1; border-width: 6px; background: rgba(34, 197, 94, .25); }
+.bc-app--game .bc-event.bc-card-wrong { border-color: #ef4444 !important; box-shadow: 0 0 0 4px rgba(239, 68, 68, .35); }
+.bc-hint-card { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.bc-hint-key, .bc-guide-key { flex: none; width: 40px; height: 40px; }
+.bc-hint-key svg, .bc-guide-key svg { display: block; width: 100%; height: 100%; }
+.bc-app--game .bc-event, .bc-app--game .bc-event-body { min-width: 0; }
+.bc-app--game .bc-event-head .bc-tap-ico { display: none; }
+.bc-app--game .bc-event-body { row-gap: 12px; }     /* room for the blocks' 5px edge when a card has two rows */
+.bc-app--lesson-small.bc-app--game .bc-event-body { row-gap: 12px; padding-bottom: 9px; }
+@media (max-width: 420px) {     /* phones: low cards, and four blocks beside each other, so five cards are not too long */
+  .bc-app--game .bc-strip--events { gap: 6px; }
+  .bc-app--game .bc-event { padding: 4px; gap: 5px; }
+  .bc-app--game .bc-code-label { white-space: nowrap; }
+  .bc-app--game .bc-hint-btn { padding: 6px 10px; }
+  .bc-app--game .bc-event-head { width: 54px; }
+  .bc-app--game .bc-event-pic { width: 36px; height: 36px; }
+  .bc-app--game .bc-event-when { font-size: .72rem; }
+  .bc-app--game .bc-event-body { min-height: 66px; padding: 3px; gap: 10px 4px; }
+  .bc-app--game .bc-event-body .bc-block--placed:not(.bc-block--mini) { width: 50px; height: 54px; padding: 5px 1px 4px; }
+  .bc-app--game .bc-event-body .bc-block-word { font-size: .75rem; }
+  .bc-test { padding: 4px 8px; gap: 5px; font-size: .92rem; }
+  .bc-test-taps svg { width: 19px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .is-your-turn .bc-key { animation: none; } }
+:root[data-theme="dark"] .bc-app--game .bc-event:not(.is-target) { border-color: #5d5480; }     /* dark: the card that gets the next block is the bright one */
+:root[data-theme="dark"] .bc-app--game .bc-event.is-target { border-color: #c4b5fd; box-shadow: 0 0 0 4px rgba(196, 181, 253, .35); }

@@ -356,6 +356,7 @@
   var QR = { encode: encode, KIND: KIND };
   if (typeof module !== "undefined" && module.exports) { module.exports = QR; }
   if (typeof document === "undefined") { return; }
+  window.clQR = QR;   // the live quiz uses the encoder for its join code (js/quiz-host.js)
 
   /* ---------- Part 2: the page ---------- */
 

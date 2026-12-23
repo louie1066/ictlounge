@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Excel checks for text numbers, different neighbours, short totals and error codes. It does not see a typed number over a formula, a wrong price or a wrong cell</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What do the triangles find?</text>
+  <rect x="20" y="62" width="290" height="322" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="165" y="106" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ Excel sees</text>
+  <text x="165" y="168" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">numbers as text</text>
+  <text x="165" y="226" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">a different formula</text>
+  <text x="165" y="284" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">a total too short</text>
+  <text x="165" y="342" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">error codes</text>
+  <rect x="330" y="62" width="290" height="322" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="475" y="106" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ Excel does not see</text>
+  <text x="475" y="168" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">a typed number</text>
+  <text x="475" y="208" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">over a formula</text>
+  <text x="475" y="284" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">a wrong price</text>
+  <text x="475" y="342" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">the wrong cell</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No triangle does not mean no mistake</text>
+</svg>

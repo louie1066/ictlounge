@@ -1,0 +1,227 @@
+/* Blast Off Quiz, the builder (tools/blast-off-quiz.html). Makes the list of questions, then hands it to BQ.host (js/quiz-host.js).
+   1. The quiz and its draft copy   2. Question cards   3. Pictures   4. CSV import and template   5. Quiz files and ready-made quizzes
+   6. Checking and starting. The quiz stays in the visitor's browser until they press Launch. */
+(function () {
+  "use strict";
+  const root = document.querySelector("[data-blastoff]"), BQ = window.BQ;
+  if (!root || !BQ) return;
+  root.hidden = false;
+  const $ = (s) => root.querySelector(s), esc = BQ.esc, DRAFT = "computelounge-blast-off-draft", MAX = 30, TIMES = [10, 15, 20, 30, 45, 60, 90, 120];
+  const list = $("[data-list]"), say = (text, bad) => { const m = $("[data-message]"); m.textContent = text; m.classList.toggle("is-bad", !!bad); };
+  BQ.sound.init("bq-host-muted", false);
+
+  /* ---------- 1. The quiz ---------- */
+  let quiz = { title: "", questions: [] }, open = 0, saveTimer = 0;
+  const blank = () => ({ q: "", options: ["", "", "", ""], correct: 0, secs: Number($("[data-secs]").value), explain: "", img: "", alt: "" });
+  const empty = (q) => !q.q.trim() && !q.options.some((o) => o.trim()) && !q.img;
+  function keep() {   // the draft is saved a moment after the last change
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try { localStorage.setItem(DRAFT, JSON.stringify(quiz)); } catch (e) {
+        try { localStorage.setItem(DRAFT, JSON.stringify({ title: quiz.title, questions: quiz.questions.map((q) => Object.assign({}, q, { img: "" })) })); } catch (e2) { /* storage is off or full */ }
+      }
+    }, 400);
+  }
+  // The answers that are filled in, with the right one's new position. Gaps are allowed, so a card with A, B and D filled in works.
+  function tidy(q) {
+    const options = [], filled = q.options.map((o) => o.trim()); let correct = -1;
+    filled.forEach((o, i) => { if (o) { if (i === q.correct) correct = options.length; options.push(o); } });
+    return { q: q.q.trim(), options: options, correct: correct, secs: q.secs, explain: q.explain.trim(), img: q.img, alt: q.alt.trim() };
+  }
+  function problem(q) {
+    const t = tidy(q);
+    if (!t.q) return "Type the question.";
+    if (t.options.length < 2) return "Type at least 2 answers.";
+    if (t.correct < 0) return "Choose which answer is right.";
+    if (new Set(t.options.map((o) => o.toLowerCase())).size < t.options.length) return "Two answers are the same.";
+    return "";
+  }
+
+  /* ---------- 2. Question cards ---------- */
+  function card(q, i) {
+    const bad = problem(q), id = "bb-" + i;
+    return '<li class="bb-card' + (i === open ? " is-open" : "") + '" data-i="' + i + '"><div class="bb-head"><button type="button" class="bb-open" aria-expanded="' + (i === open) + '" data-do="open"><b>' + (i + 1) + '</b><span data-head>' + (esc(q.q) || "New question") + '</span><em data-state class="' + (bad ? "is-bad" : "is-ok") + '">' + (bad ? "Not finished" : "Ready") + "</em></button></div>" +
+      (i !== open ? "" : '<div class="bb-body"><div class="np-field"><label for="' + id + '-q">Question</label><textarea id="' + id + '-q" class="pdf-text" data-f="q" rows="2" maxlength="240">' + esc(q.q) + "</textarea></div>" +
+      '<fieldset class="bb-options"><legend>Answers. Mark the right one with the circle.</legend>' + q.options.map((o, k) => '<div class="bb-option bq-a' + k + '"><label class="bb-right"><input type="radio" name="' + id + '-right" data-right="' + k + '"' + (q.correct === k ? " checked" : "") + '><span class="visually-hidden">Answer ' + BQ.LETTERS[k] + ' is right</span></label><b aria-hidden="true">' + BQ.LETTERS[k] + '</b><input type="text" class="pdf-text" data-o="' + k + '" maxlength="120" value="' + esc(o) + '" aria-label="Answer ' + BQ.LETTERS[k] + '"' + (k > 1 ? ' placeholder="Optional"' : "") + "></div>").join("") + "</fieldset>" +
+      '<div class="bb-row"><div class="np-field bb-time"><label for="' + id + '-s">Time to answer</label><select id="' + id + '-s" class="pdf-text" data-f="secs">' + TIMES.concat(TIMES.includes(q.secs) ? [] : [q.secs]).sort((a, b) => a - b).map((t) => '<option value="' + t + '"' + (t === q.secs ? " selected" : "") + ">" + t + " seconds</option>").join("") + "</select></div>" +
+      '<div class="np-field"><label for="' + id + '-e">Why it is right (optional, shown after the question)</label><input id="' + id + '-e" type="text" class="pdf-text" data-f="explain" maxlength="300" value="' + esc(q.explain) + '"></div></div>' +
+      '<div class="bb-pic">' + (q.img ? '<img src="' + esc(q.img) + '" alt=""><div class="np-field"><label for="' + id + '-a">Describe the picture, for anyone who cannot see it</label><input id="' + id + '-a" type="text" class="pdf-text" data-f="alt" maxlength="160" value="' + esc(q.alt) + '"></div>' : "") + '<button type="button" class="quiz-button pdf-secondary" data-do="pic">' + (q.img ? "Change the picture" : "Add a picture") + "</button>" + (q.img ? '<button type="button" class="quiz-button pdf-secondary" data-do="nopic">Remove the picture</button>' : "") + "</div>" +
+      '<p class="bb-problem" data-problem>' + esc(empty(q) ? "" : bad) + '</p><div class="bb-tools"><button type="button" class="pdf-small" data-do="up"' + (i ? "" : " disabled") + '>Move up</button><button type="button" class="pdf-small" data-do="down"' + (i < quiz.questions.length - 1 ? "" : " disabled") + '>Move down</button><button type="button" class="pdf-small" data-do="copy">Copy</button><button type="button" class="pdf-small" data-do="delete">Delete</button></div></div>') + "</li>";
+  }
+  function draw(focus) {
+    if (!quiz.questions.length) quiz.questions.push(blank());
+    open = Math.min(open, quiz.questions.length - 1);
+    list.innerHTML = quiz.questions.map(card).join(""); $("[data-title]").value = quiz.title;
+    count(); keep();
+    if (focus) { const el = list.querySelector(".is-open " + focus) || list.querySelector(".is-open textarea"); if (el) el.focus(); }
+  }
+  function count() {
+    const n = quiz.questions.filter((q) => !empty(q)).length, ok = quiz.questions.filter((q) => !problem(q)).length;
+    $("[data-count]").textContent = BQ.plural(n, "question") + (ok < n ? ", " + (n - ok) + " not finished" : "") + ". The most is " + MAX + ".";
+    $("[data-add]").disabled = quiz.questions.length >= MAX;
+  }
+  const at = (el) => Number(el.closest("[data-i]").dataset.i);
+  function changed(el) {   // updates one card in place, so the typing cursor does not move
+    const i = at(el), q = quiz.questions[i], li = el.closest("li"), bad = problem(q), state = li.querySelector("[data-state]");
+    li.querySelector("[data-head]").textContent = q.q || "New question"; state.textContent = bad ? "Not finished" : "Ready"; state.className = bad ? "is-bad" : "is-ok";
+    li.querySelector("[data-problem]").textContent = empty(q) ? "" : bad; count(); keep();
+  }
+  list.addEventListener("input", (e) => {
+    const el = e.target, q = quiz.questions[at(el)];
+    if (el.dataset.f) q[el.dataset.f] = el.dataset.f === "secs" ? Number(el.value) : el.value;
+    else if (el.dataset.o) q.options[el.dataset.o] = el.value;
+    else if (el.dataset.right) q.correct = Number(el.dataset.right);
+    changed(el);
+  });
+  list.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-do]"); if (!b) return;
+    const i = at(b), qs = quiz.questions, does = b.dataset.do;
+    if (does === "open") { open = open === i ? -1 : i; return draw(open < 0 ? "" : "textarea"); }
+    if (does === "pic") { picFor = i; return $("[data-pic-file]").click(); }
+    if (does === "nopic") { qs[i].img = qs[i].alt = ""; return draw("[data-do=pic]"); }
+    if (does === "up" || does === "down") { const j = i + (does === "up" ? -1 : 1); [qs[i], qs[j]] = [qs[j], qs[i]]; open = j; return draw("[data-do=" + does + "]:not(:disabled)"); }
+    if (does === "copy") { if (qs.length >= MAX) return say("A quiz can have " + MAX + " questions at most.", true); qs.splice(i + 1, 0, JSON.parse(JSON.stringify(qs[i]))); open = i + 1; return draw("textarea"); }
+    if (does === "delete") { undo = { q: qs.splice(i, 1)[0], i: i }; open = Math.max(0, i - 1); draw("textarea"); say("Question deleted."); $("[data-undo]").hidden = false; }
+  });
+  let undo = null, picFor = 0;
+  $("[data-undo]").addEventListener("click", () => { if (undo) { quiz.questions.splice(undo.i, 0, undo.q); open = undo.i; undo = null; draw("textarea"); say("Question put back."); } $("[data-undo]").hidden = true; });
+  $("[data-add]").addEventListener("click", () => { quiz.questions.push(blank()); open = quiz.questions.length - 1; draw("textarea"); });
+  $("[data-title]").addEventListener("input", (e) => { quiz.title = e.target.value; keep(); });
+  $("[data-secs]").addEventListener("change", (e) => { quiz.questions.forEach((q) => { q.secs = Number(e.target.value); }); draw(); say("Every question now has " + e.target.value + " seconds."); });
+
+  /* ---------- 3. Pictures: made smaller here (about 100 KB at most), so games stay quick ---------- */
+  async function shrink(file) {
+    const url = URL.createObjectURL(file), img = new Image();
+    try { img.src = url; await img.decode(); } finally { URL.revokeObjectURL(url); }
+    for (const size of [900, 720, 560, 420, 300]) {
+      const k = Math.min(1, size / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      for (const quality of [0.85, 0.7, 0.55]) { const d = c.toDataURL("image/jpeg", quality); if (d.length < 135000) return d; }
+    }
+    throw new Error("size");
+  }
+  $("[data-pic-file]").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try { quiz.questions[picFor].img = await shrink(f); draw("[data-f=alt]"); say("Picture added."); } catch (err) { say("That picture could not be opened. Try a JPG or PNG file.", true); }
+  });
+
+  /* ---------- 4. CSV ---------- */
+  function rowsOf(text) {   // CSV text to rows of cells: quoted cells may hold commas, line breaks and doubled quote marks
+    text = text.replace(/^\ufeff/, "");
+    const first = text.split(/\r?\n/).find((l) => l.trim()) || "", bare = first.replace(/"[^"]*"/g, "");
+    const sep = [",", ";", "\t"].sort((a, b) => bare.split(b).length - bare.split(a).length)[0], rows = []; let row = [], cell = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c; }
+      else if (c === '"' && !cell.trim()) { quoted = true; cell = ""; }
+      else if (c === sep) { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); cell = ""; rows.push(row); row = []; }
+      else cell += c;
+    }
+    row.push(cell); rows.push(row);
+    return rows.map((r) => r.map((v) => v.replace(/\s+/g, " ").trim()));
+  }
+  // Finds each column from its heading. With no heading row the order is: question, 4 answers, right answer, time, reason.
+  function columns(head) {
+    const h = head.map((x) => x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()), find = (re) => h.findIndex((x) => re.test(x));
+    const q = find(/^(question|questions|question text)$/), correct = find(/^(correct|right|answer key|key)\b|^answer$/);
+    if (q < 0 || correct < 0) return null;
+    const options = [["1", "a"], ["2", "b"], ["3", "c"], ["4", "d"]].map((n) => find(new RegExp("^(answer|option|choice)? ?(" + n.join("|") + ")( text)?$")));
+    return { q: q, options: options, correct: correct, secs: find(/^(time|seconds|secs|timer)\b/), explain: find(/^(explanation|explain|reason|why|feedback)\b/) };
+  }
+  function whichIsRight(value, options) {   // "B", "2", or the answer's own words. The words win, so an answer that is itself a number still works.
+    const v = value.toLowerCase(), words = options.findIndex((o) => o && o.toLowerCase() === v), k = /^[a-d]$/.test(v) ? v.charCodeAt(0) - 97 : /^[1-4]$/.test(v) ? Number(v) - 1 : -1;
+    return words >= 0 ? words : k >= 0 && options[k] ? k : -1;
+  }
+  function importCsv(text) {
+    const rows = rowsOf(text), top = rows.findIndex((r) => r.some(Boolean));
+    if (top < 0) return say("That file is empty.", true);
+    const named = columns(rows[top]), col = named || { q: 0, options: [1, 2, 3, 4], correct: 5, secs: 6, explain: 7 }, get = (r, i) => (i >= 0 && r[i]) || "", good = [], bad = [];
+    rows.forEach((r, n) => {
+      if (n < top || (named && n === top) || !r.some(Boolean)) return;
+      const q = blank(); q.q = get(r, col.q).slice(0, 240); q.options = col.options.map((i) => get(r, i).slice(0, 120)); q.explain = get(r, col.explain).slice(0, 300);
+      q.correct = whichIsRight(get(r, col.correct).slice(0, 120), q.options); const s = parseInt(get(r, col.secs), 10); if (s) q.secs = Math.min(120, Math.max(5, s));
+      const why = problem(q); if (why) bad.push("Row " + (n + 1) + ": " + (q.correct < 0 && q.q ? "the right answer does not match an answer." : why.toLowerCase())); else good.push(q);
+    });
+    add(good, bad);
+  }
+  function add(good, bad) {
+    quiz.questions = quiz.questions.filter((q) => !empty(q));
+    const room = MAX - quiz.questions.length, used = good.slice(0, room); open = -1; quiz.questions = quiz.questions.concat(used);
+    if (!quiz.questions.length) open = 0;
+    draw();
+    say(BQ.plural(used.length, "question") + " added." + (good.length > room ? " A quiz can have " + MAX + " at most, so " + (good.length - room) + " did not fit." : "") + (bad.length ? " " + BQ.plural(bad.length, "row") + " left out. " + bad.slice(0, 4).join(" ") + (bad.length > 4 ? " And more." : "") : ""), bad.length || !used.length);
+  }
+  const readText = async (f) => { const b = await f.arrayBuffer(); try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch (e) { return new TextDecoder("windows-1252").decode(b); } };
+  $("[data-csv]").addEventListener("click", () => $("[data-csv-file]").click());
+  $("[data-csv-file]").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    if (/\.xlsx?$/i.test(f.name)) return say("That is an Excel file. In Excel, choose File, Save As, then CSV UTF-8, and open that file here.", true);
+    if (f.size > 1e6) return say("That file is too big. A quiz CSV is normally under 100 KB.", true);
+    importCsv(await readText(f));
+  });
+  function download(text, name, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+  $("[data-template]").addEventListener("click", () => download("\ufeffQuestion,Answer 1,Answer 2,Answer 3,Answer 4,Correct,Time,Explanation\r\nWhich device moves data between two networks?,Router,Monitor,Scanner,Printer,1,20,A router joins networks together and sends data the right way.\r\nHow many bits are in one byte?,4,8,,,B,15,One byte is 8 bits.\r\nRAM keeps its data when the power is off.,True,False,,,False,15,\"RAM is volatile, so it loses its data without power.\"\r\n", "Blast Off Quiz template.csv", "text/csv"));
+
+  /* ---------- 5. Quiz files and ready-made quizzes ---------- */
+  $("[data-save]").addEventListener("click", () => {
+    download(JSON.stringify({ app: "computelounge-blast-off-quiz", version: 1, title: quiz.title, questions: quiz.questions.filter((q) => !empty(q)) }), (quiz.title.replace(/[^A-Za-z0-9 _-]+/g, "").trim() || "My quiz") + ".quiz.json", "application/json"); say("Quiz saved to your downloads folder. Open it here again when you want to use it.");
+  });
+  $("[data-open]").addEventListener("click", () => $("[data-open-file]").click());
+  $("[data-open-file]").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text()); if (d.app !== "computelounge-blast-off-quiz" || !Array.isArray(d.questions)) throw new Error("file");
+      load(d); say("Opened " + (quiz.title || "your quiz") + ".");
+    } catch (err) { say("That is not a Blast Off Quiz file. Quiz files end in .quiz.json.", true); }
+  });
+  function load(d) {   // copies only the parts it knows, with the right types, because a file could hold anything
+    const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+    quiz = { title: str(d.title, 80), questions: d.questions.slice(0, MAX).map((q) => ({ q: str(q.q, 240), options: [0, 1, 2, 3].map((k) => str((q.options || [])[k], 120)), correct: [0, 1, 2, 3].includes(q.correct) ? q.correct : 0, secs: Math.min(120, Math.max(5, Number(q.secs) || 20)), explain: str(q.explain, 300), alt: str(q.alt, 160), img: /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(q.img) && q.img.length < 160000 ? q.img : "" })) };
+    open = -1; draw();
+  }
+  const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $("[data-ready]").addEventListener("click", async () => {
+    const pick = $("[data-ready-pick]"), n = Number($("[data-ready-count]").value); if (!pick.value) return say("Choose a unit first.", true);
+    try {
+      const r = await fetch("quiz-sets/" + pick.value + ".json"); if (!r.ok) throw new Error("load");
+      const all = mix(await r.json()).slice(0, n);
+      if (!quiz.title) quiz.title = pick.options[pick.selectedIndex].text;
+      add(all.map((x) => { const q = blank(); q.q = x.q; q.explain = x.e || ""; const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
+    } catch (e) { say("The questions could not be loaded. Check your internet connection.", true); }
+  });
+  $("[data-clear]").addEventListener("click", () => { undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw("textarea"); say("Started a new quiz."); $("[data-undo-all]").hidden = false; });
+  let undoAll = null;
+  $("[data-undo-all]").addEventListener("click", (e) => { if (undoAll) { quiz = undoAll; undoAll = null; open = -1; draw(); say("Your last quiz is back."); } e.target.hidden = true; });
+
+  /* ---------- 6. Launch ---------- */
+  // Mixes the answers and spreads the right ones evenly over A to D. The places are dealt like cards: all four letters are used
+  // once, in a random order, before any is used again. Some questions keep their order: True/False, Yes/No, and any with an
+  // answer that depends on its place, such as "All of the above" or "Both A and B".
+  function spread(questions) {
+    let deck = [];
+    return questions.map((q) => {
+      if (/^(true|false|yes|no)$/i.test(q.options[0]) || q.options.some((o) => /\b(all|none|both|neither|either|any) of (the above|these|them)\b|\b[A-D] (and|or|&) [A-D]\b/i.test(o))) return q;
+      let at = deck.findIndex((place) => place < q.options.length);   // a question with 2 or 3 answers skips the places it does not have
+      if (at < 0) { deck = deck.concat(mix([0, 1, 2, 3])); at = deck.findIndex((place) => place < q.options.length); }
+      const place = deck.splice(at, 1)[0], options = mix(q.options.filter((o, i) => i !== q.correct));
+      options.splice(place, 0, q.options[q.correct]);
+      return Object.assign({}, q, { options: options, correct: place });
+    });
+  }
+  $("[data-launch]").addEventListener("click", async (e) => {
+    const used = quiz.questions.filter((q) => !empty(q)), bad = quiz.questions.findIndex((q) => !empty(q) && problem(q));
+    if (!used.length) { open = 0; draw("textarea"); return say("Add at least one question first.", true); }
+    if (bad >= 0) { open = bad; draw("textarea"); return say("Question " + (bad + 1) + " is not finished. " + problem(quiz.questions[bad]), true); }
+    let qs = used.map(tidy);
+    if ($("[data-mix-q]").checked) qs = mix(qs);
+    if ($("[data-mix-a]").checked) qs = spread(qs);
+    e.target.disabled = true; say("Starting your game...");
+    const error = await BQ.host({ title: quiz.title.trim() || "Quiz", madeUp: $("[data-made-up]").checked, questions: qs });
+    e.target.disabled = false; say(error, !!error);
+  });
+
+  try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.questions) && d.questions.length) load(d); else draw(); } catch (e) { draw(); }
+  if (BQ.hostSaved()) { const b = $("[data-resume]"); b.hidden = false; b.addEventListener("click", () => { b.hidden = true; BQ.hostResume(); }); }
+})();

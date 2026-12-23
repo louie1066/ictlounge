@@ -1030,6 +1030,21 @@
       undoReset.hidden = true;
       clear();
     } });
+    // Desktop: the live picture sits beside the task text, to save height. Narrower screens: it stays above the board.
+    var fullBox = null, pic = bd.root.querySelector(".lbs"), step = box && box.closest(".pc-step"), title = step && step.querySelector(".pc-step-title");
+    var WIDE = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : null;
+    function placePicture() {
+      var full = !!fullBox && fullBox.classList.contains("hc-full"), side = !full && WIDE.matches && !!title;
+      pic.classList.toggle("lbs--side", side);
+      if (side) { step.insertBefore(pic, step.querySelector("[data-pc-task]")); }   // beside the checks and gate buttons, right above the board
+      else if (full && WIDE.matches) { bd.root.insertBefore(pic, bd.root.querySelector(".lb-frame").nextSibling); }   // full screen: beside the board
+      else { bd.root.insertBefore(pic, bd.root.firstChild); }
+    }
+    if (pic && WIDE) { placePicture(); if (WIDE.addEventListener) { WIDE.addEventListener("change", placePicture); } }
+    function showPicture() {
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      pic.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });   // scroll-margin-top in styles.css keeps it clear of the header
+    }
     var tools = kit.el("div", "pc-toolbar lb-tools"), submit = button("quiz-button pc-submit", "\u2713 Submit", check);
     submit.setAttribute("data-pc-action", "");
     var fullBtn = button("quiz-button pdf-secondary hc-fullbtn", "\u26f6 Full screen", function () { setFull(!fullBox.classList.contains("hc-full"), true); });
@@ -1089,7 +1104,8 @@
       bd.say(bad.length ? "Look at the message under the board." : "Your circuit passed.", !!bad.length);
       if (!bad.length) { bd.win(); catchGlitch(); }
       if (!bad.length && opts.onPass) { opts.onPass(); }
-      if (!bad.length && kit.revealFinish) { kit.revealFinish(bd.root); } else if (kit.reveal) { kit.reveal(result, false); }
+      if (pic && !fullBox.classList.contains("hc-full")) { setTimeout(showPicture, 60); }   // full screen hides the picture
+      else if (!bad.length && kit.revealFinish) { kit.revealFinish(bd.root); } else if (kit.reveal) { kit.reveal(result, false); }
     }
 
     // Glitch, the gremlin who broke this circuit (glitch() in scripts/make_logic_section1.py), is caught when the circuit is fixed
@@ -1113,12 +1129,13 @@
     }
 
     // Full screen, on phones too, as in the simulator
-    var fullBox = box || bd.root;
+    fullBox = box || bd.root;
     function setFull(on, ask) {
       fullBox.classList.toggle("hc-full", on);
       DOC.documentElement.classList.toggle("hc-full-open", on);
       fullBtn.textContent = on ? "\u2715 Exit full screen" : "\u26f6 Full screen";
       fullBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      if (pic && WIDE) { placePicture(); }   // before the board is drawn again, so it measures the room that is left
       bd.full(on);
       if (ask && on && fullBox.requestFullscreen) { fullBox.requestFullscreen().catch(function () { /* the page cover is enough */ }); }
       if (ask && !on && DOC.fullscreenElement) { DOC.exitFullscreen().catch(function () {}); }
@@ -1599,6 +1616,21 @@
 
   function initPage() {
     DOC.querySelectorAll("[data-lb-sheet]").forEach(initWorksheet);   // first, because it adds circuits of its own
+    // Wide screens: a teaching screen's picture goes under its title, so the text can run beside it. Narrower screens keep it below the text.
+    if (window.matchMedia) {
+      var WIDE_FIG = window.matchMedia("(min-width: 1200px)"), figs = [];
+      DOC.querySelectorAll(".pc-step--learn > .pc-figure").forEach(function (f) { figs.push({ fig: f, step: f.parentNode, next: f.nextSibling }); });
+      var placeFigures = function () {
+        figs.forEach(function (o) {
+          var title = o.step.querySelector(".pc-step-title");
+          if (!title) { return; }
+          o.step.classList.toggle("pc-step--side", WIDE_FIG.matches);
+          o.step.insertBefore(o.fig, WIDE_FIG.matches ? title.nextSibling : o.next);
+        });
+      };
+      placeFigures();
+      if (WIDE_FIG.addEventListener) { WIDE_FIG.addEventListener("change", placeFigures); }
+    }
     DOC.querySelectorAll("[data-lb-circuit]").forEach(initCircuit);
     var kit = { el: elx, progress: { code: {} }, saveProgress: function () {}, reveal: function (e) { e.scrollIntoView({ block: "nearest" }); } };   // notes pages: nothing is saved
     DOC.querySelectorAll("[data-lb-practice]").forEach(function (box, k) {
