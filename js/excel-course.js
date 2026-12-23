@@ -157,8 +157,8 @@
      the sheet's name in capitals, ! and the cell: PRICES!A2. */
   var SHEET_NAME = /^(?:'(?:[^']|'')+'|\[[^\]]+\][A-Za-z0-9_.]*|[A-Za-z_][A-Za-z0-9_.]*)!/;
   function sheetKey(text) {
-    var t = String(text).replace(/!$/, "").replace(/^'|'$/g, "").replace(/''/g, "'"), file = /^\[([^\]]+)\]/.exec(t);
-    return (file ? file[1] : t).toUpperCase();
+    var t = String(text).replace(/!$/, "").replace(/^'|'$/g, "").replace(/''/g, "'"), file = /^(?:.*\\)?(\[([^\]]+)\].*)$/.exec(t);   // a closed file has its folder in front: 'C:\Team\[Costs.xlsx]June'!A2
+    return (!file ? t : /\.xlsx$/i.test(file[2]) ? file[1] : file[2]).toUpperCase();   // a workbook keeps its sheet name: [COSTS.XLSX]JUNE
   }
   function keyRef(key) { return parseRef(key.slice(key.lastIndexOf("!") + 1)); }   // "PRICES!A2" or "A2" -> {col: 1, row: 2}
   function nodeKey(node, col, row) { return (node.sheet ? node.sheet + "!" : "") + refKey(col, row); }
@@ -168,7 +168,7 @@
     while (i < src.length) {
       var ch = src.charAt(i), rest = src.slice(i);
       sr = null;
-      if (tb) { try { sr = tb.token(rest); } catch (e) { throw new SyntaxErr(e); } }   // Orders[Total] or [@Price]
+      if (tb && !(ch === "[" && SHEET_NAME.test(rest))) { try { sr = tb.token(rest); } catch (e) { throw new SyntaxErr(e); } }   // Orders[Total] or [@Price]
       if (sr) { tokens.push({ t: "sref", v: rest.slice(0, sr.len), node: sr.node }); i += sr.len; continue; }
       if (/\s/.test(ch)) { i++; continue; }
       if (/^#REF!/i.test(rest)) { tokens.push({ t: "err", v: "#REF!" }); m = ["#REF!"]; }
@@ -998,7 +998,7 @@
   }
   // What a name refers to: "B2:B9", or with two sheets that can be changed "Prices!B2:B9" -> { sheet: "Prices", box: "B2:B9" }
   function nameParts(ref) { var t = String(ref), i = t === "#REF!" ? -1 : t.lastIndexOf("!"); return { sheet: i < 0 ? "" : t.slice(0, i), box: t.slice(i + 1).replace(/\|.*$/, "") }; }   // what follows a | belongs to js/excel-tables.js
-  function quoteSheet(name) { return /^[A-Za-z_][A-Za-z0-9_.]*$/.test(name) ? name : "'" + String(name).replace(/'/g, "''") + "'"; }
+  function quoteSheet(name) { return /^(\[[A-Za-z0-9_.]+\])?[A-Za-z_][A-Za-z0-9_.]*$/.test(name) ? name : "'" + String(name).replace(/'/g, "''") + "'"; }
   // Puts the cells a name refers to in place of the name in a parsed formula (a name for one cell becomes a reference, for more a range)
   // (here: { cells, key }, the sheet and the cell with the formula, for structured references)
   function resolveNames(node, names, here) {
@@ -2503,7 +2503,7 @@
     if (!x || !x.name) { return null; }
     var cells = {}, maxC = x.cols || 1, maxR = x.rows || 1;
     Object.keys(x.cells || {}).forEach(function (k) { var ref = parseRef(k); if (ref) { cells[refKey(ref.col, ref.row)] = String(x.cells[k]); maxC = Math.max(maxC, ref.col); maxR = Math.max(maxR, ref.row); } });
-    return { key: String(x.name).toUpperCase(), name: String(x.name), tab: String(x.tab || "Sheet1"), file: /\.csv$/i.test(x.name), live: !!x.edit && !!ADV(), cells: cells,
+    return { key: String(x.name).toUpperCase(), name: String(x.name), tab: String(x.tab || "Sheet1"), file: /\.csv$|^\[/i.test(x.name), book: /^\[/.test(x.name), live: !!x.edit && !!ADV(), cells: cells,
              cols: Math.min(maxC, 26), rows: Math.min(maxR, 60), bold: x.bold || [], widths: x.widths || {} };
   }
   // The starting names of a sheet: "named": {"Sold": "B2:B9"} -> {Sold: "B2:B9"}
@@ -3989,12 +3989,13 @@
         if (td.colSpan > 1) { td.colSpan -= pg.hc.filter(function (h) { var n = colToNum(h); return n > ref.col && n < ref.col + td.colSpan; }).length; }
         var f = fmts[key] || {};
         if (!showF && td.colSpan === 1 && td.classList.contains("xl-k-number") && textPx(td.firstChild.textContent, f) > widths[L]) {
-          td.firstChild.textContent = fitNumber(makeSheet(cells, names, cfg.other, off).value(key), f, cells[key] || "", widths[L]);
+          td.firstChild.textContent = fitNumber(seenSheet().value(key), f, cells[key] || "", widths[L]);
         }
       });
     }
 
     // --- Drawing ---
+    function seenSheet() { var w = adv && adv.view ? adv.view() : null; return makeSheet(w ? w.cells : cells, names, w ? w.other : cfg.other, off); }   // with Manual calculation, the old answers (js/excel-team.js)
     function selKey() { return refKey(sel.col, sel.row); }
     // What the Name Box shows: the name of the selected cells if they have one, as in Excel, otherwise the active cell
     function boxLabel() {
@@ -4005,7 +4006,7 @@
     function paint() {
       paintFile();
       off = rowsOff(cells, fmts, flt, adv ? adv.handRows() : null, names);
-      var sh = makeSheet(cells, names, cfg.other, off);
+      var sh = seenSheet();
       var anyCirc = false;
       Object.keys(tds).forEach(function (key) {
         var td = tds[key], raw = cells[key] || "";
@@ -4484,7 +4485,7 @@
       var auto = adv && raw !== editing0 ? adv.entryFmt(key, raw) : null;   // =DATE(...) makes the cell a date, as in Excel
       if (auto) { setMany([[key, raw, auto]]); } else { setCell(key, raw); }
       bar.value = cells[selKey()] || "";
-      var v = makeSheet(cells, names, cfg.other, off).value(key);
+      var v = seenSheet().value(key);
       if (raw !== "") { say(key + " now shows " + ((dateKind(effFmt(fmts[key], raw)) ? fmtValue(v, fmts[key], raw) : display(v)) || "nothing") + (isFormula(raw) ? " (formula " + raw + ")" : "") + "."); }
       if (adv && adv.typed) { adv.typed(key, raw, editing0); }   // Excel tables grow and fill their columns by themselves
       return true;

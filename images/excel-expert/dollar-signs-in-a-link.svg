@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Fill down with $B$2 gives 45 in every row. Fill down with B2 gives 45, 20 and 35, because the row number changes</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fill a link down</text>
+  <rect x="20" y="62" width="290" height="390" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="165" y="102" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With $ signs</text>
+  <text x="110" y="144" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">reads</text>
+  <text x="240" y="144" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">shows</text>
+  <rect x="40" y="158" width="140" height="56" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="110" y="195" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$B$2</text>
+  <rect x="192" y="158" width="96" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="276" y="195.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">45</text>
+  <rect x="40" y="228" width="140" height="56" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="110" y="265" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$B$2</text>
+  <rect x="192" y="228" width="96" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="276" y="265.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">45</text>
+  <rect x="40" y="298" width="140" height="56" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="110" y="335" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$B$2</text>
+  <rect x="192" y="298" width="96" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="276" y="335.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">45</text>
+  <text x="165" y="422" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ always the same cell</text>
+  <rect x="330" y="62" width="290" height="390" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="475" y="102" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Without $ signs</text>
+  <text x="420" y="144" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">reads</text>
+  <text x="550" y="144" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">shows</text>
+  <rect x="350" y="158" width="140" height="56" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420" y="195" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">B2</text>
+  <rect x="502" y="158" width="96" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="586" y="195.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">45</text>
+  <rect x="350" y="228" width="140" height="56" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420" y="265" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">B3</text>
+  <rect x="502" y="228" width="96" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="586" y="265.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">20</text>
+  <rect x="350" y="298" width="140" height="56" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420" y="335" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">B4</text>
+  <rect x="502" y="298" width="96" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <text x="586" y="335.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">35</text>
+  <text x="475" y="422" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ one row down each time</text>
+</svg>
