@@ -6,10 +6,9 @@
 
 :root {
   --bg: #0f172a;
-  /* Header and footer bars: close to the body colour, with a very subtle green gradient (no blue).
-     The gradient runs left to right so the brand row and category row join without a seam. */
-  --chrome: linear-gradient(90deg, #0f3b3a 0%, #0f3b3a 78%, #14554a 100%);
-  --footer-bg: #0f1b2b; /* solid footer colour (no gradient) */
+  /* Header and footer bars (dark mode): one flat, darker shade of the body colour (--bg). */
+  --chrome: #090f1d;
+  --footer-bg: #090f1d;
   --surface: #1e293b;
   --table-head: #334155; /* top row of lesson tables (dark mode: a muted grey that keeps text readable) */
   --help-bg: #15292c; /* "If it did not work" box: muted blue-green, so it stands apart from the steps */
