@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A truth table with columns A, B, P and X. P is A AND B, and it gives 0, 0, 0, 1. X is NOT P, and it gives 1, 1, 1, 0. Step 1 is to fill in P from A and B. Step 2 is to fill in X from P.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fill in P first, then X</text>
+  <rect x="176" y="142" width="72" height="52" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="212.0" y="177.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="248" y="142" width="72" height="52" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="284.0" y="177.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="320" y="142" width="72" height="52" fill="#ddd6fe" stroke="#475569" stroke-width="2"/>
+  <text x="356.0" y="177.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">P</text>
+  <rect x="392" y="142" width="72" height="52" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <text x="428.0" y="177.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="176" y="194" width="72" height="52" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="212.0" y="229.36" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="248" y="194" width="72" height="52" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="284.0" y="229.36" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="320" y="194" width="72" height="52" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="356.0" y="229.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="392" y="194" width="72" height="52" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="428.0" y="229.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="176" y="246" width="72" height="52" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="212.0" y="281.36" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="248" y="246" width="72" height="52" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="284.0" y="281.36" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="320" y="246" width="72" height="52" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="356.0" y="281.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="392" y="246" width="72" height="52" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="428.0" y="281.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="176" y="298" width="72" height="52" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="212.0" y="333.36" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="248" y="298" width="72" height="52" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="284.0" y="333.36" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="320" y="298" width="72" height="52" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="356.0" y="333.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="392" y="298" width="72" height="52" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="428.0" y="333.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="176" y="350" width="72" height="52" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="212.0" y="385.36" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="248" y="350" width="72" height="52" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="284.0" y="385.36" font-size="28" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="320" y="350" width="72" height="52" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="356.0" y="385.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="392" y="350" width="72" height="52" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="428.0" y="385.36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <text x="270" y="92" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Step 1</text>
+  <path d="M290 102L346 134" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
+  <text x="508" y="92" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Step 2</text>
+  <path d="M488 102L440 134" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="416" width="290" height="50" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="165" y="450" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">P = A AND B</text>
+  <rect x="330" y="416" width="290" height="50" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="475" y="450" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = NOT P</text>
+</svg>

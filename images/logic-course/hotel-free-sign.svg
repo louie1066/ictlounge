@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two hotel room doors. In the first room there is no guest and no cleaner, so G is 0 and C is 0, and the Free sign is on. In the second room there is a guest, so G is 1 and C is 0, and the sign is off.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Nobody inside, so the sign is on</text>
+  <rect x="20" y="62" width="290" height="398" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="110" y="128" width="110" height="170" rx="4" fill="#d6b48a" stroke="#1e293b" stroke-width="3.5"/><circle cx="202" cy="216" r="7" fill="#a16207" stroke="#1e293b" stroke-width="2"/>
+  <rect x="105" y="76" width="120" height="42" rx="6" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
+  <text x="165" y="106" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Free</text>
+  <text x="246" y="340" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Guest inside?  G</text>
+  <circle cx="276" cy="332" r="18" fill="#475569"/><text x="276" y="338.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="246" y="386" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Cleaner inside?  C</text>
+  <circle cx="276" cy="378" r="18" fill="#475569"/><text x="276" y="384.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="246" y="432" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Sign on?  X</text>
+  <circle cx="276" cy="424" r="18" fill="#15803d"/><text x="276" y="430.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="330" y="62" width="290" height="398" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="420" y="128" width="110" height="170" rx="4" fill="#d6b48a" stroke="#1e293b" stroke-width="3.5"/><circle cx="512" cy="216" r="7" fill="#a16207" stroke="#1e293b" stroke-width="2"/>
+  <rect x="415" y="76" width="120" height="42" rx="6" fill="#475569" stroke="#1e293b" stroke-width="3"/>
+  <text x="475" y="106" font-size="26" text-anchor="middle" fill="#cbd5e1" font-weight="700" xml:space="preserve">Free</text>
+  <circle cx="468" cy="174" r="17" fill="#fcd9b6" stroke="#1e293b" stroke-width="3"/><path d="M436 298v-60q0 -42 32 -42t32 42v60z" fill="#60a5fa" stroke="#1e293b" stroke-width="3"/>
+  <text x="556" y="340" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Guest inside?  G</text>
+  <circle cx="586" cy="332" r="18" fill="#15803d"/><text x="586" y="338.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="556" y="386" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Cleaner inside?  C</text>
+  <circle cx="586" cy="378" r="18" fill="#475569"/><text x="586" y="384.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="556" y="432" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Sign on?  X</text>
+  <circle cx="586" cy="424" r="18" fill="#475569"/><text x="586" y="430.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+</svg>

@@ -2,7 +2,7 @@
 """Section pictures for Logic Gates Basic (images/logic-course/section-N-*.svg). Edit and re-run; never hand-edit the SVGs.
 Add one picture with each new section."""
 from section_pics_lib import *
-from make_logic_diagrams import gate, lamp, wire, ON, OFF
+from make_logic_diagrams import circuit, gate, lamp, wire, ON, OFF
 
 c = Course("logic-course")
 
@@ -21,5 +21,21 @@ for k, (kind, ins, out) in enumerate((("AND", (1, 1), 1), ("OR", (1, 0), 1), ("N
         p.raw(s)
     p.text(446, y + 8, out, 30, True, fill=GREEN[1] if out else "#475569")
 c.add(1, "section-1-one-gate.svg", p)
+
+# 2 Pairs: the lock of the treasure chest, two gates
+p = Pic("An open treasure chest full of gold coins. Below it is its lock: K and C go into an OR gate, and the result and G go into an AND gate that gives X")
+p.path("M150 92L172 28H308L330 92Z", INK, "#a16207", 3)
+p.path("M166 92L184 44H296L314 92Z", INK, "#713f12", 3)
+for x, y in ((186, 84), (214, 76), (242, 70), (270, 76), (296, 84), (228, 88), (258, 88)):
+    p.circle(x, y, 13, ("#facc15", "#a16207"))
+p.rect(150, 92, 180, 72, ("#b45309", INK), 6)
+for x in (150, 312):
+    p.rect(x, 92, 18, 72, ("#facc15", INK), 2)
+p.rect(222, 92, 36, 38, ("#facc15", INK), 5)
+p.circle(240, 107, 6, (INK, INK), 1)
+p.path("M240 108V121", INK, sw=5)
+for s in circuit("(K OR C) AND G", 52, 206, 1.75, row=46, gap=30, sw=3.2, size=28)[0]:
+    p.raw(s)
+c.add(2, "section-2-treasure-chest.svg", p)
 
 c.patch()

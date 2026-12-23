@@ -2,13 +2,14 @@
 printed by Chrome with Playwright. Run: python3 scripts/make_logic_worksheets.py. The same list also makes the online
 worksheet (content/logic-course/worksheet-N.json, shown on the notes page by js/logic-course.js), so all three always match."""
 import json
+import re
 import sys
 from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.sync_api import sync_playwright   # noqa: E402
-from make_logic_diagrams import gate, tt, text   # noqa: E402
+from make_logic_diagrams import circuit, gate, tt, text   # noqa: E402
 from make_logic_section1 import LC   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "logic-course"
@@ -25,10 +26,19 @@ def symbol(kind, name=False, a="", b="", x="", scale=1.0):
     return pic(g + labels, 210, 100, scale)
 
 
-def table(expr, done):
-    n = 3 if " AND " in expr or " OR " in expr else 2
-    rows = 4 if n == 3 else 2
-    return pic([p.replace("#bfdbfe", "#e5e7eb").replace("#dbeafe", "#ffffff").replace("#e2e8f0", "#e5e7eb") for p in tt(expr, 2, 2, cw=46, rh=31, size=18, blank=not done)], 46 * n + 4, 31 * (rows + 1) + 4)
+def table(expr, done, work=()):
+    ins = len(set(re.findall(r"\b[A-Z]\b", expr)))
+    n, rows, cw, rh = ins + len(work) + 1, 2 ** ins, *((40, 26) if work else (46, 31))
+    grey = {"#bfdbfe": "#e5e7eb", "#dbeafe": "#ffffff", "#e2e8f0": "#e5e7eb", "#ddd6fe": "#e5e7eb", "#ede9fe": "#ffffff"}
+    return pic([re.sub("#bfdbfe|#dbeafe|#e2e8f0|#ddd6fe|#ede9fe", lambda m: grey[m.group()], p) for p in tt(expr, 2, 2, cw=cw, rh=rh, size=18, blank=not done, work=work)], cw * n + 4, rh * (rows + 1) + 4)
+
+
+def drawing(expr, w=212, h=100):
+    """A circuit of two gates as an exam drawing (Section 2 on)."""
+    n = len(re.findall(r"\b[A-Z]\b", expr))
+    parts, right, _ = circuit(expr, 12, 22 if n == 3 else 30, 0.95, row=28 if n == 3 else 36, gap=16, sw=2, size=17, ink=INK)
+    k = max(right + 6, w)
+    return f'<svg viewBox="0 0 {k:.0f} {h}" width="{w}" height="{h * w / k:.0f}" font-family="Arial, Helvetica, sans-serif">{"".join(parts)}</svg>'
 
 
 def line(answer, done, width="100%"):
@@ -49,24 +59,44 @@ SHEETS = {1: {
                 ["A tent light is on when the sun is not up.", ["S = 1 when the sun is up."], "NOT S"],
                 ["A bus stops when someone rings the bell or someone waits at the stop.", ["B = 1 when the bell rings.", "W = 1 when someone waits."], "B OR W"]],
     "mistake": {"text": "Sam writes: \u201c1 OR 1 = 0, because OR means one or the other, but not both.\u201d What is wrong?",
-                "options": ["OR also gives 1 when both inputs are 1. So 1 OR 1 = 1.", "OR adds the inputs. So 1 OR 1 = 2.", "OR needs both inputs to be 0. So 0 OR 0 = 1.", "Nothing is wrong. 1 OR 1 = 0."]}}}
+                "options": ["OR also gives 1 when both inputs are 1. So 1 OR 1 = 1.", "OR adds the inputs. So 1 OR 1 = 2.", "OR needs both inputs to be 0. So 0 OR 0 = 1.", "Nothing is wrong. 1 OR 1 = 0."]}},
+          2: {
+    "match": [["(NOT A) AND B", "NOT (A AND B)", "A AND (NOT B)"], ["NOT (A OR B)", "(NOT A) OR B", "A OR (NOT B)"], ["A AND (B OR C)", "(A AND B) OR C", "(A OR B) AND C"]],
+    "outputs": [["NOT (1 AND 0)", 1], ["(NOT 1) AND 1", 0], ["NOT (0 OR 0)", 1], ["0 OR (NOT 1)", 0], ["(1 AND 0) OR 1", 1], ["0 AND (1 OR 1)", 0]],
+    "tables": [{"expr": "NOT (A OR B)", "work": ["A OR B"]}, {"expr": "A AND (NOT B)", "work": ["NOT B"]}, {"expr": "(A AND B) OR C", "work": ["A AND B"]}],
+    "words": [["The output of a gate in the middle goes in a", "column.", ["working", "input", "final"]],
+              ["The part of an expression to work out first is in", ".", ["brackets", "column X", "the last row"]],
+              ["A truth table with three inputs has", "rows.", ["8", "4", "6"]],
+              ["In binary order, the row after 011 is", ".", ["100", "101", "010"]]],
+    "stories": [["A phone screen is on when the phone is not locked and someone holds it.", ["H = 1 when someone holds it.", "L = 1 when it is locked."], "H AND (NOT L)"],
+                ["A freezer beeps when the lid and the drawer are not both closed.", ["D = 1 when the drawer is closed.", "L = 1 when the lid is closed."], "NOT (D AND L)"],
+                ["A school gate opens with a card or a code, but only on a school day.", ["C = 1 when the card is right.", "N = 1 when the code number is right.", "S = 1 when it is a school day."], "(C OR N) AND S"]],
+    "mistake": {"text": "Mia writes: \u201c(A AND B) OR C and A AND (B OR C) are the same, because they use the same gates.\u201d What is wrong?",
+                "options": ["The brackets change the order. When only C is 1, the first gives 1 and the second gives 0.", "The brackets change the letters. The second circuit does not use A.",
+                            "The gates are different. The second circuit has two OR gates.", "Nothing is wrong. They give the same output in every row."]}}}
 
 
 def sheet_html(q, done):
     cells = lambda items: "".join(f'<div class="cell"><b>{"abcdef"[k]}</b>{x}</div>' for k, x in enumerate(items))
-    names = cells(symbol(k) + line(k, done, "70%") for k in q["names"])
-    tables = cells(f" X = {e}<br>{table(e, done)}" for e in q["tables"])
+    if q.get("match"):   # circle the expression that matches the circuit (the answers show it in a box)
+        first = "<h2>1. Circle the expression that matches the circuit</h2>"
+        names = cells(drawing(m[0]) + "".join(f'<div class="opt{" yes" if done and o == m[0] else ""}">{o}</div>' for o in sorted(m)) for m in q["match"])
+    else:
+        first, names = "<h2>1. Name each gate</h2>", cells(symbol(k) + line(k, done, "70%") for k in q["names"])
+    working = any(isinstance(e, dict) for e in q["tables"])
+    tables = cells(f" X = {e['expr']}<br>P = {e['work'][0]}<br>{table(e['expr'], done, e['work'])}" if isinstance(e, dict) else f" X = {e}<br>{table(e, done)}" for e in q["tables"])
     sums = "".join(f'<li>{e} = {line(str(a), done, "3rem")}</li>' for e, a in q["outputs"])
     words = "".join(f'<li>{a} {line(o[0], done, f"{max(4, len(o[0]) * .8):.0f}rem")}{" " if b[0].isalpha() else ""}{b}</li>' for a, b, o in q["words"])
     stories = ""
     for k, (story, means, expr) in enumerate(q["stories"]):
-        kind = next(g for g in ("AND", "OR", "NOT") if g in expr.split())
+        kind = next(g for g in ("AND", "OR", "NOT") if g in expr.split() or "(" in expr)
         ins = [x for x in expr.split() if x != kind]
-        stories += (f'<div class="story"><p><b>{"abc"[k]}</b> {story} {" ".join(means)}</p><div class="two"><div>Expression: {line("X = " + expr, done, "11rem")}</div>'
-                    f'<div class="draw">{symbol(kind, True, *(ins + [""])[:2], "X") if done else "<small>Draw the circuit here.</small>"}</div></div></div>')
-    return f'''<h2>1. Name each gate</h2><div class="three">{names}</div>
+        drawn = drawing(expr, 250) if "(" in expr else symbol(kind, True, *(ins + [""])[:2], "X")
+        stories += (f'<div class="story"><p><b>{"abc"[k]}</b> {story} {" ".join(m.replace(" = ", "&nbsp;=&nbsp;") for m in means)}</p><div class="two"><div>Expression: {line("X = " + expr, done, "11rem")}</div>'
+                    f'<div class="draw">{drawn if done else "<small>Draw the circuit here.</small>"}</div></div></div>')
+    return f'''{first}<div class="three">{names}</div>
 <h2>2. Work out the output</h2><ol class="cols" type="a">{sums}</ol>
-<h2>3. Fill in column X</h2><div class="three">{tables}</div>
+<h2>3. Fill in {"columns P and X" if working else "column X"}</h2><div class="three">{tables}</div>
 <h2>4. Finish the sentences</h2><ol type="a">{words}</ol>
 <h2 class="new">5. Read the story. Write the expression and draw the circuit</h2>{stories}
 <h2>6. Find the mistake</h2><p>{q["mistake"]["text"]}</p>{line(q["mistake"]["options"][0] if done else "", done)}{"" if done else line("", False)}'''
@@ -74,7 +104,7 @@ def sheet_html(q, done):
 
 CSS = '''@page{size:A4;margin:14mm 15mm}body{font:15px/1.45 Arial,Helvetica,sans-serif;color:#111827;margin:0}h1{font-size:23px;margin:0 0 2px}h2{font-size:17px;margin:17px 0 7px;padding-top:9px;border-top:1.5px solid #9ca3af;break-after:avoid}
 .new{break-before:page;border-top:0;padding-top:0}.top{display:flex;justify-content:space-between;gap:24px;margin:6px 0 0}.line{display:inline-block;border-bottom:1.5px solid #374151;min-height:1.35em;padding:0 6px;font-weight:700;box-sizing:border-box}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cell svg{display:block;margin:5px 0}.cols{columns:3}li{margin:0 0 8px;break-inside:avoid}ol{margin:0;padding-left:22px}.story{break-inside:avoid;margin:0 0 14px}.story p{margin:0 0 6px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cell svg{display:block;margin:5px 0}.opt{width:max-content;padding:1px 8px;margin:0 0 2px;border:2px solid transparent;border-radius:12px}.yes{border-color:#111827;font-weight:700}.cols{columns:3}li{margin:0 0 8px;break-inside:avoid}ol{margin:0;padding-left:22px}.story{break-inside:avoid;margin:0 0 14px}.story p{margin:0 0 6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.draw{border:1.5px solid #9ca3af;border-radius:6px;height:112px;padding:6px}small{color:#4b5563;font-size:13px}.foot{margin-top:18px;font-size:13px;color:#4b5563}'''
 
 
@@ -90,7 +120,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         g = b.new_page()
-        for number, title in ((1, "One Gate at a Time"),):
+        for number, title in ((1, "One Gate at a Time"), (2, "Pairs")):
             (LC / f"worksheet-{number}.json").write_text(json.dumps(SHEETS[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             for done, end in ((False, "worksheet"), (True, "answers")):
                 g.set_content(page(number, title, sheet_html(SHEETS[number], done), done))

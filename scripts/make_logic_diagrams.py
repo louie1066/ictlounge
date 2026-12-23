@@ -2,12 +2,13 @@
 Same look and helpers as the other courses: white background, Arial, 640 x 480, text 18px or larger. The alt text and the <title> come from
 ALT in the section script. Add a function for each new section. New file names only (browser cache). gate(), switch() and lamp() are also
 used by the section pictures and the worksheets."""
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_html_diagrams import INK, LINE, GREY, BLUE, PURPLE, GREEN, AMBER, RED, WHITE, svg, text as _text, box, arrow   # noqa: E402
-from make_logic_section1 import ALT, values   # noqa: E402
+from make_logic_section1 import ALT, tree, values   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "logic-course"
 ON, OFF = "#16a34a", "#94a3b8"
@@ -63,23 +64,60 @@ def bit(x, y, v, r=20):
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' + text(x, y + r * .38, v, size=round(r * 1.15), bold=True, fill="#ffffff")
 
 
-def tt(expr, x, y, cw=62, rh=44, size=24, marks=(), blank=False):
-    """A truth table with its top left corner at x, y. marks: rows to colour."""
+def tt(expr, x, y, cw=62, rh=44, size=24, marks=(), blank=False, work=()):
+    """A truth table with its top left corner at x, y. marks: rows to colour. work: the expressions of working columns P, Q, R."""
     rows = values(expr)
-    names = list(rows[0][0]) + ["X"]
+    mid = [[int(bool(eval(re.sub(r"\b(AND|OR|NOT)\b", lambda m: m.group(1).lower(), w), {}, v))) for w in work] for v, _ in rows]
+    names = list(rows[0][0]) + list("PQR"[:len(work)]) + ["X"]
+    is_work = lambda k: len(rows[0][0]) <= k < len(names) - 1
     out = []
     for k, n in enumerate(names):
         last = k == len(names) - 1
-        out.append(f'<rect x="{x + k * cw}" y="{y}" width="{cw}" height="{rh}" fill="{"#bfdbfe" if last else "#e2e8f0"}" stroke="{LINE}" stroke-width="2"/>')
+        out.append(f'<rect x="{x + k * cw}" y="{y}" width="{cw}" height="{rh}" fill="{"#bfdbfe" if last else "#ddd6fe" if is_work(k) else "#e2e8f0"}" stroke="{LINE}" stroke-width="2"/>')
         out.append(text(x + (k + .5) * cw, y + rh * .68, n, size=size, bold=True))
     for r, (v, o) in enumerate(rows):
-        for k, val in enumerate(list(v.values()) + [o]):
+        for k, val in enumerate(list(v.values()) + mid[r] + [o]):
             last = k == len(names) - 1
-            fill = "#fef3c7" if r in marks else "#dbeafe" if last else "#ffffff"
+            fill = "#fef3c7" if r in marks else "#dbeafe" if last else "#ede9fe" if is_work(k) else "#ffffff"
             out.append(f'<rect x="{x + k * cw}" y="{y + (r + 1) * rh}" width="{cw}" height="{rh}" fill="{fill}" stroke="{LINE}" stroke-width="2"/>')
-            if not (blank and last):
-                out.append(text(x + (k + .5) * cw, y + (r + 1.68) * rh, val, size=size, bold=last))
+            if not (blank and (last or is_work(k))):
+                out.append(text(x + (k + .5) * cw, y + (r + 1.68) * rh, val, size=size, bold=last or is_work(k)))
     return out
+
+
+def circuit(expr, x, y, s=1.5, row=None, gap=34, name=True, sw=3, tags=(), size=None, ins=None, ink=INK, out="X"):
+    """A whole circuit drawn from its expression, as in an exam paper: letters on the left, right-angled wires, X on the right.
+    x, y: the top left letter. row: the height between two letters. tags: ["A AND B"] writes P at that gate's output. ins: the order of the letters.
+    Each letter is used once. Returns (parts, right edge, {expression: (output x, y)})."""
+    row, size, parts, where = row or 34 * s, size or round(15 * s), [], {}
+    t = tree(expr)
+    letters = ins or re.findall(r"\b[A-Z]\b", expr)
+    line = lambda d: parts.append(f'<path d="{d}" stroke="{ink}" stroke-width="{sw}" fill="none" stroke-linejoin="round"/>')
+    depth = lambda t: 0 if isinstance(t, str) else 1 + max(depth(k) for k in t[1:])
+    said = lambda t, inside=False: t if isinstance(t, str) else (("(%s)" if inside else "%s") % (f"NOT {said(t[1], True)}" if t[0] == "NOT" else f"{said(t[1], True)} {t[0]} {said(t[2], True)}"))
+    wide = 76 * s
+    col = lambda d: x + size * .7 + gap + (d - 1) * (wide + gap)
+
+    def place(t):   # the point where the signal of this part leaves
+        if isinstance(t, str):
+            py = y + letters.index(t) * row
+            parts.append(text(x, py + size * .36, t, size=size, bold=True))
+            return x + size * .7, py
+        kids = [place(k) for k in t[1:]]
+        gy = sum(k[1] for k in kids) / len(kids)
+        g, ox, pins = gate(t[0], col(depth(t)), gy, s, name=name, sw=sw, ink=ink)
+        for (kx, ky), py in zip(kids, pins):
+            mid = col(depth(t)) - gap * .5
+            line(f"M{kx - .5:.1f} {ky:.1f}" + (f"H{mid:.1f}V{py:.1f}" if abs(ky - py) > .5 else "") + f"H{col(depth(t)) + 1:.1f}")
+        parts.extend(g)
+        where[said(t)] = (ox, gy)
+        return ox, gy
+    ox, gy = place(t)
+    parts.append(text(ox + size * .65, gy + size * .36, out, size=size, bold=True))
+    for letter, expr2 in zip("PQR", tags):
+        px, py = where[expr2]
+        parts.append(text(px + gap * .2, py - size * .4, letter, size=size, bold=True, fill=PURPLE[1]))
+    return parts, ox + size * 1.1, where
 
 
 def head(s):
@@ -224,5 +262,136 @@ def section_1():
         *g, text(322, ys[0] + 9, "D", size=26, bold=True), text(322, ys[1] + 9, "M", size=26, bold=True), text(ox + 18, 417, "X", size=26, bold=True)])
 
 
+def section_2():
+    import make_logic_section2   # noqa: F401  (adds its alt text to ALT)
+    mono = lambda x, y, t, size=26, **m: text(x, y, t, size=size, bold=True, mono=True, **m)
+
+    # 1. The car: L closed, R open
+    def car(x, y):
+        door = lambda dx, is_open: (f'<path d="M{x + dx} {y + 74}l{"-46 34" if dx < 60 else "46 34"}" stroke="{RED[1]}" stroke-width="9" stroke-linecap="round"/>' if is_open else
+                                    f'<path d="M{x + dx} {y + 74}v56" stroke="{ON}" stroke-width="9" stroke-linecap="round"/>')
+        return [f'<rect x="{x}" y="{y}" width="120" height="206" rx="34" fill="#bfdbfe" stroke="{INK}" stroke-width="3.5"/>',
+                f'<path d="M{x + 18} {y + 62}q42 -20 84 0l-9 26h-66zM{x + 26} {y + 160}h68l6 20q-40 12 -80 0z" fill="#475569"/><rect x="{x + 28}" y="{y + 92}" width="64" height="64" rx="8" fill="#93c5fd" stroke="{INK}" stroke-width="2.5"/>',
+                f'<circle cx="{x + 24}" cy="{y + 14}" r="8" fill="#facc15"/><circle cx="{x + 96}" cy="{y + 14}" r="8" fill="#facc15"/>', door(2, False), door(118, True)]
+    g1, o1, y1 = gate("AND", 250, 372, 2.0, sw=3.5)
+    g2, o2, _ = gate("NOT", o1 + 10, 372, 2.0, sw=3.5)
+    write("car-door-beep", ALT["car-doors"], [
+        head("Not both closed, so the car beeps"), *car(260, 70),
+        box(20, 110, 190, 96, GREEN), text(115, 146, "Left door closed", size=21, bold=True), mono(88, 186, "L ="), bit(144, 177, 1),
+        box(430, 110, 190, 96, RED), text(525, 146, "Right door open", size=21, bold=True), mono(498, 186, "R ="), bit(554, 177, 0),
+        mono(170, y1[0] - 2, "L"), bit(208, y1[0] - 10, 1, 17), wire(f"M225 {y1[0] - 10:.0f}H238V{y1[0]:.0f}H252", True, 3), mono(170, y1[1] + 20, "R"), bit(208, y1[1] + 11, 0, 17), wire(f"M225 {y1[1] + 11:.0f}H238V{y1[1]:.0f}H252", False, 3),
+        *g1, f'<path d="M{o1 - 1:.0f} 372H{o1 + 12:.0f}" stroke="{INK}" stroke-width="3.5"/>', bit(o1 + 5, 346, 0, 14), *g2, bit(o2 + 20, 372, 1), text(o2 + 20, 418, "Beep!", size=22, bold=True, fill=RED[1]),
+        text(320, 460, "AND gives 0. NOT changes it to 1.", size=23, bold=True, fill=PURPLE[1])])
+
+    # 2. Two gates and P
+    c, _, at = circuit("NOT (A AND B)", 62, 164, 2.7, row=64, gap=40, sw=4, size=36)
+    px, py = at["A AND B"]
+    write("join-two-gates", ALT["two-gates"], [
+        head("The output of AND is the input of NOT"), *c, f'<circle cx="{px + 20:.0f}" cy="{py:.0f}" r="7" fill="{PURPLE[1]}"/>', text(px + 20, py - 74, "P", size=40, bold=True, fill=PURPLE[1]), arrow(f"M{px + 20:.0f} {py - 64:.0f}V{py - 16:.0f}", color=PURPLE[1], width=4),
+        box(20, 300, 290, 70, PURPLE), mono(165, 344, "P = A AND B"), box(330, 300, 290, 70, BLUE), mono(475, 344, "X = NOT P"),
+        text(165, 404, "First gate", size=23, bold=True, fill=PURPLE[1]), text(475, 404, "Second gate", size=23, bold=True, fill=BLUE[1]), mono(320, 454, "X = NOT (A AND B)", 30)])
+
+    # 3. The working column
+    write("working-column", ALT["work-column"], [
+        head("Fill in P first, then X"), *tt("NOT (A AND B)", 176, 142, cw=72, rh=52, size=28, work=["A AND B"]),
+        text(270, 92, "Step 1", size=24, bold=True, fill=PURPLE[1]), arrow("M290 102L346 134", color=PURPLE[1], width=4), text(508, 92, "Step 2", size=24, bold=True, fill=BLUE[1]), arrow("M488 102L440 134", color=BLUE[1], width=4),
+        box(20, 416, 290, 50, PURPLE), mono(165, 450, "P = A AND B", 25), box(330, 416, 290, 50, BLUE), mono(475, 450, "X = NOT P", 25)])
+
+    # 4. Brackets first
+    parts = [head("Work out the brackets first")]
+    for y, before, mid, after, first, then in ((66, "NOT ", "(A AND B)", "", "A AND B", "NOT"), (270, "", "(NOT A)", " AND B", "NOT A", "AND")):
+        whole, cw = before + mid + after, 24.2
+        x0 = 320 - len(whole) * cw / 2
+        bx = x0 + len(before) * cw
+        parts += [box(20, y, 600, 186, GREY), f'<rect x="{bx - 5:.0f}" y="{y + 18}" width="{len(mid) * cw + 10:.0f}" height="58" rx="8" fill="{PURPLE[0]}" stroke="{PURPLE[1]}" stroke-width="3.5"/>',
+                  text(f"{x0:.1f}", y + 62, whole, size=44, bold=True, mono=True, anchor="start").replace(" xml:space", f' textLength="{len(whole) * cw:.0f}" xml:space'),
+                  box(60, y + 104, 240, 62, PURPLE), text(180, y + 144, f"1. {first}", size=26, bold=True, fill=PURPLE[1]), arrow(f"M308 {y + 135}H352", width=5), box(362, y + 104, 218, 62, BLUE), text(471, y + 144, f"2. {then}", size=26, bold=True, fill=BLUE[1])]
+    write("brackets-first", ALT["brackets"], parts)
+
+    # 5. NOT in two places
+    parts = [head("Same gates, different output")]
+    for x, e in ((14, "NOT (A AND B)"), (326, "(NOT A) AND B")):
+        c, _, _ = circuit(e, x + 26, 146, 1.25, row=44, gap=18, sw=3, size=24, name=False)
+        parts += [box(x, 62, 300, 400, WHITE), mono(x + 150, 102, e, 24), *c, *tt(e, x + 66, 232, cw=56, rh=43, size=24)]
+    write("not-in-two-places", ALT["not-place"], parts)
+
+    # 6. The hotel sign
+    parts = [head("Nobody inside, so the sign is on")]
+    for x, g, col in ((20, 0, GREEN), (330, 1, GREY)):
+        x_on = 1 - g
+        parts += [box(x, 62, 290, 398, col), f'<rect x="{x + 90}" y="128" width="110" height="170" rx="4" fill="#d6b48a" stroke="{INK}" stroke-width="3.5"/><circle cx="{x + 182}" cy="216" r="7" fill="#a16207" stroke="{INK}" stroke-width="2"/>',
+                  f'<rect x="{x + 85}" y="76" width="120" height="42" rx="6" fill="{ON if x_on else "#475569"}" stroke="{INK}" stroke-width="3"/>', text(x + 145, 106, "Free", size=26, bold=True, fill="#ffffff" if x_on else "#cbd5e1")]
+        if g:
+            parts.append(f'<circle cx="{x + 138}" cy="174" r="17" fill="#fcd9b6" stroke="{INK}" stroke-width="3"/><path d="M{x + 106} 298v-60q0 -42 32 -42t32 42v60z" fill="#60a5fa" stroke="{INK}" stroke-width="3"/>')
+        for k, (label, v) in enumerate((("Guest inside?  G", g), ("Cleaner inside?  C", 0), ("Sign on?  X", x_on))):
+            parts += [text(x + 226, 340 + k * 46, label, size=22, bold=k == 2, anchor="end"), bit(x + 256, 332 + k * 46, v, 18)]
+    write("hotel-free-sign", ALT["hotel-sign"], parts)
+
+    # 7. NOT on one input
+    c, _, at = circuit("A OR (NOT B)", 60, 150, 2.6, row=118, gap=42, sw=4, size=36)
+    nx, ny = at["NOT B"]
+    write("not-on-one-input", ALT["not-one"], [
+        head("The NOT gate changes B only"), *c, text(nx + 6, ny + 38, "P", size=32, bold=True, fill=PURPLE[1]),
+        text(176, 128, "A does not change", size=22, bold=True, fill=GREEN[1]), text(176, 354, "B becomes the opposite", size=22, bold=True, fill=PURPLE[1]),
+        box(20, 384, 290, 62, PURPLE), mono(165, 424, "P = NOT B"), box(330, 384, 290, 62, BLUE), mono(475, 424, "X = A OR P")])
+
+    # 8. The roller coaster
+    cart = "".join(f'<g transform="translate({x} {y}) rotate({r})"><rect x="-34" y="-34" width="68" height="28" rx="9" fill="{c}" stroke="{INK}" stroke-width="3"/><circle cx="-16" cy="-46" r="11" fill="#fcd9b6" stroke="{INK}" stroke-width="2.5"/><circle cx="16" cy="-46" r="11" fill="#fcd9b6" stroke="{INK}" stroke-width="2.5"/><circle cx="-20" cy="-3" r="6" fill="{INK}"/><circle cx="20" cy="-3" r="6" fill="{INK}"/></g>' for x, y, r, c in ((92, 232, 0, "#ef4444"), (168, 232, 0, "#f59e0b")))
+    parts = [head("All three checks must be true"), f'<path d="M30 236H210C290 236 300 92 372 92S450 236 520 236S580 160 612 150" fill="none" stroke="{RED[1]}" stroke-width="8"/>',
+             "".join(f'<path d="M{x} {y}V262" stroke="{LINE}" stroke-width="5"/>' for x, y in ((60, 240), (130, 240), (200, 240), (310, 154), (372, 98), (430, 156), (520, 240), (590, 166))), cart]
+    for k, (t, n) in enumerate((("Belt closed", "B"), ("Bar down", "D"), ("Start pressed", "S"))):
+        parts += [box(20 + k * 204, 276, 192, 92, BLUE), text(116 + k * 204, 310, t, size=22, bold=True), mono(92 + k * 204, 350, n + " ="), bit(144 + k * 204, 342, 1, 18)]
+    parts += [arrow("M320 372V392", width=5), box(170, 400, 300, 64, GREEN), text(188, 441, "The ride starts", size=24, bold=True, anchor="start"), mono(396, 441, "X ="), bit(444, 432, 1, 18)]
+    write("coaster-three-checks", ALT["coaster"], parts)
+
+    # 9. Eight rows
+    parts = [head("Three inputs, eight rows")]
+    for k, n in enumerate("ABC"):
+        parts += [f'<rect x="{180 + k * 84}" y="62" width="84" height="42" fill="#e2e8f0" stroke="{LINE}" stroke-width="2.5"/>', text(222 + k * 84, 93, n, size=28, bold=True)]
+        for r in range(8):
+            v = r >> (2 - k) & 1
+            parts += [f'<rect x="{180 + k * 84}" y="{104 + r * 40}" width="84" height="40" fill="{"#bbf7d0" if v else "#ffffff"}" stroke="{LINE}" stroke-width="2.5"/>', text(222 + k * 84, 134 + r * 40, v, size=27, bold=True)]
+    for r in range(8):
+        parts += [text(110, 133 + r * 40, f"Row {r + 1}", size=22, bold=True, fill=PURPLE[1]), mono(532, 134 + r * 40, f"{r:03b} is {r}", 25)]
+    write("eight-rows", ALT["eight-rows"], parts + [text(320, 460, "Count up in binary, from 0 to 7.", size=24, bold=True, fill=PURPLE[1])])
+
+    # 10. Doubling
+    parts = [head("One more input, two times the rows")]
+    for x, k, w in ((24, 1, 150), (226, 2, 160), (438, 3, 178)):
+        n, rh = 2 ** k, 37
+        cw = {1: 60, 2: 52, 3: 46}[k]
+        x0 = x + w / 2 - k * cw / 2
+        parts += [text(x + w / 2, 88, f"{k} input{'s' if k > 1 else ''}", size=24, bold=True, fill=BLUE[1])]
+        for r in range(n):
+            for j in range(k):
+                v = r >> (k - 1 - j) & 1
+                parts += [f'<rect x="{x0 + j * cw:.0f}" y="{104 + r * rh}" width="{cw}" height="{rh}" fill="{"#bbf7d0" if v else "#ffffff"}" stroke="{LINE}" stroke-width="2.5"/>', text(x0 + (j + .5) * cw, 131 + r * rh, v, size=24, bold=True)]
+        parts += [text(x + w / 2, 440, f"{n} rows", size=27, bold=True, fill=PURPLE[1])]
+    for x in (184, 398):
+        parts += [text(x + 14, 166, "\u00d7 2", size=26, bold=True, fill=AMBER[1]), arrow(f"M{x - 8} 184H{x + 34}", color=AMBER[1], width=5)]
+    write("rows-double", ALT["doubling"], parts)
+
+    # 11. Moving the brackets
+    parts = [head("Same gates, different brackets")]
+    for y, e, first in ((62, "(A AND B) OR C", "AND first"), (268, "A AND (B OR C)", "OR first")):
+        c, _, _ = circuit(e, 46, y + 78, 1.75, row=40, gap=26, sw=3.2, size=26)
+        out = [o for _, o in values(e)]
+        parts += [box(16, y, 608, 196, WHITE), mono(36, y + 38, e, 27, anchor="start"), text(400, y + 38, first, size=24, bold=True, fill=PURPLE[1], anchor="start"), *c,
+                  *(p for k, v in enumerate(out) for p in (f'<rect x="{442 + k % 4 * 42}" y="{y + 86 + k // 4 * 40}" width="42" height="40" fill="{"#bbf7d0" if v else "#ffffff"}" stroke="{LINE}" stroke-width="2"/>', text(463 + k % 4 * 42, y + 115 + k // 4 * 40, v, size=25, bold=True))),
+                  text(526, y + 74, "X, row by row", size=20, bold=True), text(526, y + 187, f"{sum(out)} rows give 1", size=20, bold=True, fill=GREEN[1])]
+    write("move-the-brackets", ALT["move"], parts)
+
+    # 12. A story with brackets
+    c, _, _ = circuit("(K OR C) AND G", 330, 368, 1.15, row=36, gap=18, sw=3, size=24, name=False)
+    write("story-with-brackets", ALT["story-brackets"], [
+        head("Find the part that belongs together"),
+        box(20, 62, 600, 128, AMBER), text(40, 98, "The chest opens with", size=24, anchor="start"), f'<rect x="276" y="70" width="252" height="40" rx="8" fill="#ffffff" stroke="{PURPLE[1]}" stroke-width="4"/>',
+        text(402, 98, "the key or the code,", size=24, bold=True, fill=PURPLE[1]), text(40, 138, "but only if the guard is away.", size=24, anchor="start"), text(40, 174, "K = key, C = code, G = guard away", size=21, bold=True, anchor="start"),
+        box(20, 206, 600, 56, PURPLE), text(40, 243, "1. The marked part goes in brackets:", size=22, bold=True, anchor="start"), mono(530, 243, "(K OR C)", 24, fill=PURPLE[1]),
+        box(20, 276, 600, 56, BLUE), text(40, 313, "2. \u201conly if\u201d means both, so add:", size=22, bold=True, anchor="start"), mono(510, 313, "AND G", 24, fill=BLUE[1]),
+        box(20, 346, 600, 116, GREEN), mono(40, 414, "(K OR C) AND G", 26, anchor="start"), *c])
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()

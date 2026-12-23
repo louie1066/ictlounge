@@ -9656,6 +9656,15 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 @media (min-width: 640px) { .lb-live.has-table { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; } .lb-live.has-table .lb-side { margin-top: 0; } }
 .lb-mystery { font: 700 28px Consolas, monospace; fill: var(--text); text-anchor: middle; pointer-events: none; }
 .lb-table-how { margin: 0 0 10px; }
+/* Working columns P, Q, R (Section 2 on): between the inputs and X, and the same letter at the gate's output */
+.tt-table .lb-work { font-weight: 700; background: #ede9fe; color: #4c1d95; border-left: 3px solid #7c3aed; }
+.tt-table .lb-work + .lb-work { border-left-width: 1px; }
+:root[data-theme="dark"] .tt-table .lb-work { background: #3b2a6b; color: #f1f5f9; border-left-color: #a78bfa; }
+.lb-fill .tt-table td.lb-work { padding: 4px 8px; }
+.lb-work-name { font: 700 15px Consolas, monospace; fill: #6d28d9; text-anchor: middle; pointer-events: none; }
+:root[data-theme="dark"] .lb-work-name { fill: #c4b5fd; }
+.lb-work-note { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 8px 0; }
+.lb-work-note code { white-space: nowrap; }
 .lb-fill .tt-table td.tt-out { padding: 4px 8px; background: none; }
 .lb-cell { position: relative; width: 52px; height: 44px; padding: 0; font: 700 1.15rem Consolas, monospace; color: var(--text); background: var(--surface); border: 2px solid var(--text-muted); border-radius: 6px; cursor: pointer; }
 .lb-cell:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -9696,6 +9705,14 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-sheet-bar { margin-top: 20px; }
 .lb-sheet-bar .quiz-button { min-height: 44px; }
 .lb-sheet .quiz-button[hidden] { display: none; }
+.lb-q-list--tables { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); }
+.lb-q-list--wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); align-items: start; }   /* two-gate circuits, and tables with a working column */
+.lb-q-list--wide .lb-table .tt-in { min-width: 2.5rem; padding-left: 4px; padding-right: 4px; }
+@media (max-width: 399.98px) {   /* small phones: room for five columns and for a circuit of two gates */
+  .lb-q-list--wide .lb-q { flex-direction: column; gap: 6px; }
+  .lb-fill .lb-table :is(th, td) { min-width: 2.1rem; padding-left: 3px; padding-right: 3px; }
+  .lb-fill .lb-table .lb-cell { width: 44px; }
+}
 @media (min-width: 640px) { .lb-q-list--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .lb-q-list--symbols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* narrower screens: one under the other, so the symbols stay big */
 @media (min-width: 640px) and (max-width: 1023.98px) { .lb-q-list--symbols .lb-live { max-width: 22rem; } }

@@ -24,8 +24,16 @@ def ok(good, label, extra=""):
         bad += 1
         print("FAIL", label, extra)
 
-def values(expr):
-    names = sorted(set(re.findall(r"\b[A-Z]\b", expr)))
+sys.path.insert(0, str(ROOT / "scripts"))
+from make_logic_section1 import gates_in, tree   # noqa: E402
+
+def columns(t):   # the right 0s and 1s of a table step that are asked, row by row: working columns, then X
+    names = sorted(set(re.findall(r"\b[A-Z]\b", t["expr"])))
+    cols = [values(e, names) for e in ([] if t.get("workGiven") else t.get("work", [])) + [t["expr"]]]
+    return [c[k] for k in range(t.get("given", 0), len(cols[0])) for c in cols]
+
+def values(expr, names=None):
+    names = names or sorted(set(re.findall(r"\b[A-Z]\b", expr)))
     code = re.sub(r"\b(AND|OR|NOT)\b", lambda m: m.group(1).lower(), expr)
     return [int(bool(eval(code, {}, {x: bool(k >> (len(names) - 1 - i) & 1) for i, x in enumerate(names)}))) for k in range(2 ** len(names))]
 
@@ -44,7 +52,7 @@ with sync_playwright() as p:
     for w in (390, 1280):
         g = page(w)
         press = (lambda s: g.locator(s).first.tap()) if w < 768 else (lambda s: (g.locator(s).first.focus(), g.keyboard.press("Enter")))
-        def fix(step, label):   # deletes every gate, then builds the answer (one gate, or only a wire)
+        def fix(step, label):   # deletes every gate, then builds the answer (gates, or only a wire)
             for _ in range(5):
                 gate = g.locator(CUR + ".lb-part--gate")
                 if not gate.count(): break
@@ -57,10 +65,14 @@ with sync_playwright() as p:
             if not m:
                 dot(f"{ins[0]}|-1"); dot("X|0")
                 return
-            press(CUR + f'.lb-add[aria-label="Add {"an" if m.group()[0] in "AO" else "a"} {m.group()} gate"]')
-            gid = g.locator(CUR + ".lb-part--gate").first.get_attribute("data-part")
-            for k, i in enumerate(ins): dot(f"{i}|-1"); dot(f"{gid}|{k}")
-            dot(f"{gid}|-1"); dot("X|0")
+            ids = lambda: set(g.locator(CUR + ".lb-part--gate").evaluate_all("l => l.map(x => x.dataset.part)"))
+            made = {}
+            for t in gates_in(tree(ans)):   # from the inputs to the output, as in the help ladder
+                was = ids()
+                press(CUR + f'.lb-add[aria-label="Add {"an" if t[0][0] in "AO" else "a"} {t[0]} gate"]')
+                made[t] = (ids() - was).pop()
+                for k, kid in enumerate(t[1:]): dot(f"{made.get(kid, kid)}|-1"); dot(f"{made[t]}|{k}")
+            dot(f"{made[t]}|-1"); dot("X|0")
         for les in LESSONS:
             g.goto(B + les["id"] + ".html")
             g.wait_for_timeout(150)
@@ -91,7 +103,7 @@ with sync_playwright() as p:
                     press(CUR + "[data-pc-action]")
                     ok(cont.is_enabled(), where + ": the right words pass", g.inner_text(CUR + "[data-pc-feedback]"))
                 if st["type"] == "table":
-                    want = values(st["table"]["expr"])
+                    want = columns(st["table"])
                     cells = g.locator(CUR + ".lb-cell")
                     press(CUR + "[data-pc-action]"); ok(not cont.is_enabled() and g.locator(CUR + ".lb-cell.is-wrong").count() == len(want), where + ": an empty table fails")
                     for i, v in enumerate(want):
@@ -104,6 +116,7 @@ with sync_playwright() as p:
                     ok("stuck" not in g.inner_text(CUR + ".pc-ladder").lower(), where + ": the help ladder opens")
                     fix(st, where)
                     press(CUR + ".pc-submit"); ok(cont.is_enabled(), where + ": the built circuit passes", g.inner_text(CUR + ".pc-result"))
+                    ok(g.locator(CUR + ".lb-proof th.lb-work").count() == len(gates_in(tree(st["logic"]["answer"]))[:-1]), where + ": the result shows the working columns")
                 ok(g.evaluate("document.documentElement.scrollWidth") <= w, where + ": the page is not too wide")
                 press(".pc-continue")
                 g.wait_for_timeout(30)
