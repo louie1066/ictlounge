@@ -87,6 +87,23 @@
     },
     {
      "type": "learn",
+     "title": "The parts of the expression",
+     "html": "<p>This expression has two gates. The brackets tell you which gate works first.</p><ul><li><strong>First gate:</strong> A AND B, in the brackets. We call its output P.</li><li><strong>Second gate:</strong> NOT. It works on P, not on A or B alone.</li></ul><p>If you move the brackets, you get a different circuit. Try A = 1 and B = 0:</p><ul><li><code>NOT (A AND B)</code><br>1 AND 0 is 0. NOT 0 is <strong>1</strong>.</li><li><code>(NOT A) AND B</code><br>NOT 1 is 0. 0 AND 0 is <strong>0</strong>.</li></ul>",
+     "image": {
+      "src": "logic-course-2/expression-parts-not-and.svg",
+      "alt": "The expression X = NOT (A AND B) with a label for each part. X is the output. The brackets hold the first gate, A AND B. NOT is the second gate. Below: brackets first, P = A AND B. Then invert P, X = NOT P.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "( )",
+       "say": "Do the brackets first"
+      }
+     ]
+    },
+    {
+     "type": "learn",
      "title": "Write its truth table",
      "html": "<ol><li><strong>Write the headings:</strong> A, B, P, X. P is the output of the AND gate.</li><li><strong>Write the inputs:</strong> 00, 01, 10, 11.</li><li><strong>Fill in P.</strong> Work out A AND B in each row.</li><li><strong>Fill in X.</strong> Invert P in each row.</li></ol><!--circuit--><p>Read row 3: “When A is 1 and B is 0, X is 1.”</p>",
      "circuit": {
@@ -174,8 +191,25 @@
      "explain": "Invert means: change to the opposite. NOT does it, and so does a small circle."
     },
     {
+     "type": "learn",
+     "title": "Worked example: from circuit to expression",
+     "html": "<p>Start at the inputs. Write one gate at a time.</p><ol><li><strong>Write gate 1.</strong> A and B go into an AND gate. Write A AND B.</li><li><strong>Put it in brackets.</strong> Its output goes into another gate, so keep it together: (A AND B).</li><li><strong>Write gate 2.</strong> NOT has one input, so it goes in front: NOT (A AND B).</li><li><strong>Write the output:</strong><br><code>X = NOT (A AND B)</code></li></ol>",
+     "image": {
+      "src": "logic-course-2/circuit-to-expression.svg",
+      "alt": "A circuit with two gates. Gate 1 is AND, with the inputs A and B. Gate 2 is NOT, and it gives X. Below, three steps: 1, write gate 1, A AND B. 2, put it in brackets. 3, write gate 2 in front, so X = NOT (A AND B).",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Circuit to expression",
+       "say": "Start at the inputs. Put each finished gate in brackets"
+      }
+     ]
+    },
+    {
      "type": "write",
-     "ask": "Write the expression for this circuit. Start with the last gate, then put the first gate in brackets.",
+     "ask": "Write the expression for this circuit. Write the first gate in brackets. Then put the second gate in front.",
      "write": {
       "expr": "NOT (A OR B)",
       "gates": [
@@ -187,7 +221,7 @@
        "XOR"
       ]
      },
-     "explain": "The last gate is NOT. The curved back means OR. So X = NOT (A OR B).",
+     "explain": "The first gate has a curved back, so it is OR: (A OR B). The second gate is NOT. So X = NOT (A OR B).",
      "circuit": {
       "expr": "NOT (A OR B)",
       "mode": "plain",
@@ -206,6 +240,68 @@
       ]
      },
      "explain": "P is A OR B: 0, 1, 1, 1. X is the opposite of P: 1, 0, 0, 0."
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from expression to circuit",
+     "html": "<p>Build the circuit for this expression:<br><code>X = A AND (NOT B)</code></p><ol><li><strong>Count the gates.</strong> There are two words for gates: NOT and AND. So you need two gates.</li><li><strong>Do the brackets first.</strong> Add a NOT gate. Join B to it.</li><li><strong>Add the last gate.</strong> It is AND. Join A to one input. Join the NOT gate to the other input.</li><li><strong>Join the last gate to X.</strong></li></ol><p>Check one row. When A is 1 and B is 0, NOT B is 1. Then 1 AND 1 is 1, so X is 1.</p>",
+     "image": {
+      "src": "logic-course-2/expression-to-circuit.svg",
+      "alt": "Three steps to draw the circuit for X = A AND (NOT B). Step 1: do the brackets first, so draw a NOT gate on B. Step 2: draw the last gate, AND. Join A and the NOT gate to it. Step 3: join the AND gate to X.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Expression to circuit",
+       "say": "Build the brackets first. Join the last gate to X"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Build it: two gates",
+     "html": "<p>Build the circuit for this expression:<br><code>X = NOT (A OR B)</code></p><ol><li>Which gate is in the brackets? Add it, and join A and B to it.</li><li>Add the other gate. Join the first gate to it.</li><li>Join the last gate to X.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "NOT (A OR B)"
+     },
+     "hint": "The brackets hold OR, so OR is the first gate. NOT is the last gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 2,
+       "label": "Uses 2 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap OR to add an OR gate.",
+      "2. Join A and B to the OR gate.",
+      "3. Tap NOT to add a NOT gate. Join the OR gate to it.",
+      "4. Join the NOT gate to X."
+     ]
     },
     {
      "type": "code",
@@ -1192,6 +1288,21 @@
       "width": 640,
       "height": 480
      }
+    },
+    {
+     "type": "learn",
+     "title": "Fill in both tables, row by row",
+     "html": "<p>Write the inputs first: 00, 01, 10, 11. Then ask one question for each gate.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">A, B</th><th scope=\"col\">OR: is there a 1?</th><th scope=\"col\">XOR: are they different?</th></tr></thead><tbody><tr><td><strong>0, 0</strong></td><td>No: 0</td><td>No: 0</td></tr><tr><td><strong>0, 1</strong></td><td>Yes: 1</td><td>Yes: 1</td></tr><tr><td><strong>1, 0</strong></td><td>Yes: 1</td><td>Yes: 1</td></tr><tr><td><strong>1, 1</strong></td><td>Yes: 1</td><td>No: 0</td></tr></tbody></table></div><p>Row 4 is the important one. There is a 1, so OR gives 1. But 1 and 1 are the same, so XOR gives 0.</p>",
+     "cheat": [
+      {
+       "code": "OR",
+       "say": "Ask: is there a 1?"
+      },
+      {
+       "code": "XOR",
+       "say": "Ask: are the inputs different?"
+      }
+     ]
     },
     {
      "type": "learn",

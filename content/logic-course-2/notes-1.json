@@ -6,7 +6,7 @@
    "id": "small-circle",
    "lesson": "the-small-circle",
    "title": "Invert and the small circle",
-   "intro": "<p>To <strong>invert</strong> a signal is to change it to its opposite. 0 becomes 1, and 1 becomes 0. A NOT gate does this.</p><p>A <strong>small circle</strong> at the output of a symbol means that the output is inverted. NOT, NAND and NOR have one.</p><p>You can invert the output of any gate. The expression X = NOT (A AND B) means: X is the opposite of A AND B.</p>",
+   "intro": "<p>To <strong>invert</strong> a signal is to change it to its opposite. 0 becomes 1, and 1 becomes 0. A NOT gate does this.</p><p>A <strong>small circle</strong> at the output of a symbol means that the output is inverted. NOT, NAND and NOR have one.</p><p>You can invert the output of any gate. The expression X = NOT (A AND B) means: X is the opposite of A AND B.</p><p><strong>Brackets:</strong> the gate in the brackets works first. We call its output P. Then the other gate works on P. If you move the brackets, you get a different circuit.</p><p><strong>From circuit to expression:</strong> start at the inputs. Write gate 1 and put it in brackets. Then write gate 2. End with the output: X = NOT (A AND B).</p><p><strong>From expression to circuit:</strong> count the gates. Build the gate in the brackets first. Join it to the last gate. Then join the last gate to X.</p>",
    "terms": [
     {
      "term": "Invert",
@@ -20,6 +20,8 @@
     }
    ],
    "steps": [
+    "Write the headings: A, B, P, X.",
+    "Write the inputs in order: 00, 01, 10, 11.",
     "Do the brackets first. Write the result in column P.",
     "Invert P. Write the result in column X.",
     "Read a row to check it: when A is 1 and B is 0, X is 1."
@@ -32,6 +34,18 @@
     {
      "src": "logic-course-2/small-circle.svg",
      "alt": "Two symbols with a small circle at the output. The first is a triangle and a circle, which is NOT. The second is the AND shape and a circle, which means AND, then NOT. An arrow points to each circle."
+    },
+    {
+     "src": "logic-course-2/expression-parts-not-and.svg",
+     "alt": "The expression X = NOT (A AND B) with a label for each part. X is the output. The brackets hold the first gate, A AND B. NOT is the second gate. Below: brackets first, P = A AND B. Then invert P, X = NOT P."
+    },
+    {
+     "src": "logic-course-2/circuit-to-expression.svg",
+     "alt": "A circuit with two gates. Gate 1 is AND, with the inputs A and B. Gate 2 is NOT, and it gives X. Below, three steps: 1, write gate 1, A AND B. 2, put it in brackets. 3, write gate 2 in front, so X = NOT (A AND B)."
+    },
+    {
+     "src": "logic-course-2/expression-to-circuit.svg",
+     "alt": "Three steps to draw the circuit for X = A AND (NOT B). Step 1: do the brackets first, so draw a NOT gate on B. Step 2: draw the last gate, AND. Join A and the NOT gate to it. Step 3: join the AND gate to X."
     }
    ],
    "example": {
@@ -671,7 +685,7 @@
    "id": "xor-or-or",
    "lesson": "xor-and-or",
    "title": "XOR or OR?",
-   "intro": "<p><strong>OR</strong> means one, or both. <strong>XOR</strong> means one, but not both. This is what “exclusive” means.</p><p>The two tables are different in only one row: 11. There, OR gives 1 and XOR gives 0.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Words in the story</th><th scope=\"col\">Gate</th></tr></thead><tbody><tr><td>A or B, or both</td><td>OR</td></tr><tr><td>at least one</td><td>OR</td></tr><tr><td>A or B, but not both</td><td>XOR</td></tr><tr><td>only one of them</td><td>XOR</td></tr><tr><td>they are different</td><td>XOR</td></tr></tbody></table></div><p>If the story says only “or”, use OR.</p>",
+   "intro": "<p><strong>OR</strong> means one, or both. <strong>XOR</strong> means one, but not both. This is what “exclusive” means.</p><p>The two tables are different in only one row: 11. There, OR gives 1 and XOR gives 0.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Words in the story</th><th scope=\"col\">Gate</th></tr></thead><tbody><tr><td>A or B, or both</td><td>OR</td></tr><tr><td>at least one</td><td>OR</td></tr><tr><td>A or B, but not both</td><td>XOR</td></tr><tr><td>only one of them</td><td>XOR</td></tr><tr><td>they are different</td><td>XOR</td></tr></tbody></table></div><p>If the story says only “or”, use OR.</p><p>To fill in the tables, ask one question for each gate, row by row:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">A, B</th><th scope=\"col\">OR: is there a 1?</th><th scope=\"col\">XOR: are they different?</th></tr></thead><tbody><tr><td><strong>0, 0</strong></td><td>No: 0</td><td>No: 0</td></tr><tr><td><strong>0, 1</strong></td><td>Yes: 1</td><td>Yes: 1</td></tr><tr><td><strong>1, 0</strong></td><td>Yes: 1</td><td>Yes: 1</td></tr><tr><td><strong>1, 1</strong></td><td>Yes: 1</td><td>No: 0</td></tr></tbody></table></div>",
    "terms": [
     {
      "term": "Exclusive",

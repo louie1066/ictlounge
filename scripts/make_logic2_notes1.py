@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_logic_notes1 as basic   # noqa: E402
 from make_logic_notes1 import fill_in, save_notes, table_html   # noqa: E402,F401
-from make_logic2_section1 import ALT2, LC2, REM2, SIX, T2, live, only_table, plain   # noqa: E402,F401
+from make_logic2_section1 import ALT2, LC2, OR_XOR, REM2, SIX, T2, live, only_table, plain   # noqa: E402,F401
 
 
 def terms(*names):
@@ -36,10 +36,13 @@ CONCEPTS = [
  {"id": "small-circle", "lesson": "the-small-circle", "title": "Invert and the small circle",
   "intro": "<p>To <strong>invert</strong> a signal is to change it to its opposite. 0 becomes 1, and 1 becomes 0. A NOT gate does this.</p>"
            "<p>A <strong>small circle</strong> at the output of a symbol means that the output is inverted. NOT, NAND and NOR have one.</p>"
-           "<p>You can invert the output of any gate. The expression X = NOT (A AND B) means: X is the opposite of A AND B.</p>",
+           "<p>You can invert the output of any gate. The expression X = NOT (A AND B) means: X is the opposite of A AND B.</p>"
+           "<p><strong>Brackets:</strong> the gate in the brackets works first. We call its output P. Then the other gate works on P. If you move the brackets, you get a different circuit.</p>"
+           "<p><strong>From circuit to expression:</strong> start at the inputs. Write gate 1 and put it in brackets. Then write gate 2. End with the output: X = NOT (A AND B).</p>"
+           "<p><strong>From expression to circuit:</strong> count the gates. Build the gate in the brackets first. Join it to the last gate. Then join the last gate to X.</p>",
   "terms": terms("Invert", "Small circle"),
-  "steps": ["Do the brackets first. Write the result in column P.", "Invert P. Write the result in column X.", "Read a row to check it: when A is 1 and B is 0, X is 1."],
-  "images": [im("invert-a-signal", "invert"), im("small-circle", "circle")],
+  "steps": ["Write the headings: A, B, P, X.", "Write the inputs in order: 00, 01, 10, 11.", "Do the brackets first. Write the result in column P.", "Invert P. Write the result in column X.", "Read a row to check it: when A is 1 and B is 0, X is 1."],
+  "images": [im("invert-a-signal", "invert"), im("small-circle", "circle"), im("expression-parts-not-and", "parts-two"), im("circuit-to-expression", "to-expression"), im("expression-to-circuit", "to-circuit")],
   "example": {"title": "find X when A = 1 and B = 1", "intro": "<p><strong>Question:</strong> X = NOT (A AND B). A is 1 and B is 1. What is X?</p>", "circuit": live("NOT (A AND B)", work=["A AND B"]),
               "explain": ["Brackets first: 1 AND 1 is 1. So P = 1.", "Invert P: NOT 1 is 0. So <strong>X = 0</strong>.", "Tap both switches to check it."]},
   "mistakes": [{"wrong": "NOT (0 OR 1) = 1", "why": "0 OR 1 is 1. Then NOT inverts it.", "right": "NOT (0 OR 1) = 0"},
@@ -105,7 +108,7 @@ CONCEPTS = [
   "intro": "<p><strong>OR</strong> means one, or both. <strong>XOR</strong> means one, but not both. This is what \u201cexclusive\u201d means.</p>"
            "<p>The two tables are different in only one row: 11. There, OR gives 1 and XOR gives 0.</p>"
            + table_html(("Words in the story", "Gate"), ("A or B, or both", "OR"), ("at least one", "OR"), ("A or B, but not both", "XOR"), ("only one of them", "XOR"), ("they are different", "XOR"))
-           + "<p>If the story says only \u201cor\u201d, use OR.</p>",
+           + "<p>If the story says only \u201cor\u201d, use OR.</p><p>To fill in the tables, ask one question for each gate, row by row:</p>" + OR_XOR,
   "terms": terms("Exclusive"),
   "steps": ["Find the word \u201cor\u201d in the story.", "Ask: is it fine when both are 1?", "Yes: use OR. No: use XOR.", "Write the gate word between the two inputs."],
   "images": [im("tea-or-coffee", "drinks"), im("or-and-xor-tables", "or-xor")],

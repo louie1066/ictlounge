@@ -36,6 +36,9 @@ REM2 = {
 ALT2 = {
     "invert": "Two NOT gates. In the first, 0 goes in and 1 comes out. In the second, 1 goes in and 0 comes out. The words below say: to invert a signal is to change it to its opposite.",
     "circle": "Two symbols with a small circle at the output. The first is a triangle and a circle, which is NOT. The second is the AND shape and a circle, which means AND, then NOT. An arrow points to each circle.",
+    "parts-two": "The expression X = NOT (A AND B) with a label for each part. X is the output. The brackets hold the first gate, A AND B. NOT is the second gate. Below: brackets first, P = A AND B. Then invert P, X = NOT P.",
+    "to-expression": "A circuit with two gates. Gate 1 is AND, with the inputs A and B. Gate 2 is NOT, and it gives X. Below, three steps: 1, write gate 1, A AND B. 2, put it in brackets. 3, write gate 2 in front, so X = NOT (A AND B).",
+    "to-circuit": "Three steps to draw the circuit for X = A AND (NOT B). Step 1: do the brackets first, so draw a NOT gate on B. Step 2: draw the last gate, AND. Join A and the NOT gate to it. Step 3: join the AND gate to X.",
     "car-park": "A car park with two spaces, drawn twice. On the left, one space is empty, so the sign shows SPACE and X is 1. On the right, a car is in each space, so the sign is off and X is 0.",
     "nand-symbol": "The NAND symbol with labels. It has a flat back and a round front, like AND. A small circle at the output means that the output is inverted. Below: AND, then NOT.",
     "parts-nand": "The expression X = A NAND B with a label for each part. X is the output. The equals sign means: is. A is the first input. NAND is the gate, between the inputs. B is the second input. Below: X is 0 only when A and B are both 1.",
@@ -98,6 +101,9 @@ MUSEUM = key("E = 1 when someone is in the east room.", "W = 1 when someone is i
 TRAP = key("L = 1 when the left bar is there.", "R = 1 when the right bar is there.", "X = 1 when the trap shuts.")
 
 
+OR_XOR = rows_table(("A, B", "OR: is there a 1?", "XOR: are they different?"), ("0, 0", "No: 0", "No: 0"), ("0, 1", "Yes: 1", "Yes: 1"), ("1, 0", "Yes: 1", "Yes: 1"), ("1, 1", "Yes: 1", "No: 0"))
+
+
 def box_job(job, box, expr, options, pos, explain, how):
     """Jobs 2 to 7 of the project: one hidden gate. The right answer turns the box over."""
     return quiz(how, options, pos, explain, title=f"Job {job} of 9: open box {box}", circuit={"expr": expr, "mode": "live", "table": False, "mystery": True}, project=True)
@@ -116,6 +122,11 @@ LESSONS = [
           terms=[T2["Small circle"]], image=img("small-circle", "circle"), cheat=[{"code": "Small circle", "say": "The output is inverted"}]),
     learn("Invert the output of AND", "<p>Join a NOT gate to the output of an AND gate. The expression is:<br><code>X = NOT (A AND B)</code></p>"
           "<ul><li><strong>In words:</strong> X is the opposite of A AND B.</li><li><strong>With numbers:</strong> A is 1 and B is 0. First, 1 AND 0 is 0. Then NOT 0 is 1. So X = 1.</li></ul>", circuit=plain("NOT (A AND B)", work=["A AND B"])),
+    learn("The parts of the expression", "<p>This expression has two gates. The brackets tell you which gate works first.</p>"
+          "<ul><li><strong>First gate:</strong> A AND B, in the brackets. We call its output P.</li><li><strong>Second gate:</strong> NOT. It works on P, not on A or B alone.</li></ul>"
+          "<p>If you move the brackets, you get a different circuit. Try A = 1 and B = 0:</p>"
+          "<ul><li><code>NOT (A AND B)</code><br>1 AND 0 is 0. NOT 0 is <strong>1</strong>.</li><li><code>(NOT A) AND B</code><br>NOT 1 is 0. 0 AND 0 is <strong>0</strong>.</li></ul>",
+          image=img("expression-parts-not-and", "parts-two"), cheat=[{"code": "( )", "say": "Do the brackets first"}]),
     learn("Write its truth table", "<ol><li><strong>Write the headings:</strong> A, B, P, X. P is the output of the AND gate.</li><li><strong>Write the inputs:</strong> 00, 01, 10, 11.</li>"
           "<li><strong>Fill in P.</strong> Work out A AND B in each row.</li><li><strong>Fill in X.</strong> Invert P in each row.</li></ol><!--circuit--><p>Read row 3: \u201cWhen A is 1 and B is 0, X is 1.\u201d</p>",
           circuit=only_table("NOT (A AND B)", work=["A AND B"]), cheat=[{"code": "P", "say": "A working column: the output of a gate in the middle"}]),
@@ -128,8 +139,20 @@ LESSONS = [
     quiz("A is 0 and B is 0. What is X?", ["1", "0", "2", "00"], 2, "0 OR 0 is 0. Then NOT inverts it, so X is 1.", title="Predict, then switch on", circuit=predict("NOT (A OR B)", A=0, B=0)),
     fill("Tap the words to finish each line.", ["To [[invert]] is to change to the opposite.", "NOT 0 is [[1]].", "A small [[circle]] inverts the output.", "X = NOT ([[A AND B]])"], ["square", "0", "NOT"],
          "Invert means: change to the opposite. NOT does it, and so does a small circle."),
-    write_expr("Write the expression for this circuit. Start with the last gate, then put the first gate in brackets.", "NOT (A OR B)", "The last gate is NOT. The curved back means OR. So X = NOT (A OR B).", circuit=plain("NOT (A OR B)", unnamed=True)),
+    learn("Worked example: from circuit to expression", "<p>Start at the inputs. Write one gate at a time.</p>"
+          "<ol><li><strong>Write gate 1.</strong> A and B go into an AND gate. Write A AND B.</li><li><strong>Put it in brackets.</strong> Its output goes into another gate, so keep it together: (A AND B).</li>"
+          "<li><strong>Write gate 2.</strong> NOT has one input, so it goes in front: NOT (A AND B).</li><li><strong>Write the output:</strong><br><code>X = NOT (A AND B)</code></li></ol>",
+          image=img("circuit-to-expression", "to-expression"), cheat=[{"code": "Circuit to expression", "say": "Start at the inputs. Put each finished gate in brackets"}]),
+    write_expr("Write the expression for this circuit. Write the first gate in brackets. Then put the second gate in front.", "NOT (A OR B)", "The first gate has a curved back, so it is OR: (A OR B). The second gate is NOT. So X = NOT (A OR B).", circuit=plain("NOT (A OR B)", unnamed=True)),
     table("Fill in P and X for X = NOT (A OR B).", "NOT (A OR B)", "P is A OR B: 0, 1, 1, 1. X is the opposite of P: 1, 0, 0, 0.", work=["A OR B"]),
+    learn("Worked example: from expression to circuit", "<p>Build the circuit for this expression:<br><code>X = A AND (NOT B)</code></p>"
+          "<ol><li><strong>Count the gates.</strong> There are two words for gates: NOT and AND. So you need two gates.</li><li><strong>Do the brackets first.</strong> Add a NOT gate. Join B to it.</li>"
+          "<li><strong>Add the last gate.</strong> It is AND. Join A to one input. Join the NOT gate to the other input.</li><li><strong>Join the last gate to X.</strong></li></ol>"
+          "<p>Check one row. When A is 1 and B is 0, NOT B is 1. Then 1 AND 1 is 1, so X is 1.</p>",
+          image=img("expression-to-circuit", "to-circuit"), cheat=[{"code": "Expression to circuit", "say": "Build the brackets first. Join the last gate to X"}]),
+    build("Build it: two gates", "<p>Build the circuit for this expression:<br><code>X = NOT (A OR B)</code></p><ol><li>Which gate is in the brackets? Add it, and join A and B to it.</li><li>Add the other gate. Join the first gate to it.</li><li>Join the last gate to X.</li></ol>",
+          "NOT (A OR B)", "The brackets hold OR, so OR is the first gate. NOT is the last gate.", gates=("AND", "OR", "NOT"), most=2,
+          steps=["1. Tap OR to add an OR gate.", "2. Join A and B to the OR gate.", "3. Tap NOT to add a NOT gate. Join the OR gate to it.", "4. Join the NOT gate to X."]),
     build("Find the mistake: Glitch was here", glitch("I took the NOT gate. Nobody will notice!") + "<p>This circuit must do <strong>X = NOT (A AND B)</strong>. But every row is wrong!</p>"
           "<ol><li>Read the expression. Which gate is missing?</li><li>Add that gate.</li><li>Join it between the AND gate and X.</li></ol>",
           "NOT (A AND B)", "Every output is the opposite of what it should be. Which gate inverts a signal?", gates=("AND", "OR", "NOT"), start="A AND B", most=2,
@@ -235,6 +258,8 @@ LESSONS = [
  {"id": "xor-and-or", "title": "XOR and OR Side by Side", "summary": "Find the only row where XOR and OR are different, and choose the right one for a story.", "steps": [
     learn("Two kinds of \u201cor\u201d", "<p>In a cafe you hear two questions.</p><ul><li><strong>\u201cMilk or sugar?\u201d</strong> You can have both. This is OR.</li><li><strong>\u201cTea or coffee?\u201d</strong> You choose one, but not both. This is XOR.</li></ul><!--term-->",
           terms=[T2["Exclusive"]], image=img("tea-or-coffee", "drinks")),
+    learn("Fill in both tables, row by row", "<p>Write the inputs first: 00, 01, 10, 11. Then ask one question for each gate.</p>"
+          + OR_XOR + "<p>Row 4 is the important one. There is a 1, so OR gives 1. But 1 and 1 are the same, so XOR gives 0.</p>", cheat=[{"code": "OR", "say": "Ask: is there a 1?"}, {"code": "XOR", "say": "Ask: are the inputs different?"}]),
     learn("Only one row is different", "<p>Compare the two tables, row by row.</p><p>Rows 00, 01 and 10 are the same. Only the last row is different.</p><ul><li>1 OR 1 = <strong>1</strong></li><li>1 XOR 1 = <strong>0</strong></li></ul>",
           image=img("or-and-xor-tables", "or-xor"), cheat=[{"code": "Row 11", "say": "OR gives 1, XOR gives 0"}]),
     learn("Which gate does the story need?", "<p>Look for small words that tell you about \u201cboth\u201d.</p>"

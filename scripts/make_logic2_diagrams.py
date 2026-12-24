@@ -83,6 +83,32 @@ def section_1():
                   text(x + 145, 336, "opposite of A" if kind == "NOT" else "AND, then NOT", size=24, bold=True, fill=PURPLE[1])]
     write("small-circle", "circle", parts + [box(60, 386, 520, 72, RED), text(320, 431, "Small circle = the output is inverted", size=26, bold=True)])
 
+    # 2b. Two gates: the parts, circuit to expression, expression to circuit (asked for by Mark, 24 Dec 2026)
+    D.expression_parts("expression-parts-not-and", "parts-two", "An expression with two gates", [("X", AMBER, ["Output"], "up"), ("=", GREY, ["\u201cis\u201d"], "down"), ("NOT", BLUE, ["Second gate"], "up"), ("(A AND B)", PURPLE, ["First gate"], "down")],
+                       [("1. Brackets first: P = A AND B", PURPLE), ("2. Then invert P: X = NOT P", BLUE)], 48, folder=OUT2)
+    drawing, right, where = circuit("NOT (A AND B)", 70, 126, 2.1, gap=58, sw=4, size=32, name=False)
+    number = lambda x, y, n, col: [f'<circle cx="{x}" cy="{y}" r="17" fill="{col[1]}"/>', text(x, y + 8, n, size=22, bold=True, fill="#ffffff")]
+    parts = [head("From circuit to expression"), box(16, 58, 608, 190, WHITE), *drawing]
+    for part, n, col, back in (("A AND B", 1, PURPLE, 68), ("NOT (A AND B)", 2, BLUE, 64)):
+        parts += number(round(where[part][0] - back), 84, n, col)
+    for k, (say, expr, col) in enumerate((("Write gate 1", "A AND B", PURPLE), ("Put it in brackets", "(A AND B)", PURPLE), ("Write gate 2 in front", "NOT (A AND B)", BLUE))):
+        y = 262 + k * 68
+        parts += [box(16, y, 608, 60, col), text(36, y + 38, f"{k + 1}. {say}", size=23, bold=True, anchor="start"), mono(604, y + 38, expr, 25, anchor="end")]
+    write("circuit-to-expression", "to-expression", parts)
+    line = lambda d: f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>'
+    parts = [head("Build X = A AND (NOT B)")]
+    for k, (title, more, col) in enumerate((("1. Brackets first", "NOT gate, joined to B", PURPLE), ("2. The last gate", "AND gate, joined to both", BLUE), ("3. The output", "Join AND to X", GREEN))):
+        y = 58 + k * 137
+        first, ox, _ = gate("NOT", 330, y + 92, 1.25, sw=3.5)
+        last, ax, ys = gate("AND", 465, y + 80, 1.25, sw=3.5)
+        parts += [box(16, y, 608, 128, col), text(34, y + 56, title, size=24, bold=True, anchor="start"), text(34, y + 88, more, size=21, anchor="start"), text(300, y + 100, "B", size=26, bold=True), line(f"M314 {y + 92}H334"), *first]
+        parts += [text(300, y + 48, "A", size=26, bold=True)]
+        if k:
+            parts += [line(f"M314 {y + 40}H440V{ys[0]:.0f}H470"), line(f"M{ox - 4:.0f} {y + 92}H440V{ys[1]:.0f}H470"), *last]
+        if k == 2:
+            parts += [line(f"M{ax - 4:.0f} {y + 80}H584"), text(604, y + 89, "X", size=26, bold=True)]
+    write("expression-to-circuit", "to-circuit", parts)
+
     # 3. The car park
     parts = [head("The sign is on unless both spaces are full")]
     for x, b, col in ((20, 0, GREEN), (330, 1, GREY)):
