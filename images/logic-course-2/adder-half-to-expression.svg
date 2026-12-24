@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The half adder circuit with its gates numbered 1 and 2. Gate 1 takes A and B and goes to C, so C = A AND B. Gate 2 takes A and B and goes to S, so S = A XOR B.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From circuit to expression</text>
+  <rect x="16" y="56" width="608" height="268" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M215.8 92.4H244.6V134.0H259.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M215.8 92.4H244.6V249.2H259.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M215.8 207.6H230.2V166.0H259.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M215.8 207.6H230.2V281.2H259.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M377.4 150.0H412.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M377.4 265.2H412.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="244.6" cy="134.0" r="7" fill="#1e293b"/>
+  <circle cx="230.2" cy="207.6" r="7" fill="#1e293b"/>
+  <text x="185" y="105" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="185" y="220" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="433" y="162" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="433" y="277" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">S</text>
+  <path d="M259.0 130.8H270.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M259.0 169.2H270.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M362.7 150.0H378.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(247.5 102.0) scale(1.92)" fill="#ffffff" stroke="#1e293b" stroke-width="1.82" stroke-linejoin="round"/>
+  <circle cx="309" cy="150" r="15" fill="#1d4ed8"/>
+  <text x="309" y="158" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <path d="M259.0 246.0H275.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M259.0 284.4H275.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M370.4 265.2H378.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(247.5 217.2) scale(1.92)" fill="#ffffff" stroke="#1e293b" stroke-width="1.82" stroke-linejoin="round"/>
+  <circle cx="325" cy="265" r="15" fill="#1d4ed8"/>
+  <text x="325" y="273" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <rect x="16" y="334" width="608" height="62" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="48" cy="365" r="18" fill="#1d4ed8"/>
+  <text x="48" y="374" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="78" y="374" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">goes to lamp C</text>
+  <text x="604" y="375" font-size="32" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">C = A AND B</text>
+  <rect x="16" y="402" width="608" height="62" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="48" cy="433" r="18" fill="#1d4ed8"/>
+  <text x="48" y="442" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="78" y="442" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">goes to lamp S</text>
+  <text x="604" y="443" font-size="32" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">S = A XOR B</text>
+</svg>

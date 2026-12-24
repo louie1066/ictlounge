@@ -84,6 +84,30 @@ PLAN.forEach(([t, want]) => {
   drawingIsGood(c, t);
 });
 
+// Two outputs: C before S, one shared gate, and every row is the right sum. The numbers are added here, not read from the expressions
+const CS = ["C", "S"], HALF = ["A AND B", "A XOR B"], FULL = ["(A AND B) OR (E AND (A XOR B))", "(A XOR B) XOR E"];
+[[HALF, ["A", "B"], 2], [FULL, ["A", "B", "E"], 5]].forEach(([t, ins, gates]) => {
+  const c = L.fromExpression(t, ins, CS);
+  L.rowsOf(ins).forEach(v => ok(2 * L.valueOf(c, "C", v) + L.valueOf(c, "S", v) === ins.reduce((s, n) => s + v[n], 0), "adder " + JSON.stringify(v)));
+  ok(c.parts.filter(p => /^g/.test(p.id)).length === gates, "the adder has " + gates + " gates: a shared gate is built once");
+  ok(L.write(L.read(L.write(c), ins, CS)) === L.write(c) && !L.looseEnd(c), "the adder is saved and read back");
+  drawingIsGood(c, "adder " + ins);
+});
+ok(L.inputsIn(FULL).join() === "A,B,E", "the inputs of a list of expressions");
+ok(L.workList(["A XOR B", "A AND B", "E AND (A XOR B)", "A OR B"], ["A", "B", "E", "C", "S"]).map(w => w.name).join("") === "PQRT", "a working column never gets the letter of an output");
+ok(L.workLines(FULL.map(parse), L.workList(["A XOR B", "A AND B", "E AND (A XOR B)"], ["A", "B", "E", "C", "S"]), CS).join("; ") === "P = A XOR B; Q = A AND B; R = E AND P; C = Q OR R; S = P XOR E", "the lines of the full adder");
+{
+  const T2 = { inputs: ["A", "B", "E"], outputs: CS, answer: FULL }, K2 = [{ type: "joined" }, { type: "output" }, { type: "gates", max: 8 }], mark = t => L.runChecks(K2, L.fromExpression(t, T2.inputs, CS), T2);
+  const passes = r => r.map(x => Number(x.ok)).join("");
+  ok(passes(mark(FULL)) === "111", "the full adder passes");
+  ok(passes(mark(["((A AND B) OR (E AND A)) OR (E AND B)", FULL[1]])) === "111", "another right carry circuit passes too");
+  ok(passes(mark([FULL[1], FULL[0]])) === "101", "the lamps cannot change places");
+  const none = mark(["", FULL[1]]), one = mark(["(A AND B) OR (E AND A)", FULL[1]]), sum = mark([FULL[0], "(A OR B) XOR E"]);
+  ok(passes(none) === "001" && none[0].message === "Lamp C has no wire.", "an empty expression leaves the lamp with no wire: " + none[0].message);
+  ok(one[1].message.startsWith("When A = 0, B = 1 and E = 1, C should be 1. Yours gives 0."), "the wrong lamp is named: " + one[1].message);
+  ok(sum[1].message.startsWith("When A = 1, B = 1 and E = 0, S should be 0. Yours gives 1.") && sum[1].id === "S", "a wrong sum: " + sum[1].message);
+}
+
 // --- 3. Marking
 const T = { inputs: ["A", "B"], outputs: ["X"], answer: "A AND B" }, K = [{ type: "joined" }, { type: "output" }, { type: "gates", max: 1 }, { type: "given" }];
 const res = (c, t) => L.runChecks(K, c, t || T), oks = r => r.map(x => Number(x.ok)).join("");
@@ -120,6 +144,9 @@ const SIX = ["AND", "OR", "NOT", "NAND", "NOR", "XOR"], asGiven = (t, want, g) =
   ok(asGiven(want, want, true) === "ok", want + " is as given");
 });
 ok(asGiven("(c xor a) nand (b nor a)", "(A NOR B) NAND (A XOR C)", true) === "ok", "swapped inputs are as given");
+const forLamp = (t, want, out) => { const r = L.expressionProblem(t, want, SIX, true, out); return r ? r.message : "ok"; };
+["A AND B", "C = A AND B", "c=b and a"].forEach(t => ok(forLamp(t, "A AND B", "C") === "ok", t + " is right for lamp C"));
+ok(/for lamp C/.test(forLamp("S = A AND B", "A AND B", "C")) && /^When A = 0 and B = 1, S should be 1/.test(forLamp("A AND B", "A XOR B", "S")), "the messages name the lamp");
 ok(/^When A = /.test(asGiven("(A OR B) NAND (A XOR C)", "(A NOR B) NAND (A XOR C)", true)), "a wrong row is named first");
 
 // --- 4. 4000 circuits built at random, as a learner might: gates added, joined, moved and deleted in any order
@@ -154,10 +181,12 @@ fs.readdirSync(dir).filter(f => /^(section|notes)-\d+\.json$/.test(f)).forEach(f
   });
   JSON.stringify(d, (k, v) => {   // every live picture exists, and its letters are the inputs of the circuit
     if (v && v.scene) {
-      const s = SC[v.scene], ins = L.inputsIn(v.answer || v.expr).join();
+      const s = SC[v.scene], ins = L.inputsIn(v.answer || v.expr).join(), outs = v.outputs || ["X"];
+      ok(s && (outs.length > 1 ? !!s.tell && !s.say.X : !!s.say.X), f + ": " + v.scene + " has words for its outputs");
+      if (s && s.tell) { L.rowsOf(outs).forEach(o => ok(outs.every(n => s.tell(o).includes(n + " is " + o[n])), v.scene + " names every output: " + s.tell(o))); }
       ok(s && Object.keys(s.say).filter(x => x !== "X").sort().join() === ins, f + ": the picture " + v.scene + " does not match the inputs " + ins);
       ok(s && Object.values(s.say).every(w => w.length === 2 && w[0] !== w[1]) && (s.art.match(/<g/g) || []).length === (s.art.match(/<\/g>/g) || []).length, f + ": " + v.scene + " has words for 0 and 1, and closed groups");
-      (s ? s.art.match(/data-when="[^"]+"/g) || [] : []).forEach(w => w.slice(11, -1).split(" ").forEach(x => ok(s.say[x.replace("!", "")], v.scene + ": unknown letter " + x)));
+      (s ? s.art.match(/data-when="[^"]+"/g) || [] : []).forEach(w => w.slice(11, -1).split(" ").forEach(x => ok(s.say[x.replace(/[!?]/, "")] || outs.includes(x.replace(/[!?]/, "")), v.scene + ": unknown letter " + x)));
     }
     return v;
   });
@@ -165,8 +194,12 @@ fs.readdirSync(dir).filter(f => /^(section|notes)-\d+\.json$/.test(f)).forEach(f
     if (k === "write") { ok(!L.expressionProblem(v.expr, v.expr, v.gates || ["AND", "OR", "NOT"]) && L.expression(parse(v.expr), false) === v.expr, f + ": " + v.expr + " is not a clear answer"); }
     return v;
   });
+  JSON.stringify(d, (k, v) => {   // two outputs: one letter for each expression, and no letter is an input too
+    if (v && v.outputs && (v.expr || v.answer)) { const e = v.expr || v.answer; ok([].concat(e).length === v.outputs.length && !v.outputs.some(o => L.inputsIn(e).includes(o)), f + ": the outputs " + v.outputs + " of " + e); }
+    return v;
+  });
   JSON.stringify(d, (k, v) => {   // every working column is a gate inside its circuit
-    if (v && v.work) { const gates = window.LogicExpression.collect(parse(v.expr)).parts.map(p => L.expression(p.node, false)); v.work.forEach(w => ok(gates.slice(0, -1).includes(w), f + ": " + w + " is not a gate in the middle of " + v.expr)); }
+    if (v && v.work) { const all = [].concat(v.expr || v.answer), gates = [].concat(...all.map(e => window.LogicExpression.collect(parse(e)).parts.slice(0, -1).map(p => L.expression(p.node, false)))); v.work.forEach(w => ok(gates.includes(w) && !all.includes(w), f + ": " + w + " is not a gate in the middle of " + all)); ok(!Array.isArray(v.workGiven) || v.workGiven.every(n => "PQR".slice(0, v.work.length).includes(n)), f + ": the column that is filled in exists"); }
     return v;
   });
   console.log(course + " " + f + ": " + tasks.length + " circuit tasks");

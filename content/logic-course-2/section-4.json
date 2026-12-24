@@ -1518,6 +1518,1057 @@
      ]
     }
    ]
+  },
+  {
+   "id": "half-adder",
+   "title": "Extra: The Half Adder",
+   "summary": "Build a circuit with two outputs that adds two bits, and find out how gates can do arithmetic.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Gates that add",
+     "html": "<p><strong>This lesson is extra.</strong> It goes further than the Cambridge IGCSE exam (0478).</p><p>A computer adds numbers with logic gates. The smallest job is to add two bits: 1 + 1.</p><p>In binary there are only the digits 0 and 1. So 1 + 1 is <strong>10</strong>. That is 2, not ten.</p><!--term--><!--term--><p>So an adder has <strong>two</strong> answers for each column. C is the carry and S is the sum.</p>",
+     "terms": [
+      {
+       "word": "Sum",
+       "say": "The digit that you write in this column.",
+       "eg": "1 + 1 = 10: the sum is 0"
+      },
+      {
+       "word": "Carry",
+       "say": "The 1 that moves to the next column on the left.",
+       "eg": "1 + 1 = 10: the carry is 1"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/adder-four-sums.svg",
+      "alt": "Four sums in binary, each with a carry column C and a sum column S. 0 + 0 is 00. 0 + 1 is 01. 1 + 0 is 01. 1 + 1 is 10. In the last sum, 1 moves to column C and 0 stays in column S.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "1 + 1 = 10",
+       "say": "Write 0 and carry 1"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two outputs, two gates",
+     "html": "<p>Look at column C. It is 1 only when A and B are both 1. You know that gate: <strong>AND</strong>.</p><p>Now look at column S. It is 1 when A and B are different. That is <strong>XOR</strong>.</p><!--term--><p>We always write C before S. Then a row reads like the answer. For 1 + 1, C is 1 and S is 0. That is 10.</p>",
+     "terms": [
+      {
+       "word": "Half adder",
+       "say": "A circuit that adds two bits. It has two outputs: C and S.",
+       "eg": "1 + 0: C = 0, S = 1"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/adder-match-the-gates.svg",
+      "alt": "The table for adding A and B. Column C is 0, 0, 0, 1, the same as A AND B. Column S is 0, 1, 1, 0, the same as A XOR B.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "C = A AND B",
+       "say": "The carry of a half adder"
+      },
+      {
+       "code": "S = A XOR B",
+       "say": "The sum of a half adder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The parts of the expressions",
+     "html": "<p>Two outputs need <strong>two expressions</strong>, one for each lamp:<br><code>C = A AND B</code><br><code>S = A XOR B</code></p><ul><li>The letter before the equals sign is the lamp.</li><li>The gate word is between the two inputs.</li><li>A and B are the <strong>same</strong> two switches in both lines.</li></ul><p>Each expression has only one gate, so it needs no brackets. Say: “C is A AND B. S is A XOR B.”</p>",
+     "image": {
+      "src": "logic-course-2/adder-half-parts.svg",
+      "alt": "Two expressions, one for each lamp. C = A AND B: C is the carry, and AND is the gate. S = A XOR B: S is the sum, and XOR is the gate. A and B are the same two inputs in both.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "One column at a time",
+     "html": "<p>One table can show both outputs. Write the headings: A, B, C, S. Write the inputs: 00, 01, 10, 11. Then:</p><ol><li><strong>Column C.</strong> Write 1 only when A and B are both 1.</li><li><strong>Column S.</strong> Write 1 when A and B are different.</li></ol><p>Read row 4: “When A is 1 and B is 1, C is 1 and S is 0.” So 1 + 1 is 10.</p>",
+     "image": {
+      "src": "logic-course-2/adder-half-table.svg",
+      "alt": "The truth table for the half adder, written one column at a time. First column C, A AND B: 0, 0, 0, 1. Then column S, A XOR B: 0, 1, 1, 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: show your working",
+     "html": "<p><strong>Question:</strong> A half adder has A = 0 and B = 1. Work out C and S. What number do they show?</p><ol><li><strong>Carry:</strong> 0 AND 1 is 0. Write C = 0.</li><li><strong>Sum:</strong> 0 XOR 1 is 1. Write S = 1.</li><li><strong>Read C, then S:</strong> 01 in binary is 1.</li></ol><p>That is right, because 0 + 1 = 1.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Turn on <strong>A</strong>. Lamp S lights up, and the lamps show 01.</p><p>Now turn on <strong>B</strong> too. S goes off and C lights up. The lamps show 10, which is 2.</p>",
+     "circuit": {
+      "expr": [
+       "A AND B",
+       "A XOR B"
+      ],
+      "mode": "live",
+      "table": true,
+      "outputs": [
+       "C",
+       "S"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does S come from XOR and not from OR?",
+     "options": [
+      "1 + 1 gives a sum of 0, and only XOR gives 0 there",
+      "OR has only one input, so it cannot add two bits",
+      "OR gives 0 in every row, so the lamp stays off",
+      "XOR has two outputs, and OR has only one output"
+     ],
+     "answer": 0,
+     "explain": "1 OR 1 is 1, but the sum digit of 10 is 0. XOR gives 0 when both inputs are 1.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 1 and B is 0. What are C and S?",
+     "options": [
+      "C = 0, S = 1",
+      "C = 1, S = 0",
+      "C = 1, S = 1",
+      "C = 0, S = 0"
+     ],
+     "answer": 0,
+     "explain": "1 AND 0 is 0, so C is 0. 1 XOR 0 is 1, so S is 1. The lamps show 01, which is 1.",
+     "pos": 2,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": [
+       "A AND B",
+       "A XOR B"
+      ],
+      "mode": "predict",
+      "at": {
+       "A": 1,
+       "B": 0
+      },
+      "outputs": [
+       "C",
+       "S"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from circuit to expression",
+     "html": "<p>Start at one lamp, and go back to the inputs. Then do the other lamp.</p><ol><li><strong>Gate 1</strong> goes to lamp C. It has a flat back, so it is AND. Both wires come from A and B:<br><code>C = A AND B</code></li><li><strong>Gate 2</strong> goes to lamp S. It has an extra line, so it is XOR:<br><code>S = A XOR B</code></li></ol><p>Follow the dots. A goes to both gates, and so does B.</p>",
+     "image": {
+      "src": "logic-course-2/adder-half-to-expression.svg",
+      "alt": "The half adder circuit with its gates numbered 1 and 2. Gate 1 takes A and B and goes to C, so C = A AND B. Gate 2 takes A and B and goes to S, so S = A XOR B.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "C = ... and S = ...",
+       "say": "Write one expression for each lamp"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "ask": "This half adder has inputs D and E. Write the expression for lamp C.",
+     "write": {
+      "expr": "D AND E",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "given": true,
+      "output": "C"
+     },
+     "explain": "The gate that goes to C has a flat back and no circle. It is AND.",
+     "circuit": {
+      "expr": [
+       "D AND E",
+       "D XOR E"
+      ],
+      "mode": "plain",
+      "table": false,
+      "outputs": [
+       "C",
+       "S"
+      ],
+      "unnamed": true
+     },
+     "title": "Write the expression for C"
+    },
+    {
+     "type": "write",
+     "ask": "Now write the expression for lamp S.",
+     "write": {
+      "expr": "D XOR E",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "given": true,
+      "output": "S"
+     },
+     "explain": "The gate that goes to S has an extra line at the back. It is XOR.",
+     "circuit": {
+      "expr": [
+       "D AND E",
+       "D XOR E"
+      ],
+      "mode": "plain",
+      "table": false,
+      "outputs": [
+       "C",
+       "S"
+      ],
+      "unnamed": true
+     },
+     "title": "Write the expression for S"
+    },
+    {
+     "type": "table",
+     "ask": "Add A and B in each row. Fill in C and S. Each row reads like a binary number.",
+     "table": {
+      "expr": [
+       "A AND B",
+       "A XOR B"
+      ],
+      "given": 0,
+      "outputs": [
+       "C",
+       "S"
+      ]
+     },
+     "explain": "The rows read 00, 01, 01 and 10. That is 0, 1, 1 and 2."
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from expression to circuit",
+     "html": "<p>Build one output at a time:<br><code>C = A AND B</code><br><code>S = A XOR B</code></p><ol><li><strong>Lamp C.</strong> Add an AND gate. Join A and B to it. Join it to C.</li><li><strong>Lamp S.</strong> Add an XOR gate. Join A and B to it too. Join it to S.</li></ol><p>Each switch now has two wires. In a drawing, a dot shows where the wire splits.</p>",
+     "image": {
+      "src": "logic-course-2/adder-half-to-circuit.svg",
+      "alt": "The half adder, drawn in two steps. Step 1: an AND gate takes A and B, and goes to C. Step 2: A and B split at a dot. An XOR gate takes them too, and goes to S.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "1 + 1 = [[10]] in binary.",
+      "The sum digit is [[0]].",
+      "The carry is [[1]].",
+      "C = A [[AND]] B",
+      "S = A [[XOR]] B"
+     ],
+     "extra": [
+      "2",
+      "OR",
+      "11"
+     ],
+     "explain": "1 + 1 is 10. So S is 0 and C is 1. AND finds the carry, and XOR finds the sum."
+    },
+    {
+     "type": "code",
+     "title": "Build it: the half adder",
+     "html": "<p>Build a circuit with two lamps:<br><code>C = A AND B</code><br><code>S = A XOR B</code></p><ol><li>Build the gate for C. Join it to lamp C.</li><li>Build the gate for S. Join it to lamp S.</li><li>Submit tests both lamps in every row.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "C",
+       "S"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": [
+       "A AND B",
+       "A XOR B"
+      ]
+     },
+     "hint": "Both gates take A and B. AND goes to C, and XOR goes to S.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 8,
+       "label": "Uses 8 gates or fewer",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap AND to add an AND gate.",
+      "2. Join A and B to the AND gate.",
+      "3. Join the AND gate to C.",
+      "4. Tap XOR to add an XOR gate.",
+      "5. Join A and B to the XOR gate.",
+      "6. Join the XOR gate to S."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: big numbers",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “1 + 0 = 11. I like big numbers!”</p></div><p>This half adder must do <strong>C = A AND B</strong> and <strong>S = A XOR B</strong>. But rows 01 and 10 are wrong.</p><ol><li>Turn on only A. The lamps show 11, which is 3. What must they show?</li><li>Which lamp is wrong, C or S?</li><li>Change the gate that goes to this lamp.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "C",
+       "S"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": [
+       "A AND B",
+       "A XOR B"
+      ],
+      "start": [
+       "A OR B",
+       "A XOR B"
+      ]
+     },
+     "hint": "There is a carry only when A and B are both 1. Which gate does that?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 8,
+       "label": "Uses 8 gates or fewer",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the OR gate, then tap Delete.",
+      "2. Tap AND to add an AND gate.",
+      "3. Join A and B to the AND gate.",
+      "4. Join the AND gate to C."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the cookie counter",
+     "html": "<p>Two monsters share a plate. Each one puts <strong>0 or 1</strong> cookies on it. Two lamps count the cookies in binary.</p><p>What each letter means:</p><ul><li><strong>A</strong> = 1 when monster A puts a cookie on the plate.</li><li><strong>B</strong> = 1 when monster B puts a cookie on the plate.</li><li><strong>C and S</strong> show the total in binary: 00, 01 or 10.</li></ul><p>What to do:</p><ol><li>Which gate lights S for one cookie?</li><li>Which gate lights C for two cookies?</li><li>Build both, and submit. Then count the cookies!</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "C",
+       "S"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": [
+       "A AND B",
+       "A XOR B"
+      ],
+      "scene": "cookiecounter"
+     },
+     "hint": "One cookie means that A and B are different. Two cookies mean that both are 1.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 8,
+       "label": "Uses 8 gates or fewer",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap AND to add an AND gate. Join A and B to it.",
+      "2. Join the AND gate to C.",
+      "3. Tap XOR to add an XOR gate. Join A and B to it.",
+      "4. Join the XOR gate to S."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You made gates that add. The monsters want to count again!</p>",
+     "remember": [
+      "1 + 1 = 10 in binary.",
+      "S comes from XOR. C comes from AND.",
+      "Two outputs need two expressions."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adding-machine",
+   "title": "Quiz and Project (Extra): Adding Machine",
+   "summary": "Answer ten questions, then plan, test and build a full adder that counts the cookies of three monsters.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "X = ((A OR B) NAND C) AND (NOT A). Which gate is the middle gate?",
+     "options": [
+      "NAND",
+      "OR",
+      "NOT",
+      "AND"
+     ],
+     "answer": 0,
+     "explain": "OR and NOT take only letters. NAND takes the OR gate and C. AND is the last gate.",
+     "pos": 2,
+     "title": "Question 1 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "X = ((A NOR B) OR C) NAND (NOT B). A, B and C are all 0. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "000"
+     ],
+     "answer": 0,
+     "explain": "P = 0 NOR 0, so P is 1. Q = 1 OR 0, so Q is 1. R = NOT 0, so R is 1. X = 1 NAND 1, so X is 0.",
+     "pos": 0,
+     "title": "Question 2 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "To trace a wrong row, you check column X first, then R, then Q, then P.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Go from the inputs to the output. Check P, then Q, then R, then X.",
+     "title": "Question 3 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A circuit must do X = ((A OR B) AND C) XOR (NOT A). In a wrong row, P and Q are right but R is wrong. Which gate do you check?",
+     "options": [
+      "NOT",
+      "OR",
+      "AND",
+      "XOR"
+     ],
+     "answer": 0,
+     "explain": "P is A OR B, and Q is P AND C. R is NOT A. So check the NOT gate and its wire.",
+     "pos": 3,
+     "title": "Question 4 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "You have only NAND gates. How many do you need to make OR?",
+     "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "One NAND gate inverts A, and one inverts B. The third gate joins them.",
+     "pos": 1,
+     "title": "Question 5 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A NAND A gives the same output as NOT A.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Both inputs are the same. 0 NAND 0 is 1, and 1 NAND 1 is 0.",
+     "title": "Question 6 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Both gates in this circuit are NAND gates. Which gate does the circuit act like?",
+     "options": [
+      "AND",
+      "OR",
+      "XOR",
+      "NOR"
+     ],
+     "answer": 0,
+     "explain": "The first gate gives A NAND B. The second gate inverts it, so you get A AND B.",
+     "pos": 2,
+     "title": "Question 7 of 10",
+     "circuit": {
+      "expr": "(A NAND B) NAND (A NAND B)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A half adder has A = 1 and B = 1. What are C and S?",
+     "options": [
+      "C = 1, S = 0",
+      "C = 0, S = 1",
+      "C = 1, S = 1",
+      "C = 0, S = 0"
+     ],
+     "answer": 0,
+     "explain": "1 AND 1 is 1, so C is 1. 1 XOR 1 is 0, so S is 0. 1 + 1 = 10.",
+     "pos": 0,
+     "title": "Question 8 of 10"
+    },
+    {
+     "type": "fill",
+     "title": "Question 9 of 10: fill in the blanks",
+     "ask": "X = ((A XOR B) OR C) AND (NOT A). Tap the words to finish the working for A = 0, B = 1 and C = 0.",
+     "code": [
+      "P = 0 [[XOR]] 1, so P = 1",
+      "Q = [[1 OR 0]], so Q = 1",
+      "R = NOT [[0]], so R = 1",
+      "X = 1 AND 1, so X = [[1]]"
+     ],
+     "extra": [
+      "NOR",
+      "0 OR 0"
+     ],
+     "explain": "P is 0 XOR 1. Q takes P and C, so it is 1 OR 0. R inverts A. X is 1."
+    },
+    {
+     "type": "fill",
+     "title": "Question 10 of 10: fill in the blanks",
+     "ask": "How does a half adder work? Tap the words.",
+     "code": [
+      "The [[carry]] moves to the next column.",
+      "The [[sum]] stays in this column.",
+      "C comes from [[AND]].",
+      "S comes from [[XOR]]."
+     ],
+     "extra": [
+      "OR",
+      "input"
+     ],
+     "explain": "AND finds the carry. XOR finds the sum."
+    },
+    {
+     "type": "learn",
+     "title": "The monster cookie shop",
+     "html": "<p><strong>This project is extra.</strong> It goes further than the Cambridge IGCSE exam (0478).</p><p>Glitch broke the till in the monster cookie shop. Now it cannot add!</p><p>Three monsters come in. Each one brings <strong>0 or 1</strong> cookies. Build a machine that adds the cookies.</p><p>What each letter means:</p><ul><li><strong>A, B, E</strong> = 1 when that monster brings a cookie.</li><li><strong>C and S</strong> show the total in binary, from 00 to 11.</li></ul><p>First you learn how to add three bits. Then you have six jobs.</p>",
+     "image": {
+      "src": "logic-course-2/adder-cookie-shop.svg",
+      "alt": "The monster cookie shop. Three monsters, A, B and E, each hold a cookie. A red till has two lamps, C and S, that both show a question mark. Glitch sits on the till and holds a wire.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Add three bits",
+     "html": "<p>A half adder adds only two bits. But a column can have <strong>three</strong>. A and B are two of them. The third is a 1 that comes from the column before.</p><!--term--><p>Count the 1s. Then write the number in binary:</p><ul><li>1 + 0 + 0 = 01. That is 1.</li><li>1 + 1 + 0 = 10. That is 2.</li><li>1 + 1 + 1 = 11. That is 3, so C <strong>and</strong> S are both 1.</li></ul>",
+     "terms": [
+      {
+       "word": "Full adder",
+       "say": "A circuit that adds three bits: A, B and the extra 1 that comes in. Books call input E the “carry in”.",
+       "eg": "1 + 1 + 1: C = 1, S = 1"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/adder-three-bits.svg",
+      "alt": "The sums of three bits. No 1s give 00, which is 0. One 1 gives 01, which is 1. Two 1s give 10, which is 2. Three 1s give 11, which is 3. The left digit is C and the right digit is S.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "1 + 1 + 1 = 11",
+       "say": "C is 1 and S is 1"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The parts of the expressions",
+     "html": "<p>First, look at S:<br><code>S = (A XOR B) XOR E</code></p><ul><li><strong>Column P:</strong> A XOR B, in the brackets.</li><li><strong>Column S:</strong> P XOR E.</li></ul><p>Now C. There is a carry in two cases:<br><code>C = (A AND B)</code><br><code>OR (E AND (A XOR B))</code></p><ul><li><strong>Column Q:</strong> A AND B. Both are 1.</li><li><strong>Column R:</strong> E AND P. E is 1, and only one of A and B is 1.</li><li><strong>Column C:</strong> Q OR R.</li></ul><p>Move a bracket in C, and try A = 1, B = 1 and E = 0:</p><ul><li><code>(A AND B)</code><br><code>OR (E AND (A XOR B))</code><br>Q is 1 and R is 0. 1 OR 0 is <strong>1</strong>.</li><li><code>((A AND B) OR E)</code><br><code>AND (A XOR B)</code><br>1 OR 0 is 1. 1 AND 0 is <strong>0</strong>. A cookie is lost!</li></ul>",
+     "image": {
+      "src": "logic-course-2/adder-full-parts.svg",
+      "alt": "The two expressions of the full adder. C = (A AND B) OR (E AND (A XOR B)). S = (A XOR B) XOR E. A line under each pair of brackets shows its column: P is A XOR B, Q is A AND B, R is E AND P. Then C = Q OR R, and S = P XOR E. P is in both expressions.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "S = (A XOR B) XOR E",
+       "say": "The sum of a full adder"
+      },
+      {
+       "code": "Q OR R",
+       "say": "The carry: Q is A AND B, and R is E AND P"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from circuit to expression",
+     "html": "<p>Start with the gates that take only letters. Then do one lamp at a time.</p><ol><li><strong>Gate 1</strong> takes A and B: (A XOR B). It is a shared gate, so you need it twice.</li><li><strong>Gate 2</strong> takes A and B: (A AND B).</li><li><strong>Gate 3</strong> takes E and gate 1: (E AND (A XOR B)).</li><li><strong>Gate 4</strong> joins gates 2 and 3, and goes to lamp C:<br><code>C = (A AND B)</code><br><code>OR (E AND (A XOR B))</code></li><li><strong>Gate 5</strong> joins gate 1 and E, and goes to lamp S:<br><code>S = (A XOR B) XOR E</code></li></ol>",
+     "image": {
+      "src": "logic-course-2/adder-full-to-expression.svg",
+      "alt": "The full adder circuit with five numbered gates. Gate 1 is (A XOR B). Gate 2 is (A AND B). Gate 3 is (E AND (A XOR B)). Gate 4 is OR and gives C = (A AND B) OR (E AND (A XOR B)). Gate 5 is XOR and gives S = (A XOR B) XOR E.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "write",
+     "ask": "This circuit finds the sum of D, E and F. Write the expression for lamp S.",
+     "write": {
+      "expr": "(D XOR E) XOR F",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "given": true,
+      "output": "S"
+     },
+     "explain": "Gate 1 is (D XOR E). Gate 2 takes gate 1 and F. Both gates have an extra line, so both are XOR.",
+     "circuit": {
+      "expr": "(D XOR E) XOR F",
+      "mode": "plain",
+      "table": false,
+      "outputs": [
+       "S"
+      ],
+      "unnamed": true
+     },
+     "title": "Write the expression for S"
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from expression to circuit",
+     "html": "<p>Build the shared gate first. Then finish one lamp before you start the next.</p><ol><li><strong>Shared gate.</strong> Add XOR. Join A and B to it. This is P.</li><li><strong>Lamp S.</strong> Add another XOR gate. Join gate 1 and E to it. Join it to S.</li><li><strong>Lamp C.</strong> Add AND for A and B. Add AND for E and gate 1. Join both AND gates to OR. Join OR to C.</li></ol>",
+     "image": {
+      "src": "logic-course-2/adder-full-to-circuit.svg",
+      "alt": "The full adder, drawn in three steps. Step 1: the shared gate, XOR, takes A and B. Step 2: another XOR gate takes gate 1 and E, and goes to S. Step 3: two AND gates and an OR gate make C.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "One column at a time",
+     "html": "<p>Three inputs make 8 rows. The table has three working columns and two outputs.</p><ol><li><strong>Column P</strong> is A XOR B.</li><li><strong>Column Q</strong> is A AND B.</li><li><strong>Column R</strong> is E AND P.</li><li><strong>Column C</strong> is Q OR R.</li><li><strong>Column S</strong> is P XOR E.</li></ol><p>Read row 4: “When A is 0, B is 1 and E is 1, P is 1, Q is 0, R is 1, C is 1 and S is 0.” Two cookies are 10. That is right!</p>",
+     "image": {
+      "src": "logic-course-2/adder-full-table.svg",
+      "alt": "The truth table for the full adder, one colour for each column. Column P, A XOR B: 0, 0, 1, 1, 1, 1, 0, 0. Column Q, A AND B: 0, 0, 0, 0, 0, 0, 1, 1. Column R, E AND P: 0, 0, 0, 1, 0, 1, 0, 0. Column C, Q OR R: 0, 0, 0, 1, 0, 1, 1, 1. Column S, P XOR E: 0, 1, 1, 0, 1, 0, 0, 1.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Job 1 of 6: make a plan",
+     "ask": "Plan your machine. Tap the words.",
+     "code": [
+      "The sum is 1 for [[one]] or three cookies.",
+      "S uses two [[XOR]] gates.",
+      "There is a carry for [[two]] or three cookies.",
+      "A [[AND]] B finds one carry.",
+      "E AND P finds the other carry.",
+      "An [[OR]] gate joins the two carries."
+     ],
+     "extra": [
+      "zero",
+      "NOR",
+      "NOT"
+     ],
+     "explain": "XOR finds the sum. Two AND gates find a carry, and OR joins them.",
+     "project": true
+    },
+    {
+     "type": "table",
+     "ask": "Work out the sum. Fill in P, then S. S is 1 when P and E are different.",
+     "table": {
+      "expr": "(A XOR B) XOR E",
+      "given": 0,
+      "outputs": [
+       "S"
+      ],
+      "work": [
+       "A XOR B"
+      ]
+     },
+     "explain": "P is A XOR B: 00111100. S is P XOR E: 01101001. S is 1 for one cookie and for three cookies.",
+     "title": "Job 2 of 6: the sum on paper",
+     "project": true
+    },
+    {
+     "type": "table",
+     "ask": "Now work out the carry. P is done for you. Fill in Q, then R, then C.",
+     "table": {
+      "expr": "(A AND B) OR (E AND (A XOR B))",
+      "given": 0,
+      "outputs": [
+       "C"
+      ],
+      "work": [
+       "A XOR B",
+       "A AND B",
+       "E AND (A XOR B)"
+      ],
+      "workGiven": [
+       "P"
+      ]
+     },
+     "explain": "Q is 1 when A and B are both 1. R is 1 when E and P are both 1. C is 1 in four rows: 011, 101, 110 and 111.",
+     "title": "Job 3 of 6: the carry on paper",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Job 4 of 6: build the sum",
+     "html": "<p>Build only lamp S first:<br><code>S = (A XOR B) XOR E</code></p><ol><li>Build the gate in the brackets.</li><li>Join that gate and E to another gate.</li><li>Join the last gate to S, and test it.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "E"
+      ],
+      "outputs": [
+       "S"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(A XOR B) XOR E"
+     },
+     "hint": "Both gates are XOR. The first takes A and B. The second takes the first gate and E.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 8,
+       "label": "Uses 8 gates or fewer",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap XOR to add XOR gate 1. Join A and B to it.",
+      "2. Tap XOR to add XOR gate 2. Join XOR gate 1 and E to it.",
+      "3. Join XOR gate 2 to S."
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Job 5 of 6: add the carry",
+     "html": "<p>Your sum works! It is on the board. Lamp C has no wire yet. Add <strong>three gates</strong> for the carry:<br><code>C = (A AND B)</code><br><code>OR (E AND (A XOR B))</code></p><p>What each letter means:</p><ul><li><strong>A, B, E</strong> = 1 when that monster brings a cookie.</li><li><strong>C and S</strong> show the total in binary, from 00 to 11.</li></ul><p>The gate A XOR B is on the board already. Use it again. Do not build it twice.</p>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "E"
+      ],
+      "outputs": [
+       "C",
+       "S"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": [
+       "(A AND B) OR (E AND (A XOR B))",
+       "(A XOR B) XOR E"
+      ],
+      "work": [
+       "A XOR B",
+       "A AND B",
+       "E AND (A XOR B)"
+      ],
+      "start": [
+       "",
+       "(A XOR B) XOR E"
+      ],
+      "scene": "addingmachine"
+     },
+     "hint": "Add AND for A and B. Add AND for E and the first XOR gate. Then join both AND gates to an OR gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 8,
+       "label": "Uses 8 gates or fewer",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap AND to add AND gate 1. Join A and B to it.",
+      "2. Tap AND to add AND gate 2. Join E and the first XOR gate to it.",
+      "3. Tap OR to add an OR gate. Join both AND gates to it.",
+      "4. Join the OR gate to C."
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Glitch is back! He moved one wire in the carry circuit. Tap the rows, and count the 1s. Which is the only wrong row?",
+     "options": [
+      "011",
+      "101",
+      "110",
+      "111"
+     ],
+     "answer": 0,
+     "explain": "In row 011 there are two cookies, so C and S must show 10. But the lamps show 00.",
+     "pos": 1,
+     "title": "Job 6 of 6: stop Glitch, part 1",
+     "circuit": {
+      "expr": [
+       "(A AND B) OR (E AND A)",
+       "(A XOR B) XOR E"
+      ],
+      "mode": "live",
+      "table": true,
+      "outputs": [
+       "C",
+       "S"
+      ]
+     },
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Job 6 of 6: stop Glitch, part 2",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “0 + 1 + 1 = 0. The cookies are gone? Do not look at me!”</p></div><p>Here is Glitch’s circuit. One wire starts at the wrong place. The carry must do<br><code>C = (A AND B)</code><br><code>OR (E AND (A XOR B))</code></p><ol><li>Find the AND gate that takes E.</li><li>Its other wire comes from A. Where must it come from?</li><li>Move the wire, and save the cookies!</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "E"
+      ],
+      "outputs": [
+       "C",
+       "S"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": [
+       "(A AND B) OR (E AND (A XOR B))",
+       "(A XOR B) XOR E"
+      ],
+      "work": [
+       "A XOR B",
+       "A AND B",
+       "E AND (A XOR B)"
+      ],
+      "start": [
+       "(A AND B) OR (E AND A)",
+       "(A XOR B) XOR E"
+      ],
+      "scene": "addingmachine"
+     },
+     "hint": "The AND gate with E must take the output of A XOR B, not A.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 8,
+       "label": "Uses 8 gates or fewer",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the dot on the right of the XOR gate that takes A and B.",
+      "2. Tap the dot on the AND gate where the wire from A comes in. The old wire goes away."
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Bonus: the cookie thief",
+     "html": "<p>A monster looks at the cookie jar. Build two lamps:</p><ul><li><strong>H:</strong> the monster is still hungry. There is <strong>no</strong> cookie in the jar, <strong>and</strong> the monster wants one.</li><li><strong>L:</strong> a cookie is left. There is a cookie in the jar, <strong>and</strong> the monster does <strong>not</strong> want one.</li></ul><p>What each letter means:</p><ul><li><strong>J</strong> = 1 when there is a cookie in the jar.</li><li><strong>M</strong> = 1 when the monster wants a cookie.</li><li><strong>H</strong> = 1 when the monster is still hungry.</li><li><strong>L</strong> = 1 when a cookie is left.</li></ul><p>In two rows both lamps are off. What happened to the cookie?</p>",
+     "logic": {
+      "inputs": [
+       "J",
+       "M"
+      ],
+      "outputs": [
+       "H",
+       "L"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": [
+       "(NOT J) AND M",
+       "J AND (NOT M)"
+      ],
+      "scene": "cookiethief"
+     },
+     "hint": "H = (NOT J) AND M. L = J AND (NOT M). Each lamp needs a NOT gate and an AND gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 8,
+       "label": "Uses 8 gates or fewer",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NOT to add NOT gate 1. Join J to it.",
+      "2. Tap AND to add AND gate 1. Join NOT gate 1 and M to it. Join it to H.",
+      "3. Tap NOT to add NOT gate 2. Join M to it.",
+      "4. Tap AND to add AND gate 2. Join J and NOT gate 2 to it. Join it to L."
+     ],
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "How a computer uses it",
+     "html": "<p>A big number has many columns. Use <strong>one full adder for each column</strong>. The carry of one column goes into E of the next column on the left.</p><p>Here is 011 + 011, which is 3 + 3:</p><ol><li><strong>Right column:</strong> 1 + 1 + 0 = 10. Write 0, carry 1.</li><li><strong>Middle column:</strong> 1 + 1 + 1 = 11. Write 1, carry 1.</li><li><strong>Left column:</strong> 0 + 0 + 1 = 01. Write 1.</li></ol><p>The answer is 110, which is 6. Real chips use faster circuits, but the idea is the same.</p>",
+     "image": {
+      "src": "logic-course-2/adder-row-of-adders.svg",
+      "alt": "The sum 011 + 011 = 110, which is 3 + 3 = 6. There is one full adder for each column. The right column adds 1, 1 and 0: S is 0 and C is 1. The middle column adds 1, 1 and the 1 that comes in: S is 1 and C is 1. The left column adds 0, 0 and the 1 that comes in: S is 1 and C is 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You built a machine that adds. The cookie shop is open again!</p>",
+     "remember": [
+      "A full adder adds three bits.",
+      "Build one output, test it, then build the next one."
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,1339 @@
+{
+ "title": "Bigger Circuits: Notes",
+ "summary": "Detailed notes on circuits with four gates and more: find mistakes, make gates from NAND, and add in binary with a half adder and a full adder, with worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "four-gates",
+   "lesson": "four-gates",
+   "title": "Four gates, step by step",
+   "intro": "<p>A circuit with four gates needs three working columns: P, Q and R. Work in this order: first gates, middle gate, last gate.</p><p>In X = ((A XOR B) NAND C) XOR (NOT B), the first gates are XOR and NOT. They take only letters. NAND is the <strong>middle gate</strong>. It needs P. So P is A XOR B, Q is P NAND C, R is NOT B, and X is Q XOR R.</p><p><strong>Brackets inside brackets:</strong> start with the inside pair. If you move them, the output can change. When A, B and C are all 0, ((A XOR B) NAND C) XOR (NOT B) gives 0. But (A XOR B) NAND (C XOR (NOT B)) gives 1.</p><p><strong>From circuit to expression:</strong> write gate 1, and put it in brackets. Write gate 2 around it, with new brackets: ((A XOR B) NAND C). Then write (NOT B), and join the two parts.</p><p><strong>From expression to circuit:</strong> count the gate words. Draw XOR and NOT. Draw NAND, and join XOR and C to it. Draw the last XOR gate, and join it to X.</p>",
+   "terms": [
+    {
+     "term": "Middle gate",
+     "say": "Our own name, not an exam word, for a gate between a first gate and the last gate.",
+     "eg": "NAND in ((A XOR B) NAND C) XOR (NOT B)"
+    }
+   ],
+   "steps": [
+    "Write the headings: A, B, C, P, Q, R, X.",
+    "Write the 8 rows of inputs, from 000 to 111.",
+    "Fill in P, the gate in the inside brackets.",
+    "Fill in Q from P and C. Then fill in R.",
+    "Fill in X from Q and R only."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/bigger-middle-gate.svg",
+     "alt": "The circuit for X = ((A XOR B) NAND C) XOR (NOT B). The XOR gate on the left and the NOT gate are first gates: their inputs come only from the letters. The NAND gate has a yellow box. It is the middle gate: its inputs come from the first XOR gate and from C. The last XOR gate gives X."
+    },
+    {
+     "src": "logic-course-2/bigger-parts-xor-nand-xor-not.svg",
+     "alt": "The expression X = ((A XOR B) NAND C) XOR (NOT B) on two lines, with a line under each pair of brackets. Gate 1 is P = A XOR B. Gate 2 is Q = P NAND C. Gate 3 is R = NOT B. Gate 4 is X = Q XOR R. The last gate gives X."
+    },
+    {
+     "src": "logic-course-2/bigger-table-xor-nand-xor-not.svg",
+     "alt": "The truth table for X = ((A XOR B) NAND C) XOR (NOT B), one colour for each column. Column P, A XOR B: 0, 0, 1, 1, 1, 1, 0, 0. Column Q, P NAND C: 1, 1, 1, 0, 1, 0, 1, 1. Column R, NOT B: 1, 1, 0, 0, 1, 1, 0, 0. Column X, Q XOR R: 0, 0, 1, 0, 0, 1, 1, 1."
+    },
+    {
+     "src": "logic-course-2/bigger-to-expression-xor-nand-xor-not.svg",
+     "alt": "A circuit with 4 gates, numbered 1 to 4. Below, one step for each gate. Gate 1 is (A XOR B). Gate 2 is ((A XOR B) NAND C). Gate 3 is (NOT B). The last gate joins the parts, so X = ((A XOR B) NAND C) XOR (NOT B)."
+    },
+    {
+     "src": "logic-course-2/bigger-to-circuit-xor-nand-xor-not.svg",
+     "alt": "The circuit for X = ((A XOR B) NAND C) XOR (NOT B), drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 0, B = 1 and C = 1",
+    "intro": "<p><strong>Question:</strong> X = ((A XOR B) NAND C) XOR (NOT B). A is 0, B is 1 and C is 1. What is X?</p>",
+    "circuit": {
+     "expr": "((A XOR B) NAND C) XOR (NOT B)",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "A XOR B",
+      "(A XOR B) NAND C",
+      "NOT B"
+     ]
+    },
+    "explain": [
+     "Inside brackets: 0 XOR 1 is 1. So P = 1.",
+     "Middle gate: 1 NAND 1 is 0. So Q = 0.",
+     "NOT gate: NOT 1 is 0. So R = 0.",
+     "Last gate: 0 XOR 0 is 0. So <strong>X = 0</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Q = B NAND C",
+     "why": "The brackets say that NAND takes the output of A XOR B, not B alone.",
+     "right": "Q = P NAND C"
+    },
+    {
+     "wrong": "Two working columns for four gates",
+     "why": "Each gate before X needs its own column.",
+     "right": "Use P, Q and R"
+    }
+   ],
+   "remember": [
+    "Start with the brackets inside the brackets.",
+    "Four gates need three working columns: P, Q and R.",
+    "Fill in X last."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three columns first",
+     "task": "<p>Fill in P, Q, R and X for X = ((A AND B) XOR C) OR (NOT B).</p>",
+     "starter": {
+      "table": {
+       "expr": "((A AND B) XOR C) OR (NOT B)",
+       "work": [
+        "A AND B",
+        "(A AND B) XOR C",
+        "NOT B"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "((A AND B) XOR C) OR (NOT B)",
+      "mode": "table",
+      "work": [
+       "A AND B",
+       "(A AND B) XOR C",
+       "NOT B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 1 only in the last two rows.</li><li>Q is 1 when P and C are different.</li><li>X is 0 only when Q and R are both 0.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Read four gates",
+     "task": "<p>Write the expression for this circuit.</p>",
+     "starter": {
+      "write": {
+       "expr": "((D XOR E) NOR F) OR (NOT E)",
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "given": true
+      },
+      "circuit": {
+       "expr": "((D XOR E) NOR F) OR (NOT E)",
+       "mode": "plain",
+       "table": false,
+       "unnamed": true
+      }
+     },
+     "solution": {
+      "expr": "((D XOR E) NOR F) OR (NOT E)",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = ((D XOR E) NOR F) OR (NOT E)</li><li>Gate 1 is (D XOR E). NOR takes gate 1 and F.</li><li>NOT takes E. OR is the last gate.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Build four gates",
+     "task": "<p>Build X = ((A OR B) NAND C) XOR (NOT A), as given.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "C"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": "((A OR B) NAND C) XOR (NOT A)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 4,
+        "label": "Uses 4 gates",
+        "fail": "There are too many gates."
+       },
+       {
+        "type": "given",
+        "label": "Is drawn as given",
+        "fail": "The gates are not the ones in the expression, or they are in a different place."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "((A OR B) NAND C) XOR (NOT A)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A OR B",
+       "(A OR B) NAND C",
+       "NOT A"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>OR takes A and B. NAND takes the OR gate and C.</li><li>A goes to two gates: OR and NOT.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "find-the-mistake",
+   "lesson": "find-the-mistake",
+   "title": "Find the mistake in a big circuit",
+   "intro": "<p>Do not guess. <strong>Trace</strong> a wrong row: follow the signals from the inputs to X, one gate at a time.</p><p>First, you need the right values. For X = ((A XOR B) OR C) NAND (NOT A), P is A XOR B, Q is P OR C, R is NOT A, and X is Q NAND R.</p><p>Now check P, then Q, then R in the wrong row. The first wrong column shows where the mistake is. If all three are right, look at the last gate.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Mistake</th><th scope=\"col\">What you see</th></tr></thead><tbody><tr><td>Wrong gate</td><td>One gate has the wrong name</td></tr><tr><td>Lost bracket</td><td>The gates are joined in the wrong order</td></tr><tr><td>Swapped wire</td><td>One wire starts at the wrong letter</td></tr></tbody></table></div><p><strong>A lost bracket changes the circuit.</strong> When A is 0, B is 1 and C is 0, ((A XOR B) OR C) NAND (NOT A) gives 0. But (A XOR B) OR (C NAND (NOT A)) gives 1.</p><p><strong>From circuit to expression:</strong> read the circuit back, gate by gate. Compare it with the right expression.</p><p><strong>From expression to circuit:</strong> build the right circuit in your head: XOR and NOT first, then OR, then NAND. Compare each wire.</p>",
+   "terms": [
+    {
+     "term": "Trace",
+     "say": "To follow the signals through a circuit, one gate at a time.",
+     "eg": "Check P, then Q, then R, then X"
+    }
+   ],
+   "steps": [
+    "Count the gates in the expression and in the circuit.",
+    "Compare each gate and each wire.",
+    "Test every row, and choose a row where X is wrong.",
+    "Trace that row: check P, then Q, then R.",
+    "Fix the first thing that is wrong. Then test every row again."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/bigger-trace-a-row.svg",
+     "alt": "Glitch’s circuit with four numbered gates, and a small table for the row where A, B and C are all 0. P must be 0, but Glitch has 1. Q must be 0, but Glitch has 1. R is 1 in both. X must be 1, but Glitch has 0. P is the first wrong column, so the mistake is in gate 1."
+    },
+    {
+     "src": "logic-course-2/bigger-parts-xor-or-nand-not.svg",
+     "alt": "The expression X = ((A XOR B) OR C) NAND (NOT A) on two lines, with a line under each pair of brackets. Gate 1 is P = A XOR B. Gate 2 is Q = P OR C. Gate 3 is R = NOT A. Gate 4 is X = Q NAND R. The last gate gives X."
+    },
+    {
+     "src": "logic-course-2/bigger-table-xor-or-nand-not.svg",
+     "alt": "The truth table for X = ((A XOR B) OR C) NAND (NOT A), one colour for each column. Column P, A XOR B: 0, 0, 1, 1, 1, 1, 0, 0. Column Q, P OR C: 0, 1, 1, 1, 1, 1, 0, 1. Column R, NOT A: 1, 1, 1, 1, 0, 0, 0, 0. Column X, Q NAND R: 1, 0, 0, 0, 1, 1, 1, 1."
+    },
+    {
+     "src": "logic-course-2/bigger-to-expression-xor-or-nand-not.svg",
+     "alt": "A circuit with 4 gates, numbered 1 to 4. Below, one step for each gate. Gate 1 is (A XOR B). Gate 2 is ((A XOR B) OR C). Gate 3 is (NOT A). The last gate joins the parts, so X = ((A XOR B) OR C) NAND (NOT A)."
+    },
+    {
+     "src": "logic-course-2/bigger-to-circuit-xor-or-nand-not.svg",
+     "alt": "The circuit for X = ((A XOR B) OR C) NAND (NOT A), drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X."
+    }
+   ],
+   "example": {
+    "title": "trace the row A = 1, B = 1 and C = 0",
+    "intro": "<p><strong>Question:</strong> This is the right circuit for X = ((A XOR B) OR C) NAND (NOT A). What must P, Q, R and X be when A is 1, B is 1 and C is 0?</p>",
+    "circuit": {
+     "expr": "((A XOR B) OR C) NAND (NOT A)",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "A XOR B",
+      "(A XOR B) OR C",
+      "NOT A"
+     ]
+    },
+    "explain": [
+     "1 XOR 1 is 0. So P = 0.",
+     "0 OR 0 is 0. So Q = 0.",
+     "NOT 1 is 0. So R = 0.",
+     "0 NAND 0 is 1. So <strong>X = 1</strong>. If a circuit shows other values, you have found the mistake."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Test only row 000",
+     "why": "A wrong circuit can be right in some rows.",
+     "right": "Test every row"
+    },
+    {
+     "wrong": "Start at the last gate",
+     "why": "A wrong P makes Q and X wrong too. So X does not show where the mistake began.",
+     "right": "Start with P"
+    }
+   ],
+   "remember": [
+    "Test every row, not only the first one.",
+    "In a wrong row, check P, then Q, then R.",
+    "The first wrong column shows you where to look."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A wrong gate",
+     "task": "<p>This circuit must do X = ((A OR B) NAND C) AND (NOT B). Find the wrong gate, and fix it.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "C"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": "((A OR B) NAND C) AND (NOT B)",
+       "start": "((A AND B) NAND C) AND (NOT B)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 4,
+        "label": "Uses 4 gates",
+        "fail": "There are too many gates."
+       },
+       {
+        "type": "given",
+        "label": "Is drawn as given",
+        "fail": "The gates are not the ones in the expression, or they are in a different place."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "((A OR B) NAND C) AND (NOT B)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A OR B",
+       "(A OR B) NAND C",
+       "NOT B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The first gate was AND. It must be OR.</li><li>In row 101, P must be 1, but it was 0.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A swapped wire",
+     "task": "<p>This circuit must do X = ((A XOR B) NAND C) XOR (NOT B). One wire starts at the wrong letter. Fix it.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "C"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": "((A XOR B) NAND C) XOR (NOT B)",
+       "start": "((A XOR B) NAND C) XOR (NOT A)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 4,
+        "label": "Uses 4 gates",
+        "fail": "There are too many gates."
+       },
+       {
+        "type": "given",
+        "label": "Is drawn as given",
+        "fail": "The gates are not the ones in the expression, or they are in a different place."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "((A XOR B) NAND C) XOR (NOT B)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A XOR B",
+       "(A XOR B) NAND C",
+       "NOT B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The NOT gate took A. It must take B.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A lost bracket",
+     "task": "<p>This circuit must do X = ((A NOR B) OR C) AND (NOT A). The gates are right, but the order is wrong. Fix it.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "C"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": "((A NOR B) OR C) AND (NOT A)",
+       "start": "(A NOR B) OR (C AND (NOT A))"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 4,
+        "label": "Uses 4 gates",
+        "fail": "There are too many gates."
+       },
+       {
+        "type": "given",
+        "label": "Is drawn as given",
+        "fail": "The gates are not the ones in the expression, or they are in a different place."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "((A NOR B) OR C) AND (NOT A)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A NOR B",
+       "(A NOR B) OR C",
+       "NOT A"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>OR must take the NOR gate and C.</li><li>AND is the last gate.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "nand-makes-every-gate",
+   "lesson": "nand-makes-every-gate",
+   "title": "Extra: NAND makes NOT, AND and OR",
+   "intro": "<p><strong>This part is extra.</strong> It goes further than the Cambridge IGCSE exam (0478).</p><p>NAND is a <strong>universal gate</strong>. You can make every other gate from it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Gate</th><th scope=\"col\">Made from NAND</th><th scope=\"col\">How many</th></tr></thead><tbody><tr><td>NOT A</td><td>A NAND A</td><td>1</td></tr><tr><td>A AND B</td><td>(A NAND B) NAND (A NAND B)</td><td>2</td></tr><tr><td>A OR B</td><td>(A NAND A) NAND (B NAND B)</td><td>3</td></tr></tbody></table></div><p>When both inputs of a NAND gate are joined to A, they are always the same. 0 NAND 0 is 1, and 1 NAND 1 is 0. So the output is NOT A.</p><p>For OR, P is A NAND A, Q is B NAND B, and X is P NAND Q.</p><p><strong>Brackets matter here too.</strong> When A and B are both 0, (A NAND A) NAND (B NAND B) gives 0. But A NAND (A NAND (B NAND B)) gives 1.</p><p><strong>From circuit to expression:</strong> number the gates, because they all have the same name. Write (A NAND A) and (B NAND B). Then join them with NAND.</p><p><strong>From expression to circuit:</strong> join A to both dots of gate 1. Join B to both dots of gate 2. Join both gates to gate 3, and gate 3 to X.</p>",
+   "terms": [
+    {
+     "term": "Universal gate",
+     "say": "A gate that can make all the other gates. NAND is one.",
+     "eg": "A NAND A = NOT A"
+    }
+   ],
+   "steps": [
+    "Write the headings: A, B, P, Q, X.",
+    "Fill in P, the opposite of A.",
+    "Fill in Q, the opposite of B.",
+    "Fill in X. Write 0 only when P and Q are both 1.",
+    "Compare X with the OR table: 0, 1, 1, 1."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/bigger-three-from-nand.svg",
+     "alt": "Three circuits made only of NAND gates. NOT uses one gate, with both inputs joined to A. AND uses two gates: the first takes A and B, and its output goes to both inputs of the second. OR uses three gates: one for A, one for B, and one that joins them."
+    },
+    {
+     "src": "logic-course-2/bigger-not-from-nand.svg",
+     "alt": "One NAND gate with both inputs joined to A. In the truth table for NAND, the rows 0, 1 and 1, 0 are crossed out, because both inputs are always the same. The rows that are left say that 0 gives 1, and 1 gives 0. So the output is NOT A."
+    },
+    {
+     "src": "logic-course-2/bigger-parts-or-from-nand.svg",
+     "alt": "The expression X = (A NAND A) NAND (B NAND B) on two lines, with a line under each pair of brackets. Gate 1 is P = A NAND A. Gate 2 is Q = B NAND B. Gate 3 is X = P NAND Q. The last gate gives X."
+    },
+    {
+     "src": "logic-course-2/bigger-table-or-from-nand.svg",
+     "alt": "The truth table for X = (A NAND A) NAND (B NAND B), one colour for each column. Column P, A NAND A: 1, 1, 0, 0. Column Q, B NAND B: 1, 0, 1, 0. Column X, P NAND Q: 0, 1, 1, 1."
+    },
+    {
+     "src": "logic-course-2/bigger-to-expression-or-from-nand.svg",
+     "alt": "A circuit with 3 gates, numbered 1 to 3. Below, one step for each gate. Gate 1 is (A NAND A). Gate 2 is (B NAND B). The last gate joins the parts, so X = (A NAND A) NAND (B NAND B)."
+    },
+    {
+     "src": "logic-course-2/bigger-to-circuit-or-from-nand.svg",
+     "alt": "The circuit for X = (A NAND A) NAND (B NAND B), drawn in 2 steps. The first gates come first, then the gates that use them, and the last gate joins to X."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 1 and B = 1",
+    "intro": "<p><strong>Question:</strong> X = (A NAND A) NAND (B NAND B). A is 1 and B is 1. What is X?</p>",
+    "circuit": {
+     "expr": "(A NAND A) NAND (B NAND B)",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "A NAND A",
+      "B NAND B"
+     ]
+    },
+    "explain": [
+     "Gate 1: 1 NAND 1 is 0. So P = 0.",
+     "Gate 2: 1 NAND 1 is 0. So Q = 0.",
+     "Last gate: 0 NAND 0 is 1. So <strong>X = 1</strong>, the same as 1 OR 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Join only one input of a NAND gate",
+     "why": "A gate with a loose input does not work. For NOT, both inputs take the same signal.",
+     "right": "Join both inputs to A"
+    },
+    {
+     "wrong": "Draw A NAND B two times for AND",
+     "why": "It is one gate. Its output goes to both inputs of the next gate.",
+     "right": "Draw it once, and split the wire"
+    }
+   ],
+   "remember": [
+    "Join both inputs of a NAND gate to the same signal, and you get NOT.",
+    "NAND can make every other gate."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "NOT from NAND",
+     "task": "<p>You have only NAND gates. Make X = NOT A with one gate.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "NAND"
+       ],
+       "answer": "A NAND A"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 1,
+        "label": "Uses 1 gate",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "A NAND A",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>Both inputs take A.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "One input has no gate",
+     "task": "<p>Fill in P and X for X = (A NAND A) NAND B.</p>",
+     "starter": {
+      "table": {
+       "expr": "(A NAND A) NAND B",
+       "work": [
+        "A NAND A"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(A NAND A) NAND B",
+      "mode": "table",
+      "work": [
+       "A NAND A"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is the opposite of A.</li><li>X is 0 only when A is 0 and B is 1.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "AND from NAND",
+     "task": "<p>Make a circuit that works like A AND B. Use two NAND gates.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "NAND"
+       ],
+       "answer": "(A NAND B) NAND (A NAND B)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "(A NAND B) NAND (A NAND B)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A NAND B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The second gate inverts the first one.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "xor-from-nand",
+   "lesson": "xor-from-nand",
+   "title": "Extra: XOR from four NAND gates",
+   "intro": "<p><strong>This part is extra.</strong> It goes further than the Cambridge IGCSE exam (0478).</p><p>XOR needs four NAND gates: X = (A NAND (A NAND B)) NAND (B NAND (A NAND B)).</p><p>A NAND B is in the expression twice, but you draw it once. It is a <strong>shared gate</strong>: its output splits at a dot and goes to two gates.</p><p>P is A NAND B. Q is A NAND P. R is B NAND P. X is Q NAND R. Q is 0 only in row 1, 0. R is 0 only in row 0, 1. So X is 1 in these two rows.</p><p><strong>Keep the inside brackets.</strong> When A is 1 and B is 0, (A NAND (A NAND B)) NAND (B NAND (A NAND B)) gives 1. But ((A NAND A) NAND B) NAND (B NAND (A NAND B)) gives 0.</p><p><strong>From circuit to expression:</strong> write the shared gate first: (A NAND B). Write it again each time a gate uses it.</p><p><strong>From expression to circuit:</strong> build the shared gate once. Join it to gate 2 with A, and to gate 3 with B. Join gates 2 and 3 to gate 4.</p>",
+   "terms": [
+    {
+     "term": "Shared gate",
+     "say": "Our own name, not an exam word, for a gate whose output goes to two gates. Draw it once.",
+     "eg": "A NAND B in the XOR circuit"
+    }
+   ],
+   "steps": [
+    "Write the headings: A, B, P, Q, R, X.",
+    "Fill in P from A and B.",
+    "Fill in Q from A and P.",
+    "Fill in R from B and P.",
+    "Fill in X from Q and R. It must be 0, 1, 1, 0."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/bigger-shared-gate.svg",
+     "alt": "The XOR circuit made of four NAND gates. The first gate, A NAND B, is purple. A red ring shows the dot where its output splits and goes to two gates. Below, the expression has A NAND B in it twice. Both are the same gate."
+    },
+    {
+     "src": "logic-course-2/bigger-parts-xor-from-nand.svg",
+     "alt": "The expression X = (A NAND (A NAND B)) NAND (B NAND (A NAND B)) on two lines, with a line under each pair of brackets. Gate 1 is P = A NAND B. Gate 2 is Q = A NAND P. Gate 3 is R = B NAND P. Gate 4 is X = Q NAND R. The last gate gives X."
+    },
+    {
+     "src": "logic-course-2/bigger-table-xor-from-nand.svg",
+     "alt": "The truth table for X = (A NAND (A NAND B)) NAND (B NAND (A NAND B)), one colour for each column. Column P, A NAND B: 1, 1, 1, 0. Column Q, A NAND P: 1, 1, 0, 1. Column R, B NAND P: 1, 0, 1, 1. Column X, Q NAND R: 0, 1, 1, 0."
+    },
+    {
+     "src": "logic-course-2/bigger-to-expression-xor-from-nand.svg",
+     "alt": "A circuit with 4 gates, numbered 1 to 4. Below, one step for each gate. Gate 1 is (A NAND B). Gate 2 is (A NAND (A NAND B)). Gate 3 is (B NAND (A NAND B)). The last gate joins the parts, so X = (A NAND (A NAND B)) NAND (B NAND (A NAND B))."
+    },
+    {
+     "src": "logic-course-2/bigger-to-circuit-xor-from-nand.svg",
+     "alt": "The circuit for X = (A NAND (A NAND B)) NAND (B NAND (A NAND B)), drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 1 and B = 0",
+    "intro": "<p><strong>Question:</strong> In the XOR circuit made from NAND gates, A is 1 and B is 0. What is X?</p>",
+    "circuit": {
+     "expr": "(A NAND (A NAND B)) NAND (B NAND (A NAND B))",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "A NAND B",
+      "A NAND (A NAND B)",
+      "B NAND (A NAND B)"
+     ]
+    },
+    "explain": [
+     "Gate 1: 1 NAND 0 is 1. So P = 1.",
+     "Gate 2: A NAND P is 1 NAND 1, which is 0. So Q = 0.",
+     "Gate 3: B NAND P is 0 NAND 1, which is 1. So R = 1.",
+     "Gate 4: 0 NAND 1 is 1. So <strong>X = 1</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Five gates, because A NAND B is there twice",
+     "why": "Both parts are the same gate.",
+     "right": "Four gates, and one of them is shared"
+    },
+    {
+     "wrong": "Q = A NAND B",
+     "why": "That is P. Gate 2 takes A and the output of gate 1.",
+     "right": "Q = A NAND P"
+    }
+   ],
+   "remember": [
+    "XOR needs four NAND gates.",
+    "A shared gate is written twice, but drawn once."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Half of it",
+     "task": "<p>Fill in P and X for X = A NAND (A NAND B).</p>",
+     "starter": {
+      "table": {
+       "expr": "A NAND (A NAND B)",
+       "work": [
+        "A NAND B"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "A NAND (A NAND B)",
+      "mode": "table",
+      "work": [
+       "A NAND B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 0 only in row 1, 1.</li><li>X is 0 only in row 1, 0.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A shared NOR gate",
+     "task": "<p>Write the expression for this circuit. Gate 1 is shared.</p>",
+     "starter": {
+      "write": {
+       "expr": "(D NOR (D NOR E)) NOR (E NOR (D NOR E))",
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "given": true
+      },
+      "circuit": {
+       "expr": "(D NOR (D NOR E)) NOR (E NOR (D NOR E))",
+       "mode": "plain",
+       "table": false,
+       "unnamed": true
+      }
+     },
+     "solution": {
+      "expr": "(D NOR (D NOR E)) NOR (E NOR (D NOR E))",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = (D NOR (D NOR E)) NOR (E NOR (D NOR E))</li><li>Gate 1 is (D NOR E). Write it two times.</li><li>The last NOR gate joins the two parts.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One wire is wrong",
+     "task": "<p>This circuit must work like XOR. Row 11 is wrong. Fix it.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "NAND"
+       ],
+       "answer": "(A NAND (A NAND B)) NAND (B NAND (A NAND B))",
+       "start": "(A NAND A) NAND (B NAND (A NAND B))"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 4,
+        "label": "Uses 4 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "(A NAND (A NAND B)) NAND (B NAND (A NAND B))",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A NAND B",
+       "A NAND (A NAND B)",
+       "B NAND (A NAND B)"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The gate that takes A must also take the shared gate.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "half-adder",
+   "lesson": "half-adder",
+   "title": "Extra: the half adder",
+   "intro": "<p><strong>This part is extra.</strong> It goes further than the Cambridge IGCSE exam (0478).</p><p>A <strong>half adder</strong> adds two bits. In binary, 1 + 1 is 10. So there are two outputs: C is the <strong>carry</strong>, and S is the <strong>sum</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Add</th><th scope=\"col\">C</th><th scope=\"col\">S</th><th scope=\"col\">Number</th></tr></thead><tbody><tr><td>0 + 0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0 + 1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1 + 0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1 + 1</td><td>1</td><td>0</td><td>2</td></tr></tbody></table></div><p>Column C is AND. Column S is XOR. Two outputs need two expressions: C = A AND B, and S = A XOR B.</p><p>We write C before S. Then each row reads like the binary answer. There are no brackets, because each expression has only one gate.</p><p><strong>From circuit to expression:</strong> start at lamp C and go back to its gate and its inputs. Then do the same for lamp S.</p><p><strong>From expression to circuit:</strong> add AND, join A and B to it, and join it to C. Add XOR, join A and B to it too, and join it to S. A and B each split at a dot.</p>",
+   "terms": [
+    {
+     "term": "Sum",
+     "say": "The digit that you write in this column.",
+     "eg": "1 + 1 = 10: the sum is 0"
+    },
+    {
+     "term": "Carry",
+     "say": "The 1 that moves to the next column on the left.",
+     "eg": "1 + 1 = 10: the carry is 1"
+    },
+    {
+     "term": "Half adder",
+     "say": "A circuit that adds two bits. It has two outputs: C and S.",
+     "eg": "1 + 0: C = 0, S = 1"
+    }
+   ],
+   "steps": [
+    "Write the headings: A, B, C, S.",
+    "Write the inputs: 00, 01, 10, 11.",
+    "Fill in C. Write 1 only when both inputs are 1.",
+    "Fill in S. Write 1 when the inputs are different.",
+    "Read C, then S, as a binary number. Check it: 1 + 1 must be 10."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/adder-four-sums.svg",
+     "alt": "Four sums in binary, each with a carry column C and a sum column S. 0 + 0 is 00. 0 + 1 is 01. 1 + 0 is 01. 1 + 1 is 10. In the last sum, 1 moves to column C and 0 stays in column S."
+    },
+    {
+     "src": "logic-course-2/adder-match-the-gates.svg",
+     "alt": "The table for adding A and B. Column C is 0, 0, 0, 1, the same as A AND B. Column S is 0, 1, 1, 0, the same as A XOR B."
+    },
+    {
+     "src": "logic-course-2/adder-half-parts.svg",
+     "alt": "Two expressions, one for each lamp. C = A AND B: C is the carry, and AND is the gate. S = A XOR B: S is the sum, and XOR is the gate. A and B are the same two inputs in both."
+    },
+    {
+     "src": "logic-course-2/adder-half-table.svg",
+     "alt": "The truth table for the half adder, written one column at a time. First column C, A AND B: 0, 0, 0, 1. Then column S, A XOR B: 0, 1, 1, 0."
+    },
+    {
+     "src": "logic-course-2/adder-half-to-expression.svg",
+     "alt": "The half adder circuit with its gates numbered 1 and 2. Gate 1 takes A and B and goes to C, so C = A AND B. Gate 2 takes A and B and goes to S, so S = A XOR B."
+    },
+    {
+     "src": "logic-course-2/adder-half-to-circuit.svg",
+     "alt": "The half adder, drawn in two steps. Step 1: an AND gate takes A and B, and goes to C. Step 2: A and B split at a dot. An XOR gate takes them too, and goes to S."
+    }
+   ],
+   "example": {
+    "title": "add 1 + 1",
+    "intro": "<p><strong>Question:</strong> A half adder has A = 1 and B = 1. What are C and S?</p>",
+    "circuit": {
+     "expr": [
+      "A AND B",
+      "A XOR B"
+     ],
+     "mode": "live",
+     "table": true,
+     "outputs": [
+      "C",
+      "S"
+     ]
+    },
+    "explain": [
+     "Carry: 1 AND 1 is 1. So <strong>C = 1</strong>.",
+     "Sum: 1 XOR 1 is 0. So <strong>S = 0</strong>.",
+     "Read C, then S: 10 in binary is 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "S = A OR B",
+     "why": "1 OR 1 is 1. But 1 + 1 is 10, so the sum digit is 0.",
+     "right": "S = A XOR B"
+    },
+    {
+     "wrong": "Write one expression for both lamps",
+     "why": "Each output has its own gate.",
+     "right": "Write C = ... and S = ..."
+    }
+   ],
+   "remember": [
+    "1 + 1 = 10 in binary.",
+    "S comes from XOR. C comes from AND.",
+    "Two outputs need two expressions."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which lamp?",
+     "task": "<p>This half adder has inputs K and L. Write the expression for lamp S.</p>",
+     "starter": {
+      "write": {
+       "expr": "K XOR L",
+       "output": "S",
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "given": true
+      },
+      "circuit": {
+       "expr": [
+        "K AND L",
+        "K XOR L"
+       ],
+       "mode": "plain",
+       "table": false,
+       "outputs": [
+        "C",
+        "S"
+       ],
+       "unnamed": true
+      }
+     },
+     "solution": {
+      "expr": "K XOR L",
+      "mode": "plain",
+      "table": true,
+      "outputs": [
+       "S"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>S = K XOR L</li><li>The gate that goes to S has an extra line. It is XOR.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add two bits",
+     "task": "<p>Fill in C and S for the half adder. Read each row as a number to check it.</p>",
+     "starter": {
+      "table": {
+       "expr": [
+        "A AND B",
+        "A XOR B"
+       ],
+       "outputs": [
+        "C",
+        "S"
+       ]
+      }
+     },
+     "solution": {
+      "expr": [
+       "A AND B",
+       "A XOR B"
+      ],
+      "mode": "table",
+      "outputs": [
+       "C",
+       "S"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The rows read 00, 01, 01 and 10.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The wrong sum",
+     "task": "<p>This half adder says that 1 + 1 is 11. Fix it.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B"
+       ],
+       "outputs": [
+        "C",
+        "S"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": [
+        "A AND B",
+        "A XOR B"
+       ],
+       "start": [
+        "A AND B",
+        "A OR B"
+       ]
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 8,
+        "label": "Uses 8 gates or fewer",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": [
+       "A AND B",
+       "A XOR B"
+      ],
+      "mode": "plain",
+      "table": true,
+      "outputs": [
+       "C",
+       "S"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The gate for S was OR. It must be XOR.</li><li>Only row 11 was wrong.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "adding-machine",
+   "lesson": "adding-machine",
+   "title": "Extra: the full adder",
+   "intro": "<p><strong>This part is extra.</strong> It goes further than the Cambridge IGCSE exam (0478).</p><p>A <strong>full adder</strong> adds three bits: A, B and E. E is the extra 1 that comes in from the column before. Count the 1s, then write the number in binary with C and S. For example, 1 + 1 + 1 is 11.</p><p>S = (A XOR B) XOR E. It is 1 when there is one 1, or when there are three.</p><p>C = (A AND B) OR (E AND (A XOR B)). It is 1 when there are two 1s, or three.</p><p>P is A XOR B, Q is A AND B, and R is E AND P. Then C is Q OR R, and S is P XOR E. P is a shared gate, so draw it once.</p><p><strong>Brackets change the carry.</strong> When A is 1, B is 1 and E is 0, (A AND B) OR (E AND (A XOR B)) gives 1. But ((A AND B) OR E) AND (A XOR B) gives 0.</p><p><strong>From circuit to expression:</strong> write the gates that take only letters: (A XOR B) and (A AND B). Then write (E AND (A XOR B)). Join the parts for C. Then write S.</p><p><strong>From expression to circuit:</strong> build the shared gate, A XOR B. Finish S, and test it. Then add two AND gates and an OR gate for C.</p><p><strong>Bigger numbers:</strong> use one full adder for each column. The carry C of one column goes into E of the next column on the left.</p>",
+   "terms": [
+    {
+     "term": "Full adder",
+     "say": "A circuit that adds three bits: A, B and the extra 1 that comes in. Books call input E the “carry in”.",
+     "eg": "1 + 1 + 1: C = 1, S = 1"
+    }
+   ],
+   "steps": [
+    "Write the headings: A, B, E, P, Q, R, C, S.",
+    "Write the 8 rows of inputs, from 000 to 111.",
+    "Fill in P from A and B. Then fill in Q from A and B.",
+    "Fill in R from E and P.",
+    "Fill in C from Q and R. Fill in S from P and E.",
+    "Check each row: count the 1s, and compare the number with C and S."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/adder-three-bits.svg",
+     "alt": "The sums of three bits. No 1s give 00, which is 0. One 1 gives 01, which is 1. Two 1s give 10, which is 2. Three 1s give 11, which is 3. The left digit is C and the right digit is S."
+    },
+    {
+     "src": "logic-course-2/adder-full-parts.svg",
+     "alt": "The two expressions of the full adder. C = (A AND B) OR (E AND (A XOR B)). S = (A XOR B) XOR E. A line under each pair of brackets shows its column: P is A XOR B, Q is A AND B, R is E AND P. Then C = Q OR R, and S = P XOR E. P is in both expressions."
+    },
+    {
+     "src": "logic-course-2/adder-full-table.svg",
+     "alt": "The truth table for the full adder, one colour for each column. Column P, A XOR B: 0, 0, 1, 1, 1, 1, 0, 0. Column Q, A AND B: 0, 0, 0, 0, 0, 0, 1, 1. Column R, E AND P: 0, 0, 0, 1, 0, 1, 0, 0. Column C, Q OR R: 0, 0, 0, 1, 0, 1, 1, 1. Column S, P XOR E: 0, 1, 1, 0, 1, 0, 0, 1."
+    },
+    {
+     "src": "logic-course-2/adder-full-to-expression.svg",
+     "alt": "The full adder circuit with five numbered gates. Gate 1 is (A XOR B). Gate 2 is (A AND B). Gate 3 is (E AND (A XOR B)). Gate 4 is OR and gives C = (A AND B) OR (E AND (A XOR B)). Gate 5 is XOR and gives S = (A XOR B) XOR E."
+    },
+    {
+     "src": "logic-course-2/adder-full-to-circuit.svg",
+     "alt": "The full adder, drawn in three steps. Step 1: the shared gate, XOR, takes A and B. Step 2: another XOR gate takes gate 1 and E, and goes to S. Step 3: two AND gates and an OR gate make C."
+    },
+    {
+     "src": "logic-course-2/adder-row-of-adders.svg",
+     "alt": "The sum 011 + 011 = 110, which is 3 + 3 = 6. There is one full adder for each column. The right column adds 1, 1 and 0: S is 0 and C is 1. The middle column adds 1, 1 and the 1 that comes in: S is 1 and C is 1. The left column adds 0, 0 and the 1 that comes in: S is 1 and C is 0."
+    }
+   ],
+   "example": {
+    "title": "add 1 + 0 + 1",
+    "intro": "<p><strong>Question:</strong> A full adder has A = 1, B = 0 and E = 1. What are C and S?</p>",
+    "circuit": {
+     "expr": [
+      "(A AND B) OR (E AND (A XOR B))",
+      "(A XOR B) XOR E"
+     ],
+     "mode": "live",
+     "table": true,
+     "outputs": [
+      "C",
+      "S"
+     ],
+     "work": [
+      "A XOR B",
+      "A AND B",
+      "E AND (A XOR B)"
+     ]
+    },
+    "explain": [
+     "Gate 1: 1 XOR 0 is 1. So P = 1.",
+     "Gate 2: 1 AND 0 is 0. So Q = 0.",
+     "Gate 3: E AND P is 1 AND 1, which is 1. So R = 1.",
+     "Carry: 0 OR 1 is 1. So <strong>C = 1</strong>.",
+     "Sum: P XOR E is 1 XOR 1, which is 0. So <strong>S = 0</strong>. The number 10 is 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "C = (A AND B) OR (E AND A)",
+     "why": "In row 011, B and E are both 1, so C must be 1. But this gives 0.",
+     "right": "C = (A AND B) OR (E AND (A XOR B))"
+    },
+    {
+     "wrong": "1 + 1 + 1 = 111",
+     "why": "Three 1s make the number 3. In binary, 3 is 11.",
+     "right": "1 + 1 + 1 = 11"
+    }
+   ],
+   "remember": [
+    "A full adder adds three bits.",
+    "Build one output, test it, then build the next one."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Only the sum",
+     "task": "<p>Fill in P and S for S = (A XOR B) XOR E.</p>",
+     "starter": {
+      "table": {
+       "expr": "(A XOR B) XOR E",
+       "outputs": [
+        "S"
+       ],
+       "work": [
+        "A XOR B"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(A XOR B) XOR E",
+      "mode": "table",
+      "outputs": [
+       "S"
+      ],
+      "work": [
+       "A XOR B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is A XOR B.</li><li>S is 1 when P and E are different.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add the carry",
+     "task": "<p>The sum works already. Add three gates for C = (A AND B) OR (E AND (A XOR B)).</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "E"
+       ],
+       "outputs": [
+        "C",
+        "S"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": [
+        "(A AND B) OR (E AND (A XOR B))",
+        "(A XOR B) XOR E"
+       ],
+       "work": [
+        "A XOR B",
+        "A AND B",
+        "E AND (A XOR B)"
+       ],
+       "start": [
+        "",
+        "(A XOR B) XOR E"
+       ]
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 8,
+        "label": "Uses 8 gates or fewer",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": [
+       "(A AND B) OR (E AND (A XOR B))",
+       "(A XOR B) XOR E"
+      ],
+      "mode": "plain",
+      "table": true,
+      "outputs": [
+       "C",
+       "S"
+      ],
+      "work": [
+       "A XOR B",
+       "A AND B",
+       "E AND (A XOR B)"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Use the first XOR gate again. Its output goes to an AND gate with E.</li><li>Join both AND gates to OR, and OR to C.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The whole machine",
+     "task": "<p>Build a full adder on an empty board. Start with the shared gate, A XOR B.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "E"
+       ],
+       "outputs": [
+        "C",
+        "S"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": [
+        "(A AND B) OR (E AND (A XOR B))",
+        "(A XOR B) XOR E"
+       ],
+       "work": [
+        "A XOR B",
+        "A AND B",
+        "E AND (A XOR B)"
+       ]
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 8,
+        "label": "Uses 8 gates or fewer",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": [
+       "(A AND B) OR (E AND (A XOR B))",
+       "(A XOR B) XOR E"
+      ],
+      "mode": "plain",
+      "table": true,
+      "outputs": [
+       "C",
+       "S"
+      ],
+      "work": [
+       "A XOR B",
+       "A AND B",
+       "E AND (A XOR B)"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Five gates are enough: two XOR, two AND and one OR.</li><li>Test S first. Then build C.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

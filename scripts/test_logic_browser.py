@@ -1,6 +1,7 @@
 """Logic Gates courses: does every lesson of the built sections in Chrome (taps at 390, keyboard at 1280), answers each question wrong and then right, checks that
 every starting circuit fails and every finished one passes, tests saved work, Reset and the help ladder, then opens every screen at four widths in light and dark.
-Build the site first. Run: python3 scripts/test_logic_browser.py [folder for pictures] for Logic Gates Basic. Add --advanced for Logic Gates Advanced."""
+Build the site first. Run: python3 scripts/test_logic_browser.py [folder for pictures] for Logic Gates Basic. Add --advanced for Logic Gates Advanced,
+and --only=half-adder,adding-machine for some lessons."""
 import functools, http.server, json, re, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -14,9 +15,12 @@ ADVANCED = "--advanced" in sys.argv
 if ADVANCED: sys.argv.remove("--advanced")
 COURSE = "logic-course-2" if ADVANCED else "logic-course"
 B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/{COURSE}/", "computelounge-logicgates-v2" if ADVANCED else "computelounge-logicgates-v1", ".pc-step.is-current "
+ONLY = next((a[7:].split(",") for a in sys.argv if a.startswith("--only=")), None)
+sys.argv = [a for a in sys.argv if not a.startswith("--only=")]
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 course = json.loads((ROOT / "content" / COURSE / "course.json").read_text(encoding="utf-8"))
 LESSONS = [les for s in course["sections"] if s.get("file") for les in json.loads((ROOT / "content" / COURSE / s["file"]).read_text(encoding="utf-8"))["lessons"]]
+if ONLY: LESSONS = [les for les in LESSONS if les["id"] in ONLY]
 NOTES = [f"section-{s['number']}-notes" for s in course["sections"] if s.get("notes")]
 bad = n = 0
 def ok(good, label, extra=""):
@@ -29,9 +33,12 @@ def ok(good, label, extra=""):
 sys.path.insert(0, str(ROOT / "scripts"))
 from make_logic_section1 import gates_in, run, tree   # noqa: E402
 
-def columns(t):   # the right 0s and 1s of a table step that are asked, row by row: working columns, then X
-    names = sorted(set(re.findall(r"\b[A-Z]\b", t["expr"])))
-    cols = [values(e, names) for e in ([] if t.get("workGiven") else t.get("work", [])) + [t["expr"]]]
+def each(x):   # one expression, or a list with one for each output
+    return x if isinstance(x, list) else [x]
+
+def columns(t):   # the right 0s and 1s of a table step that are asked, row by row: working columns, then X (or C and S)
+    names, given = sorted(set(re.findall(r"\b[A-Z]\b", " ".join(each(t["expr"]))))), t.get("workGiven")
+    cols = [values(e, names) for e in [w for n, w in zip("PQR", t.get("work", [])) if given is not True and n not in (given or [])] + each(t["expr"])]
     return [c[k] for k in range(t.get("given", 0), len(cols[0])) for c in cols]
 
 def values(expr, names=None):
@@ -60,7 +67,7 @@ with sync_playwright() as p:
                 if w < 768: gate.first.locator(".lb-body, .lg-select-box").first.tap(position={"x": 30, "y": 8}); g.locator(CUR + ".lb-edit button:has-text('Delete')").tap()
                 else: gate.first.focus(); g.keyboard.press("Delete")
             ans = step["logic"]["answer"]
-            m = re.search(r"[A-Z]{2,}", ans)
+            m = re.search(r"[A-Z]{2,}", " ".join(each(ans)))
             ins = step["logic"]["inputs"]
             dot = lambda k: press(CUR + f'[data-dot="{k}"]')
             if not m:
@@ -68,12 +75,12 @@ with sync_playwright() as p:
                 return
             ids = lambda: set(g.locator(CUR + ".lb-part--gate").evaluate_all("l => l.map(x => x.dataset.part)"))
             made = {}
-            for t in dict.fromkeys(gates_in(tree(ans))):   # from the inputs to the output, as in the help ladder. A gate that is written twice is built once
+            for t in dict.fromkeys(x for e in each(ans) for x in gates_in(tree(e))):   # from the inputs to the output, as in the help ladder. A gate that is written twice is built once
                 was = ids()
                 press(CUR + f'.lb-add[aria-label="Add {"an" if t[0][0] in "AOX" else "a"} {t[0]} gate"]')
                 made[t] = (ids() - was).pop()
                 for k, kid in enumerate(t[1:]): dot(f"{made.get(kid, kid)}|-1"); dot(f"{made[t]}|{k}")
-            dot(f"{made[t]}|-1"); dot("X|0")
+            for e, lamp in zip(each(ans), step["logic"]["outputs"]): dot(f"{made[tree(e)]}|-1"); dot(f"{lamp}|0")
         for les in LESSONS:
             g.goto(B + les["id"] + ".html")
             g.wait_for_timeout(150)
@@ -86,8 +93,9 @@ with sync_playwright() as p:
                 if st["type"] == "quiz":
                     right = int(g.locator(CUR + "[data-pc-quiz]").get_attribute("data-answer"))
                     if st.get("circuit", {}).get("mode") == "predict":
-                        ok(g.locator(CUR + ".lb-live .lg-lamp-value").text_content() == "?" and g.locator(CUR + ".lb-live .lg-bit").count() == 0, where + ": the output is hidden")
-                        g.locator(CUR + ".lg-switch").first.click(); ok(g.locator(CUR + ".lb-live .lg-lamp-value").text_content() == "?", where + ": the switches are fixed")
+                        lamps = lambda: g.locator(CUR + ".lb-live .lg-lamp-value").all_text_contents()
+                        ok(set(lamps()) == {"?"} and g.locator(CUR + ".lb-live .lg-bit").count() == 0, where + ": the output is hidden")
+                        g.locator(CUR + ".lg-switch").first.click(); ok(set(lamps()) == {"?"}, where + ": the switches are fixed")
                     ok(g.locator(CUR + ".lb-live").count() == 0 or not st["circuit"].get("unnamed") or g.locator(CUR + ".lb-live .lb-label").count() == 0, where + ": the gate name is hidden")
                     for pick in ((right + 1) % len(st["options"]), right):
                         g.locator(CUR + ".quiz-option").nth(pick).click()
@@ -102,7 +110,7 @@ with sync_playwright() as p:
                                 was = g.locator(live + ".lg-switch-value").first.text_content()
                                 g.locator(live + ".lg-switch").first.click(); ok(g.locator(live + ".lg-switch-value").first.text_content() != was, where + ": the switches still work")
                     if st.get("circuit", {}).get("mode") == "predict":
-                        ok(g.locator(CUR + ".lb-live .lg-lamp-value").text_content() == st["options"][0], where + ": the lamp shows the answer")
+                        ok(lamps() == re.findall(r"[01]", st["options"][0]), where + ": the lamp shows the answer")
                         was = g.locator(CUR + ".lb-live .lg-switch-value").first.text_content()
                         g.locator(CUR + ".lg-switch").first.click(); ok(g.locator(CUR + ".lb-live .lg-switch-value").first.text_content() != was, where + ": now the switches work")
                 if st["type"] == "fill":
@@ -133,14 +141,14 @@ with sync_playwright() as p:
                         ok(box.input_value() == ans, where + ": the tiles write it with the right spaces", box.input_value())
                         g.locator(CUR + ".lb-tile-edit").first.tap(); ok(box.input_value().strip() == ans[:-1].strip(), where + ": Delete", box.input_value()); tap(ans[-1])
                         press(CUR + "[data-pc-action]")
-                    else: box.fill("x = " + ans.lower()); box.press("Enter")
+                    else: box.fill(st["write"].get("output", "X").lower() + " = " + ans.lower()); box.press("Enter")
                     ok(cont.is_enabled(), where + ": the right expression passes", g.inner_text(CUR + "[data-pc-feedback]"))
                 if st["type"] == "code":
                     press(CUR + ".pc-submit"); ok(cont.is_enabled() == bool(st.get("optional")) and g.locator(CUR + ".pc-result.is-fail").count() == 1, where + ": the starting circuit fails")
                     ok("stuck" not in g.inner_text(CUR + ".pc-ladder").lower(), where + ": the help ladder opens")
                     fix(st, where)
                     press(CUR + ".pc-submit"); ok(cont.is_enabled(), where + ": the built circuit passes", g.inner_text(CUR + ".pc-result"))
-                    ok(g.locator(CUR + ".lb-proof th.lb-work").count() == min(3, len(set(gates_in(tree(st["logic"]["answer"])))) - 1), where + ": the result shows the working columns")
+                    ok(g.locator(CUR + ".lb-proof th.lb-work").count() == min(3, len({x for e in each(st["logic"]["answer"]) for x in gates_in(tree(e))} - {tree(e) for e in each(st["logic"]["answer"])})), where + ": the result shows the working columns")
                     if st["logic"].get("scene"): ok(g.locator(CUR + ".lbs.is-won.is-on").count() == 1 and len(g.inner_text(CUR + ".lbs-text strong")) > 5, where + ": the live picture comes to life")
                     if "data-lb-glitch" in st["html"]: ok(g.locator(CUR + ".lb-glitch.is-caught").count() == 1, where + ": Glitch is caught")
                 ok(g.evaluate("document.documentElement.scrollWidth") <= w, where + ": the page is not too wide")

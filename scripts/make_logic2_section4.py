@@ -1,7 +1,7 @@
 """Builds content/logic-course-2/section-4.json (Logic Gates Advanced, Section 4 Bigger Circuits). Run: python3 scripts/make_logic2_section4.py
-Helpers and the lists T2, REM2 and ALT2 come from make_logic2_section1.py; this file adds to the lists (Remember boxes 41 to 44).
-Diagrams: section_4a() in scripts/make_logic2_diagrams.py. Cards, stories and Glitch were approved by Mark (claude/logic-gates-advanced-section4-proposal.md).
-Lessons 1 to 4 are PR 9a. Lessons 5 and 6 (two outputs), the notes and the worksheet are PR 9b.
+Helpers and the lists T2, REM2 and ALT2 come from make_logic2_section1.py; this file adds to the lists (Remember boxes 41 to 46).
+Diagrams: section_4a() and section_4b() in scripts/make_logic2_diagrams.py. Notes: scripts/make_logic2_notes4.py. Cards, stories and Glitch were approved by Mark (claude/logic-gates-advanced-section4-proposal.md).
+Lessons 1 to 4 were PR 9a. Lessons 5 and 6 (two outputs, always C before S), the notes and the worksheet were PR 9b.
 RULE for circuits with two or more gates (Mark, 24 Dec 2026): before the task, show the parts of the expression and what the brackets do, a worked
 example of circuit to expression, a worked example of expression to circuit, and the truth table column by column.
 Lessons 1 and 2 are exam content, so tasks ask for the circuit "as given". Lessons 3 and 4 are extra: any circuit of NAND gates with the right output passes.
@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_logic2_section1 as first   # noqa: E402
 import make_logic2_section3 as threes   # noqa: E402,F401   (its lines are in ALT2 too)
-from make_logic2_section1 import ALT2, REM2, T2, fill, glitch, img, key, learn, live, only_table, plain, predict, quiz, remember, rows_table, save2, table, values   # noqa: E402,F401
+from make_logic2_section1 import ALT2, REM2, T2, fill, glitch, img, key, learn, live, only_table, plain, predict, quiz, remember, rows_table, save2, table, true_false, values   # noqa: E402,F401
 from make_logic2_section3 import build, write_expr   # noqa: E402
 
 T2.update({
@@ -20,12 +20,18 @@ T2.update({
     "Trace": {"word": "Trace", "say": "To follow the signals through a circuit, one gate at a time.", "eg": "Check P, then Q, then R, then X"},
     "Universal gate": {"word": "Universal gate", "say": "A gate that can make all the other gates. NAND is one.", "eg": "A NAND A = NOT A"},
     "Shared gate": {"word": "Shared gate", "say": "Our own name, not an exam word, for a gate whose output goes to two gates. Draw it once.", "eg": "A NAND B in the XOR circuit"},
+    "Sum": {"word": "Sum", "say": "The digit that you write in this column.", "eg": "1 + 1 = 10: the sum is 0"},
+    "Carry": {"word": "Carry", "say": "The 1 that moves to the next column on the left.", "eg": "1 + 1 = 10: the carry is 1"},
+    "Half adder": {"word": "Half adder", "say": "A circuit that adds two bits. It has two outputs: C and S.", "eg": "1 + 0: C = 0, S = 1"},
+    "Full adder": {"word": "Full adder", "say": "A circuit that adds three bits: A, B and the extra 1 that comes in. Books call input E the \u201ccarry in\u201d.", "eg": "1 + 1 + 1: C = 1, S = 1"},
 })
 REM2.update({
     41: ["Start with the brackets inside the brackets.", "Four gates need three working columns: P, Q and R.", "Fill in X last."],
     42: ["Test every row, not only the first one.", "In a wrong row, check P, then Q, then R.", "The first wrong column shows you where to look."],
     43: ["Join both inputs of a NAND gate to the same signal, and you get NOT.", "NAND can make every other gate."],
     44: ["XOR needs four NAND gates.", "A shared gate is written twice, but drawn once."],
+    45: ["1 + 1 = 10 in binary.", "S comes from XOR. C comes from AND.", "Two outputs need two expressions."],
+    46: ["A full adder adds three bits.", "Build one output, test it, then build the next one."],
 })
 
 FOUR1 = "((A XOR B) NAND C) XOR (NOT B)"
@@ -66,7 +72,40 @@ BROOM = "<p>What each letter means:</p>" + key("C = 1 when the cat is on the bro
 KRAKEN = "<p>What each letter means:</p>" + key("D = 1 when the drum plays.", "F = 1 when the flute plays.", "S = 1 when a ship comes.", "X = 1 when the kraken stays asleep.")
 DOG = "<p>What each letter means:</p>" + key("C = 1 when you call the dog.", "P = 1 when you pat the dog.", "X = 1 when he wags his tail.")
 SEESAW = "<p>What each letter means:</p>" + key("L = 1 when the left panda sits on the see-saw.", "R = 1 when the right panda sits on the see-saw.", "X = 1 when the see-saw tips.")
+CS = ["C", "S"]   # the outputs of an adder: C first, so that a row reads like the binary answer
+HALF = ["A AND B", "A XOR B"]
+CARRY, SUM = "(A AND B) OR (E AND (A XOR B))", "(A XOR B) XOR E"
+FULL = [CARRY, SUM]
+WORK6 = ["A XOR B", "A AND B", "E AND (A XOR B)"]
+ALT2.update({
+    "s4-columns": "Four sums in binary, each with a carry column C and a sum column S. 0 + 0 is 00. 0 + 1 is 01. 1 + 0 is 01. 1 + 1 is 10. In the last sum, 1 moves to column C and 0 stays in column S.",
+    "s4-match": "The table for adding A and B. Column C is 0, 0, 0, 1, the same as A AND B. Column S is 0, 1, 1, 0, the same as A XOR B.",
+    "s4-parts-5": "Two expressions, one for each lamp. C = A AND B: C is the carry, and AND is the gate. S = A XOR B: S is the sum, and XOR is the gate. A and B are the same two inputs in both.",
+    "s4-table-5": "The truth table for the half adder, written one column at a time. First column C, A AND B: 0, 0, 0, 1. Then column S, A XOR B: 0, 1, 1, 0.",
+    "s4-expr-5": "The half adder circuit with its gates numbered 1 and 2. Gate 1 takes A and B and goes to C, so C = A AND B. Gate 2 takes A and B and goes to S, so S = A XOR B.",
+    "s4-circuit-5": "The half adder, drawn in two steps. Step 1: an AND gate takes A and B, and goes to C. Step 2: A and B split at a dot. An XOR gate takes them too, and goes to S.",
+    "s4-shop": "The monster cookie shop. Three monsters, A, B and E, each hold a cookie. A red till has two lamps, C and S, that both show a question mark. Glitch sits on the till and holds a wire.",
+    "s4-three-bits": "The sums of three bits. No 1s give 00, which is 0. One 1 gives 01, which is 1. Two 1s give 10, which is 2. Three 1s give 11, which is 3. The left digit is C and the right digit is S.",
+    "s4-parts-6": "The two expressions of the full adder. C = (A AND B) OR (E AND (A XOR B)). S = (A XOR B) XOR E. A line under each pair of brackets shows its column: P is A XOR B, Q is A AND B, R is E AND P. Then C = Q OR R, and S = P XOR E. P is in both expressions.",
+    "s4-table-6": "The truth table for the full adder, one colour for each column. Column P, A XOR B: 0, 0, 1, 1, 1, 1, 0, 0. Column Q, A AND B: 0, 0, 0, 0, 0, 0, 1, 1. Column R, E AND P: 0, 0, 0, 1, 0, 1, 0, 0. Column C, Q OR R: 0, 0, 0, 1, 0, 1, 1, 1. Column S, P XOR E: 0, 1, 1, 0, 1, 0, 0, 1.",
+    "s4-expr-6": "The full adder circuit with five numbered gates. Gate 1 is (A XOR B). Gate 2 is (A AND B). Gate 3 is (E AND (A XOR B)). Gate 4 is OR and gives C = (A AND B) OR (E AND (A XOR B)). Gate 5 is XOR and gives S = (A XOR B) XOR E.",
+    "s4-circuit-6": "The full adder, drawn in three steps. Step 1: the shared gate, XOR, takes A and B. Step 2: another XOR gate takes gate 1 and E, and goes to S. Step 3: two AND gates and an OR gate make C.",
+    "s4-ripple": "The sum 011 + 011 = 110, which is 3 + 3 = 6. There is one full adder for each column. The right column adds 1, 1 and 0: S is 0 and C is 1. The middle column adds 1, 1 and the 1 that comes in: S is 1 and C is 1. The left column adds 0, 0 and the 1 that comes in: S is 1 and C is 0.",
+})
 NAND_ONLY = ("NAND",)
+COUNTER = "<p>What each letter means:</p><ul><li><strong>A</strong> = 1 when monster A puts a cookie on the plate.</li><li><strong>B</strong> = 1 when monster B puts a cookie on the plate.</li><li><strong>C and S</strong> show the total in binary: 00, 01 or 10.</li></ul>"
+SHOP = "<p>What each letter means:</p>" + "<ul><li><strong>A, B, E</strong> = 1 when that monster brings a cookie.</li><li><strong>C and S</strong> show the total in binary, from 00 to 11.</li></ul>"
+THIEF = "<p>What each letter means:</p>" + key("J = 1 when there is a cookie in the jar.", "M = 1 when the monster wants a cookie.", "H = 1 when the monster is still hungry.", "L = 1 when a cookie is left.")
+UP_TO = 8   # lessons 5 and 6: any circuit with the right outputs passes, and the board holds 8 gates
+
+
+def lamp(name, *args, **more):
+    """An expression to write for lamp C or lamp S."""
+    task = write_expr(*args, **more)
+    task["write"]["output"] = name
+    return task
+
+
 EXTRA = "<p><strong>This lesson is extra.</strong> It goes further than the Cambridge IGCSE exam (0478).</p>"
 
 LESSONS = [
@@ -242,6 +281,104 @@ LESSONS = [
           "(L NAND (L NAND R)) NAND (R NAND (L NAND R))", "Build the shared gate first: L NAND R. Then join it to two middle gates.", gates=NAND_ONLY, most=4, scene="seesaw",
           steps=["1. Tap NAND to add NAND gate 1. Join L and R to it.", "2. Tap NAND to add NAND gate 2. Join L and NAND gate 1 to it.", "3. Tap NAND to add NAND gate 3. Join R and NAND gate 1 to it.", "4. Tap NAND to add NAND gate 4. Join NAND gates 2 and 3 to it.", "5. Join NAND gate 4 to X."]),
     remember(44, "You made XOR from one kind of gate. The pandas say thank you!")]},
+
+ {"id": "half-adder", "title": "Extra: The Half Adder", "summary": "Build a circuit with two outputs that adds two bits, and find out how gates can do arithmetic.", "steps": [
+    learn("Gates that add", EXTRA + "<p>A computer adds numbers with logic gates. The smallest job is to add two bits: 1 + 1.</p><p>In binary there are only the digits 0 and 1. So 1 + 1 is <strong>10</strong>. That is 2, not ten.</p><!--term--><!--term-->"
+          "<p>So an adder has <strong>two</strong> answers for each column. C is the carry and S is the sum.</p>",
+          terms=[T2["Sum"], T2["Carry"]], image=img("adder-four-sums", "s4-columns"), cheat=[{"code": "1 + 1 = 10", "say": "Write 0 and carry 1"}]),
+    learn("Two outputs, two gates", "<p>Look at column C. It is 1 only when A and B are both 1. You know that gate: <strong>AND</strong>.</p><p>Now look at column S. It is 1 when A and B are different. That is <strong>XOR</strong>.</p><!--term-->"
+          "<p>We always write C before S. Then a row reads like the answer. For 1 + 1, C is 1 and S is 0. That is 10.</p>",
+          terms=[T2["Half adder"]], image=img("adder-match-the-gates", "s4-match"), cheat=[{"code": "C = A AND B", "say": "The carry of a half adder"}, {"code": "S = A XOR B", "say": "The sum of a half adder"}]),
+    learn("The parts of the expressions", "<p>Two outputs need <strong>two expressions</strong>, one for each lamp:<br><code>C = A AND B</code><br><code>S = A XOR B</code></p>"
+          "<ul><li>The letter before the equals sign is the lamp.</li><li>The gate word is between the two inputs.</li><li>A and B are the <strong>same</strong> two switches in both lines.</li></ul>"
+          "<p>Each expression has only one gate, so it needs no brackets. Say: \u201cC is A AND B. S is A XOR B.\u201d</p>", image=img("adder-half-parts", "s4-parts-5")),
+    learn("One column at a time", "<p>One table can show both outputs. Write the headings: A, B, C, S. Write the inputs: 00, 01, 10, 11. Then:</p>"
+          "<ol><li><strong>Column C.</strong> Write 1 only when A and B are both 1.</li><li><strong>Column S.</strong> Write 1 when A and B are different.</li></ol>"
+          "<p>Read row 4: \u201cWhen A is 1 and B is 1, C is 1 and S is 0.\u201d So 1 + 1 is 10.</p>", image=img("adder-half-table", "s4-table-5")),
+    learn("Worked example: show your working", "<p><strong>Question:</strong> A half adder has A = 0 and B = 1. Work out C and S. What number do they show?</p>"
+          "<ol><li><strong>Carry:</strong> 0 AND 1 is 0. Write C = 0.</li><li><strong>Sum:</strong> 0 XOR 1 is 1. Write S = 1.</li><li><strong>Read C, then S:</strong> 01 in binary is 1.</li></ol><p>That is right, because 0 + 1 = 1.</p>"),
+    learn("Try the switches", "<p>Turn on <strong>A</strong>. Lamp S lights up, and the lamps show 01.</p><p>Now turn on <strong>B</strong> too. S goes off and C lights up. The lamps show 10, which is 2.</p>", circuit=live(HALF, outputs=CS)),
+    quiz("Why does S come from XOR and not from OR?", ["1 + 1 gives a sum of 0, and only XOR gives 0 there", "OR has only one input, so it cannot add two bits", "OR gives 0 in every row, so the lamp stays off", "XOR has two outputs, and OR has only one output"], 1, "1 OR 1 is 1, but the sum digit of 10 is 0. XOR gives 0 when both inputs are 1."),
+    quiz("A is 1 and B is 0. What are C and S?", ["C = 0, S = 1", "C = 1, S = 0", "C = 1, S = 1", "C = 0, S = 0"], 2, "1 AND 0 is 0, so C is 0. 1 XOR 0 is 1, so S is 1. The lamps show 01, which is 1.", title="Predict, then switch on", circuit={**predict(HALF, A=1, B=0), "outputs": CS}),
+    learn("Worked example: from circuit to expression", "<p>Start at one lamp, and go back to the inputs. Then do the other lamp.</p>"
+          "<ol><li><strong>Gate 1</strong> goes to lamp C. It has a flat back, so it is AND. Both wires come from A and B:<br><code>C = A AND B</code></li><li><strong>Gate 2</strong> goes to lamp S. It has an extra line, so it is XOR:<br><code>S = A XOR B</code></li></ol>"
+          "<p>Follow the dots. A goes to both gates, and so does B.</p>", image=img("adder-half-to-expression", "s4-expr-5"), cheat=[{"code": "C = ... and S = ...", "say": "Write one expression for each lamp"}]),
+    lamp("C", "This half adder has inputs D and E. Write the expression for lamp C.", "D AND E", "The gate that goes to C has a flat back and no circle. It is AND.", circuit=plain(["D AND E", "D XOR E"], outputs=CS, unnamed=True), title="Write the expression for C"),
+    lamp("S", "Now write the expression for lamp S.", "D XOR E", "The gate that goes to S has an extra line at the back. It is XOR.", circuit=plain(["D AND E", "D XOR E"], outputs=CS, unnamed=True), title="Write the expression for S"),
+    table("Add A and B in each row. Fill in C and S. Each row reads like a binary number.", HALF, "The rows read 00, 01, 01 and 10. That is 0, 1, 1 and 2.", outputs=CS),
+    learn("Worked example: from expression to circuit", "<p>Build one output at a time:<br><code>C = A AND B</code><br><code>S = A XOR B</code></p>"
+          "<ol><li><strong>Lamp C.</strong> Add an AND gate. Join A and B to it. Join it to C.</li><li><strong>Lamp S.</strong> Add an XOR gate. Join A and B to it too. Join it to S.</li></ol><p>Each switch now has two wires. In a drawing, a dot shows where the wire splits.</p>",
+          image=img("adder-half-to-circuit", "s4-circuit-5")),
+    fill("Tap the words to finish each line.", ["1 + 1 = [[10]] in binary.", "The sum digit is [[0]].", "The carry is [[1]].", "C = A [[AND]] B", "S = A [[XOR]] B"], ["2", "OR", "11"], "1 + 1 is 10. So S is 0 and C is 1. AND finds the carry, and XOR finds the sum."),
+    build("Build it: the half adder", "<p>Build a circuit with two lamps:<br><code>C = A AND B</code><br><code>S = A XOR B</code></p><ol><li>Build the gate for C. Join it to lamp C.</li><li>Build the gate for S. Join it to lamp S.</li><li>Submit tests both lamps in every row.</li></ol>",
+          HALF, "Both gates take A and B. AND goes to C, and XOR goes to S.", most=UP_TO, outputs=CS,
+          steps=["1. Tap AND to add an AND gate.", "2. Join A and B to the AND gate.", "3. Join the AND gate to C.", "4. Tap XOR to add an XOR gate.", "5. Join A and B to the XOR gate.", "6. Join the XOR gate to S."]),
+    build("Find the mistake: big numbers", glitch("1 + 0 = 11. I like big numbers!") + "<p>This half adder must do <strong>C = A AND B</strong> and <strong>S = A XOR B</strong>. But rows 01 and 10 are wrong.</p>"
+          "<ol><li>Turn on only A. The lamps show 11, which is 3. What must they show?</li><li>Which lamp is wrong, C or S?</li><li>Change the gate that goes to this lamp.</li></ol>",
+          HALF, "There is a carry only when A and B are both 1. Which gate does that?", start=["A OR B", "A XOR B"], most=UP_TO, outputs=CS,
+          steps=["1. Tap the OR gate, then tap Delete.", "2. Tap AND to add an AND gate.", "3. Join A and B to the AND gate.", "4. Join the AND gate to C."]),
+    build("Your turn: the cookie counter", "<p>Two monsters share a plate. Each one puts <strong>0 or 1</strong> cookies on it. Two lamps count the cookies in binary.</p>" + COUNTER
+          + "<p>What to do:</p><ol><li>Which gate lights S for one cookie?</li><li>Which gate lights C for two cookies?</li><li>Build both, and submit. Then count the cookies!</li></ol>",
+          HALF, "One cookie means that A and B are different. Two cookies mean that both are 1.", most=UP_TO, outputs=CS, scene="cookiecounter",
+          steps=["1. Tap AND to add an AND gate. Join A and B to it.", "2. Join the AND gate to C.", "3. Tap XOR to add an XOR gate. Join A and B to it.", "4. Join the XOR gate to S."]),
+    remember(45, "You made gates that add. The monsters want to count again!")]},
+
+ {"id": "adding-machine", "title": "Quiz and Project (Extra): Adding Machine", "summary": "Answer ten questions, then plan, test and build a full adder that counts the cookies of three monsters.", "steps": [
+    quiz("X = ((A OR B) NAND C) AND (NOT A). Which gate is the middle gate?", ["NAND", "OR", "NOT", "AND"], 2, "OR and NOT take only letters. NAND takes the OR gate and C. AND is the last gate.", title="Question 1 of 10"),
+    quiz("X = ((A NOR B) OR C) NAND (NOT B). A, B and C are all 0. What is X?", ["0", "1", "2", "000"], 0, "P = 0 NOR 0, so P is 1. Q = 1 OR 0, so Q is 1. R = NOT 0, so R is 1. X = 1 NAND 1, so X is 0.", title="Question 2 of 10"),
+    true_false("To trace a wrong row, you check column X first, then R, then Q, then P.", False, "Go from the inputs to the output. Check P, then Q, then R, then X.", title="Question 3 of 10"),
+    quiz("A circuit must do X = ((A OR B) AND C) XOR (NOT A). In a wrong row, P and Q are right but R is wrong. Which gate do you check?", ["NOT", "OR", "AND", "XOR"], 3, "P is A OR B, and Q is P AND C. R is NOT A. So check the NOT gate and its wire.", title="Question 4 of 10"),
+    quiz("You have only NAND gates. How many do you need to make OR?", ["3", "1", "2", "4"], 1, "One NAND gate inverts A, and one inverts B. The third gate joins them.", title="Question 5 of 10"),
+    true_false("A NAND A gives the same output as NOT A.", True, "Both inputs are the same. 0 NAND 0 is 1, and 1 NAND 1 is 0.", title="Question 6 of 10"),
+    quiz("Both gates in this circuit are NAND gates. Which gate does the circuit act like?", ["AND", "OR", "XOR", "NOR"], 2, "The first gate gives A NAND B. The second gate inverts it, so you get A AND B.", title="Question 7 of 10", circuit=plain(AND_NAND)),
+    quiz("A half adder has A = 1 and B = 1. What are C and S?", ["C = 1, S = 0", "C = 0, S = 1", "C = 1, S = 1", "C = 0, S = 0"], 0, "1 AND 1 is 1, so C is 1. 1 XOR 1 is 0, so S is 0. 1 + 1 = 10.", title="Question 8 of 10"),
+    {**fill("X = ((A XOR B) OR C) AND (NOT A). Tap the words to finish the working for A = 0, B = 1 and C = 0.", ["P = 0 [[XOR]] 1, so P = 1", "Q = [[1 OR 0]], so Q = 1", "R = NOT [[0]], so R = 1", "X = 1 AND 1, so X = [[1]]"], ["NOR", "0 OR 0"], "P is 0 XOR 1. Q takes P and C, so it is 1 OR 0. R inverts A. X is 1."), "title": "Question 9 of 10: fill in the blanks"},
+    {**fill("How does a half adder work? Tap the words.", ["The [[carry]] moves to the next column.", "The [[sum]] stays in this column.", "C comes from [[AND]].", "S comes from [[XOR]]."], ["OR", "input"], "AND finds the carry. XOR finds the sum."), "title": "Question 10 of 10: fill in the blanks"},
+    learn("The monster cookie shop", "<p><strong>This project is extra.</strong> It goes further than the Cambridge IGCSE exam (0478).</p><p>Glitch broke the till in the monster cookie shop. Now it cannot add!</p><p>Three monsters come in. Each one brings <strong>0 or 1</strong> cookies. Build a machine that adds the cookies.</p>" + SHOP
+          + "<p>First you learn how to add three bits. Then you have six jobs.</p>", image=img("adder-cookie-shop", "s4-shop")),
+    learn("Add three bits", "<p>A half adder adds only two bits. But a column can have <strong>three</strong>. A and B are two of them. The third is a 1 that comes from the column before.</p><!--term-->"
+          "<p>Count the 1s. Then write the number in binary:</p><ul><li>1 + 0 + 0 = 01. That is 1.</li><li>1 + 1 + 0 = 10. That is 2.</li><li>1 + 1 + 1 = 11. That is 3, so C <strong>and</strong> S are both 1.</li></ul>",
+          terms=[T2["Full adder"]], image=img("adder-three-bits", "s4-three-bits"), cheat=[{"code": "1 + 1 + 1 = 11", "say": "C is 1 and S is 1"}]),
+    learn("The parts of the expressions", "<p>First, look at S:<br><code>S = (A XOR B) XOR E</code></p><ul><li><strong>Column P:</strong> A XOR B, in the brackets.</li><li><strong>Column S:</strong> P XOR E.</li></ul>"
+          "<p>Now C. There is a carry in two cases:<br><code>C = (A AND B)</code><br><code>OR (E AND (A XOR B))</code></p>"
+          "<ul><li><strong>Column Q:</strong> A AND B. Both are 1.</li><li><strong>Column R:</strong> E AND P. E is 1, and only one of A and B is 1.</li><li><strong>Column C:</strong> Q OR R.</li></ul>"
+          "<p>Move a bracket in C, and try A = 1, B = 1 and E = 0:</p>"
+          "<ul><li><code>(A AND B)</code><br><code>OR (E AND (A XOR B))</code><br>Q is 1 and R is 0. 1 OR 0 is <strong>1</strong>.</li><li><code>((A AND B) OR E)</code><br><code>AND (A XOR B)</code><br>1 OR 0 is 1. 1 AND 0 is <strong>0</strong>. A cookie is lost!</li></ul>",
+          image=img("adder-full-parts", "s4-parts-6"), cheat=[{"code": "S = (A XOR B) XOR E", "say": "The sum of a full adder"}, {"code": "Q OR R", "say": "The carry: Q is A AND B, and R is E AND P"}]),
+    learn("Worked example: from circuit to expression", "<p>Start with the gates that take only letters. Then do one lamp at a time.</p>"
+          "<ol><li><strong>Gate 1</strong> takes A and B: (A XOR B). It is a shared gate, so you need it twice.</li><li><strong>Gate 2</strong> takes A and B: (A AND B).</li><li><strong>Gate 3</strong> takes E and gate 1: (E AND (A XOR B)).</li>"
+          "<li><strong>Gate 4</strong> joins gates 2 and 3, and goes to lamp C:<br><code>C = (A AND B)</code><br><code>OR (E AND (A XOR B))</code></li><li><strong>Gate 5</strong> joins gate 1 and E, and goes to lamp S:<br><code>S = (A XOR B) XOR E</code></li></ol>",
+          image=img("adder-full-to-expression", "s4-expr-6")),
+    lamp("S", "This circuit finds the sum of D, E and F. Write the expression for lamp S.", "(D XOR E) XOR F", "Gate 1 is (D XOR E). Gate 2 takes gate 1 and F. Both gates have an extra line, so both are XOR.", circuit=plain("(D XOR E) XOR F", outputs=["S"], unnamed=True), title="Write the expression for S"),
+    learn("Worked example: from expression to circuit", "<p>Build the shared gate first. Then finish one lamp before you start the next.</p>"
+          "<ol><li><strong>Shared gate.</strong> Add XOR. Join A and B to it. This is P.</li><li><strong>Lamp S.</strong> Add another XOR gate. Join gate 1 and E to it. Join it to S.</li><li><strong>Lamp C.</strong> Add AND for A and B. Add AND for E and gate 1. Join both AND gates to OR. Join OR to C.</li></ol>",
+          image=img("adder-full-to-circuit", "s4-circuit-6")),
+    learn("One column at a time", "<p>Three inputs make 8 rows. The table has three working columns and two outputs.</p>"
+          "<ol><li><strong>Column P</strong> is A XOR B.</li><li><strong>Column Q</strong> is A AND B.</li><li><strong>Column R</strong> is E AND P.</li><li><strong>Column C</strong> is Q OR R.</li><li><strong>Column S</strong> is P XOR E.</li></ol>"
+          "<p>Read row 4: \u201cWhen A is 0, B is 1 and E is 1, P is 1, Q is 0, R is 1, C is 1 and S is 0.\u201d Two cookies are 10. That is right!</p>", image=img("adder-full-table", "s4-table-6")),
+    {**fill("Plan your machine. Tap the words.", ["The sum is 1 for [[one]] or three cookies.", "S uses two [[XOR]] gates.", "There is a carry for [[two]] or three cookies.", "A [[AND]] B finds one carry.", "E AND P finds the other carry.", "An [[OR]] gate joins the two carries."], ["zero", "NOR", "NOT"], "XOR finds the sum. Two AND gates find a carry, and OR joins them."), "title": "Job 1 of 6: make a plan", "project": True},
+    table("Work out the sum. Fill in P, then S. S is 1 when P and E are different.", SUM, "P is A XOR B: 00111100. S is P XOR E: 01101001. S is 1 for one cookie and for three cookies.", work=["A XOR B"], outputs=["S"], title="Job 2 of 6: the sum on paper", project=True),
+    table("Now work out the carry. P is done for you. Fill in Q, then R, then C.", CARRY, "Q is 1 when A and B are both 1. R is 1 when E and P are both 1. C is 1 in four rows: 011, 101, 110 and 111.", work=WORK6, work_given=["P"], outputs=["C"], title="Job 3 of 6: the carry on paper", project=True),
+    build("Job 4 of 6: build the sum", "<p>Build only lamp S first:<br><code>S = (A XOR B) XOR E</code></p><ol><li>Build the gate in the brackets.</li><li>Join that gate and E to another gate.</li><li>Join the last gate to S, and test it.</li></ol>",
+          SUM, "Both gates are XOR. The first takes A and B. The second takes the first gate and E.", most=UP_TO, outputs=("S",), project=True,
+          steps=["1. Tap XOR to add XOR gate 1. Join A and B to it.", "2. Tap XOR to add XOR gate 2. Join XOR gate 1 and E to it.", "3. Join XOR gate 2 to S."]),
+    build("Job 5 of 6: add the carry", "<p>Your sum works! It is on the board. Lamp C has no wire yet. Add <strong>three gates</strong> for the carry:<br><code>C = (A AND B)</code><br><code>OR (E AND (A XOR B))</code></p>" + SHOP
+          + "<p>The gate A XOR B is on the board already. Use it again. Do not build it twice.</p>",
+          FULL, "Add AND for A and B. Add AND for E and the first XOR gate. Then join both AND gates to an OR gate.", start=["", SUM], most=UP_TO, outputs=CS, work=WORK6, scene="addingmachine", project=True,
+          steps=["1. Tap AND to add AND gate 1. Join A and B to it.", "2. Tap AND to add AND gate 2. Join E and the first XOR gate to it.", "3. Tap OR to add an OR gate. Join both AND gates to it.", "4. Join the OR gate to C."]),
+    quiz("Glitch is back! He moved one wire in the carry circuit. Tap the rows, and count the 1s. Which is the only wrong row?", ["011", "101", "110", "111"], 1, "In row 011 there are two cookies, so C and S must show 10. But the lamps show 00.", title="Job 6 of 6: stop Glitch, part 1", circuit=live(["(A AND B) OR (E AND A)", SUM], outputs=CS), project=True),
+    build("Job 6 of 6: stop Glitch, part 2", glitch("0 + 1 + 1 = 0. The cookies are gone? Do not look at me!") + "<p>Here is Glitch\u2019s circuit. One wire starts at the wrong place. The carry must do<br><code>C = (A AND B)</code><br><code>OR (E AND (A XOR B))</code></p>"
+          "<ol><li>Find the AND gate that takes E.</li><li>Its other wire comes from A. Where must it come from?</li><li>Move the wire, and save the cookies!</li></ol>",
+          FULL, "The AND gate with E must take the output of A XOR B, not A.", start=["(A AND B) OR (E AND A)", SUM], most=UP_TO, outputs=CS, work=WORK6, scene="addingmachine", project=True,
+          steps=["1. Tap the dot on the right of the XOR gate that takes A and B.", "2. Tap the dot on the AND gate where the wire from A comes in. The old wire goes away."]),
+    build("Bonus: the cookie thief", "<p>A monster looks at the cookie jar. Build two lamps:</p><ul><li><strong>H:</strong> the monster is still hungry. There is <strong>no</strong> cookie in the jar, <strong>and</strong> the monster wants one.</li><li><strong>L:</strong> a cookie is left. There is a cookie in the jar, <strong>and</strong> the monster does <strong>not</strong> want one.</li></ul>" + THIEF
+          + "<p>In two rows both lamps are off. What happened to the cookie?</p>",
+          ["(NOT J) AND M", "J AND (NOT M)"], "H = (NOT J) AND M. L = J AND (NOT M). Each lamp needs a NOT gate and an AND gate.", most=UP_TO, outputs=("H", "L"), scene="cookiethief", optional=True,
+          steps=["1. Tap NOT to add NOT gate 1. Join J to it.", "2. Tap AND to add AND gate 1. Join NOT gate 1 and M to it. Join it to H.", "3. Tap NOT to add NOT gate 2. Join M to it.", "4. Tap AND to add AND gate 2. Join J and NOT gate 2 to it. Join it to L."]),
+    learn("How a computer uses it", "<p>A big number has many columns. Use <strong>one full adder for each column</strong>. The carry of one column goes into E of the next column on the left.</p>"
+          "<p>Here is 011 + 011, which is 3 + 3:</p><ol><li><strong>Right column:</strong> 1 + 1 + 0 = 10. Write 0, carry 1.</li><li><strong>Middle column:</strong> 1 + 1 + 1 = 11. Write 1, carry 1.</li><li><strong>Left column:</strong> 0 + 0 + 1 = 01. Write 1.</li></ol>"
+          "<p>The answer is 110, which is 6. Real chips use faster circuits, but the idea is the same.</p>", image=img("adder-row-of-adders", "s4-ripple")),
+    remember(46, "You built a machine that adds. The cookie shop is open again!")]},
 ]
 
 if __name__ == "__main__":

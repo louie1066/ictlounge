@@ -186,9 +186,17 @@
   },
   {
    "number": 4,
+     "picture": {"src": "logic-course-2/section-4-bigger-circuits.svg", "width": 480, "height": 340,
+                 "alt": "A circuit with two gates and two lamps: AND goes to lamp C and XOR goes to lamp S. Below, two monsters bring cookies to a red till, and Glitch the gremlin sits on it"},
    "title": "Bigger Circuits",
-   "summary": "Use four gates and more. Find mistakes in big circuits, and build every gate from NAND. The first four lessons are here now. Two more are coming soon: they make a machine that adds.",
-   "file": "section-4.json"
+   "summary": "Use four gates and more. Find mistakes in big circuits, and build every gate from NAND. Then build a machine that adds.",
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "worksheet": {
+    "online": "worksheet-4.json",
+    "file": "logic-course-2/section-4-worksheet.pdf",
+    "answer": "logic-course-2/section-4-answers.pdf"
+   }
   },
   {
    "number": 5,

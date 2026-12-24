@@ -7081,8 +7081,13 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a table step needs \"table\", \"ask\" and \"explain\"")
                     if step["type"] == "write" and not (step.get("write") and step.get("ask") and step.get("explain")):
                         sys.exit(f"{where}: a write step needs \"write\", \"ask\" and \"explain\"")
-                    if any(not LOGIC_EXPR.fullmatch(str(x)) for x in spec + [logic[k] for k in ("start", "answer") if k in logic]):
+                    listed = [t for x in spec + logic.get("work", []) + [logic[k] for k in ("start", "answer") if k in logic] for t in (x if isinstance(x, list) else [x])]   # two outputs: a list of expressions
+                    if any(not LOGIC_EXPR.fullmatch(str(x)) for x in listed if x != ""):   # "" in "start" is a lamp with no wire
                         sys.exit(f"{where}: an expression has only capital letters, brackets and spaces, such as (A AND B) OR C")
+                    for part in [logic] + [step[k] for k in ("circuit", "table") if isinstance(step.get(k), dict)]:
+                        for k in ("expr", "answer", "start"):
+                            if isinstance(part.get(k), list) and len(part[k]) != len(part.get("outputs", [])):
+                                sys.exit(f"{where}: a list of expressions needs \"outputs\" with one letter for each")
                 if course["lang"] == "sql":   # SQL Basic: a task needs its solution (Submit compares with it) and a known database
                     if step["type"] == "code" and not (step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: an SQL task needs \"checks\" and \"solution\" (the right query: Submit compares the two results)")
